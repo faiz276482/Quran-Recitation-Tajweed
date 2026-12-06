@@ -1,0 +1,32 @@
+Tajweed Reader (Quran-Recitation-Tajweed)
+Copyright 2026 Faiz Alam
+https://github.com/faiz276482/Quran-Recitation-Tajweed
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+If you use, copy, modify or redistribute this work, you must:
+  1. keep this NOTICE file (or an equivalent credit) with your distribution;
+  2. credit "Tajweed Reader by Faiz Alam" and link to the repository above; and
+  3. credit the third-party works listed below, and keep their own licences.
+
+THIRD-PARTY WORKS
+This project is built on the work of others. Each keeps its own licence and
+its own attribution requirements; using this project does not remove them.
+The full, current list (names, authors, licences, links) is the "Sources &
+credits" section of README.md and of the app itself. Licence texts that ship
+with this repository are in the licenses/ folder.
+
+Notably:
+  - HisnLabs tajweed / tajweed-v2 (Apache-2.0) - speech model and correction
+    logic. Licence text: licenses/HisnLabs-tajweed-Apache-2.0.txt
+  - quran-transcript (MIT) - tajweed rules engine
+  - Tanzil.net (CC BY 4.0) - transliteration; Tanzil asks that its text be
+    used unchanged and credited
+  - hadith-api by Fawaz Ahmed (public domain), tafsir_api by spa5k (MIT),
+    adhan-js by Batoul Apps (MIT), Piper voices (MIT), Pyodide (MPL-2.0),
+    ONNX Runtime Web (MIT), faster-whisper (MIT), Amiri / Noto / Scheherazade
+    fonts (SIL OFL)
+
+The Quran, hadith and duaa texts themselves are not original to this project.
+They come from the sources named in "Sources & credits" and stay under those
+sources' terms.
