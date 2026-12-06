@@ -1,1 +1,186 @@
-# Quran-Recitation-Tajweed
+# Tajweed Reader
+
+A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajweed, checking your recitation from memory, and learning daily worship with authentic, referenced sources.
+
+**Live:** https://quran-recitation-tajweed.netlify.app/
+
+## What it does
+
+- **Quran** — all 114 sūrahs in Madani (Uthmani) or Indo-Pak script, colour-coded tajweed, transliteration, English and Urdu meanings, tafsīr, and recitation by 12+ qāris with word highlighting.
+- **Recite from memory** — two checks that run on your phone: *After each āyah* (every word marked with tajweed notes) or *Live, word by word* (hifz practice). Standard (23 MB) or High-accuracy (83 MB) checker; recordings never leave the device.
+- **Hadith** — al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī, an-Nasāʾī, Ibn Mājah and more, with gradings, read-aloud, bookmarks and notes.
+- **Duʿāʾ & Dhikr** — morning/evening adhkār, daily duʿāʾ, Feelings, Names of Allah. Only authentic duʿāʾ; weak ones are listed separately with their gradings.
+- **Namaz** — prayer times, step-by-step how to pray (al-Albānī’s *Ṣifat Ṣalāt an-Nabī*), joining late (masbūq), adhkār after prayer, and the other prayers (janāzah, ʿĪd, eclipse, istisqāʾ, Sunnah prayers).
+- **Guides** — Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.
+- **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
+- **Qibla compass**, bookmarks, collections, backup/restore, share buttons, offline use, installable.
+
+The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āyah, a hadith (with its gradings), or is labelled as a scholars’ ruling. Quran, hadith and duʿāʾ Arabic is copied by program from the source data — never typed by hand.
+
+## Repository layout
+
+```
+src/index.html      ← THE source of truth: the whole app (HTML + CSS + JS + data) in one file
+static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt…
+scripts/
+  build.sh          ← full build: src/ + static/  →  site/
+  split.py          ← splits src/index.html into site/index.html, css/, js/ and data/surahs/N.json
+  bump_version.py   ← stamps a new version (cache-busting + service-worker update)
+  prerender.py      ← one real page per section (/dua/morning/, /quran/36/ …) + sitemap.xml, for search engines
+  extract.py        ← helper for prerender.py (reads the duʿāʾ sections and Quran-duʿāʾ data)
+site/               ← the built website — this is what Netlify publishes
+licenses/           ← third-party licence texts
+netlify.toml        ← Netlify settings (publish folder)
+CLAUDE.md           ← working notes and rules for AI coding assistants (and humans)
+```
+
+## Build
+
+Needs **Python 3** and **Node.js** (any recent version).
+
+```sh
+sh scripts/build.sh
+```
+
+This regenerates `site/` from `src/index.html` and `static/` (about 2 seconds). Commit `site/` together with your source changes.
+
+To try it locally:
+
+```sh
+cd site && python3 -m http.server 8099
+# open http://localhost:8099
+```
+
+## Deploy (Netlify + GitHub)
+
+`netlify.toml` tells Netlify to publish the committed `site/` folder with no build step, so every push to `main` goes live automatically.
+
+**Link the existing Netlify site (keeps the same URL):**
+
+1. Push this repository to GitHub.
+2. In Netlify, open the site → **Project configuration → Build & deploy → Continuous deployment → Repository → Link repository**.
+3. Choose **GitHub**, authorise the Netlify GitHub App for this repository, and pick it.
+4. Branch: `main`. Build command: *leave empty*. Publish directory: `site` (both are already set by `netlify.toml`).
+5. Deploy. From now on: edit `src/index.html` → `sh scripts/build.sh` → commit → push.
+
+`site/_redirects` holds the `/api/dorar` relay (Netlify proxies the Dorar hadith-search API), and `site/_headers` sets caching — both work the same with Git deploys.
+
+If the site address ever changes, update `U` in `scripts/prerender.py`, the URLs in `static/` (`robots.txt`, `llms.txt`, `manifest.webmanifest`) and the canonical/OG tags in `src/index.html`, then rebuild. Re-verify the new address in Google Search Console.
+
+## Sources & credits
+
+With gratitude to everyone whose work makes this app possible. This is the same list the app shows under **Sources & credits**; may Allah reward them all.
+
+Everything this app shows or uses, and where it comes from. The Quran text is copied from its source by program and checked against it; nothing in it is typed by hand.
+
+### Quran text
+
+- **Madani (Uthmani) Arabic text:** [Tanzil Project](https://tanzil.net/), used unchanged (the copy bundled with quran-transcript).
+
+- **Indo-Pak text and font:** [QuranWBW](https://quranwbw.com/) by Ayman Siddiqui & R. Siddiqua (Madinah version 9.6.1, checked against the King Fahd Complex Nastaleeq muṣḥaf).
+
+- **Tajweed colours:** tajweed-marked text from the [@kmaslesa/tajweed](https://www.npmjs.com/package/@kmaslesa/tajweed) package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.
+
+- **Surah names, juz, ḥizb, rukūʿ and sajdah positions:** [Tanzil Quran metadata](https://tanzil.net/docs/quran_metadata).
+
+### Transliteration
+
+- **Colour-coded transliteration:** generated from the Arabic by the [quran-transcript](https://github.com/obadx/quran-transcript) tajweed engine (MIT).
+
+- **Optional Tanzil transliteration:** [Tanzil.net](https://tanzil.net/trans/en.transliteration) (CC BY 4.0), via the [quran-json](https://www.npmjs.com/package/quran-json) package.
+
+### Meanings
+
+- **English:** Saheeh International (Umm Muhammad, Amatullah Bantley, Mary Kennedy), via [Tanzil translations](https://tanzil.net/trans/).
+
+- **Urdu:** Fateh Muhammad Jalandhry, loaded live from the [AlQuran Cloud API](https://alquran.cloud/api); offline fallback Abul Aʿlā Maududi, via Tanzil.
+
+### Tafsīr & history (under each āyah)
+
+- From [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (MIT; texts as published on quran.com), loaded only when you open a section: **Tafsīr Ibn Kathīr** (abridged English / Urdu), **al-Mukhtaṣar** (Tafsir Center for Quranic Studies, English), **Tafsīr as-Saʿdī** (Urdu), and **Asbāb an-Nuzūl** by al-Wāḥidī (English). Al-Wāḥidī’s reports are ungraded and some are weak — the app says so where they appear.
+
+### Audio
+
+- **Hadith read-aloud** — Arabic: the Piper voice “Kareem” (ar_JO, medium; [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices), MIT; trained on [arabicttstrain](https://github.com/AliMokhammad/arabicttstrain)), run on your phone with the espeak-ng phonemizer ([piper-wasm](https://www.npmjs.com/package/@diffusionstudio/piper-wasm)) and ONNX Runtime Web. Urdu/English, and Arabic if you prefer: your phone’s own text-to-speech voices (Web Speech API). All of these are machine voices, not recordings, and can mispronounce words; no openly licensed per-hadith audio was found. Only the copy sent to the voice adds vowel marks to “ṣallā llāhu ʿalayhi wa-sallam” / “raḍiya llāhu ʿanhu” and the long ā of “Allāh”; the text you read is unchanged.
+
+- **Prayer times:** calculated on your phone with [adhan-js](https://github.com/batoulapps/adhan-js) (Batoul Apps, MIT), loaded from jsDelivr. The method follows your time zone (Karachi 18°/18° for India and Pakistan, Umm al-Qurā for Saudi Arabia, and so on) and can be changed; ʿAṣr uses the standard time (shadow equal to the object) followed by the Ahl-e-Hadees. Hijri date from your browser’s Umm al-Qurā calendar, adjustable by ±2 days for local moon sighting.
+
+- **How to pray & adhkār after prayer:** the method of Shaykh al-Albānī’s *Ṣifat Ṣalāt an-Nabī*. Every Arabic dhikr is copied by program, unchanged, from the hadith that narrates it in the hadith-api dataset (al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī), with its grading from the same dataset; the hadith numbers cited were checked against the dataset’s text. The English and Urdu meanings are this app’s own translations. Morning & evening adhkār: the wording of Ḥiṣn al-Muslim (Saʿīd al-Qaḥṭānī), copied by program, each checked against its narration in the hadith data with that narration’s grading shown; four weak or disputed ones are left out and listed on the page. Duʿāʾ audio is not bundled: the Arabic is read by the natural voice when available, otherwise by your phone’s default voice, and Quranic āyāt play the qari you choose. The colour-coded transliteration of the duʿāʾ is generated by this app’s own rules from the vowelled Arabic (madd, ghunnah, qalqalah, idghām, iqlāb, heavy letters) and was reviewed by hand; audio is the natural Arabic voice or your phone’s voices.
+
+- **Qibla:** great-circle direction from your phone’s location to the Kaʿbah (21.4225° N, 39.8262° E), shown on your phone’s own compass sensor; nothing is sent anywhere. Phone compasses can be off by several degrees, which the page explains.
+
+- **Reading highlight:** while audio plays, the words being read are highlighted by your browser (CSS Custom Highlight API) without changing the text; for recordings the word timing is estimated from word length, so it can run slightly ahead or behind.
+
+- **Recitation:** [EveryAyah.com](https://everyayah.com/) — Mishary al-ʿAfāsī, ʿAbd ar-Raḥmān as-Sudais, Saʿūd ash-Shuraim, Māhir al-Muʿayqilī, ʿAlī al-Ḥudhayfī, Muḥammad Ayyūb, Maḥmūd Khalīl al-Ḥuṣarī (murattal and muʿallim), Muḥammad Ṣiddīq al-Minshāwī (murattal and mujawwad), ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad and Abū Bakr ash-Shāṭirī. Backup source: the [Islamic Network / AlQuran Cloud](https://alquran.cloud/) audio CDN.
+
+- **Translation audio:** English read by Ibrahim Walk; Urdu read by Shamshad Ali Khan — via EveryAyah.com and Islamic Network.
+
+### Recitation checker
+
+- **Speech model:** [HisnLabs tajweed-v2](https://huggingface.co/HisnLabs/tajweed-v2) and its correction logic from [HisnLabs/tajweed](https://github.com/HisnLabs/tajweed) (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) [muaalem](https://huggingface.co/obadx/muaalem-model-v3_2) model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.
+
+- **Checker quality** (choose under “Checker”): **Standard** — the model’s 8-bit (int8) file, 23 MB, faster; **High accuracy** — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. If the high-accuracy file can’t download or start, the app switches back to Standard and says so.
+
+- **Two ways to check:** **After each āyah** — recite one āyah, then every word is marked with tajweed notes; **Live, word by word** (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.
+
+- **Microphone:** recorded raw — the phone’s call filters (noise suppression, echo cancellation, automatic volume) are off unless you tick “Noise filter”, because they can fade long madd, ghunnah and soft word endings. If a phone won’t record at 16 kHz, the app converts the audio with an anti-aliasing filter.
+
+- **Tajweed rules engine:** [quran-transcript](https://github.com/obadx/quran-transcript) (MIT).
+
+- **Runs in your browser with:** [Pyodide](https://pyodide.org/) (MPL-2.0) and [ONNX Runtime Web](https://onnxruntime.ai/) (MIT); the audio front end is a port of the [faster-whisper](https://github.com/SYSTRAN/faster-whisper) feature extractor (MIT). Your recordings never leave your phone.
+
+### Hadith
+
+- **Hadith library** — Ṣaḥīḥ al-Bukhārī, Ṣaḥīḥ Muslim, Sunan Abī Dāwūd, Jāmiʿ at-Tirmidhī, Sunan an-Nasāʾī, Sunan Ibn Mājah, Muwaṭṭaʾ Mālik and three Forty-Hadith collections, in Arabic, English and Urdu: [hadith-api](https://github.com/fawazahmed0/hadith-api) by Fawaz Ahmed (public domain), served by [jsDelivr](https://www.jsdelivr.com/). Book and hadith numbers follow that dataset. Muslim 1–92 is Imam Muslim’s introduction (al-Muqaddimah); the dataset has no Arabic text for most of its entries, so only their translation is shown.
+
+- **Darjah tags:** the grades recorded in the same dataset from al-Albānī, Zubair ʿAlī Zaʾī, Shuʿayb al-Arnaʾūṭ, Aḥmad Shākir, Bashshār ʿAwwād, Abū Ghuddah, Muḥammad Fuʾād ʿAbd al-Bāqī, Muḥammad Muḥyī ad-Dīn ʿAbd al-Ḥamīd (Sunan) and Salīm al-Hilālī (Muwaṭṭaʾ). The tag shows the scholar you choose (al-Albānī by default); every grading is listed under “All gradings”. Bukhari and Muslim are tagged Ṣaḥīḥ as collections accepted by the scholars, except al-Bukhārī’s muʿallaq reports and Muslim’s introduction, which is labelled “Introduction (Muqaddimah)” because Imam Muslim did not hold the reports in it to the Ṣaḥīḥ’s conditions.
+
+- **ⓘ grade explanations:** written for this app in plain words, following the standard definitions of the science of hadith (muṣṭalaḥ al-ḥadīth).
+
+- **“🔎 Dorar” verdicts:** the official hadith-encyclopedia API of [al-Durar as-Saniyyah](https://dorar.net/) (dorar.net), supervised by Shaykh ʿAlawī bin ʿAbd al-Qādir as-Saqqāf. Requests pass through this site’s Netlify relay (/api/dorar) and the verdicts are shown unchanged, with the name of the scholar who gave each one.
+
+- **“🌐 Google” links: open a Google search, with “English translation” or “اردو ترجمہ” added, for the hadith’s own Arabic words (the chain of narrators is left out); when the dataset has no Arabic for an entry, the translation’s first words and the reference are searched instead. The results are other websites, not checked by this app.
+
+### How the religious content was checked
+
+- **Surah histories, Sunnah times, Famous āyāt and after-prayer section:** written for this app. Every narration names its collection; gradings were checked in December 2026 against al-Albānī’s and Zubair ʿAlī Zaʾī’s rulings as shown on [sunnah.com](https://sunnah.com/), [tohed.com](https://en.tohed.com/) and [IslamQA](https://islamqa.info/). Where they differ, the app says “scholars differ”; narrations both consider weak are either removed or labelled weak.
+
+- **Left out on purpose:** popular practices without an authentic basis — Yā-Sīn as “the heart of the Quran”, al-Wāqiʿah every night against poverty, Ad-Dukhān on Friday night, the end of al-Ḥashr morning and evening, and the “five surahs after the five prayers” list.
+
+- **Tafsīr:** only tafsīrs that explain the Quran by the Quran, authentic hadith and the sayings of the Ṣaḥābah — the method of the Salaf followed by Ahl al-Ḥadīth — were included (Ibn Kathīr, as-Saʿdī, al-Mukhtaṣar), plus al-Wāḥidī for occasions of revelation, with a warning on his ungraded reports. Left out of the same dataset on purpose, because of differences in creed or method: Fī Ẓilāl al-Qurʾān (Sayyid Quṭb), Bayān ul-Qurʾān (Dr Isrār Aḥmad), Maʿārif ul-Qurʾān (Mufti Muḥammad Shafīʿ), Tazkīr ul-Qurʾān (Waḥīduddīn Khān) and the Sufi commentaries of al-Qushayrī, at-Tustarī, Kashf al-Asrār and al-Kāshānī.
+
+- **Tajweed colour-coding** is a teaching aid; the scholars at [IslamQA (no. 95430)](https://islamqa.info/en/answers/95430) found nothing wrong with colour-coded tajweed, while stressing that it does not replace learning from a teacher.
+
+- If you find an error, please report it so it can be corrected. Allah knows best.
+
+### Guides & other pages
+
+- **Pillars of Islam, How to pray (and the other prayers: janāzah, ʿĪd, eclipse, istisqāʾ, the Sunnah prayers), Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk, Feelings:** written for this app. Every statement cites an āyah or a hadith from the hadith-api dataset with that hadith’s gradings; a ruling not stated in a text names the scholar or fatwa it follows — [IslamQA](https://islamqa.info/) answer numbers, the Permanent Committee by volume/page, Ibn Bāz ([binbaz.org.sa](https://binbaz.org.sa/)), Ibn ʿUthaymīn, [IslamWeb](https://www.islamweb.net/en/) fatwa numbers, and Ahl-e-Ḥadīth fatāwā (Fatāwā ʿUlamāʾ-e-Ḥadīth, Fatāwā Shaykh al-Ḥadīth Mubārakpūrī, Fatāwā ad-Dīn al-Khāliṣ, via [tohed.com](https://en.tohed.com/)); reports outside the app’s data (al-Muwaṭṭaʾ, ad-Dārimī 99) are named with their source and grading, or marked “(Companions’ practice)” / “not in this app’s hadith data”. All Arabic — āyāt, hadith and duʿāʾ — is copied by program from the Quran and hadith data, never typed by hand. Where al-Albānī and Zubair ʿAlī Zaʾī differ, the app shows “scholars differ” with both gradings (for example Abū Dāwūd 2789 on not cutting hair and nails before the sacrifice).
+
+- **Names of Allah:** 76 names copied from the āyāt where Allah describes Himself by them and 13 from authentic hadith, shown in the hadith’s own words with its reference. The well-known list of 99 (at-Tirmidhī 3507) is weak by the gradings shown on the page; the remaining names on that list are listed there without references, with what the scholars said about it.
+
+- **Zakat calculator:** niṣāb of 87.48 g of gold or 612.36 g of silver (the common modern conversions of 20 mithqāl and 200 dirhams — a scholars’ ruling); gold is converted to pure (24K) by karat and silver by purity. Livestock tables from al-Bukhārī 1454 and Abū Dāwūd 1576, crops from al-Bukhārī 1483 and Muslim 979, honey (Abū Dāwūd 1600, Ibn Mājah 1824), rikāz (al-Bukhārī 1499) and a “what’s due on what” list, each with its evidence. Where the scholars differ, every view is offered with who held it and where: three ways of reaching the niṣāb — gold on its own and silver with cash (the default; Shaykh Dil Muhammad Salafi, Ustad at Jamia Salafiya Banaras, [“Zakāt ke Masāʾil”](https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA) lessons at Masjid Ahle Hadees Tantibagh (YouTube: [part 1](https://youtu.be/LX8OsVWCUFs), [part 2](https://youtu.be/lo_Mvp6vrJk), [part 3](https://youtu.be/54r4doF75DE), [part 4](https://youtu.be/9bsB6MzOVTU)), parts 3–4; an-Nawawī, al-Majmūʿ 5/504), Ibn ʿUthaymīn’s (Majmūʿ al-Fatāwā 18/248; IslamQA 144734, 201807) and adding everything together (Ibn Bāz, binbaz.org.sa fatwa 1079; the Standing Committee 13/399) — and whether debts are deducted (deducted by default, following Shaykh Dil Muhammad Salafi; not deducted per Ibn Bāz, Majmūʿ Fatāwā 14/189 — IslamQA 120371, 22426). Other contemporary rulings are cited to their [IslamQA](https://islamqa.info/) answer numbers and the [dorar.net](https://www.dorar.net/) fiqh encyclopedia; rulings with no fatwa found are labelled “(scholars’ ruling)”. You type in the prices; nothing is fetched and nothing leaves your phone. The calculator as a whole follows these lessons, which cover the niṣāb, cash, trade goods, debts, salary, jewellery, gems, livestock and crops; each topic cites the lesson part and time. Times are from YouTube’s automatic captions.
+
+- **Give (charities):** each charity’s registration and ratings are from its own website and the public registers named next to it (Charity Commission, IRS 501(c)(3), CharityWatch, Charity Navigator, Indian trust registration). This app has no tie to them and receives nothing; please check before giving.
+
+### Fonts
+
+- [Amiri Quran](https://fonts.google.com/specimen/Amiri+Quran) and [Amiri](https://fonts.google.com/specimen/Amiri) by Khaled Hosny, [Noto Nastaliq Urdu](https://fonts.google.com/noto/specimen/Noto+Nastaliq+Urdu), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) — all SIL Open Font License, via Google Fonts. Indo-Pak font from QuranWBW.
+
+- **Opening screen Bismillah:** the Unicode Bismillah character (U+FDFD) as drawn by [Scheherazade New](https://software.sil.org/scheherazade/) (SIL International, SIL Open Font License), turned into an image so it shows instantly; screen readers read the Bismillah text from the Quran data.
+
+### Other
+
+- **Learn page:** details from each academy's own website (linked there), and Google Maps for the “near me” search.
+
+- **Your data:** notes, bookmarks, settings, scores and the recitation checker are kept only on your phone (browser storage). The app works offline once installed (it is a PWA): pages you have opened are saved on the phone. Search-engine listing uses Google Search Console’s site verification only — there are no ads or trackers.
+
+- **Hosting:** [Netlify](https://www.netlify.com/). App built with the help of Claude (Anthropic).
+
+Jazākumullāhu khayran to everyone who made these resources freely available. If you spot an error, please report it so it can be corrected.
+
+Each source keeps its own licence. Before choosing a licence for this repository’s own code, check that it is compatible with them (for example, Tanzil asks that its text be used unchanged and credited).
+
+## Content review
+
+Translations, transliteration and items marked “(scholars’ ruling)” are reviewed by the author’s teacher. Please report any mistake in the Quran text, a hadith reference or a ruling by opening an issue.

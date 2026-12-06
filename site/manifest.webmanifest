@@ -1,0 +1,27 @@
+{
+  "name": "Tajweed Reader — Quran, Hadith, Duʿāʾ & Namaz",
+  "short_name": "Tajweed Reader",
+  "description": "Read the whole Quran with colour-coded tajweed, transliteration, English and Urdu, reciter audio and a recite-from-memory check. Authentic hadith, duʿāʾ & dhikr with gradings, Namaz guide and prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#0e6146",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["education","books","lifestyle"],
+  "icons": [
+    {"src": "/icons/icon-192.png","sizes": "192x192","type": "image/png","purpose": "any"},
+    {"src": "/icons/icon-512.png","sizes": "512x512","type": "image/png","purpose": "any"},
+    {"src": "/icons/maskable-192.png","sizes": "192x192","type": "image/png","purpose": "maskable"},
+    {"src": "/icons/maskable-512.png","sizes": "512x512","type": "image/png","purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Read Quran","url": "/#quran","icons":[{"src":"/icons/icon-192.png","sizes":"192x192"}]},
+    {"name": "Prayer times","url": "/#namaz","icons":[{"src":"/icons/icon-192.png","sizes":"192x192"}]},
+    {"name": "Duʿāʾ & Dhikr","url": "/#dua","icons":[{"src":"/icons/icon-192.png","sizes":"192x192"}]},
+    {"name": "Morning adhkār","url": "/#dua-s-morning","icons":[{"src":"/icons/icon-192.png","sizes":"192x192"}]}
+  ]
+}

@@ -1,0 +1,83 @@
+# CLAUDE.md — working notes for this repository
+
+Tajweed Reader: a single-file Quran / hadith / duʿāʾ / prayer web app (PWA), hosted on Netlify at
+https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole file before changing anything.
+
+## Non-negotiable content rules
+
+1. **Never type Quran, hadith or duʿāʾ Arabic by hand.** Changing even one letter of the Quran is a sin the owner
+   will not accept. Arabic always comes from the data by program (the Quran data, the hadith-api dataset,
+   the `nz-adhkar` JSON) and is verified against its source. No hand-typed Arabic headings or decorations either.
+   (The splash Bismillah is Unicode U+FDFD drawn by a font; its text alternative is filled from Sūrah 1 at build time.)
+2. **Cite everything.** Every statement needs one of: an āyah (sūrah:āyah), a hadith checked against the dataset
+   (with its gradings), or an explicit label — “(scholars’ ruling)”, “(Companions’ practice)”, or
+   “not in this app’s hadith data”. Contemporary fatwas are cited by IslamQA number / volume:page.
+3. **School: Ahl-e-Hadith (Salafi).** Only authentic duʿāʾ in the main lists; weak ones go under “ⓘ Left out” with
+   their gradings. Where al-Albānī and Zubair ʿAlī Zaʾī (or other graders) disagree, show “scholars differ” with both.
+   Where scholars differ on a ruling, offer the views with who held them.
+4. **Zakat** follows Shaykh Dil Muhammad Salafi, *Zakāt ke Masāʾil* (4 parts, YouTube playlist
+   PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA; part video IDs in `ZK_DMV`). Default niṣāb rule: gold only by its own weight
+   (87.48 g pure); silver + cash + trade goods together against the silver niṣāb; debts deducted. Ibn ʿUthaymīn’s and
+   Ibn Bāz’s views stay as options. Citations like `part 3 (22:57)` are auto-linked to the video at that second.
+5. **Quran transliteration** is pending the teacher’s review — don’t rewrite it.
+6. **No bundled audio.** Duʿāʾ/hadith are read by the Piper natural voice (if chosen) or the phone’s TTS; āyāt play the
+   chosen qari from EveryAyah / Islamic Network.
+
+## Working style the owner expects
+
+- Replies short and direct (he reads on a phone).
+- **Do not run the full regression suite after every change — ask first** (it costs a lot). Quick checks of the
+  changed part are fine.
+- Every change must also update the in-app **Sources & credits** page (`id="sources"`) when it adds a source,
+  model, scholar or data set, and the 🧪 Experimental note (`id="hzExp"`) for recitation-checker changes.
+
+## Layout & build
+
+- `src/index.html` — the entire app (≈13 MB: markup, CSS, JS and inline data). Edit this, never `site/`.
+- `static/` — copied verbatim into `site/` (sw.js, manifest, icons, bismillah.svg, robots.txt, llms.txt, _headers,
+  Google verification file).
+- `sh scripts/build.sh` → `site/` (split into index.html + css/ + js/app.js + data/surahs/N.json, version stamp,
+  splash Bismillah fill, ~188 pre-rendered pages + sitemap). Needs python3 + node. Commit `site/`.
+- Netlify publishes `site/` (see `netlify.toml`); `site/_redirects` proxies `/api/dorar` → dorar.net.
+- Make big edits with small Python scripts that assert each `old` string occurs exactly once, then replace.
+  Keep a backup before large changes.
+
+## Code map (search these names in src/index.html)
+
+- **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,
+  `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
+- **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
+  `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.
+- **Sections:** `DSEC` = `[{id, tab, t, em, about, items, weak, cnt, tt, links}]` (tab 0 main, 1 other, 3 Feelings,
+  9 hidden guides). `q:<id>` items → `DQ[id]` Quran cards (`dQuranCard`).
+- **Guides:** `renderGuide(G, open)` with `PRAYERS`, `HAJJ`, `RAMADAN`, `GIVE`, `BIDAH`, `SHIRK`; `PIL` via
+  `renderPillars`. `dSection(id)` dispatches. Keep the tab-9 DSEC search lists in sync.
+- **Hadith:** `hCard`, `renderHadith`, routes `#hadith-<book>-<n>`; `refLinks(el)` turns “al-Bukhārī 1403” into links.
+- **Recitation checker:** inline workers `js-worker` / `js-hear`; `MODELS` (std int8 / high fp32), `chkQ()`,
+  `micOpts()` (raw mic by default), `mkResampler()`; hifz practice `HZ`, `hzStart/hzStop`, mode switch `.mswitch`; a recording stops at 10 āyāt / ~60 words, then
+  `hzAskContinue` offers to carry on (`HZ.next` remembers the next āyah).
+- **Playback focus:** `dFocus` (numbered duʿāʾ lists) and `pFocus` (everything else; follows `TTS.btn`/`DQP.btn`).
+- **Share:** `shareIt` / `shareSheet` (Web Share API with a fallback menu); buttons `#shareApp`, `#shareB`,
+  `[data-dshare]`, `[data-hshare]`.
+- **Zakat:** `_renderZakat`, state in localStorage `zk2`; tabs wealth / live / crops / ref.
+- **Storage:** `store.get/set` (localStorage, JSON).
+- **Routes:** `#home`, `#quran`, `#surah-N[-A]`, `#hadith…`, `#dua`, `#dua-s-<id>[/<item>]`, `#dua-<key>`, `#namaz`,
+  `#namaz-pray`, `#namaz-after`, `#zakat`, `#qibla`, `#sources`. Pre-rendered pretty URLs (`/dua/<id>/`,
+  `/quran/N/`, `/namaz/…`, `/zakat-calculator/` …) load the app and jump to the matching hash.
+- **Service worker** (`static/sw.js`): network-first for pages, data cached by pathname (no `?v=`), fonts
+  stale-while-revalidate; `/api/` and qari audio always network. `VERSION` is stamped by bump_version.py.
+
+## Gotchas
+
+- Inside JS double-quoted strings use single-quoted HTML attributes (`<a href='…'>`) — a double quote breaks the script.
+- Many globals (`TTS`, `DQP`, `PF`) are block-scoped consts: Playwright `evaluate` can’t see them; functions are global.
+- The hadith-api Muslim numbering uses `arabicnumber`.
+- YouTube auto-captions garble numbers: the Shaykh’s “Abū Dāwūd 1391” is Abū Dāwūd 1573 in the data.
+
+## Testing
+
+```sh
+cd site && python3 -m http.server 8099 &
+# then Playwright (python) against http://localhost:8099/#route, viewport 390×844
+```
+Stub `speechSynthesis.speak` and `HTMLMediaElement.prototype.play` to test playback UI. Check for `pageerror`s.

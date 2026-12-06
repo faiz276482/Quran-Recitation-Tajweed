@@ -1,0 +1,5 @@
+# The site is built locally (sh scripts/build.sh) and the result in site/ is committed.
+# Netlify just publishes that folder — no build step needed.
+[build]
+  publish = "site"
+  command = ""

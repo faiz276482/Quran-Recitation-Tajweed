@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+# local backups and scratch files
+src/index.pre-*.html
+*.bak

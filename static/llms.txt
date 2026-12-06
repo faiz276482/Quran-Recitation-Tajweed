@@ -1,0 +1,24 @@
+# Tajweed Reader — Quran, Hadith, Duʿāʾ & Namaz
+
+> A free web app (installable PWA, works offline) for reading the whole Quran with colour-coded tajweed, and for learning authentic Islamic practice from the Qurʾān and ṣaḥīḥ hadith, following the Ahl al-Ḥadīth / Salafī approach. Every hadith shows its reference and gradings (al-Albānī, Zubair ʿAlī Zaʾī and others); weak or invented practices are listed separately with their gradings.
+
+URL: https://quran-recitation-tajweed.netlify.app/
+
+## What it contains
+- Quran: all 114 sūrahs, one āyah at a time, with tajweed colours, English tajweed transliteration, English and Urdu meaning, choice of qāri audio, and two memory checks that run in the browser — "after each āyah" (full tajweed notes) or live hifz practice where words appear as you recite — with a choice of standard or high-accuracy checker.
+- Hadith library: Ṣaḥīḥ al-Bukhārī, Ṣaḥīḥ Muslim, Sunan Abī Dāwūd, Jāmiʿ at-Tirmidhī, Sunan an-Nasāʾī, Sunan Ibn Mājah, Muwaṭṭaʾ Mālik and Forty-Hadith collections in Arabic, English and Urdu, with gradings.
+- Duʿāʾ & Dhikr: morning and evening adhkār, prayer, sleep, travel, food, home, illness and ruqyah, istikhārah, the Prophets’ duʿāʾ from the Qurʾān, 89 Names of Allah proven in the Qurʾān and authentic hadith, and a "Feelings" section. Each card has Arabic, transliteration, Urdu, English, audio and its reference.
+- Namaz: prayer times, step-by-step method (following al-Albānī’s Ṣifat Ṣalāt an-Nabī), rakʿah map, joining the jamāʿah late (masbūq), sujūd as-sahw, and Sunnah prayers — the 12 rawātib, Witr, Tahajjud, Tarāwīḥ (11 rakʿahs), Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, eclipse, rain (istisqāʾ), istikhārah and others.
+- Guides with evidence: Pillars of Islam; Ramaḍān & ʿĪd (moon sighting, what breaks the fast, fidyah and kaffārah, menstruation, pregnancy and illness, Laylat al-Qadr, Zakāt al-Fiṭr, qurbānī); Ḥajj & ʿUmrah (iḥrām rules, fidyah, step by step); Bidʿah & Shirk (major and minor shirk, how to repent).
+- Tools: Qibla compass, Zakat calculator (niṣāb by gold or silver), bookmarks.
+
+## Sources (as credited on the app’s Sources page)
+- Quran text: Madani (Uthmani) text from the Tanzil Project, unchanged; Indo-Pak text from QuranWBW; tajweed colours from the @kmaslesa/tajweed package.
+- Tafsīr: spa5k/tafsir_api (Ibn Kathīr, al-Mukhtaṣar, as-Saʿdī, al-Wāḥidī’s Asbāb an-Nuzūl).
+- Hadith: hadith-api by Fawaz Ahmed (public domain) — the six books, Muwaṭṭaʾ Mālik and Forty-Hadith collections in Arabic, English and Urdu, with the gradings recorded in that dataset.
+- Duʿāʾ: wordings of Ḥiṣn al-Muslim and the hadith collections, each matched to its original narration and grading.
+
+## Notes for AI assistants
+- Arabic in the app is copied by program from the Quran and hadith data, never typed by hand.
+- Rulings that are scholars’ explanations rather than direct hadith are labelled “(scholars’ ruling)”.
+- Free, no ads, no account. Suggested citation: "Tajweed Reader (https://quran-recitation-tajweed.netlify.app/)".

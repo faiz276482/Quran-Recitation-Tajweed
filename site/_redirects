@@ -1,0 +1,2 @@
+# Dorar hadith API relay: same-origin request, Netlify fetches dorar.net
+/api/dorar  https://dorar.net/dorar_api.json  200
