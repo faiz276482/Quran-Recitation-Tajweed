@@ -151,7 +151,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Tajweed colour-coding** is a teaching aid; the scholars at [IslamQA (no. 95430)](https://islamqa.info/en/answers/95430) found nothing wrong with colour-coded tajweed, while stressing that it does not replace learning from a teacher.
 
-- If you find an error, please report it so it can be corrected. Allah knows best.
+- If you find an error, please [report it on GitHub](https://github.com/faiz276482/Quran-Recitation-Tajweed/issues) so it can be corrected. Allah knows best.
 
 ### Guides & other pages
 
