@@ -30,6 +30,8 @@ scripts/
   extract.py        ← helper for prerender.py (reads the duʿāʾ sections and Quran-duʿāʾ data)
 site/               ← the built website — this is what Netlify publishes
 licenses/           ← third-party licence texts
+LICENSE             ← Apache-2.0 licence for this project's own work
+NOTICE              ← required credit: this project + third-party works
 netlify.toml        ← Netlify settings (publish folder)
 CLAUDE.md           ← working notes and rules for AI coding assistants (and humans)
 ```
@@ -151,7 +153,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Tajweed colour-coding** is a teaching aid; the scholars at [IslamQA (no. 95430)](https://islamqa.info/en/answers/95430) found nothing wrong with colour-coded tajweed, while stressing that it does not replace learning from a teacher.
 
-- If you find an error, please report it so it can be corrected. Allah knows best.
+- If you find an error, please [report it on GitHub](https://github.com/faiz276482/Quran-Recitation-Tajweed/issues) so it can be corrected. Allah knows best.
 
 ### Guides & other pages
 
@@ -179,8 +181,17 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 Jazākumullāhu khayran to everyone who made these resources freely available. If you spot an error, please report it so it can be corrected.
 
-Each source keeps its own licence. Before choosing a licence for this repository’s own code, check that it is compatible with them (for example, Tanzil asks that its text be used unchanged and credited).
+Each source keeps its own licence.
 
 ## Content review
 
 Translations, transliteration and items marked “(scholars’ ruling)” are reviewed by the author’s teacher. Please report any mistake in the Quran text, a hadith reference or a ruling by opening an issue.
+
+## License
+
+Tajweed Reader's own code and original content are open source under the [Apache License 2.0](LICENSE). You may use, copy, modify and share it freely, including commercially, as long as you:
+
+- keep the [NOTICE](NOTICE) file and credit **Tajweed Reader by Faiz Alam** with a link to this repository, and
+- credit the third-party tools, models, fonts and data sets listed in [Sources & credits](#sources--credits) and keep their licences (texts in [`licenses/`](licenses/)).
+
+The Quran, hadith and duʿāʾ texts, translations, tafsīr, models and fonts are **not** relicensed by this project. They remain under their authors' own terms; check each source before reuse (for example, Tanzil asks that its text be used unchanged and credited).
