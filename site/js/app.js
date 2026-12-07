@@ -112,7 +112,7 @@ function playTranslation(i,done){
   const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
     let u=us[k++];
     if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0];if(!u)return next()}catch(e){return next()}}
-    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{const fe=$("fa"+i);if(fe&&fe.closest("#fullList"))rdFollowMedia(ta,fe.querySelector("p.en"),false,0.3,0.3)}).catch(()=>next())};
+    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{const fe=$("fa"+i);if(fe&&fe.closest("#fullList"))rdFollowMedia(ta,fe.querySelector("p.en"),false,0.3,0.3);else if(typeof view==="undefined"||view!=="full")rdFollowMedia(ta,$("en"),false,0.3,0.3)}).catch(()=>next())};
   next();
 }
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
@@ -145,11 +145,12 @@ function show(i){
   const mkN=ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes;
   $("notes").innerHTML=a.n.concat(mkN,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join('');
   $("res").style.display="none";nav();
-  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);$("audioMsg").textContent="";try{stopTr()}catch(e){}
+  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
   try{updPN()}catch(e){}
+  try{const ff=$("fullFrom");if(ff){ff.max=AY.length;ff.value=i+1}}catch(e){}
 }
 const toAr=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
@@ -158,6 +159,20 @@ addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key=
 /* microphone: by default the phone's call filters (noise suppression, echo cancellation, auto volume) are OFF —
    they fade long madd/ghunnah and soft word endings. "Noise filter" turns them back on for noisy rooms. */
 const micOpts=()=>{const f=store.get("mic-filter")===true;return {audio:{echoCancellation:f,noiseSuppression:f,autoGainControl:f,channelCount:1}}};
+/* A Bluetooth headset / earbuds / car kit microphone records at phone-call quality (8–16 kHz, heavily filtered): ص sounds like س, ط like ت.
+   Open the microphone; if it turns out to be a Bluetooth one, switch to a built-in input when the browser lists one, otherwise warn. */
+const MIC={label:"",bt:false,hz:0},BT_RE=/bluetooth|airpods|buds|hands-?free|\bsco\b|a2dp|\bbt\b/i,narrow=tr=>{const r=tr&&tr.getSettings&&tr.getSettings().sampleRate;return !!r&&r<=16000};
+async function getMic(){
+  let s=await navigator.mediaDevices.getUserMedia(micOpts());
+  try{const tr=s.getAudioTracks()[0];MIC.label=(tr&&tr.label)||"";MIC.hz=(tr&&tr.getSettings&&tr.getSettings().sampleRate)||0;MIC.bt=BT_RE.test(MIC.label)||narrow(tr);
+    if(MIC.bt){const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId&&!BT_RE.test(d.label)&&!/^(default|communications)$/.test(d.deviceId));
+      const pick=devs.find(d=>/built-?in|internal|phone|microphone|mic\b/i.test(d.label))||devs[0];
+      if(pick){const o=micOpts();o.audio.deviceId={exact:pick.deviceId};
+        try{const s2=await navigator.mediaDevices.getUserMedia(o);tr.stop();s=s2;const t2=s2.getAudioTracks()[0];MIC.label=(t2&&t2.label)||pick.label;MIC.hz=(t2&&t2.getSettings&&t2.getSettings().sampleRate)||0;MIC.bt=BT_RE.test(MIC.label)||narrow(t2)}catch(e){}}}
+  }catch(e){}
+  return s}
+const micInfo=()=>"🎙 "+(MIC.label||"mic")+(MIC.hz?" · "+MIC.hz+" Hz":"");
+const micWarn=()=>MIC.bt?" ⚠️ A Bluetooth or low-quality microphone is in use ("+(MIC.label||"low sample rate")+") — it records phone-call quality and blurs letters like ص/س and ط/ت, so correct words can be marked wrong. Disconnect it or switch Bluetooth off, then try again.":""
 /* streaming resampler to 16 kHz with an anti-aliasing low-pass (Blackman-windowed sinc), used only if the phone won't record at 16 kHz */
 function mkResampler(rate){const R=rate/16000,N=64,fc=7600/rate,h=new Float32Array(N+1);let sum=0;
   for(let i=0;i<=N;i++){const m=i-N/2,sc=m===0?2*fc:Math.sin(2*Math.PI*fc*m)/(Math.PI*m),w=0.42-0.5*Math.cos(2*Math.PI*i/N)+0.08*Math.cos(4*Math.PI*i/N);h[i]=sc*w;sum+=h[i]}
@@ -199,11 +214,13 @@ $("playB").addEventListener("click",()=>{
         `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyah(n)}.mp3`];
   si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
 });
-au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent=""});
+au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;rdFollowMedia(au,$("ar"),true,0.25,0.35,au.currentSrc||au.src)});
 au.addEventListener("pause",()=>setPlay(false));
-au.addEventListener("ended",()=>{if(typeof view!=="undefined"&&view==="full")return;
-  const again=()=>{if($("loop").checked){au.currentTime=0;au.play()}else setPlay(false)};
-  if($("trAfter").checked){setPlay(false);playTranslation(cur,()=>{if($("loop").checked){au.currentTime=0;au.play()}})}else again()});
+/* "keep playing to the end of the surah": after this āyah (and its translation, if chosen) go on to the next one */
+function nextAuto(){if(!$("contPlay").checked||cur>=AY.length-1)return false;show(cur+1);$("card").scrollIntoView({behavior:"smooth",block:"start"});$("playB").click();return true}
+au.addEventListener("ended",()=>{rdClear();if(typeof view!=="undefined"&&view==="full")return;
+  const done=()=>{if($("loop").checked){au.currentTime=0;au.play()}else if(!nextAuto())setPlay(false)};
+  if($("trAfter").checked){setPlay(false);playTranslation(cur,done)}else done()});
 au.addEventListener("error",()=>{if(au.getAttribute("src")&&srcs.length)failSrc(+au.dataset.k)});
 
 /* recording -> server */
@@ -235,7 +252,7 @@ function busyMedia(el,label){let done=null;const on=()=>{if(!done)done=busyStart
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}
 async function startRec(){
-  try{stream=await navigator.mediaDevices.getUserMedia(micOpts())}
+  try{stream=await getMic()}
   catch(e){state("Microphone permission denied","Tap the icon left of the address → Permissions → Microphone → Allow, then reload.");return}
   au.pause();blind(true);$("res").style.display="none";chunks=[];
   const type=["audio/webm;codecs=opus","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||"";
@@ -243,7 +260,7 @@ async function startRec(){
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());lastBlob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
     $("mine").src=URL.createObjectURL(lastBlob);$("mine").style.display="block";$("againB").style.display="inline-block";send(lastBlob)};
-  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah.");
+  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah. "+micInfo()+micWarn());
   const t0=Date.now(),mmss=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
   clearInterval(window._tick);window._tick=setInterval(()=>{if(!live)return clearInterval(window._tick);const e=(Date.now()-t0)/1000;state(`Recording… ${mmss(e)} / 5:00`+(e>270?" — stopping soon":""))},500);
   clearTimeout(window._lim);window._lim=setTimeout(()=>{if(live)stopRec()},300000);
@@ -256,7 +273,7 @@ $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListe
 /* on-device checker */
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
-  return {quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
+  return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
 function startEngine(){
   if(worker)return;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   const code=document.getElementById("js-mel").textContent+"\n"+document.getElementById("js-hear").textContent+"\n"+document.getElementById("js-worker").textContent;
@@ -264,6 +281,7 @@ function startEngine(){
   engineState="loading";showEngine();
   worker.onmessage=({data:m})=>{
     if(m.type==="progress"){const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
     else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
     else if(m.type==="stage"){if(m.part){if(m.part[1]>1)state(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}else $("engTxt").textContent=m.text}
     else if(m.type==="ready"){engineState="ready";showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
@@ -602,7 +620,7 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),gr=((t&&t.grades)||[]
   const tx=t&&t.text&&t.text.trim()?t.text:"",ur=hLang(b)==="urd";
   return `<article class="hd" id="${hId(n)}"><div class="hdtop"><span class="hdref">${escH(HB_SHORT[b])} ${escH(n)}${h.reference?` <span class="small">· book ${escH(h.reference.book)}, hadith ${escH(h.reference.hadith)}</span>`:""}</span><span><button class="bm" data-hbm="${b}|${n}">${bm?"★ Bookmarked":"☆ Bookmark"}</button><button class="bm" data-hnote="${b}|${n}">📝 ${bm&&bm.note?"Edit note":"Note"}</button><button class="bm" data-hdr aria-expanded="false">🔎 Dorar</button></span></div>
     ${hDarjah(b,n,gr)}${gr.length?`<details class="hdgrd"><summary>All gradings (${gr.length})</summary><p class="hdgr">${gr.map(g=>`<span>${escH(HG_NAME[g.name]||g.name)}: <b>${escH(g.grade)}</b></span>`).join("")}</p></details>`:""}
-    <div class="hdplay">${(h.text||"").trim()?`<button class="bm" data-hsay="ar">🔊 Arabic</button>`:""}${tx?`<button class="bm" data-hsay="${ur?"ur":"en"}">🔊 ${ur?"اردو":"English"}</button>`:""}<button class="bm" data-hvoice>⚙ Voice</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
+    <div class="hdplay">${(h.text||"").trim()?`<button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>`:""}${tx?`<button class="bm" data-hsay="${ur?"ur":"en"}">🔊 ${ur?"اردو":"English"}</button>`:""}<button class="bm" data-hvoice>⚙ Voice</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
     ${(h.text||"").trim()?`<p class="hdar" lang="ar" dir="rtl">${escH(h.text)}</p>`:`<p class="small hdnoar">The Arabic text of this entry is missing in the source dataset (hadith-api) — only the translation is available.</p>`}${tx?`<p class="hdtr${ur?" ur":""}"${ur?' lang="ur" dir="rtl"':""}>${escH(tx)}</p>`:`<p class="small">No translation for this hadith in this edition.</p>`}
     ${bm&&bm.note?`<p class="myNote">📝 ${escH(bm.note)}</p>`:""}</article>`}
 async function renderHadith(){arPrewarm();
@@ -668,19 +686,43 @@ const RD={raf:0,ok:typeof CSS!=="undefined"&&!!CSS.highlights&&typeof Highlight!
 const RD_AR=/[ء-يٱ-ۓ]/;
 function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
   while((m=re.exec(tx))){const w=m[0];if(ar&&(!RD_AR.test(w)||/[﴿﴾]/.test(w)||w==="ع"))continue;out.push({s:m.index,e:m.index+w.length,w})}return out}
-function rdW(t,ar){return Math.max(1,(ar?t.w.replace(/[^ء-يٱ-ۓ]/g,""):t.w.replace(/[^\p{L}\p{N}]/gu,"")).length)}
+function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
 function rdSet(name,el,s,e){if(!RD.ok)return;const r=el&&e>s?rdRange(el,s,e):null;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
-function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
 /* follow an <audio> element over a block of text (whole-āyah qari audio, translation audio): timing is estimated from word lengths */
-function rdFollowMedia(media,el,ar,lead,tail){rdClear();if(!el||!RD.ok)return;const toks=rdTokens(el,ar);if(!toks.length)return;
+/* loudness of a recording every 10 ms (kept per URL; the audio itself is dropped) — used to time the highlight to THIS reciter */
+const RD_ENV=new Map();
+function rdEnv(url){if(RD_ENV.has(url))return RD_ENV.get(url);
+  const p=(async()=>{const r=await fetch(url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
+    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),n=Math.floor(x.length/F),e=new Float32Array(n);
+    for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=x[j]*x[j];e[i]=Math.sqrt(s/F)}
+    return {e,dt:F/buf.sampleRate}})();
+  RD_ENV.set(url,p);p.catch(()=>RD_ENV.delete(url));return p}
+/* word edges: skip the silence at both ends, share the voiced part by word length (long vowels count more),
+   then move each edge to the quietest moment close to it — so slow and fast reciters both line up */
+function rdBounds(env,W){const e0=env.e,n=e0.length,dt=env.dt;if(n<10)return null;
+  const e=new Float32Array(n);for(let i=0;i<n;i++){let s=0,c=0;for(let j=Math.max(0,i-2);j<=Math.min(n-1,i+2);j++){s+=e0[j];c++}e[i]=s/c}
+  let mx=0;for(let i=0;i<n;i++)if(e[i]>mx)mx=e[i];if(mx<1e-4)return null;
+  const thr=mx*0.06;let a=0,b=n-1;while(a<n&&e[a]<thr)a++;while(b>a&&e[b]<thr)b--;if(b-a<5)return null;
+  const N=W.length,tot=W.reduce((x,y)=>x+y,0),R=Math.max(3,Math.round(0.3*(b-a)/N)),out=[a*dt];let acc=0,prev=a;
+  for(let k=1;k<N;k++){acc+=W[k-1];const p=Math.round(a+acc/tot*(b-a));let best=Math.max(p,prev+1),bv=Infinity;
+    for(let i=Math.max(prev+1,p-R);i<=Math.min(b-1,p+R);i++){const v=e[i]/mx+0.5*Math.abs(i-p)/R;if(v<bv){bv=v;best=i}}
+    prev=best;out.push(best*dt)}
+  out.push((b+1)*dt);return out}
+/* follow an <audio> element over a block of text (whole-āyah qari audio, translation audio). With `url` (the recording's address) the
+   timing is read from the recording; without it, or until it has loaded, it is estimated from word lengths */
+function rdFollowMedia(media,el,ar,lead,tail,url){rdClear();if(!el||!RD.ok)return;const toks=rdTokens(el,ar);if(!toks.length)return;
   rdSet("rdc",el,toks[0].s,toks[toks.length-1].e);
+  const gen=RD.gen;let bd=null;
+  if(url&&toks.length>1)rdEnv(url).then(env=>{if(gen===RD.gen)bd=rdBounds(env,toks.map(t=>rdW(t,ar)))}).catch(()=>{});
   const f=()=>{if(media.ended){rdClear();return}const d=media.duration;
-    if(isFinite(d)&&d>0&&media.currentTime>0){const t=rdAt(toks,ar,(media.currentTime-lead)/Math.max(0.5,d-lead-tail));rdSet("rdw",el,t.s,t.e)}
+    if(bd&&media.currentTime>0){const c=media.currentTime;let k=0;while(k<toks.length-1&&c>=bd[k+1])k++;rdSet("rdw",el,toks[k].s,toks[k].e)}
+    else if(isFinite(d)&&d>0&&media.currentTime>0){const t=rdAt(toks,ar,(media.currentTime-lead)/Math.max(0.5,d-lead-tail));rdSet("rdw",el,t.s,t.e)}
     RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
 /* split text into speakable chunks, keeping each chunk's position in the original text */
 function rdChunks(tx,max,first){const re=/\S+/g,out=[];let m,s0=-1,e0=-1;
@@ -977,7 +1019,7 @@ function nzGrade(k){const g=(nzd()[k]||{}).grades||[];if(!g.length)return "";con
   return ` · <span class="small">${escH(g.filter(x=>/Albani|Zubair/.test(x)).join("; ")||g[0])}${weak&&ok?" · <b>scholars differ</b>":""}</span>`}
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk"${x.au?` data-au="${x.au}"`:""}><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
-   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button></div>
+   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button></div>
    <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${escH(opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${n>1?`<button class="nzcnt" data-nzc="${k}" data-max="${n}">Tap to count · <b>0</b> / ${n}</button>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
@@ -1109,7 +1151,7 @@ const NZ_FIG={
   <g class="idx"><path d="M96 54 L134 40" stroke-width="7" stroke-linecap="round"/></g><path class="arr" d="M140 26 l0 12 m-4 -8 l4 -4 l4 4 M140 56 l0 -12 m-4 8 l4 4 l4 -4"/></svg><figcaption>Right hand: two fingers folded · thumb and middle finger make a ring · index finger points and moves</figcaption></figure>`};
 
 /* Duʿāʾ & Dhikr — sections like a duʿāʾ book: a menu of sections, each a numbered list; tap an item to open its card. */
-const DQ={kursi:{t:"Āyat al-Kursī",q:[[2,255,255]],ref:"an-Nasāʾī (as-Sunan al-Kubrā), al-Ḥākim — ṣaḥīḥ per al-Albānī (Ṣaḥīḥ at-Targhīb 662)",note:"Whoever recites it in the morning is protected until the evening, and in the evening until the morning.",title:"Āyat al-Kursī — the greatest protection"},
+const DQ={kursi:{t:"Āyat al-Kursī",q:[[2,255,255]],show:true,ref:"an-Nasāʾī (as-Sunan al-Kubrā), al-Ḥākim — ṣaḥīḥ per al-Albānī (Ṣaḥīḥ at-Targhīb 662)",note:"Whoever recites it in the morning is protected until the evening, and in the evening until the morning.",title:"Āyat al-Kursī — the greatest protection"},
  quls:{t:"al-Ikhlāṣ, al-Falaq, an-Nās",q:[[112],[113],[114]],n:3,ref:"Abū Dāwūd 5082, at-Tirmidhī 3575",note:"Recite each three times in the morning and evening — “they will suffice you against everything”.",title:"The three Quls — enough for every matter"}};
 DQ.basmalah={t:"Basmalah",q:[[1,1,1]],ref:"Muslim 399",note:"Said before al-Fātiḥah in every rakʿah; the Prophet ﷺ usually said it quietly (Muslim 399).",title:"Basmalah — before al-Fātiḥah"};
 DQ.quls1={t:"al-Ikhlāṣ, al-Falaq, an-Nās",q:[[112],[113],[114]],n:1,ref:"Abū Dāwūd 1523, at-Tirmidhī 2903",note:"The Prophet ﷺ told ʿUqbah ibn ʿĀmir to recite the muʿawwidhāt after every prayer. Most scholars include al-Ikhlāṣ with al-Falaq and an-Nās.",title:"The muʿawwidhāt — after every prayer"};
@@ -1277,7 +1319,7 @@ function dTitle(k){if(k.startsWith("q:"))return DQ[k.slice(2)].title;const x=nzd
 function dSecOf(k){return DSEC.find(s=>s.items&&s.items.includes(k))}
 function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
   <div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button><button class="bm" data-dshare="q:${id}">📤 Share</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>
-  <p class="small nzref">${escH(q.ref)}${q.show||id==="basmalah"?"":` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
+  <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
@@ -1421,8 +1463,9 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio());let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++],rec=$("rec").value;
-    a.src=`https://everyayah.com/data/${rec}/${String(s).padStart(3,"0")}${String(ay).padStart(3,"0")}.mp3`;a.onended=next;a.onerror=next;a.play().catch(next)};next()}
-function dQuranStop(){DQP.tok++;try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+    a.src=`https://everyayah.com/data/${rec}/${String(s).padStart(3,"0")}${String(ay).padStart(3,"0")}.mp3`;a.onended=()=>{rdClear();next()};a.onerror=next;
+    const at=(i-1)%list.length;a.play().then(()=>{if(tok!==DQP.tok)return;try{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,a.src)}catch(e){}}).catch(next)};next()}
+function dQuranStop(){DQP.tok++;rdClear();try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=0;
@@ -1741,7 +1784,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullBism").textContent=(SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";$("fullBism").classList.toggle("ipk",SCRIPT==="ipk");
   const SS=sectionsOf(SUR);
   $("fullList").innerHTML=AY.map((a,i)=>`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
-    <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
     <div class="acts"><button data-fa="play" data-i="${i}">▶ Listen</button><button data-fa="go" data-i="${i}">🎙 Practise</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}">${isBM(SUR,i+1)?"★ Bookmarked":"☆ Bookmark"}</button><button data-fa="note" data-i="${i}">📝 ${getNote(SUR,i+1)?"Edit note":"Note"}</button></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
     ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("");
@@ -1757,7 +1800,7 @@ function playAyah(i,cont){
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
   au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if($("trAfter").checked&&(fullOn||!cont))playTranslation(i,go);else go()};
-  tryU();const pa=$("fa"+i);rdFollowMedia(au,pa&&pa.querySelector("p.ar:not(.hzar)"),true,0.25,0.35);
+  tryU();const pa=$("fa"+i);rdFollowMedia(au,pa&&pa.querySelector("p.ar:not(.hzar)"),true,0.25,0.35,au.src);
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
@@ -1781,11 +1824,14 @@ $("fpPause").addEventListener("click",()=>{
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
 $("fpStop").addEventListener("click",()=>{fpHeld=null;if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
-$("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.max(0,fullIdx),true)});
+$("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true)});
+$("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
+[$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
 $("fullList").addEventListener("click",e=>{const b=e.target.closest("[data-fa]");if(!b)return;const i=+b.dataset.i;
+  if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){setView("ayah");show(i);openNote();$("card").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b.dataset.fa==="play"){fullOn=false;$("fullPlay").textContent="▶ Play whole surah";playAyah(i,false)}
+  if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c)}
   else{setView("ayah");show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
 addEventListener("hashchange",()=>{if(HZ.on)hzExit();if(view==="full"&&$("surahView")&&!$("surahView").classList.contains("hide"))setView("full");else stopFull()});
 setView(view);
@@ -1794,7 +1840,7 @@ setView(view);
 
 /* switch between the two memory checks: check after the āyah (āyah view) or live word-by-word (hifz practice, full view) */
 document.addEventListener("click",e=>{const b=e.target.closest(".mswitch [data-hm]");if(!b||b.getAttribute("aria-pressed")==="true")return;
-  if(b.dataset.hm==="live"){const n=cur+1;setView("full");hzEnter();$("hzFrom").value=n;hzState("Hifz practice · live",null)}
+  if(b.dataset.hm==="live"||b.dataset.hm==="read"){const n=cur+1;hzVis(b.dataset.hm==="read");setView("full");hzEnter();$("hzFrom").value=n;hzState(b.dataset.hm==="read"?"Read along · live":"Hifz practice · live",null)}
   else{const n=Math.max(1,parseInt(($("hzFrom")||{}).value,10)||(HZ.ay||0)+1);hzExit();setView("ayah");show(Math.min(AY.length,n)-1);blind(true);
     const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),60)}});
 /* collapse / expand the hifz bar (remembered); it always shrinks while recording */
@@ -1812,9 +1858,16 @@ function hzScore(){let ok=0,bad=0;for(const i in HZ.st)for(const x of HZ.st[i])i
   $("hzScore").textContent=ok+bad?`${ok} correct · ${bad} mistake${bad===1?"":"s"}`:""}
 function hzState(t,h){$("hzState").textContent=t;if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hifzB").classList.add("hide");$("hzFrom").max=AY.length;
-  $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:0)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
+  $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
+/* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
+function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
+  document.querySelectorAll("#hzBar .mswitch [data-hm]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hm==="end"?false:(x.dataset.hm==="read")===!!v)))}
+$("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
+function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.remove("nx"));if(!HZ.on||!HZ.rec)return;const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.w}"]`);el&&el.classList.add("nx")}
+setInterval(()=>{if(HZ.on)hzCursor()},300);
+hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
-function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="1" aria-label="Start from āyah"> — words appear as you recite them.`)}
+function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
 function hzSeg(from){const out=new Float32Array(HZ.len-from);let o=0,p=0;for(const c of HZ.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
 function hzToRate(a){return HZ.rs?HZ.rs(a):a}
 async function hzStart(){
@@ -1822,7 +1875,7 @@ async function hzStart(){
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
   hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
   try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  try{HZ.stream=await navigator.mediaDevices.getUserMedia(micOpts())}
+  try{HZ.stream=await getMic()}
   catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
   try{au.pause()}catch(e){}
   let src;const AC=window.AudioContext||window.webkitAudioContext;
@@ -1845,12 +1898,14 @@ async function hzStart(){
   }catch(e){
     HZ.proc=HZ.ctx.createScriptProcessor(4096,1,1);HZ.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));
     src.connect(HZ.proc);HZ.proc.connect(HZ.ctx.destination)}
-  HZ.rec=true;$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
-  hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish.");
+  HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
+  hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
   hzFocus();clearTimeout(HZ.timer);HZ.gap=1500;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
 }
 function hzFocus(){const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
-async function hzTick(final){
+function hzDiag(){const d=$("hzDiag");if(!d||!HZ.rec)return;const wall=(performance.now()-HZ.t0)/1000,aud=HZ.len/16000;
+  d.textContent=`${micInfo()} · recording ${HZ.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+async function hzTick(final){hzDiag();
   if(HZ.ending&&!final){if(hzQuietTail(0.7)||performance.now()-HZ.ending.t>5000){const m=HZ.ending.msg;HZ.ending=null;hzFinish(m)}return}
   if(HZ.busy||HZ.ay>=AY.length)return;const avail=HZ.len-HZ.cut;
   if(!final&&(avail<16000*1.0||HZ.len-HZ.lastSent<16000*0.7))return;if(avail<3200)return;
@@ -1949,17 +2004,18 @@ async function hzJudgeAll(){
   const first=HZ.sessFrom,full=HZ.ay-1,partial=HZ.ay<AY.length?HZ.w:0,last=full;
   const nextMsg=()=>{if(HZ.ay<AY.length){HZ.next=HZ.ay;hzState(`Checked — continue from āyah ${HZ.ay+1}`,`Tap 🎙 to recite the next part${HZ.w?" (start this āyah again from its beginning)":""}.`);$("hzFrom")&&($("hzFrom").value=HZ.ay+1);if(HZ.hitLimit){HZ.hitLimit=false;hzAskContinue(first)}}
     else hzState("Surah complete — mā shāʾ Allāh!","Tap a word to hear the qari and yourself. Tap ↺ to practise again.")};
-  if(last<first&&!partial){HZ.finMsg=null;nextMsg();return}
-  const pcm=hzSegRange(0,HZ.len);if(pcm.length<16000*0.6){nextMsg();return}
+  if(last<first&&!partial){HZ.finMsg=null;if(HZ.ay===first&&!HZ.w){hzState("Nothing was heard","No words were recognised, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again."+micWarn());return}nextMsg();return}
+  const pcm=hzSegRange(0,HZ.len);if(pcm.length<16000*0.6){hzState("Recording too short","Nothing to check — tap 🎙 and recite again."+micWarn());return}
   jovShow(HZ.finMsg||"Checking your recitation…","This takes a few seconds — it runs on your phone.");
   hzState(HZ.finMsg||"Checking your recitation…","This takes a few seconds.");HZ.finMsg=null;HZ.judgingAll=true;
   let res;try{res=window.__hzJudgeMany?await window.__hzJudgeMany(SUR,first+1,last+1,partial):await ask({type:"judgeMany",surah:SUR,first:first+1,last:last+1,partial,audio:pcm.slice(),strict:$("strict").checked})}
   catch(e){jovHide();HZ.judgingAll=false;hzState("Couldn't check this recording","Tap 🎙 to try again from āyah "+(first+1)+".");return}
   jovHide();HZ.judgingAll=false;HZ.res=HZ.res||{};
+  if(!res.some(r=>r.words&&r.words.length)){HZ.next=first;hzState("Couldn’t hear a clear recitation","Nothing could be checked, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again from āyah "+(first+1)+"."+micWarn());return}
   for(const r of res){const ay=r.ayah-1;HZ.res[ay]={pcm,r};hzMark(ay,r)}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   nextMsg()}
-$("hifzB").addEventListener("click",hzEnter);
+$("hifzB").addEventListener("click",()=>{hzVis(false);hzEnter()});
 $("hzExpT").addEventListener("click",()=>{const x=$("hzExp"),o=x.classList.toggle("hide");$("hzExpT").setAttribute("aria-expanded",String(!o))});
 $("hzExit").addEventListener("click",hzExit);
 $("hzReset").addEventListener("click",hzReset);
@@ -1987,6 +2043,116 @@ $("fullList").addEventListener("click",e=>{
   if(e.target.closest("[data-hzx]")){const b=e.target.closest(".hzdet");b&&b.remove();document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));return}
   const w=e.target.closest(".hifz .hw.rev");if(w)hzDetail(+w.dataset.a,+w.dataset.w)});
 
+/* Read along / recite from memory for duʿāʾ and hadith: the same recitation checker, on ordinary vowelled Arabic.
+   Words are followed live; clear mistakes (a wrong, missing or added letter or vowel) are marked at the end. Experimental. */
+const PT={on:false,rec:false,busy:false,toks:[],A:0,w:0,n:0,st:{},res:null,chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,gap:1500,mode:store.get("pt-mode")||"read",card:null,lvl:0,rate:16000};
+const PT_RE=/[ء-يٱ]/,PT_MAX=60;
+function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
+  s.innerHTML=`<div class="ptbox"><div class="pthead"><b id="ptTitle">Practise</b><button id="ptClose" aria-label="Close">✕</button></div>
+  <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
+  <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
+  <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
+  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div>
+  <div id="ptDet"></div>
+  <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
+  document.body.append(s);return s}
+function ptState(t,h){const a=$("ptState");if(a)a.textContent=t;const b=$("ptHint");if(b&&h!=null)b.textContent=h}
+function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
+function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
+  root.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===PT.mode)));
+  $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
+function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
+function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
+function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";ptRender();
+  ptState("Ready",`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"}${PT.A?` from word ${PT.A+1}`:""} — words are marked as you say them.`)}
+function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
+  PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
+  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
+function ptClose(){ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
+async function ptStart(){
+  if(!canRec){ptState("Recording needs Chrome on an https:// link");return}
+  if(PT.res)ptReset(PT.A);
+  ptState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
+  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
+  try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
+  clearInterval(poll);
+  try{PT.stream=await getMic()}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  let src;const AC=window.AudioContext||window.webkitAudioContext;
+  try{PT.ctx=new AC({sampleRate:16000});src=PT.ctx.createMediaStreamSource(PT.stream)}
+  catch(e){try{PT.ctx&&PT.ctx.close()}catch(_){}PT.ctx=new AC();src=PT.ctx.createMediaStreamSource(PT.stream)}
+  PT.rate=PT.ctx.sampleRate;PT.rs=PT.rate===16000?null:mkResampler(PT.rate);
+  PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
+  const push=d=>{if(!PT.rec)return;d=PT.rs?PT.rs(d):d;PT.chunks.push(d);PT.len+=d.length;
+    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];PT.lvl=Math.max(PT.lvl*0.6,Math.min(1,Math.sqrt(s/(d.length/4))*6));
+    if(!PT.raf)PT.raf=requestAnimationFrame(()=>{PT.raf=0;const b=$("ptLvl");if(b)b.style.width=Math.round(PT.lvl*100)+"%"})};
+  try{
+    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("ptcap",C)`;
+    await PT.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
+    PT.proc=new AudioWorkletNode(PT.ctx,"ptcap");PT.proc.port.onmessage=e=>push(e.data);src.connect(PT.proc);
+  }catch(e){PT.proc=PT.ctx.createScriptProcessor(4096,1,1);PT.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(PT.proc);PT.proc.connect(PT.ctx.destination)}
+  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
+  ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
+  clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
+function ptSeg(from){const out=new Float32Array(PT.len-from);let o=0,p=0;for(const c of PT.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
+function ptDiag(){const d=$("ptDiag");if(!d||!PT.rec)return;const wall=(performance.now()-PT.t0)/1000,aud=PT.len/16000;
+  d.textContent=`🎙 ${MIC.label||"mic"}${MIC.hz?" · "+MIC.hz+" Hz":""} · recording ${PT.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+async function ptTick(final){ptDiag();
+  if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
+  if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
+  const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=ptSeg(PT.cut),dur=seg.length/16000,start=PT.w;let r;
+  try{r=await ask({type:"ptfollow",text:ptWin(),start,audio:seg},[seg.buffer])}catch(e){PT.busy=false;ptState("Couldn't check that part","Keep reciting — it will try again.");return}
+  PT.busy=false;PT.gap=Math.min(6000,Math.max(1500,1.2*(performance.now()-t0)));
+  if(!PT.on||start!==PT.w)return;
+  const W=r.words||[],total=PT.n-start,done=r.covered>=total&&total>0;let take=done?W.length:Math.max(0,W.length-1),lastEnd=null;
+  if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
+  for(let k=0;k<take;k++){const w=W[k];if(w.t)lastEnd=w.t[1];ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
+  if(take>0&&lastEnd!=null){const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!(start+take>=PT.n)?r.next[0]:null);
+    const at=start+take>=PT.n?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));PT.cut+=Math.round(at*16000)}
+  if(take>0)PT.w+=take;ptCursor();
+  if(PT.w>=PT.n){PT.done=true;ptStop(false)}
+  else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
+function ptRelease(){PT.rec=false;clearTimeout(PT.timer);try{PT.proc&&PT.proc.disconnect()}catch(e){}try{PT.stream&&PT.stream.getTracks().forEach(x=>x.stop())}catch(e){}try{PT.ctx&&PT.ctx.close()}catch(e){}PT.proc=PT.stream=PT.ctx=null;
+  const m=$("ptMic");if(m){m.classList.remove("live");m.textContent="🎙";m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
+async function ptStop(silent){
+  if(!PT.rec){if(silent){PT.busy=false}return}
+  ptRelease();if(silent){PT.chunks=[];PT.len=0;return}
+  ptState("Finishing…","");const t0=performance.now();while(PT.busy&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,100));
+  await ptTick(true);while(PT.busy&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,100));
+  const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap 🎙 and try again.");ptRender();return}
+  ptState("Checking your recitation…","Runs on your phone — nothing is uploaded.");
+  const audio=trim(ptSeg(0)),keep=audio.slice(),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
+  try{if(audio.length<4800)throw new Error("No recitation heard. Hold the phone closer and try again.");
+    const r=await ask({type:"ptcheck",text,audio,strict:false},[audio.buffer]);PT.res={r,pcm:keep};
+    r.words.forEach((w,k)=>ptSet(PT.A+k,w.ok===null?"skip":w.ok?"ok":"bad"));
+    const j=r.words.filter(w=>w.ok!==null),ok=j.filter(w=>w.ok).length;
+    $("ptScore").textContent=`${ok} of ${j.length} words right`;
+    ptState(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`,PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself.");
+    const bad=r.words.findIndex(w=>w.ok===false);if(bad>=0)ptDetail(PT.A+bad)}
+  catch(e){ptState("Couldn't check",String(e.message||e))}}
+/* read just one word aloud with the same voice the cards use (natural voice if chosen, else the phone's) */
+function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
+  const el=document.querySelector(`#ptText .pw[data-i="${i}"]`),card=PT.card;if(!el||!card)return;
+  if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
+function ptDetail(i){const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
+  document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
+  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
+document.addEventListener("click",e=>{
+  const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
+  const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
+  if(e.target===s){if(!PT.rec)ptClose();return}
+  if(e.target.closest("#ptClose")){ptClose();return}
+  const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
+  if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
+  if(e.target.closest("#ptAgain")){ptReset(PT.A);return}
+  if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
+  const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
+  if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
+  const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
+  const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("Start from word "+(i+1),`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"} from here.`)}});
+addEventListener("hashchange",()=>{if(PT.on)ptClose()});
 /* previous / next āyah under the recitation section */
 function nextSurah(d){const a=[...AVAIL].sort((x,y)=>x-y),k=a.indexOf(SUR)+d;return a[k]}
 function updPN(){

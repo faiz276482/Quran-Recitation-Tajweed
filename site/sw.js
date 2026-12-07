@@ -1,6 +1,6 @@
 /* Tajweed Reader service worker — works offline after the first visit.
    VERSION is stamped by bump_version.py on every build, so a new build installs a fresh cache. */
-const VERSION="20261206205136";
+const VERSION="20261207163221";
 const SHELL="shell-"+VERSION, DATA="data-v1", RUNTIME="runtime-v1";
 const CORE=["/","/index.html","/manifest.webmanifest","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/bismillah.svg"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);
