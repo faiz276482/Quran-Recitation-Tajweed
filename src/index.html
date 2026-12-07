@@ -4037,10 +4037,14 @@ async function ptStop(silent){
     ptState(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`,PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself.");
     const bad=r.words.findIndex(w=>w.ok===false);if(bad>=0)ptDetail(PT.A+bad)}
   catch(e){ptState("Couldn't check",String(e.message||e))}}
+/* read just one word aloud with the same voice the cards use (natural voice if chosen, else the phone's) */
+function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
+  const el=document.querySelector(`#ptText .pw[data-i="${i}"]`),card=PT.card;if(!el||!card)return;
+  if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
 function ptDetail(i){const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay>🔊 Listen to the text</button></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
+  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
@@ -4049,7 +4053,8 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
   if(e.target.closest("#ptAgain")){ptReset(PT.A);return}
-  if(e.target.closest("#ptListen")||e.target.closest("[data-ptsay]")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
+  if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
+  const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
   if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
   const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("Start from word "+(i+1),`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"} from here.`)}});
