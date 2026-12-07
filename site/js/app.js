@@ -159,6 +159,19 @@ addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key=
 /* microphone: by default the phone's call filters (noise suppression, echo cancellation, auto volume) are OFF —
    they fade long madd/ghunnah and soft word endings. "Noise filter" turns them back on for noisy rooms. */
 const micOpts=()=>{const f=store.get("mic-filter")===true;return {audio:{echoCancellation:f,noiseSuppression:f,autoGainControl:f,channelCount:1}}};
+/* A Bluetooth headset / earbuds / car kit microphone records at phone-call quality (8–16 kHz, heavily filtered): ص sounds like س, ط like ت.
+   Open the microphone; if it turns out to be a Bluetooth one, switch to a built-in input when the browser lists one, otherwise warn. */
+const MIC={label:"",bt:false},BT_RE=/bluetooth|airpods|buds|hands-?free|\bsco\b|a2dp|\bbt\b/i,narrow=tr=>{const r=tr&&tr.getSettings&&tr.getSettings().sampleRate;return !!r&&r<=16000};
+async function getMic(){
+  let s=await navigator.mediaDevices.getUserMedia(micOpts());
+  try{const tr=s.getAudioTracks()[0];MIC.label=(tr&&tr.label)||"";MIC.bt=BT_RE.test(MIC.label)||narrow(tr);
+    if(MIC.bt){const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId&&!BT_RE.test(d.label)&&!/^(default|communications)$/.test(d.deviceId));
+      const pick=devs.find(d=>/built-?in|internal|phone|microphone|mic\b/i.test(d.label))||devs[0];
+      if(pick){const o=micOpts();o.audio.deviceId={exact:pick.deviceId};
+        try{const s2=await navigator.mediaDevices.getUserMedia(o);tr.stop();s=s2;const t2=s2.getAudioTracks()[0];MIC.label=(t2&&t2.label)||pick.label;MIC.bt=BT_RE.test(MIC.label)||narrow(t2)}catch(e){}}}
+  }catch(e){}
+  return s}
+const micWarn=()=>MIC.bt?" ⚠️ A Bluetooth or low-quality microphone is in use ("+(MIC.label||"low sample rate")+") — it records phone-call quality and blurs letters like ص/س and ط/ت, so correct words can be marked wrong. Disconnect it or switch Bluetooth off, then try again.":""
 /* streaming resampler to 16 kHz with an anti-aliasing low-pass (Blackman-windowed sinc), used only if the phone won't record at 16 kHz */
 function mkResampler(rate){const R=rate/16000,N=64,fc=7600/rate,h=new Float32Array(N+1);let sum=0;
   for(let i=0;i<=N;i++){const m=i-N/2,sc=m===0?2*fc:Math.sin(2*Math.PI*fc*m)/(Math.PI*m),w=0.42-0.5*Math.cos(2*Math.PI*i/N)+0.08*Math.cos(4*Math.PI*i/N);h[i]=sc*w;sum+=h[i]}
@@ -238,7 +251,7 @@ function busyMedia(el,label){let done=null;const on=()=>{if(!done)done=busyStart
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}
 async function startRec(){
-  try{stream=await navigator.mediaDevices.getUserMedia(micOpts())}
+  try{stream=await getMic()}
   catch(e){state("Microphone permission denied","Tap the icon left of the address → Permissions → Microphone → Allow, then reload.");return}
   au.pause();blind(true);$("res").style.display="none";chunks=[];
   const type=["audio/webm;codecs=opus","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported(t))||"";
@@ -246,7 +259,7 @@ async function startRec(){
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());lastBlob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
     $("mine").src=URL.createObjectURL(lastBlob);$("mine").style.display="block";$("againB").style.display="inline-block";send(lastBlob)};
-  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah.");
+  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah."+micWarn());
   const t0=Date.now(),mmss=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
   clearInterval(window._tick);window._tick=setInterval(()=>{if(!live)return clearInterval(window._tick);const e=(Date.now()-t0)/1000;state(`Recording… ${mmss(e)} / 5:00`+(e>270?" — stopping soon":""))},500);
   clearTimeout(window._lim);window._lim=setTimeout(()=>{if(live)stopRec()},300000);
@@ -1861,7 +1874,7 @@ async function hzStart(){
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
   hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
   try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  try{HZ.stream=await navigator.mediaDevices.getUserMedia(micOpts())}
+  try{HZ.stream=await getMic()}
   catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
   try{au.pause()}catch(e){}
   let src;const AC=window.AudioContext||window.webkitAudioContext;
@@ -1885,7 +1898,7 @@ async function hzStart(){
     HZ.proc=HZ.ctx.createScriptProcessor(4096,1,1);HZ.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));
     src.connect(HZ.proc);HZ.proc.connect(HZ.ctx.destination)}
   HZ.rec=true;$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
-  hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish.");
+  hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
   hzFocus();clearTimeout(HZ.timer);HZ.gap=1500;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
 }
 function hzFocus(){const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -2060,7 +2073,7 @@ async function ptStart(){
   const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
   try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
   clearInterval(poll);
-  try{PT.stream=await navigator.mediaDevices.getUserMedia(micOpts())}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  try{PT.stream=await getMic()}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   let src;const AC=window.AudioContext||window.webkitAudioContext;
   try{PT.ctx=new AC({sampleRate:16000});src=PT.ctx.createMediaStreamSource(PT.stream)}
@@ -2076,7 +2089,7 @@ async function ptStart(){
     PT.proc=new AudioWorkletNode(PT.ctx,"ptcap");PT.proc.port.onmessage=e=>push(e.data);src.connect(PT.proc);
   }catch(e){PT.proc=PT.ctx.createScriptProcessor(4096,1,1);PT.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(PT.proc);PT.proc.connect(PT.ctx.destination)}
   PT.rec=true;PT.done=false;$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
-  ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish.");ptCursor();
+  ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
   clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
 function ptSeg(from){const out=new Float32Array(PT.len-from);let o=0,p=0;for(const c of PT.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
 async function ptTick(final){
