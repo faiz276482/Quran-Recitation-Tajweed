@@ -362,7 +362,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .pw{border-radius:4px;transition:filter .35s,color .35s,opacity .35s;cursor:pointer}
 .ptsheet.mem .pw:not(.rev){filter:blur(7px)}.ptsheet.read .pw:not(.rev){opacity:.55}.pw.out{opacity:.3!important;filter:none!important}
 .pw.rev.ok{color:light-dark(#11663a,#7fe0a3)}.pw.rev.bad{color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px}.pw.rev.skip{color:var(--mute)}.pw.rev.pend{color:var(--ink)}
-.pw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.pw.peek{filter:none!important;opacity:1!important;background:light-dark(#fff3c4,#3a3212)}.pw.sel{outline:2px solid var(--acc);outline-offset:2px}
+.pw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.pw.ptpeek{filter:none!important;opacity:1!important;background:light-dark(#fff3c4,#3a3212)}.pw.sel{outline:2px solid var(--acc);outline-offset:2px}
 .ptdet{margin-top:10px;padding:12px 14px;border-radius:14px;background:light-dark(#f3efe3,#202421)}.ptdet h3{font:700 24px/1.4 "Amiri Quran",Amiri,serif;margin:0 0 6px;direction:rtl;text-align:right}.ptdet ul{margin:6px 0;padding-left:20px}
 .ptnote{margin:12px 0 0}
 .hdplay{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}.hdplay .bm.on{background:var(--accent,#2a7);color:#fff}.hdsay{margin:4px 0}
@@ -2090,14 +2090,14 @@ addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(e.key=
 const micOpts=()=>{const f=store.get("mic-filter")===true;return {audio:{echoCancellation:f,noiseSuppression:f,autoGainControl:f,channelCount:1}}};
 /* A Bluetooth headset / earbuds / car kit microphone records at phone-call quality (8–16 kHz, heavily filtered): ص sounds like س, ط like ت.
    Open the microphone; if it turns out to be a Bluetooth one, switch to a built-in input when the browser lists one, otherwise warn. */
-const MIC={label:"",bt:false},BT_RE=/bluetooth|airpods|buds|hands-?free|\bsco\b|a2dp|\bbt\b/i,narrow=tr=>{const r=tr&&tr.getSettings&&tr.getSettings().sampleRate;return !!r&&r<=16000};
+const MIC={label:"",bt:false,hz:0},BT_RE=/bluetooth|airpods|buds|hands-?free|\bsco\b|a2dp|\bbt\b/i,narrow=tr=>{const r=tr&&tr.getSettings&&tr.getSettings().sampleRate;return !!r&&r<=16000};
 async function getMic(){
   let s=await navigator.mediaDevices.getUserMedia(micOpts());
-  try{const tr=s.getAudioTracks()[0];MIC.label=(tr&&tr.label)||"";MIC.bt=BT_RE.test(MIC.label)||narrow(tr);
+  try{const tr=s.getAudioTracks()[0];MIC.label=(tr&&tr.label)||"";MIC.hz=(tr&&tr.getSettings&&tr.getSettings().sampleRate)||0;MIC.bt=BT_RE.test(MIC.label)||narrow(tr);
     if(MIC.bt){const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId&&!BT_RE.test(d.label)&&!/^(default|communications)$/.test(d.deviceId));
       const pick=devs.find(d=>/built-?in|internal|phone|microphone|mic\b/i.test(d.label))||devs[0];
       if(pick){const o=micOpts();o.audio.deviceId={exact:pick.deviceId};
-        try{const s2=await navigator.mediaDevices.getUserMedia(o);tr.stop();s=s2;const t2=s2.getAudioTracks()[0];MIC.label=(t2&&t2.label)||pick.label;MIC.bt=BT_RE.test(MIC.label)||narrow(t2)}catch(e){}}}
+        try{const s2=await navigator.mediaDevices.getUserMedia(o);tr.stop();s=s2;const t2=s2.getAudioTracks()[0];MIC.label=(t2&&t2.label)||pick.label;MIC.hz=(t2&&t2.getSettings&&t2.getSettings().sampleRate)||0;MIC.bt=BT_RE.test(MIC.label)||narrow(t2)}catch(e){}}}
   }catch(e){}
   return s}
 const micWarn=()=>MIC.bt?" ⚠️ A Bluetooth or low-quality microphone is in use ("+(MIC.label||"low sample rate")+") — it records phone-call quality and blurs letters like ص/س and ط/ت, so correct words can be marked wrong. Disconnect it or switch Bluetooth off, then try again.":""
@@ -3956,7 +3956,7 @@ const PT_RE=/[ء-يٱ]/,PT_MAX=60;
 function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
   s.innerHTML=`<div class="ptbox"><div class="pthead"><b id="ptTitle">Practise</b><button id="ptClose" aria-label="Close">✕</button></div>
   <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
-  <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div></div></div>
+  <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
   <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
   <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div>
   <div id="ptDet"></div>
@@ -3998,11 +3998,13 @@ async function ptStart(){
     await PT.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
     PT.proc=new AudioWorkletNode(PT.ctx,"ptcap");PT.proc.port.onmessage=e=>push(e.data);src.connect(PT.proc);
   }catch(e){PT.proc=PT.ctx.createScriptProcessor(4096,1,1);PT.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(PT.proc);PT.proc.connect(PT.ctx.destination)}
-  PT.rec=true;PT.done=false;$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
+  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
   ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
   clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
 function ptSeg(from){const out=new Float32Array(PT.len-from);let o=0,p=0;for(const c of PT.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
-async function ptTick(final){
+function ptDiag(){const d=$("ptDiag");if(!d||!PT.rec)return;const wall=(performance.now()-PT.t0)/1000,aud=PT.len/16000;
+  d.textContent=`🎙 ${MIC.label||"mic"}${MIC.hz?" · "+MIC.hz+" Hz":""} · recording ${PT.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+async function ptTick(final){ptDiag();
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
   if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
   const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=ptSeg(PT.cut),dur=seg.length/16000,start=PT.w;let r;
@@ -4048,7 +4050,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
   if(e.target.closest("#ptAgain")){ptReset(PT.A);return}
   if(e.target.closest("#ptListen")||e.target.closest("[data-ptsay]")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
-  if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("peek");setTimeout(()=>el.classList.remove("peek"),2500)}return}
+  if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
   const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("Start from word "+(i+1),`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"} from here.`)}});
 addEventListener("hashchange",()=>{if(PT.on)ptClose()});

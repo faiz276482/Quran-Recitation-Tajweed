@@ -101,7 +101,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .pw{border-radius:4px;transition:filter .35s,color .35s,opacity .35s;cursor:pointer}
 .ptsheet.mem .pw:not(.rev){filter:blur(7px)}.ptsheet.read .pw:not(.rev){opacity:.55}.pw.out{opacity:.3!important;filter:none!important}
 .pw.rev.ok{color:light-dark(#11663a,#7fe0a3)}.pw.rev.bad{color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px}.pw.rev.skip{color:var(--mute)}.pw.rev.pend{color:var(--ink)}
-.pw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.pw.peek{filter:none!important;opacity:1!important;background:light-dark(#fff3c4,#3a3212)}.pw.sel{outline:2px solid var(--acc);outline-offset:2px}
+.pw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.pw.ptpeek{filter:none!important;opacity:1!important;background:light-dark(#fff3c4,#3a3212)}.pw.sel{outline:2px solid var(--acc);outline-offset:2px}
 .ptdet{margin-top:10px;padding:12px 14px;border-radius:14px;background:light-dark(#f3efe3,#202421)}.ptdet h3{font:700 24px/1.4 "Amiri Quran",Amiri,serif;margin:0 0 6px;direction:rtl;text-align:right}.ptdet ul{margin:6px 0;padding-left:20px}
 .ptnote{margin:12px 0 0}
 .hdplay{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}.hdplay .bm.on{background:var(--accent,#2a7);color:#fff}.hdsay{margin:4px 0}
