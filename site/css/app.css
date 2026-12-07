@@ -104,6 +104,14 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .pw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.pw.ptpeek{filter:none!important;opacity:1!important;background:light-dark(#fff3c4,#3a3212)}.pw.sel{outline:2px solid var(--acc);outline-offset:2px}
 .ptdet{margin-top:10px;padding:12px 14px;border-radius:14px;background:light-dark(#f3efe3,#202421)}.ptdet h3{font:700 24px/1.4 "Amiri Quran",Amiri,serif;margin:0 0 6px;direction:rtl;text-align:right}.ptdet ul{margin:6px 0;padding-left:20px}
 .ptnote{margin:12px 0 0}
+/* smaller controls on the Qur'an reader page */
+.nav button{width:40px;min-height:36px;font-size:15px}
+#card .row>button,#card .row>.qari select{min-height:36px;font-size:15px}#card .row>button{padding:0 14px}#card .qari select{height:36px;padding:0 8px}#card .qari{gap:1px;font-size:11px}
+#card .playopts{gap:4px 14px}#card .playopts label{gap:5px;font-size:12px}#card .playopts input{width:16px!important;height:16px!important}
+#card .bm{min-height:32px;font-size:14px}#blindT{width:16px!important;height:16px!important}
+#pn button{min-height:42px;font-size:15px}button.mic{width:60px;height:60px;font-size:24px}
+.fbar button,.fbar select{min-height:36px;font-size:15px}.fbar .qari select{height:36px}.fbar button.play{padding:0 14px}.fbar input[type=checkbox]{width:16px!important;height:16px!important}
+.fa .acts button{min-height:34px;font-size:14px;padding:0 12px}
 .hdplay{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0 0}.hdplay .bm.on{background:var(--accent,#2a7);color:#fff}.hdsay{margin:4px 0}
 .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.dcard{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:112px;border-radius:18px;padding:12px 14px;color:var(--ink);text-decoration:none;overflow:hidden;background:var(--card);border:1px solid var(--line)}.dcard:active{transform:scale(.97)}
 .dcard.wide{grid-column:1/-1;min-height:96px;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.dcard b{font-size:15px;line-height:1.25;max-width:72%;position:relative;z-index:1}.dcard small{font-size:12px;color:var(--acc);font-weight:600;position:relative;z-index:1}
