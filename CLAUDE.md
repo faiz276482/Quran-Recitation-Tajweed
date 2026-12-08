@@ -35,7 +35,8 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 
 - `src/index.html` — the entire app (≈13 MB: markup, CSS, JS and inline data). Edit this, never `site/`.
 - `static/` — copied verbatim into `site/` (sw.js, manifest, icons, bismillah.svg, robots.txt, llms.txt, _headers,
-  Google verification file).
+  Google verification file, `data/pt-lex.json`). Manifest name: “Quran Tajweed Recitation”.
+- `LICENSE` (Apache-2.0) + `NOTICE` (required credit for this project and third-party works) live at the repo root; keep NOTICE in step with Sources & credits.
 - `sh scripts/build.sh` → `site/` (split into index.html + css/ + js/app.js + data/surahs/N.json, version stamp,
   splash Bismillah fill, ~188 pre-rendered pages + sitemap). Needs python3 + node. Commit `site/`.
 - Netlify publishes `site/` (see `netlify.toml`); `site/_redirects` proxies `/api/dorar` → dorar.net.
@@ -64,6 +65,16 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   which terminates the worker, because Pyodide can't be interrupted), `CHKRE[kind]` (re-run the saved recording), `chkSet(q)`
   (change accuracy). In the worker: `judgeMany` / `check` / `ptcheck` all honour `passes`; ONE `relisten()` routine re-hears
   each wrong word with its neighbours (gold “unsure” if that listen is right). A new check mode must plug into these.
+- **Practise sheet for duʿāʾ / hadith** (`PT`, `ptOpen` / `ptStart` / `ptTick` / `ptStop`, `ptSayWord`): live follow-along while the user recites
+  a text, then a final check. Worker messages `ptprep` (load text), `ptfollow` (live cursor), `ptcheck` (final judge); Python `pt_prep`,
+  `pt_follow`, `pt_check`, `pt_lex`, `to_words`; the word lexicon is `static/data/pt-lex.json` (copied to `site/data/`; cached for offline).
+  Follow guard: a far-ahead word counts only if at least half of the words before it matched; coverage is capped at 6 words a second.
+  “Hear this word” (`ptSayWord`) reads only the tapped word. Hint text uses class `ptpeek`. The re-listen / predicted cursor are NOT applied to
+  the live follower (`ptTick`), only to the final check.
+- **Microphone:** `getMic()` / `MIC` pick the input; `BT_RE` spots Bluetooth / narrow-band mics and falls back to the built-in one;
+  `micInfo()` + `micWarn()` print the input line and warning; `hzDiag` / `ptDiag` show the diagnostics line (rate, level, mic). Raw mic by default.
+- **Hifz details:** “Keep the text visible” is per session; empty-result cases show a plain message (not an error). Checker edit distance is bit-parallel.
+  Single-āyah reader highlight timing is read from each recording.
 - **Practise this word** (`winCheck` in the worker; `clipRec`, `drillToggle`, `drillShow`, `drillCancel`; `hzDrill` / `ayDrill` /
   `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard.
 - **Offline (installed app only):** `isPWA()`; `offQuran()` fetches all 114 `/data/surahs/N.json` + `pt-lex.json` in the background,

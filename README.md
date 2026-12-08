@@ -22,7 +22,7 @@ The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āy
 
 ```
 src/index.html      ← THE source of truth: the whole app (HTML + CSS + JS + data) in one file
-static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt…
+static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt, data/pt-lex.json…
 scripts/
   build.sh          ← full build: src/ + static/  →  site/
   split.py          ← splits src/index.html into site/index.html, css/, js/ and data/surahs/N.json
