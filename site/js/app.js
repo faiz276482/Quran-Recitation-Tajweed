@@ -2197,7 +2197,7 @@ async function hzJudgeAll(){
 const hzSc=rs=>{let ok=0,n=0;for(const r of rs)for(const w of r.words||[]){n++;if(w.ok)ok++}return[ok,n]};
 const hzCfg=()=>(chkQ()==="high"?"High accuracy":"Standard")+" · "+(chkPasses()===1?"one go":"double run");
 async function hzRunJudge(run,recheck,nextMsg){
-  const {pcm,first,last,partial}=run,passes=chkPasses(),lbl=recheck?"Re-checking the last recording…":(HZ.finMsg||"Checking your recitation…");
+  drillCancel();const {pcm,first,last,partial}=run,passes=chkPasses(),lbl=recheck?"Re-checking the last recording…":(HZ.finMsg||"Checking your recitation…");
   jovShow(lbl,"This takes a few seconds — it runs on your phone.");$("jovStop").classList.remove("hide");
   hzState(lbl,"This takes a few seconds.");HZ.finMsg=null;HZ.judgingAll=true;HZ.stopped=false;
   let res;try{if(!window.__hzJudgeMany)await engineReady();res=window.__hzJudgeMany?await window.__hzJudgeMany(run.surah,first+1,last+1,partial):await ask({type:"judgeMany",surah:run.surah,first:first+1,last:last+1,partial,audio:pcm.slice(),strict:$("strict").checked,passes})}
@@ -2225,15 +2225,15 @@ $("hzMic").addEventListener("click",()=>{if(HZ.rec)hzStop(false);else{if(HZ.ay>=
 $("hzHintB").addEventListener("click",()=>{let i=HZ.ay,k=HZ.w;if(!HZ.rec){const f=Math.max(1,parseInt(($("hzFrom")||{}).value,10)||1)-1;i=f;k=(HZ.st[f]||[]).filter(Boolean).length}
   const el=document.querySelector(`#fa${i} .hw[data-w="${k}"]`);if(!el)return;el.classList.add("hzpeek");el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>el.classList.remove("hzpeek"),2500)});
 /* tap a checked word: what was wrong, and Qari / You / both, as in Recite from memory */
-function hzDetail(ay,k){const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k],el=$("fa"+ay);if(!el)return;
+function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k],el=$("fa"+ay);if(!el)return;
   let box=el.querySelector(".hzdet");if(!box){el.insertAdjacentHTML("beforeend",`<div class="hzdet panel"></div>`);box=el.querySelector(".hzdet")}
   document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));const we=el.querySelector(`.hw[data-w="${k}"]`);we&&we.classList.add("sel");
   if(!w){box.innerHTML=`<b>${escH(hzWords(ay)[k])}</b><p class="small">Not checked yet — this āyah is checked as a whole when you finish it.</p>`;return}
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
   const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
-  box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
+  box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button data-hzp="b" data-a="${ay}" data-w="${k}" class="play" style="min-width:0">▶ Qari, then you</button><button data-hzp="q" data-a="${ay}" data-w="${k}">▶ Qari</button><button data-hzp="m" data-a="${ay}" data-w="${k}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
-    <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div>${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}`}
+    <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
 async function clipRec(){
   const stream=await getMic(),AC=window.AudioContext||window.webkitAudioContext;let ctx,src,proc;
@@ -2245,7 +2245,8 @@ async function clipRec(){
   catch(e){proc=ctx.createScriptProcessor(4096,1,1);proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination)}
   return{stop(){try{proc.disconnect()}catch(e){}try{stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ctx.close()}catch(e){}const o=new Float32Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o}}}
 let DRILL=null;
-async function drillToggle(btn,st,check){
+function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.tm);try{d.rec.stop()}catch(e){}d.btn.textContent=d.label;d.btn.classList.remove("live")}
+async function drillToggle(btn,st,check,phrase){
   if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
     if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
     st.textContent="Checking…";try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
@@ -2254,16 +2255,16 @@ async function drillToggle(btn,st,check){
   stopAll();try{ttsStop()}catch(e){}
   st.textContent="Preparing the checker…";try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
-  DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)btn.click()},15000)};btn.textContent="■ Stop";btn.classList.add("live");
-  st.textContent="Listening — say the word together with the word before and after it, then tap ■."}
+  DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
+  st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
 function drillShow(mid,st,fixed){
   if(!mid){st.textContent="That word wasn't found in what you said. Say it together with the word before and after it, then try again.";return}
-  if(mid.ok){fixed();st.innerHTML="✓ Correct this time — mā shāʾ Allāh. Say it once more to make it stick."}
-  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`Not yet — try again (tap ▶ Qari first to hear it).${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
+  if(mid.ok){fixed();st.innerHTML="<b>This try:</b> ✓ correct — mā shāʾ Allāh. Say it once more to make it stick."}
+  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
 function hzDrill(ay,k,btn){const st=btn.closest(".hzdet").querySelector(".hzdrill"),W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  st.dataset.ph=W.slice(i0,i1+1).join(" ");
+  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,audio:a,strict:$("strict").checked},[a.buffer]),mid=y&&y.words&&y.words[k-i0];
-    drillShow(mid,st,()=>{const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}})})}
+    drillShow(mid,st,()=>{const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})},phrase)}
 async function hzPlay(mode,ay,k,st,btn){if(HZ.rec){st.textContent="Stop reciting (■) to listen.";return}
   const res=HZ.res&&HZ.res[ay],w=res&&res.r.words[k];
   const me=async()=>{if(!res||!w||!w.t){st.textContent="This word wasn't found in your recording.";return}stopAll();st.textContent="";await playBuf(pcmBuf(res.pcm),w.t[0],w.t[1])};
@@ -2273,7 +2274,7 @@ $("fullList").addEventListener("click",e=>{
   const ab=e.target.closest("[data-hzay]");if(ab){hzAyPlay(ab);return}
   const dr=e.target.closest("[data-hzd]");if(dr){hzDrill(+dr.dataset.a,+dr.dataset.w,dr);return}
   const p=e.target.closest("[data-hzp]");if(p){hzPlay(p.dataset.hzp,+p.dataset.a,+p.dataset.w,p.closest(".hzdet").querySelector(".hzpq"),p);return}
-  if(e.target.closest("[data-hzx]")){const b=e.target.closest(".hzdet");b&&b.remove();document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));return}
+  if(e.target.closest("[data-hzx]")){drillCancel();const b=e.target.closest(".hzdet");b&&b.remove();document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));return}
   const w=e.target.closest(".hifz .hw.rev");if(w)hzDetail(+w.dataset.a,+w.dataset.w)});
 
 /* Read along / recite from memory for duʿāʾ and hadith: the same recitation checker, on ordinary vowelled Arabic.
@@ -2302,7 +2303,7 @@ function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;c
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
-function ptClose(){ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
+function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
 async function ptStart(){
   if(!canRec){ptState("Recording needs Chrome on an https:// link");return}
   if(PT.res)ptReset(PT.A);
@@ -2368,10 +2369,10 @@ async function ptStop(silent){
 function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
   const el=document.querySelector(`#ptText .pw[data-i="${i}"]`),card=PT.card;if(!el||!card)return;
   if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
-function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),text=PT.toks.slice(i0,i1+1).join(" ");
+function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),text=PT.toks.slice(i0,i1+1).join(" "),phrase=PT.toks.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
   drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",text,audio:a,strict:false},[a.buffer]),mid=r&&r.words&&r.words[i-i0];
-    drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}})})}
-function ptDetail(i){const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
+    drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}})},phrase)}
+function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
   $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
