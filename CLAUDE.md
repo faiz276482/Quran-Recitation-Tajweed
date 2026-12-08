@@ -18,7 +18,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 4. **Zakat** follows Shaykh Dil Muhammad Salafi, *Zakāt ke Masāʾil* (4 parts, YouTube playlist
    PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA; part video IDs in `ZK_DMV`). Default niṣāb rule: gold only by its own weight
    (87.48 g pure); silver + cash + trade goods together against the silver niṣāb; debts deducted. Ibn ʿUthaymīn’s and
-   Ibn Bāz’s views stay as options. Citations like `part 3 (22:57)` are auto-linked to the video at that second.
+   Ibn Bāz’s views stay as options. Citations like `part 3 (22:57)` are auto-linked to the video at that second. Part 1 (importance, pillar, benefits; its subtitle file has one untimed block) is cited as a whole in the Reference tab’s “The basics”, with no seconds.
 5. **Quran transliteration** is pending the teacher’s review — don’t rewrite it.
 6. **No bundled audio.** Duʿāʾ/hadith are read by the Piper natural voice (if chosen) or the phone’s TTS; āyāt play the
    chosen qari from EveryAyah / Islamic Network.
