@@ -14,6 +14,8 @@ self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await
 self.addEventListener("message",e=>{if(e.data==="skipWaiting") self.skipWaiting()});
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);
+  if(u.hostname==="cdn.jsdelivr.net"&&u.pathname.startsWith("/gh/fawazahmed0/hadith-api@1/editions/")){ // hadith text: kept once fetched, so it reads offline (the dataset does not change)
+    e.respondWith(caches.open("hadith-v1").then(c=>c.match(r.url).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r.url,res.clone());return res}))));return}
   if(u.origin!==location.origin){ // fonts: keep a copy; reciter audio and APIs: always network
     if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(swr(r,RUNTIME));
     return}

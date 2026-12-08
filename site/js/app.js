@@ -608,6 +608,36 @@ const HCACHE={};let hTok=0;
 async function hFetch(path){const u=[`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.min.json`,`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.json`,`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/${path}.json`];
   let err;for(const x of u){try{const r=await fetch(x,AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:undefined);if(r.ok)return await r.json();err=new Error("HTTP "+r.status)}catch(e){err=e}}throw err}
 const hLang=b=>LANG==="ur"&&HB_URDU.has(b)?"urd":"eng";
+/* ===== offline text. The service worker keeps every surah file and every hadith file it has fetched; these helpers fetch the rest in the background / on request. ===== */
+const isPWA=()=>(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true);   /* offline saving is offered only in the installed app, not in a browser tab */
+const OFF={busy:false,cancel:false,q:false},OFF_BASE="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/";
+const offHadithURLs=()=>{const u=[];for(const b in HBOOKS){const lg=hLang(b);for(const s of HBOOKS[b].secs)u.push(`${OFF_BASE}editions/ara-${b}/sections/${s[0]}.min.json`,`${OFF_BASE}editions/${lg}-${b}/sections/${s[0]}.min.json`)}return u};
+async function offStat(){try{const [d,h]=await Promise.all([caches.open("data-v1"),caches.open("hadith-v1")]);
+  const dk=(await d.keys()).map(r=>new URL(r.url).pathname),hk=new Set((await h.keys()).map(r=>r.url)),urls=offHadithURLs();
+  return{sur:dk.filter(x=>/^\/data\/surahs\/\d+\.json$/.test(x)).length,had:urls.filter(x=>hk.has(x)).length,urls,hk,dk:new Set(dk)}}catch(e){return null}}
+async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classList.toggle("hide",!isPWA());if(!isPWA())return;const st=await offStat();
+  if(!st||!navigator.serviceWorker){el.textContent="Offline saving isn’t available in this browser.";$("offH").classList.add("hide");return}
+  const all=st.had>=st.urls.length;
+  el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+" · "+(all?"Hadith: all saved":`Hadith: ${st.had} of ${st.urls.length} files saved`)+(msg?" — "+msg:"");
+  $("offH").textContent=all?"✓ Hadith saved":st.had?"Continue saving hadith":"Save hadith for offline · about 70 MB";$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
+  $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
+async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
+  try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json",...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
+    for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
+  finally{OFF.q=false;offRefresh()}}
+async function offHadith(){if(OFF.busy)return;
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
+  if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=st.urls.filter(u=>!st.hk.has(u)),total=q.length;let done=0,fail=0,bytes=0;offRefresh();
+  const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
+    try{const r=await fetch(u);if(!r.ok)throw 0;bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
+    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`Saving hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+  await Promise.all([run(),run(),run()]);OFF.busy=false;offRefresh(OFF.cancel?"stopped — tap to continue":fail?`${fail} files could not be saved — tap to continue`:"")}
+document.addEventListener("click",e=>{if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
+  else if(e.target.closest("#offX")){if(confirm("Remove the saved hadith from this phone? They will load from the internet again."))caches.delete("hadith-v1").then(()=>offRefresh())}});
+addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
+setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
 function hSection(b,sec,lg){const k=b+"/"+sec+"/"+lg;if(!HCACHE[k])HCACHE[k]=Promise.all([hFetch(`editions/ara-${b}/sections/${sec}`),hFetch(`editions/${lg}-${b}/sections/${sec}`)]).catch(e=>{delete HCACHE[k];throw e});return HCACHE[k]}
 const hSecOf=(b,n)=>{const s=HBOOKS[b].secs,c=s.filter(x=>n>=x[2]&&n<=x[3]);if(c.length)return c.reduce((p,x)=>x[2]>p[2]?x:p);return (n>=s[0][2]&&n<=s[s.length-1][3]?[...s].reverse().find(x=>x[2]<=n):null)};
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */

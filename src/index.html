@@ -110,6 +110,11 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
     <a href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
     <a href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
   </nav>
+  <div class="offl hide" id="offl"><b>📥 Use offline</b>
+    <p class="small" id="offS">Checking what is saved on this phone…</p>
+    <div class="offbar hide" id="offBar"><i id="offP"></i></div>
+    <div class="row" style="gap:8px;margin-top:6px"><button id="offH" type="button">Save hadith for offline · about 70 MB</button><button id="offStop" type="button" class="hide">■ Stop</button><button id="offX" type="button" class="hide">Remove saved hadith</button></div>
+    <p class="small" style="opacity:.75;margin:6px 0 0">Quran text, duʿāʾ and the guides are saved automatically after your first visit. Hadith are saved only if you tap the button (in your chosen language). Audio, tafsīr, Dorar and the first download of the recitation checker still need internet. Everything updates itself when you are online.</p></div>
   <button id="installBtn" class="givebn nzmore" hidden onclick="installApp()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📲</span><span><b>Install the app</b><small>Add Quran Tajweed Recitation to your home screen — opens full screen and works offline.</small></span><span aria-hidden="true">→</span></button>
   <button id="shareApp" class="givebn nzmore" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📤</span><span><b>Share this app</b><small>Send Tajweed Reader to family and friends — every share of good is ṣadaqah.</small></span><span aria-hidden="true">→</span></button>
   <a class="givebn" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="gvcup" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Found a mistake or a bug? Tell us on GitHub so it can be fixed.</small></span><span aria-hidden="true">→</span></a>
@@ -186,6 +191,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
    <li><b>Speech model:</b> <a href="https://huggingface.co/HisnLabs/tajweed-v2" target="_blank" rel="noopener">HisnLabs tajweed-v2</a> and its correction logic from <a href="https://github.com/HisnLabs/tajweed" target="_blank" rel="noopener">HisnLabs/tajweed</a> (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) <a href="https://huggingface.co/obadx/muaalem-model-v3_2" target="_blank" rel="noopener">muaalem</a> model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.</li>
    <li><b>Checker quality</b> (choose under “Checker”): <b>Standard</b> — the model’s 8-bit (int8) file, 23 MB, faster; <b>High accuracy</b> — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. If the high-accuracy file can’t download or start, the app switches back to Standard and says so.</li>
    <li><b>Two ways to check:</b> <b>After each āyah</b> — recite one āyah, then every word is marked with tajweed notes; <b>Live, word by word</b> (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.</li>
+   <li><b>While and after checking:</b> <b>■ Stop checking</b> ends a check that is taking long and keeps your recording; <b>Passes</b> is <i>One go</i> (one pass, faster) or <i>Double run</i> (the default: a second listen to each āyah, then each wrong word is heard again with the word before and after it, and shown as “unsure” in gold if that listen sounds right); <b>↻ Re-check last recording</b> runs the saved recording again with the Checker and Passes now chosen, so Standard and High accuracy can be compared; <b>🎯 Practise this word</b> records you saying a wrong word (alone, or with its neighbours) and judges just that stretch. The same controls are in Āyah by āyah, Full surah and the Practise sheet for duʿāʾ and hadith.</li>
    <li><b>Microphone:</b> recorded raw — the phone’s call filters (noise suppression, echo cancellation, automatic volume) are off unless you tick “Noise filter”, because they can fade long madd, ghunnah and soft word endings. If a phone won’t record at 16 kHz, the app converts the audio with an anti-aliasing filter.</li>
    <li><b>Tajweed rules engine:</b> <a href="https://github.com/obadx/quran-transcript" target="_blank" rel="noopener">quran-transcript</a> (MIT). The same engine reads duʿāʾ and hadith in <b>🧠 Practise</b>. For that, a word list (<code>data/pt-lex.json</code>) maps ordinary spellings to their Uthmani spelling (long-vowel marks); it is generated by program from the Tanzil text, used only to match sounds and never shown or edited by hand.</li>
    <li><b>Runs in your browser with:</b> <a href="https://pyodide.org/" target="_blank" rel="noopener">Pyodide</a> (MPL-2.0) and <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a> (MIT); the audio front end is a port of the <a href="https://github.com/SYSTRAN/faster-whisper" target="_blank" rel="noopener">faster-whisper</a> feature extractor (MIT). Your recordings never leave your phone.</li>
@@ -216,7 +222,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
   </ul>
   <h2>Other</h2><ul>
    <li><b>Learn page:</b> details from each academy's own website (linked there), and Google Maps for the “near me” search.</li>
-   <li><b>Your data:</b> notes, bookmarks, settings, scores and the recitation checker are kept only on your phone (browser storage). The app works offline once installed (it is a PWA): pages you have opened are saved on the phone. Search-engine listing uses Google Search Console’s site verification only — there are no ads or trackers.</li>
+   <li><b>Your data:</b> notes, bookmarks, settings, scores and the recitation checker are kept only on your phone (browser storage). The app works offline once installed (it is a PWA): the app itself, the duʿāʾ and the Quran text (in the installed app, all 114 surahs are saved in the background after your first visit) are kept on the phone, and in the installed app hadith can be saved from the menu (<b>📥 Use offline</b>). Audio, tafsīr, Dorar and the first download of the recitation checker need internet. Search-engine listing uses Google Search Console’s site verification only — there are no ads or trackers.</li>
    <li><b>Hosting:</b> <a href="https://www.netlify.com/" target="_blank" rel="noopener">Netlify</a>. App built with the help of Claude (Anthropic).</li>
   </ul>
   <p class="small">Jazākumullāhu khayran to everyone who made these resources freely available. If you spot an error, please <a href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener">report it on GitHub</a> so it can be corrected.</p>
@@ -440,7 +446,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .zkrow{display:flex;align-items:center;gap:8px;margin:8px 0}.zkrow span{flex:1;font-size:15px}.zkg input{min-height:40px;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .zkrow input{width:9em;min-height:40px;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.zkrow select{min-height:40px}.zkrow:has(select){flex-wrap:wrap}.zkrow:has(select) span{flex-basis:100%}
 .zkline,.zkdue{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.zkdue{font-size:20px;border:0;color:#2e9e6a}.zkdue.none{color:var(--mute);font-size:17px}
-.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
+.offl{margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.offl p{margin:4px 0}.offbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.offbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
 .mgrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;min-height:112px}
 .mgrid a:active{transform:scale(.97)}.mgrid .mi{font-size:30px;line-height:1.2}.mgrid b{font-size:15px;line-height:1.2}.mgrid small{font-size:12px;opacity:.7;line-height:1.2}.mgrid small.soon{opacity:1;color:var(--acc);font-weight:600}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}.spin.big{width:38px;height:38px;border-width:4px;color:var(--acc)}
@@ -896,6 +902,7 @@ def _boundaries(ref, heard):
 
 def _run(heard, a, b, c):
     """the run of c in heard[a:b], grown over its neighbours (an inserted extra count belongs to the run)"""
+    b = min(b, len(heard)); a = max(0, min(a, b))   # a partial recitation can put a word's end past what was heard
     k = next((x for x in range(a, b) if heard[x] == c), None)
     if k is None: return 0, a, a
     s = e = k
@@ -1461,8 +1468,11 @@ def _check_words(words, heard, probs, times, strict=False, jali_only=False):
     times = list(times)
     imam.ONSET = 0 if strict else 3
     ref = imam.recited(words, heard, riwaya="hafs")
-    res = imam.listen(ref, heard, heard_probs=list(probs), heard_times=times,
-                      min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",))
+    try:
+        res = imam.listen(ref, heard, heard_probs=list(probs), heard_times=times,
+                          min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",))
+    except (IndexError, KeyError, ValueError):   # a recording that stops part-way, or that is not this text, can leave the aligner without a match
+        raise ValueError("Couldn’t line this recording up with the text. Recite from the first word, with nothing cut off, and try again.")
     if jali_only:   # text that is not from the Qur'an: only clear mistakes (a wrong, missing or added letter or vowel) count
         res = [dict(w, notes=[n for n in w["notes"] if n.get("severity") == "jali"]) for w in res]
         res = [dict(w, ok=not w["notes"]) for w in res]
@@ -2650,6 +2660,36 @@ const HCACHE={};let hTok=0;
 async function hFetch(path){const u=[`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.min.json`,`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.json`,`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/${path}.json`];
   let err;for(const x of u){try{const r=await fetch(x,AbortSignal.timeout?{signal:AbortSignal.timeout(20000)}:undefined);if(r.ok)return await r.json();err=new Error("HTTP "+r.status)}catch(e){err=e}}throw err}
 const hLang=b=>LANG==="ur"&&HB_URDU.has(b)?"urd":"eng";
+/* ===== offline text. The service worker keeps every surah file and every hadith file it has fetched; these helpers fetch the rest in the background / on request. ===== */
+const isPWA=()=>(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches||navigator.standalone===true);   /* offline saving is offered only in the installed app, not in a browser tab */
+const OFF={busy:false,cancel:false,q:false},OFF_BASE="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/";
+const offHadithURLs=()=>{const u=[];for(const b in HBOOKS){const lg=hLang(b);for(const s of HBOOKS[b].secs)u.push(`${OFF_BASE}editions/ara-${b}/sections/${s[0]}.min.json`,`${OFF_BASE}editions/${lg}-${b}/sections/${s[0]}.min.json`)}return u};
+async function offStat(){try{const [d,h]=await Promise.all([caches.open("data-v1"),caches.open("hadith-v1")]);
+  const dk=(await d.keys()).map(r=>new URL(r.url).pathname),hk=new Set((await h.keys()).map(r=>r.url)),urls=offHadithURLs();
+  return{sur:dk.filter(x=>/^\/data\/surahs\/\d+\.json$/.test(x)).length,had:urls.filter(x=>hk.has(x)).length,urls,hk,dk:new Set(dk)}}catch(e){return null}}
+async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classList.toggle("hide",!isPWA());if(!isPWA())return;const st=await offStat();
+  if(!st||!navigator.serviceWorker){el.textContent="Offline saving isn’t available in this browser.";$("offH").classList.add("hide");return}
+  const all=st.had>=st.urls.length;
+  el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+" · "+(all?"Hadith: all saved":`Hadith: ${st.had} of ${st.urls.length} files saved`)+(msg?" — "+msg:"");
+  $("offH").textContent=all?"✓ Hadith saved":st.had?"Continue saving hadith":"Save hadith for offline · about 70 MB";$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
+  $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
+async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
+  try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json",...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
+    for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
+  finally{OFF.q=false;offRefresh()}}
+async function offHadith(){if(OFF.busy)return;
+  if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
+  if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=st.urls.filter(u=>!st.hk.has(u)),total=q.length;let done=0,fail=0,bytes=0;offRefresh();
+  const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
+    try{const r=await fetch(u);if(!r.ok)throw 0;bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
+    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`Saving hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+  await Promise.all([run(),run(),run()]);OFF.busy=false;offRefresh(OFF.cancel?"stopped — tap to continue":fail?`${fail} files could not be saved — tap to continue`:"")}
+document.addEventListener("click",e=>{if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
+  else if(e.target.closest("#offX")){if(confirm("Remove the saved hadith from this phone? They will load from the internet again."))caches.delete("hadith-v1").then(()=>offRefresh())}});
+addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
+setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
 function hSection(b,sec,lg){const k=b+"/"+sec+"/"+lg;if(!HCACHE[k])HCACHE[k]=Promise.all([hFetch(`editions/ara-${b}/sections/${sec}`),hFetch(`editions/${lg}-${b}/sections/${sec}`)]).catch(e=>{delete HCACHE[k];throw e});return HCACHE[k]}
 const hSecOf=(b,n)=>{const s=HBOOKS[b].secs,c=s.filter(x=>n>=x[2]&&n<=x[3]);if(c.length)return c.reduce((p,x)=>x[2]>p[2]?x:p);return (n>=s[0][2]&&n<=s[s.length-1][3]?[...s].reverse().find(x=>x[2]<=n):null)};
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */

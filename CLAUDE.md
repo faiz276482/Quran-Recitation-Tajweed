@@ -28,7 +28,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - Replies short and direct (he reads on a phone).
 - **Do not run the full regression suite after every change — ask first** (it costs a lot). Quick checks of the
   changed part are fine.
-- Every change must also update the in-app **Sources & credits** page (`id="sources"`) when it adds a source,
+- Every change must also update the in-app **Sources & credits** page (`id="sources"`) (and the mirrored list in README.md) when it adds a source,
   model, scholar or data set, and the 🧪 Experimental note (`id="hzExp"`) for recitation-checker changes.
 
 ## Layout & build
@@ -56,6 +56,23 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - **Recitation checker:** inline workers `js-worker` / `js-hear`; `MODELS` (std int8 / high fp32), `chkQ()`,
   `micOpts()` (raw mic by default), `mkResampler()`; hifz practice `HZ`, `hzStart/hzStop`, mode switch `.mswitch`; a recording stops at 10 āyāt / ~60 words, then
   `hzAskContinue` offers to carry on (`HZ.next` remembers the next āyah).
+- **Checker controls are ONE shared piece — reuse it, never copy it.** Three modes use it: Āyah by āyah (`send`, `CHKRE.ay`),
+  Full surah / hifz (`hzJudgeAll` → `hzRunJudge`, `CHKRE.hz`, `HZ.lastRun`) and the Practise sheet for duʿāʾ/hadith
+  (`ptRun`, `CHKRE.pt`, `PT.last`). Pieces: `chkCtlHTML(kind)` (Checker + Passes + ↻ Re-check; static pages hold an empty
+  `<div class="chkctl" data-kind="…">` filled by `chkCtlFill`), `chkPasses()` (`chk-passes`: 2 = Double run default, 1 = One go),
+  `CHKRUN` + `chkBegin` / `jovHide` / `chkStopNow` (one overlay `#jov` with ■ Stop checking; stopping = `engStop('stopped')`
+  which terminates the worker, because Pyodide can't be interrupted), `CHKRE[kind]` (re-run the saved recording), `chkSet(q)`
+  (change accuracy). In the worker: `judgeMany` / `check` / `ptcheck` all honour `passes`; ONE `relisten()` routine re-hears
+  each wrong word with its neighbours (gold “unsure” if that listen is right). A new check mode must plug into these.
+- **Practise this word** (`winCheck` in the worker; `clipRec`, `drillToggle`, `drillShow`, `drillCancel`; `hzDrill` / `ayDrill` /
+  `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard.
+- **Offline (installed app only):** `isPWA()`; `offQuran()` fetches all 114 `/data/surahs/N.json` + `pt-lex.json` in the background,
+  `offHadith()` fetches every hadith section (ara + eng/urd, ~70 MB, opt-in button `#offH` in the menu card `#offl`), `offStat` /
+  `offRefresh` show what is saved. The service worker caches what the page fetches: `data-v1` (surahs/lex, by pathname) and
+  `hadith-v1` (jsDelivr hadith-api section files, by URL, cache-first). Browser tabs never auto-download; the card is hidden there.
+- **Dorar & warnings:** `nzDorarURL(k)`, `NZ_DIFF` (“⚖ Scholars differ” notes, English only, reporting what Dorar shows), `nzRefHTML`:
+  Qurʾān-only sources show no Dorar link and no warning; a cited hadith outside the dataset gets “No hadith reference found… verify at Dorar”.
+  Muslim numbers: `MUSLIM_MAP` (ʿAbd al-Bāqī → dataset) + `MUSLIM_PICK` (per duʿāʾ) + `MUSLIM_PROSE`, via `refHref`.
 - **Playback focus:** `dFocus` (numbered duʿāʾ lists) and `pFocus` (everything else; follows `TTS.btn`/`DQP.btn`).
 - **Share:** `shareIt` / `shareSheet` (Web Share API with a fallback menu); buttons `#shareApp`, `#shareB`,
   `[data-dshare]`, `[data-hshare]`.
@@ -64,13 +81,17 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - **Routes:** `#home`, `#quran`, `#surah-N[-A]`, `#hadith…`, `#dua`, `#dua-s-<id>[/<item>]`, `#dua-<key>`, `#namaz`,
   `#namaz-pray`, `#namaz-after`, `#zakat`, `#qibla`, `#sources`. Pre-rendered pretty URLs (`/dua/<id>/`,
   `/quran/N/`, `/namaz/…`, `/zakat-calculator/` …) load the app and jump to the matching hash.
-- **Service worker** (`static/sw.js`): network-first for pages, data cached by pathname (no `?v=`), fonts
-  stale-while-revalidate; `/api/` and qari audio always network. `VERSION` is stamped by bump_version.py.
+- **Service worker** (`static/sw.js`): network-first for pages, data cached by pathname (no `?v=`), hadith-api files cache-first
+  (`hadith-v1`), fonts stale-while-revalidate; `/api/` and qari audio always network. `VERSION` is stamped by bump_version.py.
 
 ## Gotchas
 
 - Inside JS double-quoted strings use single-quoted HTML attributes (`<a href='…'>`) — a double quote breaks the script.
-- Many globals (`TTS`, `DQP`, `PF`) are block-scoped consts: Playwright `evaluate` can’t see them; functions are global.
+- Many globals (`TTS`, `DQP`, `PF`, `HZ`, `PT`) are block-scoped consts: Playwright `evaluate` can’t see them; many functions
+  (`ptRun`, `offRefresh`, …) are not global either — drive the UI by clicking, or call the few global ones (`ask`, `engineReady`, `show`, `fullEnsure`).
+- `imam.py` (HisnLabs engine) is embedded in `src/index.html` and patched in two places (`_run` clamps its range; `_check_words`
+  turns an aligner failure into a plain message). Keep these if the library is updated.
+- Never push or raise / edit / close a PR unless the owner says so in that turn; stop at a local commit and ask.
 - The hadith-api Muslim numbering uses `arabicnumber`.
 - YouTube auto-captions garble numbers: the Shaykh’s “Abū Dāwūd 1391” is Abū Dāwūd 1573 in the data.
 
