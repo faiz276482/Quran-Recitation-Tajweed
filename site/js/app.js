@@ -1642,6 +1642,7 @@ function refLinks(root){if(!root)return;const w=document.createTreeWalker(root,N
       nums.forEach((n,i)=>{if(i)f.append(", ");const h=refHref(b,+n,nk),a=document.createElement(h?"a":"span");a.textContent=(i?"":m[1]+" ")+n;if(h){a.href=h;a.className="reflink"}f.append(a)});last=m.index+m[0].length}
     f.append(tx.slice(last));tn.replaceWith(f)}}
 
+try{refLinks(document.getElementById("sources"))}catch(e){}
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
 function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
   const el=document.createElement("div");el.id="shSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label","Share");

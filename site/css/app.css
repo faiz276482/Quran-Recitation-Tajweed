@@ -198,7 +198,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .homefoot{margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute)}.homefoot a{color:var(--acc);font-weight:600}
 .hzbar{position:sticky;top:0;z-index:30;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin:0 0 12px;box-shadow:0 6px 18px #0002}
 /* while reciting, the bar shrinks to mic + status + hint so it doesn't cover the āyah being recited */
-.hzbar:is(.rec,.min){padding:6px 10px}.hzbar:is(.rec,.min)>.mswitch,.hzbar:is(.rec,.min)>.chkqL,.hzbar:is(.rec,.min)>.micf,.hzbar:is(.rec,.min)>.hzexp,.hzbar:is(.rec,.min)>.hzrow:has(#hzExpT),.hzbar:is(.rec,.min) #hzReset,.hzbar:is(.rec,.min) #hzExit,.hzbar:is(.rec,.min) #hzHint,.hzbar:is(.rec,.min) .hzlvl+.small{display:none!important}
+.hzbar:is(.rec,.min){padding:6px 10px}.hzbar:is(.rec,.min)>.mswitch,.hzbar:is(.rec,.min)>.chkqL,.hzbar:is(.rec,.min)>.hzre,.hzbar:is(.rec,.min)>.micf,.hzbar:is(.rec,.min)>.hzexp,.hzbar:is(.rec,.min)>.hzrow:has(#hzExpT),.hzbar:is(.rec,.min) #hzReset,.hzbar:is(.rec,.min) #hzExit,.hzbar:is(.rec,.min) #hzHint,.hzbar:is(.rec,.min) .hzlvl+.small{display:none!important}
 .hzbar:is(.rec,.min) .mic{width:44px;height:44px;font-size:18px}.hzbar:is(.rec,.min) .hzrow+.hzrow{margin-top:4px}.hzbar:is(.rec,.min) #hzHintB{min-height:32px;padding:2px 12px}
 #hzMin{margin-left:auto;align-self:flex-start;min-height:34px;padding:2px 10px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;font-size:13px;font-weight:600}.hzbar.rec #hzMin{display:none}
 .fa{scroll-margin-top:120px}
