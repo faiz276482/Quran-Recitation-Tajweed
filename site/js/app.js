@@ -92,6 +92,9 @@ let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
 const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["اللہ کے نام سے جو رحمان و رحیم ہے","تعریف اللہ ہی کے لیے ہے جو تمام کائنات کا رب ہے","رحمان اور رحیم ہے","روز جزا کا مالک ہے","ہم تیری ہی عبادت کرتے ہیں اور تجھی سے مدد مانگتے ہیں","ہمیں سیدھا راستہ دکھا","اُن لوگوں کا راستہ جن پر تو نے انعام فرمایا، جو معتوب نہیں ہوئے، جو بھٹکے ہوئے نہیں ہیں"]}};
+/* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
+let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
+function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
 let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
 const URJ={};
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
@@ -207,6 +210,9 @@ function tryPlay(){
   au.src=srcs[si];au.play().catch(err=>{if(err&&err.name==="NotAllowedError"){$("audioMsg").textContent="Playback was blocked by this viewer — open the file in Chrome."}else failSrc(k)});
 }
 $("playB").addEventListener("click",()=>{
+  if(LMODE==="tr"){if(!ta.paused){stopTr();setPlay(false);return}
+    au.pause();setPlay(true);$("audioMsg").textContent="";
+    playTranslation(cur,()=>{const ok=ta.currentTime>0;setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(!au.paused){au.pause();return}
   if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0){au.play();return}
   const n=cur+1;
@@ -221,7 +227,7 @@ au.addEventListener("pause",()=>setPlay(false));
 function nextAuto(){if(!$("contPlay").checked||cur>=AY.length-1)return false;show(cur+1);$("card").scrollIntoView({behavior:"smooth",block:"start"});$("playB").click();return true}
 au.addEventListener("ended",()=>{rdClear();if(typeof view!=="undefined"&&view==="full")return;
   const done=()=>{if($("loop").checked){au.currentTime=0;au.play()}else if(!nextAuto())setPlay(false)};
-  if($("trAfter").checked){setPlay(false);playTranslation(cur,done)}else done()});
+  if(LMODE==="both"){setPlay(false);playTranslation(cur,done)}else done()});
 au.addEventListener("error",()=>{if(au.getAttribute("src")&&srcs.length)failSrc(+au.dataset.k)});
 
 /* recording -> server */
@@ -337,8 +343,30 @@ function devReport(){const L=[],f=DEV.log.filter(x=>x.type==="follow"||x.type===
   L.push("","--- last 30 requests ---");DEV.log.slice(-30).forEach(x=>L.push(`t=${r1(x.t)}s ${x.type} audio=${x.au.toFixed(2)}s ${x.ms}ms`+(x.model!=null?` (model ${x.model} / py ${x.py})`:"")+(x.words!=null?` words=${x.words}`:"")+(x.cov!=null?` cov=${x.cov}`:"")+(x.score!=null?` score=${x.score}`:"")));
   try{const d=document.getElementById("hzDiag")||document.getElementById("ptDiag");if(d&&d.textContent)L.push("","diag: "+d.textContent);L.push("status: "+(document.getElementById("hzState")||{}).textContent)}catch(e){}
   return L.join("\n")}
+/* the last Hifz recording (16 kHz mono) + what was expected / heard / marked, to download or share */
+function devSess(pcm,first,last,partial){DEV.sess={pcm:pcm.slice(),first,last,partial,surah:SUR,when:new Date().toISOString(),rate:16000,marks:null,res:null}}
+function devSnap(){const S=DEV.sess;if(!S)return;S.marks={};S.res={};for(let a=S.first;a<=S.last+(S.partial?1:0);a++){S.marks[a]=(HZ.st[a]||[]).map(x=>x?{c:x.c,note:x.n||""}:null);const r=HZ.res&&HZ.res[a]&&HZ.res[a].r;if(r)S.res[a]={score:r.score,words:(r.words||[]).map(w=>({ok:w.ok,notes:w.notes||[],t:w.t||null}))}}}
+function devWav(pcm,rate){const n=pcm.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  W(0,"RIFF");v.setUint32(4,36+n*2,true);W(8,"WAVE");W(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:"audio/wav"})}
+function devSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
+async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording yet — record in Hifz practice first");
+  const h=await ask({type:"devheard",surah:S.surah,first:S.first+1,last:S.last+1+(S.partial?1:0),audio:S.pcm.slice()});
+  const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
+    const words=(AY[a]?AY[a].ar.split(" "):[]).slice(0,a>S.last?S.partial:undefined).map((w,k)=>({word:w,live:S.marks&&S.marks[a]&&S.marks[a][k]||null,final:S.res&&S.res[a]&&S.res[a].words[k]||null}));
+    ays.push({ayah:a+1,expected_text:words.map(x=>x.word).join(" "),expected_sounds:e.ph||null,final_score:S.res&&S.res[a]?S.res[a].score:null,words})}
+  return {what:"Tajweed Reader DEV compare — expected text/sounds vs what the model heard on your recording",when:S.when,surah:S.surah,audio_seconds:+(S.pcm.length/S.rate).toFixed(2),sample_rate:S.rate,
+    heard_sounds:h.heard,heard_times_s:h.times,ayat:ays,live_steps:DEV.log.filter(x=>x.type==="follow").slice(-80),reveal_lag_s:DEV.lag.map(x=>+x.s.toFixed(2)),report:devReport()}}
+async function devExport(kind){const n=document.getElementById("devN"),S=DEV.sess;if(!S){n.textContent="no recording yet";return}
+  const stamp=S.when.replace(/[:.]/g,"-").slice(0,19),files=[];
+  try{if(kind!=="json")files.push(new File([devWav(S.pcm,S.rate)],`recitation-${stamp}.wav`,{type:"audio/wav"}));
+    if(kind!=="wav"){n.textContent="hearing it…";const j=await devCompare();files.push(new File([JSON.stringify(j,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
+    if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){await navigator.share({files,title:"Tajweed Reader recording"});n.textContent="shared ✓";return}
+    files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
+  catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
-  d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <span id="devN"></span>';document.body.appendChild(d);
+  d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <button id="devWav">⬇ Audio</button> <button id="devCmp">⬇ Compare</button> <button id="devShare">📤 Share both</button> <span id="devN"></span>';
+  d.querySelector("#devWav").onclick=()=>devExport("wav");d.querySelector("#devCmp").onclick=()=>devExport("json");d.querySelector("#devShare").onclick=()=>devExport("share");document.body.appendChild(d);
   document.getElementById("devCopy").onclick=async()=>{const t=devReport();try{await navigator.clipboard.writeText(t);document.getElementById("devN").textContent="copied ✓"}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;inset:10% 5%;width:90%;height:70%;z-index:99999";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}document.getElementById("devN").textContent="select all & copy";a.onblur=()=>a.remove()}};
   document.getElementById("devClr").onclick=()=>{DEV.log=[];DEV.lag=[];devN()};devN()});
 /* ===== end DEV ONLY ===== */
@@ -1883,7 +1911,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullList").innerHTML=secNavHTML(R,SS)+AY.map((a,i)=>i<R[0]||i>R[1]?"":`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
-    <div class="acts"><button data-fa="play" data-i="${i}">▶ Listen</button><button data-fa="go" data-i="${i}">🎙 Practise</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}">${isBM(SUR,i+1)?"★ Bookmarked":"☆ Bookmark"}</button><button data-fa="note" data-i="${i}">📝 ${getNote(SUR,i+1)?"Edit note":"Note"}</button><button data-fa="share" data-i="${i}">📤 Share</button><button data-fa="set" data-i="${i}">⚙ Settings</button></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
+    <div class="acts"><button data-fa="play" data-i="${i}">▶ Listen</button><button data-fa="go" data-i="${i}">🎙 Practise</button><button data-fa="one" data-i="${i}">🔎 Single āyah</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}">${isBM(SUR,i+1)?"★ Bookmarked":"☆ Bookmark"}</button><button data-fa="note" data-i="${i}">📝 ${getNote(SUR,i+1)?"Edit note":"Note"}</button><button data-fa="share" data-i="${i}">📤 Share</button><button data-fa="set" data-i="${i}">⚙ Settings</button></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
     ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
@@ -1898,10 +1926,11 @@ function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3
 function mark(i){fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function stopFull(){fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
 function playAyah(i,cont){
+  if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
   srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
-  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if($("trAfter").checked&&(fullOn||!cont))playTranslation(i,go);else go()};
+  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
   tryU();const pa=$("fa"+i);rdFollowMedia(au,pa&&pa.querySelector("p.ar:not(.hzar)"),true,0.25,0.35,au.src);
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
@@ -1910,16 +1939,23 @@ $("fullNotes").addEventListener("change",renderFull);
 $("fullRec").innerHTML=$("rec").innerHTML;$("fullRec").value=$("rec").value;
 $("rec").addEventListener("change",()=>{$("fullRec").value=$("rec").value});
 $("fullRec").addEventListener("change",()=>{$("rec").value=$("fullRec").value;store.set("fatiha-rec",$("rec").value);if(fullOn&&fullIdx>=0){try{stopTr()}catch(e){}playAyah(fullIdx,true)}});
-$("fullTrAfter").checked=$("trAfter").checked;
-$("fullTrAfter").addEventListener("change",()=>{$("trAfter").checked=$("fullTrAfter").checked;store.set("trAfter",$("trAfter").checked)});
-$("trAfter").addEventListener("change",()=>{$("fullTrAfter").checked=$("trAfter").checked});
+setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change",()=>setLmode($(id).value)));
 /* floating pause / resume / stop */
 let fpHeld=null;
 function fpUpdate(){const playing=!au.paused||!ta.paused,show=playing||fpHeld||fullOn;
   $("floatP").classList.toggle("hide",!show);if(!show)return;
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=fullOn?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1)}
+  const i=fullOn?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate()}
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
+/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
+let fpDrag=false;const fpMedia=()=>(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
+  $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000))}
+["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate)});
+$("fpRange").addEventListener("input",()=>{fpDrag=true;const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
+$("fpRange").addEventListener("change",()=>{const m=fpMedia();if(isFinite(m.duration))m.currentTime=$("fpRange").value/1000*m.duration;fpDrag=false;fpSeekUpdate()});
+const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime=Math.min(m.duration-0.05,Math.max(0,m.currentTime+d))};
+$("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
 $("fpPause").addEventListener("click",()=>{
   if(!ta.paused){ta.pause();fpHeld="ta"}else if(!au.paused){au.pause();fpHeld="au"}
   else if(fpHeld==="ta"){fpHeld=null;ta.play()}else if(fpHeld==="au"){fpHeld=null;au.play()}
@@ -1936,7 +1972,8 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){setView("ayah");show(i);openNote();$("card").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c)}
-  else{setView("ayah");show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
+  if(b.dataset.fa==="go"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
 addEventListener("hashchange",()=>{if(HZ.on)hzExit();if(view==="full"&&$("surahView")&&!$("surahView").classList.contains("hide"))setView("full");else stopFull()});
 setView(view);
 
@@ -1967,8 +2004,15 @@ function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remo
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
   document.querySelectorAll("#hzBar .mswitch [data-hm]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hm==="end"?false:(x.dataset.hm==="read")===!!v)))}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
-function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.remove("nx"));if(!HZ.on||!HZ.rec)return;const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.w}"]`);el&&el.classList.add("nx")}
-setInterval(()=>{if(HZ.on)hzCursor()},300);
+/* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
+   measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
+function hzVAt(t){const a=HZ.vc||[];let lo=0,hi=a.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(a[m][0]<=t){r=a[m][1];lo=m+1}else hi=m-1}return r}
+function hzPred(){const ws=hzWords(HZ.ay);if(!ws.length)return HZ.w;let rem=Math.max(0,(HZ.voiced||0)-(HZ.anchorV||0)),k=HZ.w;const spw=HZ.spw||0.11;
+  while(k<ws.length-1&&k<HZ.w+4){const c=Math.max(0.25,rdW({w:ws[k]},true)*spw);if(rem<c)break;rem-=c;k++}return k}
+function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.remove("nx"));if(!HZ.on||!HZ.rec)return;
+  let pk=Math.max(HZ.w,hzPred());if(HZ.shownAy!==HZ.ay||pk>=HZ.shown)HZ.shown=pk;else HZ.shown=Math.max(pk,HZ.shown-1);HZ.shownAy=HZ.ay;HZ.shown=Math.max(HZ.shown,HZ.w);
+  const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);el&&el.classList.add("nx")}
+setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
@@ -1986,12 +2030,13 @@ async function hzStart(){
   try{HZ.ctx=new AC({sampleRate:16000});src=HZ.ctx.createMediaStreamSource(HZ.stream)}
   catch(e){try{HZ.ctx&&HZ.ctx.close()}catch(_){}HZ.ctx=new AC();src=HZ.ctx.createMediaStreamSource(HZ.stream)} // some browsers only record at the phone's own rate
   HZ.rate=HZ.ctx.sampleRate;HZ.rs=HZ.rate===16000?null:mkResampler(HZ.rate);
-  fullEnsure(from);HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
+  fullEnsure(from);HZ.vc=[];HZ.voiced=0;HZ.nf=0;HZ.anchorT=0;HZ.anchorV=0;HZ.shown=0;HZ.shownAy=-1;HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
   if(HZ.st[HZ.ay]&&HZ.st[HZ.ay].some(x=>x&&x.c==="pend")){HZ.st[HZ.ay]=[];renderFull()}
   // one recording holds up to 10 āyāt or about 60 words (at least one āyah)
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
   const push=d=>{if(!HZ.rec)return;d=hzToRate(d);HZ.chunks.push(d);HZ.len+=d.length;
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];HZ.lvl=Math.max(HZ.lvl*0.6,Math.min(1,Math.sqrt(s/(d.length/4))*6));
+    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4));HZ.lvl=Math.max(HZ.lvl*0.6,Math.min(1,rms*6));
+    HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000);
     if(!HZ.raf)HZ.raf=requestAnimationFrame(()=>{HZ.raf=0;const b=$("hzLvl");if(b)b.style.width=Math.round(HZ.lvl*100)+"%"})};HZ.lvl=0;
   try{
     // AudioWorklet: audio is captured on the audio thread, so nothing is lost when the page is busy
@@ -2004,7 +2049,7 @@ async function hzStart(){
     src.connect(HZ.proc);HZ.proc.connect(HZ.ctx.destination)}
   HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
-  hzFocus();clearTimeout(HZ.timer);HZ.gap=900;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
+  hzFocus();clearTimeout(HZ.timer);HZ.gap=250;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
 function hzDiag(){const d=$("hzDiag");if(!d||!HZ.rec)return;const wall=(performance.now()-HZ.t0)/1000,aud=HZ.len/16000;
@@ -2017,7 +2062,7 @@ async function hzTick(final){hzDiag();
   HZ.busy=true;$("hzBar").classList.add("busy");HZ.lastSent=HZ.len;HZ.ayCut0=HZ.cut;const seg=hzSeg(HZ.cut),dur=seg.length/16000,ay=HZ.ay,start=HZ.w;
   let r;try{r=await(window.__hzFollow?window.__hzFollow(SUR,ay+1,start,dur):ask({type:"follow",surah:SUR,ayah:ay+1,start,audio:seg,strict:false},[seg.buffer]))}
   catch(e){HZ.busy=false;$("hzBar").classList.remove("busy");hzState("Couldn't check that part","Keep reciting — it will try again.");return}
-  HZ.busy=false;$("hzBar").classList.remove("busy");const lat=performance.now()-t0;HZ.gap=Math.min(6000,Math.max(900,1.2*lat));
+  HZ.busy=false;$("hzBar").classList.remove("busy");const lat=performance.now()-t0;HZ.gap=Math.min(2000,Math.max(250,0.25*lat));
   if(!HZ.on||ay!==HZ.ay||start!==HZ.w)return;
   let W=r.words||[];const total=hzWords(ay).length-start,done=r.covered>=total&&total>0;
   let take=done?W.length:Math.max(0,W.length-1),lastEnd=null;
@@ -2028,8 +2073,9 @@ async function hzTick(final){hzDiag();
   if(finished){const le=W[take-1].t?W[take-1].t[1]:null;
     if(le!=null){const a=HZ.cut+Math.round(Math.max(0,le-0.1)*16000),b=Math.min(HZ.len,HZ.cut+Math.round((le+2.0)*16000));
       if(HZ.len>=HZ.cut+Math.round((le+0.5)*16000))pauseAt=hzPause(a,b)}}
-  for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("hifz",(performance.now()-HZ.t0)/1000-(HZ.cut/16000+w.t[1]))}hzSet(ay,start+k,"pend","")}
-  if(take>0&&lastEnd!=null){
+  let dsum=0,wsum=0;for(let k=0;k<take;k++){const w=W[k];if(w.t){if(w.word){dsum+=Math.min(1.5,Math.max(0.05,w.t[1]-w.t[0]));wsum+=rdW({w:w.word},true)}lastEnd=w.t[1];if(DEVM)devLag("hifz",(performance.now()-HZ.t0)/1000-(HZ.cut/16000+w.t[1]))}hzSet(ay,start+k,"pend","")}
+  if(dsum>0&&wsum>0){const s=dsum/wsum;HZ.spw=Math.min(0.3,Math.max(0.04,HZ.spw?0.6*HZ.spw+0.4*s:s))}
+  if(take>0&&lastEnd!=null){HZ.anchorT=HZ.cut/16000+lastEnd;HZ.anchorV=hzVAt(HZ.anchorT);
     const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!finished?r.next[0]:null);
     if(finished&&pauseAt!=null)HZ.cut=pauseAt;
     else{const at=finished?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));HZ.cut+=Math.round(at*16000)}}
@@ -2109,7 +2155,7 @@ async function hzJudgeAll(){
   const nextMsg=()=>{if(HZ.ay<AY.length){HZ.next=HZ.ay;hzState(`Checked — continue from āyah ${HZ.ay+1}`,`Tap 🎙 to recite the next part${HZ.w?" (start this āyah again from its beginning)":""}.`);$("hzFrom")&&($("hzFrom").value=HZ.ay+1);if(HZ.hitLimit){HZ.hitLimit=false;hzAskContinue(first)}}
     else hzState("Surah complete — mā shāʾ Allāh!","Tap a word to hear the qari and yourself. Tap ↺ to practise again.")};
   if(last<first&&!partial){HZ.finMsg=null;if(HZ.ay===first&&!HZ.w){hzState("Nothing was heard","No words were recognised, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again."+micWarn());return}nextMsg();return}
-  const pcm=hzSegRange(0,HZ.len);if(pcm.length<16000*0.6){hzState("Recording too short","Nothing to check — tap 🎙 and recite again."+micWarn());return}
+  const pcm=hzSegRange(0,HZ.len);if(DEVM&&pcm.length>=16000*0.6)devSess(pcm,first,last,partial);if(pcm.length<16000*0.6){hzState("Recording too short","Nothing to check — tap 🎙 and recite again."+micWarn());return}
   jovShow(HZ.finMsg||"Checking your recitation…","This takes a few seconds — it runs on your phone.");
   hzState(HZ.finMsg||"Checking your recitation…","This takes a few seconds.");HZ.finMsg=null;HZ.judgingAll=true;
   let res;try{res=window.__hzJudgeMany?await window.__hzJudgeMany(SUR,first+1,last+1,partial):await ask({type:"judgeMany",surah:SUR,first:first+1,last:last+1,partial,audio:pcm.slice(),strict:$("strict").checked})}
@@ -2118,7 +2164,7 @@ async function hzJudgeAll(){
   if(!res.some(r=>r.words&&r.words.length)){HZ.next=first;hzState("Couldn’t hear a clear recitation","Nothing could be checked, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again from āyah "+(first+1)+"."+micWarn());return}
   for(const r of res){const ay=r.ayah-1;HZ.res[ay]={pcm,r};hzMark(ay,r)}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
-  nextMsg()}
+  if(DEVM)devSnap();nextMsg()}
 $("hifzB").addEventListener("click",()=>{hzVis(false);hzEnter()});
 $("hzExpT").addEventListener("click",()=>{const x=$("hzExp"),o=x.classList.toggle("hide");$("hzExpT").setAttribute("aria-expanded",String(!o))});
 $("hzExit").addEventListener("click",hzExit);
@@ -2294,12 +2340,12 @@ function qSettings(card){const sec=card.id==="card"?"this āyah":"āyah "+(+card
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
    ${csQari()}
    <label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>
-   <label class="csr"><span>Play translation after the qari</span><input type="checkbox" data-csc="trAfter"${$("trAfter").checked?" checked":""}></label>
+   <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
    <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
    <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
    <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
-    csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   csBindAudio(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
@@ -2314,7 +2360,7 @@ $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)set
 document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
 $("trB").addEventListener("click",()=>{if(!ta.paused){stopTr();$("trB").textContent="▶ Translation";return}
   au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
-$("trAfter").checked=!!store.get("trAfter");$("trAfter").addEventListener("change",()=>store.set("trAfter",$("trAfter").checked));try{$("fullTrAfter").checked=$("trAfter").checked;$("fullRec").value=$("rec").value}catch(e){}
+try{$("fullRec").value=$("rec").value}catch(e){}
 show(cur);
 
 /* bookmarks, collections, sections */
