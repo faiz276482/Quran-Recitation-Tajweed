@@ -14,7 +14,7 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 - **Guides** — Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.
 - **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
 - **Qibla compass**, bookmarks, collections, backup/restore, share buttons, installable.
-- **Offline** — once installed, the app, the duʿāʾ and the guides work without internet; the whole Quran text saves itself in the background after the first visit, and hadith can be saved from the menu (**📥 Use offline**, about 70 MB, in your chosen language). Audio, tafsīr, Dorar and the first download of the checker still need internet. This is offered only in the installed app, not in a browser tab.
+- **Offline** — once installed, the app, the duʿāʾ and the guides work without internet; the whole Quran text saves itself in the background after the first visit, and hadith can be saved from the menu (**📥 Use offline** → a collapsed **Hadith for offline** section with the Save button, about 70 MB, in your chosen language). The card lists what already works without internet. Audio, tafsīr, Dorar and the first download of the checker still need internet. This is offered only in the installed app, not in a browser tab.
 
 The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āyah, a hadith (with its gradings), or is labelled as a scholars’ ruling. Quran, hadith and duʿāʾ Arabic is copied by program from the source data — never typed by hand.
 

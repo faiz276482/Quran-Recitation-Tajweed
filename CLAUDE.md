@@ -78,7 +78,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - **Practise this word** (`winCheck` in the worker; `clipRec`, `drillToggle`, `drillShow`, `drillCancel`; `hzDrill` / `ayDrill` /
   `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard.
 - **Offline (installed app only):** `isPWA()`; `offQuran()` fetches all 114 `/data/surahs/N.json` + `pt-lex.json` in the background,
-  `offHadith()` fetches every hadith section (ara + eng/urd, ~70 MB, opt-in button `#offH` in the menu card `#offl`), `offStat` /
+  `offHadith()` fetches every hadith section (ara + eng/urd, ~70 MB, opt-in button `#offH` inside the collapsed `<details id="offD">` of the menu card `#offl`; the card also states what works offline, `#offOK`), `offStat` /
   `offRefresh` show what is saved. The service worker caches what the page fetches: `data-v1` (surahs/lex, by pathname) and
   `hadith-v1` (jsDelivr hadith-api section files, by URL, cache-first). Browser tabs never auto-download; the card is hidden there.
 - **Dorar & warnings:** `nzDorarURL(k)`, `NZ_DIFF` (“⚖ Scholars differ” notes, English only, reporting what Dorar shows), `nzRefHTML`:
