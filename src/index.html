@@ -2344,7 +2344,15 @@ async function startRec(){
   clearTimeout(window._lim);window._lim=setTimeout(()=>{if(live)stopRec()},300000);
 }
 function stopRec(){live=false;ui();clearInterval(window._tick);clearTimeout(window._lim);try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
-$("mic").addEventListener("click",()=>{if(live)return stopRec();if(canRec)startEngine();startRec()});
+let recWait=false;   /* tapped the mic while the checker is still loading: recording starts only once it is ready */
+$("mic").addEventListener("click",async()=>{if(live)return stopRec();
+  if(recWait){recWait=false;state("Cancelled","Tap the mic when you are ready.");return}
+  if(canRec&&engineState!=="ready"){recWait=true;
+    state("Preparing the checker…","Recording starts as soon as it is ready"+(engineState==="idle"?" — the first time this downloads it ("+chkMB()+")":"")+". Tap the mic again to cancel.");
+    const poll=setInterval(()=>{if(recWait&&engineState!=="ready"&&$("engTxt")&&$("engTxt").textContent)state("Preparing the checker…",$("engTxt").textContent+" — recording starts when it is ready.")},600);
+    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state("The checker couldn't load","Check your connection and tap the mic again.")}return}
+    clearInterval(poll);if(!recWait)return;recWait=false}
+  startRec()});
 $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListener("change",()=>{store.set("fatiha-strict",$("strict").checked);if(lastBlob&&engineState==="ready")send(lastBlob)});
 
 /* on-device checker */

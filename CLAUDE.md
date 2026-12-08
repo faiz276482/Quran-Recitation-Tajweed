@@ -75,6 +75,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `micInfo()` + `micWarn()` print the input line and warning; `hzDiag` / `ptDiag` show the diagnostics line (rate, level, mic). Raw mic by default.
 - **Hifz details:** “Keep the text visible” is per session; empty-result cases show a plain message (not an error). Checker edit distance is bit-parallel.
   Single-āyah reader highlight timing is read from each recording.
+- **Recording waits for the checker.** Every mode awaits `engineReady()` before opening the mic (Āyah by āyah via `recWait` in the `#mic` click handler; hifz `hzStart`; Practise `ptStart`). Never start recording while the model is still loading.
 - **Practise this word** (`winCheck` in the worker; `clipRec`, `drillToggle`, `drillShow`, `drillCancel`; `hzDrill` / `ayDrill` /
   `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard.
 - **Offline (installed app only):** `isPWA()`; `offQuran()` fetches all 114 `/data/surahs/N.json` + `pt-lex.json` in the background,
