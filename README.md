@@ -7,13 +7,14 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 ## What it does
 
 - **Quran** — all 114 sūrahs in Madani (Uthmani) or Indo-Pak script, colour-coded tajweed, transliteration, English and Urdu meanings, tafsīr, and recitation by 12+ qāris with word highlighting.
-- **Recite from memory** — two checks that run on your phone: *After each āyah* (every word marked with tajweed notes) or *Live, word by word* (hifz practice). Standard (23 MB) or High-accuracy (83 MB) checker; recordings never leave the device.
+- **Recite from memory** — two checks that run on your phone: *After each āyah* (every word marked with tajweed notes) or *Live, word by word* (hifz practice). Standard (23 MB) or High-accuracy (83 MB) checker; recordings never leave the device. The same controls work in **Āyah by āyah**, **Full surah** (hifz) and the **Practise** sheet on duʿāʾ and hadith cards: **■ Stop checking**, **Passes** (*One go* or *Double run* — a second listen to wrong words with their neighbours), **↻ Re-check last recording** (try the same recording on Standard vs High accuracy), and **🎯 Practise this word** to say a wrong word again and get it judged on its own.
 - **Hadith** — al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī, an-Nasāʾī, Ibn Mājah and more, with gradings, read-aloud, bookmarks and notes.
 - **Duʿāʾ & Dhikr** — morning/evening adhkār, daily duʿāʾ, Feelings, Names of Allah. Only authentic duʿāʾ; weak ones are listed separately with their gradings.
 - **Namaz** — prayer times, step-by-step how to pray (al-Albānī’s *Ṣifat Ṣalāt an-Nabī*), joining late (masbūq), adhkār after prayer, and the other prayers (janāzah, ʿĪd, eclipse, istisqāʾ, Sunnah prayers).
 - **Guides** — Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.
 - **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
-- **Qibla compass**, bookmarks, collections, backup/restore, share buttons, offline use, installable.
+- **Qibla compass**, bookmarks, collections, backup/restore, share buttons, installable.
+- **Offline** — once installed, the app, the duʿāʾ and the guides work without internet; the whole Quran text saves itself in the background after the first visit, and hadith can be saved from the menu (**📥 Use offline** → a collapsed **Hadith for offline** section with the Save button, about 70 MB, in your chosen language). The card lists what already works without internet. Audio, tafsīr, Dorar and the first download of the checker still need internet. This is offered only in the installed app, not in a browser tab.
 
 The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āyah, a hadith (with its gradings), or is labelled as a scholars’ ruling. Quran, hadith and duʿāʾ Arabic is copied by program from the source data — never typed by hand.
 
@@ -21,7 +22,7 @@ The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āy
 
 ```
 src/index.html      ← THE source of truth: the whole app (HTML + CSS + JS + data) in one file
-static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt…
+static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt, data/pt-lex.json…
 scripts/
   build.sh          ← full build: src/ + static/  →  site/
   split.py          ← splits src/index.html into site/index.html, css/, js/ and data/surahs/N.json
@@ -125,6 +126,8 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Two ways to check:** **After each āyah** — recite one āyah, then every word is marked with tajweed notes; **Live, word by word** (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.
 
+- **While and after checking:** **■ Stop checking** ends a check that is taking long and keeps your recording; **Passes** is *One go* (one pass, faster) or *Double run* (the default: a second listen to each āyah, then each wrong word is heard again with the word before and after it, and shown as “unsure” in gold if that listen sounds right); **↻ Re-check last recording** runs the saved recording again with the Checker and Passes now chosen, so Standard and High accuracy can be compared; **🎯 Practise this word** records you saying a wrong word (alone, or with its neighbours) and judges just that stretch. The same controls are in Āyah by āyah, Full surah and the Practise sheet for duʿāʾ and hadith.
+
 - **Microphone:** recorded raw — the phone’s call filters (noise suppression, echo cancellation, automatic volume) are off unless you tick “Noise filter”, because they can fade long madd, ghunnah and soft word endings. If a phone won’t record at 16 kHz, the app converts the audio with an anti-aliasing filter.
 
 - **Tajweed rules engine:** [quran-transcript](https://github.com/obadx/quran-transcript) (MIT).
@@ -175,7 +178,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Learn page:** details from each academy's own website (linked there), and Google Maps for the “near me” search.
 
-- **Your data:** notes, bookmarks, settings, scores and the recitation checker are kept only on your phone (browser storage). The app works offline once installed (it is a PWA): pages you have opened are saved on the phone. Search-engine listing uses Google Search Console’s site verification only — there are no ads or trackers.
+- **Your data:** notes, bookmarks, settings, scores and the recitation checker are kept only on your phone (browser storage). The app works offline once installed (it is a PWA): the app itself, the duʿāʾ and the Quran text (in the installed app, all 114 surahs are saved in the background after your first visit) are kept on the phone, and in the installed app hadith can be saved from the menu (**📥 Use offline**). Audio, tafsīr, Dorar and the first download of the recitation checker need internet. Search-engine listing uses Google Search Console’s site verification only — there are no ads or trackers.
 
 - **Hosting:** [Netlify](https://www.netlify.com/). App built with the help of Claude (Anthropic).
 
