@@ -2158,6 +2158,7 @@ function attTimes(){if(!nzPlace()||!NZ.a)return null;try{return nzTimes(nzDay(0)
 function attInit(){if(!nzPlace())return Promise.resolve(null);if(NZ.a)return Promise.resolve(NZ.a);
   if(ATT.fail&&Date.now()-ATT.fail<6e4)return Promise.resolve(null);
   return nzLoad().then(a=>{NZ.a=a;return a}).catch(()=>{ATT.fail=Date.now();return null})}
+function attSun(){const t=attTimes();return t?`<span class="pwsr">Sunrise ${nzT(t.sunrise)}</span>`:""}
 function attName(i,day){return i===1&&day.getDay()===5?"Jumuʿah":NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1]}
 function attCircles(){const day=nzDay(0),r=attRow(attKey(day)),t=attTimes(),now=new Date();let cur="";try{cur=t?t.currentPrayer():""}catch(e){}
   return ATT_K.map((k,i)=>{const open=!t||now>=t[k],dn=r[i],st=dn?"done":open?"open":"lock",nm=attName(i,day);
@@ -2168,7 +2169,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(b.classList.contains("lock")){attMsg(b,i);return}attToggle(b.dataset.attd||attKey(nzDay(0)),i);attRefresh()});
 function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
   const n=attRow(attKey(nzDay(0))).filter(Boolean).length;
-  pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b></div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
+  pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
 function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
 function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const full=k=>A[k]&&A[k].filter(Boolean).length===5,today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
   let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){if(full(attKey(d))){run++;best=Math.max(best,run)}else run=0}
@@ -2178,7 +2179,7 @@ function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=n
   const span=ks.length?Math.min(30,Math.round((day-new Date(ks[0]+"T12:00:00"))/864e5)+1):1,pct=Math.round(sum(30)*100/(span*5)),[cs,bs]=attStreaks(A),n=attRow(attKey(day)).filter(Boolean).length;
   let rows="";for(let i=1;i<=N;i++){const d=new Date(day);d.setDate(d.getDate()-i);const k=attKey(d),r=attRow(k);
     rows+=`<div class="atr"><span class="atd"><b>${escH(d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</b></span><span class="atdots">${r.map((x,j)=>`<button type="button" class="${x?"done":""}" data-att="${j}" data-attd="${k}" aria-pressed="${!!x}" aria-label="${escH(attName(j,d))} on ${escH(d.toLocaleDateString([],{day:"numeric",month:"long"}))}: ${x?"prayed":"not marked"}">${x?"✓":ATT_L[j]}</button>`).join("")}</span><span class="atn">${r.filter(Boolean).length}/5</span></div>`}
-  B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b></div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span></div><p class="small pwm" aria-live="polite"></p></div>
+  B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span></div><p class="small pwm" aria-live="polite"></p></div>
   <div class="atst"><div><b>${cs}</b><span>day streak (all five)</span></div><div><b>${bs}</b><span>best streak</span></div><div><b>${pct}%</b><span>last ${span} day${span===1?"":"s"}</span></div></div>
   <p class="small" style="margin:0 2px 8px">${sum(7)} of 35 prayers marked in the last 7 days. Tap a circle to mark a prayer; tap a past day’s circle to fix it (F Fajr · D Dhuhr · A ʿAṣr · M Maghrib · I ʿIshāʾ).</p>
   <h2 class="hjh">Previous days</h2>${rows}${N<360?`<button type="button" class="bm" id="attMore" style="margin-top:6px">Show 30 more days</button>`:""}
