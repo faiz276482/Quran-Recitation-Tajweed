@@ -1748,6 +1748,22 @@ function quranLinks(root){if(!root)return;
       f.append(tx.slice(last,m.index));const el=document.createElement("a");el.className="reflink";el.href="#surah-"+sn+"-"+a;el.textContent=m[0];f.append(el);last=m.index+m[0].length;hit=true}
     if(hit){f.append(tx.slice(last));tn.replaceWith(f)}}}
 function refLinks(root){refLinksH(root);quranLinks(root)}
+/* "← Back to …": after tapping a Quran or hadith reference link, a pill (and the browser's Back button) returns to the exact page, scroll position and opened sections the link came from */
+const RB=[];
+function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
+function rbRestore(r){let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
+function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
+  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
+function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
+function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
+  if(h===T.from){RB.pop();rbRestore(T);rbUpdate();return}
+  if(rbRel(h,T.to)){rbPill(T.label);return}RB.length=0;rbPill(null)}
+document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.closest("#rbPill");
+  if(pill){const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
+  const a=e.target.closest&&e.target.closest("a.reflink");if(!a||e.defaultPrevented||e.button)return;const to=a.getAttribute("href");if(!to||to[0]!=="#")return;
+  const from=location.hash||"#home";if(to===from)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
+  RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:lb||"where you were"});if(RB.length>20)RB.shift()},true);
+addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
 function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
@@ -2197,7 +2213,7 @@ const TZ_FIX={Calcutta:"Kolkata",Katmandu:"Kathmandu",Rangoon:"Yangon",Saigon:"H
 function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.split("/").pop().replace(/_/g," ");return TZ_FIX[c]||c}
 function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
-  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
+  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
   if(!off)drawWx(P)}
 function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");if(h)h.textContent=t;const x=$("hmLocT");if(x)x.textContent=hmLocText()};
   if(!navigator.geolocation){done();say("This browser can’t give your location.");return}

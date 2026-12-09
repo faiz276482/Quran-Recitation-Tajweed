@@ -154,7 +154,7 @@ body.tsbfull{overflow:hidden}
 .hmlist .hmu,.hmlist .hmd{flex:none;width:28px;height:28px;min-width:0;min-height:0;border-radius:8px;border:0;background:transparent;color:var(--ink);font-size:11px;opacity:.55;cursor:pointer;padding:0}
 #hmReset{display:block;margin:12px auto 0;font:inherit;font-size:13px;padding:6px 14px;border:0;background:transparent;color:var(--ink);opacity:.65;text-decoration:underline;cursor:pointer}
 .tdcard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0}
-.tdn{font-size:17px;display:flex;align-items:center;gap:6px}.tdd{margin-top:1px;font-size:13px}.tdh{margin-top:0;font-size:13px;opacity:.8}#tdMsg:empty{display:none}
+.tdlink{display:block;color:inherit;text-decoration:none}.tdn{font-size:17px;display:flex;align-items:center;gap:6px}.tdd{margin-top:1px;font-size:13px}.tdh{margin-top:0;font-size:13px;opacity:.8}#tdMsg:empty{display:none}
 .tdloc{flex:none;width:28px;height:28px;min-width:0;min-height:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;line-height:1;padding:0;cursor:pointer}
 .tdw{text-align:right;flex:none}.tdt{font:700 24px/1.1 system-ui,sans-serif}.tdw .small{font-size:12px}
 .pwcard{padding:9px 10px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0}.pwcard>.pwh{padding:0 4px 4px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pwsr{font-size:13px;opacity:.75}
@@ -182,10 +182,12 @@ body.tsbfull{overflow:hidden}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,transparent);outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:-3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:grab;color:var(--ink);text-align:center;padding:0 40px}
 .hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
+.rbpill{position:fixed;left:12px;bottom:18px;z-index:60;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 3px 12px #0005;cursor:pointer}
 </style>
 <section id="menuView" class="hide">
   <div class="top"><div><h1>Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div>
   <div class="mgrid" id="hmGrid" role="navigation" aria-label="Main menu">
+  <div id="ramBanBox" data-hs="banner"></div>
   <div id="tdBox" data-hs="today"></div>
   <div id="pwBox" data-hs="prayers"></div>
     <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
@@ -201,7 +203,6 @@ body.tsbfull{overflow:hidden}
     <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step-by-step guide</small></a>
     <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
     <a class="mt" href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
-  <div id="ramBanBox" data-hs="banner"></div>
   <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
     <p class="small" id="offS">Checking what is saved on this phone…</p>
@@ -3903,6 +3904,22 @@ function quranLinks(root){if(!root)return;
       f.append(tx.slice(last,m.index));const el=document.createElement("a");el.className="reflink";el.href="#surah-"+sn+"-"+a;el.textContent=m[0];f.append(el);last=m.index+m[0].length;hit=true}
     if(hit){f.append(tx.slice(last));tn.replaceWith(f)}}}
 function refLinks(root){refLinksH(root);quranLinks(root)}
+/* "← Back to …": after tapping a Quran or hadith reference link, a pill (and the browser's Back button) returns to the exact page, scroll position and opened sections the link came from */
+const RB=[];
+function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
+function rbRestore(r){let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
+function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
+  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
+function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
+function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
+  if(h===T.from){RB.pop();rbRestore(T);rbUpdate();return}
+  if(rbRel(h,T.to)){rbPill(T.label);return}RB.length=0;rbPill(null)}
+document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.closest("#rbPill");
+  if(pill){const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
+  const a=e.target.closest&&e.target.closest("a.reflink");if(!a||e.defaultPrevented||e.button)return;const to=a.getAttribute("href");if(!to||to[0]!=="#")return;
+  const from=location.hash||"#home";if(to===from)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
+  RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:lb||"where you were"});if(RB.length>20)RB.shift()},true);
+addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
 function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
@@ -4352,7 +4369,7 @@ const TZ_FIX={Calcutta:"Kolkata",Katmandu:"Kathmandu",Rangoon:"Yangon",Saigon:"H
 function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.split("/").pop().replace(/_/g," ");return TZ_FIX[c]||c}
 function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
-  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
+  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
   if(!off)drawWx(P)}
 function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");if(h)h.textContent=t;const x=$("hmLocT");if(x)x.textContent=hmLocText()};
   if(!navigator.geolocation){done();say("This browser can’t give your location.");return}

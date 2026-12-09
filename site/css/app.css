@@ -105,7 +105,7 @@ body.tsbfull{overflow:hidden}
 .hmlist .hmu,.hmlist .hmd{flex:none;width:28px;height:28px;min-width:0;min-height:0;border-radius:8px;border:0;background:transparent;color:var(--ink);font-size:11px;opacity:.55;cursor:pointer;padding:0}
 #hmReset{display:block;margin:12px auto 0;font:inherit;font-size:13px;padding:6px 14px;border:0;background:transparent;color:var(--ink);opacity:.65;text-decoration:underline;cursor:pointer}
 .tdcard{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0}
-.tdn{font-size:17px;display:flex;align-items:center;gap:6px}.tdd{margin-top:1px;font-size:13px}.tdh{margin-top:0;font-size:13px;opacity:.8}#tdMsg:empty{display:none}
+.tdlink{display:block;color:inherit;text-decoration:none}.tdn{font-size:17px;display:flex;align-items:center;gap:6px}.tdd{margin-top:1px;font-size:13px}.tdh{margin-top:0;font-size:13px;opacity:.8}#tdMsg:empty{display:none}
 .tdloc{flex:none;width:28px;height:28px;min-width:0;min-height:0;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;line-height:1;padding:0;cursor:pointer}
 .tdw{text-align:right;flex:none}.tdt{font:700 24px/1.1 system-ui,sans-serif}.tdw .small{font-size:12px}
 .pwcard{padding:9px 10px 8px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin:8px 0}.pwcard>.pwh{padding:0 4px 4px;font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pwsr{font-size:13px;opacity:.75}
@@ -133,6 +133,7 @@ body.tsbfull{overflow:hidden}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,transparent);outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:-3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:grab;color:var(--ink);text-align:center;padding:0 40px}
 .hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
+.rbpill{position:fixed;left:12px;bottom:18px;z-index:60;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 3px 12px #0005;cursor:pointer}
 
 
 header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
