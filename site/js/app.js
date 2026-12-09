@@ -2062,8 +2062,10 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
 const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
-function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));   /* keys the user has not placed yet: a new TILE goes right after the last tile, a new block goes last */
-  all.forEach(k=>{if(o.includes(k))return;if(k[0]==="t"){let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});if(at>=0){o.splice(at+1,0,k);return}}o.push(k)});return o}
+function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};
+  /* keys the user has not placed yet: a new TILE goes right after their last tile, a new block goes right below the tiles (after the last tile) */
+  miss.filter(k=>k[0]==="t").forEach(k=>{const at=last();o.splice(at>=0?at+1:o.length,0,k)});
+  let at=last();miss.filter(k=>k[0]!=="t").forEach(k=>{if(at>=0){o.splice(at+1,0,k);at++}else o.push(k)});return o}
 let HM_DEF=null;   /* the built-in order, captured from the markup before any reorder */
 function hmKey(e){return e.classList.contains("mt")?"t:"+e.getAttribute("href"):e.dataset.hs?"s:"+e.dataset.hs:""}
 function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
