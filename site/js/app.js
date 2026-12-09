@@ -1123,7 +1123,7 @@ function nzHijri(d){const S=nzSet(),x=new Date(d.getTime()+(+S.hijri||0)*864e5);
   try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(x).replace(/ AH$/,"")+" AH"}catch(e){return ""}}
 function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">Namaz</h1>
-  <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button></div>
+  <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button><button data-nztab="att" aria-pressed="false">✅ Attendance</button></div>
   <a class="givebn nzmore" href="#dua-s-prayers"><span class="gvcup" aria-hidden="true">🕌</span><span><b>More prayers</b><small>12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah…</small></span><span aria-hidden="true">→</span></a>
   <div id="nzBody"><p class="small"><span class="spin"></span> Loading prayer times…</p></div>`;
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>nzTab(b.dataset.nztab));
@@ -1143,7 +1143,7 @@ function nzNight(off){const S=nzSet(),t=nzTimes(nzDay(off)),n=nzTimes(nzDay(off+
 function nzPlaceHTML(){const P=nzPlace();
   return `<div class="panel nzplace"><div class="nzpl"><span>📍 <b>${escH(P?P.name:"No place yet")}</b>${P&&P.city?` <span class="small">· ${escH(P.tz)}</span>`:""}</span><span class="nzplb"><button class="bm" id="nzCityB" type="button">🔎 Other city</button>${P&&P.city?`<button class="bm" id="nzMine" type="button">📍 My location</button>`:""}</span></div>
    <div class="nzcs hide" id="nzCS"><form id="nzCF" class="row" style="gap:8px;margin-top:8px"><input id="nzCQ" type="search" placeholder="Type a city, e.g. Makkah" autocomplete="off" enterkeyhint="search" aria-label="City name"><button class="play" style="min-width:0" type="submit">Search</button></form><div id="nzCR" class="nzcr" aria-live="polite"></div>
-   <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is never sent. The times are then worked out on your phone.</p></div></div>`}
+   <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is not sent for this search. The times are worked out on your phone. (The home-screen weather does send your place’s coordinates, rounded to about 1 km, to Open-Meteo — hide it under ⚙ on the home screen.)</p></div></div>`}
 function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
   B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
   const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
@@ -1154,7 +1154,7 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
       R.innerHTML=L.map((x,i)=>`<button type="button" class="nzcb" data-i="${i}"><b>${escH(x.name)}</b> <span class="small">${escH([x.admin1,x.country].filter((v,k,a)=>v&&v!==x.name&&a.indexOf(v)===k).join(", "))}</span></button>`).join("");
       R.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];store.set("nz-place",{name:[x.name,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude,tz:x.timezone});redraw()})}
     catch(err){R.textContent="Couldn’t search — check your internet connection and try again."}}}
-function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (it stays on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
+function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
   $("nzLocB").onclick=()=>{const done=busyStart("Finding your location…");$("nzLocMsg").textContent="Finding your location…";
     navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);redraw()},
@@ -1338,8 +1338,8 @@ function nzAfterHTML(){return nzLegend()+`<p class="small">Say these after the s
  <div class="nzstep"><b>Āyat al-Kursī</b><p class="small">Whoever recites it after every obligatory prayer, nothing but death stands between him and Paradise — an-Nasāʾī (as-Sunan al-Kubrā), ṣaḥīḥ per al-Albānī (<a href="https://dorar.net/hadith/search?q=${encodeURIComponent("من قرأ آية الكرسي دبر كل صلاة مكتوبة")}" target="_blank" rel="noopener">verify on Dorar ↗</a>). ${nzQ(2,255,"Read Āyat al-Kursī")}</p></div>
  <div class="nzstep"><b>al-Muʿawwidhāt</b><p class="small">The Prophet ﷺ told ʿUqbah ibn ʿĀmir ؓ to recite them after every prayer (Abū Dāwūd 1523${nzGrade("muawwidhat")}). ${nzQ(112,0,"al-Ikhlāṣ")} · ${nzQ(113,0,"al-Falaq")} · ${nzQ(114,0,"an-Nās")}</p></div>
  ${nzDhikr("after5",{note:"the Prophet ﷺ told Muʿādh ؓ not to leave it after any prayer"})}${nzDhikr("af_tahlil10")}${nzDhikr("me_ilm",{note:"after the salām of Fajr"})}`}
-function nzTab(t){NZ.tab=t;document.querySelectorAll("#namazView .vt button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===["times","pray","after"].indexOf(t))));
-  if(t==="times"){renderNamazTimes();return}clearInterval(NZ.timer);$("nzBody").innerHTML=t==="pray"?nzPrayHTML():nzAfterHTML();refLinks($("nzBody"))}
+function nzTab(t){NZ.tab=t;document.querySelectorAll("#namazView .vt button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===["times","pray","after","att"].indexOf(t))));
+  if(t==="times"){renderNamazTimes();return}clearInterval(NZ.timer);if(t==="att"){renderAtt();return}$("nzBody").innerHTML=t==="pray"?nzPrayHTML():nzAfterHTML();refLinks($("nzBody"))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nzc]");if(!b)return;const max=+b.dataset.max,c=Math.min(max,(+b.dataset.c||0)+1);b.dataset.c=c===max&&b.classList.contains("done")?0:c;
   const v=+b.dataset.c;b.querySelector("b").textContent=v;b.classList.toggle("done",v>=max);if(v>=max){try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}}});
 /* Duas page and the extra duʿāʾ inside the prayer steps. Arabic from #nz-adhkar (copied from the hadith by the build). */
@@ -2055,26 +2055,29 @@ function ramBanHTML(){const O=occasion();
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply()}
+function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}}
 /* — Customize home: order + show/hide of the sections and the menu tiles (⚙ top right), saved in localStorage "home-cfg" — */
-const HM_SEC=[["banner","Ramaḍān / ʿĪd banner"],["menu","Menu tiles"],["offline","Use offline"],["install","Install the app"],["share","Share this app"],["report","Report an issue"],["coffee","Buy me a coffee"],["backup","Backup & move to another device"]];
+const HM_SEC=[["today","Date, Hijri date & weather"],["prayers","Today’s prayers"],["banner","Ramaḍān / ʿĪd banner"],["menu","Menu tiles"],["offline","Use offline"],["install","Install the app"],["share","Share this app"],["report","Report an issue"],["coffee","Buy me a coffee"],["backup","Backup & move to another device"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {s:c.s||[],hs:c.hs||[],t:c.t||[],ht:c.ht||[]}}
+/* a section or tile the user has never seen (added in an update) goes LAST in their arrangement; with no saved arrangement the built-in order is used */
+const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));all.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
 let HM_DEF=null;   /* the built-in tile order, captured before any user reorder */
 function hmTiles(){const L=[...document.querySelectorAll("#menuView .mgrid a")].map(el=>({k:el.getAttribute("href"),el,l:el.querySelector("b").textContent}));if(!HM_DEF)HM_DEF=L.map(x=>x.k);return HM_DEF.map(k=>L.find(x=>x.k===k)).filter(Boolean)}
 function homeApply(){const mv=$("menuView");if(!mv)return;const C=hmCfg(),tl=hmTiles(),nav=mv.querySelector(".mgrid"),end=mv.querySelector(".homeabout");
   hmOrder(C.t,tl.map(x=>x.k)).forEach(k=>{const x=tl.find(y=>y.k===k);nav.appendChild(x.el);x.el.classList.toggle("hmx",C.ht.includes(k))});
-  hmOrder(C.s,HM_SEC.map(x=>x[0])).forEach(k=>mv.querySelectorAll(`[data-hs="${k}"]`).forEach(e=>{mv.insertBefore(e,end);e.classList.toggle("hmx",C.hs.includes(k))}))}
-function hmRows(ul,items,order,hidden){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}><span class="hmh" aria-hidden="true">⠿</span><label><input type="checkbox"${hidden.includes(k)?"":" checked"}> ${escH(it[1])}</label><button type="button" class="hmu" aria-label="Move up">▲</button><button type="button" class="hmd" aria-label="Move down">▼</button></li>`}).join("")}
+  hmOrder(C.s,HM_SEC.map(x=>x[0])).forEach(k=>mv.querySelectorAll(`[data-hs="${k}"]`).forEach(e=>{mv.insertBefore(e,end);e.classList.toggle("hmx",C.hs.includes(k))}));
+  document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.hs.includes("weather")))}
+function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}>${sub?"":`<span class="hmh" aria-hidden="true">⠿</span>`}<label><input type="checkbox"${hidden.includes(k)?"":" checked"}> ${escH(it[1])}</label>${sub?"":`<button type="button" class="hmu" aria-label="Move up">▲</button><button type="button" class="hmd" aria-label="Move down">▼</button>`}</li>`}).join("")}
 function hmSave(){const rd=id=>{const L=[...document.querySelectorAll("#"+id+" li")];return [L.map(l=>l.dataset.k),L.filter(l=>!l.querySelector("input").checked).map(l=>l.dataset.k)]};
-  const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT");store.set("home-cfg",{s:s1,hs:h1,t:t1,ht:h2});homeApply()}
+  const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT"),[,h3]=rd("hmW");store.set("home-cfg",{s:s1,hs:h1.concat(h3),t:t1,ht:h2});homeApply();try{homeWidgets()}catch(e){}}
 function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><h3>Menu tiles</h3><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><ul class="hmlist" id="hmW" style="margin-top:6px"></ul><h3>Menu tiles</h3><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
   document.body.appendChild(sh);const C=hmCfg();
-  hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
+  hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmW"),HM_SUB,[],C.hs,1);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
   const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
   sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
-    if(t.id==="hmReset"){store.set("home-cfg",null);hmRows($("hmS"),HM_SEC,[],[]);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),[],[]);homeApply();return}
+    if(t.id==="hmReset"){store.set("home-cfg",null);hmRows($("hmS"),HM_SEC,[],[]);hmRows($("hmW"),HM_SUB,[],[],1);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),[],[]);homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
     else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
@@ -2087,6 +2090,66 @@ function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElemen
   const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hmCfg"))hmOpen()});
+/* — Prayer attendance (Namaz → Attendance) and the home widgets: date / Hijri / weather and today's prayers. Shown only once a place is set. — */
+const ATT={days:30,fail:0},ATT_K=["fajr","dhuhr","asr","maghrib","isha"],ATT_L=["F","D","A","M","I"];
+function attKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function attGet(){return store.get("nz-att")||{}}
+function attRow(key){const r=attGet()[key]||[];return ATT_K.map((_,i)=>r[i]?1:0)}
+function attToggle(key,i){const A=attGet(),r=attRow(key);r[i]=r[i]?0:1;if(r.some(Boolean))A[key]=r;else delete A[key];
+  const ks=Object.keys(A).sort();while(ks.length>800)delete A[ks.shift()];store.set("nz-att",A);try{navigator.vibrate&&r[i]&&navigator.vibrate(30)}catch(e){}}
+function attTimes(){if(!nzPlace()||!NZ.a)return null;try{return nzTimes(nzDay(0))}catch(e){return null}}
+function attInit(){if(!nzPlace())return Promise.resolve(null);if(NZ.a)return Promise.resolve(NZ.a);
+  if(ATT.fail&&Date.now()-ATT.fail<6e4)return Promise.resolve(null);
+  return nzLoad().then(a=>{NZ.a=a;return a}).catch(()=>{ATT.fail=Date.now();return null})}
+function attName(i,day){return i===1&&day.getDay()===5?"Jumuʿah":NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1]}
+function attCircles(){const day=nzDay(0),r=attRow(attKey(day)),t=attTimes(),now=new Date();let cur="";try{cur=t?t.currentPrayer():""}catch(e){}
+  return ATT_K.map((k,i)=>{const open=!t||now>=t[k],dn=r[i],st=dn?"done":open?"open":"lock",nm=attName(i,day);
+    return `<button type="button" class="pwc ${st}${cur===k&&!dn?" cur":""}" data-att="${i}" aria-pressed="${!!dn}" aria-label="${escH(nm)}${t?" "+nzT(t[k]):""}: ${dn?"prayed — tap to undo":open?"tap to mark as prayed":"not yet time"}"><span class="pwr">${dn?"✓":open?"":"🔒"}</span><b>${escH(nm)}</b><small>${t?nzT(t[k]):"&nbsp;"}</small></button>`}).join("")}
+function attMsg(btn,i){const t=attTimes(),m=btn.closest("[data-attbox]")&&btn.closest("[data-attbox]").querySelector(".pwm");if(m&&t)m.textContent=`${attName(i,nzDay(0))} time starts at ${nzT(t[ATT_K[i]])}.`}
+function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attBody"))attDraw()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-att]");if(!b)return;const i=+b.dataset.att;
+  if(b.classList.contains("lock")){attMsg(b,i);return}attToggle(b.dataset.attd||attKey(nzDay(0)),i);attRefresh()});
+function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().hs.includes("prayers"))return;
+  const n=attRow(attKey(nzDay(0))).filter(Boolean).length;
+  pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b></div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
+function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
+function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const full=k=>A[k]&&A[k].filter(Boolean).length===5,today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
+  let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){if(full(attKey(d))){run++;best=Math.max(best,run)}else run=0}
+  let cur=0;const d=new Date(today);if(!full(attKey(d)))d.setDate(d.getDate()-1);while(full(attKey(d))){cur++;d.setDate(d.getDate()-1)}return [cur,best]}
+function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=nzDay(0),A=attGet(),N=ATT.days,ks=Object.keys(A).sort();
+  const sum=n=>{let t=0;for(let i=0;i<n;i++){const d=new Date(day);d.setDate(d.getDate()-i);t+=(A[attKey(d)]||[]).filter(Boolean).length}return t};
+  const span=ks.length?Math.min(30,Math.round((day-new Date(ks[0]+"T12:00:00"))/864e5)+1):1,pct=Math.round(sum(30)*100/(span*5)),[cs,bs]=attStreaks(A),n=attRow(attKey(day)).filter(Boolean).length;
+  let rows="";for(let i=1;i<=N;i++){const d=new Date(day);d.setDate(d.getDate()-i);const k=attKey(d),r=attRow(k);
+    rows+=`<div class="atr"><span class="atd"><b>${escH(d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</b></span><span class="atdots">${r.map((x,j)=>`<button type="button" class="${x?"done":""}" data-att="${j}" data-attd="${k}" aria-pressed="${!!x}" aria-label="${escH(attName(j,d))} on ${escH(d.toLocaleDateString([],{day:"numeric",month:"long"}))}: ${x?"prayed":"not marked"}">${x?"✓":ATT_L[j]}</button>`).join("")}</span><span class="atn">${r.filter(Boolean).length}/5</span></div>`}
+  B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b></div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span></div><p class="small pwm" aria-live="polite"></p></div>
+  <div class="atst"><div><b>${cs}</b><span>day streak (all five)</span></div><div><b>${bs}</b><span>best streak</span></div><div><b>${pct}%</b><span>last ${span} day${span===1?"":"s"}</span></div></div>
+  <p class="small" style="margin:0 2px 8px">${sum(7)} of 35 prayers marked in the last 7 days. Tap a circle to mark a prayer; tap a past day’s circle to fix it (F Fajr · D Dhuhr · A ʿAṣr · M Maghrib · I ʿIshāʾ).</p>
+  <h2 class="hjh">Previous days</h2>${rows}${N<360?`<button type="button" class="bm" id="attMore" style="margin-top:6px">Show 30 more days</button>`:""}
+  <div class="panel small" style="margin-top:12px"><p style="margin:0">Prayer is prescribed for the believers at fixed times (an-Nisāʾ 4:103). This is only a private reminder for you — the marks stay on this phone (and in Backup), and are never sent anywhere.</p><button type="button" class="bm" id="attClr" style="margin-top:8px">Clear my attendance history</button></div>`;
+  refLinks(B);const m=$("attMore");if(m)m.onclick=()=>{ATT.days+=30;attDraw()};const c=$("attClr");if(c)c.onclick=()=>{if(confirm("Clear all your prayer attendance marks on this phone?")){store.set("nz-att",null);attDraw()}}}
+/* weather: Open-Meteo forecast (current conditions), the place's coordinates rounded to 2 decimals; cached 30 min */
+const WX={0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],45:["Fog","🌫️"],48:["Freezing fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌦️"],56:["Freezing drizzle","🌧️"],57:["Freezing drizzle","🌧️"],61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],66:["Freezing rain","🌧️"],67:["Freezing rain","🌧️"],71:["Light snow","🌨️"],73:["Snow","🌨️"],75:["Heavy snow","❄️"],77:["Snow grains","🌨️"],80:["Rain showers","🌦️"],81:["Rain showers","🌦️"],82:["Violent rain showers","⛈️"],85:["Snow showers","🌨️"],86:["Snow showers","🌨️"],95:["Thunderstorm","⛈️"],96:["Thunderstorm, hail","⛈️"],99:["Thunderstorm, hail","⛈️"]};
+async function wxGet(P){const key=P.lat.toFixed(2)+","+P.lon.toFixed(2),c=store.get("wx-cache");if(c&&c.k===key&&Date.now()-c.t<18e5)return c;
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${P.lat.toFixed(2)}&longitude=${P.lon.toFixed(2)}&current=temperature_2m,weather_code,is_day`);if(!r.ok)throw 0;
+    const j=(await r.json()).current,n={k:key,t:Date.now(),T:j.temperature_2m,c:j.weather_code,d:j.is_day};store.set("wx-cache",n);return n}catch(e){return c&&c.k===key?Object.assign({},c,{old:1}):null}}
+async function drawWx(P){const c=await wxGet(P),w=$("tdW");if(!w)return;
+  if(!c||typeof c.T!=="number"){w.innerHTML=`<span class="small">Weather unavailable</span>`;return}
+  const x=WX[c.c]||["",""],ic=!c.d&&(c.c===0||c.c===1)?"🌙":x[1];w.innerHTML=`<div class="tdt">${c.T.toFixed(1)}°C</div><div class="small">${ic} ${escH(x[0])}${c.old?" · offline":""}</div>`}
+const TZ_FIX={Calcutta:"Kolkata",Katmandu:"Kathmandu",Rangoon:"Yangon",Saigon:"Ho Chi Minh City",Dacca:"Dhaka"};
+function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.split("/").pop().replace(/_/g," ");return TZ_FIX[c]||c}
+function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().hs.includes("today"))return;
+  const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().hs.includes("weather");
+  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
+  if(!off)drawWx(P)}
+function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}};
+  if(!navigator.geolocation){done();say("This browser can’t give your location.");return}
+  navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))},
+    e=>{done();say(e.code===1?"Location permission was denied — allow it for this site in your browser settings.":"Couldn’t get your location — check that location is on and try again.")},{timeout:20000,maximumAge:0})}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
+/* both widgets stay hidden until a place is set (own location or a chosen city) */
+function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().hs.includes("prayers")){drawPray();return}attInit().then(()=>drawPray())}
+setInterval(()=>{const mv=$("menuView");if(mv&&!mv.classList.contains("hide")&&$("pwBox")&&$("pwBox").firstChild&&!document.hidden)drawPray()},3e4);
+document.addEventListener("visibilitychange",()=>{const mv=$("menuView");if(!document.hidden&&mv&&!mv.classList.contains("hide"))try{homeWidgets()}catch(e){}});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
@@ -2859,7 +2922,7 @@ $("hm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)re
 if(!$("home").classList.contains("hide"))renderList();
 
 /* backup: export / import everything this app keeps in the browser */
-const BK_SKIP=["urj-"];
+const BK_SKIP=["urj-","wx-"];
 function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!BK_SKIP.some(p=>key.startsWith(p)))d[key]=localStorage.getItem(key)}}catch(e){}return d}
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};
