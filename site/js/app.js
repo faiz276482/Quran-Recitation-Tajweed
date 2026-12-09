@@ -2065,15 +2065,19 @@ function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;document.body.classLi
     r.innerHTML=`<div class="tsbtop"><a class="back" href="#home" aria-label="Home">←</a><h1>📿 Tasbīḥ</h1><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></div>
      <div class="tsbinfo"><span>Target: <b data-tsbv="target"></b></span><span>Total count: <b data-tsbv="total"></b></span></div>
      ${tsbDhikr()}
-     <div class="tsbdev"><div class="tsblcd" data-tsbv="lcd" role="img"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
-      <div class="tsbrow"><button class="tsbic" data-tsb="undo" aria-label="Undo the last count">↶</button><button class="tsbic" data-tsb="reset" aria-label="Reset this round to 0">↻</button></div>
+     <div class="tsbdev"><svg class="tsbsvg" viewBox="0 0 285 347" aria-hidden="true"><defs><linearGradient id="tsbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8f70"/><stop offset=".55" stop-color="#1f6a50"/><stop offset="1" stop-color="#0f3d2d"/></linearGradient><linearGradient id="tsbH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+      <path d="M142 0C205 0 256 30 275 82C290 122 288 152 279 192C271 226 262 252 250 282C236 319 205 347 142 347C80 347 49 319 35 282C23 252 14 226 6 192C-3 152 -5 122 10 82C29 30 80 0 142 0Z" fill="url(#tsbG)"/>
+      <path d="M142 0C205 0 256 30 275 82C290 122 288 152 279 192C271 226 262 252 250 282C236 319 205 347 142 347C80 347 49 319 35 282C23 252 14 226 6 192C-3 152 -5 122 10 82C29 30 80 0 142 0Z" fill="url(#tsbH)"/>
+      <path d="M142 6C200 6 249 34 268 84" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="tsblcd" data-tsbv="lcd" role="img"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
+      <button class="tsbic u" data-tsb="undo" aria-label="Undo the last count">↶</button><button class="tsbic r" data-tsb="reset" aria-label="Reset this round to 0">↻</button>
       <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>`}
   refLinks(r);tsbUpd()}
 function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`);
   q("total").forEach(e=>e.textContent=S.total);q("target").forEach(e=>e.textContent=S.target);q("count").forEach(e=>e.textContent=S.count);
   const s=String(S.count);q("lcd").forEach(e=>{e.innerHTML=tsbSeg(S.count);e.setAttribute("aria-label",String(S.count))});
   q("bar").forEach(e=>e.style.width=Math.min(100,S.count/S.target*100)+"%");
-  q("msg").forEach(e=>e.textContent=S.count>=S.target?"✓ Target reached — tap to start another round":(S.rounds?`Round ${S.rounds+1}`:""))}
+  q("msg").forEach(e=>e.textContent=S.count>=S.target?"✓ Target reached":(S.rounds?`Round ${S.rounds+1}`:""))}
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
   if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
