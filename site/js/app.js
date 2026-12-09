@@ -2071,7 +2071,8 @@ function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
 /* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
 function tsbMaxH(){return Math.max(140,Math.round(innerHeight*.68))}
-function tsbVars(){const h=Math.min(tsbMaxH(),Math.max(90,Math.round(+TSB.dh||250)));return `--tsbh:${h}px`}
+function tsbVars(){const h=Math.min(tsbMaxH(),Math.max(90,Math.round(+TSB.dh||250)));if(!TSB.dhikr||!nzd()[TSB.dhikr])return `--tsbh:84px;--tsbmax:400px`;   /* no dhikr chosen: the box is small, so the counter gets the room */
+  return `--tsbh:${h}px`}
 function tsbDhikr(){const S=TSB,k=S.dhikr,x=k&&nzd()[k];
   if(!x)return `<div class="panel tsbdh" style="height:auto"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
   let h=nzDhikr(k,{n:0,nolink:1});const m=h.match(/<div class="hdplay">[\s\S]*?<\/div>/);
