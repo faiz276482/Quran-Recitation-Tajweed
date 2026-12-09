@@ -2042,7 +2042,7 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0);let ram=
   $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
-function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",size:3,hist:[]},store.get("tsb")||{})}
+function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
 function tsbSave(){store.set("tsb",TSB)}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
@@ -2052,21 +2052,29 @@ const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7
 function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
 /* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
-const TSB_SZ={f:[.85,1,1.15,1.3,1.5],d:[20,26,32,38,46],w:[300,270,240,210,180]};
-function tsbVars(){const i=Math.min(5,Math.max(1,+TSB.size||3))-1;return `--tsbf:${TSB_SZ.f[i]};--tsbd:${TSB_SZ.d[i]};--tsbw:${TSB_SZ.w[i]}px`}
+function tsbMaxH(){return Math.max(140,Math.round(innerHeight*.68))}
+function tsbVars(){const h=Math.min(tsbMaxH(),Math.max(90,Math.round(+TSB.dh||250)));return `--tsbh:${h}px`}
 function tsbDhikr(){const S=TSB,k=S.dhikr,x=k&&nzd()[k];
-  if(!x)return `<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
+  if(!x)return `<div class="panel tsbdh" style="height:auto"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
   let h=nzDhikr(k,{n:0,nolink:1});const m=h.match(/<div class="hdplay">[\s\S]*?<\/div>/);
   if(m){/* share and play buttons go to the top of the dhikr, above the text */
     const bar=m[0].replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"");
     h=h.replace(m[0],"").replace('<p class="nzar"',bar+'<p class="nzar"')}
-  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b><span class="tsbsz"><button class="bm" data-tsb="szm" aria-label="Smaller dhikr, bigger counter">A−</button><button class="bm" data-tsb="szp" aria-label="Bigger dhikr, smaller counter">A+</button><button class="bm" data-tsb="list">Change</button></span></div>${h}</div>`}
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b><button class="bm" data-tsb="list">Change</button></div><div class="tsbdbody">${h}</div><div class="tsbgrip" role="separator" aria-label="Drag to make the dhikr box taller or shorter" title="Drag to resize"></div></div>`}
+/* drag the grip under the dhikr box (like a text area): the box gets taller or shorter and the counter takes what is left */
+let TSB_DRAG=null;
+$("toolView").addEventListener("pointerdown",e=>{const g=e.target.closest(".tsbgrip");if(!g||!TSB)return;e.preventDefault();
+  TSB_DRAG={y:e.clientY,h:g.parentNode.getBoundingClientRect().height,id:e.pointerId,g};try{g.setPointerCapture(e.pointerId)}catch(_){}});
+$("toolView").addEventListener("pointermove",e=>{if(!TSB_DRAG||e.pointerId!==TSB_DRAG.id)return;
+  TSB.dh=Math.min(tsbMaxH(),Math.max(90,TSB_DRAG.h+e.clientY-TSB_DRAG.y));$("tsbRoot").style.setProperty("--tsbh",Math.round(TSB.dh)+"px")});
+const tsbDragEnd=e=>{if(TSB_DRAG&&e.pointerId===TSB_DRAG.id){TSB_DRAG=null;tsbSave()}};
+$("toolView").addEventListener("pointerup",tsbDragEnd);$("toolView").addEventListener("pointercancel",tsbDragEnd);
 function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style",tsbVars());document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
     r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
      ${tsbDhikr()}
      <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
-     <div class="tsbfsb"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset">↻ Reset</button></div></div>`}
+     <div class="tsbfsb tsbfsr"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset" aria-label="Reset this round to 0">↻ Reset</button><button data-tsb="rtotal" aria-label="Reset the total count">⟲ Reset total</button></div></div>`}
   else{
     r.innerHTML=`<div class="tsbtop"><a class="back" href="#home" aria-label="Home">←</a><h1>📿 Tasbīḥ</h1><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></div>
      <div class="tsbinfo"><span>Target: <b data-tsbv="target"></b></span><span>Total count: <b data-tsbv="total"></b></span></div>
@@ -2094,7 +2102,6 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
   if(a==="rtotal"){if(confirm("Reset the total count to 0?")){tsbPush();S.total=0;tsbSave();tsbUpd()}return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
-  if(a==="szm"||a==="szp"){S.size=Math.min(5,Math.max(1,(+S.size||3)+(a==="szp"?1:-1)));tsbSave();tsbDraw();return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
