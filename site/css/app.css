@@ -84,7 +84,7 @@ body.tsbfull{overflow:hidden}
 .tsbsh{position:fixed;left:0;right:0;bottom:0;z-index:96;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 .tsbpre{display:flex;flex-wrap:wrap;gap:8px}.tsbpre button[aria-pressed=true],.tsbit.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .tsbit{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;text-align:left;margin:4px 0;padding:8px 12px;height:auto}.tsbih{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tsbar{font:17px/1.7 "Amiri Quran",Amiri,serif;font-weight:400}.tsben{font-size:12px;font-weight:400;opacity:.8;line-height:1.35}.tsbit.on .small{color:inherit}.tsbgh{font-size:14px;margin:12px 2px 2px;color:var(--mute)}
-.mgrid a{position:relative}
+.mgrid>a.mt{position:relative}
 .ramban{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card));text-decoration:none;color:var(--ink)}
 .ramban .rbn{flex:none;min-width:56px;height:56px;padding:0 6px;box-sizing:border-box;border-radius:28px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font:700 24px/1 ui-monospace,Menlo,Consolas,monospace}
 .ramban b{display:block;font-size:15px;line-height:1.3}.ramban small{display:block;opacity:.75;font-size:12px;margin-top:2px}.ramban>span:nth-child(2){flex:1}
@@ -122,9 +122,14 @@ body.tsbfull{overflow:hidden}
 .atdots{display:flex;gap:5px}.atdots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 12px/1 system-ui,sans-serif;padding:0;cursor:pointer}.atdots button.done{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 #namazView .vt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;border-radius:22px}#namazView .vt button{padding:0 10px;white-space:nowrap}
 .hmbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:8px 0;border-radius:14px;background:var(--acc);color:var(--accInk);font-size:14px}.hmbar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
-#menuView.hmedit .mgrid a{touch-action:none;user-select:none;-webkit-user-select:none;outline:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:-4px}
-#menuView.hmedit .mgrid a.hmx{display:flex!important;opacity:.4}#menuView.hmedit .mgrid a.hmdrag{opacity:.55;outline-style:solid}
-.hmtg{position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
+#hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmGrid .ramban,#hmGrid .tdcard,#hmGrid .pwcard{margin:0}#hmInstall:not(:has(>:not([hidden]))){display:none}
+#hmGrid>.hmnw{position:relative}#hmGrid>.hmnw::after{content:"NEW";position:absolute;top:6px;right:6px;z-index:3;pointer-events:none;font:700 10px/1 system-ui,sans-serif;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:var(--acc);color:var(--accInk)}
+#hmGrid>.hmnw:not(.mt)::after{top:-8px;right:14px}
+#menuView.hmedit .mgrid>*{position:relative;user-select:none;-webkit-user-select:none}
+#menuView.hmedit .mgrid>a.mt{touch-action:none;outline:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:-4px}
+#menuView.hmedit .mgrid>.hmx{display:block!important;opacity:.4}#menuView.hmedit .mgrid>a.mt.hmx{display:flex!important}#menuView.hmedit .mgrid>.hmdrag{opacity:.55}
+.hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,transparent);outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:-3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:grab;color:var(--ink);text-align:center;padding:0 40px}
+.hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
 
 
@@ -259,8 +264,8 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .zkrow input{width:9em;min-height:40px;font-size:16px;padding:4px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.zkrow select{min-height:40px}.zkrow:has(select){flex-wrap:wrap}.zkrow:has(select) span{flex-basis:100%}
 .zkline,.zkdue{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.zkdue{font-size:20px;border:0;color:#2e9e6a}.zkdue.none{color:var(--mute);font-size:17px}
 .offl{margin:10px 0 0;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.offl p{margin:4px 0}.offh{margin:8px 0 0;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.offh summary{cursor:pointer;font-weight:600;font-size:14px}.offbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0}.offbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 8px}
-.mgrid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;min-height:112px}
-.mgrid a:active{transform:scale(.97)}.mgrid .mi{font-size:30px;line-height:1.2}.mgrid b{font-size:15px;line-height:1.2}.mgrid small{font-size:12px;opacity:.7;line-height:1.2}.mgrid small.soon{opacity:1;color:var(--acc);font-weight:600}
+.mgrid>a.mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px;min-height:112px}
+.mgrid>a.mt:active{transform:scale(.97)}.mgrid>a.mt .mi{font-size:30px;line-height:1.2}.mgrid>a.mt b{font-size:15px;line-height:1.2}.mgrid>a.mt small{font-size:12px;opacity:.7;line-height:1.2}.mgrid>a.mt small.soon{opacity:1;color:var(--acc);font-weight:600}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}.spin.big{width:38px;height:38px;border-width:4px;color:var(--acc)}
 @keyframes spin{to{transform:rotate(360deg)}}
 #busyPill{position:fixed;left:50%;top:10px;transform:translate(-50%,-80px);z-index:60;display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.25);transition:transform .2s;pointer-events:none}

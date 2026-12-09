@@ -2056,28 +2056,44 @@ function ramBanHTML(){const O=occasion();
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
 function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}}
-/* — Customize home: order + show/hide of the sections and the menu tiles (⚙ top right), saved in localStorage "home-cfg" — */
-const HM_SEC=[["today","Date, Hijri date & weather"],["prayers","Today’s prayers"],["banner","Ramaḍān / ʿĪd banner"],["menu","Menu tiles"],["offline","Use offline"],["install","Install the app"],["share","Share this app"],["report","Report an issue"],["coffee","Buy me a coffee"],["backup","Backup & move to another device"]];
-function hmCfg(){const c=store.get("home-cfg")||{};return {s:c.s||[],hs:c.hs||[],t:c.t||[],ht:c.ht||[]}}
-/* a section or tile the user has never seen (added in an update) goes LAST in their arrangement; with no saved arrangement the built-in order is used */
+/* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
+   Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
+   Anything the user has not seen yet (added by an update) goes LAST in their arrangement; with nothing saved the markup order is used. — */
+const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
+function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
 function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));all.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
-let HM_DEF=null;   /* the built-in tile order, captured before any user reorder */
-function hmTiles(){const L=[...document.querySelectorAll("#menuView .mgrid a")].map(el=>({k:el.getAttribute("href"),el,l:el.querySelector("b").textContent}));if(!HM_DEF)HM_DEF=L.map(x=>x.k);return HM_DEF.map(k=>L.find(x=>x.k===k)).filter(Boolean)}
-function homeApply(){const mv=$("menuView");if(!mv)return;const C=hmCfg(),tl=hmTiles(),nav=mv.querySelector(".mgrid"),end=mv.querySelector(".homeabout");
-  hmOrder(C.t,tl.map(x=>x.k)).forEach(k=>{const x=tl.find(y=>y.k===k);nav.appendChild(x.el);x.el.classList.toggle("hmx",C.ht.includes(k))});
-  hmOrder(C.s,HM_SEC.map(x=>x[0])).forEach(k=>mv.querySelectorAll(`[data-hs="${k}"]`).forEach(e=>{mv.insertBefore(e,end);e.classList.toggle("hmx",C.hs.includes(k))}));
-  document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.hs.includes("weather")))}
+let HM_DEF=null;   /* the built-in order, captured from the markup before any reorder */
+function hmKey(e){return e.classList.contains("mt")?"t:"+e.getAttribute("href"):e.dataset.hs?"s:"+e.dataset.hs:""}
+function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
+  [...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;if(!M[k]){M[k]={k,els:[],l:k[0]==="t"?((e.querySelector(".mi")||{}).textContent||"")+" "+((e.querySelector("b")||{}).textContent||""):(HM_SEC[k.slice(2)]||k.slice(2))};ord.push(k)}M[k].els.push(e)});
+  if(!HM_DEF)HM_DEF=ord.slice();return {M,ord:HM_DEF.filter(k=>M[k]).concat(ord.filter(k=>!HM_DEF.includes(k)))}}
+/* "NEW" tags. home-seen = {k:[every item the user already knows], n:[items still tagged NEW]}.
+   A brand-new visitor (nothing in localStorage but the app's own start-up keys) knows everything, so no tags. A returning user from before this feature knows only
+   the HM_BASE items (what the live site had), so what an update adds is tagged. After later updates, any item not in k is tagged, placed LAST and its position saved.
+   The tag stays until the user opens that item once. */
+const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
+const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg"];
+function hmSeenInit(all){let S=store.get("home-seen");
+  if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
+  if(!Array.isArray(S.n))S.n=[];
+  const fresh=all.filter(k=>!S.k.includes(k));
+  if(fresh.length){const C=hmCfg();S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);store.set("home-cfg",{o:hmOrder(C.o.length?C.o:all.filter(k=>!fresh.includes(k)),all),h:C.h})}
+  store.set("home-seen",S);return S}
+function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.remove("hmnw");if(S&&Array.isArray(S.n)&&S.n.includes(k)){S.n=S.n.filter(x=>x!==k);store.set("home-seen",S)}}
+function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
+  hmOrder(C.o,ord).forEach(k=>M[k].els.forEach(e=>{g.appendChild(e);e.classList.toggle("hmx",C.h.includes(k));e.classList.toggle("hmnw",S.n.includes(k))}));
+  document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.h.includes("weather")))}
 function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}>${sub?"":`<span class="hmh" aria-hidden="true">⠿</span>`}<label><input type="checkbox"${hidden.includes(k)?"":" checked"}> ${escH(it[1])}</label>${sub?"":`<button type="button" class="hmu" aria-label="Move up">▲</button><button type="button" class="hmd" aria-label="Move down">▼</button>`}</li>`}).join("")}
-function hmSave(){const rd=id=>{const L=[...document.querySelectorAll("#"+id+" li")];return [L.map(l=>l.dataset.k),L.filter(l=>!l.querySelector("input").checked).map(l=>l.dataset.k)]};
-  const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT"),[,h3]=rd("hmW");store.set("home-cfg",{s:s1,hs:h1.concat(h3),t:t1,ht:h2});homeApply();try{homeWidgets()}catch(e){}}
+function hmSave(){const L=[...document.querySelectorAll("#hmL li")],W=[...document.querySelectorAll("#hmW li")],off=l=>!l.querySelector("input").checked;
+  store.set("home-cfg",{o:L.map(l=>l.dataset.k),h:L.filter(off).map(l=>l.dataset.k).concat(W.filter(off).map(l=>l.dataset.k))});homeApply();try{homeWidgets()}catch(e){}}
+function hmFill(C){const {M,ord}=hmItems();hmRows($("hmL"),ord.map(k=>[k,M[k].l]),C.o,C.h);hmRows($("hmW"),HM_SUB,[],C.h,1)}
 function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><ul class="hmlist" id="hmW" style="margin-top:6px"></ul><h3>Menu tiles</h3><button type="button" id="hmTiles" style="font:inherit;font-weight:700;width:100%;padding:11px;margin:0 0 8px;border-radius:12px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer">↕ Drag the tiles on the home screen</button><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
-  document.body.appendChild(sh);const C=hmCfg();
-  hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmW"),HM_SUB,[],C.hs,1);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Everything on the home screen is one list: drag ⠿ (or use ▲ ▼) to move a tile, banner or widget anywhere — even between two tiles. Untick to hide. Saved on this phone.</p><button type="button" id="hmTiles" style="font:inherit;font-weight:700;width:100%;padding:11px;margin:10px 0 4px;border-radius:12px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer">↕ Drag items on the home screen</button><h3>Home screen, top to bottom</h3><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:6px"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  document.body.appendChild(sh);hmFill(hmCfg());
   const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
   sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
-    if(t.id==="hmReset"){store.set("home-cfg",null);hmRows($("hmS"),HM_SEC,[],[]);hmRows($("hmW"),HM_SUB,[],[],1);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),[],[]);homeApply();try{homeWidgets()}catch(e){}return}
+    if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
     else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
@@ -2089,31 +2105,40 @@ function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElemen
     const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
   const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
-/* drag the menu tiles straight on the home screen (opened from the Customize sheet) */
+/* drag tiles AND blocks straight on the home screen (opened from the Customize sheet) */
 const HMED={on:false,drag:null};
-function hmTilesSave(){const L=[...document.querySelectorAll("#menuView .mgrid a")],C=hmCfg();store.set("home-cfg",{s:C.s,hs:C.hs,t:L.map(a=>a.getAttribute("href")),ht:L.filter(a=>a.classList.contains("hmx")).map(a=>a.getAttribute("href"))})}
-function hmEdit(on){const mv=$("menuView");if(!mv)return;HMED.on=on;mv.classList.toggle("hmedit",on);
-  const old=$("hmBar");if(old)old.remove();mv.querySelectorAll(".hmtg").forEach(x=>x.remove());
+function hmGridSave(){const g=$("hmGrid"),C=hmCfg(),ks=[],hs=[];[...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;if(!ks.includes(k))ks.push(k);if(e.classList.contains("hmx")&&!hs.includes(k))hs.push(k)});
+  store.set("home-cfg",{o:ks,h:hs.concat(C.h.includes("weather")?["weather"]:[])})}
+function hmEdit(on){const mv=$("menuView"),g=$("hmGrid");if(!mv||!g)return;HMED.on=on;mv.classList.toggle("hmedit",on);
+  const old=$("hmBar");if(old)old.remove();mv.querySelectorAll(".hmtg,.hmov").forEach(x=>x.remove());
   if(!on){document.removeEventListener("keydown",hmEsc);return}
-  const bar=document.createElement("div");bar.className="hmbar";bar.id="hmBar";bar.innerHTML=`<span>Drag a tile to move it · ✕ hides it, ＋ shows it again</span><button type="button" id="hmEdDone">Done</button>`;
-  mv.insertBefore(bar,mv.querySelector(".mgrid"));
-  mv.querySelectorAll(".mgrid a").forEach(a=>{const t=document.createElement("button");t.type="button";t.className="hmtg";t.setAttribute("aria-label","Hide or show this tile");t.textContent=a.classList.contains("hmx")?"＋":"✕";a.appendChild(t)});
+  const bar=document.createElement("div");bar.className="hmbar";bar.id="hmBar";bar.innerHTML=`<span>Drag any tile, banner or widget to move it · ✕ hides it, ＋ shows it again</span><button type="button" id="hmEdDone">Done</button>`;
+  mv.insertBefore(bar,g);const {M}=hmItems();
+  [...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;
+    const inert=e.matches(":empty,.hide,[hidden]")||(e.id==="hmInstall"&&![...e.children].some(c=>!c.hidden));if(inert)return;
+    if(!e.classList.contains("mt")){const o=document.createElement("span");o.className="hmov";o.textContent=M[k]?M[k].l:k;e.appendChild(o)}
+    const t=document.createElement("button");t.type="button";t.className="hmtg";t.setAttribute("aria-label","Hide or show this item");t.textContent=e.classList.contains("hmx")?"＋":"✕";e.appendChild(t)});
   document.addEventListener("keydown",hmEsc);bar.scrollIntoView({block:"start",behavior:"smooth"})}
 function hmEsc(e){if(e.key==="Escape")hmEdit(false)}
-document.addEventListener("click",e=>{
-  if(e.target.closest&&e.target.closest("#hmCfg")){hmOpen();return}
-  if(e.target.closest&&e.target.closest("#hmEdDone")){hmEdit(false);return}
-  if(e.target.closest&&e.target.closest("#hmTiles")){const sh=$("hmSheet");if(sh)sh.remove();hmEdit(true);return}
-  if(!HMED.on)return;const tg=e.target.closest&&e.target.closest(".hmtg");
-  if(tg){e.preventDefault();e.stopPropagation();const a=tg.closest("a");a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmTilesSave();return}
-  if(e.target.closest&&e.target.closest("#menuView .mgrid a")){e.preventDefault();e.stopPropagation()}},true);
-document.addEventListener("pointerdown",e=>{if(!HMED.on)return;const a=e.target.closest&&e.target.closest("#menuView .mgrid a");if(!a||e.target.closest(".hmtg"))return;
-  HMED.drag=a;a.classList.add("hmdrag");try{a.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+document.addEventListener("click",e=>{const T=e.target&&e.target.closest?e.target:null;if(!T)return;
+  if(T.closest("#hmCfg")){hmOpen();return}
+  if(T.closest("#hmEdDone")){hmEdit(false);return}
+  if(T.closest("#hmTiles")){const sh=$("hmSheet");if(sh)sh.remove();hmEdit(true);return}
+  if(!HMED.on){const it=T.closest("#hmGrid>.hmnw");if(it)hmMarkSeen(it);return}
+  const tg=T.closest(".hmtg");
+  if(tg){e.preventDefault();e.stopPropagation();const a=tg.parentNode;a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmGridSave();return}
+  if(T.closest("#hmGrid>*")){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("pointerdown",e=>{if(!HMED.on||!e.target.closest||e.target.closest(".hmtg"))return;const it=e.target.closest("#hmGrid>*");if(!it)return;
+  HMED.drag=it;it.classList.add("hmdrag");try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
 document.addEventListener("pointermove",e=>{const d=HMED.drag;if(!d)return;d.style.pointerEvents="none";const el=document.elementFromPoint(e.clientX,e.clientY);d.style.pointerEvents="";
-  const o=el&&el.closest&&el.closest("#menuView .mgrid a");if(o&&o!==d){const r=o.getBoundingClientRect(),after=e.clientY>r.bottom-r.height*.35||(e.clientY>r.top+r.height*.35&&e.clientX>r.left+r.width/2);o.parentNode.insertBefore(d,after?o.nextSibling:o)}
+  const o=el&&el.closest&&el.closest("#hmGrid>*");
+  if(o&&o!==d){const r=o.getBoundingClientRect(),wide=!o.classList.contains("mt")||!d.classList.contains("mt"),
+      after=wide?e.clientY>r.top+r.height/2:(e.clientY>r.bottom-r.height*.35||(e.clientY>r.top+r.height*.35&&e.clientX>r.left+r.width/2)),ref=after?o.nextSibling:o;
+    if(ref!==d&&ref!==d.nextSibling)o.parentNode.insertBefore(d,ref)}
   if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14)});
-const hmDrop=()=>{const d=HMED.drag;if(!d)return;d.classList.remove("hmdrag");HMED.drag=null;hmTilesSave()};
+const hmDrop=()=>{const d=HMED.drag;if(!d)return;d.classList.remove("hmdrag");HMED.drag=null;hmGridSave()};
 document.addEventListener("pointerup",hmDrop);document.addEventListener("pointercancel",hmDrop);
+try{hmSeenInit(hmItems().ord)}catch(e){}
 /* — Prayer attendance (Namaz → Attendance) and the home widgets: date / Hijri / weather and today's prayers. Shown only once a place is set. — */
 const ATT={days:30,fail:0},ATT_K=["fajr","dhuhr","asr","maghrib","isha"],ATT_L=["F","D","A","M","I"];
 function attKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -2133,7 +2158,7 @@ function attMsg(btn,i){const t=attTimes(),m=btn.closest("[data-attbox]")&&btn.cl
 function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attBody"))attDraw()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-att]");if(!b)return;const i=+b.dataset.att;
   if(b.classList.contains("lock")){attMsg(b,i);return}attToggle(b.dataset.attd||attKey(nzDay(0)),i);attRefresh()});
-function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().hs.includes("prayers"))return;
+function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
   const n=attRow(attKey(nzDay(0))).filter(Boolean).length;
   pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b></div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
 function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
@@ -2161,8 +2186,8 @@ async function drawWx(P){const c=await wxGet(P),w=$("tdW");if(!w)return;
   const x=WX[c.c]||["",""],ic=!c.d&&(c.c===0||c.c===1)?"🌙":x[1];w.innerHTML=`<div class="tdt">${c.T.toFixed(1)}°C</div><div class="small">${ic} ${escH(x[0])}${c.old?" · offline":""}</div>`}
 const TZ_FIX={Calcutta:"Kolkata",Katmandu:"Kathmandu",Rangoon:"Yangon",Saigon:"Ho Chi Minh City",Dacca:"Dhaka"};
 function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.split("/").pop().replace(/_/g," ");return TZ_FIX[c]||c}
-function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().hs.includes("today"))return;
-  const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().hs.includes("weather");
+function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
+  const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
   box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
   if(!off)drawWx(P)}
 function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}};
@@ -2171,7 +2196,7 @@ function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{c
     e=>{done();say(e.code===1?"Location permission was denied — allow it for this site in your browser settings.":"Couldn’t get your location — check that location is on and try again.")},{timeout:20000,maximumAge:0})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
 /* both widgets stay hidden until a place is set (own location or a chosen city) */
-function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().hs.includes("prayers")){drawPray();return}attInit().then(()=>drawPray())}
+function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
 setInterval(()=>{const mv=$("menuView");if(mv&&!mv.classList.contains("hide")&&$("pwBox")&&$("pwBox").firstChild&&!document.hidden)drawPray()},3e4);
 document.addEventListener("visibilitychange",()=>{const mv=$("menuView");if(!document.hidden&&mv&&!mv.classList.contains("hide"))try{homeWidgets()}catch(e){}});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
