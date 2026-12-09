@@ -133,6 +133,7 @@ body.tsbfull{overflow:hidden}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,transparent);outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:-3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:grab;color:var(--ink);text-align:center;padding:0 40px}
 .hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
+.hjflash{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px;transition:outline-color .3s}
 .rbpill{position:fixed;left:12px;bottom:18px;z-index:60;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 3px 12px #0005;cursor:pointer}
 
 

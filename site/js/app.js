@@ -1189,7 +1189,7 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
    <label style="margin-top:8px">Night (for midnight and the thirds) ends at<select id="nzNight"><option value="fajr"${S.night!=="sunrise"?" selected":""}>Fajr (default)</option><option value="sunrise"${S.night==="sunrise"?" selected":""}>Sunrise</option></select></label>
    <p style="margin:8px 0 4px"><b>Match your masjid</b> — add or remove minutes:</p>
    <div class="nzadj">${NZ_NAMES.map(([k,en])=>`<label>${en}<input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}"></label>`).join("")}</div>
-   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>
+   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}
    <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button>`}</p>
    <p style="margin:6px 0 0">Times are calculated on your phone with adhan-js. Calculated times can differ from your masjid’s by a few minutes — use the adjustments above to match it.</p></details>
   <details class="panel small" id="nzMD"><summary><b>📅 This month’s timetable</b></summary><div id="nzMonth"></div></details>`;
@@ -2029,7 +2029,17 @@ function hjCard(g){const H=hjOf(g);if(!H.y)return `<p class="small">This browser
    <div class="hjm arw" lang="ar">${escH(hjAr(x,{month:"long"}))}</div>
    <div class="hjd">${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
    <div class="small">${escH(g.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>`}
-function hjAdjHTML(id){const a=hjAdj();return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${a===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>`}
+function hjAdjHTML(id){const a=hjAdj();return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${a===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}`}
+/* "Check the local sighting": opens a Google search (city + the month that is starting) in a new tab; nothing is sent by the app. On coming back, the adjustment control is highlighted. */
+function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
+  let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
+  const mn=(HJ_MON[m-1]||"").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g,"");
+  return "https://www.google.com/search?q="+encodeURIComponent((city+" "+mn+" "+y+" moon sighting announcement").trim())}
+function hjGoogleHTML(){return `<a class="bm" data-hjg href="${hjSearchURL()}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;text-decoration:none">🔎 Search Google for the local moon-sighting news</a><p class="small" style="margin:4px 0 0">Opens Google in your browser with your city and the month; the app sends nothing. Then come back and set the adjustment above to match.</p>`}
+const HJG={back:false};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-hjg]"))HJG.back=true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden||!HJG.back)return;const el=$("hjAdj")||$("nzHj");if(!el)return;HJG.back=false;
+  try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}el.classList.add("hjflash");setTimeout(()=>el.classList.remove("hjflash"),3000)});
 const HJ_NOTE=`<p class="small" style="margin:0">These dates come from the Umm al-Qurā calendar, worked out in advance. The months really begin by sighting the crescent: the Prophet ﷺ said to fast when you see it and break the fast when you see it, and to complete thirty days if the sky is cloudy (al-Bukhārī 1909). So a month can start a day earlier or later where you are — use the adjustment to match your local sighting.</p>`;
 function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),H=hjOf(today),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">📅 Hijri calendar</h1><p class="small" style="margin:0 0 10px">Today’s Hijri date, and any date turned from Gregorian to Hijri or back.</p>
