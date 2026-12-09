@@ -84,6 +84,9 @@ body.tsbfull{overflow:hidden}
 .tsbsh{position:fixed;left:0;right:0;bottom:0;z-index:96;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 .tsbpre{display:flex;flex-wrap:wrap;gap:8px}.tsbpre button[aria-pressed=true],.tsbit.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .tsbit{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;text-align:left;margin:4px 0;padding:8px 12px;height:auto}.tsbih{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tsbar{font:17px/1.7 "Amiri Quran",Amiri,serif;font-weight:400}.tsben{font-size:12px;font-weight:400;opacity:.8;line-height:1.35}.tsbit.on .small{color:inherit}.tsbgh{font-size:14px;margin:12px 2px 2px;color:var(--mute)}
+.ramban{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card));text-decoration:none;color:var(--ink)}
+.ramban .rbn{flex:none;min-width:56px;height:56px;padding:0 6px;box-sizing:border-box;border-radius:28px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font:700 24px/1 ui-monospace,Menlo,Consolas,monospace}
+.ramban b{display:block;font-size:15px;line-height:1.3}.ramban small{display:block;opacity:.75;font-size:12px;margin-top:2px}.ramban>span:nth-child(2){flex:1}
 
 
 header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
