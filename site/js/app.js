@@ -2158,7 +2158,7 @@ function attTimes(){if(!nzPlace()||!NZ.a)return null;try{return nzTimes(nzDay(0)
 function attInit(){if(!nzPlace())return Promise.resolve(null);if(NZ.a)return Promise.resolve(NZ.a);
   if(ATT.fail&&Date.now()-ATT.fail<6e4)return Promise.resolve(null);
   return nzLoad().then(a=>{NZ.a=a;return a}).catch(()=>{ATT.fail=Date.now();return null})}
-function attSun(){const t=attTimes();return t?`<span class="pwsr">Sunrise ${nzT(t.sunrise)}</span>`:""}
+function attSun(){const t=attTimes();if(!t)return "";let mid="";try{mid=` · Midnight ${nzT(nzNight(new Date()<t.fajr?-1:0).mid)}`}catch(e){}return `<span class="pwsr">Sunrise ${nzT(t.sunrise)}${mid}</span>`}
 function attName(i,day){return i===1&&day.getDay()===5?"Jumuʿah":NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1]}
 function attCircles(){const day=nzDay(0),r=attRow(attKey(day)),t=attTimes(),now=new Date();let cur="";try{cur=t?t.currentPrayer():""}catch(e){}
   return ATT_K.map((k,i)=>{const open=!t||now>=t[k],dn=r[i],st=dn?"done":open?"open":"lock",nm=attName(i,day);
