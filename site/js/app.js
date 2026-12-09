@@ -2055,7 +2055,38 @@ function ramBanHTML(){const O=occasion();
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML()}
+function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply()}
+/* — Customize home: order + show/hide of the sections and the menu tiles (⚙ top right), saved in localStorage "home-cfg" — */
+const HM_SEC=[["banner","Ramaḍān / ʿĪd banner"],["menu","Menu tiles"],["offline","Use offline"],["install","Install the app"],["share","Share this app"],["report","Report an issue"],["coffee","Buy me a coffee"],["backup","Backup & move to another device"]];
+function hmCfg(){const c=store.get("home-cfg")||{};return {s:c.s||[],hs:c.hs||[],t:c.t||[],ht:c.ht||[]}}
+function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));all.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+let HM_DEF=null;   /* the built-in tile order, captured before any user reorder */
+function hmTiles(){const L=[...document.querySelectorAll("#menuView .mgrid a")].map(el=>({k:el.getAttribute("href"),el,l:el.querySelector("b").textContent}));if(!HM_DEF)HM_DEF=L.map(x=>x.k);return HM_DEF.map(k=>L.find(x=>x.k===k)).filter(Boolean)}
+function homeApply(){const mv=$("menuView");if(!mv)return;const C=hmCfg(),tl=hmTiles(),nav=mv.querySelector(".mgrid"),end=mv.querySelector(".homeabout");
+  hmOrder(C.t,tl.map(x=>x.k)).forEach(k=>{const x=tl.find(y=>y.k===k);nav.appendChild(x.el);x.el.classList.toggle("hmx",C.ht.includes(k))});
+  hmOrder(C.s,HM_SEC.map(x=>x[0])).forEach(k=>mv.querySelectorAll(`[data-hs="${k}"]`).forEach(e=>{mv.insertBefore(e,end);e.classList.toggle("hmx",C.hs.includes(k))}))}
+function hmRows(ul,items,order,hidden){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}><span class="hmh" aria-hidden="true">⠿</span><label><input type="checkbox"${hidden.includes(k)?"":" checked"}> ${escH(it[1])}</label><button type="button" class="hmu" aria-label="Move up">▲</button><button type="button" class="hmd" aria-label="Move down">▼</button></li>`}).join("")}
+function hmSave(){const rd=id=>{const L=[...document.querySelectorAll("#"+id+" li")];return [L.map(l=>l.dataset.k),L.filter(l=>!l.querySelector("input").checked).map(l=>l.dataset.k)]};
+  const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT");store.set("home-cfg",{s:s1,hs:h1,t:t1,ht:h2});homeApply()}
+function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><h3>Menu tiles</h3><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  document.body.appendChild(sh);const C=hmCfg();
+  hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
+  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
+  sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
+    if(t.id==="hmReset"){store.set("home-cfg",null);hmRows($("hmS"),HM_SEC,[],[]);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),[],[]);homeApply();return}
+    const li=t.closest&&t.closest("li");if(!li)return;
+    if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
+    else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
+  sh.addEventListener("change",e=>{const li=e.target.closest("li");if(li){li.classList.toggle("hmoff",!e.target.checked);hmSave()}});
+  let drag=null;
+  sh.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".hmh");if(!h)return;drag=h.closest("li");drag.classList.add("hmdrag");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  sh.addEventListener("pointermove",e=>{if(!drag)return;const ul=drag.parentNode,o=[...ul.children].find(l=>l!==drag&&(r=>e.clientY>=r.top&&e.clientY<=r.bottom)(l.getBoundingClientRect()));
+    if(o){const r=o.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;ul.insertBefore(drag,after?o.nextSibling:o)}
+    const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
+  const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
+  sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hmCfg"))hmOpen()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}

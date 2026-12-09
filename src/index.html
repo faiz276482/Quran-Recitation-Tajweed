@@ -137,11 +137,25 @@ body.tsbfull{overflow:hidden}
 .ramban{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card));text-decoration:none;color:var(--ink)}
 .ramban .rbn{flex:none;min-width:56px;height:56px;padding:0 6px;box-sizing:border-box;border-radius:28px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font:700 24px/1 ui-monospace,Menlo,Consolas,monospace}
 .ramban b{display:block;font-size:15px;line-height:1.3}.ramban small{display:block;opacity:.75;font-size:12px;margin-top:2px}.ramban>span:nth-child(2){flex:1}
+.hmx{display:none!important}
+.hmgear{flex:none;align-self:flex-start;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;padding:0}
+.hmsheet{position:fixed;inset:0;z-index:80;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.hmbox{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:18px 18px 0 0;padding:14px 14px 22px;box-sizing:border-box}
+.hmhd{display:flex;justify-content:space-between;align-items:center;gap:10px}.hmhd b{font-size:18px}.hmhd button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);cursor:pointer}
+.hmbox h3{margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.hmlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hmlist li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.hmlist li.hmdrag{box-shadow:0 4px 14px #0004;border-color:var(--acc)}
+.hmlist .hmh{flex:none;touch-action:none;cursor:grab;font-size:20px;line-height:1;padding:4px 6px;user-select:none}
+.hmlist label{flex:1;display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer}.hmlist input{width:18px;height:18px;accent-color:var(--acc)}
+.hmlist li.hmoff label{opacity:.5;text-decoration:line-through}
+.hmlist .hmu,.hmlist .hmd{flex:none;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0}
+#hmReset{margin-top:14px;font:inherit;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 </style>
 <section id="menuView" class="hide">
-  <div class="top"><div><h1>Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div></div>
-  <div id="ramBanBox"></div>
-  <nav class="mgrid" aria-label="Main menu">
+  <div class="top"><div><h1>Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div>
+  <div id="ramBanBox" data-hs="banner"></div>
+  <nav class="mgrid" data-hs="menu" aria-label="Main menu">
     <a href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
     <a href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>Books &amp; darjah</small></a>
     <a href="#bookmarks"><span class="mi">★</span><b>Bookmarks</b><small id="mBmN">Quran &amp; hadith</small></a>
@@ -156,7 +170,7 @@ body.tsbfull{overflow:hidden}
     <a href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
     <a href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
   </nav>
-  <div class="offl hide" id="offl"><b>📥 Use offline</b>
+  <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
     <p class="small" id="offS">Checking what is saved on this phone…</p>
     <div class="offbar hide" id="offBar"><i id="offP"></i></div>
@@ -165,12 +179,12 @@ body.tsbfull{overflow:hidden}
       <div class="row" style="gap:8px;margin-top:6px"><button id="offH" type="button">Save hadith for offline · about 70 MB</button><button id="offStop" type="button" class="hide">■ Stop</button><button id="offX" type="button" class="hide">Remove saved hadith</button></div>
     </details>
     <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker.</p></div>
-  <button id="installBtn" class="givebn nzmore" hidden onclick="installApp()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📲</span><span><b>Install the app</b><small>Add Quran Tajweed Recitation to your home screen — opens full screen and works offline.</small></span><span aria-hidden="true">→</span></button>
-  <button id="shareApp" class="givebn nzmore" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📤</span><span><b>Share this app</b><small>Send Tajweed Reader to family and friends — every share of good is ṣadaqah.</small></span><span aria-hidden="true">→</span></button>
-  <a class="givebn" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="gvcup" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Found a mistake or a bug? Tell us on GitHub so it can be fixed.</small></span><span aria-hidden="true">→</span></a>
-  <p id="iosInstall" class="small" hidden style="text-align:center">📲 To install on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p>
-  <a class="givebn" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>
-  <div class="panel" id="backup" style="margin-top:26px">
+  <button id="installBtn" data-hs="install" class="givebn nzmore" hidden onclick="installApp()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📲</span><span><b>Install the app</b><small>Add Quran Tajweed Recitation to your home screen — opens full screen and works offline.</small></span><span aria-hidden="true">→</span></button>
+  <button id="shareApp" data-hs="share" class="givebn nzmore" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📤</span><span><b>Share this app</b><small>Send Tajweed Reader to family and friends — every share of good is ṣadaqah.</small></span><span aria-hidden="true">→</span></button>
+  <a class="givebn" data-hs="report" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="gvcup" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Found a mistake or a bug? Tell us on GitHub so it can be fixed.</small></span><span aria-hidden="true">→</span></a>
+  <p id="iosInstall" data-hs="install" class="small" hidden style="text-align:center">📲 To install on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p>
+  <a class="givebn" data-hs="coffee" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>
+  <div class="panel" id="backup" data-hs="backup" style="margin-top:26px">
     <b>Backup &amp; move to another device</b>
     <p class="small" style="margin:4px 0 10px" id="bkInfo"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" style="min-width:0">⤓ Export my data</button><button id="bkImport">⤒ Import from file</button><button id="bkCopy">Copy as text</button></div>
@@ -4162,7 +4176,38 @@ function ramBanHTML(){const O=occasion();
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML()}
+function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply()}
+/* — Customize home: order + show/hide of the sections and the menu tiles (⚙ top right), saved in localStorage "home-cfg" — */
+const HM_SEC=[["banner","Ramaḍān / ʿĪd banner"],["menu","Menu tiles"],["offline","Use offline"],["install","Install the app"],["share","Share this app"],["report","Report an issue"],["coffee","Buy me a coffee"],["backup","Backup & move to another device"]];
+function hmCfg(){const c=store.get("home-cfg")||{};return {s:c.s||[],hs:c.hs||[],t:c.t||[],ht:c.ht||[]}}
+function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));all.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+let HM_DEF=null;   /* the built-in tile order, captured before any user reorder */
+function hmTiles(){const L=[...document.querySelectorAll("#menuView .mgrid a")].map(el=>({k:el.getAttribute("href"),el,l:el.querySelector("b").textContent}));if(!HM_DEF)HM_DEF=L.map(x=>x.k);return HM_DEF.map(k=>L.find(x=>x.k===k)).filter(Boolean)}
+function homeApply(){const mv=$("menuView");if(!mv)return;const C=hmCfg(),tl=hmTiles(),nav=mv.querySelector(".mgrid"),end=mv.querySelector(".homeabout");
+  hmOrder(C.t,tl.map(x=>x.k)).forEach(k=>{const x=tl.find(y=>y.k===k);nav.appendChild(x.el);x.el.classList.toggle("hmx",C.ht.includes(k))});
+  hmOrder(C.s,HM_SEC.map(x=>x[0])).forEach(k=>mv.querySelectorAll(`[data-hs="${k}"]`).forEach(e=>{mv.insertBefore(e,end);e.classList.toggle("hmx",C.hs.includes(k))}))}
+function hmRows(ul,items,order,hidden){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}><span class="hmh" aria-hidden="true">⠿</span><label><input type="checkbox"${hidden.includes(k)?"":" checked"}> ${escH(it[1])}</label><button type="button" class="hmu" aria-label="Move up">▲</button><button type="button" class="hmd" aria-label="Move down">▼</button></li>`}).join("")}
+function hmSave(){const rd=id=>{const L=[...document.querySelectorAll("#"+id+" li")];return [L.map(l=>l.dataset.k),L.filter(l=>!l.querySelector("input").checked).map(l=>l.dataset.k)]};
+  const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT");store.set("home-cfg",{s:s1,hs:h1,t:t1,ht:h2});homeApply()}
+function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><h3>Menu tiles</h3><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  document.body.appendChild(sh);const C=hmCfg();
+  hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
+  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
+  sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
+    if(t.id==="hmReset"){store.set("home-cfg",null);hmRows($("hmS"),HM_SEC,[],[]);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),[],[]);homeApply();return}
+    const li=t.closest&&t.closest("li");if(!li)return;
+    if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
+    else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
+  sh.addEventListener("change",e=>{const li=e.target.closest("li");if(li){li.classList.toggle("hmoff",!e.target.checked);hmSave()}});
+  let drag=null;
+  sh.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".hmh");if(!h)return;drag=h.closest("li");drag.classList.add("hmdrag");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  sh.addEventListener("pointermove",e=>{if(!drag)return;const ul=drag.parentNode,o=[...ul.children].find(l=>l!==drag&&(r=>e.clientY>=r.top&&e.clientY<=r.bottom)(l.getBoundingClientRect()));
+    if(o){const r=o.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;ul.insertBefore(drag,after?o.nextSibling:o)}
+    const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
+  const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
+  sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hmCfg"))hmOpen()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
