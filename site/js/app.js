@@ -2062,7 +2062,8 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
 const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
-function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));all.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function hmOrder(saved,all){const o=saved.filter(k=>all.includes(k));   /* keys the user has not placed yet: a new TILE goes right after the last tile, a new block goes last */
+  all.forEach(k=>{if(o.includes(k))return;if(k[0]==="t"){let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});if(at>=0){o.splice(at+1,0,k);return}}o.push(k)});return o}
 let HM_DEF=null;   /* the built-in order, captured from the markup before any reorder */
 function hmKey(e){return e.classList.contains("mt")?"t:"+e.getAttribute("href"):e.dataset.hs?"s:"+e.dataset.hs:""}
 function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
@@ -2073,12 +2074,15 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
    the HM_BASE items (what the live site had), so what an update adds is tagged. After later updates, any item not in k is tagged, placed LAST and its position saved.
    The tag stays until the user opens that item once. */
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
+/* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
+const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
 const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg"];
 function hmSeenInit(all){let S=store.get("home-seen");
   if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
-  if(fresh.length){const C=hmCfg();S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);store.set("home-cfg",{o:hmOrder(C.o.length?C.o:all.filter(k=>!fresh.includes(k)),all),h:C.h})}
+  if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
+    if(later.length){const C=hmCfg();store.set("home-cfg",{o:hmOrder(C.o.length?C.o:all.filter(k=>!later.includes(k)),all),h:C.h})}}
   store.set("home-seen",S);return S}
 function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.remove("hmnw");if(S&&Array.isArray(S.n)&&S.n.includes(k)){S.n=S.n.filter(x=>x!==k);store.set("home-seen",S)}}
 function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
