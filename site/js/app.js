@@ -2042,7 +2042,7 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0);let ram=
   $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
-function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",hist:[]},store.get("tsb")||{})}
+function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",size:3,hist:[]},store.get("tsb")||{})}
 function tsbSave(){store.set("tsb",TSB)}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
@@ -2052,10 +2052,16 @@ const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7
 function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
 /* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
-function tsbDhikr(){const S=TSB,x=S.dhikr&&nzd()[S.dhikr];
+const TSB_SZ={f:[.85,1,1.15,1.3,1.5],d:[20,26,32,38,46],w:[300,270,240,210,180]};
+function tsbVars(){const i=Math.min(5,Math.max(1,+TSB.size||3))-1;return `--tsbf:${TSB_SZ.f[i]};--tsbd:${TSB_SZ.d[i]};--tsbw:${TSB_SZ.w[i]}px`}
+function tsbDhikr(){const S=TSB,k=S.dhikr,x=k&&nzd()[k];
   if(!x)return `<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
-  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div><div class="nzdk"><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}<p class="nzen">${escH(NZ_EN[S.dhikr]||x.en||"")}</p><p class="small nzref">${nzRefHTML(S.dhikr,x.ref)}${nzGrade(S.dhikr)}</p></div></div>`}
-function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;document.body.classList.toggle("tsbfull",S.mode==="full");
+  let h=nzDhikr(k,{n:0,nolink:1});const m=h.match(/<div class="hdplay">[\s\S]*?<\/div>/);
+  if(m){/* share and play buttons go to the top of the dhikr, above the text */
+    const bar=m[0].replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"");
+    h=h.replace(m[0],"").replace('<p class="nzar"',bar+'<p class="nzar"')}
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b><span class="tsbsz"><button class="bm" data-tsb="szm" aria-label="Smaller dhikr, bigger counter">A−</button><button class="bm" data-tsb="szp" aria-label="Bigger dhikr, smaller counter">A+</button><button class="bm" data-tsb="list">Change</button></span></div>${h}</div>`}
+function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style",tsbVars());document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
     r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
      ${tsbDhikr()}
@@ -2088,6 +2094,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
   if(a==="rtotal"){if(confirm("Reset the total count to 0?")){tsbPush();S.total=0;tsbSave();tsbUpd()}return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
+  if(a==="szm"||a==="szp"){S.size=Math.min(5,Math.max(1,(+S.size||3)+(a==="szp"?1:-1)));tsbSave();tsbDraw();return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}

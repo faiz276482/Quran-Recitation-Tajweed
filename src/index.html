@@ -106,11 +106,12 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 .tsbtop{display:flex;align-items:center;gap:6px}.tsbtop h1{flex:1;margin:0;font-size:20px;text-align:center}.tsbtop .back{margin:0;min-height:44px;display:flex;align-items:center}
 .tsbic{width:44px;min-width:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
 .tsbinfo{display:flex;justify-content:space-between;margin:8px 4px 4px;font-weight:600}
-.tsbdh{margin:6px 0;padding:8px 12px;max-height:27vh;overflow:auto}
+.tsbdh{margin:6px 0;padding:8px 12px;max-height:calc(var(--tsbd,32) * 1vh);max-height:calc(var(--tsbd,32) * 1dvh);overflow:auto}
+.tsbsz{display:flex;gap:6px;flex:none}.tsbsz .bm{min-height:36px;padding:0 10px}.tsbdh .hdplay{margin:4px 0}
 .tsbdh .tsbdt{display:flex;justify-content:space-between;align-items:center;gap:8px}.tsbdh .tsbdt b{color:var(--acc);font-size:15px}
-.tsbdh .nzdk{border:0;background:none;padding:0;margin:0}.tsbdh .nzar{font-size:24px;line-height:1.7;margin:2px 0;padding:0}.tsbdh .nztl,.tsbdh .nzen{margin:2px 0;font-size:14px}.tsbdh .nzref{margin:2px 0 0}
+.tsbdh .nzdk{border:0;background:none;padding:0;margin:0}.tsbdh .nzar{font-size:calc(24px * var(--tsbf,1));line-height:1.7;margin:2px 0;padding:0}.tsbdh .nztl,.tsbdh .nzen,.tsbdh .nzur{margin:2px 0;font-size:calc(14px * var(--tsbf,1))}.tsbdh .nzref{margin:2px 0 0}
 .tsblcd .sg{flex:1;max-width:46px;height:auto}.sg polygon{fill:rgba(16,38,27,.08)}.sg polygon.on{fill:#10261b}
-.tsbdev{position:relative;container-type:inline-size;width:min(100%,330px);width:min(100%,330px,calc((100dvh - 330px)/1.217));min-width:250px;aspect-ratio:285/347;margin:6px auto 0}
+.tsbdev{position:relative;container-type:inline-size;width:min(100%,330px);width:min(100%,var(--tsbw,240px),calc((100dvh - 150px - var(--tsbd,32) * 1dvh)/1.217));min-width:150px;aspect-ratio:285/347;margin:6px auto 0}
 .tsbsvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
 .tsblcd{position:absolute;left:10%;right:10%;top:21%;height:13.4%;display:flex;gap:1.4cqw;justify-content:center;align-items:stretch;background:#dde7d8;border:.9cqw solid rgba(255,255,255,.6);border-radius:3cqw;padding:1.6cqw 2.4cqw;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
 .tsblcd .sg{flex:1;min-width:0;height:100%;max-width:13cqw}.sg polygon{fill:rgba(16,38,27,.08)}.sg polygon.on{fill:#10261b}
@@ -123,7 +124,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 .tsbbtn:active{transform:translateY(1.4cqw);box-shadow:0 .5cqw 0 rgba(0,0,0,.28)}
 .tsbfs{position:fixed;inset:0;height:100dvh;z-index:90;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .tsbfsb{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tsbfs .tsbdh{flex:none;max-height:38vh;margin:0}
+.tsbfs .tsbdh{flex:none;max-height:calc(var(--tsbd,32) * 1.3vh);max-height:calc(var(--tsbd,32) * 1.3dvh);margin:0}
 .tsbtap{flex:1;min-height:0;border-radius:28px;background:var(--card);border:1px solid var(--line);font:700 clamp(90px,36vw,240px)/1 ui-monospace,Menlo,Consolas,monospace;color:var(--acc);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .tsbtap:active{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 body.tsbfull{overflow:hidden}
@@ -4142,7 +4143,7 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0);let ram=
   $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
-function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",hist:[]},store.get("tsb")||{})}
+function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",size:3,hist:[]},store.get("tsb")||{})}
 function tsbSave(){store.set("tsb",TSB)}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
@@ -4152,10 +4153,16 @@ const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7
 function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
 /* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
-function tsbDhikr(){const S=TSB,x=S.dhikr&&nzd()[S.dhikr];
+const TSB_SZ={f:[.85,1,1.15,1.3,1.5],d:[20,26,32,38,46],w:[300,270,240,210,180]};
+function tsbVars(){const i=Math.min(5,Math.max(1,+TSB.size||3))-1;return `--tsbf:${TSB_SZ.f[i]};--tsbd:${TSB_SZ.d[i]};--tsbw:${TSB_SZ.w[i]}px`}
+function tsbDhikr(){const S=TSB,k=S.dhikr,x=k&&nzd()[k];
   if(!x)return `<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
-  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div><div class="nzdk"><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}<p class="nzen">${escH(NZ_EN[S.dhikr]||x.en||"")}</p><p class="small nzref">${nzRefHTML(S.dhikr,x.ref)}${nzGrade(S.dhikr)}</p></div></div>`}
-function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;document.body.classList.toggle("tsbfull",S.mode==="full");
+  let h=nzDhikr(k,{n:0,nolink:1});const m=h.match(/<div class="hdplay">[\s\S]*?<\/div>/);
+  if(m){/* share and play buttons go to the top of the dhikr, above the text */
+    const bar=m[0].replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"");
+    h=h.replace(m[0],"").replace('<p class="nzar"',bar+'<p class="nzar"')}
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b><span class="tsbsz"><button class="bm" data-tsb="szm" aria-label="Smaller dhikr, bigger counter">A−</button><button class="bm" data-tsb="szp" aria-label="Bigger dhikr, smaller counter">A+</button><button class="bm" data-tsb="list">Change</button></span></div>${h}</div>`}
+function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style",tsbVars());document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
     r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
      ${tsbDhikr()}
@@ -4188,6 +4195,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
   if(a==="rtotal"){if(confirm("Reset the total count to 0?")){tsbPush();S.total=0;tsbSave();tsbUpd()}return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
+  if(a==="szm"||a==="szp"){S.size=Math.min(5,Math.max(1,(+S.size||3)+(a==="szp"?1:-1)));tsbSave();tsbDraw();return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}

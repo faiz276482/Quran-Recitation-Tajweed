@@ -57,11 +57,12 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .tsbtop{display:flex;align-items:center;gap:6px}.tsbtop h1{flex:1;margin:0;font-size:20px;text-align:center}.tsbtop .back{margin:0;min-height:44px;display:flex;align-items:center}
 .tsbic{width:44px;min-width:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
 .tsbinfo{display:flex;justify-content:space-between;margin:8px 4px 4px;font-weight:600}
-.tsbdh{margin:6px 0;padding:8px 12px;max-height:27vh;overflow:auto}
+.tsbdh{margin:6px 0;padding:8px 12px;max-height:calc(var(--tsbd,32) * 1vh);max-height:calc(var(--tsbd,32) * 1dvh);overflow:auto}
+.tsbsz{display:flex;gap:6px;flex:none}.tsbsz .bm{min-height:36px;padding:0 10px}.tsbdh .hdplay{margin:4px 0}
 .tsbdh .tsbdt{display:flex;justify-content:space-between;align-items:center;gap:8px}.tsbdh .tsbdt b{color:var(--acc);font-size:15px}
-.tsbdh .nzdk{border:0;background:none;padding:0;margin:0}.tsbdh .nzar{font-size:24px;line-height:1.7;margin:2px 0;padding:0}.tsbdh .nztl,.tsbdh .nzen{margin:2px 0;font-size:14px}.tsbdh .nzref{margin:2px 0 0}
+.tsbdh .nzdk{border:0;background:none;padding:0;margin:0}.tsbdh .nzar{font-size:calc(24px * var(--tsbf,1));line-height:1.7;margin:2px 0;padding:0}.tsbdh .nztl,.tsbdh .nzen,.tsbdh .nzur{margin:2px 0;font-size:calc(14px * var(--tsbf,1))}.tsbdh .nzref{margin:2px 0 0}
 .tsblcd .sg{flex:1;max-width:46px;height:auto}.sg polygon{fill:rgba(16,38,27,.08)}.sg polygon.on{fill:#10261b}
-.tsbdev{position:relative;container-type:inline-size;width:min(100%,330px);width:min(100%,330px,calc((100dvh - 330px)/1.217));min-width:250px;aspect-ratio:285/347;margin:6px auto 0}
+.tsbdev{position:relative;container-type:inline-size;width:min(100%,330px);width:min(100%,var(--tsbw,240px),calc((100dvh - 150px - var(--tsbd,32) * 1dvh)/1.217));min-width:150px;aspect-ratio:285/347;margin:6px auto 0}
 .tsbsvg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3))}
 .tsblcd{position:absolute;left:10%;right:10%;top:21%;height:13.4%;display:flex;gap:1.4cqw;justify-content:center;align-items:stretch;background:#dde7d8;border:.9cqw solid rgba(255,255,255,.6);border-radius:3cqw;padding:1.6cqw 2.4cqw;box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
 .tsblcd .sg{flex:1;min-width:0;height:100%;max-width:13cqw}.sg polygon{fill:rgba(16,38,27,.08)}.sg polygon.on{fill:#10261b}
@@ -74,7 +75,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .tsbbtn:active{transform:translateY(1.4cqw);box-shadow:0 .5cqw 0 rgba(0,0,0,.28)}
 .tsbfs{position:fixed;inset:0;height:100dvh;z-index:90;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .tsbfsb{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tsbfs .tsbdh{flex:none;max-height:38vh;margin:0}
+.tsbfs .tsbdh{flex:none;max-height:calc(var(--tsbd,32) * 1.3vh);max-height:calc(var(--tsbd,32) * 1.3dvh);margin:0}
 .tsbtap{flex:1;min-height:0;border-radius:28px;background:var(--card);border:1px solid var(--line);font:700 clamp(90px,36vw,240px)/1 ui-monospace,Menlo,Consolas,monospace;color:var(--acc);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .tsbtap:active{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 body.tsbfull{overflow:hidden}
