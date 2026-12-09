@@ -1255,7 +1255,7 @@ function nzRefHTML(k,ref){ref=String(ref||"");const x=nzd()[k]||{};
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
    <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button><button class="bm" data-dset>⚙ Settings</button></div>
-   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt" data-nzc="${k}" data-max="${n}">Tap to count · <b>0</b> / ${n}</button>`:""}</div>`}
+   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt" data-nzc="${k}" data-max="${n}">Tap to count · <b>0</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
 const NZ_LEG=[["m","Madd 2"],["M","Madd 4–5"],["g","Ghunnah / ikhfāʾ"],["q","Qalqalah"],["d","Merged (idghām)"],["i","Iqlāb"],["h","Heavy"]];
@@ -1976,11 +1976,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=h==="#tasbih"||h==="#hijri"||h==="#ramadan-calendar";$("toolView").classList.toggle("hide",!TV);
-  if(h!=="#tasbih")document.body.classList.remove("tsbfull");
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar";$("toolView").classList.toggle("hide",!TV);
+  if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-  if(h==="#tasbih")renderTasbih();else if(h==="#hijri")renderHijri();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
@@ -2047,7 +2047,9 @@ function tsbSave(){store.set("tsb",TSB)}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
 function tsbCount(k){for(const g of tsbList()){const x=g.L.find(y=>y.k===k);if(x)return x.n}return 0}
-function renderTasbih(){TSB=tsbLoad();$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
+function renderTasbih(h){TSB=tsbLoad();
+  const m=String(h||"").match(/^#tasbih\/([^\/]+)(?:\/(\d+))?$/);   /* opened from a dhikr card: #tasbih/<key>/<count> */
+  if(m&&nzd()[m[1]]){const n=+m[2]||tsbCount(m[1]);TSB.dhikr=m[1];if(n>0)TSB.target=n;TSB.count=0;TSB.rounds=0;TSB.hist=[];tsbSave();try{history.replaceState(null,"","#tasbih")}catch(e){}}$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
 const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"6,2 24,2 21,6 9,6",b:"26,4 26,24 23,21 23,7",c:"26,28 26,48 23,45 23,31",d:"6,50 24,50 21,46 9,46",e:"4,28 4,48 7,45 7,31",f:"4,4 4,24 7,21 7,7",g:"6,26 9,23 21,23 24,26 21,29 9,29"};
 function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
@@ -2096,7 +2098,7 @@ function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.l
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
   if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
 function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true">${h}</div>`}
-function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||location.hash!=="#tasbih")return;const a=b.dataset.tsb,S=TSB;
+function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tasbih(\/|$)/.test(location.hash))return;const a=b.dataset.tsb,S=TSB;
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
