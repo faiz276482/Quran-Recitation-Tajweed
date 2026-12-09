@@ -103,20 +103,24 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 .nzcs input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .nzcr{display:flex;flex-direction:column;gap:6px;margin-top:8px}.nzcb{text-align:left;justify-content:flex-start;padding:8px 12px}
 .nztab tr.nzev td{padding:8px 12px}.nztab tr.nzev .small{display:block;line-height:1.45;margin-top:2px}
-.tsbbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.tsbbar>span{display:flex;gap:6px}
+.tsbtop{display:flex;align-items:center;gap:6px}.tsbtop h1{flex:1;margin:0;font-size:20px;text-align:center}.tsbtop .back{margin:0;min-height:44px;display:flex;align-items:center}
 .tsbic{width:44px;min-width:44px;padding:0;border-radius:50%;font-size:20px;line-height:1}
-.tsbinfo{display:flex;justify-content:space-between;margin:12px 4px 8px;font-weight:600}
-.tsbdev{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:16px 14px 22px;text-align:center}
-.tsblcd{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--acc) 7%,var(--bg));padding:8px 14px;font:700 clamp(44px,15vw,68px)/1.15 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--acc)}.tsblcd .z{opacity:.22}
-.tsbprog{height:6px;border-radius:6px;background:var(--line);margin:10px 4px 0;overflow:hidden}.tsbprog i{display:block;height:100%;width:0;background:var(--acc);transition:width .12s}
-.tsbmsg{min-height:1.4em;margin:6px 0 0;color:var(--acc);font-weight:600}
-.tsbrow{display:flex;justify-content:space-between;margin:6px 10px 0}
-.tsbbtn{display:block;margin:6px auto 0;width:min(60vw,236px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:var(--acc);color:var(--accInk);border:0;font-size:22px;font-weight:700;box-shadow:0 8px 0 color-mix(in srgb,var(--acc) 55%,#000),0 14px 22px rgba(0,0,0,.22);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
-.tsbbtn:active{transform:translateY(6px);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 55%,#000)}
-.tsbdh .tsbdt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.tsbdh .nzdk{border:0;padding:0;margin:0}
-.tsbfs{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+.tsbinfo{display:flex;justify-content:space-between;margin:8px 4px 4px;font-weight:600}
+.tsbdh{margin:6px 0;padding:8px 12px;max-height:27vh;overflow:auto}
+.tsbdh .tsbdt{display:flex;justify-content:space-between;align-items:center;gap:8px}.tsbdh .tsbdt b{color:var(--acc);font-size:15px}
+.tsbdh .nzdk{border:0;background:none;padding:0;margin:0}.tsbdh .nzar{font-size:24px;line-height:1.7;margin:2px 0;padding:0}.tsbdh .nztl,.tsbdh .nzen{margin:2px 0;font-size:14px}.tsbdh .nzref{margin:2px 0 0}
+.tsbdev{margin:8px auto 0;width:min(100%,380px);background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 62%,#0b1a14),color-mix(in srgb,var(--acc) 34%,#0b1a14));border-radius:46% 46% 34% 34%/18% 18% 12% 12%;padding:20px 20px 16px;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 10px 24px rgba(0,0,0,.25)}
+.tsblcd{display:flex;gap:5px;justify-content:center;background:#dde7d8;border:3px solid rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;box-shadow:inset 0 2px 6px rgba(0,0,0,.18)}
+.tsblcd .sg{flex:1;max-width:46px;height:auto}.sg polygon{fill:rgba(16,38,27,.08)}.sg polygon.on{fill:#10261b}
+.tsbprog{height:5px;border-radius:5px;background:rgba(255,255,255,.22);margin:8px 4px 0;overflow:hidden}.tsbprog i{display:block;height:100%;width:0;background:#d9f5e6;transition:width .12s}
+.tsbmsg{min-height:1.3em;margin:6px 0 0;color:#d9f5e6;font-weight:600}
+.tsbrow{display:flex;justify-content:space-between;margin:2px 8px -6px;position:relative;z-index:1}
+.tsbrow .tsbic{background:#eef2ea;color:#10261b;border:2px solid rgba(255,255,255,.55)}
+.tsbbtn{display:block;margin:4px auto 0;width:min(44vw,20vh,176px);aspect-ratio:1;min-height:0;padding:0;border-radius:50%;background:#fffdf7;color:#10261b;border:6px solid rgba(255,255,255,.4);font-size:20px;font-weight:700;box-shadow:0 7px 0 rgba(0,0,0,.28),0 12px 20px rgba(0,0,0,.2);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+.tsbbtn:active{transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.tsbfs{position:fixed;inset:0;height:100dvh;z-index:90;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
 .tsbfsb{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tsbfsd{border:0;background:none;font-weight:700;color:var(--acc);min-height:40px}.tsbfsar{font:22px/1.7 "Amiri Quran",Amiri,serif;text-align:center;margin:0;max-height:22vh;overflow:auto}
+.tsbfs .tsbdh{flex:none;max-height:38vh;margin:0}
 .tsbtap{flex:1;min-height:0;border-radius:28px;background:var(--card);border:1px solid var(--line);font:700 clamp(90px,36vw,240px)/1 ui-monospace,Menlo,Consolas,monospace;color:var(--acc);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
 .tsbtap:active{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 body.tsbfull{overflow:hidden}
@@ -4141,30 +4145,35 @@ function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
 function tsbCount(k){for(const g of tsbList()){const x=g.L.find(y=>y.k===k);if(x)return x.n}return 0}
 function renderTasbih(){TSB=tsbLoad();$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
-function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;const dk=S.dhikr&&nzd()[S.dhikr];document.body.classList.toggle("tsbfull",S.mode==="full");
+const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"6,2 24,2 21,6 9,6",b:"26,4 26,24 23,21 23,7",c:"26,28 26,48 23,45 23,31",d:"6,50 24,50 21,46 9,46",e:"4,28 4,48 7,45 7,31",f:"4,4 4,24 7,21 7,7",g:"6,26 9,23 21,23 24,26 21,29 9,29"};
+function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
+  return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
+/* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
+function tsbDhikr(){const S=TSB,x=S.dhikr&&nzd()[S.dhikr];
+  if(!x)return `<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div><div class="nzdk"><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}<p class="nzen">${escH(NZ_EN[S.dhikr]||x.en||"")}</p><p class="small nzref">${nzRefHTML(S.dhikr,x.ref)}${nzGrade(S.dhikr)}</p></div></div>`}
+function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
-    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button data-tsb="set" aria-label="Settings">⚙</button></div>
-     <button class="tsbfsd" data-tsb="list">${dk?escH(dTitle(S.dhikr)):"🤲 Choose a dhikr"}</button>${dk?`<p class="tsbfsar" lang="ar" dir="rtl">${escH(dk.ar)}</p>`:""}
-     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg"></p>
+    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
+     ${tsbDhikr()}
+     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
      <div class="tsbfsb"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset">↻ Reset</button></div></div>`}
   else{
-    const dh=dk?`<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div>${nzDhikr(S.dhikr,{n:0,nolink:1}).replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"")}</div>`
-      :`<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button><p class="small" style="margin:8px 0 0">Optional — pick from Dhikr for All Times, Praises of Allah and After Salah.</p></div>`;
-    r.innerHTML=`<a class="back" href="#home">← Home</a>
-     <div class="tsbbar"><h1 style="margin:0;font-size:22px">📿 Tasbīḥ counter</h1><span><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></span></div>
+    r.innerHTML=`<div class="tsbtop"><a class="back" href="#home" aria-label="Home">←</a><h1>📿 Tasbīḥ</h1><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></div>
      <div class="tsbinfo"><span>Target: <b data-tsbv="target"></b></span><span>Total count: <b data-tsbv="total"></b></span></div>
-     <div class="tsbdev"><div class="tsblcd" data-tsbv="lcd"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
+     ${tsbDhikr()}
+     <div class="tsbdev"><div class="tsblcd" data-tsbv="lcd" role="img"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
       <div class="tsbrow"><button class="tsbic" data-tsb="undo" aria-label="Undo the last count">↶</button><button class="tsbic" data-tsb="reset" aria-label="Reset this round to 0">↻</button></div>
-      <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>${dh}`;refLinks(r)}
-  tsbUpd()}
+      <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>`}
+  refLinks(r);tsbUpd()}
 function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`);
   q("total").forEach(e=>e.textContent=S.total);q("target").forEach(e=>e.textContent=S.target);q("count").forEach(e=>e.textContent=S.count);
-  const s=String(S.count);q("lcd").forEach(e=>e.innerHTML=`<span class="z">${"0".repeat(Math.max(0,4-s.length))}</span>${s}`);
+  const s=String(S.count);q("lcd").forEach(e=>{e.innerHTML=tsbSeg(S.count);e.setAttribute("aria-label",String(S.count))});
   q("bar").forEach(e=>e.style.width=Math.min(100,S.count/S.target*100)+"%");
   q("msg").forEach(e=>e.textContent=S.count>=S.target?"✓ Target reached — tap to start another round":(S.rounds?`Round ${S.rounds+1}`:""))}
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
-  if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[60,50,60]:12)}catch(e){}}
+  if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
 function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true">${h}</div>`}
 function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||location.hash!=="#tasbih")return;const a=b.dataset.tsb,S=TSB;
   if(a==="tap")return tsbTap();
@@ -4175,6 +4184,8 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
+  if(a==="vtest"){const m=$("tsbVM");if(!navigator.vibrate){m.textContent="This browser can’t vibrate (iPhone and some browsers don’t allow it).";return}
+    let ok=false;try{ok=navigator.vibrate([80,60,80])}catch(e){}m.textContent=ok?"Sent. If you felt nothing, turn on touch vibration in your phone’s sound settings and turn off battery saver.":"The browser refused to vibrate.";return}
   if(a==="edit"){tsbSheet(`<h2 style="margin:0 0 4px">Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
      <div class="tsbpre">${[3,10,33,34,99,100,500,1000].map(n=>`<button data-tsb="tgt" data-n="${n}"${n===S.target?' aria-pressed="true"':""}>${n}</button>`).join("")}</div>
      <label class="small" style="display:block;margin-top:10px">Or type your own<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
@@ -4183,6 +4194,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="set"){tsbSheet(`<h2 style="margin:0 0 8px">Settings</h2><p class="small" style="margin:0 0 6px">Counter style</p>
      <div class="vt"><button data-tsb="mode" data-m="digital" aria-pressed="${S.mode!=="full"}">Digital counter</button><button data-tsb="mode" data-m="full" aria-pressed="${S.mode==="full"}">Full screen</button></div>
      <label class="small" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-tsb="vib"${S.vib?" checked":""} style="width:22px;height:22px;accent-color:var(--acc)"> Vibrate when you tap (phones that support it)</label>
+     <div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><button data-tsb="vtest">📳 Test vibration</button><span class="small" id="tsbVM"></span></div>
      <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);return}
   if(a==="list"){tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>

@@ -2048,30 +2048,35 @@ function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
 function tsbCount(k){for(const g of tsbList()){const x=g.L.find(y=>y.k===k);if(x)return x.n}return 0}
 function renderTasbih(){TSB=tsbLoad();$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
-function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;const dk=S.dhikr&&nzd()[S.dhikr];document.body.classList.toggle("tsbfull",S.mode==="full");
+const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"6,2 24,2 21,6 9,6",b:"26,4 26,24 23,21 23,7",c:"26,28 26,48 23,45 23,31",d:"6,50 24,50 21,46 9,46",e:"4,28 4,48 7,45 7,31",f:"4,4 4,24 7,21 7,7",g:"6,26 9,23 21,23 24,26 21,29 9,29"};
+function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
+  return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
+/* the chosen dhikr, always shown above the counter: Arabic, transliteration, meaning, reference */
+function tsbDhikr(){const S=TSB,x=S.dhikr&&nzd()[S.dhikr];
+  if(!x)return `<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div><div class="nzdk"><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}<p class="nzen">${escH(NZ_EN[S.dhikr]||x.en||"")}</p><p class="small nzref">${nzRefHTML(S.dhikr,x.ref)}${nzGrade(S.dhikr)}</p></div></div>`}
+function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
-    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button data-tsb="set" aria-label="Settings">⚙</button></div>
-     <button class="tsbfsd" data-tsb="list">${dk?escH(dTitle(S.dhikr)):"🤲 Choose a dhikr"}</button>${dk?`<p class="tsbfsar" lang="ar" dir="rtl">${escH(dk.ar)}</p>`:""}
-     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg"></p>
+    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
+     ${tsbDhikr()}
+     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
      <div class="tsbfsb"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset">↻ Reset</button></div></div>`}
   else{
-    const dh=dk?`<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(S.dhikr))}</b><button class="bm" data-tsb="list">Change</button></div>${nzDhikr(S.dhikr,{n:0,nolink:1}).replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"")}</div>`
-      :`<div class="panel tsbdh"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button><p class="small" style="margin:8px 0 0">Optional — pick from Dhikr for All Times, Praises of Allah and After Salah.</p></div>`;
-    r.innerHTML=`<a class="back" href="#home">← Home</a>
-     <div class="tsbbar"><h1 style="margin:0;font-size:22px">📿 Tasbīḥ counter</h1><span><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></span></div>
+    r.innerHTML=`<div class="tsbtop"><a class="back" href="#home" aria-label="Home">←</a><h1>📿 Tasbīḥ</h1><button class="bm tsbic" data-tsb="set" aria-label="Settings">⚙</button><button class="bm tsbic" data-tsb="edit" aria-label="Set the target">✎</button><button class="bm tsbic" data-tsb="rtotal" aria-label="Reset the total count">↻</button></div>
      <div class="tsbinfo"><span>Target: <b data-tsbv="target"></b></span><span>Total count: <b data-tsbv="total"></b></span></div>
-     <div class="tsbdev"><div class="tsblcd" data-tsbv="lcd"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
+     ${tsbDhikr()}
+     <div class="tsbdev"><div class="tsblcd" data-tsbv="lcd" role="img"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
       <div class="tsbrow"><button class="tsbic" data-tsb="undo" aria-label="Undo the last count">↶</button><button class="tsbic" data-tsb="reset" aria-label="Reset this round to 0">↻</button></div>
-      <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>${dh}`;refLinks(r)}
-  tsbUpd()}
+      <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>`}
+  refLinks(r);tsbUpd()}
 function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`);
   q("total").forEach(e=>e.textContent=S.total);q("target").forEach(e=>e.textContent=S.target);q("count").forEach(e=>e.textContent=S.count);
-  const s=String(S.count);q("lcd").forEach(e=>e.innerHTML=`<span class="z">${"0".repeat(Math.max(0,4-s.length))}</span>${s}`);
+  const s=String(S.count);q("lcd").forEach(e=>{e.innerHTML=tsbSeg(S.count);e.setAttribute("aria-label",String(S.count))});
   q("bar").forEach(e=>e.style.width=Math.min(100,S.count/S.target*100)+"%");
   q("msg").forEach(e=>e.textContent=S.count>=S.target?"✓ Target reached — tap to start another round":(S.rounds?`Round ${S.rounds+1}`:""))}
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
-  if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[60,50,60]:12)}catch(e){}}
+  if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
 function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true">${h}</div>`}
 function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||location.hash!=="#tasbih")return;const a=b.dataset.tsb,S=TSB;
   if(a==="tap")return tsbTap();
@@ -2082,6 +2087,8 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
+  if(a==="vtest"){const m=$("tsbVM");if(!navigator.vibrate){m.textContent="This browser can’t vibrate (iPhone and some browsers don’t allow it).";return}
+    let ok=false;try{ok=navigator.vibrate([80,60,80])}catch(e){}m.textContent=ok?"Sent. If you felt nothing, turn on touch vibration in your phone’s sound settings and turn off battery saver.":"The browser refused to vibrate.";return}
   if(a==="edit"){tsbSheet(`<h2 style="margin:0 0 4px">Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
      <div class="tsbpre">${[3,10,33,34,99,100,500,1000].map(n=>`<button data-tsb="tgt" data-n="${n}"${n===S.target?' aria-pressed="true"':""}>${n}</button>`).join("")}</div>
      <label class="small" style="display:block;margin-top:10px">Or type your own<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
@@ -2090,6 +2097,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
   if(a==="set"){tsbSheet(`<h2 style="margin:0 0 8px">Settings</h2><p class="small" style="margin:0 0 6px">Counter style</p>
      <div class="vt"><button data-tsb="mode" data-m="digital" aria-pressed="${S.mode!=="full"}">Digital counter</button><button data-tsb="mode" data-m="full" aria-pressed="${S.mode==="full"}">Full screen</button></div>
      <label class="small" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-tsb="vib"${S.vib?" checked":""} style="width:22px;height:22px;accent-color:var(--acc)"> Vibrate when you tap (phones that support it)</label>
+     <div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><button data-tsb="vtest">📳 Test vibration</button><span class="small" id="tsbVM"></span></div>
      <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);return}
   if(a==="list"){tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
