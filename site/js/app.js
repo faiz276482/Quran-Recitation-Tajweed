@@ -2119,7 +2119,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||locatio
      <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);return}
   if(a==="list"){tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
-     ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</button>`).join("")}`).join("")}
+     ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><span class="tsbih"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</span><span class="tsbar" lang="ar" dir="rtl">${escH(nzd()[x.k].ar)}</span><span class="tsben">${escH(NZ_EN[x.k]||nzd()[x.k].en||"")}</span></button>`).join("")}`).join("")}
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
