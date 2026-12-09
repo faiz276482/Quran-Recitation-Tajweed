@@ -133,6 +133,7 @@ body.tsbfull{overflow:hidden}
 .tsbsh{position:fixed;left:0;right:0;bottom:0;z-index:96;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 .tsbpre{display:flex;flex-wrap:wrap;gap:8px}.tsbpre button[aria-pressed=true],.tsbit.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .tsbit{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;text-align:left;margin:4px 0;padding:8px 12px;height:auto}.tsbih{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tsbar{font:17px/1.7 "Amiri Quran",Amiri,serif;font-weight:400}.tsben{font-size:12px;font-weight:400;opacity:.8;line-height:1.35}.tsbit.on .small{color:inherit}.tsbgh{font-size:14px;margin:12px 2px 2px;color:var(--mute)}
+.mgrid a{position:relative}.tbadge{position:absolute;top:6px;right:6px;font:700 10px/1 system-ui,sans-serif;font-style:normal;padding:3px 6px;border-radius:999px;background:var(--acc);color:var(--accInk);white-space:nowrap}
 .ramban{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),var(--card));text-decoration:none;color:var(--ink)}
 .ramban .rbn{flex:none;min-width:56px;height:56px;padding:0 6px;box-sizing:border-box;border-radius:28px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font:700 24px/1 ui-monospace,Menlo,Consolas,monospace}
 .ramban b{display:block;font-size:15px;line-height:1.3}.ramban small{display:block;opacity:.75;font-size:12px;margin-top:2px}.ramban>span:nth-child(2){flex:1}
@@ -152,7 +153,7 @@ body.tsbfull{overflow:hidden}
     <a href="#hijri"><span class="mi">📅</span><b>Hijri calendar</b><small>Convert dates</small></a>
     <a href="#dua-s-pillars"><span class="mi">🏛️</span><b>Pillars of Islam</b><small>Five pillars · evidence</small></a>
     <a href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step-by-step guide</small></a>
-    <a href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small id="mRam">Fasting · ʿĪd · qurbānī</small></a>
+    <a href="#dua-s-ramguide"><span class="mi">🌙</span><i class="tbadge hide" id="mRamB"></i><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
     <a href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
   </nav>
   <div class="offl hide" id="offl"><b>📥 Use offline</b>
@@ -4150,8 +4151,8 @@ function ramBanHTML(){const R=ramInfo();if(!R)return "";const dn=R.dn,big=dn>0?d
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān ${R.y} AH — day ${1-dn} of ${R.len}`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${dn>0?head:head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const R=ramInfo(),t=$("mRam"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
-  if(t)t.textContent=!R?"Fasting · ʿĪd · qurbānī":R.dn>1?`${R.dn} days to Ramaḍān`:R.dn===1?"Ramaḍān tomorrow":`Ramaḍān day ${1-R.dn} of ${R.len}`}
+function ramHome(){const R=ramInfo(),t=$("mRamB"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
+  if(t){t.classList.toggle("hide",!R);if(R)t.textContent=R.dn>1?`${R.dn} days`:R.dn===1?"Tomorrow":`Day ${1-R.dn}`}}
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}

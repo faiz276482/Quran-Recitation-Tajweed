@@ -2044,8 +2044,8 @@ function ramBanHTML(){const R=ramInfo();if(!R)return "";const dn=R.dn,big=dn>0?d
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān ${R.y} AH — day ${1-dn} of ${R.len}`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${dn>0?head:head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const R=ramInfo(),t=$("mRam"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
-  if(t)t.textContent=!R?"Fasting · ʿĪd · qurbānī":R.dn>1?`${R.dn} days to Ramaḍān`:R.dn===1?"Ramaḍān tomorrow":`Ramaḍān day ${1-R.dn} of ${R.len}`}
+function ramHome(){const R=ramInfo(),t=$("mRamB"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
+  if(t){t.classList.toggle("hide",!R);if(R)t.textContent=R.dn>1?`${R.dn} days`:R.dn===1?"Tomorrow":`Day ${1-R.dn}`}}
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
