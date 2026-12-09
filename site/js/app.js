@@ -2072,7 +2072,7 @@ function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(
 function hmSave(){const rd=id=>{const L=[...document.querySelectorAll("#"+id+" li")];return [L.map(l=>l.dataset.k),L.filter(l=>!l.querySelector("input").checked).map(l=>l.dataset.k)]};
   const [s1,h1]=rd("hmS"),[t1,h2]=rd("hmT"),[,h3]=rd("hmW");store.set("home-cfg",{s:s1,hs:h1.concat(h3),t:t1,ht:h2});homeApply();try{homeWidgets()}catch(e){}}
 function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><ul class="hmlist" id="hmW" style="margin-top:6px"></ul><h3>Menu tiles</h3><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><p class="small" style="margin:6px 0 0">Drag ⠿ (or use ▲ ▼) to reorder. Untick to hide, tick to show. Saved on this phone.</p><h3>Sections</h3><ul class="hmlist" id="hmS"></ul><ul class="hmlist" id="hmW" style="margin-top:6px"></ul><h3>Menu tiles</h3><button type="button" id="hmTiles" style="font:inherit;font-weight:700;width:100%;padding:11px;margin:0 0 8px;border-radius:12px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer">↕ Drag the tiles on the home screen</button><ul class="hmlist" id="hmT"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
   document.body.appendChild(sh);const C=hmCfg();
   hmRows($("hmS"),HM_SEC,C.s,C.hs);hmRows($("hmW"),HM_SUB,[],C.hs,1);hmRows($("hmT"),hmTiles().map(x=>[x.k,x.l]),C.t,C.ht);
   const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
@@ -2089,7 +2089,31 @@ function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElemen
     const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
   const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#hmCfg"))hmOpen()});
+/* drag the menu tiles straight on the home screen (opened from the Customize sheet) */
+const HMED={on:false,drag:null};
+function hmTilesSave(){const L=[...document.querySelectorAll("#menuView .mgrid a")],C=hmCfg();store.set("home-cfg",{s:C.s,hs:C.hs,t:L.map(a=>a.getAttribute("href")),ht:L.filter(a=>a.classList.contains("hmx")).map(a=>a.getAttribute("href"))})}
+function hmEdit(on){const mv=$("menuView");if(!mv)return;HMED.on=on;mv.classList.toggle("hmedit",on);
+  const old=$("hmBar");if(old)old.remove();mv.querySelectorAll(".hmtg").forEach(x=>x.remove());
+  if(!on){document.removeEventListener("keydown",hmEsc);return}
+  const bar=document.createElement("div");bar.className="hmbar";bar.id="hmBar";bar.innerHTML=`<span>Drag a tile to move it · ✕ hides it, ＋ shows it again</span><button type="button" id="hmEdDone">Done</button>`;
+  mv.insertBefore(bar,mv.querySelector(".mgrid"));
+  mv.querySelectorAll(".mgrid a").forEach(a=>{const t=document.createElement("button");t.type="button";t.className="hmtg";t.setAttribute("aria-label","Hide or show this tile");t.textContent=a.classList.contains("hmx")?"＋":"✕";a.appendChild(t)});
+  document.addEventListener("keydown",hmEsc);bar.scrollIntoView({block:"start",behavior:"smooth"})}
+function hmEsc(e){if(e.key==="Escape")hmEdit(false)}
+document.addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("#hmCfg")){hmOpen();return}
+  if(e.target.closest&&e.target.closest("#hmEdDone")){hmEdit(false);return}
+  if(e.target.closest&&e.target.closest("#hmTiles")){const sh=$("hmSheet");if(sh)sh.remove();hmEdit(true);return}
+  if(!HMED.on)return;const tg=e.target.closest&&e.target.closest(".hmtg");
+  if(tg){e.preventDefault();e.stopPropagation();const a=tg.closest("a");a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmTilesSave();return}
+  if(e.target.closest&&e.target.closest("#menuView .mgrid a")){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener("pointerdown",e=>{if(!HMED.on)return;const a=e.target.closest&&e.target.closest("#menuView .mgrid a");if(!a||e.target.closest(".hmtg"))return;
+  HMED.drag=a;a.classList.add("hmdrag");try{a.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+document.addEventListener("pointermove",e=>{const d=HMED.drag;if(!d)return;d.style.pointerEvents="none";const el=document.elementFromPoint(e.clientX,e.clientY);d.style.pointerEvents="";
+  const o=el&&el.closest&&el.closest("#menuView .mgrid a");if(o&&o!==d){const r=o.getBoundingClientRect(),after=e.clientY>r.bottom-r.height*.35||(e.clientY>r.top+r.height*.35&&e.clientX>r.left+r.width/2);o.parentNode.insertBefore(d,after?o.nextSibling:o)}
+  if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14)});
+const hmDrop=()=>{const d=HMED.drag;if(!d)return;d.classList.remove("hmdrag");HMED.drag=null;hmTilesSave()};
+document.addEventListener("pointerup",hmDrop);document.addEventListener("pointercancel",hmDrop);
 /* — Prayer attendance (Namaz → Attendance) and the home widgets: date / Hijri / weather and today's prayers. Shown only once a place is set. — */
 const ATT={days:30,fail:0},ATT_K=["fajr","dhuhr","asr","maghrib","isha"],ATT_L=["F","D","A","M","I"];
 function attKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
