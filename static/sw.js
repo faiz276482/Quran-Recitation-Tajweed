@@ -18,6 +18,7 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
     e.respondWith(caches.open("hadith-v1").then(c=>c.match(r.url).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r.url,res.clone());return res}))));return}
   if(u.origin!==location.origin){ // fonts: keep a copy; reciter audio and APIs: always network
     if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(swr(r,RUNTIME));
+    else if(/^(cdn\.jsdelivr\.net|unpkg\.com)$/.test(u.hostname)&&/\/adhan@/.test(u.pathname)) e.respondWith(swr(r,RUNTIME)); // prayer-time library: kept so Namaz times work offline
     return}
   if(u.pathname.startsWith("/api/")) return;
   if(r.mode==="navigate"||u.pathname==="/"||u.pathname==="/index.html"||u.pathname.endsWith("/")){ // network first, so updates show

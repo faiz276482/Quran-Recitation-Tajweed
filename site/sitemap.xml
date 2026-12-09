@@ -72,6 +72,9 @@
   <url><loc>https://quran-recitation-tajweed.netlify.app/namaz/how-to-pray/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/namaz/after-prayer/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/zakat-calculator/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/tasbih/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/hijri-calendar/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/ramadan-calendar/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/qibla/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/hadith/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/quran/</loc><priority>0.8</priority></url>

@@ -10,7 +10,7 @@ URL: https://quran-recitation-tajweed.netlify.app/
 - Duʿāʾ & Dhikr: morning and evening adhkār, prayer, sleep, travel, food, home, illness and ruqyah, istikhārah, the Prophets’ duʿāʾ from the Qurʾān, 89 Names of Allah proven in the Qurʾān and authentic hadith, and a "Feelings" section. Each card has Arabic, transliteration, Urdu, English, audio and its reference.
 - Namaz: prayer times, step-by-step method (following al-Albānī’s Ṣifat Ṣalāt an-Nabī), rakʿah map, joining the jamāʿah late (masbūq), sujūd as-sahw, and Sunnah prayers — the 12 rawātib, Witr, Tahajjud, Tarāwīḥ (11 rakʿahs), Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, eclipse, rain (istisqāʾ), istikhārah and others.
 - Guides with evidence: Pillars of Islam; Ramaḍān & ʿĪd (moon sighting, what breaks the fast, fidyah and kaffārah, menstruation, pregnancy and illness, Laylat al-Qadr, Zakāt al-Fiṭr, qurbānī); Ḥajj & ʿUmrah (iḥrām rules, fidyah, step by step); Bidʿah & Shirk (major and minor shirk, how to repent).
-- Tools: Qibla compass, Zakat calculator (niṣāb by gold or silver), bookmarks.
+- Tools: Qibla compass, Zakat calculator (niṣāb by gold or silver), Tasbīḥ counter (with dhikr to pick), Hijri calendar (Gregorian ⇄ Hijri), Ramaḍān calendar (suḥūr and iftār times), bookmarks.
 
 ## Sources (as credited on the app’s Sources page)
 - Quran text: Madani (Uthmani) text from the Tanzil Project, unchanged; Indo-Pak text from QuranWBW; tajweed colours from the @kmaslesa/tajweed package.

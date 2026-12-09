@@ -1,6 +1,6 @@
 /* Tajweed Reader service worker — works offline after the first visit.
    VERSION is stamped by bump_version.py on every build, so a new build installs a fresh cache. */
-const VERSION="20261208090151";
+const VERSION="20261209192409";
 const SHELL="shell-"+VERSION, DATA="data-v1", RUNTIME="runtime-v1";
 const CORE=["/","/index.html","/manifest.webmanifest","/favicon.svg","/icons/icon-192.png","/icons/icon-512.png","/bismillah.svg"];
 self.addEventListener("install",e=>{e.waitUntil((async()=>{const c=await caches.open(SHELL);
@@ -18,6 +18,7 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
     e.respondWith(caches.open("hadith-v1").then(c=>c.match(r.url).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r.url,res.clone());return res}))));return}
   if(u.origin!==location.origin){ // fonts: keep a copy; reciter audio and APIs: always network
     if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(swr(r,RUNTIME));
+    else if(/^(cdn\.jsdelivr\.net|unpkg\.com)$/.test(u.hostname)&&/\/adhan@/.test(u.pathname)) e.respondWith(swr(r,RUNTIME)); // prayer-time library: kept so Namaz times work offline
     return}
   if(u.pathname.startsWith("/api/")) return;
   if(r.mode==="navigate"||u.pathname==="/"||u.pathname==="/index.html"||u.pathname.endsWith("/")){ // network first, so updates show

@@ -23,7 +23,8 @@ Notably:
   - Tanzil.net (CC BY 4.0) - transliteration; Tanzil asks that its text be
     used unchanged and credited
   - hadith-api by Fawaz Ahmed (public domain), tafsir_api by spa5k (MIT),
-    adhan-js by Batoul Apps (MIT), Piper voices (MIT), Pyodide (MPL-2.0),
+    adhan-js by Batoul Apps (MIT), Open-Meteo geocoding / GeoNames (CC BY 4.0),
+    Piper voices (MIT), Pyodide (MPL-2.0),
     ONNX Runtime Web (MIT), faster-whisper (MIT), Amiri / Noto / Scheherazade
     fonts (SIL OFL)
 

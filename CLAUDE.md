@@ -88,10 +88,12 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - **Playback focus:** `dFocus` (numbered duʿāʾ lists) and `pFocus` (everything else; follows `TTS.btn`/`DQP.btn`).
 - **Share:** `shareIt` / `shareSheet` (Web Share API with a fallback menu); buttons `#shareApp`, `#shareB`,
   `[data-dshare]`, `[data-hshare]`.
+- **Tools views (`#toolView`, route `toolRoute()` in `route()`):** `#tasbih` (`renderTasbih`, state in `tsb`; digital or full-screen counter, ✎ target, ↶ undo history, ↻ reset, header ↻ resets total; dhikr picked from DSEC `dhikr`/`praises`/`after` via `tsbList`, shown with `nzDhikr`), `#hijri` (`renderHijri`, `hjOf`/`hjToG` use the browser's Umm al-Qurā calendar + the `nz-set.hijri` ±2-day adjustment; Arabic month/weekday names come from `Intl`, never typed) and `#ramadan-calendar` (`renderRamCal`; linked from the Ramaḍān guide). The Namaz page and the calendar share ids, so `toolRoute` empties whichever view is not shown.
+- **Namaz place & events:** `nzPlace()` = searched city (`nz-place`: name, lat, lon, tz from Open-Meteo geocoding via `nzPlaceBind`) or the phone's own location; `nzDay(off)` gives the place's calendar day for adhan-js (it reads y/m/d), `nzT` prints in the place's time zone. "Other times" = sunset, first third, midnight, last third (`nzNight`: sunset→Fajr, or →sunrise via `nz-set.night`); **no Imsāk row on purpose** (IslamQA 12602). The service worker caches the adhan-js script so times work offline.
 - **Zakat:** `_renderZakat`, state in localStorage `zk2`; tabs wealth / live / crops / ref.
 - **Storage:** `store.get/set` (localStorage, JSON).
 - **Routes:** `#home`, `#quran`, `#surah-N[-A]`, `#hadith…`, `#dua`, `#dua-s-<id>[/<item>]`, `#dua-<key>`, `#namaz`,
-  `#namaz-pray`, `#namaz-after`, `#zakat`, `#qibla`, `#sources`. Pre-rendered pretty URLs (`/dua/<id>/`,
+  `#namaz-pray`, `#namaz-after`, `#zakat`, `#qibla`, `#tasbih`, `#hijri`, `#ramadan-calendar`, `#sources`. Pre-rendered pretty URLs (`/dua/<id>/`,
   `/quran/N/`, `/namaz/…`, `/zakat-calculator/` …) load the app and jump to the matching hash.
 - **Service worker** (`static/sw.js`): network-first for pages, data cached by pathname (no `?v=`), hadith-api files cache-first
   (`hadith-v1`), fonts stale-while-revalidate; `/api/` and qari audio always network. `VERSION` is stamped by bump_version.py.
