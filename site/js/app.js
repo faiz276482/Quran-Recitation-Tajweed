@@ -2040,12 +2040,25 @@ function ramInfo(){if(!nzPlace())return null;   /* depends on the user's place (
   for(let i=-30;i<=420;i++){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i,12),p=hjOf(d);
     if(p.m===9&&p.d===1){const days=[];for(let j=0;j<31;j++){const e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+j,12);if(hjOf(e).m!==9)break;days.push(e)}
       if(i+days.length>0)return {y:p.y,days,dn:i,len:days.length,first:days[0]}}}return null}
-function ramBanHTML(){const R=ramInfo();if(!R)return "";const dn=R.dn,big=dn>0?dn:1-dn,
-    head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān ${R.y} AH — day ${1-dn} of ${R.len}`,
+/* — occasion for today's Hijri date at the user's place: Ramaḍān, ʿĪd al-Fiṭr, first ten days of Dhū l-Ḥijjah, ʿĪd al-Aḍḥā — */
+function occasion(){if(!nzPlace())return null;const p=hjOf(nzDay(0));
+  if(p.m===10&&p.d<=3)return {k:"fitr",d:p.d,y:p.y};
+  if(p.m===12&&p.d<=9)return {k:"hijjah",d:p.d,y:p.y};
+  if(p.m===12&&p.d>=10&&p.d<=13)return {k:"adha",d:p.d,y:p.y};
+  return null}
+function ramBanHTML(){const O=occasion();
+  if(O){const bd=(n,h,sm,href)=>`<a class="ramban" href="${href}"><span class="rbn">${n}</span><span><b>${h}</b><small>${escH(sm)}</small></span><span aria-hidden="true">→</span></a>`;
+    if(O.k==="fitr")return bd("🌙","ʿĪd Mubārak — ʿĪd al-Fiṭr "+O.y+" AH","Companions’ greeting: Taqabbala llāhu minnā wa minkum (Companions’ practice; Ibn Ḥajar, Fatḥ al-Bārī, ḥasan chain). Tap for the ʿĪd guide.","#dua-s-ramguide");
+    if(O.k==="adha")return bd("🐑",O.d===10?"ʿĪd al-Aḍḥā Mubārak (Bakrīd) "+O.y+" AH":"ʿĪd al-Aḍḥā Mubārak — day "+(O.d-10)+" of the days of tashrīq",O.d===10?"Companions’ greeting: Taqabbala llāhu minnā wa minkum (Companions’ practice). Tap for qurbānī and ʿĪd.":"“The days of Tashrīq are days of eating and drinking” (Muslim 1141). Tap for qurbānī and ʿĪd.","#dua-s-ramguide");
+    return bd(O.d,O.d===9?"Day of ʿArafah — 9 Dhū l-Ḥijjah "+O.y+" AH":"First ten days of Dhū l-Ḥijjah — day "+O.d,"“No good deeds done on other days are superior to those done on these days” (al-Bukhārī 969). Tap for qurbānī and ʿĪd.","#dua-s-ramguide")}
+  const R=ramInfo();if(!R)return "";const dn=R.dn,big=dn>0?dn:1-dn,
+    head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
-  return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${dn>0?head:head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const R=ramInfo(),t=$("mRamB"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
-  if(t){t.classList.toggle("hide",!R);if(R)t.textContent=R.dn>1?`${R.dn} days`:R.dn===1?"Tomorrow":`Day ${1-R.dn}`}}
+  return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
+function ramHome(){const R=ramInfo(),O=occasion(),t=$("mRamB"),box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();
+  if(t){t.classList.toggle("hide",!(O||R));
+    if(O)t.textContent=O.k==="hijjah"?(O.d===9?"ʿArafah":"Dhū l-Ḥijjah"):"ʿĪd Mubārak";
+    else if(R)t.textContent=R.dn>1?`${R.dn} days`:R.dn===1?"Tomorrow":`Day ${1-R.dn}`}}
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
