@@ -134,6 +134,11 @@ body.tsbfull{overflow:hidden}
 .hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
 .hjflash{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px;transition:outline-color .3s}
+.ntask{position:fixed;left:12px;right:12px;bottom:14px;z-index:70;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:16px;background:var(--card,#fff);color:var(--ink,#222);border:1px solid var(--line,#0003);box-shadow:0 4px 18px #0006;display:flex;flex-direction:column;gap:6px}
+.ntask div{display:flex;gap:8px}
+.ntc label.ntr{display:flex;align-items:center;gap:8px;margin:5px 0;min-height:30px}
+.ntc label.ntr input[type=time],.ntc select{margin-left:auto;font:inherit;padding:3px 6px}
+.ntc .nth{margin:10px 0 2px;font-weight:700}
 .rbpill{position:fixed;left:12px;bottom:18px;z-index:60;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 3px 12px #0005;cursor:pointer}
 
 

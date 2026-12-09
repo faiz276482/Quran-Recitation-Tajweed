@@ -183,6 +183,11 @@ body.tsbfull{overflow:hidden}
 .hmtg{z-index:6;position:absolute;top:4px;right:4px;width:26px;height:26px;min-width:0;min-height:0;padding:0;border-radius:50%;border:0;background:var(--bg);color:var(--ink);font-size:13px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 4px #0004}
 #menuView>.top{flex-wrap:nowrap;align-items:flex-start}#menuView>.top>div{flex:1;min-width:0}
 .hjflash{outline:3px solid var(--acc);outline-offset:3px;border-radius:8px;transition:outline-color .3s}
+.ntask{position:fixed;left:12px;right:12px;bottom:14px;z-index:70;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:16px;background:var(--card,#fff);color:var(--ink,#222);border:1px solid var(--line,#0003);box-shadow:0 4px 18px #0006;display:flex;flex-direction:column;gap:6px}
+.ntask div{display:flex;gap:8px}
+.ntc label.ntr{display:flex;align-items:center;gap:8px;margin:5px 0;min-height:30px}
+.ntc label.ntr input[type=time],.ntc select{margin-left:auto;font:inherit;padding:3px 6px}
+.ntc .nth{margin:10px 0 2px;font-weight:700}
 .rbpill{position:fixed;left:12px;bottom:18px;z-index:60;max-width:calc(100vw - 92px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 16px;border-radius:999px;border:0;background:var(--acc);color:var(--accInk);font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 3px 12px #0005;cursor:pointer}
 </style>
 <section id="menuView" class="hide">
@@ -3283,9 +3288,94 @@ function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">Namaz</h1>
   <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button><button data-nztab="att" aria-pressed="false">✅ Attendance</button></div>
   <a class="givebn nzmore" href="#dua-s-prayers"><span class="gvcup" aria-hidden="true">🕌</span><span><b>More prayers</b><small>12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah…</small></span><span aria-hidden="true">→</span></a>
+  ${ntCardHTML()}
   <div id="nzBody"><p class="small"><span class="spin"></span> Loading prayer times…</p></div>`;
+  ntBind();
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>nzTab(b.dataset.nztab));
   nzTab(NZ.tab||"times")}
+
+/* — Reminders: prayer times, sunrise, āyah of the day, duʿāʾ of the day. All opt-in (browser permission first, then each kind on its own), all local — no server.
+   A browser cannot wake a closed web app at an exact time, so three layers are used: (1) scheduled notifications where the browser supports them (showTrigger),
+   (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
+   lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
+const NT={t:[],pool:null,items:[]};
+const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ay:"08:00",duOn:0,du:"20:00"};
+const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
+const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
+function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
+function ntSupported(){return "Notification" in window&&"serviceWorker" in navigator}
+function ntOK(){return ntSupported()&&Notification.permission==="granted"}
+function ntDayNum(off){const d=nzPlace()?nzDay(off||0):new Date(Date.now()+(off||0)*864e5);return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function ntAt(hhmm,off){const [h,m]=String(hhmm||"08:00").split(":").map(Number),d=new Date();d.setDate(d.getDate()+(off||0));d.setHours(h||0,m||0,0,0);return +d}
+async function ntAyah(n){const F=FAMOUS[n%FAMOUS.length],t=F[0],s=F[1],a=F[2],b=F[3];await loadSurah(s);const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
+  for(let i=a;i<=k;i++){ar+=T[i-1].ar+" ﴿"+toAr(i)+"﴾ ";en+=((TR.en[s]||[])[i-1]||T[i-1].en||"")+" "}
+  return {title:"📖 Āyah of the day — "+t,body:ar.trim()+"\n"+en.trim().slice(0,220)+"\n— "+SURAHS[s-1][1]+" "+s+":"+a+(b>a?"–"+b:""),url:"#surah-"+s+"-"+a}}
+function ntDuaPool(){if(NT.pool)return NT.pool;const seen=new Set(),p=[];
+  for(const sc of DSEC)if(NT_DUA_SEC.includes(sc.id))for(const k of sc.items||[])if(!k.startsWith("q:")&&!seen.has(k)&&nzd()[k]&&nzd()[k].ar){seen.add(k);p.push(k)}
+  return NT.pool=p}
+function ntDua(n){const P=ntDuaPool(),k=P[n%P.length],x=nzd()[k];if(!k)return null;
+  return {title:"🤲 Duʿāʾ of the day — "+dTitle(k),body:x.ar+"\n"+(NZ_EN[k]||x.en||"").slice(0,220)+(x.ref?"\n— "+x.ref.slice(0,90):""),url:"#dua-"+k}}
+async function ntPlan(){const C=ntCfg(),out=[],now=Date.now();
+  const any=C.sr||Object.values(C.pr).some(Boolean);
+  if(any&&nzPlace()){try{NZ.a=await nzLoad();
+    for(const off of [0,1]){const t=nzTimes(nzDay(off)),dn=ntDayNum(off);
+      for(const [k,nm] of NT_PR){if(k==="sunrise"?!C.sr:!C.pr[k])continue;const at=+t[k]-C.lead*6e4,tm=nzT(t[k]);
+        out.push({key:k+dn,at,late:12e5,title:(k==="sunrise"?"☀️ Sunrise":"🕌 "+nm)+(C.lead?" in "+C.lead+" min":k==="sunrise"?" now":" time"),body:(k==="sunrise"?"Sunrise":nm)+" at "+tm,url:"#namaz"})}}}catch(e){}}
+  for(const off of [0,1]){const dn=ntDayNum(off);
+    if(C.ayOn){try{out.push(Object.assign({key:"ay"+dn,at:ntAt(C.ay,off),late:216e5},await ntAyah(dn)))}catch(e){}}
+    if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}}
+  return out.filter(x=>x.at>now-x.late).sort((a,b)=>a.at-b.at)}
+function ntShown(){return store.get("nt-shown")||{}}
+function ntMark(key){const S=ntShown(),n=Date.now();S[key]=n;for(const k in S)if(n-S[k]>3*864e5)delete S[k];store.set("nt-shown",S)}
+async function ntShow(it,trig){const reg=await navigator.serviceWorker.ready,o={body:it.body,tag:it.key,icon:"/icons/icon-192.png",badge:"/icons/icon-192.png",dir:"auto",data:{url:it.url||"#home"}};
+  if(trig)o.showTrigger=new TimestampTrigger(it.at);await reg.showNotification(it.title,o)}
+async function ntArm(){NT.t.forEach(clearTimeout);NT.t=[];const C=ntCfg();if(!C.on||!ntOK())return;
+  const items=await ntPlan();NT.items=items;
+  try{const c=await caches.open("nt-v1");await c.put("/__nt-plan",new Response(JSON.stringify(items)))}catch(e){}
+  const now=Date.now(),S=ntShown(),trig="TimestampTrigger" in window&&"showTrigger" in Notification.prototype;
+  for(const it of items){if(S[it.key])continue;const d=it.at-now;
+    if(d<=0){ntMark(it.key);ntShow(it).catch(()=>{})}   /* due while the app was closed: show it now */
+    else{if(trig)ntShow(it,true).catch(()=>{});
+      if(d<2e9)NT.t.push(setTimeout(()=>{if(!ntShown()[it.key]){ntMark(it.key);ntShow(it).catch(()=>{})}},d))}}
+  ntPeriodic()}
+async function ntPeriodic(){try{const reg=await navigator.serviceWorker.ready;if(!reg.periodicSync)return;
+  const st=await navigator.permissions.query({name:"periodic-background-sync"});if(st.state==="granted")await reg.periodicSync.register("nt-refresh",{minInterval:3*36e5})}catch(e){}}
+async function ntEnable(){if(!ntSupported())return false;let p=Notification.permission;if(p==="default")try{p=await Notification.requestPermission()}catch(e){}
+  if(p!=="granted")return false;const C=ntCfg();C.on=true;store.set("nt-cfg",C);ntArm();return true}
+function ntDisable(){const C=ntCfg();C.on=false;store.set("nt-cfg",C);NT.t.forEach(clearTimeout);NT.t=[];try{caches.delete("nt-v1")}catch(e){}
+  navigator.serviceWorker.ready.then(r=>r.getNotifications({includeTriggered:true}).then(l=>l.forEach(n=>n.close()))).catch(()=>{})}
+function ntCardHTML(){if(!ntSupported())return `<div class="panel small">🔔 This browser can’t show notifications.</div>`;
+  const C=ntCfg(),perm=Notification.permission,on=C.on&&perm==="granted",ck=v=>v?" checked":"",dis=on?"":" disabled";
+  const st=perm==="denied"?"blocked — allow notifications for this app in your browser or phone settings":on?"on":"off";
+  return `<details class="panel ntc" id="ntCard"${NT.open?" open":""}><summary><b>🔔 Reminders</b> <span class="small">(${st})</span></summary>
+   <p class="small">Opt-in. Nothing is sent to a server — your phone shows the notifications itself. Choose only what you want.</p>
+   ${perm==="denied"?"":`<button class="bm" id="ntOn">${on?"Turn reminders off":"Turn on reminders (asks permission)"}</button>`}
+   <div class="nth">Prayer times${nzPlace()?"":" — set your place under Times first"}</div>
+   ${NT_PR.filter(x=>x[0]!=="sunrise").map(([k,nm])=>`<label class="ntr"><input type="checkbox" data-ntp="${k}"${ck(C.pr[k])}${dis}> ${nm}</label>`).join("")}
+   <label class="ntr"><input type="checkbox" data-ntp="sr"${ck(C.sr)}${dis}> Sunrise</label>
+   <label class="ntr">Remind me<select id="ntLead"${dis}>${[0,5,10,15].map(m=>`<option value="${m}"${C.lead===m?" selected":""}>${m?m+" min before":"at the time"}</option>`).join("")}</select></label>
+   <div class="nth">Every day</div>
+   <label class="ntr"><input type="checkbox" data-ntp="ayOn"${ck(C.ayOn)}${dis}> Āyah of the day <input type="time" id="ntAy" value="${C.ay}"${dis}></label>
+   <label class="ntr"><input type="checkbox" data-ntp="duOn"${ck(C.duOn)}${dis}> Duʿāʾ of the day <input type="time" id="ntDu" value="${C.du}"${dis}></label>
+   <p class="small">The āyah is one of the app’s Famous āyāt and the duʿāʾ one of its main authentic duʿāʾ, shown with their references; the Arabic is copied from the app’s data.</p>
+   <button class="bm" id="ntTest"${dis}>Send a test notification</button>
+   <p class="small"><b>Please note:</b> a web app cannot wake itself at an exact time once it is fully closed. Reminders are most reliable while the app is open or was used recently; on Android, installing the app lets Chrome check in the background every few hours, and anything due is shown when you open the app.</p></details>`}
+function ntBind(){const card=$("ntCard");if(!card)return;
+  const redraw=()=>{const o=card.open;NT.open=o;card.outerHTML=ntCardHTML();ntBind()};
+  const on=$("ntOn");if(on)on.onclick=async()=>{if(ntCfg().on&&ntOK()){ntDisable();redraw();return}NT.open=true;const ok=await ntEnable();redraw()};
+  card.querySelectorAll("[data-ntp]").forEach(c=>c.onchange=()=>{const C=ntCfg(),k=c.dataset.ntp;if(k in C.pr)C.pr[k]=c.checked?1:0;else C[k]=c.checked?1:0;store.set("nt-cfg",C);ntArm()});
+  const L=$("ntLead");if(L)L.onchange=()=>{const C=ntCfg();C.lead=+L.value;store.set("nt-cfg",C);ntArm()};
+  for(const [id,k] of [["ntAy","ay"],["ntDu","du"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
+  const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
+/* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
+function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
+  store.set("nt-ask",1);const d=document.createElement("div");d.className="ntask";
+  d.innerHTML=`<b>🔔 Reminders?</b><span class="small">Prayer times, sunrise, an āyah and a duʿāʾ of the day — only the ones you choose. They stay on your phone; no account.</span><div><button class="bm" id="ntAskY">Choose…</button><button class="bm" id="ntAskN">Not now</button></div>`;
+  document.body.appendChild(d);$("ntAskN").onclick=()=>d.remove();
+  $("ntAskY").onclick=async()=>{d.remove();NT.open=true;if(await ntEnable()){location.hash="#namaz"}}}catch(e){}}
+addEventListener("load",()=>setTimeout(()=>{try{ntArm()}catch(e){}},4000));
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){try{ntArm()}catch(e){}}});
+setInterval(()=>{try{ntArm()}catch(e){}},30*60*1000);
 /* the place the times are for: a city the user searched for (nz-place), otherwise the phone's own location and time zone */
 function nzPlace(){const C=store.get("nz-place"),L=nzLoc();
   if(C&&typeof C.lat==="number"&&typeof C.lon==="number"&&C.tz)return {lat:C.lat,lon:C.lon,tz:C.tz,name:C.name||"Selected city",city:true};
@@ -4245,7 +4335,7 @@ function ramBanHTML(){const O=occasion();
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
     sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
   return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
-function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}}
+function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}setTimeout(ntAsk,2500)}
 /* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
    Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
    Anything the user has not seen yet (added by an update) goes LAST in their arrangement; with nothing saved the markup order is used. — */
@@ -4268,7 +4358,7 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
-const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg"];
+const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask"];
 function hmSeenInit(all){let S=store.get("home-seen");
   if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
