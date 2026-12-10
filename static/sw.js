@@ -18,6 +18,7 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
     e.respondWith(caches.open("hadith-v1").then(c=>c.match(r.url).then(m=>m||fetch(r).then(res=>{if(res.ok)c.put(r.url,res.clone());return res}))));return}
   if(u.origin!==location.origin){ // fonts: keep a copy; reciter audio and APIs: always network
     if(/fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) e.respondWith(swr(r,RUNTIME));
+    else if(/^(cdn\.jsdelivr\.net|unpkg\.com)$/.test(u.hostname)&&/\/adhan@/.test(u.pathname)) e.respondWith(swr(r,RUNTIME)); // prayer-time library: kept so Namaz times work offline
     return}
   if(u.pathname.startsWith("/api/")) return;
   if(r.mode==="navigate"||u.pathname==="/"||u.pathname==="/index.html"||u.pathname.endsWith("/")){ // network first, so updates show
@@ -26,3 +27,14 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;
   if(u.pathname.startsWith("/data/")){e.respondWith(swr(r,DATA,u.pathname));return}   // surahs: keyed without ?v= so they stay cached across updates
   e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open(RUNTIME).then(x=>x.put(r,c))}return res})))});
 function swr(r,name,key){const k=key||r;return caches.open(name).then(c=>c.match(k).then(m=>{const f=fetch(r).then(res=>{if(res.ok||res.type==="opaque")c.put(k,res.clone());return res}).catch(()=>m||Response.error());return m||f}))}
+
+/* Reminders: tapping a notification opens the app at the right place; where Chrome allows periodic background sync, show what is due (plan saved by the page). */
+self.addEventListener("notificationclick",e=>{e.notification.close();const url=(e.notification.data&&e.notification.data.url)||"#home";
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>{
+    for(const c of l){if("focus" in c){c.focus();if("navigate" in c)c.navigate("/"+url).catch(()=>{});return}}
+    return self.clients.openWindow("/"+url)}))});
+self.addEventListener("periodicsync",e=>{if(e.tag==="nt-refresh")e.waitUntil((async()=>{
+  const c=await caches.open("nt-v1"),r=await c.match("/__nt-plan");if(!r)return;const items=await r.json(),sr=await c.match("/__nt-shown"),shown=sr?await sr.json():{},now=Date.now();
+  for(const it of items){if(shown[it.key]||it.at>now||now-it.at>it.late)continue;shown[it.key]=now;
+    await self.registration.showNotification(it.title,{body:it.body,tag:it.key,icon:"/icons/icon-192.png",badge:"/icons/icon-192.png",dir:"auto",data:{url:it.url||"#home"}})}
+  await c.put("/__nt-shown",new Response(JSON.stringify(shown)))})())});
