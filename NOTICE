@@ -22,7 +22,10 @@ Notably:
   - quran-transcript (MIT) - tajweed rules engine
   - Tanzil.net (CC BY 4.0) - transliteration; Tanzil asks that its text be
     used unchanged and credited
-  - hadith-api by Fawaz Ahmed (public domain), tafsir_api by spa5k (MIT),
+  - hadith-api by Fawaz Ahmed (public domain; 90 hadith whose Arabic is empty there are filled
+    from AhmedBaset/hadith-json, a scrape of Sunnah.com, licence not stated; upstream sources per its
+    maintainer: Sunnah.com, UrduPoint / Hamariweb, al-Maktaba, zubairalizai.com), Dorar.net (verdict search),
+    tafsir_api by spa5k (MIT),
     adhan-js by Batoul Apps (MIT), Open-Meteo geocoding / GeoNames (CC BY 4.0),
     Piper voices (MIT), Pyodide (MPL-2.0),
     ONNX Runtime Web (MIT), faster-whisper (MIT), Amiri / Noto / Scheherazade

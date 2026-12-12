@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 python3 scripts/split.py >/dev/null            # site/index.html + css/ + js/ + data/surahs/N.json + static files
+python3 scripts/minify_json.py              # readable JSON in src/ + static/ -> compact JSON in site/
 python3 scripts/bump_version.py site/index.html # new version stamp (cache-busting, service worker)
 python3 - <<'P'
 import json
