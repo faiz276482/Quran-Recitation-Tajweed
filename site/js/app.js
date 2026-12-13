@@ -849,7 +849,7 @@ async function renderHadith(){arPrewarm();
   B.innerHTML=head+hLoading(target?`Opening ${hLabel(b,target)}…`:`Opening ${sec[1]||"Introduction"}…`);
   try{const [ar,en,ur]=await hSection(b,sec[0]);if(tok!==hTok)return;
     const E={},U={},T={};en.hadiths.forEach(h=>E[h.hadithnumber]=h);if(ur)ur.hadiths.forEach(h=>U[h.hadithnumber]=h);ar.hadiths.forEach(h=>T[h.hadithnumber]={en:E[h.hadithnumber],ur:U[h.hadithnumber]});
-    B.innerHTML=head+ar.hadiths.map(h=>hCard(b,h,T[h.hadithnumber])).join("")+pn+H_CREDIT;B.querySelectorAll(".hdtr[data-ai]").forEach(quranLinks);
+    B.innerHTML=head+ar.hadiths.map(h=>hCard(b,h,T[h.hadithnumber])).join("")+pn+H_CREDIT;B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);
     if(target&&!H_KEEP){let el=$(hId(target)),near=0;
       if(!el){let bd=1e9,bh=null;ar.hadiths.forEach(h=>{const d=Math.abs(+h.hadithnumber-target);if(d<bd){bd=d;bh=h}});if(bh){el=$(hId(bh.hadithnumber));near=bh.hadithnumber}}
       if(el){el.classList.add("now");if(near)el.insertAdjacentHTML("beforebegin",`<p class="small hdmiss">Hadith ${escH(target)} isn’t in this dataset (it skips some numbers) — showing the nearest one, ${escH(near)}.</p>`);hAnchor(el,tok)}}
