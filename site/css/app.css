@@ -113,6 +113,7 @@ body.tsbfull{overflow:hidden}
 .pwc{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;background:none;border:0;color:var(--ink);padding:2px 0;cursor:pointer;font:inherit}
 .pwr{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:17px;line-height:1;box-sizing:border-box}
 .pwc.open .pwr{border-color:var(--acc)}.pwc.done .pwr{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:700}.pwc.lock{opacity:.6}
+.pwc.qada .pwr{background:#d99a2b;border-color:#d99a2b;color:#2a1c00;font-weight:700}.pwc{touch-action:manipulation}.atdots button{touch-action:manipulation}
 .pwc.cur .pwr{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 28%,transparent)}
 .pwc{gap:1px}.pwc b{font-size:11px;font-weight:600}.pwc small{font-size:10px;opacity:.7}
 .pwbar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:7px 4px 6px}.pwbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
@@ -121,7 +122,7 @@ body.tsbfull{overflow:hidden}
 .pwm{margin:4px 4px 0;font-size:12px}.pwm:empty{display:none}
 .atst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.atst div{border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;background:var(--card)}.atst b{display:block;font-size:22px}.atst span{font-size:12px;opacity:.75}
 .atr{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:6px 0}.atr .atd{flex:1;font-size:14px;line-height:1.25}.atr .atn{font-size:13px;opacity:.75;min-width:30px;text-align:right}
-.atdots{display:flex;gap:5px}.atdots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 12px/1 system-ui,sans-serif;padding:0;cursor:pointer}.atdots button.done{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.atdots{display:flex;gap:5px}.atdots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 12px/1 system-ui,sans-serif;padding:0;cursor:pointer}.atdots button.done{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.atdots button.qada{background:#d99a2b;border-color:#d99a2b;color:#2a1c00}
 #namazView .vt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;border-radius:22px}#namazView .vt button{padding:0 10px;white-space:nowrap}
 .hmbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:8px 0;border-radius:14px;background:var(--acc);color:var(--accInk);font-size:14px}.hmbar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:999px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
 #hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmGrid .ramban,#hmGrid .tdcard,#hmGrid .pwcard{margin:0}#hmInstall:not(:has(>:not([hidden]))){display:none}
@@ -186,7 +187,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .hdgrd summary{font-size:13px;color:var(--mute);cursor:pointer}
 .hdgr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hdgr span{font-size:12px;padding:3px 9px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24)}
 .hdar{font:22px/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:8px 0}
-.hdtr{font-size:16px;line-height:1.6;margin:6px 0}
+.hdtr{font-size:16px;line-height:1.6;margin:6px 0}.hdai{opacity:.85;margin:2px 0 8px}.hdgq{margin:4px 0 2px;opacity:.9}.hdwarn{border-left:3px solid #d97706;padding:2px 8px;opacity:1}.hdapi{margin:2px 0 8px;font-size:14px}.hdapi summary{cursor:pointer;color:var(--accent,#2b6a4f)}.hdapitx{margin:4px 0;opacity:.8;font-size:15px;line-height:1.5}
 .ptsheet{position:fixed;inset:0;z-index:70;background:#0008;display:flex;align-items:flex-end;justify-content:center}.ptsheet.hide{display:none}
 .ptbox{background:var(--bg);color:var(--ink);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px 24px;box-shadow:0 -8px 32px #0006}
 .pthead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pthead b{font-size:17px}.pthead button{border:0;background:none;font-size:22px;color:var(--mute);min-height:44px;width:44px}
