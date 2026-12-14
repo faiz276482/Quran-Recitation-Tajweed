@@ -25,7 +25,7 @@ Notably:
   - hadith-api by Fawaz Ahmed (public domain; 90 hadith whose Arabic is empty there are filled
     from AhmedBaset/hadith-json, a scrape of Sunnah.com, licence not stated; Sunnah.com itself (licence not
     stated) is cross-checked by program for its hadith grades and 82 an-Nasai Arabic texts, credited on each card; upstream sources per its
-    maintainer: Sunnah.com, UrduPoint / Hamariweb, al-Maktaba, zubairalizai.com), Dorar.net (verdict search),
+    maintainer: Sunnah.com, UrduPoint / Hamariweb, al-Maktaba, zubairalizai.com), Dorar.net (verdict search), Shamela / al-Maktaba ash-Shamela (shamela.ws; al-Albānī’s Ṣaḥīḥ / Ḍaʿīf Sunan books, read by program to check hadith gradings, nothing bundled),
     tafsir_api by spa5k (MIT),
     adhan-js by Batoul Apps (MIT), Open-Meteo geocoding / GeoNames (CC BY 4.0),
     Piper voices (MIT), Pyodide (MPL-2.0),
