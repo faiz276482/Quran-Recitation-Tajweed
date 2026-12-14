@@ -187,7 +187,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .hdgrd summary{font-size:13px;color:var(--mute);cursor:pointer}
 .hdgr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hdgr span{font-size:12px;padding:3px 9px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24)}
 .hdar{font:22px/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:8px 0}
-.hdtr{font-size:16px;line-height:1.6;margin:6px 0}.hdai{opacity:.85;margin:2px 0 8px}.hdgq{margin:4px 0 2px;opacity:.9}.hdwarn{border-left:3px solid #d97706;padding:2px 8px;opacity:1}.hdapi{margin:2px 0 8px;font-size:14px}.hdapi summary{cursor:pointer;color:var(--accent,#2b6a4f)}.hdapitx{margin:4px 0;opacity:.8;font-size:15px;line-height:1.5}
+.hdtr{font-size:16px;line-height:1.6;margin:6px 0}.hdai{opacity:.85;margin:2px 0 8px}.hdgq{margin:4px 0 2px;opacity:.9}.hdwarn{border-left:3px solid #d97706;padding:2px 8px;opacity:1}.hdapi{margin:2px 0 8px;font-size:14px}.hdapi summary{cursor:pointer;color:var(--accent,#2b6a4f)}.hdaid{border-left:3px solid #d97706;padding-left:8px}.hdapitx{margin:4px 0;opacity:.8;font-size:15px;line-height:1.5}
 .ptsheet{position:fixed;inset:0;z-index:70;background:#0008;display:flex;align-items:flex-end;justify-content:center}.ptsheet.hide{display:none}
 .ptbox{background:var(--bg);color:var(--ink);width:min(680px,100%);max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:14px 16px 24px;box-shadow:0 -8px 32px #0006}
 .pthead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pthead b{font-size:17px}.pthead button{border:0;background:none;font-size:22px;color:var(--mute);min-height:44px;width:44px}
