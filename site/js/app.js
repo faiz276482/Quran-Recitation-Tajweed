@@ -626,35 +626,42 @@ const offHadithURLs=()=>{const u=[];for(const b in HBOOKS)for(const s of HBOOKS[
 /* the small files that patch hadith-api (copied-in hadith, AI Urdu, filled Arabic) must be saved with the hadith, or the offline library would lack them */
 const offPatchURLs=()=>[...HB_EXTRA].map(b=>`/data/hadith-extra/${b}.json`).concat(OFFL.ur?[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`):[],[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`));
 const OFFL=Object.assign({ur:HTR.ur},store.get("hadith-off")||{});   /* which hadith languages to save offline: Arabic + English always (English holds the gradings), Urdu optional */
+/* bump HOFF_REV whenever hadith data the app saves offline may have changed (hadith-api files, or the patch files in /data/hadith-*), so everyone who saved hadith sees “resync available” once */
+const HOFF_REV="20261214";
+/* jsDelivr refuses a few big editions (403 “package size exceeded”: e.g. eng-abudawud section 3); the reader then uses GitHub raw, so saving offline does the same and either URL counts as saved */
+const offAlt=u=>u.replace(OFF_BASE,"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/").replace(".min.json",".json");
 const offHSize=()=>OFFL.ur?"about 115 MB":"about 72 MB";
 async function offStat(){try{const [d,h]=await Promise.all([caches.open("data-v1"),caches.open("hadith-v1")]);
   const dk=(await d.keys()).map(r=>new URL(r.url).pathname),hk=new Set((await h.keys()).map(r=>r.url));
   if(store.get("hadith-off")==null&&!OFFL.set){OFFL.set=true;OFFL.ur=[...hk].some(x=>x.includes("/urd-"))?true:hk.size?false:HTR.ur}   /* someone who saved hadith before keeps what they saved: Urdu only if they already have it */
   const urls=offHadithURLs(),pt=offPatchURLs();
-  return{pt,ptHave:pt.filter(x=>dk.includes(x)).length,sur:dk.filter(x=>/^\/data\/surahs\/\d+\.json$/.test(x)).length,had:urls.filter(x=>hk.has(x)).length,urls,hk,dk:new Set(dk)}}catch(e){return null}}
+  return{pt,stale:hk.size>0&&OFFL.rev!==HOFF_REV,ptHave:pt.filter(x=>dk.includes(x)).length,sur:dk.filter(x=>/^\/data\/surahs\/\d+\.json$/.test(x)).length,had:urls.filter(x=>hk.has(x)||hk.has(offAlt(x))).length,urls,hk,dk:new Set(dk)}}catch(e){return null}}
 async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classList.toggle("hide",!isPWA());if(!isPWA())return;const st=await offStat();
   if(!st||!navigator.serviceWorker){el.textContent="Offline saving isn’t available in this browser.";$("offH").classList.add("hide");return}
   const tot=st.urls.length+st.pt.length,have=st.had+st.ptHave,all=have>=tot;
   el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+" · "+(all?"Hadith: all saved":`Hadith: ${have} of ${tot} files saved`)+(msg?" — "+msg:"");
-  if($("offUr")){$("offUr").checked=!!OFFL.ur;$("offUr").disabled=OFF.busy}if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
+  if($("offUr")){$("offUr").checked=!!OFFL.ur;$("offUr").disabled=OFF.busy}const rsv=all&&st.stale&&!OFF.busy;$("offl").classList.toggle("offnew",rsv);$("offBg").classList.toggle("hide",!rsv);$("offRS").classList.toggle("hide",!st.had||OFF.busy);if(rsv)el.textContent+=" · resync available: the saved hadith may be out of date";
+  if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
   $("offH").textContent=all?"✓ Hadith saved":have?"Continue saving hadith":"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
 async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
-async function offHadith(){if(OFF.busy)return;
+async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=st.urls.filter(u=>!st.hk.has(u)).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length;let done=0,fail=0,bytes=0;offRefresh();
+  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
-    try{const r=await fetch(u);if(!r.ok)throw 0;bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
-    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`Saving hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
-  await Promise.all([run(),run(),run()]);OFF.busy=false;offRefresh(OFF.cancel?"stopped — tap to continue":fail?`${fail} files could not be saved — tap to continue`:"")}
+    try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
+    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+  await Promise.all([run(),run(),run()]);OFF.busy=false;
+  if(!OFF.cancel&&!fail){const s2=await offStat();if(s2&&s2.had+s2.ptHave>=s2.urls.length+s2.pt.length){OFFL.rev=HOFF_REV;store.set("hadith-off",OFFL)}}
+  offRefresh(OFF.cancel?(resync?"resync stopped — tap Resync to start again":"stopped — tap to continue"):fail?`${fail} files could not be ${resync?"resynced":"saved"} — tap to continue`:resync?"resynced ✓":"")}
 document.addEventListener("change",e=>{if(e.target.id==="offUr"){OFFL.ur=e.target.checked;store.set("hadith-off",OFFL);offRefresh()}});
-document.addEventListener("click",e=>{if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
-  else if(e.target.closest("#offX")){if(confirm("Remove the saved hadith from this phone? They will load from the internet again."))caches.delete("hadith-v1").then(()=>offRefresh())}});
+document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(true);else if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
+  else if(e.target.closest("#offX")){if(confirm("Remove the saved hadith from this phone? They will load from the internet again."))caches.delete("hadith-v1").then(()=>{delete OFFL.rev;store.set("hadith-off",OFFL);offRefresh()})}});
 addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
 setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
 /* hadith-api's chapter files leave out hadith that have no book/hadith reference (311 in al-Bukhari, e.g. 299 and 300; also 82 in an-Nasa'i and 18 in the Muwatta that are empty in the dataset but graded); they are copied from the full dataset into /data/hadith-extra/<book>.json (scripts/make_hadith_extra.py) and merged here into the chapter whose number range contains them */
@@ -834,17 +841,17 @@ async function renderHadith(){arPrewarm();
     <div class="row2 hdgo"><label for="hdGr" class="small" style="align-self:center">Darjah tag follows</label><select id="hdGr">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>
     <p class="small" style="margin:0 0 8px">Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī. Tap “All gradings” on any hadith to compare.</p>
     <details class="drsearch"><summary><b>🔎 Check any hadith on Dorar</b> <span class="small">— paste Arabic words, see the scholars’ verdicts</span></summary>${dorarBox("",true)}</details>
-    <ul class="list">${Object.keys(HBOOKS).map(k=>`<li class="on"><a href="#hadith-${k}"><span class="badge">📜</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${HBOOKS[k].count.toLocaleString()} hadith · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?" · Arabic, English, Urdu":" · Arabic, English"}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
+    <ul class="list">${Object.keys(HBOOKS).map(k=>`<li class="on"><a href="#hadith-${k}"><span class="badge">📜</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?" · Arabic, English, Urdu":" · Arabic, English"}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
   const bk=HBOOKS[b];
   if(!m[3]){B.innerHTML=`<button class="back" data-hgo="#hadith">← Hadith library</button><h1 style="margin:8px 0 4px">${escH(HB_LABEL[b])}</h1>
-    <p class="small" style="margin:0 0 8px">${bk.count.toLocaleString()} hadith.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>
+    <p class="small" style="margin:0 0 8px">${hCnt(b)}.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>
     <div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Go to hadith number (as cited, e.g. 2137)":"Go to hadith number"}" aria-label="Hadith number"><button id="hdGo">Open</button></div>
-    <ul class="list">${bk.secs.map(([sn,nm,a,z])=>`<li class="on"><a href="#hadith-${b}-s${sn}"><span class="badge">${sn}</span><span class="nm"><b>${escH(nm||"Introduction")}</b><span>Hadith ${a}–${z}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
+    <ul class="list">${bk.secs.map(([sn,nm,a,z])=>`<li class="on"><a href="#hadith-${b}-s${sn}"><span class="badge">${sn}</span><span class="nm"><b>${escH(nm||"Introduction")}</b><span>${hRng(b,a,z)}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
   let sec,target=0;
   if(m[2])sec=bk.secs.find(x=>x[0]===+m[3]);else{target=+m[3];sec=hSecOf(b,target)}
-  if(!sec){B.innerHTML=`<button class="back" data-hgo="#hadith-${b}">← ${escH(HB_LABEL[b])}</button><p>Hadith ${escH(m[3])} isn’t in this book’s numbering (1–${bk.secs[bk.secs.length-1][3]}).</p>`;return}
+  if(!sec){B.innerHTML=`<button class="back" data-hgo="#hadith-${b}">← ${escH(HB_LABEL[b])}</button><p>Hadith ${escH(m[3])} isn’t in this book’s numbering (1–${b==="muslim"?MUSLIM_MAP.length-1:bk.secs[bk.secs.length-1][3]}).</p>`;return}
   const k=bk.secs.indexOf(sec),pv=bk.secs[k-1],nx=bk.secs[k+1];
-  const head=`<button class="back" data-hgo="#hadith-${b}">← ${escH(HB_LABEL[b])}</button><h1 style="margin:8px 0 2px">${escH(sec[1]||"Introduction")}</h1><p class="small" style="margin:0">${escH(HB_LABEL[b])} · book ${sec[0]} · hadith ${sec[2]}–${sec[3]}</p>${hLangBar()}`;
+  const head=`<button class="back" data-hgo="#hadith-${b}">← ${escH(HB_LABEL[b])}</button><h1 style="margin:8px 0 2px">${escH(sec[1]||"Introduction")}</h1><p class="small" style="margin:0">${escH(HB_LABEL[b])} · book ${sec[0]} · ${hRng(b,sec[2],sec[3]).toLowerCase()}</p>${hLangBar()}`;
   const pn=`<div class="hdpn">${pv?`<a href="#hadith-${b}-s${pv[0]}">← ${escH(pv[1]||"Introduction")}</a>`:"<span></span>"}${nx?`<a href="#hadith-${b}-s${nx[0]}">${escH(nx[1])} →</a>`:""}</div>`;
   B.innerHTML=head+hLoading(target?`Opening ${hLabel(b,target)}…`:`Opening ${sec[1]||"Introduction"}…`);
   try{const [ar,en,ur]=await hSection(b,sec[0]);if(tok!==hTok)return;
@@ -1932,6 +1939,9 @@ function hLabel(b,n,an){if(b!=="muslim")return (HB_SHORT[b]||b)+" "+n;
   if(an!=null&&an!==""&&an!=="None"){const [i,f]=String(an).split(".");return "Muslim "+i+(f&&+f>1?" · part "+(+f):"")}
   n=+n;if(n<93)return "Muslim, introduction "+n;let lo=0,hi=MUSLIM_REV.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(MUSLIM_REV[m][0]<=n){r=MUSLIM_REV[m];lo=m+1}else hi=m-1}
   return r?"Muslim "+r[1]:"Muslim (library no. "+n+")"}
+/* The library's own Muslim numbers (1…7563) are not the numbers people cite, so menus show the cited (ʿAbd al-Bāqī) range of a section instead; other books use their own numbers. */
+function hRng(b,a,z){if(b!=="muslim")return "Hadith "+a+"–"+z;if(z<93)return "Introduction";let lo=1e9,hi=0;for(const x of MUSLIM_REV){if(x[0]>z)break;if(x[0]>=a){if(x[1]<lo)lo=x[1];if(x[1]>hi)hi=x[1]}}return hi?"Hadith "+lo+(hi>lo?"–"+hi:""):"Hadith"}
+function hCnt(b){const n=HBOOKS[b].count;return b==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1)+" as cited ("+n.toLocaleString()+" entries in the library, which splits some numbers into parts)":n.toLocaleString()+" hadith"}
 /* Muslim numbers like 580 cover several hadiths (580.01, 580.02 …). For a duʿāʾ card the link goes to the one that holds that duʿāʾ — picked by comparing its text with the hadith data at build time (numbers only) */
 const MUSLIM_PICK={sd_musarrif:{2654:6751},wudu_after:{234:554},finger_53:{580:1310},me_istighfar100:{2702:6859},rise5:{476:1069},ms_nur:{763:1799},dk_ighfirli:{2697:6850},dif_ahzab:{1742:4543},hj_safa:{1218:2951},hj_dhabh:{1966:5090},so_sabab:{2601:6623},na_rih:{899:2085},sd_kasal:{589:6871},pl_bunia:{16:113},pe_qada:{335:763},op_jumtah:{875:2024},op_sahw:{572:1287},rz_shaar:{1977:5119},bd_amal:{1718:4493}};
 /* outside the duʿāʾ cards: Muslim numbers whose first part is not the one the sentence is about (found by comparing the sentences with the hadith text) */
