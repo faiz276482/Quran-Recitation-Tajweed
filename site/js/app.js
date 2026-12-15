@@ -2442,8 +2442,9 @@ function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attB
 /* has this prayer's time ended? (Fajr→sunrise, Dhuhr→ʿAṣr, ʿAṣr→Maghrib, Maghrib→ʿIshāʾ, ʿIshāʾ→Islamic midnight, Muslim 612). Any earlier day counts as ended. */
 function attPassed(i,dayKey){if(dayKey)return true;const t=attTimes();if(!t)return false;let end;
   try{end=[t.sunrise,t.asr,t.maghrib,t.isha,nzNight(0).mid][i]}catch(e){return false}return !!end&&new Date()>=end}
-/* today: prayers marked, prayers due (marked, or time already ended) and the % — 100 until a prayer is missed */
-function attToday(r){const n=r.filter(Boolean).length,due=r.filter((x,i)=>x||attPassed(i)).length;return {n,due,pct:due?Math.min(100,Math.round(n*100/due)):100}}
+/* today: prayers marked, prayers due (marked, or its time has started) and the %: Fajr started+unmarked 0 %, marked 100 %, Dhuhr started+unmarked 50 %, marked 100 % … */
+function attStarted(i){const t=attTimes();return !!t&&new Date()>=t[ATT_K[i]]}
+function attToday(r){const n=r.filter(Boolean).length,due=r.filter((x,i)=>x||attStarted(i)).length;return {n,due,pct:due?Math.min(100,Math.round(n*100/due)):100}}
 function attSay(b,msg){document.querySelectorAll(".pwm").forEach(m=>m.textContent=msg)}
 const ATT_TAP={};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-att]");if(!b)return;const i=+b.dataset.att,dk=b.dataset.attd,key=dk||attKey(nzDay(0));
@@ -2462,8 +2463,8 @@ function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0]
 function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=nzDay(0),A=attGet(),N=ATT.days,ks=Object.keys(A).sort();
   const sum=n=>{let t=0;for(let i=0;i<n;i++){const d=new Date(day);d.setDate(d.getDate()-i);t+=(A[attKey(d)]||[]).filter(Boolean).length}return t};
   const span=ks.length?Math.min(30,Math.round((day-new Date(ks[0]+"T12:00:00"))/864e5)+1):1,[cs,bs]=attStreaks(A),rw0=attRow(attKey(day)),{n,pct:tp}=attToday(rw0),q0=rw0.filter(x=>x===2).length,
-    /* a prayer counts against the % only once its time has ended unmarked: while it is still running (or not yet due) it is left out, so the % stays 100 until a prayer is actually missed */
-    due=(span-1)*5+rw0.filter((x,i)=>x||attPassed(i)).length,pct=due?Math.min(100,Math.round(sum(30)*100/due)):100;
+    /* today counts the prayers whose time has started (or that are marked); earlier days count all five */
+    due=(span-1)*5+rw0.filter((x,i)=>x||attStarted(i)).length,pct=due?Math.min(100,Math.round(sum(30)*100/due)):100;
   let rows="";for(let i=1;i<=N;i++){const d=new Date(day);d.setDate(d.getDate()-i);const k=attKey(d),r=attRow(k);
     rows+=`<div class="atr"><span class="atd"><b>${escH(d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</b></span><span class="atdots">${r.map((x,j)=>`<button type="button" class="${x===2?"qada":x?"done":""}" data-att="${j}" data-attd="${k}" aria-pressed="${!!x}" aria-label="${escH(attName(j,d))} on ${escH(d.toLocaleDateString([],{day:"numeric",month:"long"}))}: ${x===2?"prayed late (qaḍāʾ)":x?"prayed on time":"not marked"}">${x===2?"Q":x?"✓":ATT_L[j]}</button>`).join("")}</span><span class="atn">${r.filter(Boolean).length}/5${r.includes(2)?` · ${r.filter(x=>x===2).length} qaḍāʾ`:""}</span></div>`}
   B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${tp}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${tp}%)${q0?` · ${q0} qaḍāʾ`:""}</span></div><p class="small pwm" aria-live="polite"></p></div>
