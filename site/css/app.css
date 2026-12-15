@@ -129,7 +129,7 @@ body.tsbfull{overflow:hidden}
 #hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmGrid .ramban,#hmGrid .tdcard,#hmGrid .pwcard{margin:0}#hmInstall:not(:has(>:not([hidden]))){display:none}
 #hmGrid>.hmnw{position:relative}#hmGrid>.hmnw::after{content:"NEW";position:absolute;top:6px;right:6px;z-index:3;pointer-events:none;font:700 10px/1 system-ui,sans-serif;letter-spacing:.04em;padding:3px 7px;border-radius:999px;background:var(--acc);color:var(--accInk)}
 #hmGrid>.hmnw:not(.mt)::after{top:-8px;right:14px}
-#menuView.hmedit .mgrid>*{position:relative;user-select:none;-webkit-user-select:none}
+#menuView.hmedit .mgrid>*,#menuView.hmedit .mgrid>* *{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #menuView.hmedit .mgrid>a.mt{touch-action:none;outline:2px dashed color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:-4px}
 #menuView.hmedit .mgrid>.hmx{display:block!important;opacity:.4}#menuView.hmedit .mgrid>a.mt.hmx{display:flex!important}#menuView.hmedit .mgrid>.hmdrag{opacity:.55}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:14px;background:color-mix(in srgb,var(--acc) 16%,transparent);outline:2px dashed color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:-3px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;cursor:grab;color:var(--ink);text-align:center;padding:0 40px}
@@ -391,7 +391,7 @@ li.cgroup{border:2px solid var(--acc)}.cgul{list-style:none;margin:8px 0 0;paddi
 .gname{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.gname input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;font-weight:700;padding:0 10px;width:100%;box-sizing:border-box}
 .cr2>span:first-child{white-space:nowrap}.cgul .cr2{margin-left:34px;gap:6px}.cr2 .cmv{margin-left:auto;font-size:18px}#csSheet .mvl{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}#csSheet .mvl button{text-align:left;min-height:44px}
 li.colrow.now{box-shadow:0 0 0 2px var(--acc)}li.colrow.drag{opacity:.85;box-shadow:0 6px 18px #0004;position:relative;z-index:5}
-.cr1{display:flex;align-items:center;gap:8px}.cgrip{flex:none;width:34px;min-height:44px;display:grid;place-items:center;font-size:22px;color:var(--mute);cursor:grab;touch-action:none;user-select:none}
+.cr1{display:flex;align-items:center;gap:8px}.cgrip{flex:none;width:34px;min-height:44px;display:grid;place-items:center;font-size:22px;color:var(--mute);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}li.colrow,li.colrow *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}body.dragging,body.dragging *{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .cnm,.list a.cnm{flex:1;min-width:0;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}.cnm span{font-size:13px;color:var(--mute)}
 .cplay{flex:none;width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--acc);color:var(--accInk);padding:0;font-size:16px}
 .cr2{display:flex;align-items:center;gap:8px;margin:6px 0 0 42px;font-size:14px;color:var(--mute)}.cr2 button{width:40px;min-height:40px;padding:0;border-radius:50%;font-size:20px;font-weight:700}

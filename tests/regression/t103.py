@@ -40,7 +40,12 @@ with sync_playwright() as p:
 
     # --- drag the first row to the bottom; the order is saved and survives a reload
     g=pg.locator('li.colrow:nth-child(1) .cgrip').bounding_box(); l=pg.locator('li.colrow:nth-child(3)').bounding_box()
-    pg.mouse.move(g["x"]+15,g["y"]+20); pg.mouse.down(); pg.mouse.move(g["x"]+15,l["y"]+l["height"]-5,steps=8); pg.mouse.up(); pg.wait_for_timeout(300)
+    pg.mouse.move(g["x"]+15,g["y"]+20); pg.mouse.down(); pg.mouse.move(g["x"]+15,l["y"]+l["height"]-5,steps=8)
+    ok(pg.evaluate("document.body.classList.contains('dragging')&&getComputedStyle(document.querySelector('li.colrow .cnm')).userSelect=='none'"),"while dragging: text selection is off")
+    ev=pg.evaluate("(()=>{const e=new Event('selectstart',{cancelable:true,bubbles:true});document.dispatchEvent(e);return e.defaultPrevented})()")
+    ok(ev,"while dragging: selectstart is blocked (no long-press text selection)")
+    pg.mouse.up(); pg.wait_for_timeout(300)
+    ok(not pg.evaluate("document.body.classList.contains('dragging')"),"after the drop: selection guard is off")
     ok(items(pg)==["112x3","114x1","1x1"],"drag: Fātiḥah moved to the end (%s)"%items(pg))
     pg.reload(); pg.wait_for_timeout(2000); openc(pg,"old1")
     ok(pg.inner_text("li.colrow:nth-child(1) .cnm b").startswith("112"),"order survives a reload")
