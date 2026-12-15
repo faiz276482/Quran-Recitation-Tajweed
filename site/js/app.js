@@ -2442,6 +2442,8 @@ function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attB
 /* has this prayer's time ended? (Fajr→sunrise, Dhuhr→ʿAṣr, ʿAṣr→Maghrib, Maghrib→ʿIshāʾ, ʿIshāʾ→Islamic midnight, Muslim 612). Any earlier day counts as ended. */
 function attPassed(i,dayKey){if(dayKey)return true;const t=attTimes();if(!t)return false;let end;
   try{end=[t.sunrise,t.asr,t.maghrib,t.isha,nzNight(0).mid][i]}catch(e){return false}return !!end&&new Date()>=end}
+/* today: prayers marked, prayers due (marked, or time already ended) and the % — 100 until a prayer is missed */
+function attToday(r){const n=r.filter(Boolean).length,due=r.filter((x,i)=>x||attPassed(i)).length;return {n,due,pct:due?Math.min(100,Math.round(n*100/due)):100}}
 function attSay(b,msg){document.querySelectorAll(".pwm").forEach(m=>m.textContent=msg)}
 const ATT_TAP={};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-att]");if(!b)return;const i=+b.dataset.att,dk=b.dataset.attd,key=dk||attKey(nzDay(0));
@@ -2451,20 +2453,20 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   if(ATT_TAP[id]){clearTimeout(ATT_TAP[id]);delete ATT_TAP[id];attToggle(key,i,1);attRefresh();attSay(b,nm+" marked as prayed on time.");return}   /* double tap = on time */
   ATT_TAP[id]=setTimeout(()=>{delete ATT_TAP[id];const was=attRow(key)[i];attToggle(key,i,was?0:2);attRefresh();attSay(b,was?nm+" mark removed.":nm+" marked as qaḍāʾ (prayed late). Double-tap to mark it as prayed on time.")},280)});
 function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
-  const rw=attRow(attKey(nzDay(0))),n=rw.filter(Boolean).length,q=rw.filter(x=>x===2).length;
-  pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)${q?` · ${q} qaḍāʾ`:""}</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
+  const rw=attRow(attKey(nzDay(0))),{n,pct}=attToday(rw),q=rw.filter(x=>x===2).length;
+  pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${pct}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${pct}%)${q?` · ${q} qaḍāʾ`:""}</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
 function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
 function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const full=k=>A[k]&&A[k].filter(Boolean).length===5,today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
   let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){if(full(attKey(d))){run++;best=Math.max(best,run)}else run=0}
   let cur=0;const d=new Date(today);if(!full(attKey(d)))d.setDate(d.getDate()-1);while(full(attKey(d))){cur++;d.setDate(d.getDate()-1)}return [cur,best]}
 function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=nzDay(0),A=attGet(),N=ATT.days,ks=Object.keys(A).sort();
   const sum=n=>{let t=0;for(let i=0;i<n;i++){const d=new Date(day);d.setDate(d.getDate()-i);t+=(A[attKey(d)]||[]).filter(Boolean).length}return t};
-  const span=ks.length?Math.min(30,Math.round((day-new Date(ks[0]+"T12:00:00"))/864e5)+1):1,[cs,bs]=attStreaks(A),rw0=attRow(attKey(day)),n=rw0.filter(Boolean).length,q0=rw0.filter(x=>x===2).length,
+  const span=ks.length?Math.min(30,Math.round((day-new Date(ks[0]+"T12:00:00"))/864e5)+1):1,[cs,bs]=attStreaks(A),rw0=attRow(attKey(day)),{n,pct:tp}=attToday(rw0),q0=rw0.filter(x=>x===2).length,
     /* a prayer counts against the % only once its time has ended unmarked: while it is still running (or not yet due) it is left out, so the % stays 100 until a prayer is actually missed */
     due=(span-1)*5+rw0.filter((x,i)=>x||attPassed(i)).length,pct=due?Math.min(100,Math.round(sum(30)*100/due)):100;
   let rows="";for(let i=1;i<=N;i++){const d=new Date(day);d.setDate(d.getDate()-i);const k=attKey(d),r=attRow(k);
     rows+=`<div class="atr"><span class="atd"><b>${escH(d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</b></span><span class="atdots">${r.map((x,j)=>`<button type="button" class="${x===2?"qada":x?"done":""}" data-att="${j}" data-attd="${k}" aria-pressed="${!!x}" aria-label="${escH(attName(j,d))} on ${escH(d.toLocaleDateString([],{day:"numeric",month:"long"}))}: ${x===2?"prayed late (qaḍāʾ)":x?"prayed on time":"not marked"}">${x===2?"Q":x?"✓":ATT_L[j]}</button>`).join("")}</span><span class="atn">${r.filter(Boolean).length}/5${r.includes(2)?` · ${r.filter(x=>x===2).length} qaḍāʾ`:""}</span></div>`}
-  B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${n*20}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${n*20}%)${q0?` · ${q0} qaḍāʾ`:""}</span></div><p class="small pwm" aria-live="polite"></p></div>
+  B.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${tp}%"></i></div><div class="pwf"><span>${n}/5 prayers completed (${tp}%)${q0?` · ${q0} qaḍāʾ`:""}</span></div><p class="small pwm" aria-live="polite"></p></div>
   <div class="atst"><div><b>${cs}</b><span>day streak (all five)</span></div><div><b>${bs}</b><span>best streak</span></div><div><b>${pct}%</b><span>last ${span} day${span===1?"":"s"}</span></div></div>
   <p class="small" style="margin:0 2px 8px">${sum(7)} of 35 prayers marked in the last 7 days. Tap a circle to mark a prayer. Once its time has passed, one tap marks it as <b>qaḍāʾ</b> (prayed late, shown as Q) and a <b>double tap</b> marks it as prayed on time. A qaḍāʾ prayer still counts for your streak, as a missed prayer is to be prayed when remembered (al-Bukhārī 597, Muslim 684). Tap a past day’s circle to fix it (F Fajr · D Dhuhr · A ʿAṣr · M Maghrib · I ʿIshāʾ).</p>
   <h2 class="hjh">Previous days</h2>${rows}${N<360?`<button type="button" class="bm" id="attMore" style="margin-top:6px">Show 30 more days</button>`:""}
