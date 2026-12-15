@@ -736,7 +736,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 #reader .vrow{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 6px;margin:0 0 4px}
 #reader .vrow .vt{margin:0;flex:1 1 auto;display:flex}#reader .vrow .vt button{flex:1;padding:0 8px;white-space:nowrap}
 #reader .rset{flex:none;min-height:44px;border-radius:999px;padding:0 14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--acc)}
-#reader .secbar{flex-wrap:nowrap;gap:6px}#reader .secbar select{flex:1 1 0;min-width:0}#reader .secbar input{width:78px;flex:none}#reader .secbar button{flex:none;min-height:44px;padding:0 14px}
+#reader .secbar{flex-wrap:nowrap;gap:6px}#reader .secbar select{flex:1 1 0;min-width:0}#reader .secbar input{width:78px;flex:none}#reader .secbar.solo input{flex:1 1 auto;width:auto;min-width:78px}#reader .secbar button{flex:none;min-height:44px;padding:0 14px}
 .fhide,#card .qari,#card .playopts{display:none!important}
 .fbar{gap:8px}.fbar #hifzB{flex:1 1 100%;justify-content:center}.fbar .qchip{margin-left:auto}
 #floatP #fpSpdB{min-width:52px;padding:9px 12px;color:var(--acc);font-variant-numeric:tabular-nums}#floatP #fpSpdB[aria-expanded=true]{background:var(--acc);color:#fff}
@@ -7884,8 +7884,8 @@ function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&
 function toggleBM(s,a){if(isBM(s,a))BMS=BMS.filter(b=>!(b.s===s&&b.a===a));else BMS.push({s,a,t:Date.now()});saveBM()}
 function sectionsOf(n){const c=SURAHS[n-1][4],out=[];let st=1;for(let a=1;a<=c;a++){if(QM.rukuEnd.includes(gid(n,a))||a===c){out.push([st,a]);st=a+1}}return out}
 function secOf(i){const ss=sectionsOf(SUR);return Math.max(0,ss.findIndex(([a,b])=>i+1>=a&&i+1<=b))}
-function updSecbar(){const ss=sectionsOf(SUR),big=AY.length>12;
-  $("secbar").classList.toggle("hide2",ss.length<2&&!big);$("secSel").style.display=ss.length<2?"none":"";
+function updSecbar(){const ss=sectionsOf(SUR);
+  $("secbar").classList.remove("hide2");$("secbar").classList.toggle("solo",ss.length<2);$("secSel").style.display=ss.length<2?"none":"";
   $("secSel").innerHTML=ss.map(([a,b],k)=>`<option value="${k}">Section ${k+1} · āyāt ${a}–${b}${(t=>t?" · "+t:"")(sectionLabel(a))}</option>`).join("");
   $("secSel").value=String(secOf(cur));$("goN").max=AY.length}
 function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+juzOf(g)+" starts";const ri=QM.rub.indexOf(g);return ri>=0?"۞ Ḥizb "+Math.ceil((ri+1)/4):""}

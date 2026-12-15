@@ -47,6 +47,16 @@ with sync_playwright() as p:
     pg.click('#fa1 .fnote [data-n="del"]'); pg.wait_for_timeout(500)
     ok(pg.locator("#fa1 .myNote").count()==0 and pg.locator("#fa1 .fnote").count()==0,"delete removes the note and the form")
 
+    # --- the āyah-number jump row is shown for every surah, short ones too
+    for n in (1,112,108):
+        pg.goto(U+"#surah-%d"%n); pg.wait_for_timeout(1500); pg.click('#vt button[data-v="ayah"]'); pg.wait_for_timeout(300)
+        pg.fill("#goN","2"); pg.click("#goB"); pg.wait_for_timeout(500)
+        ok(pg.is_visible("#goN") and pg.is_visible("#goB"),"surah %d shows the āyah jump box"%n)
+        ok(pg.inner_text("#num")=="2","surah %d: jumping to āyah 2 works"%n)
+    pg.goto(U+"#surah-4"); pg.wait_for_timeout(1500); pg.click('#vt button[data-v="full"]'); pg.wait_for_timeout(1200)
+    pg.goto(U+"#surah-112"); pg.wait_for_timeout(1500)
+    ok(pg.is_visible("#goN"),"jump box also visible in full view of a short surah")
+
     # --- long-press tooltip (touch): a hold shows the label and does not click; a tap still clicks
     def press(sel,hold):
         pg.evaluate("""([s,h])=>new Promise(r=>{const b=document.querySelector(s),o={bubbles:true,pointerType:'touch'};b.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>{b.dispatchEvent(new PointerEvent('pointerup',o));b.click();r()},h)})""",[sel,hold])
