@@ -18,5 +18,5 @@ with sync_playwright() as p:
     c=card(pg,"bukhari","272"); ok(c.locator(".hdgs a[href*='dorar.net']").count()==1,"AI Urdu card has Dorar link")
     c=card(pg,"bukhari","1984"); ok("Check the text" in c.inner_text() and dor(c)==1,"patched card links + Dorar")
     c=card(pg,"bukhari","1"); ok(c.locator(".hdwarn, .hdgs").count()==0,"clean card untouched")
-    c=card(pg,"malik","1389"); t=c.inner_text(); ok("Search Google" in t or "Check it on Google" in t,"no-Arabic: google"); ok(dor(c)>=1,"Arabic filled from hadith-json: Dorar link searches its words")
+    c=card(pg,"malik","1389"); t=c.inner_text(); ok("Search Google" in t or "Check it on Google" in t,"no-Arabic: google"); ok(dor(c)==1,"Arabic filled from hadith-json: ONE Dorar link (searches its words)")
     print("errors",errs)
