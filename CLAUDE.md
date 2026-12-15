@@ -125,4 +125,6 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 cd site && python3 -m http.server 8099 &
 # then Playwright (python) against http://localhost:8099/#route, viewport 390×844
 ```
+**Regression scripts live in `tests/regression/` (`t38`…`t101`, Playwright for Python) with `tests/run_all.py` and `tests/README.md`. They are INTERNAL: `build.sh` copies only `src/` and `static/`, so nothing in `tests/` reaches `site/` or Netlify — never move it into `src/` or `static/`. Run the scripts for what you changed (`python3 tests/run_all.py t100 t101`), the whole suite only when the owner asks. When a change alters wording or layout on purpose, update the assertion in the same commit; delete tests of removed behaviour.**
+
 Stub `speechSynthesis.speak` and `HTMLMediaElement.prototype.play` to test playback UI. Check for `pageerror`s.

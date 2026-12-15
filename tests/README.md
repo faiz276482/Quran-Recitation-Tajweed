@@ -1,0 +1,23 @@
+# Regression tests
+
+Internal Playwright (Python) checks of the built app. **Not part of the site:** `scripts/build.sh` copies only `src/` and `static/`, and Netlify publishes only `site/`, so nothing in `tests/` is ever served.
+
+## Run
+
+```sh
+sh scripts/build.sh                                  # build site/ first
+cd site && python3 -m http.server 8099 &             # tests expect http://localhost:8099/
+pip install playwright && playwright install chromium
+python3 tests/run_all.py            # everything (about 25 min)
+python3 tests/run_all.py t38 t100   # chosen scripts
+```
+
+`CHROME_EXE=/path/to/chrome-headless-shell` uses a specific browser. Viewport is 390×844 (phone). Screenshots go to the OS temp folder.
+
+## Rules
+
+- Each script prints `PASS …` / `FAIL …` and an `errors [...]` line (page errors must be empty). `run_all.py` fails on any `FAIL`, non-zero exit or timeout.
+- Tests that read data files (`t65`, `t67`, `t68`) use `static/data/…`; `t91` uses `seed.json` (the URLs it pre-fills into the offline cache).
+- Scripts are numbered in the order they were written; add the next free number. `t100` = attendance % (mocked clock), `t101` = hadith Share text has no repeated warning, `t99` = new grade cards (sunnah.com / al-Albānī checks).
+- Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
+- When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
