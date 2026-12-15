@@ -2419,11 +2419,11 @@ function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElemen
     else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
   sh.addEventListener("change",e=>{const li=e.target.closest("li");if(li){li.classList.toggle("hmoff",!e.target.checked);hmSave()}});
   let drag=null;
-  sh.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".hmh");if(!h)return;drag=h.closest("li");drag.classList.add("hmdrag");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  sh.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".hmh");if(!h)return;drag=h.closest("li");dragOn(true);drag.classList.add("hmdrag");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
   sh.addEventListener("pointermove",e=>{if(!drag)return;const ul=drag.parentNode,o=[...ul.children].find(l=>l!==drag&&(r=>e.clientY>=r.top&&e.clientY<=r.bottom)(l.getBoundingClientRect()));
     if(o){const r=o.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;ul.insertBefore(drag,after?o.nextSibling:o)}
     const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
-  const end=()=>{if(!drag)return;drag.classList.remove("hmdrag");drag=null;hmSave()};
+  const end=()=>{if(!drag)return;dragOn(false);drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
 /* drag tiles AND blocks straight on the home screen (opened from the Customize sheet) */
 const HMED={on:false,drag:null};
@@ -2449,14 +2449,14 @@ document.addEventListener("click",e=>{const T=e.target&&e.target.closest?e.targe
   if(tg){e.preventDefault();e.stopPropagation();const a=tg.parentNode;a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmGridSave();return}
   if(T.closest("#hmGrid>*")){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener("pointerdown",e=>{if(!HMED.on||!e.target.closest||e.target.closest(".hmtg"))return;const it=e.target.closest("#hmGrid>*");if(!it)return;
-  HMED.drag=it;it.classList.add("hmdrag");try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  HMED.drag=it;dragOn(true);it.classList.add("hmdrag");try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
 document.addEventListener("pointermove",e=>{const d=HMED.drag;if(!d)return;d.style.pointerEvents="none";const el=document.elementFromPoint(e.clientX,e.clientY);d.style.pointerEvents="";
   const o=el&&el.closest&&el.closest("#hmGrid>*");
   if(o&&o!==d){const r=o.getBoundingClientRect(),wide=!o.classList.contains("mt")||!d.classList.contains("mt"),
       after=wide?e.clientY>r.top+r.height/2:(e.clientY>r.bottom-r.height*.35||(e.clientY>r.top+r.height*.35&&e.clientX>r.left+r.width/2)),ref=after?o.nextSibling:o;
     if(ref!==d&&ref!==d.nextSibling)o.parentNode.insertBefore(d,ref)}
   if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14)});
-const hmDrop=()=>{const d=HMED.drag;if(!d)return;d.classList.remove("hmdrag");HMED.drag=null;hmGridSave()};
+const hmDrop=()=>{const d=HMED.drag;if(!d)return;dragOn(false);d.classList.remove("hmdrag");HMED.drag=null;hmGridSave()};
 document.addEventListener("pointerup",hmDrop);document.addEventListener("pointercancel",hmDrop);
 try{hmSeenInit(hmItems().ord)}catch(e){}
 /* — Prayer attendance (Namaz → Attendance) and the home widgets: date / Hijri / weather and today's prayers. Shown only once a place is set. — */
@@ -3395,13 +3395,16 @@ $("list").addEventListener("change",e=>{const c=colCur(),li=e.target.closest("li
   f.it.r=colR(e.target.value);e.target.value=f.it.r;saveCols();li.querySelector(".cr2 span:last-of-type").textContent=f.it.r===1?"time":"times";$("colHead").innerHTML=colHeadHTML(c)});
 /* drag ⠿ (pointer: mouse and touch) or arrow keys on the handle. A group moves among the collection's items; a surah / āyah can be dropped
    into any group, out of it, or into another group — the result is read back from the DOM when the finger lifts. */
-$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();const li=g.closest("li"),isGroup=li.classList.contains("cgroup"),top=$("list");li.classList.add("drag");let tgt=li.parentElement;
+/* while dragging: no text selection, no long-press callout/context menu (phones select text on a long press) */
+const dragStop=e=>e.preventDefault();
+function dragOn(on){document.body.classList.toggle("dragging",on);const f=on?addEventListener:removeEventListener;f("selectstart",dragStop);f("contextmenu",dragStop);if(on){const s=getSelection&&getSelection();s&&s.removeAllRanges&&s.removeAllRanges()}}
+$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();dragOn(true);const li=g.closest("li"),isGroup=li.classList.contains("cgroup"),top=$("list");li.classList.add("drag");let tgt=li.parentElement;
   const move=ev=>{const y=ev.clientY;let ul=top;
     if(!isGroup){const hit=document.elementFromPoint(ev.clientX,y),gl=hit&&hit.closest("li.cgroup");ul=hit&&hit.closest("ul.cgul")||(gl&&gl.querySelector(":scope > ul.cgul"))||top}
     if(tgt!==ul){tgt.classList.remove("dropt");tgt=ul}tgt.classList.toggle("dropt",ul!==top);
     let before=null;for(const r of ul.querySelectorAll(":scope > li.colrow:not(.drag)")){const bb=r.getBoundingClientRect();if(y<bb.top+bb.height/2){before=r;break}}
     if(before)ul.insertBefore(li,before);else ul.appendChild(li);if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
-  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");document.querySelectorAll(".dropt").forEach(x=>x.classList.remove("dropt"));
+  const up=()=>{dragOn(false);removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");document.querySelectorAll(".dropt").forEach(x=>x.classList.remove("dropt"));
     const leaf=new Map(colLeaves(c).map(x=>[x.u,x])),grp=new Map(c.items.filter(x=>x.g).map(x=>[x.u,x]));
     const items=[...top.querySelectorAll(":scope > li.colrow")].map(r=>{const u=r.dataset.u;if(r.classList.contains("cgroup")){const G=grp.get(u);if(!G)return null;G.items=[...r.querySelectorAll(":scope > ul.cgul > li.colrow")].map(x=>leaf.get(x.dataset.u)).filter(Boolean);return G}return leaf.get(u)||null}).filter(Boolean);
     if(colLeaves({items}).length===leaf.size&&items.length)c.items=items;saveCols();colRefresh(c)};
