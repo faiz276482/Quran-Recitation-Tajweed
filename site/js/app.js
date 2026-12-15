@@ -133,7 +133,7 @@ let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"
 let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();
 let COLS=(()=>{try{return JSON.parse(localStorage.getItem("collections"))||[]}catch(e){return []}})();
 function saveBM(){try{localStorage.setItem("bookmarks",JSON.stringify(BMS))}catch(e){}}
-/* a collection = { id, name, items:[ leaf | group ], s:[whole surahs] }. leaf = {u, s, a?, r}: r = times to play it, a = a single āyah.
+/* a collection = { id, name, items:[ leaf | group ], s:[whole surahs] }. leaf = {u, s, a?, e?, r}: r = times to play it; a alone = a single āyah, a and e = the āyāt a…e of the surah; neither = the whole surah.
    group = {u, g:1, name, r, items:[leaf…]}: plays its items in order, the whole group r times (groups do not nest).
    Items are in the user's order. c.s is derived from the leaves (whole-surah ones) so the surah-list filter and older app versions keep working. */
 const colUid=()=>Math.random().toString(36).slice(2,9);
@@ -143,17 +143,17 @@ function colFind(c,u){for(let i=0;i<c.items.length;i++){const x=c.items[i];if(x.
   if(x.g)for(let k=0;k<x.items.length;k++)if(x.items[k].u===u)return{it:x.items[k],arr:x.items,i:k,g:x}}return null}
 function colPlan(c){const out=[];c.items.forEach(x=>{if(x.g){for(let k=1;k<=x.r;k++)x.items.forEach(y=>out.push({...y,gu:x.u,gk:k,gr:x.r,gn:x.name}))}else out.push({...x})});return out}
 function colSync(c){if(!Array.isArray(c.items))c.items=(c.s||[]).map(s=>({s,r:1}));
-  const okLeaf=x=>x&&x.s>=1&&x.s<=114,leaf=x=>{if(!x.u)x.u=colUid();x.r=colR(x.r);if(!x.a)delete x.a;return x};
+  const okLeaf=x=>x&&x.s>=1&&x.s<=114,leaf=x=>{if(!x.u)x.u=colUid();x.r=colR(x.r);const n=SURAHS[x.s-1][4];if(!x.a)delete x.a;else x.a=Math.min(n,Math.max(1,Math.round(+x.a)||1));if(x.e&&x.a&&Math.round(+x.e)>x.a&&Math.round(+x.e)<=n)x.e=Math.round(+x.e);else delete x.e;return x};
   c.items=c.items.filter(x=>x&&(x.g||okLeaf(x))).map(x=>{if(!x.g)return leaf(x);
     if(!x.u)x.u=colUid();x.g=1;x.name=String(x.name||"Group").slice(0,40);x.r=colR(x.r);x.items=(Array.isArray(x.items)?x.items:[]).filter(okLeaf).map(leaf);return x});
   c.s=[...new Set(colLeaves(c).filter(x=>!x.a).map(x=>x.s))].sort((a,b)=>a-b)}
 COLS.forEach(colSync);
 function saveCols(){COLS.forEach(colSync);try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
-const colHasSurah=(c,n)=>colLeaves(c).some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>colLeaves(c).some(x=>x.s===s&&x.a===a);
+const colHasSurah=(c,n)=>colLeaves(c).some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>colLeaves(c).some(x=>x.s===s&&x.a===a&&!x.e);
 function colAddSurah(c,n){if(!colHasSurah(c,n))c.items.push({u:colUid(),s:n,r:1})}
 function colDelSurah(c,n){const k=x=>!(x.s===n&&!x.a);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
 function colAddAyah(c,s,a){if(!colHasAyah(c,s,a))c.items.push({u:colUid(),s,a,r:1})}
-function colDelAyah(c,s,a){const k=x=>!(x.s===s&&x.a===a);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelAyah(c,s,a){const k=x=>!(x.s===s&&x.a===a&&!x.e);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
 function isBM(s,a){return BMS.some(b=>b.s===s&&b.a===a)}
 function getNote(s,a){const b=BMS.find(b=>b.s===s&&b.a===a);return b&&b.n||""}
 function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&b.a===a);if(!b){if(!txt)return;b={s,a,t:Date.now()};BMS.push(b)}if(txt)b.n=txt;else delete b.n;saveBM()}
@@ -3307,8 +3307,10 @@ $("colCreate").addEventListener("click",()=>{const c=createCol($("colName").valu
 $("colName").addEventListener("keydown",e=>{if(e.key==="Enter")$("colCreate").click()});
 /* ---- collection page: ordered items, repeat counts, play, drag to reorder ---- */
 function colCur(){const cs=[...F].filter(f=>f.startsWith("c:"));return F.size===1&&cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null}
-function colCount(it){return it.a?1:SURAHS[it.s-1][4]}
-function colName(it){return it.a?`${SURAHS[it.s-1][1]} · āyah ${it.a}`:`${it.s}. ${SURAHS[it.s-1][1]}`}
+function colCount(it){return it.e?it.e-it.a+1:it.a?1:SURAHS[it.s-1][4]}
+function colStart(it){return it.a||1}
+function colEnd(it){return it.e||(it.a?it.a:SURAHS[it.s-1][4])}
+function colName(it){return it.e?`${SURAHS[it.s-1][1]} · āyāt ${it.a}–${it.e}`:it.a?`${SURAHS[it.s-1][1]} · āyah ${it.a}`:`${it.s}. ${SURAHS[it.s-1][1]}`}
 function colHeadHTML(col){const plan=colPlan(col),plays=plan.reduce((t,it)=>t+colCount(it)*it.r,0),on=CP.on&&CP.col===col.id,n=colLeaves(col).length,ng=col.items.filter(x=>x.g).length;
   return `<div class="panel"><b>${escH(col.name)}</b> <span class="small">· ${n} item${n===1?"":"s"}${ng?` · ${ng} group${ng===1?"":"s"}`:""}${plan.length?` · ${plays} āyah recitations in all`:""}</span>
   <div class="cpbar"><button class="play" id="cpPlayB"${plan.length?"":" disabled"}>${on?"■ Stop":"▶ Play collection"}</button><label class="qari"><span>🎙 Qari</span><select id="cpRec" aria-label="Qari for the collection">${$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`)}</select></label></div>
@@ -3320,7 +3322,7 @@ function colTimesRow(it,extra){return `<div class="cr2"><span>${it.g?"Repeat gro
 function colRowHTML(col,it){const now=CP.on&&CP.col===col.id&&CP.u===it.u;
   return `<li class="colrow${now?" now":""}" data-u="${it.u}">
    <div class="cr1"><span class="cgrip" role="button" tabindex="0" aria-label="Drag to reorder (or use the up and down arrow keys)">⠿</span>
-   <a class="cnm" href="#surah-${it.s}${it.a?"-"+it.a:""}"><b>${escH(colName(it))}</b><span>${it.a?`single āyah`:`${colCount(it)} āyāt`}</span></a>
+   <a class="cnm" href="#surah-${it.s}${it.a?"-"+it.a:""}"><b>${escH(colName(it))}</b><span>${it.e?`${colCount(it)} āyāt (range)`:it.a?`single āyah`:`${colCount(it)} āyāt`}</span></a>
    <button class="cplay" data-cplay="${it.u}" aria-label="Play the collection from here" title="Play from here">▶</button><button class="x" data-crm="${it.u}" aria-label="Remove from the collection" title="Remove">✕</button></div>
    ${colTimesRow(it,`<button class="cmv" data-cmv aria-label="Move to a group" title="Move to a group">⇄</button>`)}</li>`}
 function colGroupHTML(col,g){const gnow=CP.on&&CP.col===col.id&&CP.items.some(x=>x.gu===g.u&&x.u===CP.u);
@@ -3333,6 +3335,9 @@ function colGroupHTML(col,g){const gnow=CP.on&&CP.col===col.id&&CP.items.some(x=
 function renderColItems(col){const n=colLeaves(col).length;
   $("cnt").textContent=`${n} item${n===1?"":"s"} · in your order`;
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty — open a surah and tap “＋ Add to collection”, or tap 📁 on an āyah.</li>`}
+/* confirm before anything is removed from a collection */
+function colAsk(title,msg,okLabel,fn){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>Cancel</button></div>`);
+  el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
 function colMoveSheet(c,u){const f=colFind(c,u);if(!f)return;const groups=c.items.filter(x=>x.g&&x!==f.g);
@@ -3347,35 +3352,59 @@ function colMoveSheet(c,u){const f=colFind(c,u);if(!f)return;const groups=c.item
     else{const g=c.items.find(x=>x.u===mv.dataset.mv);if(g)g.items.push(cur.it);else cur.arr.splice(cur.i,0,cur.it)}
     done()})}
 /* ＋ Add a surah: search by name, meaning or number, tap to add (the sheet stays open to add several) */
-function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
-  const el=csOpen("Add a surah",`<input type="text" id="saQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><div id="saList" class="mvl"></div>`);
-  const draw=()=>{const q=nz(el.querySelector("#saQ").value);
-    const rows=SURAHS.filter(s=>!q||nz(s[0]+" "+s[1]+" "+s[3]).includes(q)||String(s[0])===q);
-    el.querySelector("#saList").innerHTML=rows.length?rows.map(s=>{const inn=colHasSurah(c,s[0]);return `<button class="sarow" data-sa="${s[0]}"${inn?" disabled":""}><span><b>${s[0]}. ${escH(s[1])}</b> <span lang="ar" class="sa-ar">${escH(s[2])}</span><br><small>${escH(s[3])} · ${s[4]} āyāt</small></span><span>${inn?"✓ Added":"＋ Add"}</span></button>`}).join(""):`<p class="small">No surah matches “${escH(el.querySelector("#saQ").value)}”.</p>`};
-  el.addEventListener("input",e=>{if(e.target.id==="saQ")draw()});
-  el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]");if(!r)return;colAddSurah(c,+r.dataset.sa);saveCols();colRefresh(c);draw()});
-  draw();el.querySelector("#saQ").focus()}
+function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");let pick=0,mode="all",msg="";
+  const el=csOpen("Add a surah",`<div id="saBody"></div>`),body=el.querySelector("#saBody"),Q=()=>body.querySelector("#saQ");
+  const list=()=>{const q=nz(Q()?Q().value:"");const rows=SURAHS.filter(s=>!q||nz(s[0]+" "+s[1]+" "+s[3]).includes(q)||String(s[0])===q);
+    body.querySelector("#saList").innerHTML=rows.length?rows.map(s=>`<button class="sarow" data-sa="${s[0]}"><span><b>${s[0]}. ${escH(s[1])}</b> <span lang="ar" class="sa-ar">${escH(s[2])}</span><br><small>${escH(s[3])} · ${s[4]} āyāt</small></span><span>${colHasSurah(c,s[0])?"✓ Added":"＋ Add"}</span></button>`).join(""):`<p class="small">No surah matches “${escH(Q().value)}”.</p>`};
+  const draw=()=>{if(!pick){const v=Q()?Q().value:"";body.innerHTML=`<input type="text" id="saQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><p class="small" id="saMsg">${escH(msg)}</p><div id="saList" class="mvl"></div>`;Q().value=v;list();return}
+    const s=SURAHS[pick-1],n=s[4];
+    body.innerHTML=`<p style="margin:0 0 8px"><b>${s[0]}. ${escH(s[1])}</b> <span class="small">· ${n} āyāt</span></p>
+     <div class="vt" role="group" aria-label="What to add">${[["all","Entire surah"],["range","Āyah range"],["one","One āyah"]].map(([m,l])=>`<button data-sm="${m}" aria-pressed="${m===mode}">${l}</button>`).join("")}</div>
+     <div class="saIn"${mode==="range"?"":" hidden"} data-m="range"><label>From āyah <input type="number" id="saFrom" min="1" max="${n}" inputmode="numeric" placeholder="1"></label><label>to <input type="number" id="saTo" min="1" max="${n}" inputmode="numeric" placeholder="${n}"></label></div>
+     <div class="saIn"${mode==="one"?"":" hidden"} data-m="one"><label>Āyah number <input type="number" id="saOne" min="1" max="${n}" inputmode="numeric" placeholder="1–${n}"></label></div>
+     <p class="small saErr" id="saErr" role="alert"></p><div class="row2"><button id="saGo">Add</button><button id="saBack">Back</button></div>`};
+  const add=()=>{const s=SURAHS[pick-1],n=s[4],err=t=>{body.querySelector("#saErr").textContent=t},num=id=>{const v=body.querySelector(id).value.trim();return /^\d+$/.test(v)?+v:NaN};let it,what;
+    if(mode==="all"){if(colHasSurah(c,pick)){err("The whole surah is already in this collection.");return}it={u:colUid(),s:pick,r:1};what=s[1]}
+    else if(mode==="one"){const a=num("#saOne");if(!(a>=1&&a<=n)){err(`Enter an āyah number from 1 to ${n}.`);return}
+      if(colHasAyah(c,pick,a)){err(`${s[1]} ${a} is already in this collection.`);return}it={u:colUid(),s:pick,a,r:1};what=`${s[1]} ${a}`}
+    else{const a=num("#saFrom"),e=num("#saTo");if(!(a>=1&&a<=n&&e>=1&&e<=n)){err(`Enter both numbers, from 1 to ${n}.`);return}
+      if(e<a){err("The last āyah must not be before the first.");return}
+      it=e===a?{u:colUid(),s:pick,a,r:1}:{u:colUid(),s:pick,a,e,r:1};what=e===a?`${s[1]} ${a}`:`${s[1]} ${a}–${e}`}
+    c.items.push(it);saveCols();colRefresh(c);msg=`✓ Added ${what}`;pick=0;mode="all";draw()};
+  el.addEventListener("input",e=>{if(e.target.id==="saQ")list()});
+  el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),m=e.target.closest("[data-sm]");
+    if(r){pick=+r.dataset.sa;mode="all";msg="";draw();return}
+    if(m){mode=m.dataset.sm;body.querySelectorAll("[data-sm]").forEach(x=>x.setAttribute("aria-pressed",x===m));body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
+    if(e.target.closest("#saBack")){pick=0;draw();return}
+    if(e.target.closest("#saGo"))add()});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add()});
+  draw();Q().focus()}
 document.addEventListener("click",e=>{if(!e.target.closest("#csAddB"))return;const c=colCur();if(c)colAddSheet(c)});
 document.addEventListener("click",e=>{if(!e.target.closest("#cgNew"))return;const c=colCur();if(!c)return;
   const g={u:colUid(),g:1,name:"Group "+(c.items.filter(x=>x.g).length+1),r:1,items:[]};c.items.push(g);saveCols();colRefresh(c);
   const inp=$("list").querySelector(`li[data-u="${g.u}"] [data-gname]`);if(inp){inp.focus();inp.select();inp.scrollIntoView({block:"center",behavior:"smooth"})}});
 $("list").addEventListener("click",e=>{const c=colCur();if(!c)return;const li=e.target.closest("li.colrow");if(!li)return;const f=colFind(c,li.dataset.u);if(!f)return;const it=f.it;
   const st=e.target.closest("[data-cr]");if(st){it.r=colR(it.r+(st.dataset.cr==="+"?1:-1));saveCols();li.querySelector("[data-crin]").value=it.r;li.querySelector(".cr2 span:last-of-type").textContent=it.r===1?"time":"times";$("colHead").innerHTML=colHeadHTML(c);return}
-  if(e.target.closest("[data-crm]")){f.arr.splice(f.i,1);saveCols();if(CP.on&&CP.col===c.id&&CP.u===it.u)cpStop();colRefresh(c);return}
-  if(e.target.closest("[data-gdel]")){c.items.splice(f.i,1,...it.items);saveCols();if(CP.on&&CP.col===c.id&&CP.items.some(x=>x.gu===it.u))cpStop();colRefresh(c);return}
+  if(e.target.closest("[data-crm]")){colAsk("Remove from collection?",`Remove <b>${escH(colName(it))}</b> from “${escH(c.name)}”?`,"Remove",()=>{const g=colFind(c,it.u);if(!g)return;g.arr.splice(g.i,1);saveCols();if(CP.on&&CP.col===c.id&&CP.u===it.u)cpStop();colRefresh(c)});return}
+  if(e.target.closest("[data-gdel]")){colAsk("Remove the group?",`Remove the group <b>${escH(it.name)}</b>? Its ${it.items.length} item${it.items.length===1?"":"s"} stay in the collection.`,"Remove group",()=>{const g=colFind(c,it.u);if(!g)return;c.items.splice(g.i,1,...it.items);saveCols();if(CP.on&&CP.col===c.id&&CP.items.some(x=>x.gu===it.u))cpStop();colRefresh(c)});return}
   if(e.target.closest("[data-cmv]")){colMoveSheet(c,it.u);return}
   if(e.target.closest("[data-cplay]")){cpStart(c,it.u)}});
 $("list").addEventListener("change",e=>{const c=colCur(),li=e.target.closest("li.colrow"),f=c&&li&&colFind(c,li.dataset.u);if(!f)return;
   if(e.target.matches("[data-gname]")){f.it.name=e.target.value.trim().slice(0,40)||"Group";e.target.value=f.it.name;saveCols();return}
   if(!e.target.matches("[data-crin]"))return;
   f.it.r=colR(e.target.value);e.target.value=f.it.r;saveCols();li.querySelector(".cr2 span:last-of-type").textContent=f.it.r===1?"time":"times";$("colHead").innerHTML=colHeadHTML(c)});
-/* drag ⠿ (pointer: mouse and touch) or arrow keys on the handle; an item moves inside its own list (the collection or its group), a group moves in the collection */
-$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();const li=g.closest("li"),ul=li.parentElement;li.classList.add("drag");
-  const move=ev=>{const y=ev.clientY;let before=null;for(const r of ul.querySelectorAll(":scope > li.colrow:not(.drag)")){const b=r.getBoundingClientRect();if(y<b.top+b.height/2){before=r;break}}
+/* drag ⠿ (pointer: mouse and touch) or arrow keys on the handle. A group moves among the collection's items; a surah / āyah can be dropped
+   into any group, out of it, or into another group — the result is read back from the DOM when the finger lifts. */
+$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();const li=g.closest("li"),isGroup=li.classList.contains("cgroup"),top=$("list");li.classList.add("drag");let tgt=li.parentElement;
+  const move=ev=>{const y=ev.clientY;let ul=top;
+    if(!isGroup){const hit=document.elementFromPoint(ev.clientX,y),gl=hit&&hit.closest("li.cgroup");ul=hit&&hit.closest("ul.cgul")||(gl&&gl.querySelector(":scope > ul.cgul"))||top}
+    if(tgt!==ul){tgt.classList.remove("dropt");tgt=ul}tgt.classList.toggle("dropt",ul!==top);
+    let before=null;for(const r of ul.querySelectorAll(":scope > li.colrow:not(.drag)")){const bb=r.getBoundingClientRect();if(y<bb.top+bb.height/2){before=r;break}}
     if(before)ul.insertBefore(li,before);else ul.appendChild(li);if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
-  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");
-    const f=colFind(c,li.dataset.u);if(!f)return;const order=[...ul.querySelectorAll(":scope > li.colrow")].map(x=>x.dataset.u);
-    const sorted=order.map(u=>f.arr.find(x=>x.u===u)).filter(Boolean);f.arr.splice(0,f.arr.length,...sorted);saveCols();$("colHead").innerHTML=colHeadHTML(c)};
+  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");document.querySelectorAll(".dropt").forEach(x=>x.classList.remove("dropt"));
+    const leaf=new Map(colLeaves(c).map(x=>[x.u,x])),grp=new Map(c.items.filter(x=>x.g).map(x=>[x.u,x]));
+    const items=[...top.querySelectorAll(":scope > li.colrow")].map(r=>{const u=r.dataset.u;if(r.classList.contains("cgroup")){const G=grp.get(u);if(!G)return null;G.items=[...r.querySelectorAll(":scope > ul.cgul > li.colrow")].map(x=>leaf.get(x.dataset.u)).filter(Boolean);return G}return leaf.get(u)||null}).filter(Boolean);
+    if(colLeaves({items}).length===leaf.size&&items.length)c.items=items;saveCols();colRefresh(c)};
   addEventListener("pointermove",move);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 $("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".cgrip");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;const c=colCur();if(!c)return;e.preventDefault();
   const u=g.closest("li").dataset.u,f=colFind(c,u);if(!f)return;const j=f.i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=f.arr.length)return;
@@ -3383,23 +3412,23 @@ $("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.clos
 /* play the collection: each item in order, each played its own number of times; surah = all its āyāt */
 const cpUrls=(s,a)=>{let g=0;for(let k=1;k<s;k++)g+=SURAHS[k-1][4];g+=a;const rec=$("rec").value;
   return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${g}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${g}.mp3`]};
-function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `📁 ${it.gu?`${it.gn}${it.gr>1?` ${it.gk}/${it.gr}`:""} · `:""}${SURAHS[it.s-1][1]} ${it.a||CP.a}${it.r>1?` · ${CP.r}/${it.r}`:""}`}
+function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `📁 ${it.gu?`${it.gn}${it.gr>1?` ${it.gk}/${it.gr}`:""} · `:""}${SURAHS[it.s-1][1]} ${CP.a}${it.r>1?` · ${CP.r}/${it.r}`:""}`}
 function cpMark(){const c=colCur();if(c)document.querySelectorAll("#list li.colrow").forEach(li=>{const cu=CP.items[CP.i];li.classList.toggle("now",CP.on&&CP.col===c.id&&(li.dataset.u===CP.u||(!!cu&&li.dataset.u===cu.gu)))});
   const b=$("cpPlayB");if(b&&c)b.textContent=CP.on&&CP.col===c.id?"■ Stop":"▶ Play collection"}
 function cpMsg(t){const m=$("cpMsg");if(m)m.textContent=t||""}
 function cpStop(){BQ.tok++;BQ.on=false;CP.on=false;CP.tok++;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}cpa.removeAttribute("src");fpHeld=null;cpMark();fpUpdate()}
 function cpStart(col,fromU){const plan=colPlan(col);if(!col||!plan.length)return;
   try{stopAll();ttsStop()}catch(e){}try{dQuranStop()}catch(e){}
-  CP.on=true;CP.col=col.id;CP.items=plan;CP.i=Math.max(0,fromU?plan.findIndex(x=>x.u===fromU||x.gu===fromU):0);CP.r=1;CP.a=CP.items[CP.i].a||1;CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
+  CP.on=true;CP.col=col.id;CP.items=plan;CP.i=Math.max(0,fromU?plan.findIndex(x=>x.u===fromU||x.gu===fromU):0);CP.r=1;CP.a=colStart(CP.items[CP.i]);CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
 function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
-const a=it.a||CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
+const a=CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
   const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
     const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
   cpa.onended=()=>{if(tok!==CP.tok)return;
-    if(!it.a&&CP.a<colCount(it)){CP.a++}
-    else if(CP.r<it.r){CP.r++;CP.a=it.a||1}
-    else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=n.a||1}
+    if(CP.a<colEnd(it)){CP.a++}
+    else if(CP.r<it.r){CP.r++;CP.a=colStart(it)}
+    else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=colStart(n)}
     cpPlay()};
   fpUpdate();next()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
@@ -3412,7 +3441,7 @@ function colAyahSheet(s,a){const list=()=>COLS.length?COLS.map(c=>`<label class=
 $("colAyB").addEventListener("click",()=>colAyahSheet(SUR,cur+1));
 $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith("c:"));const col=cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null;if(!col)return;
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}
-  if(e.target.id==="colDel"){if(e.target.dataset.sure){if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to delete"}}});
+  if(e.target.id==="colDel"){colAsk("Delete this collection?",`Delete the collection <b>${escH(col.name)}</b> (${colLeaves(col).length} item${colLeaves(col).length===1?"":"s"})? The surahs themselves are not touched.`,"Delete",()=>{if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()})}});
 document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
   if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
 document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});

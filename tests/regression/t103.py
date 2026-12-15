@@ -77,7 +77,7 @@ with sync_playwright() as p:
     pg.evaluate("window.__END=15")
 
     # --- remove an item
-    pg.click('li.colrow:nth-child(1) [data-crm]'); pg.wait_for_timeout(300)
+    pg.click('li.colrow:nth-child(1) [data-crm]'); pg.wait_for_timeout(300); pg.click('#csSheet [data-ok]'); pg.wait_for_timeout(300)
     ok(pg.locator("li.colrow").count()==2,"✕ removes an item")
 
     # --- add a single āyah from the reader (single and full view) with the 📁 button
