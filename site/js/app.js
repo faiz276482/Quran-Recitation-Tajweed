@@ -2449,14 +2449,15 @@ document.addEventListener("click",e=>{const T=e.target&&e.target.closest?e.targe
   if(tg){e.preventDefault();e.stopPropagation();const a=tg.parentNode;a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmGridSave();return}
   if(T.closest("#hmGrid>*")){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener("pointerdown",e=>{if(!HMED.on||!e.target.closest||e.target.closest(".hmtg"))return;const it=e.target.closest("#hmGrid>*");if(!it)return;
-  HMED.drag=it;dragOn(true);it.classList.add("hmdrag");try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  {const r0=it.getBoundingClientRect();HMED.g=[e.clientX-r0.left,e.clientY-r0.top]}HMED.drag=it;dragOn(true);it.classList.add("hmdrag");dragFollow(it,e,HMED.g,1.06);try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
 document.addEventListener("pointermove",e=>{const d=HMED.drag;if(!d)return;d.style.pointerEvents="none";const el=document.elementFromPoint(e.clientX,e.clientY);d.style.pointerEvents="";
   const o=el&&el.closest&&el.closest("#hmGrid>*");
   if(o&&o!==d){const r=o.getBoundingClientRect(),wide=!o.classList.contains("mt")||!d.classList.contains("mt"),
       after=wide?e.clientY>r.top+r.height/2:(e.clientY>r.bottom-r.height*.35||(e.clientY>r.top+r.height*.35&&e.clientX>r.left+r.width/2)),ref=after?o.nextSibling:o;
-    if(ref!==d&&ref!==d.nextSibling)o.parentNode.insertBefore(d,ref)}
+    if(ref!==d&&ref!==d.nextSibling){const sn=flipSnap([...d.parentNode.children].filter(x=>x!==d));o.parentNode.insertBefore(d,ref);flipPlay(sn)}}
+  dragFollow(d,e,HMED.g,1.06);
   if(e.clientY<90)scrollBy(0,-14);else if(e.clientY>innerHeight-90)scrollBy(0,14)});
-const hmDrop=()=>{const d=HMED.drag;if(!d)return;dragOn(false);d.classList.remove("hmdrag");HMED.drag=null;hmGridSave()};
+const hmDrop=()=>{const d=HMED.drag;if(!d)return;dragOn(false);d.classList.remove("hmdrag");dragSettle(d);HMED.drag=null;hmGridSave()};
 document.addEventListener("pointerup",hmDrop);document.addEventListener("pointercancel",hmDrop);
 try{hmSeenInit(hmItems().ord)}catch(e){}
 /* — Prayer attendance (Namaz → Attendance) and the home widgets: date / Hijri / weather and today's prayers. Shown only once a place is set. — */
@@ -3396,18 +3397,26 @@ $("list").addEventListener("change",e=>{const c=colCur(),li=e.target.closest("li
 /* drag ⠿ (pointer: mouse and touch) or arrow keys on the handle. A group moves among the collection's items; a surah / āyah can be dropped
    into any group, out of it, or into another group — the result is read back from the DOM when the finger lifts. */
 /* while dragging: no text selection, no long-press callout/context menu (phones select text on a long press) */
+let colBusy=false;
 const dragStop=e=>e.preventDefault();
+/* drag animation: the lifted item follows the finger; the others slide (FLIP) when the order changes; on drop it settles into place */
+const DRM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function flipSnap(els){const m=new Map();els.forEach(e=>{const r=e.getBoundingClientRect();m.set(e,[r.left,r.top])});return m}
+function flipPlay(m){if(DRM)return;m.forEach((p,e)=>{e.style.transition="none";e.style.transform="";const r=e.getBoundingClientRect(),dx=p[0]-r.left,dy=p[1]-r.top;if(!dx&&!dy)return;e.style.transform=`translate(${dx}px,${dy}px)`;e.getBoundingClientRect();e.style.transition="transform .18s ease";e.style.transform=""})}
+function dragFollow(el,ev,g,sc){el.style.transition="none";el.style.transform="";const r=el.getBoundingClientRect();el.style.transform=`translate(${ev.clientX-g[0]-r.left}px,${ev.clientY-g[1]-r.top}px) scale(${sc})`}
+function dragSettle(el){if(DRM){el.style.transform="";return}el.classList.add("settle");el.style.transition="transform .18s ease";el.style.transform="";setTimeout(()=>{el.classList.remove("settle");el.style.transition=""},210)}
 function dragOn(on){document.body.classList.toggle("dragging",on);const f=on?addEventListener:removeEventListener;f("selectstart",dragStop);f("contextmenu",dragStop);if(on){const s=getSelection&&getSelection();s&&s.removeAllRanges&&s.removeAllRanges()}}
-$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();dragOn(true);const li=g.closest("li"),isGroup=li.classList.contains("cgroup"),top=$("list");li.classList.add("drag");let tgt=li.parentElement;
+$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();dragOn(true);const li=g.closest("li"),isGroup=li.classList.contains("cgroup"),top=$("list");if(colBusy)return;const r0=li.getBoundingClientRect(),gp=[e.clientX-r0.left,e.clientY-r0.top];li.classList.add("drag");dragFollow(li,e,gp,1.02);let tgt=li.parentElement;
   const move=ev=>{const y=ev.clientY;let ul=top;
     if(!isGroup){const hit=document.elementFromPoint(ev.clientX,y),gl=hit&&hit.closest("li.cgroup");ul=hit&&hit.closest("ul.cgul")||(gl&&gl.querySelector(":scope > ul.cgul"))||top}
     if(tgt!==ul){tgt.classList.remove("dropt");tgt=ul}tgt.classList.toggle("dropt",ul!==top);
     let before=null;for(const r of ul.querySelectorAll(":scope > li.colrow:not(.drag)")){const bb=r.getBoundingClientRect();if(y<bb.top+bb.height/2){before=r;break}}
-    if(before)ul.insertBefore(li,before);else ul.appendChild(li);if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
-  const up=()=>{dragOn(false);removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");document.querySelectorAll(".dropt").forEach(x=>x.classList.remove("dropt"));
+    if(li.parentElement!==ul||li.nextElementSibling!==before){const sn=flipSnap([...top.querySelectorAll("li.colrow")].filter(r=>!li.contains(r)));if(before)ul.insertBefore(li,before);else ul.appendChild(li);flipPlay(sn)}
+    dragFollow(li,ev,gp,1.02);if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
+  const up=()=>{dragOn(false);removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");dragSettle(li);document.querySelectorAll(".dropt").forEach(x=>x.classList.remove("dropt"));
     const leaf=new Map(colLeaves(c).map(x=>[x.u,x])),grp=new Map(c.items.filter(x=>x.g).map(x=>[x.u,x]));
     const items=[...top.querySelectorAll(":scope > li.colrow")].map(r=>{const u=r.dataset.u;if(r.classList.contains("cgroup")){const G=grp.get(u);if(!G)return null;G.items=[...r.querySelectorAll(":scope > ul.cgul > li.colrow")].map(x=>leaf.get(x.dataset.u)).filter(Boolean);return G}return leaf.get(u)||null}).filter(Boolean);
-    if(colLeaves({items}).length===leaf.size&&items.length)c.items=items;saveCols();colRefresh(c)};
+    if(colLeaves({items}).length===leaf.size&&items.length)c.items=items;saveCols();if(DRM)colRefresh(c);else{colBusy=true;setTimeout(()=>{colBusy=false;colRefresh(c)},210)}};
   addEventListener("pointermove",move);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 $("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".cgrip");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;const c=colCur();if(!c)return;e.preventDefault();
   const u=g.closest("li").dataset.u,f=colFind(c,u);if(!f)return;const j=f.i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=f.arr.length)return;
