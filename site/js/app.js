@@ -399,8 +399,11 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W);let on=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];if(Math.sqrt(s/W)>0.01)on.push(i)}
+function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
+  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+  /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
+  const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
+  for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
   if(!on.length)return a.slice(0,0);
   const s=Math.max(0,on[0]*W-4800),e=Math.min(a.length,(on[on.length-1]+1)*W+4800);return a.slice(s,e)}
 
@@ -917,7 +920,9 @@ function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
 function rdSet(name,el,s,e){if(!RD.ok)return;const r=el&&e>s?rdRange(el,s,e):null;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
-function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+/* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
+function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el)el.classList.add("rdcOn")}
+function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
@@ -944,7 +949,7 @@ function rdBounds(env,W){const e0=env.e,n=e0.length,dt=env.dt;if(n<10)return nul
 /* follow an <audio> element over a block of text (whole-āyah qari audio, translation audio). With `url` (the recording's address) the
    timing is read from the recording; without it, or until it has loaded, it is estimated from word lengths */
 function rdFollowMedia(media,el,ar,lead,tail,url){rdClear();if(!el||!RD.ok)return;const toks=rdTokens(el,ar);if(!toks.length)return;
-  rdSet("rdc",el,toks[0].s,toks[toks.length-1].e);
+  rdBox(el);
   const gen=RD.gen;let bd=null;
   if(url&&toks.length>1)rdEnv(url).then(env=>{if(gen===RD.gen)bd=rdBounds(env,toks.map(t=>rdW(t,ar)))}).catch(()=>{});
   const f=()=>{if(media.ended){rdClear();return}const d=media.duration;
@@ -2644,7 +2649,7 @@ function route0(){
   if(!s){if(location.hash!=="#quran"&&!/^#surah-/.test(location.hash)){location.replace("#home");return}$("home").classList.remove("hide");$("surahView").classList.add("hide");renderList();return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
   $("home").classList.add("hide");$("surahView").classList.remove("hide");
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<div class="panel sunp"><b>🕌 Sunnah times for this surah</b><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></div>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];
@@ -2671,7 +2676,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullList").innerHTML=secNavHTML(R,SS)+AY.map((a,i)=>i<R[0]||i>R[1]?"":`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
-    <div class="acts"><button data-fa="play" data-i="${i}">▶ Listen</button><button data-fa="go" data-i="${i}">🎙 Practise</button><button data-fa="one" data-i="${i}">🔎 Single āyah</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}">${isBM(SUR,i+1)?"★ Bookmarked":"☆ Bookmark"}</button><button data-fa="note" data-i="${i}">📝 ${getNote(SUR,i+1)?"Edit note":"Note"}</button><button data-fa="share" data-i="${i}">📤 Share</button><button data-fa="set" data-i="${i}">⚙ Settings</button></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
+    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
     ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
@@ -2695,6 +2700,15 @@ function playAyah(i,cont){
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
+/* note form inside the full-surah āyah card (stays in full view); tap the 📝 again to close it */
+function fullNote(i){const card=$("fa"+i);if(!card)return;const old=card.querySelector(".fnote");if(old){old.remove();return}
+  const f=document.createElement("div");f.className="panel fnote";const has=!!getNote(SUR,i+1);
+  f.innerHTML=`<textarea rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note on āyah ${i+1}"></textarea><div class="row2"><button data-n="save">Save note</button>${has?`<button data-n="del">Delete note</button>`:""}<button data-n="x">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p>`;
+  const tx=f.querySelector("textarea");tx.value=getNote(SUR,i+1);
+  f.addEventListener("click",e=>{const n=e.target.closest("[data-n]");if(!n)return;e.stopPropagation();
+    if(n.dataset.n==="x"){f.remove();return}
+    csKeep(card,()=>{setNote(SUR,i+1,n.dataset.n==="del"?"":tx.value);renderFull()})});
+  card.querySelector(".acts").after(f);tx.focus();f.scrollIntoView({block:"nearest",behavior:"smooth"})}
 /* full-surah qari + translation toggle, kept in sync with the āyah view */
 $("fullRec").innerHTML=$("rec").innerHTML;$("fullRec").value=$("rec").value;
 $("rec").addEventListener("change",()=>{$("fullRec").value=$("rec").value});
@@ -2702,17 +2716,28 @@ $("fullRec").addEventListener("change",()=>{$("rec").value=$("fullRec").value;st
 setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change",()=>setLmode($(id).value)));
 /* floating pause / resume / stop */
 let fpHeld=null;
+/* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
+function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
 function fpUpdate(){const playing=!au.paused||!ta.paused,show=playing||fpHeld||fullOn;
-  $("floatP").classList.toggle("hide",!show);if(!show)return;
+  $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=fullOn?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate()}
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
+/* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
+const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
+function fpApplyRate(){[au,ta].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
+  document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
+$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
+function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
+$("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
+[au,ta].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
 let fpDrag=false;const fpMedia=()=>(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
-  $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000))}
+  $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
+function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate)});
-$("fpRange").addEventListener("input",()=>{fpDrag=true;const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
+$("fpRange").addEventListener("input",()=>{fpDrag=true;fpFill();const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
 $("fpRange").addEventListener("change",()=>{const m=fpMedia();if(isFinite(m.duration))m.currentTime=$("fpRange").value/1000*m.duration;fpDrag=false;fpSeekUpdate()});
 const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime=Math.min(m.duration-0.05,Math.max(0,m.currentTime+d))};
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
@@ -2729,8 +2754,8 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
   if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
-  if(b.dataset.fa==="note"){setView("ayah");show(i);openNote();$("card").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
+  if(b.dataset.fa==="note"){fullNote(i);return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c)}
   if(b.dataset.fa==="go"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");blind(false);show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
@@ -3165,22 +3190,42 @@ $("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set(
 $("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});applyShow();
 $("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
-function qSettings(card){const sec=card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1);
+function qSettings(card){const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
    <label class="csr"><span>Show transliteration <small>(legend &amp; notes too)</small></span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
    ${csQari()}
-   <label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>
+   ${fv?"":`<label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>`}
    <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
    <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
    <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>`);
+   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
     if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   csBindAudio(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
+$("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
+/* qari chip: shows the chosen qari, opens the settings sheet */
+function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
+["rec","fullRec"].forEach(id=>$(id).addEventListener("change",qChipUpd));qChipUpd();
+document.addEventListener("click",e=>{if(e.target.closest("[data-qchip]"))qSettings(view==="full"?null:$("card"))});
+/* long-press tooltip: touch screens have no hover, so an icon-only button's title / aria-label is shown after a 0.4 s hold */
+(()=>{let t=null,tip=null,sup=false,hd=null;
+  const hide=()=>{clearTimeout(t);t=null;if(tip){tip.remove();tip=null}};
+  const icon=b=>b&&b.textContent.replace(/\s+/g,"").length<=4&&(b.getAttribute("title")||b.getAttribute("aria-label"));
+  document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;hide();clearTimeout(hd);
+    const b=e.target.closest("button,a");if(!icon(b))return;
+    t=setTimeout(()=>{t=null;sup=true;tip=document.createElement("div");tip.className="lpt";tip.setAttribute("role","tooltip");
+      tip.textContent=b.getAttribute("title")||b.getAttribute("aria-label");document.body.appendChild(tip);
+      const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+      tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+"px"},400)});
+  const up=()=>{clearTimeout(t);t=null;if(tip){hd=setTimeout(hide,1400)}setTimeout(()=>{sup=false},350)};
+  ["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,up));
+  document.addEventListener("click",e=>{if(sup){e.preventDefault();e.stopPropagation();sup=false}},true);
+  document.addEventListener("contextmenu",e=>{if(icon(e.target.closest("button,a")))e.preventDefault()});
+  addEventListener("scroll",hide,{passive:true})})();
 document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SCRIPT));
 show(cur);
 
