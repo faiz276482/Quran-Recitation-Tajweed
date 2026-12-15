@@ -65,7 +65,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
 <div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
-<div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><div id="fpSeek"><button id="fpBack" aria-label="Back 5 seconds">⏪ 5s</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5s ⏩</button></div></div>
+<div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><button id="fpSpdB" aria-label="Playback speed" aria-expanded="false">1×</button><div id="fpSeek"><div class="fpRow"><button id="fpBack" aria-label="Back 5 seconds">↺5</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5↻</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div></div>
 <div class="wrap">
 
 <style>
@@ -94,6 +94,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 .arw{font:1.2em/1 "Amiri Quran",Amiri,serif;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
 .notes li,.fa .notes li{line-height:2.1}
 .hist{cursor:pointer;font-weight:700;color:var(--acc);min-height:40px;display:flex;align-items:center}
+summary.hist{list-style:none;gap:8px}summary.hist::-webkit-details-marker{display:none}summary.hist::after{content:"▾";font-size:15px;line-height:1}details[open]>summary.hist::after{content:"▴"}
 .hjh{font-size:17px;margin:16px 2px 6px}
 .hjc{text-align:center}.hjw{font-size:15px;display:flex;justify-content:center;gap:10px;align-items:baseline}.hjm{font-size:38px;line-height:1.5;color:var(--acc)}.hjd{font-size:22px;font-weight:700;margin:2px 0}
 #toolView input[type=date],#toolView input[type=number],#toolView select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
@@ -430,9 +431,6 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .nav button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .nav button .best{display:block;font-size:11px;font-weight:600;line-height:1;margin-top:-4px;opacity:.8}
 </style>
-<header>
-  <div><p class="sub" style="margin:0">Read each āyah, listen to the qari, then recite it from memory.</p></div>
-</header>
 <div id="envWarn" style="display:none;background:#fff3c4;color:#4a3b00;border:1px solid #e8c74a;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px"></div>
 <!-- EXPERIMENTAL full-surah view -->
 <style>
@@ -449,13 +447,14 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .fa .notes{margin-top:10px;font-size:14px}
 .fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 </style>
-<div class="vrow" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="vt" id="st" role="group" aria-label="Script"><button data-s="madani" aria-pressed="true">Madani</button><button data-s="ipk" aria-pressed="false">Indo-Pak</button></div>
+<div class="vrow" id="vrow"><div class="vt" id="vt" role="group" aria-label="View"><button data-v="ayah" aria-pressed="true">Āyah by āyah</button><button data-v="full" aria-pressed="false">Full surah</button></div><button id="readSet" class="rset" aria-label="Reader settings: script, language, qari, colours">⚙ Settings</button></div>
+<div id="dispState" hidden><div class="vt" id="st" role="group" aria-label="Script"><button data-s="madani" aria-pressed="true">Madani</button><button data-s="ipk" aria-pressed="false">Indo-Pak</button></div>
 <div class="vt" id="tl" role="group" aria-label="Translation"><button data-t="en" aria-pressed="true">English</button><button data-t="ur" aria-pressed="false" lang="ur">اردو</button></div>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><input type="checkbox" id="colT" style="width:18px;height:18px;accent-color:var(--acc)"> Tajweed colours</label>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="trShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show transliteration (with its colour legend and notes)</label>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="enShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show translation</label>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="tzT" style="width:18px;height:18px;accent-color:var(--acc)"> Also show Tanzil transliteration (letter-by-letter, no tajweed)</label>
-<div class="vt" id="vt" role="group" aria-label="View"><button data-v="ayah" aria-pressed="true">Āyah by āyah</button><button data-v="full" aria-pressed="false">Full surah</button></div></div>
+</div>
 <style>
 .secbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}.secbar.hide2{display:none}
 .secbar select{flex:1 1 200px;min-height:44px}
@@ -576,7 +575,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .tfs{margin:8px 0 4px;border:1px solid var(--line);border-radius:12px;padding:6px 10px}.tfs>summary{cursor:pointer;font-weight:600;color:var(--acc)}
 .tfsec{border-top:1px solid var(--line);padding:6px 0}.tfsec>summary{cursor:pointer}.tfo p{margin:6px 0;line-height:1.6}.tfnote{opacity:.9}
 .tfur{font:17px/2.2 "Noto Nastaliq Urdu",serif;text-align:right}.tfar{font:19px/2 Amiri,serif;text-align:right}
-::highlight(rdc){background-color:rgba(76,196,150,.16)}::highlight(rdw){background-color:rgba(76,196,150,.5)}.hzay{gap:8px;flex-wrap:wrap;margin:4px 0 8px;align-items:center}.hzay button{min-width:0;font-size:14px;padding:8px 12px}.hzay button.on{background:var(--accent,#2a7);color:#fff}.hdvoice{display:grid;gap:6px;margin:6px 0;padding:8px;border:1px solid var(--line,#ccc);border-radius:10px}.hdvoice label{display:grid;gap:2px}.hdvoice select{max-width:100%}.hdvoice p{margin:0}.hdtr.ur{direction:rtl;text-align:right;font:18px/2.3 "Noto Nastaliq Urdu",serif}
+::highlight(rdc){background-color:rgba(76,196,150,.16)}.rdcOn{background-color:rgba(76,196,150,.16);border-radius:10px}::highlight(rdw){background-color:rgba(76,196,150,.5)}.hzay{gap:8px;flex-wrap:wrap;margin:4px 0 8px;align-items:center}.hzay button{min-width:0;font-size:14px;padding:8px 12px}.hzay button.on{background:var(--accent,#2a7);color:#fff}.hdvoice{display:grid;gap:6px;margin:6px 0;padding:8px;border:1px solid var(--line,#ccc);border-radius:10px}.hdvoice label{display:grid;gap:2px}.hdvoice select{max-width:100%}.hdvoice p{margin:0}.hdtr.ur{direction:rtl;text-align:right;font:18px/2.3 "Noto Nastaliq Urdu",serif}
 .hdpn{display:flex;justify-content:space-between;gap:10px;margin:14px 0}.hdpn a{color:var(--acc);font-weight:700}
 .hdgo{margin:10px 0}.hdgo input{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font-size:16px}
 .hdnote textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:inherit;font-size:16px}
@@ -632,12 +631,12 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
     <p class="hzexp hide" id="hzExp">Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>🧠 Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ You</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop checking</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>↻ Re-check last recording</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>🎯 Practise this word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop checking</b>, <b>↻ Re-check last recording</b> (with the Checker chosen) and <b>🎯 Practise this word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
     </details></div>
   <div class="fbar"><button class="play" id="fullPlay">▶ Play whole surah</button><label class="small" style="display:flex;align-items:center;gap:6px">from āyah <input type="number" id="fullFrom" min="1" value="1" inputmode="numeric" aria-label="Start playing from āyah" style="width:64px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 8px"></label><button class="play" id="hifzB">🧠 Practise / Hifz <small style="font-weight:600;opacity:.8">· experimental</small></button>
-    <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="fullRec" aria-label="Choose qari for the whole surah"></select></label>
-    <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullCont" style="width:18px;height:18px;accent-color:var(--acc)"> Tap Listen on an āyah → keep playing to the end</label>
-    <label class="small" style="display:flex;align-items:center;gap:6px">▶ Listen plays <select id="fullLmode" aria-label="What Listen plays"><option value="qari">Qari only</option><option value="tr">Translation only</option><option value="both">Qari, then translation</option></select></label>
-    <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullNotes" style="width:18px;height:18px;accent-color:var(--acc)"> Show tajweed notes</label>
-    <label class="small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullTr" checked style="width:18px;height:18px;accent-color:var(--acc)"> Transliteration</label></div>
-  <div class="legend" id="fullLegend" style="justify-content:flex-start"></div>
+    <label class="fhide qari"><span>🎙 Qari <em>· tap to change</em></span><select id="fullRec" aria-label="Choose qari for the whole surah"></select></label><button class="qchip" data-qchip type="button"></button>
+    <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullCont" style="width:18px;height:18px;accent-color:var(--acc)"> Tap Listen on an āyah → keep playing to the end</label>
+    <label class="fhide small" style="display:flex;align-items:center;gap:6px">▶ Listen plays <select id="fullLmode" aria-label="What Listen plays"><option value="qari">Qari only</option><option value="tr">Translation only</option><option value="both">Qari, then translation</option></select></label>
+    <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullNotes" style="width:18px;height:18px;accent-color:var(--acc)"> Show tajweed notes</label>
+    <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullTr" checked style="width:18px;height:18px;accent-color:var(--acc)"> Transliteration</label></div>
+  <details class="lgd"><summary>🎨 Colour key</summary><div class="legend" id="fullLegend" style="justify-content:flex-start"></div></details>
   <p class="bism" id="fullBism"></p>
   <div id="fullList"></div>
   <p class="small">Experimental view. To practise reciting, tap “Practise” on an āyah.</p>
@@ -678,7 +677,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
   <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
   <p class="myNote hide" id="noteShow"></p>
   <div class="row" style="margin:6px 0 2px">
-    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button>
+    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
       <option value="Alafasy_128kbps">Mishary al-ʿAfāsī (default)</option>
       <optgroup label="Imams of Masjid al-Ḥarām, Makkah">
@@ -729,10 +728,26 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .play{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;min-width:120px}
 select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px;flex:1 1 200px}
 .small{font-size:13px;color:var(--mute)}
-#floatP{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;padding:8px 12px 8px 16px;border-radius:24px;width:max-content;background:var(--card);border:1.5px solid var(--acc);box-shadow:0 6px 24px #0005;max-width:calc(100vw - 24px)}#floatP.hide{display:none}#fpLbl{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap;margin-right:2px}#floatP button{white-space:nowrap;flex:none;border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:var(--acc);color:#fff;min-height:40px}#floatP #fpStop,#floatP #fpSeek button{background:transparent;color:inherit;border:1px solid var(--line)}#fpSeek{flex:1 0 100%;display:flex;align-items:center;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}#fpSeek button{padding:6px 9px!important;min-height:34px!important;font-size:12px}#fpRange{flex:1;min-width:90px;width:auto;accent-color:var(--acc);height:28px;margin:0}#fpSeek.off{display:none}
+#floatP{position:fixed;left:50%;transform:translateX(-50%);bottom:76px;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;padding:8px 12px 8px 16px;border-radius:24px;width:max-content;background:var(--card);border:1.5px solid var(--acc);box-shadow:0 6px 24px #0005;max-width:calc(100vw - 24px)}#floatP.hide{display:none}#fpLbl{font-size:13px;font-weight:700;color:var(--acc);white-space:nowrap;margin-right:2px}#floatP button{white-space:nowrap;flex:none;border:0;border-radius:999px;padding:9px 16px;font-weight:700;background:var(--acc);color:#fff;min-height:40px}#floatP #fpStop,#floatP #fpSpdB,#floatP #fpSeek button{background:transparent;color:inherit;border:1px solid var(--line)}#fpSeek{flex:1 0 100%;display:flex;flex-direction:column;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}#fpSeek .fpRow{display:flex;align-items:center;gap:8px}#fpSpd.hide{display:none}#fpT,#fpD{min-width:34px;font-weight:700;color:var(--mute)}#fpT{text-align:right;color:var(--acc)}#fpSpd{display:flex;min-width:0;border:1px solid var(--line);border-radius:999px;padding:2px;gap:1px}#floatP #fpSpd button{flex:1;min-width:0;border:0!important;padding:5px 2px!important;min-height:30px!important;font-size:11px;font-weight:700;color:var(--mute)}#floatP #fpSpd button.on{background:var(--acc);color:#fff}#fpSeek .fpRow>button{padding:6px 9px!important;min-height:34px!important;font-size:12px}#fpRange{flex:1;min-width:90px;width:auto;height:28px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--p:0%}#fpRange::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(to right,var(--acc) var(--p),var(--line) var(--p))}#fpRange::-moz-range-track{height:6px;border-radius:99px;background:var(--line)}#fpRange::-moz-range-progress{height:6px;border-radius:99px;background:var(--acc)}#fpRange::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 1px 4px #0004}#fpRange::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--acc)}#fpSeek.off{display:none}
 .learnL{display:inline-block;margin-top:6px;font-weight:700;color:var(--acc)}.acad{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}.acad.top{border:2px solid var(--acc)}.acad.near{background:color-mix(in srgb,var(--acc) 8%,transparent)}.acad h2{margin:4px 0 6px;font-size:20px}.acad p{margin:0 0 8px}.acad ul{margin:0 0 10px;padding-left:18px}.acad li{margin:3px 0}.acad .tag{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}.acad .acts{display:flex;flex-wrap:wrap;gap:8px}.acad .acts a{border:1.5px solid var(--acc);border-radius:999px;padding:7px 14px;font-weight:700;color:var(--acc);text-decoration:none}
 #upd{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;box-shadow:0 6px 24px #0004;max-width:560px;margin:auto}#upd button{border:0;border-radius:999px;padding:8px 16px;font-weight:700;background:#fff;color:var(--acc)}#upd .x{background:transparent;color:#fff;padding:8px}
 .qari{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--acc);flex:1 1 200px;min-width:0}.qari em{font-style:normal;font-weight:400;color:var(--mute)}.qari select{border:1.5px solid var(--acc);flex:none;height:44px;width:100%;font-weight:400;color:var(--ink,inherit)}
+/* reader: compact top bar, settings behind the gear */
+#reader .vrow{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 6px;margin:0 0 4px}
+#reader .vrow .vt{margin:0;flex:1 1 auto;display:flex}#reader .vrow .vt button{flex:1;padding:0 8px;white-space:nowrap}
+#reader .rset{flex:none;min-height:44px;border-radius:999px;padding:0 14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--acc)}
+#reader .secbar{flex-wrap:nowrap;gap:6px}#reader .secbar select{flex:1 1 0;min-width:0}#reader .secbar input{width:78px;flex:none}#reader .secbar button{flex:none;min-height:44px;padding:0 14px}
+.fhide,#card .qari,#card .playopts{display:none!important}
+.fbar{gap:8px}.fbar #hifzB{flex:1 1 100%;justify-content:center}.fbar .qchip{margin-left:auto}
+#floatP #fpSpdB{min-width:52px;padding:9px 12px;color:var(--acc);font-variant-numeric:tabular-nums}#floatP #fpSpdB[aria-expanded=true]{background:var(--acc);color:#fff}
+html{scroll-padding-top:64px;scroll-padding-bottom:var(--fpH,0px)}.fa.now{scroll-margin-top:0}
+.lpt{position:fixed;z-index:9600;max-width:70vw;padding:6px 11px;border-radius:10px;background:#1c1f1d;color:#fff;font:600 13px/1.3 "Source Sans 3",sans-serif;pointer-events:none;box-shadow:0 4px 14px #0006}button[title],button[aria-label]{-webkit-touch-callout:none}
+.fnote textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;resize:vertical}.fnote{margin:8px 0}
+.qchip{flex:none;min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgd{margin:0 0 10px}.lgd summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}.lgd .legend{margin:2px 0 0}
+.fa .acts{align-items:center;gap:8px}.fa .acts .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;padding:0 16px}
+.fa .acts2{display:flex;gap:4px;margin-left:auto}.fa .acts2 button{min-width:40px;padding:0 8px;border-radius:999px;font-size:16px}.fa .acts2 button.warn{font-size:12px;min-width:0;white-space:normal}
+#card .row{gap:8px}
 </style>
 
 <style>
@@ -8137,8 +8152,11 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W);let on=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];if(Math.sqrt(s/W)>0.01)on.push(i)}
+function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
+  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+  /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
+  const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
+  for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
   if(!on.length)return a.slice(0,0);
   const s=Math.max(0,on[0]*W-4800),e=Math.min(a.length,(on[on.length-1]+1)*W+4800);return a.slice(s,e)}
 
@@ -9567,7 +9585,9 @@ function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
 function rdSet(name,el,s,e){if(!RD.ok)return;const r=el&&e>s?rdRange(el,s,e):null;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
-function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+/* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
+function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el)el.classList.add("rdcOn")}
+function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
@@ -9594,7 +9614,7 @@ function rdBounds(env,W){const e0=env.e,n=e0.length,dt=env.dt;if(n<10)return nul
 /* follow an <audio> element over a block of text (whole-āyah qari audio, translation audio). With `url` (the recording's address) the
    timing is read from the recording; without it, or until it has loaded, it is estimated from word lengths */
 function rdFollowMedia(media,el,ar,lead,tail,url){rdClear();if(!el||!RD.ok)return;const toks=rdTokens(el,ar);if(!toks.length)return;
-  rdSet("rdc",el,toks[0].s,toks[toks.length-1].e);
+  rdBox(el);
   const gen=RD.gen;let bd=null;
   if(url&&toks.length>1)rdEnv(url).then(env=>{if(gen===RD.gen)bd=rdBounds(env,toks.map(t=>rdW(t,ar)))}).catch(()=>{});
   const f=()=>{if(media.ended){rdClear();return}const d=media.duration;
@@ -12742,7 +12762,7 @@ function route(){
   if(!s){if(location.hash!=="#quran"&&!/^#surah-/.test(location.hash)){location.replace("#home");return}$("home").classList.remove("hide");$("surahView").classList.add("hide");renderList();return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
   $("home").classList.add("hide");$("surahView").classList.remove("hide");
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<div class="panel sunp"><b>🕌 Sunnah times for this surah</b><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></div>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];
@@ -12769,7 +12789,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullList").innerHTML=secNavHTML(R,SS)+AY.map((a,i)=>i<R[0]||i>R[1]?"":`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
-    <div class="acts"><button data-fa="play" data-i="${i}">▶ Listen</button><button data-fa="go" data-i="${i}">🎙 Practise</button><button data-fa="one" data-i="${i}">🔎 Single āyah</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}">${isBM(SUR,i+1)?"★ Bookmarked":"☆ Bookmark"}</button><button data-fa="note" data-i="${i}">📝 ${getNote(SUR,i+1)?"Edit note":"Note"}</button><button data-fa="share" data-i="${i}">📤 Share</button><button data-fa="set" data-i="${i}">⚙ Settings</button></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
+    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
     ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
@@ -12793,6 +12813,15 @@ function playAyah(i,cont){
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
+/* note form inside the full-surah āyah card (stays in full view); tap the 📝 again to close it */
+function fullNote(i){const card=$("fa"+i);if(!card)return;const old=card.querySelector(".fnote");if(old){old.remove();return}
+  const f=document.createElement("div");f.className="panel fnote";const has=!!getNote(SUR,i+1);
+  f.innerHTML=`<textarea rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note on āyah ${i+1}"></textarea><div class="row2"><button data-n="save">Save note</button>${has?`<button data-n="del">Delete note</button>`:""}<button data-n="x">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p>`;
+  const tx=f.querySelector("textarea");tx.value=getNote(SUR,i+1);
+  f.addEventListener("click",e=>{const n=e.target.closest("[data-n]");if(!n)return;e.stopPropagation();
+    if(n.dataset.n==="x"){f.remove();return}
+    csKeep(card,()=>{setNote(SUR,i+1,n.dataset.n==="del"?"":tx.value);renderFull()})});
+  card.querySelector(".acts").after(f);tx.focus();f.scrollIntoView({block:"nearest",behavior:"smooth"})}
 /* full-surah qari + translation toggle, kept in sync with the āyah view */
 $("fullRec").innerHTML=$("rec").innerHTML;$("fullRec").value=$("rec").value;
 $("rec").addEventListener("change",()=>{$("fullRec").value=$("rec").value});
@@ -12800,17 +12829,28 @@ $("fullRec").addEventListener("change",()=>{$("rec").value=$("fullRec").value;st
 setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change",()=>setLmode($(id).value)));
 /* floating pause / resume / stop */
 let fpHeld=null;
+/* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
+function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
 function fpUpdate(){const playing=!au.paused||!ta.paused,show=playing||fpHeld||fullOn;
-  $("floatP").classList.toggle("hide",!show);if(!show)return;
+  $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=fullOn?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate()}
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
+/* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
+const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
+function fpApplyRate(){[au,ta].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
+  document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
+$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
+function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
+$("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
+[au,ta].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
 let fpDrag=false;const fpMedia=()=>(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
-  $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000))}
+  $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
+function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate)});
-$("fpRange").addEventListener("input",()=>{fpDrag=true;const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
+$("fpRange").addEventListener("input",()=>{fpDrag=true;fpFill();const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
 $("fpRange").addEventListener("change",()=>{const m=fpMedia();if(isFinite(m.duration))m.currentTime=$("fpRange").value/1000*m.duration;fpDrag=false;fpSeekUpdate()});
 const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime=Math.min(m.duration-0.05,Math.max(0,m.currentTime+d))};
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
@@ -12827,8 +12867,8 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
   if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
-  if(b.dataset.fa==="note"){setView("ayah");show(i);openNote();$("card").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
+  if(b.dataset.fa==="note"){fullNote(i);return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c)}
   if(b.dataset.fa==="go"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");blind(false);show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
@@ -13263,22 +13303,42 @@ $("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set(
 $("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});applyShow();
 $("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
-function qSettings(card){const sec=card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1);
+function qSettings(card){const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
    <label class="csr"><span>Show transliteration <small>(legend &amp; notes too)</small></span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
    ${csQari()}
-   <label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>
+   ${fv?"":`<label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>`}
    <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
    <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
    <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>`);
+   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
     if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   csBindAudio(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
+$("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
+/* qari chip: shows the chosen qari, opens the settings sheet */
+function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
+["rec","fullRec"].forEach(id=>$(id).addEventListener("change",qChipUpd));qChipUpd();
+document.addEventListener("click",e=>{if(e.target.closest("[data-qchip]"))qSettings(view==="full"?null:$("card"))});
+/* long-press tooltip: touch screens have no hover, so an icon-only button's title / aria-label is shown after a 0.4 s hold */
+(()=>{let t=null,tip=null,sup=false,hd=null;
+  const hide=()=>{clearTimeout(t);t=null;if(tip){tip.remove();tip=null}};
+  const icon=b=>b&&b.textContent.replace(/\s+/g,"").length<=4&&(b.getAttribute("title")||b.getAttribute("aria-label"));
+  document.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse")return;hide();clearTimeout(hd);
+    const b=e.target.closest("button,a");if(!icon(b))return;
+    t=setTimeout(()=>{t=null;sup=true;tip=document.createElement("div");tip.className="lpt";tip.setAttribute("role","tooltip");
+      tip.textContent=b.getAttribute("title")||b.getAttribute("aria-label");document.body.appendChild(tip);
+      const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+      tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=(r.top-h-10<8?r.bottom+10:r.top-h-10)+"px"},400)});
+  const up=()=>{clearTimeout(t);t=null;if(tip){hd=setTimeout(hide,1400)}setTimeout(()=>{sup=false},350)};
+  ["pointerup","pointercancel"].forEach(ev=>document.addEventListener(ev,up));
+  document.addEventListener("click",e=>{if(sup){e.preventDefault();e.stopPropagation();sup=false}},true);
+  document.addEventListener("contextmenu",e=>{if(icon(e.target.closest("button,a")))e.preventDefault()});
+  addEventListener("scroll",hide,{passive:true})})();
 document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SCRIPT));
 show(cur);
 
