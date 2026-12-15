@@ -64,6 +64,21 @@ with sync_playwright() as p:
     pg.goto(U+"#surah-112"); pg.wait_for_timeout(1500)
     ok(pg.is_visible("#goN"),"jump box also visible in full view of a short surah")
 
+    # --- full view: previous / next surah buttons under the list
+    pg.goto(U+"#surah-112"); pg.wait_for_timeout(1500); pg.click('#vt button[data-v="full"]'); pg.wait_for_timeout(1200)
+    ok(pg.is_visible("#fullPN") and pg.locator("#fullPrevS small").count()==1 and pg.locator("#fullNextS small").count()==1,"full view shows previous / next surah buttons, each naming its surah")
+    ok("Masad" in pg.inner_text("#fullPrevS") and "Falaq" in pg.inner_text("#fullNextS"),"112: previous = Al-Masad, next = Al-Falaq")
+    pg.goto(U+"#surah-1"); pg.wait_for_timeout(1500)
+    ok(pg.is_disabled("#fullPrevS") and not pg.is_disabled("#fullNextS"),"surah 1: previous surah disabled, next enabled")
+    pg.goto(U+"#surah-114"); pg.wait_for_timeout(1500)
+    ok(pg.is_disabled("#fullNextS") and not pg.is_disabled("#fullPrevS"),"surah 114: next surah disabled, previous enabled")
+    pg.goto(U+"#surah-112"); pg.wait_for_timeout(1500)
+    pg.click("#fullNextS"); pg.wait_for_timeout(2000)
+    ok(pg.evaluate("location.hash")=="#surah-113" and pg.evaluate("document.getElementById('reader').classList.contains('full')"),"next surah opens surah 113 and stays in full view")
+    pg.click("#fullPrevS"); pg.wait_for_timeout(2000)
+    ok(pg.evaluate("location.hash")=="#surah-112","previous surah goes back to 112")
+    pg.click('#vt button[data-v="ayah"]'); pg.wait_for_timeout(300)
+
     # --- long-press tooltip (touch): a hold shows the label and does not click; a tap still clicks
     def press(sel,hold):
         pg.evaluate("""([s,h])=>new Promise(r=>{const b=document.querySelector(s),o={bubbles:true,pointerType:'touch'};b.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>{b.dispatchEvent(new PointerEvent('pointerup',o));b.click();r()},h)})""",[sel,hold])

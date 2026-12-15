@@ -378,6 +378,7 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 html{scroll-padding-top:64px;scroll-padding-bottom:var(--fpH,0px)}.fa.now{scroll-margin-top:0}
 .lpt{position:fixed;z-index:9600;max-width:70vw;padding:6px 11px;border-radius:10px;background:#1c1f1d;color:#fff;font:600 13px/1.3 "Source Sans 3",sans-serif;pointer-events:none;box-shadow:0 4px 14px #0006}button[title],button[aria-label]{-webkit-touch-callout:none}
 .fnote textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;resize:vertical}.fnote{margin:8px 0}
+#fullPN{margin:18px 0 6px}#fullPN small{display:block;font-weight:600;font-size:13px;opacity:.85}
 .qchip{flex:none;min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lgd{margin:0 0 10px}.lgd summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}.lgd .legend{margin:2px 0 0}
 .fa .acts{align-items:center;gap:8px}.fa .acts .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;padding:0 16px}

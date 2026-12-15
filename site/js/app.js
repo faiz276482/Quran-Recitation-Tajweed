@@ -3167,7 +3167,12 @@ function updPN(){
   const ns=nextSurah(1),ps=nextSurah(-1);
   $("prevA").textContent=cur>0?"← Previous āyah":ps?`← Previous available: ${SURAHS[ps-1][1]}`:"← Previous āyah";$("prevA").disabled=cur===0&&!ps;
   $("nextA").textContent=cur<AY.length-1?"Next āyah →":ns?`Next available: ${SURAHS[ns-1][1]} →`:"Next āyah →";$("nextA").disabled=cur===AY.length-1&&!ns;
+  /* full-surah view: previous / next surah under the list */
+  $("fullPrevS").innerHTML=ps?`← Previous surah<small>${escH(SURAHS[ps-1][1])}</small>`:"← Previous surah";$("fullPrevS").disabled=!ps;
+  $("fullNextS").innerHTML=ns?`Next surah →<small>${escH(SURAHS[ns-1][1])}</small>`:"Next surah →";$("fullNextS").disabled=!ns;
 }
+const fullSurahGo=d=>{if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;store.set(n===1?"fatiha-cur":"cur-"+n,0);location.hash="surah-"+n;scrollTo(0,0)};
+$("fullPrevS").addEventListener("click",()=>fullSurahGo(-1));$("fullNextS").addEventListener("click",()=>fullSurahGo(1));
 function goAyah(d){
   if(live)return;
   const i=cur+d;
