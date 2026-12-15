@@ -42,6 +42,7 @@ with sync_playwright() as p:
     g=pg.locator('li.colrow:nth-child(1) .cgrip').bounding_box(); l=pg.locator('li.colrow:nth-child(3)').bounding_box()
     pg.mouse.move(g["x"]+15,g["y"]+20); pg.mouse.down(); pg.mouse.move(g["x"]+15,l["y"]+l["height"]-5,steps=8)
     ok(pg.evaluate("document.body.classList.contains('dragging')&&getComputedStyle(document.querySelector('li.colrow .cnm')).userSelect=='none'"),"while dragging: text selection is off")
+    ok(pg.evaluate("document.querySelector('li.colrow.drag').style.transform.includes('translate')"),"while dragging: the lifted row follows the pointer")
     ev=pg.evaluate("(()=>{const e=new Event('selectstart',{cancelable:true,bubbles:true});document.dispatchEvent(e);return e.defaultPrevented})()")
     ok(ev,"while dragging: selectstart is blocked (no long-press text selection)")
     pg.mouse.up(); pg.wait_for_timeout(300)
