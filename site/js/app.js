@@ -131,8 +131,8 @@ function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&
 function toggleBM(s,a){if(isBM(s,a))BMS=BMS.filter(b=>!(b.s===s&&b.a===a));else BMS.push({s,a,t:Date.now()});saveBM()}
 function sectionsOf(n){const c=SURAHS[n-1][4],out=[];let st=1;for(let a=1;a<=c;a++){if(QM.rukuEnd.includes(gid(n,a))||a===c){out.push([st,a]);st=a+1}}return out}
 function secOf(i){const ss=sectionsOf(SUR);return Math.max(0,ss.findIndex(([a,b])=>i+1>=a&&i+1<=b))}
-function updSecbar(){const ss=sectionsOf(SUR),big=AY.length>12;
-  $("secbar").classList.toggle("hide2",ss.length<2&&!big);$("secSel").style.display=ss.length<2?"none":"";
+function updSecbar(){const ss=sectionsOf(SUR);
+  $("secbar").classList.remove("hide2");$("secbar").classList.toggle("solo",ss.length<2);$("secSel").style.display=ss.length<2?"none":"";
   $("secSel").innerHTML=ss.map(([a,b],k)=>`<option value="${k}">Section ${k+1} · āyāt ${a}–${b}${(t=>t?" · "+t:"")(sectionLabel(a))}</option>`).join("");
   $("secSel").value=String(secOf(cur));$("goN").max=AY.length}
 function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+juzOf(g)+" starts";const ri=QM.rub.indexOf(g);return ri>=0?"۞ Ḥizb "+Math.ceil((ri+1)/4):""}
