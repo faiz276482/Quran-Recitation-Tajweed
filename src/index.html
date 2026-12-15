@@ -678,7 +678,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
   <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
   <p class="myNote hide" id="noteShow"></p>
   <div class="row" style="margin:6px 0 2px">
-    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button>
+    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
       <option value="Alafasy_128kbps">Mishary al-ʿAfāsī (default)</option>
       <optgroup label="Imams of Masjid al-Ḥarām, Makkah">
@@ -745,6 +745,16 @@ html{scroll-padding-top:64px;scroll-padding-bottom:var(--fpH,0px)}.fa.now{scroll
 .lpt{position:fixed;z-index:9600;max-width:70vw;padding:6px 11px;border-radius:10px;background:#1c1f1d;color:#fff;font:600 13px/1.3 "Source Sans 3",sans-serif;pointer-events:none;box-shadow:0 4px 14px #0006}button[title],button[aria-label]{-webkit-touch-callout:none}
 .fnote textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 12px;font:inherit;font-size:16px;resize:vertical}.fnote{margin:8px 0}
 #fullPN{margin:18px 0 6px}#fullPN small{display:block;font-weight:600;font-size:13px;opacity:.85}
+.colchip{flex:none;min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--acc);white-space:nowrap}
+.cpbar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin:10px 0 4px;text-align:left}.cpbar .qari{align-items:flex-start}.cpbar .play{min-height:44px;padding:0 16px}.cpbar .qari{flex:1 1 180px}.cpmsg{min-height:1em;margin:4px 0 0}
+li.colrow{display:block;list-style:none;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:10px 12px;margin:0 0 8px;touch-action:pan-y}
+li.colrow.now{box-shadow:0 0 0 2px var(--acc)}li.colrow.drag{opacity:.85;box-shadow:0 6px 18px #0004;position:relative;z-index:5}
+.cr1{display:flex;align-items:center;gap:8px}.cgrip{flex:none;width:34px;min-height:44px;display:grid;place-items:center;font-size:22px;color:var(--mute);cursor:grab;touch-action:none;user-select:none}
+.cnm,.list a.cnm{flex:1;min-width:0;text-decoration:none;color:inherit;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left}.cnm span{font-size:13px;color:var(--mute)}
+.cplay{flex:none;width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--acc);color:var(--accInk);padding:0;font-size:16px}
+.cr2{display:flex;align-items:center;gap:8px;margin:6px 0 0 42px;font-size:14px;color:var(--mute)}.cr2 button{width:40px;min-height:40px;padding:0;border-radius:50%;font-size:20px;font-weight:700}
+.cr2 input{width:56px;min-height:40px;text-align:center;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;font-weight:700;padding:0}
+#csSheet input[type=text]{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;color:var(--ink)}#csSheet .row2{display:flex;gap:8px;margin-top:8px}
 .qchip{flex:none;min-height:34px;border-radius:999px;padding:0 12px;font-size:13px;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lgd{margin:0 0 10px}.lgd summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}.lgd .legend{margin:2px 0 0}
 .fa .acts{align-items:center;gap:8px}.fa .acts .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;padding:0 16px}
@@ -7860,6 +7870,7 @@ function loadURJ(n){URJ["p"+n]=1;
   try{const c=JSON.parse(localStorage.getItem("urj-"+n));if(c&&c.length){URJ[n]=c;return}}catch(e){}
   fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`).then(r=>r.json()).then(j=>{const a=j.data.ayahs.map(x=>x.text);if(a.length){URJ[n]=a;try{localStorage.setItem("urj-"+n,JSON.stringify(a))}catch(e){}
     if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull()}}}).catch(()=>{});}
+const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0};
 const ta=new Audio();let taStop=null;busyMedia(ta,"Loading translation audio…",()=>[$("trB")]);
 function trAudioUrls(n){const g=gid(SUR,n),s3=String(SUR).padStart(3,"0")+String(n).padStart(3,"0");
   return LANG==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
@@ -7879,7 +7890,19 @@ let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"
 let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();
 let COLS=(()=>{try{return JSON.parse(localStorage.getItem("collections"))||[]}catch(e){return []}})();
 function saveBM(){try{localStorage.setItem("bookmarks",JSON.stringify(BMS))}catch(e){}}
-function saveCols(){try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
+/* a collection = { id, name, items:[{u, s, a?, r}], s:[whole surahs] }: items are in the user's order, r = times to play it, a = a single āyah.
+   c.s is derived from the items (whole-surah ones) so the surah-list filter and older app versions keep working. */
+const colUid=()=>Math.random().toString(36).slice(2,9);
+function colSync(c){if(!Array.isArray(c.items))c.items=(c.s||[]).map(s=>({s,r:1}));
+  c.items=c.items.filter(x=>x&&x.s>=1&&x.s<=114);c.items.forEach(x=>{if(!x.u)x.u=colUid();x.r=Math.min(99,Math.max(1,Math.round(+x.r)||1));if(!x.a)delete x.a});
+  c.s=[...new Set(c.items.filter(x=>!x.a).map(x=>x.s))].sort((a,b)=>a-b)}
+COLS.forEach(colSync);
+function saveCols(){COLS.forEach(colSync);try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
+const colHasSurah=(c,n)=>c.items.some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>c.items.some(x=>x.s===s&&x.a===a);
+function colAddSurah(c,n){if(!colHasSurah(c,n))c.items.push({u:colUid(),s:n,r:1})}
+function colDelSurah(c,n){c.items=c.items.filter(x=>!(x.s===n&&!x.a))}
+function colAddAyah(c,s,a){if(!colHasAyah(c,s,a))c.items.push({u:colUid(),s,a,r:1})}
+function colDelAyah(c,s,a){c.items=c.items.filter(x=>!(x.s===s&&x.a===a))}
 function isBM(s,a){return BMS.some(b=>b.s===s&&b.a===a)}
 function getNote(s,a){const b=BMS.find(b=>b.s===s&&b.a===a);return b&&b.n||""}
 function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&b.a===a);if(!b){if(!txt)return;b={s,a,t:Date.now()};BMS.push(b)}if(txt)b.n=txt;else delete b.n;saveBM()}
@@ -7980,6 +8003,7 @@ $("playB").addEventListener("click",()=>{
   si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
 });
 au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;rdFollowMedia(au,$("ar"),true,0.25,0.35,au.currentSrc||au.src)});
+au.addEventListener("play",()=>{if(CP.on)cpStop()});ta.addEventListener("play",()=>{if(CP.on)cpStop()});
 au.addEventListener("pause",()=>setPlay(false));ta.addEventListener("playing",()=>setPlay(true));ta.addEventListener("ended",()=>setTimeout(()=>{if(au.paused&&ta.paused)setPlay(false)},0));
 /* "keep playing to the end of the surah": after this āyah (and its translation, if chosen) go on to the next one */
 function nextAuto(){if(!$("contPlay").checked||cur>=AY.length-1)return false;show(cur+1);$("card").scrollIntoView({behavior:"smooth",block:"start"});$("playB").click();return true}
@@ -8341,7 +8365,8 @@ function renderList(){
   if(F.has("bm")){renderBookmarks();return}
   for(const f of [...F])if(f.startsWith("c:")&&!COLS.some(c=>"c:"+c.id===f))F.delete(f);if(!F.size)F.add("all");
   const cols=[...F].filter(f=>f.startsWith("c:")).map(f=>COLS.find(c=>"c:"+c.id===f)),col=cols.length===1?cols[0]:null;
-  if(col)$("colHead").innerHTML=`<div class="panel"><b>${escH(col.name)}</b> <span class="small">· ${col.s.length} surah${col.s.length===1?"":"s"}</span><div class="row2"><input type="text" id="colRen" value="${escH(col.name)}" maxlength="40" aria-label="Collection name"><button id="colRenB">Rename</button><button id="colDel">Delete</button></div><p class="small" style="margin:8px 0 0">Add surahs from each surah's page with “＋ Add to collection”.</p></div>`;
+  if(col)$("colHead").innerHTML=colHeadHTML(col);
+  if(col&&F.size===1&&!q){renderColItems(col);return}
   const PASS={all:()=>true,sunnah:n=>!!SUNNAH[n],star:n=>stars.has(n),makki:n=>SURAHS[n-1][5]==="Makkah",madani:n=>SURAHS[n-1][5]==="Madinah"};
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
   $("cnt").textContent=`${rows.length} surah${rows.length===1?"":"s"}`+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
@@ -12791,7 +12816,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullList").innerHTML=secNavHTML(R,SS)+AY.map((a,i)=>i<R[0]||i>R[1]?"":`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
-    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
+    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="col" data-i="${i}" title="Add to a collection" aria-label="Add to a collection">📁</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
     ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
@@ -12833,41 +12858,43 @@ setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change
 let fpHeld=null;
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
-function fpUpdate(){const playing=!au.paused||!ta.paused,show=playing||fpHeld||fullOn;
+function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused,show=playing||fpHeld||fullOn||CP.on;
   $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
-["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=CP.on?cpLabel():(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0));cpa.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
 /* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
-function fpApplyRate(){[au,ta].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
+function fpApplyRate(){[au,ta,cpa].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
   document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
 $("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
 function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
 $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
-[au,ta].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
+[au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
-let fpDrag=false;const fpMedia=()=>(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+let fpDrag=false;const fpMedia=()=>CP.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
-["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate)});
+["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});
 $("fpRange").addEventListener("input",()=>{fpDrag=true;fpFill();const m=fpMedia();$("fpT").textContent=fpFmt($("fpRange").value/1000*m.duration)});
 $("fpRange").addEventListener("change",()=>{const m=fpMedia();if(isFinite(m.duration))m.currentTime=$("fpRange").value/1000*m.duration;fpDrag=false;fpSeekUpdate()});
 const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime=Math.min(m.duration-0.05,Math.max(0,m.currentTime+d))};
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
 $("fpPause").addEventListener("click",()=>{
+  if(CP.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
   if(!ta.paused){ta.pause();fpHeld="ta"}else if(!au.paused){au.pause();fpHeld="au"}
   else if(fpHeld==="ta"){fpHeld=null;ta.play()}else if(fpHeld==="au"){fpHeld=null;au.play()}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
-$("fpStop").addEventListener("click",()=>{fpHeld=null;if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
+$("fpStop").addEventListener("click",()=>{fpHeld=null;if(CP.on)cpStop();else if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
 $("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true)});
 $("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
 [$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
 $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]");if(sb){fullGo(+sb.dataset.sec);return}const b=e.target.closest("[data-fa]");if(!b)return;const i=+b.dataset.i;
   if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
+  if(b.dataset.fa==="col"){colAyahSheet(SUR,i+1);return}
   if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){fullNote(i);return}
@@ -13380,12 +13407,74 @@ function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("
 }
 document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("[data-act=newcol]");if(!b)return;$("colForm").classList.remove("hide");$("colName").focus()},true);
 $("colCancel").addEventListener("click",()=>$("colForm").classList.add("hide"));
-function createCol(name,withSurah){name=name.trim();if(!name)return null;const c={id:Date.now().toString(36),name,s:withSurah?[withSurah]:[]};COLS.push(c);saveCols();return c}
+function createCol(name,withSurah){name=name.trim();if(!name)return null;const c={id:Date.now().toString(36),name,items:withSurah?[{u:colUid(),s:withSurah,r:1}]:[]};colSync(c);COLS.push(c);saveCols();return c}
 $("colCreate").addEventListener("click",()=>{const c=createCol($("colName").value);if(!c)return;$("colName").value="";$("colForm").classList.add("hide");F=new Set(["c:"+c.id]);saveF();renderList()});
 $("colName").addEventListener("keydown",e=>{if(e.key==="Enter")$("colCreate").click()});
+/* ---- collection page: ordered items, repeat counts, play, drag to reorder ---- */
+function colCur(){const cs=[...F].filter(f=>f.startsWith("c:"));return F.size===1&&cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null}
+function colCount(it){return it.a?1:SURAHS[it.s-1][4]}
+function colName(it){return it.a?`${SURAHS[it.s-1][1]} · āyah ${it.a}`:`${it.s}. ${SURAHS[it.s-1][1]}`}
+function colHeadHTML(col){const plays=col.items.reduce((t,it)=>t+colCount(it)*it.r,0),on=CP.on&&CP.col===col.id;
+  return `<div class="panel"><b>${escH(col.name)}</b> <span class="small">· ${col.items.length} item${col.items.length===1?"":"s"}${col.items.length?` · ${plays} āyah recitations in all`:""}</span>
+  <div class="cpbar"><button class="play" id="cpPlayB"${col.items.length?"":" disabled"}>${on?"■ Stop":"▶ Play collection"}</button><label class="qari"><span>🎙 Qari</span><select id="cpRec" aria-label="Qari for the collection">${$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`)}</select></label></div>
+  <p class="small cpmsg" id="cpMsg"></p>
+  <div class="row2"><input type="text" id="colRen" value="${escH(col.name)}" maxlength="40" aria-label="Collection name"><button id="colRenB">Rename</button><button id="colDel">Delete</button></div>
+  <p class="small" style="margin:8px 0 0">Add a whole surah from its page (“＋ Add to collection”) or a single āyah with “📁” on the āyah. Drag ⠿ to reorder; “times” = how often it is played in a row.</p></div>`}
+function renderColItems(col){
+  $("cnt").textContent=`${col.items.length} item${col.items.length===1?"":"s"} · in your order`;
+  $("list").innerHTML=col.items.length?col.items.map(it=>`<li class="colrow${CP.on&&CP.col===col.id&&CP.u===it.u?" now":""}" data-u="${it.u}">
+   <div class="cr1"><span class="cgrip" role="button" tabindex="0" aria-label="Drag to reorder (or use the up and down arrow keys)">⠿</span>
+   <a class="cnm" href="#surah-${it.s}${it.a?"-"+it.a:""}"><b>${escH(colName(it))}</b><span>${it.a?`single āyah`:`${colCount(it)} āyāt`}</span></a>
+   <button class="cplay" data-cplay="${it.u}" aria-label="Play the collection from here" title="Play from here">▶</button><button class="x" data-crm="${it.u}" aria-label="Remove from the collection" title="Remove">✕</button></div>
+   <div class="cr2"><span>Play</span><button data-cr="-" aria-label="One time fewer">−</button><input type="number" min="1" max="99" inputmode="numeric" value="${it.r}" data-crin aria-label="Times to play"><button data-cr="+" aria-label="One time more">＋</button><span>time${it.r===1?"":"s"}</span></div></li>`).join("")
+   :`<li class="empty">This collection is empty — open a surah and tap “＋ Add to collection”, or tap 📁 on an āyah.</li>`}
+$("list").addEventListener("click",e=>{const c=colCur();if(!c)return;const li=e.target.closest("li.colrow");if(!li)return;const it=c.items.find(x=>x.u===li.dataset.u);if(!it)return;
+  const st=e.target.closest("[data-cr]");if(st){it.r=Math.min(99,Math.max(1,it.r+(st.dataset.cr==="+"?1:-1)));saveCols();li.querySelector("[data-crin]").value=it.r;li.querySelector(".cr2 span:last-child").textContent=it.r===1?"time":"times";$("colHead").innerHTML=colHeadHTML(c);return}
+  if(e.target.closest("[data-crm]")){c.items=c.items.filter(x=>x!==it);saveCols();if(CP.on&&CP.col===c.id&&CP.u===it.u)cpStop();renderList();return}
+  if(e.target.closest("[data-cplay]")){cpStart(c,c.items.indexOf(it))}});
+$("list").addEventListener("change",e=>{if(!e.target.matches("[data-crin]"))return;const c=colCur(),li=e.target.closest("li.colrow"),it=c&&li&&c.items.find(x=>x.u===li.dataset.u);if(!it)return;
+  it.r=Math.min(99,Math.max(1,Math.round(+e.target.value)||1));e.target.value=it.r;saveCols();li.querySelector(".cr2 span:last-child").textContent=it.r===1?"time":"times";$("colHead").innerHTML=colHeadHTML(c)});
+/* drag ⠿ (pointer: mouse and touch) or arrow keys on the handle */
+$("list").addEventListener("pointerdown",e=>{const g=e.target.closest(".cgrip"),c=colCur();if(!g||!c)return;e.preventDefault();const ul=$("list"),li=g.closest("li");li.classList.add("drag");
+  const move=ev=>{const y=ev.clientY;let before=null;for(const r of ul.querySelectorAll("li.colrow:not(.drag)")){const b=r.getBoundingClientRect();if(y<b.top+b.height/2){before=r;break}}
+    if(before)ul.insertBefore(li,before);else ul.appendChild(li);if(y<90)scrollBy(0,-14);else if(y>innerHeight-90)scrollBy(0,14)};
+  const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);li.classList.remove("drag");
+    const order=[...ul.querySelectorAll("li.colrow")].map(x=>x.dataset.u);c.items=order.map(u=>c.items.find(x=>x.u===u)).filter(Boolean);saveCols()};
+  addEventListener("pointermove",move);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+$("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.closest(".cgrip");if(!g||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;const c=colCur();if(!c)return;e.preventDefault();
+  const u=g.closest("li").dataset.u,i=c.items.findIndex(x=>x.u===u),j=i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=c.items.length)return;
+  [c.items[i],c.items[j]]=[c.items[j],c.items[i]];saveCols();renderColItems(c);const n=$("list").querySelector(`li[data-u="${u}"] .cgrip`);n&&n.focus()});
+/* play the collection: each item in order, each played its own number of times; surah = all its āyāt */
+const cpUrls=(s,a)=>{let g=0;for(let k=1;k<s;k++)g+=SURAHS[k-1][4];g+=a;const rec=$("rec").value;
+  return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${g}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${g}.mp3`]};
+function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `📁 ${SURAHS[it.s-1][1]} ${it.a||CP.a}${it.r>1?` · ${CP.r}/${it.r}`:""}`}
+function cpMark(){const c=colCur();if(c)document.querySelectorAll("#list li.colrow").forEach(li=>li.classList.toggle("now",CP.on&&CP.col===c.id&&li.dataset.u===CP.u));
+  const b=$("cpPlayB");if(b&&c)b.textContent=CP.on&&CP.col===c.id?"■ Stop":"▶ Play collection"}
+function cpMsg(t){const m=$("cpMsg");if(m)m.textContent=t||""}
+function cpStop(){CP.on=false;CP.tok++;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}cpa.removeAttribute("src");fpHeld=null;cpMark();fpUpdate()}
+function cpStart(col,from){if(!col||!col.items.length)return;
+  try{stopAll();ttsStop()}catch(e){}try{dQuranStop()}catch(e){}
+  CP.on=true;CP.col=col.id;CP.items=col.items.map(x=>({...x}));CP.i=Math.max(0,from||0);CP.r=1;CP.a=CP.items[CP.i].a||1;CP.u=CP.items[CP.i].u;cpMsg("");cpPlay()}
+function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;const a=it.a||CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
+  const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
+    const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
+  cpa.onended=()=>{if(tok!==CP.tok)return;
+    if(!it.a&&CP.a<colCount(it)){CP.a++}
+    else if(CP.r<it.r){CP.r++;CP.a=it.a||1}
+    else{CP.i++;CP.r=1;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=n.a||1}
+    cpPlay()};
+  fpUpdate();next()}
+document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
+document.addEventListener("change",e=>{if(e.target.id!=="cpRec")return;$("rec").value=e.target.value;store.set("fatiha-rec",$("rec").value);$("rec").dispatchEvent(new Event("change"));if(CP.on)cpPlay()});
+/* add one āyah to a collection (📁 on the āyah) */
+function colAyahSheet(s,a){const list=()=>COLS.length?COLS.map(c=>`<label class="csr"><span>${escH(c.name)}</span><input type="checkbox" data-cc="${c.id}"${colHasAyah(c,s,a)?" checked":""}></label>`).join(""):`<p class="small">No collections yet — create one below.</p>`;
+  const el=csOpen(`Add to collection · ${SURAHS[s-1][1]} ${s}:${a}`,`<div id="ccList">${list()}</div><div class="row2"><input type="text" id="ccNew" placeholder="New collection name" maxlength="40" aria-label="New collection name"><button id="ccNewB">Create &amp; add</button></div>`);
+  el.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.cc;if(!id)return;const c=COLS.find(x=>x.id===id);if(!c)return;if(e.target.checked)colAddAyah(c,s,a);else colDelAyah(c,s,a);saveCols()});
+  el.addEventListener("click",e=>{if(!e.target.closest("#ccNewB"))return;const c=createCol(el.querySelector("#ccNew").value);if(!c)return;colAddAyah(c,s,a);saveCols();el.querySelector("#ccNew").value="";el.querySelector("#ccList").innerHTML=list();renderChips()})}
+$("colAyB").addEventListener("click",()=>colAyahSheet(SUR,cur+1));
 $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith("c:"));const col=cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null;if(!col)return;
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}
-  if(e.target.id==="colDel"){if(e.target.dataset.sure){COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to delete"}}});
+  if(e.target.id==="colDel"){if(e.target.dataset.sure){if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()}else{e.target.dataset.sure=1;e.target.textContent="Tap again to delete"}}});
 document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
   if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
 document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});
@@ -13401,7 +13490,7 @@ $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d
   if(e.target.closest("#colB")){const p=$("colPanel");p.classList.toggle("hide");if(!p.classList.contains("hide"))renderColPanel(n)}
   if(e.target.id==="colNewB"){if(createCol($("colNew").value,n)){renderColPanel(n);$("colB").textContent=`＋ Add to collection (in ${COLS.filter(x=>x.s.includes(n)).length})`}}});
 $("intro").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.col;if(!id)return;const n=+(location.hash.match(/surah-(\d+)/)||[])[1],c=COLS.find(x=>x.id===id);
-  if(e.target.checked){if(!c.s.includes(n))c.s.push(n)}else c.s=c.s.filter(x=>x!==n);c.s.sort((a,b)=>a-b);saveCols();
+  if(e.target.checked)colAddSurah(c,n);else colDelSurah(c,n);saveCols();
   const k=COLS.filter(x=>x.s.includes(n)).length;$("colB").textContent="＋ Add to collection"+(k?` (in ${k})`:"")});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,cur+1);show(cur)});
