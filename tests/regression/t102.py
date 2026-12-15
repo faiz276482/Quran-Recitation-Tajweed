@@ -17,6 +17,13 @@ with sync_playwright() as p:
     pg.click("#readSet"); pg.wait_for_timeout(300)
     t=pg.inner_text("#csSheet")
     ok("Script" in t and "Qari" in t and "Tajweed colours" in t and "Repeat the āyah" in t,"Settings sheet has script, qari, colours, repeat")
+    ok("Show transliteration" in t and "Show translation" in t and "Show colour legend & tajweed notes" in t,"sheet has separate transliteration, translation and legend/notes switches")
+    pg.click('#csSheet [data-csc="lgShowT"]'); pg.wait_for_timeout(300)
+    ok(not pg.is_visible("#legend") and not pg.is_visible("#notes") and pg.is_visible("#tr"),"legend off: legend + notes hidden, transliteration still shown")
+    ok(pg.evaluate("localStorage.getItem('showLg')")=="false","legend choice saved (showLg)")
+    pg.click('#csSheet [data-csc="lgShowT"]'); pg.click('#csSheet [data-csc="trShowT"]'); pg.wait_for_timeout(300)
+    ok(not pg.is_visible("#tr") and pg.is_visible("#legend"),"transliteration off: line hidden, legend still shown")
+    pg.click('#csSheet [data-csc="trShowT"]'); pg.wait_for_timeout(200)
     pg.click("#csSheet .csdone"); ok(pg.locator("#csSheet").count()==0,"sheet closes with Done")
     pg.click("#card .qchip"); pg.wait_for_timeout(200); ok(pg.locator("#csSheet").count()==1,"qari chip opens the sheet"); pg.click("#csSheet .csdone")
 

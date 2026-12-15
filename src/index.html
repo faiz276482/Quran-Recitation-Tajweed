@@ -451,7 +451,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 <div id="dispState" hidden><div class="vt" id="st" role="group" aria-label="Script"><button data-s="madani" aria-pressed="true">Madani</button><button data-s="ipk" aria-pressed="false">Indo-Pak</button></div>
 <div class="vt" id="tl" role="group" aria-label="Translation"><button data-t="en" aria-pressed="true">English</button><button data-t="ur" aria-pressed="false" lang="ur">اردو</button></div>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><input type="checkbox" id="colT" style="width:18px;height:18px;accent-color:var(--acc)"> Tajweed colours</label>
-<label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="trShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show transliteration (with its colour legend and notes)</label>
+<label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="trShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show transliteration</label><label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="lgShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show colour legend and tajweed notes</label>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="enShowT" style="width:18px;height:18px;accent-color:var(--acc)"> Show translation</label>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="tzT" style="width:18px;height:18px;accent-color:var(--acc)"> Also show Tanzil transliteration (letter-by-letter, no tajweed)</label>
 </div>
@@ -536,7 +536,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .qbig{text-align:center;font-size:20px;font-weight:700;margin:10px 0 2px;min-height:30px}.qinfo{text-align:center;margin:0 0 12px}
 #qiblaView.qok .qbig{color:#2e9e6a}#qiblaView.qok .qdial circle:first-child{stroke:#2e9e6a;opacity:1;stroke-width:5}
 .panel.zkdm{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--acc)}#hzCont{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}#hzCont .hzc{background:var(--bg);color:var(--ink);width:min(420px,100%);border-radius:18px;padding:18px;display:grid;gap:8px}#hzCont .hzcgo{background:var(--acc);color:#fff;border:0;border-radius:12px;min-height:46px;font:inherit;font-weight:700}#hzCont .hzcno{background:none;border:1px solid var(--line);color:inherit;border-radius:12px;min-height:42px;font:inherit}
-#reader.hidetr #tr,#reader.hidetr #tz,#reader.hidetr #trCredit,#reader.hidetr #legend,#reader.hidetr #notes,#reader.hidetr .fa .tr,#reader.hidetr .fa .tz,#reader.hidetr .fa .notes,#reader.hiden #en,#reader.hiden #trSrc,#reader.hiden .fa .en{display:none!important}
+#reader.hidetr #tr,#reader.hidetr #tz,#reader.hidetr #trCredit,#reader.hidetr .fa .tr,#reader.hidetr .fa .tz,#reader.hidelg #legend,#reader.hidelg #notes,#reader.hidelg .fa .notes,#reader.hidelg .lgd,#reader.hiden #en,#reader.hiden #trSrc,#reader.hiden .fa .en{display:none!important}
 .secnav{display:flex;gap:10px;justify-content:space-between;margin:0 0 12px}.secnav button{flex:1;min-height:46px;font-weight:700;color:var(--acc)}.secnav span{flex:1}
 #csSheet{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}#csSheet .cs{background:var(--bg);color:var(--ink);width:min(520px,100%);border-radius:18px 18px 0 0;padding:12px 16px max(12px,env(safe-area-inset-bottom));max-height:85vh;display:flex;flex-direction:column}#csSheet h3{margin:0;font-size:17px}#csSheet .cshd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px}#csSheet .csx{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;font-size:18px}#csSheet .csb{overflow:auto;flex:1;min-height:0}#csSheet .csdone{width:100%;margin-top:8px;flex:none}
 #csSheet .csr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}#csSheet .csr>span{font-weight:600}#csSheet .vt{margin:0}#csSheet select{min-height:42px;max-width:62%}#csSheet input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
@@ -13297,17 +13297,19 @@ function setScript(v){SCRIPT=v;try{localStorage.setItem("script",JSON.stringify(
   document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===v));
   show(cur);if(view==="full")renderFull();}
 $("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;try{localStorage.setItem("tanzil",JSON.stringify(TZON))}catch(e){}show(cur);if(view==="full")renderFull()});
-let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false;
-function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN}
+let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false,SHLG=store.get("showLg")!==false;
+function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN;$("lgShowT").checked=SHLG}
 $("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set("showTr",SHTR);applyShow()});
-$("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});applyShow();
+$("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});
+$("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set("showLg",SHLG);applyShow()});applyShow();
 $("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <label class="csr"><span>Show transliteration <small>(legend &amp; notes too)</small></span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
+   <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
+   <label class="csr"><span>Show colour legend &amp; tajweed notes</span><input type="checkbox" data-csc="lgShowT"${SHLG?" checked":""}></label>
    ${csQari()}
    ${fv?"":`<label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>`}
    <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
