@@ -45,6 +45,7 @@ with sync_playwright() as p:
     pg.click("#saList [data-sa='103']"); pg.wait_for_timeout(300)
     ok(pg.is_visible("#saGo") and [pg.inner_text("[data-sm='%s']"%m) for m in ("all","range","one")]==["Entire surah","Āyah range","One āyah"],"tapping a surah offers entire surah / āyah range / one āyah")
     ok(not pg.is_visible("#saFrom") and not pg.is_visible("#saOne"),"entire surah is the default (no number fields)")
+    ok(not pg.is_visible("#csSheet .csdone"),"no extra Done button while choosing (Add / Back are enough)")
     pg.click("#saGo"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("| 103x1") and "Added" in pg.inner_text("#saMsg"),"Add (entire surah) adds it (%s)"%shape(pg))
     pg.fill("#saQ","103"); pg.click("#saList [data-sa='103']"); pg.click("#saGo"); pg.wait_for_timeout(200)

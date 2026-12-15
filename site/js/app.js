@@ -3356,7 +3356,7 @@ function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g
   const el=csOpen("Add a surah",`<div id="saBody"></div>`),body=el.querySelector("#saBody"),Q=()=>body.querySelector("#saQ");
   const list=()=>{const q=nz(Q()?Q().value:"");const rows=SURAHS.filter(s=>!q||nz(s[0]+" "+s[1]+" "+s[3]).includes(q)||String(s[0])===q);
     body.querySelector("#saList").innerHTML=rows.length?rows.map(s=>`<button class="sarow" data-sa="${s[0]}"><span><b>${s[0]}. ${escH(s[1])}</b> <span lang="ar" class="sa-ar">${escH(s[2])}</span><br><small>${escH(s[3])} · ${s[4]} āyāt</small></span><span>${colHasSurah(c,s[0])?"✓ Added":"＋ Add"}</span></button>`).join(""):`<p class="small">No surah matches “${escH(Q().value)}”.</p>`};
-  const draw=()=>{if(!pick){const v=Q()?Q().value:"";body.innerHTML=`<input type="text" id="saQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><p class="small" id="saMsg">${escH(msg)}</p><div id="saList" class="mvl"></div>`;Q().value=v;list();return}
+  const draw=()=>{el.classList.toggle("ask",!!pick);if(!pick){const v=Q()?Q().value:"";body.innerHTML=`<input type="text" id="saQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><p class="small" id="saMsg">${escH(msg)}</p><div id="saList" class="mvl"></div>`;Q().value=v;list();return}
     const s=SURAHS[pick-1],n=s[4];
     body.innerHTML=`<p style="margin:0 0 8px"><b>${s[0]}. ${escH(s[1])}</b> <span class="small">· ${n} āyāt</span></p>
      <div class="vt" role="group" aria-label="What to add">${[["all","Entire surah"],["range","Āyah range"],["one","One āyah"]].map(([m,l])=>`<button data-sm="${m}" aria-pressed="${m===mode}">${l}</button>`).join("")}</div>
