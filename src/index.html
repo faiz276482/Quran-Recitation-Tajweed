@@ -7870,7 +7870,15 @@ function loadURJ(n){URJ["p"+n]=1;
   try{const c=JSON.parse(localStorage.getItem("urj-"+n));if(c&&c.length){URJ[n]=c;return}}catch(e){}
   fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`).then(r=>r.json()).then(j=>{const a=j.data.ayahs.map(x=>x.text);if(a.length){URJ[n]=a;try{localStorage.setItem("urj-"+n,JSON.stringify(a))}catch(e){}
     if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull()}}}).catch(()=>{});}
-const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0};
+const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
+/* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
+const BQ={on:false,tok:0};
+function bismNeeded(s){return s!==1&&s!==9}
+function bismPlay(then){const us=cpUrls(1,1),t=++BQ.tok;BQ.on=true;let k=0;
+  const fin=()=>{if(t!==BQ.tok)return;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{fpUpdate()}catch(e){}then()};
+  const next=()=>{if(t!==BQ.tok)return;if(k>=us.length){fin();return}const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
+  cpa.onended=fin;try{fpUpdate()}catch(e){}next()}
+function bismCancel(){if(!BQ.on)return;BQ.tok++;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}try{setPlay(false);fpHeld=null;fpUpdate()}catch(e){}}
 const ta=new Audio();let taStop=null;busyMedia(ta,"Loading translation audio…",()=>[$("trB")]);
 function trAudioUrls(n){const g=gid(SUR,n),s3=String(SUR).padStart(3,"0")+String(n).padStart(3,"0");
   return LANG==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
@@ -7916,7 +7924,7 @@ function updSecbar(){const ss=sectionsOf(SUR);
 function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+juzOf(g)+" starts";const ri=QM.rub.indexOf(g);return ri>=0?"۞ Ḥizb "+Math.ceil((ri+1)/4):""}
 function escH(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(i){
-  cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
+  bismCancel();cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
   $("num").textContent=i+1;const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):a.ar);
   $("ar").classList.toggle("ipk",SCRIPT==="ipk");$("bism").classList.toggle("ipk",SCRIPT==="ipk");
   if(SCRIPT==="ipk"&&IPK[SUR])$("ar").innerHTML=segHTML(IPK[SUR][i]);else $("ar").innerHTML=(MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(a.ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"");
@@ -7994,8 +8002,10 @@ $("playB").addEventListener("click",()=>{
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
     playTranslation(cur,()=>{const ok=ta.currentTime>0;setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
+  if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
-  if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0){au.play();return}
+  if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
+  if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   const n=cur+1;
   srcs=[`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,
         `https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`,
@@ -8227,7 +8237,7 @@ $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)deta
 /* word-by-word compare: qari vs you */
 let actx=null,curSrc=null;const qari={};
 function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}
-function stopAll(){try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
+function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
 function qariUrls(rec,n){return [`https://everyayah.com/data/${rec}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${globalAyah(n)}.mp3`]}
@@ -12829,8 +12839,9 @@ function setView(v){view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   $("reader").classList.toggle("full",v==="full");stopFull();if(v==="full")renderFull();}
 function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`]}
 function mark(i){fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
-function stopFull(){fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
-function playAyah(i,cont){
+function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
+function playAyah(i,cont,pre){
+  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
   if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
   srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
@@ -12858,10 +12869,10 @@ setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change
 let fpHeld=null;
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
-function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused,show=playing||fpHeld||fullOn||CP.on;
+function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused,show=playing||fpHeld||fullOn||CP.on||BQ.on;
   $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=CP.on?cpLabel():(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0));cpa.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
 /* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
@@ -12872,7 +12883,7 @@ function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttr
 $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
-let fpDrag=false;const fpMedia=()=>CP.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
@@ -12882,13 +12893,13 @@ $("fpRange").addEventListener("change",()=>{const m=fpMedia();if(isFinite(m.dura
 const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime=Math.min(m.duration-0.05,Math.max(0,m.currentTime+d))};
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
 $("fpPause").addEventListener("click",()=>{
-  if(CP.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
+  if(CP.on||BQ.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
   if(!ta.paused){ta.pause();fpHeld="ta"}else if(!au.paused){au.pause();fpHeld="au"}
   else if(fpHeld==="ta"){fpHeld=null;ta.play()}else if(fpHeld==="au"){fpHeld=null;au.play()}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
-$("fpStop").addEventListener("click",()=>{fpHeld=null;if(CP.on)cpStop();else if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
-$("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true)});
+$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
+$("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true,true)});
 $("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
 [$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
 $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]");if(sb){fullGo(+sb.dataset.sec);return}const b=e.target.closest("[data-fa]");if(!b)return;const i=+b.dataset.i;
@@ -12898,7 +12909,7 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){fullNote(i);return}
-  if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c)}
+  if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c,true)}
   if(b.dataset.fa==="go"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");blind(false);show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
 addEventListener("hashchange",()=>{if(HZ.on)hzExit();if(view==="full"&&$("surahView")&&!$("surahView").classList.contains("hide"))setView("full");else stopFull()});
@@ -13451,17 +13462,19 @@ function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `�
 function cpMark(){const c=colCur();if(c)document.querySelectorAll("#list li.colrow").forEach(li=>li.classList.toggle("now",CP.on&&CP.col===c.id&&li.dataset.u===CP.u));
   const b=$("cpPlayB");if(b&&c)b.textContent=CP.on&&CP.col===c.id?"■ Stop":"▶ Play collection"}
 function cpMsg(t){const m=$("cpMsg");if(m)m.textContent=t||""}
-function cpStop(){CP.on=false;CP.tok++;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}cpa.removeAttribute("src");fpHeld=null;cpMark();fpUpdate()}
+function cpStop(){BQ.tok++;BQ.on=false;CP.on=false;CP.tok++;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}cpa.removeAttribute("src");fpHeld=null;cpMark();fpUpdate()}
 function cpStart(col,from){if(!col||!col.items.length)return;
   try{stopAll();ttsStop()}catch(e){}try{dQuranStop()}catch(e){}
-  CP.on=true;CP.col=col.id;CP.items=col.items.map(x=>({...x}));CP.i=Math.max(0,from||0);CP.r=1;CP.a=CP.items[CP.i].a||1;CP.u=CP.items[CP.i].u;cpMsg("");cpPlay()}
-function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;const a=it.a||CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
+  CP.on=true;CP.col=col.id;CP.items=col.items.map(x=>({...x}));CP.i=Math.max(0,from||0);CP.r=1;CP.a=CP.items[CP.i].a||1;CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
+function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
+  if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
+const a=it.a||CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
   const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
     const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
   cpa.onended=()=>{if(tok!==CP.tok)return;
     if(!it.a&&CP.a<colCount(it)){CP.a++}
     else if(CP.r<it.r){CP.r++;CP.a=it.a||1}
-    else{CP.i++;CP.r=1;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=n.a||1}
+    else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=n.a||1}
     cpPlay()};
   fpUpdate();next()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});

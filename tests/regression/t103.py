@@ -52,7 +52,7 @@ with sync_playwright() as p:
     # --- play the whole collection: each item in order, each its own number of times
     pg.evaluate("window.__urls.length=0"); pg.click("#cpPlayB"); pg.wait_for_timeout(2500)
     s=seq(pg)
-    ok(s==["112001","112002","112003","112004"]*3+["114001","114002","114003","114004","114005","114006"]+["001001","001002","001003","001004","001005","001006","001007"],"plays 112 ×3, then 114, then 1 (%d āyāt)"%len(s))
+    ok(s==["001001"]+["112001","112002","112003","112004"]*3+["001001"]+["114001","114002","114003","114004","114005","114006"]+["001001","001002","001003","001004","001005","001006","001007"],"Bismillāh once before 112 (×3) and 114, none doubled before surah 1 (%d clips)"%len(s))
     ok("Finished" in pg.inner_text("#cpMsg") and "Play collection" in pg.inner_text("#cpPlayB"),"says it finished and the button is back to Play")
 
     # --- a single āyah item (×2), played from the middle with the row's ▶
@@ -60,17 +60,20 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(2000); openc(pg,"c2")
     ok("āyah 255" in pg.inner_text('li.colrow:nth-child(2) .cnm') and "single" in pg.inner_text('li.colrow:nth-child(2) .cnm'),"single āyah item shows its āyah number")
     pg.evaluate("window.__urls.length=0"); pg.click('li.colrow:nth-child(2) [data-cplay]'); pg.wait_for_timeout(1500)
-    ok(seq(pg)==["002255","002255","108001","108002","108003"],"▶ on the 2nd row: 2:255 twice, then surah 108 (%s)"%seq(pg))
+    ok(seq(pg)==["001001","002255","002255","001001","108001","108002","108003"],"▶ on the 2nd row: Bismillāh, 2:255 twice, Bismillāh, surah 108 (%s)"%seq(pg))
 
     # --- floating player: label, pause / resume, stop
     pg.evaluate("window.__END=60000"); pg.evaluate("window.__urls.length=0"); pg.click("#cpPlayB"); pg.wait_for_timeout(500)
-    ok(pg.is_visible("#floatP") and "📁" in pg.inner_text("#fpLbl") and "Al-Ikhlas" in pg.inner_text("#fpLbl"),"player shows the collection and the surah playing")
+    ok(pg.is_visible("#floatP") and "Bismillāh" in pg.inner_text("#fpLbl"),"player shows Bismillāh while it is played first")
     ok(pg.inner_text("#cpPlayB").startswith("■") and pg.evaluate("document.querySelector('li.colrow.now')!==null"),"button reads Stop and the playing row is marked")
     pg.click("#fpPause"); pg.wait_for_timeout(200); ok("Resume" in pg.inner_text("#fpPause"),"pause works")
     pg.click("#fpPause"); pg.wait_for_timeout(200); ok("Pause" in pg.inner_text("#fpPause"),"resume works")
     pg.click("#fpStop"); pg.wait_for_timeout(300)
     ok(not pg.is_visible("#floatP") and pg.inner_text("#cpPlayB").startswith("▶"),"Stop hides the player and resets the button")
     n=len(seq(pg)); pg.wait_for_timeout(300); ok(len(seq(pg))==n,"nothing plays after Stop")
+    pg.evaluate("window.__END=700"); pg.evaluate("window.__urls.length=0"); pg.click("#cpPlayB"); pg.wait_for_timeout(1000)
+    ok("📁" in pg.inner_text("#fpLbl") and "Al-Ikhlas" in pg.inner_text("#fpLbl"),"after the Bismillāh the player shows the surah playing")
+    pg.click("#fpStop"); pg.wait_for_timeout(200)
     pg.evaluate("window.__END=15")
 
     # --- remove an item
