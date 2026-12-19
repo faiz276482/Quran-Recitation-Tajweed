@@ -5,8 +5,10 @@
 
 <hadith-api dir> holds the full editions  ara-<book>.json, eng-<book>.json, urd-<book>.json
 (https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/<ed>.json).
-<model dir> holds multilingual-e5-small: model_quantized.onnx + tokenizer.json
-(https://huggingface.co/Xenova/multilingual-e5-small, MIT; the same files the app downloads).
+<model dir> holds multilingual-e5-small: model_quantized.onnx + tokenizer.json from Xenova/multilingual-e5-small (MIT) at
+revision MODEL_REV — the exact files the app downloads (HF in the js-hsearch worker):
+https://huggingface.co/Xenova/multilingual-e5-small/resolve/<MODEL_REV>/onnx/model_quantized.onnx and …/tokenizer.json
+A different model or revision needs a new index AND the same revision in the worker's HF constant.
 
 The text is the text THE APP SHOWS, with the app's own corrections applied first:
   * Arabic: hadith-api, or for empty entries static/data/hadith-ar (HB_ARF) / hadith-ar-sn (sunnah.com) as hSection does;
@@ -15,8 +17,9 @@ The text is the text THE APP SHOWS, with the app's own corrections applied first
 AI-written text (HB_ENFIX English, static/data/hadith-ai-ur) is never indexed, so a hadith is never found only
 through an AI translation. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
 
-Output, static/data/hadith-emb/<v>/ (v = today's date; older folders are removed). Then set HSS_V in src/index.html to <v>
-(the app reads only that folder, so the files of one build always go together and phones drop the old copy):
+Output, static/data/hadith-emb/<v>/ (v = today's date, or --v NAME; older folders are removed). Then set HSS_V in src/index.html
+to <v>. ANY change to the files (a rebuild, new keyword rules) needs a NEW folder name: phones keep files by path, and the app
+reads only that folder, so one build's files always go together and phones drop the old copy:
   index.json      {"v":…, "model":…, "dim":384, "books":[[book, count]…], "langs":["ar","en","ur"]}
   ids.json        {"<book>":[hadith numbers…]} in the order of the vectors
   <lang>.bin      one int8 vector (384 bytes) per hadith in ids order; an all-zero row = no text in that language
@@ -38,6 +41,7 @@ SRC = os.path.join(ROOT, "src", "index.html")
 DATA = os.path.join(ROOT, "static", "data")
 OUT = os.path.join(DATA, "hadith-emb")
 BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
+MODEL_REV = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
 MAXLEN = 256  # tokens per text (passage prefix included); longer hadith are cut
 # vowel marks (tashkeel), Qurʾānic marks and tatweel are dropped before the model sees a text (the app's search worker does the
 # same to the query): with full tashkeel the tokenizer splits Arabic into single letters and the meaning is lost
@@ -209,7 +213,7 @@ def main():
     sess = ort.InferenceSession(os.path.join(mdir, "model_quantized.onnx"), so)
     tok = Tokenizer.from_file(os.path.join(mdir, "tokenizer.json"))
     rows = [(b, r) for b in BOOKS for r in C[b]]
-    v = time.strftime("%Y%m%d")
+    v = sys.argv[sys.argv.index("--v") + 1] if "--v" in sys.argv else time.strftime("%Y%m%d")
     out = os.path.join(OUT, v)
     os.makedirs(out, exist_ok=True)
     scale = {}
@@ -233,7 +237,7 @@ def main():
     write_len(rows, out); write_kw(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
-    json.dump({"v": v, "model": "Xenova/multilingual-e5-small (model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
+    json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
                "books": [[b, len(C[b])] for b in BOOKS], "langs": ["ar", "en", "ur"]},
               open(os.path.join(out, "index.json"), "w"), indent=1)
     import shutil

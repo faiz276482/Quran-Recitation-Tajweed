@@ -7234,7 +7234,9 @@ onmessage = async ({ data: m }) => {
    in onnxruntime-web turns the user's words into a meaning vector, which is compared with the app's prebuilt index
    (scripts/make_hadith_emb.py). It only RANKS hadith numbers: no text is written, nothing is generated. */
 const ORTD = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
-const HF = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/main/";
+/* pinned to one Hugging Face revision: the index (HSS_V) is built with exactly these files (MODEL_REV in scripts/make_hadith_emb.py).
+   A new model = a new revision here + a new index; phones then download it once and the old copy is deleted (init). */
+const HF = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/";
 const FILES = { model: [HF + "onnx/model_quantized.onnx", 118308185], tok: [HF + "tokenizer.json", 17082730] };
 if (typeof importScripts === "function") importScripts(ORTD + "ort.min.js");
 /* keep the model, the tokenizer and the ONNX runtime on the phone (cache-first), like the recitation checker */
@@ -7365,6 +7367,8 @@ let KW = null;
 let sess = null, readyP = null, IX = null;
 async function init() {
   post({ type: "stage", text: "Loading the search model…" });
+  try { const c = await caches.open("hsearch-v1"); for (const k of await c.keys()) if (!KEEP.some(p => k.url.startsWith(p))) await c.delete(k); } catch (e) {} // an older model
+
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
   const [m, t] = await Promise.all([getBytes("model"), getBytes("tok")]);
   tokInit(JSON.parse(new TextDecoder().decode(t)));
@@ -9766,7 +9770,7 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.gra
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219",HSS_IXMB=48,HSS_MODMB=135;
+const HSS_V="20261219b",HSS_IXMB=48,HSS_MODMB=135;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));

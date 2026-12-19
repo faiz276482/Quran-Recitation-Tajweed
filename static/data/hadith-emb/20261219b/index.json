@@ -1,6 +1,6 @@
 {
- "v": "20261219",
- "model": "Xenova/multilingual-e5-small (model_quantized.onnx)",
+ "v": "20261219b",
+ "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
  "dim": 384,
  "maxlen": 256,
  "books": [
@@ -49,5 +49,6 @@
   "ar",
   "en",
   "ur"
- ]
+ ],
+ "keywords": "kw.txt + kw.bin (terms() with rough Arabic roots and filler words skipped)"
 }
