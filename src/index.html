@@ -7370,6 +7370,28 @@ function kwScore(q, N) {
   if (tot) for (let i = 0; i < N; i++) sc[i] /= tot;
   return sc;
 }
+/* which of the typed words a hadith has (itself, its root or a linked word in another language): the 🎯 score is lowered
+   when a hadith shares only a few of them, and words no hadith in the app has at all are reported ("cauliflower") */
+function kwPost(t, P) {
+  if (P.has(t)) return P.get(t);
+  const { map, b } = KW, [at, cnt] = map.get(t), out = new Set();
+  let o = at; const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; };
+  rd(); let i = -1; for (let k = 0; k < cnt; k++) { i += rd() + 1; out.add(i); }
+  P.set(t, out); return out;
+}
+function kwCover(q) {
+  if (!KW) return { units: [], miss: [] };
+  const P = new Map(), units = [], miss = [], seenW = new Set();
+  for (const w of q.match(/[A-Za-z]+|[\u0600-\u06FF]+/g) || []) {
+    const ts = kwTerms(w); if (!ts.length || seenW.has(ts[0])) continue; seenW.add(ts[0]);
+    const have = ts.filter(t => KW.map.has(t));
+    if (!have.length) { miss.push(w); units.push([]); continue; }
+    const all = new Set(have); if (KWL) for (const t of have) for (const [, u] of KWL[t] || []) if (KW.map.has(u)) all.add(u);
+    units.push([...all].map(t => kwPost(t, P)));
+  }
+  return { units, miss };
+}
+const kwShare = (C, i) => C.units.length ? C.units.filter(u => u.some(p => p.has(i))).length / C.units.length : 1;
 let KW = null, KWL = null;
 let sess = null, readyP = null, IX = null;
 async function init() {
@@ -7432,7 +7454,8 @@ function search(v, k, only, q) {
     let g = s ? groups.find(G => s.has(G.h)) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
-  return groups.slice(0, k).map(G => ({ b: who[G.h][0], n: who[G.h][1], s: +(best[G.h] - base).toFixed(4), also: G.also.map(i => ({ b: who[i][0], n: who[i][1], s: +(best[i] - base).toFixed(4) })) }));
+  const C = kwCover(q || ""), c = i => +kwShare(C, i).toFixed(2);
+  return { miss: C.miss, res: groups.slice(0, k).map(G => ({ b: who[G.h][0], n: who[G.h][1], s: +(best[G.h] - base).toFixed(4), c: c(G.h), also: G.also.map(i => ({ b: who[i][0], n: who[i][1], s: +(best[i] - base).toFixed(4), c: c(i) })) })) };
 }
 self.onmessage = async ({ data: m }) => {
   try {
@@ -7441,7 +7464,7 @@ self.onmessage = async ({ data: m }) => {
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
       const v = await embed(m.q);
-      post({ type: "results", id: m.id, res: search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q) });
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q); post({ type: "results", id: m.id, res: r.res, miss: r.miss });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: String(e && e.message || e) }); }
 };
@@ -9927,8 +9950,8 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
     const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null});if(tok!==HSS.tok)return;
     HSS.jov=false;jovHide();
     if(m.type==="error")throw new Error(m.text);
-    HSS.res=m.res;HSS.shown=0;
-    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
+    HSS.res=m.res;HSS.miss=m.miss||[];HSS.shown=0;const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
+    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No hadith in this app has the word${m.miss.length>1?"s":""} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
     await hssMore(10)}
   catch(e){if(HSS.stopped||tok!==HSS.tok)return;HSS.jov=false;jovHide();hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
   finally{if(tok===HSS.tok){if(HSS.jov){HSS.jov=false;jovHide()}HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}}
@@ -9937,9 +9960,15 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
    minus this search's typical hadith score (the worker's median), mapped 0.03 → 0 %, 0.15 → 100 %: measured on 550 test
    searches, the top 5 % of random hadith sit at about 0.03, the 10th result about 0.10 (≈ 58 %), and the hadith that was
    meant 0.12–0.18 (median 0.15 English, 0.12 Urdu). Bands: Strong ≥ 75, Good ≥ 50, Possible ≥ 25. */
-function hssPct(s){const p=Math.max(1,Math.min(99,Math.round((s-0.03)/0.12*100)));
+/* r.c = share of the typed words the hadith has (itself, root or linked word). The meaning model finds the nearest TOPIC even
+   for something no hadith says ("cauliflower cures cancer" → a hadith on cures), so the score is multiplied by
+   ((c − 0.1) / 0.6)^1.5, capped at 1: in the 550 test searches the hadith that was meant had most typed words (median 78 %,
+   only 5 % under half), while the top result of 20 searches for things no hadith says had 0–67 % (median 33 %). With that and
+   the 40 % cap, none of those 20 shows Good or Strong; of the 548 test searches 80 % show the meant hadith Good or Strong. */
+function hssPct(s,c){const f=c==null?1:Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
+  let p=Math.max(1,Math.min(99,Math.round(Math.min(100,(s-0.03)/0.12*100)*f)));if(HSS.miss&&HSS.miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
   return p>=75?[p,"Strong match","st"]:p>=50?[p,"Good match","gd"]:p>=25?[p,"Possible match","ps"]:[p,"Weak match","wk"]}
-function hssMatch(r){if(r.s==null)return "";const [p,l,c]=hssPct(r.s);
+function hssMatch(r){if(r.s==null)return "";const [p,l,c]=hssPct(r.s,r.c);
   return ` <span class="hssm hssm-${c}" title="How close this hadith is to what you typed (meaning and shared words), worked out on this phone. It says nothing about authenticity: see the grading for that." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>`}
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;

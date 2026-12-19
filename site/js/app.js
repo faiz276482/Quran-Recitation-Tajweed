@@ -1023,8 +1023,8 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
     const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null});if(tok!==HSS.tok)return;
     HSS.jov=false;jovHide();
     if(m.type==="error")throw new Error(m.text);
-    HSS.res=m.res;HSS.shown=0;
-    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
+    HSS.res=m.res;HSS.miss=m.miss||[];HSS.shown=0;const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
+    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No hadith in this app has the word${m.miss.length>1?"s":""} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
     await hssMore(10)}
   catch(e){if(HSS.stopped||tok!==HSS.tok)return;HSS.jov=false;jovHide();hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
   finally{if(tok===HSS.tok){if(HSS.jov){HSS.jov=false;jovHide()}HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}}
@@ -1033,9 +1033,15 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
    minus this search's typical hadith score (the worker's median), mapped 0.03 → 0 %, 0.15 → 100 %: measured on 550 test
    searches, the top 5 % of random hadith sit at about 0.03, the 10th result about 0.10 (≈ 58 %), and the hadith that was
    meant 0.12–0.18 (median 0.15 English, 0.12 Urdu). Bands: Strong ≥ 75, Good ≥ 50, Possible ≥ 25. */
-function hssPct(s){const p=Math.max(1,Math.min(99,Math.round((s-0.03)/0.12*100)));
+/* r.c = share of the typed words the hadith has (itself, root or linked word). The meaning model finds the nearest TOPIC even
+   for something no hadith says ("cauliflower cures cancer" → a hadith on cures), so the score is multiplied by
+   ((c − 0.1) / 0.6)^1.5, capped at 1: in the 550 test searches the hadith that was meant had most typed words (median 78 %,
+   only 5 % under half), while the top result of 20 searches for things no hadith says had 0–67 % (median 33 %). With that and
+   the 40 % cap, none of those 20 shows Good or Strong; of the 548 test searches 80 % show the meant hadith Good or Strong. */
+function hssPct(s,c){const f=c==null?1:Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
+  let p=Math.max(1,Math.min(99,Math.round(Math.min(100,(s-0.03)/0.12*100)*f)));if(HSS.miss&&HSS.miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
   return p>=75?[p,"Strong match","st"]:p>=50?[p,"Good match","gd"]:p>=25?[p,"Possible match","ps"]:[p,"Weak match","wk"]}
-function hssMatch(r){if(r.s==null)return "";const [p,l,c]=hssPct(r.s);
+function hssMatch(r){if(r.s==null)return "";const [p,l,c]=hssPct(r.s,r.c);
   return ` <span class="hssm hssm-${c}" title="How close this hadith is to what you typed (meaning and shared words), worked out on this phone. It says nothing about authenticity: see the grading for that." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>`}
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;
