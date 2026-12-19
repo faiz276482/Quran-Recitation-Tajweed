@@ -19,7 +19,8 @@ def ukeys(w):  # ڑ / ڈ may be typed d or r, and ھ is often not typed (acha = 
   forms={w}
   if any(ch in 'ڑڈ' for ch in w):forms={w.replace('ڑ','د').replace('ڈ','د'),w.replace('ڑ','ر').replace('ڈ','ر')}
   if 'ھ' in w:forms|={f.replace('ھ','') for f in forms}
-  return list({k for k in map(ukey,forms) if k})
+  if w.endswith('ں') and len(w)>2:forms|={f[:-1] for f in forms}   # final ں is often not typed (niyato = نیتوں)
+  return list({k for k in map(ukey,forms) if k is not None})   # '' = vowel-only words (آئے, اے)
 def ukey(w):
   k=[]
   for i,ch in enumerate(w):
@@ -43,6 +44,7 @@ def variants(w):
     elif ch in 'اآ':ch_o=[('a',0)] if not (i==0 and len(w)>1 and w[1] in 'یيو') else [('',0)]
     elif ch=='ع':ch_o=[('',0.1),('a',0.1),('i',0.1),('u',0.1)]
     elif ch in 'ڑڈ':ch_o=[('d',0),('r',0)]
+    elif ch=='ں' and last and i>1:ch_o=[('n',0),('',0.1)]   # final ں is often not typed
     elif ch in FINAL_HE and last and i>0:ch_o=[('a',0.05),('h',0.1),('',0.2)]
     else:ch_o=[(U2R.get(ch,''),0)]
     opts=[(o+x,p+q) for o,p in opts for x,q in ch_o][:48]
@@ -60,6 +62,7 @@ def rvars(r):  # "hai" = ہے, "kuttay" = کتے: ai / ay at the end may be ے
   n=rnorm(r);out={n}
   for a in ('ai','ay'):
     if n.endswith(a):out.add(n[:-2]+'e')
+  if n.endswith('ye') and len(n)>2:out.add(n[:-2]+'e')   # khaye / aaye = کھائے / آئے
   return out
 def rkey(r):
   r=rnorm(r);k=[];i=0
@@ -83,7 +86,9 @@ def score(word,cand):
   # how the typed word ends vs how the Urdu word ends: a (ا ہ), i/e (ی ے), o/u (و), or a consonant
   fe=lambda ch:'a' if ch in 'اآہهۂة' else ('i' if ch in 'یيىےۓئ' else ('u' if ch in 'وؤ' else 'c'))
   fr={'a':'a','e':'i','i':'i','y':'i','o':'u','u':'u'}.get(r[-1:],'c') if r else 'c'
-  return d+(0.3 if vi!=ui else 0)+(0.3 if fr!=fe(w[-1]) else 0)-0.06*min(math.log(n),8)
+  ends={fe(w[-1])}|({fe(w[-2])} if w[-1]=='ں' and len(w)>2 else set())   # niyato = نیتوں: the typed end may skip ں
+  aa=-0.15 if re.sub(r'[^a-z]','',word.lower()).startswith('aa') and w[0]=='آ' else 0   # aaye = آئے, not اے
+  return d+aa+(0.3 if vi!=ui else 0)+(0.3 if fr not in ends else 0)-0.06*min(math.log(n),8)
 def wlev(a,b):  # vowels cheap, w/y medium, consonants full
   # a = what was typed, b = a spelling of the Urdu word: a typed vowel Urdu does not write is cheap (0.15)
   def da(x):return 0.15 if x in VOW else (0.5 if x in 'wyh' else 1)
@@ -107,11 +112,23 @@ def load_words(path):
     return idx
 
 
+def best(w, idx):
+    C = idx.get(rkey(w), []) if re.search(r"[A-Za-z]", w) else []
+    if not C: return None, 9.0
+    c = min(C, key=lambda x: score(w, x))
+    return c[0], score(w, c)
+
+
 def convert(text, idx):
-    out = []
-    for w in text.split():
-        C = idx.get(rkey(w), []) if re.search(r"[A-Za-z]", w) else []
-        out.append(min(C, key=lambda x: score(w, x))[0] if C else w)
+    """word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better"""
+    ws, out, i = text.split(), [], 0
+    while i < len(ws):
+        if i + 1 < len(ws) and re.fullmatch(r"[A-Za-z]+", ws[i]) and re.fullmatch(r"[A-Za-z]+", ws[i + 1]):
+            j, sj = best(ws[i] + ws[i + 1], idx)
+            a, sa = best(ws[i], idx); b, sb = best(ws[i + 1], idx)
+            if j and sj < 0.1 and len(rkey(ws[i] + ws[i + 1])) >= 4 and sj < (sa + sb) / 2 + 0.1:
+                out.append(j); i += 2; continue
+        w, _ = best(ws[i], idx); out.append(w or ws[i]); i += 1
     return " ".join(out)
 
 
