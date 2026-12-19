@@ -103,6 +103,8 @@ with sync_playwright() as p:
     tgt=pg.inner_text("#hssH [data-hh='0']"); pg.click("#hssH [data-hh='0']")
     pg.wait_for_function("document.querySelector('#hssR .hssk')",timeout=300000)
     ok(pg.input_value("#hssQ")==tgt and pg.inner_text("#hssH [data-hh='0']")==tgt,"tapping a history entry fills the box and searches again ("+tgt[:30]+")")
+    pg.fill("#hssQ",""); e0=pg.inner_text("#hssH [data-hh='0']"); nres=len(pg.query_selector_all("#hssR > .hssk")); pg.click("#hssH [data-hhe='0']"); pg.wait_for_timeout(300)
+    ok(pg.input_value("#hssQ")==e0 and pg.evaluate("document.activeElement.id")=="hssQ" and "Edit your words" in pg.inner_text("#hssSt"),"✎ copies a history entry into the box to edit, without searching")
     pg.click("#hssHC"); pg.click("[data-ok]"); pg.wait_for_timeout(200)
     ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==0 and "(0)" in pg.inner_text("#hssH summary"),"🗑 Clear history (after asking) deletes all")
     # Ignore narrator names
