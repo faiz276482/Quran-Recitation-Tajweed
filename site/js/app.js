@@ -1050,7 +1050,7 @@ function hssNorm(x){return " "+String(x||"").replace(/[\u0610-\u061A\u064B-\u065
 function hssLafz(q,texts){const W=hssNorm(q).trim().split(" ").filter(Boolean);if(W.length<3)return 0;const T=texts.filter(Boolean).map(hssNorm);let best=0;
   for(let i=0;i<W.length;i++)for(let j=W.length;j-i>=3&&j-i>best;j--){const ph=" "+W.slice(i,j).join(" ")+" ";if(T.some(t=>t.includes(ph))){best=j-i;break}}
   return best>=3&&best>=W.length/2?best:0}
-function hssMatch(r,lz){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c);if(lz&&p<90){p=90;l="Strong match";c="st"}
+function hssMatch(r,lz){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c);if(lz&&p<90){p=90;l="Strong match";c="st"}r._p=p;
   const W=(r.w||[]),bd=x=>`<bdi dir="auto">${escH(x[0])}</bdi>`,y=W.filter(x=>x[1]).map(bd),n=W.filter(x=>!x[1]).map(bd); // <bdi>: Urdu / Arabic words keep their own direction inside the English line
   const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
   return ` <span class="hssm hssm-${c}" title="How close this hadith is to what you typed (meaning and shared words), worked out on this phone. It says nothing about authenticity: see the grading for that." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
@@ -1075,8 +1075,12 @@ document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("a
   let n=0;const go=()=>{const c=$("offl"),d=$("offD");if(location.hash==="#home"&&c&&!c.classList.contains("hide")){if(d)d.open=true;c.scrollIntoView({block:"center"});return}if(++n<15)setTimeout(go,100)};setTimeout(go,60)});
 async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;const tok=HSS.tok,from=HSS.shown,part=HSS.res.slice(from,from+k);HSS.shown=from+part.length;
   const mb=$("hssMore");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>{const c=await hssCard(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html+hssAlso(r)}));
+  /* the worker already orders by 🎯 score; a 📜 word-for-word match (known only once its text is loaded) can lift a card, so
+     each batch of 10 is put in score order again before it is numbered */
+  let cards=await Promise.all(part.map(async r=>{const c=await hssCard(r,"<b>#N.</b> ");if(!c.ok)fail++;return [r,c.html+hssAlso(r)]}));
   if(tok!==HSS.tok||!R.isConnected)return;
+  cards=cards.map((x,i)=>[...x,i]).sort((a,b)=>(b[0]._p||0)-(a[0]._p||0)||a[2]-b[2]);HSS.res.splice(from,cards.length,...cards.map(x=>x[0]));
+  const html=cards.map((x,i)=>x[1].replace("<b>#N.</b>",`<b>${from+i+1}.</b>`));
   if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());
   R.insertAdjacentHTML("beforeend",html.join("")+(HSS.shown<HSS.res.length?`<button id="hssMore" class="hssmore">Show 10 more</button>`:""));
   R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}

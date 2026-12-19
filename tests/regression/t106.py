@@ -62,6 +62,9 @@ with sync_playwright() as p:
     r=run(pg,"a believer is not stung twice")
     ok("word for word" in r[0] and pct(r[0])>=90,"📜 exact wording is shown and scored Strong ("+r[0][:200]+")")
     ok("In it:" in r[0],"the card lists which typed words are in the hadith")
+    r=run(pg,"the Prophet never found fault with food")
+    P=[pct(x) for x in r]
+    ok(all(P[i]>=P[i+1] for i in range(len(P)-1)),"results are in the order of their 🎯 score "+str(P))
     r=run(pg,"Cauliflower cures cancer")
     ok(pct(r[0])<50 and "Cauliflower" in pg.inner_text("#hssSt"),"a claim no hadith makes is not called a good match, and the words no hadith has are named ("+r[0][:60]+")")
     pg.fill("#hssQ","the upper hand is better than the lower hand"); pg.wait_for_timeout(600)
