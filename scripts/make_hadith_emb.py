@@ -42,6 +42,9 @@ reads only that folder, so one build's files always go together and phones drop 
                   checked by hand, about half of the pairs ≥ 0.93 in meaning were different hadith on one topic.
                   Entries without a matn of their own ("…with the same chain") are never paired. The app lists a
                   result's pairs under it as "📚 Same hadith also in" (a copy joins only if paired with the one shown).
+  ur-words.txt    "word<TAB>count" for every Urdu word seen at least twice in the hadith Urdu (human and reviewed AI): the
+                  vocabulary for turning Roman Urdu typed by the user into Urdu script (scripts/roman_urdu.py, and the
+                  same rules in the app)
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
@@ -320,6 +323,15 @@ def write_same(rows, out, vec_min=0.93, word_min=0.45):
     print("same-hadith pairs", len(pairs), flush=True)
 
 
+def write_urwords(rows, out):
+    cnt = {}
+    for _, r in rows:
+        for w in re.findall(r"[\u0621-\u06FF]+", re.sub("[\u064B-\u065F\u0670]", "", r[3])): cnt[w] = cnt.get(w, 0) + 1
+    with open(os.path.join(out, "ur-words.txt"), "w", encoding="utf-8") as f:
+        for w, n in sorted(cnt.items(), key=lambda x: (-x[1], x[0])):
+            if n >= 2: f.write(w + "\t" + str(n) + "\n")
+
+
 def write_len(rows, out):
     np.array([min(255, max(len(MARKS.sub("", t)) for t in r[1:]) // 2) for _, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
 
@@ -357,7 +369,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out)
+    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
