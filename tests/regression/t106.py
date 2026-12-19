@@ -27,7 +27,7 @@ with sync_playwright() as p:
     r=run(pg,"Smiling is considered charity")
     ok(has(r,3,["Tirmidhi 1956","Tirmidhi 1970"]),"keywords count too: 'smiling … charity' finds the smile hadith in the top 3 "+str([x[:40] for x in r[:3]]))
     r=run(pg,"يُعتبر الابتسام صدقة")
-    ok(has(r,3,["Tirmidhi 1956","Tirmidhi 1970"]),"Arabic, another form of the word (ابتسام / تبسمك): smile hadith in the top 3")
+    ok(has(r,1,["Tirmidhi 1956"]),"Arabic, another form of the word (ابتسام / تبسمك): Tirmidhi 1956 first (not the Bismillāh letter Ibn Mājah 1800)")
     r=run(pg,"مسکرانا صدقہ ہے")
     ok(has(r,5,["Tirmidhi 1956","Tirmidhi 1970"]),"Urdu: smiling is charity in the top 5")
     r=run(pg,"حیا ایمان کا حصہ ہے")

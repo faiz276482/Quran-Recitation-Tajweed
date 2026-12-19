@@ -30,6 +30,9 @@ reads only that folder, so one build's files always go together and phones drop 
                   kw.txt = one term per line; kw.bin = per term, in the same order, varint(count) then the varint gaps of
                   the hadith positions holding it. Terms come from terms() below; the search worker has the SAME rules
                   (kwTerms) — change both together. The app adds 0.1 × (share of the query's terms found, idf-weighted).
+  links.json      {term: [[d, term]…]} words that go together across the app's own Arabic / English / Urdu texts of the same
+                  hadith (Dice score d ≥ 0.25, seen together ≥ 4 times, best 4): “smil” ↔ ~بسم ↔ مسکرائی. A query term also
+                  counts its linked terms at 0.5 × d of their weight, so a word in one language finds the others.
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
@@ -169,6 +172,7 @@ def terms(t):
 
 
 def skel(w):
+    w0 = w
     if w[0] in "وفبلك" and len(w) > 4: w = w[1:]
     if w.startswith("ال") and len(w) > 4: w = w[2:]
     for s in ("ها", "هم", "كم", "كن", "نا", "هن", "ون", "ين", "ان", "ات", "ك", "ه", "ي"):
@@ -176,7 +180,7 @@ def skel(w):
     if w[0] == "ت" and len(w) > 3: w = w[1:]  # tafaʿʿala: تبسم
     elif w[0] == "ا" and len(w) > 4 and w[2] == "ت": w = w[:2] + w[3:]  # iftaʿala: ابتسم
     k = re.sub("[اوي]", "", w)
-    return "~" + k if len(k) >= 3 else None
+    return "~" + k if len(k) >= 3 and k != w0 else None  # a word that is already bare letters (بسم of Bismillāh) gets no root term
 
 
 def varint(n, b):
@@ -195,6 +199,33 @@ def write_kw(rows, out):
         for i in post[k]: varint(i - last - 1, b); last = i
     open(os.path.join(out, "kw.bin"), "wb").write(bytes(b))
     open(os.path.join(out, "kw.txt"), "w", encoding="utf-8").write("\n".join(keys))
+
+
+def write_links(rows, out):
+    E = [set(terms(r[2])) for _, r in rows]; A = [set(terms(r[1])) for _, r in rows]; U = [set(terms(r[3])) for _, r in rows]
+
+    def mine(X, Y, minc=4, th=0.25, top=3000):
+        cx, cy, cxy = {}, {}, {}
+        for x, y in zip(X, Y):
+            if not x or not y: continue
+            for a in x: cx[a] = cx.get(a, 0) + 1
+            for b in y: cy[b] = cy.get(b, 0) + 1
+        for x, y in zip(X, Y):
+            if not x or not y or len(x) * len(y) >= 60000: continue
+            yy = [b for b in y if cy[b] <= top]
+            for a in x:
+                if cx[a] > top: continue
+                for b in yy: cxy[(a, b)] = cxy.get((a, b), 0) + 1
+        res = {}
+        for (a, b), n in cxy.items():
+            d = 2 * n / (cx[a] + cy[b])
+            if n >= minc and d >= th: res.setdefault(a, []).append((round(d, 3), b))
+        return res
+    lk = {}
+    for X, Y in ((E, A), (A, E), (E, U), (U, E), (U, A), (A, U)):
+        for a, v in mine(X, Y).items(): lk.setdefault(a, []).extend(v)
+    lk = {a: [[d, b] for d, b in sorted(v, key=lambda x: (-x[0], x[1]))[:4]] for a, v in sorted(lk.items())}
+    json.dump(lk, open(os.path.join(out, "links.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def write_len(rows, out):
@@ -234,7 +265,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out); write_kw(rows, out)
+    write_len(rows, out); write_kw(rows, out); write_links(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
