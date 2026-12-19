@@ -12,10 +12,12 @@ A different model or revision needs a new index AND the same revision in the wor
 
 The text is the text THE APP SHOWS, with the app's own corrections applied first:
   * Arabic: hadith-api, or for empty entries static/data/hadith-ar (HB_ARF) / hadith-ar-sn (sunnah.com) as hSection does;
-  * English: hadith-api with HB_ENPATCH applied; NOT used where HB_ENBAD / HB_ENFIX say it is wrong or missing;
+  * English: hadith-api with HB_ENPATCH applied; NOT used where HB_ENBAD / HB_ENFIX say it is wrong or missing, nor for
+    EN_STRAY (English that carries a sentence from another hadith, see CLAUDE.md);
   * Urdu: hadith-api only.
-AI-written text (HB_ENFIX English, static/data/hadith-ai-ur) is never indexed, so a hadith is never found only
-through an AI translation. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
+The app's AI-written translations ARE indexed (owner's decision, 2026-12-19: they were reviewed by a second AI pass):
+HB_ENFIX English where the hadith-api English is wrong or missing, and static/data/hadith-ai-ur Urdu where the dataset has
+no Urdu. The card still shows them behind their 🤖 label. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
 
 Output, static/data/hadith-emb/<v>/ (v = today's date, or --v NAME; older folders are removed). Then set HSS_V in src/index.html
 to <v>. ANY change to the files (a rebuild, new keyword rules) needs a NEW folder name: phones keep files by path, and the app
@@ -44,6 +46,7 @@ SRC = os.path.join(ROOT, "src", "index.html")
 DATA = os.path.join(ROOT, "static", "data")
 OUT = os.path.join(DATA, "hadith-emb")
 BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
+EN_STRAY = {"nasai": {2398.0}}  # an-Nasāʾī 2398: a stray ʿAṭāʾ / Ibn ʿUmar sentence not in its Arabic
 MODEL_REV = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
 MAXLEN = 256  # tokens per text (passage prefix included); longer hadith are cut
 # vowel marks (tashkeel), Qurʾānic marks and tatweel are dropped before the model sees a text (the app's search worker does the
@@ -67,7 +70,7 @@ def load_fixes():
     s = open(SRC, encoding="utf-8").read()
     enbad = {b: {float(x) for x in nums.split(",") if x.strip()}
              for b, nums in re.findall(r"(\w+):new Set\(\[([\d.,\s]*)\]\)", js_block(s, "HB_ENBAD"))}
-    enfix = {b: {float(k) for k in v} for b, v in json.loads(js_block(s, "HB_ENFIX")).items()}
+    enfix = {b: {float(k): v[0] for k, v in d.items()} for b, d in json.loads(js_block(s, "HB_ENFIX")).items()}
     enpatch = json.loads(js_block(s, "HB_ENPATCH"))
     return enbad, enfix, enpatch
 
@@ -96,6 +99,7 @@ def corpus(api):
         extra = rd(os.path.join(DATA, "hadith-extra", b + ".json"))
         xnums = {float(h["hadithnumber"]) for h in extra.get("ar", [])}
         arf, sna = rd(os.path.join(DATA, "hadith-ar", b + ".json")), rd(os.path.join(DATA, "hadith-ar-sn", b + ".json"))
+        aiur = rd(os.path.join(DATA, "hadith-ai-ur", b + ".json"))
         en = {float(h["hadithnumber"]): h["text"] for h in ed["eng"]}
         ur = {float(h["hadithnumber"]): h["text"] for h in ed["urd"]}
         for h in extra.get("en", []): en.setdefault(float(h["hadithnumber"]), h["text"])
@@ -112,9 +116,11 @@ def corpus(api):
             if not a:
                 if arf.get(k): a = clean(arf[k])
                 elif sna.get(k) and sna[k][1]: a = clean(sna[k][1])
-            e = "" if (n in enbad.get(b, ()) or n in enfix.get(b, ())) else clean(en.get(n))
+            e = "" if (n in enbad.get(b, ()) or n in enfix.get(b, {}) or n in EN_STRAY.get(b, ())) else clean(en.get(n))
+            if n in enfix.get(b, {}): e = clean(enfix[b][n])  # 🤖 AI English (reviewed)
             for o, c in (enpatch.get(b, {}).get(k) or []): e = e.replace(o, c)
             u = clean(ur.get(n))
+            if not u and aiur.get(k): u = clean(aiur[k][0])  # 🤖 AI Urdu (reviewed)
             if a or e or u: rows.append((num(n), a, e, u))
         out[b] = rows
         print(b, len(rows), "ar", sum(1 for r in rows if r[1]), "en", sum(1 for r in rows if r[2]), "ur", sum(1 for r in rows if r[3]), flush=True)

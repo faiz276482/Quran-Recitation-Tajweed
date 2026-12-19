@@ -1,5 +1,5 @@
 {
- "v": "20261219d",
+ "v": "20261219f",
  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
  "dim": 384,
  "maxlen": 256,
@@ -50,5 +50,6 @@
   "en",
   "ur"
  ],
- "keywords": "kw.txt + kw.bin (terms() with rough Arabic roots and filler words skipped); links.json (cross-language word links)"
+ "keywords": "kw.txt + kw.bin (terms() with rough Arabic roots and filler words skipped); links.json (cross-language word links)",
+ "ai": "includes the app's reviewed AI translations (HB_ENFIX English, hadith-ai-ur Urdu)"
 }
