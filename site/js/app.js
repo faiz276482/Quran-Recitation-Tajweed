@@ -888,7 +888,7 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.gra
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219",HSS_IXMB=42,HSS_MODMB=135;
+const HSS_V="20261219",HSS_IXMB=48,HSS_MODMB=135;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));
@@ -903,8 +903,8 @@ function hssSt(t){const e=$("hssSt");if(e)e.textContent=t}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
 function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
     hssSt("Loading the search index…");
-    const [ids,ar,en,ur,len]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1)]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,bins:{ar,en,ur}},[ar,en,ur,len]);
+    const [ids,ar,en,ur,len,kwt,kwb]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1)]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb]);
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}

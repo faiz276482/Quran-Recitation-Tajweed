@@ -23,6 +23,10 @@ Output, static/data/hadith-emb/<v>/ (v = today's date; older folders are removed
   scale.json      {"<lang>": s}: vector = int8 * s (cosine only needs the int8 values; s is kept for reference)
   len.bin         one byte per hadith: its longest text in characters / 2 (max 255); the app lowers the score of very short
                   texts a little (under 150 characters), because short sayings otherwise come up for almost any query
+  kw.txt + kw.bin keyword index (so a word the user remembers counts too, e.g. “smiling” in a long list of charities):
+                  kw.txt = one term per line; kw.bin = per term, in the same order, varint(count) then the varint gaps of
+                  the hadith positions holding it. Terms come from terms() below; the search worker has the SAME rules
+                  (kwTerms) — change both together. The app adds 0.1 × (share of the query's terms found, idf-weighted).
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
@@ -130,6 +134,48 @@ def embed(texts, sess, tok, bs=32):
     return res
 
 
+STOP = set("a an the and or of to in on at by for with from is are was were be been am i you he she it we they his her its "
+           "their our your my me him them this that these those as not no so if then than there here who whom which what when "
+           "where why how all any some one said say says narrated reported messenger allah apostle prophet peace upon saw "
+           "pbuh".split())
+AR_MAP = str.maketrans({"إ": "ا", "أ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ی": "ي", "ک": "ك", "ہ": "ه", "ۃ": "ه", "ے": "ي"})
+
+
+def terms(t):
+    """keyword terms: English words (lower case, stop words out, a light suffix cut: smiling / smiles / smile → smil) and
+    Arabic-script words (marks and lone hamza out, alif / yā / tā marbūṭa / Urdu letter forms unified, al- / wal- cut)"""
+    out = []
+    for w in re.findall(r"[a-z]+", t.lower()):
+        if w in STOP or len(w) < 3: continue
+        for suf in ("ing", "ed", "es", "s", "ly"):
+            if w.endswith(suf) and len(w) - len(suf) >= 3: w = w[:-len(suf)]; break
+        if w.endswith("e") and len(w) > 3: w = w[:-1]
+        out.append(w)
+    for w in re.findall(r"[\u0622-\u064A\u0671-\u06D3]+", MARKS.sub("", t).translate(AR_MAP).replace("\u0621", "")):  # lone hamza out: حیاء = حیا
+        if w.startswith("وال") and len(w) > 5: w = w[3:]
+        elif w.startswith("ال") and len(w) > 4: w = w[2:]
+        if len(w) >= 2: out.append(w)
+    return out
+
+
+def varint(n, b):
+    while n >= 128: b.append(n & 127 | 128); n >>= 7
+    b.append(n)
+
+
+def write_kw(rows, out):
+    post = {}
+    for i, (_, r) in enumerate(rows):
+        for t in set(terms(" ".join(r[1:]))): post.setdefault(t, []).append(i)
+    keys = sorted(post)
+    b = bytearray()
+    for k in keys:
+        varint(len(post[k]), b); last = -1
+        for i in post[k]: varint(i - last - 1, b); last = i
+    open(os.path.join(out, "kw.bin"), "wb").write(bytes(b))
+    open(os.path.join(out, "kw.txt"), "w", encoding="utf-8").write("\n".join(keys))
+
+
 def write_len(rows, out):
     np.array([min(255, max(len(MARKS.sub("", t)) for t in r[1:]) // 2) for _, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
 
@@ -167,7 +213,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out)
+    write_len(rows, out); write_kw(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small (model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,

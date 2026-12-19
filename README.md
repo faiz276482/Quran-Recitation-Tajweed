@@ -105,7 +105,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 ### Smart hadith search
 
-- **Search model:** [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) by Liang Wang et al. (Microsoft, MIT), as the ONNX export [Xenova/multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small) (8-bit), run on your phone with ONNX Runtime Web; downloaded from Hugging Face the first time you search, then kept on your phone. It turns words into “meaning vectors” and only ranks hadith numbers; it writes no text.
+- **Search model:** [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) by Liang Wang et al. (Microsoft, MIT), as the ONNX export [Xenova/multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small) (8-bit), run on your phone with ONNX Runtime Web; downloaded from Hugging Face the first time you search, then kept on your phone. It turns words into “meaning vectors” and only ranks hadith numbers (together with a plain keyword match, so a remembered word such as “smiling” counts too); it writes no text.
 - **Index:** built by this app (`scripts/make_hadith_emb.py`) from the hadith-api Arabic, English and Urdu with the app’s corrections applied (filled Arabic, fixed narrator names, wrong English left out); the AI-written translations are not indexed. Results are the app’s normal hadith cards with their gradings, and are possible matches only.
 
 ### Audio
