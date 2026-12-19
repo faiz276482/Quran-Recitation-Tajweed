@@ -36,7 +36,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - `src/index.html` — the entire app (≈13 MB: markup, CSS, JS and inline data). Edit this, never `site/`.
 - `static/` — copied verbatim into `site/` (sw.js, manifest, icons, bismillah.svg, robots.txt, llms.txt, _headers,
   Google verification file, `data/pt-lex.json`). Manifest name: “Quran Tajweed Recitation”.
-- `review/` — INTERNAL working files for a scholar’s review (e.g. `review/hadith-gradings-for-scholar.md`, every disputed hadith with its status); `review/smart-hadith-search.md` = smart search notes and test results). NOT copied by `build.sh`, NOT in `site/`: never move it into `src/` or `static/`. Regenerate it when `HB_DRBK` / `HB_SHBK` / `HB_DRNG` change.
+- `review/` — INTERNAL working files for a scholar’s review (e.g. `review/hadith-gradings-for-scholar.md`, every disputed hadith with its status; `review/smart-hadith-search.md` = smart search notes and test results). NOT copied by `build.sh`, NOT in `site/`: never move it into `src/` or `static/`. Regenerate it when `HB_DRBK` / `HB_SHBK` / `HB_DRNG` change.
 - `LICENSE` (Apache-2.0) + `NOTICE` (required credit for this project and third-party works) live at the repo root; keep NOTICE in step with Sources & credits.
 - `sh scripts/build.sh` → `site/` (split into index.html + css/ + js/app.js + data/surahs/N.json, version stamp,
   splash Bismillah fill, ~188 pre-rendered pages + sitemap). Needs python3 + node. Commit `site/`.
