@@ -1,0 +1,57 @@
+{
+ "v": "20261219k",
+ "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
+ "dim": 384,
+ "maxlen": 256,
+ "books": [
+  [
+   "bukhari",
+   7583
+  ],
+  [
+   "muslim",
+   7219
+  ],
+  [
+   "abudawud",
+   5274
+  ],
+  [
+   "tirmidhi",
+   3994
+  ],
+  [
+   "nasai",
+   5765
+  ],
+  [
+   "ibnmajah",
+   4077
+  ],
+  [
+   "malik",
+   1840
+  ],
+  [
+   "nawawi",
+   42
+  ],
+  [
+   "qudsi",
+   40
+  ],
+  [
+   "dehlawi",
+   40
+  ]
+ ],
+ "langs": [
+  "ar",
+  "en",
+  "ur"
+ ],
+ "ai": "includes the app's reviewed AI translations (HB_ENFIX English, hadith-ai-ur Urdu)",
+ "isnad": "Arabic/Urdu chains left out of the meaning vectors (strip_isnad); keywords keep the full text",
+ "same": "same.bin: same-hadith pairs (meaning >= 0.93 and rarity-weighted matn wording >= 0.45)",
+ "roman": "ur-words.txt: Urdu vocabulary for Roman Urdu queries"
+}

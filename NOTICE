@@ -29,6 +29,8 @@ Notably:
     tafsir_api by spa5k (MIT),
     adhan-js by Batoul Apps (MIT), Open-Meteo geocoding / GeoNames (CC BY 4.0),
     Piper voices (MIT), Pyodide (MPL-2.0),
+    multilingual-e5-small by Liang Wang et al. / Microsoft (MIT; ONNX export by
+    Xenova) - smart hadith search model,
     ONNX Runtime Web (MIT), faster-whisper (MIT), Amiri / Noto / Scheherazade
     fonts (SIL OFL)
 

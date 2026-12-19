@@ -1,0 +1,43 @@
+{
+ "test 1 (548, 50 Urdu)": {
+  "n": 548,
+  "top1": 354,
+  "top3": 464,
+  "top10": 521,
+  "good": 492
+ },
+ "test 2 (473)": {
+  "n": 473,
+  "top1": 287,
+  "top3": 391,
+  "top10": 439,
+  "good": 412
+ },
+ "test 3 (490)": {
+  "n": 490,
+  "top1": 294,
+  "top3": 389,
+  "top10": 448,
+  "good": 414
+ },
+ "Roman Urdu (50, converted)": {
+  "n": 50,
+  "top1": 29,
+  "top3": 42,
+  "top10": 48,
+  "good": 42
+ },
+ "made-up 20 modern": {
+  "n": 20,
+  "good": 0
+ },
+ "made-up 100 (set 1)": {
+  "n": 100,
+  "good": 25
+ },
+ "made-up 100 (set 2)": {
+  "n": 100,
+  "good": 41
+ },
+ "ms_per_query": 7
+}
