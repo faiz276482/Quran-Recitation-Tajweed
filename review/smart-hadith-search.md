@@ -1,0 +1,111 @@
+# ✨ Smart hadith search ("Find a hadith by its meaning") — working notes
+
+INTERNAL notes (not copied by `build.sh`, not in `site/`). Branch `smart-hadith-search`, PR #20. Written 2026-12-19.
+
+The user types what they remember of a hadith (English, Urdu, Roman Urdu or Arabic) and gets the app's own hadith cards,
+closest first. Everything runs on the phone; nothing is uploaded. It only **ranks hadith already in the app**: it writes
+no text, and every result is the normal `hCard` with its chain, gradings and warnings.
+
+## What it is made of
+
+| Part | Where | Notes |
+|---|---|---|
+| Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB, downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
+| Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
+| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261219k`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
+| Roman Urdu | `ru*` functions in `src/index.html` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |
+| UI | own page `#hadith-search` (`renderHadith` branch, `hssHTML` / `hssMount` / `hssRun` / `hssCard` / `hssMore`); library page shows one link row `hssLinkHTML` | shared full-screen card `#jov` with ■ Stop searching (`jovStopBtn`), 🧪 Experimental note `#hssExp`. |
+| Tests | `tests/regression/t106.py` (49 checks) | downloads the model; slow. |
+
+### Index files (one versioned folder)
+
+- `ids.json` (hadith order), `ar.bin` / `en.bin` / `ur.bin` (int8 × 384 per hadith; zero row = no text), `scale.json`, `index.json`
+- `len.bin` — short-text penalty 0.04 × max(0, 1 − length/150)
+- `kw.txt` + `kw.bin` — keyword inverted index (varint); `kwm.txt` + `kwm.bin` — the same from the matn only (chain cut off), for “Ignore narrator names”
+- `links.json` — cross-language word links (Dice ≥ 0.25, ≥ 4 co-occurrences, best 4) from the app's own translations
+- `same.bin` — same-hadith pairs (meaning ≥ 0.93 AND rarity-weighted wording of the matn ≥ 0.45; isnād, common words and “same chain” stubs excluded)
+- `chain.bin` — 885 entries that only give another chain for the hadith before them (“bi-hādhā l-isnād mithlahu” / “with the same chain”) → that hadith
+- `ur-words.txt` — Urdu vocabulary for Roman Urdu
+
+Corpus = hadith-api with the app's corrections applied (Arabic fill, `HB_ENPATCH` names, `HB_ENBAD` English left out, the
+stray sentence in an-Nasāʾī 2398) plus the reviewed 🤖 AI translations (`HB_ENFIX`, `hadith-ai-ur`) where the source has
+none or a wrong one (owner's decision). Arabic/Urdu meaning vectors leave out the leading isnād (`strip_isnad`); keywords and
+cards keep the full text. Tashkeel/marks are stripped on both sides (Arabic top-10 went from 2/26 to 13/26 with this).
+
+## How a search works
+
+1. Roman Urdu is detected (`ruIsRoman`: everyday Roman-Urdu words) and converted to Urdu script (shown under the box; “search my words as typed” switches it off).
+2. Query → embedding (“query: ” prefix, mean pooling, L2).
+3. **Closeness** for every hadith = best cosine over its Arabic/English/Urdu − short-text penalty + 0.1 × keyword score
+   (idf-weighted share of the query's words, their Arabic roots `~…` and linked words in other languages).
+4. Chain-only entries are never ranked alone; the same hadith in other books is grouped under the closest copy (📚 also in), chain-only entries under their hadith as “(another chain)”.
+5. Results are shown **in closeness order** (60 kept, 10 at a time).
+6. **🎯 score** = the LOWER of a meaning part and a words part:
+   - meaning = (cosine − this search's median cosine) mapped 0 → 0 %, 0.05 → 100 %
+   - words = 100 × ((c − 0.1)/0.6)^1.5, c = idf-weighted share of the typed words the hadith has (word, root or linked word)
+   - capped at 40 % when a typed word is in no hadith at all (the status line names it: “check the spelling”)
+   - 📜 word for word (≥ 3 of the typed words, ≥ half of them, in the same order in the hadith's Arabic/English/Urdu) lifts it to 90 %
+   - labels: **Same topic, very close** ≥ 75 · **Close topic** ≥ 50 · **Related** ≥ 25 · **Far**. It shows how close the TOPIC is, never that a hadith says the typed words, and nothing about authenticity (status line, tooltip and 🧪 note say so).
+7. Each card lists “In it: … · Not in it: …” (the typed words found / not found).
+
+Options: **Ignore narrator names (stricter)** (off by default, `hss-strict`; uses `kwm.*`, ~7 MB once; chain cut in 98 % of
+Arabic, 82 % of English, 24 % of Urdu entries). **🕘 Search history** (`hss-hist`, last 50, in Backup): tap = search again,
+✎ = copy into the box to edit, ✕ = delete one, 🗑 Clear history (asks first). Offline: works when the model and index are
+saved; results whose chapter isn't saved show a note with a link to the home page's offline card.
+
+## Test results (scripts and test sets kept outside the repo)
+
+Each test search is a short description of a random hadith written from its text (the hadith itself counts as found if it or
+the same hadith from another book is shown). Made-up claims are sayings no hadith in the app says.
+
+| Set | Searches | First | Top 3 | Top 10 | Meant hadith 🎯 ≥ 50 |
+|---|---|---|---|---|---|
+| Test 1 (498 English + 50 Urdu) | 548 | 354 (65 %) | 464 (85 %) | 521 (95 %) | 90 % |
+| Test 2 | 473 | 287 (61 %) | 391 (83 %) | 439 (93 %) | 87 % |
+| Test 3 | 490 | 294 (60 %) | 389 (79 %) | 448 (91 %) | 84 % |
+| Roman Urdu (converted) | 50 | 29 | 42 | 48 | — |
+
+| Made-up claims | First result 🎯 ≥ 50 |
+|---|---|
+| 20 modern topics (“bitcoin price will rise”) | 0 |
+| 100 hadith-like (set 1) | 25 |
+| 100 hadith-like, close to real ones (set 2) | 41 |
+
+Some “made-up” claims turned out to sit on a real hadith (e.g. “Tuesday is the day of blood” → Ibn Mājah 3487, a weak hadith
+about cupping; “shave every forty days” → Tirmidhī 2758, forty nights for nails and hair).
+
+**Conclusion:** finding a described hadith works well; telling a real saying from a made-up one that sits next to a real hadith
+does not — a meaning model finds the closest topic. Stricter word rules were tried (most specific word required: real 87 → 63 %,
+made-up 25 → 14; two most specific words: real 50 %, made-up 6), and they hurt real searches about as much as they help, so
+the labels were renamed instead.
+
+## Bigger model study (multilingual-e5-base, ~280 MB) — does NOT help
+
+All hadith were embedded with e5-base (768 dims, ~66 min on 2 CPUs) and the same tests run with the same app settings:
+
+| | Small (now): first / top 3 / top 10 | Base: first / top 3 / top 10 |
+|---|---|---|
+| Tests 1–3 + Roman Urdu (1,561 searches) | 964 / 1,286 / 1,456 | 962 / 1,292 / 1,457 |
+| Made-up ≥ 50: modern 20 / set 1 / set 2 | 0 / 25 / 41 | 2 / 23 / 40 |
+
+Meaning alone (keyword part off): base is no better in English (top 10: 994 vs 978 over tests 1–3 for small vs base) but better
+for Urdu / Roman Urdu (Roman Urdu top 10: 17 → 26); in the real app the keyword match and Roman Urdu conversion already close
+that gap. Base would cost ~145 MB more download, ~2× index (~95 MB) and ~3× the work per search on the phone. **Decision: keep
+the small model, no model switch.** (Settings were tuned on the small model; retuning might give base a little, not enough to
+change this.)
+
+## Ideas tried and dropped
+
+- Grouping repeats by meaning only — about half the pairs were different hadith; now meaning AND wording.
+- Re-ranking by exact Arabic after meaning; capping the keyword score — no gain.
+- Sorting results by 🎯 score — first place 354 → 337 and a hadith sharing one rare word (“salt flat” for “the earth is flat”) jumped to #1; back to closeness order.
+- Opposite-word lists (sitting ↔ standing) — words the app would invent; rejected from a scholar's view.
+- Chapter (bāb) headings from sunnah.com as a search field (“strict check”) — the best scholarly fix for searches like “drinking water sitting” (the hadith speak of standing), but sunnah.com is blocked in this environment; left for later.
+- Bigger model (above).
+
+## Known limits
+
+- Vague or very short searches (two words) and Urdu are weakest; the right hadith can be outside the first 10.
+- A made-up saying usually finds a real hadith on the same topic scored “Close topic” or better — read the hadith before quoting it.
+- “In it” counts words anywhere in the hadith text, chain of narrators included, unless “Ignore narrator names” is on; the chain is cut by rule (Urdu translations often keep the narrator inside the sentence).
+- The search can't tell when a hadith says the opposite of the typed words.
