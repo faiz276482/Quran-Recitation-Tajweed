@@ -62,6 +62,12 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `static/data/hadith-emb/<HSS_V>/` built by `scripts/make_hadith_emb.py` (a NEW folder name for every index change), test `t106`.
   Read `review/smart-hadith-search.md` first: how the 🎯 score works, all test results, the e5-base study (no gain: keep the
   small model) and the ideas already tried and dropped.
+- **🗄️ Storage & data** (`#storage`, a `toolRoute` view; home banner `a.stbn` = block `s:storage` in `HM_SEC`): `ST_DL` lists each download
+  group with its parts `[key, name, test(cache, url, path)]` (an entry belongs to the FIRST part that claims it; `other` and `app` catch the rest),
+  `ok` (✓ saved), `dl` (engineReady / arReady / hssIndex + init / offHadith / offQuran), `busy`, `after(pk)`. **Owner's rule: whatever is deleted goes back to its default / not-selected choice** (`after`: high model → Standard, voice → phone voice, saved hadith → `hadith-off` defaults; `ntSndDrop` → adhan “Off”). Sizes are measured per cached file
+  (`stScan`). `ST_MINE` = kinds of localStorage data (deleting one reloads the page). The Backup panel is shared with the home one (`data-bk`,
+  `.bkinfo`, `.bkmsg`, `bkMsg`). Reset (`stResetAll`) clears localStorage, every cache, IndexedDB and the service worker (needs internet).
+  **A new model, cache or saved file kind must get a part in `ST_DL`; a new localStorage kind worth deleting on its own, a row in `ST_MINE`.** Test: `t107`.
 - **Recitation checker:** inline workers `js-worker` / `js-hear`; `MODELS` (std int8 / high fp32), `chkQ()`,
   `micOpts()` (raw mic by default), `mkResampler()`; hifz practice `HZ`, `hzStart/hzStop`, mode switch `.mswitch`; a recording stops at 10 āyāt / ~60 words, then
   `hzAskContinue` offers to carry on (`HZ.next` remembers the next āyah).
