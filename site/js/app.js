@@ -965,7 +965,7 @@ function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLow
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219i",HSS_IXMB=49,HSS_MODMB=135;
+const HSS_V="20261219j",HSS_IXMB=49,HSS_MODMB=135;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0};
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function hssRu(){if(!HSS.ru)HSS.ru=fetch(`/data/hadith-emb/${HSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{HSS.ru=null;return null});return HSS.ru}
@@ -993,8 +993,8 @@ function hssStop(){if(!HSS.busy)return;HSS.stopped=true;HSS.tok++;try{HSS.ac&&HS
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
 function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
     hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
-    const [ids,ar,en,ur,len,kwt,kwb,links,same]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1)]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same]);
+    const [ids,ar,en,ur,len,kwt,kwb,links,same,chain]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1)]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
@@ -1064,7 +1064,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
 /* the same hadith found in other books / chains: listed, and each opens as its own full card with its own grading
    (a hadith can be graded differently in different books, so no copy is hidden or merged) */
 function hssAlso(r){if(!r.also||!r.also.length)return "";
-  return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary>📚 Same hadith also in ${r.also.length} more place${r.also.length>1?"s":""}: ${(L=>L.map((l,i)=>escH(L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books.</p><div class="hssalsoB"></div></details>`}
+  return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary>📚 Same hadith also in ${r.also.length} more place${r.also.length>1?"s":""}: ${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
 document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&d.classList.contains("hssalso"))||!d.open||d.dataset.done)return;d.dataset.done=1;
   const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.textContent="Loading…";
   const cs=await Promise.all(L.map(x=>hssCard(x,"")));B.innerHTML=cs.map(c=>c.html).join("");B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)},true);

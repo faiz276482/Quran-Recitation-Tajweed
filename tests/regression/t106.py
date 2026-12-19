@@ -51,6 +51,10 @@ with sync_playwright() as p:
     pct=lambda l:int(re.search(r"🎯 (\d+)%",l).group(1))
     ok(has(r,3,["Muslim 1907","Bukhari 1","Bukhari 54","Nasāʾī 75"]) and pct(r[0])>=25,"Roman Urdu: deeds-by-intentions hadith in the top 3, score not Weak ("+r[0][:60]+")")
     ok(pg.evaluate("[...document.querySelectorAll('#hssR .hssw bdi')].length>0 && [...document.querySelectorAll('#hssR .hssw bdi')].every(b=>b.dir==='auto')"),"Urdu words in the 'In it' line are isolated (<bdi dir=auto>) so the line is not jumbled")
+    heads=[l.split(" · open")[0] for l in r]
+    ok(not any("Muslim 2359" in h for h in heads),"a chain-only entry (Muslim 2359.06: 'with this story') is not a result of its own: "+str([h[-14:] for h in heads[:10]]))
+    r=run(pg,"the Prophet never found fault with food, if he liked it he ate it")
+    ok(pg.evaluate("[...document.querySelectorAll('#hssR .hssalso summary')].some(s=>/another chain/.test(s.textContent))"),"chain-only entries are listed under their hadith as '(another chain)' "+str([x[:80] for x in r[:2]]))
     r=run(pg,"You get rewarder as per your intentions")
     ok(has(r,3,["Bukhari 1","Bukhari 54","Muslim 1907"]) and "rewarder" in pg.inner_text("#hssSt"),"a misspelt word (rewarder) is named as found in no hadith, and the hadith is still in the top 3")
     r=run(pg,"You get rewarded as per your intentions")

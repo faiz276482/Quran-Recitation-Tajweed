@@ -323,6 +323,33 @@ def write_same(rows, out, vec_min=0.93, word_min=0.45):
     print("same-hadith pairs", len(pairs), flush=True)
 
 
+CH_AR = re.compile(r"(بهذا|بهذه|بمثله|بمثل|بنحو|نحوه|مثله|بمعناه|بإسناده|باسناده|بمعنى|نحو حديث|مثل حديث|في هذا الإسناد|بهذه القصة|فذكر|وساق)")
+CH_EN = re.compile(r"(same chain|another chain|chain of transmitters|chain of narrators|(this|a similar|a) (hadith|tradition) (like this )?(has|have|is|was) (also )?been (narrated|transmitted|reported)|hadith like this|similar hadith|similar tradition|to the same effect|with this chain|with the same isnad|same isnad|this isnad|a similar report|similar narration)", re.I)
+
+
+def chain_only(r):
+    """an entry that only gives another chain for the hadith before it ("… bi-hādhā l-isnād mithlahu" / "This hadith has been
+    narrated … with the same chain"): its Arabic ends with such a phrase AND its English is a short note of that kind with no
+    quoted words of its own. Checked by reading 50 of the 885 found (all were chain notes)."""
+    a = MARKS.sub("", r[1] or "").strip()
+    e = (r[2] or "").strip().replace("“", '"').replace("”", '"')
+    return bool(a and CH_AR.search(a[-50:]) and e and len(e) < 300 and CH_EN.search(e)
+                and not re.search(r'"[^"]{25,}', e) and "said:" not in e.replace(" ", ""))
+
+
+def write_chain(rows, out):
+    """chain.bin = Int32 pairs (entry, the hadith it refers to = the nearest earlier entry of the same book that has a text of
+    its own). Smart search never ranks such an entry by itself (it has no matn to match: it only came up through narrator
+    names) and lists it under that hadith as “another chain”, as the books themselves place it."""
+    pairs, last = [], {}
+    for i, (b, r) in enumerate(rows):
+        if chain_only(r):
+            if b in last: pairs += [i, last[b]]
+        else: last[b] = i
+    np.array(pairs, np.int32).tofile(os.path.join(out, "chain.bin"))
+    print("chain-only entries", len(pairs) // 2)
+
+
 def write_urwords(rows, out):
     cnt = {}
     for _, r in rows:
@@ -369,7 +396,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out)
+    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out); write_chain(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
@@ -382,7 +409,15 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--corpus":
+    if len(sys.argv) > 1 and sys.argv[1] == "--chain":  # --chain <hadith-api dir> <new version>: copy the index, add chain.bin only
+        import shutil
+        old = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))[-1]
+        out = os.path.join(OUT, sys.argv[3]); shutil.copytree(os.path.join(OUT, old), out)
+        C = corpus(sys.argv[2]); rows = [(b, r) for b in BOOKS for r in C[b]]
+        assert [[b, r[0]] for b, r in rows] == [[b, n] for b, ns in json.load(open(os.path.join(out, "ids.json"))).items() for n in ns]
+        write_chain(rows, out); ix = json.load(open(os.path.join(out, "index.json"))); ix["v"] = sys.argv[3]
+        json.dump(ix, open(os.path.join(out, "index.json"), "w"), indent=1); shutil.rmtree(os.path.join(OUT, old))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--corpus":
         c = corpus(sys.argv[2]); json.dump(c, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
     else:
         main()
