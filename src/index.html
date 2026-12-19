@@ -474,7 +474,9 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .drr{border-top:1px solid var(--line);padding:8px 0}.drtx{font:19px/1.9 Amiri,serif;margin:0}.drmeta{font-size:14px;margin:2px 0 0;color:var(--mute)}
 .drg{margin:6px 0 0;font-size:14px}.drg a{color:var(--acc);font-weight:600}
 .drsearch{margin:6px 0 12px}.drsearch summary{cursor:pointer;padding:8px 0}
-.hss textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:inherit;color:inherit;margin:0 0 6px;resize:vertical}.hssk{margin:14px 0 2px}.hssw{display:block;margin:3px 0 0 4px;opacity:.85}.hssm{display:inline-block;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.hssm-st{background:rgba(46,160,90,.16)}.hssm-gd{background:rgba(46,120,200,.14)}.hssm-ps{background:rgba(220,160,40,.16)}.hssm-wk{background:rgba(140,140,140,.14)}.hssru{display:block;direction:rtl;text-align:right;font:17px/2.1 "Noto Nastaliq Urdu",serif;margin:2px 0}.hssalso{margin:6px 0 4px;padding:6px 10px;border:1px dashed var(--line);border-radius:12px}.hssalso summary{cursor:pointer;font-size:13.5px;color:var(--mute)}.hssx{margin:0 0 8px}.hss #hssExp{margin:0 0 10px}.hssmore{margin:10px 0}
+.hss textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:inherit;color:inherit;margin:0 0 6px;resize:vertical}.hssk{margin:14px 0 2px}.hsslink{margin:0 0 8px}.hssstr{display:block;margin:0 0 8px}.hssstr input{margin-right:6px}.hssstrN{opacity:.8}
+.hsshist{margin:8px 0}.hsshist summary{cursor:pointer}.hsshl{list-style:none;margin:6px 0;padding:0}.hsshl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.hssho{flex:1;text-align:start;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer}.hsshl .small{opacity:.7;white-space:nowrap}.hsshx{background:none;border:1px solid var(--line);border-radius:8px;color:inherit;min-width:36px;min-height:36px}.hsshc{margin-top:4px}.hssw{display:block;margin:3px 0 0 4px;opacity:.85}.hssm{display:inline-block;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.hssm-st{background:rgba(46,160,90,.16)}.hssm-gd{background:rgba(46,120,200,.14)}.hssm-ps{background:rgba(220,160,40,.16)}.hssm-wk{background:rgba(140,140,140,.14)}.hssru{display:block;direction:rtl;text-align:right;font:17px/2.1 "Noto Nastaliq Urdu",serif;margin:2px 0}.hssalso{margin:6px 0 4px;padding:6px 10px;border:1px dashed var(--line);border-radius:12px}.hssalso summary{cursor:pointer;font-size:13.5px;color:var(--mute)}.hssx{margin:0 0 8px}.hss #hssExp{margin:0 0 10px}.hssmore{margin:10px 0}
 .hdgrd summary{font-size:13px;color:var(--mute);cursor:pointer}
 .hdgr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hdgr span{font-size:12px;padding:3px 9px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24)}
 .hdar{font:22px/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:8px 0}
@@ -7372,27 +7374,27 @@ function kwScore(q, N) {
 }
 /* which of the typed words a hadith has (itself, its root or a linked word in another language): the 🎯 score is lowered
    when a hadith shares only a few of them, and words no hadith in the app has at all are reported ("cauliflower") */
-function kwPost(t, P) {
+function kwPost(t, P, X) {
   if (P.has(t)) return P.get(t);
-  const { map, b } = KW, [at, cnt] = map.get(t), out = new Set();
+  const { map, b } = X, [at, cnt] = map.get(t), out = new Set();
   let o = at; const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; };
   rd(); let i = -1; for (let k = 0; k < cnt; k++) { i += rd() + 1; out.add(i); }
   P.set(t, out); return out;
 }
-function kwCover(q) {
-  if (!KW) return { units: [], miss: [] };
+function kwCover(q, X) {
+  X = X || KW; if (!X) return { units: [], miss: [], nar: [] };
   /* each word counts by how telling it is (idf: a word few hadith have weighs more than "is" / "کا"), as a scholar weighs
      the specific words of a matn over common ones; a word no hadith has weighs the most */
-  const P = new Map(), units = [], miss = [], seenW = new Set(), N = IX.N, idf = t => Math.log(1 + (N - KW.map.get(t)[1] + 0.5) / (KW.map.get(t)[1] + 0.5));
+  const P = new Map(), units = [], miss = [], nar = [], seenW = new Set(), N = IX.N, idf = t => Math.log(1 + (N - X.map.get(t)[1] + 0.5) / (X.map.get(t)[1] + 0.5));
   for (const w of q.match(/[A-Za-z]+|[\u0600-\u06FF]+/g) || []) {
     const ts = kwTerms(w); if (!ts.length || seenW.has(ts[0])) continue; seenW.add(ts[0]);
-    const have = ts.filter(t => KW.map.has(t));
-    if (!have.length) { miss.push(w); units.push({ w, k: Math.log(1 + (N + 0.5) / 0.5), p: [] }); continue; }
-    const all = new Set(have); if (KWL) for (const t of have) for (const [, u] of KWL[t] || []) if (KW.map.has(u)) all.add(u);
+    const have = ts.filter(t => X.map.has(t));
+    if (!have.length) { if (X !== KW && ts.some(t => KW.map.has(t))) { nar.push(w); continue; } miss.push(w); units.push({ w, k: Math.log(1 + (N + 0.5) / 0.5), p: [] }); continue; }
+    const all = new Set(have); if (KWL) for (const t of have) for (const [, u] of KWL[t] || []) if (X.map.has(u)) all.add(u);
     const plain = have.filter(t => t[0] !== "~");
-    units.push({ w, k: Math.max(...(plain.length ? plain : have).map(idf)), p: [...all].map(t => kwPost(t, P)) });
+    units.push({ w, k: Math.max(...(plain.length ? plain : have).map(idf)), p: [...all].map(t => kwPost(t, P, X)) });
   }
-  return { units, miss };
+  return { units, miss, nar };
 }
 function kwShare(C, i) {
   if (!C.units.length) return [1, []];
@@ -7400,7 +7402,7 @@ function kwShare(C, i) {
   for (const u of C.units) { const m = u.p.some(p => p.has(i)); t += u.k; if (m) a += u.k; w.push([u.w, m ? 1 : 0]); }
   return [a / t, w];
 }
-let KW = null, KWL = null;
+let KW = null, KWL = null, KWM = null; // KWM: the same index built from the matn only (kwm.*), for “Ignore narrator names”
 let sess = null, readyP = null, IX = null;
 async function init() {
   post({ type: "stage", text: "Loading the search model…" });
@@ -7441,7 +7443,7 @@ function setIndex(m) {
 }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
 let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
-function search(v, k, only, q) {
+function search(v, k, only, q, strict) {
   const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
   for (const [, a, nr] of L) for (let i = 0; i < N; i++) {
     if (!nr[i]) continue;
@@ -7467,7 +7469,7 @@ function search(v, k, only, q) {
     let g = s ? groups.find(G => s.has(G.h)) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
-  const C = kwCover(q || ""), cw = i => { const [c, w] = kwShare(C, i); return { c: +c.toFixed(2), w }; };
+  const C = kwCover(q || "", strict && KWM ? KWM : KW), cw = i => { const [c, w] = kwShare(C, i); return { c: +c.toFixed(2), w }; };
   const sub = (i, s) => (CHK.get(i) || []).filter(j => !only || only.has(who[j][0])).map(j => ({ b: who[j][0], n: who[j][1], s, ch: 1, ...cw(i) }));
   /* shown in the order of the 🎯 score the cards show (hssPct on the page: same formula), best raw score first on a tie, so the
      list reads from best to worst. Tested on the 548 searches (English | Urdu): first 323 → 320 | 31 → 31, top 3 421 → 421 |
@@ -7475,17 +7477,18 @@ function search(v, k, only, q) {
   const pc = i => { const c = kwShare(C, i)[0], f = Math.pow(Math.min(1, Math.max(0, (c - 0.1) / 0.6)), 1.5);
     let p = Math.max(1, Math.min(99, Math.round(Math.min(100, (best[i] - base - 0.03) / 0.12 * 100) * f))); return C.miss.length ? Math.min(p, 40) : p; };
   const top = groups.slice(0, k).map(G => [G, pc(G.h)]).sort((x, y) => y[1] - x[1] || best[y[0].h] - best[x[0].h]).map(x => x[0]);
-  return { miss: C.miss, res: top.map(G => { const sh = +(best[G.h] - base).toFixed(4);
+  return { miss: C.miss, nar: C.nar, res: top.map(G => { const sh = +(best[G.h] - base).toFixed(4);
     return { b: who[G.h][0], n: who[G.h][1], s: sh, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(best[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
 }
 self.onmessage = async ({ data: m }) => {
   try {
     if (m.type === "index") { setIndex(m); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "kwm") { KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "init") { if (!readyP) readyP = init(); await readyP; post({ type: "ready", net: fromNet }); return; }
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
       const v = await embed(m.q);
-      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q); post({ type: "results", id: m.id, res: r.res, miss: r.miss });
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: String(e && e.message || e) }); }
 };
@@ -9913,8 +9916,8 @@ function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLow
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219j",HSS_IXMB=49,HSS_MODMB=135;
-const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0};
+const HSS_V="20261219k",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
+const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,kwm:null,histOpen:false};
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function hssRu(){if(!HSS.ru)HSS.ru=fetch(`/data/hadith-emb/${HSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{HSS.ru=null;return null});return HSS.ru}
 /* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
@@ -9936,26 +9939,46 @@ function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res
 function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
 function hssStop(){if(!HSS.busy)return;HSS.stopped=true;HSS.tok++;try{HSS.ac&&HSS.ac.abort()}catch(e){}
-  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
+  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
   HSS.jov=false;jovHide();HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false;hssSt("Stopped. Tap Search to try again.")}
+/* “Ignore narrator names”: the matn-only keyword index (kwm.*, same versioned folder), fetched the first time the option is used */
+function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-free word list…",`Once only: about ${HSS_KWMMB} MB.`);
+    const base=`/data/hadith-emb/${HSS_V}/`,g=async f=>{const r=await fetch(base+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return r.arrayBuffer()};
+    const [kwt,kwb]=await Promise.all([g("kwm.txt"),g("kwm.bin")]);const m=await hssAsk({type:"kwm",kwt,kwb},[kwt,kwb]);if(m.type==="error")throw new Error(m.text)})().catch(e=>{HSS.kwm=null;throw e});
+  return HSS.kwm}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
 function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
     hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
-    const [ids,ar,en,ur,len,kwt,kwb,links,same,chain]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1)]);
+    HSS.kwm=null;const [ids,ar,en,ur,len,kwt,kwb,links,same,chain]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1)]);
     const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
 const hssNote=()=>`Describe the hadith in your own words (English, Urdu or Arabic) and the app lists the hadith whose meaning is closest. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; after that it also works offline. It finds hadith by meaning only, so it can miss one or rank it low: always read the hadith and its grading.`;
-function hssHTML(){return `<details class="drsearch" id="hssD"${HSS.text?" open":""}><summary><b>✨ Find a hadith by its meaning</b> <span class="small">— type what you remember, in English, Urdu or Arabic</span></summary>
-  <div class="panel hss"><div class="hssx"><button class="hzexpT" id="hssExpT" aria-expanded="false" aria-controls="hssExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button></div>
-  <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Roman Urdu (“muskurana sadqa hai”) is turned into Urdu script first, using only words found in this app’s Urdu hadith (shown under the box, and you can switch it off); Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. Each result shows a 🎯 match score: how close it is to what you typed (meaning and shared words), not how authentic it is — the grading tells that. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The 🎯 score only says how close a hadith is to your words, never how authentic it is: it weighs your specific words more than common ones, lists which of them are in the hadith, stays at “Possible” or below when you type a word no hadith in the app has, and shows 📜 when your words stand in the hadith word for word (its wording, not just its meaning). The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
+/* ✨ smart search has its own page (#hadith-search); the library page links to it (hssLinkHTML) */
+const hssLinkHTML=()=>`<ul class="list hsslink"><li class="on"><a href="#hadith-search"><span class="badge">✨</span><span class="nm"><b>Find a hadith by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental${hssHist().length?" · 🕘 "+hssHist().length+" in history":""}</span></span></a></li></ul>`;
+function hssHTML(){return `<div class="panel hss" id="hssD"><div class="hssx"><button class="hzexpT" id="hssExpT" aria-expanded="false" aria-controls="hssExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button></div>
+  <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Roman Urdu (“muskurana sadqa hai”) is turned into Urdu script first, using only words found in this app’s Urdu hadith (shown under the box, and you can switch it off); Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. Each result shows a 🎯 match score: how close it is to what you typed (meaning and shared words), not how authentic it is — the grading tells that. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The 🎯 score only says how close a hadith is to your words, never how authentic it is: it weighs your specific words more than common ones, lists which of them are in the hadith, stays at “Possible” or below when you type a word no hadith in the app has, and shows 📜 when your words stand in the hadith word for word (its wording, not just its meaning). “Ignore narrator names (stricter)” (being tested) counts only words in the hadith itself for “In it” and the 🎯 score: the chain of narrators is cut off by a rule, not by hand, so a name inside the hadith’s own story still counts, and a few chains are not cut. Your searches are kept in 🕘 Search history on this phone only (delete one with ✕, or all with Clear history). The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="e.g. smiling at your brother is charity — or Roman Urdu: muskurana sadqa hai" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <p class="small" id="hssRu" aria-live="polite" style="margin:0 0 6px"></p>
+  <label class="small hssstr"><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}> Ignore narrator names (stricter) <span class="hssstrN">— “In it” and the 🎯 score count only words in the hadith itself, not names in its chain of narrators. Being tested: about ${HSS_KWMMB} MB more to download once.</span></label>
   <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo">Search</button></div>
-  <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p><div id="hssR"></div></div></details>`}
+  <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p>${hssHistHTML()}<div id="hssR"></div></div>`}
+/* 🕘 search history: localStorage hss-hist = [{q, b (book or ""), t (time)}], newest first, at most 50, one entry per text+book.
+   Tapping one fills the box and searches again; ✕ deletes one, “Clear history” deletes all (asks first). It travels with Backup. */
+function hssHist(){const h=store.get("hss-hist");return Array.isArray(h)?h:[]}
+function hssHistAdd(q,b){const h=hssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("hss-hist",h.slice(0,50))}
+function hssHistHTML(){const h=hssHist();
+  return `<details class="hsshist" id="hssH"${HSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(HB_LABEL[x.b]||x.b)+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="hssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
+function hssHistDraw(){const e=$("hssH");if(!e)return;HSS.histOpen=e.open;e.outerHTML=hssHistHTML()}
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
 function hssMount(){const q=$("hssQ");if(!q)return;
+  $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});
+  $("hssD").addEventListener("toggle",e=>{if(e.target.id==="hssH")HSS.histOpen=e.target.open},true);
+  $("hssD").addEventListener("click",e=>{const o=e.target.closest("[data-hh]"),x=e.target.closest("[data-hhx]");
+    if(o){const it=hssHist()[+o.dataset.hh];if(!it)return;q.value=it.q;const b=$("hssB");if(b)b.value=it.b||"";hssRuShow();q.scrollIntoView({block:"center"});hssRun();return}
+    if(x){const h=hssHist();h.splice(+x.dataset.hhx,1);store.set("hss-hist",h);hssHistDraw();return}
+    if(e.target.id==="hssHC")colAsk("Clear search history?","All "+hssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("hss-hist",[]);hssHistDraw()})});
   q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();hssRun()}});
   let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(hssRuShow,250)});
   $("hssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();HSS.ruOff=a.id==="hssRuOff";hssRuShow()});
@@ -9968,11 +9991,13 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
   try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
     $("hssR").innerHTML="";const Q=await hssQuery(q);await hssIndex();hssSt("Searching…");
     hssSt("Searching…","Comparing with every hadith in the app.");
-    const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null});if(tok!==HSS.tok)return;
+    const strict=!!HSS.strict;if(strict)await hssKwm();
+    const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null,strict});if(tok!==HSS.tok)return;
     HSS.jov=false;jovHide();
     if(m.type==="error")throw new Error(m.text);
-    HSS.res=m.res;HSS.miss=m.miss||[];HSS.qq=Q.q;HSS.shown=0;const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
-    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No hadith in this app has the word${m.miss.length>1?"s":""} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
+    HSS.res=m.res;HSS.miss=m.miss||[];HSS.qq=Q.q;HSS.shown=0;hssHistAdd(q,only);hssHistDraw();const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
+    const nr=strict&&m.nar&&m.nar.length?`Left out as narrator names (found only in chains of narrators): ${m.nar.map(w=>"“"+w+"”").join(", ")}. `:"";
+    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(strict?"Ignoring narrator names. ":"")+nr+(ms?`No hadith in this app has the word${m.miss.length>1?"s":""} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
     await hssMore(10)}
   catch(e){if(HSS.stopped||tok!==HSS.tok)return;HSS.jov=false;jovHide();hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
   finally{if(tok===HSS.tok){if(HSS.jov){HSS.jov=false;jovHide()}HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}}
@@ -10035,6 +10060,9 @@ async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;co
 async function renderHadith(){arPrewarm();
   const B=$("hdBody"),HT=n=>`<div class="vt" role="group" aria-label="Hadith" style="margin:6px 0 10px"><button data-hgo="#hadith" aria-pressed="${n===0}">📚 Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">★ Bookmarks (${HBM.length})</button></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`<button class="back" data-hgo="#home">← Home</button><h1 style="margin:8px 0 4px">Hadith</h1>${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}
+  if(location.hash==="#hadith-search"){if(!H_KEEP)scrollTo(0,0);++hTok;
+    B.innerHTML=`<button class="back" data-hgo="#hadith">← Hadith library</button><h1 style="margin:8px 0 4px">✨ Find a hadith by its meaning</h1><p class="small" style="margin:0 0 8px">Type what you remember, in English, Urdu, Roman Urdu or Arabic. Results are this app’s own hadith cards, with their gradings.</p>${hssHTML()}`;
+    return hssMount()}
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
@@ -10042,9 +10070,9 @@ async function renderHadith(){arPrewarm();
     <p class="small" style="margin:0 0 8px">Read hadith in Arabic with English and Urdu together (show or hide either), bookmark them and add notes. Your hadith bookmarks are in the ★ Bookmarks tab, and with your āyāt on the home menu’s Bookmarks page.</p>${hLangBar()}
     <div class="row2 hdgo"><label for="hdGr" class="small" style="align-self:center">Darjah tag follows</label><select id="hdGr">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>
     <p class="small" style="margin:0 0 8px">Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī. Tap “All gradings” on any hadith to compare.</p>
-    ${hssHTML()}
+    ${hssLinkHTML()}
     <details class="drsearch"><summary><b>🔎 Check any hadith on Dorar</b> <span class="small">— paste Arabic words, see the scholars’ verdicts</span></summary>${dorarBox("",true)}</details>
-    <ul class="list">${Object.keys(HBOOKS).map(k=>`<li class="on"><a href="#hadith-${k}"><span class="badge">📜</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?" · Arabic, English, Urdu":" · Arabic, English"}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return hssMount()}
+    <ul class="list">${Object.keys(HBOOKS).map(k=>`<li class="on"><a href="#hadith-${k}"><span class="badge">📜</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?" · Arabic, English, Urdu":" · Arabic, English"}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
   const bk=HBOOKS[b];
   if(!m[3]){B.innerHTML=`<button class="back" data-hgo="#hadith">← Hadith library</button><h1 style="margin:8px 0 4px">${escH(HB_LABEL[b])}</h1>
     <p class="small" style="margin:0 0 8px">${hCnt(b)}.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>

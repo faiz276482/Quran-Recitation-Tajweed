@@ -233,6 +233,35 @@ def skel(w):
     return "~" + k if len(k) >= 3 and k != w0 else None  # a word that is already bare letters (بسم of Bismillāh) gets no root term
 
 
+EN_CH = re.compile(r"^\s*(narrated\b[^:]{0,120}:|it (was|is|has been) (narrated|reported|related)\b[^:]{0,140}?(\bthat\b|:)|[^.:\"]{0,120}\b(reported|narrated|said|related)( to me| to us)?\s*:|[^:\"]{0,120}?\b(reported|narrated)\b[^:\"]{0,80}?\b(as saying|that)\b)", re.I)
+
+
+def strip_isnad_en(t):
+    """English: the opening "Narrated Abu Hurayrah:" / "It was narrated from … that" / "… reported:" is cut (a prefix only)"""
+    rest = t or ""
+    for _ in range(2):  # "It was narrated that | Umm ʿAṭiyyah said:"
+        m = EN_CH.match(rest)
+        if not m or len(rest[m.end():].strip(" :")) < 20: break
+        rest = rest[m.end():].strip(" :")
+    return rest if len(rest) >= 20 else t
+
+
+def matn_row(r):
+    return [r[0], strip_isnad(r[1], "ar") if r[1] else "", strip_isnad_en(r[2]) if r[2] else "", strip_isnad(r[3], "ur") if r[3] else ""]
+
+
+def write_kw_matn(rows, out):
+    """kwm.txt / kwm.bin: the same keyword index built from the matn only (chain of narrators cut as above), for the
+    "Ignore narrator names" option: which typed words a hadith has, and its 🎯 score, then leave out names in the chain"""
+    tmp = os.path.join(out, "_m"); os.makedirs(tmp, exist_ok=True)
+    write_kw([(b, matn_row(r)) for b, r in rows], tmp)
+    for a, b_ in (("kw.bin", "kwm.bin"), ("kw.txt", "kwm.txt")): os.replace(os.path.join(tmp, a), os.path.join(out, b_))
+    os.rmdir(tmp)
+    cut = {l: sum(1 for _, r in rows if r[i] and matn_row(r)[i] != r[i]) for l, i in (("ar", 1), ("en", 2), ("ur", 3))}
+    have = {l: sum(1 for _, r in rows if r[i]) for l, i in (("ar", 1), ("en", 2), ("ur", 3))}
+    print("matn index: chain cut in", {l: "%d of %d" % (cut[l], have[l]) for l in cut})
+
+
 def varint(n, b):
     while n >= 128: b.append(n & 127 | 128); n >>= 7
     b.append(n)
@@ -396,7 +425,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out); write_chain(rows, out)
+    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out); write_chain(rows, out); write_kw_matn(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
@@ -409,7 +438,15 @@ def main():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--chain":  # --chain <hadith-api dir> <new version>: copy the index, add chain.bin only
+    if len(sys.argv) > 1 and sys.argv[1] == "--matn":  # --matn <hadith-api dir> <new version>: copy the index, add kwm.* only
+        import shutil
+        old = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))[-1]
+        out = os.path.join(OUT, sys.argv[3]); shutil.copytree(os.path.join(OUT, old), out)
+        C = corpus(sys.argv[2]); rows = [(b, r) for b in BOOKS for r in C[b]]
+        assert [[b, r[0]] for b, r in rows] == [[b, n] for b, ns in json.load(open(os.path.join(out, "ids.json"))).items() for n in ns]
+        write_kw_matn(rows, out); ix = json.load(open(os.path.join(out, "index.json"))); ix["v"] = sys.argv[3]
+        json.dump(ix, open(os.path.join(out, "index.json"), "w"), indent=1); shutil.rmtree(os.path.join(OUT, old))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--chain":  # --chain <hadith-api dir> <new version>: copy the index, add chain.bin only
         import shutil
         old = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))[-1]
         out = os.path.join(OUT, sys.argv[3]); shutil.copytree(os.path.join(OUT, old), out)
