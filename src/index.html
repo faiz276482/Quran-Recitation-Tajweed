@@ -7405,13 +7405,9 @@ function setIndex(m) {
   /* very short texts (a few words) come up for almost any query, so their score is lowered a little (len.bin = characters / 2) */
   const ln = new Uint8Array(m.len), pen = new Float32Array(N); for (let i = 0; i < N; i++) pen[i] = 0.04 * Math.max(0, 1 - ln[i] * 2 / 150);
   IX = { L, who, N, pen }; KW = m.kwt ? kwInit(m.kwt, m.kwb) : null; KWL = m.links || null;
+  SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
 }
-const GROUP_SIM = 0.93;
-function rowSim(i, j) { // best cosine of two hadith over the languages both have
-  const D = 384; let m = -1;
-  for (const [, a, nr] of IX.L) { if (!nr[i] || !nr[j]) continue; let s = 0; for (let d = 0, o = i * D, p = j * D; d < D; d++) s += a[o + d] * a[p + d]; s *= nr[i] * nr[j]; if (s > m) m = s; }
-  return m;
-}
+let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
 function search(v, k, only, q) {
   const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
   for (const [, a, nr] of L) for (let i = 0; i < N; i++) {
@@ -7423,12 +7419,13 @@ function search(v, k, only, q) {
   for (let i = 0; i < N; i++) if (best[i] > -2) best[i] += (kw ? 0.1 * kw[i] : 0) - pen[i];
   const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && (!only || only.has(who[i][0]))) idx.push(i);
   idx.sort((x, y) => best[y] - best[x]);
-  /* group repeats: the same hadith in other books / chains (meaning vectors ≥ GROUP_SIM alike in any language) goes under
-     the best-ranked copy as "also in", so one hadith does not fill the first places; nothing is dropped */
+  /* group repeats: the same hadith in other books / chains (same.bin: alike in meaning AND in the matn's wording, built by
+     scripts/make_hadith_emb.py) goes under the best-ranked copy as "also in", so one hadith does not fill the first places;
+     a copy joins only if it is paired with the copy shown; nothing is dropped */
   const groups = [], cand = idx.slice(0, Math.max(400, k * 6));
   for (const i of cand) {
-    let g = null;
-    for (const G of groups) if (rowSim(i, G.h) >= GROUP_SIM) { g = G; break; }
+    const s = SAME.get(i);
+    let g = s ? groups.find(G => s.has(G.h)) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
   return groups.slice(0, k).map(G => ({ b: who[G.h][0], n: who[G.h][1], s: +best[G.h].toFixed(4), also: G.also.map(i => ({ b: who[i][0], n: who[i][1] })) }));
@@ -9791,7 +9788,7 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.gra
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219g",HSS_IXMB=49,HSS_MODMB=135;
+const HSS_V="20261219h",HSS_IXMB=49,HSS_MODMB=135;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));
@@ -9806,15 +9803,15 @@ function hssSt(t){const e=$("hssSt");if(e)e.textContent=t}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
 function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
     hssSt("Loading the search index…");
-    const [ids,ar,en,ur,len,kwt,kwb,links]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json")]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb]);
+    const [ids,ar,en,ur,len,kwt,kwb,links,same]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1)]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same]);
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
 const hssNote=()=>`Describe the hadith in your own words (English, Urdu or Arabic) and the app lists the hadith whose meaning is closest. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; after that it also works offline. It finds hadith by meaning only, so it can miss one or rank it low: always read the hadith and its grading.`;
 function hssHTML(){return `<details class="drsearch" id="hssD"${HSS.text?" open":""}><summary><b>✨ Find a hadith by its meaning</b> <span class="small">— type what you remember, in English, Urdu or Arabic</span></summary>
   <div class="panel hss"><div class="hssx"><button class="hzexpT" id="hssExpT" aria-expanded="false" aria-controls="hssExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button></div>
-  <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”), and each of those opens as its own card with its own grading. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
+  <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="e.g. smiling at your brother is charity" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo">Search</button></div>
   <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p><div id="hssR"></div></div></details>`}

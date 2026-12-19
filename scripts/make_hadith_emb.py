@@ -36,6 +36,12 @@ reads only that folder, so one build's files always go together and phones drop 
   links.json      {term: [[d, term]…]} words that go together across the app's own Arabic / English / Urdu texts of the same
                   hadith (Dice score d ≥ 0.25, seen together ≥ 4 times, best 4): “smil” ↔ ~بسم ↔ مسکرائی. A query term also
                   counts its linked terms at 0.5 × d of their weight, so a word in one language finds the others.
+  same.bin        pairs of hadith that are the SAME hadith (another book or chain): Int32 [i, j] pairs. Both conditions:
+                  meaning vectors ≥ 0.93 alike (Arabic or English) AND the matn words, weighted by rarity (tf-idf cosine,
+                  isnād and common words such as قال رسول الله left out), ≥ 0.45 alike. Meaning alone is NOT enough:
+                  checked by hand, about half of the pairs ≥ 0.93 in meaning were different hadith on one topic.
+                  Entries without a matn of their own ("…with the same chain") are never paired. The app lists a
+                  result's pairs under it as "📚 Same hadith also in" (a copy joins only if paired with the one shown).
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
@@ -269,6 +275,51 @@ def write_links(rows, out):
     json.dump(lk, open(os.path.join(out, "links.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+SAME_STOP = set(("رسول الله صلي عليه وسلم قال قالت النبي عن ان انه في من علي الي ما لا لم كان ذلك هذا هو هي ثم او اذا يا "
+                 "فقال وقال فقالت رضي عنه عنها بن ابن ابي ابو حدثنا اخبرنا سمعت يقول بهذا الاسناد اسناد مثله نحوه بمثله "
+                 "بنحوه معناه بمعناه حديث وحدثنا وحدثني حدثني").split())
+
+
+def write_same(rows, out, vec_min=0.93, word_min=0.45):
+    import math, collections
+    N = len(rows)
+
+    def toks(r):
+        if r[1]:
+            t = MARKS.sub("", strip_isnad(r[1], "ar")).translate(AR_MAP).replace("\u0621", "")
+            w = [x for x in re.findall(r"[\u0622-\u064A]+", t) if len(x) > 1]
+            w = [x[2:] if x.startswith("ال") and len(x) > 4 else x for x in w]
+            return [x for x in w if x not in SAME_STOP], "ar"
+        return [x for x in terms(r[2]) if not x.startswith("~")], "en"
+    T = [toks(r) for _, r in rows]
+    df = {"ar": collections.Counter(), "en": collections.Counter()}
+    for ts, l in T: df[l].update(set(ts))
+    VV = []
+    for ts, l in T:
+        tf = collections.Counter(ts)
+        v = {k: (1 + math.log(f)) * math.log(N / (1 + df[l][k])) for k, f in tf.items()}
+        n = math.sqrt(sum(x * x for x in v.values())) or 1
+        VV.append(({k: x / n for k, x in v.items()}, l, len(tf)))
+
+    def wsim(i, j):
+        (a, la, na), (b, lb, nb) = VV[i], VV[j]
+        if la != lb or na < 6 or nb < 6: return 0.0  # no matn of its own
+        if len(a) > len(b): a, b = b, a
+        return sum(x * b.get(k, 0) for k, x in a.items())
+    pairs = set()
+    for lang in ("ar", "en"):
+        X = np.fromfile(os.path.join(out, lang + ".bin"), np.int8).reshape(-1, 384).astype(np.float32)
+        X /= np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-9)
+        for s in range(0, N, 1000):
+            S = X[s:s + 1000] @ X.T
+            I, J = np.nonzero(S >= vec_min)
+            for i, j in zip(I.tolist(), J.tolist()):
+                i += s
+                if i < j and (i, j) not in pairs and wsim(i, j) >= word_min: pairs.add((i, j))
+    np.array(sorted(pairs), np.int32).tofile(os.path.join(out, "same.bin"))
+    print("same-hadith pairs", len(pairs), flush=True)
+
+
 def write_len(rows, out):
     np.array([min(255, max(len(MARKS.sub("", t)) for t in r[1:]) // 2) for _, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
 
@@ -306,7 +357,7 @@ def main():
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
-    write_len(rows, out); write_kw(rows, out); write_links(rows, out)
+    write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
