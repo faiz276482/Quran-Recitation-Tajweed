@@ -1,0 +1,53 @@
+{
+ "v": "20261219",
+ "model": "Xenova/multilingual-e5-small (model_quantized.onnx)",
+ "dim": 384,
+ "maxlen": 256,
+ "books": [
+  [
+   "bukhari",
+   7583
+  ],
+  [
+   "muslim",
+   7219
+  ],
+  [
+   "abudawud",
+   5274
+  ],
+  [
+   "tirmidhi",
+   3994
+  ],
+  [
+   "nasai",
+   5765
+  ],
+  [
+   "ibnmajah",
+   4077
+  ],
+  [
+   "malik",
+   1840
+  ],
+  [
+   "nawawi",
+   42
+  ],
+  [
+   "qudsi",
+   40
+  ],
+  [
+   "dehlawi",
+   40
+  ]
+ ],
+ "langs": [
+  "ar",
+  "en",
+  "ur"
+ ]
+}

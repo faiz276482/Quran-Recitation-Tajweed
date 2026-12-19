@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Smart hadith search: build the search index (meaning vectors) for every hadith the app shows.
+
+    python3 scripts/make_hadith_emb.py <hadith-api dir> <model dir> [--limit N]
+
+<hadith-api dir> holds the full editions  ara-<book>.json, eng-<book>.json, urd-<book>.json
+(https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/<ed>.json).
+<model dir> holds multilingual-e5-small: model_quantized.onnx + tokenizer.json
+(https://huggingface.co/Xenova/multilingual-e5-small, MIT; the same files the app downloads).
+
+The text is the text THE APP SHOWS, with the app's own corrections applied first:
+  * Arabic: hadith-api, or for empty entries static/data/hadith-ar (HB_ARF) / hadith-ar-sn (sunnah.com) as hSection does;
+  * English: hadith-api with HB_ENPATCH applied; NOT used where HB_ENBAD / HB_ENFIX say it is wrong or missing;
+  * Urdu: hadith-api only.
+AI-written text (HB_ENFIX English, static/data/hadith-ai-ur) is never indexed, so a hadith is never found only
+through an AI translation. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
+
+Output, static/data/hadith-emb/<v>/ (v = today's date; older folders are removed). Then set HSS_V in src/index.html to <v>
+(the app reads only that folder, so the files of one build always go together and phones drop the old copy):
+  index.json      {"v":…, "model":…, "dim":384, "books":[[book, count]…], "langs":["ar","en","ur"]}
+  ids.json        {"<book>":[hadith numbers…]} in the order of the vectors
+  <lang>.bin      one int8 vector (384 bytes) per hadith in ids order; an all-zero row = no text in that language
+  scale.json      {"<lang>": s}: vector = int8 * s (cosine only needs the int8 values; s is kept for reference)
+  len.bin         one byte per hadith: its longest text in characters / 2 (max 255); the app lowers the score of very short
+                  texts a little (under 150 characters), because short sayings otherwise come up for almost any query
+  index.json      what was built (model, sizes)
+The app compares a query with every row (dot product) and keeps the best score of the languages it has.
+"""
+import json, re, sys, os, html, time
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src", "index.html")
+DATA = os.path.join(ROOT, "static", "data")
+OUT = os.path.join(DATA, "hadith-emb")
+BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
+MAXLEN = 256  # tokens per text (passage prefix included); longer hadith are cut
+# vowel marks (tashkeel), Qurʾānic marks and tatweel are dropped before the model sees a text (the app's search worker does the
+# same to the query): with full tashkeel the tokenizer splits Arabic into single letters and the meaning is lost
+MARKS = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]")
+
+
+def js_block(s, name):
+    """the {...} literal after `const NAME=`"""
+    i = s.index("const " + name + "=") + len("const " + name + "=")
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == "{": d += 1
+        elif s[j] == "}":
+            d -= 1
+            if d == 0: return s[i:j + 1]
+    raise ValueError(name)
+
+
+def load_fixes():
+    s = open(SRC, encoding="utf-8").read()
+    enbad = {b: {float(x) for x in nums.split(",") if x.strip()}
+             for b, nums in re.findall(r"(\w+):new Set\(\[([\d.,\s]*)\]\)", js_block(s, "HB_ENBAD"))}
+    enfix = {b: {float(k) for k in v} for b, v in json.loads(js_block(s, "HB_ENFIX")).items()}
+    enpatch = json.loads(js_block(s, "HB_ENPATCH"))
+    return enbad, enfix, enpatch
+
+
+def rd(p):
+    try: return json.load(open(p, encoding="utf-8"))
+    except FileNotFoundError: return {}
+
+
+def clean(t):
+    t = html.unescape(t or "")
+    t = re.sub(r">br>|<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def num(n):
+    return int(n) if float(n) == int(n) else float(n)
+
+
+def corpus(api):
+    enbad, enfix, enpatch = load_fixes()
+    out = {}
+    for b in BOOKS:
+        ed = {l: rd(os.path.join(api, f"{l}-{b}.json")).get("hadiths", []) for l in ("ara", "eng", "urd")}
+        if not ed["ara"]: raise SystemExit("missing ara-" + b)
+        extra = rd(os.path.join(DATA, "hadith-extra", b + ".json"))
+        xnums = {float(h["hadithnumber"]) for h in extra.get("ar", [])}
+        arf, sna = rd(os.path.join(DATA, "hadith-ar", b + ".json")), rd(os.path.join(DATA, "hadith-ar-sn", b + ".json"))
+        en = {float(h["hadithnumber"]): h["text"] for h in ed["eng"]}
+        ur = {float(h["hadithnumber"]): h["text"] for h in ed["urd"]}
+        for h in extra.get("en", []): en.setdefault(float(h["hadithnumber"]), h["text"])
+        for h in extra.get("ur", []): ur.setdefault(float(h["hadithnumber"]), h["text"])
+        rows, seen = [], set()
+        for h in ed["ara"] + [x for x in extra.get("ar", [])]:
+            n = float(h["hadithnumber"])
+            ref = h.get("reference") or {}
+            if not ref.get("book") and n not in xnums: continue  # the app never shows it
+            if n in seen: continue
+            seen.add(n)
+            k = str(num(n))
+            a = clean(h["text"])
+            if not a:
+                if arf.get(k): a = clean(arf[k])
+                elif sna.get(k) and sna[k][1]: a = clean(sna[k][1])
+            e = "" if (n in enbad.get(b, ()) or n in enfix.get(b, ())) else clean(en.get(n))
+            for o, c in (enpatch.get(b, {}).get(k) or []): e = e.replace(o, c)
+            u = clean(ur.get(n))
+            if a or e or u: rows.append((num(n), a, e, u))
+        out[b] = rows
+        print(b, len(rows), "ar", sum(1 for r in rows if r[1]), "en", sum(1 for r in rows if r[2]), "ur", sum(1 for r in rows if r[3]), flush=True)
+    return out
+
+
+def embed(texts, sess, tok, bs=32):
+    """multilingual-e5: 'passage: ' prefix, mean pooling over the attention mask, L2 normalised"""
+    names = [i.name for i in sess.get_inputs()]
+    res = np.zeros((len(texts), 384), np.float32)
+    order = sorted(range(len(texts)), key=lambda i: len(texts[i]))  # similar lengths together = less padding
+    t0 = time.time()
+    for s in range(0, len(order), bs):
+        idx = order[s:s + bs]
+        enc = [x.ids if len(x.ids) <= MAXLEN else x.ids[:MAXLEN - 1] + [2] for x in tok.encode_batch(["passage: " + MARKS.sub("", texts[i]) for i in idx])]
+        L = max(map(len, enc))  # pad id 1, </s> = 2 (XLM-R)
+        ids = np.array([x + [1] * (L - len(x)) for x in enc], np.int64); m = np.array([[1] * len(x) + [0] * (L - len(x)) for x in enc], np.int64)
+        feed = {"input_ids": ids, "attention_mask": m}
+        if "token_type_ids" in names: feed["token_type_ids"] = np.zeros_like(ids)
+        h = sess.run(None, feed)[0]
+        v = (h * m[..., None]).sum(1) / m.sum(1, keepdims=True)
+        res[idx] = v / np.linalg.norm(v, axis=1, keepdims=True)
+        if s // bs % 50 == 0: print(f"  {s}/{len(texts)} {time.time()-t0:.0f}s", flush=True)
+    return res
+
+
+def write_len(rows, out):
+    np.array([min(255, max(len(MARKS.sub("", t)) for t in r[1:]) // 2) for _, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
+
+
+def main():
+    api, mdir = sys.argv[1], sys.argv[2]
+    lim = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 0
+    only = sys.argv[sys.argv.index("--langs") + 1].split(",") if "--langs" in sys.argv else None  # rebuild some languages, keep the others' files
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    C = corpus(api)
+    if lim: C = {b: r[:lim] for b, r in C.items()}
+    so = ort.SessionOptions(); so.intra_op_num_threads = os.cpu_count() or 2
+    sess = ort.InferenceSession(os.path.join(mdir, "model_quantized.onnx"), so)
+    tok = Tokenizer.from_file(os.path.join(mdir, "tokenizer.json"))
+    rows = [(b, r) for b in BOOKS for r in C[b]]
+    v = time.strftime("%Y%m%d")
+    out = os.path.join(OUT, v)
+    os.makedirs(out, exist_ok=True)
+    scale = {}
+    if only:
+        old = [d for d in sorted(os.listdir(OUT)) if d != v and os.path.isdir(os.path.join(OUT, d))]
+        for lang in ("ar", "en", "ur"):
+            if lang not in only:
+                src = os.path.join(OUT, old[-1], lang + ".bin") if old else os.path.join(out, lang + ".bin")
+                if os.path.abspath(src) != os.path.abspath(os.path.join(out, lang + ".bin")):
+                    import shutil; shutil.copy(src, os.path.join(out, lang + ".bin"))
+        scale = json.load(open(os.path.join(OUT, old[-1] if old else v, "scale.json")))
+    for li, lang in ((1, "ar"), (2, "en"), (3, "ur")):
+        if only and lang not in only: continue
+        have = [i for i, (_, r) in enumerate(rows) if r[li]]
+        print(lang, len(have), "texts", flush=True)
+        V = np.zeros((len(rows), 384), np.float32)
+        if have: V[have] = embed([rows[i][1][li] for i in have], sess, tok)
+        s = float(np.abs(V).max()) / 127 or 1.0
+        np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
+        scale[lang] = s
+    write_len(rows, out)
+    json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
+    json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
+    json.dump({"v": v, "model": "Xenova/multilingual-e5-small (model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
+               "books": [[b, len(C[b])] for b in BOOKS], "langs": ["ar", "en", "ur"]},
+              open(os.path.join(out, "index.json"), "w"), indent=1)
+    import shutil
+    for d in os.listdir(OUT):
+        if d != v and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
+    print("done", len(rows), "hadith. Now set HSS_V=\"%s\" in src/index.html" % v)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "--corpus":
+        c = corpus(sys.argv[2]); json.dump(c, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)
+    else:
+        main()

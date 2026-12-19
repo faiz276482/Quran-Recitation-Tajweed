@@ -185,6 +185,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .drr{border-top:1px solid var(--line);padding:8px 0}.drtx{font:19px/1.9 Amiri,serif;margin:0}.drmeta{font-size:14px;margin:2px 0 0;color:var(--mute)}
 .drg{margin:6px 0 0;font-size:14px}.drg a{color:var(--acc);font-weight:600}
 .drsearch{margin:6px 0 12px}.drsearch summary{cursor:pointer;padding:8px 0}
+.hss textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:inherit;color:inherit;margin:0 0 6px;resize:vertical}.hssk{margin:14px 0 2px}.hssmore{margin:10px 0}
 .hdgrd summary{font-size:13px;color:var(--mute);cursor:pointer}
 .hdgr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hdgr span{font-size:12px;padding:3px 9px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24)}
 .hdar{font:22px/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:8px 0}
