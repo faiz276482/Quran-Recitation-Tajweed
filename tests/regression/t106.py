@@ -50,6 +50,7 @@ with sync_playwright() as p:
     r=run(pg,"Amal ka daro madar niyato par hai")
     pct=lambda l:int(re.search(r"🎯 (\d+)%",l).group(1))
     ok(has(r,3,["Muslim 1907","Bukhari 1","Bukhari 54","Nasāʾī 75"]) and pct(r[0])>=25,"Roman Urdu: deeds-by-intentions hadith in the top 3, score not Weak ("+r[0][:60]+")")
+    ok(pg.evaluate("[...document.querySelectorAll('#hssR .hssw bdi')].length>0 && [...document.querySelectorAll('#hssR .hssw bdi')].every(b=>b.dir==='auto')"),"Urdu words in the 'In it' line are isolated (<bdi dir=auto>) so the line is not jumbled")
     r=run(pg,"You get rewarder as per your intentions")
     ok(has(r,3,["Bukhari 1","Bukhari 54","Muslim 1907"]) and "rewarder" in pg.inner_text("#hssSt"),"a misspelt word (rewarder) is named as found in no hadith, and the hadith is still in the top 3")
     r=run(pg,"You get rewarded as per your intentions")

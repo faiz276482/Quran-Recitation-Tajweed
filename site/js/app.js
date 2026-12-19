@@ -1051,7 +1051,7 @@ function hssLafz(q,texts){const W=hssNorm(q).trim().split(" ").filter(Boolean);i
   for(let i=0;i<W.length;i++)for(let j=W.length;j-i>=3&&j-i>best;j--){const ph=" "+W.slice(i,j).join(" ")+" ";if(T.some(t=>t.includes(ph))){best=j-i;break}}
   return best>=3&&best>=W.length/2?best:0}
 function hssMatch(r,lz){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c);if(lz&&p<90){p=90;l="Strong match";c="st"}
-  const W=(r.w||[]),y=W.filter(x=>x[1]).map(x=>escH(x[0])),n=W.filter(x=>!x[1]).map(x=>escH(x[0]));
+  const W=(r.w||[]),bd=x=>`<bdi dir="auto">${escH(x[0])}</bdi>`,y=W.filter(x=>x[1]).map(bd),n=W.filter(x=>!x[1]).map(bd); // <bdi>: Urdu / Arabic words keep their own direction inside the English line
   const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
   return ` <span class="hssm hssm-${c}" title="How close this hadith is to what you typed (meaning and shared words), worked out on this phone. It says nothing about authenticity: see the grading for that." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
