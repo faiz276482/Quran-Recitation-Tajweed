@@ -7313,10 +7313,11 @@ function encode(text, max) {
 /* vowel marks, Qurʾānic marks and tatweel are dropped, as in scripts/make_hadith_emb.py (with them the tokenizer splits Arabic into single letters) */
 const MARKS = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
 /* keyword terms: the SAME rules as terms() in scripts/make_hadith_emb.py (change both together) */
-const KW_STOP = new Set("a an the and or of to in on at by for with from is are was were be been am i you he she it we they his her its their our your my me him them this that these those as not no so if then than there here who whom which what when where why how all any some one said say says narrated reported messenger allah apostle prophet peace upon saw pbuh".split(" "));
+const KW_STOP = new Set("a an the and or of to in on at by for with from is are was were be been am i you he she it we they his her its their our your my me him them this that these those as not no so if then than there here who whom which what when where why how all any some one said say says narrated reported messenger allah apostle prophet peace upon saw pbuh hadith about regarding consider considered something someone".split(" "));
+const KW_AR_STOP = new Set(["\u064A\u0639\u062A\u0628\u0631", "\u062A\u0639\u062A\u0628\u0631", "\u064A\u0639\u062F", "\u062A\u0639\u062F", "\u062D\u062F\u064A\u062B", "\u0627\u062D\u0627\u062F\u064A\u062B", "\u0628\u0627\u0631\u064A", "\u0645\u062A\u0639\u0644\u0642"]); // (normalised spelling) filler around a remembered hadith: AR_STOP in make_hadith_emb.py
 const KW_AR = { "\u0625": "\u0627", "\u0623": "\u0627", "\u0622": "\u0627", "\u0671": "\u0627", "\u0649": "\u064A", "\u0629": "\u0647", "\u06CC": "\u064A", "\u06A9": "\u0643", "\u06C1": "\u0647", "\u06C3": "\u0647", "\u06D2": "\u064A" };
 function kwTerms(t) {
-  const out = [];
+  const out = [], ar = [];
   for (let w of t.toLowerCase().match(/[a-z]+/g) || []) {
     if (KW_STOP.has(w) || w.length < 3) continue;
     for (const suf of ["ing", "ed", "es", "s", "ly"]) if (w.endsWith(suf) && w.length - suf.length >= 3) { w = w.slice(0, -suf.length); break; }
@@ -7327,9 +7328,20 @@ function kwTerms(t) {
   for (let w of a.match(/[\u0622-\u064A\u0671-\u06D3]+/g) || []) {
     if (w.startsWith("\u0648\u0627\u0644") && w.length > 5) w = w.slice(3);
     else if (w.startsWith("\u0627\u0644") && w.length > 4) w = w.slice(2);
-    if (w.length >= 2) out.push(w);
+    if (w.length >= 2 && !KW_AR_STOP.has(w)) { out.push(w); ar.push(w); }
   }
+  for (const w of ar) { const k = kwSkel(w); if (k) out.push(k); } // rough roots: ابتسام / تبسمك → ~بسم
   return out;
+}
+function kwSkel(w) {
+  if ("\u0648\u0641\u0628\u0644\u0643".includes(w[0]) && w.length > 4) w = w.slice(1);
+  if (w.startsWith("\u0627\u0644") && w.length > 4) w = w.slice(2);
+  for (const s of ["\u0647\u0627", "\u0647\u0645", "\u0643\u0645", "\u0643\u0646", "\u0646\u0627", "\u0647\u0646", "\u0648\u0646", "\u064A\u0646", "\u0627\u0646", "\u0627\u062A", "\u0643", "\u0647", "\u064A"])
+    if (w.endsWith(s) && w.length - s.length >= 3) { w = w.slice(0, -s.length); break; }
+  if (w[0] === "\u062A" && w.length > 3) w = w.slice(1); // tafaʿʿala: تبسم
+  else if (w[0] === "\u0627" && w.length > 4 && w[2] === "\u062A") w = w.slice(0, 2) + w.slice(3); // iftaʿala: ابتسم
+  const k = w.replace(/[\u0627\u0648\u064A]/g, "");
+  return k.length >= 3 ? "~" + k : null;
 }
 /* kw.txt = terms (one per line), kw.bin = per term varint(count) + varint gaps of hadith positions */
 function kwInit(txt, bin) {

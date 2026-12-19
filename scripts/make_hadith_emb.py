@@ -137,14 +137,18 @@ def embed(texts, sess, tok, bs=32):
 STOP = set("a an the and or of to in on at by for with from is are was were be been am i you he she it we they his her its "
            "their our your my me him them this that these those as not no so if then than there here who whom which what when "
            "where why how all any some one said say says narrated reported messenger allah apostle prophet peace upon saw "
-           "pbuh".split())
+           "pbuh hadith about regarding consider considered something someone".split())
+# words people put around what they remember (“is considered”, “the hadith about”), not part of it
+AR_STOP_RAW = "يعتبر تعتبر يعد تعد حديث احاديث بارے متعلق"  # normalised (ے → ي) below, after AR_MAP
 AR_MAP = str.maketrans({"إ": "ا", "أ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه", "ی": "ي", "ک": "ك", "ہ": "ه", "ۃ": "ه", "ے": "ي"})
+AR_STOP = set(AR_STOP_RAW.translate(AR_MAP).split())
 
 
 def terms(t):
     """keyword terms: English words (lower case, stop words out, a light suffix cut: smiling / smiles / smile → smil) and
-    Arabic-script words (marks and lone hamza out, alif / yā / tā marbūṭa / Urdu letter forms unified, al- / wal- cut)"""
-    out = []
+    Arabic-script words (marks and lone hamza out, alif / yā / tā marbūṭa / Urdu letter forms unified, al- / wal- cut)
+    and their rough roots (skel)"""
+    out, ar = [], []
     for w in re.findall(r"[a-z]+", t.lower()):
         if w in STOP or len(w) < 3: continue
         for suf in ("ing", "ed", "es", "s", "ly"):
@@ -154,8 +158,21 @@ def terms(t):
     for w in re.findall(r"[\u0622-\u064A\u0671-\u06D3]+", MARKS.sub("", t).translate(AR_MAP).replace("\u0621", "")):  # lone hamza out: حیاء = حیا
         if w.startswith("وال") and len(w) > 5: w = w[3:]
         elif w.startswith("ال") and len(w) > 4: w = w[2:]
-        if len(w) >= 2: out.append(w)
-    return out
+        if len(w) >= 2 and w not in AR_STOP: out.append(w); ar.append(w)
+    # plus a rough root ("~" + letters left after cutting one prefix, al-, one suffix, an added ت and the letters ا و ي), so another
+    # form of the same root matches: ابتسام / تبسمك → ~بسم, صدقة / صدقات → ~صدق
+    return out + [k for k in map(skel, ar) if k]
+
+
+def skel(w):
+    if w[0] in "وفبلك" and len(w) > 4: w = w[1:]
+    if w.startswith("ال") and len(w) > 4: w = w[2:]
+    for s in ("ها", "هم", "كم", "كن", "نا", "هن", "ون", "ين", "ان", "ات", "ك", "ه", "ي"):
+        if w.endswith(s) and len(w) - len(s) >= 3: w = w[:-len(s)]; break
+    if w[0] == "ت" and len(w) > 3: w = w[1:]  # tafaʿʿala: تبسم
+    elif w[0] == "ا" and len(w) > 4 and w[2] == "ت": w = w[:2] + w[3:]  # iftaʿala: ابتسم
+    k = re.sub("[اوي]", "", w)
+    return "~" + k if len(k) >= 3 else None
 
 
 def varint(n, b):
