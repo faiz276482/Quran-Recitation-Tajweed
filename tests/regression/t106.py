@@ -31,6 +31,8 @@ with sync_playwright() as p:
     ok(has(r,5,["Bukhari 3321","Bukhari 2363","Bukhari 2466","Bukhari 173","Bukhari 3467"]),"English: thirsty-dog hadith in the top 5 "+str([x[:40] for x in r[:3]]))
     ok(len(pg.query_selector_all("#hssR .hd"))==10,"10 results shown as hadith cards")
     ok(pg.evaluate("document.getElementById('jov').classList.contains('hide')"),"the card closes when results are shown")
+    m=pg.inner_text("#hssR > .hssk .hssm")
+    ok(re.match(r"🎯 \d{1,2}% · (Strong|Good|Possible|Weak) match",m) is not None and "authenticity" in pg.get_attribute("#hssR > .hssk .hssm","title"),"first result shows a 🎯 match score ("+m+") that says it is not about authenticity")
     ok("possible matches" in pg.inner_text("#hssSt"),"results say they are possible matches")
     r=run(pg,"Smiling is considered charity")
     ok(has(r,3,["Tirmidhi 1956","Tirmidhi 1970"]),"keywords count too: 'smiling … charity' finds the smile hadith in the top 3 "+str([x[:40] for x in r[:3]]))
