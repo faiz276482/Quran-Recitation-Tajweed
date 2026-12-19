@@ -1,6 +1,6 @@
 /* Tajweed Reader service worker — works offline after the first visit.
    VERSION is stamped by bump_version.py on every build, so a new build installs a fresh cache. */
-const VERSION="20261219182407";
+const VERSION="20261219183201";
 const SHELL="shell-"+VERSION, DATA="data-v1", RUNTIME="runtime-v1";
 /* “Don't keep downloads on this phone” (Storage & data page): a marker in Cache "cfg-v1"; while it is set nothing is cached here */
 let NC=null;const noCache=()=>NC||(NC=caches.open("cfg-v1").then(c=>c.match("/__nocache")).then(r=>!!r).catch(()=>false));

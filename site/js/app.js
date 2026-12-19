@@ -1574,7 +1574,7 @@ function ntSndList(){const a=new Audio();return NT_SND.filter(x=>a.canPlayType(x
 function ntSndMeta(){return store.get("nt-snd")||null}
 async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.match(NT_SND_KEY);return r?await r.blob():null}catch(e){return null}}
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
-async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}store.set("nt-snd",null);ntSndStop()}
+async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
 async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
   const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
@@ -3739,10 +3739,10 @@ const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),dl:()=>engineReady(),busy:()=>engineState==="loading",dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading"},
+  ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort")},
  {id:"hss",em:"✨",t:"Smart hadith search",d:"Finds a hadith by its meaning. Its own model, model runner and search index.",
@@ -3752,7 +3752,7 @@ const ST_DL=[
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["api","Hadith books",c=>c==="hadith-v1"],["fix","Fixes and extra translations",(c,u,p)=>c==="data-v1"&&ST_HADP.test(p)]],
   ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
-  after:()=>{delete OFFL.rev;store.set("hadith-off",OFFL);try{offRefresh()}catch(e){}}},
+  after:()=>{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
  {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
   parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
   ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,dl:()=>offQuran(),busy:()=>OFF.q},
@@ -3832,14 +3832,14 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
-    if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after();await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
+    if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after(pk);await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
 /* “Don't keep downloads”: localStorage st-nocache for the page + a marker in Cache cfg-v1 that the service worker and the model workers read */
 function stNoCache(){return store.get("st-nocache")===true}
 async function stNcMark(on){try{const c=await caches.open("cfg-v1");if(on)await c.put("/__nocache",new Response("1"));else await c.delete("/__nocache")}catch(e){}
   try{const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(sw)sw.postMessage({type:"nocache",on:!!on})}catch(e){}}
 async function stNcSet(on){store.set("st-nocache",on);await stNcMark(on);
   if(on){try{for(const c of await caches.keys())if(!["cfg-v1","nt-v1","adhan-v1"].includes(c))await caches.delete(c)}catch(e){}   /* the reminder plan and a chosen adhan stay: reminders need them */
-    delete OFFL.rev;store.set("hadith-off",OFFL);if(HSS.w&&!HSS.busy){HSS.w.terminate();HSS.w=null;HSS.idx=null;HSS.kwm=null}}
+    ST_DL.forEach(G=>{if(G.after&&G.id!=="adhan")try{G.after()}catch(e){}})}   /* everything deleted goes back to its default choice */
   if(location.hash==="#storage")renderStorage();const m=$("stNc");if(m)m.insertAdjacentHTML("beforeend",`<p class="small" role="status" style="margin:6px 0 0">${on?"Done: saved files deleted, nothing new will be kept.":"Done: downloads will be kept again from now on."}</p>`)}
 document.addEventListener("change",e=>{if(e.target.id!=="stNcC")return;const on=e.target.checked;
   if(!on){stNcSet(false);return}

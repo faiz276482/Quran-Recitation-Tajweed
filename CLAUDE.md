@@ -64,7 +64,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   small model) and the ideas already tried and dropped.
 - **🗄️ Storage & data** (`#storage`, a `toolRoute` view; home banner `a.stbn` = block `s:storage` in `HM_SEC`): `ST_DL` lists each download
   group with its parts `[key, name, test(cache, url, path)]` (an entry belongs to the FIRST part that claims it; `other` and `app` catch the rest),
-  `ok` (✓ saved), `dl` (engineReady / arReady / hssIndex + init / offHadith / offQuran), `busy`, `after`. Sizes are measured per cached file
+  `ok` (✓ saved), `dl` (engineReady / arReady / hssIndex + init / offHadith / offQuran), `busy`, `after(pk)`. **Owner's rule: whatever is deleted goes back to its default / not-selected choice** (`after`: high model → Standard, voice → phone voice, saved hadith → `hadith-off` defaults; `ntSndDrop` → adhan “Off”); “Don’t keep downloads” runs every `after`. Sizes are measured per cached file
   (`stScan`). `ST_MINE` = kinds of localStorage data (deleting one reloads the page). The Backup panel is shared with the home one (`data-bk`,
   `.bkinfo`, `.bkmsg`, `bkMsg`). Reset (`stResetAll`) clears localStorage, every cache, IndexedDB and the service worker (needs internet). **Don’t keep downloads** (`#stNcC`, `stNoCache` / `stNcSet`): localStorage `st-nocache` + marker `/__nocache` in Cache `cfg-v1`; `static/sw.js` (`noCache`, `go`) and the three model workers (`NOC`) then save nothing; turning it on deletes every cache except `cfg-v1`, `nt-v1`, `adhan-v1`. Any NEW place that saves to Cache Storage must check it.
   **A new model, cache or saved file kind must get a part in `ST_DL`; a new localStorage kind worth deleting on its own, a row in `ST_MINE`.** Test: `t107`.
