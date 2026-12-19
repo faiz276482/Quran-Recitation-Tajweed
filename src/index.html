@@ -96,6 +96,12 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 .hist{cursor:pointer;font-weight:700;color:var(--acc);min-height:40px;display:flex;align-items:center}
 summary.hist{list-style:none;gap:8px}summary.hist::-webkit-details-marker{display:none}summary.hist::after{content:"▾";font-size:15px;line-height:1}details[open]>summary.hist::after{content:"▴"}
 .hjh{font-size:17px;margin:16px 2px 6px}
+.stbn{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.stg{margin:10px 0}.stgh{display:flex;gap:10px;align-items:flex-start}.stgh .stem{font-size:24px;line-height:1.2}.stgh b{display:block;font-size:15.5px}.stgh small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
+.stgh>span:nth-child(2){flex:1;min-width:0}.stsz{margin-left:auto;white-space:nowrap;font-size:14px}.stparts{list-style:none;padding:0;margin:8px 0}.stparts li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
+.stparts li>span:nth-child(2){margin-left:auto;white-space:nowrap;color:var(--mute)}.stparts li.stno{opacity:.6}.stparts button{min-width:0;padding:2px 9px}
+.stg .row2 button{min-width:0}.stmsg{margin:6px 0 0}.stdanger{background:#a33;color:#fff;border-color:#a33}
+
 .hjc{text-align:center}.hjw{font-size:15px;display:flex;justify-content:center;gap:10px;align-items:baseline}.hjm{font-size:38px;line-height:1.5;color:var(--acc)}.hjd{font-size:22px;font-weight:700;margin:2px 0}
 #toolView input[type=date],#toolView input[type=number],#toolView select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
 #toolView .row label{flex:1;min-width:90px}
@@ -211,6 +217,7 @@ body.tsbfull{overflow:hidden}
     <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step-by-step guide</small></a>
     <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
     <a class="mt" href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
+  <a class="givebn stbn" data-hs="storage" href="#storage"><span class="gvcup" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">Downloaded models, saved hadith, bookmarks, backup and reset — free up space on this phone.</small></span><span aria-hidden="true">→</span></a>
   <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
     <p class="small" id="offS">Checking what is saved on this phone…</p>
@@ -228,10 +235,10 @@ body.tsbfull{overflow:hidden}
   <a class="givebn" data-hs="coffee" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>
   <div class="panel" id="backup" data-hs="backup">
     <b>Backup &amp; move to another device</b>
-    <p class="small" style="margin:4px 0 10px" id="bkInfo"></p>
-    <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" style="min-width:0">⤓ Export my data</button><button id="bkImport">⤒ Import from file</button><button id="bkCopy">Copy as text</button></div>
+    <p class="small bkinfo" style="margin:4px 0 10px" id="bkInfo"></p>
+    <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" data-bk="export" style="min-width:0">⤓ Export my data</button><button id="bkImport" data-bk="import">⤒ Import from file</button><button id="bkCopy" data-bk="copy">Copy as text</button></div>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
-    <p class="small" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p>
+    <p class="small bkmsg" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p>
   </div>
 </div>
   <p class="small homeabout">Tajweed Reader is a free app to read the whole Quran with colour-coded tajweed, transliteration and English &amp; Urdu meaning, with qari audio and a recite-from-memory check — plus authentic hadith with gradings, duʿāʾ &amp; dhikr, the Namaz method and prayer times, Qibla, a Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah. Works offline, no ads, no account.</p>
@@ -9934,7 +9941,7 @@ function hssWorker(){if(HSS.w)return HSS.w;
   w.onerror=e=>{hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
+function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
 function hssStop(){if(!HSS.busy)return;HSS.stopped=true;HSS.tok++;try{HSS.ac&&HSS.ac.abort()}catch(e){}
   if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
@@ -12935,11 +12942,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar";$("toolView").classList.toggle("hide",!TV);
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
@@ -13012,7 +13019,7 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
 /* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
    Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
    Anything the user has not seen yet (added by an update) goes LAST in their arrangement; with nothing saved the markup order is used. — */
-const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device"};
+const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
 function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};
@@ -14124,6 +14131,113 @@ function renderJuz(){
 $("hm").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;HOME=b.dataset.h;store.set("home-mode",HOME);$("q").value="";renderList()});
 if(!$("home").classList.contains("hide"))renderList();
 
+/* 🗄️ Storage & data (#storage): one page for everything this app keeps on the phone. Downloads (models, saved hadith, Quran
+   files: Cache Storage) are measured file by file and can be downloaded or deleted; your own data (localStorage) can be deleted
+   per kind; the Backup panel is the home screen's; Reset clears everything (needs internet: the app downloads itself again). */
+var ST={dl:{},scan:null};   /* var: hssSt reads ST.dl */
+const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn)\//;
+const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?Math.round(b/1024)+" KB":b+" bytes";
+/* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it */
+const ST_DL=[
+ {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
+  parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
+   ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
+  ok:h=>h(chkQ())&&h("py"),dl:()=>engineReady(),busy:()=>engineState==="loading",dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+ {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
+  parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
+  ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading"},
+ {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
+  parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort")},
+ {id:"hss",em:"✨",t:"Smart hadith search",d:"Finds a hadith by its meaning. Its own model, model runner and search index.",
+  parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")]],
+  ok:h=>h("model")&&h("ix"),dl:async()=>{await hssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy,
+  after:()=>{if(HSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null}},
+ {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
+  parts:[["api","Hadith books",c=>c==="hadith-v1"],["fix","Fixes and extra translations",(c,u,p)=>c==="data-v1"&&ST_HADP.test(p)]],
+  ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  after:()=>{delete OFFL.rev;store.set("hadith-off",OFFL);try{offRefresh()}catch(e){}}},
+ {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
+  parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
+  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,dl:()=>offQuran(),busy:()=>OFF.q},
+ {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
+  parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop()},
+ {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
+  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
+ {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
+  parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
+const ST_MINE=[["bm","🔖","Āyah bookmarks",k=>k==="bookmarks"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
+ ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
+ ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
+ ["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
+async function stScan(){const out=[];
+  for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
+    for(const r of await ca.keys()){let sz=0;try{const m=await ca.match(r);if(m){const cl=+m.headers.get("content-length");sz=m.type==="opaque"?0:(await m.blob()).size||cl||0}}catch(e){}
+      const u=r.url;let p="";try{p=new URL(u).pathname}catch(e){}
+      let g=null,pk=null;for(const G of ST_DL){const P=G.parts.find(([,,f])=>f(c,u,p));if(P){g=G.id;pk=P[0];break}}
+      out.push({c,u,p,s:sz,g,pk})}}
+  return out}
+function stSum(L,g,pk){let s=0,n=0;for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){s+=e.s;n++}return{s,n}}
+function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){}
+  const used=new Set(),rows=[];
+  for(const [id,em,t,f] of ST_MINE){const ks=keys.filter(k=>!used.has(k)&&f(k));ks.forEach(k=>used.add(k));let n=0,b=0;
+    for(const k of ks){const v=localStorage.getItem(k)||"";b+=(k.length+v.length)*2;
+      if(id==="prog"||id==="place"||id==="set")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
+    rows.push({id,em,t,ks,n,b})}
+  return rows}
+function stMineHTML(){const R=stMine();
+  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>`}
+function stCard(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
+    pwaOnly=G.pwa&&!isPWA(),ok=G.ok(has,cnt),any=stSum(L,G.id).n>0;
+  return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
+   <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
+   <div class="row2">${G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
+  try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
+  const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
+  e.innerHTML=`<p style="margin:0 0 6px"><b>${q?stMB(q.usage||0):"?"}</b> used on this phone${q&&q.quota?` · the browser allows up to ${stMB(q.quota)}`:""}</p>
+   <p class="small" style="margin:0 0 8px">Downloads ${L?stMB(dl):"measuring…"} · your data ${stMB(mine)}</p>
+   ${per?`<p class="small" style="margin:0">🔒 Kept safe: the browser won’t clear the saved files when the phone runs low on space.</p>`:navigator.storage&&navigator.storage.persist?`<button id="stPer">🔒 Ask the browser to keep the saved files</button><p class="small" style="margin:6px 0 0">Otherwise it may clear them when the phone runs low on space.</p>`:""}`}
+async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await stScan()}catch(e){}ST.scan=L;if(!$("stDl"))return;
+  box.innerHTML=ST_DL.map(G=>stCard(G,L)).join("");$("stMine").innerHTML=stMineHTML();stUsage(L)}
+function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
+  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
+   ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
+   <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
+   <h2 class="hjh">Downloads</h2><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
+   <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
+    <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
+    <p class="small bkmsg" style="margin:8px 0 0" aria-live="polite"></p></div>
+   <h2 class="hjh">Reset the app</h2><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
+    <button class="stdanger" id="stReset">⟲ Reset the whole app</button><p class="small" id="stRsMsg" style="margin:6px 0 0" aria-live="polite"></p></div>`;
+  bkInfo();stUsage(null);stDraw()}
+async function stDelete(g,pk){const L=ST.scan||await stScan();
+  for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){try{await (await caches.open(e.c)).delete(e.u)}catch(x){}}}
+async function stResetAll(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
+  try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
+  try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
+  try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
+  location.replace(location.pathname.replace(/[^/]*$/,"")+"#home");setTimeout(()=>location.reload(),50)}
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+  if(t.id==="stPer"){try{await navigator.storage.persist()}catch(x){}stUsage(ST.scan);return}
+  if(t.id==="stReset"){if(!navigator.onLine){$("stRsMsg").textContent="You are offline. Connect to the internet first: after a reset the app downloads itself again.";return}
+    colAsk("Reset the whole app?","This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit. Export a backup first if you may want any of it back.","Reset everything",stResetAll);return}
+  if(t.dataset.stmx){const r=stMine().find(x=>x.id===t.dataset.stmx);if(!r||!r.ks.length)return;
+    colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
+  const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
+  const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="⤓ Downloading…";if(msg)msg.textContent="Downloading… you can leave this page; it carries on.";
+    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o)m.textContent=o.textContent},700):0;
+    let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
+    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
+  const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
+  colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
+    if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after();await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
+/* home banner: how much the app uses on this phone */
+async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navigator.storage.estimate();if(q&&q.usage)e.textContent=`${stMB(q.usage)} used on this phone · downloaded models, saved hadith, bookmarks, backup and reset.`}catch(x){}}
+addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
+
 /* backup: export / import everything this app keeps in the browser */
 const BK_SKIP=["urj-","wx-"];
 function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!BK_SKIP.some(p=>key.startsWith(p)))d[key]=localStorage.getItem(key)}}catch(e){}return d}
@@ -14131,20 +14245,24 @@ function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,expor
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};
   const scores=Object.keys(d).filter(k=>k==="fatiha-best"||k.startsWith("best-")).length;
   return `${(J("bookmarks")||[]).length} āyah bookmarks · ${(J("hadith-bookmarks")||[]).length} hadith bookmarks · ${(n=>n+(n===1?" collection":" collections"))((J("collections")||[]).length)} · ${(J("stars")||[]).length} starred · practice scores for ${scores} surah${scores===1?"":"s"} · your settings`}
-function bkInfo(){$("bkInfo").textContent="Saved on this phone: "+bkSummary(bkData())+". Export a file, then import it on another device (or after clearing your browser)."}
+function bkInfo(){document.querySelectorAll(".bkinfo").forEach(e=>e.textContent="Saved on this phone: "+bkSummary(bkData())+". Export a file, then import it on another device (or after clearing your browser).")}
+/* the same Backup panel is on the home screen and on the Storage & data page: the buttons carry data-bk, the message goes to the panel that was used */
+let BK_AT=null;
+function bkMsg(t){const p=BK_AT&&BK_AT.isConnected?BK_AT:$("backup"),m=p&&p.querySelector(".bkmsg");if(m)m.textContent=t}
 function localDate(){const t=new Date(),p=n=>String(n).padStart(2,"0");return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`}
-$("bkExport").addEventListener("click",async()=>{
+async function bkExport(){
   const name=`tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
   try{const f=new File([blob],name,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Tajweed Reader backup"});$("bkMsg").textContent="Backup shared.";return}}catch(e){if(e&&e.name==="AbortError")return}
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
-  $("bkMsg").textContent=`Saved ${name} to your downloads.`});
-$("bkCopy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(bkPayload());$("bkMsg").textContent="Copied. Paste it into a note or message and save it as a .json file."}catch(e){$("bkMsg").textContent="Couldn't copy — use Export instead."}});
-$("bkImport").addEventListener("click",()=>$("bkFile").click());
+  bkMsg(`Saved ${name} to your downloads.`)}
+async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;
+  if(k==="export")bkExport();else if(k==="copy")bkCopy();else if(k==="import")$("bkFile").click()});
 $("bkFile").addEventListener("change",async()=>{
   const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
-  let obj;try{obj=JSON.parse(await f.text())}catch(e){$("bkMsg").textContent="That file isn't a valid backup.";return}
-  if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){$("bkMsg").textContent="That file isn't a Tajweed Reader backup.";return}
+  let obj;try{obj=JSON.parse(await f.text())}catch(e){bkMsg("That file isn't a valid backup.");return}
+  if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){bkMsg("That file isn't a Tajweed Reader backup.");return}
   const inc=obj.data,J=(v,def)=>{try{return JSON.parse(v)}catch(e){return def}},cur=k=>J(localStorage.getItem(k),null);
   try{
     for(const [k,v] of Object.entries(inc)){
@@ -14152,13 +14270,15 @@ $("bkFile").addEventListener("change",async()=>{
       if(k==="stars"){localStorage.setItem(k,JSON.stringify([...new Set([...(cur(k)||[]),...J(v,[])])].sort((a,b)=>a-b)));continue}
       if(k==="bookmarks"){const m=[...(cur(k)||[])];for(const b of J(v,[]))if(b&&!m.some(x=>x.s===b.s&&x.a===b.a))m.push(b);localStorage.setItem(k,JSON.stringify(m));continue}
       if(k==="collections"){const m=[...(cur(k)||[])];for(const c of J(v,[])){if(!c||!c.name)continue;const t=m.find(x=>x.name.trim().toLowerCase()===c.name.trim().toLowerCase());
-          if(t)t.s=[...new Set([...t.s,...(c.s||[])])].sort((a,b)=>a-b);else m.push({id:(c.id||"")+Date.now().toString(36),name:c.name,s:c.s||[]})}
+          if(t){t.s=[...new Set([...(t.s||[]),...(c.s||[])])].sort((a,b)=>a-b);   /* same name: add the items (āyāt, ranges, groups) this phone doesn't have yet */
+            if(Array.isArray(c.items)){if(!Array.isArray(t.items))t.items=(t.s||[]).map(s=>({s,r:1}));const have=new Set(t.items.map(x=>x&&x.u).filter(Boolean));for(const x of c.items)if(x&&!(x.u&&have.has(x.u)))t.items.push(x)}}
+          else m.push(Object.assign({},c,{id:(c.id||"")+Date.now().toString(36),s:c.s||[]}))}   /* keep its items and groups */
         localStorage.setItem(k,JSON.stringify(m));continue}
       if(k==="fatiha-best"||k.startsWith("best-")){const a=cur(k)||{},b=J(v,{});for(const i in b)if(a[i]==null||b[i]>a[i])a[i]=b[i];localStorage.setItem(k,JSON.stringify(a));continue}
       localStorage.setItem(k,v);
     }
-  }catch(e){$("bkMsg").textContent="Import failed: "+e.message;return}
-  $("bkMsg").textContent="Imported: "+bkSummary(inc)+". Reloading…";setTimeout(()=>location.reload(),900);
+  }catch(e){bkMsg("Import failed: "+e.message);return}
+  bkMsg("Imported: "+bkSummary(inc)+". Reloading…");setTimeout(()=>location.reload(),900);
 });
 bkInfo();
 
