@@ -684,11 +684,11 @@ async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classL
   if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
   $("offH").textContent=all?"✓ Hadith saved":have?"Continue saving hadith":"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
-async function offQuran(){if(!isPWA()||stNoCache()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
+async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
-async function offHadith(resync){if(OFF.busy)return;if(stNoCache()){offRefresh("saving is switched off (Storage & data → Don’t keep downloads)");return}
+async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -3759,9 +3759,9 @@ const ST_DL=[
  {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop()},
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
-  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"&&c!=="cfg-v1"]],ok:h=>h("rt")},
+  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
-  parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"||c==="cfg-v1"]],ok:h=>h("shell"),keep:1}];
+  parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah bookmarks",k=>k==="bookmarks"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
@@ -3787,7 +3787,7 @@ function stCard(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,t
     pwaOnly=G.pwa&&!isPWA(),ok=G.ok(has,cnt),any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${stNoCache()?"":G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <div class="row2">${G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
@@ -3801,8 +3801,6 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <div class="panel" id="stNc"><label class="stnc"><input type="checkbox" id="stNcC"${stNoCache()?" checked":""}> <b>🚫 Don’t keep downloads on this phone</b></label>
-    <p class="small" style="margin:4px 0 0">${stNoCache()?"On: nothing new is saved. The app needs internet, and the checker, voice and smart search download their models again each time you open the app. Your bookmarks and settings are still kept.":"Off: models, hadith and Quran files are kept after the first download so they open fast and work offline."}</p></div>
    <h2 class="hjh">Downloads</h2><div id="stDl"><p class="small">Measuring the saved files…</p></div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
@@ -3833,19 +3831,8 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
     if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after(pk);await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
-/* “Don't keep downloads”: localStorage st-nocache for the page + a marker in Cache cfg-v1 that the service worker and the model workers read */
-function stNoCache(){return store.get("st-nocache")===true}
-async function stNcMark(on){try{const c=await caches.open("cfg-v1");if(on)await c.put("/__nocache",new Response("1"));else await c.delete("/__nocache")}catch(e){}
-  try{const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(sw)sw.postMessage({type:"nocache",on:!!on})}catch(e){}}
-async function stNcSet(on){store.set("st-nocache",on);await stNcMark(on);
-  if(on){try{for(const c of await caches.keys())if(!["cfg-v1","nt-v1","adhan-v1"].includes(c))await caches.delete(c)}catch(e){}   /* the reminder plan and a chosen adhan stay: reminders need them */
-    ST_DL.forEach(G=>{if(G.after&&G.id!=="adhan")try{G.after()}catch(e){}})}   /* everything deleted goes back to its default choice */
-  if(location.hash==="#storage")renderStorage();const m=$("stNc");if(m)m.insertAdjacentHTML("beforeend",`<p class="small" role="status" style="margin:6px 0 0">${on?"Done: saved files deleted, nothing new will be kept.":"Done: downloads will be kept again from now on."}</p>`)}
-document.addEventListener("change",e=>{if(e.target.id!=="stNcC")return;const on=e.target.checked;
-  if(!on){stNcSet(false);return}
-  e.target.checked=false;colAsk("Don’t keep downloads?","This deletes what is saved now (models, saved hadith, Quran files and the app’s offline copy) and keeps nothing new. The app will need internet, and the checker, voice and smart search download their models again each time you open the app. Your bookmarks, notes and settings stay. A chosen adhan sound and the reminder plan stay too, because reminders need them.","Don’t keep downloads",()=>stNcSet(true))});
-if(stNoCache())stNcMark(true);   /* e.g. after importing a backup that has it on */
-
+/* the “Don't keep downloads” switch was removed: clear what a phone that tried it still has */
+try{localStorage.removeItem("st-nocache");caches.delete("cfg-v1")}catch(e){}
 /* home banner: how much the app uses on this phone */
 async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navigator.storage.estimate();if(q&&q.usage)e.textContent=`${stMB(q.usage)} used on this phone · downloaded models, saved hadith, bookmarks, backup and reset.`}catch(x){}}
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
