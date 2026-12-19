@@ -1,0 +1,11 @@
+{
+ "model": "Xenova/multilingual-e5-base (onnx/model_quantized.onnx, int8)",
+ "model_sha256": "df7a9a29309e3ad491e1783adf8baee710262cc06079c7cbab63c630277fac94",
+ "dim": 768,
+ "maxlen": 256,
+ "prefix": "passage: ",
+ "pooling": "mean, L2",
+ "isnad": "Arabic/Urdu leading isnad cut with strip_isnad (scripts/make_hadith_emb.py)",
+ "rows": "ids.json order (same as app index 20261219k)",
+ "built": "2026-12-19"
+}

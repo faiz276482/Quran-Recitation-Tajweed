@@ -91,7 +91,8 @@ All hadith were embedded with e5-base (768 dims, ~66 min on 2 CPUs) and the same
 Meaning alone (keyword part off): base is no better in English (top 10: 994 vs 978 over tests 1–3 for small vs base) but better
 for Urdu / Roman Urdu (Roman Urdu top 10: 17 → 26); in the real app the keyword match and Roman Urdu conversion already close
 that gap. Base would cost ~145 MB more download, ~2× index (~95 MB) and ~3× the work per search on the phone. **Decision: keep
-the small model, no model switch.** (Settings were tuned on the small model; retuning might give base a little, not enough to
+the small model, no model switch.** The e5-base index, the test sets and the study scripts are kept (not used) in
+`archive/smart-search-study-2026-12-19/` in case this is revisited. (Settings were tuned on the small model; retuning might give base a little, not enough to
 change this.)
 
 ## Ideas tried and dropped
