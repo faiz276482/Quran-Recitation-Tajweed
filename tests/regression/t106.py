@@ -10,7 +10,8 @@ def run(pg,q):
     pg.fill("#hssQ",q); pg.click("#hssGo")
     pg.wait_for_function("document.querySelector('#hssR .hssk') || /failed|offline/i.test(document.querySelector('#hssSt').textContent)",timeout=900000)
     pg.wait_for_timeout(300)
-    return [e.inner_text() for e in pg.query_selector_all("#hssR .hssk")]
+    # one line per result: its label line + the "📚 also in" list (the same hadith in other books counts as found)
+    return pg.evaluate("""[...document.querySelectorAll('#hssR > .hssk')].map(p=>{let t=p.innerText,n=p.nextElementSibling;while(n&&!n.classList.contains('hssk')){if(n.classList.contains('hssalso'))t+=' · '+n.querySelector('summary').innerText.split(': ').slice(1).join(': ');n=n.nextElementSibling}return t})""")
 def has(lines,k,labels): return any(re.search(r"(^|[ .·])"+re.escape(x)+r"($|[ ·—])",l) for l in lines[:k] for x in labels)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block"); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
@@ -42,6 +43,12 @@ with sync_playwright() as p:
     pg.click("#hssR [data-hbm]"); pg.wait_for_timeout(2500)
     ok(len(pg.query_selector_all("#hssR .hd"))==20 and pg.input_value("#hssQ").startswith("a woman"),"results and query kept after a bookmark re-renders the page")
     pg.click("#hssR [data-hbm]"); pg.wait_for_timeout(1500)   # undo the bookmark
+    r=run(pg,"Bilal calls the adhan at night so keep eating until Ibn Umm Maktum calls")
+    a=pg.query_selector("#hssR > details.hssalso")
+    ok(a is not None and has(r,1,["Muslim 2538","Tirmidhi 203","Nasāʾī 639","Nasāʾī 637","Bukhari 617","Bukhari 1918"]),"repeats grouped: the Bilal hadith is first, other books listed under 📚 also in")
+    if a:
+        a.click(); pg.wait_for_function("document.querySelector('#hssR > details.hssalso .hssalsoB .hd')",timeout=120000)
+        ok(len(pg.query_selector_all("#hssR > details.hssalso .hssalsoB .hd"))>=1 and re.search("Ṣaḥīḥ|Ḍaʿīf|Ḥasan|ṣaḥīḥ|ḍaʿīf|ḥasan",pg.inner_text("#hssR > details.hssalso .hssalsoB .hd")) is not None,"📚 also in opens each copy as its own full card with its grading")
     ctx.set_offline(True)
     r=run(pg,"the best of you are those who learn the Quran and teach it")
     ok(has(r,5,["Bukhari 5027","Bukhari 5028"]),"offline: the search itself still runs (model kept on the phone) "+str([x[:30] for x in r[:5]]))

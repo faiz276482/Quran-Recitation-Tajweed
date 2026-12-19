@@ -15,6 +15,7 @@ The text is the text THE APP SHOWS, with the app's own corrections applied first
   * English: hadith-api with HB_ENPATCH applied; NOT used where HB_ENBAD / HB_ENFIX say it is wrong or missing, nor for
     EN_STRAY (English that carries a sentence from another hadith, see CLAUDE.md);
   * Urdu: hadith-api only.
+For the meaning vectors the Arabic and Urdu chains of narrators are left out (strip_isnad); keywords keep the full text.
 The app's AI-written translations ARE indexed (owner's decision, 2026-12-19: they were reviewed by a second AI pass):
 HB_ENFIX English where the hadith-api English is wrong or missing, and static/data/hadith-ai-ur Urdu where the dataset has
 no Urdu. The card still shows them behind their 🤖 label. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
@@ -125,6 +126,40 @@ def corpus(api):
         out[b] = rows
         print(b, len(rows), "ar", sum(1 for r in rows if r[1]), "en", sum(1 for r in rows if r[2]), "ur", sum(1 for r in rows if r[3]), flush=True)
     return out
+
+
+# ── the chain of narrators (isnād) is left out of the MEANING vectors only (it dilutes what the hadith says); the keyword
+# index and everything the app shows keep the full text, isnād included. Only leading segments that are plainly chain
+# ("حدثنا فلان،", "عن فلان،", "ہم سے فلاں نے بیان کیا،") are cut; at the first segment with any content the cut stops.
+MK = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200f\u200e]")  # marks + direction marks, for matching only
+AR_CH=re.compile(r"^\s*(و?(قال|قالا|قالوا)\s+)?(ح\s+)?و?(حدثنا|حدثني|حدثناه|حدثنيه|أخبرنا|أخبرني|اخبرنا|اخبرني|أنبأنا|انبأنا|نبأنا|عن|سمعت|حدثه|أخبره|اخبره|حدثهم)\b")
+AR_CONTENT=re.compile(r"(^|\s)(قال|قالت|يقول|تقول|أن|أنه|أنها|ان|انه|إن|كنا|كان|كانت|سئل|سأل|رأيت|جاء|أتى|دخل|خرج|فقال|يا)(\s|$)")
+UR_CH=re.compile(r"^\s*(اور\s+)?(کہا\s+(کہ\s+)?)?(ہم\s+سے|مجھ\s+سے|ان\s+سے|انہوں\s+نے|اُن\s+سے|ہمیں|مجھے|انہیں|نیز)")
+UR_END=re.compile(r"(بیان\s+کیا|بیان\s+کی|خبر\s+دی|روایت\s+کی|حدیث\s+بیان|نے)\s*$")
+def strip_isnad(t, lang):
+    """the matn without the leading chain of narrators; the text itself is never changed, only a prefix cut"""
+    if lang == "ar":
+        plain = MK.sub("", t)
+        segs = re.split(r"(?<=[،,])", plain); cut = 0
+        for s in segs:
+            body = AR_CH.sub("", s, count=1)
+            if AR_CH.match(s) and len(s) < 90 and len(body.split()) <= 7 and not AR_CONTENT.search(body): cut += len(s)
+            else: break
+        if cut == 0: return t
+        # map the cut back to the original (marked) text: count unmarked characters
+        n = 0
+        for i, ch in enumerate(t):
+            if not MK.match(ch): n += 1
+            if n > cut: rest = t[i:]; break
+        else: return t
+    else:
+        segs = re.split(r"(?<=[،,])", t); cut = 0
+        for s in segs:
+            if UR_CH.match(s) and UR_END.search(s.rstrip("،, ")) and len(s) < 110: cut += len(s)
+            else: break
+        rest = t[cut:]
+    rest = rest.strip(" ،,")
+    return rest if len(rest) >= 20 else t
 
 
 def embed(texts, sess, tok, bs=32):
@@ -267,7 +302,7 @@ def main():
         have = [i for i, (_, r) in enumerate(rows) if r[li]]
         print(lang, len(have), "texts", flush=True)
         V = np.zeros((len(rows), 384), np.float32)
-        if have: V[have] = embed([rows[i][1][li] for i in have], sess, tok)
+        if have: V[have] = embed([strip_isnad(rows[i][1][li], lang) if lang in ("ar", "ur") else rows[i][1][li] for i in have], sess, tok)
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
