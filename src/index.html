@@ -8263,11 +8263,15 @@ const state=(t,h)=>{$("micState").textContent=t;if(h!=null)$("micHint").textCont
 /* full-screen “checking” card while a recitation is being judged */
 let jovOn=false;
 const CHKRUN={stopped:false,on:false};   /* the one final check that is running now (any mode): ■ Stop checking sets .stopped and ends the checker */
-function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h);$("jovStop").classList.remove("hide")}
+/* ONE full-screen card (#jov) with ONE ■ Stop button, shared: the recitation checker (chkBegin) and smart hadith search
+   (hssRun) each register what Stop does and its label with jovStopBtn; jovHide clears it */
+let JOVSTOP=null;
+function jovStopBtn(label,fn){JOVSTOP=fn;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
+function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow)}
 function chkStopNow(){if(!CHKRUN.on)return;CHKRUN.stopped=true;engStop("stopped")}
-function jovShow(t,h){jovOn=true;$("jov").classList.remove("hide");jovText(t,h)}
+function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");jovText(t,h)}
 function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$("jovS").textContent=h}
-function jovHide(){CHKRUN.on=false;jovOn=false;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
+function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
 function busyStart(label){const id=++BUSY.id;BUSY.m.set(id,label);busyDraw();let done=false;return ()=>{if(done)return;done=true;BUSY.m.delete(id);busyDraw()}}
@@ -9863,17 +9867,21 @@ async function hssRuShow(){const e=$("hssRu"),q=($("hssQ")||{value:""}).value.tr
   e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="hssRuOff">search my words as typed</a>`:""}
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));
-  w.onmessage=({data:m})=>{if(m.type==="progress"){if(m.net)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`)}
-    else if(m.type==="stage")hssSt(m.text);
+  w.onmessage=({data:m})=>{if(m.type==="progress"){if(m.net)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`,"Only the first time. Stopping now means it starts again from the beginning next time.")}
+    else if(m.type==="stage")hssSt(m.text,"Runs on your phone — nothing is uploaded.");
     else if(m.id&&HSS.cb[m.id]){const f=HSS.cb[m.id];delete HSS.cb[m.id];f(m)}
     else if(m.type==="error")hssSt("Smart search failed: "+m.text)};
   w.onerror=e=>{hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t){const e=$("hssSt");if(e)e.textContent=t}
+function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
+/* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
+function hssStop(){if(!HSS.busy)return;HSS.stopped=true;HSS.tok++;try{HSS.ac&&HSS.ac.abort()}catch(e){}
+  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
+  HSS.jov=false;jovHide();HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false;hssSt("Stopped. Tap Search to try again.")}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
-function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
-    hssSt("Loading the search index…");
+function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return bin?r.arrayBuffer():r.json()};
+    hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
     const [ids,ar,en,ur,len,kwt,kwb,links,same]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1)]);
     const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same]);
     if(m.type==="error")throw new Error(m.text);
@@ -9896,16 +9904,19 @@ function hssMount(){const q=$("hssQ");if(!q)return;
   if(HSS.res){const n=HSS.shown;HSS.shown=0;return hssMore(n||10)}}
 async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hssB")||{value:""}).value;
   if(!q){hssSt("Type a few words you remember of the hadith first.");return}
-  if(HSS.busy)return;HSS.busy=true;HSS.text=q;HSS.only=only;const tok=++HSS.tok,go=$("hssGo");if(go)go.disabled=true;
+  if(HSS.busy)return;HSS.busy=true;HSS.stopped=false;HSS.text=q;HSS.only=only;const tok=++HSS.tok,go=$("hssGo");if(go)go.disabled=true;
+  HSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching hadith");jovStopBtn("■ Stop searching",hssStop);
   try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
     $("hssR").innerHTML="";const Q=await hssQuery(q);await hssIndex();hssSt("Searching…");
+    hssSt("Searching…","Comparing with every hadith in the app.");
     const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null});if(tok!==HSS.tok)return;
+    HSS.jov=false;jovHide();
     if(m.type==="error")throw new Error(m.text);
     HSS.res=m.res;HSS.shown=0;
     hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+"Closest by meaning first. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
     await hssMore(10)}
-  catch(e){hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
-  finally{HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}
+  catch(e){if(HSS.stopped||tok!==HSS.tok)return;HSS.jov=false;jovHide();hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
+  finally{if(tok===HSS.tok){if(HSS.jov){HSS.jov=false;jovHide()}HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}}
 /* results are the app's own hadith cards (hCard), loaded through the same chapter files as the reader, so corrections, gradings and warnings all show */
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;
@@ -13500,7 +13511,7 @@ async function hzRunJudge(run,recheck,nextMsg){
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   if(DEVM)devSnap();nextMsg()}
-$("jovStop").addEventListener("click",chkStopNow);
+$("jovStop").addEventListener("click",()=>{if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
   hzRunJudge(r,true)};
