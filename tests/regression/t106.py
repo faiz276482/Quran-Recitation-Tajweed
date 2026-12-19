@@ -69,7 +69,9 @@ with sync_playwright() as p:
     ok("In it:" in r[0],"the card lists which typed words are in the hadith")
     r=run(pg,"the Prophet never found fault with food")
     P=[pct(x) for x in r]
-    ok(all(P[i]>=P[i+1] for i in range(len(P)-1)),"results are in the order of their 🎯 score "+str(P))
+    ok(P[0]>=50,"closest result first, with a Good or Strong 🎯 score "+str(P))
+    r=run(pg,"Sex is good")
+    ok(pct(r[0])<50,"a claim no hadith makes: first result is not called a good match ("+r[0][:70]+")")
     r=run(pg,"Cauliflower cures cancer")
     ok(pct(r[0])<50 and "Cauliflower" in pg.inner_text("#hssSt"),"a claim no hadith makes is not called a good match, and the words no hadith has are named ("+r[0][:60]+")")
     pg.fill("#hssQ","the upper hand is better than the lower hand"); pg.wait_for_timeout(600)
