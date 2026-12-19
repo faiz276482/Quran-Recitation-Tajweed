@@ -66,7 +66,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   group with its parts `[key, name, test(cache, url, path)]` (an entry belongs to the FIRST part that claims it; `other` and `app` catch the rest),
   `ok` (✓ saved), `dl` (engineReady / arReady / hssIndex + init / offHadith / offQuran), `busy`, `after`. Sizes are measured per cached file
   (`stScan`). `ST_MINE` = kinds of localStorage data (deleting one reloads the page). The Backup panel is shared with the home one (`data-bk`,
-  `.bkinfo`, `.bkmsg`, `bkMsg`). Reset (`stResetAll`) clears localStorage, every cache, IndexedDB and the service worker (needs internet).
+  `.bkinfo`, `.bkmsg`, `bkMsg`). Reset (`stResetAll`) clears localStorage, every cache, IndexedDB and the service worker (needs internet). **Don’t keep downloads** (`#stNcC`, `stNoCache` / `stNcSet`): localStorage `st-nocache` + marker `/__nocache` in Cache `cfg-v1`; `static/sw.js` (`noCache`, `go`) and the three model workers (`NOC`) then save nothing; turning it on deletes every cache except `cfg-v1`, `nt-v1`, `adhan-v1`. Any NEW place that saves to Cache Storage must check it.
   **A new model, cache or saved file kind must get a part in `ST_DL`; a new localStorage kind worth deleting on its own, a row in `ST_MINE`.** Test: `t107`.
 - **Recitation checker:** inline workers `js-worker` / `js-hear`; `MODELS` (std int8 / high fp32), `chkQ()`,
   `micOpts()` (raw mic by default), `mkResampler()`; hifz practice `HZ`, `hzStart/hzStop`, mode switch `.mswitch`; a recording stops at 10 āyāt / ~60 words, then

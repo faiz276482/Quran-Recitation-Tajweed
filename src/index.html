@@ -100,7 +100,7 @@ summary.hist{list-style:none;gap:8px}summary.hist::-webkit-details-marker{displa
 .stg{margin:10px 0}.stgh{display:flex;gap:10px;align-items:flex-start}.stgh .stem{font-size:24px;line-height:1.2}.stgh b{display:block;font-size:15.5px}.stgh small{display:block;color:var(--mute);font-size:12.5px;line-height:1.35}
 .stgh>span:nth-child(2){flex:1;min-width:0}.stsz{margin-left:auto;white-space:nowrap;font-size:14px}.stparts{list-style:none;padding:0;margin:8px 0}.stparts li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13.5px}
 .stparts li>span:nth-child(2){margin-left:auto;white-space:nowrap;color:var(--mute)}.stparts li.stno{opacity:.6}.stparts button{min-width:0;padding:2px 9px}
-.stg .row2 button{min-width:0}.stmsg{margin:6px 0 0}.stdanger{background:#a33;color:#fff;border-color:#a33}
+.stnc{display:flex;gap:8px;align-items:center}.stnc input{width:20px;height:20px}.stg .row2 button{min-width:0}.stmsg{margin:6px 0 0}.stdanger{background:#a33;color:#fff;border-color:#a33}
 
 .hjc{text-align:center}.hjw{font-size:15px;display:flex;justify-content:center;gap:10px;align-items:baseline}.hjm{font-size:38px;line-height:1.5;color:var(--acc)}.hjd{font-size:22px;font-weight:700;margin:2px 0}
 #toolView input[type=date],#toolView input[type=number],#toolView select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);color:var(--ink)}
@@ -1913,10 +1913,11 @@ const WHEELS = [["quran-transcript", "0.7.1"], ["xmltodict", "1.0.6"]];
 importScripts(ORTD + "ort.min.js", PYO + "pyodide.js");
 /* keep every part of the checker (Python runtime, its packages, the model runner) on the phone:
    cache-first for files from the Pyodide and ONNX Runtime folders, so a reload doesn't download them again */
+const NOC = () => caches.open("cfg-v1").then(c => c.match("/__nocache")).then(r => !!r).catch(() => false); // “Don’t keep downloads” (Storage & data)
 const _fetch = self.fetch.bind(self), KEEP = [PYO, ORTD];
 self.fetch = async (input, init) => {
   const url = typeof input === "string" ? input : (input && input.url) || String(input);
-  if (!KEEP.some(p => url.startsWith(p))) return _fetch(input, init);
+  if (!KEEP.some(p => url.startsWith(p)) || await NOC()) return _fetch(input, init);
   try {
     const c = await caches.open("tajweed-v1"), hit = await c.match(url);
     if (hit) return hit;
@@ -1957,7 +1958,7 @@ function report(label, got, total, cached) {
   post({ type: "progress", got: g, total: t, label, cached: !fromNet });
 }
 async function getBytes(url, label, guess) {
-  let cache = null; try { cache = await caches.open("tajweed-v1"); } catch (e) {}
+  let cache = null; try { cache = (await NOC()) ? null : await caches.open("tajweed-v1"); } catch (e) {}
   if (cache) { const hit = await cache.match(url); if (hit) { post({ type: "stage", text: "Loading the recitation checker from this phone…" }); const b = new Uint8Array(await hit.arrayBuffer()); report(label, b.length, b.length, true); return b; } }
   const r = await fetch(url); if (!r.ok) throw new Error(label + " download failed (" + r.status + ")");
   const total = +r.headers.get("content-length") || guess || 0, rd = r.body.getReader(), parts = []; let got = 0;
@@ -1969,7 +1970,7 @@ async function getBytes(url, label, guess) {
 }
 async function wheelUrl(name, ver) {
   const key = "wheel:" + name + "@" + ver;
-  let cache = null; try { cache = await caches.open("tajweed-v1"); const h = await cache.match("https://local/" + key); if (h) return await h.text(); } catch (e) {}
+  let cache = null; try { cache = (await NOC()) ? null : await caches.open("tajweed-v1"); const h = await cache.match("https://local/" + key); if (h) return await h.text(); } catch (e) {}
   const j = await (await fetch(`https://pypi.org/pypi/${name}/${ver}/json`)).json();
   const u = j.urls.find(x => x.packagetype === "bdist_wheel").url;
   if (cache) try { await cache.put("https://local/" + key, new Response(u)); } catch (e) {}
@@ -7173,6 +7174,7 @@ onmessage = async ({ data: m }) => {
   }
 }</script>
 <script type="text/plain" id="js-tts">
+const NOC = () => caches.open("cfg-v1").then(c => c.match("/__nocache")).then(r => !!r).catch(() => false); // “Don’t keep downloads” (Storage & data)
 /* natural Arabic voice: Piper "Kareem" (MIT) run on the phone — espeak-ng phonemizer (WASM) + ONNX Runtime */
 const ORTD = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 const PW = "https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/";
@@ -7188,7 +7190,7 @@ function report(label, got, total, cached) {
   postMessage({ type: "progress", got: g, total: t, cached: !fromNet });
 }
 async function getBytes(url, label, guess) {
-  let cache = null; try { cache = await caches.open("tajweed-v1"); } catch (e) {}
+  let cache = null; try { cache = (await NOC()) ? null : await caches.open("tajweed-v1"); } catch (e) {}
   if (cache) { const hit = await cache.match(url); if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); report(label, b.length, b.length, true); return b; } }
   report(label, 0, guess);
   const r = await fetch(url); if (!r.ok) throw new Error(label + " download failed (" + r.status + ")");
@@ -7249,10 +7251,11 @@ const HF = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726d
 const FILES = { model: [HF + "onnx/model_quantized.onnx", 118308185], tok: [HF + "tokenizer.json", 17082730] };
 if (typeof importScripts === "function") importScripts(ORTD + "ort.min.js");
 /* keep the model, the tokenizer and the ONNX runtime on the phone (cache-first), like the recitation checker */
+const NOC = () => caches.open("cfg-v1").then(c => c.match("/__nocache")).then(r => !!r).catch(() => false); // “Don’t keep downloads” (Storage & data)
 const _fetch = self.fetch.bind(self), KEEP = [ORTD, HF];
 self.fetch = async (input, init) => {
   const url = typeof input === "string" ? input : (input && input.url) || String(input);
-  if (!KEEP.some(p => url.startsWith(p))) return _fetch(input, init);
+  if (!KEEP.some(p => url.startsWith(p)) || await NOC()) return _fetch(input, init);
   try {
     const c = await caches.open("hsearch-v1"), hit = await c.match(url);
     if (hit) return hit;
@@ -7266,7 +7269,7 @@ const prog = {};
 let fromNet = false;
 async function getBytes(key) {
   const [url, guess] = FILES[key];
-  let cache = null; try { cache = await caches.open("hsearch-v1"); } catch (e) {}
+  let cache = null; try { cache = (await NOC()) ? null : await caches.open("hsearch-v1"); } catch (e) {}
   if (cache) { const hit = await cache.match(url); if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); prog[key] = [b.length, b.length]; report(); return b; } }
   fromNet = true;
   const r = await _fetch(url); if (!r.ok) throw new Error("download failed (" + r.status + ")");
@@ -9203,11 +9206,11 @@ async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classL
   if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
   $("offH").textContent=all?"✓ Hadith saved":have?"Continue saving hadith":"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
-async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
+async function offQuran(){if(!isPWA()||stNoCache()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
-async function offHadith(resync){if(OFF.busy)return;
+async function offHadith(resync){if(OFF.busy)return;if(stNoCache()){offRefresh("saving is switched off (Storage & data → Don’t keep downloads)");return}
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -14162,9 +14165,9 @@ const ST_DL=[
  {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop()},
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
-  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
+  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"&&c!=="cfg-v1"]],ok:h=>h("rt")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
-  parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
+  parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"||c==="cfg-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah bookmarks",k=>k==="bookmarks"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
@@ -14190,7 +14193,7 @@ function stCard(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,t
     pwaOnly=G.pwa&&!isPWA(),ok=G.ok(has,cnt),any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <div class="row2">${stNoCache()?"":G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
@@ -14204,6 +14207,8 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
+   <div class="panel" id="stNc"><label class="stnc"><input type="checkbox" id="stNcC"${stNoCache()?" checked":""}> <b>🚫 Don’t keep downloads on this phone</b></label>
+    <p class="small" style="margin:4px 0 0">${stNoCache()?"On: nothing new is saved. The app needs internet, and the checker, voice and smart search download their models again each time you open the app. Your bookmarks and settings are still kept.":"Off: models, hadith and Quran files are kept after the first download so they open fast and work offline."}</p></div>
    <h2 class="hjh">Downloads</h2><div id="stDl"><p class="small">Measuring the saved files…</p></div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
@@ -14234,6 +14239,19 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
     if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after();await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
+/* “Don't keep downloads”: localStorage st-nocache for the page + a marker in Cache cfg-v1 that the service worker and the model workers read */
+function stNoCache(){return store.get("st-nocache")===true}
+async function stNcMark(on){try{const c=await caches.open("cfg-v1");if(on)await c.put("/__nocache",new Response("1"));else await c.delete("/__nocache")}catch(e){}
+  try{const sw=navigator.serviceWorker&&navigator.serviceWorker.controller;if(sw)sw.postMessage({type:"nocache",on:!!on})}catch(e){}}
+async function stNcSet(on){store.set("st-nocache",on);await stNcMark(on);
+  if(on){try{for(const c of await caches.keys())if(!["cfg-v1","nt-v1","adhan-v1"].includes(c))await caches.delete(c)}catch(e){}   /* the reminder plan and a chosen adhan stay: reminders need them */
+    delete OFFL.rev;store.set("hadith-off",OFFL);if(HSS.w&&!HSS.busy){HSS.w.terminate();HSS.w=null;HSS.idx=null;HSS.kwm=null}}
+  if(location.hash==="#storage")renderStorage();const m=$("stNc");if(m)m.insertAdjacentHTML("beforeend",`<p class="small" role="status" style="margin:6px 0 0">${on?"Done: saved files deleted, nothing new will be kept.":"Done: downloads will be kept again from now on."}</p>`)}
+document.addEventListener("change",e=>{if(e.target.id!=="stNcC")return;const on=e.target.checked;
+  if(!on){stNcSet(false);return}
+  e.target.checked=false;colAsk("Don’t keep downloads?","This deletes what is saved now (models, saved hadith, Quran files and the app’s offline copy) and keeps nothing new. The app will need internet, and the checker, voice and smart search download their models again each time you open the app. Your bookmarks, notes and settings stay. A chosen adhan sound and the reminder plan stay too, because reminders need them.","Don’t keep downloads",()=>stNcSet(true))});
+if(stNoCache())stNcMark(true);   /* e.g. after importing a backup that has it on */
+
 /* home banner: how much the app uses on this phone */
 async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navigator.storage.estimate();if(q&&q.usage)e.textContent=`${stMB(q.usage)} used on this phone · downloaded models, saved hadith, bookmarks, backup and reset.`}catch(x){}}
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
