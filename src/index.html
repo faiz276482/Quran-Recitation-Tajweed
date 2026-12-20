@@ -13652,8 +13652,9 @@ function musLastVis(){return MUS.pg}
 function musTx(s,side){return side==="R"?-MPF.w*(2*s-1):0}
 function musApplyZ(){const f=$("musFlip"),bk=$("musBook");if(!f||!MPF)return;f.style.transform=`translateX(${MZ.tx}px) scale(${MZ.s})`;
   const z=Math.min(1,(1-MZ.s)*2);bk.style.height=Math.ceil(musPH(MUS.pg)*(1-z)+MPF.H*.5*z)+"px"}
-function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.side=side;const s0=MZ.s,t0=MZ.tx,t1=musTx(s,side),st=performance.now(),D=musReduce()?1:dur;
-  return new Promise(res=>{const f=now=>{const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+let MZG=0;   /* zoom generation: a rebuild (another surah) stops a zoom still running from the old book */
+function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.side=side;const g=++MZG,s0=MZ.s,t0=MZ.tx,t1=musTx(s,side),st=performance.now(),D=musReduce()?1:dur;
+  return new Promise(res=>{const f=now=>{if(g!==MZG)return res();const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 /* programmatic turns (buttons, playback): the library only turns by API when "turn by tapping" is allowed, so allow it for that one call */
 function musLibTurn(fn){const st=MPF.pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{fn(MPF.pf)}finally{st.disableFlipByClick=o}}
 function musLibPos(cx,cy){const r=$("musFlip").querySelector(".stf__block").getBoundingClientRect();return {x:(cx-r.left)/MZ.s,y:(cy-r.top)/MZ.s}}
@@ -13662,7 +13663,7 @@ function musOnFlip(li){if(!MPF)return;const N=MPF.N;if(!MPF.two){MUS.pg=musFromL
   MUS.pg=d>0?(ok(Rt)?Rt:L):(ok(L)?L:Rt);musChrome();if(MUS.pg<0||MUS.pg>=N)setTimeout(musLand,250)}
 function musOnState(st){if(MPF&&!MPF.two)musFitH(st!=="read");if(st==="read"&&MPF&&MPF.two&&!MT.drag&&MZ.s<1)setTimeout(()=>{if(MPF&&MPF.pf.getState()==="read"&&!MT.drag)musZoomTo(1,musSide(MUS.pg),260)},30)}
 let musGen=0;
-async function musBuild(){const bk=$("musBook");if(!bk)return;const g=++musGen,P=musPages(),N=P.length,two=musTurnMode()==="spread";
+async function musBuild(){const bk=$("musBook");if(!bk)return;MZG++;const g=++musGen,P=musPages(),N=P.length,two=musTurnMode()==="spread";
   if(MPF){try{MPF.pf.destroy()}catch(e){}MPF=null}
   try{await document.fonts.ready}catch(e){}if(g!==musGen||!bk.isConnected)return;
   if(!bk.clientWidth){setTimeout(()=>{if(g===musGen&&view==="mus")musBuild()},250);return}   /* hidden (still loading / other view): build once it is on screen */
@@ -13700,7 +13701,7 @@ async function musBuild(){const bk=$("musBook");if(!bk)return;const g=++musGen,P
   }catch(e){plain();return}
   MPF={pf,N,two,w:W,H,off,hasNext,hasPrev,hN};
   pf.on("flip",e=>musOnFlip(e.data));pf.on("changeState",e=>musOnState(e.data));
-  if(two){MZ.s=1;MZ.side=musSide(MUS.pg);MZ.tx=musTx(1,MZ.side);musApplyZ()}else{MUS.pg=musFromLiOne(pf.getCurrentPageIndex());musFitH()}
+  if(two){MZG++;MZ.s=1;MZ.side=musSide(MUS.pg);MZ.tx=musTx(1,MZ.side);musApplyZ()}else{MUS.pg=musFromLiOne(pf.getCurrentPageIndex());musFitH()}
   musChrome()}
 /* book height = the page on screen; while a leaf turns, tall enough for both pages */
 function musPH(k){return MPF&&MPF.hN[k]||MPF&&MPF.H||0}
