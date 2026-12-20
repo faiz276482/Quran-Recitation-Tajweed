@@ -2648,6 +2648,8 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"7.1.1",d:"2026-12-20",pr:24,t:"Fix: home screen title squeezed",i:[
+  "The version chip beside ⚙ took half the width and squeezed the app title and subtitle; they have their full width again."]},
  {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
   "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
   "After an update, this window opens once by itself so you can see what’s new.",

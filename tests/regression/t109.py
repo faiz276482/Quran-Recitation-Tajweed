@@ -15,6 +15,8 @@ with sync_playwright() as p:
     ok(pg.evaluate("localStorage.getItem('rel-seen')")=='"'+v[1:]+'"',"…and the version is marked as seen")
     box=pg.locator("#hmVer").bounding_box(); g=pg.locator("#hmCfg").bounding_box()
     ok(abs(box["y"]+box["height"]/2-(g["y"]+g["height"]/2))<6 and box["x"]<g["x"],"chip sits beside the ⚙ icon")
+    tw=pg.evaluate("document.querySelector('#menuView>.top>div').getBoundingClientRect().width")
+    ok(tw>220 and g["x"]+g["width"]>370,"title keeps its width and ⚙ stays at the right edge (title %d px)"%tw)
     pg.click("#hmVer"); pg.wait_for_selector("#relSheet")
     vs=pg.evaluate("[...document.querySelectorAll('#relSheet .rlv h3')].map(h=>h.textContent.match(/v([\\d.]+)/)[1])")
     key=lambda x:tuple(map(int,x.split(".")))
