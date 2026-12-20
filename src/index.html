@@ -13072,62 +13072,62 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"7.2.0",d:"2026-12-20",pr:23,t:"What’s new board",i:[
+ {v:"6.2.0",d:"2026-12-20",pr:23,t:"What’s new board",i:[
   "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
   "After an update, this window opens once by itself so you can see what’s new."]},
- {v:"7.1.0",d:"2026-12-20",pr:22,t:"Bookmark a whole duʿāʾ section",i:[
+ {v:"6.1.0",d:"2026-12-20",pr:22,t:"Bookmark a whole duʿāʾ section",i:[
   "“☆ Bookmark this section” at the top of every duʿāʾ section and guide (Salah, Morning, How to pray …). Tap again to remove.",
   "★ Saved lists your sections first, then single duʿāʾ; saved sections also show a ★ on their card.",
   "Home → Bookmarks lists them too, and Backup keeps them."]},
- {v:"7.0.0",d:"2026-12-19",pr:21,t:"🗄️ Storage & data",i:[
+ {v:"6.0.0",d:"2026-12-19",pr:21,t:"🗄️ Storage & data",i:[
   "A new page, opened from a home banner, shows how much space each download takes: recitation checker models, natural voice, smart search, saved hadith, Quran text, adhan sound and the app itself.",
   "Download or delete each one, whole or a part at a time. Whatever you delete goes back to its default choice.",
   "Delete one kind of your own data at a time (bookmarks, collections, scores, attendance, Tasbīḥ, Zakat, search history, place, settings).",
   "Backup (export / import / copy) is on this page too; importing now keeps a collection’s items and groups.",
   "“Reset the whole app” returns the app to how it was when first opened (asks first).",
   "Fixed: the smart search download now shows its progress like the recitation checker does."]},
- {v:"6.0.0",d:"2026-12-19",pr:20,t:"✨ Smart hadith search",i:[
+ {v:"5.0.0",d:"2026-12-19",pr:20,t:"✨ Smart hadith search",i:[
   "Find a hadith by its meaning: type what you remember in English, Urdu (also Roman Urdu) or Arabic.",
   "Results are the normal hadith cards with their gradings, sorted by a 🎯 match score; the same hadith in other books is grouped under “📚 also in”.",
   "Runs on your phone (one-time download), so it also works offline. Search history with edit and delete."]},
- {v:"5.1.0",d:"2026-12-15",pr:18,t:"Smoother dragging",i:[
+ {v:"4.1.0",d:"2026-12-15",pr:18,t:"Smoother dragging",i:[
   "When you drag collection items or home tiles, the lifted item follows your finger and the others slide into place."]},
- {v:"5.0.1",d:"2026-12-15",pr:17,t:"Fix: text selected while dragging",i:[
+ {v:"4.0.1",d:"2026-12-15",pr:17,t:"Fix: text selected while dragging",i:[
   "A long press to drag a collection item or home tile no longer selects text on phones."]},
- {v:"5.0.0",d:"2026-12-15",pr:16,t:"📁 Collections you can play",i:[
+ {v:"4.0.0",d:"2026-12-15",pr:16,t:"📁 Collections you can play",i:[
   "▶ Play a whole collection in the floating player (pause, stop, speed); each item can repeat 1–99 times; drag to reorder.",
   "Add single āyāt or āyah ranges, not just whole surahs; put items into groups that repeat as a block.",
   "Bismillāh is recited before each surah (never doubled before al-Fātiḥah, none before at-Tawbah).",
   "Removing an item, group or collection asks first."]},
- {v:"4.3.0",d:"2026-12-15",pr:15,t:"Next / previous surah in full view",i:[
+ {v:"3.6.0",d:"2026-12-15",pr:15,t:"Next / previous surah in full view",i:[
   "Buttons under the āyah list in the full-surah view open the previous or next surah."]},
- {v:"4.2.0",d:"2026-12-15",pr:14,t:"Separate transliteration and colour key",i:[
+ {v:"3.5.0",d:"2026-12-15",pr:14,t:"Separate transliteration and colour key",i:[
   "In the reader’s ⚙ settings, transliteration and the colour legend / tajweed notes now have their own switches."]},
- {v:"4.1.0",d:"2026-12-15",pr:13,t:"Āyah jump in every surah",i:[
+ {v:"3.4.0",d:"2026-12-15",pr:13,t:"Āyah jump in every surah",i:[
   "The “Āyah # / Go” row now shows in short surahs too."]},
- {v:"4.0.0",d:"2026-12-15",pr:12,t:"New Quran reader layout",i:[
+ {v:"3.3.0",d:"2026-12-15",pr:12,t:"New Quran reader layout",i:[
   "Top bar with the mode switch and one ⚙ Settings sheet for both views.",
   "Playback speed 0.5×–2× and a new seek bar in the floating player; the playing āyah stays clear of the player.",
   "Full view: Listen / Practise and icons on each āyah; notes open inside the card.",
   "Long-press an icon to see what it does.",
   "Fixed: a word in 4:45 lost a letter while playing; “Practise this word” cut quiet words short."]},
- {v:"3.3.2",d:"2026-12-15",pr:11,t:"Fix: Dorar link shown twice",i:[
+ {v:"3.2.2",d:"2026-12-15",pr:11,t:"Fix: Dorar link shown twice",i:[
   "Cards like Muwaṭṭaʾ 1389 showed “Search on Dorar” twice; now once."]},
- {v:"3.3.1",d:"2026-12-15",pr:9,t:"Fix: attendance percentage",i:[
+ {v:"3.2.1",d:"2026-12-15",pr:9,t:"Fix: attendance percentage",i:[
   "The 30-day attendance % no longer drops while the current prayer’s time is still running."]},
- {v:"3.3.0",d:"2026-12-15",pr:8,t:"Disputed hadith gradings checked",i:[
+ {v:"3.2.0",d:"2026-12-15",pr:8,t:"Disputed hadith gradings checked",i:[
   "93 of 95 hadith where sources disagree on the grading were checked against al-Albānī’s own books and Dorar; cards show what was found and never claim one scholar is right."]},
- {v:"3.2.0",d:"2026-12-14",pr:7,t:"Safer AI translations and Resync",i:[
+ {v:"3.1.0",d:"2026-12-14",pr:7,t:"Safer AI translations and Resync",i:[
   "Every AI-written Urdu translation had a second review; AI text is now hidden until you tap to show it.",
   "Shared hadith carry a warning above each kind of translation.",
   "Duʿāʾ citations fixed; Muslim numbers shown as commonly cited.",
   "Offline: “Resync” updates hadith you already saved."]},
- {v:"3.1.0",d:"2026-12-13",pr:6,t:"Hadith in English and Urdu together",i:[
+ {v:"3.0.0",d:"2026-12-13",pr:6,t:"Hadith in English and Urdu together",i:[
   "English and Urdu show together under the Arabic, each can be hidden.",
   "AI-written Urdu (labelled 🤖) where the data has none; missing Arabic filled from another source with a note.",
   "⚠ Cautions and Google / Dorar links on doubtful gradings.",
   "Attendance: mark a prayer as qaḍāʾ (one tap after its time, double tap = on time)."]},
- {v:"3.0.0",d:"2026-12-10",pr:5,t:"Tasbīḥ, calendars, attendance and your own home screen",i:[
+ {v:"2.1.0",d:"2026-12-10",pr:5,t:"Tasbīḥ, calendars, attendance and your own home screen",i:[
   "New tools: Tasbīḥ counter, Hijri calendar and converter, Ramaḍān calendar.",
   "Namaz: night times (sunset, thirds, midnight), city search, ✅ prayer attendance with streaks.",
   "Home screen: date and weather, today’s prayers, ʿĪd and Ramaḍān greetings; reorder or hide anything with ⚙."]},
