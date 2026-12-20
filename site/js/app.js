@@ -2662,6 +2662,7 @@ const RELEASES=[
   "Page turn (Settings): Two pages — one page in focus; the other page of the open spread slides in, and turning beyond it zooms out to show both pages while the leaf folds — or One page.",
   "Pages turn into the next or previous surah too.",
   "Each page is only as tall as its own text, so short pages leave no empty space below.",
+  "Night mode: Arabic everywhere in the app now uses the Muṣḥaf's gentler colours (warm off-white text, calmer tajweed colours).",
   "🔖 Bookmark a page (listed in Home → Bookmarks) and 📤 share a link that opens that page.",
   "🎨 Tajweed colour key folded away above the pages.",
   "‹ Next surah / Previous surah › buttons; turning past the last page carries on into the next surah.",
