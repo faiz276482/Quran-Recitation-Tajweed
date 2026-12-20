@@ -1015,7 +1015,7 @@ function hssHTML(){return `<div class="panel hss" id="hssD"><div class="hssx"><b
   <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Roman Urdu (“muskurana sadqa hai”) is turned into Urdu script first, using only words found in this app’s Urdu hadith (shown under the box, and you can switch it off); Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. Each result shows a 🎯 match score: how close it is to what you typed (meaning and shared words), not how authentic it is — the grading tells that. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The 🎯 score only says how close a hadith’s topic is to your words — not that a hadith says exactly what you typed (in a test with 100 made-up hadith-like sayings, a quarter found a hadith on the same topic scored 50 % or more), and never how authentic it is: it is the lower of a meaning part and a words part (a hadith must both say something close and use your key words), it weighs your specific words more than common ones, lists which of them are in the hadith, stays at “Related” or below when you type a word no hadith in the app has, and shows 📜 when your words stand in the hadith word for word (its wording, not just its meaning). “Ignore narrator names (stricter)” (being tested) counts only words in the hadith itself for “In it” and the 🎯 score: the chain of narrators is cut off by a rule, not by hand, so a name inside the hadith’s own story still counts, and a few chains are not cut. Your searches are kept in 🕘 Search history on this phone only (✎ edit one, ✕ delete one, or Clear history). The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="e.g. smiling at your brother is charity — or Roman Urdu: muskurana sadqa hai" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <p class="small" id="hssRu" aria-live="polite" style="margin:0 0 6px"></p>
-  <label class="small hssstr"><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}> Ignore narrator names (stricter) <span class="hssstrN">— “In it” and the 🎯 score count only words in the hadith itself, not names in its chain of narrators. Being tested: about ${HSS_KWMMB} MB more to download once.</span></label>
+  <label class="small hssstr"><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}><span class="hssstrT">Ignore narrator names (stricter)</span><span class="hssstrN">“In it” and the 🎯 score count only words in the hadith itself, not names in its chain of narrators. Being tested: about ${HSS_KWMMB} MB more to download once.</span></label>
   <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo">Search</button></div>
   <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p>${hssHistHTML()}<div id="hssR"></div></div>`}
 /* 🕘 search history: localStorage hss-hist = [{q, b (book or ""), t (time)}], newest first, at most 50, one entry per text+book.
@@ -2651,13 +2651,16 @@ const RELEASES=[
  {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
   "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
   "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
-  "Turn pages right-to-left like a real muṣḥaf: swipe right for the next page, left for the previous one. Pages turn like an open muṣḥaf — two pages side by side, the leaf turning over the spine with the next page on its back — or, if you prefer, one page sliding over the other (Settings → Page turn). ‹ Next page sits on the left.",
+  "Turn pages right-to-left like a real muṣḥaf, with a real page curl that follows your finger from the corner: swipe right (or drag the left corner) for the next page, left for the previous one. ‹ Next page sits on the left.",
+  "Page turn (Settings): Two pages — an open muṣḥaf, the later page on the left — or One page.",
+  "🔖 Bookmark a page (listed in Home → Bookmarks) and 📤 share a link that opens that page.",
+  "🎨 Tajweed colour key folded away above the pages.",
   "‹ Next surah / Previous surah › buttons; turning past the last page carries on into the next surah.",
   "▶ plays the chosen qari from any āyah you tap; pages turn by themselves, and Focus dims the other āyāt and follows each word.",
   "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
   "Settings: script, qari, page turn (two pages / one page), focus, tajweed colours and text size.",
   "Text size controls (Arabic, and transliteration / translation) in the settings of every Quran view.",
-  "Also fixed: the version chip squeezed the home screen title."]},
+  "Also fixed: the version chip squeezed the home screen title; the smart hadith search’s “Ignore narrator names” option is laid out clearly."]},
  {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
   "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
   "After an update, this window opens once by itself so you can see what’s new.",
@@ -3018,7 +3021,7 @@ function route0(){
    $("menuView").classList.toggle("hide",!MN);$("bmView").classList.toggle("hide",!BV);$("soonView").classList.toggle("hide",!SV);$("qiblaView").classList.toggle("hide",!QV);
    if(QV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderQibla();return}
    if(MN||BV||SV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-     if(MN){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
+     if(MN){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
      if(BV){$("bmQ").value="";renderBmPage()}if(SV)renderSoon(h.slice(6));return}}
   const SRCP=location.hash==="#sources";$("sources").classList.toggle("hide",!SRCP);
   if(SRCP){["home","surahView","learn","hadithView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);return}
@@ -3039,8 +3042,12 @@ function route0(){
   try{if(ok&&view==="mus"){MUS.sel=-1;renderMus(goA?goA-1:cur)}}catch(e){}
   if(ok&&goA){show(Math.min(AY.length,goA)-1);setTimeout(()=>{let f=false;try{f=view==="full"}catch(e){}const el=f?$("fa"+(goA-1)):$("card");el&&el.scrollIntoView({block:"start"})},60)}else scrollTo(0,0);
 }
-addEventListener("hashchange",route);
-route();
+/* #page-P (or #page-P-S for a page that holds more than one surah): the muṣḥaf page P in the Muṣḥaf view */
+function pageRoute(){const m=location.hash.match(/^#page-(\d{1,3})(?:-(\d{1,3}))?$/);if(!m)return false;const no=Math.min(604,Math.max(1,+m[1]));
+  let s=m[2]?+m[2]:musPageSurah(no);if(s<1||s>114)s=musPageSurah(no);const a=musPageAyah(no,s);
+  try{setView("mus")}catch(e){store.set("view","mus")}location.replace("#surah-"+s+"-"+a);return true}
+addEventListener("hashchange",()=>{if(!pageRoute())route()});
+if(!pageRoute())route();
 
 best=store.get(bestKey())||{};show(Math.min(AY.length-1,Math.max(0,store.get(curKey())||0)));
 /* EXPERIMENTAL full-surah view — delete this block (and the marked HTML above) to revert */
@@ -3078,76 +3085,95 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
   if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"",ns=nextSurah(1),ps=nextSurah(-1);
   const st=MUS.sel>=a&&MUS.sel<=b?MUS.sel:a;
   v.innerHTML=`<div class="musbar"><button class="pri" id="musPlay">${fullOn?"■ Stop":"▶ Play from āyah "+(st+1)}</button><button class="bm" data-qchip></button></div>
-   <div class="musbook" id="musBook">${musPageHTML(MUS.pg,true)}</div>
+   <div class="musacts"><button class="bm" id="musBm" aria-pressed="false">🔖 Bookmark page</button><button class="bm" id="musSh">📤 Share page</button></div>
+   ${COLOURS?musLegend():""}
+   <div class="musbook" id="musBook"></div>
    <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
-  v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}}
-/* one page: frame, header (juz · surah), title + Bismillāh on the surah's first page, ruled lines, page number. ids only on the live page */
-function musPageHTML(k,live){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";let t="";
-  for(let i=a;i<=b;i++)t+=`<span class="ma${live&&fullOn&&i===fullIdx?" now":""}${live&&i===MUS.sel?" sel":""}"${live?` id="ma${i}"`:""} data-i="${i}">${arHTML(i)}</span> `;
-  return `<div class="muspage"${live?` id="musPage"`:""} data-k="${k}"><div class="musfr"><div class="musin"><div class="mushd"><span>Juz ${musJuz(a)}</span><span>${escH(S[1])}</span></div>
+  v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musBuild()}
+/* tajweed colour key for the open surah, folded away above the pages */
+function musLegend(){const used=new Set();AY.forEach((a,i)=>((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1])));
+  const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
+/* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
+function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
+  const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
+  const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
+  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.textContent=(on?"★ Page "+no+" saved":"🔖 Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
+/* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in
+   Home → Bookmarks; a link #page-P opens the Muṣḥaf view on that page (also used for 📤 Share page) */
+function musBms(){const v=store.get("mus-bm");return Array.isArray(v)?v:[]}
+function musBmHas(p){return musBms().some(x=>x.p===p&&x.s===SUR)}
+function musBmToggle(){const P=musPages()[MUS.pg];if(!P)return;const [no,a]=P;let L=musBms();
+  if(L.some(x=>x.p===no&&x.s===SUR))L=L.filter(x=>!(x.p===no&&x.s===SUR));else L.push({p:no,s:SUR,a:a+1,t:Date.now()});store.set("mus-bm",L);musChrome()}
+function musShare(){const P=musPages()[MUS.pg];if(!P)return;const [no,a,b]=P;
+  shareIt({title:"Muṣḥaf page "+no,text:`Quran — muṣḥaf page ${no}: ${SURAHS[SUR-1][1]}, āyāt ${a+1}–${b+1}`,url:location.origin+"/#page-"+no+(SUR!==musPageSurah(no)?"-"+SUR:"")})}
+/* the surah and āyah a muṣḥaf page starts with (or, given a surah on that page, that surah's first āyah on it) */
+function musPageSurah(no){const g=QM.page[no-1];let s=1;while(s<114&&STARTS[s]<g)s++;return s}
+function musPageAyah(no,s){const g=QM.page[no-1],a=STARTS[s-1]+1,b=STARTS[s],e=(no<604?QM.page[no]:STARTS[114]+1)-1;return Math.max(g,a)<=Math.min(e,b)?Math.max(g,a)-STARTS[s-1]:1}
+/* one page: frame, header (juz · surah), title + Bismillāh on the surah's first page, ruled lines, page number */
+function musPageHTML(k){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";let t="";
+  for(let i=a;i<=b;i++)t+=`<span class="ma${fullOn&&i===fullIdx?" now":""}${i===MUS.sel?" sel":""}" id="ma${i}" data-i="${i}">${arHTML(i)}</span> `;
+  return `<div class="muspage" data-k="${k}"><div class="musfr"><div class="musin"><div class="mushd"><span>Juz ${musJuz(a)}</span><span>${escH(S[1])}</span></div>
    ${a===0?`<div class="musttl"><b>${escH(S[1])}</b><span class="arn">${escH(S[2])}</span></div>${SUR!==1&&SUR!==9?`<p class="musbism${ipk}">${ipk?IPK_BISM:BISM}</p>`:""}`:""}
    <p class="musp${ipk}" lang="ar">${t}</p><div class="musft"><span aria-label="Page ${no} of the muṣḥaf" title="Page ${no} of the muṣḥaf">${no}</span></div></div></div></div>`}
-/* page turn, right-to-left like a printed muṣḥaf, shown as an open two-page spread (spine in the middle):
-   NEXT (swipe right / ‹ Next): this page becomes the LEFT page of the spread; its leaf turns over the spine to the right and its back is the
-   next page, which lands on the right; the view then zooms into it. The page after it shows on the left once the leaf has lifted.
-   PREVIOUS (swipe left / Previous ›): this page is the RIGHT page; its leaf turns over to the left, the earlier page on its back.
-   The turn follows the finger; letting go past a third (or a quick flick) finishes it, otherwise it falls back and zooms in again. */
-const MT={on:0};
-const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function musAnim(dur,fn){return new Promise(res=>{const t0=performance.now(),st=now=>{const x=Math.min(1,(now-t0)/Math.max(1,dur)),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;fn(e);x<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)})}
-function musLeafHTML(k){const P=musPages();return k>=0&&k<P.length?musPageHTML(k,false):`<div class="muspage musblank"><div class="musfr"><div class="musin"></div></div></div>`}
+/* page turns: StPageFlip (page-flip 2.0.7 by Nodlik, MIT; static/lib, loaded on first use, then kept offline by the service worker)
+   draws a real page curl from the corner that follows the finger. It reads left-to-right, so the pages are given in REVERSE order:
+   dragging from the left edge to the right (swipe right) turns to the NEXT muṣḥaf page, and an open spread shows the later page on the
+   LEFT, as in a printed muṣḥaf. Settings → Page turn: Two pages (an open spread, default) or One page. Without the library (first visit
+   offline) the page is shown plainly and the buttons still turn it. */
+const MUSLIB="/lib/page-flip-2.0.7.js";let musLibP=null,MPF=null;
+function musLib(){return musLibP||(musLibP=new Promise((res,rej)=>{if(window.St&&window.St.PageFlip)return res(window.St);const s=document.createElement("script");s.src=MUSLIB;s.onload=()=>window.St?res(window.St):rej();s.onerror=()=>{musLibP=null;rej()};document.head.append(s)}))}
 function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
-/* ONE PAGE: the next page slides in from the left (swipe right), the previous one from the right (swipe left), its leading edge curled */
-function musSlideStart(d,k){const bk=$("musBook"),cur=$("musPage");const h=document.createElement("div");h.innerHTML=musPageHTML(k,false);const pg=h.firstElementChild;
-  pg.classList.add("musslide");pg.insertAdjacentHTML("beforeend",`<div class="muscurl ${d>0?"r":"l"}"></div>`);bk.classList.add("turning");bk.append(pg);
-  bk.style.height=Math.max(cur.offsetHeight,pg.offsetHeight)+"px";const T={slide:1,d,k,bk,pg,cur,W:bk.offsetWidth,f:0,zoom:Promise.resolve()};musTurnSet(T,0);return T}
-function musTurnStart(d){const P=musPages(),i=MUS.pg,k=i+d;if(k<0||k>=P.length)return null;const bk=$("musBook"),cur=$("musPage");if(!bk||!cur)return null;
-  if(musTurnMode()==="one")return musSlideStart(d,k);
-  const W=bk.offsetWidth,h0=cur.offsetHeight,sc=h=>`<div class="musscale" style="width:${W}px">${h}</div>`,half=(k2,c)=>`<div class="mushalf ${c}">${sc(musLeafHTML(k2))}</div>`;
-  bk.classList.add("turning");bk.style.height=h0+"px";
-  /* the page under the finger stays in the document (hidden): touch events keep going to it, so the swipe is not lost */
-  bk.insertAdjacentHTML("beforeend",`<div class="musspread" id="musSpread">${d>0?half(i+2,"L")+half(i-1,"R"):half(i+1,"L")+half(i-2,"R")}<div class="musleaf ${d>0?"fromL":"fromR"}"><div class="musface front">${sc(musLeafHTML(i))}</div><div class="musface back">${sc(musLeafHTML(k))}</div></div></div>`);
-  const sp=$("musSpread"),pages=[...sp.querySelectorAll(".muspage")],H=Math.max(h0,...pages.map(x=>x.offsetHeight));
-  cur.style.display="none";pages.forEach(x=>x.style.height=H+"px");sp.querySelectorAll(".mushalf,.musleaf").forEach(x=>x.style.height=H/2+"px");sp.style.height=H/2+"px";
-  const leaf=sp.querySelector(".musleaf"),T={d,k,bk,sp,cur,leaf,fr:leaf.children[0],bkf:leaf.children[1],H,h0,f:0};
-  sp.style.transformOrigin=d>0?"top left":"top right";sp.style.transform="scale(2)";
-  T.zoom=musReduce()?Promise.resolve():musAnim(260,e=>{sp.style.transform=`scale(${2-e})`;bk.style.height=(h0+(H/2-h0)*e)+"px"});
-  T.zoom.then(()=>{sp.style.transform="";bk.style.height=H/2+"px"});return T}
-/* f = 0 … 1: the leaf turns 0 → 180° about the spine (a NEXT leaf on the left swings to the right, a PREVIOUS leaf on the right to the left) */
-function musTurnSet(T,f){if(T.slide){T.f=f=Math.max(0,Math.min(1,f));const x=(1-f)*T.W;T.pg.style.transform=`translateX(${T.d>0?-x:x}px)`;T.cur.style.filter=`brightness(${1-0.18*f})`;return}
-  T.f=f=Math.max(0,Math.min(1,f));const ang=180*f;T.leaf.style.transform=`rotateY(${T.d>0?ang:-ang}deg)`;
-  const sh=Math.sin(Math.PI*f).toFixed(3);T.fr.style.setProperty("--sh",sh);T.bkf.style.setProperty("--sh",sh)}
-async function musTurnEnd(T,done){await T.zoom;const from=T.f,to=done?1:0;
-  if(!musReduce())await musAnim(Math.max(200,(T.slide?420:620)*Math.abs(to-from)),e=>musTurnSet(T,from+(to-from)*e));
-  if(done)MUS.pg=T.k;
-  if(T.slide){T.bk.classList.remove("turning");T.bk.style.height="";renderMus();MT.on=0;return}
-  /* zoom into the page the leaf landed on (NEXT → right page, PREVIOUS → left page), or back into this one */
-  const right=done?T.d>0:T.d<0;T.sp.style.transformOrigin=right?"top right":"top left";
-  if(!musReduce())await musAnim(240,e=>{T.sp.style.transform=`scale(${1+e})`;T.bk.style.height=(T.H/2+(T.H-T.H/2)*e)+"px"});
-  T.bk.classList.remove("turning");T.bk.style.height="";renderMus();MT.on=0}
-function musTurnClean(T){if(T.slide){T.pg.remove();T.cur.style.filter=""}else{T.sp.remove();T.cur.style.display=""}T.bk.classList.remove("turning");T.bk.style.height=""}
+const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* library index of muṣḥaf page k (reversed), and the muṣḥaf page read first (the RIGHT one of a spread) for a library index */
+const musLi=(k,N)=>N-1-k;
+function musFromLi(li,N,two){return two&&li%2===0&&li+1<N?N-2-li:N-1-li}
+function musLastVis(){const N=musPages().length;return MPF&&MPF.two&&MUS.pg+1<N&&musLi(MUS.pg+1,N)%2===0?MUS.pg+1:MUS.pg}
+let musGen=0;
+async function musBuild(){const bk=$("musBook");if(!bk)return;const g=++musGen,P=musPages(),N=P.length,two=musTurnMode()==="spread";
+  if(MPF){try{MPF.pf.destroy()}catch(e){}MPF=null}
+  try{await document.fonts.ready}catch(e){}if(g!==musGen||!bk.isConnected)return;
+  if(!bk.clientWidth){setTimeout(()=>{if(g===musGen&&view==="mus")musBuild()},250);return}   /* hidden (still loading / other view): build once it is on screen */
+  const W=bk.clientWidth;
+  bk.innerHTML=`<div class="musmeasure" style="width:${W}px">${P.map((_,k)=>musPageHTML(k)).join("")}</div>`;
+  const H=Math.ceil(Math.max(...[...bk.querySelectorAll(".musmeasure>.muspage")].map(x=>x.offsetHeight)));
+  const sc=two?0.5:1,pg=k=>`<div class="mpg" data-density="soft"><div class="mpgin" style="width:${W}px;height:${H}px;transform:scale(${sc})">${musPageHTML(k)}</div></div>`;
+  let St=null;try{St=await musLib()}catch(e){}
+  if(g!==musGen||!bk.isConnected)return;
+  if(!St){MPF=null;bk.innerHTML=`<div class="mpgin" style="width:${W}px">${musPageHTML(MUS.pg)}</div>`;musChrome();return}
+  bk.innerHTML=`<div id="musFlip">${P.map((_,k)=>pg(N-1-k)).join("")}</div>`;
+  let pf;try{pf=new St.PageFlip($("musFlip"),{width:W*sc,height:H*sc,size:"stretch",minWidth:two?50:W,   /* one page: below 2 × minWidth the library shows a single page */
+    maxWidth:5000,minHeight:50,maxHeight:9000,autoSize:true,
+    usePortrait:!two,showCover:false,mobileScrollSupport:true,disableFlipByClick:true,clickEventForward:true,swipeDistance:30,
+    flippingTime:musReduce()?1:1500,maxShadowOpacity:.5,drawShadow:true,startPage:musLi(MUS.pg,N),startZIndex:0});
+  pf.loadFromHTML(bk.querySelectorAll(".mpg"))}catch(e){MPF=null;bk.innerHTML=`<div class="mpgin" style="width:${W}px">${musPageHTML(MUS.pg)}</div>`;musChrome();return}
+  MPF={pf,N,two,w:W};
+  pf.on("flip",e=>{MUS.pg=musFromLi(e.data,N,two);musChrome()});
+  MUS.pg=musFromLi(pf.getCurrentPageIndex(),N,two);musChrome()}
+let musRsz=0;addEventListener("resize",()=>{clearTimeout(musRsz);musRsz=setTimeout(()=>{if(view==="mus"&&$("musBook")&&Math.abs(($("musBook").clientWidth||0)-(MPF&&MPF.w||0))>4)renderMus()},300)});
 /* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
-function musSurahGo(d){if(MT.on||live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
-function musGo(d){if(MT.on)return;const P=musPages(),k=MUS.pg+d;if(k<0||k>=P.length){musSurahGo(d);return}const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});musTurnSet(T,0);musTurnEnd(T,true)}
+function musSurahGo(d){if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
+function musGo(d){const P=musPages(),N=P.length;
+  if(d>0&&musLastVis()>=N-1||d<0&&MUS.pg<=0){musSurahGo(d);return}
+  if(!MPF){MUS.pg=Math.max(0,Math.min(N-1,MUS.pg+d));renderMus();return}
+  const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start"});
+  d>0?MPF.pf.flipPrev("top"):MPF.pf.flipNext("top")}
 function musMark(i){const v=$("musView");if(!v)return;
-  if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg){MUS.pg=k;renderMus()}}   /* jumps instantly: the āyah must be on screen at once */
+  if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg&&k!==musLastVis()){   /* turn to the page of the āyah being recited */
+    if(MPF){const li=musLi(k,P.length);musReduce()?MPF.pf.turnToPage(li):MPF.pf.flip(li,"top");MUS.pg=musFromLi(li,P.length,MPF.two);musChrome()}else{MUS.pg=k;renderMus()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
   const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
   const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
-$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
+$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
   if(e.target.closest("#musPlay")){if(fullOn){stopFull();return}const P=musPages()[MUS.pg];const i=MUS.sel>=P[1]&&MUS.sel<=P[2]?MUS.sel:P[1];
     fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1)}});
-/* swipe like a printed muṣḥaf: swipe right for the next page, left for the previous one */
-(()=>{let x0=null,y0=0,t0=0,T=null,lock=0,W=1,edge=0,ex=0;const V=$("musView");
-  V.addEventListener("touchstart",e=>{if(MT.on||!e.target.closest("#musPage"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now();lock=0;T=null;edge=0;W=$("musPage").offsetWidth||1},{passive:true});
-  V.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
-    if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){x0=null;return}lock=1}
-    const d=dx>0?1:-1;edge=0;if(!T||T.d!==d){if(T)musTurnClean(T);T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;edge=d;ex=dx;return}}
-    musTurnSet(T,Math.abs(dx)/(W*0.8))},{passive:true});
-  const end=e=>{if(x0==null)return;x0=null;if(!T){MT.on=0;if(edge&&Math.abs(ex)>W*0.3)musSurahGo(edge);edge=0;return}const fast=(performance.now()-t0)<300&&T.f>0.12;musTurnEnd(T,T.f>0.33||fast);T=null};
-  V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",e=>{if(T){musTurnEnd(T,false);T=null}x0=null},{passive:true})})();
+/* the library turns the pages; a swipe past the last page opens the next surah, past the first page the previous one */
+(()=>{let x0=null,y0=0;const V=$("musView");
+  V.addEventListener("touchstart",e=>{if(!e.target.closest("#musBook"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  V.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+    if(Math.abs(dx)<70||Math.abs(dy)>60)return;const d=dx>0?1:-1,N=musPages().length;if(d>0&&musLastVis()>=N-1||d<0&&MUS.pg<=0)musSurahGo(d)},{passive:true})})();
 /* text size (all reader views): Arabic and translation, 70–200 % */
 const FS_STEPS=[0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.7,2];
 function fsGet(k){const v=+store.get("fs-"+k);return FS_STEPS.includes(v)?v:1}
@@ -3747,12 +3773,14 @@ function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("
   const q=fold(((qv!=null?qv:$("q").value)||"").trim()),list=(mode==="hadith"?[]:[...BMS]).sort((x,y)=>x.s-y.s||x.a-y.a).filter(b=>!q||fold(SURAHS[b.s-1][1]).includes(q)||String(b.s)===q||fold(b.n||"").includes(q));
   const hl=(mode==="quran"?[]:[...HBM]).sort((x,y)=>y.t-x.t).filter(x=>!q||fold(hLabel(x.b,x.n)+" "+x.n+" "+(x.note||"")+" "+(x.s||"")).includes(q));
   const dl=mode==="all"?dFavList().filter(k=>!q||fold(dTitle(k)+" "+dSub(k)).includes(q)):[];
+  const ml=mode==="hadith"?[]:musBms().slice().sort((x,y)=>x.p-y.p||x.s-y.s).filter(x=>!q||fold("page "+x.p+" "+SURAHS[x.s-1][1]).includes(q)||String(x.p)===q);
+  const mRows=ml.map(x=>`<li class="bmrow on"><a href="#page-${x.p}-${x.s}"><span class="badge">📖 ${x.p}</span><span class="nm"><b>Muṣḥaf page ${x.p}</b><span class="small hsnip">${escH(SURAHS[x.s-1][1])} · from āyah ${x.a}</span></span></a><button class="x" data-unmbm="${x.p}:${x.s}" aria-label="Remove bookmark">✕</button></li>`).join("");
   const dRows=dl.map(k=>`<li class="bmrow on"><a href="${dHref(k)}"><span class="badge">${dIco(k,"🤲")}</span><span class="nm"><b>${escH(dTitle(k))}</b><span class="small hsnip">${escH(dSub(k))}</span></span></a><button class="x" data-undua="${escH(k)}" aria-label="Remove bookmark">✕</button></li>`).join("");
-  C.textContent=`${list.length+hl.length+dl.length} bookmark${list.length+hl.length+dl.length===1?"":"s"}`+((k=>k?` · ${k} with notes`:"")(list.filter(b=>b.n).length+hl.filter(x=>x.note).length));
+  C.textContent=`${list.length+hl.length+dl.length+ml.length} bookmark${list.length+hl.length+dl.length+ml.length===1?"":"s"}`+((k=>k?` · ${k} with notes`:"")(list.filter(b=>b.n).length+hl.filter(x=>x.note).length));
   const hRows=hl.map(x=>`<li class="bmrow on"><a href="#hadith-${x.b}-${x.n}"><span class="badge">📜</span><span class="nm"><b>${escH(hLabel(x.b,x.n))}</b>${x.s?`<span class="small hsnip">${escH(x.s)}…</span>`:""}${x.note?`<span class="bmnote">📝 ${escH(x.note)}</span>`:""}</span></a><button class="x" data-unhbm="${x.b}|${x.n}" aria-label="Remove bookmark">✕</button></li>`).join("");
   L.innerHTML=(hl.length&&list.length?`<li class="famh"><b>Āyāt</b></li>`:"")+(list.length?list.map(b=>{const sr=SURAHS[b.s-1],tx=TEXTS[b.s]&&TEXTS[b.s][b.a-1];
-    return `<li class="bmrow on"><a href="#surah-${b.s}-${b.a}"><span class="badge">${b.s}:${b.a}</span><span class="nm"><b>${escH(sr[1])} · āyah ${b.a}</b>${tx?`<span class="snip">${escH(tx.ar)}</span>`:""}${b.n?`<span class="bmnote">📝 ${escH(b.n)}</span>`:""}</span></a><button class="x" data-unbm="${b.s}:${b.a}" aria-label="Remove bookmark">✕</button></li>`}).join(""):"")+(hl.length?(list.length?`<li class="famh"><b>Hadith</b></li>`:"")+hRows:"")+(dl.length?(list.length||hl.length?`<li class="famh"><b>Duʿāʾ</b></li>`:"")+dRows:"")
-    +(list.length||hl.length||dl.length?"":`<li class="empty">No bookmarks yet — open ${mode==="quran"?"an āyah":mode==="hadith"?"a hadith":"an āyah, a hadith or a duʿāʾ"} and tap “☆ Bookmark” or “📝 Note”.</li>`);
+    return `<li class="bmrow on"><a href="#surah-${b.s}-${b.a}"><span class="badge">${b.s}:${b.a}</span><span class="nm"><b>${escH(sr[1])} · āyah ${b.a}</b>${tx?`<span class="snip">${escH(tx.ar)}</span>`:""}${b.n?`<span class="bmnote">📝 ${escH(b.n)}</span>`:""}</span></a><button class="x" data-unbm="${b.s}:${b.a}" aria-label="Remove bookmark">✕</button></li>`}).join(""):"")+(hl.length?(list.length?`<li class="famh"><b>Hadith</b></li>`:"")+hRows:"")+(ml.length?(list.length||hl.length||dl.length?`<li class="famh"><b>Muṣḥaf pages</b></li>`:"")+mRows:"")+(dl.length?(list.length||hl.length||ml.length?`<li class="famh"><b>Duʿāʾ</b></li>`:"")+dRows:"")
+    +(list.length||hl.length||dl.length||ml.length?"":`<li class="empty">No bookmarks yet — open ${mode==="quran"?"an āyah":mode==="hadith"?"a hadith":"an āyah, a hadith or a duʿāʾ"} and tap “☆ Bookmark” or “📝 Note”.</li>`);
 }
 document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("[data-act=newcol]");if(!b)return;$("colForm").classList.remove("hide");$("colName").focus()},true);
 $("colCancel").addEventListener("click",()=>$("colForm").classList.add("hide"));
@@ -3911,6 +3939,7 @@ document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");i
   if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
 document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});
 function bmRefresh(){const h=location.hash;if(h==="#bookmarks")renderBmPage();else if(h==="#hadith-bookmarks")renderHadith();else renderList()}
+$("bmList").addEventListener("click",e=>{const y=e.target.closest("[data-unmbm]");if(y){e.preventDefault();const [p,s2]=y.dataset.unmbm.split(":").map(Number);store.set("mus-bm",musBms().filter(z=>!(z.p===p&&z.s===s2)));renderBmPage();return}});
 $("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]");if(!x)return;e.preventDefault();const s=dFav();s.delete(x.dataset.undua);store.set("dua-fav",[...s]);renderBmPage()});
 function renderBmPage(){renderBookmarks("all",$("bmList"),$("bmCnt"),$("bmQ").value)}
 $("bmQ").addEventListener("input",renderBmPage);
@@ -3988,7 +4017,7 @@ const ST_DL=[
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
-const ST_MINE=[["bm","🔖","Āyah bookmarks",k=>k==="bookmarks"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
+const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
  ["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
