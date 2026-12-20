@@ -2658,7 +2658,7 @@ const RELEASES=[
  {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
   "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
   "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
-  "Turn pages right-to-left like a real muṣḥaf, with a real page curl that follows your finger from the corner: swipe right (or drag the left corner) for the next page, left for the previous one. ‹ Next page sits on the left.",
+  "Turn pages right-to-left like a real muṣḥaf, with a real page curl that follows your finger from the corner: swipe right (or drag the left corner) for the next page, left for the previous one. ‹ Next page sits on the left. Scrolling up and down never turns a page, and a short drag springs back.",
   "Page turn (Settings): Two pages — one page in focus; the other page of the open spread slides in, and turning beyond it zooms out to show both pages while the leaf folds — or One page.",
   "Pages turn into the next or previous surah too.",
   "Each page is only as tall as its own text, so short pages leave no empty space below.",
