@@ -3078,30 +3078,46 @@ function musPageHTML(k,live){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ip
   return `<div class="muspage"${live?` id="musPage"`:""} data-k="${k}"><div class="musfr"><div class="musin"><div class="mushd"><span>Juz ${musJuz(a)}</span><span>${escH(S[1])}</span></div>
    ${a===0?`<div class="musttl"><b>${escH(S[1])}</b><span class="arn">${escH(S[2])}</span></div>${SUR!==1&&SUR!==9?`<p class="musbism${ipk}">${ipk?IPK_BISM:BISM}</p>`:""}`:""}
    <p class="musp${ipk}" lang="ar">${t}</p><div class="musft"><span aria-label="Page ${no} of the muṣḥaf" title="Page ${no} of the muṣḥaf">${no}</span></div></div></div></div>`}
-/* page turn, right-to-left like a printed muṣḥaf: the spine is on the RIGHT. Next page (swipe right / ‹ Next): the left edge of the page is
-   lifted and folded over towards the spine, uncovering the next page from the left. Previous page (swipe left / Previous ›): the earlier
-   page comes back over the spine from the right, its back showing first, then unfolds over this one. The fold follows the finger;
-   letting go past a third (or a quick flick) finishes it, otherwise it falls back. */
+/* page turn, right-to-left like a printed muṣḥaf, shown as an open two-page spread (spine in the middle):
+   NEXT (swipe right / ‹ Next): this page becomes the LEFT page of the spread; its leaf turns over the spine to the right and its back is the
+   next page, which lands on the right; the view then zooms into it. The page after it shows on the left once the leaf has lifted.
+   PREVIOUS (swipe left / Previous ›): this page is the RIGHT page; its leaf turns over to the left, the earlier page on its back.
+   The turn follows the finger; letting go past a third (or a quick flick) finishes it, otherwise it falls back and zooms in again. */
 const MT={on:0};
 const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-function musTurnStart(d){const P=musPages(),k=MUS.pg+d;if(k<0||k>=P.length)return null;const bk=$("musBook"),cur=$("musPage");if(!bk||!cur)return null;
-  const h=document.createElement("div");h.innerHTML=musPageHTML(k,false);const pg=h.firstElementChild,H=Math.max(cur.offsetHeight,0);
-  bk.append(pg);bk.style.height=Math.max(H,pg.offsetHeight)+"px";bk.classList.add("turning");
-  const top=d>0?cur:pg,under=d>0?pg:cur;under.style.zIndex="0";top.style.zIndex="2";
-  const cr=document.createElement("div");cr.className="muscrease";const fl=document.createElement("div");fl.className="musflap";bk.append(cr,fl);
-  const T={d,k,top,under,bk,cr,fl,f:0,W:bk.offsetWidth};T.cr.style.height=under.offsetHeight+"px";T.fl.style.height=top.offsetHeight+"px";return T}
-/* f = 0 … 1 of the turn. X = where the crease is, from the left: next 0 → W, previous W → 0. The page keeps [X, W], the folded part
-   lies on top of [X, 2X] (cut off at the right edge), the page underneath shows in [0, X] */
-function musTurnSet(T,f){T.f=f=Math.max(0,Math.min(1,f));const W=T.W,X=(T.d>0?f:1-f)*W;
-  T.top.style.clipPath=`inset(0 0 0 ${X}px)`;T.fl.style.left=X+"px";T.fl.style.width=Math.max(0,Math.min(X,W-X+40))+"px";T.fl.style.display=X<1?"none":"";
-  T.cr.style.left=(X-70)+"px";T.cr.style.display=X<1||X>W-1?"none":"";T.cr.style.opacity=String(Math.min(1,X/60))}
-function musTurnClean(T){T.cr.remove();T.fl.remove();T.bk.classList.remove("turning");T.bk.style.height="";for(const p of [T.top,T.under]){p.style.clipPath="";p.style.zIndex=""}}
-function musTurnEnd(T,done){const from=T.f,to=done?1:0,t0=performance.now(),dur=musReduce()?1:Math.max(180,520*Math.abs(to-from));
-  const step=now=>{const x=Math.min(1,(now-t0)/dur),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;musTurnSet(T,from+(to-from)*e);if(x<1){requestAnimationFrame(step);return}
-    if(done){MUS.pg=T.k;renderMus()}else{(T.d>0?T.under:T.top).remove();musTurnClean(T)}MT.on=0};
-  requestAnimationFrame(step)}
-function musGo(d){if(MT.on)return;const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});
-  if(musReduce()){MUS.pg=T.k;renderMus();MT.on=0;return}musTurnSet(T,0);musTurnEnd(T,true)}
+function musAnim(dur,fn){return new Promise(res=>{const t0=performance.now(),st=now=>{const x=Math.min(1,(now-t0)/Math.max(1,dur)),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;fn(e);x<1?requestAnimationFrame(st):res()};requestAnimationFrame(st)})}
+function musLeafHTML(k){const P=musPages();return k>=0&&k<P.length?musPageHTML(k,false):`<div class="muspage musblank"><div class="musfr"><div class="musin"></div></div></div>`}
+function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
+/* ONE PAGE: the next page slides in from the left (swipe right), the previous one from the right (swipe left), its leading edge curled */
+function musSlideStart(d,k){const bk=$("musBook"),cur=$("musPage");const h=document.createElement("div");h.innerHTML=musPageHTML(k,false);const pg=h.firstElementChild;
+  pg.classList.add("musslide");pg.insertAdjacentHTML("beforeend",`<div class="muscurl ${d>0?"r":"l"}"></div>`);bk.classList.add("turning");bk.append(pg);
+  bk.style.height=Math.max(cur.offsetHeight,pg.offsetHeight)+"px";const T={slide:1,d,k,bk,pg,cur,W:bk.offsetWidth,f:0,zoom:Promise.resolve()};musTurnSet(T,0);return T}
+function musTurnStart(d){const P=musPages(),i=MUS.pg,k=i+d;if(k<0||k>=P.length)return null;const bk=$("musBook"),cur=$("musPage");if(!bk||!cur)return null;
+  if(musTurnMode()==="one")return musSlideStart(d,k);
+  const W=bk.offsetWidth,h0=cur.offsetHeight,sc=h=>`<div class="musscale" style="width:${W}px">${h}</div>`,half=(k2,c)=>`<div class="mushalf ${c}">${sc(musLeafHTML(k2))}</div>`;
+  bk.classList.add("turning");bk.style.height=h0+"px";
+  /* the page under the finger stays in the document (hidden): touch events keep going to it, so the swipe is not lost */
+  bk.insertAdjacentHTML("beforeend",`<div class="musspread" id="musSpread">${d>0?half(i+2,"L")+half(i-1,"R"):half(i+1,"L")+half(i-2,"R")}<div class="musleaf ${d>0?"fromL":"fromR"}"><div class="musface front">${sc(musLeafHTML(i))}</div><div class="musface back">${sc(musLeafHTML(k))}</div></div></div>`);
+  const sp=$("musSpread"),pages=[...sp.querySelectorAll(".muspage")],H=Math.max(h0,...pages.map(x=>x.offsetHeight));
+  cur.style.display="none";pages.forEach(x=>x.style.height=H+"px");sp.querySelectorAll(".mushalf,.musleaf").forEach(x=>x.style.height=H/2+"px");sp.style.height=H/2+"px";
+  const leaf=sp.querySelector(".musleaf"),T={d,k,bk,sp,cur,leaf,fr:leaf.children[0],bkf:leaf.children[1],H,h0,f:0};
+  sp.style.transformOrigin=d>0?"top left":"top right";sp.style.transform="scale(2)";
+  T.zoom=musReduce()?Promise.resolve():musAnim(260,e=>{sp.style.transform=`scale(${2-e})`;bk.style.height=(h0+(H/2-h0)*e)+"px"});
+  T.zoom.then(()=>{sp.style.transform="";bk.style.height=H/2+"px"});return T}
+/* f = 0 … 1: the leaf turns 0 → 180° about the spine (a NEXT leaf on the left swings to the right, a PREVIOUS leaf on the right to the left) */
+function musTurnSet(T,f){if(T.slide){T.f=f=Math.max(0,Math.min(1,f));const x=(1-f)*T.W;T.pg.style.transform=`translateX(${T.d>0?-x:x}px)`;T.cur.style.filter=`brightness(${1-0.18*f})`;return}
+  T.f=f=Math.max(0,Math.min(1,f));const ang=180*f;T.leaf.style.transform=`rotateY(${T.d>0?ang:-ang}deg)`;
+  const sh=Math.sin(Math.PI*f).toFixed(3);T.fr.style.setProperty("--sh",sh);T.bkf.style.setProperty("--sh",sh)}
+async function musTurnEnd(T,done){await T.zoom;const from=T.f,to=done?1:0;
+  if(!musReduce())await musAnim(Math.max(200,(T.slide?420:620)*Math.abs(to-from)),e=>musTurnSet(T,from+(to-from)*e));
+  if(done)MUS.pg=T.k;
+  if(T.slide){T.bk.classList.remove("turning");T.bk.style.height="";renderMus();MT.on=0;return}
+  /* zoom into the page the leaf landed on (NEXT → right page, PREVIOUS → left page), or back into this one */
+  const right=done?T.d>0:T.d<0;T.sp.style.transformOrigin=right?"top right":"top left";
+  if(!musReduce())await musAnim(240,e=>{T.sp.style.transform=`scale(${1+e})`;T.bk.style.height=(T.H/2+(T.H-T.H/2)*e)+"px"});
+  T.bk.classList.remove("turning");T.bk.style.height="";renderMus();MT.on=0}
+function musTurnClean(T){if(T.slide){T.pg.remove();T.cur.style.filter=""}else{T.sp.remove();T.cur.style.display=""}T.bk.classList.remove("turning");T.bk.style.height=""}
+function musGo(d){if(MT.on)return;const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});musTurnSet(T,0);musTurnEnd(T,true)}
 function musMark(i){const v=$("musView");if(!v)return;
   if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg){MUS.pg=k;renderMus()}}   /* jumps instantly: the āyah must be on screen at once */
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
@@ -3116,8 +3132,8 @@ $("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");
   V.addEventListener("touchstart",e=>{if(MT.on||!e.target.closest("#musPage"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now();lock=0;T=null;W=$("musPage").offsetWidth||1},{passive:true});
   V.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
     if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){x0=null;return}lock=1}
-    const d=dx>0?1:-1;if(!T||T.d!==d){if(T){(T.d>0?T.under:T.top).remove();musTurnClean(T)}T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;return}}
-    musTurnSet(T,Math.abs(dx)/(W*1.05))},{passive:true});
+    const d=dx>0?1:-1;if(!T||T.d!==d){if(T)musTurnClean(T);T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;return}}
+    musTurnSet(T,Math.abs(dx)/(W*0.8))},{passive:true});
   const end=e=>{if(x0==null)return;x0=null;if(!T){MT.on=0;return}const fast=(performance.now()-t0)<300&&T.f>0.12;musTurnEnd(T,T.f>0.33||fast);T=null};
   V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",e=>{if(T){musTurnEnd(T,false);T=null}x0=null},{passive:true})})();
 /* text size (all reader views): Arabic and translation, 70–200 % */
@@ -3130,12 +3146,13 @@ function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[d
 fsApply();
 function musSettings(){const el=csOpen("Settings · Muṣḥaf",`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    ${csQari()}
+   <div class="csr"><span>Page turn</span>${csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode())}</div>
    <label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>
    <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
    ${fsRow("ar","Arabic text size")}
    <p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
   csBindAudio(el);fsBind(el);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;setScript(b.dataset.v);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;if(b.parentNode.dataset.csg==="mt")store.set("mus-turn",b.dataset.v);else setScript(b.dataset.v);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   el.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-musf")){store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}return}
     const c=t.dataset.csc;if(c){const x=$(c);x.checked=t.checked;x.dispatchEvent(new Event("change"))}})}
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;

@@ -191,13 +191,19 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .ma{border-radius:8px;transition:opacity .3s,background-color .3s;cursor:pointer}.ma.now{background:rgba(76,196,150,.22)}.ma.sel{background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
 #musView.foc .ma:not(.now){opacity:.32}
 .musft{display:flex;justify-content:center;margin:6px 0 2px}.musft span{min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border:1.5px solid var(--ink2);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink2);background:var(--paper)}
-/* page fold: the turning page is cut at the crease (clip-path); the part beyond it is folded back over (.musflap = the back of the paper);
-   the page underneath darkens towards the crease (.muscrease) */
-.musbook.turning{overflow:hidden}.musbook.turning>.muspage{position:absolute;top:0;left:0;right:0}
-.musflap{position:absolute;top:0;z-index:3;pointer-events:none;border-radius:6px 2px 2px 6px;
-  background:linear-gradient(to right,light-dark(#0000002e,#0008) 0,light-dark(#ffffff55,#ffffff0d) 18%,#0000 55%,light-dark(#0000001a,#0004) 100%),light-dark(#f4e9cc,#29251e);
-  box-shadow:6px 0 14px -4px light-dark(#0005,#000c)}
-.muscrease{position:absolute;top:0;width:70px;z-index:1;pointer-events:none;background:linear-gradient(to right,#0000,light-dark(#0000003d,#000a))}
+/* page turn = a two-page spread: the page zooms out into an open muṣḥaf (two pages, spine in the middle), one leaf turns over the spine with the
+   next page printed on its back, then the view zooms into the page it lands on. Physical left/right, so the spread is laid out LTR. */
+.musbook.turning{overflow:hidden}
+.musspread{position:relative;display:flex;direction:ltr;transform-origin:top left;perspective:1700px}
+.mushalf{width:50%;overflow:hidden;position:relative}.musscale{transform:scale(.5);transform-origin:top left}
+.musspread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;z-index:4;pointer-events:none;background:linear-gradient(to right,#0000,light-dark(#0000002e,#0009) 46%,light-dark(#0000002e,#0009) 54%,#0000)}
+.musleaf{position:absolute;top:0;width:50%;transform-style:preserve-3d;z-index:3}.musleaf.fromL{left:0;transform-origin:right center}.musleaf.fromR{left:50%;transform-origin:left center}
+.musface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 0 18px light-dark(#0003,#0009)}.musface.back{transform:rotateY(180deg)}
+.musface::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--sh,0);background:linear-gradient(to right,light-dark(#0000004d,#000b),#0000 70%)}.musleaf.fromL .musface.front::after,.musleaf.fromR .musface.back::after{background:linear-gradient(to left,light-dark(#0000004d,#000b),#0000 70%)}
+.musblank .musin{min-height:100%}
+/* one-page turn: the incoming page slides over this one with a curled leading edge (next from the left, previous from the right) */
+.musslide{position:absolute;top:0;left:0;right:0;z-index:2;box-shadow:0 0 22px light-dark(#0004,#000b)}
+.muscurl{position:absolute;top:0;bottom:0;width:54px;pointer-events:none;z-index:5}.muscurl.r{right:0;background:linear-gradient(to right,#0000,light-dark(#ffffff80,#ffffff14) 45%,light-dark(#0000002e,#0008) 80%,light-dark(#00000050,#000c))}.muscurl.l{left:0;background:linear-gradient(to left,#0000,light-dark(#ffffff80,#ffffff14) 45%,light-dark(#0000002e,#0008) 80%,light-dark(#00000050,#000c))}
 .musnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.musnav button{min-height:42px;padding:0 14px}.musnav span{font-size:13px;color:var(--mute);text-align:center}
 .csfs{display:flex;align-items:center;gap:6px}.csfs button{min-width:40px;min-height:36px;padding:0;font-size:18px;font-weight:700}.csfs output{min-width:48px;text-align:center;font-weight:700}
 .fa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px clamp(14px,4vw,24px);margin:0 0 12px;transition:box-shadow .2s}
