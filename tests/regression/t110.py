@@ -41,6 +41,18 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300); r=swipe(-200,steps=(15,-60),end=False); ok(r[1].startswith("translateX(") and not r[1].startswith("translateX(-"),"previous page slides in from the right "+str(r))
     pg.evaluate("()=>{const tg=document.querySelector('#musBook');const T=new Touch({identifier:1,target:tg,clientX:-200,clientY:400});tg.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[T],bubbles:true}))}"); pg.wait_for_timeout(900)
     ok(info()[1]=="Page 2 of the muṣḥaf","…and lands on it")
+    # next / previous surah (muṣḥaf order: Next on the left)
+    t=pg.evaluate("[...document.querySelectorAll('#musPN button')].map(b=>b.innerText.replace(/\\n/g,' '))")
+    ok(len(t)==2 and t[0].startswith("‹ Next surah") and "Imran" in t[0].replace("ʿ","").replace("'","").replace("-","") and t[1].startswith("Previous surah ›"),"Next / Previous surah buttons, Next on the left "+str(t))
+    pg.click('#musPN [data-ms="1"]'); pg.wait_for_timeout(1500)
+    ok(pg.evaluate("location.hash")=="#surah-3" and info()[1]=="Page 50 of the muṣḥaf","‹ Next surah opens Āl ʿImrān at its first page (50) "+str(info()))
+    pg.click('#musPN [data-ms="-1"]'); pg.wait_for_timeout(1500)
+    ok(pg.evaluate("location.hash")=="#surah-2" and info()[1]=="Page 49 of the muṣḥaf","Previous surah opens al-Baqarah at its last page (49) "+str(info()))
+    ok(pg.inner_text('[data-mp="1"]')=="‹ Next surah","on the last page, ‹ Next page becomes ‹ Next surah")
+    pg.click('[data-mp="1"]'); pg.wait_for_timeout(1500); ok(pg.evaluate("location.hash")=="#surah-3","…and turns into the next surah")
+    pg.goto(U+"#surah-2"); pg.wait_for_timeout(1500); pg.evaluate("document.querySelector('.musnav [data-mp]')&&0")
+    while info()[1]!="Page 2 of the muṣḥaf":
+        pg.click('[data-mp="-1"]'); pg.wait_for_timeout(1500)
     # playback with focus
     pg.click("#ma2"); pg.wait_for_timeout(200); ok("āyah 3" in pg.inner_text("#musPlay"),"tapping an āyah sets where ▶ starts")
     pg.evaluate("window.__END=60000;window.__urls.length=0"); pg.click("#musPlay"); pg.wait_for_timeout(400)

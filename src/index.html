@@ -463,9 +463,9 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .musfr::before,.musfr::after,.musin::before,.musin::after{content:"";position:absolute;width:9px;height:9px;background:var(--ink2);transform:rotate(45deg);z-index:1}
 .musfr::before{top:-6px;left:-6px}.musfr::after{top:-6px;right:-6px}.musin::before{bottom:-12px;left:-12px}.musin::after{bottom:-12px;right:-12px}
 .mushd{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink2);margin:0 2px 4px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
-.musttl{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 4px;padding:6px 16px;border:2px solid var(--ink2);border-radius:999px;outline:1px solid var(--ink2);outline-offset:3px;background:color-mix(in srgb,var(--acc) 9%,var(--paper));position:relative}
+.musttl{display:flex;justify-content:center;align-items:center;gap:12px;margin:10px 18px 6px;padding:4px 16px;min-height:40px;box-sizing:border-box;border:2px solid var(--ink2);border-radius:999px;outline:1px solid var(--ink2);outline-offset:3px;background:color-mix(in srgb,var(--acc) 9%,var(--paper));position:relative}
 .musttl::before,.musttl::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--ink2);transform:rotate(45deg)}.musttl::before{left:-9px}.musttl::after{right:-9px}
-.musttl b{font-size:15px}.musttl .arn{font-size:24px}
+.musttl b{font-size:15px;line-height:1.2}.musttl .arn{font-size:22px;line-height:1.3;display:block;margin-top:-2px}
 .musbism{font:calc(clamp(22px,5.6vw,30px)*var(--arfs,1))/2 "Amiri Quran",Amiri,serif;text-align:center;margin:6px 0 0;direction:rtl;border-bottom:1px solid var(--rule)}.musbism.ipk{font-family:"IndoPakWBW","Amiri Quran",serif}
 .musp{--fs:calc(clamp(23px,6vw,32px)*var(--arfs,1));--lh:calc(var(--fs)*2.2);font:var(--fs)/var(--lh) "Amiri Quran",Amiri,serif;direction:rtl;text-align:justify;text-align-last:center;margin:0;word-spacing:.04em;
   background-image:linear-gradient(to bottom,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));background-size:100% var(--lh)}
@@ -486,7 +486,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 /* one-page turn: the incoming page slides over this one with a curled leading edge (next from the left, previous from the right) */
 .musslide{position:absolute;top:0;left:0;right:0;z-index:2;box-shadow:0 0 22px light-dark(#0004,#000b)}
 .muscurl{position:absolute;top:0;bottom:0;width:54px;pointer-events:none;z-index:5}.muscurl.r{right:0;background:linear-gradient(to right,#0000,light-dark(#ffffff80,#ffffff14) 45%,light-dark(#0000002e,#0008) 80%,light-dark(#00000050,#000c))}.muscurl.l{left:0;background:linear-gradient(to left,#0000,light-dark(#ffffff80,#ffffff14) 45%,light-dark(#0000002e,#0008) 80%,light-dark(#00000050,#000c))}
-.musnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.musnav button{min-height:42px;padding:0 14px}.musnav span{font-size:13px;color:var(--mute);text-align:center}
+.musnav button{max-width:42%}#musPN{margin:10px 0 4px}#musPN small{display:block;font-weight:600;font-size:13px;opacity:.85}.musnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.musnav button{min-height:42px;padding:0 14px}.musnav span{font-size:13px;color:var(--mute);text-align:center}
 .csfs{display:flex;align-items:center;gap:6px}.csfs button{min-width:40px;min-height:36px;padding:0;font-size:18px;font-weight:700}.csfs output{min-width:48px;text-align:center;font-weight:700}
 .fa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px clamp(14px,4vw,24px);margin:0 0 12px;transition:box-shadow .2s}
 .fa.now{box-shadow:0 0 0 3px var(--acc)}
@@ -13155,6 +13155,7 @@ const RELEASES=[
   "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
   "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
   "Turn pages right-to-left like a real muṣḥaf: swipe right for the next page, left for the previous one. Pages turn like an open muṣḥaf — two pages side by side, the leaf turning over the spine with the next page on its back — or, if you prefer, one page sliding over the other (Settings → Page turn). ‹ Next page sits on the left.",
+  "‹ Next surah / Previous surah › buttons; turning past the last page carries on into the next surah.",
   "▶ plays the chosen qari from any āyah you tap; pages turn by themselves, and Focus dims the other āyāt and follows each word.",
   "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
   "Settings: script, qari, page turn (two pages / one page), focus, tajweed colours and text size.",
@@ -13559,11 +13560,12 @@ function musJuz(i){const g=STARTS[SUR-1]+1+i;let j=0;for(const s of QM.juz)if(s<
 function musFocus(){return store.get("mus-focus")!==false}
 function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();if(!P.length){v.innerHTML="";return}
   if(i!=null&&i>=0){const k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0)MUS.pg=k}
-  if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";
+  if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"",ns=nextSurah(1),ps=nextSurah(-1);
   const st=MUS.sel>=a&&MUS.sel<=b?MUS.sel:a;
   v.innerHTML=`<div class="musbar"><button class="pri" id="musPlay">${fullOn?"■ Stop":"▶ Play from āyah "+(st+1)}</button><button class="bm" data-qchip></button></div>
    <div class="musbook" id="musBook">${musPageHTML(MUS.pg,true)}</div>
-   <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1?" disabled":""} aria-label="Next page">‹ Next page</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0?" disabled":""} aria-label="Previous page">Previous page ›</button></div>`;
+   <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
+   <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}}
 /* one page: frame, header (juz · surah), title + Bismillāh on the surah's first page, ruled lines, page number. ids only on the live page */
 function musPageHTML(k,live){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";let t="";
@@ -13610,24 +13612,26 @@ async function musTurnEnd(T,done){await T.zoom;const from=T.f,to=done?1:0;
   if(!musReduce())await musAnim(240,e=>{T.sp.style.transform=`scale(${1+e})`;T.bk.style.height=(T.H/2+(T.H-T.H/2)*e)+"px"});
   T.bk.classList.remove("turning");T.bk.style.height="";renderMus();MT.on=0}
 function musTurnClean(T){if(T.slide){T.pg.remove();T.cur.style.filter=""}else{T.sp.remove();T.cur.style.display=""}T.bk.classList.remove("turning");T.bk.style.height=""}
-function musGo(d){if(MT.on)return;const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});musTurnSet(T,0);musTurnEnd(T,true)}
+/* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
+function musSurahGo(d){if(MT.on||live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
+function musGo(d){if(MT.on)return;const P=musPages(),k=MUS.pg+d;if(k<0||k>=P.length){musSurahGo(d);return}const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});musTurnSet(T,0);musTurnEnd(T,true)}
 function musMark(i){const v=$("musView");if(!v)return;
   if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg){MUS.pg=k;renderMus()}}   /* jumps instantly: the āyah must be on screen at once */
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
   const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
   const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
-$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}
+$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
   if(e.target.closest("#musPlay")){if(fullOn){stopFull();return}const P=musPages()[MUS.pg];const i=MUS.sel>=P[1]&&MUS.sel<=P[2]?MUS.sel:P[1];
     fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1)}});
 /* swipe like a printed muṣḥaf: swipe right for the next page, left for the previous one */
-(()=>{let x0=null,y0=0,t0=0,T=null,lock=0,W=1;const V=$("musView");
-  V.addEventListener("touchstart",e=>{if(MT.on||!e.target.closest("#musPage"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now();lock=0;T=null;W=$("musPage").offsetWidth||1},{passive:true});
+(()=>{let x0=null,y0=0,t0=0,T=null,lock=0,W=1,edge=0,ex=0;const V=$("musView");
+  V.addEventListener("touchstart",e=>{if(MT.on||!e.target.closest("#musPage"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now();lock=0;T=null;edge=0;W=$("musPage").offsetWidth||1},{passive:true});
   V.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
     if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){x0=null;return}lock=1}
-    const d=dx>0?1:-1;if(!T||T.d!==d){if(T)musTurnClean(T);T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;return}}
+    const d=dx>0?1:-1;edge=0;if(!T||T.d!==d){if(T)musTurnClean(T);T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;edge=d;ex=dx;return}}
     musTurnSet(T,Math.abs(dx)/(W*0.8))},{passive:true});
-  const end=e=>{if(x0==null)return;x0=null;if(!T){MT.on=0;return}const fast=(performance.now()-t0)<300&&T.f>0.12;musTurnEnd(T,T.f>0.33||fast);T=null};
+  const end=e=>{if(x0==null)return;x0=null;if(!T){MT.on=0;if(edge&&Math.abs(ex)>W*0.3)musSurahGo(edge);edge=0;return}const fast=(performance.now()-t0)<300&&T.f>0.12;musTurnEnd(T,T.f>0.33||fast);T=null};
   V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",e=>{if(T){musTurnEnd(T,false);T=null}x0=null},{passive:true})})();
 /* text size (all reader views): Arabic and translation, 70–200 % */
 const FS_STEPS=[0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.7,2];
