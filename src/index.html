@@ -13163,6 +13163,7 @@ const RELEASES=[
   "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
   "Settings: script, qari, page turn (two pages / one page), focus, tajweed colours and text size.",
   "Text size controls (Arabic, and transliteration / translation) in the settings of every Quran view.",
+  "Tasbīḥ: ⚙ Settings now let you choose the voice (Arabic, Urdu, English) and the qari.",
   "Also fixed: the version chip squeezed the home screen title; the smart hadith search’s “Ignore narrator names” option is laid out clearly."]},
  {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
   "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
@@ -13485,7 +13486,9 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <div class="vt"><button data-tsb="mode" data-m="digital" aria-pressed="${S.mode!=="full"}">Digital counter</button><button data-tsb="mode" data-m="full" aria-pressed="${S.mode==="full"}">Full screen</button></div>
      <label class="small" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-tsb="vib"${S.vib?" checked":""} style="width:22px;height:22px;accent-color:var(--acc)"> Vibrate when you tap (phones that support it)</label>
      <div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><button data-tsb="vtest">📳 Test vibration</button><span class="small" id="tsbVM"></span></div>
-     <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);return}
+     <div style="height:8px"></div>
+     ${dAudioHtml().replace('<details class="panel small dAud">','<details class="panel small dAud" open>')}
+     <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);dAudioBind($("tsbSh"));return}
   if(a==="list"){setTimeout(()=>{const on=document.querySelector("#tsbSh .tsbit.on");if(on)on.scrollIntoView({block:"center"})},40);tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
      ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><span class="tsbih"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</span><span class="tsbar" lang="ar" dir="rtl">${escH(nzd()[x.k].ar)}</span><span class="tsben">${escH(NZ_EN[x.k]||nzd()[x.k].en||"")}</span></button>`).join("")}`).join("")}
