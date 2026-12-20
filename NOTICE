@@ -21,7 +21,8 @@ Notably:
     logic. Licence text: licenses/HisnLabs-tajweed-Apache-2.0.txt
   - quran-transcript (MIT) - tajweed rules engine
   - Tanzil.net (CC BY 4.0) - transliteration; Tanzil asks that its text be
-    used unchanged and credited
+    used unchanged and credited. Muṣḥaf divisions and the Madani page breaks
+    come from Tanzil's Quran metadata via the quran-meta package (MIT)
   - hadith-api by Fawaz Ahmed (public domain; 90 hadith whose Arabic is empty there are filled
     from AhmedBaset/hadith-json, a scrape of Sunnah.com, licence not stated; Sunnah.com itself (licence not
     stated) is cross-checked by program for its hadith grades and 82 an-Nasai Arabic texts, credited on each card; upstream sources per its

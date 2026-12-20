@@ -1,8 +1,8 @@
 
 {
 const SURAHS=JSON.parse(document.getElementById("surahs").textContent);
-/* mushaf divisions (Hafs, from quran-meta): global āyah ids where each rubʿ al-ḥizb / juzʾ starts, sajdah āyāt, rukūʿ ends */
-const QM={"rub":[1,33,51,67,82,99,113,131,149,165,184,196,210,226,240,250,260,270,279,290,308,326,345,368,386,406,426,446,464,479,494,505,517,529,551,567,581,593,607,628,641,656,670,681,696,710,720,736,751,766,778,802,825,848,863,884,900,916,930,940,955,985,1001,1019,1042,1071,1096,1110,1125,1143,1161,1182,1201,1221,1236,1254,1269,1281,1295,1310,1328,1346,1357,1375,1390,1417,1435,1454,1479,1497,1514,1534,1557,1581,1603,1626,1649,1673,1697,1712,1726,1742,1760,1778,1803,1852,1902,1931,1952,1976,1991,2012,2030,2052,2079,2099,2128,2157,2172,2191,2215,2239,2272,2309,2349,2403,2431,2459,2484,2512,2534,2566,2596,2614,2633,2655,2674,2709,2748,2792,2812,2826,2844,2856,2876,2908,2933,2984,3043,3113,3160,3186,3215,3241,3264,3281,3303,3328,3341,3366,3386,3410,3440,3463,3491,3514,3534,3551,3564,3584,3593,3616,3630,3652,3675,3701,3733,3765,3810,3871,3933,3991,4022,4066,4090,4111,4134,4154,4174,4199,4227,4243,4265,4285,4299,4323,4349,4382,4431,4485,4511,4531,4555,4578,4601,4613,4626,4657,4706,4759,4810,4855,4902,4980,5054,5091,5105,5118,5137,5157,5178,5192,5218,5230,5242,5272,5324,5394,5448,5495,5552,5610,5673,5759,5830,5885,5949,6024,6091,6155],"juz":[1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673],"sajda":[1160,1722,1951,2138,2308,2613,2672,2915,3185,3518,3994,4256,4846,5905,6125],"rukuEnd":[7,14,27,36,46,53,66,68,78,89,93,103,110,119,128,136,148,154,159,170,174,183,189,195,203,217,223,228,235,238,242,249,255,260,264,267,273,280,288,290,293,302,313,323,334,347,356,364,373,384,394,402,413,422,436,441,448,464,473,482,493,503,507,515,518,526,535,543,552,563,569,580,584,589,593,597,605,608,619,627,634,645,655,664,669,674,680,688,695,703,712,719,725,735,746,755,762,769,777,784,789,799,809,819,830,839,844,849,859,871,879,883,889,899,910,918,929,933,939,943,954,964,979,985,993,1001,1007,1012,1018,1026,1038,1047,1053,1062,1080,1083,1095,1101,1105,1111,1116,1125,1135,1142,1160,1170,1179,1188,1197,1204,1208,1218,1224,1229,1235,1241,1251,1259,1264,1272,1277,1294,1301,1307,1315,1324,1334,1345,1353,1357,1364,1374,1384,1394,1404,1417,1424,1434,1446,1456,1467,1473,1481,1497,1508,1522,1533,1541,1556,1568,1582,1596,1602,1616,1625,1631,1638,1645,1653,1664,1675,1689,1700,1707,1714,1725,1733,1738,1744,1750,1756,1762,1771,1777,1784,1791,1802,1817,1827,1846,1862,1881,1901,1910,1922,1926,1935,1941,1951,1961,1966,1971,1977,1984,1990,2001,2011,2020,2029,2039,2051,2059,2069,2081,2089,2099,2106,2113,2122,2129,2140,2152,2157,2162,2171,2184,2189,2193,2199,2210,2222,2241,2250,2265,2290,2300,2315,2332,2348,2372,2402,2424,2437,2452,2463,2476,2483,2493,2512,2524,2533,2558,2576,2595,2605,2617,2620,2628,2633,2643,2652,2659,2667,2673,2695,2705,2723,2750,2765,2791,2801,2811,2817,2825,2831,2841,2848,2852,2855,2864,2875,2889,2899,2915,2932,2941,2965,2984,3001,3036,3054,3072,3091,3107,3123,3159,3173,3190,3203,3217,3225,3241,3252,3265,3273,3280,3294,3302,3312,3327,3340,3353,3362,3370,3384,3391,3403,3409,3419,3428,3436,3449,3462,3469,3480,3488,3503,3514,3525,3533,3541,3553,3560,3567,3573,3585,3591,3601,3606,3615,3627,3636,3642,3651,3660,3667,3674,3686,3697,3705,3717,3737,3755,3772,3788,3809,3862,3901,3926,3970,3984,3996,4010,4034,4058,4067,4079,4089,4099,4110,4121,4128,4133,4142,4153,4160,4170,4183,4193,4201,4211,4218,4226,4236,4243,4250,4262,4272,4281,4291,4301,4315,4325,4340,4350,4360,4370,4381,4392,4414,4443,4456,4473,4484,4494,4499,4510,4520,4530,4536,4545,4556,4564,4573,4583,4593,4600,4609,4612,4622,4630,4645,4659,4675,4698,4721,4735,4763,4784,4809,4816,4846,4868,4886,4901,4926,4946,4979,5017,5053,5075,5085,5094,5100,5104,5110,5117,5126,5136,5143,5150,5156,5163,5172,5177,5185,5188,5196,5199,5209,5217,5224,5229,5236,5241,5255,5271,5304,5323,5360,5375,5410,5419,5439,5447,5466,5475,5494,5495,5526,5551,5581,5591,5613,5622,5662,5672,5702,5712,5738,5758,5800,5829,5848,5884,5909,5931,5948,5967,5993,6023,6043,6058,6079,6090,6098,6106,6125,6130,6138,6146,6157,6168,6176,6179,6188,6193,6197,6204,6207,6213,6216,6221,6225,6230,6236]};
+/* mushaf divisions (Hafs, from quran-meta): global āyah ids where each rubʿ al-ḥizb / juzʾ starts, sajdah āyāt, rukūʿ ends, and where each of the 604 pages of the Madani muṣḥaf starts ("page") */
+const QM={"rub":[1,33,51,67,82,99,113,131,149,165,184,196,210,226,240,250,260,270,279,290,308,326,345,368,386,406,426,446,464,479,494,505,517,529,551,567,581,593,607,628,641,656,670,681,696,710,720,736,751,766,778,802,825,848,863,884,900,916,930,940,955,985,1001,1019,1042,1071,1096,1110,1125,1143,1161,1182,1201,1221,1236,1254,1269,1281,1295,1310,1328,1346,1357,1375,1390,1417,1435,1454,1479,1497,1514,1534,1557,1581,1603,1626,1649,1673,1697,1712,1726,1742,1760,1778,1803,1852,1902,1931,1952,1976,1991,2012,2030,2052,2079,2099,2128,2157,2172,2191,2215,2239,2272,2309,2349,2403,2431,2459,2484,2512,2534,2566,2596,2614,2633,2655,2674,2709,2748,2792,2812,2826,2844,2856,2876,2908,2933,2984,3043,3113,3160,3186,3215,3241,3264,3281,3303,3328,3341,3366,3386,3410,3440,3463,3491,3514,3534,3551,3564,3584,3593,3616,3630,3652,3675,3701,3733,3765,3810,3871,3933,3991,4022,4066,4090,4111,4134,4154,4174,4199,4227,4243,4265,4285,4299,4323,4349,4382,4431,4485,4511,4531,4555,4578,4601,4613,4626,4657,4706,4759,4810,4855,4902,4980,5054,5091,5105,5118,5137,5157,5178,5192,5218,5230,5242,5272,5324,5394,5448,5495,5552,5610,5673,5759,5830,5885,5949,6024,6091,6155],"juz":[1,149,260,386,517,641,751,900,1042,1201,1328,1479,1649,1803,2030,2215,2484,2674,2876,3215,3386,3564,3733,4090,4265,4511,4706,5105,5242,5673],"sajda":[1160,1722,1951,2138,2308,2613,2672,2915,3185,3518,3994,4256,4846,5905,6125],"rukuEnd":[7,14,27,36,46,53,66,68,78,89,93,103,110,119,128,136,148,154,159,170,174,183,189,195,203,217,223,228,235,238,242,249,255,260,264,267,273,280,288,290,293,302,313,323,334,347,356,364,373,384,394,402,413,422,436,441,448,464,473,482,493,503,507,515,518,526,535,543,552,563,569,580,584,589,593,597,605,608,619,627,634,645,655,664,669,674,680,688,695,703,712,719,725,735,746,755,762,769,777,784,789,799,809,819,830,839,844,849,859,871,879,883,889,899,910,918,929,933,939,943,954,964,979,985,993,1001,1007,1012,1018,1026,1038,1047,1053,1062,1080,1083,1095,1101,1105,1111,1116,1125,1135,1142,1160,1170,1179,1188,1197,1204,1208,1218,1224,1229,1235,1241,1251,1259,1264,1272,1277,1294,1301,1307,1315,1324,1334,1345,1353,1357,1364,1374,1384,1394,1404,1417,1424,1434,1446,1456,1467,1473,1481,1497,1508,1522,1533,1541,1556,1568,1582,1596,1602,1616,1625,1631,1638,1645,1653,1664,1675,1689,1700,1707,1714,1725,1733,1738,1744,1750,1756,1762,1771,1777,1784,1791,1802,1817,1827,1846,1862,1881,1901,1910,1922,1926,1935,1941,1951,1961,1966,1971,1977,1984,1990,2001,2011,2020,2029,2039,2051,2059,2069,2081,2089,2099,2106,2113,2122,2129,2140,2152,2157,2162,2171,2184,2189,2193,2199,2210,2222,2241,2250,2265,2290,2300,2315,2332,2348,2372,2402,2424,2437,2452,2463,2476,2483,2493,2512,2524,2533,2558,2576,2595,2605,2617,2620,2628,2633,2643,2652,2659,2667,2673,2695,2705,2723,2750,2765,2791,2801,2811,2817,2825,2831,2841,2848,2852,2855,2864,2875,2889,2899,2915,2932,2941,2965,2984,3001,3036,3054,3072,3091,3107,3123,3159,3173,3190,3203,3217,3225,3241,3252,3265,3273,3280,3294,3302,3312,3327,3340,3353,3362,3370,3384,3391,3403,3409,3419,3428,3436,3449,3462,3469,3480,3488,3503,3514,3525,3533,3541,3553,3560,3567,3573,3585,3591,3601,3606,3615,3627,3636,3642,3651,3660,3667,3674,3686,3697,3705,3717,3737,3755,3772,3788,3809,3862,3901,3926,3970,3984,3996,4010,4034,4058,4067,4079,4089,4099,4110,4121,4128,4133,4142,4153,4160,4170,4183,4193,4201,4211,4218,4226,4236,4243,4250,4262,4272,4281,4291,4301,4315,4325,4340,4350,4360,4370,4381,4392,4414,4443,4456,4473,4484,4494,4499,4510,4520,4530,4536,4545,4556,4564,4573,4583,4593,4600,4609,4612,4622,4630,4645,4659,4675,4698,4721,4735,4763,4784,4809,4816,4846,4868,4886,4901,4926,4946,4979,5017,5053,5075,5085,5094,5100,5104,5110,5117,5126,5136,5143,5150,5156,5163,5172,5177,5185,5188,5196,5199,5209,5217,5224,5229,5236,5241,5255,5271,5304,5323,5360,5375,5410,5419,5439,5447,5466,5475,5494,5495,5526,5551,5581,5591,5613,5622,5662,5672,5702,5712,5738,5758,5800,5829,5848,5884,5909,5931,5948,5967,5993,6023,6043,6058,6079,6090,6098,6106,6125,6130,6138,6146,6157,6168,6176,6179,6188,6193,6197,6204,6207,6213,6216,6221,6225,6230,6236],"page":[1,8,13,24,32,37,45,56,65,69,77,84,91,96,101,109,113,120,127,134,142,149,153,161,171,177,184,189,194,198,204,210,218,223,227,232,238,241,245,253,256,260,264,267,272,277,282,289,290,294,303,309,316,323,331,339,346,355,364,371,377,385,394,402,409,415,426,434,442,447,451,459,467,474,480,488,494,500,505,508,513,517,520,527,531,538,545,553,559,568,573,580,585,588,595,599,607,615,621,628,634,641,648,656,664,669,672,675,679,683,687,693,701,706,711,715,720,727,734,740,746,752,759,765,773,778,783,790,798,808,817,825,834,842,849,858,863,871,880,884,891,900,908,914,921,927,932,936,941,947,955,966,977,985,992,998,1006,1012,1022,1028,1036,1042,1050,1059,1075,1085,1092,1098,1104,1110,1114,1118,1125,1133,1142,1150,1161,1169,1177,1186,1194,1201,1206,1213,1222,1230,1236,1242,1249,1256,1262,1267,1272,1276,1283,1290,1297,1304,1308,1315,1322,1329,1335,1342,1347,1353,1358,1365,1371,1379,1385,1390,1398,1407,1418,1426,1435,1443,1453,1462,1471,1479,1486,1493,1502,1511,1519,1527,1536,1545,1555,1562,1571,1582,1591,1601,1611,1619,1627,1634,1640,1649,1660,1666,1675,1683,1692,1700,1708,1713,1721,1726,1736,1742,1750,1756,1761,1769,1775,1784,1793,1803,1818,1834,1854,1873,1893,1908,1916,1928,1936,1944,1956,1966,1974,1981,1989,1995,2004,2012,2020,2030,2037,2047,2057,2068,2079,2088,2096,2105,2116,2126,2134,2145,2156,2161,2168,2175,2186,2194,2202,2215,2224,2238,2251,2262,2276,2289,2302,2315,2327,2346,2361,2386,2400,2413,2425,2436,2447,2462,2474,2484,2494,2508,2519,2528,2541,2556,2565,2574,2585,2596,2601,2611,2619,2626,2634,2642,2651,2660,2668,2674,2691,2701,2716,2733,2748,2763,2778,2792,2802,2812,2819,2823,2828,2835,2845,2850,2853,2858,2867,2876,2888,2899,2911,2923,2933,2952,2972,2993,3016,3044,3069,3092,3116,3139,3160,3173,3182,3195,3204,3215,3223,3236,3248,3258,3266,3274,3281,3288,3296,3303,3312,3323,3330,3337,3347,3355,3364,3371,3379,3386,3393,3404,3415,3425,3434,3442,3451,3460,3470,3481,3489,3498,3504,3515,3524,3534,3540,3549,3556,3564,3569,3577,3584,3588,3596,3607,3614,3621,3629,3638,3646,3655,3664,3672,3679,3691,3699,3705,3718,3733,3746,3760,3776,3789,3813,3840,3865,3891,3915,3942,3971,3987,3997,4013,4032,4054,4064,4069,4080,4090,4099,4106,4115,4126,4133,4141,4150,4159,4167,4174,4183,4192,4200,4211,4219,4230,4239,4248,4257,4265,4273,4283,4288,4295,4304,4317,4324,4336,4348,4359,4373,4386,4399,4415,4433,4454,4474,4487,4496,4506,4516,4525,4531,4539,4546,4557,4565,4575,4584,4593,4599,4607,4612,4617,4624,4631,4646,4666,4682,4706,4727,4750,4767,4785,4811,4829,4853,4874,4896,4918,4942,4969,4996,5030,5056,5079,5087,5094,5100,5105,5111,5116,5126,5130,5136,5143,5151,5156,5162,5169,5178,5186,5193,5200,5209,5218,5223,5230,5237,5242,5254,5268,5287,5314,5332,5358,5386,5415,5430,5448,5461,5476,5495,5513,5543,5571,5597,5617,5642,5673,5703,5728,5759,5801,5830,5855,5883,5910,5932,5964,5994,6017,6044,6073,6099,6126,6138,6156,6177,6194,6208,6222]};
 const STARTS=(()=>{const a=[0];for(let k=0;k<114;k++)a.push(a[k]+SURAHS[k][4]);return a})();
 const gid=(s,a)=>STARTS[s-1]+a;
 const juzOf=g=>QM.juz.filter(x=>x<=g).length;
@@ -104,7 +104,7 @@ function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Sah
 function loadURJ(n){URJ["p"+n]=1;
   try{const c=JSON.parse(localStorage.getItem("urj-"+n));if(c&&c.length){URJ[n]=c;return}}catch(e){}
   fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`).then(r=>r.json()).then(j=>{const a=j.data.ayahs.map(x=>x.text);if(a.length){URJ[n]=a;try{localStorage.setItem("urj-"+n,JSON.stringify(a))}catch(e){}
-    if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull()}}}).catch(()=>{});}
+    if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}}).catch(()=>{});}
 const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
@@ -2648,8 +2648,15 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"7.1.1",d:"2026-12-20",pr:24,t:"Fix: home screen title squeezed",i:[
-  "The version chip beside ⚙ took half the width and squeezed the app title and subtitle; they have their full width again."]},
+ {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
+  "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
+  "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
+  "Turn pages right-to-left like a real muṣḥaf: swipe right for the next page, left for the previous one; the paper folds back with your finger like a real page. ‹ Next page sits on the left.",
+  "▶ plays the chosen qari from any āyah you tap; pages turn by themselves, and Focus dims the other āyāt and follows each word.",
+  "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
+  "Settings: script, qari, focus, tajweed colours and text size.",
+  "Text size controls (Arabic, and transliteration / translation) in the settings of every Quran view.",
+  "Also fixed: the version chip squeezed the home screen title."]},
  {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
   "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
   "After an update, this window opens once by itself so you can see what’s new.",
@@ -3020,6 +3027,7 @@ function route0(){
     $("intro").before($("soonBox"));$("soonBox").innerHTML=`<b style="font-size:18px">🚧 ${escH(t)} is coming soon, in shā’ Allāh</b><br>We are actively building this app and adding new surahs in regular batches — the Arabic, colour-coded tajweed, translation, audio and recitation practice for this surah will appear on this page once it's ready. Please check back soon.<br><span class="small">Meanwhile, ${av.length} surahs are ready to practise — the nearest is <a href="#surah-${nx}" style="color:var(--acc);font-weight:700">${escH(SURAHS[nx-1][1])}</a>.</span>`}$("reader").classList.toggle("hide",!ok);
   $("intro").insertAdjacentHTML("beforeend",`<div class="panel hide" id="colPanel"></div>`);
   if(ok&&SUR!==num){SUR=num;FULLSEC=-1;AY=TEXTS[num];best=store.get(bestKey())||{};lastBlob=null;lastPCM=null;result=null;$("mine").style.display="none";show(Math.min(AY.length-1,Math.max(0,store.get(curKey())||0)))}
+  try{if(ok&&view==="mus"){MUS.sel=-1;renderMus(goA?goA-1:cur)}}catch(e){}
   if(ok&&goA){show(Math.min(AY.length,goA)-1);setTimeout(()=>{let f=false;try{f=view==="full"}catch(e){}const el=f?$("fa"+(goA-1)):$("card");el&&el.scrollIntoView({block:"start"})},60)}else scrollTo(0,0);
 }
 addEventListener("hashchange",route);
@@ -3048,20 +3056,104 @@ function fullRange(){const ss=sectionsOf(SUR);if(ss.length<2)return [0,AY.length
 function secNavHTML(R,SS){if(SS.length<2)return "";const k=R[2];return `<div class="secnav">${k>0?`<button data-sec="${k-1}">← Section ${k} · āyāt ${SS[k-1].join("–")}</button>`:"<span></span>"}${k<SS.length-1?`<button data-sec="${k+1}">Section ${k+2} · āyāt ${SS[k+1].join("–")} →</button>`:"<span></span>"}</div>`}
 function fullEnsure(i){if(view!=="full"||i<0)return;const r=fullRange();if(i<r[0]||i>r[1]){FULLSEC=secOf(i);renderFull()}}
 function fullGo(k){FULLSEC=k;renderFull();$("fullList").scrollIntoView({block:"start"})}
-function setView(v){view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
+/* 📖 Muṣḥaf view: read-only pages of the surah, Arabic only, split where the 604-page Madani muṣḥaf turns a page (QM.page, from
+   quran-meta / Tanzil metadata). A page that also holds the end of the surah before or the start of the next one shows only this surah.
+   ▶ plays the qari (never the translation), turns the pages by itself and, with Focus on, dims the other āyāt and follows each word. */
+var MUS={pg:0,sel:-1};   /* var: mark() may run before this line on start-up */
+function musPages(){const a=STARTS[SUR-1]+1,b=STARTS[SUR],P=QM.page,o=[];
+  for(let p=0;p<P.length;p++){const s=P[p],e=(p+1<P.length?P[p+1]:STARTS[114]+1)-1;if(e<a||s>b)continue;o.push([p+1,Math.max(s,a)-a,Math.min(e,b)-a])}return o}
+function musJuz(i){const g=STARTS[SUR-1]+1+i;let j=0;for(const s of QM.juz)if(s<=g)j++;return Math.max(1,j)}
+function musFocus(){return store.get("mus-focus")!==false}
+function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();if(!P.length){v.innerHTML="";return}
+  if(i!=null&&i>=0){const k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0)MUS.pg=k}
+  if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";
+  const st=MUS.sel>=a&&MUS.sel<=b?MUS.sel:a;
+  v.innerHTML=`<div class="musbar"><button class="pri" id="musPlay">${fullOn?"■ Stop":"▶ Play from āyah "+(st+1)}</button><button class="bm" data-qchip></button></div>
+   <div class="musbook" id="musBook">${musPageHTML(MUS.pg,true)}</div>
+   <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1?" disabled":""} aria-label="Next page">‹ Next page</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0?" disabled":""} aria-label="Previous page">Previous page ›</button></div>`;
+  v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}}
+/* one page: frame, header (juz · surah), title + Bismillāh on the surah's first page, ruled lines, page number. ids only on the live page */
+function musPageHTML(k,live){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"";let t="";
+  for(let i=a;i<=b;i++)t+=`<span class="ma${live&&fullOn&&i===fullIdx?" now":""}${live&&i===MUS.sel?" sel":""}"${live?` id="ma${i}"`:""} data-i="${i}">${arHTML(i)}</span> `;
+  return `<div class="muspage"${live?` id="musPage"`:""} data-k="${k}"><div class="musfr"><div class="musin"><div class="mushd"><span>Juz ${musJuz(a)}</span><span>${escH(S[1])}</span></div>
+   ${a===0?`<div class="musttl"><b>${escH(S[1])}</b><span class="arn">${escH(S[2])}</span></div>${SUR!==1&&SUR!==9?`<p class="musbism${ipk}">${ipk?IPK_BISM:BISM}</p>`:""}`:""}
+   <p class="musp${ipk}" lang="ar">${t}</p><div class="musft"><span aria-label="Page ${no} of the muṣḥaf" title="Page ${no} of the muṣḥaf">${no}</span></div></div></div></div>`}
+/* page turn, right-to-left like a printed muṣḥaf: the spine is on the RIGHT. Next page (swipe right / ‹ Next): the left edge of the page is
+   lifted and folded over towards the spine, uncovering the next page from the left. Previous page (swipe left / Previous ›): the earlier
+   page comes back over the spine from the right, its back showing first, then unfolds over this one. The fold follows the finger;
+   letting go past a third (or a quick flick) finishes it, otherwise it falls back. */
+const MT={on:0};
+const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function musTurnStart(d){const P=musPages(),k=MUS.pg+d;if(k<0||k>=P.length)return null;const bk=$("musBook"),cur=$("musPage");if(!bk||!cur)return null;
+  const h=document.createElement("div");h.innerHTML=musPageHTML(k,false);const pg=h.firstElementChild,H=Math.max(cur.offsetHeight,0);
+  bk.append(pg);bk.style.height=Math.max(H,pg.offsetHeight)+"px";bk.classList.add("turning");
+  const top=d>0?cur:pg,under=d>0?pg:cur;under.style.zIndex="0";top.style.zIndex="2";
+  const cr=document.createElement("div");cr.className="muscrease";const fl=document.createElement("div");fl.className="musflap";bk.append(cr,fl);
+  const T={d,k,top,under,bk,cr,fl,f:0,W:bk.offsetWidth};T.cr.style.height=under.offsetHeight+"px";T.fl.style.height=top.offsetHeight+"px";return T}
+/* f = 0 … 1 of the turn. X = where the crease is, from the left: next 0 → W, previous W → 0. The page keeps [X, W], the folded part
+   lies on top of [X, 2X] (cut off at the right edge), the page underneath shows in [0, X] */
+function musTurnSet(T,f){T.f=f=Math.max(0,Math.min(1,f));const W=T.W,X=(T.d>0?f:1-f)*W;
+  T.top.style.clipPath=`inset(0 0 0 ${X}px)`;T.fl.style.left=X+"px";T.fl.style.width=Math.max(0,Math.min(X,W-X+40))+"px";T.fl.style.display=X<1?"none":"";
+  T.cr.style.left=(X-70)+"px";T.cr.style.display=X<1||X>W-1?"none":"";T.cr.style.opacity=String(Math.min(1,X/60))}
+function musTurnClean(T){T.cr.remove();T.fl.remove();T.bk.classList.remove("turning");T.bk.style.height="";for(const p of [T.top,T.under]){p.style.clipPath="";p.style.zIndex=""}}
+function musTurnEnd(T,done){const from=T.f,to=done?1:0,t0=performance.now(),dur=musReduce()?1:Math.max(180,520*Math.abs(to-from));
+  const step=now=>{const x=Math.min(1,(now-t0)/dur),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;musTurnSet(T,from+(to-from)*e);if(x<1){requestAnimationFrame(step);return}
+    if(done){MUS.pg=T.k;renderMus()}else{(T.d>0?T.under:T.top).remove();musTurnClean(T)}MT.on=0};
+  requestAnimationFrame(step)}
+function musGo(d){if(MT.on)return;const T=musTurnStart(d);if(!T)return;MT.on=1;const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start",behavior:musReduce()?"auto":"smooth"});
+  if(musReduce()){MUS.pg=T.k;renderMus();MT.on=0;return}musTurnSet(T,0);musTurnEnd(T,true)}
+function musMark(i){const v=$("musView");if(!v)return;
+  if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg){MUS.pg=k;renderMus()}}   /* jumps instantly: the āyah must be on screen at once */
+  v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
+  const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
+  const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
+$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}
+  if(e.target.closest("#musPlay")){if(fullOn){stopFull();return}const P=musPages()[MUS.pg];const i=MUS.sel>=P[1]&&MUS.sel<=P[2]?MUS.sel:P[1];
+    fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
+  const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1)}});
+/* swipe like a printed muṣḥaf: swipe right for the next page, left for the previous one */
+(()=>{let x0=null,y0=0,t0=0,T=null,lock=0,W=1;const V=$("musView");
+  V.addEventListener("touchstart",e=>{if(MT.on||!e.target.closest("#musPage"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=performance.now();lock=0;T=null;W=$("musPage").offsetWidth||1},{passive:true});
+  V.addEventListener("touchmove",e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
+    if(!lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){x0=null;return}lock=1}
+    const d=dx>0?1:-1;if(!T||T.d!==d){if(T){(T.d>0?T.under:T.top).remove();musTurnClean(T)}T=musTurnStart(d);if(T)MT.on=1;else{MT.on=0;return}}
+    musTurnSet(T,Math.abs(dx)/(W*1.05))},{passive:true});
+  const end=e=>{if(x0==null)return;x0=null;if(!T){MT.on=0;return}const fast=(performance.now()-t0)<300&&T.f>0.12;musTurnEnd(T,T.f>0.33||fast);T=null};
+  V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",e=>{if(T){musTurnEnd(T,false);T=null}x0=null},{passive:true})})();
+/* text size (all reader views): Arabic and translation, 70–200 % */
+const FS_STEPS=[0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.7,2];
+function fsGet(k){const v=+store.get("fs-"+k);return FS_STEPS.includes(v)?v:1}
+function fsApply(){$("reader").style.setProperty("--arfs",fsGet("ar"));$("reader").style.setProperty("--trfs",fsGet("tr"));$("surahView").style.setProperty("--arfs",fsGet("ar"))}
+function fsRow(k,l){return `<div class="csr"><span>${l}</span><span class="csfs"><button type="button" data-fs="${k}" data-d="-1" aria-label="Smaller">−</button><output data-fso="${k}">${Math.round(fsGet(k)*100)}%</output><button type="button" data-fs="${k}" data-d="1" aria-label="Bigger">＋</button></span></div>`}
+function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const k=b.dataset.fs,i=FS_STEPS.indexOf(fsGet(k)),n=FS_STEPS[Math.max(0,Math.min(FS_STEPS.length-1,i+ +b.dataset.d))];
+  store.set("fs-"+k,n);fsApply();el.querySelector(`[data-fso="${k}"]`).textContent=Math.round(n*100)+"%"})}
+fsApply();
+function musSettings(){const el=csOpen("Settings · Muṣḥaf",`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
+   ${csQari()}
+   <label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>
+   <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
+   ${fsRow("ar","Arabic text size")}
+   <p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
+  csBindAudio(el);fsBind(el);
+  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;setScript(b.dataset.v);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-musf")){store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}return}
+    const c=t.dataset.csc;if(c){const x=$(c);x.checked=t.checked;x.dispatchEvent(new Event("change"))}})}
+function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   document.querySelectorAll("#vt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
-  $("reader").classList.toggle("full",v==="full");stopFull();if(v==="full")renderFull();}
+  $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
+  stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}}
 function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`]}
-function mark(i){fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
+function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
 function playAyah(i,cont,pre){
-  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
-  if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
+  if(pre&&i===0&&(LMODE!=="tr"||view==="mus")&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
+  const LM=view==="mus"?"qari":LMODE;   /* the muṣḥaf plays the qari only */
+  if(LM==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
   srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
-  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
-  tryU();const pa=$("fa"+i);rdFollowMedia(au,pa&&pa.querySelector("p.ar:not(.hzar)"),true,0.25,0.35,au.src);
+  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LM==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
+  tryU();const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");rdFollowMedia(au,pe,true,0.25,0.35,au.src);
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
@@ -3555,16 +3647,16 @@ updPN();
 /* script switch: Madani (tajweed colours) / Indo-Pak */
 function setScript(v){SCRIPT=v;try{localStorage.setItem("script",JSON.stringify(v))}catch(e){}
   document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===v));
-  show(cur);if(view==="full")renderFull();}
-$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;try{localStorage.setItem("tanzil",JSON.stringify(TZON))}catch(e){}show(cur);if(view==="full")renderFull()});
+  show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
+$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;try{localStorage.setItem("tanzil",JSON.stringify(TZON))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
 let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false,SHLG=store.get("showLg")!==false;
 function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN;$("lgShowT").checked=SHLG}
 $("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set("showTr",SHTR);applyShow()});
 $("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});
 $("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set("showLg",SHLG);applyShow()});applyShow();
-$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull()});
+$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
-function qSettings(card){const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
+function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
    <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
@@ -3575,10 +3667,11 @@ function qSettings(card){const sec=!card?(view==="full"?"full surah":"this āyah
    <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
    <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
    <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
+   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>
+   ${fsRow("ar","Arabic text size")}${fsRow("tr","Transliteration &amp; translation size")}${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
     if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  csBindAudio(el);
+  csBindAudio(el);fsBind(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
@@ -3607,7 +3700,7 @@ show(cur);
 /* translation switch + translation audio */
 function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}catch(e){}
   document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===v));
-  stopTr();show(cur);if(view==="full")renderFull();}
+  stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
 document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
 $("trB").addEventListener("click",()=>{if(!ta.paused){stopTr();$("trB").textContent="▶ Translation";return}

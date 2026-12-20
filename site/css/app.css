@@ -167,9 +167,42 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 #full{display:none}
 #reader.full>*:not(header):not(#vt):not(#full):not(#envWarn):not(style):not(.vrow):not(#secbar){display:none!important}
 #reader.full #full{display:block}
+#musView{display:none}#reader.mus #musView{display:block}
+#reader.mus>*:not(#envWarn):not(style):not(.vrow):not(#musView){display:none!important}
+#surahView.musOn #intro,#surahView.musOn #soonBox{display:none}
+.musbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.musbar .pri{min-height:42px}
+.musbook{position:relative;margin:0 0 4px;isolation:isolate;z-index:0}
+/* page colours: warm paper by day; at night a soft warm-dark page, off-white text, muted gold frame and calmer tajweed colours (less glare) */
+.muspage{--paper:light-dark(#fbf3dc,#1f1c17);--ink:light-dark(#1d1f1e,#e3d7bd);--ink2:light-dark(color-mix(in srgb,var(--acc) 62%,#1d1f1e),#a08a5c);--rule:light-dark(color-mix(in srgb,var(--acc) 30%,transparent),#d6be8c26);
+  --m:light-dark(#4a78f0,#8fa2cc);--a:light-dark(#3a46e0,#9ea3d2);--L:light-dark(#000eb8,#b1b5dc);--d:light-dark(#169777,#7bb9a3);--M:light-dark(#2144c1,#8f9fd2);--g:light-dark(#e06a00,#d39a6a);--q:light-dark(#dd0008,#d97d7d);--sil:light-dark(#9a9a9a,#7c766b);--i:light-dark(#0a9bd6,#7fb4cc);--h:light-dark(#8a4b14,#c4a07a);--z:light-dark(#7a7a00,#b9b58a);
+  position:relative;color:var(--ink);background:var(--paper);border-radius:6px 14px 14px 6px;padding:7px;box-shadow:0 1px 2px #0002,0 6px 18px #0001,inset -10px 0 14px -12px light-dark(#0006,#000c);touch-action:pan-y}
+.musfr{border:3px double var(--ink2);border-radius:4px 10px 10px 4px;padding:5px;position:relative}
+.musin{border:1px solid var(--ink2);border-radius:2px 7px 7px 2px;padding:8px clamp(8px,3vw,16px) 6px;position:relative}
+.musfr::before,.musfr::after,.musin::before,.musin::after{content:"";position:absolute;width:9px;height:9px;background:var(--ink2);transform:rotate(45deg);z-index:1}
+.musfr::before{top:-6px;left:-6px}.musfr::after{top:-6px;right:-6px}.musin::before{bottom:-12px;left:-12px}.musin::after{bottom:-12px;right:-12px}
+.mushd{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink2);margin:0 2px 4px;padding-bottom:3px;border-bottom:1px solid var(--rule)}
+.musttl{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 4px;padding:6px 16px;border:2px solid var(--ink2);border-radius:999px;outline:1px solid var(--ink2);outline-offset:3px;background:color-mix(in srgb,var(--acc) 9%,var(--paper));position:relative}
+.musttl::before,.musttl::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--ink2);transform:rotate(45deg)}.musttl::before{left:-9px}.musttl::after{right:-9px}
+.musttl b{font-size:15px}.musttl .arn{font-size:24px}
+.musbism{font:calc(clamp(22px,5.6vw,30px)*var(--arfs,1))/2 "Amiri Quran",Amiri,serif;text-align:center;margin:6px 0 0;direction:rtl;border-bottom:1px solid var(--rule)}.musbism.ipk{font-family:"IndoPakWBW","Amiri Quran",serif}
+.musp{--fs:calc(clamp(23px,6vw,32px)*var(--arfs,1));--lh:calc(var(--fs)*2.2);font:var(--fs)/var(--lh) "Amiri Quran",Amiri,serif;direction:rtl;text-align:justify;text-align-last:center;margin:0;word-spacing:.04em;
+  background-image:linear-gradient(to bottom,transparent calc(var(--lh) - 1px),var(--rule) calc(var(--lh) - 1px),var(--rule) var(--lh));background-size:100% var(--lh)}
+.musp.ipk{font-family:"IndoPakWBW","Amiri Quran",serif;--lh:calc(var(--fs)*2.35)}
+.ma{border-radius:8px;transition:opacity .3s,background-color .3s;cursor:pointer}.ma.now{background:rgba(76,196,150,.22)}.ma.sel{background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 55%,transparent)}
+#musView.foc .ma:not(.now){opacity:.32}
+.musft{display:flex;justify-content:center;margin:6px 0 2px}.musft span{min-width:30px;height:30px;padding:0 6px;box-sizing:border-box;display:grid;place-items:center;border:1.5px solid var(--ink2);border-radius:999px;font-size:13px;font-weight:700;color:var(--ink2);background:var(--paper)}
+/* page fold: the turning page is cut at the crease (clip-path); the part beyond it is folded back over (.musflap = the back of the paper);
+   the page underneath darkens towards the crease (.muscrease) */
+.musbook.turning{overflow:hidden}.musbook.turning>.muspage{position:absolute;top:0;left:0;right:0}
+.musflap{position:absolute;top:0;z-index:3;pointer-events:none;border-radius:6px 2px 2px 6px;
+  background:linear-gradient(to right,light-dark(#0000002e,#0008) 0,light-dark(#ffffff55,#ffffff0d) 18%,#0000 55%,light-dark(#0000001a,#0004) 100%),light-dark(#f4e9cc,#29251e);
+  box-shadow:6px 0 14px -4px light-dark(#0005,#000c)}
+.muscrease{position:absolute;top:0;width:70px;z-index:1;pointer-events:none;background:linear-gradient(to right,#0000,light-dark(#0000003d,#000a))}
+.musnav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}.musnav button{min-height:42px;padding:0 14px}.musnav span{font-size:13px;color:var(--mute);text-align:center}
+.csfs{display:flex;align-items:center;gap:6px}.csfs button{min-width:40px;min-height:36px;padding:0;font-size:18px;font-weight:700}.csfs output{min-width:48px;text-align:center;font-weight:700}
 .fa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px clamp(14px,4vw,24px);margin:0 0 12px;transition:box-shadow .2s}
 .fa.now{box-shadow:0 0 0 3px var(--acc)}
-.fa .ar{margin:4px 0}.fa .tr{font-size:18px}.fa .en{margin:0 0 10px}
+.fa .ar{margin:4px 0}.fa .tr{font-size:calc(18px*var(--trfs,1))}.fa .en{margin:0 0 10px}#reader .en,#reader .tz{font-size:calc(1em*var(--trfs,1))}
 .fa .acts{display:flex;gap:8px;flex-wrap:wrap}.fa .acts button{min-height:40px}
 .fa .notes{margin-top:10px;font-size:14px}
 .fbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
@@ -347,8 +380,8 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,30px);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(0,0,0,.25)}
 .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);font-weight:700;font-size:14px}
-.ar{font:clamp(30px,7.5vw,46px)/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:center;margin:10px 0 6px;transition:filter .3s}
-.tr{font-size:clamp(18px,4vw,21px);text-align:center;line-height:1.6;margin:0 0 6px;transition:filter .3s}
+.ar{font:calc(clamp(30px,7.5vw,46px)*var(--arfs,1))/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:center;margin:10px 0 6px;transition:filter .3s}
+.tr{font-size:calc(clamp(18px,4vw,21px)*var(--trfs,1));text-align:center;line-height:1.6;margin:0 0 6px;transition:filter .3s}
 .tr b{font-weight:700}.t-m{color:var(--m)}.t-a{color:var(--a)}.t-L{color:var(--L);text-decoration:underline 2px}.t-d{color:var(--d)}.t-h{color:var(--h)}.t-z{color:var(--z)}
 .en{text-align:center;color:var(--mute);font-style:italic;margin:0 0 16px}
 .blind .ar,.blind .tr{filter:blur(12px);user-select:none;cursor:pointer}
@@ -380,8 +413,8 @@ select{min-height:44px;border-radius:12px;border:1px solid var(--line);backgroun
 .qari{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--acc);flex:1 1 200px;min-width:0}.qari em{font-style:normal;font-weight:400;color:var(--mute)}.qari select{border:1.5px solid var(--acc);flex:none;height:44px;width:100%;font-weight:400;color:var(--ink,inherit)}
 /* reader: compact top bar, settings behind the gear */
 #reader .vrow{display:flex;gap:8px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 6px;margin:0 0 4px}
-#reader .vrow .vt{margin:0;flex:1 1 auto;display:flex}#reader .vrow .vt button{flex:1;padding:0 8px;white-space:nowrap}
-#reader .rset{flex:none;min-height:44px;border-radius:999px;padding:0 14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--acc)}
+#reader .vrow .vt{margin:0;flex:1 1 auto;display:flex}#reader .vrow .vt button{flex:1 1 auto;padding:0 6px;font-size:14px;white-space:nowrap}
+#reader .rset{flex:none;width:44px;min-height:44px;border-radius:999px;padding:0;font-size:20px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--acc)}
 #reader .secbar{flex-wrap:nowrap;gap:6px}#reader .secbar select{flex:1 1 0;min-width:0}#reader .secbar input{width:78px;flex:none}#reader .secbar.solo input{flex:1 1 auto;width:auto;min-width:78px}#reader .secbar button{flex:none;min-height:44px;padding:0 14px}
 .fhide,#card .qari,#card .playopts{display:none!important}
 .fbar{gap:8px}.fbar #hifzB{flex:1 1 100%;justify-content:center}.fbar .qchip{margin-left:auto}

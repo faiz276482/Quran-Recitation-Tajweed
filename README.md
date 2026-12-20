@@ -15,6 +15,7 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 - **Reminders** (opt-in, on your phone only — no server) — notifications for prayer times, sunrise, a random āyah of the day and a random duʿāʾ of the day, each chosen separately under Namaz → 🔔 Reminders. A web app can't wake itself at an exact time once closed, so they are most reliable while the app is open or recently used.
 - **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
 - **Qibla compass**, bookmarks, collections, backup/restore, share buttons, installable.
+- **📖 Muṣḥaf view** (third reader mode): the surah on real Madani muṣḥaf pages (page breaks from Tanzil metadata via quran-meta), Arabic only, framed and ruled like a printed page; right-to-left page turns with a fold that follows the finger; qari playback with focus; script, qari, focus, colours and text size in its settings. Every reader view also has text-size controls.
 - **📣 What’s new**: the version number (X.Y.Z) sits beside ⚙ on the home screen; tap it for the release notes of every version, newest first. After an update it opens once by itself.
 - **🗄️ Storage & data** page (home banner, `#storage`): see how much each download takes (recitation checker models, natural voice, smart-search model and index, saved hadith, Quran files, adhan sound), download or delete each, delete one kind of your data (bookmarks, history, scores…), backup / import, and reset the whole app.
 - **Offline** — once installed, the app, the duʿāʾ and the guides work without internet; the whole Quran text saves itself in the background after the first visit, and hadith can be saved from the menu (**📥 Use offline** → a collapsed **Hadith for offline** section with the Save button: Arabic + English about 72 MB, or about 115 MB with the Urdu translation too — your choice). The card lists what already works without internet. A **↻ Resync hadith** button re-checks every saved hadith file for a newer copy (corrections, gradings, AI translations); when something may have changed, the section shows a **“resync available”** badge. Audio, tafsīr, Dorar and the first download of the checker still need internet. This is offered only in the installed app, not in a browser tab.
@@ -87,7 +88,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Tajweed colours:** tajweed-marked text from the [@kmaslesa/tajweed](https://www.npmjs.com/package/@kmaslesa/tajweed) package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.
 
-- **Surah names, juz, ḥizb, rukūʿ and sajdah positions:** [Tanzil Quran metadata](https://tanzil.net/docs/quran_metadata).
+- **Surah names, juz, ḥizb, rukūʿ and sajdah positions, and the page breaks of the 604-page Madani muṣḥaf (📖 Muṣḥaf view):** [Tanzil Quran metadata](https://tanzil.net/docs/quran_metadata).
 
 ### Transliteration
 
