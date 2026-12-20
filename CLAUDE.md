@@ -52,6 +52,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
 - **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
   `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.
+  **Bookmarks:** localStorage `dua-fav` holds duʿāʾ keys and whole sections as `s:<section id>` (“☆ Bookmark this section” in the section header, `dSecFavBtn`; guides get it in `dSection`). `dFavList()` (sections first, unknown keys dropped), `dSub`, `dIco`; shown in ★ Saved, a ★ on the section card, and Home → Bookmarks. Test: `t108`.
 - **Sections:** `DSEC` = `[{id, tab, t, em, about, items, weak, cnt, tt, links}]` (tab 0 main, 1 other, 3 Feelings,
   9 hidden guides). `q:<id>` items → `DQ[id]` Quran cards (`dQuranCard`).
 - **Guides:** `renderGuide(G, open)` with `PRAYERS`, `HAJJ`, `RAMADAN`, `GIVE`, `BIDAH`, `SHIRK`; `PIL` via
