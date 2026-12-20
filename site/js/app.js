@@ -2050,9 +2050,14 @@ const DTITLE={open1:"Opening duʿāʾ — wash away my sins",open2:"Opening duʿ
  taslim:"Salām — ending the prayer",witr_qunut:"Qunūt of Witr",witr_after:"After Witr — Subḥāna l-Maliki l-Quddūs",wudu_after:"After wuḍūʾ — the testimony",wudu_after2:"After wuḍūʾ — make me among the repentant",masjid_in:"Entering the masjid",masjid_out:"Leaving the masjid",adhan_after:"After the adhān"};
 const DCOUNT={astaghfirullah:3,subhanallah:33,alhamdulillah:33,takbir:33,witr_after:3};
 const DLEFT=()=>(nzd().__left||[]);
-function dHref(k){const s=dSecOf(k);return s?`#dua-s-${s.id}/${encodeURIComponent(k)}`:"#dua"}
+function dHref(k){if(k.startsWith("s:"))return "#dua-s-"+k.slice(2);const s=dSecOf(k);return s?`#dua-s-${s.id}/${encodeURIComponent(k)}`:"#dua"}
 function dFav(){return new Set(store.get("dua-fav")||[])}
-function dTitle(k){if(k.startsWith("q:"))return DQ[k.slice(2)].title;const x=nzd()[k]||{};return x.title||DTITLE[k]||(NZ_EN[k]||x.en||"").slice(0,48)}
+/* bookmarked whole sections are "s:<id>" in dua-fav; listed first */
+function dFavList(){return [...dFav()].filter(k=>dTitle(k)).sort((a,b)=>b.startsWith("s:")-a.startsWith("s:"))}
+function dSub(k){return k.startsWith("s:")?"Whole section":((dSecOf(k)||{}).t||"")}
+function dIco(k,d){if(!k.startsWith("s:"))return d;const s=DSEC.find(x=>x.id===k.slice(2));return s?emH(s.em):d}
+function dSecFavBtn(id){const on=dFav().has("s:"+id);return `<button class="dsfav${on?" on":""}" data-dfav="s:${id}" data-lbl="1" aria-pressed="${on}">${on?"★ Bookmarked":"☆ Bookmark this section"}</button>`}
+function dTitle(k){if(k.startsWith("s:")){const s=DSEC.find(x=>x.id===k.slice(2));return s?s.t:""}if(k.startsWith("q:"))return DQ[k.slice(2)].title;const x=nzd()[k]||{};return x.title||DTITLE[k]||(NZ_EN[k]||x.en||"").slice(0,48)}
 function dSecOf(k){return DSEC.find(s=>s.items&&s.items.includes(k))}
 function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
   <div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button><button class="bm" data-dshare="q:${id}">📤 Share</button><button class="bm" data-dset>⚙ Settings</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>
@@ -2072,9 +2077,9 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
   if((m=h.match(/^#dua-s-([a-z]+)$/)))return dSection(m[1]);
   if((m=h.match(/^#dua-s-([a-z]+)\/(.+)$/)))return dSection(m[1],decodeURIComponent(m[2]));
   if((m=h.match(/^#dua-(.+)$/))){const k=m[1],s=dSecOf(k)||DSEC.find(s=>s.id===k);if(s)return dSection(s.id,k)}
-  const tab=store.get("dua-tab")||0,fav=dFav();
+  const tab=store.get("dua-tab")||0,fav=dFav(),favL=dFavList();
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">Duʿāʾ &amp; Dhikr</h1>
-  <div class="vt" role="group" style="margin:6px 0 10px"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}">★ Saved (${fav.size})</button></div>
+  <div class="vt" role="group" style="margin:6px 0 10px"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}">★ Saved (${favL.length})</button></div>
   ${dAudioHtml()}
   <input class="search" id="dQ" type="search" placeholder="Search all duʿāʾ — English, Urdu or Arabic" autocomplete="off">
   <div id="dBody"></div>`;
@@ -2082,8 +2087,8 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
   const body=()=>{const q=$("dQ").value.trim().toLowerCase();
     if(q){const hits=[];for(const s of DSEC)for(const k of s.items||[]){if(k.startsWith("q:")||hits.some(x=>x[0]===k))continue;const x=nzd()[k]||{};if([dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))hits.push([k,s])}
       $("dBody").innerHTML=hits.length?`<ol class="dlist">${hits.map(([k,s])=>`<li><a href="#dua-${k}"><span class="dn">${emH(s.em)}</span><span><b>${escH(dTitle(k))}</b><small>${escH(s.t)}</small></span></a></li>`).join("")}</ol>`:`<p class="small">No duʿāʾ found.</p>`;return}
-    if(tab==2){const ks=[...fav];$("dBody").innerHTML=ks.length?`<ol class="dlist">${ks.map(k=>`<li><a href="${dHref(k)}"><span class="dn">★</span><span><b>${escH(dTitle(k))}</b><small>${escH((dSecOf(k)||{}).t||"")}</small></span></a></li>`).join("")}</ol><p class="small">Your duʿāʾ bookmarks also appear in Home → Bookmarks, together with āyāt and hadith.</p>`:`<p class="small">Tap ☆ on any duʿāʾ to bookmark it.</p>`;return}
-    $("dBody").innerHTML=`<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard${s.id==="morning"||s.id==="evening"?" wide":""}" href="#dua-s-${s.id}"><b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
+    if(tab==2){const ks=favL;$("dBody").innerHTML=ks.length?`<ol class="dlist">${ks.map(k=>`<li><a href="${dHref(k)}"><span class="dn">${dIco(k,"★")}</span><span><b>${escH(dTitle(k))}</b><small>${escH(dSub(k))}</small></span></a></li>`).join("")}</ol><p class="small">Your duʿāʾ and section bookmarks also appear in Home → Bookmarks, together with āyāt and hadith.</p>`:`<p class="small">Tap ☆ on any duʿāʾ, or “☆ Bookmark this section” at the top of a section, to bookmark it.</p>`;return}
+    $("dBody").innerHTML=`<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard${s.id==="morning"||s.id==="evening"?" wide":""}" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" aria-label="Bookmarked">★</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;dAudioBind(v);body();scrollTo(0,0)}
 /* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
@@ -2144,10 +2149,11 @@ function renderGuide(G,open){const v=$("duaView");
   dAudioBind(v);refLinks(v);if(G.id==="ramadan")darsLinks(v);
   const p=open&&G.secs.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
 const GIVEBN=`<a class="givebn" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>`;
-function dSection(id,open){if(id==="pillars")return renderPillars(open);if(id==="hajjguide")return renderGuide(HAJJ,open);if(id==="give")return renderGuide(GIVE,open);if(id==="prayers")return renderGuide(PRAYERS,open);if(id==="ramguide")return renderGuide(RAMADAN,open);if(id==="bidah")return renderGuide(BIDAH,open);if(id==="shirk")return renderGuide(SHIRK,open);const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}
+function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
+  if(GD[id]){const r=GD[id](),h=$("duaView").querySelector(".dhead");if(h&&!h.querySelector(".dsfav"))h.insertAdjacentHTML("beforeend",dSecFavBtn(id));return r}const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}
   if(s.soon){v.innerHTML=`<a class="back" href="#dua">← Duʿāʾ &amp; Dhikr</a><div class="panel" style="text-align:center;margin-top:8px"><div style="font-size:44px">${emH(s.em)}</div><h1 style="margin:4px 0">${escH(s.t)}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
   const fav=dFav();
-  v.innerHTML=`<div class="dhead" style="background:${s.bg}">${s.tab==9?`<a class="back" href="#home" >← Home</a>`:`<a class="back" href="#dua" >← Duʿāʾ &amp; Dhikr</a>`}<h1>${emH(s.em)} ${escH(s.t)}</h1>${s.about?`<p>${escH(s.about)}</p>`:""}</div>
+  v.innerHTML=`<div class="dhead" style="background:${s.bg}">${s.tab==9?`<a class="back" href="#home" >← Home</a>`:`<a class="back" href="#dua" >← Duʿāʾ &amp; Dhikr</a>`}<h1>${emH(s.em)} ${escH(s.t)}</h1>${s.about?`<p>${escH(s.about)}</p>`:""}${dSecFavBtn(id)}</div>
    ${s.links?`<div class="dlinks">${s.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}
    ${dAudioHtml()}
    ${id==="morning"||id==="evening"?`<details class="panel small"><summary><b>ⓘ About these adhkār</b></summary><p>Collected from Ḥiṣn al-Muslim and checked against the hadith. Where al-Albānī and Zubair ʿAlī Zaʾī differ on a grading, the card says “scholars differ”. Left out because they are weak or disputed:</p><ul>${DLEFT().map(t=>`<li>${escH(t)}</li>`).join("")}</ul></details>`:""}
@@ -2157,7 +2163,7 @@ function dSection(id,open){if(id==="pillars")return renderPillars(open);if(id===
   v.querySelectorAll("details[data-dk]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const b=d.querySelector(".dbody");if(!b.innerHTML)b.innerHTML=dCard(d.dataset.dk,id);refLinks(b)}}));
   $("dPlayAll").onclick=()=>dPlayAll(s);dAudioBind(v);refLinks(v);
   if(open){const el=$("dli-"+open);el&&setTimeout(()=>{el.scrollIntoView({block:"start"});el.classList.add("duhl");setTimeout(()=>el.classList.remove("duhl"),2500)},60)}else scrollTo(0,0)}
-document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.textContent=s.has(k)?"★":"☆";f.classList.toggle("on",s.has(k));return}
+document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.textContent=f.dataset.lbl?(s.has(k)?"★ Bookmarked":"☆ Bookmark this section"):s.has(k)?"★":"☆";f.classList.toggle("on",s.has(k));if(f.dataset.lbl)f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});
 /* Focus while a duʿāʾ plays: ring the card, dim the rest, keep it in view, and show a stop bar (like the Quran and hadith pages) */
 const DF={k:null,t:0};
@@ -2621,7 +2627,7 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
-const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask"];
+const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen"];
 function hmSeenInit(all){let S=store.get("home-seen");
   if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
@@ -2638,6 +2644,97 @@ function hmSave(){const L=[...document.querySelectorAll("#hmL li")],W=[...docume
   store.set("home-cfg",{o:L.map(l=>l.dataset.k),h:L.filter(off).map(l=>l.dataset.k).concat(W.filter(off).map(l=>l.dataset.k))});homeApply();try{homeWidgets()}catch(e){}}
 function hmFill(C){const {M,ord}=hmItems();hmRows($("hmL"),ord.map(k=>[k,M[k].l]),C.o,C.h);hmRows($("hmW"),HM_SUB,[],C.h,1)}
 function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P.tz)||"Your location"))+(P.city?" · chosen city":" · this phone"):"📍 No location set — date, weather and prayers are hidden"}
+/* 📣 What's new: one entry per release merged into main, newest first. Version X.Y.Z (owner's rule):
+   X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
+   EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
+const RELEASES=[
+ {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
+  "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
+  "After an update, this window opens once by itself so you can see what’s new.",
+  "“☆ Bookmark this section” at the top of every duʿāʾ section and guide (Salah, Morning, How to pray …). Tap again to remove.",
+  "★ Saved lists your sections first, then single duʿāʾ; saved sections also show a ★ on their card.",
+  "Home → Bookmarks lists them too, and Backup keeps them."]},
+ {v:"7.0.0",d:"2026-12-19",pr:21,t:"🗄️ Storage & data",i:[
+  "A new page, opened from a home banner, shows how much space each download takes: recitation checker models, natural voice, smart search, saved hadith, Quran text, adhan sound and the app itself.",
+  "Download or delete each one, whole or a part at a time. Whatever you delete goes back to its default choice.",
+  "Delete one kind of your own data at a time (bookmarks, collections, scores, attendance, Tasbīḥ, Zakat, search history, place, settings).",
+  "Backup (export / import / copy) is on this page too; importing now keeps a collection’s items and groups.",
+  "“Reset the whole app” returns the app to how it was when first opened (asks first).",
+  "Fixed: the smart search download now shows its progress like the recitation checker does."]},
+ {v:"6.0.0",d:"2026-12-19",pr:20,t:"✨ Smart hadith search",i:[
+  "Find a hadith by its meaning: type what you remember in English, Urdu (also Roman Urdu) or Arabic.",
+  "Results are the normal hadith cards with their gradings, sorted by a 🎯 match score; the same hadith in other books is grouped under “📚 also in”.",
+  "Runs on your phone (one-time download), so it also works offline. Search history with edit and delete."]},
+ {v:"5.1.0",d:"2026-12-15",pr:18,t:"Smoother dragging",i:[
+  "When you drag collection items or home tiles, the lifted item follows your finger and the others slide into place."]},
+ {v:"5.0.1",d:"2026-12-15",pr:17,t:"Fix: text selected while dragging",i:[
+  "A long press to drag a collection item or home tile no longer selects text on phones."]},
+ {v:"5.0.0",d:"2026-12-15",pr:16,t:"📁 Collections you can play",i:[
+  "▶ Play a whole collection in the floating player (pause, stop, speed); each item can repeat 1–99 times; drag to reorder.",
+  "Add single āyāt or āyah ranges, not just whole surahs; put items into groups that repeat as a block.",
+  "Bismillāh is recited before each surah (never doubled before al-Fātiḥah, none before at-Tawbah).",
+  "Removing an item, group or collection asks first."]},
+ {v:"4.6.0",d:"2026-12-15",pr:15,t:"Next / previous surah in full view",i:[
+  "Buttons under the āyah list in the full-surah view open the previous or next surah."]},
+ {v:"4.5.0",d:"2026-12-15",pr:14,t:"Separate transliteration and colour key",i:[
+  "In the reader’s ⚙ settings, transliteration and the colour legend / tajweed notes now have their own switches."]},
+ {v:"4.4.0",d:"2026-12-15",pr:13,t:"Āyah jump in every surah",i:[
+  "The “Āyah # / Go” row now shows in short surahs too."]},
+ {v:"4.3.0",d:"2026-12-15",pr:12,t:"New Quran reader layout",i:[
+  "Top bar with the mode switch and one ⚙ Settings sheet for both views.",
+  "Playback speed 0.5×–2× and a new seek bar in the floating player; the playing āyah stays clear of the player.",
+  "Full view: Listen / Practise and icons on each āyah; notes open inside the card.",
+  "Long-press an icon to see what it does.",
+  "Fixed: a word in 4:45 lost a letter while playing; “Practise this word” cut quiet words short."]},
+ {v:"4.2.2",d:"2026-12-15",pr:11,t:"Fix: Dorar link shown twice",i:[
+  "Cards like Muwaṭṭaʾ 1389 showed “Search on Dorar” twice; now once."]},
+ {v:"4.2.1",d:"2026-12-15",pr:9,t:"Fix: attendance percentage",i:[
+  "The 30-day attendance % no longer drops while the current prayer’s time is still running."]},
+ {v:"4.2.0",d:"2026-12-15",pr:8,t:"Disputed hadith gradings checked",i:[
+  "93 of 95 hadith where sources disagree on the grading were checked against al-Albānī’s own books and Dorar; cards show what was found and never claim one scholar is right."]},
+ {v:"4.1.0",d:"2026-12-14",pr:7,t:"Safer AI translations and Resync",i:[
+  "Every AI-written Urdu translation had a second review; AI text is now hidden until you tap to show it.",
+  "Shared hadith carry a warning above each kind of translation.",
+  "Duʿāʾ citations fixed; Muslim numbers shown as commonly cited.",
+  "Offline: “Resync” updates hadith you already saved."]},
+ {v:"4.0.0",d:"2026-12-13",pr:6,t:"Hadith in English and Urdu together",i:[
+  "English and Urdu show together under the Arabic, each can be hidden.",
+  "AI-written Urdu (labelled 🤖) where the data has none; missing Arabic filled from another source with a note.",
+  "⚠ Cautions and Google / Dorar links on doubtful gradings.",
+  "Attendance: mark a prayer as qaḍāʾ (one tap after its time, double tap = on time)."]},
+ {v:"3.0.0",d:"2026-12-10",pr:5,t:"Tasbīḥ, calendars, attendance and your own home screen",i:[
+  "New tools: Tasbīḥ counter, Hijri calendar and converter, Ramaḍān calendar.",
+  "Namaz: night times (sunset, thirds, midnight), city search, ✅ prayer attendance with streaks.",
+  "Home screen: date and weather, today’s prayers, ʿĪd and Ramaḍān greetings; reorder or hide anything with ⚙."]},
+ {v:"2.0.0",d:"2026-12-08",pr:4,t:"New recitation checker controls and offline use",i:[
+  "One set of checker controls everywhere: Standard / High accuracy, One go / Double run, ↻ Re-check the last recording, ■ Stop.",
+  "🎯 Practise a wrong word again on its own or with its neighbours.",
+  "Installed app: the Quran text saves for offline use, and hadith can be saved too (📥 Use offline).",
+  "“⚖ Scholars differ” notes with Dorar links on duʿāʾ cards."]},
+ {v:"1.1.0",d:"2026-12-07",pr:3,t:"🧠 Practise duʿāʾ and hadith",i:[
+  "Practise on duʿāʾ and hadith cards: read along or recite from memory, with live word marking and a check.",
+  "Read along in hifz practice; start from any āyah; play from a chosen āyah.",
+  "Fixed: long checks were slow, the Listen button sat too low, the install button always showed."]},
+ {v:"1.0.0",d:"2026-12-06",pr:1,t:"First tracked release",i:[
+  "“Report an issue” card on the home screen and in Sources & credits.",
+  "The app’s own code is under the Apache-2.0 licence; Quran, hadith and duʿāʾ sources keep their own terms."]}];
+const APP_V=RELEASES[0].v;
+function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
+function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
+function relOpen(){let sh=$("relSheet");if(sh)sh.remove();const seen=store.get("rel-seen");sh=document.createElement("div");sh.id="relSheet";sh.className="hmsheet";
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="What’s new"><div class="hmhd"><b>📣 What’s new</b><button type="button" id="relDone">Done</button></div>
+   <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}</div>`;
+  document.body.appendChild(sh);store.set("rel-seen",APP_V);relChip();
+  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.id==="relDone")close()})}
+function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
+/* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
+function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.webdriver)return;   /* not in automated test browsers (t109 turns webdriver off) */
+  if(!seen){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}if(!old){store.set("rel-seen",APP_V);relChip();return}}
+  if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
+$("hmVer").addEventListener("click",relOpen);relChip();
+addEventListener("load",()=>setTimeout(relAuto,1800));
 function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
   sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
   document.body.appendChild(sh);hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
@@ -3525,8 +3622,8 @@ function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("
   if(mode!=="hadith"){const miss=[...new Set(BMS.map(b=>b.s))].filter(n=>!TEXTS[n]);if(miss.length)Promise.allSettled(miss.map(loadSurah)).then(()=>{if(location.hash==="#bookmarks")renderBmPage();else if(F.has("bm")&&HOME==="surah")renderBookmarks()})}
   const q=fold(((qv!=null?qv:$("q").value)||"").trim()),list=(mode==="hadith"?[]:[...BMS]).sort((x,y)=>x.s-y.s||x.a-y.a).filter(b=>!q||fold(SURAHS[b.s-1][1]).includes(q)||String(b.s)===q||fold(b.n||"").includes(q));
   const hl=(mode==="quran"?[]:[...HBM]).sort((x,y)=>y.t-x.t).filter(x=>!q||fold(hLabel(x.b,x.n)+" "+x.n+" "+(x.note||"")+" "+(x.s||"")).includes(q));
-  const dl=mode==="all"?[...dFav()].filter(k=>dTitle(k)&&(!q||fold(dTitle(k)+" "+((dSecOf(k)||{}).t||"")).includes(q))):[];
-  const dRows=dl.map(k=>`<li class="bmrow on"><a href="${dHref(k)}"><span class="badge">🤲</span><span class="nm"><b>${escH(dTitle(k))}</b><span class="small hsnip">${escH((dSecOf(k)||{}).t||"")}</span></span></a><button class="x" data-undua="${escH(k)}" aria-label="Remove bookmark">✕</button></li>`).join("");
+  const dl=mode==="all"?dFavList().filter(k=>!q||fold(dTitle(k)+" "+dSub(k)).includes(q)):[];
+  const dRows=dl.map(k=>`<li class="bmrow on"><a href="${dHref(k)}"><span class="badge">${dIco(k,"🤲")}</span><span class="nm"><b>${escH(dTitle(k))}</b><span class="small hsnip">${escH(dSub(k))}</span></span></a><button class="x" data-undua="${escH(k)}" aria-label="Remove bookmark">✕</button></li>`).join("");
   C.textContent=`${list.length+hl.length+dl.length} bookmark${list.length+hl.length+dl.length===1?"":"s"}`+((k=>k?` · ${k} with notes`:"")(list.filter(b=>b.n).length+hl.filter(x=>x.note).length));
   const hRows=hl.map(x=>`<li class="bmrow on"><a href="#hadith-${x.b}-${x.n}"><span class="badge">📜</span><span class="nm"><b>${escH(hLabel(x.b,x.n))}</b>${x.s?`<span class="small hsnip">${escH(x.s)}…</span>`:""}${x.note?`<span class="bmnote">📝 ${escH(x.note)}</span>`:""}</span></a><button class="x" data-unhbm="${x.b}|${x.n}" aria-label="Remove bookmark">✕</button></li>`).join("");
   L.innerHTML=(hl.length&&list.length?`<li class="famh"><b>Āyāt</b></li>`:"")+(list.length?list.map(b=>{const sr=SURAHS[b.s-1],tx=TEXTS[b.s]&&TEXTS[b.s][b.a-1];
@@ -3768,7 +3865,7 @@ const ST_DL=[
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah bookmarks",k=>k==="bookmarks"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
- ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
+ ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
  ["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];

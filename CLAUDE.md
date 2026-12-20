@@ -28,6 +28,11 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - Replies short and direct (he reads on a phone).
 - **Do not run the full regression suite after every change — ask first** (it costs a lot). Quick checks of the
   changed part are fine.
+- **Every PR that will be merged into main adds a release note** at the TOP of `RELEASES` in `src/index.html` (📣 What's new):
+  `{v, d (merge date), pr, t (title), i:[plain user-facing lines]}`. Version X.Y.Z (owner's rule): **X** = a new change in the app's UI or
+  functionality, **Y** = minor features, **Z** = bug fixes only (reset the lower numbers when one goes up). Tests / docs-only PRs get no entry.
+  The chip `#hmVer` (beside ⚙ on home) shows `APP_V` = `RELEASES[0].v` and opens the board (`relOpen`); `relAuto` opens it once on the first
+  launch of a new release for returning users (`rel-seen`; brand-new visitors are marked seen silently; skipped when `navigator.webdriver`). Test: `t109`.
 - Every change must also update the in-app **Sources & credits** page (`id="sources"`) (and the mirrored list in README.md) when it adds a source,
   model, scholar or data set, and the 🧪 Experimental note (`id="hzExp"`) for recitation-checker changes.
 
@@ -52,6 +57,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
 - **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
   `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.
+  **Bookmarks:** localStorage `dua-fav` holds duʿāʾ keys and whole sections as `s:<section id>` (“☆ Bookmark this section” in the section header, `dSecFavBtn`; guides get it in `dSection`). `dFavList()` (sections first, unknown keys dropped), `dSub`, `dIco`; shown in ★ Saved, a ★ on the section card, and Home → Bookmarks. Test: `t108`.
 - **Sections:** `DSEC` = `[{id, tab, t, em, about, items, weak, cnt, tt, links}]` (tab 0 main, 1 other, 3 Feelings,
   9 hidden guides). `q:<id>` items → `DQ[id]` Quran cards (`dQuranCard`).
 - **Guides:** `renderGuide(G, open)` with `PRAYERS`, `HAJJ`, `RAMADAN`, `GIVE`, `BIDAH`, `SHIRK`; `PIL` via
