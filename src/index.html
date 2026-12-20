@@ -137,6 +137,10 @@ summary.hist{list-style:none;gap:8px}summary.hist::-webkit-details-marker{displa
 .tsbtap:active{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
 body.tsbfull{overflow:hidden}
 .tsbbd{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.45)}
+/* every Tasbīḥ sheet: a ✕ that stays at the top, a visible scrollbar, and the last button (Done / Close) kept in view at the bottom */
+.tsbsh{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--acc) 60%,transparent) transparent}.tsbsh::-webkit-scrollbar{width:6px}.tsbsh::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--acc) 60%,transparent);border-radius:6px}
+.tsbx{position:sticky;top:0;float:right;z-index:3;width:40px;height:40px;min-height:0;padding:0;margin:-4px -4px 0 8px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;box-shadow:0 2px 8px #0003}
+.tsbsh>button[data-tsb="close"]:last-child{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));width:100%;margin-top:8px;box-shadow:0 -10px 14px var(--card)}
 .tsbsh{position:fixed;left:0;right:0;bottom:0;z-index:96;max-height:82vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.3)}
 .tsbpre{display:flex;flex-wrap:wrap;gap:8px}.tsbpre button[aria-pressed=true],.tsbit.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .tsbit{display:flex;flex-direction:column;align-items:stretch;gap:2px;width:100%;text-align:left;margin:4px 0;padding:8px 12px;height:auto}.tsbih{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.tsbar{font:17px/1.7 "Amiri Quran",Amiri,serif;font-weight:400}.tsben{font-size:12px;font-weight:400;opacity:.8;line-height:1.35}.tsbit.on .small{color:inherit}.tsbgh{font-size:14px;margin:12px 2px 2px;color:var(--mute)}
@@ -13465,7 +13469,7 @@ function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`)
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
   if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
-function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true">${h}</div>`}
+function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true"><button class="tsbx" data-tsb="close" aria-label="Close" title="Close">✕</button>${h}</div>`}
 function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tasbih(\/|$)/.test(location.hash))return;const a=b.dataset.tsb,S=TSB;
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}

@@ -2963,7 +2963,7 @@ function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`)
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
 function tsbTap(){const S=TSB;tsbPush();if(S.count>=S.target){S.count=0;S.rounds++}S.count++;S.total++;tsbSave();tsbUpd();
   if(S.vib&&navigator.vibrate)try{navigator.vibrate(S.count>=S.target?[120,70,120,70,200]:40)}catch(e){}}
-function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true">${h}</div>`}
+function tsbSheet(h){$("tsbSh").innerHTML=`<div class="tsbbd" data-tsb="close"></div><div class="tsbsh" role="dialog" aria-modal="true"><button class="tsbx" data-tsb="close" aria-label="Close" title="Close">✕</button>${h}</div>`}
 function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tasbih(\/|$)/.test(location.hash))return;const a=b.dataset.tsb,S=TSB;
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}
