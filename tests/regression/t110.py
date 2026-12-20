@@ -40,6 +40,8 @@ with sync_playwright() as p:
     ok(info()[1]==[3],"…letting go past the middle turns to the NEXT page (right-to-left) "+str(info()))
     touch([[W-40,300],[W-80,300],[W-160,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[2],"a quick swipe left = previous page "+str(info()))
     touch([[40,300],[80,300],[160,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a quick swipe right = next page "+str(info()))
+    touch([[150,300],[160,330],[175,380],[190,520]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a mostly-vertical scroll with some sideways drift does not turn the page "+str(info()))
+    touch([[100,300],[120,300],[140,300],[150,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a short sideways drag falls back "+str(info()))
     pg.click('[data-mp="-1"]'); pg.wait_for_timeout(2000)
     # Two pages: one page in focus; the other page of the spread slides in, beyond it the leaf folds (zoomed out)
     pg.click("#readSet"); pg.wait_for_timeout(300); t=pg.inner_text("#csSheet"); pg.click('#csSheet [data-csg="mt"] button[data-v="spread"]'); pg.wait_for_timeout(3000); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
@@ -85,6 +87,8 @@ with sync_playwright() as p:
     ok(pg.inner_text("#musPlay").startswith("■") and pg.evaluate("document.getElementById('ma2').classList.contains('now')"),"▶ plays from the chosen āyah and marks it")
     ok(pg.locator("#musView .ma.sel").count()==0 and pg.locator("#musFab").count()==0,"once playing, the selection border and the floating button go; only the green highlight stays")
     ok(pg.evaluate("document.getElementById('musView').classList.contains('foc')"),"focus on: the other āyāt are dimmed")
+    pg.evaluate("document.querySelectorAll('audio').forEach(a=>a.dispatchEvent(new Event('playing')))"); pg.wait_for_timeout(200)
+    ok(pg.evaluate("document.getElementById('ma2').classList.contains('rdcOn')"),"word-follow stays on the muṣḥaf āyah when the audio starts (not the hidden āyah card)")
     ok(all("everyayah" in u or "islamic" in u for u in pg.evaluate("window.__urls")),"plays the qari only (no translation audio)")
     pg.click("#musPlay"); pg.wait_for_timeout(300); ok(pg.inner_text("#musPlay").startswith("▶") and not pg.evaluate("document.getElementById('musView').classList.contains('foc')"),"■ stops and lifts the focus")
     # automatic page turn: play the last āyah of page 2 quickly
