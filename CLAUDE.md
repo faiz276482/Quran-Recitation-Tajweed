@@ -28,6 +28,11 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - Replies short and direct (he reads on a phone).
 - **Do not run the full regression suite after every change — ask first** (it costs a lot). Quick checks of the
   changed part are fine.
+- **Every PR that will be merged into main adds a release note** at the TOP of `RELEASES` in `src/index.html` (📣 What's new):
+  `{v, d (merge date), pr, t (title), i:[plain user-facing lines]}`. Version X.Y.Z (owner's rule): **X** = a new change in the app's UI or
+  functionality, **Y** = minor features, **Z** = bug fixes only (reset the lower numbers when one goes up). Tests / docs-only PRs get no entry.
+  The chip `#hmVer` (beside ⚙ on home) shows `APP_V` = `RELEASES[0].v` and opens the board (`relOpen`); `relAuto` opens it once on the first
+  launch of a new release for returning users (`rel-seen`; brand-new visitors are marked seen silently; skipped when `navigator.webdriver`). Test: `t109`.
 - Every change must also update the in-app **Sources & credits** page (`id="sources"`) (and the mirrored list in README.md) when it adds a source,
   model, scholar or data set, and the 🧪 Experimental note (`id="hzExp"`) for recitation-checker changes.
 
