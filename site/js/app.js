@@ -1181,10 +1181,14 @@ function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
 function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
-function rdSet(name,el,s,e){if(!RD.ok)return;const r=el&&e>s?rdRange(el,s,e):null;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+/* in the Muṣḥaf the moving word is ALSO drawn as a box behind the text: the page-turn library's 3-D page layers can stop some phones painting ::highlight */
+function musWord(r){document.querySelectorAll(".musw").forEach(x=>x.remove());if(!r||view!=="mus")return;const pgEl=r.startContainer.parentElement&&r.startContainer.parentElement.closest(".muspage");if(!pgEl)return;
+  const pr=pgEl.getBoundingClientRect(),sc=pr.width/(pgEl.offsetWidth||pr.width)||1;
+  const q=r.getBoundingClientRect();if(!q.width)return;const d=document.createElement("div");d.className="musw";d.style.cssText=`left:${(q.left-pr.left)/sc-3}px;top:${(q.top-pr.top)/sc}px;width:${q.width/sc+6}px;height:${q.height/sc}px`;pgEl.append(d)}
 /* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
 function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el)el.classList.add("rdcOn")}
-function rdClear(){cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
@@ -2652,7 +2656,9 @@ const RELEASES=[
   "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
   "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
   "Turn pages right-to-left like a real muṣḥaf, with a real page curl that follows your finger from the corner: swipe right (or drag the left corner) for the next page, left for the previous one. ‹ Next page sits on the left.",
-  "Page turn (Settings): Two pages — an open muṣḥaf, the later page on the left — or One page.",
+  "Page turn (Settings): Two pages — one page in focus; the other page of the open spread slides in, and turning beyond it zooms out to show both pages while the leaf folds — or One page.",
+  "Pages turn into the next or previous surah too.",
+  "Pages are evened out (text size nudged slightly per page, short pages centred), so less empty space.",
   "🔖 Bookmark a page (listed in Home → Bookmarks) and 📤 share a link that opens that page.",
   "🎨 Tajweed colour key folded away above the pages.",
   "‹ Next surah / Previous surah › buttons; turning past the last page carries on into the next surah.",
@@ -3130,42 +3136,92 @@ const MUSLIB="/lib/page-flip-2.0.7.js";let musLibP=null,MPF=null;
 function musLib(){return musLibP||(musLibP=new Promise((res,rej)=>{if(window.St&&window.St.PageFlip)return res(window.St);const s=document.createElement("script");s.src=MUSLIB;s.onload=()=>window.St?res(window.St):rej();s.onerror=()=>{musLibP=null;rej()};document.head.append(s)}))}
 function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
 const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
-/* library index of muṣḥaf page k (reversed), and the muṣḥaf page read first (the RIGHT one of a spread) for a library index */
-const musLi=(k,N)=>N-1-k;
-function musFromLi(li,N,two){return two&&li%2===0&&li+1<N?N-2-li:N-1-li}
-function musLastVis(){const N=musPages().length;return MPF&&MPF.two&&MUS.pg+1<N&&musLi(MUS.pg+1,N)%2===0?MUS.pg+1:MUS.pg}
+/* TWO PAGES keeps ONE page in focus at full size; the other page of the open spread is out of view. Moving to the other page of the
+   same spread slides across; going beyond it folds the leaf: the view zooms out to show both pages while the leaf turns (following the
+   finger), then zooms into the new page. The library runs in landscape with its own touch handling OFF — musTouch decides between a slide
+   and a fold and feeds the fold to the library (startUserTouch / userMove / userStop) in its own coordinates (divided by the zoom).
+   An odd number of pages gets a blank leaf first, so the surah's first page is a RIGHT page. ONE PAGE = the library in portrait with its
+   own touch handling. Pages are evened out: each page's text size is nudged (±15–20 %) towards the median page height, short pages centred. */
+const MZ={s:1,tx:0,side:"R"},MT={dir:0,drag:0};
+/* library index of page k of this surah (k = −1: the previous surah's last page, k = N: the next surah's first page) */
+const musOff=()=>MPF?MPF.off:0;
+const musLi=(k,N)=>musOff()+N-1-k;
+const musFromLiOne=li=>MPF.N-1-(li-musOff());
+const musHas=k=>k>=0&&k<musPages().length||!!MPF&&(k===-1&&MPF.hasPrev||k===MPF.N&&MPF.hasNext);
+/* the neighbouring surah's first (d>0) or last (d<0) page, so a page turn carries on into it (text loaded by program, ids removed) */
+function musEdgeHTML(n,d){if(!n||!TEXTS[n])return null;const sv=[SUR,AY];try{SUR=n;AY=TEXTS[n];const P=musPages();
+  return musPageHTML(d>0?0:P.length-1).replace(/ id="ma\d+"/g,"").replace(/class="ma[^"]*"/g,'class="ma"').replace(/ data-k="\d+"/," data-x=\"1\"")}finally{[SUR,AY]=sv}}
+/* landing on the neighbouring surah's page opens that surah there */
+function musLand(){const N=musPages().length;if(MUS.pg>=N)musSurahGo(1);else if(MUS.pg<0)musSurahGo(-1)}
+function musSide(k){return MPF&&MPF.two&&musLi(k,MPF.N)%2===1?"R":"L"}
+function musSameSpread(a,b){return MPF&&MPF.two&&Math.floor(musLi(a,MPF.N)/2)===Math.floor(musLi(b,MPF.N)/2)}
+function musLastVis(){return MUS.pg}
+function musTx(s,side){return side==="R"?-MPF.w*(2*s-1):0}
+function musApplyZ(){const f=$("musFlip"),bk=$("musBook");if(!f||!MPF)return;f.style.transform=`translateX(${MZ.tx}px) scale(${MZ.s})`;bk.style.height=MPF.H*MZ.s+"px"}
+function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.side=side;const s0=MZ.s,t0=MZ.tx,t1=musTx(s,side),st=performance.now(),D=musReduce()?1:dur;
+  return new Promise(res=>{const f=now=>{const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
+/* programmatic turns (buttons, playback): the library only turns by API when "turn by tapping" is allowed, so allow it for that one call */
+function musLibTurn(fn){const st=MPF.pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{fn(MPF.pf)}finally{st.disableFlipByClick=o}}
+function musLibPos(cx,cy){const r=$("musFlip").querySelector(".stf__block").getBoundingClientRect();return {x:(cx-r.left)/MZ.s,y:(cy-r.top)/MZ.s}}
+function musOnFlip(li){if(!MPF)return;const N=MPF.N;if(!MPF.two){MUS.pg=musFromLiOne(li);musChrome();if(MUS.pg<0||MUS.pg>=N)setTimeout(musLand,150);return}
+  const L=musFromLiOne(li),Rt=musFromLiOne(li+1),ok=k=>musHas(k),d=MT.dir||(ok(Rt)&&Rt>MUS.pg?1:-1);MT.dir=0;
+  MUS.pg=d>0?(ok(Rt)?Rt:L):(ok(L)?L:Rt);musChrome();if(MUS.pg<0||MUS.pg>=N)setTimeout(musLand,250)}
+function musOnState(st){if(st==="read"&&MPF&&MPF.two&&!MT.drag&&MZ.s<1)setTimeout(()=>{if(MPF&&MPF.pf.getState()==="read"&&!MT.drag)musZoomTo(1,musSide(MUS.pg),260)},30)}
 let musGen=0;
 async function musBuild(){const bk=$("musBook");if(!bk)return;const g=++musGen,P=musPages(),N=P.length,two=musTurnMode()==="spread";
   if(MPF){try{MPF.pf.destroy()}catch(e){}MPF=null}
   try{await document.fonts.ready}catch(e){}if(g!==musGen||!bk.isConnected)return;
   if(!bk.clientWidth){setTimeout(()=>{if(g===musGen&&view==="mus")musBuild()},250);return}   /* hidden (still loading / other view): build once it is on screen */
-  const W=bk.clientWidth;
-  bk.innerHTML=`<div class="musmeasure" style="width:${W}px">${P.map((_,k)=>musPageHTML(k)).join("")}</div>`;
-  const H=Math.ceil(Math.max(...[...bk.querySelectorAll(".musmeasure>.muspage")].map(x=>x.offsetHeight)));
-  const sc=two?0.5:1,pg=k=>`<div class="mpg" data-density="soft"><div class="mpgin" style="width:${W}px;height:${H}px;transform:scale(${sc})">${musPageHTML(k)}</div></div>`;
+  const W=bk.clientWidth;bk.style.height="";
+  const nx=nextSurah(1),pv=nextSurah(-1);
+  try{await Promise.race([Promise.allSettled([nx&&loadSurah(nx),pv&&loadSurah(pv)]),new Promise(z=>setTimeout(z,2500))])}catch(e){}
+  if(g!==musGen||!bk.isConnected)return;
+  const nxH=musEdgeHTML(nx,1),pvH=musEdgeHTML(pv,-1);
+  /* measure every page, then nudge each page's text size towards the median height (two rounds) */
+  bk.innerHTML=`<div class="musmeasure" style="width:${W}px">${P.map((_,k)=>musPageHTML(k)).join("")}</div><div class="musmeasure" id="musMx" style="width:${W}px">${nxH||""}${pvH||""}</div>`;
+  const els=[...bk.querySelectorAll(".musmeasure:not(#musMx)>.muspage")],hs=els.map(x=>x.offsetHeight),T=[...hs].sort((x,y)=>x-y)[Math.floor(hs.length/2)]||hs[0],F=hs.map(()=>1);
+  for(let r=0;r<2;r++)els.forEach((x,k)=>{const h=x.offsetHeight||T;F[k]=Math.max(.82,Math.min(P[k][1]===0?1:1.18,F[k]*Math.sqrt(T/h)));x.style.setProperty("--pgf",F[k].toFixed(3))});
+  const H=Math.ceil(Math.max(...els.map(x=>x.offsetHeight)));
+  const fx=[...bk.querySelectorAll("#musMx>.muspage")].map(x=>Math.max(.75,Math.min(1,Math.sqrt(H/(x.offsetHeight||H))*.98)));   /* edge pages: shrink to fit */
+  const pg=k=>`<div class="mpg" data-density="soft"><div class="mpgin" style="width:${W}px;height:${H}px">${k==="b"?`<div class="muspage musblank"><div class="musfr"><div class="musin"></div></div></div>`:k==="n"?nxH:k==="p"?pvH:musPageHTML(k)}</div></div>`;
   let St=null;try{St=await musLib()}catch(e){}
   if(g!==musGen||!bk.isConnected)return;
-  if(!St){MPF=null;bk.innerHTML=`<div class="mpgin" style="width:${W}px">${musPageHTML(MUS.pg)}</div>`;musChrome();return}
-  bk.innerHTML=`<div id="musFlip">${P.map((_,k)=>pg(N-1-k)).join("")}</div>`;
-  let pf;try{pf=new St.PageFlip($("musFlip"),{width:W*sc,height:H*sc,size:"stretch",minWidth:two?50:W,   /* one page: below 2 × minWidth the library shows a single page */
-    maxWidth:5000,minHeight:50,maxHeight:9000,autoSize:true,
-    usePortrait:!two,showCover:false,mobileScrollSupport:true,disableFlipByClick:true,clickEventForward:true,swipeDistance:30,
-    flippingTime:musReduce()?1:1500,maxShadowOpacity:.5,drawShadow:true,startPage:musLi(MUS.pg,N),startZIndex:0});
-  pf.loadFromHTML(bk.querySelectorAll(".mpg"))}catch(e){MPF=null;bk.innerHTML=`<div class="mpgin" style="width:${W}px">${musPageHTML(MUS.pg)}</div>`;musChrome();return}
-  MPF={pf,N,two,w:W};
-  pf.on("flip",e=>{MUS.pg=musFromLi(e.data,N,two);musChrome()});
-  MUS.pg=musFromLi(pf.getCurrentPageIndex(),N,two);musChrome()}
+  const plain=()=>{MPF=null;bk.innerHTML=`<div class="mpgin" style="width:${W}px">${musPageHTML(MUS.pg)}</div>`;bk.querySelector(".muspage").style.setProperty("--pgf",F[MUS.pg]);musChrome()};
+  if(!St){plain();return}
+  /* library order (it reads left-to-right, so reversed): [blank?] [next surah's first page] this surah's pages last→first [previous surah's last page] [blank?];
+     in Two pages the blanks keep this surah's first page a RIGHT page and the count even */
+  const hasNext=nxH?1:0,hasPrev=pvH?1:0,pad=two&&(hasNext+N)%2===1?1:0,tail=two&&(pad+hasNext+N+hasPrev)%2===1?1:0,off=pad+hasNext;
+  const order=(pad?["b"]:[]).concat(hasNext?["n"]:[],P.map((_,k)=>N-1-k),hasPrev?["p"]:[],tail?["b"]:[]);
+  bk.innerHTML=`<div id="musFlip" style="width:${two?2*W:W}px;height:${H}px">${order.map(pg).join("")}</div>`;
+  bk.querySelectorAll("#musFlip .muspage[data-k]").forEach(x=>x.style.setProperty("--pgf",F[+x.dataset.k].toFixed(3)));
+  let pf;try{pf=new St.PageFlip($("musFlip"),{width:W,height:H,size:"stretch",minWidth:two?50:W,   /* one page: below 2 × minWidth the library shows a single page */
+    maxWidth:5000,minHeight:50,maxHeight:20000,autoSize:false,usePortrait:!two,showCover:false,mobileScrollSupport:true,useMouseEvents:!two,
+    disableFlipByClick:true,clickEventForward:true,swipeDistance:30,flippingTime:musReduce()?1:1400,maxShadowOpacity:.5,drawShadow:true,
+    startPage:off+N-1-MUS.pg,startZIndex:0});
+  bk.querySelectorAll("#musFlip .muspage[data-x]").forEach((x,j)=>x.style.setProperty("--pgf",fx[j]||.9));
+  pf.loadFromHTML(bk.querySelectorAll(".mpg"));
+  /* the library's own swipe and our buttons call flipPrev / flipNext from a point that is not a corner, which "turn by tapping: off" would ignore */
+  for(const m of ["flipPrev","flipNext"]){const f=pf[m].bind(pf);pf[m]=c=>{const st=pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{f(c)}finally{st.disableFlipByClick=o}}}
+  }catch(e){plain();return}
+  MPF={pf,N,two,w:W,H,off,hasNext,hasPrev};
+  pf.on("flip",e=>musOnFlip(e.data));pf.on("changeState",e=>musOnState(e.data));
+  if(two){MZ.s=1;MZ.side=musSide(MUS.pg);MZ.tx=musTx(1,MZ.side);musApplyZ()}else MUS.pg=musFromLiOne(pf.getCurrentPageIndex());
+  musChrome()}
 let musRsz=0;addEventListener("resize",()=>{clearTimeout(musRsz);musRsz=setTimeout(()=>{if(view==="mus"&&$("musBook")&&Math.abs(($("musBook").clientWidth||0)-(MPF&&MPF.w||0))>4)renderMus()},300)});
 /* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
 function musSurahGo(d){if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
-function musGo(d){const P=musPages(),N=P.length;
-  if(d>0&&musLastVis()>=N-1||d<0&&MUS.pg<=0){musSurahGo(d);return}
-  if(!MPF){MUS.pg=Math.max(0,Math.min(N-1,MUS.pg+d));renderMus();return}
+async function musGo(d){const P=musPages(),N=P.length,k=MUS.pg+d;
+  if(!musHas(k)){musSurahGo(d);return}
+  if(!MPF){MUS.pg=k;renderMus();return}
   const r=$("musView").getBoundingClientRect();if(r.top<0)$("musView").scrollIntoView({block:"start"});
-  d>0?MPF.pf.flipPrev("top"):MPF.pf.flipNext("top")}
+  if(MPF.two){if(MPF.pf.getState()!=="read")return;
+    if(musSameSpread(MUS.pg,k)){MUS.pg=k;musChrome();await musZoomTo(1,musSide(k),320);musLand();return}   /* the other page of this spread: slide across */
+    MT.dir=d;await musZoomTo(.5,MZ.side,220)}                                              /* beyond it: show the spread and fold the leaf */
+  musLibTurn(pf=>d>0?pf.flipPrev("bottom"):pf.flipNext("bottom"))}
 function musMark(i){const v=$("musView");if(!v)return;
   if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg&&k!==musLastVis()){   /* turn to the page of the āyah being recited */
-    if(MPF){const li=musLi(k,P.length);musReduce()?MPF.pf.turnToPage(li):MPF.pf.flip(li,"top");MUS.pg=musFromLi(li,P.length,MPF.two);musChrome()}else{MUS.pg=k;renderMus()}}}
+    if(!MPF){MUS.pg=k;renderMus()}else if(k===MUS.pg+1)musGo(1);
+    else{MPF.pf.turnToPage(musLi(k,P.length));MUS.pg=k;if(MPF.two){MZ.s=1;MZ.side=musSide(k);MZ.tx=musTx(1,MZ.side);musApplyZ()}musChrome()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
   const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
   const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -3179,11 +3235,23 @@ function musFab(){let f=$("musFab");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   if(!on){if(f)f.remove();return}
   if(!f){f=document.createElement("button");f.id="musFab";f.className="musfab";$("musView").append(f)}
   f.textContent="▶ Play from āyah "+(MUS.sel+1)}
-/* the library turns the pages; a swipe past the last page opens the next surah, past the first page the previous one */
-(()=>{let x0=null,y0=0;const V=$("musView");
-  V.addEventListener("touchstart",e=>{if(!e.target.closest("#musBook"))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
-  V.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-    if(Math.abs(dx)<70||Math.abs(dy)>60)return;const d=dx>0?1:-1,N=musPages().length;if(d>0&&musLastVis()>=N-1||d<0&&MUS.pg<=0)musSurahGo(d)},{passive:true})})();
+/* gestures. One page: the library turns the pages; a swipe past the last / first page opens the next / previous surah.
+   Two pages: slide to the other page of the spread, or fold the leaf beyond it (zoomed out, following the finger) */
+(()=>{const V=$("musView");let T=null;
+  V.addEventListener("touchstart",e=>{if(!e.target.closest("#musBook")||!e.touches[0])return;const t=e.touches[0];T={x0:t.clientX,y0:t.clientY,t0:performance.now(),lock:0,mode:null}},{passive:true});
+  V.addEventListener("touchmove",e=>{if(!T)return;const t=e.touches[0],dx=t.clientX-T.x0,dy=t.clientY-T.y0;
+    if(!T.lock){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dy)>Math.abs(dx)){T=null;return}T.lock=1;T.d=dx>0?1:-1;const k=MUS.pg+T.d;
+      if(!musHas(k))T.mode="edge";else if(!MPF||!MPF.two||MPF.pf.getState()!=="read")T.mode="lib";
+      else if(musSameSpread(MUS.pg,k))T.mode="pan";
+      else{T.mode="fold";MT.drag=1;MT.dir=T.d;musZoomTo(.5,MZ.side,220);MPF.pf.startUserTouch(musLibPos(T.x0,T.y0))}}
+    if(T.mode==="pan"){if(e.cancelable)e.preventDefault();MZ.tx=Math.max(-MPF.w,Math.min(0,musTx(1,MZ.side)+dx));musApplyZ()}
+    else if(T.mode==="fold"){if(e.cancelable)e.preventDefault();MPF.pf.userMove(musLibPos(t.clientX,t.clientY),true)}},{passive:false});
+  const end=e=>{if(!T)return;const t=e.changedTouches[0],S=T;T=null;if(!t||!S.lock)return;const dx=t.clientX-S.x0,quick=performance.now()-S.t0<320&&Math.abs(dx)>40;
+    if(S.mode==="edge"){if(Math.abs(dx)>70)musSurahGo(S.d);return}
+    if(S.mode==="pan"){if(Math.abs(dx)>MPF.w*.25||quick){MUS.pg+=S.d;musChrome()}musZoomTo(1,musSide(MUS.pg),220).then(musLand);return}
+    if(S.mode==="fold"){let p=musLibPos(t.clientX,t.clientY);if(quick){p={x:S.d>0?2*MPF.w-4:4,y:p.y};MPF.pf.userMove(p,true)}MT.drag=0;MPF.pf.userStop(p);
+      setTimeout(()=>{if(MPF&&MZ.s<1&&MPF.pf.getState()==="read")musZoomTo(1,musSide(MUS.pg),260)},80)}};
+  V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",end,{passive:true})})();
 /* text size (all reader views): Arabic and translation, 70–200 % */
 const FS_STEPS=[0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.7,2];
 function fsGet(k){const v=+store.get("fs-"+k);return FS_STEPS.includes(v)?v:1}
@@ -3200,7 +3268,7 @@ function musSettings(){const el=csOpen("Settings · Muṣḥaf",`<div class="csr
    ${fsRow("ar","Arabic text size")}
    <p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
   csBindAudio(el);fsBind(el);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;if(b.parentNode.dataset.csg==="mt")store.set("mus-turn",b.dataset.v);else setScript(b.dataset.v);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;if(b.parentNode.dataset.csg==="mt"){store.set("mus-turn",b.dataset.v);renderMus()}else setScript(b.dataset.v);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   el.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-musf")){store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}return}
     const c=t.dataset.csc;if(c){const x=$(c);x.checked=t.checked;x.dispatchEvent(new Event("change"))}})}
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
