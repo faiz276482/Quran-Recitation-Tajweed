@@ -2651,10 +2651,10 @@ const RELEASES=[
  {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
   "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
   "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
-  "Turn pages right-to-left like a real muṣḥaf: swipe right for the next page, left for the previous one; the paper folds back with your finger like a real page. ‹ Next page sits on the left.",
+  "Turn pages right-to-left like a real muṣḥaf: swipe right for the next page, left for the previous one. Pages turn like an open muṣḥaf — two pages side by side, the leaf turning over the spine with the next page on its back — or, if you prefer, one page sliding over the other (Settings → Page turn). ‹ Next page sits on the left.",
   "▶ plays the chosen qari from any āyah you tap; pages turn by themselves, and Focus dims the other āyāt and follows each word.",
   "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
-  "Settings: script, qari, focus, tajweed colours and text size.",
+  "Settings: script, qari, page turn (two pages / one page), focus, tajweed colours and text size.",
   "Text size controls (Arabic, and transliteration / translation) in the settings of every Quran view.",
   "Also fixed: the version chip squeezed the home screen title."]},
  {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
@@ -2724,9 +2724,17 @@ const RELEASES=[
   "Practise on duʿāʾ and hadith cards: read along or recite from memory, with live word marking and a check.",
   "Read along in hifz practice; start from any āyah; play from a chosen āyah.",
   "Fixed: long checks were slow, the Listen button sat too low, the install button always showed."]},
- {v:"1.0.0",d:"2026-12-06",pr:1,t:"First tracked release",i:[
-  "“Report an issue” card on the home screen and in Sources & credits.",
-  "The app’s own code is under the Apache-2.0 licence; Quran, hadith and duʿāʾ sources keep their own terms."]}];
+ {v:"1.0.0",d:"2026-12-06",pr:1,t:"Tajweed Reader — first release",i:[
+  "Quran: all 114 surahs in Madani or Indo-Pak script with colour-coded tajweed, transliteration, English and Urdu meanings and tafsīr.",
+  "Listen to 12+ qāris with each word highlighted as it is recited.",
+  "Recite from memory: the recitation checker runs on your phone — after each āyah (every word marked with tajweed notes) or live, word by word (hifz practice); Standard or High accuracy; recordings never leave the phone.",
+  "Hadith: al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī, an-Nasāʾī, Ibn Mājah and more, with gradings, read-aloud, bookmarks and notes.",
+  "Duʿāʾ & Dhikr: morning and evening adhkār, daily duʿāʾ, Feelings, Names of Allah — authentic only, weak ones listed apart with their gradings.",
+  "Namaz: prayer times, how to pray step by step, joining late, adhkār after prayer, and the other prayers (janāzah, ʿĪd, eclipse, istisqāʾ, Sunnah prayers).",
+  "Guides: Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.",
+  "Zakat calculator following Shaykh Dil Muhammad Salafi’s lessons, with other scholars’ views as options.",
+  "Qibla compass, bookmarks, collections, backup and restore, share, installable app.",
+  "“Report an issue” link; the app’s own code is under the Apache-2.0 licence (Quran, hadith and duʿāʾ sources keep their own terms)."]}];
 const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
