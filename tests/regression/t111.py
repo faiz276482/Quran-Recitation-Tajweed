@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+import os
+EXE=os.environ.get("CHROME_EXE") or None
+U="http://localhost:8099/"
+ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
+# Tasbīḥ ⚙ Settings has the audio choices (voices + qari), shared with the duʿāʾ pages, in both counter styles.
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=EXE); pg=b.new_page(viewport={"width":390,"height":844}); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.goto(U+"#tasbih"); pg.wait_for_timeout(2000); pg.click('[data-tsb="set"]'); pg.wait_for_timeout(300)
+    sel=pg.evaluate("[...document.querySelectorAll('#tsbSh select')].map(s=>s.dataset.dvsel||(s.hasAttribute('data-dqsel')?'qari':'?'))")
+    ok(sel==["ar","ur","en","qari"],"Tasbīḥ settings show the Arabic / Urdu / English voice and the qari "+str(sel))
+    ok(pg.evaluate("document.querySelector('#tsbSh details.dAud').open"),"the audio panel is open in the sheet")
+    v=pg.evaluate("document.querySelectorAll('#tsbSh [data-dqsel] option')[2].value"); pg.select_option('#tsbSh [data-dqsel]',v); pg.wait_for_timeout(200)
+    ok(pg.evaluate("JSON.parse(localStorage.getItem('fatiha-rec'))")==v,"changing the qari here saves it for the whole app")
+    pg.click('#tsbSh [data-tsb="mode"][data-m="full"]'); pg.wait_for_timeout(300); pg.click('#tsbSh [data-tsb="close"].play') if pg.locator('#tsbSh [data-tsb="close"].play').count() else None; pg.wait_for_timeout(300)
+    pg.click('.tsbfsb [data-tsb="set"]'); pg.wait_for_timeout(300)
+    ok(pg.locator("#tsbSh select[data-dvsel]").count()==3,"…and in full-screen mode too")
+    print("errors",errs); ok(not errs,"no page errors"); b.close()
