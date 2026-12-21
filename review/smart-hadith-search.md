@@ -12,7 +12,7 @@ no text, and every result is the normal `hCard` with its chain, gradings and war
 |---|---|---|
 | Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB, downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
 | Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
-| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261219k`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
+| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261221`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
 | Roman Urdu | `ru*` functions in `src/index.html` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |
 | UI | own page `#hadith-search` (`renderHadith` branch, `hssHTML` / `hssMount` / `hssRun` / `hssCard` / `hssMore`); library page shows one link row `hssLinkHTML` | shared full-screen card `#jov` with ■ Stop searching (`jovStopBtn`), 🧪 Experimental note `#hssExp`. |
 | Tests | `tests/regression/t106.py` (49 checks) | downloads the model; slow. |
@@ -94,6 +94,28 @@ that gap. Base would cost ~145 MB more download, ~2× index (~95 MB) and ~3× th
 the small model, no model switch.** The e5-base index, the test sets and the study scripts are kept (not used) in
 `archive/smart-search-study-2026-12-19/` in case this is revisited. (Settings were tuned on the small model; retuning might give base a little, not enough to
 change this.)
+
+## Urdu chain cut for al-Bukhārī (2026-12-21, index `20261221`)
+
+Owner's report: “Amal ka daromadar niyato par hai” led with Nasāʾī 75 and put Bukhari 1 seventh in its “📚 also in” list.
+Cause: al-Bukhārī's Urdu keeps the whole chain, and `strip_isnad` missed ~980 of them (narrators split by “‘” instead of “،”,
+a first sentence ending in “۔”, starts like “ہم کو”, “اور لیث بن سعد نے کہا کہ مجھ سے”, “امام بخاری نے کہا”, “(دوسری سند)”; Bukhari 1's
+Urdu starts “کو حمیدی نے”, the dataset lost its “ہم”). The other books' Urdu has no long chain (it starts at the Companion).
+The cutter now cuts 6,843 of 7,019 al-Bukhārī entries (was 6,039); only `ur.bin` and `kwm.*` changed (ar/en/kw/same/chain
+byte-identical; rebuilt with `--langs ur`). Bukhari 1's Urdu closeness to that search: 0.822 → 0.843.
+
+| Set | old first / top 3 / top 10 | new first / top 3 / top 10 |
+|---|---|---|
+| Test 1 (548) | 354 / 464 / 520 | 353 / 459 / 521 |
+| Test 2 (473) | 287 / 391 / 439 | 287 / 391 / 440 |
+| Test 3 (490) | 294 / 390 / 448 | 295 / 388 / 446 |
+| Roman Urdu (50) | 29 / 42 / 48 | 29 / 40 / 48 |
+| Topic set (39, eval.py) | 32 first, 38 top 10 | 32 first, 38 top 10 |
+| Made-up claims 🎯 ≥ 50 (20 / 70 / 75 kept) | 0 / 17 / 37 | 0 / 17 / 36 |
+
+Net about even (42 searches up, 49 down, mostly one or two places: every al-Bukhārī entry got a little closer to every
+search). The owner chose to ship it (cleaner meaning vectors). The search now leads with Bukhari 6953 (Urdu word for word as
+typed), Bukhari 1 fourth in “also in”; t106 all 49 pass.
 
 ## Ideas tried and dropped
 

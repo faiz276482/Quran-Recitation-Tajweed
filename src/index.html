@@ -10012,7 +10012,7 @@ function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLow
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261219k",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
+const HSS_V="20261221",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,kwm:null,histOpen:false};
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function hssRu(){if(!HSS.ru)HSS.ru=fetch(`/data/hadith-emb/${HSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{HSS.ru=null;return null});return HSS.ru}
@@ -13170,6 +13170,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"8.1.1",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: cleaner al-Bukhārī Urdu",i:["Smart hadith search now leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings, so a search finds the hadith itself rather than its narrators’ names.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
   "Prayer attendance: long-press a prayer circle to mark it P (period or bleeding after childbirth) — for one prayer, the rest of the day or the whole day. A woman does not pray then and does not make those prayers up (al-Bukhārī 306, 321; Abū Dāwūd 311), so P prayers are left out of your % and never break your streak. Tap a P to remove it.",

@@ -143,8 +143,15 @@ def corpus(api):
 MK = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200f\u200e]")  # marks + direction marks, for matching only
 AR_CH=re.compile(r"^\s*(و?(قال|قالا|قالوا)\s+)?(ح\s+)?و?(حدثنا|حدثني|حدثناه|حدثنيه|أخبرنا|أخبرني|اخبرنا|اخبرني|أنبأنا|انبأنا|نبأنا|عن|سمعت|حدثه|أخبره|اخبره|حدثهم)\b")
 AR_CONTENT=re.compile(r"(^|\s)(قال|قالت|يقول|تقول|أن|أنه|أنها|ان|انه|إن|كنا|كان|كانت|سئل|سأل|رأيت|جاء|أتى|دخل|خرج|فقال|يا)(\s|$)")
-UR_CH=re.compile(r"^\s*(اور\s+)?(کہا\s+(کہ\s+)?)?(ہم\s+سے|مجھ\s+سے|ان\s+سے|انہوں\s+نے|اُن\s+سے|ہمیں|مجھے|انہیں|نیز)")
-UR_END=re.compile(r"(بیان\s+کیا|بیان\s+کی|خبر\s+دی|روایت\s+کی|حدیث\s+بیان|نے)\s*$")
+# Urdu (2026-12-21): al-Bukhārī's Urdu keeps the whole chain, with narrators split by "،", "‘" or a first sentence ending in
+# "۔", and starts like "ہم کو", "اور لیث بن سعد نے کہا کہ مجھ سے", "امام بخاری نے کہا", "(دوسری سند)"; a leading segment is cut
+# when it starts like a chain (UR_CH or UR_NAMED), ends like one (UR_END: "… نے بیان کیا", "… سے سنا", or UR_FROM "انہوں نے X سے"),
+# is short, and does not name the Prophet ﷺ (UR_PROPH). Cut: 6,843 of 7,019 al-Bukhārī entries (was 6,039; Bukhari 1 was missed).
+UR_CH=re.compile(r"^\s*\(?\s*(\(دوسری\s+سند\)\s*)?(اور\s+)?(نیز\s+)?((انہوں|انھوں)\s+نے\s+)?(کہا\s+(کہ\s+)?|کہتے\s+ہیں\s+(کہ\s+)?|وہ\s+کہتے\s+ہیں\s+(کہ\s+)?)?(ہم\s+سے|مجھ\s+سے|ان\s+سے|اُن\s+سے|انہوں\s+نے|ہمیں|مجھے|انہیں|نیز|ہم\s+کو|مجھ\s+کو|ان\s+کو|کو\s|امام\s+بخاری|ابوعبداللہ|اس\s+حدیث\s+کو|وہ\s+کہتے\s+ہیں)")
+UR_END=re.compile(r"(بیان\s+کیا|بیان\s+کی|خبر\s+دی|روایت\s+کی|نقل\s+کی|حدیث\s+بیان|نے|سے\s+سنا|حاصل\s+ہوئی|کے\s+واسطہ\s+سے|کے\s+واسطے\s+سے)\s*\)?$")
+UR_NAMED=re.compile(r"^\s*(اور\s+)?[^\s،‘۔:]+(\s+[^\s،‘۔:]+){0,6}\s+نے\s+((ہم\s+سے\s+)?(حدیث\s+)?(بیان\s+کیا|بیان\s+کی|خبر\s+دی)|کہا\s+(کہ\s+)?(ہم|مجھ|ان)\s+(سے|کو)|(بیان\s+کیا|کہا)\s+کہ\s+(ہم|مجھ|مجھے|ہمیں))")
+UR_PROPH=re.compile(r"(^|[\s(])(رسول|نبی|آپ)(?=[\s،,‘۔)]|$)")
+UR_FROM=re.compile(r"^\s*(اور\s+)?((انہوں|انھوں)\s+نے|وہ)\s+[^،‘۔:]{2,80}\s+سے\s*$")
 def strip_isnad(t, lang):
     """the matn without the leading chain of narrators; the text itself is never changed, only a prefix cut"""
     if lang == "ar":
@@ -162,11 +169,13 @@ def strip_isnad(t, lang):
             if n > cut: rest = t[i:]; break
         else: return t
     else:
-        segs = re.split(r"(?<=[،,])", t); cut = 0
+        segs = re.split(r"(?<=[،,‘۔])", t); cut = 0
         for s in segs:
-            if UR_CH.match(s) and UR_END.search(s.rstrip("،, ")) and len(s) < 110: cut += len(s)
+            e = s.rstrip("،,‘۔ ")
+            if (UR_CH.match(s) or UR_NAMED.match(s)) and (UR_END.search(e) or UR_FROM.match(e)) and len(s) < 130 and not UR_PROPH.search(s): cut += len(s)
             else: break
-        rest = t[cut:]
+        if cut == 0: return t
+        rest = t[cut:].strip(" ،,‘۔")
     rest = rest.strip(" ،,")
     return rest if len(rest) >= 20 else t
 
