@@ -143,8 +143,15 @@ def corpus(api):
 MK = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u200f\u200e]")  # marks + direction marks, for matching only
 AR_CH=re.compile(r"^\s*(و?(قال|قالا|قالوا)\s+)?(ح\s+)?و?(حدثنا|حدثني|حدثناه|حدثنيه|أخبرنا|أخبرني|اخبرنا|اخبرني|أنبأنا|انبأنا|نبأنا|عن|سمعت|حدثه|أخبره|اخبره|حدثهم)\b")
 AR_CONTENT=re.compile(r"(^|\s)(قال|قالت|يقول|تقول|أن|أنه|أنها|ان|انه|إن|كنا|كان|كانت|سئل|سأل|رأيت|جاء|أتى|دخل|خرج|فقال|يا)(\s|$)")
-UR_CH=re.compile(r"^\s*(اور\s+)?(کہا\s+(کہ\s+)?)?(ہم\s+سے|مجھ\s+سے|ان\s+سے|انہوں\s+نے|اُن\s+سے|ہمیں|مجھے|انہیں|نیز)")
-UR_END=re.compile(r"(بیان\s+کیا|بیان\s+کی|خبر\s+دی|روایت\s+کی|حدیث\s+بیان|نے)\s*$")
+# Urdu (2026-12-21): al-Bukhārī's Urdu keeps the whole chain, with narrators split by "،", "‘" or a first sentence ending in
+# "۔", and starts like "ہم کو", "اور لیث بن سعد نے کہا کہ مجھ سے", "امام بخاری نے کہا", "(دوسری سند)"; a leading segment is cut
+# when it starts like a chain (UR_CH or UR_NAMED), ends like one (UR_END: "… نے بیان کیا", "… سے سنا", or UR_FROM "انہوں نے X سے"),
+# is short, and does not name the Prophet ﷺ (UR_PROPH). Cut: 6,843 of 7,019 al-Bukhārī entries (was 6,039; Bukhari 1 was missed).
+UR_CH=re.compile(r"^\s*\(?\s*(\(دوسری\s+سند\)\s*)?(اور\s+)?(نیز\s+)?((انہوں|انھوں)\s+نے\s+)?(کہا\s+(کہ\s+)?|کہتے\s+ہیں\s+(کہ\s+)?|وہ\s+کہتے\s+ہیں\s+(کہ\s+)?)?(ہم\s+سے|مجھ\s+سے|ان\s+سے|اُن\s+سے|انہوں\s+نے|ہمیں|مجھے|انہیں|نیز|ہم\s+کو|مجھ\s+کو|ان\s+کو|کو\s|امام\s+بخاری|ابوعبداللہ|اس\s+حدیث\s+کو|وہ\s+کہتے\s+ہیں)")
+UR_END=re.compile(r"(بیان\s+کیا|بیان\s+کی|خبر\s+دی|روایت\s+کی|نقل\s+کی|حدیث\s+بیان|نے|سے\s+سنا|حاصل\s+ہوئی|کے\s+واسطہ\s+سے|کے\s+واسطے\s+سے)\s*\)?$")
+UR_NAMED=re.compile(r"^\s*(اور\s+)?[^\s،‘۔:]+(\s+[^\s،‘۔:]+){0,6}\s+نے\s+((ہم\s+سے\s+)?(حدیث\s+)?(بیان\s+کیا|بیان\s+کی|خبر\s+دی)|کہا\s+(کہ\s+)?(ہم|مجھ|ان)\s+(سے|کو)|(بیان\s+کیا|کہا)\s+کہ\s+(ہم|مجھ|مجھے|ہمیں))")
+UR_PROPH=re.compile(r"(^|[\s(])(رسول|نبی|آپ)(?=[\s،,‘۔)]|$)")
+UR_FROM=re.compile(r"^\s*(اور\s+)?((انہوں|انھوں)\s+نے|وہ)\s+[^،‘۔:]{2,80}\s+سے\s*$")
 def strip_isnad(t, lang):
     """the matn without the leading chain of narrators; the text itself is never changed, only a prefix cut"""
     if lang == "ar":
@@ -162,11 +169,13 @@ def strip_isnad(t, lang):
             if n > cut: rest = t[i:]; break
         else: return t
     else:
-        segs = re.split(r"(?<=[،,])", t); cut = 0
+        segs = re.split(r"(?<=[،,‘۔])", t); cut = 0
         for s in segs:
-            if UR_CH.match(s) and UR_END.search(s.rstrip("،, ")) and len(s) < 110: cut += len(s)
+            e = s.rstrip("،,‘۔ ")
+            if (UR_CH.match(s) or UR_NAMED.match(s)) and (UR_END.search(e) or UR_FROM.match(e)) and len(s) < 130 and not UR_PROPH.search(s): cut += len(s)
             else: break
-        rest = t[cut:]
+        if cut == 0: return t
+        rest = t[cut:].strip(" ،,‘۔")
     rest = rest.strip(" ،,")
     return rest if len(rest) >= 20 else t
 
@@ -366,6 +375,30 @@ def chain_only(r):
                 and not re.search(r'"[^"]{25,}', e) and "said:" not in e.replace(" ", ""))
 
 
+# sahih.json (2026-12-21, owner's rule): inside a group of the same hadith the main card is al-Bukhārī, then Muslim, then
+# Abū Dāwūd, then at-Tirmidhī — the two Sunan only for a copy graded ṣaḥīḥ, the rest in closeness order. A copy counts as
+# ṣaḥīḥ when al-Albānī's grade in hadith-api is ṣaḥīḥ (plain “Sahih”, not “Hasan Sahih”, “… Isnaad”, “Maqtu”, “Lighairihi”),
+# Zubair ʿAlī Zaʾī (if he graded it) gives a ṣaḥīḥ grade (any grade starting “Sahih”, e.g. “Sahih Bukhari (1) Sahih Muslim (1907)”, or “Isnaad Sahih”), and
+# sunnah.com's grade (static/data/hadith-sn, if there is one) is ṣaḥīḥ too: if any of them says otherwise it is not raised.
+SAH_RE = re.compile(r"^sahih( - .*| muslim| bukhari)?$", re.I)
+def _sah(g, zub=False):
+    g = re.sub(r"\s*\([^)]*\)\s*$", "", (g or "").strip())
+    return bool(SAH_RE.match(g)) or (zub and (g.lower().startswith("sahih") or g.lower() == "isnaad sahih"))  # Zubair: “Sahih Bukhari (1) Sahih Muslim (1907)”
+def write_sahih(api, ids, out):
+    res = {}
+    for b in ("abudawud", "tirmidhi"):
+        sn = rd(os.path.join(DATA, "hadith-sn", b + ".json"))
+        G = {float(h["hadithnumber"]): {x["name"]: x["grade"] for x in h.get("grades") or []} for h in rd(os.path.join(api, f"eng-{b}.json")).get("hadiths", [])}
+        keep = []
+        for n in ids[b]:
+            g = G.get(float(n), {}); k = ("%g" % n)
+            if "Al-Albani" in g and _sah(g["Al-Albani"]) and ("Zubair Ali Zai" not in g or _sah(g["Zubair Ali Zai"], True)) and (k not in sn or _sah(sn[k][0])):
+                keep.append(n)
+        res[b] = keep
+    json.dump(res, open(os.path.join(out, "sahih.json"), "w"), separators=(",", ":"))
+    print("sahih.json:", {b: len(v) for b, v in res.items()})
+
+
 def write_chain(rows, out):
     """chain.bin = Int32 pairs (entry, the hadith it refers to = the nearest earlier entry of the same book that has a text of
     its own). Smart search never ranks such an entry by itself (it has no matn to match: it only came up through narrator
@@ -426,6 +459,7 @@ def main():
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
     write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out); write_chain(rows, out); write_kw_matn(rows, out)
+    write_sahih(api, {b: [r[0] for r in C[b]] for b in BOOKS}, out)
     json.dump({b: [r[0] for r in C[b]] for b in BOOKS}, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": MAXLEN,
@@ -453,6 +487,13 @@ if __name__ == "__main__":
         C = corpus(sys.argv[2]); rows = [(b, r) for b in BOOKS for r in C[b]]
         assert [[b, r[0]] for b, r in rows] == [[b, n] for b, ns in json.load(open(os.path.join(out, "ids.json"))).items() for n in ns]
         write_chain(rows, out); ix = json.load(open(os.path.join(out, "index.json"))); ix["v"] = sys.argv[3]
+        json.dump(ix, open(os.path.join(out, "index.json"), "w"), indent=1); shutil.rmtree(os.path.join(OUT, old))
+    elif len(sys.argv) > 1 and sys.argv[1] == "--sahih":  # --sahih <hadith-api dir> <new version>: copy the index, add sahih.json only
+        import shutil
+        old = sorted(d for d in os.listdir(OUT) if os.path.isdir(os.path.join(OUT, d)))[-1]
+        out = os.path.join(OUT, sys.argv[3]); shutil.copytree(os.path.join(OUT, old), out)
+        write_sahih(sys.argv[2], json.load(open(os.path.join(out, "ids.json"))), out); ix = json.load(open(os.path.join(out, "index.json"))); ix["v"] = sys.argv[3]
+        ix["sahih"] = "sahih.json: Abū Dāwūd / at-Tirmidhī copies graded ṣaḥīḥ (al-Albānī, Zubair and sunnah.com agree), for the main card of a group"
         json.dump(ix, open(os.path.join(out, "index.json"), "w"), indent=1); shutil.rmtree(os.path.join(OUT, old))
     elif len(sys.argv) > 1 and sys.argv[1] == "--corpus":
         c = corpus(sys.argv[2]); json.dump(c, open(sys.argv[3], "w", encoding="utf-8"), ensure_ascii=False)

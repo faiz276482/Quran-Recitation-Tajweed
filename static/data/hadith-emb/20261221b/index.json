@@ -1,5 +1,5 @@
 {
- "v": "20261219k",
+ "v": "20261221b",
  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
  "dim": 384,
  "maxlen": 256,
@@ -53,5 +53,6 @@
  "ai": "includes the app's reviewed AI translations (HB_ENFIX English, hadith-ai-ur Urdu)",
  "isnad": "Arabic/Urdu chains left out of the meaning vectors (strip_isnad); keywords keep the full text",
  "same": "same.bin: same-hadith pairs (meaning >= 0.93 and rarity-weighted matn wording >= 0.45)",
- "roman": "ur-words.txt: Urdu vocabulary for Roman Urdu queries"
+ "roman": "ur-words.txt: Urdu vocabulary for Roman Urdu queries",
+ "sahih": "sahih.json: Ab\u016b D\u0101w\u016bd / at-Tirmidh\u012b copies graded \u1e63a\u1e25\u012b\u1e25 (al-Alb\u0101n\u012b, Zubair and sunnah.com agree), for the main card of a group"
 }

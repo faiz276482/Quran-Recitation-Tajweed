@@ -66,6 +66,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - **✨ Smart hadith search** (find a hadith by its meaning; branch `smart-hadith-search`): own page `#hadith-search`
   (`hssHTML` / `hssMount` / `hssRun` / `hssCard`, worker `js-hsearch`, Roman Urdu `ru*` = `scripts/roman_urdu.py`), index in
   `static/data/hadith-emb/<HSS_V>/` built by `scripts/make_hadith_emb.py` (a NEW folder name for every index change), test `t106`.
+  **Groups (owner's rule, 2026-12-21):** with the option **Bukhārī and Muslim first** (`hss-books`, off by default, `#hssBooks`) a group of the same hadith keeps its place, but its main card and the “📚 also in” order follow the books: al-Bukhārī, Muslim, then Abū Dāwūd / at-Tirmidhī only when graded ṣaḥīḥ (`sahih.json` in the index folder: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ; `write_sahih`), then the rest; closest wording first inside each (`TIER` in the worker). The “also in” box is a bordered card with a “Tap to read them” button (`.hssalso`, `.hssago`).
   Read `review/smart-hadith-search.md` first: how the 🎯 score works, all test results, the e5-base study (no gain: keep the
   small model) and the ideas already tried and dropped.
 - **🗄️ Storage & data** (`#storage`, a `toolRoute` view; home banner `a.stbn` = block `s:storage` in `HM_SEC`): `ST_DL` lists each download
