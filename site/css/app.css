@@ -128,7 +128,7 @@ body.tsbfull{overflow:hidden}
 .pwc{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;background:none;border:0;color:var(--ink);padding:2px 0;cursor:pointer;font:inherit}
 .pwr{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:17px;line-height:1;box-sizing:border-box}
 .pwc.open .pwr{border-color:var(--acc)}.pwc.done .pwr{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:700}.pwc.lock{opacity:.6}
-.pwc.qada .pwr{background:#d99a2b;border-color:#d99a2b;color:#2a1c00;font-weight:700}.pwc{touch-action:manipulation}.atdots button{touch-action:manipulation}
+.pwc.qada .pwr{background:#d99a2b;border-color:#d99a2b;color:#2a1c00;font-weight:700}.pwc.exc .pwr,.atdots button.exc{background:#b0628d;border-color:#b0628d;color:#fff;font-weight:700}.pwc.exc{opacity:1}.pwc,.atdots button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.pwc{touch-action:manipulation}.atdots button{touch-action:manipulation}
 .pwc.cur .pwr{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 28%,transparent)}
 .pwc{gap:1px}.pwc b{font-size:11px;font-weight:600}.pwc small{font-size:10px;opacity:.7}
 .pwbar{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:7px 4px 6px}.pwbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
