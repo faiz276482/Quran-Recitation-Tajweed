@@ -95,3 +95,28 @@ So 🎯 says the topic is near, never that the Qurʾān says it; the page alread
 | new scale | 325 / 429 / 510 | 1 / 7 / 27 |
 
   The one made-up claim still ≥ 75: “marriage is half of the religion” → 4:25 (shares “marry” and “half”, and the meaning is near).
+
+## Typed Arabic (2026-12-21, index 20261221d)
+
+Owner's report: “الرَّحْمٰنِ الرَّحِيمِ” (all of 1:3) came 3rd at 🎯 47 %. Causes: the score is by meaning only and those two words
+are also in 1:1, 27:30, 41:2, 2:163; the 📜 word-for-word check needed 3 words; and the Arabic vectors were built from the Uthmani
+text with ٱ (alif waṣla) while a keyboard types ا.
+
+- **ar.txt** (`write_artxt`): each āyah's Arabic skeleton (marks and every alif form dropped, ى ئ ی → ي, ؤ → و, ة ہ ۃ → ه, ک → ك, hamza
+  dropped; `skel()` = the worker's `arSkel()`). A search equal to an āyah's skeleton = **Exact āyah** (first, 🎯 100 %); an āyah that holds
+  it word for word (2 words or more) comes next (🎯 ≥ 90, “📜 Your Arabic is in it word for word”). Not for Urdu (letters Arabic never
+  uses: ٹ ڈ ڑ ں ھ ے گ پ چ ژ): 0 of the 20 made-up Urdu claims got a match.
+- **ar.bin** re-embedded with ٱ → ا. Arabic vector alone, 300 typed Arabic searches (4–8 words of a random āyah, marks off, ٱ → ا;
+  114 with one word left out): first 101 → **128**, top 3 117 → 154, top 10 138 → 177.
+
+In the app (test set `review/quran-search-set-ar300.json`):
+
+| | first | top 3 | top 10 |
+|---|---|---|---|
+| 300 typed Arabic, before (9.0.0) | 280 | 296 | 298 |
+| after | **286** | 296 | 298 |
+| 600 meaning searches (EN / UR / Roman Urdu), before | 536 | 578 | 591 |
+| after | **539** | 578 | 591 |
+
+The 9 Arabic searches still not first are phrases found in several āyāt (e.g. “فينبئكم بما كنتم تعملون”), all in the top 13.
+Made-up claims at 🎯 ≥ 75: 2 of 100 (was 1; “the first thing created was the pen” → 41:21 at 75).
