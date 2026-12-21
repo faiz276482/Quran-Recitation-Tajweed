@@ -69,6 +69,14 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   **Groups (owner's rule, 2026-12-21):** with the option **Bukhārī and Muslim first** (`hss-books`, off by default, `#hssBooks`) a group of the same hadith keeps its place, but its main card and the “📚 also in” order follow the books: al-Bukhārī, Muslim, then Abū Dāwūd / at-Tirmidhī only when graded ṣaḥīḥ (`sahih.json` in the index folder: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ; `write_sahih`), then the rest; closest wording first inside each (`TIER` in the worker). The “also in” box is a bordered card with a “Tap to read them” button (`.hssalso`, `.hssago`).
   Read `review/smart-hadith-search.md` first: how the 🎯 score works, all test results, the e5-base study (no gain: keep the
   small model) and the ideas already tried and dropped.
+- **✨ Find an āyah by its meaning** (`#quran-search`, a `toolRoute` view; link `.qsslink` under the Quran list search box): `QSS` /
+  `renderQss` / `qssRun` / `qssCard` / `qssMore`, history `qss-hist`, Roman Urdu via its own `ur-words.txt`. It uses the hadith search's
+  worker and model (`hssAsk` with `ix:"q"`; the worker keeps both indexes side by side, `IXS` / `useIx`) and the same 🎯 score
+  (`hssPct` / `hssMatch` take the miss list and a noun). Index `static/data/quran-emb/<QSS_V>/` from `scripts/make_quran_emb.py` (Arabic,
+  Saheeh International, Maududi's Urdu, al-Mukhtaṣar tafsīr as four vectors; words from the first three only). Cards show the app's own
+  Arabic / translations (`loadSurah`), ▶ Listen (`cpUrls`, the reader's qari), āyāt before / after, Open in reader. A new worker
+  (Stop / Storage delete) reloads both indexes (`HSS.wk` / `QSS.wk`). Storage: parts `qix` in the `hss` group. Read `review/quran-search.md`
+  (test set `review/quran-search-set.json`, `qssTest` hook when `navigator.webdriver`). Test: `t113`.
 - **🗄️ Storage & data** (`#storage`, a `toolRoute` view; home banner `a.stbn` = block `s:storage` in `HM_SEC`): `ST_DL` lists each download
   group with its parts `[key, name, test(cache, url, path)]` (an entry belongs to the FIRST part that claims it; `other` and `app` catch the rest),
   `ok` (✓ saved), `dl` (engineReady / arReady / hssIndex + init / offHadith / offQuran), `busy`, `after(pk)`. **Owner's rule: whatever is deleted goes back to its default / not-selected choice** (`after`: high model → Standard, voice → phone voice, saved hadith → `hadith-off` defaults; `ntSndDrop` → adhan “Off”). Sizes are measured per cached file

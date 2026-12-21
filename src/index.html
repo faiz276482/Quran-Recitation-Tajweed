@@ -272,6 +272,7 @@ body.tsbfull{overflow:hidden}
   <p class="disc"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a></p>
   <div class="vt" id="hm" role="group" aria-label="Browse by" style="margin:0 0 10px"><button data-h="surah" aria-pressed="true">Surahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
   <input class="search" id="q" type="search" placeholder="Search surah — name, meaning or number" aria-label="Search surahs" autocomplete="off">
+  <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li></ul>
   <div class="chips" role="group" aria-label="Filter">
     <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">★ Starred</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">🕌 Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
   </div>
@@ -302,7 +303,7 @@ body.tsbfull{overflow:hidden}
    <li><b>English:</b> Saheeh International (Umm Muhammad, Amatullah Bantley, Mary Kennedy), via <a href="https://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil translations</a>.</li>
    <li><b>Urdu:</b> Fateh Muhammad Jalandhry, loaded live from the <a href="https://alquran.cloud/api" target="_blank" rel="noopener">AlQuran Cloud API</a>; offline fallback Abul Aʿlā Maududi, via Tanzil.</li>
   </ul>
-  <h2>Tafsīr &amp; history (under each āyah)</h2><ul><li>From <a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">spa5k/tafsir_api</a> (MIT; texts as published on quran.com), loaded only when you open a section: <b>Tafsīr Ibn Kathīr</b> (abridged English / Urdu), <b>al-Mukhtaṣar</b> (Tafsir Center for Quranic Studies, English), <b>Tafsīr as-Saʿdī</b> (Urdu), and <b>Asbāb an-Nuzūl</b> by al-Wāḥidī (English). Al-Wāḥidī’s reports are ungraded and some are weak — the app says so where they appear.</li></ul><h2>Smart hadith search</h2><ul><li><b>Search model:</b> <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">multilingual-e5-small</a> by Liang Wang et al. (Microsoft, MIT), as the ONNX export <a href="https://huggingface.co/Xenova/multilingual-e5-small" target="_blank" rel="noopener">Xenova/multilingual-e5-small</a> (8-bit), run on your phone with ONNX Runtime Web; downloaded from Hugging Face the first time you search, then kept on your phone. It turns words into “meaning vectors” and only ranks hadith numbers (together with a plain keyword match, so a remembered word such as “smiling” counts too); it writes no text.</li><li><b>Index:</b> built by this app (scripts/make_hadith_emb.py) from the hadith-api Arabic, English and Urdu with the app’s corrections applied (filled Arabic, fixed narrator names, wrong English left out) and the app’s reviewed 🤖 AI translations where the source has none or a wrong one. Results are the app’s normal hadith cards with their gradings, and are possible matches only.</li></ul><h2>Audio</h2><ul><li><b>Hadith read-aloud</b> — Arabic: the Piper voice “Kareem” (ar_JO, medium; <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">rhasspy/piper-voices</a>, MIT; trained on <a href="https://github.com/AliMokhammad/arabicttstrain" target="_blank" rel="noopener">arabicttstrain</a>), run on your phone with the espeak-ng phonemizer (<a href="https://www.npmjs.com/package/@diffusionstudio/piper-wasm" target="_blank" rel="noopener">piper-wasm</a>) and ONNX Runtime Web. Urdu/English, and Arabic if you prefer: your phone’s own text-to-speech voices (Web Speech API). All of these are machine voices, not recordings, and can mispronounce words; no openly licensed per-hadith audio was found. Only the copy sent to the voice adds vowel marks to “ṣallā llāhu ʿalayhi wa-sallam” / “raḍiya llāhu ʿanhu” and the long ā of “Allāh”; the text you read is unchanged.</li>
+  <h2>Tafsīr &amp; history (under each āyah)</h2><ul><li>From <a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">spa5k/tafsir_api</a> (MIT; texts as published on quran.com), loaded only when you open a section: <b>Tafsīr Ibn Kathīr</b> (abridged English / Urdu), <b>al-Mukhtaṣar</b> (Tafsir Center for Quranic Studies, English), <b>Tafsīr as-Saʿdī</b> (Urdu), and <b>Asbāb an-Nuzūl</b> by al-Wāḥidī (English). Al-Wāḥidī’s reports are ungraded and some are weak — the app says so where they appear.</li></ul><h2>Smart hadith search</h2><ul><li><b>Search model:</b> <a href="https://huggingface.co/intfloat/multilingual-e5-small" target="_blank" rel="noopener">multilingual-e5-small</a> by Liang Wang et al. (Microsoft, MIT), as the ONNX export <a href="https://huggingface.co/Xenova/multilingual-e5-small" target="_blank" rel="noopener">Xenova/multilingual-e5-small</a> (8-bit), run on your phone with ONNX Runtime Web; downloaded from Hugging Face the first time you search, then kept on your phone. It turns words into “meaning vectors” and only ranks hadith numbers (together with a plain keyword match, so a remembered word such as “smiling” counts too); it writes no text.</li><li><b>Index:</b> built by this app (scripts/make_hadith_emb.py) from the hadith-api Arabic, English and Urdu with the app’s corrections applied (filled Arabic, fixed narrator names, wrong English left out) and the app’s reviewed 🤖 AI translations where the source has none or a wrong one. Results are the app’s normal hadith cards with their gradings, and are possible matches only.</li><li><b>Qurʾān search index</b> (✨ Find an āyah by its meaning): built by this app (scripts/make_quran_emb.py) with the same model from the app’s own Qurʾān text, the Saheeh International English and Abul Aʿlā Maududi’s Urdu (both via Tanzil), and the English <b>al-Mukhtaṣar fī Tafsīr al-Qurʾān</b> (Tafsir Center for Quranic Studies, from <a href="https://github.com/spa5k/tafsir_api" target="_blank" rel="noopener">spa5k/tafsir_api</a>, MIT), so an āyah can be found by its topic too. Only meaning vectors and a word list are stored; the cards show the app’s own Qurʾān text and translations.</li></ul><h2>Audio</h2><ul><li><b>Hadith read-aloud</b> — Arabic: the Piper voice “Kareem” (ar_JO, medium; <a href="https://huggingface.co/rhasspy/piper-voices" target="_blank" rel="noopener">rhasspy/piper-voices</a>, MIT; trained on <a href="https://github.com/AliMokhammad/arabicttstrain" target="_blank" rel="noopener">arabicttstrain</a>), run on your phone with the espeak-ng phonemizer (<a href="https://www.npmjs.com/package/@diffusionstudio/piper-wasm" target="_blank" rel="noopener">piper-wasm</a>) and ONNX Runtime Web. Urdu/English, and Arabic if you prefer: your phone’s own text-to-speech voices (Web Speech API). All of these are machine voices, not recordings, and can mispronounce words; no openly licensed per-hadith audio was found. Only the copy sent to the voice adds vowel marks to “ṣallā llāhu ʿalayhi wa-sallam” / “raḍiya llāhu ʿanhu” and the long ā of “Allāh”; the text you read is unchanged.</li>
    <li><b>Muṣḥaf page turns:</b> <a href="https://github.com/Nodlik/StPageFlip" target="_blank" rel="noopener">StPageFlip</a> (page-flip 2.0.7, Nodlik, MIT), bundled with the app and loaded when the 📖 Muṣḥaf view opens.</li>
    <li><b>Prayer times:</b> calculated on your phone with <a href="https://github.com/batoulapps/adhan-js" target="_blank" rel="noopener">adhan-js</a> (Batoul Apps, MIT), loaded from jsDelivr. The method follows your time zone (Karachi 18°/18° for India and Pakistan, Umm al-Qurā for Saudi Arabia, and so on) and can be changed; ʿAṣr uses the standard time (shadow equal to the object) followed by the Ahl-e-Hadees. Hijri date from your browser’s Umm al-Qurā calendar, adjustable by ±2 days for local moon sighting.</li>
    <li><b>City search (Namaz → Other city):</b> the city name you type is looked up with the free <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo geocoding API</a> (place data from GeoNames, CC BY 4.0), which returns its coordinates and time zone. Nothing about your own location is sent by the search; the times are then calculated on your phone.</li>
@@ -531,7 +532,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .drsearch{margin:6px 0 12px}.drsearch summary{cursor:pointer;padding:8px 0}
 .hss textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:inherit;color:inherit;margin:0 0 6px;resize:vertical}.hssk{margin:14px 0 2px}.hsslink{margin:0 0 8px}.hss label.hssstr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;row-gap:3px;align-items:start;margin:4px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}.hss label.hssstr input{grid-row:1/3;width:20px;height:20px;min-height:0;margin:1px 0 0;accent-color:var(--acc)}.hssstrT{font-weight:700;font-size:15px;color:var(--ink);line-height:1.35}.hssstrN{color:var(--mute);line-height:1.45}.hssstrN{opacity:.8}
 .hsshist{margin:8px 0}.hsshist summary{cursor:pointer}.hsshl{list-style:none;margin:6px 0;padding:0}.hsshl li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
-.hssho{flex:1;text-align:start;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer}.hsshl .small{opacity:.7;white-space:nowrap}.hsshx{background:none;border:1px solid var(--line);border-radius:8px;color:inherit;min-width:36px;min-height:36px}.hsshc{margin-top:4px}.hssw{display:block;margin:3px 0 0 4px;opacity:.85}.hssm{display:inline-block;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.hssm-st{background:rgba(46,160,90,.16)}.hssm-gd{background:rgba(46,120,200,.14)}.hssm-ps{background:rgba(220,160,40,.16)}.hssm-wk{background:rgba(140,140,140,.14)}.hssru{display:block;direction:rtl;text-align:right;font:17px/2.1 "Noto Nastaliq Urdu",serif;margin:2px 0}.hssalso{margin:6px 0 4px;padding:0;border:2px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,transparent)}.hssalso>summary{cursor:pointer;list-style:none;display:block;padding:10px 12px;min-height:44px}.hssalso>summary::-webkit-details-marker{display:none}.hssat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--acc)}.hssago{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px}.hssgo2,.hssalso[open] .hssgo1{display:none}.hssalso[open] .hssgo2{display:inline}.hssal{display:block;margin-top:4px;font-size:13px;color:var(--mute)}.hssalso>p,.hssalso>.hssalsoB{padding:0 10px 8px}.hssx{margin:0 0 8px}.hss #hssExp{margin:0 0 10px}.hssmore{margin:10px 0}
+.hssho{flex:1;text-align:start;background:none;border:0;color:inherit;font:inherit;padding:6px 0;cursor:pointer}.hsshl .small{opacity:.7;white-space:nowrap}.hsshx{background:none;border:1px solid var(--line);border-radius:8px;color:inherit;min-width:36px;min-height:36px}.hsshc{margin-top:4px}.hssw{display:block;margin:3px 0 0 4px;opacity:.85}.hssm{display:inline-block;white-space:nowrap;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line)}.hssm-st{background:rgba(46,160,90,.16)}.hssm-gd{background:rgba(46,120,200,.14)}.hssm-ps{background:rgba(220,160,40,.16)}.hssm-wk{background:rgba(140,140,140,.14)}.hssru{display:block;direction:rtl;text-align:right;font:17px/2.1 "Noto Nastaliq Urdu",serif;margin:2px 0}.qsc{margin:2px 0 14px;padding:4px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.qsc .hdar{margin:6px 0}.qsn{font-size:.8em;opacity:.75}.qsen{margin:4px 0}.qsur{font:17px/1.9 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;text-align:right;margin:4px 0}.qsact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.qsact button.on{background:var(--acc);color:var(--bg)}.qsnb{border-top:1px dashed var(--line);margin-top:8px;padding-top:4px}.qsslink{margin:8px 0 4px}.hssalso{margin:6px 0 4px;padding:0;border:2px solid var(--acc);border-radius:12px;background:color-mix(in srgb,var(--acc) 9%,transparent)}.hssalso>summary{cursor:pointer;list-style:none;display:block;padding:10px 12px;min-height:44px}.hssalso>summary::-webkit-details-marker{display:none}.hssat{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--acc)}.hssago{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--bg);font-weight:700;font-size:14px}.hssgo2,.hssalso[open] .hssgo1{display:none}.hssalso[open] .hssgo2{display:inline}.hssal{display:block;margin-top:4px;font-size:13px;color:var(--mute)}.hssalso>p,.hssalso>.hssalsoB{padding:0 10px 8px}.hssx{margin:0 0 8px}.hss #hssExp{margin:0 0 10px}.hssmore{margin:10px 0}
 .hdgrd summary{font-size:13px;color:var(--mute);cursor:pointer}
 .hdgr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.hdgr span{font-size:12px;padding:3px 9px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24)}
 .hdar{font:22px/2.1 "Amiri Quran",Amiri,serif;direction:rtl;text-align:right;margin:8px 0}
@@ -7501,10 +7502,15 @@ function setIndex(m) {
   TIER = new Uint8Array(N).fill(9); for (let i = 0; i < N; i++) { const [b, n] = who[i];
     TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : 9; }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
+  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME };
 }
+/* the worker keeps several indexes side by side (“h” = hadith, “q” = Qurʾān, same model and file format); each message names
+   the one it is for and useIx switches the working globals to it */
+const IXS = {};
+function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, SAME } = x); }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
-function search(v, k, only, q, strict, books) {
+function search(v, k, only, q, strict, books, kww = 0.1) {
   const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
   for (const [, a, nr] of L) for (let i = 0; i < N; i++) {
     if (!nr[i]) continue;
@@ -7513,7 +7519,7 @@ function search(v, k, only, q, strict, books) {
   }
   const kw = KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
   const mean = new Float32Array(N); // the meaning part alone (for the 🎯 score's meaning side)
-  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? 0.1 * kw[i] : 0) - pen[i]; }
+  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i]; }
   /* a chain-only entry has no matn of its own: it is never ranked by itself (it could only match through narrator names) and is
      listed under its hadith as “another chain” */
   const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
@@ -7547,12 +7553,12 @@ function search(v, k, only, q, strict, books) {
 self.onmessage = async ({ data: m }) => {
   try {
     if (m.type === "index") { setIndex(m); post({ type: "indexed", id: m.id }); return; }
-    if (m.type === "kwm") { KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "kwm") { useIx("h"); KWM = IXS.h.KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "init") { if (!readyP) readyP = init(); await readyP; post({ type: "ready", id: m.id, net: fromNet }); return; }   // id: the page waits for this reply
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
-      const v = await embed(m.q);
-      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
+      const v = await embed(m.q); useIx(m.ix);
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: String(e && e.message || e) }); }
 };
@@ -10042,7 +10048,7 @@ function hssWorker(){if(HSS.w)return HSS.w;
   w.onerror=e=>{dlHide();hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
+function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");if(q)q.textContent=t;if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
 /* the index files with a progress count, so the same download bar as the checker's can show it (only when it is slow, i.e. really downloading) */
 async function hssRead(r,f){if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),parts=[];let got=0;
@@ -10058,13 +10064,13 @@ function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-fre
     const [kwt,kwb]=await Promise.all([g("kwm.txt"),g("kwm.bin")]);const m=await hssAsk({type:"kwm",kwt,kwb},[kwt,kwb]);if(m.type==="error")throw new Error(m.text)})().catch(e=>{HSS.kwm=null;throw e});
   return HSS.kwm}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
-function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
+function hssIndex(){if(HSS.idx&&HSS.wk&&HSS.wk!==HSS.w)HSS.idx=null;if(!HSS.idx){HSS.wk=null;HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
     hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
     HSS.kwm=null;HSS.ixg={};HSS.ixl=true;HSS.ixt=performance.now();let ixr;try{ixr=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1),get("sahih.json")])}finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}const [ids,ar,en,ur,len,kwt,kwb,links,same,chain,sahih]=ixr;
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);HSS.wk=HSS.w; // the worker that holds this index
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
-  })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
+  })().catch(e=>{HSS.idx=null;throw e})}return HSS.idx}
 const hssNote=()=>`Describe the hadith in your own words (English, Urdu or Arabic) and the app lists the hadith whose meaning is closest. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; after that it also works offline. It finds hadith by meaning only, so it can miss one or rank it low: always read the hadith and its grading.`;
 /* ✨ smart search has its own page (#hadith-search); the library page links to it (hssLinkHTML) */
 const hssLinkHTML=()=>`<ul class="list hsslink"><li class="on"><a href="#hadith-search"><span class="badge">✨</span><span class="nm"><b>Find a hadith by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental${hssHist().length?" · 🕘 "+hssHist().length+" in history":""}</span></span></a></li></ul>`;
@@ -10127,8 +10133,8 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
    Bands (named for what the score can tell, the TOPIC, not whether a hadith says the typed words: tested on 100 made-up
    hadith-like claims, 25 had a first result ≥ 50 on the same topic): “Same topic, very close” ≥ 75, “Close topic” ≥ 50,
    “Related” ≥ 25, else “Far”. */
-function hssPct(s,c){const pm=Math.max(0,Math.min(100,s/0.05*100)),pw=c==null?100:100*Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
-  let p=Math.max(1,Math.min(99,Math.round(Math.min(pm,pw))));if(HSS.miss&&HSS.miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
+function hssPct(s,c,miss=HSS.miss){const pm=Math.max(0,Math.min(100,s/0.05*100)),pw=c==null?100:100*Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
+  let p=Math.max(1,Math.min(99,Math.round(Math.min(pm,pw))));if(miss&&miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
   return p>=75?[p,"Same topic, very close","st"]:p>=50?[p,"Close topic","gd"]:p>=25?[p,"Related","ps"]:[p,"Far","wk"]}
 /* 📜 word for word: a run of the typed words (at least 3, and at least half of them) stands in the hadith's own Arabic,
    English or Urdu text in the same order. Scholars tell a report by its wording (lafẓ) from one by its meaning (maʿnā), so
@@ -10138,10 +10144,10 @@ function hssNorm(x){return " "+String(x||"").replace(/[\u0610-\u061A\u064B-\u065
 function hssLafz(q,texts){const W=hssNorm(q).trim().split(" ").filter(Boolean);if(W.length<3)return 0;const T=texts.filter(Boolean).map(hssNorm);let best=0;
   for(let i=0;i<W.length;i++)for(let j=W.length;j-i>=3&&j-i>best;j--){const ph=" "+W.slice(i,j).join(" ")+" ";if(T.some(t=>t.includes(ph))){best=j-i;break}}
   return best>=3&&best>=W.length/2?best:0}
-function hssMatch(r,lz){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}r._p=p;
+function hssMatch(r,lz,miss=HSS.miss,noun="hadith"){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c,miss);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}r._p=p;
   const W=(r.w||[]),bd=x=>`<bdi dir="auto">${escH(x[0])}</bdi>`,y=W.filter(x=>x[1]).map(bd),n=W.filter(x=>!x[1]).map(bd); // <bdi>: Urdu / Arabic words keep their own direction inside the English line
-  const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
-  return ` <span class="hssm hssm-${c}" title="How close this hadith’s topic is to what you typed (meaning and shared words), worked out on this phone. It does not show that a hadith says your exact words, and says nothing about authenticity: read the hadith and its grading." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
+  const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word${noun==="hadith"?"":" (Arabic or translation)"}. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
+  return ` <span class="hssm hssm-${c}" title="${noun==="hadith"?"How close this hadith’s topic is to what you typed (meaning and shared words), worked out on this phone. It does not show that a hadith says your exact words, and says nothing about authenticity: read the hadith and its grading.":"How close this āyah’s meaning is to what you typed (meaning and shared words), worked out on this phone. It does not show that the āyah says your exact words: read the āyah and its translation."}" aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;
   try{if(!sec)throw 0;const [ar,en,ur]=await hSection(r.b,sec[0]),h=ar.hadiths.find(x=>+x.hadithnumber===+r.n);if(!h)throw 0;
@@ -10168,6 +10174,93 @@ async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;co
   if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());
   R.insertAdjacentHTML("beforeend",html.join("")+(HSS.shown<HSS.res.length?`<button id="hssMore" class="hssmore">Show 10 more</button>`:""));
   R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}
+/* ✨ Qurʾān meaning search (#quran-search): the same worker (js-hsearch), model and 🎯 score as the hadith search, with its own
+   index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Maududi's Urdu and the al-Mukhtaṣar
+   tafsīr as four meaning vectors per āyah; the words index uses the Arabic and the two translations only). Results are āyah cards
+   with ▶ (the reader's qari) and the āyāt before / after; history in qss-hist. Test: t113. */
+const QSS_V="20261221",QSS_IXMB=11,QSS_KWW=0.1;
+const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false};
+function qssRu(){if(!QSS.ru)QSS.ru=fetch(`/data/quran-emb/${QSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{QSS.ru=null;return null});return QSS.ru}
+async function qssQuery(q){if(QSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await qssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
+async function qssRuShow(){const e=$("qssRu"),q=($("qssQ")||{value:""}).value.trim();if(!e)return;
+  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
+  if(QSS.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="qssRuOn">turn Roman Urdu into Urdu</a>`;return}
+  const t=++QSS.ruT,{ur}=await qssQuery(q);if(t!==QSS.ruT)return;
+  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="qssRuOff">search my words as typed</a>`:""}
+function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
+function qssIndex(){if(QSS.idx&&QSS.wk&&QSS.wk!==HSS.w)QSS.idx=null;if(!QSS.idx){QSS.wk=null;QSS.idx=(async()=>{const ac=QSS.ac=new AbortController(),base=`/data/quran-emb/${QSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await r.arrayBuffer();return bin?b:JSON.parse(new TextDecoder().decode(b))};
+    qssSt("Loading the Qurʾān search index…",`Runs on your phone. The first time it downloads about ${QSS_IXMB} MB.`);
+    const [ids,ar,en,ur,tf,len,kwt,kwb,links]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json")]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb]);QSS.wk=HSS.w;
+    if(m.type==="error")throw new Error(m.text);
+    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/quran-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
+  })().catch(e=>{QSS.idx=null;throw e})}return QSS.idx}
+function qssStop(){if(!QSS.busy)return;QSS.stopped=true;QSS.tok++;dlHide();try{QSS.ac&&QSS.ac.abort()}catch(e){}if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));QSS.jov=false;jovHide();QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false;qssSt("Stopped. Tap Search to try again.")}
+function qssHist(){const h=store.get("qss-hist");return Array.isArray(h)?h:[]}
+function qssHistAdd(q,b){const h=qssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("qss-hist",h.slice(0,50))}
+function qssHistHTML(){const h=qssHist();
+  return `<details class="hsshist" id="qssH"${QSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-qh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(SURAHS[+x.b-1][1])+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-qhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-qhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="qssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
+function qssHistDraw(){const e=$("qssH");if(!e)return;QSS.histOpen=e.open;e.outerHTML=qssHistHTML()}
+const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Maududi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
+function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
+  <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
+  <div class="small" id="qssRu" aria-live="polite"></div>
+  <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo">Search</button></div>
+  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${qssHistHTML()}</div><div id="qssR"></div>`}
+function renderQss(){const V=$("toolView");V.innerHTML=`<a class="back" href="#quran">← Quran</a><h1 style="margin:8px 0 4px">✨ Find an āyah by its meaning</h1><p class="small" style="margin:0 0 8px">Type what you remember of an āyah, in English, Urdu, Roman Urdu or Arabic. Each result shows the āyah with its translation; tap “Open in reader” to read it in its sūrah.</p>${qssHTML()}`;
+  const q=$("qssQ");
+  $("qssGo").onclick=qssRun;
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();qssRun()}});
+  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(qssRuShow,250)});
+  $("qssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();QSS.ruOff=a.id==="qssRuOff";qssRuShow()});
+  $("qssD").addEventListener("toggle",e=>{if(e.target.id==="qssH")QSS.histOpen=e.target.open},true);
+  $("qssD").addEventListener("click",e=>{const o=e.target.closest("[data-qh]"),x=e.target.closest("[data-qhx]"),ed=e.target.closest("[data-qhe]");
+    const put=it=>{q.value=it.q;const b=$("qssB");if(b)b.value=it.b||"";qssRuShow();q.scrollIntoView({block:"center"})};
+    if(ed){const it=qssHist()[+ed.dataset.qhe];if(!it)return;put(it);q.focus();qssSt("Edit your words, then tap Search.");return}
+    if(o){const it=qssHist()[+o.dataset.qh];if(!it)return;put(it);qssRun();return}
+    if(x){const h=qssHist();h.splice(+x.dataset.qhx,1);store.set("qss-hist",h);qssHistDraw();return}
+    if(e.target.id==="qssHC")colAsk("Clear search history?","All "+qssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("qss-hist",[]);qssHistDraw()})});
+  qssRuShow();if(QSS.res){const n=QSS.shown;QSS.shown=0;qssMore(n||10)}}
+async function qssRun(){const q=($("qssQ")||{value:""}).value.trim(),only=($("qssB")||{value:""}).value;
+  if(!q){qssSt("Type a few words you remember of the āyah first.");return}
+  if(QSS.busy)return;QSS.busy=true;QSS.stopped=false;QSS.text=q;QSS.only=only;const tok=++QSS.tok,go=$("qssGo");if(go)go.disabled=true;
+  QSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching the Qurʾān");jovStopBtn("■ Stop searching",qssStop);
+  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    $("qssR").innerHTML="";const Q=await qssQuery(q);if(tok!==QSS.tok)return;await qssIndex();if(tok!==QSS.tok)return;qssSt("Searching…","Comparing with every āyah of the Qurʾān.");
+    const m=await hssAsk({type:"search",ix:"q",q:Q.q,k:60,only:only?[only]:null,kww:QSS_KWW});if(tok!==QSS.tok)return;
+    QSS.jov=false;jovHide();if(m.type==="error")throw new Error(m.text);
+    QSS.res=m.res;QSS.miss=m.miss||[];QSS.qq=Q.q;QSS.shown=0;qssHistAdd(q,only);qssHistDraw();const ms=QSS.miss.map(w=>"“"+w+"”").join(", ");
+    qssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No āyah has the word${QSS.miss.length>1?"s":""} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it.":"Nothing found.");
+    await qssMore(10)}
+  catch(e){if(QSS.stopped||tok!==QSS.tok)return;QSS.jov=false;jovHide();qssSt((navigator.onLine?"Qurʾān search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
+  finally{if(tok===QSS.tok){if(QSS.jov){QSS.jov=false;jovHide()}QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false}}}
+/* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Maududi; the sūrah file is the reader's own */
+async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur:TR.ur[s]?TR.ur[s][a-1]:""}}
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p>`:""}`;
+async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href="#surah-${s}-${a}">Open in reader</a>`;
+  try{const x=await qssAyah(s,a),lz=hssLafz(QSS.qq||QSS.text,[x.ar,x.en,x.ur]);
+    return {ok:1,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} · ${lk}${hssMatch(r,lz,QSS.miss,"ayah")}</p><div class="qsc" data-s="${s}" data-a="${a}">${qssAyHTML(s,a,x)}<div class="qsact"><button data-qplay>▶ Listen</button>${SURAHS[s-1][4]>1?`<button data-qctx>Show the āyāt before and after</button>`:""}</div><div class="qsctx"></div></div>`}}
+  catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
+async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS.tok,from=QSS.shown,part=QSS.res.slice(from,from+k);QSS.shown=from+part.length;
+  const mb=$("qssMore");if(mb)mb.remove();
+  const html=await Promise.all(part.map(async(r,i)=>(await qssCard(r,`<b>${from+i+1}.</b> `)).html));
+  if(tok!==QSS.tok||!R.isConnected)return;
+  R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
+function qssPlayStop(){if(QSS.au){QSS.au.pause();QSS.au=null}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
+document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
+  if(t.id==="qssMore"){qssMore(10);return}
+  const pl=t.closest("[data-qplay]");
+  if(pl){const on=pl.classList.contains("on");qssPlayStop();if(on)return;const c=pl.closest(".qsc"),U=cpUrls(+c.dataset.s,+c.dataset.a);let i=0;const au=QSS.au=new Audio();
+    const nx=()=>{if(QSS.au!==au)return;if(i>=U.length){qssPlayStop();return}au.src=U[i++];au.play().catch(()=>{})};au.onerror=nx;au.onended=qssPlayStop;
+    pl.classList.add("on");pl.textContent="■ Stop";nx();return}
+  const cx=t.closest("[data-qctx]");
+  if(cx){const c=cx.closest(".qsc"),B=c.querySelector(".qsctx");if(B.innerHTML){B.innerHTML="";cx.textContent="Show the āyāt before and after";return}
+    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.textContent="Loading…";
+    try{const P=a>1?await qssAyah(s,a-1):null,X=a<N?await qssAyah(s,a+1):null;
+      B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
+    catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});
+addEventListener("hashchange",()=>{if(location.hash!=="#quran-search")qssPlayStop()});
+if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await qssIndex();const Q=await qssQuery(q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
 async function renderHadith(){arPrewarm();
   const B=$("hdBody"),HT=n=>`<div class="vt" role="group" aria-label="Hadith" style="margin:6px 0 10px"><button data-hgo="#hadith" aria-pressed="${n===0}">📚 Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">★ Bookmarks (${HBM.length})</button></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`<button class="back" data-hgo="#home">← Home</button><h1 style="margin:8px 0 4px">Hadith</h1>${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}
@@ -13065,11 +13158,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage";$("toolView").classList.toggle("hide",!TV);
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
@@ -13182,6 +13275,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 122 of 160 searches (most misses were searches that describe an āyah in very different words)."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
@@ -14630,10 +14724,10 @@ const ST_DL=[
   ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort")},
- {id:"hss",em:"✨",t:"Smart hadith search",d:"Finds a hadith by its meaning. Its own model, model runner and search index.",
-  parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")]],
-  ok:h=>h("model")&&h("ix"),dl:async()=>{await hssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy,
-  after:()=>{if(HSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null}},
+ {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
+  parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
+  ok:h=>h("model")&&h("ix"),dl:async()=>{await hssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["api","Hadith books",c=>c==="hadith-v1"],["fix","Fixes and extra translations",(c,u,p)=>c==="data-v1"&&ST_HADP.test(p)]],
   ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
@@ -14649,7 +14743,7 @@ const ST_DL=[
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
- ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
+ ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"||k==="qss-hist"],
  ["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
