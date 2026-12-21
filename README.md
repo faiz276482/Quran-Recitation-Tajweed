@@ -100,7 +100,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **English:** Saheeh International (Umm Muhammad, Amatullah Bantley, Mary Kennedy), via [Tanzil translations](https://tanzil.net/trans/).
 
-- **Urdu:** Fateh Muhammad Jalandhry, loaded live from the [AlQuran Cloud API](https://alquran.cloud/api); offline fallback Abul Aʿlā Maududi, via Tanzil.
+- **Urdu:** Maulana Muhammad Junagarhi (the translation used by the Ahl-e-Hadith, also in Tafsīr Aḥsan al-Bayān and the King Fahd Complex’s Urdu Qurʾān), Tanzil’s text via [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api); built into the app, so it works offline. Fateh Muhammad Jalandhry’s translation (Tanzil’s text, same source; `scripts/make_ur_jalandhry.py`) is an option in Settings → Urdu translation, loaded per sūrah when chosen. Letters stored as Arabic presentation forms were converted to the standard letters; the wording is unchanged.
 
 ### Tafsīr & history (under each āyah)
 
@@ -110,6 +110,8 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Search model:** [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) by Liang Wang et al. (Microsoft, MIT), as the ONNX export [Xenova/multilingual-e5-small](https://huggingface.co/Xenova/multilingual-e5-small) (8-bit), run on your phone with ONNX Runtime Web; downloaded from Hugging Face the first time you search, then kept on your phone. It turns words into “meaning vectors” and only ranks hadith numbers (together with a plain keyword match, so a remembered word such as “smiling” counts too); it writes no text.
 - **Index:** built by this app (`scripts/make_hadith_emb.py`) from the hadith-api Arabic, English and Urdu with the app’s corrections applied (filled Arabic, fixed narrator names, wrong English left out) and the app’s reviewed 🤖 AI translations where the source has none or a wrong one. Results are the app’s normal hadith cards with their gradings, and are possible matches only. The index also marks entries that only give another chain for the hadith before them (listed under it), and has a second word list from the hadith text without the chain of narrators (option “Ignore narrator names”). Smart search has its own page (`#hadith-search`) with a search history kept on the phone.
+
+- **Qurʾān search index** (✨ Find an āyah by its meaning): built by this app (`scripts/make_quran_emb.py`) with the same model from the app’s own Qurʾān text, the Saheeh International English and Muhammad Junagarhi’s Urdu (both via Tanzil), and the English **al-Mukhtaṣar fī Tafsīr al-Qurʾān** (Tafsir Center for Quranic Studies, from [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api), MIT), so an āyah can be found by its topic too. Only meaning vectors and a word list are stored; the cards show the app’s own Qurʾān text and translations.
 
 ### Audio
 
@@ -131,7 +133,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Recitation:** [EveryAyah.com](https://everyayah.com/) — Mishary al-ʿAfāsī, ʿAbd ar-Raḥmān as-Sudais, Saʿūd ash-Shuraim, Māhir al-Muʿayqilī, ʿAlī al-Ḥudhayfī, Muḥammad Ayyūb, Maḥmūd Khalīl al-Ḥuṣarī (murattal and muʿallim), Muḥammad Ṣiddīq al-Minshāwī (murattal and mujawwad), ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad and Abū Bakr ash-Shāṭirī. Backup source: the [Islamic Network / AlQuran Cloud](https://alquran.cloud/) audio CDN.
 
-- **Translation audio:** English read by Ibrahim Walk; Urdu read by Shamshad Ali Khan — via EveryAyah.com and Islamic Network.
+- **Translation audio:** English read by Ibrahim Walk; Urdu read by Shamshad Ali Khan (his recording reads Fateh Muhammad Jalandhry’s translation, so its wording differs from the Junagarhi text on screen; no recording of Junagarhi’s translation was found) — via EveryAyah.com and Islamic Network.
 
 ### Recitation checker
 

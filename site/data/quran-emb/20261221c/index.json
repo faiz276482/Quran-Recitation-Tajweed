@@ -1,0 +1,19 @@
+{
+ "v": "20261221c",
+ "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
+ "dim": 384,
+ "maxlen": 256,
+ "ayat": 6236,
+ "langs": [
+  "ar",
+  "en",
+  "ur",
+  "tf"
+ ],
+ "sources": {
+  "ar": "app Qur\u02be\u0101n data (site/data/surahs)",
+  "en": "Saheeh International (Tanzil)",
+  "ur": "Muhammad Junagarhi (Tanzil, via fawazahmed0/quran-api)",
+  "tf": "al-Mukhta\u1e63ar f\u012b Tafs\u012br al-Qur\u02be\u0101n, English (spa5k/tafsir_api, en-tafsir-al-mukhtasar)"
+ }
+}

@@ -1,0 +1,49 @@
+from playwright.sync_api import sync_playwright
+import os, json, re, urllib.request
+EXE=os.environ.get("CHROME_EXE") or None
+ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
+U="http://localhost:8099/"
+# Urdu Qurʾān translation: Junagarhi by default, Jalandhry as an option (Settings → Urdu translation), and the Urdu translation
+# audio as the recording (default) or the phone's Urdu voice reading the text on screen (Settings → Urdu translation audio).
+INIT="""
+window.__src=[];window.__said=[];
+HTMLMediaElement.prototype.play=function(){window.__src.push(this.src);return Promise.resolve()};
+window.__voices=[{lang:'ur-PK',name:'Urdu test voice',voiceURI:'ur-test',localService:true}];
+class FakeU{constructor(t){this.text=t}};window.SpeechSynthesisUtterance=FakeU;
+Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>window.__voices,cancel(){},speak(u){window.__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();setTimeout(()=>u.onend&&u.onend(),50)},20)},addEventListener(){},onvoiceschanged:null},configurable:true});
+"""
+norm=lambda t:re.sub(r"\s+"," ",re.sub(r"[()]"," ",t)).strip()
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block"); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    pg.add_init_script(INIT)
+    pg.goto(U+"#home"); pg.evaluate("localStorage.setItem('lang',JSON.stringify('ur'));localStorage.removeItem('ur-tr');localStorage.removeItem('ur-au')")
+    pg.goto(U+"#surah-112-1"); pg.reload(); pg.wait_for_function("document.getElementById('en') && document.getElementById('en').textContent.length>5")
+    jg=json.load(urllib.request.urlopen(U+"data/surahs/112.json"))["ur"][0]; jl=json.load(urllib.request.urlopen(U+"data/ur-jalandhry/112.json"))[0]
+    ok(pg.inner_text("#en").strip()==jg and pg.inner_text("#trSrc")=="Muhammad Junagarhi","default Urdu = Junagarhi ("+jg[:30]+")")
+    pg.click("#setB"); pg.wait_for_selector("[data-csg='ut']")
+    t=pg.inner_text(".cs") if pg.query_selector(".cs") else pg.inner_text("body")
+    ok("Urdu translation" in t and "Urdu translation audio" in t and "Ahl-e-Hadith" in t,"settings: Urdu translation + Urdu translation audio rows with the note")
+    ok(pg.get_attribute("[data-csg='ut'] [data-v='jg']","aria-pressed")=="true" and pg.get_attribute("[data-csg='ua'] [data-v='rec']","aria-pressed")=="true","defaults: Junagarhi, Recording")
+    pg.click("[data-csg='ut'] [data-v='jl']"); pg.wait_for_function("document.getElementById('trSrc').textContent.includes('Jalandhry')",timeout=15000)
+    ok(pg.inner_text("#en").strip()==jl and pg.evaluate("localStorage.getItem('ur-tr')")=='"jl"',"Jalandhry chosen: its text and label show ("+jl[:30]+")")
+    pg.keyboard.press("Escape"); pg.reload(); pg.wait_for_function("document.getElementById('trSrc').textContent.includes('Jalandhry')",timeout=15000)
+    ok(pg.inner_text("#en").strip()==jl,"…and it is kept after a reload")
+    # default audio = the recording
+    pg.evaluate("window.__src=[]"); pg.click("#trB"); pg.wait_for_timeout(1500)
+    src=pg.evaluate("window.__src"); ok(any("ur.khan" in x or "shamshad" in x for x in src) and not pg.evaluate("window.__said.length"),"Recording plays the Urdu recording "+str([x[-40:] for x in src][:1]))
+    pg.click("#trB"); pg.wait_for_timeout(200)
+    # phone voice reads the text on screen
+    pg.click("#setB"); pg.wait_for_selector("[data-csg='ua']"); pg.click("[data-csg='ua'] [data-v='tts']"); pg.keyboard.press("Escape")
+    ok(pg.evaluate("localStorage.getItem('ur-au')")=='"tts"',"Phone voice saved")
+    pg.evaluate("window.__src=[];window.__said=[]"); pg.click("#trB"); pg.wait_for_function("window.__said.length>0",timeout=5000)
+    ok(norm(pg.evaluate("window.__said[0]"))==norm(jl) and not [x for x in pg.evaluate("window.__src") if "khan" in x or "shamshad" in x],"Phone voice reads the Jalandhry text on screen, no recording")
+    pg.wait_for_timeout(300); ok(pg.inner_text("#trB").strip()=="▶ Translation","…and the button is back to ▶ when it ends")
+    pg.click("#setB"); pg.wait_for_selector("[data-csg='ut']"); pg.click("[data-csg='ut'] [data-v='jg']"); pg.keyboard.press("Escape"); pg.wait_for_function("document.getElementById('trSrc').textContent.includes('Junagarhi')")
+    pg.evaluate("window.__said=[]"); pg.click("#trB"); pg.wait_for_function("window.__said.length>0",timeout=5000)
+    ok(norm(pg.evaluate("window.__said[0]"))==norm(jg),"Phone voice reads Junagarhi after switching back")
+    pg.wait_for_timeout(300)
+    # no Urdu voice on the phone → the recording, with a note
+    pg.evaluate("window.__voices=[];window.__src=[];window.__said=[]"); pg.click("#trB"); m=pg.inner_text("#audioMsg"); pg.wait_for_timeout(1500)  # read the note at once (offline test hosts soon replace it with “couldn’t load”)
+    ok(any("ur.khan" in x or "shamshad" in x for x in pg.evaluate("window.__src")) and "no Urdu voice" in m and not pg.evaluate("window.__said.length"),"no Urdu voice: falls back to the recording and says so")
+    ok(not errs,"no page errors "+str(errs[:2]))
+    b.close()

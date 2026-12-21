@@ -91,20 +91,26 @@ let TZON=(()=>{try{return JSON.parse(localStorage.getItem("tanzil"))===true}catc
 let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return v===null?true:v}catch(e){return true}})();
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
-const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["اللہ کے نام سے جو رحمان و رحیم ہے","تعریف اللہ ہی کے لیے ہے جو تمام کائنات کا رب ہے","رحمان اور رحیم ہے","روز جزا کا مالک ہے","ہم تیری ہی عبادت کرتے ہیں اور تجھی سے مدد مانگتے ہیں","ہمیں سیدھا راستہ دکھا","اُن لوگوں کا راستہ جن پر تو نے انعام فرمایا، جو معتوب نہیں ہوئے، جو بھٹکے ہوئے نہیں ہیں"]}};
+const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے","سب تعریف اللہ تعالیٰ کے لئے ہے جو تمام جہانوں کا پالنے والا ہے","بڑا مہربان نہایت رحم کرنے والا","بدلے کے دن (یعنی قیامت) کا مالک ہے","ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد چاہتے ہیں","ہمیں سیدھی (اور سچی) راه دکھا","ان لوگوں کی راه جن پر تو نے انعام کیا ان کی نہیں جن پر غضب کیا گیا (یعنی وه لوگ جنہوں نے حق کو پہچانا، مگر اس پر عمل پیرا نہیں ہوئے) اور نہ گمراہوں کی (یعنی وه لوگ جو جہالت کے سبب راه حق سے برگشتہ ہوگئے)"]}};
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
 let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
-const URJ={};
+/* Urdu = Maulana Muhammad Junagarhi (TR.ur, Tanzil text via fawazahmed0/quran-api, built in; owner's choice 2026-12-21: the
+   translation the Ahl-e-Hadith use). It replaced the live Jalandhry (alquran.cloud) + offline Maududi pair; the old urj-* caches are cleared. */
+/* Settings → Urdu translation (ur-tr): "jg" Junagarhi (default) or "jl" Fateh Muhammad Jalandhry, the wording the Urdu recording reads;
+   Jalandhry comes per sūrah from /data/ur-jalandhry/N.json (scripts/make_ur_jalandhry.py), Junagarhi shows until it has loaded.
+   Settings → Urdu translation audio (ur-au): "rec" Shamshad Ali Khan's recording (default) or "tts" the phone's Urdu voice reading the
+   Urdu text on screen. Test: t114. */
+let UR_TR=store.get("ur-tr")==="jl"?"jl":"jg",UR_AU=store.get("ur-au")==="tts"?"tts":"rec";const URJL={};
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
-  if(URJ[SUR])return [URJ[SUR][i],"Fateh Muhammad Jalandhry"];
-  if(!URJ["p"+SUR])loadURJ(SUR);
-  return [TR.ur[SUR]?TR.ur[SUR][i]:"","Abul Aʿlā Maududi (offline — Jalandhry loads when online)"]}
-function loadURJ(n){URJ["p"+n]=1;
-  try{const c=JSON.parse(localStorage.getItem("urj-"+n));if(c&&c.length){URJ[n]=c;return}}catch(e){}
-  fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`).then(r=>r.json()).then(j=>{const a=j.data.ayahs.map(x=>x.text);if(a.length){URJ[n]=a;try{localStorage.setItem("urj-"+n,JSON.stringify(a))}catch(e){}
-    if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}}).catch(()=>{});}
+  if(UR_TR==="jl"){if(URJL[SUR])return [URJL[SUR][i]||"","Fateh Muhammad Jalandhry"];loadJL(SUR)}
+  return [TR.ur[SUR]?TR.ur[SUR][i]:"","Muhammad Junagarhi"]}
+function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
+  fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{URJL[n]=a;if(SUR===n&&LANG==="ur"&&UR_TR==="jl"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}).catch(()=>{URJL["p"+n]=0})}
+function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}
+function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
+try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
@@ -119,8 +125,17 @@ function trAudioUrls(n){const g=gid(SUR,n),s3=String(SUR).padStart(3,"0")+String
   return LANG==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
 function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
+const TRT={ok:false};const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
 function playTranslation(i,done){
-  stopTr();const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
+  stopTr();TRT.ok=false;
+  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ").trim();let off=false;
+    const end=()=>{if(off)return;off=true;taStop=null;done&&done()};
+    taStop=()=>{off=true;try{speechSynthesis.cancel()}catch(e){}};
+    if(!t){end();return}
+    const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
+    u.onstart=()=>{TRT.ok=true};u.onend=end;u.onerror=end;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);return}
+  if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
+  const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
   const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
   const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
     let u=us[k++];
@@ -244,7 +259,7 @@ $("playB").addEventListener("click",()=>{
   if(!ta.paused){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
-    playTranslation(cur,()=>{const ok=ta.currentTime>0;setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
+    playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
   if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
@@ -988,7 +1003,7 @@ function hssWorker(){if(HSS.w)return HSS.w;
   w.onerror=e=>{dlHide();hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub)} // also on the full-screen card while it shows
+function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");if(q)q.textContent=t;if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
 /* the index files with a progress count, so the same download bar as the checker's can show it (only when it is slow, i.e. really downloading) */
 async function hssRead(r,f){if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),parts=[];let got=0;
@@ -1004,13 +1019,13 @@ function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-fre
     const [kwt,kwb]=await Promise.all([g("kwm.txt"),g("kwm.bin")]);const m=await hssAsk({type:"kwm",kwt,kwb},[kwt,kwb]);if(m.type==="error")throw new Error(m.text)})().catch(e=>{HSS.kwm=null;throw e});
   return HSS.kwm}
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
-function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
+function hssIndex(){if(HSS.idx&&HSS.wk&&HSS.wk!==HSS.w)HSS.idx=null;if(!HSS.idx){HSS.wk=null;HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
     hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
     HSS.kwm=null;HSS.ixg={};HSS.ixl=true;HSS.ixt=performance.now();let ixr;try{ixr=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1),get("sahih.json")])}finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}const [ids,ar,en,ur,len,kwt,kwb,links,same,chain,sahih]=ixr;
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);HSS.wk=HSS.w; // the worker that holds this index
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
-  })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
+  })().catch(e=>{HSS.idx=null;throw e})}return HSS.idx}
 const hssNote=()=>`Describe the hadith in your own words (English, Urdu or Arabic) and the app lists the hadith whose meaning is closest. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; after that it also works offline. It finds hadith by meaning only, so it can miss one or rank it low: always read the hadith and its grading.`;
 /* ✨ smart search has its own page (#hadith-search); the library page links to it (hssLinkHTML) */
 const hssLinkHTML=()=>`<ul class="list hsslink"><li class="on"><a href="#hadith-search"><span class="badge">✨</span><span class="nm"><b>Find a hadith by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental${hssHist().length?" · 🕘 "+hssHist().length+" in history":""}</span></span></a></li></ul>`;
@@ -1073,8 +1088,9 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
    Bands (named for what the score can tell, the TOPIC, not whether a hadith says the typed words: tested on 100 made-up
    hadith-like claims, 25 had a first result ≥ 50 on the same topic): “Same topic, very close” ≥ 75, “Close topic” ≥ 50,
    “Related” ≥ 25, else “Far”. */
-function hssPct(s,c){const pm=Math.max(0,Math.min(100,s/0.05*100)),pw=c==null?100:100*Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
-  let p=Math.max(1,Math.min(99,Math.round(Math.min(pm,pw))));if(HSS.miss&&HSS.miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
+/* sc = [start, width] of the meaning scale: hadith [0, 0.05]; the Qurʾān search uses QSS_PM (stricter, see there) */
+function hssPct(s,c,miss=HSS.miss,sc){const [s0,sw]=sc||[0,0.05],pm=Math.max(0,Math.min(100,(s-s0)/sw*100)),pw=c==null?100:100*Math.pow(Math.min(1,Math.max(0,(c-0.1)/0.6)),1.5);
+  let p=Math.max(1,Math.min(99,Math.round(Math.min(pm,pw))));if(miss&&miss.length)p=Math.min(p,40); // a typed word no hadith has: at most “Possible”
   return p>=75?[p,"Same topic, very close","st"]:p>=50?[p,"Close topic","gd"]:p>=25?[p,"Related","ps"]:[p,"Far","wk"]}
 /* 📜 word for word: a run of the typed words (at least 3, and at least half of them) stands in the hadith's own Arabic,
    English or Urdu text in the same order. Scholars tell a report by its wording (lafẓ) from one by its meaning (maʿnā), so
@@ -1084,10 +1100,10 @@ function hssNorm(x){return " "+String(x||"").replace(/[\u0610-\u061A\u064B-\u065
 function hssLafz(q,texts){const W=hssNorm(q).trim().split(" ").filter(Boolean);if(W.length<3)return 0;const T=texts.filter(Boolean).map(hssNorm);let best=0;
   for(let i=0;i<W.length;i++)for(let j=W.length;j-i>=3&&j-i>best;j--){const ph=" "+W.slice(i,j).join(" ")+" ";if(T.some(t=>t.includes(ph))){best=j-i;break}}
   return best>=3&&best>=W.length/2?best:0}
-function hssMatch(r,lz){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}r._p=p;
+function hssMatch(r,lz,miss=HSS.miss,noun="hadith"){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c,miss,noun==="ayah"?QSS_PM:null);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}r._p=p;
   const W=(r.w||[]),bd=x=>`<bdi dir="auto">${escH(x[0])}</bdi>`,y=W.filter(x=>x[1]).map(bd),n=W.filter(x=>!x[1]).map(bd); // <bdi>: Urdu / Arabic words keep their own direction inside the English line
-  const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
-  return ` <span class="hssm hssm-${c}" title="How close this hadith’s topic is to what you typed (meaning and shared words), worked out on this phone. It does not show that a hadith says your exact words, and says nothing about authenticity: read the hadith and its grading." aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
+  const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word${noun==="hadith"?"":" (Arabic or translation)"}. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
+  return ` <span class="hssm hssm-${c}" title="${noun==="hadith"?"How close this hadith’s topic is to what you typed (meaning and shared words), worked out on this phone. It does not show that a hadith says your exact words, and says nothing about authenticity: read the hadith and its grading.":"How close this āyah’s meaning is to what you typed (meaning and shared words), worked out on this phone. It does not show that the āyah says your exact words: read the āyah and its translation."}" aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
 /* one result as the app's own full card (isnād, gradings, notes), with its label line */
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;
   try{if(!sec)throw 0;const [ar,en,ur]=await hSection(r.b,sec[0]),h=ar.hadiths.find(x=>+x.hadithnumber===+r.n);if(!h)throw 0;
@@ -1114,6 +1130,101 @@ async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;co
   if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());
   R.insertAdjacentHTML("beforeend",html.join("")+(HSS.shown<HSS.res.length?`<button id="hssMore" class="hssmore">Show 10 more</button>`:""));
   R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}
+/* ✨ Qurʾān meaning search (#quran-search): the same worker (js-hsearch), model and 🎯 score as the hadith search, with its own
+   index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Junagarhi's Urdu and the al-Mukhtaṣar
+   tafsīr as four meaning vectors per āyah; the words index uses the Arabic and the two translations only). Results are āyah cards
+   with ▶ (the reader's qari) and the āyāt before / after; history in qss-hist. Test: t113. */
+const QSS_V="20261221c",QSS_IXMB=11,QSS_KWW=0.1;
+/* 🎯 meaning scale for āyāt: full marks from 0.07 above the typical āyah (hadith: 0.05 from 0). On the 600-āyah + 100 made-up
+   test (review/quran-search.md) the right āyah shows ≥ 75 in 316 / 524 (was 336) and a made-up claim in 1 / 100 (was 7);
+   it changes only the number shown, never the order */
+const QSS_PM=[0.03,0.04];
+const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false};
+function qssRu(){if(!QSS.ru)QSS.ru=fetch(`/data/quran-emb/${QSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{QSS.ru=null;return null});return QSS.ru}
+async function qssQuery(q){if(QSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await qssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
+async function qssRuShow(){const e=$("qssRu"),q=($("qssQ")||{value:""}).value.trim();if(!e)return;
+  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
+  if(QSS.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="qssRuOn">turn Roman Urdu into Urdu</a>`;return}
+  const t=++QSS.ruT,{ur}=await qssQuery(q);if(t!==QSS.ruT)return;
+  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="qssRuOff">search my words as typed</a>`:""}
+function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
+function qssIndex(){if(QSS.idx&&QSS.wk&&QSS.wk!==HSS.w)QSS.idx=null;if(!QSS.idx){QSS.wk=null;QSS.idx=(async()=>{const ac=QSS.ac=new AbortController(),base=`/data/quran-emb/${QSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await r.arrayBuffer();return bin?b:JSON.parse(new TextDecoder().decode(b))};
+    qssSt("Loading the Qurʾān search index…",`Runs on your phone. The first time it downloads about ${QSS_IXMB} MB.`);
+    const [ids,ar,en,ur,tf,len,kwt,kwb,links,same]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1)]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,same,bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb,same]);QSS.wk=HSS.w;
+    if(m.type==="error")throw new Error(m.text);
+    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/quran-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
+  })().catch(e=>{QSS.idx=null;throw e})}return QSS.idx}
+function qssStop(){if(!QSS.busy)return;QSS.stopped=true;QSS.tok++;dlHide();try{QSS.ac&&QSS.ac.abort()}catch(e){}if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));QSS.jov=false;jovHide();QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false;qssSt("Stopped. Tap Search to try again.")}
+function qssHist(){const h=store.get("qss-hist");return Array.isArray(h)?h:[]}
+function qssHistAdd(q,b){const h=qssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("qss-hist",h.slice(0,50))}
+function qssHistHTML(){const h=qssHist();
+  return `<details class="hsshist" id="qssH"${QSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-qh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(SURAHS[+x.b-1][1])+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-qhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-qhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="qssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
+function qssHistDraw(){const e=$("qssH");if(!e)return;QSS.histOpen=e.open;e.outerHTML=qssHistHTML()}
+const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
+function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
+  <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
+  <div class="small" id="qssRu" aria-live="polite"></div>
+  <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo">Search</button></div>
+  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${qssHistHTML()}</div><div id="qssR"></div>`}
+function renderQss(){const V=$("toolView");V.innerHTML=`<a class="back" href="#quran">← Quran</a><h1 style="margin:8px 0 4px">✨ Find an āyah by its meaning</h1><p class="small" style="margin:0 0 8px">Type what you remember of an āyah, in English, Urdu, Roman Urdu or Arabic. Each result shows the āyah with its translation; tap “Open in reader” to read it in its sūrah.</p>${qssHTML()}`;
+  const q=$("qssQ");
+  $("qssGo").onclick=qssRun;
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();qssRun()}});
+  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(qssRuShow,250)});
+  $("qssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();QSS.ruOff=a.id==="qssRuOff";qssRuShow()});
+  $("qssD").addEventListener("toggle",e=>{if(e.target.id==="qssH")QSS.histOpen=e.target.open},true);
+  $("qssD").addEventListener("click",e=>{const o=e.target.closest("[data-qh]"),x=e.target.closest("[data-qhx]"),ed=e.target.closest("[data-qhe]");
+    const put=it=>{q.value=it.q;const b=$("qssB");if(b)b.value=it.b||"";qssRuShow();q.scrollIntoView({block:"center"})};
+    if(ed){const it=qssHist()[+ed.dataset.qhe];if(!it)return;put(it);q.focus();qssSt("Edit your words, then tap Search.");return}
+    if(o){const it=qssHist()[+o.dataset.qh];if(!it)return;put(it);qssRun();return}
+    if(x){const h=qssHist();h.splice(+x.dataset.qhx,1);store.set("qss-hist",h);qssHistDraw();return}
+    if(e.target.id==="qssHC")colAsk("Clear search history?","All "+qssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("qss-hist",[]);qssHistDraw()})});
+  qssRuShow();if(QSS.res){const n=QSS.shown;QSS.shown=0;qssMore(n||10)}}
+async function qssRun(){const q=($("qssQ")||{value:""}).value.trim(),only=($("qssB")||{value:""}).value;
+  if(!q){qssSt("Type a few words you remember of the āyah first.");return}
+  if(QSS.busy)return;QSS.busy=true;QSS.stopped=false;QSS.text=q;QSS.only=only;const tok=++QSS.tok,go=$("qssGo");if(go)go.disabled=true;
+  QSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching the Qurʾān");jovStopBtn("■ Stop searching",qssStop);
+  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+    $("qssR").innerHTML="";const Q=await qssQuery(q);if(tok!==QSS.tok)return;await qssIndex();if(tok!==QSS.tok)return;qssSt("Searching…","Comparing with every āyah of the Qurʾān.");
+    const m=await hssAsk({type:"search",ix:"q",q:Q.q,k:60,only:only?[only]:null,kww:QSS_KWW});if(tok!==QSS.tok)return;
+    QSS.jov=false;jovHide();if(m.type==="error")throw new Error(m.text);
+    QSS.res=m.res;QSS.miss=m.miss||[];QSS.qq=Q.q;QSS.shown=0;qssHistAdd(q,only);qssHistDraw();const ms=QSS.miss.map(w=>"“"+w+"”").join(", ");
+    qssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No āyah has the word${QSS.miss.length>1?"s":""} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it.":"Nothing found.");
+    await qssMore(10)}
+  catch(e){if(QSS.stopped||tok!==QSS.tok)return;QSS.jov=false;jovHide();qssSt((navigator.onLine?"Qurʾān search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
+  finally{if(tok===QSS.tok){if(QSS.jov){QSS.jov=false;jovHide()}QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false}}}
+/* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Junagarhi; the sūrah file is the reader's own */
+async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur:TR.ur[s]?TR.ur[s][a-1]:""}}
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p>`:""}`;
+/* āyāt with (almost) the same Arabic (same.bin, e.g. 26:127 = 26:145 = 26:164) come as ONE card: the closest is shown, the
+   others are listed here as links */
+function qssAlso(r){const A=(r.also||[]).filter(x=>!x.ch);if(!A.length)return "";
+  return `<p class="small qsalso">🔁 The same words are also at ${A.map(x=>`<a href="#surah-${x.b}-${x.n}">${x.b}:${x.n}</a>`).join(", ")}</p>`}
+async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href="#surah-${s}-${a}">Open in reader</a>`;
+  try{const x=await qssAyah(s,a),lz=hssLafz(QSS.qq||QSS.text,[x.ar,x.en,x.ur]);
+    return {ok:1,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} · ${lk}${hssMatch(r,lz,QSS.miss,"ayah")}</p>${qssAlso(r)}<div class="qsc" data-s="${s}" data-a="${a}">${qssAyHTML(s,a,x)}<div class="qsact"><button data-qplay>▶ Listen</button>${SURAHS[s-1][4]>1?`<button data-qctx>Show the āyāt before and after</button>`:""}</div><div class="qsctx"></div></div>`}}
+  catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
+async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS.tok,from=QSS.shown,part=QSS.res.slice(from,from+k);QSS.shown=from+part.length;
+  const mb=$("qssMore");if(mb)mb.remove();
+  const html=await Promise.all(part.map(async(r,i)=>(await qssCard(r,`<b>${from+i+1}.</b> `)).html));
+  if(tok!==QSS.tok||!R.isConnected)return;
+  R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
+function qssPlayStop(){if(QSS.au){QSS.au.pause();QSS.au=null}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
+document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
+  if(t.id==="qssMore"){qssMore(10);return}
+  const pl=t.closest("[data-qplay]");
+  if(pl){const on=pl.classList.contains("on");qssPlayStop();if(on)return;const c=pl.closest(".qsc"),U=cpUrls(+c.dataset.s,+c.dataset.a);let i=0;const au=QSS.au=new Audio();
+    const nx=()=>{if(QSS.au!==au)return;if(i>=U.length){qssPlayStop();return}au.src=U[i++];au.play().catch(()=>{})};au.onerror=nx;au.onended=qssPlayStop;
+    pl.classList.add("on");pl.textContent="■ Stop";nx();return}
+  const cx=t.closest("[data-qctx]");
+  if(cx){const c=cx.closest(".qsc"),B=c.querySelector(".qsctx");if(B.innerHTML){B.innerHTML="";cx.textContent="Show the āyāt before and after";return}
+    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.textContent="Loading…";
+    try{const P=a>1?await qssAyah(s,a-1):null,X=a<N?await qssAyah(s,a+1):null;
+      B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
+    catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});
+addEventListener("hashchange",()=>{if(location.hash!=="#quran-search")qssPlayStop()});
+if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await qssIndex();const Q=await qssQuery(q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
 async function renderHadith(){arPrewarm();
   const B=$("hdBody"),HT=n=>`<div class="vt" role="group" aria-label="Hadith" style="margin:6px 0 10px"><button data-hgo="#hadith" aria-pressed="${n===0}">📚 Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">★ Bookmarks (${HBM.length})</button></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`<button class="back" data-hgo="#home">← Home</button><h1 style="margin:8px 0 4px">Hadith</h1>${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}
@@ -1588,7 +1699,8 @@ function ntSndList(){const a=new Audio();return NT_SND.filter(x=>a.canPlayType(x
 function ntSndMeta(){return store.get("nt-snd")||null}
 async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.match(NT_SND_KEY);return r?await r.blob():null}catch(e){return null}}
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
-async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
+function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
+async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
 async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
   const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
@@ -2545,11 +2657,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage";$("toolView").classList.toggle("hide",!TV);
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
@@ -2662,6 +2774,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: new “⤓ Download everything” button saves all the app needs to work without internet in one go, including the hadith in Arabic, English and Urdu. Saved hadith are listed by language, so you can delete the Urdu (or English, or Arabic) alone. Anything you delete there can be downloaded again from its card (now also the model runner, the adhan sound and other saved files). The Qurʾān search index is listed with the hadith one, and the two search histories can be deleted apart."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
@@ -3332,7 +3445,7 @@ function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause
 function playAyah(i,cont,pre){
   if(pre&&i===0&&(LMODE!=="tr"||view==="mus")&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
   const LM=view==="mus"?"qari":LMODE;   /* the muṣḥaf plays the qari only */
-  if(LM==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
+  if(LM==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
   srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
@@ -3843,6 +3956,9 @@ $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)set
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
+   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
+   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
+   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu text shown on screen.</p>
    <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
    <label class="csr"><span>Show colour legend &amp; tajweed notes</span><input type="checkbox" data-csc="lgShowT"${SHLG?" checked":""}></label>
@@ -3854,7 +3970,7 @@ function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(v
    <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>
    ${fsRow("ar","Arabic text size")}${fsRow("tr","Transliteration &amp; translation size")}${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
-    if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    if(g==="lm")setLmode(b.dataset.v);else if(g==="ua")setUrAu(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):g==="ut"?setUrTr(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   csBindAudio(el);fsBind(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
@@ -4118,37 +4234,57 @@ if(!$("home").classList.contains("hide"))renderList();
 var ST={dl:{},scan:null};   /* var: hssSt reads ST.dl */
 const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn)\//;
 const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?Math.round(b/1024)+" KB":b+" bytes";
-/* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it */
+/* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it.
+   Every group (owner's rule 2026-12-21, checked by t107 for all groups, so a NEW group must follow it too):
+   - dl()       brings back whatever ✕ / 🗑 can delete (required unless keep:1, which has no delete button);
+   - ok(h,n,H)  ✓ saved: h(part) / n(part) = this group's files, H(group, part) = another group's;
+   - opt:[…]    parts that may be missing while ok stays true (an option not chosen now, e.g. the high-accuracy model);
+   - need(H)    optional: false = nothing to bring back for the current choices (no button, a note instead: needNote);
+   - all        true / false / ()=>bool: included in “⤓ Download everything” (what the whole app needs to work offline);
+   - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
-  parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort")},
- {id:"hss",em:"✨",t:"Smart hadith search",d:"Finds a hadith by its meaning. Its own model, model runner and search index.",
-  parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")]],
-  ok:h=>h("model")&&h("ix"),dl:async()=>{await hssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy,
-  after:()=>{if(HSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null}},
+  parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
+  need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
+  dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
+ {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
+  parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dl:async()=>{await hssIndex();await qssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
-  parts:[["api","Hadith books",c=>c==="hadith-v1"],["fix","Fixes and extra translations",(c,u,p)=>c==="data-v1"&&ST_HADP.test(p)]],
-  ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
-  after:()=>{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
+  parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
+   ["ur","Urdu (with the AI-written Urdu where the source has none)",(c,u,p)=>c==="hadith-v1"&&/\/urd-/.test(u)||c==="data-v1"&&p.startsWith("/data/hadith-ai-ur/")],
+   ["fix","Fixes and extra data",(c,u,p)=>c==="hadith-v1"||c==="data-v1"&&ST_HADP.test(p)]],
+  ok:h=>h("ar")&&h("en")&&(!OFFL.ur||h("ur"))&&OFFL.rev===HOFF_REV,opt:["ur"],pwa:1,all:1,
+  /* Download everything saves all three languages (owner's rule 2026-12-21); the card's own Download keeps the Urdu choice */
+  allT:"Hadith for offline (Arabic, English and Urdu)",allOk:h=>h("ar")&&h("en")&&h("ur")&&OFFL.ur&&OFFL.rev===HOFF_REV,
+  allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
+    else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
+    else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
  {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
   parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
-  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,dl:()=>offQuran(),busy:()=>OFF.q},
+  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
  {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
-  parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop()},
+  parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
+  need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
+  dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
+  dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
-  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
+  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
+  need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
- ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Smart search history",k=>k==="hss-hist"],
+ ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
  ["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
@@ -4167,11 +4303,18 @@ function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.p
   return rows}
 function stMineHTML(){const R=stMine();
   return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>`}
-function stCard(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
-    pwaOnly=G.pwa&&!isPWA(),ok=G.ok(has,cnt),any=stSum(L,G.id).n>0;
+/* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
+function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
+const ST_TABNOTE="Only the installed app can save this. A browser tab may delete saved files when the phone runs low on space, so the app saves it only after you add it to your home screen.";
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-stinst]")){try{installApp()}catch(x){}}});
+function stOk(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.ok(has,cnt,H)}
+function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
+function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
+    pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
@@ -4185,7 +4328,7 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -4193,8 +4336,38 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
    <h2 class="hjh">Reset the app</h2><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
     <button class="stdanger" id="stReset">⟲ Reset the whole app</button><p class="small" id="stRsMsg" style="margin:6px 0 0" aria-live="polite"></p></div>`;
   bkInfo();stUsage(null);stDraw()}
-async function stDelete(g,pk){const L=ST.scan||await stScan();
-  for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){try{await (await caches.open(e.c)).delete(e.u)}catch(x){}}}
+/* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
+   another; the counterpart of “Reset the whole app”, which clears everything generically */
+function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
+function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
+async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
+  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
+  const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
+  if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
+  M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
+    B.disabled=true;const bad=[];let i=0;
+    for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
+      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
+    const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
+    if(location.hash==="#storage")stDraw()})}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stAllB"))stDlAll()});
+/* tests only: the group list and a way to swap each dl, so t107 can check every group (present and future) against the rules */
+if(navigator.webdriver)window.stTest={groups:()=>ST_DL.map(G=>({id:G.id,keep:!!G.keep,dl:typeof G.dl==="function",all:typeof G.all==="function"?"fn":G.all,
+  parts:G.parts.map(x=>x[0]),opt:G.opt||[],
+  okMissing:G.parts.map(x=>{const k=x[0];try{return !!G.ok(p=>p!==k,p=>p===k?0:999,()=>true)}catch(e){return "err"}})})),
+  stubDl:()=>{window.stCalls=[];for(const G of ST_DL){if(G.dl)G.dl=async()=>{window.stCalls.push(G.id)};if(G.allDl)G.allDl=async()=>{window.stCalls.push(G.id+":all")}}},
+  offl:()=>({ur:OFFL.ur,rev:OFFL.rev})};
+async function stDelete(g,pk){const L=ST.scan||await stScan(),G=ST_DL.find(x=>x.id===g),gone=[];
+  for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){try{await (await caches.open(e.c)).delete(e.u);if(/^https?:/.test(e.u))gone.push([e.c,e.u])}catch(x){}}
+  if(G&&G.refetch){const A=stGone(g).concat(gone),seen=new Set();store.set("st-gone-"+g,A.filter(([,u])=>!seen.has(u)&&seen.add(u)).slice(-2000))}}
+/* groups with refetch:1 (files kept while reading): Storage remembers what it deleted, so ⤓ Download can fetch the same files again */
+function stGone(g){const a=store.get("st-gone-"+g);return Array.isArray(a)?a:[]}
+async function stRefetch(g){const A=stGone(g),left=[];let n=0;
+  for(const [c,u] of A){try{let r=await fetch(u,{cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{mode:"no-cors"});
+      if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
+  store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 async function stResetAll(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
