@@ -1756,10 +1756,15 @@ function nzRefHTML(k,ref){ref=String(ref||"");const x=nzd()[k]||{};
   const hd=/(al-Bukhārī|Muslim|Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah)\s\d/.test(ref),oth=/(Aḥmad|Ibn Ḥibbān|al-Ḥākim|aṭ-Ṭabarānī|Adab al-Mufrad|ad-Dārimī|al-Bayhaqī|Sunan al-Kubrā|ʿAmal al-Yawm|Ibn Khuzaymah|Mālik)/.test(ref),q=dorarQuery(x.ar||"");
   if(q&&(!hd||oth)&&!NZ_DIFF[k]&&!(/Qurʾān/.test(ref)&&!hd&&!oth))h+=` · <a class="reflink nzdor" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">${hd?"🔎 other sources on Dorar":/Qurʾān/.test(ref)?"🔎 Hadith on Dorar":"🔎 Find this hadith on Dorar"} ↗</a> <span class="nzdh">(${NZ_DORHINT})</span>${hd?"":` <span class="nzwarn">⚠ No hadith reference found in this app’s data — please verify at Dorar; we are not 100% sure.</span>`}`;
   return h}
+/* one count per duʿāʾ, shared by every card's “Tap to count” and the Tasbīḥ counter (opened from a card it starts at the card's count; coming back, the card shows the Tasbīḥ count). Kept for this visit (memory only). */
+const NZC={};
+function nzcGet(k,n){return Math.max(0,Math.min(n||Infinity,+NZC[k]||0))}
+function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max=+b.dataset.max,v=nzcGet(b.dataset.nzc,max);b.dataset.c=v;const x=b.querySelector("b");if(x)x.textContent=v;b.classList.toggle("done",v>=max)})}
+addEventListener("hashchange",()=>setTimeout(nzcSync,0));
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
    <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button><button class="bm" data-dset>⚙ Settings</button></div>
-   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt" data-nzc="${k}" data-max="${n}">Tap to count · <b>0</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
+   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt${nzcGet(k,n)>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${nzcGet(k,n)}">Tap to count · <b>${nzcGet(k,n)}</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
 const NZ_LEG=[["m","Madd 2"],["M","Madd 4–5"],["g","Ghunnah / ikhfāʾ"],["q","Qalqalah"],["d","Merged (idghām)"],["i","Iqlāb"],["h","Heavy"]];
@@ -1844,7 +1849,7 @@ function nzAfterHTML(){return nzLegend()+`<p class="small">Say these after the s
 function nzTab(t){NZ.tab=t;document.querySelectorAll("#namazView .vt button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===["times","pray","after","att"].indexOf(t))));
   if(t==="times"){renderNamazTimes();return}clearInterval(NZ.timer);if(t==="att"){renderAtt();return}$("nzBody").innerHTML=t==="pray"?nzPrayHTML():nzAfterHTML();refLinks($("nzBody"))}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nzc]");if(!b)return;const max=+b.dataset.max,c=Math.min(max,(+b.dataset.c||0)+1);b.dataset.c=c===max&&b.classList.contains("done")?0:c;
-  const v=+b.dataset.c;b.querySelector("b").textContent=v;b.classList.toggle("done",v>=max);if(v>=max){try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}}});
+  const v=+b.dataset.c;NZC[b.dataset.nzc]=v;b.querySelector("b").textContent=v;b.classList.toggle("done",v>=max);if(v>=max){try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}}});
 /* Duas page and the extra duʿāʾ inside the prayer steps. Arabic from #nz-adhkar (copied from the hadith by the build). */
 Object.assign(NZ_EN,{
  open3:"I have turned my face towards the One who created the heavens and the earth, as a pure monotheist, and I am not of those who associate partners with Him. My prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds; He has no partner. With this I have been commanded and I am of the Muslims. O Allah, You are the King; none has the right to be worshipped but You. You are my Lord and I am Your slave. I have wronged myself and I admit my sin, so forgive me all my sins, for none forgives sins but You. Guide me to the best of character, for none guides to the best of it but You, and turn its bad away from me, for none turns its bad away but You. Here I am at Your service; all good is in Your hands and evil is not to be ascribed to You. I am by You and to You. Blessed and Exalted are You; I ask Your forgiveness and I repent to You.",
@@ -2656,6 +2661,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
+  "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
   "Prayer attendance: long-press a prayer circle to mark it P (period or bleeding after childbirth) — for one prayer, the rest of the day or the whole day. A woman does not pray then and does not make those prayers up (al-Bukhārī 306, 321; Abū Dāwūd 311), so P prayers are left out of your % and never break your streak. Tap a P to remove it.",
   "Namaz → After prayer: “Lā ilāha illā llāhu … yuḥyī wa yumītu …” now has its ×10 tap counter and the “Count it in the Tasbīḥ counter” link, and says what it is for: after Fajr (at-Tirmidhī 3474) and after Maghrib (at-Tirmidhī 3534)."]},
  {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
@@ -2941,13 +2947,13 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramI
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
 function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
-function tsbSave(){store.set("tsb",TSB)}
+function tsbSave(){store.set("tsb",TSB);if(TSB&&TSB.dhikr)NZC[TSB.dhikr]=TSB.count}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
 function tsbCount(k){for(const g of tsbList()){const x=g.L.find(y=>y.k===k);if(x)return x.n}return 0}
 function renderTasbih(h){TSB=tsbLoad();
   const m=String(h||"").match(/^#tasbih\/([^\/]+)(?:\/(\d+))?$/);   /* opened from a dhikr card: #tasbih/<key>/<count> */
-  if(m&&nzd()[m[1]]){const n=+m[2]||tsbCount(m[1]);TSB.dhikr=m[1];if(n>0)TSB.target=n;TSB.count=0;TSB.rounds=0;TSB.hist=[];tsbSave();try{history.replaceState(null,"","#tasbih")}catch(e){}}$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
+  if(m&&nzd()[m[1]]){const n=+m[2]||tsbCount(m[1]);TSB.dhikr=m[1];if(n>0)TSB.target=n;TSB.count=nzcGet(m[1],n>0?n:0);TSB.rounds=0;TSB.hist=[];tsbSave();try{history.replaceState(null,"","#tasbih")}catch(e){}}$("toolView").innerHTML=`<div id="tsbRoot"></div><div id="tsbSh"></div>`;tsbDraw()}
 const SEG={0:"abcdef",1:"bc",2:"abdeg",3:"abcdg",4:"bcfg",5:"acdfg",6:"acdefg",7:"abc",8:"abcdefg",9:"abcdfg"},SEGP={a:"6,2 24,2 21,6 9,6",b:"26,4 26,24 23,21 23,7",c:"26,28 26,48 23,45 23,31",d:"6,50 24,50 21,46 9,46",e:"4,28 4,48 7,45 7,31",f:"4,4 4,24 7,21 7,7",g:"6,26 9,23 21,23 24,26 21,29 9,29"};
 function tsbSeg(n){const t=String(n),p=t.padStart(Math.max(6,t.length),"x");
   return p.split("").map(c=>`<svg viewBox="0 0 30 52" class="sg" aria-hidden="true">${Object.keys(SEGP).map(k=>`<polygon points="${SEGP[k]}"${c!=="x"&&SEG[c].includes(k)?' class="on"':""}/>`).join("")}</svg>`).join("")}
@@ -3024,7 +3030,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
      ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><span class="tsbih"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</span><span class="tsbar" lang="ar" dir="rtl">${escH(nzd()[x.k].ar)}</span><span class="tsben">${escH(NZ_EN[x.k]||nzd()[x.k].en||"")}</span></button>`).join("")}`).join("")}
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
-  if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
+  if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
 
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
