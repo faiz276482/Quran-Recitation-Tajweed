@@ -17,6 +17,8 @@ SEED="""async()=>{const put=async(c,u,n)=>{const x=await caches.open(c);await x.
  await put('data-v1','/data/quran-emb/20261221c/ar.bin',1048576);
  await put('data-v1','/data/surahs/1.json',2048);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/sections/1.min.json',5000);
+ await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/sections/1.min.json',5000);
+ await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari/sections/1.min.json',5000);
  await put('adhan-v1','/__adhan/cur',300000);
  await put('runtime-v1','https://fonts.example/x.woff2',4000)}"""
 with sync_playwright() as p:
@@ -59,10 +61,18 @@ with sync_playwright() as p:
     pg.click("[data-stdel='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stsz\").textContent==='—'")
     ok(sz("hss")=="—" and pg.evaluate("caches.open('data-v1').then(c=>c.match('/data/hadith-emb/20261219k/ar.bin')).then(r=>!r)"),"🗑 Delete all removed the smart-search model and its index")
     ok(sz("voice")=="1.0 MB" and sz("ort")=="1.0 MB","other downloads untouched")
+    # hadith: Arabic / English / Urdu listed and deleted apart; Download everything saves all three
+    hp=pg.inner_text("[data-stg='hadith'] .stparts")
+    ok("Arabic" in hp and "English" in hp and "Urdu" in hp and pg.query_selector("[data-stx='hadith:ur']") is not None,"saved hadith: Arabic, English and Urdu listed, each with ✕")
+    pg.evaluate("localStorage.setItem('hadith-off',JSON.stringify({ur:true,rev:'x'}))")
+    pg.click("[data-stx='hadith:ur']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hadith'] .stmsg\").textContent.includes('Deleted')")
+    ok(pg.evaluate("caches.open('hadith-v1').then(c=>c.keys()).then(k=>k.map(r=>r.url).join(' '))").count("-bukhari")==2 and pg.evaluate("stTest.offl().ur")==False,"✕ Urdu deleted only the Urdu files, and Urdu is no longer chosen for offline")
+    pg.evaluate("window._mm=matchMedia;window.matchMedia=q=>/standalone/.test(q)?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){}}:window._mm(q)")   # act as the installed app
     pg.evaluate("stTest.stubDl()"); pg.click("#stAllB"); pg.wait_for_selector("#csSheet.ask"); a=pg.inner_text("#csSheet")
-    ok("Smart search" in a and "Recitation checker" in a and "Natural Arabic voice" not in a and "Adhan" not in a,"⤓ Download everything lists what is missing (checker engine, smart search), not the optional voice / adhan")
+    ok("Smart search" in a and "Recitation checker" in a and "Arabic, English and Urdu" in a and "Natural Arabic voice" not in a and "Adhan" not in a,"⤓ Download everything lists what is missing (checker engine, smart search), not the optional voice / adhan")
     pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.getElementById('stAllMsg').textContent.startsWith('Done')")
-    ok(pg.evaluate("stCalls.includes('chk')&&stCalls.includes('hss')&&!stCalls.includes('voice')&&!stCalls.includes('hadith')"),"…and downloads them one after another "+str(pg.evaluate("stCalls")))
+    ok(pg.evaluate("stCalls.includes('chk')&&stCalls.includes('hss')&&stCalls.includes('hadith:all')&&!stCalls.includes('voice')"),"…and downloads them one after another, hadith in Arabic, English and Urdu "+str(pg.evaluate("stCalls")))
+    pg.evaluate("window.matchMedia=window._mm")
     pg.evaluate("localStorage.setItem('nt-cfg',JSON.stringify({snd:'w:aaqib'}));localStorage.setItem('nt-snd',JSON.stringify({id:'w:aaqib'}));localStorage.setItem('tts-voice-ar','\"piper\"');localStorage.setItem('chk-q','\"high\"')")
     pg.click("[data-stdel='voice']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='voice'] .stmsg\").textContent.includes('Deleted')")
     ok(pg.evaluate("localStorage.getItem('tts-voice-ar')")=='""',"deleting the natural voice sets the voice back to the phone's")

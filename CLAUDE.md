@@ -87,7 +87,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   **Owner's rule (2026-12-21): whatever Storage can delete, its ⤓ Download must bring back**, and **⤓ Download everything** (`#stAllB`, `stDlAll` /
   `stAllList`) must fetch what the whole app needs offline. So EVERY group (present and future) declares: `dl` (required unless `keep:1`),
   `ok(h,n,H)` that turns false when any part is missing except the options listed in `opt`, `all` (true / false / function: in Download
-  everything?), optional `need(H)` + `needNote` (nothing to bring back for the current choices), `pwa:1` (installed app only). Files kept while
+  everything?), optional `need(H)` + `needNote` (nothing to bring back for the current choices), `pwa:1` (installed app only). When Download everything must fetch MORE than the card's own Download (saved hadith: all three languages, even if Urdu is not chosen), the group adds `allOk` / `allDl` / `allT`. Saved hadith parts = `ar` / `en` / `ur` (+ AI Urdu files) / `fix`; deleting `ur` unticks Urdu for offline, deleting `ar` / `en` / `fix` clears `OFFL.rev` so Download saves what is missing. Files kept while
   reading use `refetch:1` (`stDelete` remembers the URLs in `st-gone-<group>`, `stRefetch` fetches them again); the adhan remembers the online sound
   it deleted (`nt-snd-last`, `ntSndLast`). Reset (`stResetAll`) is generic (every cache, localStorage, IndexedDB, service worker), so new kinds are
   covered by it automatically. t107 checks every group against these rules through `stTest` (webdriver only). Test: `t107`.
