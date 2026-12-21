@@ -137,6 +137,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - `imam.py` (HisnLabs engine) is embedded in `src/index.html` and patched in two places (`_run` clamps its range; `_check_words`
   turns an aligner failure into a plain message). Keep these if the library is updated.
 - Never push or raise / edit / close a PR unless the owner says so in that turn; stop at a local commit and ask.
+  **“Push” (owner's rule, 2026-12-21)** = push the branch, and if it has no open PR yet, also raise the PR. Never merge on “Push”: merge only when the owner says “merge”. **Never push to `main` directly** (not even a one-line fix): every change goes on its own branch and reaches `main` only through a PR.
 - The hadith-api Muslim numbering uses `arabicnumber`.
 - YouTube auto-captions garble numbers: the Shaykh’s “Abū Dāwūd 1391” is Abū Dāwūd 1573 in the data.
 
