@@ -12,7 +12,7 @@ no text, and every result is the normal `hCard` with its chain, gradings and war
 |---|---|---|
 | Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB, downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
 | Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
-| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261221`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
+| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261221b`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
 | Roman Urdu | `ru*` functions in `src/index.html` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |
 | UI | own page `#hadith-search` (`renderHadith` branch, `hssHTML` / `hssMount` / `hssRun` / `hssCard` / `hssMore`); library page shows one link row `hssLinkHTML` | shared full-screen card `#jov` with ■ Stop searching (`jovStopBtn`), 🧪 Experimental note `#hssExp`. |
 | Tests | `tests/regression/t106.py` (49 checks) | downloads the model; slow. |
@@ -116,6 +116,15 @@ byte-identical; rebuilt with `--langs ur`). Bukhari 1's Urdu closeness to that s
 Net about even (42 searches up, 49 down, mostly one or two places: every al-Bukhārī entry got a little closer to every
 search). The owner chose to ship it (cleaner meaning vectors). The search now leads with Bukhari 6953 (Urdu word for word as
 typed), Bukhari 1 fourth in “also in”; t106 all 49 pass.
+
+## Main card of a group: books and grading (2026-12-21, index `20261221b`)
+
+Owner's rule, as the option “Bukhārī and Muslim first” (`hss-books`, off by default; off = closest copy first, as before): inside a group of the same hadith the main card is al-Bukhārī (closest wording among its copies), then Muslim,
+then Abū Dāwūd and at-Tirmidhī only when graded ṣaḥīḥ, then the rest by closeness; “also in” follows the same order. The
+group's place in the list does not change (still its closest copy), so the test numbers above are unchanged by this rule.
+`sahih.json` (built by `write_sahih`, `--sahih`): al-Albānī's grade plain “Sahih”, Zubair's (if any) starting “Sahih” or
+“Isnaad Sahih”, and sunnah.com's (if any) “Sahih”: Abū Dāwūd 2,403, at-Tirmidhī 1,912. The intentions search now opens on
+Bukhari 6953 with Bukhari 1 first in “also in”, then the other Bukhārī copies, Muslim 1907, Abū Dāwūd 2201, the rest.
 
 ## Ideas tried and dropped
 

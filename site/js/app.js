@@ -968,8 +968,8 @@ function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLow
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261221",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
-const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,kwm:null,histOpen:false};
+const HSS_V="20261221b",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
+const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false};
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function hssRu(){if(!HSS.ru)HSS.ru=fetch(`/data/hadith-emb/${HSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{HSS.ru=null;return null});return HSS.ru}
 /* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
@@ -1006,8 +1006,8 @@ function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-fre
 /* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
 function hssIndex(){if(!HSS.idx)HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
     hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
-    HSS.kwm=null;HSS.ixg={};HSS.ixl=true;HSS.ixt=performance.now();let ixr;try{ixr=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1)])}finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}const [ids,ar,en,ur,len,kwt,kwb,links,same,chain]=ixr;
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
+    HSS.kwm=null;HSS.ixg={};HSS.ixl=true;HSS.ixt=performance.now();let ixr;try{ixr=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1),get("sahih.json")])}finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}const [ids,ar,en,ur,len,kwt,kwb,links,same,chain,sahih]=ixr;
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{HSS.idx=null;throw e});return HSS.idx}
@@ -1019,6 +1019,7 @@ function hssHTML(){return `<div class="panel hss" id="hssD"><div class="hssx"><b
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="e.g. smiling at your brother is charity — or Roman Urdu: muskurana sadqa hai" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <p class="small" id="hssRu" aria-live="polite" style="margin:0 0 6px"></p>
   <label class="small hssstr"><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}><span class="hssstrT">Ignore narrator names (stricter)</span><span class="hssstrN">“In it” and the 🎯 score count only words in the hadith itself, not names in its chain of narrators. Being tested: about ${HSS_KWMMB} MB more to download once.</span></label>
+  <label class="small hssstr"><input type="checkbox" id="hssBooks"${HSS.books?" checked":""}><span class="hssstrT">Bukhārī and Muslim first</span><span class="hssstrN">When the same hadith is in several books, show its copy in Ṣaḥīḥ al-Bukhārī, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ; the “also in” list follows the same order. Off: the copy whose wording is closest to your words.</span></label>
   <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo">Search</button></div>
   <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p>${hssHistHTML()}<div id="hssR"></div></div>`}
 /* 🕘 search history: localStorage hss-hist = [{q, b (book or ""), t (time)}], newest first, at most 50, one entry per text+book.
@@ -1031,6 +1032,7 @@ function hssHistDraw(){const e=$("hssH");if(!e)return;HSS.histOpen=e.open;e.oute
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
 function hssMount(){const q=$("hssQ");if(!q)return;
   $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});
+  $("hssBooks").addEventListener("change",e=>{HSS.books=e.target.checked;store.set("hss-books",HSS.books)});
   $("hssD").addEventListener("toggle",e=>{if(e.target.id==="hssH")HSS.histOpen=e.target.open},true);
   $("hssD").addEventListener("click",e=>{const o=e.target.closest("[data-hh]"),x=e.target.closest("[data-hhx]"),ed=e.target.closest("[data-hhe]");
     if(ed){const it=hssHist()[+ed.dataset.hhe];if(!it)return;q.value=it.q;const b=$("hssB");if(b)b.value=it.b||"";hssRuShow();q.scrollIntoView({block:"center"});q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(_){}hssSt("Edit your words, then tap Search.");return} // ✎ edit: copy to the box, no search
@@ -1050,7 +1052,7 @@ async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hs
     $("hssR").innerHTML="";const Q=await hssQuery(q);await hssIndex();hssSt("Searching…");
     hssSt("Searching…","Comparing with every hadith in the app.");
     const strict=!!HSS.strict;if(strict)await hssKwm();
-    const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null,strict});if(tok!==HSS.tok)return;
+    const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null,strict,books:!!HSS.books});if(tok!==HSS.tok)return;
     HSS.jov=false;jovHide();
     if(m.type==="error")throw new Error(m.text);
     HSS.res=m.res;HSS.miss=m.miss||[];HSS.qq=Q.q;HSS.shown=0;hssHistAdd(q,only);hssHistDraw();const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
@@ -1096,7 +1098,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
 /* the same hadith found in other books / chains: listed, and each opens as its own full card with its own grading
    (a hadith can be graded differently in different books, so no copy is hidden or merged) */
 function hssAlso(r){if(!r.also||!r.also.length)return "";
-  return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary>📚 Same hadith also in ${r.also.length} more place${r.also.length>1?"s":""}: ${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
+  return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary><span class="hssat">📚 Read the same hadith in ${r.also.length} more place${r.also.length>1?"s":""}</span><span class="hssal">${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</span><span class="hssago"><span class="hssgo1">▾ Tap to read them</span><span class="hssgo2">▴ Hide</span></span></summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
 document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&d.classList.contains("hssalso"))||!d.open||d.dataset.done)return;d.dataset.done=1;
   const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.textContent="Loading…";
   const cs=await Promise.all(L.map(x=>hssCard(x,"")));B.innerHTML=cs.map(c=>c.html).join("");B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)},true);
@@ -2660,7 +2662,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"8.1.1",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: cleaner al-Bukhārī Urdu",i:["Smart hadith search now leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings, so a search finds the hadith itself rather than its narrators’ names.","The search index downloads once more (about 49 MB) the next time you search."]},
+ {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
   "Prayer attendance: long-press a prayer circle to mark it P (period or bleeding after childbirth) — for one prayer, the rest of the day or the whole day. A woman does not pray then and does not make those prayers up (al-Bukhārī 306, 321; Abū Dāwūd 311), so P prayers are left out of your % and never break your streak. Tap a P to remove it.",
