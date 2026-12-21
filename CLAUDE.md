@@ -74,9 +74,9 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `renderQss` / `qssRun` / `qssCard` / `qssMore`, history `qss-hist`, Roman Urdu via its own `ur-words.txt`. It uses the hadith search's
   worker and model (`hssAsk` with `ix:"q"`; the worker keeps both indexes side by side, `IXS` / `useIx`) and the same 🎯 score
   (`hssPct` / `hssMatch` take the miss list and a noun). Index `static/data/quran-emb/<QSS_V>/` from `scripts/make_quran_emb.py` (Arabic,
-  Saheeh International, Junagarhi's Urdu, al-Mukhtaṣar tafsīr as four vectors; words from the first three only). Cards show the app's own
+  Saheeh International, Junagarhi's Urdu, al-Mukhtaṣar tafsīr as four vectors; words from the first three only). `same.bin` groups āyāt with (almost) the same Arabic into one card (`qssAlso` lists the others); 🎯 for āyāt uses the stricter meaning scale `QSS_PM` (hadith keeps its own). Cards show the app's own
   Arabic / translations (`loadSurah`), ▶ Listen (`cpUrls`, the reader's qari), āyāt before / after, Open in reader. A new worker
-  (Stop / Storage delete) reloads both indexes (`HSS.wk` / `QSS.wk`). Storage: parts `qix` in the `hss` group. Read `review/quran-search.md`
+  (Stop / Storage delete) reloads both indexes (`HSS.wk` / `QSS.wk`). Storage: part `qix` in the `hss` group (its Download fetches both indexes); history rows `hss` (hadith) and `qss` (Qurʾān) in `ST_MINE`. Read `review/quran-search.md`
   (test set `review/quran-search-set.json`, `qssTest` hook when `navigator.webdriver`). Test: `t113`.
 - **🗄️ Storage & data** (`#storage`, a `toolRoute` view; home banner `a.stbn` = block `s:storage` in `HM_SEC`): `ST_DL` lists each download
   group with its parts `[key, name, test(cache, url, path)]` (an entry belongs to the FIRST part that claims it; `other` and `app` catch the rest),

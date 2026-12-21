@@ -49,6 +49,10 @@ with sync_playwright() as p:
     pg.click("[data-qh='1']"); pg.wait_for_timeout(300)
     pg.wait_for_function("document.getElementById('jov').classList.contains('hide') && document.querySelector('#qssR .qsc')",timeout=600000)
     ok(pg.input_value("#qssQ")==" ".join(w[6:11]) and pg.evaluate("document.querySelector('#qssR .qsc').dataset.s")=="13","history entry fills the box and searches again (13:28)")
+    r=run(pg,"I don't ask you any payment, my reward is from the Lord of the worlds"); a=pg.inner_text("#qssR .qsalso") if pg.query_selector("#qssR .qsalso") else ""
+    ok(r and r[0].startswith("26:") and a.count("26:")>=3 and len(set(r[:5]))==5 and not any(x in a for x in r[1:5]),"same Arabic (26:109 / 127 / 145 / 164 / 180) = ONE card with 🔁 “also at” "+str(r[:3])+" "+a[:80])
+    r=run(pg,"God helps those who help themselves"); m=pg.inner_text("#qssR .hssk .hssm"); n=int(re.match(r"🎯 (\d+)%",m).group(1))
+    ok(n<75,"stricter 🎯 for āyāt: a made-up claim is not “very close” ("+m+")")
     # the hadith search still works in the same worker (its own index)
     pg.goto(U+"#hadith-search"); pg.wait_for_selector("#hssQ")
     pg.fill("#hssQ","actions are judged by intentions"); pg.click("#hssGo")

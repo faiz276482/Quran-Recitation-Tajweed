@@ -10,6 +10,7 @@ Same model and file format as the hadith index (scripts/make_hadith_emb.py; the 
              so an āyah is also found by its topic when the words differ; 5 āyāt explained together with their neighbour have none
   kw.txt / kw.bin, links.json, len.bin, ur-words.txt  keyword index and helpers built from ar + en + ur ONLY (the tafsīr is
              never counted as words “in” the āyah)
+  same.bin   Int32 [i, j] pairs of āyāt with (almost) the same Arabic, shown as one card (write_same)
 int8 vectors, 384 dims, multilingual-e5-small (same revision as the hadith index, so the model is downloaded once).
 
 Usage:  python3 scripts/make_quran_emb.py <e5 model dir> <tafsir dir with 1.json … 114.json> [--v VERSION]
@@ -35,6 +36,28 @@ def corpus(tfdir):
     return rows
 
 
+def write_same(rows, out, ratio=0.85, k=60):
+    """same.bin: Int32 [i, j] pairs of āyāt whose Arabic is (almost) the same (e.g. 26:127 = 26:145 = 26:164, 37:108 = 37:119,
+    the refrain of ar-Raḥmān), so the search shows them as ONE card with “same words also at …” instead of filling the first
+    places with copies. Candidates = the k nearest by the Arabic vector (ar.bin, already written); kept when the Arabic without
+    marks matches with difflib ratio ≥ 0.85 (chosen on the 600-āyah test set, review/quran-search.md)."""
+    import difflib
+    a = np.fromfile(os.path.join(out, "ar.bin"), np.int8).astype(np.float32).reshape(-1, 384)
+    a /= np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-6)
+    T = [H.MARKS.sub("", r[1]).replace(" ", "") for _, r in rows]
+    pairs = set()
+    for i in range(len(rows)):
+        sims = a @ a[i]
+        for j in np.argsort(-sims)[1:k + 1]:
+            j = int(j)
+            if sims[j] < 0.8: break
+            x = (min(i, j), max(i, j))
+            if x in pairs: continue
+            if difflib.SequenceMatcher(None, T[i], T[j]).ratio() >= ratio: pairs.add(x)
+    np.array(sorted(pairs), np.int32).tofile(os.path.join(out, "same.bin"))
+    print("same-text āyah pairs", len(pairs), flush=True)
+
+
 def main():
     mdir, tfdir = sys.argv[1], sys.argv[2]
     v = sys.argv[sys.argv.index("--v") + 1] if "--v" in sys.argv else time.strftime("%Y%m%d")
@@ -56,6 +79,7 @@ def main():
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin")); scale[lang] = s
     kw = [(b, r[:4]) for b, r in rows]  # words: Arabic + English + Urdu only
     H.write_len(kw, out); H.write_kw(kw, out); H.write_links(kw, out); H.write_urwords(kw, out)
+    write_same(rows, out)
     ids = {}
     for b, r in rows: ids.setdefault(b, []).append(r[0])
     json.dump(ids, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))
