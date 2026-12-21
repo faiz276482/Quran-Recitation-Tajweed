@@ -47,7 +47,10 @@ with sync_playwright() as p:
         bad=[k for k,m in zip(G["parts"],G["okMissing"]) if m is not False and k not in G["opt"]]
         ok(not bad,f"group “{G['id']}”: a missing part turns ✓ off (so Download shows), unless listed as an option in opt {bad}")
     pg.click("#stAllB"); pg.wait_for_function("document.getElementById('stAllMsg').textContent.includes('✓')")
-    ok("Everything is already saved" in pg.inner_text("#stAllMsg") and "installed app" in pg.inner_text("#stAllMsg"),"⤓ Download everything: nothing missing → says so, and that hadith / Qurʾān text for offline need the installed app ("+pg.inner_text("#stAllMsg")[:90]+")")
+    m=pg.inner_text("#stAllMsg"); n=pg.inner_text("#stAll .sttab")
+    ok("Everything a browser tab can save is saved" in m and "Not saved here: Hadith for offline (Arabic, English and Urdu)" in m and "Install the app" in m,"⤓ Download everything in a browser tab: says what it could NOT save and to install the app ("+m[:120]+")")
+    ok("does not save the hadith" in n and "To install" in n,"browser tab: the panel says up front that hadith / Qurʾān text need the installed app, with how to install")
+    ok("Only the installed app can save this" in pg.inner_text("[data-stg='hadith']") and "To install" in pg.inner_text("[data-stg='hadith']"),"hadith card in a browser tab: same note and how to install")
     ok("Used" in pg.inner_text("#stUse") or "used on this phone" in pg.inner_text("#stUse"),"usage summary shown")
     # delete one part
     pg.click("[data-stx='chk:py']"); pg.wait_for_selector("#csSheet.ask"); ok("download again" in pg.inner_text("#csSheet"),"deleting a part asks first")
