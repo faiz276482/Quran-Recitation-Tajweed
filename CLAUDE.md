@@ -54,7 +54,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 ## Code map (search these names in src/index.html)
 
 - **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,
-  **Urdu translation = Maulana Muhammad Junagarhi** (owner's rule 2026-12-21: the Ahl-e-Hadith's translation; `TR.ur`, Tanzil's text via fawazahmed0/quran-api `urd-muhammadjunagar`, presentation-form letters → standard letters; built in, no live fetch). The Urdu translation AUDIO (Shamshad Ali Khan) reads Jalandhry's wording — no Junagarhi recording found.
+  **Urdu translation = Maulana Muhammad Junagarhi** (owner's rule 2026-12-21: the Ahl-e-Hadith's translation; `TR.ur`, Tanzil's text via fawazahmed0/quran-api `urd-muhammadjunagar`, presentation-form letters → standard letters; built in, no live fetch). The Urdu translation AUDIO (Shamshad Ali Khan) reads Jalandhry's wording — no Junagarhi recording found. Settings (`qSettings`): **Urdu translation** `ur-tr` = jg (default) / jl (Jalandhry, `static/data/ur-jalandhry/N.json` from `scripts/make_ur_jalandhry.py`, `URJL` / `loadJL`) and **Urdu translation audio** `ur-au` = rec (recording, default) / tts (phone's Urdu voice reads `trText`; `TRT` / `trPlayed()` replace `ta.currentTime>0`; no Urdu voice → recording). Test: `t114`.
   `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
 - **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
   `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.

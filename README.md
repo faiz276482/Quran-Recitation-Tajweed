@@ -100,7 +100,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **English:** Saheeh International (Umm Muhammad, Amatullah Bantley, Mary Kennedy), via [Tanzil translations](https://tanzil.net/trans/).
 
-- **Urdu:** Maulana Muhammad Junagarhi (the translation used by the Ahl-e-Hadith, also in Tafsīr Aḥsan al-Bayān and the King Fahd Complex’s Urdu Qurʾān), Tanzil’s text via [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api); built into the app, so it works offline. Letters stored as Arabic presentation forms were converted to the standard letters; the wording is unchanged.
+- **Urdu:** Maulana Muhammad Junagarhi (the translation used by the Ahl-e-Hadith, also in Tafsīr Aḥsan al-Bayān and the King Fahd Complex’s Urdu Qurʾān), Tanzil’s text via [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api); built into the app, so it works offline. Fateh Muhammad Jalandhry’s translation (Tanzil’s text, same source; `scripts/make_ur_jalandhry.py`) is an option in Settings → Urdu translation, loaded per sūrah when chosen. Letters stored as Arabic presentation forms were converted to the standard letters; the wording is unchanged.
 
 ### Tafsīr & history (under each āyah)
 

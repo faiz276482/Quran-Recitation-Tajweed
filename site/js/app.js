@@ -98,8 +98,18 @@ function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(
 let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
 /* Urdu = Maulana Muhammad Junagarhi (TR.ur, Tanzil text via fawazahmed0/quran-api, built in; owner's choice 2026-12-21: the
    translation the Ahl-e-Hadith use). It replaced the live Jalandhry (alquran.cloud) + offline Maududi pair; the old urj-* caches are cleared. */
+/* Settings → Urdu translation (ur-tr): "jg" Junagarhi (default) or "jl" Fateh Muhammad Jalandhry, the wording the Urdu recording reads;
+   Jalandhry comes per sūrah from /data/ur-jalandhry/N.json (scripts/make_ur_jalandhry.py), Junagarhi shows until it has loaded.
+   Settings → Urdu translation audio (ur-au): "rec" Shamshad Ali Khan's recording (default) or "tts" the phone's Urdu voice reading the
+   Urdu text on screen. Test: t114. */
+let UR_TR=store.get("ur-tr")==="jl"?"jl":"jg",UR_AU=store.get("ur-au")==="tts"?"tts":"rec";const URJL={};
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
+  if(UR_TR==="jl"){if(URJL[SUR])return [URJL[SUR][i]||"","Fateh Muhammad Jalandhry"];loadJL(SUR)}
   return [TR.ur[SUR]?TR.ur[SUR][i]:"","Muhammad Junagarhi"]}
+function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
+  fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{URJL[n]=a;if(SUR===n&&LANG==="ur"&&UR_TR==="jl"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}).catch(()=>{URJL["p"+n]=0})}
+function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}
+function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
 try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
@@ -115,8 +125,17 @@ function trAudioUrls(n){const g=gid(SUR,n),s3=String(SUR).padStart(3,"0")+String
   return LANG==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
 function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
+const TRT={ok:false};const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
 function playTranslation(i,done){
-  stopTr();const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
+  stopTr();TRT.ok=false;
+  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ").trim();let off=false;
+    const end=()=>{if(off)return;off=true;taStop=null;done&&done()};
+    taStop=()=>{off=true;try{speechSynthesis.cancel()}catch(e){}};
+    if(!t){end();return}
+    const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
+    u.onstart=()=>{TRT.ok=true};u.onend=end;u.onerror=end;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);return}
+  if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
+  const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
   const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
   const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
     let u=us[k++];
@@ -240,7 +259,7 @@ $("playB").addEventListener("click",()=>{
   if(!ta.paused){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
-    playTranslation(cur,()=>{const ok=ta.currentTime>0;setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
+    playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
   if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
@@ -2745,7 +2764,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline. The Urdu translation audio still reads Jalandhry’s wording: no recording of Junagarhi’s was found.","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 120 of 160 searches (most misses were searches that describe an āyah in very different words)."]},
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 120 of 160 searches (most misses were searches that describe an āyah in very different words)."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
@@ -3416,7 +3435,7 @@ function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause
 function playAyah(i,cont,pre){
   if(pre&&i===0&&(LMODE!=="tr"||view==="mus")&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
   const LM=view==="mus"?"qari":LMODE;   /* the muṣḥaf plays the qari only */
-  if(LM==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(ta.currentTime>0&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
+  if(LM==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
   srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
@@ -3927,6 +3946,9 @@ $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)set
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
    <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
+   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
+   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
+   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu text shown on screen.</p>
    <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
    <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
    <label class="csr"><span>Show colour legend &amp; tajweed notes</span><input type="checkbox" data-csc="lgShowT"${SHLG?" checked":""}></label>
@@ -3938,7 +3960,7 @@ function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(v
    <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>
    ${fsRow("ar","Arabic text size")}${fsRow("tr","Transliteration &amp; translation size")}${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
-    if(g==="lm")setLmode(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+    if(g==="lm")setLmode(b.dataset.v);else if(g==="ua")setUrAu(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):g==="ut"?setUrTr(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   csBindAudio(el);fsBind(el);
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
