@@ -1699,7 +1699,8 @@ function ntSndList(){const a=new Audio();return NT_SND.filter(x=>a.canPlayType(x
 function ntSndMeta(){return store.get("nt-snd")||null}
 async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.match(NT_SND_KEY);return r?await r.blob():null}catch(e){return null}}
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
-async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
+function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
+async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
 async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
   const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
@@ -2773,7 +2774,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: the Qurʾān search index is listed with the hadith one (delete it alone, download it again), and the two search histories can be deleted apart."]},
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: new “⤓ Download everything” button saves all the app needs to work without internet in one go. Anything you delete there can be downloaded again from its card (now also the model runner, the adhan sound and other saved files). The Qurʾān search index is listed with the hadith one, and the two search histories can be deleted apart."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
@@ -4233,32 +4234,45 @@ if(!$("home").classList.contains("hide"))renderList();
 var ST={dl:{},scan:null};   /* var: hssSt reads ST.dl */
 const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn)\//;
 const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?Math.round(b/1024)+" KB":b+" bytes";
-/* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it */
+/* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it.
+   Every group (owner's rule 2026-12-21, checked by t107 for all groups, so a NEW group must follow it too):
+   - dl()       brings back whatever ✕ / 🗑 can delete (required unless keep:1, which has no delete button);
+   - ok(h,n,H)  ✓ saved: h(part) / n(part) = this group's files, H(group, part) = another group's;
+   - opt:[…]    parts that may be missing while ok stays true (an option not chosen now, e.g. the high-accuracy model);
+   - need(H)    optional: false = nothing to bring back for the current choices (no button, a note instead: needNote);
+   - all        true / false / ()=>bool: included in “⤓ Download everything” (what the whole app needs to work offline);
+   - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
-  parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort")},
+  parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
+  need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
+  dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("ix")&&h("qix"),dl:async()=>{await hssIndex();await qssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dl:async()=>{await hssIndex();await qssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["api","Hadith books",c=>c==="hadith-v1"],["fix","Fixes and extra translations",(c,u,p)=>c==="data-v1"&&ST_HADP.test(p)]],
-  ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  ok:h=>h("api")&&OFFL.rev===HOFF_REV,pwa:1,all:1,dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
   after:()=>{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
  {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
   parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
-  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,dl:()=>offQuran(),busy:()=>OFF.q},
+  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
  {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
-  parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop()},
+  parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
+  need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
+  dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
+  dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
-  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt")},
+  parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
+  need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
@@ -4282,11 +4296,13 @@ function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.p
   return rows}
 function stMineHTML(){const R=stMine();
   return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>`}
-function stCard(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
-    pwaOnly=G.pwa&&!isPWA(),ok=G.ok(has,cnt),any=stSum(L,G.id).n>0;
+function stOk(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.ok(has,cnt,H)}
+function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
+function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
+    pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">Saving everything for offline needs the installed app (Add to Home screen).</span>`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
@@ -4300,7 +4316,7 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p></div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -4308,8 +4324,36 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
    <h2 class="hjh">Reset the app</h2><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
     <button class="stdanger" id="stReset">⟲ Reset the whole app</button><p class="small" id="stRsMsg" style="margin:6px 0 0" aria-live="polite"></p></div>`;
   bkInfo();stUsage(null);stDraw()}
-async function stDelete(g,pk){const L=ST.scan||await stScan();
-  for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){try{await (await caches.open(e.c)).delete(e.u)}catch(x){}}}
+/* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
+   another; the counterpart of “Reset the whole app”, which clears everything generically */
+function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stOk(G,L))}
+async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
+  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
+  const tabNote=tab.length?` ${tab.map(G=>G.t).join(" and ")}: only the installed app saves ${tab.length>1?"them":"it"} (Add to Home screen).`:"";
+  if(!list.length){M.textContent="Everything is already saved ✓"+tabNote;return}
+  M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
+    B.disabled=true;const bad=[];let i=0;
+    for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stOk(G,L2))continue;
+      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      try{await G.dl()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
+    const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
+    if(location.hash==="#storage")stDraw()})}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stAllB"))stDlAll()});
+/* tests only: the group list and a way to swap each dl, so t107 can check every group (present and future) against the rules */
+if(navigator.webdriver)window.stTest={groups:()=>ST_DL.map(G=>({id:G.id,keep:!!G.keep,dl:typeof G.dl==="function",all:typeof G.all==="function"?"fn":G.all,
+  parts:G.parts.map(x=>x[0]),opt:G.opt||[],
+  okMissing:G.parts.map(x=>{const k=x[0];try{return !!G.ok(p=>p!==k,p=>p===k?0:999,()=>true)}catch(e){return "err"}})})),
+  stubDl:()=>{window.stCalls=[];for(const G of ST_DL)if(G.dl)G.dl=async()=>{window.stCalls.push(G.id)}}};
+async function stDelete(g,pk){const L=ST.scan||await stScan(),G=ST_DL.find(x=>x.id===g),gone=[];
+  for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){try{await (await caches.open(e.c)).delete(e.u);if(/^https?:/.test(e.u))gone.push([e.c,e.u])}catch(x){}}
+  if(G&&G.refetch){const A=stGone(g).concat(gone),seen=new Set();store.set("st-gone-"+g,A.filter(([,u])=>!seen.has(u)&&seen.add(u)).slice(-2000))}}
+/* groups with refetch:1 (files kept while reading): Storage remembers what it deleted, so ⤓ Download can fetch the same files again */
+function stGone(g){const a=store.get("st-gone-"+g);return Array.isArray(a)?a:[]}
+async function stRefetch(g){const A=stGone(g),left=[];let n=0;
+  for(const [c,u] of A){try{let r=await fetch(u,{cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{mode:"no-cors"});
+      if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
+  store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 async function stResetAll(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}

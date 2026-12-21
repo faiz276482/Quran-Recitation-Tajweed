@@ -11,7 +11,8 @@ SEED="""async()=>{const put=async(c,u,n)=>{const x=await caches.open(c);await x.
  await put('tajweed-v1','https://local/wheel:xmltodict@1.0.6',100);
  await put('tajweed-v1','https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx',1048576);
  await put('tajweed-v1','https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd.wasm',1048576);
- await put('hsearch-v1','https://huggingface.co/Xenova/multilingual-e5-small/resolve/x/onnx/model_quantized.onnx',4*1048576);
+ await put('hsearch-v1','https://huggingface.co/Xenova/multilingual-e5-small/resolve/x/onnx/model_quantized.onnx',4*1048576-1024);
+ await put('hsearch-v1','https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.wasm',1024);
  await put('data-v1','/data/hadith-emb/20261219k/ar.bin',1048576);
  await put('data-v1','/data/quran-emb/20261221c/ar.bin',1048576);
  await put('data-v1','/data/surahs/1.json',2048);
@@ -36,6 +37,15 @@ with sync_playwright() as p:
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
     ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
+    # rules every download group must follow — present AND future groups (owner's rule 2026-12-21, see the comment above ST_DL)
+    for G in pg.evaluate("stTest.groups()"):
+        if G["keep"]: continue
+        ok(G["dl"],f"group “{G['id']}”: has a ⤓ Download (dl) that brings back what ✕ / 🗑 deletes")
+        ok(G["all"] in (True,False,0,1,"fn"),f"group “{G['id']}”: says whether ⤓ Download everything includes it (all = {G['all']})")
+        bad=[k for k,m in zip(G["parts"],G["okMissing"]) if m is not False and k not in G["opt"]]
+        ok(not bad,f"group “{G['id']}”: a missing part turns ✓ off (so Download shows), unless listed as an option in opt {bad}")
+    pg.click("#stAllB"); pg.wait_for_function("document.getElementById('stAllMsg').textContent.includes('✓')")
+    ok("Everything is already saved" in pg.inner_text("#stAllMsg") and "installed app" in pg.inner_text("#stAllMsg"),"⤓ Download everything: nothing missing → says so, and that hadith / Qurʾān text for offline need the installed app ("+pg.inner_text("#stAllMsg")[:90]+")")
     ok("Used" in pg.inner_text("#stUse") or "used on this phone" in pg.inner_text("#stUse"),"usage summary shown")
     # delete one part
     pg.click("[data-stx='chk:py']"); pg.wait_for_selector("#csSheet.ask"); ok("download again" in pg.inner_text("#csSheet"),"deleting a part asks first")
@@ -49,6 +59,10 @@ with sync_playwright() as p:
     pg.click("[data-stdel='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stsz\").textContent==='—'")
     ok(sz("hss")=="—" and pg.evaluate("caches.open('data-v1').then(c=>c.match('/data/hadith-emb/20261219k/ar.bin')).then(r=>!r)"),"🗑 Delete all removed the smart-search model and its index")
     ok(sz("voice")=="1.0 MB" and sz("ort")=="1.0 MB","other downloads untouched")
+    pg.evaluate("stTest.stubDl()"); pg.click("#stAllB"); pg.wait_for_selector("#csSheet.ask"); a=pg.inner_text("#csSheet")
+    ok("Smart search" in a and "Recitation checker" in a and "Natural Arabic voice" not in a and "Adhan" not in a,"⤓ Download everything lists what is missing (checker engine, smart search), not the optional voice / adhan")
+    pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.getElementById('stAllMsg').textContent.startsWith('Done')")
+    ok(pg.evaluate("stCalls.includes('chk')&&stCalls.includes('hss')&&!stCalls.includes('voice')&&!stCalls.includes('hadith')"),"…and downloads them one after another "+str(pg.evaluate("stCalls")))
     pg.evaluate("localStorage.setItem('nt-cfg',JSON.stringify({snd:'w:aaqib'}));localStorage.setItem('nt-snd',JSON.stringify({id:'w:aaqib'}));localStorage.setItem('tts-voice-ar','\"piper\"');localStorage.setItem('chk-q','\"high\"')")
     pg.click("[data-stdel='voice']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='voice'] .stmsg\").textContent.includes('Deleted')")
     ok(pg.evaluate("localStorage.getItem('tts-voice-ar')")=='""',"deleting the natural voice sets the voice back to the phone's")
