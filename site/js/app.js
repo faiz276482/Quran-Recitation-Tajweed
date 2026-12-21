@@ -91,20 +91,16 @@ let TZON=(()=>{try{return JSON.parse(localStorage.getItem("tanzil"))===true}catc
 let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return v===null?true:v}catch(e){return true}})();
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
-const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["اللہ کے نام سے جو رحمان و رحیم ہے","تعریف اللہ ہی کے لیے ہے جو تمام کائنات کا رب ہے","رحمان اور رحیم ہے","روز جزا کا مالک ہے","ہم تیری ہی عبادت کرتے ہیں اور تجھی سے مدد مانگتے ہیں","ہمیں سیدھا راستہ دکھا","اُن لوگوں کا راستہ جن پر تو نے انعام فرمایا، جو معتوب نہیں ہوئے، جو بھٹکے ہوئے نہیں ہیں"]}};
+const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے","سب تعریف اللہ تعالیٰ کے لئے ہے جو تمام جہانوں کا پالنے والا ہے","بڑا مہربان نہایت رحم کرنے والا","بدلے کے دن (یعنی قیامت) کا مالک ہے","ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد چاہتے ہیں","ہمیں سیدھی (اور سچی) راه دکھا","ان لوگوں کی راه جن پر تو نے انعام کیا ان کی نہیں جن پر غضب کیا گیا (یعنی وه لوگ جنہوں نے حق کو پہچانا، مگر اس پر عمل پیرا نہیں ہوئے) اور نہ گمراہوں کی (یعنی وه لوگ جو جہالت کے سبب راه حق سے برگشتہ ہوگئے)"]}};
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
 let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
-const URJ={};
+/* Urdu = Maulana Muhammad Junagarhi (TR.ur, Tanzil text via fawazahmed0/quran-api, built in; owner's choice 2026-12-21: the
+   translation the Ahl-e-Hadith use). It replaced the live Jalandhry (alquran.cloud) + offline Maududi pair; the old urj-* caches are cleared. */
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
-  if(URJ[SUR])return [URJ[SUR][i],"Fateh Muhammad Jalandhry"];
-  if(!URJ["p"+SUR])loadURJ(SUR);
-  return [TR.ur[SUR]?TR.ur[SUR][i]:"","Abul Aʿlā Maududi (offline — Jalandhry loads when online)"]}
-function loadURJ(n){URJ["p"+n]=1;
-  try{const c=JSON.parse(localStorage.getItem("urj-"+n));if(c&&c.length){URJ[n]=c;return}}catch(e){}
-  fetch(`https://api.alquran.cloud/v1/surah/${n}/ur.jalandhry`).then(r=>r.json()).then(j=>{const a=j.data.ayahs.map(x=>x.text);if(a.length){URJ[n]=a;try{localStorage.setItem("urj-"+n,JSON.stringify(a))}catch(e){}
-    if(SUR===n&&LANG==="ur"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}}).catch(()=>{});}
+  return [TR.ur[SUR]?TR.ur[SUR][i]:"","Muhammad Junagarhi"]}
+try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
 const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
@@ -1115,10 +1111,10 @@ async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;co
   R.insertAdjacentHTML("beforeend",html.join("")+(HSS.shown<HSS.res.length?`<button id="hssMore" class="hssmore">Show 10 more</button>`:""));
   R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}
 /* ✨ Qurʾān meaning search (#quran-search): the same worker (js-hsearch), model and 🎯 score as the hadith search, with its own
-   index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Maududi's Urdu and the al-Mukhtaṣar
+   index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Junagarhi's Urdu and the al-Mukhtaṣar
    tafsīr as four meaning vectors per āyah; the words index uses the Arabic and the two translations only). Results are āyah cards
    with ▶ (the reader's qari) and the āyāt before / after; history in qss-hist. Test: t113. */
-const QSS_V="20261221",QSS_IXMB=11,QSS_KWW=0.1;
+const QSS_V="20261221b",QSS_IXMB=11,QSS_KWW=0.1;
 const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false};
 function qssRu(){if(!QSS.ru)QSS.ru=fetch(`/data/quran-emb/${QSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{QSS.ru=null;return null});return QSS.ru}
 async function qssQuery(q){if(QSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await qssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
@@ -1141,7 +1137,7 @@ function qssHistAdd(q,b){const h=qssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||
 function qssHistHTML(){const h=qssHist();
   return `<details class="hsshist" id="qssH"${QSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-qh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(SURAHS[+x.b-1][1])+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-qhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-qhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="qssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
 function qssHistDraw(){const e=$("qssH");if(!e)return;QSS.histOpen=e.open;e.outerHTML=qssHistHTML()}
-const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Maududi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
+const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
   <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
   <div class="small" id="qssRu" aria-live="polite"></div>
@@ -1174,7 +1170,7 @@ async function qssRun(){const q=($("qssQ")||{value:""}).value.trim(),only=($("qs
     await qssMore(10)}
   catch(e){if(QSS.stopped||tok!==QSS.tok)return;QSS.jov=false;jovHide();qssSt((navigator.onLine?"Qurʾān search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
   finally{if(tok===QSS.tok){if(QSS.jov){QSS.jov=false;jovHide()}QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false}}}
-/* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Maududi; the sūrah file is the reader's own */
+/* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Junagarhi; the sūrah file is the reader's own */
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur:TR.ur[s]?TR.ur[s][a-1]:""}}
 const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p>`:""}`;
 async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href="#surah-${s}-${a}">Open in reader</a>`;
@@ -2749,7 +2745,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 122 of 160 searches (most misses were searches that describe an āyah in very different words)."]},
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline. The Urdu translation audio still reads Jalandhry’s wording: no recording of Junagarhi’s was found.","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 120 of 160 searches (most misses were searches that describe an āyah in very different words)."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
   "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",

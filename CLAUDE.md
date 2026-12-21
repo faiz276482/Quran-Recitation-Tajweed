@@ -54,6 +54,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 ## Code map (search these names in src/index.html)
 
 - **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,
+  **Urdu translation = Maulana Muhammad Junagarhi** (owner's rule 2026-12-21: the Ahl-e-Hadith's translation; `TR.ur`, Tanzil's text via fawazahmed0/quran-api `urd-muhammadjunagar`, presentation-form letters → standard letters; built in, no live fetch). The Urdu translation AUDIO (Shamshad Ali Khan) reads Jalandhry's wording — no Junagarhi recording found.
   `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
 - **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
   `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.
@@ -73,7 +74,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `renderQss` / `qssRun` / `qssCard` / `qssMore`, history `qss-hist`, Roman Urdu via its own `ur-words.txt`. It uses the hadith search's
   worker and model (`hssAsk` with `ix:"q"`; the worker keeps both indexes side by side, `IXS` / `useIx`) and the same 🎯 score
   (`hssPct` / `hssMatch` take the miss list and a noun). Index `static/data/quran-emb/<QSS_V>/` from `scripts/make_quran_emb.py` (Arabic,
-  Saheeh International, Maududi's Urdu, al-Mukhtaṣar tafsīr as four vectors; words from the first three only). Cards show the app's own
+  Saheeh International, Junagarhi's Urdu, al-Mukhtaṣar tafsīr as four vectors; words from the first three only). Cards show the app's own
   Arabic / translations (`loadSurah`), ▶ Listen (`cpUrls`, the reader's qari), āyāt before / after, Open in reader. A new worker
   (Stop / Storage delete) reloads both indexes (`HSS.wk` / `QSS.wk`). Storage: parts `qix` in the `hss` group. Read `review/quran-search.md`
   (test set `review/quran-search-set.json`, `qssTest` hook when `navigator.webdriver`). Test: `t113`.

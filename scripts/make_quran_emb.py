@@ -5,7 +5,7 @@ Same model and file format as the hadith index (scripts/make_hadith_emb.py; the 
   ids.json   {"1": [1..7], "2": [1..286], …}   (book = sūrah number, n = āyah number)
   ar.bin     Arabic text of the āyah (the app's own Qurʾān data, site/data/surahs/N.json → texts[i].ar; marks removed for the model)
   en.bin     English, Saheeh International (same file → en)
-  ur.bin     Urdu, Abul Aʿlā Maududi (same file → ur; the Jalandhry text the reader loads live is not reachable when building)
+  ur.bin     Urdu, Maulana Muhammad Junagarhi (same file → ur; the app's Urdu translation)
   tf.bin     al-Mukhtaṣar fī Tafsīr al-Qurʾān (English), from spa5k/tafsir_api (MIT; text as published on quran.com),
              so an āyah is also found by its topic when the words differ; 5 āyāt explained together with their neighbour have none
   kw.txt / kw.bin, links.json, len.bin, ur-words.txt  keyword index and helpers built from ar + en + ur ONLY (the tafsīr is
@@ -62,7 +62,7 @@ def main():
     json.dump(scale, open(os.path.join(out, "scale.json"), "w"))
     json.dump({"v": v, "model": "Xenova/multilingual-e5-small@" + H.MODEL_REV + " (onnx/model_quantized.onnx)", "dim": 384, "maxlen": H.MAXLEN,
                "ayat": len(rows), "langs": ["ar", "en", "ur", "tf"],
-               "sources": {"ar": "app Qurʾān data (site/data/surahs)", "en": "Saheeh International (Tanzil)", "ur": "Abul Aʿlā Maududi (Tanzil)",
+               "sources": {"ar": "app Qurʾān data (site/data/surahs)", "en": "Saheeh International (Tanzil)", "ur": "Muhammad Junagarhi (Tanzil, via fawazahmed0/quran-api)",
                            "tf": "al-Mukhtaṣar fī Tafsīr al-Qurʾān, English (spa5k/tafsir_api, en-tafsir-al-mukhtasar)"}},
               open(os.path.join(out, "index.json"), "w"), indent=1)
     import shutil

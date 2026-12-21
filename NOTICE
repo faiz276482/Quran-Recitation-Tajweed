@@ -23,6 +23,9 @@ Notably:
   - Tanzil.net (CC BY 4.0) - transliteration; Tanzil asks that its text be
     used unchanged and credited. Muṣḥaf divisions and the Madani page breaks
     come from Tanzil's Quran metadata via the quran-meta package (MIT)
+  - Urdu Quran translation by Maulana Muhammad Junagarhi (Tanzil's text, taken from
+    fawazahmed0/quran-api); letters stored as Arabic presentation forms were converted to
+    the standard letters, the wording is unchanged
   - hadith-api by Fawaz Ahmed (public domain; 90 hadith whose Arabic is empty there are filled
     from AhmedBaset/hadith-json, a scrape of Sunnah.com, licence not stated; Sunnah.com itself (licence not
     stated) is cross-checked by program for its hadith grades and 82 an-Nasai Arabic texts, credited on each card; upstream sources per its
