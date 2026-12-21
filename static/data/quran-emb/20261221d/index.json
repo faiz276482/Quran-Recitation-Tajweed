@@ -1,5 +1,5 @@
 {
- "v": "20261221c",
+ "v": "20261221d",
  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
  "dim": 384,
  "maxlen": 256,

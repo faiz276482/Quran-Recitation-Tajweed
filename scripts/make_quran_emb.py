@@ -10,13 +10,14 @@ Same model and file format as the hadith index (scripts/make_hadith_emb.py; the 
              so an āyah is also found by its topic when the words differ; 5 āyāt explained together with their neighbour have none
   kw.txt / kw.bin, links.json, len.bin, ur-words.txt  keyword index and helpers built from ar + en + ur ONLY (the tafsīr is
              never counted as words “in” the āyah)
+  ar.txt     the Arabic “skeleton” of each āyah, one per line (write_artxt), for exact / word-for-word matches of typed Arabic
   same.bin   Int32 [i, j] pairs of āyāt with (almost) the same Arabic, shown as one card (write_same)
 int8 vectors, 384 dims, multilingual-e5-small (same revision as the hadith index, so the model is downloaded once).
 
 Usage:  python3 scripts/make_quran_emb.py <e5 model dir> <tafsir dir with 1.json … 114.json> [--v VERSION]
         (tafsir files: https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/en-tafsir-al-mukhtasar/<surah>.json)
 """
-import json, os, sys, time
+import json, os, re, sys, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_hadith_emb as H
@@ -34,6 +35,26 @@ def corpus(tfdir):
             a = i + 1
             rows.append((str(s), (a, H.clean(t["ar"]), H.clean(d["en"][i]), H.clean(d["ur"][i]), tf.get(a, ""))))
     return rows
+
+
+# Arabic “skeleton” for word-for-word matching of TYPED Arabic against the Qurʾān text (the app's Uthmani script): marks removed,
+# every alif form dropped (ٱ, ا, أ, إ, آ and the dagger alif: the Uthmani spelling writes many long alifs as a mark, a keyboard as a
+# letter, e.g. ٱلْعَـٰلَمِينَ / العالمين), ى ئ → ي, ؤ → و, ة → ه, lone hamza dropped. The SAME rules are arSkel() in the app's search
+# worker: change both together.
+SK_DROP = re.compile("[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0621\u0622\u0623\u0625\u0627\u0671]")
+SK_MAP = str.maketrans({"\u0649": "\u064A", "\u0626": "\u064A", "\u0624": "\u0648", "\u0629": "\u0647",
+                        "\u06CC": "\u064A", "\u06A9": "\u0643", "\u06C1": "\u0647", "\u06C3": "\u0647"})   # last four: an Urdu keyboard
+
+
+def skel(t):
+    t = SK_DROP.sub("", t or "").translate(SK_MAP)
+    return " ".join(re.sub("[^\u0621-\u064A\\s]+", " ", t).split())
+
+
+def write_artxt(rows, out):
+    """ar.txt: one line per āyah (index order) = skel(Arabic), so the app finds an āyah you typed exactly, or word for word."""
+    with open(os.path.join(out, "ar.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(skel(r[1]) for _, r in rows))
 
 
 def write_same(rows, out, ratio=0.85, k=60):
@@ -74,12 +95,13 @@ def main():
         have = [i for i, (_, r) in enumerate(rows) if r[li]]
         print(lang, len(have), "texts", flush=True)
         V = np.zeros((len(rows), 384), np.float32)
-        V[have] = H.embed([rows[i][1][li] for i in have], sess, tok)
+        # Arabic: the Uthmani alif waṣla ٱ as a plain alif, as people type it (300 typed Arabic searches: first 101 → 128, top 10 138 → 177)
+        V[have] = H.embed([rows[i][1][li].replace("\u0671", "\u0627") if lang == "ar" else rows[i][1][li] for i in have], sess, tok)
         s = float(np.abs(V).max()) / 127 or 1.0
         np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin")); scale[lang] = s
     kw = [(b, r[:4]) for b, r in rows]  # words: Arabic + English + Urdu only
     H.write_len(kw, out); H.write_kw(kw, out); H.write_links(kw, out); H.write_urwords(kw, out)
-    write_same(rows, out)
+    write_same(rows, out); write_artxt(rows, out)
     ids = {}
     for b, r in rows: ids.setdefault(b, []).append(r[0])
     json.dump(ids, open(os.path.join(out, "ids.json"), "w"), separators=(",", ":"))

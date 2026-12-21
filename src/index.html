@@ -7502,12 +7502,22 @@ function setIndex(m) {
   TIER = new Uint8Array(N).fill(9); for (let i = 0; i < N; i++) { const [b, n] = who[i];
     TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : 9; }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
-  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME };
+  AT = m.artxt ? m.artxt.split("\n") : null;   // Qurʾān index only: each āyah's Arabic skeleton (ar.txt), for exact / word-for-word matches
+  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT };
 }
 /* the worker keeps several indexes side by side (“h” = hadith, “q” = Qurʾān, same model and file format); each message names
    the one it is for and useIx switches the working globals to it */
 const IXS = {};
-function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, SAME } = x); }
+function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT } = x); }
+let AT = null;
+/* typed Arabic vs the Uthmani text: marks and every alif form dropped, ى ئ → ي, ؤ → و, ة → ه, lone hamza dropped; an Urdu
+   keyboard's ی ک ہ ۃ count as ي ك ه
+   (the SAME rules as skel() in scripts/make_quran_emb.py: change both together) */
+function arSkel(t) {
+  return (t || "").replace(/\u06CC/g, "\u064A").replace(/\u06A9/g, "\u0643").replace(/[\u06C1\u06C3]/g, "\u0647").replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\u0621\u0622\u0623\u0625\u0627\u0671]/g, "")
+    .replace(/[\u0649\u0626]/g, "\u064A").replace(/\u0624/g, "\u0648").replace(/\u0629/g, "\u0647")
+    .replace(/[^\u0621-\u064A\s]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
+}
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
 function search(v, k, only, q, strict, books, kww = 0.1) {
@@ -7524,6 +7534,13 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
      listed under its hadith as “another chain” */
   const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
   idx.sort((x, y) => best[y] - best[x]);
+  /* Qurʾān: Arabic typed exactly as a whole āyah (ex 2) comes first, then āyāt that hold it word for word (ex 1, two words or
+     more), each in closeness order; the rest after them (owner's rule 2026-12-21: a typed āyah must be found as it is) */
+  const EX = new Map();
+  /* only for Arabic: a search with letters Arabic never uses (Urdu ٹ ڈ ڑ ں ھ ے گ پ چ ژ) is Urdu, so it is not matched letter by letter */
+  if (AT && q && /[\u0621-\u064A]/.test(q) && !/[\u0679\u0688\u0691\u06BA\u06BE\u06D2\u06AF\u067E\u0686\u0698]/.test(q)) { const qs = arSkel(q), nw = qs ? qs.split(" ").length : 0, pad = " " + qs + " ";
+    if (nw) for (const i of idx) { const t = AT[i] || ""; if (t === qs) EX.set(i, 2); else if (nw >= 2 && (" " + t + " ").includes(pad)) EX.set(i, 1); }
+    if (EX.size) { const a = [], b = [], c = []; for (const i of idx) (EX.get(i) === 2 ? a : EX.get(i) === 1 ? b : c).push(i); idx.splice(0, idx.length, ...a, ...b, ...c); } }
   /* the 🎯 score's meaning side is measured against this search's own typical hadith (median of every 7th one): a short or
      loosely worded search is less close to every hadith, so a fixed scale would call its right answer weak */
   const smp = []; for (let i = 0; i < N; i += 7) if (best[i] > -2) smp.push(mean[i]); smp.sort((x, y) => x - y);
@@ -7548,7 +7565,7 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
      548 test searches it found the meant hadith first less often (337 vs 354) and let a hadith sharing one rare word jump up. */
   const top = groups.slice(0, k);
   return { miss: C.miss, nar: C.nar, res: top.map(G => { const sh = +(mean[G.h] - base).toFixed(4);
-    return { b: who[G.h][0], n: who[G.h][1], s: sh, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
+    return { b: who[G.h][0], n: who[G.h][1], s: sh, ex: EX.get(G.h) || 0, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
 }
 self.onmessage = async ({ data: m }) => {
   try {
@@ -10160,7 +10177,8 @@ function hssNorm(x){return " "+String(x||"").replace(/[\u0610-\u061A\u064B-\u065
 function hssLafz(q,texts){const W=hssNorm(q).trim().split(" ").filter(Boolean);if(W.length<3)return 0;const T=texts.filter(Boolean).map(hssNorm);let best=0;
   for(let i=0;i<W.length;i++)for(let j=W.length;j-i>=3&&j-i>best;j--){const ph=" "+W.slice(i,j).join(" ")+" ";if(T.some(t=>t.includes(ph))){best=j-i;break}}
   return best>=3&&best>=W.length/2?best:0}
-function hssMatch(r,lz,miss=HSS.miss,noun="hadith"){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c,miss,noun==="ayah"?QSS_PM:null);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}r._p=p;
+function hssMatch(r,lz,miss=HSS.miss,noun="hadith"){if(r.s==null)return "";let [p,l,c]=hssPct(r.s,r.c,miss,noun==="ayah"?QSS_PM:null);if(lz&&p<90){p=90;l="Same topic, very close";c="st"}
+  if(r.ex===2){p=100;l="📜 Exact āyah";c="st"}else if(r.ex===1){p=Math.max(p,90);l="📜 Your Arabic is in it word for word";c="st"}r._p=p;   /* Qurʾān: typed Arabic found as it is (worker arSkel) */
   const W=(r.w||[]),bd=x=>`<bdi dir="auto">${escH(x[0])}</bdi>`,y=W.filter(x=>x[1]).map(bd),n=W.filter(x=>!x[1]).map(bd); // <bdi>: Urdu / Arabic words keep their own direction inside the English line
   const words=W.length?`<span class="hssw">${lz?`📜 ${lz} of your words stand in it word for word${noun==="hadith"?"":" (Arabic or translation)"}. `:""}${y.length?"In it: "+y.join(", "):""}${y.length&&n.length?" · ":""}${n.length?"Not in it: "+n.join(", "):""}</span>`:"";
   return ` <span class="hssm hssm-${c}" title="${noun==="hadith"?"How close this hadith’s topic is to what you typed (meaning and shared words), worked out on this phone. It does not show that a hadith says your exact words, and says nothing about authenticity: read the hadith and its grading.":"How close this āyah’s meaning is to what you typed (meaning and shared words), worked out on this phone. It does not show that the āyah says your exact words: read the āyah and its translation."}" aria-label="${l}, ${p} percent">🎯 ${p}% · ${l}</span>${words}`}
@@ -10194,7 +10212,7 @@ async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;co
    index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Junagarhi's Urdu and the al-Mukhtaṣar
    tafsīr as four meaning vectors per āyah; the words index uses the Arabic and the two translations only). Results are āyah cards
    with ▶ (the reader's qari) and the āyāt before / after; history in qss-hist. Test: t113. */
-const QSS_V="20261221c",QSS_IXMB=11,QSS_KWW=0.1;
+const QSS_V="20261221d",QSS_IXMB=11,QSS_KWW=0.1;
 /* 🎯 meaning scale for āyāt: full marks from 0.07 above the typical āyah (hadith: 0.05 from 0). On the 600-āyah + 100 made-up
    test (review/quran-search.md) the right āyah shows ≥ 75 in 316 / 524 (was 336) and a made-up claim in 1 / 100 (was 7);
    it changes only the number shown, never the order */
@@ -10210,8 +10228,8 @@ async function qssRuShow(){const e=$("qssRu"),q=($("qssQ")||{value:""}).value.tr
 function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
 function qssIndex(){if(QSS.idx&&QSS.wk&&QSS.wk!==HSS.w)QSS.idx=null;if(!QSS.idx){QSS.wk=null;QSS.idx=(async()=>{const ac=QSS.ac=new AbortController(),base=`/data/quran-emb/${QSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await r.arrayBuffer();return bin?b:JSON.parse(new TextDecoder().decode(b))};
     qssSt("Loading the Qurʾān search index…",`Runs on your phone. The first time it downloads about ${QSS_IXMB} MB.`);
-    const [ids,ar,en,ur,tf,len,kwt,kwb,links,same]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1)]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,same,bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb,same]);QSS.wk=HSS.w;
+    const [ids,ar,en,ur,tf,len,kwt,kwb,links,same,atx]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("ar.txt",1)]);
+    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,same,artxt:new TextDecoder().decode(atx),bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb,same]);QSS.wk=HSS.w;
     if(m.type==="error")throw new Error(m.text);
     try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/quran-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{QSS.idx=null;throw e})}return QSS.idx}
@@ -13300,6 +13318,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"9.0.1",d:"2026-12-21",pr:30,t:"📜 Find an āyah by typing its Arabic",i:["Find an āyah by its meaning: type an āyah in Arabic and it now comes first with 🎯 100% “📜 Exact āyah”. Āyāt that hold your Arabic word for word come right after it.","Arabic typed on a phone keyboard (plain alif, or an Urdu keyboard’s ی ک ہ) now matches the Qurʾān’s own script, so Arabic searches find the āyah more often."]},
  {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: new “⤓ Download everything” button saves all the app needs to work without internet in one go, including the hadith in Arabic, English and Urdu. Saved hadith are listed by language, so you can delete the Urdu (or English, or Arabic) alone. Anything you delete there can be downloaded again from its card (now also the model runner, the adhan sound and other saved files). The Qurʾān search index is listed with the hadith one, and the two search histories can be deleted apart."]},
  {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
  {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
