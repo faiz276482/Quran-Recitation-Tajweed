@@ -209,7 +209,7 @@ Each source keeps its own licence.
 
 ## Content review
 
-Translations, transliteration and items marked “(scholars’ ruling)” are reviewed by the author’s teacher. Please report any mistake in the Quran text, a hadith reference or a ruling by opening an issue.
+Translations, transliteration and items marked “(scholars’ ruling)” are reviewed by the author’s teacher. Please report any mistake in the Quran text, a hadith reference or a ruling by opening an issue. To send a fix or suggest a feature, see [CONTRIBUTING.md](CONTRIBUTING.md); only the maintainer merges pull requests.
 
 ## License
 
