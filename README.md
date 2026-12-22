@@ -1,4 +1,4 @@
-# Tajweed Reader
+# Quran Tajweed Reader
 
 A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajweed, checking your recitation from memory, and learning daily worship with authentic, referenced sources.
 
@@ -217,9 +217,9 @@ Translations, transliteration and items marked “(scholars’ ruling)” are re
 
 ## License
 
-Tajweed Reader's own code and original content are open source under the [Apache License 2.0](LICENSE). You may use, copy, modify and share it freely, including commercially, as long as you:
+Quran Tajweed Reader's own code and original content are open source under the [Apache License 2.0](LICENSE). You may use, copy, modify and share it freely, including commercially, as long as you:
 
-- keep the [NOTICE](NOTICE) file and credit **Tajweed Reader by Faiz Alam** with a link to this repository, and
+- keep the [NOTICE](NOTICE) file and credit **Quran Tajweed Reader by Faiz Alam** with a link to this repository, and
 - credit the third-party tools, models, fonts and data sets listed in [Sources & credits](#sources--credits) and keep their licences (texts in [`licenses/`](licenses/)).
 
 The Quran, hadith and duʿāʾ texts, translations, tafsīr, models and fonts are **not** relicensed by this project. They remain under their authors' own terms; check each source before reuse (for example, Tanzil asks that its text be used unchanged and credited).

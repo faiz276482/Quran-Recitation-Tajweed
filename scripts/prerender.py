@@ -41,7 +41,7 @@ def guide_html(Gd):
         h+=''.join(card(k) for k in x.get('ev',[]))+'</section>'
     return h
 P=[]  # (path, hash, title, description, body_html, crumbs)
-SITE="Tajweed Reader"
+SITE="Quran Tajweed Reader"
 def add(path,hsh,title,desc,body,crumbs): P.append((path,hsh,title,desc,body,crumbs))
 # Duʿāʾ sections
 add('/dua/','#dua',"Duʿāʾ & Dhikr with references — morning & evening adhkār, prayer, sleep, travel","Authentic duʿāʾ and dhikr from the Qurʾān and ṣaḥīḥ hadith, each with Arabic, transliteration, English, Urdu, audio and its reference and grading.",

@@ -1,6 +1,6 @@
 {
-  "name": "Quran Tajweed Recitation",
-  "short_name": "Quran Tajweed Recitation",
+  "name": "Quran Tajweed Reader",
+  "short_name": "Quran Tajweed Reader",
   "description": "Read the whole Quran with colour-coded tajweed, transliteration, English and Urdu, reciter audio and a recite-from-memory check. Authentic hadith, duʿāʾ & dhikr with gradings, Namaz guide and prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides.",
   "id": "/",
   "start_url": "/?source=pwa",
