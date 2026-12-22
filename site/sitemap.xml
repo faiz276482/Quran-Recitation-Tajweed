@@ -76,6 +76,7 @@
   <url><loc>https://quran-recitation-tajweed.netlify.app/hijri-calendar/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/ramadan-calendar/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/qibla/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/mosque-finder/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/hadith/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/quran/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/quran/1/</loc><priority>0.6</priority></url>
