@@ -9,7 +9,10 @@ Usage: python3 scripts/make_mosques.py <places.parquet> <new version folder, e.g
 A new build goes in a NEW folder name (the service worker caches by path): change MF_V in src/index.html and delete the old folder.
 
 Kept: a place whose NAME says it is a masjid (any common spelling or script), or an ʿīdgāh / Islamic centre that the source files
-under mosques. Left out: dargāhs, shrines, imāmbārgāhs, madrasas, shops and hotels "near" a masjid, and low-confidence entries.
+under mosques. Left out: dargāhs, shrines, imāmbārgāhs, madrasas, shops and hotels "near" a masjid.
+The source gives each place a confidence score; below 0.4 a masjid is kept but flagged, and the app says "Location not confirmed".
+Corrections: scripts/mosque_fixes.json = {rename:{id:name}, remove:[id], add:[[name, lat, lon, address]]} (a renamed one counts as confirmed).
+Never fill or check this list from Google Maps data: Google's terms do not allow stored or derived lists.
 Phones, e-mails and websites are not copied (many are private people's). Duplicates: same name within 200 m, or any two within 35 m.
 """
 import sys, re, json, math, os, shutil, unicodedata, collections
@@ -46,7 +49,7 @@ def dist(a, b):
 
 con = duckdb.connect()
 rows = con.execute(f"""select id, names.primary, names.common['en'], categories.primary, confidence, bbox.ymin, bbox.xmin, addresses[1].freeform, addresses[1].locality, addresses[1].country
-  from read_parquet(?) where coalesce(operating_status,'open')<>'permanently_closed' and coalesce(confidence,0)>=0.4 and names.primary is not null
+  from read_parquet(?) where coalesce(operating_status,'open')<>'permanently_closed' and names.primary is not null
   and (categories.primary='mosque' or ((categories.primary is null or categories.primary in {CATS}) and regexp_matches(names.primary, ?)))""", [SRC, PRE]).fetchall()
 stat, drop, L = collections.Counter(), collections.defaultdict(list), []
 for i, n, en, cat, cf, la, lo, ad, loc, cc in rows:
@@ -55,6 +58,7 @@ for i, n, en, cat, cf, la, lo, ad, loc, cc in rows:
     w, eid, weak = rx["W"].search(both), rx["EID"].search(both), rx["WEAK"].search(both)
     why = None
     inst = mosq and re.search(r"\b(university|college|hospital|police|airport)\b.*\b(masjid|mosque)$", n, re.I) and not re.search(r"\b(near|opp|hotel)\b", n, re.I)
+    cf = cf or 0
     if not n or len(n) > 90 or "@" in n or "http" in n.lower(): why = "name"
     elif (rx["BAD"].search(both) and not inst) or (not mosq and rx["PLACE"].search(both)): why = "bad"
     elif w: 
@@ -70,6 +74,13 @@ for i, n, en, cat, cf, la, lo, ad, loc, cc in rows:
     if re.search(r"\+?\d[\d\s-]{8,}", a): a = clean(loc)          # a phone number typed into the address
     if a.lower() == main.lower(): a = ""
     L.append([i.replace("-", ""), main, sub, la, lo, a[:110], 1 if eid and not w else 0, cf, cc])
+FIX = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "mosque_fixes.json"), encoding="utf8"))
+seen = {m[0][:10] for m in L}; miss = [i for i in [*FIX["rename"], *FIX["remove"]] if i not in seen]; assert not miss, f"fixes for ids that are not in the source any more: {miss}"
+L = [m for m in L if m[0][:10] not in FIX["remove"]]
+for m in L:
+    if m[0][:10] in FIX["rename"]: m[1], m[2], m[7] = FIX["rename"][m[0][:10]], "", 2
+import hashlib
+for n, la, lo, a in FIX["add"]: L.append(["u" + hashlib.sha1(f"{n}{la}{lo}".encode()).hexdigest()[:12], n, "", la, lo, a, 0, 2, "fix"])
 # duplicates, best first: a real name before a bare "Masjid", then confidence
 grid, keep = collections.defaultdict(list), []
 L.sort(key=lambda m: (0 if norm(m[1]) else 1, -m[7]))
@@ -90,7 +101,7 @@ def put(S, s, w, z):
         return
     k = "_".join(str(int(x)) if x == int(x) else repr(float(x)) for x in (s, w, z))   # = [s,w,z].join("_") in the app
     index.append([s, w, z, len(S)]); S.sort(key=lambda m: (m[3], m[4]))
-    json.dump([[m[0][:10], m[1], m[2], round(m[3], 5), round(m[4], 5), m[5]] + ([1] if m[6] else []) for m in S], open(f"{OUT}/{k}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump([[m[0][:10], m[1], m[2], round(m[3], 5), round(m[4], 5), m[5]] + ([f] if (f := m[6] + (2 if m[7] < .4 else 0)) else []) for m in S], open(f"{OUT}/{k}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 T = collections.defaultdict(list)
 for m in keep: T[math.floor(m[3]/10)*10, math.floor(m[4]/10)*10].append(m)
 for (s, w), S in sorted(T.items()): put(S, s, w, 10)

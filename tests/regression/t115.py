@@ -10,7 +10,7 @@ U="http://localhost:8099/"
 LA,LO=28.65432,77.23456
 IX={"n":35,"t":[[20,70,10,34],[20,80,10,1]]}
 A=[["n1","Masjid Noor","मस्जिद नूर",LA+.002,LO,"Test Road"],["n3","Jama Masjid <img src=x onerror=alert(1)>","",LA-.02,LO,""],["n6","Masjid (east)","",LA,LO+.02,""],["n7","Far Masjid","",LA+.0295,LO,""],
- ["n8","Eidgah","",LA+.012,LO,"",1]]+[[f"m{i}",f"Masjid No {i}","",LA-.01-i*.0002,LO+.003,""] for i in range(29)]
+ ["n8","Eidgah","",LA+.012,LO,"",3]]+[[f"m{i}",f"Masjid No {i}","",LA-.01-i*.0002,LO+.003,""] for i in range(29)]
 ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); errs=[]; sent=[]; mode={"m":"real"}
@@ -31,6 +31,7 @@ with sync_playwright() as p:
     nm=lambda t:"_".join(str(int(x)) if x==int(x) else repr(x) for x in t[:3])
     ok(os.listdir(os.path.dirname(D))==[V[1]] and len(os.listdir(D))==int(V[2]) and all(os.path.exists(f"{D}/{nm(t)}.json") for t in ix["t"]),f"real list: one version, {V[2]} files, all named in the index")
     ok(pg.evaluate("async v=>{const x=await (await fetch(`/data/mosques/${v}/index.json`)).json();const r=await Promise.all(x.t.map(t=>fetch(`/data/mosques/${v}/${t.slice(0,3).join('_')}.json`,{method:'HEAD'}).then(r=>r.ok)));return r.every(Boolean)}",V[1]),"…and the app’s own file names find every one")
+    ok(any(m[1]=="Tanti Bagh Ahle Hadees Masjid" and abs(m[3]-22.5529)<.0005 and len(m)==6 for t in ix["t"] if t[0]<=22.55<t[0]+t[2] and t[1]<=88.36<t[1]+t[2] for m in json.load(open(f"{D}/{nm(t)}.json"))),"the owner's masjid (Tanti Bagh Ahle Hadees, Kolkata) is in the list")
     k=int(pg.inner_text("#mfCnt").split()[0]); ok(k>60,f"real list: {k} masjids within 3 km of Old Delhi")
     ok(not re.search(r"\bhotel\b|\boyo\b|church|temple",pg.inner_text("#mfList"),re.I),"…no hotels, churches or temples among them")
     ok(not [u for u in other if "open-meteo" not in u],"no other server is asked "+str(other[:2]))
@@ -42,6 +43,10 @@ with sync_playwright() as p:
     ok("Next jamāʿat" not in pg.inner_text("#toolView"),"no jamāʿat time is shown until one is noted")
     ok(pg.locator("#mfList img").count()==0,"names are escaped")
     ok(f"destination={LA+.002}"[:25] in pg.get_attribute("[data-mf='n1'] a.play","href"),"Directions goes to the masjid")
+    c8=pg.inner_text("[data-mf='n8']"); ok("ʿĪdgāh" in c8 and "Location not confirmed" in c8 and "not confirmed" not in c,"low-score masjid says “Location not confirmed”, others do not")
+    hr=pg.evaluate("[...document.querySelectorAll('[data-mf=n1] .mfl a')].map(a=>a.href)"); rp=urllib.parse.unquote_plus(hr[2])
+    ok("google.com/maps/search/Masjid%20Noor/@28.656" in hr[1],"Check on Google Maps opens the spot"); ok(rp.startswith("https://github.com/faiz276482/Quran-Recitation-Tajweed/issues/new?") and "**ID:** n1" in rp and "28.656" in rp and str(LA) not in rp,"⚑ Report: GitHub issue filled in with the masjid, not the user's place")
+    sg=urllib.parse.unquote_plus(pg.get_attribute("text=Suggest a missing masjid","href")); ok("add a masjid" in sg and "28.6" not in sg,"Suggest a missing masjid sends no location")
     ok(len(ids)==25,"25 at first"); pg.click("#mfMore"); ok(pg.locator("[data-mf]").count()==33,"Show more")
     pg.click("[data-mfkm='5']"); T(100); pg.wait_for_function("document.getElementById('mfCnt')&&document.getElementById('mfCnt').textContent.includes('5 km')")
     ok(not sent and pg.inner_text("#mfCnt").startswith("34"),"5 km adds the far one without fetching again"); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_function("document.getElementById('mfCnt').textContent.includes('3 km')")

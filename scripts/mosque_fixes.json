@@ -1,0 +1,8 @@
+{
+ "_": "Checked corrections to the Mosque Finder list (from GitHub reports; the owner approves each). Read by scripts/make_mosques.py. Keys = the masjid id in the report.",
+ "rename": {
+  "5b98d2d3e4": "Tanti Bagh Ahle Hadees Masjid"
+ },
+ "remove": [],
+ "add": []
+}
