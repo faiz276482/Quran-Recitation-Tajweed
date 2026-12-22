@@ -34,6 +34,7 @@ Notably:
     tafsir_api by spa5k (MIT),
     adhan-js by Batoul Apps (MIT), StPageFlip / page-flip by Nodlik (MIT; licence text:
     licenses/StPageFlip-MIT.txt), Open-Meteo geocoding / GeoNames (CC BY 4.0),
+    Masjidbox Hub API (prayer times masjids share there; looked up live, nothing bundled),
     Overture Maps Foundation places data, filtered to masjids (Meta, Microsoft and others: CDLA-Permissive-2.0,
     licence text: licenses/CDLA-Permissive-2.0.txt; Foursquare OS Places, Copyright 2024 Foursquare Labs, Inc., Apache-2.0),
     Piper voices (MIT), Pyodide (MPL-2.0),

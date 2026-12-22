@@ -22,3 +22,4 @@ python3 tests/run_all.py t38 t100   # chosen scripts
 - `t115` = 📍 Mosque Finder (real area files around Old Delhi, then a fake list and fixed clock: order, no other server asked, jamāʿat times; `SHOT=/tmp/x` saves screenshots).
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
+- `t116` = Masjidbox in Mosque Finder (faked API: matching to our own list, both sources side by side, usage / stale cases, and every failure: down, 500, 403, 429, 404, timeout, bad data).
