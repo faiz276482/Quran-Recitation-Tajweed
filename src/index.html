@@ -13005,12 +13005,12 @@ function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.t
   document.body.appendChild(el)}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
-async function shareIt(d){d.text=d.text.trim()+"\n\n— via Quran Tajweed Reader";
+async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");
   if(navigator.share){try{await navigator.share({title:d.title,text:d.text,url:d.url});return}catch(e){if(e&&e.name==="AbortError")return}}
   shareSheet(d)}
 const shUrl=h=>location.origin+"/"+h;
 document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#shareB,[data-dshare],[data-hshare]");if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.id==="shareApp")return shareIt({title:"Quran Tajweed Reader",text:"Quran Tajweed Reader — read the whole Quran with colour-coded tajweed and your favourite qari, check your recitation from memory, authentic duʿāʾ with references, how to pray, Ḥajj & Ramaḍān guides and a zakat calculator. Free, no ads, works offline.",url:location.origin+"/"});
+  if(t.id==="shareApp")return shareIt({app:1,title:"Quran Tajweed Reader",text:"Quran Tajweed Reader — read the whole Quran with colour-coded tajweed and your favourite qari, check your recitation from memory, authentic hadith and duʿāʾ with references, prayer times, masjids near you, Ḥajj & Ramaḍān guides and a zakat calculator. Free, no ads, works offline.",url:location.origin+"/"});
   if(t.id==="shareB")return shareAyah(cur);
   if(t.dataset.dshare){const k=t.dataset.dshare;
     if(k.startsWith("q:")){const q=DQ[k.slice(2)]||{};
@@ -13359,7 +13359,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"10.1.0",d:"2026-12-22",pr:33,t:"The app is now called Quran Tajweed Reader",i:["One name everywhere: Quran Tajweed Reader. Nothing else changes: the web address, your bookmarks, settings and old backup files all stay the same.","If the app is installed on your phone, the name under its icon can take a few days to change, or you can remove it and install it again (export a backup first, from Storage & data)."]},
+ {v:"10.1.0",d:"2026-12-22",pr:33,t:"The app is now called Quran Tajweed Reader",i:["One name everywhere: Quran Tajweed Reader. Nothing else changes: the web address, your bookmarks, settings and old backup files all stay the same.","Share this app: the message now has the new name and also mentions hadith, prayer times and Mosque Finder.","If the app is installed on your phone, the name under its icon can take a few days to change, or you can remove it and install it again (export a backup first, from Storage & data)."]},
  {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","The list of about 125,000 masjids worldwide is the app’s own: your location is not sent to a map service, and the areas you open work offline. Some masjids may be missing or marked “Location not confirmed”: use ⋯ → Report a mistake to correct one, or suggest a missing one, for everyone (no account needed). The app never guesses a jamāʿat time."]},
  {v:"9.1.0",d:"2026-12-21",pr:31,t:"🔊 Āyah search: listen to the translation too",i:["Find an āyah by its meaning: a new “⚙ Listen & translation” button at the top sets what ▶ Listen plays (qari, translation, or qari then translation), the translation language (English or Urdu), the Urdu translation and its audio, and the qari. They are the same settings as the Quran reader’s.","Each result now shows the Urdu translation you chose (Junagarhi or Jalandhry) and names it under the text."]},
  {v:"9.0.1",d:"2026-12-21",pr:30,t:"📜 Find an āyah by typing its Arabic",i:["Find an āyah by its meaning: type an āyah in Arabic and it now comes first with 🎯 100% “📜 Exact āyah”. Āyāt that hold your Arabic word for word come right after it.","Arabic typed on a phone keyboard (plain alif, or an Urdu keyboard’s ی ک ہ) now matches the Qurʾān’s own script, so Arabic searches find the āyah more often."]},
