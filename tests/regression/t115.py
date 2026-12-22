@@ -45,9 +45,15 @@ with sync_playwright() as p:
     ok(f"destination={LA+.002}"[:25] in pg.get_attribute("[data-mf='n1'] a.play","href"),"Directions goes to the masjid")
     c8=pg.inner_text("[data-mf='n8']"); ok("ʿĪdgāh" in c8 and "Location not confirmed" in c8 and "not confirmed" not in c,"low-score masjid says “Location not confirmed”, others do not")
     hr=pg.evaluate("[...document.querySelectorAll('[data-mf=n1] .mfl a')].map(a=>a.href)"); rp=urllib.parse.unquote_plus(hr[2])
-    ok("google.com/maps/search/Masjid%20Noor/@28.656" in hr[1],"Check on Google Maps opens the spot"); ok(rp.startswith("https://github.com/faiz276482/Quran-Recitation-Tajweed/issues/new?") and "**ID:** n1" in rp and "28.656" in rp and str(LA) not in rp,"⚑ Report: GitHub issue filled in with the masjid, not the user's place")
-    sg=urllib.parse.unquote_plus(pg.get_attribute("text=Suggest a missing masjid","href")); ok("add a masjid" in sg and "28.6" not in sg,"Suggest a missing masjid sends no location")
-    ok(len(ids)==25,"25 at first"); pg.click("#mfMore"); ok(pg.locator("[data-mf]").count()==33,"Show more")
+    ok("google.com/maps/search/Masjid%20Noor/@28.656" in hr[1],"Check on Google Maps opens the spot"); ok(rp.startswith("https://docs.google.com/forms/d/e/") and "entry.1406174989=Masjid Noor" in rp and "(ID n1)" in rp and "28.656" in rp and str(LA) not in rp,"⚑ Report: Google Form filled in with the masjid, not the user's place")
+    pg.click("[data-mfnew]"); g=lambda:urllib.parse.unquote_plus(pg.get_attribute("#mfsG","href")); ok("A masjid is missing, please add it | " in g() and "28.6" not in g(),"Suggest: “missing” is chosen, no location is sent by default")
+    pg.fill("#mfsN","noor masjed"); ok("Masjid Noor" in pg.inner_text("#mfsL"),"Suggest: shows a masjid that is already listed"); 
+    if SHOT: pg.screenshot(path=SHOT+"-suggest.png")
+    pg.fill("#mfsN","Far"); pg.click("[data-mfgo='n7']"); ok(pg.locator("[data-mf='n7'].mfhit").count()==1 and pg.get_attribute("[data-mfkm='5']","aria-pressed")=="true","…tapping it opens its card, widening the distance"); pg.click("[data-mfkm='3']"); T(3000)
+    pg.click("[data-mfnew]"); pg.fill("#mfsN","Zzz Masjid"); ok("No masjid with this name" in pg.inner_text("#mfsL") and "entry.1406174989=Zzz Masjid" in g(),"…not listed: the typed name goes to the form")
+    pg.check("#mfsP"); pg.wait_for_function("document.getElementById('mfsM').textContent.includes('✓')"); ok(f"maps?q={LA:.5f},{LO:.5f}" in g(),"location added only after ticking the box"); pg.uncheck("#mfsP"); ok("28.6" not in g(),"…and removed again"); pg.click("#csSheet .csdone")
+    ok(pg.evaluate("mfLike('tanti bagan ahl-e-hadith',[{id:'a',n:'Tanti Bagh Ahle Hadees Masjid',n2:'',ad:'',la:1,lo:1},{id:'b',n:'Other Masjid',n2:'',ad:'',la:1,lo:1}],{lat:1,lon:1}).map(x=>x.m.id).join()")=="a","spellings of Ahl-e-Hadith match")
+    ok(len(ids)==25,"25 at first"); pg.click("[data-mfkm='1']"); T(100); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_selector("#mfMore"); pg.click("#mfMore"); ok(pg.locator("[data-mf]").count()==33,"Show more")
     pg.click("[data-mfkm='5']"); T(100); pg.wait_for_function("document.getElementById('mfCnt')&&document.getElementById('mfCnt').textContent.includes('5 km')")
     ok(not sent and pg.inner_text("#mfCnt").startswith("34"),"5 km adds the far one without fetching again"); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_function("document.getElementById('mfCnt').textContent.includes('3 km')")
     # jamāʿat times
