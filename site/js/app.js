@@ -3190,7 +3190,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
    <div id="mfMine"></div><div id="mfList"></div>
-   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and there is no open, reliable list of them. So the app never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>
+   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and this app has no list of them. It never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>
    <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
