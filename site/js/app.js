@@ -3126,6 +3126,10 @@ const MF_FORM={u:"https://docs.google.com/forms/d/e/1FAIpQLScJMTmCuHEmnfbip17fxQ
 function mfGm(m){return `https://www.google.com/maps/search/${encodeURIComponent(m.n||"masjid").replace(/'/g,"%27")}/@${m.la},${m.lo},18z`}
 function mfFormURL(o){const q=new URLSearchParams({usp:"pp_url"});for(const k in o)if(o[k])q.set(MF_FORM[k],o[k]);return MF_FORM.u+q}
 function mfRep(m){return escH(mfFormURL({name:mfNm(m),loc:`https://www.google.com/maps?q=${m.la},${m.lo} (ID ${m.id})`}))}
+/* the same report as a prefilled GitHub issue: public, needs an account, so never with the user's own location */
+function mfIssue(t,b){return "https://github.com/faiz276482/Quran-Recitation-Tajweed/issues/new?"+new URLSearchParams({title:"Mosque Finder: "+t,body:b})}
+function mfRepGh(m){return escH(mfIssue(mfNm(m),`**Masjid:** ${mfNm(m)}\n**Address in the list:** ${m.ad||"none"}\n**Pin:** https://www.google.com/maps?q=${m.la},${m.lo}\n**ID:** ${m.id}\n\n**What is wrong?** (keep one line, delete the others)\n- Wrong name. The right name is: \n- Wrong location. The right place is: \n- Closed or does not exist\n- Not a masjid\n\n**How do you know?** (for example: I pray there)\n`))}
+function mfNewGh(q){return mfIssue("add "+(q||"a masjid"),`**Name of the masjid:** ${q}\n**Address:** \n**Pin:** (paste its Google Maps link)\n\n**How do you know?** (for example: I pray there)\n`)}
 /* names as people type them: “Ahl-e-Hadith”, “Ahle Hadees”, “Ahle Hadis” are one; the word masjid itself does not count */
 function mfWords(s){return s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ahl[\s-]*[ie]?[\s-]*(ul[\s-]*)?had+(ee|i|ea)(s|th|t)h?/g,"ahlhadis").replace(/ja+m[ie]?a?h?\b|jum+a?h?\b/g,"jama").replace(/ee/g,"i").replace(/oo/g,"u").split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>1&&!/^(masjid|mosque|masjeed|the|al|e)$/.test(w))}
 function mfLike(q,L,P){const w=mfWords(q);if(!w.length)return [];
@@ -3134,8 +3138,8 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
   const el=csOpen("Suggest a missing masjid",`<label class="mfs"><b>Name of the masjid</b><input id="mfsN" type="text" autocomplete="off" maxlength="90" placeholder="Start typing the name"></label>
    <div id="mfsL" aria-live="polite"></div>
    <label class="mfsk"><input id="mfsP" type="checkbox"> <span>I am at this masjid now: add my exact location to the report<small>Read once, not tracked. Google receives it when the form opens.</small></span></label><p class="small" id="mfsM" role="status"></p>
-   <p><a class="play mfsg" id="mfsG" target="_blank" rel="noopener noreferrer">Not listed: open the form</a></p><p class="small" style="margin:0">Opens a Google Form in English and Urdu. No account is needed. Each report is checked before a masjid is added for everyone.</p>`);
-  const N=$("mfsN"),up=()=>{const q=N.value.trim(),R=mfLike(q,L,P);$("mfsG").href=mfFormURL({kind:MF_FORM.miss,name:q,loc});
+   <p><a class="play mfsg" id="mfsG" target="_blank" rel="noopener noreferrer">Not listed: open the form</a></p><p class="small" style="margin:0">Opens a Google Form in English and Urdu. No account is needed. Each report is checked before a masjid is added for everyone. Or <a id="mfsH" target="_blank" rel="noopener noreferrer">suggest it on GitHub</a> (public, needs a GitHub account; your location is not included).</p>`);
+  const N=$("mfsN"),up=()=>{const q=N.value.trim(),R=mfLike(q,L,P);$("mfsG").href=mfFormURL({kind:MF_FORM.miss,name:q,loc});$("mfsH").href=mfNewGh(q);
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
   N.oninput=up;up();
   $("mfsL").onclick=e=>{const b=e.target.closest("[data-mfgo]");if(!b)return;el.remove();mfShow(b.dataset.mfgo)};
@@ -3154,7 +3158,7 @@ function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=es
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
   const q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
-  csOpen(mfNm(m),`<div class="mfl">${row("https://www.google.com/search?q="+q,"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}</div>`)}
+  csOpen(mfNm(m),`<div class="mfl">${row("https://www.google.com/search?q="+q,"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -3165,7 +3169,7 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
-   <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Tell us and, once checked, it is added for everyone. No account is needed.</p><button type="button" class="mfsg" data-mfnew>＋ Suggest a missing masjid</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a><a href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener noreferrer">Report on GitHub</a></div></div>
+   <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Tell us and, once checked, it is added for everyone. No account is needed.</p><button type="button" class="mfsg" data-mfnew>＋ Suggest a missing masjid</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
    <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Distances are in a straight line.</p>`;
   const b=$("mfMore");if(b)b.onclick=()=>{MF.n+=MF_PAGE;mfDraw()}}
 async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
