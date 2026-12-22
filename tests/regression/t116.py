@@ -71,6 +71,15 @@ with sync_playwright() as p:
     for us,want in (("adhan_only",None),("iqamah_in_adhan","6:20")):
         fresh(); M["t"]=month(us=us); t=tap("d"); ok(("6:20" in t) if want else ("has not given its jamāʿat times" in t),"usage "+us+" read as documented"); close()
     fresh(); M["t"]=month("calculated"); t=tap("d"); ok("has not given its jamāʿat times" in t and "Claim this masjid" in t and "Masjid data provided by Masjidbox" in t and "d" not in ls(),"calculated times are never shown as jamāʿat times"); close()
+    import urllib.parse
+    M["t"]=month("calculated"); fresh(); ok("🕌 Jamāʿat times" in card("d") and "to see a masjid’s times" in pg.inner_text("#mfList"),"while Masjidbox answers: clearer button and a hint line")
+    tap("d"); L=pg.eval_on_selector_all("#mbBox .mbj a","e=>e.map(x=>x.href)"); w=urllib.parse.unquote(L[1]) if len(L)==2 else ""
+    ok(len(L)==2 and L[0]=="https://dashboard.masjidbox.com/hub/claim/bilal" and w.startswith("https://wa.me/?text=") and "Bilal Mosque" in w and L[0] in w,"no times there: add them (claim page) or invite on WhatsApp")
+    pg.fill("[data-mft=fajr]","06:31"); pg.dispatch_event("[data-mft=fajr]","change"); ok(all("06:31" not in c[0] and "6:31" not in c[0] for c in calls) and "6:31" not in w,"the user's own times are not sent anywhere")
+    if SHOT: pg.screenshot(path=SHOT+"_join.png")
+    close(); M["t"]=month(); fresh(); tap("f"); ok(pg.locator("#mbBox [data-mbadd]").count()==1,"not on Masjidbox: offer to add it there")
+    if SHOT: pg.screenshot(path=SHOT+"_nf.png")
+    M["m"]="down"; pg.click("#mbBox [data-mbadd]"); pg.wait_for_timeout(500); ok("didn’t open" in pg.inner_text("#mbBox") and "masjidbox" not in pg.inner_text("#csSheet").lower() and "＋ Jamāʿat times" in card("d") and pg.locator(".mbt").count()==0,"if that fails: said plainly, and the old button text returns"); close(); M["m"]="ok"
     fresh(); M["t"]=month(us="unknown",st="stale"); t=tap("d"); ok("not up to date" in t and "not confirmed" in t,"stale / unconfirmed is said"); close(); M["t"]=month()
     seen=lambda:"masjidbox" in pg.evaluate("document.getElementById('toolView').innerText+[...document.querySelectorAll('#toolView details>:not(summary)')].filter(e=>![...e.querySelectorAll('[data-mbx]')].every(x=>x.hidden)).map(e=>e.textContent).join()+(document.getElementById('csSheet')||{innerText:''}).innerText").lower()
     fresh(); ok(seen() and checks,"it answers the check: Masjidbox is on the page"); tap("d"); close(); saved=pg.evaluate("localStorage.getItem('mf-mb')"); ok("Masjidbox" in card("d"),"(times saved for the next checks)")
