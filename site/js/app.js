@@ -2806,7 +2806,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","Masjids come from OpenStreetMap, so some may be missing. The app never guesses a jamāʿat time."]},
+ {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","The list of about 120,000 masjids worldwide is the app’s own: your location is not sent to a map service, and the areas you open work offline. Some masjids may be missing. The app never guesses a jamāʿat time."]},
  {v:"9.1.0",d:"2026-12-21",pr:31,t:"🔊 Āyah search: listen to the translation too",i:["Find an āyah by its meaning: a new “⚙ Listen & translation” button at the top sets what ▶ Listen plays (qari, translation, or qari then translation), the translation language (English or Urdu), the Urdu translation and its audio, and the qari. They are the same settings as the Quran reader’s.","Each result now shows the Urdu translation you chose (Junagarhi or Jalandhry) and names it under the text."]},
  {v:"9.0.1",d:"2026-12-21",pr:30,t:"📜 Find an āyah by typing its Arabic",i:["Find an āyah by its meaning: type an āyah in Arabic and it now comes first with 🎯 100% “📜 Exact āyah”. Āyāt that hold your Arabic word for word come right after it.","Arabic typed on a phone keyboard (plain alif, or an Urdu keyboard’s ی ک ہ) now matches the Qurʾān’s own script, so Arabic searches find the āyah more often."]},
  {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: new “⤓ Download everything” button saves all the app needs to work without internet in one go, including the hadith in Arabic, English and Urdu. Saved hadith are listed by language, so you can delete the Urdu (or English, or Arabic) alone. Anything you delete there can be downloaded again from its card (now also the model runner, the adhan sound and other saved files). The Qurʾān search index is listed with the hadith one, and the two search histories can be deleted apart."]},
@@ -3076,11 +3076,12 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#td
 function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
 setInterval(()=>{const mv=$("menuView");if(mv&&!mv.classList.contains("hide")&&$("pwBox")&&$("pwBox").firstChild&&!document.hidden)drawPray()},3e4);
 document.addEventListener("visibilitychange",()=>{const mv=$("menuView");if(!document.hidden&&mv&&!mv.classList.contains("hide"))try{homeWidgets()}catch(e){}});
-/* ===== 🕌 Mosque Finder (#mosque-finder): masjids around the user's place from OpenStreetMap (Overpass API, Private.coffee's free server), nearest first.
-   Only coordinates rounded to 2 decimals (~1 km) are sent; distances are worked out on the phone. Jamāʿat times have no open source, so the user notes them
-   (kept in localStorage "mf-jam"); a time is never guessed: a masjid without noted times shows none. The last list is kept in "mf-cache" for offline. ===== */
-const MF_API="https://overpass.private.coffee/api/interpreter",MF_KM=[1,3,5,10],MF_MAX=600,MF_PAGE=25;
-const MF={tok:0,L:null,n:MF_PAGE,note:"",tm:0};
+/* ===== 🕌 Mosque Finder (#mosque-finder): masjids around the user's place, nearest first. The list is the app's own (no map server): Overture Maps' open places data,
+   filtered by scripts/make_mosques.py into small area files /data/mosques/<MF_V>/<south>_<west>_<size>.json = [[id, name, second name, lat, lon, address, 1 if ʿīdgāh]].
+   Only the files around the place are fetched (from this site) and the service worker keeps them; distances are worked out on the phone. Jamāʿat times have no open
+   source, so the user notes them (localStorage "mf-jam"); a time is never guessed: a masjid without noted times shows none. ===== */
+const MF_V="20261222a",MF_FILES=395,MF_KM=[1,3,5,10],MF_PAGE=25;   /* MF_FILES = files in the folder (t115 checks it) */
+const MF={tok:0,L:null,n:MF_PAGE,tm:0,ix:null,T:{}};
 const MF_P=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"],["jumuah","Jumuʿah"]];
 function mfOn(){return location.hash==="#mosque-finder"}
 function mfKm(){const r=+store.get("mf-km");return MF_KM.includes(r)?r:3}
@@ -3088,31 +3089,16 @@ function mfJam(){const J=store.get("mf-jam");return J&&typeof J==="object"&&!Arr
 function mfDist(a,b,c,d){const x=Math.sin(qRad(c-a)/2)**2+Math.cos(qRad(a))*Math.cos(qRad(c))*Math.sin(qRad(d-b)/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)))}
 function mfDir(a,b,c,d){const y=Math.sin(qRad(d-b))*Math.cos(qRad(c)),x=Math.cos(qRad(a))*Math.sin(qRad(c))-Math.sin(qRad(a))*Math.cos(qRad(c))*Math.cos(qRad(d-b));return QDIRS[Math.round(((Math.atan2(y,x)*180/Math.PI+360)%360)/45)%8]}
 function mfKmT(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d.toFixed(1)+" km"}
-/* OpenStreetMap elements → [{id,n,n2,la,lo,ad,dn,w,ph,web,st,eid}]. Shrines and tombs are not masjids, so they are left out. */
-function mfParse(els){const out=[];
-  for(const e of els||[]){const t=e.tags||{},la=e.lat??(e.center&&e.center.lat),lo=e.lon??(e.center&&e.center.lon);if(typeof la!=="number"||typeof lo!=="number")continue;
-    if(t.religion&&t.religion!=="muslim")continue;
-    const names=[t.name,t["name:en"],t.alt_name].filter(Boolean).join(" "),masj=/masjid|mosque|musall|namaz|jama|مسجد|मस्जिद|মসজিদ/i.test(names);
-    if(/shrine|tomb|mausoleum|cemetery/i.test([t.place_of_worship,t.building,t.historic,t.amenity].join(" "))||t.tomb||t.ruins==="yes"||t.historic==="ruins"||/^(yes|true)$/.test(t.disused||t.abandoned||""))continue;
-    if(!masj&&/dargah|durgah|mazar\b|mazaar|maqbara|imambar|ashurkhana|درگاہ|مزار|दरगाह|मज़ार/i.test(names))continue;
-    const n=t["name:en"]||t.name||"",n2=t.name&&t.name!==n?t.name:"",web=t.website||t["contact:website"]||"";
-    out.push({id:e.type[0]+e.id,n,n2,la:+la.toFixed(5),lo:+lo.toFixed(5),ad:t["addr:full"]||[t["addr:housenumber"],t["addr:street"],t["addr:suburb"],t["addr:city"]].filter(Boolean).join(", "),
-      dn:t.denomination||"",w:/^(yes|separate)$/.test(t.female||"")?1:0,ph:t.phone||t["contact:phone"]||"",web:/^https?:\/\//i.test(web)?web:"",st:t.service_times||"",eid:/\b(e|i)id\s?-?gah?|عید ?گاہ|ईदगाह/i.test(names)?1:0})}
-  /* the same masjid is often mapped twice (a point and a building): keep one, preferring noted > named */
-  const J=mfJam(),norm=s=>s.toLowerCase().replace(/masjid|mosque|[\s\-'.,]/g,""),keep=[];
-  out.sort((a,b)=>(J[b.id]?2:0)+(b.n?1:0)-(J[a.id]?2:0)-(a.n?1:0));
-  for(const m of out)if(!keep.some(k=>{const d=mfDist(k.la,k.lo,m.la,m.lo);return !m.n?d<.05:norm(k.n)===norm(m.n)&&d<.15}))keep.push(m);
-  return keep}
-async function mfFetch(P,km){const la=P.lat.toFixed(2),lo=P.lon.toFixed(2),k=la+","+lo,c=store.get("mf-cache");
-  if(c&&c.k===k&&(c.km===km||(c.km>km&&!c.cut))&&Date.now()-c.t<7*864e5)return c;
-  const A=`(around:${km*1000+800},${la},${lo})`,q=`[out:json][timeout:25];(nwr["amenity"="place_of_worship"]["religion"="muslim"]${A};nwr["building"="mosque"]${A};);out center;`;
-  let j=null;
-  for(let i=0;i<2&&!j;i++){if(i)await new Promise(r=>setTimeout(r,2000));const ac=new AbortController(),to=setTimeout(()=>ac.abort(),35e3);
-    try{const r=await fetch(MF_API,{method:"POST",body:new URLSearchParams({data:q}),signal:ac.signal});if(!r.ok)throw 0;const x=await r.json();if(!Array.isArray(x.elements)||(x.remark&&/error|timed out/i.test(x.remark)))throw 0;j=x}
-    catch(e){if(i||navigator.onLine===false)throw new Error("mf")}
-    finally{clearTimeout(to)}}
-  let L=mfParse(j.elements);L.forEach(m=>m.d=mfDist(P.lat,P.lon,m.la,m.lo));L.sort((a,b)=>a.d-b.d);const cut=L.length>MF_MAX;L=L.slice(0,MF_MAX);L.forEach(m=>delete m.d);
-  const o={k,km,t:Date.now(),L,cut};store.set("mf-cache",o);return o}
+function mfGet(f){return fetch(`/data/mosques/${MF_V}/${f}.json`).then(r=>{if(!r.ok)throw new Error("mf");return r.json()})}
+function mfIndex(){if(!MF.ix)MF.ix=mfGet("index").then(async x=>{
+    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/mosques/")&&!p.startsWith(`/data/mosques/${MF_V}/`))c.delete(k)}}catch(e){} // drop an older list
+    return x}).catch(e=>{MF.ix=null;throw e});return MF.ix}
+function mfFile(t){const f=t.slice(0,3).join("_");return MF.T[f]||(MF.T[f]=mfGet(f).then(L=>L.map(m=>({id:m[0],n:m[1],n2:m[2],la:m[3],lo:m[4],ad:m[5],eid:m[6]||0}))).catch(e=>{delete MF.T[f];throw e}))}
+/* every masjid in the area files that touch the square of ±km around the place */
+async function mfFetch(P,km){const ix=await mfIndex(),a=km/111,b=a/Math.max(.05,Math.cos(qRad(P.lat)));
+  const T=ix.t.filter(([s,w,z])=>s<=P.lat+a&&s+z>=P.lat-a&&[-360,0,360].some(o=>w+o<=P.lon+b&&w+o+z>=P.lon-b));return (await Promise.all(T.map(mfFile))).flat()}
+/* the whole list, for Storage → ⤓ Download */
+async function mfAll(){const ix=await mfIndex(),Q=ix.t.slice();await Promise.all(Array.from({length:8},async()=>{while(Q.length)await mfGet(Q.pop().slice(0,3).join("_"))}))}
 /* — jamāʿat times — record: {n,la,lo,tz,at,t:{fajr:"05:45",dhuhr,asr,isha,jumuah (HH:MM on the masjid's clock), maghrib: minutes after sunset}} */
 function mfNow(tz){const n=new Date();try{const p={};new Intl.DateTimeFormat("en-GB",{timeZone:tz||undefined,hour:"2-digit",minute:"2-digit",hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(n).forEach(x=>p[x.type]=+x.value);
     return {m:p.hour*60+p.minute,day:new Date(p.year,p.month-1,p.day,12)}}catch(e){return {m:n.getHours()*60+n.getMinutes(),day:new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)}}}
@@ -3133,28 +3119,27 @@ function mfJamHTML(r){const sun=mfSun(r,mfNow(r.tz).day),nx=mfNext(r),old=Math.f
    <p class="small mfat${old>=30?" old":""}">${old>=30?"⚠ ":""}Noted by you ${old<1?"today":old===1?"yesterday":old+" days ago"}${old>=30?" — masjids change their times through the year, so check them again":""}</p>`}
 function mfNm(m){return m.n||"Masjid (no name on the map)"}
 function mfCard(m,P){const r=mfJam()[m.id],q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),d=mfDist(P.lat,P.lon,m.la,m.lo);
-  return `<article class="panel mfc" data-mf="${escH(m.id)}"><div class="mfh"><div><b class="mfn">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><span class="mfd"><b>${mfKmT(d)}</b><small>${mfDir(P.lat,P.lon,m.la,m.lo)}</small></span></div>
-   ${m.ad?`<p class="small mfa">${escH(m.ad)}</p>`:""}${m.eid||m.dn||m.w?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.dn?`<span>Map says: ${escH(m.dn.replace(/_/g," "))}</span>`:""}${m.w?"<span>Women’s space</span>":""}</p>`:""}
-   ${r?mfJamHTML(r):m.st?`<p class="small mfa">Service times on the map: ${escH(m.st)}</p>`:""}
+  return `<article class="panel mfc" data-mf="${escH(m.id)}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><span class="mfd"><b>${mfKmT(d)}</b><small>${mfDir(P.lat,P.lon,m.la,m.lo)}</small></span></div>
+   ${m.ad?`<p class="small mfa" dir="auto">${escH(m.ad)}</p>`:""}${m.eid?`<p class="mftg"><span>ʿĪdgāh</span></p>`:""}${r?mfJamHTML(r):""}
    <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" class="bm" data-mfe="${escH(m.id)}">${r?"✎ Edit jamāʿat times":"＋ Add jamāʿat times"}</button></div>
-   <div class="mfl"><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Search its times online</a>${m.web?`<a href="${escH(m.web)}" target="_blank" rel="noopener noreferrer">Website</a>`:""}${m.ph?`<a href="tel:${escH(m.ph.split(";")[0].replace(/[^\d+]/g,""))}">Call</a>`:""}</div></article>`}
+   <div class="mfl"><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener noreferrer">Search its times online</a></div></article>`}
+function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const mine=Object.keys(J).map(mfFind).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>!J[m.id]);
+  const mine=Object.keys(J).map(mfFind).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>!J[m.id]&&!Object.values(J).some(r=>mfSame(r,m)));
   $("mfMine").innerHTML=mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"";
-  if(!MF.L){B.innerHTML="";return}
+  if(!MF.L)return;   /* still loading, or the “Try again” message: leave it */
   const gm=`https://www.google.com/maps/search/masjid/@${P.lat.toFixed(4)},${P.lon.toFixed(4)},14z`;
-  B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid on the map within ${km} km`}</h2>${MF.note?`<p class="small">${escH(MF.note)}</p>`:""}
+  B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
-   <div class="panel small"><b>Is a masjid missing?</b><p style="margin:4px 0 8px">The list comes from OpenStreetMap, a map made by volunteers, so some masjids are not on it.</p><div class="mfl"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a><a href="https://www.openstreetmap.org/edit#map=18/${P.lat.toFixed(4)}/${P.lon.toFixed(4)}" target="_blank" rel="noopener noreferrer">Add it to OpenStreetMap</a></div></div>
-   <p class="small">Masjid data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Distances are in a straight line.</p>`;
+   <div class="panel small"><b>Is a masjid missing?</b><p style="margin:4px 0 8px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Google Maps knows more.</p><div class="mfl"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
+   <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Distances are in a straight line.</p>`;
   const b=$("mfMore");if(b)b.onclick=()=>{MF.n+=MF_PAGE;mfDraw()}}
-async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.note="";MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
-  try{const c=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=c.L;if(c.cut)MF.note=`Only the nearest ${MF_MAX} are listed.`;mfDraw()}
-  catch(e){if(tok!==MF.tok||!mfOn())return;const c=store.get("mf-cache"),cc=c&&c.k?c.k.split(",").map(Number):null;
-    if(cc&&mfDist(cc[0],cc[1],P.lat,P.lon)<=c.km+1){MF.L=c.L;MF.note=`Couldn’t reach the map service, so this is the list saved on ${new Date(c.t).toLocaleDateString()} (up to ${c.km} km around that place).`;mfDraw();return}
-    B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?"You are offline. Connect to the internet to look for masjids.":"The map service didn’t answer. It is a free server and is sometimes busy, so try again in a minute."}</p><button type="button" class="play" id="mfRetry">Try again</button> <a class="bm" style="display:inline-block;padding:10px" href="https://www.google.com/maps/search/masjid/@${P.lat.toFixed(4)},${P.lon.toFixed(4)},14z" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div>`;$("mfRetry").onclick=mfLoad}}
+async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
+  try{const L=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw()}
+  catch(e){if(tok!==MF.tok||!mfOn())return;
+    B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?"You are offline, and the list for this area is not saved on this phone yet. Connect to the internet once and it will be kept.":"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};if(!navigator.geolocation){say("This browser can’t give your location. Search for your city above.");if(quiet)mfLoad();return}
   const done=busyStart("Finding your location…");
   navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);if(mfOn())renderMosques(true)},
@@ -3167,7 +3152,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
    <div id="mfMine"></div><div id="mfList"></div>
    <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and there is no open, reliable list of them. So the app never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>
-   <p style="margin-bottom:0">To find masjids, your place rounded to about 1 km is sent to a free OpenStreetMap server run by Private.coffee. Your exact position is not sent to it; distances are worked out on your phone. “Directions” and the Google links open Google.</p></details>`;
+   <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions” and the Google links open Google.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
   v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));mfLoad()});
@@ -4417,6 +4402,8 @@ const ST_DL=[
  {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
   parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
   ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
+ {id:"mosque",em:"📍",t:"Mosque Finder list",d:"The masjids around the places you opened, or the whole world’s list (about 11 MB) for offline use.",
+  parts:[["list","Masjid list",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")]],ok:(h,n)=>n("list")>=MF_FILES,all:1,dl:()=>mfAll(),after:()=>{MF.ix=null;MF.T={}}},
  {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
@@ -4430,7 +4417,7 @@ const ST_DL=[
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
- ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["place","📍","Place, reminders, weather and masjid list",k=>/^(nz-place|qibla-loc|nt-|wx-|mf-cache)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
+ ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
     for(const r of await ca.keys()){let sz=0;try{const m=await ca.match(r);if(m){const cl=+m.headers.get("content-length");sz=m.type==="opaque"?0:(await m.blob()).size||cl||0}}catch(e){}
@@ -4540,7 +4527,7 @@ async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navi
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
 
 /* backup: export / import everything this app keeps in the browser */
-const BK_SKIP=["urj-","wx-","mf-cache"];
+const BK_SKIP=["urj-","wx-"];
 function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!BK_SKIP.some(p=>key.startsWith(p)))d[key]=localStorage.getItem(key)}}catch(e){}return d}
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};

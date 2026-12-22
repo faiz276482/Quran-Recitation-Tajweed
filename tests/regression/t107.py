@@ -16,6 +16,7 @@ SEED="""async()=>{const put=async(c,u,n)=>{const x=await caches.open(c);await x.
  await put('data-v1','/data/hadith-emb/20261219k/ar.bin',1048576);
  await put('data-v1','/data/quran-emb/20261221c/ar.bin',1048576);
  await put('data-v1','/data/surahs/1.json',2048);
+ for(let i=0;i<500;i++)await put('data-v1','/data/mosques/test/'+i+'.json',10);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/sections/1.min.json',5000);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/sections/1.min.json',5000);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari/sections/1.min.json',5000);

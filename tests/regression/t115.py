@@ -4,41 +4,47 @@ EXE=os.environ.get("CHROME_EXE") or None
 SHOT=os.environ.get("SHOT")
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 U="http://localhost:8099/"
-# 📍 Mosque Finder (#mosque-finder): list from a stubbed Overpass server, what is sent (rounded place only), shrines out / duplicates merged,
-# jamāʿat times (note, next, Friday, Maghrib after sunset, AM/PM warning, 30-day warning, remove), offline fallback, denied location, Storage + Backup.
+# 📍 Mosque Finder (#mosque-finder): the app's own list (real files around Old Delhi: every file named in the index exists, no other server is asked),
+# then a small fake list for: order, duplicates of a noted masjid after a rebuild, jamāʿat times (note, next, Friday, Maghrib after sunset, AM/PM warning,
+# 30-day warning, remove), offline message, denied location, Storage + Backup.
 LA,LO=28.65432,77.23456
-def n(i,dla,dlo,**t): return {"type":"node","id":i,"lat":LA+dla,"lon":LO+dlo,"tags":{k.replace("__",":"):v for k,v in t.items()}}
-ELS=[n(1,.002,0,amenity="place_of_worship",religion="muslim",name="मस्जिद नूर",name__en="Masjid Noor",addr__street="Test Road",denomination="sunni"),
- {"type":"way","id":2,"center":{"lat":LA+.00205,"lon":LO},"tags":{"building":"mosque"}},                                  # same masjid, mapped as a building
- n(3,-.02,0,amenity="place_of_worship",religion="muslim",name="Jama Masjid <img src=x onerror=alert(1)>",website="javascript:alert(1)"),
- n(4,.004,0,amenity="place_of_worship",religion="muslim",name="Dargah Test"),
- n(5,.004,.001,amenity="place_of_worship",religion="muslim",name="Old Tomb",historic="tomb"),
- n(6,0,.02,building="mosque"),
- n(7,.0295,0,amenity="place_of_worship",religion="muslim",name="Far Masjid")]+[n(100+i,-.01-i*.0002,.003,amenity="place_of_worship",religion="muslim",name=f"Masjid No {i}") for i in range(30)]
+IX={"n":35,"t":[[20,70,10,34],[20,80,10,1]]}
+A=[["n1","Masjid Noor","मस्जिद नूर",LA+.002,LO,"Test Road"],["n3","Jama Masjid <img src=x onerror=alert(1)>","",LA-.02,LO,""],["n6","Masjid (east)","",LA,LO+.02,""],["n7","Far Masjid","",LA+.0295,LO,""],
+ ["n8","Eidgah","",LA+.012,LO,"",1]]+[[f"m{i}",f"Masjid No {i}","",LA-.01-i*.0002,LO+.003,""] for i in range(29)]
+ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..")
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE); errs=[]; sent=[]; mode={"m":"ok"}
+    b=p.chromium.launch(executable_path=EXE); errs=[]; sent=[]; mode={"m":"real"}
     ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block",timezone_id="Asia/Kolkata",locale="en-US",geolocation={"latitude":LA,"longitude":LO},permissions=["geolocation"])
-    def ov(r):
-        sent.append(r.request.post_data or "")
-        r.fulfill(status=200 if mode["m"]=="ok" else 504,content_type="application/json",headers={"Access-Control-Allow-Origin":"*"},body=json.dumps({"elements":ELS if mode["m"]=="ok" else []}))
-    ctx.route("https://overpass.private.coffee/**",ov)
+    def mq(r):
+        u=r.request.url; sent.append(u)
+        if mode["m"]=="real": return r.continue_()
+        if mode["m"]=="bad": return r.abort()
+        r.fulfill(content_type="application/json",body=json.dumps(IX if u.endswith("index.json") else A if "20_70_10" in u else [["z","Other Masjid","",25,85,""]]))
+    ctx.route("**/data/mosques/**",mq); ctx.on("request",lambda r:other.append(r.url) if "localhost" not in r.url and not re.search(r"adhan|fonts\.|^data:|^blob:",r.url) else None); other=[]
     pg=ctx.new_page(); pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.clock.install(time=datetime.datetime(2026,12,22,8,0,tzinfo=datetime.timezone.utc)); T=lambda ms:pg.clock.run_for(ms)   # Tuesday 1:30 PM in Delhi
     pg.goto(U+"#home"); pg.wait_for_selector("a.mt[href='#mosque-finder']")
     ok("Mosque Finder" in pg.inner_text("a.mt[href='#mosque-finder']"),"home tile Mosque Finder")
     pg.click("a.mt[href='#mosque-finder']"); pg.wait_for_selector("#mfLoc")
-    ok(not sent,"nothing is sent before a place is set"); pg.click("#mfLoc"); pg.wait_for_selector("[data-mf]")
-    q=urllib.parse.unquote_plus(sent[0]); ok("28.65,77.23)" in q and "28.654" not in q and "around:3800" in q,"only the rounded place is sent, 3 km by default")
-    ids=pg.evaluate("[...document.querySelectorAll('[data-mf]')].map(e=>e.dataset.mf)")
-    ok(ids[0]=="n1" and "w2" not in ids and "n4" not in ids and "n5" not in ids and "n6" in pg.evaluate("JSON.parse(localStorage.getItem('mf-cache')).L.map(m=>m.id)"),"nearest first; duplicate merged; dargah and tomb left out")
+    ok(not sent,"nothing is fetched before a place is set"); pg.evaluate("localStorage.removeItem('wx-cache')"); other.clear(); pg.click("#mfLoc"); pg.wait_for_selector("[data-mf]")
+    src=open(ROOT+"/src/index.html",encoding="utf8").read(); V=re.search(r'MF_V="(\w+)",MF_FILES=(\d+)',src); D=f"{ROOT}/static/data/mosques/{V[1]}"; ix=json.load(open(D+"/index.json"))
+    nm=lambda t:"_".join(str(int(x)) if x==int(x) else repr(x) for x in t[:3])
+    ok(os.listdir(os.path.dirname(D))==[V[1]] and len(os.listdir(D))==int(V[2]) and all(os.path.exists(f"{D}/{nm(t)}.json") for t in ix["t"]),f"real list: one version, {V[2]} files, all named in the index")
+    ok(pg.evaluate("async v=>{const x=await (await fetch(`/data/mosques/${v}/index.json`)).json();const r=await Promise.all(x.t.map(t=>fetch(`/data/mosques/${v}/${t.slice(0,3).join('_')}.json`,{method:'HEAD'}).then(r=>r.ok)));return r.every(Boolean)}",V[1]),"…and the app’s own file names find every one")
+    k=int(pg.inner_text("#mfCnt").split()[0]); ok(k>60,f"real list: {k} masjids within 3 km of Old Delhi")
+    ok(not re.search(r"\bhotel\b|\boyo\b|church|temple",pg.inner_text("#mfList"),re.I),"…no hotels, churches or temples among them")
+    ok(not [u for u in other if "open-meteo" not in u],"no other server is asked "+str(other[:2]))
+    if SHOT: pg.screenshot(path=SHOT+"-real.png")
+    mode["m"]="ok"; pg.reload(); pg.wait_for_selector("[data-mf]")
+    ids=pg.evaluate("[...document.querySelectorAll('[data-mf]')].map(e=>e.dataset.mf)"); ok(ids[0]=="n1","nearest first"); sent.clear()
     ok(pg.inner_text("#mfCnt")=="33 masjids within 3 km" and "Far Masjid" not in pg.inner_text("#mfList"),"count within 3 km: "+pg.inner_text("#mfCnt"))
-    c=pg.inner_text("[data-mf='n1']"); ok("Masjid Noor" in c and "220 m" in c and "N" in c and "Test Road" in c and "Map says: sunni" in c,"card: name, distance, address, what the map says")
+    c=pg.inner_text("[data-mf='n1']"); ok("Masjid Noor" in c and "220 m" in c and "N" in c and "Test Road" in c and "मस्जिद नूर" in c,"card: both names, distance, address")
     ok("Next jamāʿat" not in pg.inner_text("#toolView"),"no jamāʿat time is shown until one is noted")
-    ok(pg.locator("#mfList img").count()==0 and pg.locator("a[href^='javascript']").count()==0,"map text is escaped, only http(s) websites are linked")
-    ok(f"destination={LA+.002:.5f},{LO:.5f}" in pg.get_attribute("[data-mf='n1'] a.play","href"),"Directions goes to the masjid")
+    ok(pg.locator("#mfList img").count()==0,"names are escaped")
+    ok(f"destination={LA+.002}"[:25] in pg.get_attribute("[data-mf='n1'] a.play","href"),"Directions goes to the masjid")
     ok(len(ids)==25,"25 at first"); pg.click("#mfMore"); ok(pg.locator("[data-mf]").count()==33,"Show more")
     pg.click("[data-mfkm='5']"); T(100); pg.wait_for_function("document.getElementById('mfCnt')&&document.getElementById('mfCnt').textContent.includes('5 km')")
-    ok(len(sent)==2 and pg.inner_text("#mfCnt").startswith("34"),"5 km asks again and adds the far one"); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_function("document.getElementById('mfCnt').textContent.includes('3 km')"); ok(len(sent)==2,"back to 3 km uses the saved list")
+    ok(not sent and pg.inner_text("#mfCnt").startswith("34"),"5 km adds the far one without fetching again"); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_function("document.getElementById('mfCnt').textContent.includes('3 km')")
     # jamāʿat times
     pg.click("[data-mfe='n1']"); pg.wait_for_selector("#csSheet"); pg.wait_for_function("window.adhan")
     def put(k,v): pg.fill(f"[data-mft='{k}']",v); pg.dispatch_event(f"[data-mft='{k}']","change")
@@ -54,12 +60,12 @@ with sync_playwright() as p:
     now=lambda *a:(pg.clock.set_fixed_time(datetime.datetime(*a,tzinfo=datetime.timezone.utc)),pg.evaluate("location.hash='#home'"),pg.wait_for_timeout(150),pg.evaluate("location.hash='#mosque-finder'"),pg.wait_for_selector("#mfMine .mfnx"))
     now(2026,12,22,16,0); ok("Fajr 6:15 AM tomorrow · in 8 h 45 min" in pg.inner_text("#mfMine").replace("\u202f"," "),"after ʿIshāʾ: tomorrow’s Fajr")
     now(2026,12,25,7,0); ok("Jumuʿah 1:20 PM · in 50 min" in pg.inner_text("#mfMine").replace("\u202f"," "),"Friday: Jumuʿah instead of Dhuhr")
-    mode["m"]="bad"; pg.evaluate("localStorage.setItem('mf-km','10')"); now(2027,1,25,7,0)
+    now(2027,1,25,7,0)
     ok(bool(re.search(r"⚠ Noted by you 3\d days ago",pg.inner_text("#mfMine"))),"old times are marked ⚠")
-    pg.wait_for_function("document.getElementById('mfList').textContent.includes('Couldn’t reach')",timeout=20000); ok(pg.locator("#mfList [data-mf]").count()>0,"server down: the saved list with its date")
-    pg.evaluate("localStorage.removeItem('mf-cache')"); pg.reload(); pg.wait_for_selector("#mfRetry",timeout=20000); ok("Masjid Noor" in pg.inner_text("#mfMine"),"no saved list: Try again, and noted masjids still show")
+    A[0][0]="new1"; pg.reload(); pg.wait_for_selector("#mfCnt"); ok(pg.locator(".mfn",has_text="Masjid Noor").count()==1,"a rebuilt list with a new id does not double a noted masjid"); A[0][0]="n1"
+    mode["m"]="bad"; pg.reload(); pg.wait_for_selector("#mfRetry",timeout=20000); ok("Masjid Noor" in pg.inner_text("#mfMine"),"list can’t load: Try again, and noted masjids still show")
     mode["m"]="ok"; pg.click("#mfRetry"); pg.wait_for_selector("#mfCnt"); ok(True,"Try again works")
-    pg.goto(U+"#storage"); pg.wait_for_selector("#stReset"); ok("Jamāʿat times you noted" in pg.inner_text("#toolView"),"Storage lists the noted times")
+    pg.goto(U+"#storage"); pg.wait_for_selector("#stReset"); ok("Jamāʿat times you noted" in pg.inner_text("#toolView") and "Mosque Finder list" in pg.inner_text("#toolView"),"Storage: noted times, and the list as a download")
     pg.goto(U+"#mosque-finder"); pg.wait_for_selector("[data-mfe='n1']"); pg.click("[data-mfe='n1']"); pg.click("#mfDel"); ok(pg.evaluate("localStorage.getItem('mf-jam')")=="{}" and "Next jamāʿat" not in pg.inner_text("#toolView"),"Remove these times")
     c2=b.new_context(viewport={"width":390,"height":844},service_workers="block"); p2=c2.new_page(); p2.on("pageerror",lambda e:errs.append(str(e)))
     p2.goto(U+"#mosque-finder"); p2.wait_for_selector("#mfLoc"); p2.click("#mfLoc"); p2.wait_for_function("document.getElementById('mfMsg').textContent.length>5",timeout=25000); ok("denied" in p2.inner_text("#mfMsg"),"location denied: says so")
