@@ -3133,7 +3133,7 @@ function mfLike(q,L,P){const w=mfWords(q);if(!w.length)return [];
 function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
   const el=csOpen("Suggest a missing masjid",`<label class="mfs"><b>Name of the masjid</b><input id="mfsN" type="text" autocomplete="off" maxlength="90" placeholder="Start typing the name"></label>
    <div id="mfsL" aria-live="polite"></div>
-   <label class="mfsk"><input id="mfsP" type="checkbox"> <span>I am at this masjid now: add my exact location to the report</span></label><p class="small" id="mfsM" role="status"></p>
+   <label class="mfsk"><input id="mfsP" type="checkbox"> <span>I am at this masjid now: add my exact location to the report<small>Read once, not tracked. Google receives it when the form opens.</small></span></label><p class="small" id="mfsM" role="status"></p>
    <p><a class="play mfsg" id="mfsG" target="_blank" rel="noopener noreferrer">Not listed: open the form</a></p><p class="small" style="margin:0">Opens a Google Form in English and Urdu. No account is needed. Each report is checked before a masjid is added for everyone.</p>`);
   const N=$("mfsN"),up=()=>{const q=N.value.trim(),R=mfLike(q,L,P);$("mfsG").href=mfFormURL({kind:MF_FORM.miss,name:q,loc});
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
