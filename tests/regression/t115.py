@@ -93,6 +93,16 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('nz-place',JSON.stringify({name:'London',lat:51.5,lon:-0.12,tz:'Europe/London'}))"); (pg.evaluate("location.hash='#home'"),pg.wait_for_timeout(200),pg.evaluate("location.hash='#storage'"),pg.wait_for_selector("[data-stg='mosque']")); pg.wait_for_function("!document.querySelector(\"[data-stg='mosque']\").textContent.includes('✓ Saved')")
     ok(pg.locator("[data-stg='mosque'] [data-stdl]").count()==1,"…a new place offers Download again"); pg.evaluate("localStorage.removeItem('nz-place')"); pg.evaluate("caches.delete('data-v1')"); mode["m"]="ok"
     pg.goto(U+"#mosque-finder"); pg.wait_for_selector("[data-mfe='n1']"); pg.click("[data-mfe='n1']"); pg.click("#mfDel"); ok(pg.evaluate("localStorage.getItem('mf-jam')")=="{}" and "Next jamāʿat" not in pg.inner_text("#toolView"),"Remove these times")
+    # home: beside Qibla unless the user arranged the home screen (then after their last tile)
+    def home(cfg):
+        c=b.new_context(viewport={"width":390,"height":844},service_workers="block"); q=c.new_page(); q.goto(U+"#home"); q.wait_for_selector("a.mt"); K="[...document.querySelectorAll('#hmGrid > *')].map(e=>e.matches('a.mt')?'t:'+e.getAttribute('href'):e.dataset.hs?'s:'+e.dataset.hs:'').filter(Boolean)"
+        k=[x for x in dict.fromkeys(q.evaluate(K)) if x!="t:#mosque-finder"]; q.evaluate("([k,c])=>{localStorage.setItem('home-seen',JSON.stringify({k,n:[]}));localStorage.setItem('home-cfg',JSON.stringify(c))}",[k,cfg(k)]); q.reload(); q.wait_for_selector("a.mt"); q.wait_for_timeout(300)
+        r=[x for x in q.evaluate(K) if x[0]=="t"],q.locator("a.mt.hmnw").count(); c.close(); return r
+    aq=lambda t:t.index("t:#mosque-finder")==t.index("t:#qibla")+1
+    t,n=home(lambda k:None); ok(aq(t) and n==1,"home: beside Qibla for a user who never arranged it, tagged NEW")
+    t,n=home(lambda k:{"o":k,"h":[]}); ok(aq(t),"…also when an earlier update saved the built-in order")
+    t,n=home(lambda k:{"o":[k[4]]+k[:4]+k[5:],"h":[]}); ok(t[-1]=="t:#mosque-finder","…an arranged home keeps its order, the new tile goes last")
+    t,n=home(lambda k:{"o":[],"h":["s:coffee"]}); ok(t[-1]=="t:#mosque-finder","…the same when something was hidden")
     c2=b.new_context(viewport={"width":390,"height":844},service_workers="block"); p2=c2.new_page(); p2.on("pageerror",lambda e:errs.append(str(e)))
     p2.goto(U+"#mosque-finder"); p2.wait_for_selector("#mfLoc"); p2.click("#mfLoc"); p2.wait_for_function("document.getElementById('mfMsg').textContent.length>5",timeout=25000); ok("denied" in p2.inner_text("#mfMsg"),"location denied: says so")
     print("errors",errs); ok(not errs,"no page errors"); b.close()

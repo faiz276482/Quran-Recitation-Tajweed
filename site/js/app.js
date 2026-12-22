@@ -2765,7 +2765,7 @@ function ramBanHTML(){const O=occasion();
 function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}setTimeout(ntAsk,2500)}
 /* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
    Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
-   Anything the user has not seen yet (added by an update) goes LAST in their arrangement; with nothing saved the markup order is used. — */
+   Anything the user has not seen yet (added by an update) goes LAST in their own arrangement; if they never rearranged anything, the markup order is used. — */
 const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
@@ -2780,7 +2780,7 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
   if(!HM_DEF)HM_DEF=ord.slice();return {M,ord:HM_DEF.filter(k=>M[k]).concat(ord.filter(k=>!HM_DEF.includes(k)))}}
 /* "NEW" tags. home-seen = {k:[every item the user already knows], n:[items still tagged NEW]}.
    A brand-new visitor (nothing in localStorage but the app's own start-up keys) knows everything, so no tags. A returning user from before this feature knows only
-   the HM_BASE items (what the live site had), so what an update adds is tagged. After later updates, any item not in k is tagged, placed LAST and its position saved.
+   the HM_BASE items (what the live site had), so what an update adds is tagged. After later updates, any item not in k is tagged; it takes its built-in place if the user never rearranged the home screen, else it is placed LAST and its position saved.
    The tag stays until the user opens that item once. */
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
@@ -2791,7 +2791,9 @@ function hmSeenInit(all){let S=store.get("home-seen");
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
-    if(later.length){const C=hmCfg();store.set("home-cfg",{o:hmOrder(C.o.length?C.o:all.filter(k=>!later.includes(k)),all),h:C.h})}}
+    if(later.length){const C=hmCfg(),was=all.filter(k=>!later.includes(k)),o=C.o.filter(k=>was.includes(k));
+      /* never rearranged (no saved order, or one equal to the built-in order, and nothing hidden): new items take their built-in place; otherwise they go after the user's last tile */
+      if(!C.h.length&&(!o.length||o.join()===was.join()))store.set("home-cfg",null);else store.set("home-cfg",{o:hmOrder(o.length?o:was,all),h:C.h})}}
   store.set("home-seen",S);return S}
 function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.remove("hmnw");if(S&&Array.isArray(S.n)&&S.n.includes(k)){S.n=S.n.filter(x=>x!==k);store.set("home-seen",S)}}
 function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
