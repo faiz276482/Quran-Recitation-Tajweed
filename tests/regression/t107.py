@@ -16,7 +16,6 @@ SEED="""async()=>{const put=async(c,u,n)=>{const x=await caches.open(c);await x.
  await put('data-v1','/data/hadith-emb/20261219k/ar.bin',1048576);
  await put('data-v1','/data/quran-emb/20261221c/ar.bin',1048576);
  await put('data-v1','/data/surahs/1.json',2048);
- for(let i=0;i<500;i++)await put('data-v1','/data/mosques/test/'+i+'.json',10);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/sections/1.min.json',5000);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/sections/1.min.json',5000);
  await put('hadith-v1','https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/urd-bukhari/sections/1.min.json',5000);
@@ -40,6 +39,7 @@ with sync_playwright() as p:
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
     ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
+    mq=pg.inner_text("[data-stg='mosque']"); ok("Choose your place" in mq and pg.query_selector("[data-stg='mosque'] [data-stdl]") is None,"masjid list: no place chosen → a note, nothing to download")
     # rules every download group must follow — present AND future groups (owner's rule 2026-12-21, see the comment above ST_DL)
     for G in pg.evaluate("stTest.groups()"):
         if G["keep"]: continue
