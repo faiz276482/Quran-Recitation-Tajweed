@@ -44,7 +44,10 @@ with sync_playwright() as p:
     ok(pg.locator("#mfList img").count()==0,"names are escaped")
     ok(f"destination={LA+.002}"[:25] in pg.get_attribute("[data-mf='n1'] a.play","href"),"Directions goes to the masjid")
     c8=pg.inner_text("[data-mf='n8']"); ok("ʿĪdgāh" in c8 and "Location not confirmed" in c8 and "not confirmed" not in c,"low-score masjid says “Location not confirmed”, others do not")
-    hr=pg.evaluate("[...document.querySelectorAll('[data-mf=n1] .mfl a')].map(a=>a.href)"); rp=urllib.parse.unquote_plus(hr[2])
+    h=pg.locator("[data-mf='m1']").bounding_box()["height"]; ok(h<130,f"cards are compact ({h:.0f} px)")
+    pg.click("[data-mfm='n1']"); hr=pg.evaluate("[...document.querySelectorAll('#csSheet .mfl a')].map(a=>a.href)");
+    if SHOT: pg.screenshot(path=SHOT+"-more.png")
+    pg.click("#csSheet .csdone"); rp=urllib.parse.unquote_plus(hr[2])
     ok("google.com/maps/search/Masjid%20Noor/@28.656" in hr[1],"Check on Google Maps opens the spot"); ok(rp.startswith("https://docs.google.com/forms/d/e/") and "entry.1406174989=Masjid Noor" in rp and "(ID n1)" in rp and "28.656" in rp and str(LA) not in rp,"⚑ Report: Google Form filled in with the masjid, not the user's place")
     pg.click("[data-mfnew]"); g=lambda:urllib.parse.unquote_plus(pg.get_attribute("#mfsG","href")); ok("A masjid is missing, please add it | " in g() and "28.6" not in g(),"Suggest: “missing” is chosen, no location is sent by default")
     pg.fill("#mfsN","noor masjed"); ok("Masjid Noor" in pg.inner_text("#mfsL"),"Suggest: shows a masjid that is already listed"); 
