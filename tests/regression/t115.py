@@ -34,7 +34,7 @@ with sync_playwright() as p:
     ok(any(m[1]=="Tanti Bagh Ahle Hadees Masjid" and abs(m[3]-22.5529)<.0005 and len(m)==6 for t in ix["t"] if t[0]<=22.55<t[0]+t[2] and t[1]<=88.36<t[1]+t[2] for m in json.load(open(f"{D}/{nm(t)}.json"))),"the owner's masjid (Tanti Bagh Ahle Hadees, Kolkata) is in the list")
     k=int(pg.inner_text("#mfCnt").split()[0]); ok(k>60,f"real list: {k} masjids within 3 km of Old Delhi")
     ok(not re.search(r"\bhotel\b|\boyo\b|church|temple",pg.inner_text("#mfList"),re.I),"…no hotels, churches or temples among them")
-    ok(not [u for u in other if "open-meteo" not in u],"no other server is asked "+str(other[:2]))
+    ok(not [u for u in other if "open-meteo" not in u and u!="https://hub.masjidbox.com/v1/calculation-methods"],"no other server is asked (only: does Masjidbox answer? without any place) "+str(other[:2]))
     if SHOT: pg.screenshot(path=SHOT+"-real.png")
     mode["m"]="ok"; pg.reload(); pg.wait_for_selector("[data-mf]")
     ids=pg.evaluate("[...document.querySelectorAll('[data-mf]')].map(e=>e.dataset.mf)"); ok(ids[0]=="n1","nearest first"); sent.clear()

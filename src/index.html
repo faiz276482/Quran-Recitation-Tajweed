@@ -593,7 +593,7 @@ h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .nzset label{display:grid;gap:2px;margin:4px 0}.nzset select{max-width:100%}.nzadj{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.nzadj input{width:100%;min-height:36px}
 .nzmon{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.nzmon th,.nzmon td{padding:4px 3px;border-bottom:1px solid var(--line);text-align:center}.nzmon tr.nzme td{background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
 .nzfri{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;padding:8px 10px}
-.mbb{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.mbb p{margin:4px 0}.mbb .mfj.df b{color:var(--warn)}.mbl a,#mbBox a{color:var(--acc);font-weight:600}#mbBox{margin:0 0 12px}#mbAddM:empty{display:none}.mfr{display:flex;align-items:center;gap:6px}.mfr .vt{margin:0;flex:1;min-width:0}.mfr .vt button{flex:1;min-width:0;padding:0 4px;white-space:nowrap}.mfr .bm{flex:none}#mfMsg:empty,.mfw:empty{display:none}.mfw{color:var(--warn);font-weight:600}
+.mbb{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.mbb p{margin:4px 0}.mbb .mfj.df b{color:var(--warn)}.mbl a,#mbBox a{color:var(--acc);font-weight:600}#mbBox{margin:0 0 12px}#mfAddM:empty{display:none}.mfr{display:flex;align-items:center;gap:6px}.mfr .vt{margin:0;flex:1;min-width:0}.mfr .vt button{flex:1;min-width:0;padding:0 4px;white-space:nowrap}.mfr .bm{flex:none}#mfMsg:empty,.mfw:empty{display:none}.mfw{color:var(--warn);font-weight:600}
 .mfh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.mfh>div{min-width:0;overflow-wrap:anywhere}.mfn{font-size:17px;line-height:1.3}.mfd{white-space:nowrap;color:var(--acc);font-size:15px;line-height:1.5}.panel.mfc{padding:12px 14px;margin:0 0 10px}.mfa{margin:2px 0 0;overflow-wrap:anywhere}.mfa span{font-weight:600}
 .mftg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}.mftg span{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--mute)}
 .mfi{width:1.12em;height:1.12em;vertical-align:-.18em}.mfs{display:grid;gap:6px}.mfs input{width:100%;min-height:46px;font:inherit;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink)}#csSheet .mfso{display:block;width:100%;text-align:start;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:9px 12px;margin:0 0 6px;font:inherit;cursor:pointer}.mfso small{display:block;color:var(--mute)}.mfsk{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px}.mfsk small{display:block;color:var(--mute)}.mfsk input{width:20px;height:20px;flex:none;margin:2px 0 0}.mfsg{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;text-decoration:none}#mfsM:empty{display:none}.mfhit{outline:3px solid var(--acc)}.mftg .un{color:var(--warn);border-color:currentColor}.mfnx{margin:10px 0 6px;color:var(--acc)}.mfjs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}.mfj{border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--bg)}.mfj small{display:block;color:var(--mute);font-size:12.5px}.mfj b{font-size:15px;font-variant-numeric:tabular-nums}.mfj.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}.mfat{margin:6px 0 0}.mfat.old{color:var(--warn)}
@@ -13710,10 +13710,16 @@ function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDi
 /* — Masjidbox (hub.masjidbox.com, free API) — it only ADDS times to a masjid that is already in our list; it never adds, hides or replaces one, and
    the user's own notes are never touched. Asked for ONE masjid at a time, when the user taps ＋ Jamāʿat times (quota: 300 masjids a day for all users together;
    their terms forbid sweeping the directory), with the masjid's own pin, never the user's place. MB_K is a publishable key: public by design, tied to our web address.
-   Every call goes through mbGet inside try/catch: any failure = one calm line, and everything else on the page keeps working.
+   Every call goes through mbGet inside try/catch. Owner's rule: if Masjidbox fails for any reason, NOTHING about it shows on the page (mbUp(false)): no saved times, button,
+   credit or message; the page is as it was before Masjidbox. mbCheck asks on every visit whether it answers (at most every 10 min; after a failure again after 1 min) and only then shows it.
    localStorage "mf-mb" = {our id:{id, n, d (km), tz, st, us, rep, cl, at, t:{"YYYY-MM-DD":[fajr…isha]}, j:{date:[…]}}} = this month's times of the masjids the user looked up. */
 const MB_U="https://hub.masjidbox.com/v1",MB_K="mbx_pk_live_VVVGmmKCIY9mfKE1urh9syHd1DEnRtE4sU4Q8vx67Nf",MB_MS=9000;
-const MB={wait:0,no:{}};
+const MB={wait:0,no:{},up:false,at:0,chk:null};
+function mbUp(v){if(!v)MB.at=Date.now();if(MB.up===v)return;MB.up=v;if(!mfOn())return;document.querySelectorAll("[data-mbx]").forEach(e=>e.hidden=!v);const b=$("mbBox");if(b&&!v)b.innerHTML="";mfDraw()}
+function mbCheck(){if(navigator.onLine===false){mbUp(false);return Promise.resolve(false)}
+  if(MB.chk)return MB.chk;if(MB.at&&Date.now()-MB.at<(MB.up?6e5:6e4))return Promise.resolve(MB.up);
+  return MB.chk=(async()=>{let v=false;try{const d=await mbGet("/calculation-methods");v=!!(d&&Array.isArray(d.data))}catch(e){}MB.chk=null;MB.at=Date.now();mbUp(v);if(v)mbRefresh();return v})()}
+addEventListener("offline",()=>mbUp(false));addEventListener("online",()=>{MB.at=0;if(mfOn())mbCheck()});
 function mbAll(){const J=store.get("mf-mb");return J&&typeof J==="object"&&!Array.isArray(J)?J:{}}
 function mbSet(id,r){try{const J=mbAll();if(r)J[id]=r;else delete J[id];store.set("mf-mb",J)}catch(e){}}
 async function mbGet(p){if(Date.now()<MB.wait)throw Object.assign(new Error("mb wait"),{s:429});
@@ -13749,12 +13755,12 @@ async function mbTimes(old,mid){const d=await mbGet(`/masjids/${encodeURICompone
 /* → {r} times found | {no:"match"} not there | {no:"times",r} there, without its own times | {err} */
 async function mbFind(m){try{
     const had=mbAll()[m.id];let r=had;
-    if(!r){const L=await mbGet(`/masjids/nearby?lat=${m.la}&lon=${m.lo}`),c=mbMatch(m,L&&L.data,MF.L);if(!c)return MB.no[m.id]={no:"match"};
+    if(!r){const L=await mbGet(`/masjids/nearby?lat=${m.la}&lon=${m.lo}`),c=mbMatch(m,L&&L.data,MF.L);if(!L||!Array.isArray(L.data))throw new Error("mb shape");if(!c)return MB.no[m.id]={no:"match"};
       r={n:String(c.x.name||""),d:c.d,tz:c.x.timezone||"",cl:mbURL((c.x.links||{}).claim),id:c.x.id}}
     r=await mbTimes(r,r.id);
     if(!Object.keys(r.t).length&&!Object.keys(r.j).length){mbSet(m.id,null);return MB.no[m.id]={no:"times",r}}
     mbSet(m.id,r);return {r}}
-  catch(e){if(e&&e.s===404)mbSet(m.id,null);return {err:1,s:e&&e.s}}}
+  catch(e){if(e&&e.s===404)mbSet(m.id,null);else mbUp(false);return {err:1,s:e&&e.s}}}
 function mbDay(r,n){const d=mfNow(r.tz).day,x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);return [x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"),x]}
 /* the block on a card and in the sheet: times, where they come from, Report an error and Claim (always beside the times, never in a menu) */
 function mbHTML(r,mine){try{const T=r.t[mbDay(r,0)[0]],sun=mine&&mfSun(mine,mfNow(mine.tz).day);let J=null;for(let i=0;i<7&&!J;i++)J=r.j[mbDay(r,i)[0]];if(!T&&!J)return "";
@@ -13766,27 +13772,24 @@ function mbHTML(r,mine){try{const T=r.t[mbDay(r,0)[0]],sun=mine&&mfSun(mine,mfNo
      <p class="small mbl">Listed there as <bdi>${escH(r.n)}</bdi>, ${mfKmT(r.d||0)} from this pin. ${mbLinks(r)}</p></div>`}catch(e){return ""}}
 function mbLinks(r){return [[r.rep,"Report an error"],[r.cl,"Claim this masjid"]].filter(x=>x[0]).map(([u,t])=>`<a href="${escH(u)}" target="_blank" rel="noopener">${t}</a>`).join(" · ")}
 /* in the times sheet: look this masjid up and say what came back */
-async function mbSheet(m){const B=()=>{const b=$("mbBox");return b&&b.dataset.mb===m.id?b:null},put=h=>{const b=B();if(b)b.innerHTML=h};
-  try{const c=mbAll()[m.id],fresh=c&&Date.now()-c.at<864e5&&(c.t[mbDay(c,0)[0]]||Object.keys(c.j).length),n=MB.no[m.id];
+async function mbSheet(m){const put=h=>{const b=$("mbBox");if(b&&b.dataset.mb===m.id)b.innerHTML=MB.up?h:""};
+  try{if(!await mbCheck())return;const c=mbAll()[m.id],fresh=c&&Date.now()-c.at<864e5&&(c.t[mbDay(c,0)[0]]||Object.keys(c.j).length),n=MB.no[m.id];
     if(!fresh&&!n)put(`<p class="small" role="status"><span class="spin"></span> Looking for this masjid on Masjidbox…</p>`);
-    const o=fresh?{r:c}:n||(navigator.onLine===false?{err:1,off:1}:await mbFind(m));
-    const have=o.r&&!o.no?o.r:o.err?mbAll()[m.id]:null,h=have?mbHTML(have,mfJam()[m.id]):"";
-    if(o.err)put(h+`<p class="small">${o.off?"You are offline, so Masjidbox can’t be checked now.":"Couldn’t check Masjidbox just now."} You can still note the times yourself below. <button type="button" class="bm" id="mbTry">↻ Try again</button></p>`);
-    else if(o.no==="times")put(`<p class="small">Masjidbox lists this masjid (<bdi>${escH(o.r.n)}</bdi>), but the masjid has not given its jamāʿat times there yet. ${o.r.cl?`Do you look after it? <a href="${escH(o.r.cl)}" target="_blank" rel="noopener">Claim this masjid</a>. `:""}Masjid data provided by Masjidbox.</p>`);
-    else put(h||`<p class="small">This masjid was not found on Masjidbox. You can note its times yourself below.</p>`);
-    const t=B()&&$("mbTry");if(t)t.onclick=()=>mbSheet(m);
-    if(have&&mfOn())mfDraw()}catch(e){put("")}}
+    const o=fresh?{r:c}:n||await mbFind(m);if(o.err&&o.s!==404)return;   /* failed: mbUp(false) has already cleared everything */
+    if(o.no==="times")put(`<p class="small">Masjidbox lists this masjid (<bdi>${escH(o.r.n)}</bdi>), but the masjid has not given its jamāʿat times there yet. ${o.r.cl?`Do you look after it? <a href="${escH(o.r.cl)}" target="_blank" rel="noopener">Claim this masjid</a>. `:""}Masjid data provided by Masjidbox.</p>`);
+    else put(o.r&&mbHTML(o.r,mfJam()[m.id])||`<p class="small">This masjid was not found on Masjidbox. You can note its times yourself below.</p>`);
+    if(o.r&&!o.no&&mfOn())mfDraw()}catch(e){put("")}}
 /* times already on the cards are refreshed once a day, a few at a time; if that fails the saved ones stay until the month ends */
-async function mbRefresh(){try{if(navigator.onLine===false)return;const J=mbAll(),old=Object.keys(J).filter(id=>!(Date.now()-J[id].at<864e5)||!J[id].t[mbDay(J[id],0)[0]]).slice(0,5);let ch=0;
+async function mbRefresh(){try{if(!MB.up||!MF.L)return;const J=mbAll(),old=Object.keys(J).filter(id=>!(Date.now()-J[id].at<864e5)||!J[id].t[mbDay(J[id],0)[0]]).slice(0,5);let ch=0;
     for(const id of old){const m=mfFind(id);if(!m)continue;const o=await mbFind(m);if(o.err&&o.s!==404)break;ch=1}if(ch&&mfOn())mfDraw()}catch(e){}}
 /* “Add your mosque”: their link is made at the moment of the tap, so the tab opens first (phones block a late pop-up) */
-async function mbAdd(){const M=t=>{const x=$("mbAddM");if(x)x.textContent=t};let w=null;M("");
+async function mbAdd(){const M=t=>{const x=$("mfAddM");if(x)x.textContent=t};let w=null;M("");
   try{w=window.open("","_blank");if(w)w.opener=null}catch(e){}
   try{const d=await mbGet("/referrals/link?surface=suggest"),u=mbURL(d&&d.url);if(!u)throw new Error("mb url");if(w&&!w.closed)w.location.href=u;else location.href=u}
-  catch(e){try{if(w)w.close()}catch(_){}M("Couldn’t open Masjidbox just now. Try again later, or suggest it for this app’s list below.")}}
+  catch(e){try{if(w)w.close()}catch(_){}mbUp(false);M("That page didn’t open. Use the button below instead.")}}
 function mfCard(m,P){const r=mfJam()[m.id],mb=mbAll()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
-   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${r?mfJamHTML(r):""}${mb?mbHTML(mb,r):""}
+   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${r?mfJamHTML(r):""}${mb&&MB.up?mbHTML(mb,r):""}
    <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-mfe="${id}">${r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
@@ -13802,11 +13805,11 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
-   <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off.</p><button type="button" class="mfsg" data-mbadd>＋ Add your mosque on Masjidbox</button><p class="small" id="mbAddM" role="status"></p><p style="margin:0 0 10px">Masjidbox is a free service that shares masjids and their jamāʿat times with many apps.</p><button type="button" class="mfsg" data-mfnew>＋ Suggest it for this app’s list</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
-   <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Jamāʿat times, where a masjid shares them: <a href="https://masjidbox.com" target="_blank" rel="noopener">Masjidbox</a>. Distances are in a straight line.</p>`;
+   <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Tell us and, once checked, it is added for everyone. No account is needed for this app’s list.</p>${MB.up?`<button type="button" class="mfsg" data-mbadd>＋ Add your mosque on Masjidbox</button><p style="margin:4px 0 10px">Masjidbox is a free service that shares masjids and their jamāʿat times with many apps.</p>`:""}<p class="small" id="mfAddM" role="status"></p><button type="button" class="mfsg" data-mfnew>${MB.up?"＋ Suggest it for this app’s list":"＋ Suggest a missing masjid"}</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
+   <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). ${MB.up?`Jamāʿat times, where a masjid shares them: <a href="https://masjidbox.com" target="_blank" rel="noopener">Masjidbox</a>. `:""}Distances are in a straight line.</p>`;
   const b=$("mfMore");if(b)b.onclick=()=>{MF.n+=MF_PAGE;mfDraw()}}
 async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
-  try{const L=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();mbRefresh()}
+  try{const L=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();mbCheck().then(v=>v&&mbRefresh())}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
@@ -13816,13 +13819,13 @@ function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};
     e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
       if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with the jamāʿat times you note and those shared on Masjidbox.</p>
+  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with the jamāʿat times you note<span data-mbx${MB.up?"":" hidden"}> and those shared on Masjidbox</span>.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
    ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
    <div id="mfMine"></div><div id="mfList"></div>
-   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and this app never guesses them. It shows the times you note from the masjid’s board, which stay on this phone and go into your Backup. When you tap ＋ Jamāʿat times it also asks Masjidbox whether that masjid shares its times there, and shows them beside yours, never in place of them.</p>
-   <p style="margin-bottom:0">Your location is not sent to any map service or to Masjidbox (Masjidbox gets only the masjid’s own pin, when you tap its times). The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
+   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and this app never guesses them. It shows the times you note from the masjid’s board, which stay on this phone and go into your Backup.<span data-mbx${MB.up?"":" hidden"}> When you tap ＋ Jamāʿat times it also asks Masjidbox whether that masjid shares its times there, and shows them beside yours, never in place of them.</span></p>
+   <p style="margin-bottom:0">Your location is not sent to any map service<span data-mbx${MB.up?"":" hidden"}> or to Masjidbox (Masjidbox gets only the masjid’s own pin, when you tap its times)</span>. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
   v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));mfLoad()});
