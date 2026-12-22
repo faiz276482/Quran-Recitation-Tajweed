@@ -39,6 +39,7 @@ with sync_playwright() as p:
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
     ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
+    mq=pg.inner_text("[data-stg='mosque']"); ok("Choose your place" in mq and pg.query_selector("[data-stg='mosque'] [data-stdl]") is None,"masjid list: no place chosen → a note, nothing to download")
     # rules every download group must follow — present AND future groups (owner's rule 2026-12-21, see the comment above ST_DL)
     for G in pg.evaluate("stTest.groups()"):
         if G["keep"]: continue
