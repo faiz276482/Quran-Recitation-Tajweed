@@ -1,4 +1,4 @@
-/* Tajweed Reader service worker — works offline after the first visit.
+/* Quran Tajweed Reader service worker — works offline after the first visit.
    VERSION is stamped by bump_version.py on every build, so a new build installs a fresh cache. */
 const VERSION="dev";
 const SHELL="shell-"+VERSION, DATA="data-v1", RUNTIME="runtime-v1";

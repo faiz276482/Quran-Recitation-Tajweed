@@ -394,7 +394,7 @@ const devQ=(a,q)=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return 
 function devN(){const e=document.getElementById("devN");if(e)e.textContent=DEV.log.length+" req · "+DEV.lag.length+" words"}
 function devReport(){const L=[],f=DEV.log.filter(x=>x.type==="follow"||x.type==="ptfollow"),n=(a,k)=>a.map(x=>x[k]).filter(v=>v!=null),r1=v=>Math.round(v*10)/10;
   let mic="";try{mic=micInfo()}catch(e){}let q="";try{q=chkQ()}catch(e){}
-  L.push("=== DEV METRICS · Tajweed Reader ===","when: "+new Date().toISOString(),"page: "+location.pathname+location.hash,"build: "+(document.querySelector('meta[name="app-version"]')||{}).content);
+  L.push("=== DEV METRICS · Quran Tajweed Reader ===","when: "+new Date().toISOString(),"page: "+location.pathname+location.hash,"build: "+(document.querySelector('meta[name="app-version"]')||{}).content);
   L.push("device: "+navigator.userAgent,`cores ${navigator.hardwareConcurrency||"?"} · memory ${navigator.deviceMemory||"?"} GB · screen ${screen.width}x${screen.height}@${devicePixelRatio} · crossOriginIsolated ${self.crossOriginIsolated}`);
   L.push(`checker: ${q} · engine ${typeof engineState!=="undefined"?engineState:"?"} · load ${DEV.engMs?(DEV.engMs/1000).toFixed(1)+" s":"n/a (cached/not started)"}${DEV.engMB?" · "+DEV.engMB.toFixed(1)+" MB":""}`);
   L.push("mic: "+mic+(typeof HZ!=="undefined"&&HZ.rate?" · recording "+HZ.rate+" Hz":""));
@@ -423,7 +423,7 @@ async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording
   const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
     const words=(AY[a]?AY[a].ar.split(" "):[]).slice(0,a>S.last?S.partial:undefined).map((w,k)=>({word:w,live:S.marks&&S.marks[a]&&S.marks[a][k]||null,final:S.res&&S.res[a]&&S.res[a].words[k]||null}));
     ays.push({ayah:a+1,expected_text:words.map(x=>x.word).join(" "),expected_sounds:e.ph||null,final_score:S.res&&S.res[a]?S.res[a].score:null,words})}
-  return {what:"Tajweed Reader DEV compare — expected text/sounds vs what the model heard on your recording",when:S.when,surah:S.surah,audio_seconds:+(S.pcm.length/S.rate).toFixed(2),sample_rate:S.rate,
+  return {what:"Quran Tajweed Reader DEV compare — expected text/sounds vs what the model heard on your recording",when:S.when,surah:S.surah,audio_seconds:+(S.pcm.length/S.rate).toFixed(2),sample_rate:S.rate,
     heard_sounds:h.heard,heard_times_s:h.times,ayat:ays,live_steps:DEV.log.filter(x=>x.type==="follow").slice(-80),reveal_lag_s:DEV.lag.map(x=>+x.s.toFixed(2)),report:devReport()}}
 /* the compare is prepared in the background right after each check, so “Share” can open the share sheet straight from the tap (a browser only allows it within a moment of the tap) */
 function devPrep(){const S=DEV.sess;if(!S)return;S.cmp=null;S.cmpP=devCompare().then(j=>{S.cmp=j;const n=document.getElementById("devN");if(n&&DEV.sess===S)n.textContent="compare ready ✓"}).catch(e=>{S.cmpErr=String(e&&e.message||e)})}
@@ -435,7 +435,7 @@ async function devExport(kind){const n=document.getElementById("devN"),S=DEV.ses
         if(kind==="share"){n.textContent="preparing the compare… tap Share again in a few seconds";return}   /* the share sheet must open straight from the tap */
         n.textContent="preparing the compare…";await S.cmpP;if(!S.cmp){n.textContent="compare failed: "+(S.cmpErr||"?");return}}
       files.push(new File([JSON.stringify(S.cmp,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
-    if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
+    if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Quran Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
     files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
   catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
@@ -1716,7 +1716,7 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   const AS=$("ntAyS");if(AS)AS.onchange=()=>{const C=ntCfg();C.ayS=AS.value;store.set("nt-cfg",C);ntArm()};
   const L=$("ntLead");if(L)L.onchange=()=>{const C=ntCfg();C.lead=+L.value;store.set("nt-cfg",C);ntArm()};
   for(const [id,k] of [["ntAy","ay"],["ntDu","du"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
-  const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
+  const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
 function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
   store.set("nt-ask",1);const d=document.createElement("div");d.className="ntask";
@@ -2454,12 +2454,12 @@ function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.t
   document.body.appendChild(el)}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
-async function shareIt(d){d.text=d.text.trim()+"\n\n— via Tajweed Reader";
+async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");
   if(navigator.share){try{await navigator.share({title:d.title,text:d.text,url:d.url});return}catch(e){if(e&&e.name==="AbortError")return}}
   shareSheet(d)}
 const shUrl=h=>location.origin+"/"+h;
 document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#shareB,[data-dshare],[data-hshare]");if(!t)return;e.preventDefault();e.stopPropagation();
-  if(t.id==="shareApp")return shareIt({title:"Tajweed Reader",text:"Tajweed Reader — read the whole Quran with colour-coded tajweed and your favourite qari, check your recitation from memory, authentic duʿāʾ with references, how to pray, Ḥajj & Ramaḍān guides and a zakat calculator. Free, no ads, works offline.",url:location.origin+"/"});
+  if(t.id==="shareApp")return shareIt({app:1,title:"Quran Tajweed Reader",text:"Quran Tajweed Reader — read the whole Quran with colour-coded tajweed and your favourite qari, check your recitation from memory, authentic hadith and duʿāʾ with references, prayer times, masjids near you, Ḥajj & Ramaḍān guides and a zakat calculator. Free, no ads, works offline.",url:location.origin+"/"});
   if(t.id==="shareB")return shareAyah(cur);
   if(t.dataset.dshare){const k=t.dataset.dshare;
     if(k.startsWith("q:")){const q=DQ[k.slice(2)]||{};
@@ -2475,7 +2475,7 @@ document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#share
       wAi=aiL.length>1?"🤖 Warning: both translations below (marked 🤖) were written by AI from the Arabic only; no scholar has checked them. Please verify them before relying on them.":"🤖 Warning: the "+aiL[0]+" translation below (marked 🤖) was written by AI from the Arabic only; no scholar has checked it. Please verify it before relying on it.",
       wApi="The translation"+(apiN>1?"s":"")+" below "+(apiN>1?"are":"is")+" as fetched from hadith-api (Fawaz Ahmed's open dataset); please verify the meaning.",seen={},   /* the warning goes ABOVE the first translation of its kind, not at the end */
       trs=all.map(x=>{const k=x.dataset.ai?"ai":"api",h=seen[k]?"":(seen[k]=1,(k==="ai"?wAi:wApi)+"\n");return h+(k==="ai"?"🤖 ":"")+x.textContent}).join("\n\n"),
-      aiShut=art?[...art.querySelectorAll("details.hdaid:not([open])")].map(d=>d.dataset.ail==="ur"?"Urdu":"English"):[],shutNote=aiShut.length?"(An AI-written "+aiShut.join(" and ")+" translation is available for this hadith in Tajweed Reader but is not included in this message.)":"",
+      aiShut=art?[...art.querySelectorAll("details.hdaid:not([open])")].map(d=>d.dataset.ail==="ur"?"Urdu":"English"):[],shutNote=aiShut.length?"(An AI-written "+aiShut.join(" and ")+" translation is available for this hadith in Quran Tajweed Reader but is not included in this message.)":"",
       nts=art?[...art.querySelectorAll(".hdwarn,.hdai")].filter(x=>!shut(x)&&x!==art.querySelector("p.hdsn"))   /* the first p.hdsn is already in grNote (snw) */.map(x=>x.textContent.trim()).filter(x=>x&&!x.startsWith("🤖")).join("\n"):"",
       grs=art?[...art.querySelectorAll(".hdgr span")].map(x=>x.textContent.trim()).filter(Boolean):[],snw=art&&art.querySelector("p.hdsn")?art.querySelector("p.hdsn").textContent.trim():"",grNote=grs.length?"🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: "+grs.join(" · ")+(snw?"\n"+snw:""):snw?"🏷️ "+snw:(b==="bukhari"||(b==="muslim"&&+n>92))?"🏷️ Ṣaḥīḥ — in "+HB_LABEL[b]+", accepted by the scholars of hadith (scholars' ruling"+(b==="bukhari"?", except its unconnected muʿallaq reports, which are judged one by one":"")+"). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.":(art&&art.querySelector(".djt.dj-no")&&/Not graded/.test(art.querySelector(".djt.dj-no").textContent))?"🏷️ Not graded in hadith-api.":"",ref=hLabel(b,n,art&&art.dataset.an);
     return shareIt({title:ref,text:`${ar?ar.textContent:""}\n\n${trs}${shutNote?"\n\n"+shutNote:""}${grNote?"\n\n"+grNote:""}${nts?"\n\n"+nts:""}\n— ${ref}`,url:shUrl("#hadith-"+b+"-"+n)})}
@@ -2808,6 +2808,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"10.1.0",d:"2026-12-22",pr:33,t:"The app is now called Quran Tajweed Reader",i:["One name everywhere: Quran Tajweed Reader. Nothing else changes: the web address, your bookmarks, settings and old backup files all stay the same.","Share this app: the message now has the new name and also mentions hadith, prayer times and Mosque Finder.","If the app is installed on your phone, the name under its icon can take a few days to change, or you can remove it and install it again (export a backup first, from Storage & data)."]},
  {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","The list of about 125,000 masjids worldwide is the app’s own: your location is not sent to a map service, and the areas you open work offline. Some masjids may be missing or marked “Location not confirmed”: use ⋯ → Report a mistake to correct one, or suggest a missing one, for everyone (no account needed). The app never guesses a jamāʿat time."]},
  {v:"9.1.0",d:"2026-12-21",pr:31,t:"🔊 Āyah search: listen to the translation too",i:["Find an āyah by its meaning: a new “⚙ Listen & translation” button at the top sets what ▶ Listen plays (qari, translation, or qari then translation), the translation language (English or Urdu), the Urdu translation and its audio, and the qari. They are the same settings as the Quran reader’s.","Each result now shows the Urdu translation you chose (Junagarhi or Jalandhry) and names it under the text."]},
  {v:"9.0.1",d:"2026-12-21",pr:30,t:"📜 Find an āyah by typing its Arabic",i:["Find an āyah by its meaning: type an āyah in Arabic and it now comes first with 🎯 100% “📜 Exact āyah”. Āyāt that hold your Arabic word for word come right after it.","Arabic typed on a phone keyboard (plain alif, or an Urdu keyboard’s ی ک ہ) now matches the Qurʾān’s own script, so Arabic searches find the āyah more often."]},
@@ -2902,7 +2903,7 @@ const RELEASES=[
   "Practise on duʿāʾ and hadith cards: read along or recite from memory, with live word marking and a check.",
   "Read along in hifz practice; start from any āyah; play from a chosen āyah.",
   "Fixed: long checks were slow, the Listen button sat too low, the install button always showed."]},
- {v:"1.0.0",d:"2026-12-06",pr:1,t:"Tajweed Reader — first release",i:[
+ {v:"1.0.0",d:"2026-12-06",pr:1,t:"Quran Tajweed Reader — first release",i:[
   "Quran: all 114 surahs in Madani or Indo-Pak script with colour-coded tajweed, transliteration, English and Urdu meanings and tafsīr.",
   "Listen to 12+ qāris with each word highlighted as it is recited.",
   "Recite from memory: the recitation checker runs on your phone — after each āyah (every word marked with tajweed notes) or live, word by word (hifz practice); Standard or High accuracy; recordings never leave the phone.",
@@ -4579,9 +4580,9 @@ let BK_AT=null;
 function bkMsg(t){const p=BK_AT&&BK_AT.isConnected?BK_AT:$("backup"),m=p&&p.querySelector(".bkmsg");if(m)m.textContent=t}
 function localDate(){const t=new Date(),p=n=>String(n).padStart(2,"0");return `${t.getFullYear()}-${p(t.getMonth()+1)}-${p(t.getDate())}`}
 async function bkExport(){
-  const name=`tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
+  const name=`quran-tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
   try{const f=new File([blob],name,{type:"application/json"});
-    if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
+    if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Quran Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
@@ -4590,7 +4591,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 $("bkFile").addEventListener("change",async()=>{
   const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
   let obj;try{obj=JSON.parse(await f.text())}catch(e){bkMsg("That file isn't a valid backup.");return}
-  if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){bkMsg("That file isn't a Tajweed Reader backup.");return}
+  if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){bkMsg("That file isn't a Quran Tajweed Reader backup.");return}
   const inc=obj.data,J=(v,def)=>{try{return JSON.parse(v)}catch(e){return def}},cur=k=>J(localStorage.getItem(k),null);
   try{
     for(const [k,v] of Object.entries(inc)){

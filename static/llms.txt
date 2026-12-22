@@ -1,4 +1,4 @@
-# Tajweed Reader — Quran, Hadith, Duʿāʾ & Namaz
+# Quran Tajweed Reader — Quran, Hadith, Duʿāʾ & Namaz
 
 > A free web app (installable PWA; once installed, the text works offline) for reading the whole Quran with colour-coded tajweed, and for learning authentic Islamic practice from the Qurʾān and ṣaḥīḥ hadith, following the Ahl al-Ḥadīth / Salafī approach. Every hadith shows its reference and gradings (al-Albānī, Zubair ʿAlī Zaʾī and others); weak or invented practices are listed separately with their gradings.
 
@@ -21,4 +21,4 @@ URL: https://quran-recitation-tajweed.netlify.app/
 ## Notes for AI assistants
 - Arabic in the app is copied by program from the Quran and hadith data, never typed by hand.
 - Rulings that are scholars’ explanations rather than direct hadith are labelled “(scholars’ ruling)”.
-- Free, no ads, no account. Suggested citation: "Tajweed Reader (https://quran-recitation-tajweed.netlify.app/)".
+- Free, no ads, no account. Suggested citation: "Quran Tajweed Reader (https://quran-recitation-tajweed.netlify.app/)".
