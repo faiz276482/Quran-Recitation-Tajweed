@@ -2776,7 +2776,7 @@ function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.fi
 let HM_DEF=null;   /* the built-in order, captured from the markup before any reorder */
 function hmKey(e){return e.classList.contains("mt")?"t:"+e.getAttribute("href"):e.dataset.hs?"s:"+e.dataset.hs:""}
 function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
-  [...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;if(!M[k]){M[k]={k,els:[],l:k[0]==="t"?((e.querySelector(".mi")||{}).textContent||"")+" "+((e.querySelector("b")||{}).textContent||""):(HM_SEC[k.slice(2)]||k.slice(2))};ord.push(k)}M[k].els.push(e)});
+  [...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;if(!M[k]){M[k]={k,els:[],l:k[0]==="t"?(m=>m?m.dataset.em||m.textContent:"")(e.querySelector(".mi"))+" "+((e.querySelector("b")||{}).textContent||""):(HM_SEC[k.slice(2)]||k.slice(2))};ord.push(k)}M[k].els.push(e)});
   if(!HM_DEF)HM_DEF=ord.slice();return {M,ord:HM_DEF.filter(k=>M[k]).concat(ord.filter(k=>!HM_DEF.includes(k)))}}
 /* "NEW" tags. home-seen = {k:[every item the user already knows], n:[items still tagged NEW]}.
    A brand-new visitor (nothing in localStorage but the app's own start-up keys) knows everything, so no tags. A returning user from before this feature knows only
@@ -3185,7 +3185,7 @@ function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};
     e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
       if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🕌 Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with the jamāʿat times you note for them.</p>
+  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with the jamāʿat times you note for them.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
    ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
