@@ -3,7 +3,7 @@ export default `<!doctype html><html lang="en"><meta charset="utf-8"><meta name=
 <h1>Jamāʿat times: owner</h1><p id="msg" role="status"></p><div id="app"></div>
 <script>
 const A=document.getElementById("app"),E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),W=t=>new Date(t).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}),PR=["fajr","dhuhr","asr","maghrib","isha","jumuah","jumuah2"];
-const T=(p,v)=>p==="maghrib"?"sunset + "+v+" min":String(v/60|0).padStart(2,"0")+":"+String(v%60).padStart(2,"0");let key=sessionStorage.getItem("k")||"";
+const T=(p,v)=>v===-1?"No second Jumuʿah here":p==="maghrib"?"sunset + "+v+" min":String(v/60|0).padStart(2,"0")+":"+String(v%60).padStart(2,"0");let key=sessionStorage.getItem("k")||"";
 const TXT={key:"Wrong password.",nokey:"No owner password is set yet, or it is shorter than 12 characters. Set ADMIN_KEY in Cloudflare.",many:"Too many wrong tries. Try again tomorrow.",time:"That time is outside the prayer's time.",unknown:"This masjid has no shared times yet. Add one in the app first."};
 async function api(o){document.getElementById("msg").textContent="";const r=await fetch("/admin",{method:"POST",body:JSON.stringify(Object.assign({key},o))}),j=await r.json();if(j.e){document.getElementById("msg").textContent=TXT[j.e]||"Something went wrong ("+j.e+").";if(j.e==="key"){key="";sessionStorage.removeItem("k");login()}throw j}return j}
 function login(){A.innerHTML='<form id="f"><input id="k" type="password" autocomplete="current-password" placeholder="Owner password" aria-label="Owner password"><button>Open</button></form>';document.getElementById("f").onsubmit=async e=>{e.preventDefault();key=document.getElementById("k").value;await home();sessionStorage.setItem("k",key)}}

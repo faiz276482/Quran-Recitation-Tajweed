@@ -9,6 +9,8 @@ import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
 import tzlookup from "@photostructure/tz-lookup";
 import ADMIN from "./admin.js";
 
+/* the vote “there is no second Jumuʿah here” (owner, 2026-12-23): a value like any other, so the same rules remove a false one */
+const NONE = -1;
 export const RULES = {
   need: 3,            // votes to confirm a first time
   replace: 5,         // votes to replace a confirmed time (owner, 2026-12-23)
@@ -47,7 +49,7 @@ const dayOf = (ms, tz) => { const o = parts(ms, tz); return `${o.year}-${o.month
 
 /* can this prayer's jamāʿat be at this time today? Wide on purpose (all calculation methods, both ʿAṣr views): it only stops impossible times */
 export function possible(M, p, v, now) {
-  if (!Number.isInteger(v)) return false;
+  if (!Number.isInteger(v)) return false; if (p === "jumuah2" && v === NONE) return true;
   if (p === "maghrib") return v >= 0 && v <= 30;
   if (v < 0 || v > 1439) return false;
   const o = parts(now, M.tz), date = new Date(+o.year, +o.month - 1, +o.day), at = (h, k) => {
@@ -92,8 +94,8 @@ async function count(env, id, now) {
     const G = {}; let cur = null, flips = 0;
     for (const x of V) if (x.p === p) (G[x.v] ||= { v: x.v, L: [] }).L.push(x);
     for (const x of C) if (x.p === p) { cur = x; if (x.at > now - WEEK) flips++ }
-    /* a time that was confirmed before and has been replaced: votes from before the replacement are used up. They neither contest the new time nor bring the old one back */
-    const groups = () => Object.values(G).map(g => cur && g.v !== cur.v && C.some(x => x.p === p && x.v === g.v) ? { v: g.v, L: g.L.filter(x => x.at > cur.at).map(x => ({ ...x, f: Math.max(x.f, cur.at) === x.f ? x.f : x.at })) } : g).filter(g => g.L.length)
+    /* a time that was confirmed before and has been replaced: votes from before the replacement are used up. They neither contest the new time nor bring the old one back. The same for every earlier vote once a second Jumuʿah is confirmed as false */
+    const groups = () => Object.values(G).map(g => cur && g.v !== cur.v && ((p === "jumuah2" && cur.v === NONE) || C.some(x => x.p === p && x.v === g.v)) ? { v: g.v, L: g.L.filter(x => x.at > cur.at).map(x => ({ ...x, f: Math.max(x.f, cur.at) === x.f ? x.f : x.at })) } : g).filter(g => g.L.length)
       .map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
     let all = groups();
     const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
@@ -181,8 +183,8 @@ async function vote(env, b, net, now) {
   const M = await masjid(env, b);
   if (!open(M, now)) throw new Err(423, "locked", { r: rec(M) });
   /* jumuah2 = the second Jumuʿah jamāʿat: always later than the first one (the one sent with it, or the confirmed one) */
-  const j1 = T.find(x => x[0] === "jumuah")?.[1] ?? JSON.parse(M.pub).jumuah?.c?.[0];
-  const bad = T.filter(([p, v]) => !possible(M, p, v, now) || (p === "jumuah2" && j1 != null && v <= j1)).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
+  const pub = JSON.parse(M.pub), j1 = T.find(x => x[0] === "jumuah")?.[1] ?? pub.jumuah?.c?.[0];
+  const bad = T.filter(([p, v]) => !possible(M, p, v, now) || (p === "jumuah2" && (v === NONE ? !pub.jumuah2 : j1 != null && v <= j1))).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
   if (!good.length) throw new Err(422, "time", { bad });
   /* counted in one step (many requests at once cannot slip through) and not in the votes (deleting them does not reset it) */
   if (!await env.DB.prepare("SELECT 1 FROM vote WHERE d=? AND m=? AND at>?").bind(d, M.id, now - 864e5).first()) await use(env, "m" + d, day, 1, RULES.masjids, "masjids");
