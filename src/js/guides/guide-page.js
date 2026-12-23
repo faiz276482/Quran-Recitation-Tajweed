@@ -23,6 +23,6 @@ function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:(
    <div class="dbar"><button class="play" id="dPlayAll">▶ Play all</button></div>`;
   v.querySelectorAll("details[data-dk]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const b=d.querySelector(".dbody");if(!b.innerHTML)b.innerHTML=dCard(d.dataset.dk,id);refLinks(b)}}));
   $("dPlayAll").onclick=()=>dPlayAll(s);dAudioBind(v);refLinks(v);
-  if(open){const el=$("dli-"+open);el&&setTimeout(()=>{el.scrollIntoView({block:"start"});el.classList.add("duhl");setTimeout(()=>el.classList.remove("duhl"),2500)},60)}else scrollTo(0,0)}
+  if(open){const el=$("dli-"+open);el&&setTimeout(()=>flashAt(el),60)}else scrollTo(0,0)}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.textContent=f.dataset.lbl?(s.has(k)?"★ Bookmarked":"☆ Bookmark this section"):s.has(k)?"★":"☆";f.classList.toggle("on",s.has(k));if(f.dataset.lbl)f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});

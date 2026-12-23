@@ -35,7 +35,7 @@ function hjAdjHTML(id){return `<label class="small" style="display:block;margin-
 function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
   let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
   const mn=(HJ_MON[m-1]||"").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g,"");
-  return "https://www.google.com/search?q="+encodeURIComponent((city+" "+mn+" "+y+" moon sighting announcement").trim())}
+  return googleURL((city+" "+mn+" "+y+" moon sighting announcement").trim())}
 function hjGoogleHTML(){return `<a class="bm" data-hjg href="${hjSearchURL()}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;text-decoration:none">🔎 Search Google for the local moon-sighting news</a><p class="small" style="margin:4px 0 0">Opens Google in your browser with your city and the month; the app sends nothing. Then come back and set the adjustment above to match.</p>`}
 const HJG={back:false};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-hjg]"))HJG.back=true});

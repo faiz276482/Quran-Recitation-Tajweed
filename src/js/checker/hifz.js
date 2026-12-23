@@ -122,12 +122,10 @@ function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove
 function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
 /* after a recording stopped at its 10-āyah limit: offer to carry on with the next āyāt */
-function hzAskContinue(first){const old=$("hzCont");if(old)old.remove();const done=HZ.ay-first,left=AY.length-HZ.ay;
-  const el=document.createElement("div");el.id="hzCont";el.setAttribute("role","dialog");el.setAttribute("aria-label","Continue reciting?");
-  el.innerHTML=`<div class="hzc"><b>✅ ${done} āyāt checked</b><p class="small" style="margin:6px 0 12px">${left} more āyāt in this sūrah. Continue reciting from āyah ${HZ.ay+1}?</p>
-   <button class="hzcgo">🎙 Continue from āyah ${HZ.ay+1}</button><button class="hzcno">Review first</button></div>`;
-  el.addEventListener("click",e=>{if(e.target.closest(".hzcgo")){el.remove();HZ.next=HZ.ay;hzStart()}else if(e.target.closest(".hzcno")||e.target===el)el.remove()});
-  document.body.appendChild(el);el.querySelector(".hzcgo").focus()}
+function hzAskContinue(first){const done=HZ.ay-first,left=AY.length-HZ.ay;
+  const el=popUp("hzCont","Continue reciting?",`<div class="hzc"><b>✅ ${done} āyāt checked</b><p class="small" style="margin:6px 0 12px">${left} more āyāt in this sūrah. Continue reciting from āyah ${HZ.ay+1}?</p>
+   <button class="hzcgo">🎙 Continue from āyah ${HZ.ay+1}</button><button class="hzcno">Review first</button></div>`,{close:".hzcno,.hzcgo"});
+  el.querySelector(".hzcgo").addEventListener("click",()=>{HZ.next=HZ.ay;hzStart()});el.querySelector(".hzcgo").focus()}
 function hzEnding(msg){HZ.ending={msg,t:performance.now()};HZ.gap=300;hzState("Finish the word — stopping when you pause…","")}
 function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);if(n<Math.ceil(sec*50)+10)return false;
   const e=rmsOf(hzSegRange(HZ.len-n*F,HZ.len),F,2);

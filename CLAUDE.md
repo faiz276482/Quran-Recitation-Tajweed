@@ -88,7 +88,9 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | A meaning-search page | `sr…(S)` (`srRun`, `srMore`, `srIndex`, `srStop`, `srMount`, `srHist…`, `srQuery`), S = `HSS` / `QSS` | `src/js/search/search-page.js` |
 | Home sheet, now-playing bar, guide cards | `hmSheet`, `nowBar`, `pilCards` / `pilBind` | `home/releases.js`, `dua/dua-player.js`, `guides/pillars.js` |
 | A hadith patch file | `hPatch(set, dir, out, book)` | `src/js/hadith/sources.js` |
-| Small things | `pressed(buttons, isOn)`, `sureTap(btn, msg)`, `tickBox`, `saveFile`, `nzPut(key, value)`; saved settings only through `store.get` / `store.set` | `src/js/app/helpers.js` |
+| Any pop-up over the page; “are you sure?” | `popUp(id, label, html, {cls, close})`; `colAsk(title, text, okLabel, fn)`, never `confirm()` (only the vote delete inside the jamāʿat sheet keeps it: `colAsk` would replace that sheet) | `src/js/app/helpers.js`; `collections/collection-page.js` |
+| Search links | `dorarURL(words)`, `googleURL(words)` | `src/js/app/helpers.js` |
+| Small things | `flashAt(el)`, `pressed(buttons, isOn)`, `sureTap(btn, msg)`, `tickBox`, `saveFile`, `nzPut(key, value)`; saved settings only through `store.get` / `store.set` | `src/js/app/helpers.js` |
 | Show one page and hide the others | `onlyView(id)`, list `TL_VIEWS` | `app/routes.js`, `tools/hijri.js` |
 | An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)` | `reader/full-surah.js` |
 | Keep saved files; redraw the reader | `keepData()`; `rdRedraw()` | `loading.js`; `reader/translation-audio.js` |

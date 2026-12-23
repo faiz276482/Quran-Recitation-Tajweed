@@ -1,11 +1,6 @@
 /* the ONE settings sheet (#csSheet) and its rows. Every ⚙ in the app opens it with csOpen(title, rows); a row used on more than one
    screen is written here once. csBind(el) makes all shared rows work. */
-function csOpen(title,rows){const old=$("csSheet");if(old)old.remove();
-  const el=document.createElement("div");el.id="csSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
-  el.innerHTML=`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`;
-  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-csx]"))el.remove()});
-  const esc=e=>{if(e.key==="Escape"||!el.isConnected){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);
-  document.body.appendChild(el);return el}
+function csOpen(title,rows){return popUp("csSheet",title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
 function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;

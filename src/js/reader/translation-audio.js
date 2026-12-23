@@ -14,8 +14,9 @@ let UR_TR=store.get("ur-tr")==="jl"?"jl":"jg",UR_AU=store.get("ur-au")==="tts"?"
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
   if(UR_TR==="jl"){if(URJL[SUR])return [URJL[SUR][i]||"","Fateh Muhammad Jalandhry"];loadJL(SUR)}
   return [TR.ur[SUR]?TR.ur[SUR][i]:"","Muhammad Junagarhi"]}
-function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
-  fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{URJL[n]=a;if(SUR===n&&LANG==="ur"&&UR_TR==="jl"){rdRedraw()}}).catch(()=>{URJL["p"+n]=0})}
+/* Jalandhry's text of sūrah n, fetched once (null when it can't be loaded; then it is tried again next time) */
+function jlGet(n){return URJL["p"+n]||(URJL["p"+n]=fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>URJL[n]=a).catch(()=>{delete URJL["p"+n];return null}))}
+function loadJL(n){if(!URJL["p"+n])jlGet(n).then(a=>{if(a&&SUR===n&&LANG==="ur"&&UR_TR==="jl")rdRedraw()})}
 function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();rdRedraw()}
 function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
 try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}

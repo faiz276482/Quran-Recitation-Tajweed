@@ -12,9 +12,10 @@ function mfNext(r){const N=mfNow(r.tz),sun=mfSun(r,N.day),pick=(day,after)=>{con
   const a=pick(N.day,N.m);if(a)return Object.assign(a,{in:a.m-N.m});
   const t=pick(new Date(N.day.getFullYear(),N.day.getMonth(),N.day.getDate()+1,12),0);return t?Object.assign(t,{in:t.m+1440-N.m,tom:1}):null}
 function mfIn(n){return n<1?"now":"in "+(n>=60?Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":""):n+" min")}
+const mfNxHTML=(nx,more="")=>nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}${more}</p>`:"";
 function mfJamHTML(r){const sun=mfSun(r,mfNow(r.tz).day),nx=mfNext(r),old=Math.floor((Date.now()-r.at)/864e5);
   const cells=MF_P.filter(([k])=>k==="maghrib"?typeof r.t.maghrib==="number":r.t[k]).map(([k,l])=>{const m=mfAt(r,k,sun);return `<span class="mfj${nx&&nx.k===k?" on":""}"><small>${l}</small><b>${m!=null?mfClock(m):r.t.maghrib?`sunset + ${r.t.maghrib} min`:"at sunset"}</b></span>`}).join("");
-  return `${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}</p>`:""}<div class="mfjs">${cells}</div>
+  return `${mfNxHTML(nx)}<div class="mfjs">${cells}</div>
    <p class="small mfat${old>=30?" old":""}">${old>=30?"⚠ ":""}Noted by you ${old<1?"today":old===1?"yesterday":old+" days ago"}${old>=30?" — masjids change their times through the year, so check them again":""}</p>`}
 function mfNm(m){return m.n||"Masjid (no name on the map)"}
 /* links: the same spot on Google Maps, and the owner's Google Form (“Mosque Finder reports”, no account needed) with the masjid's public details filled in.
@@ -44,7 +45,7 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
     navigator.geolocation.getCurrentPosition(p=>{if(!c.isConnected||!c.checked)return;loc=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;M(`✓ Your location will be in the form (accurate to about ${Math.round(p.coords.accuracy)} m).`);up()},
       ()=>{if(!c.isConnected)return;c.checked=false;M("Couldn’t get your location. You can paste a Google Maps link in the form.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
-function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("mfhit");setTimeout(()=>c.classList.remove("mfhit"),2500)}return c};
+function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c)flashAt(c,"mfhit","center");return c};
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
   if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
@@ -54,8 +55,8 @@ function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=es
    <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"🕌 Jamāʿat times":"＋ Jamāʿat times":r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
-  const q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
-  csOpen(mfNm(m),`<div class="mfl">${row("https://www.google.com/search?q="+q,"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
+  csOpen(mfNm(m),`<div class="mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);

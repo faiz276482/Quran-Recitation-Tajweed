@@ -33,7 +33,7 @@ function qssRun(){return srRun(QSS,{aria:"Searching the Qurʾān",empty:"Type a 
   tell:(m,ms,s)=>(ms?`No āyah has the word${s} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it."})}
 /* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Junagarhi; the sūrah file is the reader's own */
 /* the Urdu shown (and read by the phone voice) follows Settings → Urdu translation, shared with the reader (UR_TR); its name is shown */
-async function qssUr(s,a){if(UR_TR==="jl"){if(!URJL[s])try{const r=await fetch(`/data/ur-jalandhry/${s}.json`);if(r.ok)URJL[s]=await r.json()}catch(e){}
+async function qssUr(s,a){if(UR_TR==="jl"){await jlGet(s);
     if(URJL[s])return [URJL[s][a-1]||"","Fateh Muhammad Jalandhry"]}
   return [TR.ur[s]?TR.ur[s][a-1]:"","Muhammad Junagarhi"]}
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;const [ur,urN]=await qssUr(s,a);return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur,urN}}

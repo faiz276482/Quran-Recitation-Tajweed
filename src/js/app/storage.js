@@ -81,7 +81,9 @@ function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
 const ST_TABNOTE="Only the installed app can save this. A browser tab may delete saved files when the phone runs low on space, so the app saves it only after you add it to your home screen.";
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-stinst]")){try{installApp()}catch(x){}}});
-function stOk(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.ok(has,cnt,H)}
+/* what ok / allOk are asked with: is a part saved, how many files, is another group's part saved */
+const stHave=(G,L)=>[k=>stSum(L,G.id,k).n>0,k=>stSum(L,G.id,k).n,(g,k)=>stSum(L,g,k).n>0];
+function stOk(G,L){return G.ok(...stHave(G,L))}
 function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
@@ -111,7 +113,7 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   bkInfo();stUsage(null);stDraw()}
 /* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
    another; the counterpart of “Reset the whole app”, which clears everything generically */
-function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
+function stAllOk(G,L){return G.allOk?G.allOk(...stHave(G,L)):stOk(G,L)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
 function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
 async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
   ldSay(M,"Checking what is missing…");let L=[];try{L=await stScan()}catch(e){}ST.scan=L;

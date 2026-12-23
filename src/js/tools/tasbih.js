@@ -61,7 +61,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
-  if(a==="rtotal"){if(confirm("Reset the total count to 0?")){tsbPush();S.total=0;tsbSave();tsbUpd()}return}
+  if(a==="rtotal"){colAsk("Reset the total?","The total count goes back to 0.","Reset",()=>{tsbPush();S.total=0;tsbSave();tsbUpd()});return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}

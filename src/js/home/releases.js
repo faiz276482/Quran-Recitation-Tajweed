@@ -116,10 +116,7 @@ const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
 /* a big sheet over the home screen (What's new, Customize home): title, Done button (#done), closes on Done, outside tap or Esc */
-function hmSheet(id,label,title,done,html){let sh=$(id);if(sh)sh.remove();sh=document.createElement("div");sh.id=id;sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="${label}"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`;document.body.appendChild(sh);
-  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
-  sh.addEventListener("click",e=>{if(e.target===sh||e.target.id===done)close()});return sh}
+function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
 function relOpen(){const seen=store.get("rel-seen");
   hmSheet("relSheet","What’s new","📣 What’s new","relDone",`
    <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>

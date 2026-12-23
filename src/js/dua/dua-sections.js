@@ -172,7 +172,7 @@ function dTitle(k){if(k.startsWith("s:")){const s=DSEC.find(x=>x.id===k.slice(2)
 function dSecOf(k){return DSEC.find(s=>s.items&&s.items.includes(k))}
 function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
   <div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button><button class="bm" data-dshare="q:${id}">📤 Share</button><button class="bm" data-dset>⚙ Settings</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>
-  <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
+  <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="${dorarURL(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
@@ -181,7 +181,7 @@ function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]
 function dCard(k,sec){if(k.startsWith("q:"))return dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
   let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);
   if(x.src==="hisn")h=h.replace('<p class="small nzref">','<p class="small nzref">Wording as in Ḥiṣn al-Muslim · ');
-  if(!x.grades||!x.grades.length){if(/al-Albānī \(|per al-Albānī/.test(x.ref)&&!/Muslim|al-Bukhārī/.test(x.ref))h=h.replace('</p><div','</p><div').replace(/(<p class="small nzref">[^]*?)(<\/p>)/,`$1 · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(x.ar.split(" ").slice(0,6).join(" "))}" target="_blank" rel="noopener">verify on Dorar ↗</a>$2`)}
+  if(!x.grades||!x.grades.length){if(/al-Albānī \(|per al-Albānī/.test(x.ref)&&!/Muslim|al-Bukhārī/.test(x.ref))h=h.replace('</p><div','</p><div').replace(/(<p class="small nzref">[^]*?)(<\/p>)/,`$1 · <a href="${dorarURL(x.ar.split(" ").slice(0,6).join(" "))}" target="_blank" rel="noopener">verify on Dorar ↗</a>$2`)}
   return h}
 const ICO={sujud:`<svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg>`};function emH(e){return e&&e.startsWith("svg:")?(ICO[e.slice(4)]||""):e}
 function renderDua(){const v=$("duaView"),h=location.hash;let m;

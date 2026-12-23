@@ -1,14 +1,13 @@
 /* one note when the source dataset has no Arabic / English / Urdu text for an entry, with Google searches to find it elsewhere */
-const hGg=x=>"https://www.google.com/search?q="+encodeURIComponent(x);
 /* a link to search this hadith's Arabic words on Dorar (only when the card has Arabic) */
-const hDorA=h=>{const q=(h.text||"").trim()?dorarQuery(h.text):"";return q?` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 Search on Dorar ↗</a>`:""};
-const hGradeLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the grade: <a href="${hGg(hLabel(b,h.hadithnumber,h.arabicnumber)+" hadith grade darajah")}" target="_blank" rel="noopener">on Google ↗</a>${hDorA(h)}</p>`;
-const hTextLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the text: <a href="${hGg(hLabel(b,h.hadithnumber,h.arabicnumber)+" sunnah.com")}" target="_blank" rel="noopener">this hadith on Google ↗</a>${hDorA(h)}</p>`;
+const hDorA=h=>{const q=(h.text||"").trim()?dorarQuery(h.text):"";return q?` · <a href="${dorarURL(q)}" target="_blank" rel="noopener">🔎 Search on Dorar ↗</a>`:""};
+const hGradeLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the grade: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" hadith grade darajah")}" target="_blank" rel="noopener">on Google ↗</a>${hDorA(h)}</p>`;
+const hTextLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the text: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" sunnah.com")}" target="_blank" rel="noopener">this hadith on Google ↗</a>${hDorA(h)}</p>`;
 function hMissing(b,h,ex,ux,showEn,showUr,badEn,ai){const noAr=!(h.text||"").trim(),mEn=showEn&&!ex,mUr=showUr&&!ux;if(!noAr&&!mEn&&!mUr&&!ai)return "";
   const L=[noAr&&"Arabic",mEn&&!badEn&&"English",mUr&&"Urdu"].filter(Boolean),all=noAr&&(!showEn||mEn)&&(!showUr||mUr);
   let note=!L.length?"":all?"This entry has no text in the source dataset (hadith-api).":`The source dataset (hadith-api) has no ${L.join(" / ")} text for this entry.`;
   if(badEn)note=(note?note+" ":"")+"The English in the source dataset (hadith-api) for this entry belongs to a different passage, so it is hidden here.";
-  const bk=(HBOOKS[b]&&HBOOKS[b].name)||b,q=h.reference&&h.reference.book!=null?`${bk} book ${h.reference.book} hadith ${h.reference.hadith}`:`${bk} ${h.hadithnumber}`,g=x=>"https://www.google.com/search?q="+encodeURIComponent(x);
+  const bk=(HBOOKS[b]&&HBOOKS[b].name)||b,q=h.reference&&h.reference.book!=null?`${bk} book ${h.reference.book} hadith ${h.reference.hadith}`:`${bk} ${h.hadithnumber}`,g=googleURL;
   const lab=hLabel(b,h.hadithnumber,h.arabicnumber),qs=h.reference&&h.reference.book!=null?`${lab} or ${q}`:q,links=[];
   if(!noAr&&!ai){if(mEn)links.push(`<a href="${gTrUrl(h.text,"en")}" target="_blank" rel="noopener">English translation ↗</a>`);if(mUr)links.push(`<a href="${gTrUrl(h.text,"ur")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`)}
   else{links.push(`<a href="${g(qs)}" target="_blank" rel="noopener">this hadith ↗</a>`);if(showEn||!showUr)links.push(`<a href="${g(qs+" in english translation")}" target="_blank" rel="noopener">English translation ↗</a>`);if(showUr)links.push(`<a href="${g(qs+" in urdu translation")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`);links.push(b==="malik"&&h.reference&&h.reference.book!=null?`<a href="https://sunnah.com/malik/${encodeURIComponent(h.reference.book)}/${encodeURIComponent(h.reference.hadith)}" target="_blank" rel="noopener">open on Sunnah.com ↗</a>`:`<a href="${g(q+" site:sunnah.com")}" target="_blank" rel="noopener">on sunnah.com ↗</a>`)}
