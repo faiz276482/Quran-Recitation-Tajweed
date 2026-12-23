@@ -13,12 +13,14 @@ function colSync(c){if(!Array.isArray(c.items))c.items=(c.s||[]).map(s=>({s,r:1}
     if(!x.u)x.u=colUid();x.g=1;x.name=String(x.name||"Group").slice(0,40);x.r=colR(x.r);x.items=(Array.isArray(x.items)?x.items:[]).filter(okLeaf).map(leaf);return x});
   c.s=[...new Set(colLeaves(c).filter(x=>!x.a).map(x=>x.s))].sort((a,b)=>a-b)}
 COLS.forEach(colSync);
-function saveCols(){COLS.forEach(colSync);try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
+function saveCols(){COLS.forEach(colSync);store.set("collections",COLS)}
 const colHasSurah=(c,n)=>colLeaves(c).some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>colLeaves(c).some(x=>x.s===s&&x.a===a&&!x.e);
 function colAddSurah(c,n){if(!colHasSurah(c,n))c.items.push({u:colUid(),s:n,r:1})}
-function colDelSurah(c,n){const k=x=>!(x.s===n&&!x.a);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+/* drop what hit(x) names, inside groups too */
+function colDrop(c,hit){const k=x=>!hit(x);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelSurah(c,n){colDrop(c,x=>x.s===n&&!x.a)}
 function colAddAyah(c,s,a){if(!colHasAyah(c,s,a))c.items.push({u:colUid(),s,a,r:1})}
-function colDelAyah(c,s,a){const k=x=>!(x.s===s&&x.a===a&&!x.e);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelAyah(c,s,a){colDrop(c,x=>x.s===s&&x.a===a&&!x.e)}
 function isBM(s,a){return BMS.some(b=>b.s===s&&b.a===a)}
 function getNote(s,a){const b=BMS.find(b=>b.s===s&&b.a===a);return b&&b.n||""}
 function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&b.a===a);if(!b){if(!txt)return;b={s,a,t:Date.now()};BMS.push(b)}if(txt)b.n=txt;else delete b.n;saveBM()}

@@ -78,11 +78,10 @@ async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)r
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
-function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};if(!navigator.geolocation){say("This browser can’t give your location. Search for your city above.");if(quiet)mfLoad();return}
-  const done=busyStart("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);if(mfOn())renderMosques(true)},
-    e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
-      if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
+async function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};let why="",code;
+  const L=await askLocation({say:(t,c)=>{if(c==null)return;why=t;code=c},age:6e4,fine:true,here:true});if(!mfOn())return;if(L){renderMosques(true);return}
+  if(code!==2&&code!==3)why+=" You can also search for your city above.";
+  say(quiet&&nzPlace()&&code?"Couldn’t update your location, so this uses your last known one.":why);if(quiet&&(nzPlace()||!code))mfLoad()}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>

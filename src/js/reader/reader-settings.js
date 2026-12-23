@@ -22,16 +22,16 @@ $("prevA").addEventListener("click",()=>goAyah(-1));$("nextA").addEventListener(
 updPN();
 
 /* script switch: Madani (tajweed colours) / Indo-Pak */
-function setScript(v){SCRIPT=v;try{localStorage.setItem("script",JSON.stringify(v))}catch(e){}
+function setScript(v){SCRIPT=v;store.set("script",v);
   document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===v));
-  show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
-$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;try{localStorage.setItem("tanzil",JSON.stringify(TZON))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
+  rdRedraw();}
+$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;store.set("tanzil",TZON);rdRedraw()});
 let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false,SHLG=store.get("showLg")!==false;
 function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN;$("lgShowT").checked=SHLG}
 $("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set("showTr",SHTR);applyShow()});
 $("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});
 $("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set("showLg",SHLG);applyShow()});applyShow();
-$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
+$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;store.set("colours",COLOURS);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   csBind(csOpen("Settings · "+sec,csScript()+csAudio()+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
@@ -65,7 +65,7 @@ show(cur);
 /* translation switch + translation audio */
 function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}catch(e){}
   document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===v));
-  stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
+  stopTr();rdRedraw();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
 document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
 $("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}

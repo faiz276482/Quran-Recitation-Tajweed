@@ -87,10 +87,14 @@ function kwSkel(w) {
   return k.length >= 3 && k !== w0 ? "~" + k : null; // a word already bare letters (بسم of Bismillāh) gets no root term
 }
 /* kw.txt = terms (one per line), kw.bin = per term varint(count) + varint gaps of hadith positions */
+/* reads the packed numbers of kw.bin one after another, from byte o */
+function reader(b, o) { const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; }; rd.at = () => o; return rd; }
+/* every hadith / āyah position of the term stored at byte at */
+function eachPos(b, at, f) { const rd = reader(b, at), cnt = rd(); let i = -1; for (let k = 0; k < cnt; k++) { i += rd() + 1; f(i); } }
 function kwInit(txt, bin) {
   const T = new TextDecoder().decode(txt).split("\n"), b = new Uint8Array(bin), map = new Map();
-  let o = 0; const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; };
-  for (const t of T) { const at = o, cnt = rd(); map.set(t, [at, cnt]); for (let k = 0; k < cnt; k++) { while (b[o++] & 128); } }
+  const rd = reader(b, 0);
+  for (const t of T) { const at = rd.at(), cnt = rd(); map.set(t, [at, cnt]); for (let k = 0; k < cnt; k++) rd(); }
   return { map, b };
 }
 function kwScore(q, N) {
@@ -98,8 +102,7 @@ function kwScore(q, N) {
   let tot = 0;
   const add = (t, w) => {
     const [at, cnt] = map.get(t), idf = Math.log(1 + (N - cnt + 0.5) / (cnt + 0.5));
-    let o = at; const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; };
-    rd(); let i = -1; for (let k = 0; k < cnt; k++) { i += rd() + 1; sc[i] += w * idf; }
+    eachPos(b, at, i => { sc[i] += w * idf; });
     return idf;
   };
   for (const t of qt) tot += add(t, 1);
@@ -115,8 +118,7 @@ function kwScore(q, N) {
 function kwPost(t, P, X) {
   if (P.has(t)) return P.get(t);
   const { map, b } = X, [at, cnt] = map.get(t), out = new Set();
-  let o = at; const rd = () => { let n = 0, s = 0, x; do { x = b[o++]; n += (x & 127) * 2 ** s; s += 7; } while (x & 128); return n; };
-  rd(); let i = -1; for (let k = 0; k < cnt; k++) { i += rd() + 1; out.add(i); }
+  eachPos(b, at, i => out.add(i));
   P.set(t, out); return out;
 }
 function kwCover(q, X) {

@@ -25,11 +25,8 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
   $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
-function qLocate(force){return new Promise(res=>{if(!navigator.geolocation){$("qMsg").textContent="This browser can’t give your location.";return res(false)}
-  $("qMsg").textContent="Finding your location…";const done=busyStart("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();const la=p.coords.latitude,lo=p.coords.longitude;store.set("qibla-loc",[la,lo,Date.now()]);qSetLoc(la,lo);if(!QB.got)$("qMsg").textContent="Location found.";res(true)},
-    e=>{done();$("qMsg").textContent=e.code===1?"Location permission was denied — allow location for this site in your browser settings, then tap 📍 again.":"Couldn’t get your location — check that location is on, then tap 📍 again.";res(false)},
-    {enableHighAccuracy:false,timeout:20000,maximumAge:force?0:6*3600e3})})}
+async function qLocate(force){const L=await askLocation({say:t=>{$("qMsg").textContent=t},age:force?0:6*3600e3});if(!L)return false;
+  qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
   if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
   else if((e.absolute||e.type==="deviceorientationabsolute")&&e.alpha!=null)h=(360-e.alpha)%360;

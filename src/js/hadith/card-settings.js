@@ -29,7 +29,7 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   const lg=t.closest("[data-htt]");if(lg){hTrSet(lg.dataset.htt,!HTR[lg.dataset.htt]);hRefresh();try{offRefresh()}catch(e){}return}
   if(t.id==="hdRetry"){renderHadith();return}
   if(t.id==="hssGo"){hssRun();return}
-  if(t.id==="hssMore"){hssMore(10);return}
+  if(t.id==="hssMore"){srMore(HSS,10);return}
   if(t.id==="hdGo"){const v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}location.hash=h;return}location.hash=`#hadith-${b}-${v}`;return}
   const hb=t.closest("[data-hbm]");if(hb){const [b,ns]=hb.dataset.hbm.split("|"),n=+ns,x=hbGet(b,n);
     if(x){if(x.note&&!hb.dataset.sure){hb.dataset.sure=1;hb.textContent="Tap again — removes the note too";return}HBM=HBM.filter(y=>y!==x)}

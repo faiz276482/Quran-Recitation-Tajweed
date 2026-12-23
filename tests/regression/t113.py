@@ -46,7 +46,7 @@ with sync_playwright() as p:
     r=run(pg,"patience",sur="2"); ok(r and all(x.startswith("2:") for x in r),"sūrah filter: only Sūrah al-Baqarah "+str(r[:3]))
     pg.click("#qssH summary"); h=pg.inner_text("#qssH")
     ok("Search history (4)" in h and "patience" in h and "Baqarah" in h,"history keeps the searches (with the sūrah filter)")
-    pg.click("[data-qh='1']"); pg.wait_for_timeout(300)
+    pg.click("[data-hh='1']"); pg.wait_for_timeout(300)
     pg.wait_for_function("document.getElementById('jov').classList.contains('hide') && document.querySelector('#qssR .qsc')",timeout=600000)
     ok(pg.input_value("#qssQ")==" ".join(w[6:11]) and pg.evaluate("document.querySelector('#qssR .qsc').dataset.s")=="13","history entry fills the box and searches again (13:28)")
     r=run(pg,"I don't ask you any payment, my reward is from the Lord of the worlds"); a=pg.inner_text("#qssR .qsalso") if pg.query_selector("#qssR .qsalso") else ""

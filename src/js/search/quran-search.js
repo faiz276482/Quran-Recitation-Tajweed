@@ -7,28 +7,11 @@ const QSS_V="20261221d",QSS_IXMB=11,QSS_KWW=0.1;
    test (review/quran-search.md) the right āyah shows ≥ 75 in 316 / 524 (was 336) and a made-up claim in 1 / 100 (was 7);
    it changes only the number shown, never the order */
 const QSS_PM=[0.03,0.04];
-const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false};
-function qssRu(){if(!QSS.ru)QSS.ru=fetch(`/data/quran-emb/${QSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{QSS.ru=null;return null});return QSS.ru}
-async function qssQuery(q){if(QSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await qssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
-async function qssRuShow(){const e=$("qssRu"),q=($("qssQ")||{value:""}).value.trim();if(!e)return;
-  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
-  if(QSS.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="qssRuOn">turn Roman Urdu into Urdu</a>`;return}
-  const t=++QSS.ruT,{ur}=await qssQuery(q);if(t!==QSS.ruT)return;
-  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="qssRuOff">search my words as typed</a>`:""}
+const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false,
+  p:"qss",hist:"qss-hist",dir:`/data/quran-emb/${QSS_V}/`,mb:QSS_IXMB,ixT:"Qurʾān search index",ixSay:"Loading the Qurʾān search index…",
+  files:["ids.json","ar.bin","en.bin","ur.bin","tf.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","ar.txt"],pack:F=>({name:"q",artxt:new TextDecoder().decode(F.ar_txt),bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin,tf:F.tf_bin}}),
+  say:(t,s)=>qssSt(t,s),run:()=>qssRun(),bk:b=>SURAHS[+b-1][1],card:(r,pre)=>qssCard(r,pre)};
 function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
-function qssIndex(){if(QSS.idx&&QSS.wk&&QSS.wk!==HSS.w)QSS.idx=null;if(!QSS.idx){QSS.wk=null;QSS.idx=(async()=>{const ac=QSS.ac=new AbortController(),base=`/data/quran-emb/${QSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await r.arrayBuffer();return bin?b:JSON.parse(new TextDecoder().decode(b))};
-    qssSt("Loading the Qurʾān search index…",`Runs on your phone. The first time it downloads about ${QSS_IXMB} MB.`);
-    const [ids,ar,en,ur,tf,len,kwt,kwb,links,same,atx]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("ar.txt",1)]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,same,artxt:new TextDecoder().decode(atx),bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb,same]);QSS.wk=HSS.w;
-    if(m.type==="error")throw new Error(m.text);
-    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/quran-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
-  })().catch(e=>{QSS.idx=null;throw e})}return QSS.idx}
-function qssStop(){if(!QSS.busy)return;QSS.stopped=true;QSS.tok++;dlHide();try{QSS.ac&&QSS.ac.abort()}catch(e){}if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));QSS.jov=false;jovHide();QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false;qssSt("Stopped. Tap Search to try again.")}
-function qssHist(){const h=store.get("qss-hist");return Array.isArray(h)?h:[]}
-function qssHistAdd(q,b){const h=qssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("qss-hist",h.slice(0,50))}
-function qssHistHTML(){const h=qssHist();
-  return `<details class="hsshist" id="qssH"${QSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-qh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(SURAHS[+x.b-1][1])+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-qhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-qhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="qssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
-function qssHistDraw(){const e=$("qssH");if(!e)return;QSS.histOpen=e.open;e.outerHTML=qssHistHTML()}
 const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 /* ⚙ Listen & translation settings on the search page: the same choices as the reader's full-sūrah menu (shared: LMODE, LANG,
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
@@ -36,40 +19,18 @@ function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replac
   return "▶ Listen plays: "+(LMODE==="qari"?"🎙 "+q:LMODE==="tr"?tr+" translation":"🎙 "+q+", then the "+tr+" translation")+" · Urdu text: "+(UR_TR==="jl"?"Jalandhry":"Junagarhi")}
 function qssSettings(){qssPlayStop();csBind(csOpen("Settings · āyah search",csAudio()),{after:g=>{if(g==="ut")qssRedraw();qssLsUpd()}})}
 function qssLsUpd(){const e=$("qssLs");if(e)e.textContent=qssLsTxt()}
-function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;qssMore(n||10)}
+function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;srMore(QSS,n||10)}
 function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
   <div class="row2 qsset"><button id="qssSet" type="button">⚙ Listen &amp; translation</button><span class="small" id="qssLs">${escH(qssLsTxt())}</span></div>
   <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
   <div class="small" id="qssRu" aria-live="polite"></div>
   <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo">Search</button></div>
-  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${qssHistHTML()}</div><div id="qssR"></div>`}
+  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${srHistHTML(QSS)}</div><div id="qssR"></div>`}
 function renderQss(){const V=$("toolView");V.innerHTML=`<a class="back" href="#quran">← Quran</a><h1 style="margin:8px 0 4px">✨ Find an āyah by its meaning</h1><p class="small" style="margin:0 0 8px">Type what you remember of an āyah, in English, Urdu, Roman Urdu or Arabic. Each result shows the āyah with its translation; tap “Open in reader” to read it in its sūrah.</p>${qssHTML()}`;
-  const q=$("qssQ");
-  $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();qssRun()}});
-  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(qssRuShow,250)});
-  $("qssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();QSS.ruOff=a.id==="qssRuOff";qssRuShow()});
-  $("qssD").addEventListener("toggle",e=>{if(e.target.id==="qssH")QSS.histOpen=e.target.open},true);
-  $("qssD").addEventListener("click",e=>{const o=e.target.closest("[data-qh]"),x=e.target.closest("[data-qhx]"),ed=e.target.closest("[data-qhe]");
-    const put=it=>{q.value=it.q;const b=$("qssB");if(b)b.value=it.b||"";qssRuShow();q.scrollIntoView({block:"center"})};
-    if(ed){const it=qssHist()[+ed.dataset.qhe];if(!it)return;put(it);q.focus();qssSt("Edit your words, then tap Search.");return}
-    if(o){const it=qssHist()[+o.dataset.qh];if(!it)return;put(it);qssRun();return}
-    if(x){const h=qssHist();h.splice(+x.dataset.qhx,1);store.set("qss-hist",h);qssHistDraw();return}
-    if(e.target.id==="qssHC")colAsk("Clear search history?","All "+qssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("qss-hist",[]);qssHistDraw()})});
-  qssRuShow();if(QSS.res){const n=QSS.shown;QSS.shown=0;qssMore(n||10)}}
-async function qssRun(){const q=($("qssQ")||{value:""}).value.trim(),only=($("qssB")||{value:""}).value;
-  if(!q){qssSt("Type a few words you remember of the āyah first.");return}
-  if(QSS.busy)return;QSS.busy=true;QSS.stopped=false;QSS.text=q;QSS.only=only;const tok=++QSS.tok,go=$("qssGo");if(go)go.disabled=true;
-  QSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching the Qurʾān");jovStopBtn("■ Stop searching",qssStop);
-  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-    $("qssR").innerHTML="";const Q=await qssQuery(q);if(tok!==QSS.tok)return;await qssIndex();if(tok!==QSS.tok)return;qssSt("Searching…","Comparing with every āyah of the Qurʾān.");
-    const m=await hssAsk({type:"search",ix:"q",q:Q.q,k:60,only:only?[only]:null,kww:QSS_KWW});if(tok!==QSS.tok)return;
-    QSS.jov=false;jovHide();if(m.type==="error")throw new Error(m.text);
-    QSS.res=m.res;QSS.miss=m.miss||[];QSS.qq=Q.q;QSS.shown=0;qssHistAdd(q,only);qssHistDraw();const ms=QSS.miss.map(w=>"“"+w+"”").join(", ");
-    qssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No āyah has the word${QSS.miss.length>1?"s":""} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it.":"Nothing found.");
-    await qssMore(10)}
-  catch(e){if(QSS.stopped||tok!==QSS.tok)return;QSS.jov=false;jovHide();qssSt((navigator.onLine?"Qurʾān search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
-  finally{if(tok===QSS.tok){if(QSS.jov){QSS.jov=false;jovHide()}QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false}}}
+  $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;srMount(QSS)}
+function qssRun(){return srRun(QSS,{aria:"Searching the Qurʾān",empty:"Type a few words you remember of the āyah first.",sub:"Comparing with every āyah of the Qurʾān.",fail:"Qurʾān search failed: ",
+  ask:(q,only)=>hssAsk({type:"search",ix:"q",q,k:60,only,kww:QSS_KWW}),
+  tell:(m,ms,s)=>(ms?`No āyah has the word${s} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it."})}
 /* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Junagarhi; the sūrah file is the reader's own */
 /* the Urdu shown (and read by the phone voice) follows Settings → Urdu translation, shared with the reader (UR_TR); its name is shown */
 async function qssUr(s,a){if(UR_TR==="jl"){if(!URJL[s])try{const r=await fetch(`/data/ur-jalandhry/${s}.json`);if(r.ok)URJL[s]=await r.json()}catch(e){}
@@ -85,11 +46,6 @@ async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href=
   try{const x=await qssAyah(s,a),lz=hssLafz(QSS.qq||QSS.text,[x.ar,x.en,x.ur]);
     return {ok:1,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} · ${lk}${hssMatch(r,lz,QSS.miss,"ayah")}</p>${qssAlso(r)}<div class="qsc" data-s="${s}" data-a="${a}">${qssAyHTML(s,a,x)}<div class="qsact"><button data-qplay>▶ Listen</button>${SURAHS[s-1][4]>1?`<button data-qctx>Show the āyāt before and after</button>`:""}</div><div class="qsctx"></div></div>`}}
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
-async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS.tok,from=QSS.shown,part=QSS.res.slice(from,from+k);QSS.shown=from+part.length;
-  const mb=$("qssMore");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>(await qssCard(r,`<b>${from+i+1}.</b> `)).html));
-  if(tok!==QSS.tok||!R.isConnected)return;
-  R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
 async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
@@ -100,7 +56,7 @@ async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x)
   if(tok===QSS.ptok)QSS.stop=null}
 function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.stop){const f=QSS.stop;QSS.stop=null;f()}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
-  if(t.id==="qssMore"){qssMore(10);return}
+  if(t.id==="qssMore"){srMore(QSS,10);return}
   const pl=t.closest("[data-qplay]");
   if(pl){const on=pl.classList.contains("on");qssPlayStop();if(on)return;const c=pl.closest(".qsc");pl.classList.add("on");pl.textContent="■ Stop";
     qssListen(+c.dataset.s,+c.dataset.a,c).then(()=>{if(pl.classList.contains("on")){pl.classList.remove("on");pl.textContent="▶ Listen"}});return}
@@ -111,7 +67,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)retur
       B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
     catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});
 addEventListener("hashchange",()=>{if(location.hash!=="#quran-search")qssPlayStop()});
-if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await qssIndex();const Q=await qssQuery(q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
+if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await srIndex(QSS);const Q=await srQuery(QSS,q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
 async function renderHadith(){arPrewarm();
   const B=$("hdBody"),HT=n=>`<div class="vt" role="group" aria-label="Hadith" style="margin:6px 0 10px"><button data-hgo="#hadith" aria-pressed="${n===0}">📚 Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">★ Bookmarks (${HBM.length})</button></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`<button class="back" data-hgo="#home">← Home</button><h1 style="margin:8px 0 4px">Hadith</h1>${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}

@@ -1,13 +1,14 @@
 /* Focus while a duʿāʾ plays: ring the card, dim the rest, keep it in view, and show a stop bar (like the Quran and hadith pages) */
 const DF={k:null,t:0};
+/* the “🔊 now playing … ⏹ Stop” bar at the bottom; pf = shown by pFocus (it removes only its own) */
+function nowBar(html,stop,pf){let b=$("dFocusBar");if(!b){b=document.createElement("div");b.id="dFocusBar";b.className="dfbar";document.body.append(b)}
+  if(pf)b.dataset.pf=1;b.innerHTML=`<span class="dfl">🔊 ${html}</span><button id="dfStop">⏹ Stop</button>`;$("dfStop").onclick=stop}
 function dPlaying(){return !!(TTS.btn||DQP.btn||($("dPlayAll")&&$("dPlayAll").dataset.on))}
 function dFocus(k){const v=$("duaView");v.querySelectorAll(".dsec li.now").forEach(x=>x.classList.remove("now"));const ol=v.querySelector(".dsec");
   if(!k){if(ol)ol.classList.remove("focusing");clearInterval(DF.t);DF.k=null;const b=$("dFocusBar");if(b)b.remove();return}
   const li=document.getElementById("dli-"+k);if(!li||!ol)return;DF.k=k;li.classList.add("now");ol.classList.add("focusing");
   const items=[...ol.children],i=items.indexOf(li);li.scrollIntoView({behavior:"smooth",block:"center"});
-  let bar=$("dFocusBar");if(!bar){bar=document.createElement("div");bar.id="dFocusBar";bar.className="dfbar";document.body.append(bar)}
-  bar.innerHTML=`<span class="dfl">🔊 <b>${i+1}/${items.length}</b> · ${escH(li.querySelector("summary b").textContent)}</span><button id="dfStop">⏹ Stop</button>`;
-  $("dfStop").onclick=()=>{const p=$("dPlayAll");if(p&&p.dataset.on)p.click();else{ttsStop();dQuranStop()}dFocus(null)};
+  nowBar(`<b>${i+1}/${items.length}</b> · ${escH(li.querySelector("summary b").textContent)}`,()=>{const p=$("dPlayAll");if(p&&p.dataset.on)p.click();else{ttsStop();dQuranStop()}dFocus(null)});
   clearInterval(DF.t);DF.t=setInterval(()=>{if(!dPlaying()||!$("duaView")||$("duaView").classList.contains("hide"))dFocus(null)},500)}
 $("duaView").addEventListener("click",e=>{const b=e.target.closest("[data-hsay],[data-dqplay]"),d=b&&b.closest("details[data-dk]");if(d)setTimeout(()=>{if(dPlaying())dFocus(d.dataset.dk);else dFocus(null)},60)});
 
@@ -19,9 +20,7 @@ function pFocus(card){document.querySelectorAll(".pnow").forEach(x=>x.classList.
   if(!card){PF.el=null;const b=$("dFocusBar");if(b&&b.dataset.pf)b.remove();return}
   PF.el=card;card.classList.add("pnow");const v=card.closest('[id$="View"]');if(v)v.classList.add("pfocusing");
   card.scrollIntoView({behavior:"smooth",block:"center"});
-  let bar=$("dFocusBar");if(!bar){bar=document.createElement("div");bar.id="dFocusBar";bar.className="dfbar";document.body.append(bar)}
-  bar.dataset.pf=1;bar.innerHTML=`<span class="dfl">🔊 ${escH(pfTitle(card).trim())}</span><button id="dfStop">⏹ Stop</button>`;
-  $("dfStop").onclick=()=>{ttsStop();dQuranStop();pFocus(null)};
+  nowBar(escH(pfTitle(card).trim()),()=>{ttsStop();dQuranStop();pFocus(null)},1);
   PF.t=setInterval(()=>{if(!(TTS.btn||DQP.btn)||!card.isConnected||(v&&v.classList.contains("hide")))pFocus(null)},500)}
 /* follow whatever is playing — however it was started (tap, voice chooser, play-all) */
 let PF_LAST=null;

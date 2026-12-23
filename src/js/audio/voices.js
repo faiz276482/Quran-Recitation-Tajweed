@@ -56,7 +56,7 @@ let arW=null,arWState="idle",arWWait=[],arWId=0,arWOn={},arWLast=0,arWDog=null,a
 function arWatch(){clearInterval(arWDog);arWDog=setInterval(()=>{if(arWState!=="loading"){clearInterval(arWDog);return}
   if(performance.now()-arWLast>(arWStage?90000:40000)){try{arW.terminate()}catch(e){}arW=null;arWState="idle";
     if(arWTries++<1){arWorker()}else{clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.rej(new Error("the voice took too long to load")))}}},3000)}
-function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData();
   arW=workerOf("js-tts");arWState="loading";
   arW.onmessage=({data:m})=>{const f=arWOn.fn;arWLast=performance.now();if(m.type==="stage")arWStage=m.text;if(m.type==="progress")dlShow("Arabic voice",m);else if(m.type==="ready"||m.type==="error"||m.type==="pcm")dlHide();
     if(m.type==="ready"){arWState="ready";arWTries=0;clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.res())}

@@ -26,9 +26,7 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
     catch(err){R.textContent=navigator.onLine===false?"You are offline. Turn on the internet to search for another city.":"Couldn’t search — check your internet connection and try again."}}}
 function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
-  $("nzLocB").onclick=()=>{const done=busyStart("Finding your location…");$("nzLocMsg").textContent="Finding your location…";
-    navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);redraw()},
-      e=>{done();$("nzLocMsg").textContent=e.code===1?"Location permission was denied — allow location for this site in your browser settings and try again.":"Couldn’t get your location — check that location is on and try again."},{timeout:20000,maximumAge:6*3600e3}):($("nzLocMsg").textContent="This browser can’t give your location.")}}
+  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{$("nzLocMsg").textContent=t},age:6*3600e3}))redraw()}}
 function renderNamazTimes(){$("nzBody").innerHTML=`<p class="small"><span class="spin"></span> Loading prayer times…</p>`;
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
   nzLoad().then(a=>{if(NZ.tab&&NZ.tab!=="times")return;NZ.a=a;nzDraw();clearInterval(NZ.timer);NZ.timer=setInterval(()=>{if(location.hash!=="#namaz"||NZ.tab!=="times"){clearInterval(NZ.timer);return}nzTick()},1000)})
@@ -60,7 +58,7 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
    <p style="margin:8px 0 4px"><b>Match your masjid</b> — add or remove minutes:</p>
    <div class="nzadj">${NZ_NAMES.map(([k,en])=>`<label>${en}<input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}"></label>`).join("")}</div>
    <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}
-   <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button>`}</p>
+   <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button> <span class="small" id="nzReloM" role="status"></span>`}</p>
    <p style="margin:6px 0 0">Times are calculated on your phone with adhan-js. Calculated times can differ from your masjid’s by a few minutes — use the adjustments above to match it.</p></details>
   <details class="panel small" id="nzMD"><summary><b>📅 This month’s timetable</b></summary><div id="nzMonth"></div></details>`;
   nzTick();refLinks($("nzEv"));refLinks($("nzFb"));nzPlaceBind(renderNamazTimes);document.querySelector(".nzset").addEventListener("toggle",e=>{NZ.setOpen=e.target.open});
@@ -68,7 +66,7 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
   $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
   $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
   document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
-  const rl=$("nzRelo");if(rl)rl.onclick=()=>{const done=busyStart("Finding your location…");navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);nzDraw()},()=>done(),{timeout:20000,maximumAge:0})};
+  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");if(m)m.textContent=t};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
   for(let d=1;d<=n;d++){const dt=new Date(y,mo,d,12),t=nzTimes(dt);h+=`<tr${d===now.getDate()?' class="nzme"':""}><td>${d} ${dt.toLocaleDateString([], {weekday:"short"})}</td>${NZ_NAMES.map(x=>`<td>${nzT(t[x[0]]).replace(/\s?[AP]M$/i,"")}</td>`).join("")}</tr>`}

@@ -30,7 +30,7 @@ async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigat
 async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
-  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  keepData();
   const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}

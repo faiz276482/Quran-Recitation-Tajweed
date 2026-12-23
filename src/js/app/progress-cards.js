@@ -24,6 +24,8 @@ function busyLabel(u){u=String(u||"");
     const c=r.clone();c.text().then(done,done);return r},e=>{done();throw e})}}
 /* recitation and translation audio: show “loading” while the player is buffering */
 function ldOn(b){b&&b.classList&&b.classList.add("ld")}function ldOff(b){b&&b.classList&&b.classList.remove("ld")}
+/* ask the browser to keep the app's saved files (models, hadith…) when the phone runs low on space */
+function keepData(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
 const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
 /* download bar for any model (recitation checker, natural voice) */

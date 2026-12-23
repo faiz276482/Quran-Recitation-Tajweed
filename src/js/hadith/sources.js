@@ -1,12 +1,14 @@
 /* hadith-api's chapter files leave out hadith that have no book/hadith reference (311 in al-Bukhari, e.g. 299 and 300; also 82 in an-Nasa'i and 18 in the Muwatta that are empty in the dataset but graded); they are copied from the full dataset into /data/hadith-extra/<book>.json (scripts/make_hadith_extra.py) and merged here into the chapter whose number range contains them */
-const HB_EXTRA=new Set(["bukhari","nasai","malik"]),HXC={};
+const HB_EXTRA=new Set(["bukhari","nasai","malik"]);
+/* one patch file, /data/<dir>/<book>.json, for the books in set: fetched once, kept in out[book]; null when missing (a failed load is tried again) */
+const HPC={};
+function hPatch(set,dir,out,b){if(!set.has(b))return Promise.resolve(null);const k=dir+"/"+b;return HPC[k]||(HPC[k]=fetch(`/data/${k}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)out[b]=x;else delete HPC[k];return x}))}
 /* AI-written Urdu (from the Arabic only) for hadith whose Urdu the dataset lacks: /data/hadith-ai-ur/<book>.json = {"<number>":[urdu, translator's note]} (scripts/make_hadith_ai_ur.py); shown with a 🤖 label */
 /* Arabic for hadith whose Arabic is EMPTY in hadith-api: /data/hadith-ar/<book>.json = {"<number>":"<Arabic>"}, copied by program from the hadith-json dataset (Sunnah.com text) by scripts/make_hadith_arfill.py */
-const HB_ARF=new Set(["abudawud","ibnmajah","malik","muslim","nasai","tirmidhi"]),HARF={},HARC={};
+const HB_ARF=new Set(["abudawud","ibnmajah","malik","muslim","nasai","tirmidhi"]),HARF={};
 /* sunnah.com cross-check, made by scripts/make_hadith_sunnah.py: /data/hadith-sn/<book>.json = {"<number>":[grade,ref]} (the Darussalam grade sunnah.com shows) and /data/hadith-ar-sn/<book>.json = {"<number>":[ref,Arabic|null]} (Arabic for entries empty in hadith-api; null = same text as hadith-json, so the two sources agree) */
-const HB_SNG=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HB_SNA=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HSNG={},HSNA={},HSNC={};
-function hSnF(set,dir,store,b){if(!set.has(b))return Promise.resolve();const k=dir+b;return HSNC[k]||(HSNC[k]=fetch(`/data/${dir}/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)store[b]=x;else delete HSNC[k]}))}
-const hSnG=b=>hSnF(HB_SNG,"hadith-sn",HSNG,b),hSnA=b=>hSnF(HB_SNA,"hadith-ar-sn",HSNA,b);
+const HB_SNG=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HB_SNA=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HSNG={},HSNA={};
+const hSnG=b=>hPatch(HB_SNG,"hadith-sn",HSNG,b),hSnA=b=>hPatch(HB_SNA,"hadith-ar-sn",HSNA,b),hArF=b=>hPatch(HB_ARF,"hadith-ar",HARF,b),hAiUr=b=>hPatch(HB_AIUR,"hadith-ai-ur",HAIUR,b),hExtra=b=>hPatch(HB_EXTRA,"hadith-extra",{},b);
 const hSnCls=t=>{t=String(t||"").toLowerCase().replace(/['’]/g,"");if(/daif|weak|mawdu|munkar|shadh|batil/.test(t))return 0;const sh=/sahih/.test(t),hs=/hasan/.test(t);return sh&&hs?1.5:sh?2:hs?1:null};
 /* "dispute" only when sunnah.com's grade contradicts EVERY hadith-api grade (ṣaḥīḥ/ḥasan against ḍaʿīf); if one grader is within a step of it the sources do not conflict ("match" when one gives the same grade, else "close"). When the hadith-api graders differ among themselves the card already says "scholars differ". */
 function hSnCmp(gr,sn){if(!sn)return null;const sc=hSnCls(sn[0]);if(!gr.length)return{k:"only"};const ag=[];let n=0,same=false;for(const g of gr){const c=hSnCls(g.grade);if(c==null||sc==null)continue;n++;const d=Math.abs(c-sc);if(d<2)ag.push(HG_NAME[g.name]||g.name);if(d===0)same=true}return{k:!n?"none":!ag.length?"dispute":same?"match":"close",ag}}
@@ -21,10 +23,7 @@ const hArk=(b,n)=>b==="ibnmajah"||!!(HB_ARK[b]&&HB_ARK[b].includes(+n)),hArkN=b=
 const hShBk=(b,n)=>!!(HB_SHBK[b]&&HB_SHBK[b].includes(+n));
 const hDrBk=(b,n)=>!!(HB_DRBK[b]&&HB_DRBK[b].includes(+n))||hShBk(b,n);
 const hSnG0=sn=>String(sn[0]).replace(/\s*\([^)]*\)\s*$/,""),hSnWho=sn=>(String(sn[0]).match(/\(([^)]*)\)\s*$/)||[0,"as shown there"])[1],hSnLink=r=>`<a href='https://sunnah.com/${escH(r)}' target='_blank' rel='noopener'>sunnah.com ${escH(r)}</a>`;
-function hArF(b){if(!HB_ARF.has(b))return Promise.resolve();return HARC[b]||(HARC[b]=fetch(`/data/hadith-ar/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)HARF[b]=x;else delete HARC[b]}))}
-const HB_AIUR=new Set(["malik","muslim","tirmidhi","abudawud","ibnmajah","bukhari","nasai"]),HAIUR={},HAUC={};
-function hAiUr(b){if(!HB_AIUR.has(b))return Promise.resolve();return HAUC[b]||(HAUC[b]=fetch(`/data/hadith-ai-ur/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)HAIUR[b]=x;else delete HAUC[b]}))}
-function hExtra(b){if(!HB_EXTRA.has(b))return Promise.resolve(null);return HXC[b]||(HXC[b]=fetch(`/data/hadith-extra/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(!x)delete HXC[b];return x}))}
+const HB_AIUR=new Set(["malik","muslim","tirmidhi","abudawud","ibnmajah","bukhari","nasai"]),HAIUR={};
 function hMerge(b,sec,[ar,en,ur],x){if(!x)return [ar,en,ur];const S=HBOOKS[b].secs,i=S.findIndex(q=>q[0]===sec),lo=S[i][2],hi=S[i+1]?S[i+1][2]:1e9;
   const mg=(base,ex)=>base?Object.assign({},base,{hadiths:base.hadiths.concat((ex||[]).filter(h=>h.hadithnumber>=lo&&h.hadithnumber<hi)).sort((p,q)=>p.hadithnumber-q.hadithnumber)}):base;
   return [mg(ar,x.ar),mg(en,x.en),mg(ur,x.ur)]}
