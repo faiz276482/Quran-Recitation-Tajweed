@@ -148,7 +148,8 @@ function playTranslation(i,done){
       const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
       u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
       u.onstart=()=>{TRT.ok=true;t0=performance.now();follow()};
-      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word")return;told=true;at(toks.find(x=>x.e>P.s+ev.charIndex))};
+      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
+        at(toks.find(x=>x.e>P.s+ev.charIndex))};
       u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
       u.onerror=end;speechSynthesis.speak(u)};
     rdBox(trEl(i));try{speechSynthesis.cancel()}catch(e){}say();return}

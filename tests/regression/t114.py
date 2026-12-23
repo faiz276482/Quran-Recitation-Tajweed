@@ -62,18 +62,18 @@ with sync_playwright() as p:
             c2.close()
     # a voice that never reports its words: the word is followed by time and lines up with a (fake) voice of 9 letters a second
     INIT3="""speechSynthesis.speak=u=>{const W=[...u.text.matchAll(/\\S+/g)].map(m=>[m[0],Math.max(1,m[0].replace(/[^\\p{L}\\p{N}]/gu,'').length)]),tot=W.reduce((a,x)=>a+x[1],0);
-      const say={W,tot,t0:performance.now()+30,text:u.text};(window.__parts=window.__parts||[]).push(say);setTimeout(()=>{if(!window.__stop){window.__now=say;u.onstart()}},30);setTimeout(()=>{if(!window.__stop){u.onend()}},30+tot/9*1000)};
+      const say={W,tot,t0:performance.now()+30,text:u.text};(window.__parts=window.__parts||[]).push(say);setTimeout(()=>{if(!window.__stop){window.__now=say;u.onstart();if(window.__one)u.onboundary({name:'word',charIndex:0})}},30);setTimeout(()=>{if(!window.__stop){u.onend()}},30+tot/9*1000)};
       speechSynthesis.cancel=()=>{};window.__off=()=>{const s=window.__now,h=CSS.highlights.get('rdw');if(!s||!h)return null;let x=(performance.now()-s.t0)/1000*9,k=0;while(k<s.W.length-1&&x>s.W[k][1]){x-=s.W[k][1];k++}
         const w=[...h].map(String).join('');let b=99;s.W.forEach((y,j)=>{if(y[0].replace(/[()]/g,'')===w.replace(/[()]/g,''))b=Math.min(b,Math.abs(j-k))});return [k,w,b,window.__parts.length]}"""
-    for v in ("ayah","full"):
-        c3=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c3.add_init_script(INIT+INIT3); p3=c3.new_page(); p3.on("pageerror",lambda e:errs.append(str(e)))
+    for v,one in (("ayah",0),("full",0),("ayah",1)):   # one = the voice sends a single event at the start of each part, then nothing
+        c3=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c3.add_init_script(INIT+INIT3+f";window.__one={one};"); p3=c3.new_page(); p3.on("pageerror",lambda e:errs.append(str(e)))
         p3.goto(U+"#surah-2-282"); p3.evaluate("v=>Object.entries({view:v,lang:'ur','ur-tr':'jg','ur-au':'tts',lmode:'tr'}).forEach(([k,x])=>localStorage.setItem(k,JSON.stringify(x)))",v); p3.reload(); p3.wait_for_timeout(2500)
         p3.click('#fa281 [data-fa="play"]' if v=="full" else "#playB"); p3.wait_for_timeout(600); a0=p3.evaluate("window.__off()")
         p3.wait_for_function("window.__parts.length>=3",timeout=60000); off=[]
         for _ in range(10): p3.wait_for_timeout(500); off.append(p3.evaluate("window.__off()"))
-        ok(a0 and len({x[1] for x in off if x})>3 and all(x and x[2]<=1 for x in off),f"{v}: no word events from the voice, the word still moves and stays within one word of it "+str([x and x[2] for x in off]))
+        ok(a0 and len({x[1] for x in off if x})>3 and all(x and x[2]<=1 for x in off),f"{v}{' (one event at the start only)' if one else ''}: no word events from the voice, the word still moves and stays within one word of it "+str([x and x[2] for x in off]))
         ok(p3.evaluate("[...document.querySelectorAll('.rdcOn')].filter(e=>e.offsetParent).length")==1,"…with the whole text tinted")
-        if v=="ayah":
+        if v=="ayah" and not one:
             p3.click("#playB"); p3.wait_for_timeout(200); n=p3.evaluate("window.__parts.length"); p3.evaluate("window.__stop=0"); p3.wait_for_timeout(9000)
             ok(p3.evaluate("[CSS.highlights.has('rdw'),document.querySelectorAll('.rdcOn').length]")==[False,0] and p3.evaluate("window.__parts.length")==n,"stop: highlight goes and no further part is read")
         c3.close()
