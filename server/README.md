@@ -8,7 +8,7 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 - Votes only from the installed app (the app says so itself, like the 1 km check); everyone can see the times.
 - One vote per phone per prayer. Adding a time is the first vote.
 - Confirmed at 3 votes from at least 2 networks, on 2 different days, at least 6 hours apart.
-- A different time needs 3 votes, and 2 more than the confirmed time received since the new one appeared.
+- To replace a confirmed time: 5 votes (same network and day rules), and 2 more than the confirmed time received since the new one appeared.
 - Votes count for 60 days, then they and the scrambled network codes are deleted. A confirmed time stays; the app warns after 45 days without a check.
 - Refused: times outside the prayer's time, masjids that are not in the app's list, more than 5 masjids in 24 hours per phone, 60 votes a day per phone, 30 new phones a day per network.
 - 4 different times for one prayer in 24 hours, or a third change in 7 days, locks the masjid for a week, or until the owner unlocks it. A lock set by the owner stays.
@@ -16,7 +16,9 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 - Bans (given by the owner): 30 days, then 60, then 90, then for good. The app shows the end date. A ban given by mistake can be lifted and then does not count.
 - Blocking a phone removes all its votes; a time that needed that phone to be confirmed goes back to the one before.
 
-Known limit: three real phones on different networks over two days can still confirm a wrong time, and the 1 km check is done by the phone, so a modified app can skip it. The owner page is for undoing that.
+The app marks a confirmed time “Contested” while a different time has 2 or more votes.
+
+Known limit: three real phones on different networks over two days can still confirm a wrong first time, and five can replace a confirmed one, and the 1 km check is done by the phone, so a modified app can skip it. The owner page is for undoing that.
 
 ## What is stored, and for how long
 

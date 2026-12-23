@@ -10,7 +10,8 @@ import tzlookup from "@photostructure/tz-lookup";
 import ADMIN from "./admin.js";
 
 export const RULES = {
-  need: 3,            // votes to confirm
+  need: 3,            // votes to confirm a first time
+  replace: 5,         // votes to replace a confirmed time (owner, 2026-12-23)
   nets: 2,            // …from at least this many networks
   gap: 6 * 36e5,      // …and at least this far apart, on 2 different days
   lead: 2,            // a rival needs this many more than the confirmed time got since the rival appeared
@@ -94,7 +95,7 @@ async function count(env, id, now) {
     const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
     const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
     if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= (p === "maghrib" ? 6 : RULES.rivals)) lock ||= now; // maghrib: people round “a few minutes after sunset” differently
-    const w = lock ? null : rivals.find(g => g.n >= RULES.need && new Set(g.L.map(x => x.net)).size >= RULES.nets && g.last - g.first >= RULES.gap && dayOf(g.first, M.tz) !== dayOf(g.last, M.tz)
+    const w = lock ? null : rivals.find(g => g.n >= (cur ? RULES.replace : RULES.need) && new Set(g.L.map(x => x.net)).size >= RULES.nets && g.last - g.first >= RULES.gap && dayOf(g.first, M.tz) !== dayOf(g.last, M.tz)
       && (cur ? g.n >= RULES.lead + ((G[cur.v] || { L: [] }).L.filter(x => x.at >= g.first).length) : rivals.every(o => o === g || o.n < g.n)));
     if (w) {
       if (cur && flips + 1 >= RULES.flips) lock ||= now;
@@ -197,7 +198,7 @@ async function tidy(env, now) {
 /* block a phone (30, 60, 90 days, then for good; blocking it again during a ban does not count as a new one): its votes go, and a time that was confirmed only thanks to it goes back to the one before */
 async function block(env, d, now) {
   if (!/^[0-9a-f]{24}$/.test(d)) throw new Err(400, "bad");
-  const C = (await env.DB.prepare("SELECT id,by FROM conf WHERE instr(by,?)>0").bind(d).all()).results, less = b => JSON.parse(b).filter(x => x !== d), del = C.filter(c => less(c.by).length < RULES.need).map(c => c.id), up = C.filter(c => !del.includes(c.id));
+  const C = (await env.DB.prepare("SELECT id,by,EXISTS(SELECT 1 FROM conf o WHERE o.m=conf.m AND o.p=conf.p AND o.id<conf.id) re FROM conf WHERE instr(by,?)>0").bind(d).all()).results, less = b => JSON.parse(b).filter(x => x !== d), del = C.filter(c => less(c.by).length < (c.re ? RULES.replace : RULES.need)).map(c => c.id), up = C.filter(c => !del.includes(c.id));
   const D = await env.DB.prepare("SELECT bans,until FROM dev WHERE d=?").bind(d).first(); if (!D) throw new Err(404, "unknown");
   const n = banned(D, now) ? D.bans : D.bans + 1, until = banned(D, now) ? D.until : n > RULES.bans.length ? -1 : now + RULES.bans[n - 1] * 864e5;
   await env.DB.batch([env.DB.prepare("UPDATE dev SET bans=?,until=? WHERE d=?").bind(n, until, d),
