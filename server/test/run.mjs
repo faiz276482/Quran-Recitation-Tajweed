@@ -33,7 +33,10 @@ try {
   now += D; const old = []; for (let i = 0; i < 12; i++) { const k = await join(`11.${i}.0.1`); await cast(k, "a", { dhuhr: mins(13, 0) }, `11.${i}.0.1`) } now += 3 * D;
   for (const [k, ip] of [[A, "10.1.0.1"], [B, "10.2.0.1"]]) r = await cast(k, "a", { dhuhr: mins(13, 30) }, ip); ok(r.r[4].dhuhr.c[0] === 780 && r.r[4].dhuhr.o[0][0] === 810, "a rival time is shown beside the confirmed one"); now += D;
   r = await cast(E, "a", { dhuhr: mins(13, 30) }, "10.3.0.1"); ok(r.r[4].dhuhr.c[0] === 780 && r.r[4].dhuhr.o[0][1] === 3, "3 votes do not replace a confirmed time"); r = await cast(await join("12.0.0.1"), "a", { dhuhr: mins(13, 30) }, "12.0.0.1"); ok(r.r[4].dhuhr.c[0] === 780, "…nor do 4");
-  r = await cast(await join("12.1.0.1"), "a", { dhuhr: mins(13, 30) }, "12.1.0.1"); ok(r.r[4].dhuhr.c[0] === 810, "5 new votes replace a time with many OLD votes");
+  r = await cast(await join("12.1.0.1"), "a", { dhuhr: mins(13, 30) }, "12.1.0.1"); ok(r.r[4].dhuhr.c[0] === 810, "5 new votes replace a time with many OLD votes"); ok(!r.r[4].dhuhr.o, "…and the used-up old votes do not contest the new time");
+  { /* old votes spread over several days must not bring the old time back */ const K = []; for (let i = 0; i < 13; i++) K.push(await join(`13.${i}.0.1`)); const v = (i, t) => cast(K[i], "i", { dhuhr: t }, `13.${i}.0.1`), T0 = now;
+    for (let i = 0; i < 8; i++) { await v(i, 780); if (i === 3) now += D } now += D; let x; for (let i = 8; i < 13; i++) { x = await v(i, 795); if (i === 10) now += D } const at1 = x.r[4].dhuhr.c[0]; now += D; x = await v(12, 795);
+    ok(at1 === 795 && x.r[4].dhuhr.c[0] === 795 && !x.r[4].dhuhr.o, "8 old votes from different days do not take the place back"); x = await v(0, 780); ok(x.r[4].dhuhr.c[0] === 795 && x.r[4].dhuhr.o[0][1] === 1, "a NEW vote for the old time contests it again, as 1 of 5"); await adm({ do: "clear", m: "i" }); for (let i = 0; i < 13; i++) await post("/forget", { k: K[i] }); now = T0 }
   // — one spammer, many tricks —
   const S = []; for (let i = 0; i < 6; i++) S.push(await join("66.6.6." + i));
   for (let i = 0; i < 6; i++) await cast(S[i], "c", { isha: mins(20, 0) }, "66.6.6." + i); now += 2 * D; for (let i = 0; i < 6; i++) r = await cast(S[i], "c", { isha: mins(20, 0) }, "66.6.6." + i);

@@ -16,6 +16,8 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 - Bans (given by the owner): 30 days, then 60, then 90, then for good. The app shows the end date. A ban given by mistake can be lifted and then does not count.
 - Blocking a phone removes all its votes; a time that needed that phone to be confirmed goes back to the one before.
 
+Votes for a time that has been replaced are used up: only new votes can contest the new time or bring the old one back.
+
 The app marks a confirmed time “Contested” as soon as a different time has one vote.
 
 Known limit: three real phones on different networks over two days can still confirm a wrong first time, and five can replace a confirmed one, and the 1 km check is done by the phone, so a modified app can skip it. The owner page is for undoing that.

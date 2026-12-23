@@ -92,7 +92,10 @@ async function count(env, id, now) {
     const G = {}; let cur = null, flips = 0;
     for (const x of V) if (x.p === p) (G[x.v] ||= { v: x.v, L: [] }).L.push(x);
     for (const x of C) if (x.p === p) { cur = x; if (x.at > now - WEEK) flips++ }
-    const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
+    /* a time that was confirmed before and has been replaced: votes from before the replacement are used up. They neither contest the new time nor bring the old one back */
+    const groups = () => Object.values(G).map(g => cur && g.v !== cur.v && C.some(x => x.p === p && x.v === g.v) ? { v: g.v, L: g.L.filter(x => x.at > cur.at).map(x => ({ ...x, f: Math.max(x.f, cur.at) === x.f ? x.f : x.at })) } : g).filter(g => g.L.length)
+      .map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
+    let all = groups();
     const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
     if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= (p === "maghrib" ? 6 : RULES.rivals)) lock ||= now; // maghrib: people round “a few minutes after sunset” differently
     const w = lock ? null : rivals.find(g => g.n >= (cur ? RULES.replace : RULES.need) && new Set(g.L.map(x => x.net)).size >= RULES.nets && g.last - g.first >= RULES.gap && dayOf(g.first, M.tz) !== dayOf(g.last, M.tz)
@@ -100,7 +103,7 @@ async function count(env, id, now) {
     if (w) {
       if (cur && flips + 1 >= RULES.flips) lock ||= now;
       else {
-        cur = { v: w.v, at: now };
+        if (cur) C.push({ p, v: w.v, at: now }); cur = { v: w.v, at: now }; all = groups();
         sql.push(env.DB.prepare("INSERT INTO conf (m,p,v,at,by) SELECT ?1,?2,?3,?4,?5 WHERE (SELECT rev FROM masjid WHERE id=?1)=?6").bind(M.id, p, w.v, now, JSON.stringify(w.L.map(x => x.d)), M.rev));
       }
     }
@@ -216,7 +219,8 @@ async function forget(env, b, now) {
 
 async function admin(env, b, net, now) {
   const day = dayOf(now, "UTC"); await use(env, "a" + net, day, 1, 10); // counted BEFORE the password is looked at
-  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !same(String(b.key || ""), env.ADMIN_KEY)) throw new Err(401, "key");
+  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12) throw new Err(503, "nokey");
+  if (!same(String(b.key || ""), env.ADMIN_KEY)) throw new Err(401, "key");
   await env.DB.prepare("UPDATE used SET n=0 WHERE k=? AND day=?").bind("a" + net, day).run();
   const q = (s, ...a) => env.DB.prepare(s).bind(...a), all = async (s, ...a) => (await q(s, ...a).all()).results;
   const M = b.m ? await q("SELECT * FROM masjid WHERE id=?", String(b.m)).first() : null; if (b.m && !M) throw new Err(404, "unknown");
