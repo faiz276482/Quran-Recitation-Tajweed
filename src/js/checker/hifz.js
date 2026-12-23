@@ -35,50 +35,32 @@ setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
-function hzSeg(from){const out=new Float32Array(HZ.len-from);let o=0,p=0;for(const c of HZ.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
-function hzToRate(a){return HZ.rs?HZ.rs(a):a}
 async function hzStart(){
   if(!canRec){hzState("Recording needs Chrome on an https:// link");return}
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
+  const push=d=>{if(!HZ.rec)return;const rms=recAdd(HZ,d,"hzLvl");
+    HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000)};
   hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
   try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  try{HZ.stream=await getMic()}
+  let mic;try{mic=await recOpen(push)}
   catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
   try{au.pause()}catch(e){}
-  let src;const AC=window.AudioContext||window.webkitAudioContext;
-  try{HZ.ctx=new AC({sampleRate:16000});src=HZ.ctx.createMediaStreamSource(HZ.stream)}
-  catch(e){try{HZ.ctx&&HZ.ctx.close()}catch(_){}HZ.ctx=new AC();src=HZ.ctx.createMediaStreamSource(HZ.stream)} // some browsers only record at the phone's own rate
-  HZ.rate=HZ.ctx.sampleRate;HZ.rs=HZ.rate===16000?null:mkResampler(HZ.rate);
+  HZ.mic=mic;HZ.rate=mic.rate;HZ.lvl=0;
   fullEnsure(from);HZ.vc=[];HZ.voiced=0;HZ.nf=0;HZ.anchorT=0;HZ.anchorV=0;HZ.shown=0;HZ.shownAy=-1;HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
   if(HZ.st[HZ.ay]&&HZ.st[HZ.ay].some(x=>x&&x.c==="pend")){HZ.st[HZ.ay]=[];renderFull()}
   // one recording holds up to 10 āyāt or about 60 words (at least one āyah)
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
-  const push=d=>{if(!HZ.rec)return;d=hzToRate(d);HZ.chunks.push(d);HZ.len+=d.length;
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4));HZ.lvl=Math.max(HZ.lvl*0.6,Math.min(1,rms*6));
-    HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000);
-    if(!HZ.raf)HZ.raf=requestAnimationFrame(()=>{HZ.raf=0;const b=$("hzLvl");if(b)b.style.width=Math.round(HZ.lvl*100)+"%"})};HZ.lvl=0;
-  try{
-    // AudioWorklet: audio is captured on the audio thread, so nothing is lost when the page is busy
-    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("hzcap",C)`;
-    await HZ.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    HZ.proc=new AudioWorkletNode(HZ.ctx,"hzcap");HZ.proc.port.onmessage=e=>push(e.data);
-    src.connect(HZ.proc);
-  }catch(e){
-    HZ.proc=HZ.ctx.createScriptProcessor(4096,1,1);HZ.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));
-    src.connect(HZ.proc);HZ.proc.connect(HZ.ctx.destination)}
   HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
   hzFocus();clearTimeout(HZ.timer);HZ.gap=250;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
-function hzDiag(){const d=$("hzDiag");if(!d||!HZ.rec)return;const wall=(performance.now()-HZ.t0)/1000,aud=HZ.len/16000;
-  d.textContent=`${micInfo()} · recording ${HZ.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
-async function hzTick(final){hzDiag();
+async function hzTick(final){recDiag(HZ,$("hzDiag"));
   if(HZ.ending&&!final){if(hzQuietTail(0.7)||performance.now()-HZ.ending.t>5000){const m=HZ.ending.msg;HZ.ending=null;hzFinish(m)}return}
   if(HZ.busy||HZ.ay>=AY.length)return;const avail=HZ.len-HZ.cut;
   if(!final&&(avail<16000*0.8||HZ.len-HZ.lastSent<16000*0.5))return;if(avail<3200)return;
   const t0=performance.now();
-  HZ.busy=true;$("hzBar").classList.add("busy");HZ.lastSent=HZ.len;HZ.ayCut0=HZ.cut;const seg=hzSeg(HZ.cut),dur=seg.length/16000,ay=HZ.ay,start=HZ.w;
+  HZ.busy=true;$("hzBar").classList.add("busy");HZ.lastSent=HZ.len;HZ.ayCut0=HZ.cut;const seg=recPart(HZ,HZ.cut),dur=seg.length/16000,ay=HZ.ay,start=HZ.w;
   let r;try{r=await(window.__hzFollow?window.__hzFollow(SUR,ay+1,start,dur):ask({type:"follow",surah:SUR,ayah:ay+1,start,audio:seg,strict:false},[seg.buffer]))}
   catch(e){HZ.busy=false;$("hzBar").classList.remove("busy");hzState("Couldn't check that part","Keep reciting — it will try again.");return}
   HZ.busy=false;$("hzBar").classList.remove("busy");const lat=performance.now()-t0;HZ.gap=Math.min(2000,Math.max(250,0.25*lat));
@@ -118,14 +100,6 @@ function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const
   // the FIRST quiet stretch of at least 0.15 s after the āyah's last word — not the longest one, which may lie inside the next āyah
   let run=0;for(let i=0;i<=n;i++){if(i<n&&e[i]<thr)run++;else{if(run>=8)return a+(i-run+Math.floor(run/2))*F;run=0}}
   return null}
-/* judge a finished āyah on its whole recording with the regular checker (the same one as single-āyah practice) */
-async function hzJudge(ay,a,b,b2){const el=$("fa"+ay);el&&el.querySelector(".hwe")&&el.querySelector(".hwe").classList.add("rev");
-  const ends=[b];if(b2!=null&&Math.abs(b2-b)>16000*0.15&&b2>a)ends.push(b2);
-  let best=null;
-  for(const end of ends){const audio=trim(hzSegRange(a,end));if(audio.length<4800)continue;const keep=audio.slice();
-    try{const r=window.__hzCheck?await window.__hzCheck(SUR,ay+1,audio):await ask({type:"check",surah:SUR,ayah:ay+1,audio,strict:$("strict").checked},[audio.buffer]);
-      if(!best||r.score>best.r.score)best={pcm:keep,r};if(r.score===100)break}catch(e){}}
-  if(!best){hzMark(ay,null);return}(HZ.res=HZ.res||{})[ay]=best;hzMark(ay,best.r)}
 /* after checking: hear the whole āyah — the qari, then your own recitation of it — to judge words that join into each other */
 function hzAySpan(ay){const res=HZ.res&&HZ.res[ay];if(!res)return null;const r=res.r,d=res.pcm.length/16000;
   if(r.span&&r.span[1]>r.span[0])return [Math.max(0,r.span[0]-0.15),Math.min(d,r.span[1]+0.25)];
@@ -153,9 +127,8 @@ function hzMark(ay,r){hzAyDraw(ay);const n=r&&r.words&&r.words.length?r.words.le
     hzSet(ay,k,c,note)}
   if(r&&r.words){const el=$("fa"+ay);if(el)el.dataset.score=r.score}
 }
-function hzSegRange(a,b){const out=new Float32Array(Math.max(0,b-a));let o=0,p=0;for(const c of HZ.chunks){const e=p+c.length;if(e>a&&p<b){const s=Math.max(0,a-p),z=Math.min(c.length,b-p);out.set(c.subarray(s,z),o);o+=z-s}p=e}return out}
-function hzStop(silent){const was=HZ.rec;HZ.rec=false;$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}clearTimeout(HZ.timer);{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
-  try{HZ.stream&&HZ.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{HZ.proc&&HZ.proc.disconnect();HZ.ctx&&HZ.ctx.close()}catch(e){}HZ.stream=HZ.proc=HZ.ctx=null;
+function hzSegRange(a,b){return recPart(HZ,a,b)}
+function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
   if(was&&!silent){hzState("Finishing…");const fin=()=>HZ.busy?setTimeout(fin,250):hzTick(true).then(()=>hzJudgeAll());fin()}}
 function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
@@ -223,15 +196,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
-async function clipRec(){
-  const stream=await getMic(),AC=window.AudioContext||window.webkitAudioContext;let ctx,src,proc;
-  try{ctx=new AC({sampleRate:16000});src=ctx.createMediaStreamSource(stream)}catch(e){try{ctx&&ctx.close()}catch(_){}ctx=new AC();src=ctx.createMediaStreamSource(stream)}
-  const rs=ctx.sampleRate===16000?null:mkResampler(ctx.sampleRate),ch=[];let n=0;const push=d=>{d=rs?rs(d):d;ch.push(d);n+=d.length};
-  try{const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("clipcap",C)`;
-    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    proc=new AudioWorkletNode(ctx,"clipcap");proc.port.onmessage=e=>push(e.data);src.connect(proc)}
-  catch(e){proc=ctx.createScriptProcessor(4096,1,1);proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination)}
-  return{stop(){try{proc.disconnect()}catch(e){}try{stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ctx.close()}catch(e){}const o=new Float32Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o}}}
+async function clipRec(){const X={chunks:[],len:0},mic=await recOpen(d=>{X.chunks.push(d);X.len+=d.length});return {stop(){mic.close();return recPart(X,0)}}}
 let DRILL=null;
 function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.tm);try{d.rec.stop()}catch(e){}d.btn.textContent=d.label;d.btn.classList.remove("live")}
 async function drillToggle(btn,st,check,phrase){
@@ -249,11 +214,16 @@ function drillShow(mid,st,fixed){
   if(!mid){st.textContent="That word wasn't found in what you said. Say it together with the word before and after it, then try again.";return}
   if(mid.ok){fixed();st.innerHTML="<b>This try:</b> ✓ correct — mā shāʾ Allāh. Say it once more to make it stick."}
   else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
-function hzDrill(ay,k,btn){const st=btn.closest(".hzdet").querySelector(".hzdrill"),W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
+/* i0…i1 = the words asked for (i with its neighbours); say so when only part of them was judged */
+const drillPhrase=(W,i,i0,i1)=>W.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
+function drillNote(st,mid,sub,i,i0,i1){if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
+/* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
+function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,()=>{const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===k&&sub[1]===k?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1)},drillPhrase(W,k,i0,i1))}
+function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
+  const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
+  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})}
 async function hzPlay(mode,ay,k,st,btn){if(HZ.rec){st.textContent="Stop reciting (■) to listen.";return}
   const res=HZ.res&&HZ.res[ay],w=res&&res.r.words[k];
   const me=async()=>{if(!res||!w||!w.t){st.textContent="This word wasn't found in your recording.";return}stopAll();st.textContent="";await playBuf(pcmBuf(res.pcm),w.t[0],w.t[1])};

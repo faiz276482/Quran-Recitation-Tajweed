@@ -80,7 +80,6 @@ function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.sid
   return new Promise(res=>{const f=now=>{if(g!==MZG)return res();const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 /* programmatic turns (buttons, playback): the library only turns by API when "turn by tapping" is allowed, so allow it for that one call */
 function musLibTurn(fn){const st=MPF.pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{fn(MPF.pf)}finally{st.disableFlipByClick=o}}
-function musLibPos(cx,cy){const r=$("musFlip").querySelector(".stf__block").getBoundingClientRect();return {x:(cx-r.left)/MZ.s,y:(cy-r.top)/MZ.s}}
 /* move a lifted leaf smoothly from a to b (library coordinates), then done(); MT.end() jumps to the end */
 function musCarry(a,b,ms,done){const M=MPF,t0=performance.now(),D=musReduce()?1:Math.max(1,ms);
   const end=()=>{if(MT.end!==end)return;MT.end=null;M.pf.userMove(b,true);done()};MT.end=end;

@@ -14,19 +14,6 @@ Object.assign(NZ_EN,{
  adhan_after:"O Allah, Lord of this perfect call and of the prayer about to be established, grant Muhammad al-Wasīlah and excellence, and raise him to the praised station that You have promised him.",
  finger_53:"…and he formed (his right hand as when counting) fifty-three, and pointed with the index finger.",
  finger_ring:"…he closed two (fingers) and made a ring.",finger_move:"…and I saw him moving it, supplicating with it."});
-const DUA_CATS=[
- ["prayer-open","Opening the prayer","After the first takbīr, silently.",["open1","open2","open3"]],
- ["prayer-ruku","In rukūʿ","",["ruku1","ruku2","ruku3","ruku4"]],
- ["prayer-rise","Rising from rukūʿ","",["rise1","rise2","rise3","rise4"]],
- ["prayer-sujud","In sujūd","“The closest a slave is to his Lord is when he is prostrating, so supplicate much.” (Muslim 482)",["sujud1","ruku2","ruku3","sujud2","sujud3"]],
- ["prayer-between","Between the two sujūd","",["between","between2"]],
- ["prayer-tash","Tashahhud","",["tashahhud","salawat"]],
- ["prayer-end","After the tashahhud, before the salām","",["beforesalam","tash2","tash3","tash4","sb_jannah","inna_lillah"]],
- ["prayer-after","After the salām","",["astaghfirullah","after1","after2","after3","after4","after5"]],
- ["witr","Witr","",["witr_qunut","witr_after"]],
- ["wudu","Wuḍūʾ","",["wudu_after","wudu_after2"]],
- ["masjid","The masjid","Entering with the right foot and leaving with the left; these are said on entering and leaving.",["masjid_in","masjid_out"]],
- ["adhan","The adhān","Repeat what the muʾadhdhin says (al-Bukhārī 611), then:",["adhan_after"]]];
 const DUA_NOTE={ruku2:"said in rukūʿ and sujūd (al-Bukhārī 794)",ruku3:"said in rukūʿ and sujūd (Muslim 487)",adhan_after:"whoever says it will have the Prophet’s ﷺ intercession (al-Bukhārī 614)",
   wudu_after:"the eight gates of Paradise are opened for whoever says it",
   sb_jannah:"say it three times for the reward of at-Tirmidhī 2572 (Paradise says “O Allah, admit him”; the Fire says “O Allah, save him”). That hadith does not mention the prayer; the last sitting, after the ṣalāt on the Prophet ﷺ, is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
@@ -34,7 +21,6 @@ const DUA_NOTE={ruku2:"said in rukūʿ and sujūd (al-Bukhārī 794)",ruku3:"sai
   af_ajirni:"the Sunnah is to say it seven times after Fajr and after Maghrib (Abū Dāwūd 5079; gradings differ, see the card). Saying it in the last sitting is a suggestion — any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
   rm_qadr:"taught for Laylat al-Qadr (at-Tirmidhī 3513; gradings differ, see the card). Saying it in the last sitting, especially in the last ten nights of Ramaḍān, is a suggestion — any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
   inna_lillah:"said when a calamity strikes (full duʿāʾ: Muslim 918). Saying it in the last sitting is this app’s suggestion, not a reported Sunnah of the prayer; any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",astaghfirullah:"three times"};
-function duaCat(k){const c=DUA_CATS.find(c=>c[3].includes(k));return c?c[0]:""}
 /* in a prayer step: “More duʿāʾ for this position” */
 function nzMore(ks,label){return `<details class="nzmore"><summary>➕ More duʿāʾ ${label||"for this position"} (${ks.length})</summary>${ks.map(k=>nzDhikr(k,{note:DUA_NOTE[k],link:1})).join("")}</details>`}
 /* diagrams (simple side views, facing the Qibla to the right) */

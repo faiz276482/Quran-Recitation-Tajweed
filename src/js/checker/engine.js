@@ -4,8 +4,7 @@ function engineSrc(){const g=id=>document.getElementById(id).textContent;
   return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
 function startEngine(){
   if(worker)return;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const code=document.getElementById("js-mel").textContent+"\n"+document.getElementById("js-hear").textContent+"\n"+document.getElementById("js-worker").textContent;
-  worker=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+  worker=workerOf("js-mel","js-hear","js-worker");
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
     if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
@@ -182,11 +181,8 @@ async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Lo
 }
 async function playMe(i){const w=result&&result.words[i];if(!lastPCM||!w||!w.t){$("pq").textContent="This word wasn't found in your recording.";return}stopAll();await playBuf(pcmBuf(lastPCM),w.t[0],w.t[1])}
 async function playBoth(i,btn){await playQari(i,undefined,undefined,btn);await new Promise(r=>setTimeout(r,450));await playMe(i)}
-function ayDrill(k,btn){const st=$("drl"),ay=cur,W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-  drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===k&&sub[1]===k?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+function ayDrill(k,btn){drillWord(cur,k,btn,$("drl"),()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}
+  const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}})}
 $("fb").addEventListener("click",e=>{const dr=e.target.closest("[data-drl]");if(dr){ayDrill(+dr.dataset.drl,dr);return}const b=e.target.closest("[data-play]");if(!b)return;const i=+b.dataset.w;({q:(i,b)=>playQari(i,undefined,undefined,b),m:playMe,b:playBoth})[b.dataset.play](i,b)});
 
 blind(false);   /* always start with the text visible */

@@ -24,8 +24,9 @@ function busyLabel(u){u=String(u||"");
     const c=r.clone();c.text().then(done,done);return r},e=>{done();throw e})}}
 /* recitation and translation audio: show “loading” while the player is buffering */
 function ldOn(b){b&&b.classList&&b.classList.add("ld")}function ldOff(b){b&&b.classList&&b.classList.remove("ld")}
+/* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
+const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
 /* download bar for any model (recitation checker, natural voice) */
-const DL={};
 function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot,f=document.getElementById("dlFill");
   document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
   document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;

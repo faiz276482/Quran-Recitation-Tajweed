@@ -34,31 +34,18 @@ async function ptStart(){
   const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
   try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
   clearInterval(poll);
-  try{PT.stream=await getMic()}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const push=d=>{if(PT.rec)recAdd(PT,d,"ptLvl")};
+  let mic;try{mic=await recOpen(push)}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
-  let src;const AC=window.AudioContext||window.webkitAudioContext;
-  try{PT.ctx=new AC({sampleRate:16000});src=PT.ctx.createMediaStreamSource(PT.stream)}
-  catch(e){try{PT.ctx&&PT.ctx.close()}catch(_){}PT.ctx=new AC();src=PT.ctx.createMediaStreamSource(PT.stream)}
-  PT.rate=PT.ctx.sampleRate;PT.rs=PT.rate===16000?null:mkResampler(PT.rate);
+  PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
-  const push=d=>{if(!PT.rec)return;d=PT.rs?PT.rs(d):d;PT.chunks.push(d);PT.len+=d.length;
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];PT.lvl=Math.max(PT.lvl*0.6,Math.min(1,Math.sqrt(s/(d.length/4))*6));
-    if(!PT.raf)PT.raf=requestAnimationFrame(()=>{PT.raf=0;const b=$("ptLvl");if(b)b.style.width=Math.round(PT.lvl*100)+"%"})};
-  try{
-    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("ptcap",C)`;
-    await PT.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    PT.proc=new AudioWorkletNode(PT.ctx,"ptcap");PT.proc.port.onmessage=e=>push(e.data);src.connect(PT.proc);
-  }catch(e){PT.proc=PT.ctx.createScriptProcessor(4096,1,1);PT.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(PT.proc);PT.proc.connect(PT.ctx.destination)}
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
   ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
   clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
-function ptSeg(from){const out=new Float32Array(PT.len-from);let o=0,p=0;for(const c of PT.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
-function ptDiag(){const d=$("ptDiag");if(!d||!PT.rec)return;const wall=(performance.now()-PT.t0)/1000,aud=PT.len/16000;
-  d.textContent=`🎙 ${MIC.label||"mic"}${MIC.hz?" · "+MIC.hz+" Hz":""} · recording ${PT.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
-async function ptTick(final){ptDiag();
+async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
   if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
-  const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=ptSeg(PT.cut),dur=seg.length/16000,start=PT.w;let r;
+  const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=recPart(PT,PT.cut),dur=seg.length/16000,start=PT.w;let r;
   try{r=await ask({type:"ptfollow",text:ptWin(),start,audio:seg},[seg.buffer])}catch(e){PT.busy=false;ptState("Couldn't check that part","Keep reciting — it will try again.");return}
   PT.busy=false;PT.gap=Math.min(6000,Math.max(1500,1.2*(performance.now()-t0)));
   if(!PT.on||start!==PT.w)return;
@@ -70,7 +57,7 @@ async function ptTick(final){ptDiag();
   if(take>0)PT.w+=take;ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
   else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
-function ptRelease(){PT.rec=false;clearTimeout(PT.timer);try{PT.proc&&PT.proc.disconnect()}catch(e){}try{PT.stream&&PT.stream.getTracks().forEach(x=>x.stop())}catch(e){}try{PT.ctx&&PT.ctx.close()}catch(e){}PT.proc=PT.stream=PT.ctx=null;
+function ptRelease(){recStop(PT);
   const m=$("ptMic");if(m){m.classList.remove("live");m.textContent="🎙";m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
 async function ptStop(silent){
   if(!PT.rec){if(silent){PT.busy=false}return}
@@ -78,7 +65,7 @@ async function ptStop(silent){
   ptState("Finishing…","");const t0=performance.now();while(PT.busy&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,100));
   await ptTick(true);while(PT.busy&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,100));
   const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap 🎙 and try again.");ptRender();return}
-  const audio=trim(ptSeg(0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
+  const audio=trim(recPart(PT,0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
   if(audio.length<4800){ptState("Couldn't check","No recitation heard. Hold the phone closer and try again.");return}
   await ptRun(text,audio,PT.A,n,false)}
 /* judge a finished recording (or run the saved one again, with the Checker now chosen); the recording is kept for ↻ Re-check */
@@ -101,13 +88,12 @@ function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
   const el=document.querySelector(`#ptText .pw[data-i="${i}"]`),card=PT.card;if(!el||!card)return;
   if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
 function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),T=(a,b)=>PT.toks.slice(a,b+1).join(" "),
-    subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j),
-    phrase=PT.toks.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
+    subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j);
   drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
     (r.alts||[]).forEach((y,j)=>{const ex=y.expected?y.expected.length:0,hd=y.heard?y.heard.length:0,d=ex?Math.abs(Math.log((hd||1)/ex)):9;if(j===0||d<bd-0.08){bi=j;bd=d}});
     const y=(r.alts||[])[bi],sub=subs[bi],mid=y&&y.words&&y.words[i-sub[0]];
     drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+    drillNote(st,mid,sub,i,i0,i1)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";

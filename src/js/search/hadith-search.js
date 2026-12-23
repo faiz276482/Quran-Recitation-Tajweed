@@ -14,8 +14,8 @@ async function hssRuShow(){const e=$("hssRu"),q=($("hssQ")||{value:""}).value.tr
   const t=++HSS.ruT,{ur}=await hssQuery(q);if(t!==HSS.ruT)return;
   e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="hssRuOff">search my words as typed</a>`:""}
 function hssWorker(){if(HSS.w)return HSS.w;
-  const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));
-  w.onmessage=({data:m})=>{if(m.type==="progress"){HSS.mdl=m.got<m.total;if(m.total)dlShow("smart search model",{got:m.got,total:m.total,cached:!m.net});if(!HSS.mdl&&!HSS.ixl)dlHide();if(m.net)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`,"Only the first time. Stopping now means it starts again from the beginning next time.")}
+  const w=workerOf("js-hsearch");
+  w.onmessage=({data:m})=>{if(m.type==="progress"){HSS.mdl=m.got<m.total;if(m.total)dlShow("smart search model",m);if(!HSS.mdl&&!HSS.ixl)dlHide();if(!m.cached)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`,"Only the first time. Stopping now means it starts again from the beginning next time.")}
     else if(m.type==="stage")hssSt(m.text,"Runs on your phone — nothing is uploaded.");
     else if(m.id&&HSS.cb[m.id]){if(!HSS.ixl)dlHide();const f=HSS.cb[m.id];delete HSS.cb[m.id];f(m)}
     else if(m.type==="error")hssSt("Smart search failed: "+m.text)};

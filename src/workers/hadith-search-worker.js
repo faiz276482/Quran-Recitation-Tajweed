@@ -5,37 +5,9 @@ const ORTD = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
 /* pinned to one Hugging Face revision: the index (HSS_V) is built with exactly these files (MODEL_REV in scripts/make_hadith_emb.py).
    A new model = a new revision here + a new index; phones then download it once and the old copy is deleted (init). */
 const HF = "https://huggingface.co/Xenova/multilingual-e5-small/resolve/761b726dd34fb83930e26aab4e9ac3899aa1fa78/";
-const FILES = { model: [HF + "onnx/model_quantized.onnx", 118308185], tok: [HF + "tokenizer.json", 17082730] };
-if (typeof importScripts === "function") importScripts(ORTD + "ort.min.js");
-/* keep the model, the tokenizer and the ONNX runtime on the phone (cache-first), like the recitation checker */
-const _fetch = self.fetch.bind(self), KEEP = [ORTD, HF];
-self.fetch = async (input, init) => {
-  const url = typeof input === "string" ? input : (input && input.url) || String(input);
-  if (!KEEP.some(p => url.startsWith(p))) return _fetch(input, init);
-  try {
-    const c = await caches.open("hsearch-v1"), hit = await c.match(url);
-    if (hit) return hit;
-    const r = await _fetch(input, init);
-    if (r.ok) { try { await c.put(url, r.clone()); } catch (e) {} }
-    return r;
-  } catch (e) { return _fetch(input, init); }
-};
-const post = m => postMessage(m);
-const prog = {};
-let fromNet = false;
-async function getBytes(key) {
-  const [url, guess] = FILES[key];
-  let cache = null; try { cache = await caches.open("hsearch-v1"); } catch (e) {}
-  if (cache) { const hit = await cache.match(url); if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); prog[key] = [b.length, b.length]; report(); return b; } }
-  fromNet = true;
-  const r = await _fetch(url); if (!r.ok) throw new Error("download failed (" + r.status + ")");
-  const total = +r.headers.get("content-length") || guess, rd = r.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; prog[key] = [got, total]; report(); }
-  const buf = new Uint8Array(got); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
-  if (cache) try { await cache.put(url, new Response(buf)); } catch (e) {}
-  return buf;
-}
-function report() { let g = 0, t = 0; for (const k in prog) { g += prog[k][0]; t += prog[k][1]; } post({ type: "progress", got: g, total: t, net: fromNet }); }
+const FILES = { model: [HF + "onnx/model_quantized.onnx", "search model", 118308185], tok: [HF + "tokenizer.json", "search word list", 17082730] };
+const KEPT = "hsearch-v1", KEEP = [ORTD, HF];
+if (typeof importScripts === "function") { importScripts(ORTD + "ort.min.js"); keepFiles(KEPT, KEEP); }   /* kept on the phone; not in Node (tests) */
 
 /* XLM-RoBERTa sentencepiece (Unigram) tokenizer, as in tokenizer.json: NFKC-like normalisation, Metaspace “▁” split
    on spaces, Viterbi best split of each word, <s> … </s>; checked against the Python `tokenizers` library */
@@ -172,10 +144,10 @@ let KW = null, KWL = null, KWM = null; // KWM: the same index built from the mat
 let sess = null, readyP = null, IX = null;
 async function init() {
   post({ type: "stage", text: "Loading the search model…" });
-  try { const c = await caches.open("hsearch-v1"); for (const k of await c.keys()) if (!KEEP.some(p => k.url.startsWith(p))) await c.delete(k); } catch (e) {} // an older model
+  try { const c = await caches.open(KEPT); for (const k of await c.keys()) if (!KEEP.some(p => k.url.startsWith(p))) await c.delete(k); } catch (e) {} // an older model
 
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [m, t] = await Promise.all([getBytes("model"), getBytes("tok")]);
+  const [m, t] = await Promise.all([getBytes(KEPT, ...FILES.model), getBytes(KEPT, ...FILES.tok)]);
   tokInit(JSON.parse(new TextDecoder().decode(t)));
   sess = await ort.InferenceSession.create(m, { executionProviders: ["wasm"] });
 }
@@ -286,6 +258,6 @@ self.onmessage = async ({ data: m }) => {
       const v = await embed(m.q); useIx(m.ix);
       const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
     }
-  } catch (e) { readyP = null; post({ type: "error", id: m.id, text: String(e && e.message || e) }); }
+  } catch (e) { readyP = null; post({ type: "error", id: m.id, text: errText(e) }); }
 };
 if (typeof module !== "undefined") module.exports = { tokInit, encode, setIndex, search, kwTerms }; /* for tests in Node */
