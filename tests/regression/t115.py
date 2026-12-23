@@ -57,24 +57,27 @@ with sync_playwright() as p:
     pg.click("[data-mfnew]"); pg.fill("#mfsN","Zzz Masjid"); ok("No masjid with this name" in pg.inner_text("#mfsL") and "entry.1406174989=Zzz Masjid" in g(),"…not listed: the typed name goes to the form")
     pg.check("#mfsP"); pg.wait_for_function("document.getElementById('mfsM').textContent.includes('✓')"); ok(f"maps?q={LA:.5f},{LO:.5f}" in g(),"location added only after ticking the box"); hh=urllib.parse.unquote_plus(pg.get_attribute("#mfsH","href")); ok("issues/new?" in hh and "Zzz Masjid" in hh and "28.6" not in hh,"suggest on GitHub: name filled in, never the location"); pg.uncheck("#mfsP"); ok("28.6" not in g(),"…and removed again"); pg.click("#csSheet .csdone")
     ok(pg.evaluate("mfLike('tanti bagan ahl-e-hadith',[{id:'a',n:'Tanti Bagh Ahle Hadees Masjid',n2:'',ad:'',la:1,lo:1},{id:'b',n:'Other Masjid',n2:'',ad:'',la:1,lo:1}],{lat:1,lon:1}).map(x=>x.m.id).join()")=="a","spellings of Ahl-e-Hadith match")
-    ok(len(ids)==25,"25 at first"); pg.click("[data-mfkm='1']"); T(100); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_selector("#mfMore"); pg.click("#mfMore"); ok(pg.locator("[data-mf]").count()==33,"Show more")
+    ok(len(ids)==25,"25 at first"); pg.click("[data-mfkm='1']"); T(100); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_selector("#mfMore"); ok(pg.locator("[data-mf]").count()==25,"changing the distance starts again with 25"); pg.locator("#mfMore").scroll_into_view_if_needed(); pg.wait_for_function("!document.getElementById('mfMore')"); I=pg.locator("[data-mf]").evaluate_all("e=>e.map(x=>x.dataset.mf)"); ok(len(I)==33 and len(set(I))==33,"scrolling down loads the rest by itself, none twice"); pg.evaluate("scrollTo(0,0)")
     pg.click("[data-mfkm='5']"); T(100); pg.wait_for_function("document.getElementById('mfCnt')&&document.getElementById('mfCnt').textContent.includes('5 km')")
     ok(not sent and pg.inner_text("#mfCnt").startswith("34"),"5 km adds the far one without fetching again"); pg.click("[data-mfkm='3']"); T(100); pg.wait_for_function("document.getElementById('mfCnt').textContent.includes('3 km')")
     # jamāʿat times
     pg.click("[data-mfe='n1']"); pg.wait_for_selector("#csSheet"); pg.wait_for_function("window.adhan")
     def put(k,v): pg.fill(f"[data-mft='{k}']",v); pg.dispatch_event(f"[data-mft='{k}']","change")
     put("asr","04:15"); ok("ʿAṣr 4:15 AM" in pg.inner_text("#mfW"),"4:15 AM for ʿAṣr is questioned"); put("asr","16:15"); ok(not pg.inner_text("#mfW"),"…and 4:15 PM is fine")
-    put("fajr","06:15"); put("dhuhr","13:45"); put("isha","20:00"); put("jumuah","13:20"); pg.select_option("[data-mft='maghrib']","5"); 
+    put("fajr","06:15"); put("dhuhr","13:45"); put("isha","20:00"); put("jumuah","13:20"); ok(not pg.is_visible("[data-mft='jumuah2']"),"no second Jumuʿah field until it is asked for"); pg.click("[data-mfj2]"); put("jumuah2","13:10"); ok("2nd Jumuʿah 1:10 PM" in pg.inner_text("#mfW"),"a second Jumuʿah before the first is questioned"); put("jumuah2","14:15"); ok(not pg.inner_text("#mfW"),"…and a later one is fine"); pg.select_option("[data-mft='maghrib']","5"); 
     if SHOT: pg.screenshot(path=SHOT+"-sheet.png")
     pg.click("#csSheet .csdone")
     c=pg.inner_text("#mfMine"); ok("Next jamāʿat: Dhuhr 1:45 PM · in 15 min" in c.replace("\u202f"," "),"next jamāʿat with countdown")
     mg=re.search(r"Maghrib\s+(\d+):(\d+)",c); ok(bool(mg) and mg[1]=="5" and 32<=int(mg[2])<=37,"Maghrib = sunset + 5 min: "+(mg[0].replace("\n"," ") if mg else "none"))
     ok(pg.locator("[data-mf='n1']").count()==1 and "Noted by you today" in c,"moved to the top section, dated")
+    ok("2nd Jumuʿah" in c and "2:15" in c,"the second Jumuʿah is on the card");
     if SHOT: pg.evaluate("scrollTo(0,0)"); pg.screenshot(path=SHOT+"-list.png"); pg.screenshot(path=SHOT+"-full.png",clip={"x":0,"y":0,"width":390,"height":1700},full_page=True)
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),"no sideways scroll at 390 px")
     now=lambda *a:(pg.clock.set_fixed_time(datetime.datetime(*a,tzinfo=datetime.timezone.utc)),pg.evaluate("location.hash='#home'"),pg.wait_for_timeout(150),pg.evaluate("location.hash='#mosque-finder'"),pg.wait_for_selector("#mfMine .mfnx"))
     now(2026,12,22,16,0); ok("Fajr 6:15 AM tomorrow · in 8 h 45 min" in pg.inner_text("#mfMine").replace("\u202f"," "),"after ʿIshāʾ: tomorrow’s Fajr")
     now(2026,12,25,7,0); ok("Jumuʿah 1:20 PM · in 50 min" in pg.inner_text("#mfMine").replace("\u202f"," "),"Friday: Jumuʿah instead of Dhuhr")
+    now(2026,12,25,8,0); ok("2nd Jumuʿah 2:15 PM · in 45 min" in pg.inner_text("#mfMine").replace("\u202f"," "),"Friday after the first Jumuʿah: the second one")
+    now(2026,12,25,9,0); ok("ʿAṣr 4:15 PM" in pg.inner_text("#mfMine .mfnx").replace("\u202f"," "),"Friday after both: ʿAṣr, never Dhuhr")
     now(2027,1,25,7,0)
     ok(bool(re.search(r"⚠ Noted by you 3\d days ago",pg.inner_text("#mfMine"))),"old times are marked ⚠")
     A[0][0]="new1"; pg.reload(); pg.wait_for_selector("#mfCnt"); ok(pg.locator(".mfn",has_text="Masjid Noor").count()==1,"a rebuilt list with a new id does not double a noted masjid"); A[0][0]="n1"

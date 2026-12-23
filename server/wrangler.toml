@@ -1,0 +1,25 @@
+name = "jamat-times"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false      # no extra public addresses: they would use the live database
+
+# request logs stay off: they would hold IP addresses (see README.md)
+[observability]
+enabled = false
+
+[vars]
+# the app's own masjid list: a masjid can only get times if it is really in it
+LIST = "https://quran-recitation-tajweed.netlify.app/data/mosques"
+# who may call this from a browser (deploy previews of the app too)
+ORIGINS = "^https://((deploy-preview-\\d+|[a-z0-9-]+)--)?quran-recitation-tajweed\\.netlify\\.app$"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jamat-times"
+database_id = "49231592-9983-4d9c-be87-5d62d03a4bed"
+
+[triggers]
+crons = ["17 * * * *"]
+
+# secrets (never in this file): SECRET, ADMIN_KEY, and TURNSTILE (optional) -> see README.md
