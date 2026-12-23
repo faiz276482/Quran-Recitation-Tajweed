@@ -38,6 +38,8 @@ Never stored: names, contacts, IP addresses, locations. Do not turn on Cloudflar
 
 Done on 2026-12-23: the service runs at `https://jamat-times.quran-tajweed.workers.dev` in the owner's Cloudflare account (free plan), with the database in `wrangler.toml` and `SECRET` set; `JT_U` points to it. Checked there with 18 live tests, then all test data was deleted. `ADMIN_KEY` is set by the owner (Cloudflare → Workers & Pages → jamat-times → Settings → Variables and Secrets → Secret); without it `/admin` stays closed. To deploy a change: `npx wrangler deploy` (secrets are kept).
 
+**Automatic deployment** (Cloudflare Workers Builds, connected to the GitHub repo by the owner): a merge to `main` that changes `server/` runs `npm test` and, only if every test passes, `npx wrangler deploy`. Settings: production branch `main`, root directory `/server`, build command `npm test`, deploy command `npx wrangler deploy`, watch path `server/*`, builds for other branches OFF (a branch must never reach the live database). A change in `schema.sql` is NOT applied by it: run that by hand first.
+
 From zero, for a new account:
 
 1. Make a free account at https://dash.cloudflare.com/sign-up and pick a `workers.dev` name when asked.

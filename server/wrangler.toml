@@ -1,6 +1,12 @@
 name = "jamat-times"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false      # no extra public addresses: they would use the live database
+
+# request logs stay off: they would hold IP addresses (see README.md)
+[observability]
+enabled = false
 
 [vars]
 # the app's own masjid list: a masjid can only get times if it is really in it
