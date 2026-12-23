@@ -38,7 +38,7 @@ try:
         """opens the app now (as after a while: asks the service again)"""
         for g in c.pages: g.close()
         c.clock.set_fixed_time(CLK[0]); g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e))); g.goto(APP+"#mosque-finder"); g.wait_for_selector(f'[data-mf="{T}"]'); g.wait_for_timeout(500)
-        if fresh and g.locator("[data-jtsync]").count(): g.locator("[data-jtsync]").first.click(); g.wait_for_timeout(500)
+        if fresh and g.locator("[data-jtsync]").count(): g.evaluate("jtAll().rf=[];mfDraw()"); g.locator("[data-jtsync]").first.click(); g.wait_for_timeout(500)
         return g
     card=lambda g:g.locator(f'[data-mf="{T}"] .jtb').last.inner_text().replace("\n"," | ").replace("\u202f"," "); cell=lambda g,k:g.locator(f'[data-mf="{T}"] [data-jk={k}]').inner_text().replace("\n"," | ").replace("\u202f"," ")
     def sheet(g): g.locator(f'[data-mf="{T}"] [data-jts]').first.click(); g.wait_for_selector("#csSheet"); return g
