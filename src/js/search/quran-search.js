@@ -34,16 +34,7 @@ const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urd
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
 function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replace(/\s*\(default\)/,""):"Qari",tr=LANG==="en"?"English":"Urdu"+(UR_AU==="tts"?" (phone voice)":" (recording)");
   return "▶ Listen plays: "+(LMODE==="qari"?"🎙 "+q:LMODE==="tr"?tr+" translation":"🎙 "+q+", then the "+tr+" translation")+" · Urdu text: "+(UR_TR==="jl"?"Jalandhry":"Junagarhi")}
-function qssSettings(){qssPlayStop();const el=csOpen("Settings · āyah search",`<div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <div class="csr"><span>Translation audio</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu shown on the card. These settings are the same as the Quran reader’s.</p>
-   ${csQari()}`);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg,v=b.dataset.v;
-    if(g==="lm")setLmode(v);else if(g==="t")setLang(v);else if(g==="ua")setUrAu(v);else if(g==="ut"){setUrTr(v);qssRedraw()}
-    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));qssLsUpd()});
-  csBindAudio(el);el.addEventListener("change",()=>setTimeout(qssLsUpd,0))}
+function qssSettings(){qssPlayStop();csBind(csOpen("Settings · āyah search",csAudio()),{after:g=>{if(g==="ut")qssRedraw();qssLsUpd()}})}
 function qssLsUpd(){const e=$("qssLs");if(e)e.textContent=qssLsTxt()}
 function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;qssMore(n||10)}
 function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
@@ -85,7 +76,7 @@ async function qssUr(s,a){if(UR_TR==="jl"){if(!URJL[s])try{const r=await fetch(`
     if(URJL[s])return [URJL[s][a-1]||"","Fateh Muhammad Jalandhry"]}
   return [TR.ur[s]?TR.ur[s][a-1]:"","Muhammad Junagarhi"]}
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;const [ur,urN]=await qssUr(s,a);return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur,urN}}
-const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen"><span>${escH(x.en)}</span> <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
 /* āyāt with (almost) the same Arabic (same.bin, e.g. 26:127 = 26:145 = 26:164) come as ONE card: the closest is shown, the
    others are listed here as links */
 function qssAlso(r){const A=(r.also||[]).filter(x=>!x.ch);if(!A.length)return "";
@@ -101,16 +92,13 @@ async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS
   R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
-async function qssListen(s,a,card){const tok=QSS.ptok,alive=()=>tok===QSS.ptok;
-  const urls=U=>new Promise(res=>{let i=0;const au=QSS.au=new Audio();const nx=async()=>{if(!alive())return res();if(i>=U.length)return res();let u=U[i++];
-      if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(!u||!alive())return nx()}
-      au.src=u;au.play().catch(()=>{})};au.onerror=nx;au.onended=()=>res();nx()});
-  const say=t=>new Promise(res=>{if(!t)return res();const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;u.onend=u.onerror=()=>res();QSS.tts=true;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u)});
-  if(LMODE!=="tr")await urls(cpUrls(s,a));
-  if(!alive()||LMODE==="qari")return;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const p=card.querySelector(".qsur");await say(p?p.firstChild.textContent.replace(/[()]/g," ").trim():"");QSS.tts=false;return}
-  await urls(trAudioUrls(a,s,LANG))}
-function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.au){QSS.au.pause();QSS.au=null}if(QSS.tts){QSS.tts=false;try{speechSynthesis.cancel()}catch(e){}}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
+async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
+  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(QSS.au||(QSS.au=new Audio()),us,{...o,done}));
+  if(LMODE!=="tr")await play(cpUrls(s,a),{el:()=>q(".qsar"),ar:true});
+  if(tok===QSS.ptok&&LMODE!=="qari"){if(urVoice())await step(done=>urSpeak((el()||{textContent:""}).textContent,el,done));
+    else await play(trAudioUrls(a,s,LANG),{el,same:LANG!=="ur"||!!n&&/Jalandhry/.test(n.textContent)})}
+  if(tok===QSS.ptok)QSS.stop=null}
+function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.stop){const f=QSS.stop;QSS.stop=null;f()}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
   if(t.id==="qssMore"){qssMore(10);return}
   const pl=t.closest("[data-qplay]");

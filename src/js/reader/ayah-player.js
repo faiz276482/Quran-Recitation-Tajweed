@@ -26,9 +26,7 @@ $("playB").addEventListener("click",()=>{
   if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   const n=cur+1;
-  srcs=[`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyah(n)}.mp3`];
+  srcs=cpUrls(SUR,n);
   si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
 });
 au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;

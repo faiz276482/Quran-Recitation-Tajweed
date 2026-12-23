@@ -140,7 +140,7 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls($("rec").value,ay+1);let k=0;st.textContent="Loading qari…";
+    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;st.textContent="Loading qari…";
       let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
       const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
         const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
@@ -220,7 +220,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
   const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
   box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button data-hzp="b" data-a="${ay}" data-w="${k}" class="play" style="min-width:0">▶ Qari, then you</button><button data-hzp="q" data-a="${ay}" data-w="${k}">▶ Qari</button><button data-hzp="m" data-a="${ay}" data-w="${k}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
 async function clipRec(){

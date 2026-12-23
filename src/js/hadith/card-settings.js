@@ -1,21 +1,4 @@
-/* per-card settings (sheet): same controls as the page top, reachable from the card itself */
-function csOpen(title,rows){const old=$("csSheet");if(old)old.remove();
-  const el=document.createElement("div");el.id="csSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
-  el.innerHTML=`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`;
-  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-csx]"))el.remove()});
-  const esc=e=>{if(e.key==="Escape"||!el.isConnected){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);
-  document.body.appendChild(el);return el}
-function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
-const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
-function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-  if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-  for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h}
-const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small" style="margin:0 0 6px">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
-function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
-  if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
-  else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
-  else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
-const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`)}</select></div>`;
+/* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
 function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
   const el=csOpen(q?"Settings · qari":"Settings · audio",q?csQari()+`<p class="small">Qari recitations come from EveryAyah / Islamic Network.</p>`
     :csVoice(["ar"].concat(card.querySelector(".nzur")?["ur"]:[],["en"]))+(card.dataset.au?`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`:""));

@@ -38,36 +38,11 @@ function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p
 /* owner, 2026-12-24: the text is always tinted while its translation plays; the word moves only if the voice reads the words on screen
    (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
-let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 function playTranslation(i,done){
-  stopTr();TRT.ok=false;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ");let off=false;   /* same length as the text on screen: the word positions must match */
-    const end=()=>{if(off)return;off=true;taStop=null;TRT.say=false;rdClear();done&&done()};
-    TRT.say=true;taStop=()=>{off=true;TRT.say=false;try{speechSynthesis.cancel()}catch(e){}};
-    if(!t.trim()){end();return}
-    /* read in short parts, so the word lines up again at each part. Many Urdu voices never report the word they are on (no boundary
-       events): then the word is worked out from the time, the word lengths and the speed measured on the parts already read */
-    const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false);let n=0,told=false;
-    const at=w=>{const el=trEl(i);if(el&&w)rdSet("rdw",el,w.s,w.e)};
-    const say=()=>{if(off)return;if(n>=parts.length){end();return}
-      const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
-      const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
-      u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
-      u.onstart=()=>{TRT.ok=true;t0=performance.now();follow()};
-      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
-        at(toks.find(x=>x.e>P.s+ev.charIndex))};
-      u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
-      u.onerror=end;speechSynthesis.speak(u)};
-    rdBox(trEl(i));try{speechSynthesis.cancel()}catch(e){}say();return}
-  if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
-  const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
-  const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
-  const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
-    let u=us[k++];
-    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0];if(!u)return next()}catch(e){return next()}}
-    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{if(trSame(i))rdFollowMedia(ta,trEl(i),false,0.3,0.3);else{rdClear();rdBox(trEl(i))}}).catch(()=>next())};
-  next();
-}
+  stopTr();TRT.ok=false;const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=false;done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
+  if(urVoice()){TRT.say=true;const stop=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true});taStop=()=>{TRT.say=false;stop()};return}
+  if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
+  taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:()=>msg("Translation audio couldn't load.")})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
 let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"}catch(e){return "surah"}})();
 let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();

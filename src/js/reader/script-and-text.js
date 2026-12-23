@@ -10,7 +10,6 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 let cur=0,best={};
 const bestKey=()=>SUR===1?"fatiha-best":"best-"+SUR,curKey=()=>SUR===1?"fatiha-cur":"cur-"+SUR;
 const pad3=n=>String(n).padStart(3,"0");
-function globalAyah(n){let g=0;for(let k=1;k<SUR;k++)g+=SURAHS[k-1][4];return g+n}
 const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">${t}</b>`:t);
 
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}

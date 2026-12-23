@@ -203,16 +203,11 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;dAudioBind(v);body();scrollTo(0,0)}
 /* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
-function dAudioHtml(){const o=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
-   <label class="small">Arabic duʿāʾ voice<select data-dvsel="ar">${o("ar")}</select></label>
-   <label class="small">Urdu voice<select data-dvsel="ur">${o("ur")}</select></label>
-   <label class="small">English voice<select data-dvsel="en">${o("en")}</select></label>
-   <label class="small">Qari for Quranic duʿāʾ<select data-dqsel>${$("rec").innerHTML}</select></label>
+function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
+   <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>
+   <label class="small">Urdu voice<select data-csv="ur">${ttsOpts("ur")}</select></label>
+   <label class="small">English voice<select data-csv="en">${ttsOpts("en")}</select></label>
+   <label class="small">Qari for Quranic duʿāʾ<select data-csq>${qariOpts()}</select></label>
    <p class="small">The natural voice is optional (one-time download). If it isn’t chosen or can’t load, your phone’s own voice is used. Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural.</p></details>`}
 function dAudioBind(root){const d=root.querySelector(".dAud");if(!d)return;
-  d.addEventListener("toggle",()=>{if(!d.open)return;const q=d.querySelector("[data-dqsel]");q.value=$("rec").value||"Alafasy_128kbps";d.querySelectorAll("[data-dvsel]").forEach(s=>{const l=s.dataset.dvsel;s.innerHTML=dAudioHtml().match(new RegExp('data-dvsel="'+l+'">([\\s\\S]*?)</select>'))[1]})});
-  d.addEventListener("change",e=>{const s=e.target;if(s.dataset.dvsel){store.set("tts-voice-"+s.dataset.dvsel,s.value);ttsStop();try{arPrewarm()}catch(_){}}
-    else if(s.hasAttribute("data-dqsel")){$("rec").value=s.value;store.set("fatiha-rec",s.value);try{dQuranStop()}catch(_){}}})}
+  d.addEventListener("toggle",()=>{if(!d.open)return;d.querySelector("[data-csq]").innerHTML=qariOpts();d.querySelectorAll("[data-csv]").forEach(s=>s.innerHTML=ttsOpts(s.dataset.csv))});csBindAudio(d)}

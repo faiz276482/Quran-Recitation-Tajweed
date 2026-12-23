@@ -141,7 +141,7 @@ function detail(i){
   const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
   const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
   const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px"><button data-play="b" data-w="${i}" class="play" style="min-width:0">▶ Qari, then you</button><button data-play="q" data-w="${i}">▶ Qari</button><button data-play="m" data-w="${i}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
+  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
   $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
@@ -151,11 +151,10 @@ function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)
 function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
-function qariUrls(rec,n){return [`https://everyayah.com/data/${rec}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${globalAyah(n)}.mp3`]}
 async function qariFor(n){
   const rec=$("rec").value,key=rec+":"+SUR+":"+n;if(qari[key])return qari[key];
   const p=(async()=>{
-    for(const u of qariUrls(rec,n)){
+    for(const u of qariUrls(SUR,n,rec)){
       try{
         const r=await fetch(u);if(!r.ok)continue;
         const buf=await ac().decodeAudioData(await r.arrayBuffer());
@@ -166,7 +165,7 @@ async function qariFor(n){
       }catch(e){}
     }
     await engineReady();
-    return {mode:"approx",url:qariUrls(rec,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
+    return {mode:"approx",url:qariUrls(SUR,n,rec)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
   })();
   qari[key]=p;p.catch(()=>delete qari[key]);return p;
 }
@@ -178,7 +177,7 @@ function playApprox(q,i){return new Promise(res=>{
 })}
 async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
-    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls($("rec").value,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
+    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}
 }
 async function playMe(i){const w=result&&result.words[i];if(!lastPCM||!w||!w.t){$("pq").textContent="This word wasn't found in your recording.";return}stopAll();await playBuf(pcmBuf(lastPCM),w.t[0],w.t[1])}

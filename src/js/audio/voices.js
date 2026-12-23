@@ -89,17 +89,6 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
   try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
-/* ⚙ Voice: choose the voice per language */
-function hVoicePanel(btn){const card=btn.closest(".hd");let p=card.querySelector(".hdvoice");if(p){p.remove();return}
-  const tl=card.querySelector("[data-hsay=ur]")?"ur":"en";
-  const opt=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  p=document.createElement("div");p.className="hdvoice";
-  p.innerHTML=`<label class="small">Arabic voice<select data-hvsel="ar">${opt("ar")}</select></label><label class="small">${TTS_NAMES[tl]} voice<select data-hvsel="${tl}">${opt(tl)}</select></label>
-    <p class="small">Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural. Missing Urdu? Android: Settings → Text-to-speech → Google Speech Services → install voice data → Urdu. iPhone: Settings → Accessibility → Spoken Content → Voices.</p>`;
-  card.querySelector(".hdplay").after(p);
-  p.querySelectorAll("[data-hvsel]").forEach(s=>s.onchange=()=>{store.set("tts-voice-"+s.dataset.hvsel,s.value);ttsStop();arPrewarm()})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 addEventListener("hashchange",ttsStop);
 document.addEventListener("click",e=>{const b=e.target.closest(".nzdk [data-hsay]");if(b){e.preventDefault();hSay(b)}});

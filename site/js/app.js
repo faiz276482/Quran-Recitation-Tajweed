@@ -20,6 +20,16 @@ function ayahMarks(s,a,text){
   return {top,end,notes,ruku,sajda:QM.sajda.includes(g),rub:ri>=0,juz:j};
 }
 function surahJuz(n){const a=juzOf(gid(n,1)),b=juzOf(gid(n,SURAHS[n-1][4]));return a===b?`Juz ${a}`:`Juz ${a}–${b}`}
+/* where the recordings of one āyah are: the chosen qari on two servers. The ONLY place that builds these addresses. */
+function qariUrls(s,a,rec=$("rec").value){return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${gid(s,a)}.mp3`]}
+/* the same, then al-ʿAfāsī if the chosen qari can't be loaded */
+const cpUrls=(s,a)=>[...qariUrls(s,a),`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${gid(s,a)}.mp3`];
+/* buttons used on more than one screen */
+const SAY_LBL={ar:"Arabic",ur:"اردو",en:"English"};
+/* 🔊 read this card aloud (hadith, duʿāʾ): handled by hSay */
+const sayBtn=l=>`<button class="bm" data-hsay="${l}">🔊 ${SAY_LBL[l]}</button>`;
+/* ▶ compare one word: the qari, then you / the qari / you. key = the data attribute the screen listens to, extra = its other attributes */
+const cmpBtns=(key,extra,mine)=>[["b","▶ Qari, then you",' class="play" style="min-width:0"'],["q","▶ Qari",""],["m","▶ You",mine?"":" disabled"]].map(([k,l,x])=>`<button data-${key}="${k}" ${extra}${x}>${l}</button>`).join("");
 const TEXTS={"1":[{"ar":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"Bismil-l{m:ā}hi{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"In the name of Allah, the Most Gracious, the Most Merciful.","n":["<b>Lām of Allāh is light</b> here (tarqīq) because it follows a kasra (bismi-).","<b>Lām shamsiyyah</b>: the l of al- is silent before r — say <i>ar-Raḥmān</i>, not <i>al-Raḥmān</i>; the r is doubled.","<b>Rā with fatḥa is heavy</b> (tafkhīm) in Raḥmān and Raḥīm.","<b>Madd ʿāriḍ lis-sukūn</b>: stopping on Raḥīm lets the ī stretch 2, 4 or 6 counts — keep it consistent."]},{"ar":"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","tr":"A{z:l}-ḥamdu lil-l{m:ā}hi {h:R}a{d:bb}i{z:l}-ʿ{m:ā}lam{a:ī}n","en":"All praise belongs to Allah, Lord of all the worlds.","n":["<b>Lām qamariyyah</b>: the l of al- is pronounced clearly before ḥ and ʿ.","<b>Ḥ (ح)</b> is a smooth breath from the middle of the throat — not a h (ه) and not a kh.","<b>Rabbi</b>: hold the doubled b; the r is heavy.","Say the <b>ʿayn</b> of ʿālamīn from the throat; stop on -mīn with madd ʿāriḍ (2/4/6)."]},{"ar":"ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"A{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"The Most Gracious, the Most Merciful.","n":["Same rules as the Basmalah: silent lām, doubled heavy r.","Keep the ḥ soft; don't let Raḥmān become Rahmān.","Madd ʿāriḍ on Raḥīm when you stop — match the length you used in āyah 1."]},{"ar":"مَـٰلِكِ يَوْمِ ٱلدِّينِ","tr":"M{m:ā}liki yawmi{d:d}-d{a:ī}n","en":"Master of the Day of Judgement.","n":["<b>Madd ṭabīʿī</b> on Mā- — exactly 2 counts (the reading Māliki; Maliki is also a valid qirāʾah).","<b>Yawm</b>: w sākin after fatḥa is a <b>līn</b> letter — glide, don't stretch it here.","<b>Lām shamsiyyah</b> before d: say <i>yawmid-dīn</i>.","Madd ʿāriḍ on -dīn at the stop."]},{"ar":"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","tr":"I{d:yy}{m:ā}ka naʿbudu wa i{d:yy}{m:ā}ka nastaʿ{a:ī}n","en":"You alone we worship, and You alone we ask for help.","n":["<b>Shadda on yā</b> in iyyāka is essential — dropping it changes the meaning. Hold the y.","Madd ṭabīʿī on -yā- (2 counts).","Clear <b>ʿayn</b> sākin in naʿbudu and nastaʿīn — a light catch in the throat.","Madd ʿāriḍ on -ʿīn at the stop."]},{"ar":"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","tr":"Ihdina{d:ṣ}-{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{z:l}-musta{h:q}{a:ī}m","en":"Guide us along the straight path.","n":["<b>Ihdinā</b>: the h sākin must be heard; the final ā drops when joined to aṣ-ṣirāṭ.","<b>Lām shamsiyyah</b> before ṣ: <i>ihdinaṣ-ṣirāṭ</i>.","<b>Ṣ, ṭ, q are heavy</b> letters — full mouth; don't turn ṣ into s or ṭ into t.","Lām qamariyyah in al-mustaqīm; madd ʿāriḍ on -qīm at the stop."]},{"ar":"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","tr":"{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{d:l}-ladh{m:ī}na an{z:n}ʿamta ʿalayhi{z:m} {h:gh}ayri{z:l}-ma{h:gh}{h:ḍ}{m:ū}bi ʿalayhi{z:m} wa la{d:ḍ}-{h:ḍ}{L:ā}{d:ll}{a:ī}n","en":"The path of those You have blessed — not of those who earned Your anger, nor of those who went astray.","n":["<b>Iẓhār ḥalqī</b>: n sākin before ʿayn in anʿamta — pronounce the n clearly, no ghunnah.","<b>Iẓhār shafawī</b>: m sākin in ʿalayhim before gh and before w — close the lips cleanly, no nasal blending.","<b>Ḍ (ض)</b> in maghḍūb and ḍāllīn is heavy and distinct from d and ẓ.","<b>Madd lāzim kalimī muthaqqal</b> in aḍ-ḍāāāllīn — a full <b>6 counts</b>, the longest madd in the sūrah.","End with madd ʿāriḍ on -līn, then say Āmīn separately (not part of the sūrah)."]}]};
 const SEGS={"1":[[["بِسْمِ ",""],["ٱ","x"],["للَّهِ ",""],["ٱل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["ٱلْحَمْدُ لِلَّهِ رَبِّ ",""],["ٱ","x"],["لْعَ",""],["ـٰ","m"],["لَم",""],["ِي","a"],["نَ",""]],[["ٱ",""],["ل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["مَ",""],["ـٰ","m"],["لِكِ يَوْمِ ",""],["ٱل","x"],["دّ",""],["ِي","a"],["نِ",""]],[["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَع",""],["ِي","a"],["نُ",""]],[["ٱهْدِنَا ",""],["ٱل","x"],["صِّر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لْمُسْتَق",""],["ِي","a"],["مَ",""]],[["صِر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ",""],["ٱ","x"],["لْمَغْضُوبِ عَلَيْهِمْ وَلَا ",""],["ٱل","x"],["ضّ",""],["َا","L"],["ٓلّ",""],["ِي","a"],["نَ",""]]]};
 const IPK={"1":[[["بِسْمِ ",""],["ا","x"],["للّٰهِ ",""],["ال","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟",""]],[["اَلْحَمْدُ لِلّٰهِ رَبِّ ",""],["ا","x"],["لْ",""],["عٰ","m"],["لَ",""],["مِیْ","a"],["نَ ۟ۙ",""]],[["ا",""],["ل","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟ۙ",""]],[["مٰ","m"],["لِكِ یَوْمِ ",""],["ال","x"],["دِّیْ","a"],["نِ ۟ؕ",""]],[["اِیَّاكَ نَعْبُدُ وَاِیَّاكَ نَسْتَ",""],["عِیْ","a"],["نُ ۟ؕ",""]],[["اِهْدِنَا ",""],["ال","x"],["صِّ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لْمُسْتَ",""],["قِیْ","a"],["مَ ۟ۙ",""]],[["صِ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لَّذِیْنَ اَنْعَمْتَ عَلَیْهِمْ ۙ۬— غَیْرِ ",""],["ا","x"],["لْمَغْضُوْبِ عَلَیْهِمْ وَلَا ",""],["ال","x"],["ضَّآ","L"],["لِّیْ","a"],["نَ ۟۠",""]]]};
@@ -79,7 +89,6 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 let cur=0,best={};
 const bestKey=()=>SUR===1?"fatiha-best":"best-"+SUR,curKey=()=>SUR===1?"fatiha-cur":"cur-"+SUR;
 const pad3=n=>String(n).padStart(3,"0");
-function globalAyah(n){let g=0;for(let k=1;k<SUR;k++)g+=SURAHS[k-1][4];return g+n}
 const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">${t}</b>`:t);
 
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}
@@ -92,6 +101,38 @@ let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
 const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے","سب تعریف اللہ تعالیٰ کے لئے ہے جو تمام جہانوں کا پالنے والا ہے","بڑا مہربان نہایت رحم کرنے والا","بدلے کے دن (یعنی قیامت) کا مالک ہے","ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد چاہتے ہیں","ہمیں سیدھی (اور سچی) راه دکھا","ان لوگوں کی راه جن پر تو نے انعام کیا ان کی نہیں جن پر غضب کیا گیا (یعنی وه لوگ جنہوں نے حق کو پہچانا، مگر اس پر عمل پیرا نہیں ہوئے) اور نہ گمراہوں کی (یعنی وه لوگ جو جہالت کے سبب راه حق سے برگشتہ ہوگئے)"]}};
+/* reading a text aloud with its highlight, shared by the reader, the Muṣḥaf and the āyah search */
+/* play one clip from the first address that works. el() = the text on screen: tinted while it plays, and the word moves if `same`
+   (the clip reads the words shown). Returns a function that stops it (done is then not called). */
+function playUrls(media,us,{el,same=true,ar=false,done,fail}){let k=0,off=false;
+  const fin=()=>{off=true;media.onended=media.onerror=null;rdClear();done&&done()};
+  const next=async()=>{if(off)return;if(k>=us.length){fail&&fail();return fin()}
+    const my=++k,again=()=>{if(my===k)next()};let u=us[my-1];
+    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off)return;if(!u)return again()}
+    media.onerror=again;media.onended=()=>{if(!off)fin()};media.src=u;
+    media.play().then(()=>{if(off||my!==k)return;const e=el&&el();if(same)rdFollowMedia(media,e,ar,ar?0.25:0.3,ar?0.35:0.3,ar?u:"");else{rdClear();rdBox(e)}}).catch(again)};
+  next();return ()=>{off=true;media.onended=media.onerror=null;media.pause();rdClear()}}
+/* does the phone's own voice read the Urdu translation? (Settings → Urdu translation audio, and the phone has an Urdu voice) */
+const urVoice=()=>LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length>0;
+let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
+/* the phone's Urdu voice reads `raw`, the text of el(). It is read in short parts, so the word lines up again at each part. Many Urdu
+   voices never report the word they are on (no boundary events): then the word is worked out from the time, the word lengths and the
+   speed measured on the parts already read. Returns a function that stops it. */
+function urSpeak(raw,el,done,started){const t=raw.replace(/[()]/g," ");let off=false,n=0,told=false;   /* same length as the text on screen: the word positions must match */
+  const end=()=>{if(off)return;off=true;rdClear();done&&done()};
+  if(!t.trim()){setTimeout(end,0);return ()=>{off=true}}
+  const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false),at=w=>{const e=el();if(e&&w)rdSet("rdw",e,w.s,w.e)};
+  const say=()=>{if(off)return;if(n>=parts.length){end();return}
+    const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
+    const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
+    u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
+    u.onstart=()=>{if(off)return;started&&started();t0=performance.now();follow()};
+    u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
+      at(toks.find(x=>x.e>P.s+ev.charIndex))};
+    u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
+    u.onerror=end;speechSynthesis.speak(u)};
+  rdClear();rdBox(el());try{speechSynthesis.cancel()}catch(e){}say();
+  return ()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}}}
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
@@ -132,36 +173,11 @@ function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p
 /* owner, 2026-12-24: the text is always tinted while its translation plays; the word moves only if the voice reads the words on screen
    (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
-let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 function playTranslation(i,done){
-  stopTr();TRT.ok=false;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ");let off=false;   /* same length as the text on screen: the word positions must match */
-    const end=()=>{if(off)return;off=true;taStop=null;TRT.say=false;rdClear();done&&done()};
-    TRT.say=true;taStop=()=>{off=true;TRT.say=false;try{speechSynthesis.cancel()}catch(e){}};
-    if(!t.trim()){end();return}
-    /* read in short parts, so the word lines up again at each part. Many Urdu voices never report the word they are on (no boundary
-       events): then the word is worked out from the time, the word lengths and the speed measured on the parts already read */
-    const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false);let n=0,told=false;
-    const at=w=>{const el=trEl(i);if(el&&w)rdSet("rdw",el,w.s,w.e)};
-    const say=()=>{if(off)return;if(n>=parts.length){end();return}
-      const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
-      const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
-      u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
-      u.onstart=()=>{TRT.ok=true;t0=performance.now();follow()};
-      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
-        at(toks.find(x=>x.e>P.s+ev.charIndex))};
-      u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
-      u.onerror=end;speechSynthesis.speak(u)};
-    rdBox(trEl(i));try{speechSynthesis.cancel()}catch(e){}say();return}
-  if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
-  const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
-  const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
-  const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
-    let u=us[k++];
-    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0];if(!u)return next()}catch(e){return next()}}
-    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{if(trSame(i))rdFollowMedia(ta,trEl(i),false,0.3,0.3);else{rdClear();rdBox(trEl(i))}}).catch(()=>next())};
-  next();
-}
+  stopTr();TRT.ok=false;const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=false;done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
+  if(urVoice()){TRT.say=true;const stop=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true});taStop=()=>{TRT.say=false;stop()};return}
+  if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
+  taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:()=>msg("Translation audio couldn't load.")})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
 let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"}catch(e){return "surah"}})();
 let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();
@@ -284,9 +300,7 @@ $("playB").addEventListener("click",()=>{
   if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   const n=cur+1;
-  srcs=[`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyah(n)}.mp3`];
+  srcs=cpUrls(SUR,n);
   si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
 });
 au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;
@@ -514,7 +528,7 @@ function detail(i){
   const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
   const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
   const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px"><button data-play="b" data-w="${i}" class="play" style="min-width:0">▶ Qari, then you</button><button data-play="q" data-w="${i}">▶ Qari</button><button data-play="m" data-w="${i}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
+  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
   $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
@@ -524,11 +538,10 @@ function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)
 function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
-function qariUrls(rec,n){return [`https://everyayah.com/data/${rec}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${globalAyah(n)}.mp3`]}
 async function qariFor(n){
   const rec=$("rec").value,key=rec+":"+SUR+":"+n;if(qari[key])return qari[key];
   const p=(async()=>{
-    for(const u of qariUrls(rec,n)){
+    for(const u of qariUrls(SUR,n,rec)){
       try{
         const r=await fetch(u);if(!r.ok)continue;
         const buf=await ac().decodeAudioData(await r.arrayBuffer());
@@ -539,7 +552,7 @@ async function qariFor(n){
       }catch(e){}
     }
     await engineReady();
-    return {mode:"approx",url:qariUrls(rec,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
+    return {mode:"approx",url:qariUrls(SUR,n,rec)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
   })();
   qari[key]=p;p.catch(()=>delete qari[key]);return p;
 }
@@ -551,7 +564,7 @@ function playApprox(q,i){return new Promise(res=>{
 })}
 async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
-    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls($("rec").value,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
+    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}
 }
 async function playMe(i){const w=result&&result.words[i];if(!lastPCM||!w||!w.t){$("pq").textContent="This word wasn't found in your recording.";return}stopAll();await playBuf(pcmBuf(lastPCM),w.t[0],w.t[1])}
@@ -922,8 +935,8 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.gra
   const badEn=!!(HB_ENBAD[b]&&HB_ENBAD[b].has(n)),fix=(HB_ENFIX[b]||{})[n],en=t&&t.en,apiEn=en&&en.text&&en.text.trim()?hEnP(b,n,en.text.replace(/>br>/g," ")):"",pat=!!(HB_ENPATCH[b]||{})[n]   /* a stray ">br>" in Muslim 4601 (hadith-api issue #140) */,ex=fix?fix[0]:(!badEn&&apiEn?apiEn:""),ux=t&&t.ur&&t.ur.text&&t.ur.text.trim().length>5?t.ur.text:""   /* the dataset has a 4-letter placeholder instead of a translation in two Muwaṭṭaʾ entries: treat anything that short as missing */,showEn=HTR.en,showUr=HTR.ur&&HB_URDU.has(b),uai=!ux&&showUr?(HAIUR[b]||{})[n]:null;
   return `<article class="hd" id="${hId(n)}" data-an="${escH(h.arabicnumber==null?"":h.arabicnumber)}"><div class="hdtop"><span class="hdref">${escH(hLabel(b,n,h.arabicnumber))}${h.reference?` <span class="small">· book ${escH(h.reference.book)}, hadith ${escH(h.reference.hadith)}${b==="muslim"?` · library no. ${escH(n)}`:""}</span>`:""}</span><span><button class="bm" data-hbm="${b}|${n}">${bm?"★ Bookmarked":"☆ Bookmark"}</button><button class="bm" data-hnote="${b}|${n}">📝 ${bm&&bm.note?"Edit note":"Note"}</button><button class="bm" data-hdr aria-expanded="false">🔎 Dorar</button></span></div>
     ${hDarjah(b,n,gr.length?gr:(h.sn?[{name:"sunnah.com ("+hSnWho(h.sn)+")",grade:h.sn[0].replace(/['’]/g,"")}]:[]),snx)}${snc&&snc.k==="backed"?`<p class="small hdsn hdwarn"><b>⚠ sunnah.com shows a different grade.</b> ${hSnLink(h.sn[1])} shows <b>${escH(hSnG0(h.sn))}</b> (${escH(hSnWho(h.sn))} edition), while hadith-api gives ${gr.map(g=>`${escH(HG_NAME[g.name]||g.name)} <b>${escH(g.grade)}</b>`).join(" · ")}. Checked ${hShBk(b,n)?(hArk(b,n)?"in an edition of "+hArkN(b)+" that prints al-Albānī’s rulings (archive.org)":`in al-Albānī’s own ${b==="tirmidhi"?"Ḍaʿīf Sunan at-Tirmidhī":b==="abudawud"?"Ṣaḥīḥ / Ḍaʿīf Sunan Abī Dāwūd":"Ṣaḥīḥ / Ḍaʿīf Sunan an-Nasāʾī"} on Shamela`):"on Dorar"}: al-Albānī’s grade there is the same as hadith-api’s, so the grade above is the one shown. sunnah.com’s grade comes from a printed edition and can differ from the scholar’s own. Ask a scholar before relying on it.</p><p class="small" style="margin:2px 0 6px"><button class="bm" data-hdr aria-expanded="false">🔎 Check on Dorar</button></p>`:""}${snc&&(snc.k==="only"||(snc.k==="dispute"&&hDrNg(b,n)&&hDrNg(b,n)[3]))&&hDrNg(b,n)?(d=>`<p class="small hdsn${d[2]?"":" hdwarn"}"><b>${d[2]?"🔎 Checked against al-Albānī:":"⚠ Scholars differ:"}</b> al-Albānī’s grade in ${escH(d[1])}${d[3]?"":" (Dorar / Shamela)"} is <b>${escH(d[0])}</b>${d[2]?`, the same as ${hSnLink(h.sn[1])} (“${escH(hSnG0(h.sn))}”, ${escH(hSnWho(h.sn))} edition).${d[3]?" The gradings hadith-api records are listed above and do not match it.":""}`:`, while ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}” (${escH(hSnWho(h.sn))} edition). ${d[3]?"hadith-api’s own gradings are listed above; this app cannot tell which is right.":"hadith-api has no grade here."} Ask a scholar before relying on either.`}</p>`)(hDrNg(b,n)):""}${snc&&snc.k==="dispute"?`<p class="small hdsn hdwarn"><b>⚠ Graders differ.</b> hadith-api: ${gr.map(g=>`${escH(HG_NAME[g.name]||g.name)} <b>${escH(g.grade)}</b>`).join(" · ")}. ${hSnLink(h.sn[1])} shows <b>${escH(hSnG0(h.sn))}</b>, ${hSnWho(h.sn)==="Al-Albani"&&gr.some(g=>g.name==="Al-Albani")?`given there as al-Albānī’s own grade — so the two sources give different grades for the same scholar, and one of them may be wrong (hadith-api’s extracted grades have known mistakes, issues #32 and #139).`:`the ${escH(hSnWho(h.sn))} edition’s grading. ${gr.some(g=>g.name==="Zubair Ali Zai")?`It differs from every grade recorded in hadith-api, including Zubair ʿAlī Zaʾī’s, so the two sources conflict and this app cannot tell which is right (hadith-api’s extracted grades have known mistakes, issues #88 and #39, and a printed edition’s grade can differ from the scholar’s own).`:`It differs from every grade recorded in hadith-api; different scholars do grade a hadith differently (scholars’ ruling), and the app does not pick one.`}`} To see what each scholar said, tap <b>🔎 Dorar</b> (top of this card) or the button below, and ask a scholar before relying on it.</p><p class="small" style="margin:2px 0 6px"><button class="bm" data-hdr aria-expanded="false">🔎 Check on Dorar</button></p>`:""}${HQ_BOOKS.has(b)&&gr.some(g=>hGrQ(b,n,g))?`<p class="small hdgq hdwarn"><b>⚠ Check this grade.</b> A reader’s comparison with Turath found that al-Albānī’s grade here differs from the book (hadith-api issue #32).</p>${hGradeLinks(b,h)}`:""}${gr.length?`<details class="hdgrd"><summary>All gradings (${gr.length})</summary><p class="hdgr">${gr.map(g=>`<span>${escH(HG_NAME[g.name]||g.name)}: <b>${escH(g.grade)}</b>${hGrQ(b,n,g)?" ⚠":""}</span>`).join("")}</p>${HQ_BOOKS.has(b)?`<p class="small hdgq">${gr.some(g=>hGrQ(b,n,g))?"⚠ al-Albānī’s grade for this hadith is reported as different in the book (hadith-api issue #32). ":""}${hQNote(b)}</p>${hGradeLinks(b,h)}`:""}</details>`:""}
-    <div class="hdplay">${(h.text||"").trim()?`<button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>`:""}${showEn&&ex&&!fix?`<button class="bm" data-hsay="en">🔊 English</button>`:""}${showUr&&ux?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hset>⚙ Settings</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
-    ${(h.text||"").trim()?`<p class="hdar" lang="ar" dir="rtl">${escH(h.text)}</p>${h.arfill===2?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic comes from <b>sunnah.com only</b> (${hSnLink(h.arsn)}); it was added by program, matched by the hadith’s place between its neighbours — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:h.arfill?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic was added by program from the hadith-json dataset (Sunnah.com text), matched by book and hadith number${h.arsn?` — and <b>sunnah.com gives the same text</b> (${hSnLink(h.arsn)}), so the two sources agree`:""} — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:""}`:""}${showEn?(ex?`${fix?"":`<p class="hdtr" data-tl="en">${escH(ex)}</p>`}${pat&&!fix?`<p class="small hdai">✎ The narrator’s name in the dataset’s English was wrong here (hadith-api issue #155); it is corrected from the Arabic chain.</p>${hTextLinks(b,h)}`:""}${fix?`<details class="hdapi hdaid" data-ail="en"><summary>🤖 AI-written English translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0"><button class="bm" data-hsay="en">🔊 English</button></div><p class="hdtr" data-tl="en" data-ai='1'>${escH(ex)}</p><p class="small hdai">🤖 Translated from the Arabic by AI, not by a scholar — please verify.${fix[1]?` Translator’s note: ${escH(fix[1])}`:""}</p>${hQNoteAi(fix[0])}</details>${badEn&&apiEn?`<details class="hdapi"><summary>Show hadith-api translation</summary><p class="small" style="margin:4px 0">This English is what hadith-api has under this number, but it belongs to a different passage.</p><p class="hdapitx">${escH(apiEn)}</p></details>`:""}`:""}`:""):""}${showUr?(ux?`<p class="hdtr ur" data-tl="ur" lang="ur" dir="rtl">${escH(ux)}</p>`:uai?`<details class="hdapi hdaid" data-ail="ur"><summary>🤖 AI-written Urdu translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0"><button class="bm" data-hsay="ur">🔊 اردو</button></div><p class="hdtr ur" data-tl="ur" data-ai="1" lang="ur" dir="rtl">${escH(uai[0])}</p><p class="small hdai">🤖 Urdu translated from the Arabic by AI, not by a scholar — please verify.${uai[1]?` Translator’s note: ${escH(uai[1])}`:""}</p>${hQNoteAi(uai[0])}</details>`:""):""}${hMissing(b,h,ex,ux||(uai?uai[0]:""),showEn,showUr,badEn&&!fix,!!fix||!!uai)}
+    <div class="hdplay">${(h.text||"").trim()?`${sayBtn("ar")}<button class="bm" data-ptpractice>🧠 Practise</button>`:""}${showEn&&ex&&!fix?sayBtn("en"):""}${showUr&&ux?sayBtn("ur"):""}<button class="bm" data-hset>⚙ Settings</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
+    ${(h.text||"").trim()?`<p class="hdar" lang="ar" dir="rtl">${escH(h.text)}</p>${h.arfill===2?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic comes from <b>sunnah.com only</b> (${hSnLink(h.arsn)}); it was added by program, matched by the hadith’s place between its neighbours — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:h.arfill?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic was added by program from the hadith-json dataset (Sunnah.com text), matched by book and hadith number${h.arsn?` — and <b>sunnah.com gives the same text</b> (${hSnLink(h.arsn)}), so the two sources agree`:""} — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:""}`:""}${showEn?(ex?`${fix?"":`<p class="hdtr" data-tl="en">${escH(ex)}</p>`}${pat&&!fix?`<p class="small hdai">✎ The narrator’s name in the dataset’s English was wrong here (hadith-api issue #155); it is corrected from the Arabic chain.</p>${hTextLinks(b,h)}`:""}${fix?`<details class="hdapi hdaid" data-ail="en"><summary>🤖 AI-written English translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0">${sayBtn("en")}</div><p class="hdtr" data-tl="en" data-ai='1'>${escH(ex)}</p><p class="small hdai">🤖 Translated from the Arabic by AI, not by a scholar — please verify.${fix[1]?` Translator’s note: ${escH(fix[1])}`:""}</p>${hQNoteAi(fix[0])}</details>${badEn&&apiEn?`<details class="hdapi"><summary>Show hadith-api translation</summary><p class="small" style="margin:4px 0">This English is what hadith-api has under this number, but it belongs to a different passage.</p><p class="hdapitx">${escH(apiEn)}</p></details>`:""}`:""}`:""):""}${showUr?(ux?`<p class="hdtr ur" data-tl="ur" lang="ur" dir="rtl">${escH(ux)}</p>`:uai?`<details class="hdapi hdaid" data-ail="ur"><summary>🤖 AI-written Urdu translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0">${sayBtn("ur")}</div><p class="hdtr ur" data-tl="ur" data-ai="1" lang="ur" dir="rtl">${escH(uai[0])}</p><p class="small hdai">🤖 Urdu translated from the Arabic by AI, not by a scholar — please verify.${uai[1]?` Translator’s note: ${escH(uai[1])}`:""}</p>${hQNoteAi(uai[0])}</details>`:""):""}${hMissing(b,h,ex,ux||(uai?uai[0]:""),showEn,showUr,badEn&&!fix,!!fix||!!uai)}
     ${bm&&bm.note?`<p class="myNote">📝 ${escH(bm.note)}</p>`:""}</article>`}
 /* 🔤 Roman Urdu → Urdu script for smart search ("dene wala haath" → دینے والا ہاتھ). The SAME rules as
    scripts/roman_urdu.py (change both together; its --test phrases are checked equal in tests). Candidates come only from
@@ -1186,16 +1199,7 @@ const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urd
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
 function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replace(/\s*\(default\)/,""):"Qari",tr=LANG==="en"?"English":"Urdu"+(UR_AU==="tts"?" (phone voice)":" (recording)");
   return "▶ Listen plays: "+(LMODE==="qari"?"🎙 "+q:LMODE==="tr"?tr+" translation":"🎙 "+q+", then the "+tr+" translation")+" · Urdu text: "+(UR_TR==="jl"?"Jalandhry":"Junagarhi")}
-function qssSettings(){qssPlayStop();const el=csOpen("Settings · āyah search",`<div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <div class="csr"><span>Translation audio</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu shown on the card. These settings are the same as the Quran reader’s.</p>
-   ${csQari()}`);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg,v=b.dataset.v;
-    if(g==="lm")setLmode(v);else if(g==="t")setLang(v);else if(g==="ua")setUrAu(v);else if(g==="ut"){setUrTr(v);qssRedraw()}
-    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));qssLsUpd()});
-  csBindAudio(el);el.addEventListener("change",()=>setTimeout(qssLsUpd,0))}
+function qssSettings(){qssPlayStop();csBind(csOpen("Settings · āyah search",csAudio()),{after:g=>{if(g==="ut")qssRedraw();qssLsUpd()}})}
 function qssLsUpd(){const e=$("qssLs");if(e)e.textContent=qssLsTxt()}
 function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;qssMore(n||10)}
 function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
@@ -1237,7 +1241,7 @@ async function qssUr(s,a){if(UR_TR==="jl"){if(!URJL[s])try{const r=await fetch(`
     if(URJL[s])return [URJL[s][a-1]||"","Fateh Muhammad Jalandhry"]}
   return [TR.ur[s]?TR.ur[s][a-1]:"","Muhammad Junagarhi"]}
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;const [ur,urN]=await qssUr(s,a);return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur,urN}}
-const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen"><span>${escH(x.en)}</span> <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
 /* āyāt with (almost) the same Arabic (same.bin, e.g. 26:127 = 26:145 = 26:164) come as ONE card: the closest is shown, the
    others are listed here as links */
 function qssAlso(r){const A=(r.also||[]).filter(x=>!x.ch);if(!A.length)return "";
@@ -1253,16 +1257,13 @@ async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS
   R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
-async function qssListen(s,a,card){const tok=QSS.ptok,alive=()=>tok===QSS.ptok;
-  const urls=U=>new Promise(res=>{let i=0;const au=QSS.au=new Audio();const nx=async()=>{if(!alive())return res();if(i>=U.length)return res();let u=U[i++];
-      if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(!u||!alive())return nx()}
-      au.src=u;au.play().catch(()=>{})};au.onerror=nx;au.onended=()=>res();nx()});
-  const say=t=>new Promise(res=>{if(!t)return res();const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;u.onend=u.onerror=()=>res();QSS.tts=true;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u)});
-  if(LMODE!=="tr")await urls(cpUrls(s,a));
-  if(!alive()||LMODE==="qari")return;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const p=card.querySelector(".qsur");await say(p?p.firstChild.textContent.replace(/[()]/g," ").trim():"");QSS.tts=false;return}
-  await urls(trAudioUrls(a,s,LANG))}
-function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.au){QSS.au.pause();QSS.au=null}if(QSS.tts){QSS.tts=false;try{speechSynthesis.cancel()}catch(e){}}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
+async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
+  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(QSS.au||(QSS.au=new Audio()),us,{...o,done}));
+  if(LMODE!=="tr")await play(cpUrls(s,a),{el:()=>q(".qsar"),ar:true});
+  if(tok===QSS.ptok&&LMODE!=="qari"){if(urVoice())await step(done=>urSpeak((el()||{textContent:""}).textContent,el,done));
+    else await play(trAudioUrls(a,s,LANG),{el,same:LANG!=="ur"||!!n&&/Jalandhry/.test(n.textContent)})}
+  if(tok===QSS.ptok)QSS.stop=null}
+function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.stop){const f=QSS.stop;QSS.stop=null;f()}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
   if(t.id==="qssMore"){qssMore(10);return}
   const pl=t.closest("[data-qplay]");
@@ -1480,23 +1481,13 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
   try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
-/* ⚙ Voice: choose the voice per language */
-function hVoicePanel(btn){const card=btn.closest(".hd");let p=card.querySelector(".hdvoice");if(p){p.remove();return}
-  const tl=card.querySelector("[data-hsay=ur]")?"ur":"en";
-  const opt=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  p=document.createElement("div");p.className="hdvoice";
-  p.innerHTML=`<label class="small">Arabic voice<select data-hvsel="ar">${opt("ar")}</select></label><label class="small">${TTS_NAMES[tl]} voice<select data-hvsel="${tl}">${opt(tl)}</select></label>
-    <p class="small">Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural. Missing Urdu? Android: Settings → Text-to-speech → Google Speech Services → install voice data → Urdu. iPhone: Settings → Accessibility → Spoken Content → Voices.</p>`;
-  card.querySelector(".hdplay").after(p);
-  p.querySelectorAll("[data-hvsel]").forEach(s=>s.onchange=()=>{store.set("tts-voice-"+s.dataset.hvsel,s.value);ttsStop();arPrewarm()})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 addEventListener("hashchange",ttsStop);
 document.addEventListener("click",e=>{const b=e.target.closest(".nzdk [data-hsay]");if(b){e.preventDefault();hSay(b)}});
 function hRefresh(id){const c=id&&$(id),off=c?c.getBoundingClientRect().top:0,y=scrollY;H_KEEP=1;
   renderHadith().then(()=>{H_KEEP=0;const n=id&&$(id);if(n)scrollBy(0,n.getBoundingClientRect().top-off);else scrollTo(0,y)},()=>{H_KEEP=0})}
-/* per-card settings (sheet): same controls as the page top, reachable from the card itself */
+/* the ONE settings sheet (#csSheet) and its rows. Every ⚙ in the app opens it with csOpen(title, rows); a row used on more than one
+   screen is written here once. csBind(el) makes all shared rows work. */
 function csOpen(title,rows){const old=$("csSheet");if(old)old.remove();
   const el=document.createElement("div");el.id="csSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
   el.innerHTML=`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`;
@@ -1513,7 +1504,25 @@ function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
   if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
   else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
-const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`)}</select></div>`;
+const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
+const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${qariOpts()}</select></div>`;
+const csRow=(label,ctl)=>`<div class="csr"><span>${label}</span>${ctl}</div>`;
+/* a tick box that mirrors a hidden one of the page (id = csc) */
+const csChk=(csc,label,on)=>`<label class="csr"><span>${label}</span><input type="checkbox" data-csc="${csc}"${(on===undefined?$(csc).checked:on)?" checked":""}></label>`;
+const csScript=()=>csRow("Script",csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT));
+/* 🔊 the audio panel: the same everywhere an āyah can be played (āyah by āyah, full surah, Muṣḥaf, āyah search); one set of choices */
+const csAudio=()=>csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE))+csQari()
+  +csRow("Translation",csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG))
+  +csRow("Urdu translation",csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR))
+  +csRow("Urdu translation audio",csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU))
+  +`<p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu translation chosen here. If this phone has no Urdu voice, the recording plays. These choices are the same in the reader, the Muṣḥaf and the āyah search.</p>`;
+/* card = keep this card in place on the screen while the page is redrawn; own = {group: fn} for the screen's own buttons; after(group) */
+function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmode,t:setLang,ut:setUrTr,ua:setUrAu,...own};csBindAudio(el);fsBind(el);
+  el.addEventListener("click",e=>{const b=e.target.closest(".vt button"),g=b&&b.parentNode.dataset.csg;if(!set[g])return;
+    if(fullOn&&(g==="t"||g==="ut"||g==="ua"))stopFull();
+    csKeep(card,()=>set[g](b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));after&&after(g)});
+  el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(c)csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))});after&&after("")})}
+/* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
 function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
   const el=csOpen(q?"Settings · qari":"Settings · audio",q?csQari()+`<p class="small">Qari recitations come from EveryAyah / Islamic Network.</p>`
     :csVoice(["ar"].concat(card.querySelector(".nzur")?["ur"]:[],["en"]))+(card.dataset.au?`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`:""));
@@ -1928,7 +1937,7 @@ function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max
 addEventListener("hashchange",()=>setTimeout(nzcSync,0));
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
-   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button><button class="bm" data-dset>⚙ Settings</button></div>
+   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button>${sayBtn("ar")}<button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?sayBtn("ur"):""}${sayBtn("en")}<button class="bm" data-dset>⚙ Settings</button></div>
    <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt${nzcGet(k,n)>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${nzcGet(k,n)}">Tap to count · <b>${nzcGet(k,n)}</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
@@ -2269,19 +2278,14 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;dAudioBind(v);body();scrollTo(0,0)}
 /* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
-function dAudioHtml(){const o=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
-   <label class="small">Arabic duʿāʾ voice<select data-dvsel="ar">${o("ar")}</select></label>
-   <label class="small">Urdu voice<select data-dvsel="ur">${o("ur")}</select></label>
-   <label class="small">English voice<select data-dvsel="en">${o("en")}</select></label>
-   <label class="small">Qari for Quranic duʿāʾ<select data-dqsel>${$("rec").innerHTML}</select></label>
+function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
+   <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>
+   <label class="small">Urdu voice<select data-csv="ur">${ttsOpts("ur")}</select></label>
+   <label class="small">English voice<select data-csv="en">${ttsOpts("en")}</select></label>
+   <label class="small">Qari for Quranic duʿāʾ<select data-csq>${qariOpts()}</select></label>
    <p class="small">The natural voice is optional (one-time download). If it isn’t chosen or can’t load, your phone’s own voice is used. Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural.</p></details>`}
 function dAudioBind(root){const d=root.querySelector(".dAud");if(!d)return;
-  d.addEventListener("toggle",()=>{if(!d.open)return;const q=d.querySelector("[data-dqsel]");q.value=$("rec").value||"Alafasy_128kbps";d.querySelectorAll("[data-dvsel]").forEach(s=>{const l=s.dataset.dvsel;s.innerHTML=dAudioHtml().match(new RegExp('data-dvsel="'+l+'">([\\s\\S]*?)</select>'))[1]})});
-  d.addEventListener("change",e=>{const s=e.target;if(s.dataset.dvsel){store.set("tts-voice-"+s.dataset.dvsel,s.value);ttsStop();try{arPrewarm()}catch(_){}}
-    else if(s.hasAttribute("data-dqsel")){$("rec").value=s.value;store.set("fatiha-rec",s.value);try{dQuranStop()}catch(_){}}})}
+  d.addEventListener("toggle",()=>{if(!d.open)return;d.querySelector("[data-csq]").innerHTML=qariOpts();d.querySelectorAll("[data-csv]").forEach(s=>s.innerHTML=ttsOpts(s.dataset.csv))});csBindAudio(d)}
 /* Pillars of Islam: an explainer of the five pillars, each with its evidence from the Qurʾān and authentic Sunnah */
 const PIL=[{"id":"shahadah","n":"1","t":"Shahādah — the testimony of faith","ar":"الشهادة","what":"Lā ilāha illā Allāh, Muḥammadun rasūlu Allāh. It is the first pillar Islam is built on (al-Bukhārī 8); whoever dies knowing it enters Paradise (Muslim 26). It is said with the tongue, believed in the heart and lived by in action (consensus of Ahl as-Sunnah — IslamQA 358160).","pts":["Lā ilāha illā Allāh has two parts: a denial — no one has the right to be worshipped — and an affirmation — except Allah. Every act of worship (duʿāʾ, prayer, sacrifice, vows, reliance, fear and hope) is for Allah alone (al-Bayyinah 98:5).","Muḥammadun rasūlu Allāh means: believe what he ﷺ told, obey what he commanded, keep away from what he forbade, and worship Allah only in the way he taught (al-Ḥashr 59:7).","Scholars gather its conditions from the Qurʾān and Sunnah: knowledge, certainty, acceptance, submission, truthfulness, sincerity and love (IslamQA 9104, 12295).","Shirk — giving any worship to other than Allah — cancels it; Allah does not forgive shirk for one who dies upon it (an-Nisāʾ 4:48)."],"ev":["q:pq_shahadah","pl_shahadah"],"links":[["🧭 Names of Allah","#dua-s-names"]],"steps":[]},{"id":"salah","n":"2","t":"Ṣalāh — the five daily prayers","ar":"الصلاة","what":"The five prayers every day and night — the greatest pillar after the Shahādah and the dividing line between a person and disbelief (Muslim 82).","pts":["Obligatory on every Muslim who is sane and has reached puberty. Farḍ rakʿahs: Fajr 2, Ẓuhr 4, ʿAṣr 4, Maghrib 3, ʿIshāʾ 4. On a journey the four-rakʿah prayers are shortened to two (an-Nisāʾ 4:101).","Each prayer has its fixed time (an-Nisāʾ 4:103).","Conditions: purity with wuḍūʾ (al-Māʾidah 5:6), or tayammum when there is no water; a clean body, clothes and place; covering the ʿawrah; facing the qiblah; and the time having begun.","Pray as the Prophet ﷺ prayed (al-Bukhārī 631) — the “How to pray” page in this app follows al-Albānī’s Ṣifat Ṣalāt an-Nabī.","Men pray in congregation in the masjid; on Friday the Jumuʿah prayer replaces Ẓuhr (al-Jumuʿah 62:9)."],"ev":["q:pq_salah","pe_sallu","pl_salah"],"links":[["🕌 How to pray & prayer times","#namaz"],["🧭 Qibla","#qibla"]],"steps":[]},{"id":"zakah","n":"3","t":"Zakāh — the obligatory charity","ar":"الزكاة","what":"A fixed share of wealth given once a year to those Allah named. It purifies the wealth and the soul (at-Tawbah 9:103).","pts":["Due when your wealth reaches the niṣāb and a full lunar year passes over it. The niṣāb is the value of about 87.48 g of gold or 612.36 g of silver — the weights used in the calculator (Abū Dāwūd 1573 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).","Gold, silver, cash, savings and trade goods: 2.5% (one-fortieth). Crops: one-tenth if watered by rain or springs, one-twentieth if irrigated with effort (al-Bukhārī 1483). Livestock have their own fixed amounts.","Given to the eight named in at-Tawbah 9:60: the poor, the needy, those who collect it, those whose hearts are being drawn to Islam, freeing captives, those in debt, in the path of Allah, and the stranded traveller.","Withholding zakāh is a grave sin (at-Tawbah 9:34–35).","Zakāt al-Fiṭr is separate: one ṣāʿ of food for every Muslim, young and old, given before the ʿĪd prayer (al-Bukhārī 1503)."],"ev":["q:pq_zakah","pl_zakah","pe_ushr","q:pq_masarif"],"links":[["🪙 Zakat calculator","#zakat"]],"steps":[]},{"id":"sawm","n":"4","t":"Ṣawm — fasting Ramaḍān","ar":"الصوم","what":"Fasting every day of Ramaḍān from true dawn (Fajr) until sunset — leaving food, drink and marital relations for the sake of Allah, to attain taqwā (al-Baqarah 2:183).","pts":["Obligatory on every sane, adult Muslim who is resident and able. The sick and the traveller may break the fast and make up the days later (al-Baqarah 2:184–185). A woman in menses or post-natal bleeding does not fast and makes the days up — but not the prayers (Muslim 335).","The intention is made in the heart before Fajr for the obligatory fast (Abū Dāwūd 2454 — ṣaḥīḥ per al-Albānī; Zubair ʿAlī Zaʾī grades it ḍaʿīf). No spoken formula is reported.","Eat suḥūr — there is blessing in it — and break the fast as soon as the sun has set (al-Bukhārī 1923, 1957).","Fasting includes the tongue and limbs: leave lying, false speech and acting on it (al-Bukhārī 1903).","Whoever fasts Ramaḍān with faith, seeking reward, has his past sins forgiven (al-Bukhārī 38)."],"ev":["q:pq_sawm","pl_sawm","pe_suhur","pe_iftar","pe_zur","pe_qada","q:pq_rukhsah"],"links":[["🌙 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"steps":[]},{"id":"hajj","n":"5","t":"Ḥajj — pilgrimage to the House","ar":"الحج","what":"Pilgrimage to the Kaʿbah in Makkah in Dhul-Ḥijjah — obligatory once in a lifetime on whoever is able (Āl ʿImrān 3:97).","pts":["Obligatory once in a lifetime on every adult Muslim who is able: healthy, with provision beyond their needs and debts, and a safe route. More than once is voluntary (Muslim 1337).","A woman travels for Ḥajj with a maḥram (al-Bukhārī 1862).","Its pillars, as most scholars list them: iḥrām (entering the rites with intention); standing at ʿArafah on 9 Dhul-Ḥijjah — “Ḥajj is ʿArafah” (Abū Dāwūd 1949), whoever misses it misses the Ḥajj; ṭawāf al-ifāḍah; and saʿy between aṣ-Ṣafā and al-Marwah.","An accepted Ḥajj, free of obscenity and sin, returns a person like the day his mother bore him (al-Bukhārī 1521).","ʿUmrah — iḥrām, ṭawāf, saʿy and shaving or shortening the hair — can be done at any time of the year (al-Bukhārī 1775, 1782)."],"ev":["q:pq_hajj","pl_hajj","pe_arafah","pe_mahram","pl_hajj2"],"links":[["🕋 Ḥajj & ʿUmrah duʿāʾ","#dua-s-hajj"]],"steps":[]}];
 function renderPillars(open){const v=$("duaView");
@@ -2387,8 +2391,8 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const list=[];for(const [s,a,b] of q.q){const n=a||1,m=b||(a?a:SURAHS[s-1][4]);for(let i=n;i<=m;i++)list.push([s,i])}
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
-  const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++],rec=$("rec").value;
-    a.src=`https://everyayah.com/data/${rec}/${String(s).padStart(3,"0")}${String(ay).padStart(3,"0")}.mp3`;a.onended=()=>{rdClear();next()};a.onerror=next;
+  const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
+    a.src=qariUrls(s,ay)[0];a.onended=()=>{rdClear();next()};a.onerror=next;
     const at=(i-1)%list.length;a.play().then(()=>{if(tok!==DQP.tok)return;try{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,a.src)}catch(e){}}).catch(next)};next()}
 function dQuranStop(){DQP.tok++;rdClear();try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
@@ -3774,33 +3778,23 @@ function fsRow(k,l){return `<div class="csr"><span>${l}</span><span class="csfs"
 function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const k=b.dataset.fs,i=FS_STEPS.indexOf(fsGet(k)),n=FS_STEPS[Math.max(0,Math.min(FS_STEPS.length-1,i+ +b.dataset.d))];
   store.set("fs-"+k,n);fsApply();el.querySelector(`[data-fso="${k}"]`).textContent=Math.round(n*100)+"%"})}
 fsApply();
-function musSettings(){const el=csOpen("Settings · Muṣḥaf",`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
-   ${csQari()}
-   <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">The recording (Shamshad Ali Khan) reads Jalandhry’s translation. The phone voice reads ${UR_TR==="jl"?"Jalandhry":"Junagarhi"}’s; if this phone has no Urdu voice, the recording plays.</p>
-   <div class="csr"><span>Page turn</span>${csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode())}</div>
-   <label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>
-   <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   ${fsRow("ar","Arabic text size")}
-   <p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
-  csBindAudio(el);fsBind(el);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg,x=b.dataset.v;
-    if(g==="mt"){store.set("mus-turn",x);renderMus()}else if(g==="lm")setLmode(x);else if(g==="t"){stopFull();setLang(x)}else if(g==="ua"){stopFull();setUrAu(x)}else setScript(x);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  el.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-musf")){store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}return}
-    const c=t.dataset.csc;if(c){const x=$(c);x.checked=t.checked;x.dispatchEvent(new Event("change"))}})}
+function musSettings(){const el=csOpen("Settings · Muṣḥaf",csScript()+csAudio()
+   +csRow("Page turn",csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode()))
+   +`<label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`
+   +csChk("colT","Tajweed colours",COLOURS)+fsRow("ar","Arabic text size")
+   +`<p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
+  csBind(el,{own:{mt:v=>{store.set("mus-turn",v);renderMus()}}});
+  el.addEventListener("change",e=>{const t=e.target;if(!t.hasAttribute("data-musf"))return;store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}})}
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   document.querySelectorAll("#vt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
   stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
-function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`]}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
 function playAyah(i,cont,pre){
   if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
   if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
-  srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
+  srcs=[];const us=qariUrls(SUR,i+1);let k=0;mark(i);
   let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
   const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
   au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
@@ -4016,7 +4010,7 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls($("rec").value,ay+1);let k=0;st.textContent="Loading qari…";
+    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;st.textContent="Loading qari…";
       let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
       const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
         const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
@@ -4096,7 +4090,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
   const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
   box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button data-hzp="b" data-a="${ay}" data-w="${k}" class="play" style="min-width:0">▶ Qari, then you</button><button data-hzp="q" data-a="${ay}" data-w="${k}">▶ Qari</button><button data-hzp="m" data-a="${ay}" data-w="${k}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
 async function clipRec(){
@@ -4308,25 +4302,10 @@ $("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set(
 $("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
-   <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu text shown on screen.</p>
-   <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
-   <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
-   <label class="csr"><span>Show colour legend &amp; tajweed notes</span><input type="checkbox" data-csc="lgShowT"${SHLG?" checked":""}></label>
-   ${csQari()}
-   ${fv?"":`<label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>`}
-   <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
-   <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>
-   ${fsRow("ar","Arabic text size")}${fsRow("tr","Transliteration &amp; translation size")}${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
-    if(g==="lm")setLmode(b.dataset.v);else if(g==="ua")setUrAu(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):g==="ut"?setUrTr(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  csBindAudio(el);fsBind(el);
-  el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
+  csBind(csOpen("Settings · "+sec,csScript()+csAudio()+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
+    +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
+    +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Show tajweed notes under each āyah"):"")
+    +fsRow("ar","Arabic text size")+fsRow("tr","Transliteration &amp; translation size")),{card})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
@@ -4502,8 +4481,6 @@ $("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.clos
   const u=g.closest("li").dataset.u,f=colFind(c,u);if(!f)return;const j=f.i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=f.arr.length)return;
   [f.arr[f.i],f.arr[j]]=[f.arr[j],f.arr[f.i]];saveCols();colRefresh(c);const n=$("list").querySelector(`li[data-u="${u}"] .cgrip`);n&&n.focus()});
 /* play the collection: each item in order, each played its own number of times; surah = all its āyāt */
-const cpUrls=(s,a)=>{let g=0;for(let k=1;k<s;k++)g+=SURAHS[k-1][4];g+=a;const rec=$("rec").value;
-  return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${g}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${g}.mp3`]};
 function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `📁 ${it.gu?`${it.gn}${it.gr>1?` ${it.gk}/${it.gr}`:""} · `:""}${SURAHS[it.s-1][1]} ${CP.a}${it.r>1?` · ${CP.r}/${it.r}`:""}`}
 function cpMark(){const c=colCur();if(c)document.querySelectorAll("#list li.colrow").forEach(li=>{const cu=CP.items[CP.i];li.classList.toggle("now",CP.on&&CP.col===c.id&&(li.dataset.u===CP.u||(!!cu&&li.dataset.u===cu.gu)))});
   const b=$("cpPlayB");if(b&&c)b.textContent=CP.on&&CP.col===c.id?"■ Stop":"▶ Play collection"}

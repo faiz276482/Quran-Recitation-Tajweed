@@ -67,6 +67,20 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 - Make big edits with small Python scripts that assert each `old` string occurs exactly once, then replace.
   Keep a backup before large changes.
 
+## Shared parts: use these, never write a second copy (owner, 2026-12-24)
+
+| Need | Use | File |
+|---|---|---|
+| A ⚙ sheet | `csOpen(title, rows)` + `csBind(el, {card, own, after})` (`own` = the screen's own button groups) | `src/js/app/settings-sheet.js` |
+| The audio panel (Listen plays, qari, translation, Urdu translation, Urdu audio) | `csAudio()`: the SAME panel wherever an āyah can be played; a new audio choice goes in it, so every screen gets it | same |
+| Other rows | `csRow`, `csGrp`, `csChk`, `csScript`, `csQari` / `qariOpts`, `csVoice` / `ttsOpts`, `fsRow` | same (`fsRow`: `reader/text-size.js`) |
+| The address of a qari's recording | `qariUrls(s, a, rec)`, `cpUrls(s, a)` (+ al-ʿAfāsī as a last resort) | `src/js/audio/qari-urls.js` |
+| Play a translation with its highlight | `playUrls(media, urls, {el, same, ar, done, fail})` (recording), `urVoice()` + `urSpeak(text, el, done, started)` (phone's Urdu voice); both return a stop function | `src/js/audio/translation-voice.js` |
+| 🔊 Arabic / اردو / English, ▶ Qari / You | `sayBtn(lang)`, `cmpBtns(key, extra, mine)` | `src/js/audio/play-buttons.js` |
+| Share | `shareIt({title, text, url})` (phone's share menu, else `shareSheet`) | `src/js/app/share.js` |
+
+Test: `t118` (the panel is identical on every screen, and these pieces exist once in the source).
+
 ## Code map (find a name with `grep -rn name src/js src/data src/workers`)
 
 - **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,
