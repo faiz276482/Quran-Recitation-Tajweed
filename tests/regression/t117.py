@@ -1,0 +1,56 @@
+from playwright.sync_api import sync_playwright
+import os, json, re, datetime
+EXE=os.environ.get("CHROME_EXE") or None; SHOT=os.environ.get("SHOT"); U="http://localhost:8099/"; F=0
+def ok(c,m): print(("PASS " if c else "FAIL ")+m)
+# 👥 Shared jamāʿat times in Mosque Finder, against a small fake of the service (the real one is attack-tested in server/test/run.mjs):
+# hidden when off, tags, next jamāʿat only from confirmed times, rival, out of season, votes, 1 km check, caching (ask rarely, only changes), offline / down, Backup.
+LA,LO=28.65432,77.23456; C="114_308"; API="https://jt.test"
+IX={"n":3,"t":[[20,70,10,3]]}; A=[["n1","Masjid Noor","",LA+.002,LO,"Test Road"],["n2","Masjid Bilal <img src=x onerror=alert(1)>","",LA+.004,LO,""],["n3","Far Masjid","",LA+.02,LO,""]]
+NOW=datetime.datetime(2026,12,23,7,0,tzinfo=datetime.timezone.utc); T0=int(NOW.timestamp()*1000); D=864*10**5
+def rec(i,pub): a=next(x for x in A if x[0]==i); return [i,a[3],a[4],"Asia/Kolkata",pub,a[1]]
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path=EXE); errs=[]; calls=[]; M={"on":1,"ver":3,"new":[],"vote":None}
+    DB={"n1":{"dhuhr":{"c":[810,T0-D],"o":[[825,2,T0-D]]},"asr":{"o":[[960,1,T0-D]]},"isha":{"c":[1170,T0-50*D]},"fajr":{"c":[290,T0-D]},"maghrib":{"c":[5,T0-D]}}}
+    ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block",timezone_id="Asia/Kolkata",locale="en-US",geolocation={"latitude":LA,"longitude":LO},permissions=["geolocation"])
+    ctx.route("**/data/mosques/**",lambda r:r.fulfill(content_type="application/json",body=json.dumps(IX if r.request.url.endswith("index.json") else A)))
+    def api(r):
+        u=r.request.url[len(API):]; B=json.loads(r.request.post_data) if r.request.post_data else None; calls.append((u,B)); H={"Access-Control-Allow-Origin":"*"}
+        if not M["on"]: return r.abort()
+        say=lambda o,s=200:r.fulfill(status=s,headers=H,content_type="application/json",body=json.dumps(o))
+        if u=="/join": return say({"k":"a"*24+"."+"b"*32})
+        if u=="/v":
+            if M["vote"]: return say(*M["vote"])
+            for k,v in B["t"].items(): DB.setdefault(B["m"],{}).setdefault(k,{}).setdefault("o",[]).append([v,1,T0])
+            return say({"ok":list(B["t"]),"bad":[],"r":rec(B["m"],DB[B["m"]])})
+        had=dict(x.split(":") for x in u.split("c=")[1].split(",")); v=int(had.get(C,-1))
+        return say({"c":{} if v==M["ver"] else {C:[M["ver"],[rec(i,DB[i]) for i in (DB if not v else M["new"])],0 if v else 1]}})
+    ctx.route(API+"/**",api); pg=ctx.new_page(); pg.on("pageerror",lambda e:errs.append(str(e))); pg.clock.install(time=NOW)   # Wednesday 12:30 PM in Delhi
+    pg.add_init_script("localStorage.getItem('off')||(window.__JT='"+API+"')")
+    pg.goto(U); pg.evaluate("localStorage.setItem('off','1');localStorage.setItem('nz-place',JSON.stringify({name:'Delhi',lat:%f,lon:%f,tz:'Asia/Kolkata'}))"%(LA,LO)); pg.goto(U+"#mosque-finder"); pg.reload(); pg.wait_for_selector("[data-mf=n1]")
+    off=pg.evaluate("!jtU()")
+    if off: ok(not calls and "shared" not in pg.inner_text("#toolView").lower() and pg.locator("[data-mfe=n1]").count()==1,"no service address: the feature is hidden, own notes work as before")
+    pg.evaluate("localStorage.removeItem('off')"); calls.clear(); pg.reload(); pg.wait_for_selector("[data-mf=n1] .jtb"); pg.wait_for_function("window.NZ===undefined||true"); pg.wait_for_timeout(500); pg.evaluate("mfDraw()")
+    card=lambda i="n1":pg.inner_text(f"[data-mf={i}]"); cell=lambda k:pg.inner_text(f"[data-mf=n1] [data-jk={k}]")
+    ok(len(calls)==1 and str(LA) not in calls[0][0] and C+":0" in calls[0][0],"one question on opening, by 25 km square, never the location")
+    ok("✓ Confirmed" in cell("dhuhr") and "1:30" in cell("dhuhr") and "or 1:45" in cell("dhuhr") and "2 of 3" in cell("dhuhr"),"confirmed time with a rival beside it"); ok("Unconfirmed\n1 of 3" in cell("asr"),"unconfirmed time is tagged with its votes")
+    ok("Old time?" in cell("fajr"),"a confirmed time outside today’s prayer time says so"); ok("for 50 days" in card(),"a time nobody checked for 45 days gets a warning"); ok("Next jamāʿat: Dhuhr 1:30" in card(),"next jamāʿat from a confirmed time")
+    pg.clock.fast_forward(75*60000); ok("Next jamāʿat: Maghrib" in card(),"…an unconfirmed ʿAṣr is skipped"); 
+    if SHOT: pg.screenshot(path=SHOT+"_card.png",full_page=True)
+    # — caching —
+    calls.clear(); pg.reload(); pg.wait_for_selector("[data-mf=n1] .jtb"); pg.wait_for_timeout(300); n1=len(calls); calls.clear(); pg.reload(); pg.wait_for_selector("[data-mf=n1] .jtb"); pg.wait_for_timeout(300); ok(not calls,"opened again within 10 minutes: nothing is asked, saved times show")
+    pg.clock.fast_forward(11*60000); pg.wait_for_timeout(200); ok(len(calls)==1 and f"{C}:3" in calls[0][0],"after 10 minutes: “anything newer than version 3?”"); DB["n2"]={"dhuhr":{"o":[[800,1,T0]]}}; M.update(ver=4,new=["n2"]); calls.clear(); pg.clock.run_for(6000); pg.click("[data-jtsync]"); pg.wait_for_selector("[data-mf=n2] .jtb"); ok("✓ Confirmed" in cell("dhuhr") and len(calls)==1,"↻ Refresh: only the changed masjid comes, the rest stays"); ok(pg.locator("#mfList img").count()==0,"names are escaped")
+    DB["n2"]={}; M["ver"]=5; pg.clock.run_for(6000); pg.click("[data-jtsync]"); pg.wait_for_timeout(300); ok(pg.locator("[data-mf=n2] .jtb").count()==0,"times removed by the owner disappear")
+    M["on"]=0; pg.clock.run_for(6000); pg.click("[data-jtsync]"); pg.wait_for_timeout(300); ok("1:30" in cell("dhuhr") and "Not answering" in pg.inner_text(".jtl"),"service down: saved times stay"); calls.clear(); pg.clock.fast_forward(50*60000); ok(not calls,"…and it waits an hour before asking again"); M["on"]=1; pg.clock.fast_forward(15*60000); pg.wait_for_timeout(200); ok(len(calls)==1,"…then asks once")
+    # — voting —
+    calls.clear(); pg.click("[data-jts=n1]"); ok("One vote" not in pg.inner_text("#csSheet") and pg.locator("#csSheet [data-jtv]").count()==6,"sheet: every time has ✓ Correct")
+    pg.click("#jtGo"); ok("Fill in at least one time" in pg.inner_text("#jtM") and not calls,"nothing filled in: said so, nothing sent"); pg.click('[data-jtv="asr:960"]'); pg.wait_for_selector("text=Your vote is saved"); v=[c for c in calls if c[0]=="/v"][0][1]; ok([c[0] for c in calls]==["/join","/v"] and v["t"]=={"asr":960} and v["near"]==1 and v["la"]==A[0][3] and str(LO+0) in str(v["lo"]),"✓ Correct: joins once, sends the vote with the masjid’s place"); ok("Your vote" in pg.inner_text('[data-jtv="asr:960"]'),"…and shows it as yours")
+    ok(pg.locator("[data-jp=jumuah] .jto").count()==0,"no time yet for Jumuʿah"); pg.fill("[data-jti=jumuah]","13:15"); pg.select_option("[data-jti=maghrib]","10"); calls.clear(); pg.click("#jtGo"); pg.wait_for_function("document.querySelector('[data-jp=jumuah] .jto')"); ok(len(calls)==1 and calls[0][1]["t"]=={"maghrib":10,"jumuah":795},"several times go in one call, without joining again"); ok("1:15" in pg.inner_text("[data-jp=jumuah]") and "1 of 3" in pg.inner_text("[data-jp=jumuah]"),"the new time shows at once as unconfirmed")
+    if SHOT: pg.evaluate("document.querySelectorAll('#csSheet,#csSheet *').forEach(e=>e.scrollTop=0)"); pg.screenshot(path=SHOT+"_sheet.png")
+    M["vote"]=({"e":"time","bad":["fajr"]},422); pg.fill("[data-jti=fajr]","17:30"); pg.click("#jtGo"); pg.wait_for_selector("text=Check AM / PM"); ok("Fajr" in pg.inner_text("#jtM"),"impossible time: names the prayer")
+    for e,t in (("masjids","5 masjids"),("many","tomorrow"),("blocked","no longer"),("zzz","isn’t answering")): M["vote"]=({"e":e},429); pg.click("#jtGo"); pg.wait_for_function("t=>document.getElementById('jtM').textContent.includes(t)",arg=t)
+    ok(True,"limits, block and unknown errors have plain messages"); M["vote"]=({"e":"locked","r":rec("n1",dict(DB["n1"],lock=1))},423); pg.click("#jtGo"); pg.wait_for_selector("#csSheet >> text=being checked"); ok(pg.locator("#csSheet [data-jtv]").count()==0 and pg.locator("#jtGo").count()==0,"locked masjid: no voting"); M["vote"]=None
+    pg.click("#csSheet .csdone"); ok("Being checked" in card(),"…and the card says so")
+    ctx.set_geolocation({"latitude":LA+1,"longitude":LO}); pg.clock.fast_forward(11*60000); calls.clear(); pg.click("[data-jts=n3]"); pg.fill("[data-jti=isha]","19:45"); pg.click("#jtGo"); pg.wait_for_selector("text=within 1 km of the masjid to add"); ok(not [c for c in calls if c[0]=="/v"],"far from the masjid: nothing is sent")
+    ctx.clear_permissions(); pg.click("#jtGo"); pg.wait_for_timeout(300); ok("Allow location" in pg.inner_text("#jtM") or "within 1 km" in pg.inner_text("#jtM"),"location refused: says why it is needed"); pg.click("[data-jtmine]"); pg.fill("[data-mft=isha]","19:50"); pg.dispatch_event("[data-mft=isha]","change"); pg.click("#csSheet .csdone"); ok("Noted by you" in pg.inner_text("[data-mf=n3]"),"own notes still work, only on this phone"); pg.click("[data-jts=n3] >> nth=0"); pg.click("[data-jtfill]"); ok(pg.input_value("[data-jti=isha]")=="19:50","“Fill in the times I noted”"); pg.click("#csSheet .csdone")
+    bk=pg.evaluate("Object.keys(bkData())"); ok("mf-jam" in bk and not [k for k in bk if k.startswith("jt")],"Backup: own notes yes, the voting code and the saved copy no"); ok(pg.evaluate("document.documentElement.scrollWidth")<=390,"no sideways scroll")
+    print("errors",errs); b.close()

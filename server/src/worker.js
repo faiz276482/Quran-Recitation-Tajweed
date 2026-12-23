@@ -1,0 +1,231 @@
+/* Shared jamāʿat times for the Mosque Finder of Quran Tajweed Reader. Runs on Cloudflare Workers + D1 (free plan). Setup: ../README.md
+   GET  /t?c=<square>:<version>,…   what changed in those squares since that version (nothing changed = an almost empty answer)
+   POST /join                       a new phone code (signed)
+   POST /v                          vote: {k, m, mv, la, lo, near:1, t:{prayer: minutes}}
+   GET  /admin, POST /admin         the owner's page */
+import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
+import tzlookup from "@photostructure/tz-lookup";
+import ADMIN from "./admin.js";
+
+export const RULES = {
+  need: 3,            // votes to confirm
+  nets: 2,            // …from at least this many networks
+  gap: 6 * 36e5,      // …and at least this far apart, on 2 different days
+  lead: 2,            // a rival needs this many more than the confirmed time got since the rival appeared
+  live: 60 * 864e5,   // a vote counts this long
+  masjids: 5,         // masjids a phone may vote on in 24 hours
+  ops: 60,            // votes a phone may send in a day
+  netOps: 600, joins: 30, // the same for a network (many phones can share one)
+  rivals: 4, flips: 3 // 4 different times for one prayer in 24 h, or 3 confirmations in 7 days: lock the masjid for the owner to look at
+};
+const P = ["fajr", "dhuhr", "asr", "maghrib", "isha", "jumuah"], WEEK = 7 * 864e5;
+class Err extends Error { constructor(s, code, more) { super(code); this.s = s; this.more = more } }
+
+const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+async function mac(env, s) {
+  if (!env.SECRET) throw new Err(500, "setup");
+  const k = await crypto.subtle.importKey("raw", enc.encode(env.SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return hex(await crypto.subtle.sign("HMAC", k, enc.encode(s)));
+}
+const same = (a, b) => { let r = a.length ^ b.length; for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1)); return r === 0 };
+/* IPv4 /24 or IPv6 /48, scrambled with the secret: tells two networks apart, cannot be read back without the secret */
+function netOf(ip) {
+  if (!ip.includes(":")) return ip.split(".").slice(0, 3).join(".");
+  const [a, b = ""] = ip.split("::"), h = a ? a.split(":") : [], t = b ? b.split(":") : [];
+  while (ip.includes("::") && h.length + t.length < 8) h.push("0");
+  return h.concat(t).slice(0, 3).map(x => parseInt(x || "0", 16)).join(":");
+}
+const cellOf = (la, lo) => Math.floor(la * 4) + "_" + Math.floor(lo * 4);
+const parts = (ms, tz) => { const o = {}; new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(ms).forEach(x => o[x.type] = x.value); return o };
+const dayOf = (ms, tz) => { const o = parts(ms, tz); return `${o.year}-${o.month}-${o.day}` };
+
+/* can this prayer's jamāʿat be at this time today? Wide on purpose (all calculation methods, both ʿAṣr views): it only stops impossible times */
+export function possible(M, p, v, now) {
+  if (!Number.isInteger(v)) return false;
+  if (p === "maghrib") return v >= 0 && v <= 30;
+  if (v < 0 || v > 1439) return false;
+  const o = parts(now, M.tz), date = new Date(+o.year, +o.month - 1, +o.day), at = (h, k) => {
+    const c = CalculationMethod.MuslimWorldLeague(); c.madhab = h ? Madhab.Hanafi : Madhab.Shafi;
+    const t = new PrayerTimes(new Coordinates(M.la, M.lo), date, c)[k]; if (!t || isNaN(t)) return NaN; const q = parts(t, M.tz); return +q.hour * 60 + +q.minute };
+  const fajr = at(0, "fajr"), rise = at(0, "sunrise"), dhuhr = at(0, "dhuhr"), asr = at(0, "asr"), asr2 = at(1, "asr"), set = at(0, "maghrib");
+  if ([fajr, rise, dhuhr, asr, asr2, set].some(isNaN) || !(fajr < rise && rise < dhuhr && dhuhr < asr && asr <= asr2 && asr2 < set)) return true; // far north / south: cannot be judged
+  if (p === "fajr") return v >= fajr - 15 && v < rise;
+  if (p === "dhuhr") return v >= dhuhr - 5 && v < asr2;
+  if (p === "asr") return v >= asr - 5 && v < set;
+  if (p === "jumuah") return v >= rise + 60 && v < asr2;
+  return v >= set + 40 || v < fajr;
+}
+
+/* the masjid, from our table or (first time) from the app's own published list, so names and places cannot be made up */
+async function masjid(env, b) {
+  const id = String(b.m || ""); if (!/^[\w:.-]{1,64}$/.test(id)) throw new Err(400, "bad");
+  const M = await env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id).first(); if (M) return M;
+  if (!/^\d{8}[a-z]?$/.test(b.mv || "") || !(Math.abs(b.la) <= 90) || !(Math.abs(b.lo) <= 180)) throw new Err(400, "bad");
+  const get = async f => { let r; try { r = await fetch(`${env.LIST}/${b.mv}/${f}.json`, { cf: { cacheTtl: 86400, cacheEverything: true } }) } catch (e) { throw new Err(503, "list") } if (r.status === 404) throw new Err(409, "update"); if (!r.ok) throw new Err(503, "list"); return r.json() };
+  const t = (await get("index")).t.filter(([s, w, z]) => s <= b.la && b.la < s + z && w <= b.lo && b.lo < w + z);
+  for (const x of t) { const r = (await get(x.slice(0, 3).join("_"))).find(r => r[0] === id); if (r) return { id, c: cellOf(r[3], r[4]), n: r[1], la: r[3], lo: r[4], tz: tzlookup(r[3], r[4]), lock: 0, ver: 0, pub: "{}", isNew: 1 } }
+  throw new Err(404, "unknown");
+}
+
+/* count the votes of one masjid, confirm what may be confirmed, and publish if a user would see a difference */
+export async function settle(env, M, now) {
+  const [V, C] = (await env.DB.batch([
+    env.DB.prepare("SELECT p,v,d,at,day,net FROM vote WHERE m=? AND at>?").bind(M.id, now - RULES.live),
+    env.DB.prepare("SELECT id,p,v,at,by FROM conf WHERE m=? ORDER BY id").bind(M.id)])).map(r => r.results);
+  const old = JSON.parse(M.pub), pub = {}, sql = []; let lock = M.lock;
+  for (const p of P) {
+    const G = {}; let cur = null, flips = 0;
+    for (const x of V) if (x.p === p) (G[x.v] ||= { v: x.v, L: [] }).L.push(x);
+    for (const x of C) if (x.p === p) { cur = x; if (x.at > now - WEEK) flips++ }
+    const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.at)), last: Math.max(...g.L.map(x => x.at)) }));
+    const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
+    if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= RULES.rivals) lock ||= 1;
+    const w = lock ? null : rivals.find(g => g.n >= RULES.need && new Set(g.L.map(x => x.net)).size >= RULES.nets && new Set(g.L.map(x => x.day)).size >= 2 && g.last - g.first >= RULES.gap
+      && (cur ? g.n >= RULES.lead + ((G[cur.v] || { L: [] }).L.filter(x => x.at >= g.first).length) : rivals.every(o => o === g || o.n < g.n)));
+    if (w) {
+      if (cur && flips + 1 >= RULES.flips) lock ||= 1;
+      else {
+        cur = { v: w.v, at: now };
+        sql.push(env.DB.prepare("INSERT INTO conf (m,p,v,at,by) SELECT ?1,?2,?3,?4,?5 WHERE NOT EXISTS (SELECT 1 FROM conf WHERE id=(SELECT MAX(id) FROM conf WHERE m=?1 AND p=?2) AND v=?3)").bind(M.id, p, w.v, now, JSON.stringify(w.L.map(x => x.d))));
+      }
+    }
+    const was = old[p] || {}, o = {};
+    /* dates move in steps of a week, so a “✓ Correct” tap alone does not make every phone download again */
+    const step = (a, b) => b && a >= b && a - b < WEEK ? b : a;
+    if (cur) { const last = Math.max(cur.at, (all.find(g => g.v === cur.v) || {}).last || 0); o.c = [cur.v, was.c && was.c[0] === cur.v ? step(last, was.c[1]) : last] }
+    const R = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last).slice(0, 4);
+    if (R.length) o.o = R.map(g => { const b = (was.o || []).find(x => x[0] === g.v && x[1] === g.n); return [g.v, g.n, step(g.last, b && b[2])] });
+    if (o.c || o.o) pub[p] = o;
+  }
+  if (lock) pub.lock = 1;
+  const s = JSON.stringify(pub);
+  if (lock !== M.lock) sql.push(env.DB.prepare("UPDATE masjid SET lock=? WHERE id=?").bind(lock, M.id));
+  if (s !== M.pub) sql.push(env.DB.prepare("INSERT INTO cell (c,ver) VALUES (?,1) ON CONFLICT(c) DO UPDATE SET ver=ver+1").bind(M.c),
+    env.DB.prepare("UPDATE masjid SET pub=?1, ver=(SELECT ver FROM cell WHERE c=?2) WHERE id=?3").bind(s, M.c, M.id));
+  if (sql.length) await env.DB.batch(sql);
+  M.pub = s; M.lock = lock; return pub;
+}
+const rec = M => [M.id, M.la, M.lo, M.tz, JSON.parse(M.pub), M.n];
+
+async function use(env, k, day, n, max) {
+  const r = await env.DB.prepare("INSERT INTO used (k,day,n) VALUES (?1,?2,?3) ON CONFLICT(k,day) DO UPDATE SET n=n+?3 RETURNING n").bind(k, day, n).first();
+  if (r.n > max) throw new Err(429, "many");
+}
+async function who(env, k) {
+  const [d, s] = String(k || "").split("."); if (!/^[0-9a-f]{24}$/.test(d) || !s || !same(s, (await mac(env, "d" + d)).slice(0, 32))) throw new Err(401, "join");
+  const r = await env.DB.prepare("SELECT blocked FROM dev WHERE d=?").bind(d).first(); if (!r) throw new Err(401, "join"); if (r.blocked) throw new Err(403, "blocked"); return d;
+}
+
+async function sync(env, u) {
+  const out = {}, Q = (u.searchParams.get("c") || "").split(",").map(x => /^(-?\d{1,3}_-?\d{1,3}):(\d{1,9})$/.exec(x)).filter(Boolean).slice(0, 9);
+  if (!Q.length) throw new Err(400, "bad");
+  const V = await env.DB.batch(Q.map(q => env.DB.prepare("SELECT ver FROM cell WHERE c=?").bind(q[1])));
+  for (let i = 0; i < Q.length; i++) {
+    const ver = V[i].results[0]?.ver || 0, had = +Q[i][2]; if (ver === had) continue;
+    /* a phone that knows a HIGHER version than ours (database restored from a backup) gets everything again */
+    const full = had > ver || !had, r = await env.DB.prepare("SELECT id,la,lo,tz,pub,n FROM masjid WHERE c=? AND ver>? AND ver<=?").bind(Q[i][1], full ? 0 : had, ver).all();
+    out[Q[i][1]] = [ver, r.results.map(rec), full ? 1 : 0];
+  }
+  return { c: out };
+}
+
+async function join(env, b, ip, net, now) {
+  if (env.TURNSTILE) {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: new URLSearchParams({ secret: env.TURNSTILE, response: String(b.ts || ""), remoteip: ip }) }).then(r => r.json()).catch(() => ({}));
+    if (!r.success) throw new Err(403, "robot");
+  }
+  await use(env, "j" + net, dayOf(now, "UTC"), 1, RULES.joins);
+  const d = hex(crypto.getRandomValues(new Uint8Array(12)));
+  await env.DB.prepare("INSERT INTO dev (d,at) VALUES (?,?)").bind(d, now).run();
+  return { k: d + "." + (await mac(env, "d" + d)).slice(0, 32) };
+}
+
+async function vote(env, b, net, now) {
+  const d = await who(env, b.k), T = Object.entries(b.t && typeof b.t === "object" ? b.t : {}).filter(([p]) => P.includes(p));
+  if (!T.length) throw new Err(400, "bad");
+  if (b.near !== 1) throw new Err(403, "far");
+  const day = dayOf(now, "UTC");
+  await use(env, d, day, T.length, RULES.ops); await use(env, net, day, T.length, RULES.netOps);
+  const M = await masjid(env, b);
+  if (M.lock) throw new Err(423, "locked", { r: rec(M) });
+  const bad = T.filter(([p, v]) => !possible(M, p, v, now)).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
+  if (!good.length) throw new Err(422, "time", { bad });
+  const o = await env.DB.prepare("SELECT COUNT(DISTINCT m) n FROM vote WHERE d=? AND at>? AND m<>?").bind(d, now - 864e5, M.id).first();
+  if (o.n >= RULES.masjids) throw new Err(429, "masjids");
+  const sql = M.isNew ? [env.DB.prepare("INSERT OR IGNORE INTO masjid (id,c,n,la,lo,tz) VALUES (?,?,?,?,?,?)").bind(M.id, M.c, M.n, M.la, M.lo, M.tz)] : [];
+  for (const [p, v] of good) sql.push(env.DB.prepare("INSERT INTO vote (m,p,d,v,at,day,net) VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(m,p,d) DO UPDATE SET v=?4,at=?5,day=?6,net=?7").bind(M.id, p, d, v, now, dayOf(now, M.tz), net));
+  await env.DB.batch(sql); await settle(env, M, now);
+  return { ok: good.map(x => x[0]), bad, cell: M.c, r: rec(M) };
+}
+
+/* block a phone: its votes go, and a time that was confirmed only thanks to it goes back to the one before */
+export async function block(env, d, now) {
+  const [A, C] = (await env.DB.batch([env.DB.prepare("SELECT DISTINCT m FROM vote WHERE d=?").bind(d), env.DB.prepare("SELECT * FROM conf WHERE instr(by,?)>0").bind(d)])).map(r => r.results);
+  const sql = [env.DB.prepare("UPDATE dev SET blocked=1 WHERE d=?").bind(d), env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d)], ids = new Set(A.map(x => x.m));
+  for (const c of C) { ids.add(c.m); const by = JSON.parse(c.by).filter(x => x !== d); sql.push(by.length < RULES.need ? env.DB.prepare("DELETE FROM conf WHERE id=?").bind(c.id) : env.DB.prepare("UPDATE conf SET by=? WHERE id=?").bind(JSON.stringify(by), c.id)) }
+  await env.DB.batch(sql);
+  for (const id of ids) { const M = await env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id).first(); if (M) await settle(env, M, now) }
+  return ids.size;
+}
+
+async function admin(env, b, net, now) {
+  const day = dayOf(now, "UTC"), f = await env.DB.prepare("SELECT n FROM used WHERE k=? AND day=?").bind("a" + net, day).first();
+  if (f && f.n >= 10) throw new Err(429, "many");
+  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !same(String(b.key || ""), env.ADMIN_KEY)) { await use(env, "a" + net, day, 1, 1e9); throw new Err(401, "key") }
+  const q = (s, ...a) => env.DB.prepare(s).bind(...a), all = async (s, ...a) => (await q(s, ...a).all()).results;
+  const M = b.m ? await q("SELECT * FROM masjid WHERE id=?", String(b.m)).first() : null; if (b.m && !M) throw new Err(404, "unknown");
+  const p = P.includes(b.p) ? b.p : null, v = Number.isInteger(b.v) ? b.v : null;
+  switch (b.do) {
+    case "home": return {
+      locked: await all("SELECT id,n,la,lo FROM masjid WHERE lock=1"),
+      recent: await all("SELECT v.m,v.p,v.v,v.at,v.d,m.n FROM vote v JOIN masjid m ON m.id=v.m ORDER BY v.at DESC LIMIT 60"),
+      count: await q("SELECT (SELECT COUNT(*) FROM masjid) masjids,(SELECT COUNT(*) FROM vote) votes,(SELECT COUNT(*) FROM dev) phones,(SELECT COUNT(*) FROM dev WHERE blocked=1) blocked").first() };
+    case "find": return { L: await all("SELECT id,n,la,lo,lock FROM masjid WHERE n LIKE ? OR id=? LIMIT 30", "%" + String(b.q || "").replace(/[%_]/g, "") + "%", String(b.q || "")) };
+    case "masjid": return { M, votes: await all("SELECT p,v,at,d FROM vote WHERE m=? ORDER BY p,at DESC", M.id), conf: await all("SELECT id,p,v,at,by FROM conf WHERE m=? ORDER BY id DESC", M.id) };
+    case "confirm": if (!p || v == null || !possible(M, p, v, now)) throw new Err(422, "time"); await q("INSERT INTO conf (m,p,v,at,by) VALUES (?,?,?,?,?)", M.id, p, v, now, '["owner","owner","owner"]').run(); break;
+    case "drop": if (!p || v == null) throw new Err(400, "bad"); await env.DB.batch([q("DELETE FROM vote WHERE m=? AND p=? AND v=?", M.id, p, v), q("DELETE FROM conf WHERE m=? AND p=? AND v=?", M.id, p, v)]); break;
+    case "clear": await env.DB.batch([q("DELETE FROM vote WHERE m=?", M.id), q("DELETE FROM conf WHERE m=?", M.id)]); break;
+    case "lock": case "unlock": M.lock = b.do === "lock" ? 1 : 0; await q("UPDATE masjid SET lock=? WHERE id=?", M.lock, M.id).run();
+      /* unlocking after an attack: forget the last day's unconfirmed votes, or it would lock again at once */
+      if (!M.lock) await q("DELETE FROM vote WHERE m=? AND at>? AND v NOT IN (SELECT v FROM conf WHERE conf.m=vote.m AND conf.p=vote.p)", M.id, now - 864e5).run(); break;
+    case "block": return { undone: await block(env, String(b.d || ""), now) };
+    case "backup": { const o = { at: now }; for (const t of ["cell", "masjid", "dev", "vote", "conf"]) o[t] = await all(`SELECT * FROM ${t}`); return o }
+    default: throw new Err(400, "bad");
+  }
+  await settle(env, M, now); return { ok: 1 };
+}
+
+export default {
+  async fetch(req, env) {
+    const u = new URL(req.url), test = env.TEST === "1", org = req.headers.get("Origin") || "", okO = test || new RegExp(env.ORIGINS).test(org),
+      now = test && +req.headers.get("x-now") || Date.now(), ip = test && req.headers.get("x-ip") || req.headers.get("CF-Connecting-IP") || "0.0.0.0",
+      H = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", Vary: "Origin" };
+    if (okO && org) H["Access-Control-Allow-Origin"] = org;
+    const say = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: H });
+    try {
+      if (req.method === "GET" && u.pathname === "/t") return say(await sync(env, u));
+      if (req.method === "GET" && u.pathname === "/admin") return new Response(ADMIN, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'" } });
+      if (req.method !== "POST") return say({ e: "bad" }, 404);
+      if (u.pathname === "/admin" ? org && org !== u.origin : !okO) return say({ e: "origin" }, 403);
+      const raw = await req.text(); if (raw.length > 4000) throw new Err(413, "bad");
+      let b; try { b = JSON.parse(raw) } catch (e) { b = null } if (!b || typeof b !== "object") throw new Err(400, "bad");
+      const net = (await mac(env, "n" + netOf(ip))).slice(0, 16);
+      if (u.pathname === "/join") return say(await join(env, b, ip, net, now));
+      if (u.pathname === "/v") return say(await vote(env, b, net, now));
+      if (u.pathname === "/admin") return say(await admin(env, b, net, now));
+      if (u.pathname === "/clean" && test) return say(await clean(env, now));
+      return say({ e: "bad" }, 404);
+    } catch (e) {
+      if (e instanceof Err) return say(Object.assign({ e: e.message }, e.more), e.s);
+      console.error(e && e.stack || e); return say({ e: "down" }, 503);
+    }
+  },
+  async scheduled(ev, env) { await clean(env, Date.now()) }
+};
+/* once a day: old counters go, votes that no longer count go (with their network code), and masjids that lost a suggestion are published again */
+async function clean(env, now) {
+  const L = (await env.DB.prepare("SELECT DISTINCT m FROM vote WHERE at<=? LIMIT 200").bind(now - RULES.live).all()).results;
+  await env.DB.prepare("DELETE FROM used WHERE day<?").bind(dayOf(now - 2 * 864e5, "UTC")).run();
+  for (const x of L) { const M = await env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(x.m).first(); if (M) await settle(env, M, now); await env.DB.prepare("DELETE FROM vote WHERE m=? AND at<=?").bind(x.m, now - RULES.live).run() }
+  return { cleaned: L.length };
+}

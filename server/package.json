@@ -1,0 +1,8 @@
+{
+  "name": "jamat-times",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev --local --var TEST:1", "test": "node test/run.mjs", "deploy": "wrangler deploy" },
+  "dependencies": { "@photostructure/tz-lookup": "^11.0.0", "adhan": "^4.4.3" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

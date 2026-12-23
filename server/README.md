@@ -1,0 +1,35 @@
+# Shared jamāʿat times: the service
+
+A small Cloudflare Worker (free plan) with a D1 database. The app (Mosque Finder) reads and votes; the owner looks after it at `/admin`.
+It is separate from the app's own site: if it stops, the app keeps showing the times saved on each phone.
+
+## Rules (`RULES` in `src/worker.js`)
+
+- One vote per phone per prayer. Adding a time is the first vote.
+- Confirmed at 3 votes from at least 2 networks, on 2 different days, at least 6 hours apart.
+- A different time needs 3 votes, and 2 more than the confirmed time received since the new one appeared.
+- Votes count for 60 days, then they and the scrambled network codes are deleted. A confirmed time stays; the app warns after 45 days without a check.
+- Refused: times outside the prayer's time, masjids that are not in the app's list, more than 5 masjids in 24 hours per phone, 60 votes a day per phone, 30 new phones a day per network.
+- 4 different times for one prayer in 24 hours, or a third change in 7 days, locks the masjid until the owner unlocks it.
+- Blocking a phone removes all its votes; a time that needed that phone to be confirmed goes back to the one before.
+
+Known limit: three real phones on different networks over two days can still confirm a wrong time, and the 1 km check is done by the phone, so a modified app can skip it. The owner page is for undoing that.
+
+## First setup (once)
+
+1. Make a free account at https://dash.cloudflare.com/sign-up and pick a `workers.dev` name when asked.
+2. In this folder: `npm install`, then `npx wrangler login`.
+3. `npx wrangler d1 create jamat-times`, and put the `database_id` it prints into `wrangler.toml`.
+4. `npx wrangler d1 execute jamat-times --remote --file schema.sql`
+5. Two secrets (never put them in the repo or in a chat):
+   - `npx wrangler secret put SECRET`: a long random text (for example from `openssl rand -hex 32`). Changing it later makes every phone join again.
+   - `npx wrangler secret put ADMIN_KEY`: your password for `/admin`, at least 12 characters.
+6. `npx wrangler deploy`. It prints the address, like `https://jamat-times.<name>.workers.dev`.
+7. In `src/index.html` set `JT_U` to that address (no slash at the end), run `sh scripts/build.sh`, commit.
+
+Optional robot check (Turnstile, free): make a widget for `quran-recitation-tajweed.netlify.app`, put its site key into `JT_TS` in the app and its secret with `npx wrangler secret put TURNSTILE`.
+Set both or neither: with only the secret, no phone can join.
+
+## Tests
+
+`npm install && npm test` runs the real worker with a fresh local database and attacks it. The app side: `tests/regression/t117.py`.

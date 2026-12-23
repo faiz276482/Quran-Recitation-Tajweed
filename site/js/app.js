@@ -2808,6 +2808,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"11.0.0",d:"2026-12-23",pr:35,t:"👥 Jamāʿat times shared by everyone",i:["Mosque Finder: add your masjid’s jamāʿat times and everyone sees them. No account is needed.","Each time you add counts as one vote. When 3 people agree, on at least 2 different days, it is marked ✓ Confirmed; until then it says Unconfirmed.","See a wrong time? Add the right one and people can vote for it. When enough agree, it replaces the old time.","You must be within 1 km of the masjid to add or confirm a time. Your phone checks this itself; your location is not sent.","The times are saved on your phone, so they also show offline, and only changes are downloaded.","You can still note times only for yourself."]},
  {v:"10.1.0",d:"2026-12-22",pr:33,t:"The app is now called Quran Tajweed Reader",i:["One name everywhere: Quran Tajweed Reader. Nothing else changes: the web address, your bookmarks, settings and old backup files all stay the same.","Share this app: the message now has the new name and also mentions hadith, prayer times and Mosque Finder.","If the app is installed on your phone, the name under its icon can take a few days to change, or you can remove it and install it again (export a backup first, from Storage & data)."]},
  {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","The list of about 125,000 masjids worldwide is the app’s own: your location is not sent to a map service, and the areas you open work offline. Some masjids may be missing or marked “Location not confirmed”: use ⋯ → Report a mistake to correct one, or suggest a missing one, for everyone (no account needed). The app never guesses a jamāʿat time."]},
  {v:"9.1.0",d:"2026-12-21",pr:31,t:"🔊 Āyah search: listen to the translation too",i:["Find an āyah by its meaning: a new “⚙ Listen & translation” button at the top sets what ▶ Listen plays (qari, translation, or qari then translation), the translation language (English or Urdu), the Urdu translation and its audio, and the qari. They are the same settings as the Quran reader’s.","Each result now shows the Urdu translation you chose (Junagarhi or Jalandhry) and names it under the text."]},
@@ -3156,8 +3157,8 @@ function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDi
   MF.n=1e4;mfDraw();pin()}
 function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
-   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${r?mfJamHTML(r):""}
-   <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-mfe="${id}">${r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
+   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
+   <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"🕌 Jamāʿat times":"＋ Jamāʿat times":r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
   const q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
@@ -3169,14 +3170,14 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   $("mfMine").innerHTML=mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"";
   if(!MF.L)return;   /* still loading, or the “Try again” message: leave it */
   const gm=`https://www.google.com/maps/search/masjid/@${P.lat.toFixed(4)},${P.lon.toFixed(4)},14z`;
-  B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>
+  B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>${all.length?jtLine():""}
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
    <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Tell us and, once checked, it is added for everyone. No account is needed.</p><button type="button" class="mfsg" data-mfnew>＋ Suggest a missing masjid</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
    <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Distances are in a straight line.</p>`;
   const b=$("mfMore");if(b)b.onclick=()=>{MF.n+=MF_PAGE;mfDraw()}}
 async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
-  try{const L=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw()}
+  try{const L=await mfFetch(P,mfKm());if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();jtSync()}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
@@ -3186,20 +3187,94 @@ function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};
     e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
       if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with the jamāʿat times you note for them.</p>
+  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
    ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
    <div id="mfMine"></div><div id="mfList"></div>
-   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary><p>Each masjid sets its own jamāʿat times, and this app has no list of them. It never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>
+   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary>${jtU()?`<p>Each masjid sets its own jamāʿat times. Worshippers add them here, and a time is confirmed when ${JT_NEED} people agree, from at least 2 networks and on at least 2 different days. The app never guesses a time. Mistakes are still possible, so check the masjid’s board when it matters.</p><p>When you add or confirm a time, our service keeps the masjid, the time, a random code for your phone and a scrambled network code against misuse (votes and network codes are deleted after 60 days). It never gets your name or your location. To show times near you, the app asks for a square of about 25 km. Notes “only for me” stay on this phone and go into your Backup.</p>`:`<p>Each masjid sets its own jamāʿat times, and this app has no list of them. It never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>`}
    <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
   v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));mfLoad()});
   if(!P){MF.tok++;MF.L=null;return}
   nzLoad().then(a=>{NZ.a=a;if(mfOn())mfDraw()}).catch(()=>{});
-  clearInterval(MF.tm);MF.tm=setInterval(()=>{if(!mfOn()){clearInterval(MF.tm);return}if(!document.hidden&&Object.keys(mfJam()).length&&MF.L)mfDraw()},3e4);
+  clearInterval(MF.tm);MF.tm=setInterval(()=>{if(!mfOn()){clearInterval(MF.tm);return}if(!document.hidden&&MF.L&&!$("csSheet")){jtSync();if(jtU()||Object.keys(mfJam()).length)mfDraw()}},3e4);
   if(!fresh&&!P.city&&(!L||Date.now()-(L[2]||0)>6e5)){MF.L=null;mfDraw();mfLocate(true)}else mfLoad()}
+/* ===== 👥 Shared jamāʿat times: our own small service (server/, Cloudflare Workers + D1). Anyone adds a time for one prayer (= 1 vote) or taps ✓ Correct; the service confirms it
+   at 3 votes (rules + spam limits: RULES in server/src/worker.js); until then it is shown as Unconfirmed and never used for “Next jamāʿat”. JT_U empty = the whole feature is hidden.
+   Saved copy: localStorage "jt" = {wait, c:{<0.25° square>:{v:version, at, m:{id:[id,la,lo,tz,pub,name]}}}}; pub = {prayer:{c:[minutes,last checked], o:[[minutes,votes,last],…]}, lock}.
+   One question at most every 10 minutes (“anything newer than version N?”), only the changes come back; if it fails the saved copy stays, next try in an hour.
+   "jt-id" = {k: signed random phone code, my:{id:{prayer:minutes}}}. The phone checks the 1 km itself: the user's place is never sent. ===== */
+const JT_U="",JT_TS="",JT_NEED=3,JT_FRESH=6e5,JT_LIVE=60*864e5,JT_OLD=45;   /* JT_U = the service's address, JT_TS = Cloudflare Turnstile site key (optional) */
+const JT={J:null,busy:null,pos:null,last:0};
+function jtU(){return (navigator.webdriver&&window.__JT)||JT_U}
+function jtAll(){if(!JT.J){const J=store.get("jt");JT.J=J&&typeof J==="object"&&J.c&&typeof J.c==="object"?J:{wait:0,c:{}}}return JT.J}
+function jtCell(la,lo){return Math.floor(la*4)+"_"+Math.floor(lo*4)}
+function jtId(){const I=store.get("jt-id");return I&&typeof I==="object"?Object.assign({k:"",my:{}},I):{k:"",my:{}}}
+function jtRec(m){if(!jtU())return null;const c=jtAll().c[jtCell(m.la,m.lo)],x=c&&c.m[m.id];return x&&x[4]&&typeof x[4]==="object"?{la:x[1],lo:x[2],tz:x[3],t:x[4]}:null}
+/* one prayer: {c:[v,at]|null, o:[[v,n,at],…]} without suggestions nobody has voted for in 60 days */
+function jtOne(R,k){const x=(R&&R.t[k])||{};return {c:x.c||null,o:(x.o||[]).filter(o=>Date.now()-o[2]<JT_LIVE)}}
+function jtHM(v){return String(Math.floor(v/60)).padStart(2,"0")+":"+String(v%60).padStart(2,"0")}
+function jtTime(k,v,sun){return k!=="maghrib"?mfClock(v):sun?mfClock(sun.maghrib+v):v?`sunset + ${v} min`:"at sunset"}
+/* outside today's calculated time for that prayer: the season has moved on */
+function jtOdd(k,v,s){if(!s||k==="maghrib")return false;if(k==="jumuah")return v<s.sunrise||v>=s.asr+90;const [a,b]={fajr:[s.fajr-15,s.sunrise],dhuhr:[s.dhuhr-5,s.asr+90],asr:[s.asr-60,s.maghrib],isha:[s.maghrib+40,s.fajr+1440]}[k],x=k==="isha"&&v<s.fajr?v+1440:v;return x<a||x>=b}
+function jtTag(n){return n<JT_NEED?`Unconfirmed (${n} of ${JT_NEED})`:`Unconfirmed (${n} votes)`}
+function jtHTML(m,noted){const R=jtRec(m);if(!R)return "";const N=mfNow(R.tz),sun=mfSun(R,N.day),t={};let old=0,any=0;
+  const cells=MF_P.map(([k,l])=>{const x=jtOne(R,k);if(!x.c&&!x.o.length)return "";any=1;const odd=x.c&&jtOdd(k,x.c[0],sun),age=x.c?Math.floor((Date.now()-x.c[1])/864e5):0;if(x.c&&age>=JT_OLD)old=Math.max(old,age);
+    if(x.c&&!odd)t[k]=k==="maghrib"?x.c[0]:jtHM(x.c[0]);
+    return `<span class="mfj${x.c&&!odd?" jtc":" jtn"}" data-jk="${k}"><small>${l}</small><b>${jtTime(k,x.c?x.c[0]:x.o[0][0],sun)}</b><em>${x.c?odd?"⚠ Old time?":"✓ Confirmed":jtTag(x.o[0][1]).replace(" (","<br>").replace(")","")}</em>${x.c&&x.o.length?`<em class="jtr">or ${jtTime(k,x.o[0][0],sun)}? (${x.o[0][1]} of ${JT_NEED})</em>`:""}</span>`}).join("");
+  if(!any)return "";const nx=!noted&&Object.keys(t).length?mfNext({la:R.la,lo:R.lo,tz:R.tz,t}):null;
+  return `<div class="jtb">${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}</p>`:""}<div class="mfjs">${cells}</div><p class="small mfat${old||R.t.lock?" old":""}">${R.t.lock?"⚠ Being checked: too many different times were sent. ":""}${old?`⚠ Nobody has checked some of these for ${old} days. `:""}Shared by worshippers</p></div>`}
+function jtLine(){return jtU()?`<p class="small jtl"><span>Jamāʿat times are shared by worshippers. A time is <b>confirmed</b> when ${JT_NEED} people agree.</span> <button type="button" class="bm" data-jtsync>↻ Refresh</button></p>`:""}
+async function jtCall(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+  try{const r=await fetch(jtU()+path,Object.assign({signal:c.signal,cache:"no-store",credentials:"omit"},body?{method:"POST",body:JSON.stringify(body)}:{}));let j={};try{j=await r.json()}catch(e){}return r.ok?j:Object.assign({e:"down"},j,{s:r.status})}
+  catch(e){return {e:navigator.onLine===false?"offline":"down",s:0}}finally{clearTimeout(t)}}
+/* ask for news of the (at most 9) squares within 10 km */
+function jtSync(force){if(!jtU()||JT.busy)return JT.busy;const P=nzPlace();if(!P||navigator.onLine===false)return null;const J=jtAll(),now=Date.now();
+  if(force?now-JT.last<5000:now<J.wait&&J.wait-now<=36e5)return null;
+  const a=10/111,b=a/Math.max(.05,Math.cos(qRad(P.lat))),K=[];for(let y=Math.floor((P.lat-a)*4);y<=Math.floor((P.lat+a)*4);y++)for(let x=Math.floor((P.lon-b)*4);x<=Math.floor((P.lon+b)*4);x++)K.push(y+"_"+x);
+  const ask=K.slice(0,9).filter(k=>force||!J.c[k]||Math.abs(now-J.c[k].at)>=JT_FRESH);if(!ask.length)return null;JT.last=now;
+  return JT.busy=(async()=>{const r=await jtCall("/t?c="+ask.map(k=>k+":"+((J.c[k]||{}).v||0)).join(","));JT.busy=null;
+    if(r.e||!r.c||typeof r.c!=="object"){J.wait=Date.now()+36e5;store.set("jt",J);return false}
+    J.wait=0;let ch=0;for(const k of ask){const o=J.c[k]||(J.c[k]={v:0,at:0,m:{}}),n=r.c[k];o.at=Date.now();if(!n)continue;ch=1;o.v=n[0];if(n[2])o.m={};for(const x of n[1])if(Object.keys(x[4]).length)o.m[x[0]]=x;else delete o.m[x[0]]}
+    const L=Object.keys(J.c).sort((x,y)=>J.c[y].at-J.c[x].at);for(const k of L.slice(24))delete J.c[k];
+    store.set("jt",J);if(ch&&mfOn())mfDraw();return true})()}
+async function jtRefresh(b){const r=jtSync(true);b.textContent="Checking…";const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{if(n.isConnected)n.textContent="↻ Refresh"},2500)}
+function jtKeep(r){if(!Array.isArray(r))return;const J=jtAll(),k=jtCell(r[1],r[2]),o=J.c[k]||(J.c[k]={v:0,at:0,m:{}});if(Object.keys(r[4]).length)o.m[r[0]]=r;else delete o.m[r[0]];store.set("jt",J)}
+const JT_E={offline:"You are offline. Turn on the internet and try again.",down:"The shared times service isn’t answering now. Please try again later.",list:"The shared times service isn’t answering now. Please try again later.",setup:"The shared times service isn’t answering now. Please try again later.",locked:"This masjid is being checked because too many different times were sent. Please try again in a few days.",
+  masjids:"You can add times for up to 5 masjids in 24 hours. Please try again tomorrow.",many:"Too many votes from this phone or network today. Please try again tomorrow.",blocked:"This phone can no longer add times.",robot:"Couldn’t check that you are a person. Please try again.",update:"The app has a newer list of masjids. Close the app, open it again and retry.",unknown:"This masjid is not in the app’s list, so its times can’t be shared.",
+  far:"You need to be within 1 km of the masjid to add or confirm its times.",noloc:"Allow location for this site, so the phone can check that you are near the masjid. Your location is not sent."};
+/* is the phone within 1 km of the masjid? Worked out here; only “yes” goes out */
+async function jtNear(m){let p=JT.pos;if(!p||Date.now()-p[3]>6e5){if(!navigator.geolocation)return "noloc";
+    p=await new Promise(z=>navigator.geolocation.getCurrentPosition(g=>z([g.coords.latitude,g.coords.longitude,g.coords.accuracy,Date.now()]),()=>z(null),{enableHighAccuracy:true,timeout:20000,maximumAge:3e5}));if(!p)return "noloc";JT.pos=p}
+  if(mfDist(p[0],p[1],m.la,m.lo)<=1+Math.min(500,p[2]||0)/1000)return "";JT.pos=null;return "far"}
+/* the invisible robot check, only if a Turnstile key is set and only when a phone joins */
+async function jtBot(){if(!JT_TS)return "";if(!window.turnstile)await new Promise((z,x)=>{const c=document.createElement("script");c.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";c.onload=z;c.onerror=x;document.head.appendChild(c)});
+  const B=$("jtT");if(!B)throw 0;return new Promise((z,x)=>window.turnstile.render(B,{sitekey:JT_TS,callback:z,"error-callback":x}))}
+async function jtVote(m,t){const f=await jtNear(m);if(f)return {e:f};
+  for(let i=0;i<2;i++){let I=jtId();if(!I.k){let ts="";try{ts=await jtBot()}catch(e){return {e:"robot"}}const j=await jtCall("/join",{ts});if(!j.k)return j.e?j:{e:"down"};I.k=j.k;store.set("jt-id",I)}
+    const r=await jtCall("/v",{k:I.k,m:m.id,mv:MF_V,la:m.la,lo:m.lo,near:1,t});if(r.r)jtKeep(r.r);
+    if(r.e==="join"&&!i){I.k="";store.set("jt-id",I);continue}
+    if(r.ok){const y=I.my[m.id]||(I.my[m.id]={});r.ok.forEach(k=>y[k]=t[k]);store.set("jt-id",I)}return r}return {e:"down"}}
+function jtInput(k,l){return k==="maghrib"?`<select data-jti="maghrib" aria-label="${l}"><option value="">Choose</option>${[0,2,3,5,7,10,15,20].map(x=>`<option value="${x}">${x?x+" min after sunset":"At sunset"}</option>`).join("")}</select>`:`<input type="time" data-jti="${k}" aria-label="${l}">`}
+function jtSheet(id,msg){const m=mfFind(id);if(!m)return;const R=jtRec(m),my=jtId().my[id]||{},mine=mfJam()[id],sun=R?mfSun(R,mfNow(R.tz).day):null,lock=!!(R&&R.t.lock);
+  const row=([k,l])=>{const x=jtOne(R,k),O=(x.c?[[x.c[0],0]]:[]).concat(x.o),op=([v,n])=>`<div class="jto"><span><b>${jtTime(k,v,sun)}</b><small class="${n?"un":"jtk"}">${n?jtTag(n):"✓ Confirmed"}</small></span>${lock?"":my[k]===v?`<button type="button" class="on" data-jtv="${k}:${v}">✓ Your vote</button>`:`<button type="button" data-jtv="${k}:${v}">✓ Correct</button>`}</div>`;
+    return `<div class="jtp" data-jp="${k}"><h3>${l}</h3>${O.map(op).join("")}${lock?O.length?"":`<p class="small">No time yet.</p>`:`<div class="jta"><label>${O.length?"Different time?":"Add the time"}</label>${jtInput(k,l)}</div>`}</div>`};
+  const el=csOpen("Jamāʿat times",`<p style="margin:0 0 6px"><b dir="auto">${escH(mfNm(m))}</b></p><p class="small" style="margin:0 0 8px">Copy the times from the masjid’s board. Each time you add counts as one vote, and it is confirmed when ${JT_NEED} people agree, on at least 2 different days.</p>
+   ${lock?`<p class="small mfw">⚠ ${JT_E.locked}</p>`:""}${mine&&!lock?`<button type="button" class="bm" data-jtfill>Fill in the times I noted</button>`:""}${MF_P.map(row).join("")}
+   <div id="jtT"></div><p class="small mfw" id="jtM" role="status">${msg?escH(msg):""}</p>${lock?"":`<button type="button" class="mfsg" id="jtGo">👥 Share the times I filled in</button><p class="small" style="margin:8px 0">Your phone checks that you are within 1 km of the masjid. Your location is not sent.</p>`}
+   <button type="button" class="bm" data-jtmine>📝 ${mine?"Edit my own notes":"Note times only for me"} (stay on this phone)</button>`);
+  const say=t=>{const M=$("jtM");if(M){M.textContent=t;M.scrollIntoView({block:"nearest"})}},send=async t=>{if(el.dataset.busy)return;el.dataset.busy=1;say("Checking that you are near the masjid…");const r=await jtVote(m,t);delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;
+      const nm=L=>L.map(k=>MF_P.find(p=>p[0]===k)[1]).join(", ");
+      if(r.e==="time"||r.bad&&r.bad.length&&!(r.ok||[]).length)say(`${nm(r.bad||Object.keys(t))}: this is outside the time of that prayer. Check AM / PM.`);
+      else if(r.e){if(r.e==="locked")jtSheet(id);else say(JT_E[r.e]||JT_E.down)}
+      else{const sc=x=>[x,...x.querySelectorAll(".cs,.csb")],y=Math.max(...sc(el).map(x=>x.scrollTop));jtSheet(id,"Jazāk Allāhu khayran. Your vote is saved."+(r.bad.length?` Not saved: ${nm(r.bad)} (outside the time of that prayer; check AM / PM).`:""));const n=$("csSheet");if(n)sc(n).forEach(x=>x.scrollTop=y)}};
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.jtv){const [k,v]=b.dataset.jtv.split(":");send({[k]:+v})}
+    else if("jtmine" in b.dataset){el.remove();mfEdit(id)}
+    else if("jtfill" in b.dataset){for(const k in mine.t){const i=el.querySelector(`[data-jti="${k}"]`);if(i)i.value=String(mine.t[k])}b.remove()}
+    else if(b.id==="jtGo"){const t={};el.querySelectorAll("[data-jti]").forEach(i=>{if(i.value!=="")t[i.dataset.jti]=i.dataset.jti==="maghrib"?+i.value:mfHM(i.value)});if(Object.keys(t).length)send(t);else say("Fill in at least one time first, or tap ✓ Correct beside a time.")}})}
 /* the times sheet: every change is saved at once, so Done / ✕ only close it */
 function mfEdit(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;const old=mfJam()[id],r=old||{n:m.n,la:m.la,lo:m.lo,tz:P.tz||nzTZ(),at:0,t:{}};
   const el=csOpen("Jamāʿat times",`<p style="margin:0 0 6px"><b>${escH(mfNm(m))}</b></p><p class="small" style="margin:0 0 8px">Copy them from the masjid’s board. Leave a prayer empty if you don’t know it. Changes are saved as you make them.</p>
@@ -3210,7 +3285,7 @@ function mfEdit(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;const old=mf
   el.querySelectorAll("[data-mft]").forEach(i=>i.onchange=()=>{const k=i.dataset.mft;if(i.value==="")delete r.t[k];else r.t[k]=k==="maghrib"?+i.value:i.value;r.at=Date.now();if(m.n)r.n=m.n;
     const J=mfJam();if(Object.keys(r.t).length)J[id]=r;else delete J[id];store.set("mf-jam",J);$("mfDel").hidden=!J[id];warn();mfDraw()});
   $("mfDel").onclick=()=>{const J=mfJam();delete J[id];store.set("mf-jam",J);el.remove();mfDraw()};warn()}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfe],[data-mfm],[data-mfnew]");if(b)b.dataset.mfe?mfEdit(b.dataset.mfe):b.dataset.mfm?mfMenu(b.dataset.mfm):mfNew()});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfe],[data-mfm],[data-mfnew],[data-jts],[data-jtsync]");if(b)b.dataset.jts?jtSheet(b.dataset.jts):"jtsync" in b.dataset?jtRefresh(b):b.dataset.mfe?mfEdit(b.dataset.mfe):b.dataset.mfm?mfMenu(b.dataset.mfm):mfNew()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
 function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
@@ -4458,7 +4533,7 @@ const ST_DL=[
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
  ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
- ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
+ ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];await mfNear();   /* which masjid files belong to the user's place */
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
     for(const r of await ca.keys()){let sz=0;try{const m=await ca.match(r);if(m){const cl=+m.headers.get("content-length");sz=m.type==="opaque"?0:(await m.blob()).size||cl||0}}catch(e){}
@@ -4568,7 +4643,7 @@ async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navi
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
 
 /* backup: export / import everything this app keeps in the browser */
-const BK_SKIP=["urj-","wx-"];
+const BK_SKIP=["urj-","wx-","jt"];   /* jt, jt-id: shared jamāʿat times are fetched again, and a phone’s voting code must not travel */
 function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!BK_SKIP.some(p=>key.startsWith(p)))d[key]=localStorage.getItem(key)}}catch(e){}return d}
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};
