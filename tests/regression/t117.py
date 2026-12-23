@@ -36,7 +36,7 @@ with sync_playwright() as p:
     card=lambda i="n1":pg.inner_text(f"[data-mf={i}]"); cell=lambda k:pg.inner_text(f"[data-mf=n1] [data-jk={k}]")
     ok(len(calls)==1 and str(LA) not in calls[0][0] and C+":0" in calls[0][0],"one question on opening, by 25 km square, never the location")
     ok("⚠ Contested" in cell("dhuhr") and "✓ Confirmed" not in cell("dhuhr") and "1:30" in cell("dhuhr") and "or 1:45" in cell("dhuhr") and "2 of 5" in cell("dhuhr") and "Check the masjid’s board" in card() and "· ⚠ contested" in card(),"2 votes for another time: the confirmed one is marked Contested, with both times")
-    one=pg.evaluate("[jtCon({c:[810,1],o:[[825,1,1]]}),jtCon({c:[810,1],o:[[825,2,1]]}),jtCon({c:null,o:[[825,2,1]]}),jtTag(4,[1]),jtTag(2)]"); ok(one==[False,True,False,"Unconfirmed (4 of 5)","Unconfirmed (2 of 3)"],"one vote alone does not make a confirmed time Contested; 5 needed to replace, 3 for a first time")
+    one=pg.evaluate("[jtCon({c:[810,1],o:[[825,1,1]]}),jtCon({c:[810,1],o:[[825,2,1]]}),jtCon({c:null,o:[[825,2,1]]}),jtCon({c:[810,1],o:[]}),jtTag(4,[1]),jtTag(2)]"); ok(one==[True,True,False,False,"Unconfirmed (4 of 5)","Unconfirmed (2 of 3)"],"even one vote makes a confirmed time Contested; 5 needed to replace, 3 for a first time")
     ok("Unconfirmed\n1 of 3" in cell("asr"),"unconfirmed time is tagged with its votes")
     ok("Old time?" in cell("fajr"),"a confirmed time outside today’s prayer time says so"); ok("for 50 days" in card(),"a time nobody checked for 45 days gets a warning"); ok("Next jamāʿat: Dhuhr 1:30" in card(),"next jamāʿat from a confirmed time")
     pg.clock.fast_forward(75*60000); ok("Next jamāʿat: Maghrib" in card(),"…an unconfirmed ʿAṣr is skipped"); 
