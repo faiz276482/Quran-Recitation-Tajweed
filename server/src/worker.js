@@ -1,7 +1,7 @@
 /* Shared jamāʿat times for the Mosque Finder of Quran Tajweed Reader. Runs on Cloudflare Workers + D1 (free plan). Setup: ../README.md
    GET  /t?c=<square>:<version>,…   what changed in those squares since that version (nothing changed = an almost empty answer)
-   POST /join                       a new phone code (signed)
-   POST /forget                     delete everything tied to a phone code: {k}
+   POST /join                       a new random ID (signed)
+   POST /forget                     delete all votes of a phone: {k}
    POST /v                          vote: {k, m, mv, la, lo, near:1, t:{prayer: minutes}}
    GET  /admin, POST /admin         the owner's page */
 import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
@@ -121,7 +121,8 @@ async function use(env, k, day, n, max) {
 }
 async function who(env, k) {
   const [d, s] = String(k || "").split("."); if (!/^[0-9a-f]{24}$/.test(d) || !s || !same(s, (await mac(env, "d" + d)).slice(0, 32))) throw new Err(401, "join");
-  const r = await env.DB.prepare("SELECT blocked FROM dev WHERE d=?").bind(d).first(); if (!r) throw new Err(401, "join"); if (r.blocked) throw new Err(403, "blocked"); return d;
+  const r = await env.DB.prepare("SELECT blocked FROM dev WHERE d=?").bind(d).first(); /* a real ID (our signature) that is missing here, for example after restoring a backup, simply works again */
+  if (!r) await env.DB.prepare("INSERT OR IGNORE INTO dev (d,at) VALUES (?,?)").bind(d, Date.now()).run(); else if (r.blocked) throw new Err(403, "blocked"); return d;
 }
 
 async function sync(env, u) {
@@ -183,11 +184,11 @@ async function block(env, d, now) {
     env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d), ...del.map(id => env.DB.prepare("DELETE FROM conf WHERE id=?").bind(id)), ...up.map(c => env.DB.prepare("UPDATE conf SET by=? WHERE id=?").bind(JSON.stringify(less(c.by)), c.id))]);
   return tidy(env, now);
 }
-/* “Delete my votes”: everything tied to this phone's code goes. Confirmed times stay, without the code. A blocked code stays blocked */
+/* “Delete my votes”: all its votes go. Confirmed times stay, without the ID. The ID itself is never deleted (owner), and the daily counters stay so that deleting does not reset the limits */
 async function forget(env, b, now) {
   const d = await who(env, b.k);
   await env.DB.batch([env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE d=?)").bind(d), env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d),
-    env.DB.prepare("UPDATE conf SET by=replace(by,?1,'x') WHERE instr(by,?1)>0").bind(d), env.DB.prepare("DELETE FROM used WHERE k=?").bind(d), env.DB.prepare("DELETE FROM dev WHERE d=?").bind(d)]);
+    env.DB.prepare("UPDATE conf SET by=replace(by,?1,'x') WHERE instr(by,?1)>0").bind(d)]);
   await tidy(env, now); return { ok: 1 };
 }
 
@@ -248,14 +249,13 @@ export default {
   },
   async scheduled(ev, env) { await clean(env, Date.now()) }
 };
-/* every hour: what is older than 60 days goes (votes with their network codes, unused phone codes, the codes inside old confirmations), and dirty masjids are counted again */
+/* every hour: what is older than 60 days goes (votes with their network codes, the IDs inside old confirmations; the list of IDs itself is never deleted: owner, 2026-12-23), and dirty masjids are counted again */
 async function clean(env, now) {
   const old = now - RULES.live;
   await env.DB.batch([
     env.DB.prepare("DELETE FROM used WHERE day<?").bind(dayOf(now - 2 * 864e5, "UTC")),
     env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE at<=?)").bind(old),
     env.DB.prepare("DELETE FROM vote WHERE at<=?").bind(old),
-    env.DB.prepare("UPDATE conf SET by='[\"x\",\"x\",\"x\"]' WHERE at<=? AND by NOT IN ('[\"x\",\"x\",\"x\"]','[\"owner\",\"owner\",\"owner\"]')").bind(old),
-    env.DB.prepare("DELETE FROM dev WHERE blocked=0 AND at<=? AND NOT EXISTS (SELECT 1 FROM vote WHERE vote.d=dev.d)").bind(old)]);
+    env.DB.prepare("UPDATE conf SET by='[\"x\",\"x\",\"x\"]' WHERE at<=? AND by NOT IN ('[\"x\",\"x\",\"x\"]','[\"owner\",\"owner\",\"owner\"]')").bind(old)]);
   return { left: await tidy(env, now) };
 }

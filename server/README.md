@@ -20,7 +20,8 @@ Known limit: three real phones on different networks over two days can still con
 | What | Why | How long |
 |---|---|---|
 | Masjid, prayer, time | shown to everyone | confirmed: stays; suggestions: 60 days |
-| Random phone code, time of the vote | one vote per phone | 60 days without use; at once with “Delete my votes”; a blocked code is kept |
+| Random ID (one per phone) | one vote per phone | never deleted, blocked or not. “Delete my votes” deletes only the votes. On the phone it survives Reset and is in the Backup file; only clearing the browser's storage removes it there |
+| Who voted for what, and when | counting | 60 days; at once with “Delete my votes” |
 | Scrambled network code (HMAC of the IP /24 or /48) | votes must come from 2 networks, daily limits | with the vote; daily counters 2 days |
 
 Never stored: names, contacts, IP addresses, locations. Do not turn on Cloudflare's request logs (Workers Logs / Logpush): they would hold IP addresses. Cloudflare's own database recovery (Time Travel) reaches back 7 days on the free plan. The file from the owner page holds only confirmed times.

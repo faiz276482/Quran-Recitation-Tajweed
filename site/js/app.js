@@ -2785,7 +2785,7 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
-const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen"];
+const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","jt-id"];
 function hmSeenInit(all){let S=store.get("home-seen");
   if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
@@ -3205,7 +3205,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    at 3 votes (rules + spam limits: RULES in server/src/worker.js); until then it is shown as Unconfirmed and never used for “Next jamāʿat”. JT_U empty = the whole feature is hidden.
    Saved copy: localStorage "jt" = {wait, c:{<0.25° square>:{v:version, at, m:{id:[id,la,lo,tz,pub,name]}}}}; pub = {prayer:{c:[minutes,last checked], o:[[minutes,votes,last],…]}, lock}.
    One question at most every 10 minutes (“anything newer than version N?”), only the changes come back; if it fails the saved copy stays, next try in an hour.
-   "jt-id" = {k: signed random phone code, my:{id:{prayer:minutes}}}. The phone checks the 1 km itself: the user's place is never sent. ===== */
+   "jt-id" = {k: signed random ID, one per phone; survives Reset and is in the Backup (owner), my:{id:{prayer:minutes}}}. The phone checks the 1 km itself: the user's place is never sent. ===== */
 const JT_U="",JT_TS="",JT_NEED=3,JT_FRESH=6e5,JT_LIVE=60*864e5,JT_OLD=45;   /* JT_U = the service's address, JT_TS = Cloudflare Turnstile site key (optional) */
 const JT={J:null,busy:null,pos:null,last:0};
 function jtU(){return (navigator.webdriver&&window.__JT)||JT_U}
@@ -3228,11 +3228,12 @@ function jtHTML(m,noted){const R=jtRec(m);if(!R)return "";const N=mfNow(R.tz),su
   return `<div class="jtb">${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}</p>`:""}<div class="mfjs">${cells}</div><p class="small mfat${old||R.t.lock?" old":""}">${R.t.lock?"⚠ Being checked: too many different times were sent. ":""}${old?`⚠ Nobody has checked some of these for ${old} days. `:""}Shared by worshippers</p></div>`}
 /* our stance on the data people share (owner, 2026-12-23). ONE text, shown in Mosque Finder → About and before the first vote; it must match what server/src/worker.js really does */
 function jtPolicy(){return `<p><b>What is public.</b> The masjid, the time you give and the number of votes. Never who voted.</p>
-   <p><b>What we keep about your phone.</b> A random code, so that one phone has one vote, when you voted, and a scrambled code of your internet network against misuse. Both are used only to count votes and to stop spam.</p>
+   <p><b>What we keep about your vote.</b> A random ID (not your phone number, and not made from anything about you or your phone), so that one phone has one vote; when you voted; and a scrambled code of your internet network against misuse. They are used only to count votes and to stop spam.</p>
    <p><b>What we never ask for or keep.</b> Your name, phone number, e-mail or location. Your phone checks by itself that you are near the masjid.</p>
-   <p><b>How long.</b> Votes, phone codes and network codes are deleted after 60 days. Only the confirmed time of the masjid stays. The code of a phone blocked for misuse is kept, so that it stays blocked.</p>
-   <p><b>Who sees it.</b> Only the owner of this app, to remove wrong times. The service runs on Cloudflare, which handles the connection and, like any website, sees your internet address; its own recovery copies can hold deleted data for up to 7 more days. We do not sell or share the codes, and there are no ads or tracking.</p>
-   <p><b>Your choice.</b> Seeing times needs no code at all. You can delete your votes at any time in Mosque Finder → “About jamāʿat times and your privacy”.</p>`}
+   <p><b>How long on our service.</b> Votes and network codes are deleted after 60 days. The confirmed time of the masjid stays, without any link to you. The random ID is not deleted, so that one phone always has one vote; once your votes are gone, it is a random number that is not linked to any masjid.</p>
+   <p><b>On your phone.</b> The random ID stays, also after “Reset everything”, and it is part of your Backup file, so nobody gets a second vote by resetting. Keep that file to yourself. Only clearing the browser’s storage for this site (or removing the app with its data) removes the ID from the phone; our service is not told, and your votes there go after the 60 days.</p>
+   <p><b>Who sees it.</b> Only the owner of this app, to remove wrong times. The service runs on Cloudflare, which handles the connection and, like any website, sees your internet address; its own recovery copies can hold deleted data for up to 7 more days. We do not sell or share this data, and there are no ads or tracking.</p>
+   <p><b>Your choice.</b> Seeing times needs no ID at all. You can delete your votes from our service at any time in Mosque Finder → “About jamāʿat times and your privacy”.</p>`}
 function jtLine(){return jtU()?`<p class="small jtl"><span>Jamāʿat times are shared by worshippers. A time is <b>confirmed</b> when ${JT_NEED} people agree.</span> <button type="button" class="bm" data-jtsync>↻ Refresh</button></p>`:""}
 async function jtCall(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
   try{const r=await fetch(jtU()+path,Object.assign({signal:c.signal,cache:"no-store",credentials:"omit"},body?{method:"POST",body:JSON.stringify(body)}:{}));let j={};try{j=await r.json()}catch(e){}return r.ok?j:Object.assign({e:"down"},j,{s:r.status})}
@@ -3264,10 +3265,10 @@ async function jtVote(m,t){const f=await jtNear(m);if(f)return {e:f};
     const r=await jtCall("/v",{k:I.k,m:m.id,mv:MF_V,la:m.la,lo:m.lo,near:1,t});if(r.r)jtKeep(r.r);
     if(r.e==="join"&&!i){I.k="";store.set("jt-id",I);continue}
     if(r.ok){const y=I.my[m.id]||(I.my[m.id]={});r.ok.forEach(k=>y[k]=t[k]);store.set("jt-id",I)}return r}return {e:"down"}}
-async function jtForget(b){if(!confirm("Delete all your votes and this phone’s code from the service? Times that are already confirmed stay, without your code."))return;const say=t=>{const x=$("jtF");if(x)x.textContent=t};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
-  if(r.ok||r.e==="join"){store.set("jt-id",null);b.remove();say("✓ Deleted.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone was blocked for misuse, so its code is kept. Its votes are already deleted.":JT_E[r.e]||JT_E.down)}
+async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{const x=$("jtF");if(x)x.textContent=t};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
+  if(r.ok||r.e==="join"){const I=jtId();I.my={};store.set("jt-id",I);b.remove();say("✓ Deleted. Your votes are gone from the service.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone was blocked for misuse, so its ID is kept. Its votes are already deleted.":JT_E[r.e]||JT_E.down)}
 /* asked once, before this phone's first vote */
-function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. Our service keeps a random code for this phone and a scrambled network code for 60 days, to stop spam. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="mfb"><button type="button" data-jty="1">I agree, share it</button><button type="button" data-jty="">Not now</button></div></div>`;B.scrollIntoView({block:"nearest"});
+function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. To stop spam, our service keeps a random ID (not your phone number) that is not deleted, and your votes and a scrambled network code for 60 days. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="mfb"><button type="button" data-jty="1">I agree, share it</button><button type="button" data-jty="">Not now</button></div></div>`;B.scrollIntoView({block:"nearest"});
     B.onclick=e=>{const b=e.target.closest("[data-jty]");if(!b)return;B.onclick=null;B.innerHTML="";if(b.dataset.jty){const I=jtId();I.ok=1;store.set("jt-id",I)}z(!!b.dataset.jty)}})}
 function jtInput(k,l){return k==="maghrib"?`<select data-jti="maghrib" aria-label="${l}"><option value="">Choose</option>${[0,2,3,5,7,10,15,20].map(x=>`<option value="${x}">${x?x+" min after sunset":"At sunset"}</option>`).join("")}</select>`:`<input type="time" data-jti="${k}" aria-label="${l}">`}
 function jtSheet(id,msg){const m=mfFind(id);if(!m)return;const R=jtRec(m),my=jtId().my[id]||{},mine=mfJam()[id],sun=R?mfSun(R,mfNow(R.tz).day):null,lock=!!(R&&R.t.lock);
@@ -4561,14 +4562,14 @@ async function stScan(){const out=[];await mfNear();   /* which masjid files bel
   return out}
 function stSum(L,g,pk){let s=0,n=0;for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){s+=e.s;n++}return{s,n}}
 function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){}
-  const used=new Set(),rows=[];
+  const used=new Set(["jt-id"]),rows=[];   /* the voting ID is not offered for deleting */
   for(const [id,em,t,f] of ST_MINE){const ks=keys.filter(k=>!used.has(k)&&f(k));ks.forEach(k=>used.add(k));let n=0,b=0;
     for(const k of ks){const v=localStorage.getItem(k)||"";b+=(k.length+v.length)*2;
       if(id==="prog"||id==="place"||id==="set")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
     rows.push({id,em,t,ks,n,b})}
   return rows}
 function stMineHTML(){const R=stMine();
-  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>`}
+  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
@@ -4634,7 +4635,8 @@ async function stRefetch(g){const A=stGone(g),left=[];let n=0;
   for(const [c,u] of A){try{let r=await fetch(u,{cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{mode:"no-cors"});
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
-async function stResetAll(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
+/* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
+async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();if(I&&I.k)store.set("jt-id",{k:I.k,my:{}})}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
@@ -4642,7 +4644,7 @@ async function stResetAll(){try{localStorage.clear()}catch(e){}try{sessionStorag
 document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
   if(t.id==="stPer"){try{await navigator.storage.persist()}catch(x){}stUsage(ST.scan);return}
   if(t.id==="stReset"){if(!navigator.onLine){$("stRsMsg").textContent="You are offline. Connect to the internet first: after a reset the app downloads itself again.";return}
-    colAsk("Reset the whole app?","This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit. Export a backup first if you may want any of it back.","Reset everything",stResetAll);return}
+    colAsk("Reset the whole app?",`This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit.${(store.get("jt-id")||{}).k?" Only the random ID for jamāʿat time votes stays (it is not your phone number). Votes you sent stay on our service for up to 60 days; you can delete them in Mosque Finder → About jamāʿat times and your privacy.":""} Export a backup first if you may want any of it back.`,"Reset everything",stResetAll);return}
   if(t.dataset.stmx){const r=stMine().find(x=>x.id===t.dataset.stmx);if(!r||!r.ks.length)return;
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
@@ -4661,8 +4663,8 @@ async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navi
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
 
 /* backup: export / import everything this app keeps in the browser */
-const BK_SKIP=["urj-","wx-","jt"];   /* jt, jt-id: shared jamāʿat times are fetched again, and a phone’s voting code must not travel */
-function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!BK_SKIP.some(p=>key.startsWith(p)))d[key]=localStorage.getItem(key)}}catch(e){}return d}
+const BK_SKIP=["urj-","wx-"],bkSkip=k=>k==="jt"||BK_SKIP.some(p=>k.startsWith(p));   /* jt: shared jamāʿat times are fetched again. jt-id (the random voting ID) IS in the file: owner, 2026-12-23 */
+function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!bkSkip(key))d[key]=localStorage.getItem(key)}}catch(e){}return d}
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};
   const scores=Object.keys(d).filter(k=>k==="fatiha-best"||k.startsWith("best-")).length;
@@ -4688,7 +4690,8 @@ $("bkFile").addEventListener("change",async()=>{
   const inc=obj.data,J=(v,def)=>{try{return JSON.parse(v)}catch(e){return def}},cur=k=>J(localStorage.getItem(k),null);
   try{
     for(const [k,v] of Object.entries(inc)){
-      if(typeof v!=="string"||BK_SKIP.some(p=>k.startsWith(p)))continue;
+      if(typeof v!=="string"||bkSkip(k))continue;
+      if(k==="jt-id"){const a=cur(k),b=J(v,null);if(!(a&&a.k)&&b&&typeof b.k==="string")localStorage.setItem(k,v);continue}   /* a phone that has a voting ID keeps its own */
       if(k==="stars"){localStorage.setItem(k,JSON.stringify([...new Set([...(cur(k)||[]),...J(v,[])])].sort((a,b)=>a-b)));continue}
       if(k==="bookmarks"){const m=[...(cur(k)||[])];for(const b of J(v,[]))if(b&&!m.some(x=>x.s===b.s&&x.a===b.a))m.push(b);localStorage.setItem(k,JSON.stringify(m));continue}
       if(k==="collections"){const m=[...(cur(k)||[])];for(const c of J(v,[])){if(!c||!c.name)continue;const t=m.find(x=>x.name.trim().toLowerCase()===c.name.trim().toLowerCase());
