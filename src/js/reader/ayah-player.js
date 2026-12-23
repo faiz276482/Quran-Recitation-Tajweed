@@ -17,7 +17,7 @@ function tryPlay(){
   au.src=srcs[si];au.play().catch(err=>{if(err&&err.name==="NotAllowedError"){$("audioMsg").textContent="Playback was blocked by this viewer — open the file in Chrome."}else failSrc(k)});
 }
 $("playB").addEventListener("click",()=>{
-  if(!ta.paused){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
+  if(trOn()){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
     playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}

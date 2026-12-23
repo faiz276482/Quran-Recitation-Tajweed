@@ -83,7 +83,7 @@ function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}ca
   stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
 document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
-$("trB").addEventListener("click",()=>{if(!ta.paused){stopTr();$("trB").textContent="▶ Translation";return}
+$("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}
   au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
 try{$("fullRec").value=$("rec").value}catch(e){}
 show(cur);

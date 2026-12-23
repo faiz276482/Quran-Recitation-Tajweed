@@ -125,22 +125,33 @@ function trAudioUrls(n,S=SUR,lg=LANG){const g=gid(S,n),s3=String(S).padStart(3,"
   return lg==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
 function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
-const TRT={ok:false};const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
+const TRT={ok:false,say:false};const trOn=()=>!ta.paused||TRT.say;   // say: the phone's voice is reading (ta stays paused then)
+const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
 /* the translation text on screen for āyah i (the muṣḥaf shows none: there the āyah itself stays marked) */
 function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p.en"):view==="ayah"?$("en"):null}
 /* owner, 2026-12-24: the text is always tinted while its translation plays; the word moves only if the voice reads the words on screen
    (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
+let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 function playTranslation(i,done){
   stopTr();TRT.ok=false;
   if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ");let off=false;   /* same length as the text on screen: the word positions must match */
-    const end=()=>{if(off)return;off=true;taStop=null;rdClear();done&&done()};
-    taStop=()=>{off=true;try{speechSynthesis.cancel()}catch(e){}};
+    const end=()=>{if(off)return;off=true;taStop=null;TRT.say=false;rdClear();done&&done()};
+    TRT.say=true;taStop=()=>{off=true;TRT.say=false;try{speechSynthesis.cancel()}catch(e){}};
     if(!t.trim()){end();return}
-    const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
-    rdBox(trEl(i));
-    u.onboundary=ev=>{const el=trEl(i);if(off||!el||ev.name&&ev.name!=="word")return;const w=rdTokens(el,false).find(x=>x.e>ev.charIndex);if(w)rdSet("rdw",el,w.s,w.e)};
-    u.onstart=()=>{TRT.ok=true};u.onend=end;u.onerror=end;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);return}
+    /* read in short parts, so the word lines up again at each part. Many Urdu voices never report the word they are on (no boundary
+       events): then the word is worked out from the time, the word lengths and the speed measured on the parts already read */
+    const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false);let n=0,told=false;
+    const at=w=>{const el=trEl(i);if(el&&w)rdSet("rdw",el,w.s,w.e)};
+    const say=()=>{if(off)return;if(n>=parts.length){end();return}
+      const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
+      const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
+      u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
+      u.onstart=()=>{TRT.ok=true;t0=performance.now();follow()};
+      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word")return;told=true;at(toks.find(x=>x.e>P.s+ev.charIndex))};
+      u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
+      u.onerror=end;speechSynthesis.speak(u)};
+    rdBox(trEl(i));try{speechSynthesis.cancel()}catch(e){}say();return}
   if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
   const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
   const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
@@ -263,7 +274,7 @@ function tryPlay(){
   au.src=srcs[si];au.play().catch(err=>{if(err&&err.name==="NotAllowedError"){$("audioMsg").textContent="Playback was blocked by this viewer — open the file in Chrome."}else failSrc(k)});
 }
 $("playB").addEventListener("click",()=>{
-  if(!ta.paused){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
+  if(trOn()){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
     playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
@@ -4345,7 +4356,7 @@ function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}ca
   stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
 document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
-$("trB").addEventListener("click",()=>{if(!ta.paused){stopTr();$("trB").textContent="▶ Translation";return}
+$("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}
   au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
 try{$("fullRec").value=$("rec").value}catch(e){}
 show(cur);
