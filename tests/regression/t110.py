@@ -6,11 +6,11 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 # 📖 Muṣḥaf view (Madani page breaks, Arabic only, qari playback with focus) and the text-size controls of every reader view.
 STUB="""(()=>{const P=HTMLMediaElement.prototype;window.__urls=[];window.__END=40;
 Object.defineProperty(P,'paused',{get(){return !this._pl}});
-P.play=function(){this._pl=true;window.__urls.push(this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
+P.play=function(){this._pl=true;window.__last=this;window.__urls.push(this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
 P.pause=function(){this._pl=false;this.dispatchEvent(new Event('pause'))};
 Object.defineProperty(P,'src',{set(v){this.setAttribute('src',v)},get(){return this.getAttribute('src')||''}})})()"""
-with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE); c=b.new_context(viewport={"width":390,"height":844}); c.add_init_script(STUB); pg=c.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+with sync_playwright() as p:   # audio hosts never answer, so a blocked network raises no media error
+    b=p.chromium.launch(executable_path=EXE); c=b.new_context(viewport={"width":390,"height":844}); c.add_init_script(STUB); c.route(lambda u:any(h in u for h in ('everyayah.com','cdn.islamic.network')),lambda r:None); c.route('**/api.alquran.cloud/**',lambda r:r.abort()); pg=c.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto(U+"#surah-2"); pg.evaluate("localStorage.setItem('mus-turn',JSON.stringify('one'))"); pg.reload(); pg.wait_for_timeout(2500)
     pg.click('#vt button[data-v="mus"]'); pg.wait_for_timeout(2500)
     ok(pg.is_visible("#musView") and not pg.is_visible("#full") and not pg.is_visible("#intro"),"Muṣḥaf shows only the pages (no intro / history, no full-surah cards)")
@@ -39,6 +39,13 @@ with sync_playwright() as p:
     ok(n>=1,"dragging from the left corner curls the page with the finger (%d curled page)"%n); pg.wait_for_timeout(2000)
     ok(info()[1]==[3],"…letting go past the middle turns to the NEXT page (right-to-left) "+str(info()))
     touch([[W-40,300],[W-80,300],[W-160,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[2],"a quick swipe left = previous page "+str(info()))
+    pg.click('[data-mp="1"]'); pg.wait_for_timeout(2000)
+    pg.click('[data-mp="-1"]'); pg.wait_for_timeout(150)
+    ok(pg.evaluate("[document.querySelectorAll('#musFlip .muspage[data-k=\"1\"]').length,(document.querySelector('#musFlip .muspage[data-k=\"0\"]').closest('.stf__item').style.display)]")==[1,"block"],"One page, back: the open page lifts off the earlier one (no folded copy with its own text on the back)")
+    pg.wait_for_timeout(1500); ok(info()[1]==[2],"…and lands on it "+str(info()))
+    pg.click('[data-mp="1"]'); pg.wait_for_timeout(2000); touch([[300,300],[270,300],[250,300],[230,300]],hold=400); pg.wait_for_timeout(1500); ok(info()[1]==[3],"a short back drag returns to the open page "+str(info()))
+    pg.evaluate("[1,2].forEach(()=>document.querySelector('[data-mp=\"-1\"]').click())"); pg.wait_for_timeout(2500); ok(info()[1]==[2] or pg.evaluate("location.hash")=="#surah-1","two quick taps on Previous do not break the book "+str(info()))
+    pg.goto(U+"#surah-2"); pg.evaluate("localStorage.setItem('cur-2','0')"); pg.reload(); pg.wait_for_timeout(3000)
     touch([[40,300],[80,300],[160,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a quick swipe right = next page "+str(info()))
     touch([[150,300],[160,330],[175,380],[190,520]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a mostly-vertical scroll with some sideways drift does not turn the page "+str(info()))
     touch([[100,300],[120,300],[140,300],[150,300]]); pg.wait_for_timeout(2000); ok(info()[1]==[3],"a short sideways drag falls back "+str(info()))
@@ -91,13 +98,24 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.getElementById('ma2').classList.contains('rdcOn')"),"word-follow stays on the muṣḥaf āyah when the audio starts (not the hidden āyah card)")
     ok(all("everyayah" in u or "islamic" in u for u in pg.evaluate("window.__urls")),"plays the qari only (no translation audio)")
     pg.click("#musPlay"); pg.wait_for_timeout(300); ok(pg.inner_text("#musPlay").startswith("▶") and not pg.evaluate("document.getElementById('musView').classList.contains('foc')"),"■ stops and lifts the focus")
+    # qari, then the translation: the āyah stays marked while its translation plays, then the next āyah starts
+    pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="lm"] button[data-v="both"]'); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
+    ended=lambda:(pg.evaluate("(()=>{const a=window.__last;a._pl=false;a.dispatchEvent(new Event('ended'))})()"),pg.wait_for_timeout(1500))
+    st=lambda:pg.evaluate("[window.__last.src,[...document.querySelectorAll('#musView .ma.now')].map(e=>e.id).join(),document.getElementById('musView').classList.contains('foc'),document.querySelectorAll('#en.rdcOn').length]")
+    pg.click("#ma2"); pg.click("#musPlay"); pg.wait_for_timeout(400); a=st(); ended(); t=st()
+    ok("en.walk" not in a[0] and ("en.walk" in t[0] or "Walk" in t[0]) and t[1:]==["ma2",True,0],"Qari + translation: āyah 3 stays marked (others dimmed) while its translation plays "+str(t))
+    if os.environ.get("SHOT"): pg.screenshot(path=os.environ["SHOT"])
+    ended(); t=st(); ok("002004" in t[0] and t[1]=="ma3","…then the qari goes on with āyah 4 "+str(t)); pg.click("#musPlay")
+    pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="lm"] button[data-v="tr"]'); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
+    pg.click("#ma2"); pg.click("#musPlay"); pg.wait_for_timeout(1500); t=st(); ok(("en.walk" in t[0] or "Walk" in t[0]) and t[1]=="ma2","Translation only: plays it with the āyah marked "+str(t)); pg.click("#musPlay")
+    pg.evaluate("localStorage.setItem('lmode','\"qari\"')"); pg.reload(); pg.wait_for_timeout(3000)
     # automatic page turn: play the last āyah of page 2 quickly
     pg.click("#ma4"); pg.evaluate("window.__END=30"); pg.click("#musPlay"); pg.wait_for_timeout(2500)
     ok(info()[1]!=[2],"the page turns by itself while playing ("+str(info()[1])+")")
     pg.click("#fpStop") if pg.is_visible("#fpStop") else None; pg.wait_for_timeout(300)
     # settings
     pg.click("#readSet"); pg.wait_for_timeout(300); t=pg.inner_text("#csSheet")
-    ok("Qari" in t and "Page turn" in t and "Focus while playing" in t and "Tajweed colours" in t and "Arabic text size" in t and "Repeat the āyah" not in t and "Show translation" not in t,"Muṣḥaf settings: qari, focus, tajweed colours, text size only")
+    ok("Qari" in t and "Page turn" in t and "Focus while playing" in t and "Tajweed colours" in t and "Arabic text size" in t and "Listen plays" in t and "Repeat the āyah" not in t and "Show translation" not in t,"Muṣḥaf settings: qari, Listen plays, focus, tajweed colours, text size only")
     fs=lambda:pg.evaluate("getComputedStyle(document.querySelector('.musp')).fontSize")
     a=fs(); pg.click('#csSheet [data-fs="ar"][data-d="1"]'); pg.wait_for_timeout(1500)
     ok(float(fs()[:-2])>float(a[:-2]) and "110%" in pg.inner_text("#csSheet"),"＋ makes the muṣḥaf text bigger (%s → %s)"%(a,fs()))
@@ -115,4 +133,4 @@ with sync_playwright() as p:
     pg.click('#csSheet [data-fs="ar"][data-d="1"]'); pg.wait_for_timeout(200); ok(arc()>a,"Arabic size applies to the āyah card (%.1f → %.1f px)"%(a,arc()))
     pg.click("#csSheet .csdone"); pg.click('#vt button[data-v="full"]'); pg.wait_for_timeout(500); pg.click("#readSet"); pg.wait_for_timeout(300)
     ok("Arabic text size" in pg.inner_text("#csSheet"),"Full surah settings have the size controls too")
-    print("errors",errs); ok(not errs,"no page errors"); b.close()
+    print("errors",errs); ok(not errs,"no page errors"); c.unroute_all(behavior="ignoreErrors"); b.close()
