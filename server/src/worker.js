@@ -24,7 +24,7 @@ export const RULES = {
   lock: 7 * 864e5,    // an automatic lock ends by itself after a week (or attackers could lock masjids for good)
   rivals: 4, flips: 3 // 4 different times for one prayer in 24 h, or 3 confirmations in 7 days: lock the masjid for the owner to look at
 };
-const P = ["fajr", "dhuhr", "asr", "maghrib", "isha", "jumuah"], WEEK = 7 * 864e5;
+const P = ["fajr", "dhuhr", "asr", "maghrib", "isha", "jumuah", "jumuah2"], WEEK = 7 * 864e5;
 class Err extends Error { constructor(s, code, more) { super(code); this.s = s; this.more = more } }
 
 const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -58,7 +58,7 @@ export function possible(M, p, v, now) {
   if (p === "fajr") return v >= fajr - 15 && v < rise;
   if (p === "dhuhr") return v >= dhuhr - 5 && v < asr2;
   if (p === "asr") return v >= asr - 5 && v < set;
-  if (p === "jumuah") return v >= rise + 60 && v < asr2;
+  if (p === "jumuah" || p === "jumuah2") return v >= rise + 60 && v < asr2;
   return v >= set + 40 || v < fajr;
 }
 
@@ -180,7 +180,9 @@ async function vote(env, b, net, now) {
   await use(env, d, day, T.length, RULES.ops); await use(env, net, day, T.length, RULES.netOps);
   const M = await masjid(env, b);
   if (!open(M, now)) throw new Err(423, "locked", { r: rec(M) });
-  const bad = T.filter(([p, v]) => !possible(M, p, v, now)).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
+  /* jumuah2 = the second Jumuʿah jamāʿat: always later than the first one (the one sent with it, or the confirmed one) */
+  const j1 = T.find(x => x[0] === "jumuah")?.[1] ?? JSON.parse(M.pub).jumuah?.c?.[0];
+  const bad = T.filter(([p, v]) => !possible(M, p, v, now) || (p === "jumuah2" && j1 != null && v <= j1)).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
   if (!good.length) throw new Err(422, "time", { bad });
   /* counted in one step (many requests at once cannot slip through) and not in the votes (deleting them does not reset it) */
   if (!await env.DB.prepare("SELECT 1 FROM vote WHERE d=? AND m=? AND at>?").bind(d, M.id, now - 864e5).first()) await use(env, "m" + d, day, 1, RULES.masjids, "masjids");
