@@ -1,6 +1,7 @@
 /* Shared jamāʿat times for the Mosque Finder of Quran Tajweed Reader. Runs on Cloudflare Workers + D1 (free plan). Setup: ../README.md
    GET  /t?c=<square>:<version>,…   what changed in those squares since that version (nothing changed = an almost empty answer)
    POST /join                       a new random ID (signed)
+   POST /hold                       a backup was restored: {ids:[k,…]} may not vote for 24 hours
    POST /forget                     delete all votes of a phone: {k}
    POST /v                          vote: {k, m, mv, la, lo, near:1, app:1, t:{prayer: minutes}}
    GET  /admin, POST /admin         the owner's page */
@@ -17,6 +18,7 @@ export const RULES = {
   masjids: 5,         // masjids a phone may vote on in 24 hours
   ops: 60,            // votes a phone may send in a day
   netOps: 600, joins: 30, // the same for a network (many phones can share one)
+  hold: 864e5,        // after restoring a backup: no votes for 24 hours, for the ID in the backup and the ID of the phone (owner, 2026-12-23)
   bans: [30, 60, 90], // days of the 1st, 2nd and 3rd ban; the 4th is for good (owner, 2026-12-23)
   lock: 7 * 864e5,    // an automatic lock ends by itself after a week (or attackers could lock masjids for good)
   rivals: 4, flips: 3 // 4 different times for one prayer in 24 h, or 3 confirmations in 7 days: lock the masjid for the owner to look at
@@ -124,8 +126,10 @@ async function use(env, k, day, n, max, code = "many") {
   const r = await env.DB.prepare("INSERT INTO used (k,day,n) VALUES (?1,?2,?3) ON CONFLICT(k,day) DO UPDATE SET n=n+?3 RETURNING n").bind(k, day, n).first();
   if (r.n > max) throw new Err(429, code);
 }
+/* the ID without its signature, or null if we never gave it out */
+async function real(env, k) { const [d, s] = String(k || "").split("."); return /^[0-9a-f]{24}$/.test(d) && s && same(s, (await mac(env, "d" + d)).slice(0, 32)) ? d : null }
 async function who(env, k, now) {
-  const [d, s] = String(k || "").split("."); if (!/^[0-9a-f]{24}$/.test(d) || !s || !same(s, (await mac(env, "d" + d)).slice(0, 32))) throw new Err(401, "join");
+  const d = await real(env, k); if (!d) throw new Err(401, "join");
   const r = await env.DB.prepare("SELECT bans,until FROM dev WHERE d=?").bind(d).first(); /* a real ID (our signature) that is missing here, for example after restoring a backup, simply works again */
   if (!r) await env.DB.prepare("INSERT OR IGNORE INTO dev (d,at) VALUES (?,?)").bind(d, now).run(); else if (banned(r, now)) throw new Err(403, "blocked", { until: r.until, bans: r.bans, days: RULES.bans[r.bans - 1] || 0, next: RULES.bans[r.bans] || 0 }); return d;
 }
@@ -154,9 +158,18 @@ async function join(env, b, ip, net, now) {
   return { k: d + "." + (await mac(env, "d" + d)).slice(0, 32) };
 }
 
+async function hold(env, b, net, now) {
+  await use(env, "h" + net, dayOf(now, "UTC"), 1, 100);
+  const D = []; for (const k of (Array.isArray(b.ids) ? b.ids : []).slice(0, 4)) { const d = await real(env, k); if (d && !D.includes(d)) D.push(d) }
+  if (!D.length) throw new Err(400, "bad");
+  const until = now + RULES.hold; await env.DB.batch(D.map(d => env.DB.prepare("INSERT INTO dev (d,at,hold) VALUES (?1,?2,?3) ON CONFLICT(d) DO UPDATE SET hold=MAX(hold,?3)").bind(d, now, until)));
+  return { ok: 1, until };
+}
+
 async function vote(env, b, net, now) {
   const d = await who(env, b.k, now), T = Object.entries(b.t && typeof b.t === "object" ? b.t : {}).filter(([p]) => P.includes(p));
   if (!T.length) throw new Err(400, "bad");
+  const h = (await env.DB.prepare("SELECT hold FROM dev WHERE d=?").bind(d).first())?.hold || 0; if (h > now) throw new Err(403, "hold", { until: h });
   if (b.app !== 1) throw new Err(403, "app"); // only the installed app may vote (owner, 2026-12-23); like near, the phone says so itself
   if (b.near !== 1) throw new Err(403, "far");
   const day = dayOf(now, "UTC");
@@ -250,6 +263,7 @@ export default {
       if (u.pathname === "/join") return say(await join(env, b, ip, net, now));
       if (u.pathname === "/v") return say(await vote(env, b, net, now));
       if (u.pathname === "/admin") return say(await admin(env, b, net, now));
+      if (u.pathname === "/hold") return say(await hold(env, b, net, now));
       if (u.pathname === "/forget") return say(await forget(env, b, now));
       if (u.pathname === "/clean" && test) return say(await clean(env, now));
       return say({ e: "bad" }, 404);
