@@ -3,6 +3,7 @@
    POST /join                       a new random ID (signed)
    POST /hold                       a backup was restored: {ids:[k,…]} may not vote for 24 hours
    POST /forget                     delete all votes of a phone: {k}
+   POST /unvote                     delete its votes for ONE masjid, or for one prayer there: {k, m, p?}
    POST /v                          vote: {k, m, mv, la, lo, near:1, app:1, t:{prayer: minutes}}
    GET  /admin, POST /admin         the owner's page */
 import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
@@ -224,6 +225,16 @@ async function forget(env, b, now) {
   await tidy(env, now); return { ok: 1 };
 }
 
+/* delete this phone's votes for one masjid (owner, 2026-12-23), or only for one prayer there. A path of its own, never a variant of /forget: a service that does not know it must refuse, not delete everything. Same rules as forget() */
+async function unvote(env, b, now) {
+  const d = await who(env, b.k, now), id = String(b.m || ""), all = b.p === undefined; if (!/^[\w:.-]{1,64}$/.test(id) || !(all || P.includes(b.p))) throw new Err(400, "bad");
+  const p = all ? "" : b.p, R = await env.DB.batch([env.DB.prepare("DELETE FROM vote WHERE d=?1 AND m=?2 AND (?3='' OR p=?3)").bind(d, id, p),
+    env.DB.prepare("UPDATE conf SET by=replace(by,?1,'x') WHERE m=?2 AND (?3='' OR p=?3) AND instr(by,?1)>0").bind(d, id, p),
+    env.DB.prepare("UPDATE masjid SET rev=rev+1 WHERE id=?").bind(id)]);
+  if (!R[2].meta.changes) return { ok: 1, n: 0 };
+  return { ok: 1, n: R[0].meta.changes, r: rec(await settle(env, id, now)) };
+}
+
 async function admin(env, b, net, now) {
   const day = dayOf(now, "UTC"); await use(env, "a" + net, day, 1, 10); // counted BEFORE the password is looked at
   if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12) throw new Err(503, "nokey");
@@ -277,6 +288,7 @@ export default {
       if (u.pathname === "/admin") return say(await admin(env, b, net, now));
       if (u.pathname === "/hold") return say(await hold(env, b, net, now));
       if (u.pathname === "/forget") return say(await forget(env, b, now));
+      if (u.pathname === "/unvote") return say(await unvote(env, b, now));
       if (u.pathname === "/clean" && test) return say(await clean(env, now));
       return say({ e: "bad" }, 404);
     } catch (e) {
