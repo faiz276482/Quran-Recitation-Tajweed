@@ -48,7 +48,7 @@
 <script>{{include js/app/splash.js}}</script>
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Quran Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
-<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
+<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
 <div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><button id="fpSpdB" aria-label="Playback speed" aria-expanded="false">1×</button><div id="fpSeek"><div class="fpRow"><button id="fpBack" aria-label="Back 5 seconds">↺5</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5↻</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div></div>
 <div class="wrap">
 
@@ -78,8 +78,8 @@
   <a class="givebn stbn" data-hs="storage" href="#storage"><span class="gvcup" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">Downloaded models, saved hadith, bookmarks, backup and reset — free up space on this phone.</small></span><span aria-hidden="true">→</span></a>
   <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
-    <p class="small" id="offS">Checking what is saved on this phone…</p>
-    <div class="offbar hide" id="offBar"><i id="offP"></i></div>
+    <p class="small" id="offS"><span class="spin" aria-hidden="true"></span><span class="ldt">Checking what is saved on this phone…</span></p>
+    <div class="dlbar hide" id="offBar"><i></i></div>
     <details class="offh" id="offD"><summary><span id="offHS">📚 Hadith for offline · about 72 MB (about 115 MB with Urdu)</span><span class="offbadge hide" id="offBg">resync available</span></summary>
       <p class="small" style="margin:6px 0">Hadith are not saved unless you tap the button. Arabic and English are always saved (the English file carries the gradings). Choose whether to save Urdu too. <b>Resync</b> checks every saved file for a newer copy (corrections to the hadith text, gradings or the AI translations) and replaces the ones that changed; when something may have changed, this section shows a “resync available” badge.</p>
       <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="offUr"> Also save the Urdu translation (about 40 MB more)</label>
@@ -407,7 +407,7 @@
   </div>
   <div class="chkctl" data-kind="ay"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
   <div id="eng" style="display:none;margin-top:12px"><div class="small" id="engTxt">Downloading the recitation checker…</div>
-    <div style="height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:6px"><div id="engBar" style="height:100%;width:3%;background:var(--acc);transition:width .3s"></div></div></div>
+    <div class="dlbar ind" id="engBar" style="margin-top:6px"><i></i></div></div>
   <div class="row" style="margin-top:10px">
     <label class="small" style="display:flex;align-items:center;gap:8px;flex:1 1 100%"><input type="checkbox" id="strict" checked style="width:20px;height:20px;accent-color:var(--acc)"> <span><b>Strict</b> — flag every mistake the model hears, even when it's not fully sure (catches more, with more false flags)</span></label>
     <audio id="mine" controls style="display:none;height:40px;flex:1 1 220px"></audio>
@@ -489,8 +489,9 @@
 {{include js/checker/microphone.js}}
 {{include js/checker/recorder.js}}
 {{include js/reader/ayah-player.js}}
-{{include js/app/progress-cards.js}}
+{{include js/app/loading.js}}
 {{include js/app/location.js}}
+{{include js/checker/ayah-recording.js}}
 {{include js/checker/engine.js}}
 {{include js/reader/surah-filter.js}}
 {{include data/surah-intros.js}}

@@ -19,7 +19,7 @@ function tfHTML(i){return `<details class="tfs" data-tfi="${i}"><summary>📜 Hi
   ${tfSources().map(x=>`<details class="tfsec" data-tfk="${x.k}"><summary><b>${x.title}</b> <span class="small">· ${x.by}</span></summary><div class="tfo"></div></details>`).join("")}</div></details>`}
 function tfFmt(t,l){const rtl=l!=="en";return t.split(/\n{1,}/).map(p=>p.trim()).filter(Boolean).slice(0,400).map(p=>`<p${rtl?` dir="rtl" lang="${l}" class="${l==="ur"?"tfur":"tfar"}"`:""}>${escH(p)}</p>`).join("")}
 async function tfOpen(sec){const o=sec.querySelector(".tfo");if(o.dataset.done)return;const i=+sec.closest(".tfs").dataset.tfi,x=tfSources().find(z=>z.k===sec.dataset.tfk);if(!x)return;
-  o.innerHTML=`<p class="small">Loading…</p>`;
+  o.innerHTML=ldLine("Loading the tafsīr…");
   try{const t=await tfGet(x.slug,SUR,i+1);o.dataset.done="1";
     o.innerHTML=(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
   catch(e){o.innerHTML=`<p class="small">Couldn’t load — check your connection. <button class="bm tfretry">Retry</button></p>`}}

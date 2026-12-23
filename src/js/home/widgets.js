@@ -11,8 +11,8 @@ function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.
 function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
   box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
-  if(!off)drawWx(P)}
-async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");if(h)h.textContent=t;const x=$("hmLocT");if(x)x.textContent=hmLocText()};
+  if(!off){if(!(store.get("wx-cache")||{}).k)$("tdW").innerHTML=SPIN;drawWx(P)}}
+async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){ldSay(m,t);setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");ldSay(h,t);const x=$("hmLocT");if(x)x.textContent=hmLocText()};
   if(!await askLocation({say,here:true}))return;
   store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});

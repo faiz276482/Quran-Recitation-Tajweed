@@ -19,7 +19,7 @@ function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
 function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();rdRedraw()}
 function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
 try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
-const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
+const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};busyMedia(cpa,"Loading the recitation…",()=>BQ.on?[$("playB"),$("fullPlay")]:[]);
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
 function bismNeeded(s){return s!==1&&s!==9}

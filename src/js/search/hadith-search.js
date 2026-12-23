@@ -17,7 +17,7 @@ function hssWorker(){if(HSS.w)return HSS.w;
   w.onerror=e=>{dlHide();hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");if(q)q.textContent=t;if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
+function hssSt(t,sub){ldSay($("hssSt"),t);const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)ldSay(se,t);if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");ldSay(q,t);if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
 /* “Ignore narrator names”: the matn-only keyword index (kwm.*, same versioned folder), fetched the first time the option is used */
 function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-free word list…",`Once only: about ${HSS_KWMMB} MB.`);
     const g=async f=>{const r=await fetch(HSS.dir+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return r.arrayBuffer()};
@@ -84,7 +84,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
 function hssAlso(r){if(!r.also||!r.also.length)return "";
   return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary><span class="hssat">📚 Read the same hadith in ${r.also.length} more place${r.also.length>1?"s":""}</span><span class="hssal">${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</span><span class="hssago"><span class="hssgo1">▾ Tap to read them</span><span class="hssgo2">▴ Hide</span></span></summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
 document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&d.classList.contains("hssalso"))||!d.open||d.dataset.done)return;d.dataset.done=1;
-  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.textContent="Loading…";
+  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.innerHTML=ldLine("Loading…");
   const cs=await Promise.all(L.map(x=>hssCard(x,"")));B.innerHTML=cs.map(c=>c.html).join("");B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)},true);
 /* offline and a result's hadith isn't saved: say so, and offer the home page's offline card (the ← Back pill returns here, results kept) */
 function hssOffHTML(){const pwa=typeof isPWA==="function"&&isPWA();

@@ -18,7 +18,7 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
   B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
   const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
   $("nzCF").onsubmit=async e=>{e.preventDefault();const q=$("nzCQ").value.trim(),R=$("nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
-    R.innerHTML=`<span class="spin"></span> Searching…`;
+    ldSay(R,"Searching…");
     try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name="+encodeURIComponent(q));if(!r.ok)throw 0;
       const L=((await r.json()).results||[]).filter(x=>x.timezone);if(!L.length){R.textContent="No city found — try another spelling.";return}
       R.innerHTML=L.map((x,i)=>`<button type="button" class="nzcb" data-i="${i}"><b>${escH(x.name)}</b> <span class="small">${escH([x.admin1,x.country].filter((v,k,a)=>v&&v!==x.name&&a.indexOf(v)===k).join(", "))}</span></button>`).join("");
@@ -26,8 +26,8 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
     catch(err){R.textContent=navigator.onLine===false?"You are offline. Turn on the internet to search for another city.":"Couldn’t search — check your internet connection and try again."}}}
 function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
-  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{$("nzLocMsg").textContent=t},age:6*3600e3}))redraw()}}
-function renderNamazTimes(){$("nzBody").innerHTML=`<p class="small"><span class="spin"></span> Loading prayer times…</p>`;
+  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
+function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
   nzLoad().then(a=>{if(NZ.tab&&NZ.tab!=="times")return;NZ.a=a;nzDraw();clearInterval(NZ.timer);NZ.timer=setInterval(()=>{if(location.hash!=="#namaz"||NZ.tab!=="times"){clearInterval(NZ.timer);return}nzTick()},1000)})
     .catch(e=>{$("nzBody").innerHTML=`<p>Couldn’t load prayer times — check your connection. <button id="nzRetry">Retry</button></p>`;$("nzRetry").onclick=renderNamazTimes})}
@@ -66,7 +66,7 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
   $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
   $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
   document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
-  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");if(m)m.textContent=t};if(await askLocation({say}))nzDraw()};
+  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");ldSay(m,t)};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
   for(let d=1;d<=n;d++){const dt=new Date(y,mo,d,12),t=nzTimes(dt);h+=`<tr${d===now.getDate()?' class="nzme"':""}><td>${d} ${dt.toLocaleDateString([], {weekday:"short"})}</td>${NZ_NAMES.map(x=>`<td>${nzT(t[x[0]]).replace(/\s?[AP]M$/i,"")}</td>`).join("")}</tr>`}

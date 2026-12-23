@@ -40,7 +40,7 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
   N.oninput=up;up();
   $("mfsL").onclick=e=>{const b=e.target.closest("[data-mfgo]");if(!b)return;el.remove();mfShow(b.dataset.mfgo)};
-  $("mfsP").onchange=e=>{const c=e.target,M=t=>{const x=$("mfsM");if(x)x.textContent=t};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
+  $("mfsP").onchange=e=>{const c=e.target,M=t=>{ldSay($("mfsM"),t)};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
     navigator.geolocation.getCurrentPosition(p=>{if(!c.isConnected||!c.checked)return;loc=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;M(`✓ Your location will be in the form (accurate to about ${Math.round(p.coords.accuracy)} m).`);up()},
       ()=>{if(!c.isConnected)return;c.checked=false;M("Couldn’t get your location. You can paste a Google Maps link in the form.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
@@ -73,7 +73,7 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   const more=()=>{b.insertAdjacentHTML("beforebegin",rest.slice(MF.n,MF.n+MF_PAGE).map(m=>mfCard(m,P)).join(""));MF.n+=MF_PAGE;const n=rest.length-MF.n;if(n>0){b.textContent=`Show ${Math.min(MF_PAGE,n)} more`;if(MF.io){MF.io.unobserve(b);MF.io.observe(b)}}else{b.remove();if(MF.io){MF.io.disconnect();MF.io=null}}};
   b.onclick=more;if("IntersectionObserver" in window){MF.io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting))more()},{rootMargin:"700px 0px"});MF.io.observe(b)}}
 /* always loads the widest distance once (owner, 2026-12-23): 1 / 3 / 5 / 10 km only filter what is already here, like jtSync, which always asks for 10 km */
-async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
+async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=ldPage(`Looking for masjids near ${P.city?P.name:"you"}…`);
   try{const L=await mfFetch(P,Math.max(...MF_KM));if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();jtSync()}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}

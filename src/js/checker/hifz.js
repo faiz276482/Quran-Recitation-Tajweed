@@ -16,7 +16,7 @@ function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.query
   if(el){el.className="hw rev "+c;el.title=n||""}hzScore()}
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
   $("hzScore").textContent=ok+bad+mb?`${ok} correct · ${bad} mistake${bad===1?"":"s"}${mb?` · ${mb} unsure`:""}`:""}
-function hzState(t,h){$("hzState").textContent=t;if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
+function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hifzB").classList.add("hide");$("hzFrom").max=AY.length;
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
@@ -114,7 +114,7 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;st.textContent="Loading qari…";
+    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;ldSay(st,"Loading qari…");
       let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
       const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
         const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
@@ -202,11 +202,11 @@ function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.
 async function drillToggle(btn,st,check,phrase){
   if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
     if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
-    st.textContent="Checking…";try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
+    ldSay(st,"Checking…");try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
-  st.textContent="Preparing the checker…";try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
+  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
   DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}

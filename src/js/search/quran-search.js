@@ -11,7 +11,7 @@ const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:n
   p:"qss",hist:"qss-hist",dir:`/data/quran-emb/${QSS_V}/`,mb:QSS_IXMB,ixT:"Qurʾān search index",ixSay:"Loading the Qurʾān search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","tf.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","ar.txt"],pack:F=>({name:"q",artxt:new TextDecoder().decode(F.ar_txt),bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin,tf:F.tf_bin}}),
   say:(t,s)=>qssSt(t,s),run:()=>qssRun(),bk:b=>SURAHS[+b-1][1],card:(r,pre)=>qssCard(r,pre)};
-function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
+function qssSt(t,sub){ldSay($("qssSt"),t);if(QSS.jov)jovText(t,sub)}
 const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 /* ⚙ Listen & translation settings on the search page: the same choices as the reader's full-sūrah menu (shared: LMODE, LANG,
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
@@ -48,8 +48,9 @@ async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href=
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
+function qssAu(){if(!QSS.au){QSS.au=new Audio();busyMedia(QSS.au,"Loading the recitation…",()=>[document.querySelector("#qssR [data-qplay].on")])}return QSS.au}
 async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
-  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(QSS.au||(QSS.au=new Audio()),us,{...o,done}));
+  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(qssAu(),us,{...o,done}));
   if(LMODE!=="tr")await play(cpUrls(s,a),{el:()=>q(".qsar"),ar:true});
   if(tok===QSS.ptok&&LMODE!=="qari"){if(urVoice())await step(done=>urSpeak((el()||{textContent:""}).textContent,el,done));
     else await play(trAudioUrls(a,s,LANG),{el,same:LANG!=="ur"||!!n&&/Jalandhry/.test(n.textContent)})}
@@ -62,7 +63,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)retur
     qssListen(+c.dataset.s,+c.dataset.a,c).then(()=>{if(pl.classList.contains("on")){pl.classList.remove("on");pl.textContent="▶ Listen"}});return}
   const cx=t.closest("[data-qctx]");
   if(cx){const c=cx.closest(".qsc"),B=c.querySelector(".qsctx");if(B.innerHTML){B.innerHTML="";cx.textContent="Show the āyāt before and after";return}
-    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.textContent="Loading…";
+    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.innerHTML=ldLine("Loading…");
     try{const P=a>1?await qssAyah(s,a-1):null,X=a<N?await qssAyah(s,a+1):null;
       B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
     catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});

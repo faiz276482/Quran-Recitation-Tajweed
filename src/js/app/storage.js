@@ -87,8 +87,8 @@ function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy(
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
-   <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
@@ -100,8 +100,8 @@ async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await 
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
-   <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -114,14 +114,14 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
 function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
 function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
 async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
-  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  ldSay(M,"Checking what is missing…");let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
   const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
   const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
   if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
   M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
     B.disabled=true;const bad=[];let i=0;
     for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
-      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      ldSay($("stAllMsg"),`Downloading ${i} of ${list.length}: ${G.t}…`);ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
       try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
     const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
     if(location.hash==="#storage")stDraw()})}
@@ -155,8 +155,8 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
   const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
-  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="⤓ Downloading…";if(msg)msg.textContent="Downloading… you can leave this page; it carries on.";
-    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o)m.textContent=o.textContent},700):0;
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
+    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o){ldSay(m,o.textContent);barSet(card.querySelector(".dlbar"),OFF.done,OFF.total)}},700):0;
     let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
     if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;

@@ -27,7 +27,7 @@ $("playB").addEventListener("click",()=>{
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   const n=cur+1;
   srcs=cpUrls(SUR,n);
-  si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
+  si=0;ldSay($("audioMsg"),"Loading recitation…");tryPlay();
 });
 au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;
   /* the muṣḥaf follows the word on its own page (only with Focus on); never on the hidden āyah-by-āyah text */
@@ -48,4 +48,4 @@ const canRec=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaD
 $("micHint").textContent=canRec?"Recite one āyah per recording (up to 5 minutes). Checking runs on your phone.":"Recording needs Chrome on an https:// link.";
 if(!canRec){$("mic").disabled=true;$("mic").style.opacity=.4}
 function ui(){$("mic").classList.toggle("live",live);$("mic").textContent=live?"■":"🎙";$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
-const state=(t,h)=>{$("micState").textContent=t;if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h)};

@@ -7,7 +7,8 @@ function startEngine(){
   worker=workerOf("js-mel","js-hear","js-worker");
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
-    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    if(m.type==="stage")jovPart(m.part);
+    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
     else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
     else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
     else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
@@ -16,7 +17,7 @@ function startEngine(){
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";$("engBar").style.width="0";return}
+      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";barSet($("engBar"),0,1);return}
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
@@ -27,7 +28,7 @@ function engineReady(){if(engineState==="ready")return Promise.resolve();startEn
 function showEngine(err){
   document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
-  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";$("engBar").style.width="0"}
+  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }
 function ask(msg,transfer){const id=++reqId,t0=performance.now(),au=msg.audio?msg.audio.length/16000:0;return new Promise((res,rej)=>{pending[id]={res:r=>{if(DEVM)devLog(msg.type,au,performance.now()-t0,r);res(r)},rej};worker.postMessage({...msg,id},transfer||[])})}
 /* ===== DEV ONLY — delete this block and the DEVM hooks before release. Active only when the page is opened with ?dev=1 ===== */
@@ -174,7 +175,7 @@ function playApprox(q,i){return new Promise(res=>{
     const tick=()=>{if(au.paused)return res();if(au.currentTime>=t1){au.pause();return res()}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
   if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
 })}
-async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
+async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");ldSay(st,"Loading qari…");ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
     if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}

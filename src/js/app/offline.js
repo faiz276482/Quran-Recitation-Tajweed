@@ -34,7 +34,7 @@ async function offHadith(resync){if(OFF.busy)return;
   const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
-    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+    OFF.done=done+fail;OFF.total=total;barSet($("offBar"),OFF.done,total);ldSay($("offS"),`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`)}};
   await Promise.all([run(),run(),run()]);OFF.busy=false;
   if(!OFF.cancel&&!fail){const s2=await offStat();if(s2&&s2.had+s2.ptHave>=s2.urls.length+s2.pt.length){OFFL.rev=HOFF_REV;store.set("hadith-off",OFFL)}}
   offRefresh(OFF.cancel?(resync?"resync stopped — tap Resync to start again":"stopped — tap to continue"):fail?`${fail} files could not be ${resync?"resynced":"saved"} — tap to continue`:resync?"resynced ✓":"")}

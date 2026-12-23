@@ -25,7 +25,7 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
   $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
-async function qLocate(force){const L=await askLocation({say:t=>{$("qMsg").textContent=t},age:force?0:6*3600e3});if(!L)return false;
+async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
   if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;

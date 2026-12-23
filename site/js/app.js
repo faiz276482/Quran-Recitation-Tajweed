@@ -154,7 +154,7 @@ function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
 function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();rdRedraw()}
 function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
 try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
-const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
+const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};busyMedia(cpa,"Loading the recitation…",()=>BQ.on?[$("playB"),$("fullPlay")]:[]);
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
 function bismNeeded(s){return s!==1&&s!==9}
@@ -330,7 +330,7 @@ $("playB").addEventListener("click",()=>{
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   const n=cur+1;
   srcs=cpUrls(SUR,n);
-  si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
+  si=0;ldSay($("audioMsg"),"Loading recitation…");tryPlay();
 });
 au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;
   /* the muṣḥaf follows the word on its own page (only with Focus on); never on the hidden āyah-by-āyah text */
@@ -351,7 +351,19 @@ const canRec=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaD
 $("micHint").textContent=canRec?"Recite one āyah per recording (up to 5 minutes). Checking runs on your phone.":"Recording needs Chrome on an https:// link.";
 if(!canRec){$("mic").disabled=true;$("mic").style.opacity=.4}
 function ui(){$("mic").classList.toggle("live",live);$("mic").textContent=live?"■":"🎙";$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
-const state=(t,h)=>{$("micState").textContent=t;if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+/* ===== the ONE loading look (owner, 2026-12-24): every place that loads or works uses one of these, never its own =====
+   ldSay(el, text)   a status line: text with “…” gets the turning ring, any other text is plain (so the same call also ends it)
+   ldLine(html)      the same as HTML, for a box that is being filled          ldPage(text, sub)  the big one, for a whole page or list
+   ldOn / ldOff(btn) the ring inside a button                                  busyStart(text)    the small pill at the top; returns “done”
+   dlShow / dlHide   the download bar at the top (name, {got, total, cached})  dlRead             reads a file and moves that bar
+   barSet(bar, got, total)  any .dlbar; without a total it keeps moving        jovShow…           the full-screen card with ■ Stop */
+const SPIN=`<span class="spin" aria-hidden="true"></span>`,LD_WORK=/^(?!Record|Listen|Finish the word)(?:(?![.!?✓]\s).)*…/;
+function ldSay(el,t){if(!el)return;t=t||"";if(!LD_WORK.test(t)){el.textContent=t;return}
+  let x=el.querySelector(":scope>.ldt");if(!x){el.innerHTML=SPIN+`<span class="ldt"></span>`;x=el.lastChild}x.textContent=t}
+const ldLine=h=>`<p class="small" role="status">${SPIN}${h}</p>`;
+const ldPage=(t,sub)=>`<div class="hdload" role="status" aria-live="polite"><span class="spin big" aria-hidden="true"></span><b>${escH(t)}</b>${sub?`<small>${escH(sub)}</small>`:""}</div>`;
+function barSet(bar,got,total){if(!bar)return;bar.classList.toggle("ind",!total);bar.firstElementChild.style.width=total?Math.min(100,100*got/total)+"%":""}
 /* full-screen “checking” card while a recitation is being judged */
 let jovOn=false;
 const CHKRUN={stopped:false,on:false};   /* the one final check that is running now (any mode): ■ Stop checking sets .stopped and ends the checker */
@@ -361,8 +373,10 @@ let JOVSTOP=null;
 function jovStopBtn(label,fn){JOVSTOP=fn;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
 function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow)}
 function chkStopNow(){if(!CHKRUN.on)return;CHKRUN.stopped=true;engStop("stopped")}
-function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");jovText(t,h)}
+function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");barSet($("jovBar"));jovText(t,h)}
 function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$("jovS").textContent=h}
+/* part i of n of a long recording: the bar on the card shows how far it is; no part = it just keeps moving */
+function jovPart(p){if(p&&p[1]>1)barSet($("jovBar"),p[0]-0.5,p[1]);else barSet($("jovBar"))}
 function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
@@ -383,14 +397,30 @@ function keepData(){try{navigator.storage&&navigator.storage.persist&&navigator.
 /* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
 const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
 /* download bar for any model (recitation checker, natural voice) */
-function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot,f=document.getElementById("dlFill");
+function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
   document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
   document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
-  f.parentNode.classList.toggle("ind",ind);f.style.width=ind?"":Math.min(100,100*m.got/tot)+"%";el.classList.add("on")}
+  barSet(document.getElementById("dlFill").parentNode,m.got,ind?0:tot);el.classList.add("on")}
+/* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */
+async function dlRead(name,r,guess,G,key){G=G||{n:{},t:performance.now()};if(!r.body||!r.body.getReader)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[key||""]=got;
+    if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(name,{got:g,total:Math.max(g,guess)})}}
+  return new Blob(parts,{type:r.headers.get("content-type")||""})}
 function dlHide(){const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
 function busyMedia(el,label,btns){let done=null,held=[];const on=()=>{if(!done)done=busyStart(label);if(btns){try{held=btns().filter(Boolean)}catch(e){held=[]}held.forEach(ldOn)}},off=()=>{if(done){done();done=null}held.forEach(ldOff);held=[]};
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}
+
+/* the ONE “where am I”: asks the phone, saves it as qibla-loc and returns [lat, lon], or null after say(text, code) told why
+   (code 1 = permission denied). age = how old a fix may be (ms); fine = GPS; here = forget a searched city, use the phone's place.
+   (Two places ask on their own on purpose: the Suggest-a-masjid form and jtNear, which must not save or send it.) */
+const LOC_DENIED="Location permission was denied — allow location for this site in your browser settings and try again.",LOC_FAIL="Couldn’t get your location — check that location is on and try again.",LOC_NONE="This browser can’t give your location.";
+function askLocation({say=()=>{},age=0,fine=false,here=false}={}){return new Promise(res=>{
+  if(!navigator.geolocation){say(LOC_NONE,0);return res(null)}
+  const done=busyStart("Finding your location…");say("Finding your location…");
+  navigator.geolocation.getCurrentPosition(p=>{done();const L=[p.coords.latitude,p.coords.longitude];store.set("qibla-loc",[...L,Date.now()]);if(here)store.set("nz-place",null);res(L)},
+    e=>{done();say(e.code===1?LOC_DENIED:LOC_FAIL,e.code);res(null)},{enableHighAccuracy:fine,timeout:20000,maximumAge:age})})}
+/* Āyah by āyah: the 🎙 button (record, stop, wait for the checker first) */
 async function startRec(){
   try{stream=await getMic()}
   catch(e){state("Microphone permission denied","Tap the icon left of the address → Permissions → Microphone → Allow, then reload.");return}
@@ -416,16 +446,6 @@ $("mic").addEventListener("click",async()=>{if(live)return stopRec();
     clearInterval(poll);if(!recWait)return;recWait=false}
   startRec()});
 $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListener("change",()=>{store.set("fatiha-strict",$("strict").checked);if(lastBlob&&engineState==="ready")send(lastBlob)});
-
-/* the ONE “where am I”: asks the phone, saves it as qibla-loc and returns [lat, lon], or null after say(text, code) told why
-   (code 1 = permission denied). age = how old a fix may be (ms); fine = GPS; here = forget a searched city, use the phone's place.
-   (Two places ask on their own on purpose: the Suggest-a-masjid form and jtNear, which must not save or send it.) */
-const LOC_DENIED="Location permission was denied — allow location for this site in your browser settings and try again.",LOC_FAIL="Couldn’t get your location — check that location is on and try again.",LOC_NONE="This browser can’t give your location.";
-function askLocation({say=()=>{},age=0,fine=false,here=false}={}){return new Promise(res=>{
-  if(!navigator.geolocation){say(LOC_NONE,0);return res(null)}
-  const done=busyStart("Finding your location…");say("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();const L=[p.coords.latitude,p.coords.longitude];store.set("qibla-loc",[...L,Date.now()]);if(here)store.set("nz-place",null);res(L)},
-    e=>{done();say(e.code===1?LOC_DENIED:LOC_FAIL,e.code);res(null)},{enableHighAccuracy:fine,timeout:20000,maximumAge:age})})}
 /* on-device checker */
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
@@ -435,7 +455,8 @@ function startEngine(){
   worker=workerOf("js-mel","js-hear","js-worker");
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
-    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    if(m.type==="stage")jovPart(m.part);
+    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
     else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
     else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
     else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
@@ -444,7 +465,7 @@ function startEngine(){
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";$("engBar").style.width="0";return}
+      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";barSet($("engBar"),0,1);return}
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
@@ -455,7 +476,7 @@ function engineReady(){if(engineState==="ready")return Promise.resolve();startEn
 function showEngine(err){
   document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
-  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";$("engBar").style.width="0"}
+  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }
 function ask(msg,transfer){const id=++reqId,t0=performance.now(),au=msg.audio?msg.audio.length/16000:0;return new Promise((res,rej)=>{pending[id]={res:r=>{if(DEVM)devLog(msg.type,au,performance.now()-t0,r);res(r)},rej};worker.postMessage({...msg,id},transfer||[])})}
 /* ===== DEV ONLY — delete this block and the DEVM hooks before release. Active only when the page is opened with ?dev=1 ===== */
@@ -602,7 +623,7 @@ function playApprox(q,i){return new Promise(res=>{
     const tick=()=>{if(au.paused)return res();if(au.currentTime>=t1){au.pause();return res()}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
   if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
 })}
-async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
+async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");ldSay(st,"Loading qari…");ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
     if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}
@@ -782,7 +803,7 @@ async function offHadith(resync){if(OFF.busy)return;
   const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
-    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+    OFF.done=done+fail;OFF.total=total;barSet($("offBar"),OFF.done,total);ldSay($("offS"),`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`)}};
   await Promise.all([run(),run(),run()]);OFF.busy=false;
   if(!OFF.cancel&&!fail){const s2=await offStat();if(s2&&s2.had+s2.ptHave>=s2.urls.length+s2.pt.length){OFFL.rev=HOFF_REV;store.set("hadith-off",OFFL)}}
   offRefresh(OFF.cancel?(resync?"resync stopped — tap Resync to start again":"stopped — tap to continue"):fail?`${fail} files could not be ${resync?"resynced":"saved"} — tap to continue`:resync?"resynced ✓":"")}
@@ -823,7 +844,7 @@ function hMerge(b,sec,[ar,en,ur],x){if(!x)return [ar,en,ur];const S=HBOOKS[b].se
 function hSection(b,sec){const ur=hUrdu(b),k=b+"/"+sec+"/"+(ur?"u":"e");if(!HCACHE[k])HCACHE[k]=Promise.all([hFetch(`editions/ara-${b}/sections/${sec}`),hFetch(`editions/eng-${b}/sections/${sec}`),ur?hFetch(`editions/urd-${b}/sections/${sec}`).catch(()=>null):Promise.resolve(null)]).then(async r=>{if(ur)await hAiUr(b);await hArF(b);await hSnG(b);await hSnA(b);const m=hMerge(b,sec,r,await hExtra(b)),f=HARF[b],sa=HSNA[b],sg=HSNG[b];if(m[0])m[0].hadiths.forEach(h=>{const k=h.hadithnumber;if(!(h.text||"").trim()){const t=f&&f[k],x=sa&&sa[k];if(t){h.text=t;h.arfill=1;if(x)h.arsn=x[0]}else if(x&&x[1]){h.text=x[1];h.arfill=2;h.arsn=x[0]}}if(sg&&sg[k])h.sn=sg[k]});return m}).catch(e=>{delete HCACHE[k];throw e});return HCACHE[k]}
 const hSecOf=(b,n)=>{const s=HBOOKS[b].secs,c=s.filter(x=>n>=x[2]&&n<=x[3]);if(c.length)return c.reduce((p,x)=>x[2]>p[2]?x:p);return (n>=s[0][2]&&n<=s[s.length-1][3]?[...s].reverse().find(x=>x[2]<=n):null)};
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */
-const hLoading=msg=>`<div class="ldbar" aria-hidden="true"></div><div class="hdload" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><b>${escH(msg)}</b><small>Fetching the hadith from the library — this can take a few seconds on a slow connection.</small></div><div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+const hLoading=msg=>ldPage(msg,"Fetching the hadith from the library — this can take a few seconds on a slow connection.")+`<div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
 function hAnchor(el,tok){let on=true;const evs=["touchstart","wheel","keydown","pointerdown"],off=()=>{on=false;evs.forEach(v=>removeEventListener(v,off))};
   evs.forEach(v=>addEventListener(v,off,{passive:true}));
   const go=()=>{if(on&&tok===hTok&&el.isConnected&&Math.abs(el.getBoundingClientRect().top)>1)el.scrollIntoView({block:"start"})};
@@ -937,7 +958,7 @@ async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
   return (await tryJSON("relay","/api/dorar?skey="+k))||(await tryJSON("direct","https://dorar.net/dorar_api.json?skey="+k))
     ||dorarJSONP(q).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
-  out.innerHTML=`<p class="small">Asking Dorar…</p>`;
+  out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
   catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). <button class="drRetry">Retry</button></p><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
 function dorarBox(q,editable){return `<div class="panel drbox"><b>Dorar — al-Durar as-Saniyyah</b>
@@ -1059,18 +1080,13 @@ async function srRuShow(S){const e=$(S.p+"Ru"),q=($(S.p+"Q")||{value:""}).value.
   if(S.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="${S.p}RuOn">turn Roman Urdu into Urdu</a>`;return}
   const t=++S.ruT,{ur}=await srQuery(S,q);if(t!==S.ruT)return;
   e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:""}
-/* the index files, all from ONE versioned folder, so a phone never mixes two builds. A slow load (= really downloading) shows
-   the same download bar as the checker's */
-async function srRead(S,G,r,f){if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[f]=got;
-    if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(S.ixT,{got:g,total:Math.max(g,S.mb*1048576)})}}
-  return new Blob(parts).arrayBuffer()}
+/* the index files, all from ONE versioned folder, so a phone never mixes two builds */
 function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker that held this index was stopped
   if(!S.idx){S.wk=null;S.idx=(async()=>{const ac=S.ac=new AbortController(),G={n:{},t:performance.now()},F={};
     S.say(S.ixSay,`Runs on your phone. The first time it downloads about ${S.mb} MB.`);
     if(S===HSS)HSS.kwm=null;HSS.ixl=true;
     try{await Promise.all(S.files.map(async f=>{const r=await fetch(S.dir+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");
-      const b=await srRead(S,G,r,f);F[f.replace(".","_")]=/json$/.test(f)?JSON.parse(new TextDecoder().decode(b)):b}))}
+      const b=await (await dlRead(S.ixT,r,S.mb*1048576,G,f)).arrayBuffer();F[f.replace(".","_")]=/json$/.test(f)?JSON.parse(new TextDecoder().decode(b)):b}))}
     finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}
     const n=Object.values(F.ids_json).reduce((a,x)=>a+x.length,0),
       m=await hssAsk({type:"index",ids:F.ids_json,n,len:F.len_bin,kwt:F.kw_txt,kwb:F.kw_bin,links:F.links_json,same:F.same_bin,...S.pack(F)},Object.values(F).filter(x=>x instanceof ArrayBuffer));
@@ -1141,7 +1157,7 @@ function hssWorker(){if(HSS.w)return HSS.w;
   w.onerror=e=>{dlHide();hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");if(q)q.textContent=t;if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
+function hssSt(t,sub){ldSay($("hssSt"),t);const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)ldSay(se,t);if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");ldSay(q,t);if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
 /* “Ignore narrator names”: the matn-only keyword index (kwm.*, same versioned folder), fetched the first time the option is used */
 function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-free word list…",`Once only: about ${HSS_KWMMB} MB.`);
     const g=async f=>{const r=await fetch(HSS.dir+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return r.arrayBuffer()};
@@ -1208,7 +1224,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
 function hssAlso(r){if(!r.also||!r.also.length)return "";
   return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary><span class="hssat">📚 Read the same hadith in ${r.also.length} more place${r.also.length>1?"s":""}</span><span class="hssal">${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</span><span class="hssago"><span class="hssgo1">▾ Tap to read them</span><span class="hssgo2">▴ Hide</span></span></summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
 document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&d.classList.contains("hssalso"))||!d.open||d.dataset.done)return;d.dataset.done=1;
-  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.textContent="Loading…";
+  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.innerHTML=ldLine("Loading…");
   const cs=await Promise.all(L.map(x=>hssCard(x,"")));B.innerHTML=cs.map(c=>c.html).join("");B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)},true);
 /* offline and a result's hadith isn't saved: say so, and offer the home page's offline card (the ← Back pill returns here, results kept) */
 function hssOffHTML(){const pwa=typeof isPWA==="function"&&isPWA();
@@ -1228,7 +1244,7 @@ const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:n
   p:"qss",hist:"qss-hist",dir:`/data/quran-emb/${QSS_V}/`,mb:QSS_IXMB,ixT:"Qurʾān search index",ixSay:"Loading the Qurʾān search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","tf.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","ar.txt"],pack:F=>({name:"q",artxt:new TextDecoder().decode(F.ar_txt),bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin,tf:F.tf_bin}}),
   say:(t,s)=>qssSt(t,s),run:()=>qssRun(),bk:b=>SURAHS[+b-1][1],card:(r,pre)=>qssCard(r,pre)};
-function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
+function qssSt(t,sub){ldSay($("qssSt"),t);if(QSS.jov)jovText(t,sub)}
 const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 /* ⚙ Listen & translation settings on the search page: the same choices as the reader's full-sūrah menu (shared: LMODE, LANG,
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
@@ -1265,8 +1281,9 @@ async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href=
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
+function qssAu(){if(!QSS.au){QSS.au=new Audio();busyMedia(QSS.au,"Loading the recitation…",()=>[document.querySelector("#qssR [data-qplay].on")])}return QSS.au}
 async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
-  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(QSS.au||(QSS.au=new Audio()),us,{...o,done}));
+  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(qssAu(),us,{...o,done}));
   if(LMODE!=="tr")await play(cpUrls(s,a),{el:()=>q(".qsar"),ar:true});
   if(tok===QSS.ptok&&LMODE!=="qari"){if(urVoice())await step(done=>urSpeak((el()||{textContent:""}).textContent,el,done));
     else await play(trAudioUrls(a,s,LANG),{el,same:LANG!=="ur"||!!n&&/Jalandhry/.test(n.textContent)})}
@@ -1279,7 +1296,7 @@ document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)retur
     qssListen(+c.dataset.s,+c.dataset.a,c).then(()=>{if(pl.classList.contains("on")){pl.classList.remove("on");pl.textContent="▶ Listen"}});return}
   const cx=t.closest("[data-qctx]");
   if(cx){const c=cx.closest(".qsc"),B=c.querySelector(".qsctx");if(B.innerHTML){B.innerHTML="";cx.textContent="Show the āyāt before and after";return}
-    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.textContent="Loading…";
+    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.innerHTML=ldLine("Loading…");
     try{const P=a>1?await qssAyah(s,a-1):null,X=a<N?await qssAyah(s,a+1):null;
       B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
     catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});
@@ -1342,7 +1359,7 @@ function tfHTML(i){return `<details class="tfs" data-tfi="${i}"><summary>📜 Hi
   ${tfSources().map(x=>`<details class="tfsec" data-tfk="${x.k}"><summary><b>${x.title}</b> <span class="small">· ${x.by}</span></summary><div class="tfo"></div></details>`).join("")}</div></details>`}
 function tfFmt(t,l){const rtl=l!=="en";return t.split(/\n{1,}/).map(p=>p.trim()).filter(Boolean).slice(0,400).map(p=>`<p${rtl?` dir="rtl" lang="${l}" class="${l==="ur"?"tfur":"tfar"}"`:""}>${escH(p)}</p>`).join("")}
 async function tfOpen(sec){const o=sec.querySelector(".tfo");if(o.dataset.done)return;const i=+sec.closest(".tfs").dataset.tfi,x=tfSources().find(z=>z.k===sec.dataset.tfk);if(!x)return;
-  o.innerHTML=`<p class="small">Loading…</p>`;
+  o.innerHTML=ldLine("Loading the tafsīr…");
   try{const t=await tfGet(x.slug,SUR,i+1);o.dataset.done="1";
     o.innerHTML=(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
   catch(e){o.innerHTML=`<p class="small">Couldn’t load — check your connection. <button class="bm tfretry">Retry</button></p>`}}
@@ -1426,7 +1443,7 @@ function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=
 function ttsStop(){TTS.tok++;rdClear();try{TTS.au&&TTS.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";card.querySelector(".hdplay").after(el)}
-  if(html)el.innerHTML=m;else el.textContent=m;return el}
+  if(html)el.innerHTML=m;else ldSay(el,m);return el}
 function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");ldOn(btn);TTS.btn=btn}
 function hSay(btn){
   const same=TTS.btn===btn;ttsStop();if(same)return;
@@ -1483,7 +1500,7 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
-      if(el&&!/MB/.test(el.textContent))el.textContent=(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`},1000)}
+      if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
   try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
@@ -1603,7 +1620,7 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
   $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
-async function qLocate(force){const L=await askLocation({say:t=>{$("qMsg").textContent=t},age:force?0:6*3600e3});if(!L)return false;
+async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
   if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
@@ -1658,7 +1675,7 @@ function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
   <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button><button data-nztab="att" aria-pressed="false">✅ Attendance</button></div>
   <a class="givebn nzmore" href="#dua-s-prayers"><span class="gvcup" aria-hidden="true">🕌</span><span><b>More prayers</b><small>12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah…</small></span><span aria-hidden="true">→</span></a>
   ${ntCardHTML()}
-  <div id="nzBody"><p class="small"><span class="spin"></span> Loading prayer times…</p></div>`;
+  <div id="nzBody">${ldPage("Loading prayer times…")}</div>`;
   ntBind();
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>nzTab(b.dataset.nztab));
   nzTab(NZ.tab||"times")}
@@ -1765,7 +1782,7 @@ async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await 
 function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
 async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
 async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
-  const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
+  let b;try{b=await dlRead("adhan sound",r,x[4]*1048576)}finally{dlHide()}if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
 async function ntSndPlay(label){ntSndStop();const b=await ntSndBlob();if(!b)return false;
   const u=URL.createObjectURL(b),a=new Audio(u);NT.au=a;NT.auU=u;a.onended=ntSndStop;a.onerror=ntSndStop;
@@ -1778,7 +1795,7 @@ function ntMaybeSound(it){const C=ntCfg();if(!C.snd||C.lead||!/^(fajr|dhuhr|asr|
 function ntSndSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 async function ntSndPaint(msg){const st=$("ntSndSt");if(!st)return;const C=ntCfg();let m=ntSndMeta();
   if(m&&!(await ntSndBlob())){store.set("nt-snd",null);m=null}
-  st.textContent=msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved.");
+  ldSay(st,msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved."));
   const pv=$("ntSndPv"),rm=$("ntSndRm");if(pv)pv.hidden=!m;if(rm)rm.hidden=!m}
 function ntSndHTML(C,dis){const m=ntSndMeta(),sel=C.snd||"";
   return `<div class="nth">Adhan sound</div>
@@ -1825,7 +1842,7 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
   B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
   const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
   $("nzCF").onsubmit=async e=>{e.preventDefault();const q=$("nzCQ").value.trim(),R=$("nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
-    R.innerHTML=`<span class="spin"></span> Searching…`;
+    ldSay(R,"Searching…");
     try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name="+encodeURIComponent(q));if(!r.ok)throw 0;
       const L=((await r.json()).results||[]).filter(x=>x.timezone);if(!L.length){R.textContent="No city found — try another spelling.";return}
       R.innerHTML=L.map((x,i)=>`<button type="button" class="nzcb" data-i="${i}"><b>${escH(x.name)}</b> <span class="small">${escH([x.admin1,x.country].filter((v,k,a)=>v&&v!==x.name&&a.indexOf(v)===k).join(", "))}</span></button>`).join("");
@@ -1833,8 +1850,8 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
     catch(err){R.textContent=navigator.onLine===false?"You are offline. Turn on the internet to search for another city.":"Couldn’t search — check your internet connection and try again."}}}
 function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
-  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{$("nzLocMsg").textContent=t},age:6*3600e3}))redraw()}}
-function renderNamazTimes(){$("nzBody").innerHTML=`<p class="small"><span class="spin"></span> Loading prayer times…</p>`;
+  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
+function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
   nzLoad().then(a=>{if(NZ.tab&&NZ.tab!=="times")return;NZ.a=a;nzDraw();clearInterval(NZ.timer);NZ.timer=setInterval(()=>{if(location.hash!=="#namaz"||NZ.tab!=="times"){clearInterval(NZ.timer);return}nzTick()},1000)})
     .catch(e=>{$("nzBody").innerHTML=`<p>Couldn’t load prayer times — check your connection. <button id="nzRetry">Retry</button></p>`;$("nzRetry").onclick=renderNamazTimes})}
@@ -1873,7 +1890,7 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
   $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
   $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
   document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
-  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");if(m)m.textContent=t};if(await askLocation({say}))nzDraw()};
+  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");ldSay(m,t)};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
   for(let d=1;d<=n;d++){const dt=new Date(y,mo,d,12),t=nzTimes(dt);h+=`<tr${d===now.getDate()?' class="nzme"':""}><td>${d} ${dt.toLocaleDateString([], {weekday:"short"})}</td>${NZ_NAMES.map(x=>`<td>${nzT(t[x[0]]).replace(/\s?[AP]M$/i,"")}</td>`).join("")}</tr>`}
@@ -2238,7 +2255,7 @@ function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
-    return `<p class="small" id="${id}">Loading the āyah text…</p>`}
+    return `<p class="small" id="${id}" role="status">${SPIN}Loading the āyah text…</p>`}
   let o="";for(const [s,a,b] of q.q)for(let i=a;i<=b;i++){const t=TEXTS[s][i-1];o+=`<p class="nzar" dir="rtl" lang="ar">${(SEGS[s]&&SEGS[s][i-1])?segHTML(SEGS[s][i-1]):escH(t.ar)} <span class="small">﴿${i}﴾</span></p><p class="nztl">${nzFmt(t.tr||"")}</p><p class="small">${escH((TR.en[s]||[])[i-1]||t.en||"")}</p><p class="small nzur" dir="rtl" lang="ur">${escH((TR.ur[s]||[])[i-1]||"")}</p>`}return o}
 function dCard(k,sec){if(k.startsWith("q:"))return dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
   let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);
@@ -3055,7 +3072,7 @@ document.addEventListener("contextmenu",e=>{const b=e.target.closest&&e.target.c
 function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
   const rw=attRow(attKey(nzDay(0))),{n,ex,pct}=attToday(rw),q=rw.filter(x=>x===2).length;
   pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${pct}%"></i></div><div class="pwf"><span>${attSumTxt(n,ex,pct,q)}</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
-function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
+function renderAtt(){$("nzBody").innerHTML=`<div id="attBody">${ldPage("Loading your prayers…")}</div>`;attInit().then(()=>attDraw())}
 /* a day counts when each prayer is prayed or excused (P); a day that is all P neither counts nor breaks the streak */
 function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const st=k=>{const r=A[k]||[];return ATT_K.every((_,i)=>r[i]===3)?2:ATT_K.every((_,i)=>r[i])?1:0},today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
   let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){const v=st(attKey(d));if(v===1){run++;best=Math.max(best,run)}else if(!v)run=0}
@@ -3086,8 +3103,8 @@ function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.
 function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
   box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
-  if(!off)drawWx(P)}
-async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");if(h)h.textContent=t;const x=$("hmLocT");if(x)x.textContent=hmLocText()};
+  if(!off){if(!(store.get("wx-cache")||{}).k)$("tdW").innerHTML=SPIN;drawWx(P)}}
+async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){ldSay(m,t);setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");ldSay(h,t);const x=$("hmLocT");if(x)x.textContent=hmLocText()};
   if(!await askLocation({say,here:true}))return;
   store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
@@ -3162,7 +3179,7 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
   N.oninput=up;up();
   $("mfsL").onclick=e=>{const b=e.target.closest("[data-mfgo]");if(!b)return;el.remove();mfShow(b.dataset.mfgo)};
-  $("mfsP").onchange=e=>{const c=e.target,M=t=>{const x=$("mfsM");if(x)x.textContent=t};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
+  $("mfsP").onchange=e=>{const c=e.target,M=t=>{ldSay($("mfsM"),t)};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
     navigator.geolocation.getCurrentPosition(p=>{if(!c.isConnected||!c.checked)return;loc=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;M(`✓ Your location will be in the form (accurate to about ${Math.round(p.coords.accuracy)} m).`);up()},
       ()=>{if(!c.isConnected)return;c.checked=false;M("Couldn’t get your location. You can paste a Google Maps link in the form.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
@@ -3195,7 +3212,7 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   const more=()=>{b.insertAdjacentHTML("beforebegin",rest.slice(MF.n,MF.n+MF_PAGE).map(m=>mfCard(m,P)).join(""));MF.n+=MF_PAGE;const n=rest.length-MF.n;if(n>0){b.textContent=`Show ${Math.min(MF_PAGE,n)} more`;if(MF.io){MF.io.unobserve(b);MF.io.observe(b)}}else{b.remove();if(MF.io){MF.io.disconnect();MF.io=null}}};
   b.onclick=more;if("IntersectionObserver" in window){MF.io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting))more()},{rootMargin:"700px 0px"});MF.io.observe(b)}}
 /* always loads the widest distance once (owner, 2026-12-23): 1 / 3 / 5 / 10 km only filter what is already here, like jtSync, which always asks for 10 km */
-async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
+async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=ldPage(`Looking for masjids near ${P.city?P.name:"you"}…`);
   try{const L=await mfFetch(P,Math.max(...MF_KM));if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();jtSync()}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
@@ -3295,7 +3312,7 @@ function jtRestored(own,bak){const I=jtId();I.hold=Date.now()+864e5;I.tell=[...n
 async function jtTell(){const I=jtId();if(!I.tell||!jtU())return null;const r=await jtCall("/hold",{ids:I.tell}),N=jtId();if(r.ok||r.e==="bad"){delete N.tell;if(r.ok)N.hold=+r.until;store.set("jt-id",N)}return r}
 function jtWhen(t){return new Date(t).toLocaleString([],{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}
 setTimeout(()=>{if(jtId().tell)jtTell()},1500);
-async function jtRefresh(b){if(jtTaps().length>=JT_RF)return;const was=JT.busy,r=jtSync(true);if(r&&!was){const J=jtAll();J.rf=jtTaps().concat(Date.now());store.set("jt",J)}b.textContent="Checking…";const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{const l=n.isConnected&&n.closest(".jtl");if(l)l.outerHTML=jtLine()},2500)}
+async function jtRefresh(b){if(jtTaps().length>=JT_RF)return;const was=JT.busy,r=jtSync(true);if(r&&!was){const J=jtAll();J.rf=jtTaps().concat(Date.now());store.set("jt",J)}b.textContent="Checking…";ldOn(b);const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;ldOff(n);n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{const l=n.isConnected&&n.closest(".jtl");if(l)l.outerHTML=jtLine()},2500)}
 function jtKeep(r){r=jtClean(r);if(!r)return;const J=jtAll(),k=jtCell(r[1],r[2]),o=J.c[k]||(J.c[k]={v:0,at:0,m:{}});if(Object.keys(r[4]).length)o.m[r[0]]=r;else delete o.m[r[0]];store.set("jt",J)}
 const JT_E={app:"Install the app first: only the installed app can add or confirm times.",offline:"You are offline. Turn on the internet and try again.",down:"The shared times service isn’t answering now. Please try again later.",list:"The shared times service isn’t answering now. Please try again later.",setup:"The shared times service isn’t answering now. Please try again later.",locked:"This masjid is being checked because too many different times were sent. Please try again in a few days.",
   masjids:"You can add times for up to 5 masjids in 24 hours. Please try again tomorrow.",many:"Too many votes from this phone or network today. Please try again tomorrow.",robot:"Couldn’t check that you are a person. Please try again.",update:"The app has a newer list of masjids. Close the app, open it again and retry.",unknown:"This masjid is not in the app’s list, so its times can’t be shared.",
@@ -3316,7 +3333,7 @@ async function jtVote(m,t){if(!isPWA())return {e:"app"};if(jtId().tell){const r=
     if(r.ok){const y=I.my[m.id]||(I.my[m.id]={}),w=I.at[m.id]||(I.at[m.id]={});(Array.isArray(r.ok)?r.ok:[]).forEach(k=>{if(k in t){y[k]=t[k];w[k]=Date.now()}});store.set("jt-id",I)}return r}return {e:"down"}}
 /* delete this phone's votes for one masjid, or only one prayer there (k); the confirmed time stays, like in jtForget */
 async function jtUnvote(m,k){const r=await jtCall("/unvote",k?{k:jtId().k,m:m.id,p:k}:{k:jtId().k,m:m.id});if(!r.ok&&r.e!=="join")return r;if(r.r)jtKeep(r.r);const I=jtId();for(const o of [I.my,I.at])if(k){if(o[m.id])delete o[m.id][k]}else delete o[m.id];store.set("jt-id",I);return {ok:1}}
-async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{const x=$("jtF");if(x)x.textContent=t};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
+async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{ldSay($("jtF"),t)};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
   if(r.ok||r.e==="join"){const I=jtId();I.my={};I.at={};store.set("jt-id",I);b.remove();say("✓ Deleted. Your votes are gone from the service.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone is banned, and its votes are already deleted.":JT_E[r.e]||JT_E.down)}
 /* asked once, before this phone's first vote */
 function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. To stop spam, our service keeps a random ID (not your phone number) that is not deleted, and your votes and a scrambled network code for 60 days. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="mfb"><button type="button" data-jty="1">I agree, share it</button><button type="button" data-jty="">Not now</button></div></div>`;B.scrollIntoView({block:"nearest"});
@@ -3340,7 +3357,7 @@ function jtSheet(id,msg){const m=mfFind(id);if(!m)return;const R=jtRec(m),ID=jtI
   const pick={},all=()=>{const t=Object.assign({},pick);el.querySelectorAll("[data-jti]").forEach(i=>{if(i.value!=="")t[i.dataset.jti]=i.dataset.jti==="maghrib"?+i.value:mfHM(i.value)});return t},
     draw=()=>{const n=Object.keys(all()).length,g=$("jtGo");if(g)g.textContent=n?`👥 Send ${n} vote${n===1?"":"s"}`:"👥 Send my votes";el.querySelectorAll("[data-jtv]").forEach(b=>{const [k,v]=b.dataset.jtv.split(":"),on=pick[k]===+v;b.setAttribute("aria-pressed",String(on));b.classList.toggle("sel",on);b.textContent=on?"✓ Selected":own(k,+v)?"↻ Still right? Renew":+v<0?"✗ It is false":"✓ Correct"})};draw();
   const again=t=>{const sc=x=>[x,...x.querySelectorAll(".cs,.csb")],y=Math.max(...sc(el).map(x=>x.scrollTop));jtSheet(id,t);const n=$("csSheet");if(n)sc(n).forEach(x=>x.scrollTop=y)};   /* draw the sheet again at the same place */
-  const say=t=>{const M=$("jtM");if(M){M.textContent=t;M.scrollIntoView({block:"nearest"})}},send=async t=>{if(el.dataset.busy)return;el.dataset.busy=1;say("");if(!await jtAgree(el)){delete el.dataset.busy;say("Nothing was sent.");return}say("Checking that you are near the masjid…");const r=await jtVote(m,t);delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;
+  const say=t=>{const M=$("jtM");if(M){ldSay(M,t);M.scrollIntoView({block:"nearest"})}},send=async t=>{if(el.dataset.busy)return;el.dataset.busy=1;say("");if(!await jtAgree(el)){delete el.dataset.busy;say("Nothing was sent.");return}say("Checking that you are near the masjid…");const r=await jtVote(m,t);delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;
       const nm=L=>L.map(k=>MF_P.find(p=>p[0]===k)[1]).join(", ");
       if((r.bad||[]).includes("jumuah2")&&!(r.ok||[]).length)say("2nd Jumuʿah: it must be later than the first one, and before ʿAṣr. Check AM / PM.");
       else if(r.e==="time"||r.bad&&r.bad.length&&!(r.ok||[]).length)say(`${nm(r.bad||Object.keys(t))}: this is outside the time of that prayer. Check AM / PM.`);
@@ -3369,7 +3386,7 @@ function mfEdit(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;const old=mf
   $("mfDel").onclick=()=>{const J=mfJam();delete J[id];store.set("mf-jam",J);el.remove();mfDraw()};warn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfe],[data-mfm],[data-mfnew],[data-jts],[data-jtsync],[data-jtforget]");if(b)"jtforget" in b.dataset?jtForget(b):b.dataset.jts?jtSheet(b.dataset.jts):"jtsync" in b.dataset?jtRefresh(b):b.dataset.mfe?mfEdit(b.dataset.mfe):b.dataset.mfm?mfMenu(b.dataset.mfm):mfNew()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
-function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
+function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody">${ldPage("Loading the calendar…")}</div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
   nzLoad().then(a=>{NZ.a=a;if(location.hash==="#ramadan-calendar")rcDraw()}).catch(()=>{B.innerHTML=`<p>Couldn’t load the prayer-time calculator — check your connection. <button id="rcRetry">Retry</button></p>`;$("rcRetry").onclick=rcLoad})}
 function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramInfo();
@@ -3872,7 +3889,7 @@ function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.query
   if(el){el.className="hw rev "+c;el.title=n||""}hzScore()}
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
   $("hzScore").textContent=ok+bad+mb?`${ok} correct · ${bad} mistake${bad===1?"":"s"}${mb?` · ${mb} unsure`:""}`:""}
-function hzState(t,h){$("hzState").textContent=t;if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
+function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hifzB").classList.add("hide");$("hzFrom").max=AY.length;
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
@@ -3970,7 +3987,7 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;st.textContent="Loading qari…";
+    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;ldSay(st,"Loading qari…");
       let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
       const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
         const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
@@ -4058,11 +4075,11 @@ function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.
 async function drillToggle(btn,st,check,phrase){
   if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
     if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
-    st.textContent="Checking…";try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
+    ldSay(st,"Checking…");try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
-  st.textContent="Preparing the checker…";try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
+  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
   DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
@@ -4107,7 +4124,7 @@ function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div")
   <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};
-function ptState(t,h){const a=$("ptState");if(a)a.textContent=t;const b=$("ptHint");if(b&&h!=null)b.textContent=h}
+function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
   root.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===PT.mode)));
@@ -4590,8 +4607,8 @@ function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy(
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
-   <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
@@ -4603,8 +4620,8 @@ async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await 
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
-   <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -4617,14 +4634,14 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
 function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
 function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
 async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
-  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  ldSay(M,"Checking what is missing…");let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
   const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
   const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
   if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
   M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
     B.disabled=true;const bad=[];let i=0;
     for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
-      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      ldSay($("stAllMsg"),`Downloading ${i} of ${list.length}: ${G.t}…`);ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
       try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
     const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
     if(location.hash==="#storage")stDraw()})}
@@ -4658,8 +4675,8 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
   const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
-  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="⤓ Downloading…";if(msg)msg.textContent="Downloading… you can leave this page; it carries on.";
-    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o)m.textContent=o.textContent},700):0;
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
+    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o){ldSay(m,o.textContent);barSet(card.querySelector(".dlbar"),OFF.done,OFF.total)}},700):0;
     let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
     if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;

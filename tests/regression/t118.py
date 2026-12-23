@@ -11,6 +11,12 @@ where=lambda t:sorted(p for p,s in src.items() for _ in range(s.count(t)))
 for t,p in (("quran/audio/128/${ALT","audio/qari-urls.js"),('csGrp("ua"',"app/settings-sheet.js"),('csGrp("lm"',"app/settings-sheet.js"),("Phone: best available","app/settings-sheet.js"),("▶ Qari, then you","audio/play-buttons.js")):
     ok([x.replace(os.sep,"/") for x in where(t)]==[p],f"written once, in {p}: {t}")
 ok(sorted(set(x.replace(os.sep,"/") for x in where("new SpeechSynthesisUtterance")))==["audio/translation-voice.js","audio/voices.js"],"phone voices are used in two places only: translations and cards")
+WK=open(os.path.join(SRC,"..","workers","downloads.js"),encoding="utf8").read(); wk={f:open(os.path.join(SRC,"..","workers",f),encoding="utf8").read() for f in ("checker-worker.js","voice-worker.js","hadith-search-worker.js")}
+ok("getReader()" in WK and not any("getReader()" in s or "prog[" in s for s in wk.values()),"the model download is written once for all three workers")
+ok('"tajweed-v1"' in wk["checker-worker.js"] and '"tajweed-v1"' in wk["voice-worker.js"] and '"hsearch-v1"' in wk["hadith-search-worker.js"],"…with the same cache names as before (no phone downloads its models again)")
+for t,p in (("createMediaStreamSource(stream)}","checker/recorder.js"),("AudioWorkletProcessor","checker/recorder.js"),('type:"winCheck"',"checker/hifz.js"),("🗑 Clear history</button>","search/search-page.js"),('id="dfStop"',"dua/dua-player.js"),('class="panel pil"',"guides/pillars.js"),("storage.persist&&","app/loading.js"),("new Worker(","app/loading.js"),('class="spin',"app/loading.js")):
+    w=sorted(set(x.replace(os.sep,"/") for x in where(t))); ok(w==[p],f"only in {p}: {t}"+("" if w==[p] else " "+str(w)))
+ok(sorted(set(x.replace(os.sep,"/") for x in where("getCurrentPosition(")))==["app/location.js","mosques/finder-page.js","mosques/shared-times.js"],"location is asked in one place (plus the two that must not save it)")
 PANEL="()=>[...document.querySelectorAll('#csSheet .csb>*')].filter(e=>e.querySelector('[data-csg=lm],[data-csg=t],[data-csg=ut],[data-csg=ua],[data-csq]')||/Shamshad/.test(e.textContent)).map(e=>e.outerHTML).join('')"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); c=b.new_context(viewport={"width":390,"height":844},service_workers="block"); pg=c.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))

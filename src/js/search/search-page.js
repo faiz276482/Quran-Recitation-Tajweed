@@ -10,18 +10,13 @@ async function srRuShow(S){const e=$(S.p+"Ru"),q=($(S.p+"Q")||{value:""}).value.
   if(S.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="${S.p}RuOn">turn Roman Urdu into Urdu</a>`;return}
   const t=++S.ruT,{ur}=await srQuery(S,q);if(t!==S.ruT)return;
   e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:""}
-/* the index files, all from ONE versioned folder, so a phone never mixes two builds. A slow load (= really downloading) shows
-   the same download bar as the checker's */
-async function srRead(S,G,r,f){if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[f]=got;
-    if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(S.ixT,{got:g,total:Math.max(g,S.mb*1048576)})}}
-  return new Blob(parts).arrayBuffer()}
+/* the index files, all from ONE versioned folder, so a phone never mixes two builds */
 function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker that held this index was stopped
   if(!S.idx){S.wk=null;S.idx=(async()=>{const ac=S.ac=new AbortController(),G={n:{},t:performance.now()},F={};
     S.say(S.ixSay,`Runs on your phone. The first time it downloads about ${S.mb} MB.`);
     if(S===HSS)HSS.kwm=null;HSS.ixl=true;
     try{await Promise.all(S.files.map(async f=>{const r=await fetch(S.dir+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");
-      const b=await srRead(S,G,r,f);F[f.replace(".","_")]=/json$/.test(f)?JSON.parse(new TextDecoder().decode(b)):b}))}
+      const b=await (await dlRead(S.ixT,r,S.mb*1048576,G,f)).arrayBuffer();F[f.replace(".","_")]=/json$/.test(f)?JSON.parse(new TextDecoder().decode(b)):b}))}
     finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}
     const n=Object.values(F.ids_json).reduce((a,x)=>a+x.length,0),
       m=await hssAsk({type:"index",ids:F.ids_json,n,len:F.len_bin,kwt:F.kw_txt,kwb:F.kw_bin,links:F.links_json,same:F.same_bin,...S.pack(F)},Object.values(F).filter(x=>x instanceof ArrayBuffer));

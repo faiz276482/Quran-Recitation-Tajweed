@@ -52,7 +52,7 @@ document.addEventListener("contextmenu",e=>{const b=e.target.closest&&e.target.c
 function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
   const rw=attRow(attKey(nzDay(0))),{n,ex,pct}=attToday(rw),q=rw.filter(x=>x===2).length;
   pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${pct}%"></i></div><div class="pwf"><span>${attSumTxt(n,ex,pct,q)}</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
-function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
+function renderAtt(){$("nzBody").innerHTML=`<div id="attBody">${ldPage("Loading your prayers…")}</div>`;attInit().then(()=>attDraw())}
 /* a day counts when each prayer is prayed or excused (P); a day that is all P neither counts nor breaks the streak */
 function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const st=k=>{const r=A[k]||[];return ATT_K.every((_,i)=>r[i]===3)?2:ATT_K.every((_,i)=>r[i])?1:0},today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
   let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){const v=st(attKey(d));if(v===1){run++;best=Math.max(best,run)}else if(!v)run=0}

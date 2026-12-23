@@ -176,7 +176,7 @@ function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
-    return `<p class="small" id="${id}">Loading the āyah text…</p>`}
+    return `<p class="small" id="${id}" role="status">${SPIN}Loading the āyah text…</p>`}
   let o="";for(const [s,a,b] of q.q)for(let i=a;i<=b;i++){const t=TEXTS[s][i-1];o+=`<p class="nzar" dir="rtl" lang="ar">${(SEGS[s]&&SEGS[s][i-1])?segHTML(SEGS[s][i-1]):escH(t.ar)} <span class="small">﴿${i}﴾</span></p><p class="nztl">${nzFmt(t.tr||"")}</p><p class="small">${escH((TR.en[s]||[])[i-1]||t.en||"")}</p><p class="small nzur" dir="rtl" lang="ur">${escH((TR.ur[s]||[])[i-1]||"")}</p>`}return o}
 function dCard(k,sec){if(k.startsWith("q:"))return dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
   let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);

@@ -100,7 +100,7 @@ async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await 
 function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
 async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
 async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
-  const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
+  let b;try{b=await dlRead("adhan sound",r,x[4]*1048576)}finally{dlHide()}if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
 async function ntSndPlay(label){ntSndStop();const b=await ntSndBlob();if(!b)return false;
   const u=URL.createObjectURL(b),a=new Audio(u);NT.au=a;NT.auU=u;a.onended=ntSndStop;a.onerror=ntSndStop;
@@ -113,7 +113,7 @@ function ntMaybeSound(it){const C=ntCfg();if(!C.snd||C.lead||!/^(fajr|dhuhr|asr|
 function ntSndSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 async function ntSndPaint(msg){const st=$("ntSndSt");if(!st)return;const C=ntCfg();let m=ntSndMeta();
   if(m&&!(await ntSndBlob())){store.set("nt-snd",null);m=null}
-  st.textContent=msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved.");
+  ldSay(st,msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved."));
   const pv=$("ntSndPv"),rm=$("ntSndRm");if(pv)pv.hidden=!m;if(rm)rm.hidden=!m}
 function ntSndHTML(C,dis){const m=ntSndMeta(),sel=C.snd||"";
   return `<div class="nth">Adhan sound</div>
