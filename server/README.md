@@ -33,6 +33,10 @@ Never stored: names, contacts, IP addresses, locations. Do not turn on Cloudflar
 
 ## First setup (once)
 
+Done on 2026-12-23: the service runs at `https://jamat-times.quran-tajweed.workers.dev` in the owner's Cloudflare account (free plan), with the database in `wrangler.toml` and `SECRET` set; `JT_U` points to it. Checked there with 18 live tests, then all test data was deleted. `ADMIN_KEY` is set by the owner (Cloudflare → Workers & Pages → jamat-times → Settings → Variables and Secrets → Secret); without it `/admin` stays closed. To deploy a change: `npx wrangler deploy` (secrets are kept).
+
+From zero, for a new account:
+
 1. Make a free account at https://dash.cloudflare.com/sign-up and pick a `workers.dev` name when asked.
 2. In this folder: `npm install`, then `npx wrangler login`.
 3. `npx wrangler d1 create jamat-times`, and put the `database_id` it prints into `wrangler.toml`.

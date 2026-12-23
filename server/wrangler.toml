@@ -11,7 +11,7 @@ ORIGINS = "^https://((deploy-preview-\\d+|[a-z0-9-]+)--)?quran-recitation-tajwee
 [[d1_databases]]
 binding = "DB"
 database_name = "jamat-times"
-database_id = "PUT-THE-ID-FROM-CLOUDFLARE-HERE"
+database_id = "49231592-9983-4d9c-be87-5d62d03a4bed"
 
 [triggers]
 crons = ["17 * * * *"]

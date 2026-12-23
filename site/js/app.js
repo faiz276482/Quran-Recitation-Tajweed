@@ -3206,9 +3206,9 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    Saved copy: localStorage "jt" = {wait, c:{<0.25° square>:{v:version, at, m:{id:[id,la,lo,tz,pub,name]}}}}; pub = {prayer:{c:[minutes,last checked], o:[[minutes,votes,last],…]}, lock}.
    One question at most every 10 minutes (“anything newer than version N?”), only the changes come back; if it fails the saved copy stays, next try in an hour.
    "jt-id" = {k: signed random ID, one per phone; survives Reset and is in the Backup (owner), my:{id:{prayer:minutes}}}. The phone checks the 1 km itself: the user's place is never sent. ===== */
-const JT_U="",JT_TS="",JT_NEED=3,JT_REPL=5,JT_FRESH=6e5,JT_LIVE=60*864e5,JT_OLD=45;   /* JT_U = the service's address, JT_TS = Cloudflare Turnstile site key (optional) */
+const JT_U="https://jamat-times.quran-tajweed.workers.dev",JT_TS="",JT_NEED=3,JT_REPL=5,JT_FRESH=6e5,JT_LIVE=60*864e5,JT_OLD=45;   /* JT_U = the service's address, JT_TS = Cloudflare Turnstile site key (optional) */
 const JT={J:null,busy:null,pos:null,last:0};
-function jtU(){return (navigator.webdriver&&window.__JT)||JT_U}
+function jtU(){return navigator.webdriver?window.__JT||"":JT_U}   /* tests never reach the real service */
 function jtAll(){if(!JT.J){const J=store.get("jt"),c={};if(J&&J.c&&typeof J.c==="object")for(const k in J.c){const o=J.c[k];if(!/^-?\d+_-?\d+$/.test(k)||!o||!o.m||typeof o.m!=="object")continue;const m={};for(const i in o.m){const x=jtClean(o.m[i]);if(x)m[x[0]]=x}c[k]={v:+o.v||0,at:+o.at||0,m}}JT.J={wait:J&&+J.wait||0,c}}return JT.J}
 /* a record from the service or from storage: only the expected numbers and letters pass (they go into the page as HTML) */
 function jtClean(r){if(!Array.isArray(r)||typeof r[0]!=="string"||!/^[\w:.-]{1,64}$/.test(r[0])||!isFinite(r[1])||!isFinite(r[2])||!/^[\w+\/-]{1,64}$/.test(r[3]))return null;const t={},N=Number.isInteger,I=r[4]&&typeof r[4]==="object"?r[4]:{};
