@@ -11,7 +11,7 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 - A different time needs 3 votes, and 2 more than the confirmed time received since the new one appeared.
 - Votes count for 60 days, then they and the scrambled network codes are deleted. A confirmed time stays; the app warns after 45 days without a check.
 - Refused: times outside the prayer's time, masjids that are not in the app's list, more than 5 masjids in 24 hours per phone, 60 votes a day per phone, 30 new phones a day per network.
-- 4 different times for one prayer in 24 hours, or a third change in 7 days, locks the masjid until the owner unlocks it.
+- 4 different times for one prayer in 24 hours, or a third change in 7 days, locks the masjid for a week, or until the owner unlocks it. A lock set by the owner stays.
 - Bans (given by the owner): 30 days, then 60, then 90, then for good. The app shows the end date. A ban given by mistake can be lifted and then does not count.
 - Blocking a phone removes all its votes; a time that needed that phone to be confirmed goes back to the one before.
 

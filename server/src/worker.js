@@ -18,6 +18,7 @@ export const RULES = {
   ops: 60,            // votes a phone may send in a day
   netOps: 600, joins: 30, // the same for a network (many phones can share one)
   bans: [30, 60, 90], // days of the 1st, 2nd and 3rd ban; the 4th is for good (owner, 2026-12-23)
+  lock: 7 * 864e5,    // an automatic lock ends by itself after a week (or attackers could lock masjids for good)
   rivals: 4, flips: 3 // 4 different times for one prayer in 24 h, or 3 confirmations in 7 days: lock the masjid for the owner to look at
 };
 const P = ["fajr", "dhuhr", "asr", "maghrib", "isha", "jumuah"], WEEK = 7 * 864e5;
@@ -25,7 +26,7 @@ class Err extends Error { constructor(s, code, more) { super(code); this.s = s; 
 
 const enc = new TextEncoder(), hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
 async function mac(env, s) {
-  if (!env.SECRET) throw new Err(500, "setup");
+  if (!env.SECRET || env.SECRET.length < 10) throw new Err(500, "setup");
   const k = await crypto.subtle.importKey("raw", enc.encode(env.SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(await crypto.subtle.sign("HMAC", k, enc.encode(s)));
 }
@@ -75,24 +76,26 @@ export async function settle(env, id, now) {
   for (let i = 0; i < 6; i++) { const r = await count(env, id, now); if (r) return r }
   await env.DB.prepare("UPDATE masjid SET dirty=1 WHERE id=?").bind(id).run(); return env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id).first();
 }
+/* lock: 0 = open, 1 = locked by the owner, else the time of an automatic lock */
+const open = (M, now) => !M.lock || (M.lock > 1 && M.lock <= now - RULES.lock);
 async function count(env, id, now) {
   const [Mr, V, C] = (await env.DB.batch([
     env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id),
     env.DB.prepare("SELECT p,v,d,f,at,net FROM vote WHERE m=? AND at>?").bind(id, now - RULES.live),
     env.DB.prepare("SELECT id,p,v,at FROM conf WHERE m=? ORDER BY id").bind(id)])).map(r => r.results);
   const M = Mr[0]; if (!M) return { id, pub: "{}" };
-  const old = JSON.parse(M.pub), pub = {}, sql = []; let lock = M.lock;
+  const old = JSON.parse(M.pub), pub = {}, sql = []; let lock = open(M, now) ? 0 : M.lock;
   for (const p of P) {
     const G = {}; let cur = null, flips = 0;
     for (const x of V) if (x.p === p) (G[x.v] ||= { v: x.v, L: [] }).L.push(x);
     for (const x of C) if (x.p === p) { cur = x; if (x.at > now - WEEK) flips++ }
     const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
     const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
-    if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= (p === "maghrib" ? 6 : RULES.rivals)) lock ||= 1; // maghrib: people round “a few minutes after sunset” differently
+    if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= (p === "maghrib" ? 6 : RULES.rivals)) lock ||= now; // maghrib: people round “a few minutes after sunset” differently
     const w = lock ? null : rivals.find(g => g.n >= RULES.need && new Set(g.L.map(x => x.net)).size >= RULES.nets && g.last - g.first >= RULES.gap && dayOf(g.first, M.tz) !== dayOf(g.last, M.tz)
       && (cur ? g.n >= RULES.lead + ((G[cur.v] || { L: [] }).L.filter(x => x.at >= g.first).length) : rivals.every(o => o === g || o.n < g.n)));
     if (w) {
-      if (cur && flips + 1 >= RULES.flips) lock ||= 1;
+      if (cur && flips + 1 >= RULES.flips) lock ||= now;
       else {
         cur = { v: w.v, at: now };
         sql.push(env.DB.prepare("INSERT INTO conf (m,p,v,at,by) SELECT ?1,?2,?3,?4,?5 WHERE (SELECT rev FROM masjid WHERE id=?1)=?6").bind(M.id, p, w.v, now, JSON.stringify(w.L.map(x => x.d)), M.rev));
@@ -117,9 +120,9 @@ async function count(env, id, now) {
 const rec = M => [M.id, M.la, M.lo, M.tz, JSON.parse(M.pub), M.n];
 
 const banned = (r, now) => r.until === -1 || r.until > now;
-async function use(env, k, day, n, max) {
+async function use(env, k, day, n, max, code = "many") {
   const r = await env.DB.prepare("INSERT INTO used (k,day,n) VALUES (?1,?2,?3) ON CONFLICT(k,day) DO UPDATE SET n=n+?3 RETURNING n").bind(k, day, n).first();
-  if (r.n > max) throw new Err(429, "many");
+  if (r.n > max) throw new Err(429, code);
 }
 async function who(env, k, now) {
   const [d, s] = String(k || "").split("."); if (!/^[0-9a-f]{24}$/.test(d) || !s || !same(s, (await mac(env, "d" + d)).slice(0, 32))) throw new Err(401, "join");
@@ -159,11 +162,11 @@ async function vote(env, b, net, now) {
   const day = dayOf(now, "UTC");
   await use(env, d, day, T.length, RULES.ops); await use(env, net, day, T.length, RULES.netOps);
   const M = await masjid(env, b);
-  if (M.lock) throw new Err(423, "locked", { r: rec(M) });
+  if (!open(M, now)) throw new Err(423, "locked", { r: rec(M) });
   const bad = T.filter(([p, v]) => !possible(M, p, v, now)).map(x => x[0]), good = T.filter(x => !bad.includes(x[0]));
   if (!good.length) throw new Err(422, "time", { bad });
-  const o = await env.DB.prepare("SELECT COUNT(DISTINCT m) n FROM vote WHERE d=? AND at>? AND m<>?").bind(d, now - 864e5, M.id).first();
-  if (o.n >= RULES.masjids) throw new Err(429, "masjids");
+  /* counted in one step (many requests at once cannot slip through) and not in the votes (deleting them does not reset it) */
+  if (!await env.DB.prepare("SELECT 1 FROM vote WHERE d=? AND m=? AND at>?").bind(d, M.id, now - 864e5).first()) await use(env, "m" + d, day, 1, RULES.masjids, "masjids");
   const sql = M.isNew ? [env.DB.prepare("INSERT OR IGNORE INTO masjid (id,c,n,la,lo,tz) VALUES (?,?,?,?,?,?)").bind(M.id, M.c, M.n, M.la, M.lo, M.tz)] : [];
   for (const [p, v] of good) sql.push(env.DB.prepare("INSERT INTO vote (m,p,d,v,f,at,net) VALUES (?1,?2,?3,?4,?5,?5,?6) ON CONFLICT(m,p,d) DO UPDATE SET f=CASE WHEN v=?4 THEN f ELSE ?5 END,v=?4,at=?5,net=?6").bind(M.id, p, d, v, now, net));
   sql.push(env.DB.prepare("UPDATE masjid SET rev=rev+1 WHERE id=?").bind(M.id), env.DB.prepare("UPDATE dev SET at=? WHERE d=?").bind(now, d));
@@ -198,15 +201,15 @@ async function forget(env, b, now) {
 }
 
 async function admin(env, b, net, now) {
-  const day = dayOf(now, "UTC"), f = await env.DB.prepare("SELECT n FROM used WHERE k=? AND day=?").bind("a" + net, day).first();
-  if (f && f.n >= 10) throw new Err(429, "many");
-  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !same(String(b.key || ""), env.ADMIN_KEY)) { await use(env, "a" + net, day, 1, 1e9); throw new Err(401, "key") }
+  const day = dayOf(now, "UTC"); await use(env, "a" + net, day, 1, 10); // counted BEFORE the password is looked at
+  if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 12 || !same(String(b.key || ""), env.ADMIN_KEY)) throw new Err(401, "key");
+  await env.DB.prepare("UPDATE used SET n=0 WHERE k=? AND day=?").bind("a" + net, day).run();
   const q = (s, ...a) => env.DB.prepare(s).bind(...a), all = async (s, ...a) => (await q(s, ...a).all()).results;
   const M = b.m ? await q("SELECT * FROM masjid WHERE id=?", String(b.m)).first() : null; if (b.m && !M) throw new Err(404, "unknown");
   const p = P.includes(b.p) ? b.p : null, v = Number.isInteger(b.v) ? b.v : null;
   switch (b.do) {
     case "home": return {
-      locked: await all("SELECT id,n,la,lo FROM masjid WHERE lock=1"),
+      locked: await all("SELECT id,n,la,lo FROM masjid WHERE lock>0"),
       recent: await all("SELECT v.m,v.p,v.v,v.at,v.d,m.n FROM vote v JOIN masjid m ON m.id=v.m ORDER BY v.at DESC LIMIT 60"),
       count: await q("SELECT (SELECT COUNT(*) FROM masjid) masjids,(SELECT COUNT(*) FROM vote) votes,(SELECT COUNT(*) FROM dev) phones,(SELECT COUNT(*) FROM dev WHERE until=-1 OR until>?) blocked", now).first(),
       banned: await all("SELECT d,bans,until FROM dev WHERE until=-1 OR until>? ORDER BY until LIMIT 100", now) };
@@ -241,7 +244,7 @@ export default {
       if (req.method === "GET" && u.pathname === "/admin") return new Response(ADMIN, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex", "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'" } });
       if (req.method !== "POST") return say({ e: "bad" }, 404);
       if (u.pathname === "/admin" ? org && org !== u.origin : !okO) return say({ e: "origin" }, 403);
-      const raw = await req.text(); if (raw.length > 4000) throw new Err(413, "bad");
+      const raw = await body(req, 4000);
       let b; try { b = JSON.parse(raw) } catch (e) { b = null } if (!b || typeof b !== "object") throw new Err(400, "bad");
       const net = (await mac(env, "n" + netOf(ip))).slice(0, 16);
       if (u.pathname === "/join") return say(await join(env, b, ip, net, now));
@@ -257,12 +260,18 @@ export default {
   },
   async scheduled(ev, env) { await clean(env, Date.now()) }
 };
+/* read a body, but stop as soon as it is too long */
+async function body(req, max) {
+  if (+req.headers.get("content-length") > max) throw new Err(413, "bad");
+  let n = 0; const L = []; if (req.body) for await (const c of req.body) { n += c.length; if (n > max) throw new Err(413, "bad"); L.push(c) }
+  const b = new Uint8Array(n); let i = 0; for (const c of L) { b.set(c, i); i += c.length } return new TextDecoder().decode(b);
+}
 /* every hour: what is older than 60 days goes (votes with their network codes, the IDs inside old confirmations; the list of IDs itself is never deleted: owner, 2026-12-23), and dirty masjids are counted again */
 async function clean(env, now) {
   const old = now - RULES.live;
   await env.DB.batch([
     env.DB.prepare("DELETE FROM used WHERE day<?").bind(dayOf(now - 2 * 864e5, "UTC")),
-    env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE at<=?)").bind(old),
+    env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE at<=?1) OR (lock>1 AND lock<=?2)").bind(old, now - RULES.lock),
     env.DB.prepare("DELETE FROM vote WHERE at<=?").bind(old),
     env.DB.prepare("UPDATE conf SET by='[\"x\",\"x\",\"x\"]' WHERE at<=? AND by NOT IN ('[\"x\",\"x\",\"x\"]','[\"owner\",\"owner\",\"owner\"]')").bind(old)]);
   return { left: await tidy(env, now) };

@@ -13761,9 +13761,14 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
 const JT_U="",JT_TS="",JT_NEED=3,JT_FRESH=6e5,JT_LIVE=60*864e5,JT_OLD=45;   /* JT_U = the service's address, JT_TS = Cloudflare Turnstile site key (optional) */
 const JT={J:null,busy:null,pos:null,last:0};
 function jtU(){return (navigator.webdriver&&window.__JT)||JT_U}
-function jtAll(){if(!JT.J){const J=store.get("jt");JT.J=J&&typeof J==="object"&&J.c&&typeof J.c==="object"?J:{wait:0,c:{}}}return JT.J}
+function jtAll(){if(!JT.J){const J=store.get("jt"),c={};if(J&&J.c&&typeof J.c==="object")for(const k in J.c){const o=J.c[k];if(!/^-?\d+_-?\d+$/.test(k)||!o||!o.m||typeof o.m!=="object")continue;const m={};for(const i in o.m){const x=jtClean(o.m[i]);if(x)m[x[0]]=x}c[k]={v:+o.v||0,at:+o.at||0,m}}JT.J={wait:J&&+J.wait||0,c}}return JT.J}
+/* a record from the service or from storage: only the expected numbers and letters pass (they go into the page as HTML) */
+function jtClean(r){if(!Array.isArray(r)||typeof r[0]!=="string"||!/^[\w:.-]{1,64}$/.test(r[0])||!isFinite(r[1])||!isFinite(r[2])||!/^[\w+\/-]{1,64}$/.test(r[3]))return null;const t={},N=Number.isInteger,I=r[4]&&typeof r[4]==="object"?r[4]:{};
+  for(const [k] of MF_P){const x=I[k],y={},V=v=>N(v)&&v>=0&&v<1440;if(!x||typeof x!=="object")continue;if(Array.isArray(x.c)&&V(x.c[0])&&N(x.c[1]))y.c=[x.c[0],x.c[1]];
+    if(Array.isArray(x.o)){const o=x.o.filter(o=>Array.isArray(o)&&V(o[0])&&N(o[1])&&o[1]>0&&N(o[2])).slice(0,6).map(o=>[o[0],o[1],o[2]]);if(o.length)y.o=o}if(y.c||y.o)t[k]=y}
+  if(I.lock)t.lock=1;return [r[0],+r[1],+r[2],r[3],t]}
 function jtCell(la,lo){return Math.floor(la*4)+"_"+Math.floor(lo*4)}
-function jtId(){const I=store.get("jt-id");return I&&typeof I==="object"?Object.assign({k:"",my:{}},I):{k:"",my:{}}}
+function jtId(){let I=store.get("jt-id");if(!I||typeof I!=="object")I={};const o={k:/^[0-9a-f]{24}\.[0-9a-f]{32}$/.test(I.k)?I.k:"",my:I.my&&typeof I.my==="object"?I.my:{}},b=I.ban;if(I.ok)o.ok=1;if(b&&typeof b==="object"&&isFinite(b.until))o.ban={until:+b.until,bans:+b.bans||0,days:+b.days||0,next:+b.next||0};return o}
 function jtRec(m){if(!jtU())return null;const c=jtAll().c[jtCell(m.la,m.lo)],x=c&&c.m[m.id];return x&&x[4]&&typeof x[4]==="object"?{la:x[1],lo:x[2],tz:x[3],t:x[4]}:null}
 /* one prayer: {c:[v,at]|null, o:[[v,n,at],…]} without suggestions nobody has voted for in 60 days */
 function jtOne(R,k){const x=(R&&R.t[k])||{};return {c:x.c||null,o:(x.o||[]).filter(o=>Date.now()-o[2]<JT_LIVE)}}
@@ -13798,7 +13803,7 @@ function jtSync(force){if(!jtU()||JT.busy)return JT.busy;const P=nzPlace();if(!P
   const ask=K.slice(0,9).filter(k=>force||!J.c[k]||Math.abs(now-J.c[k].at)>=JT_FRESH);if(!ask.length)return null;JT.last=now;
   return JT.busy=(async()=>{const r=await jtCall("/t?c="+ask.map(k=>k+":"+((J.c[k]||{}).v||0)).join(","));JT.busy=null;
     if(r.e||!r.c||typeof r.c!=="object"){J.wait=Date.now()+36e5;store.set("jt",J);return false}
-    J.wait=0;let ch=0;for(const k of ask){const o=J.c[k]||(J.c[k]={v:0,at:0,m:{}}),n=r.c[k];o.at=Date.now();if(!n)continue;ch=1;o.v=n[0];if(n[2])o.m={};for(const x of n[1])if(Object.keys(x[4]).length)o.m[x[0]]=x;else delete o.m[x[0]]}
+    J.wait=0;let ch=0;for(const k of ask){const o=J.c[k]||(J.c[k]={v:0,at:0,m:{}}),n=r.c[k];o.at=Date.now();if(!Array.isArray(n)||!Array.isArray(n[1])||!Number.isInteger(n[0]))continue;ch=1;o.v=n[0];if(n[2])o.m={};for(const y of n[1]){const x=jtClean(y);if(!x)continue;if(Object.keys(x[4]).length)o.m[x[0]]=x;else delete o.m[x[0]]}}
     const L=Object.keys(J.c).sort((x,y)=>J.c[y].at-J.c[x].at);for(const k of L.slice(24))delete J.c[k];
     store.set("jt",J);if(ch&&mfOn())mfDraw();return true})()}
 /* the ban message (server: 30 / 60 / 90 days, then for good). r = {until, bans, days, next} */
@@ -13807,7 +13812,7 @@ function jtBan(r){const why="because times sent from it were found to be wrong o
   const d=new Date(r.until).toLocaleDateString([],{day:"numeric",month:"long",year:"numeric"});return `This phone can’t add or confirm times until ${d}${r.days?` (${r.days}-day ban)`:""}, ${why}. ${r.next?`If it happens again, the next ban is ${r.next} days.`:"If it happens again, the ban will be permanent."}${err}`}
 function jtBanned(){const b=jtId().ban;return b&&(b.until===-1||b.until>Date.now())?b:null}
 async function jtRefresh(b){const r=jtSync(true);b.textContent="Checking…";const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{if(n.isConnected)n.textContent="↻ Refresh"},2500)}
-function jtKeep(r){if(!Array.isArray(r))return;const J=jtAll(),k=jtCell(r[1],r[2]),o=J.c[k]||(J.c[k]={v:0,at:0,m:{}});if(Object.keys(r[4]).length)o.m[r[0]]=r;else delete o.m[r[0]];store.set("jt",J)}
+function jtKeep(r){r=jtClean(r);if(!r)return;const J=jtAll(),k=jtCell(r[1],r[2]),o=J.c[k]||(J.c[k]={v:0,at:0,m:{}});if(Object.keys(r[4]).length)o.m[r[0]]=r;else delete o.m[r[0]];store.set("jt",J)}
 const JT_E={app:"Install the app first: only the installed app can add or confirm times.",offline:"You are offline. Turn on the internet and try again.",down:"The shared times service isn’t answering now. Please try again later.",list:"The shared times service isn’t answering now. Please try again later.",setup:"The shared times service isn’t answering now. Please try again later.",locked:"This masjid is being checked because too many different times were sent. Please try again in a few days.",
   masjids:"You can add times for up to 5 masjids in 24 hours. Please try again tomorrow.",many:"Too many votes from this phone or network today. Please try again tomorrow.",robot:"Couldn’t check that you are a person. Please try again.",update:"The app has a newer list of masjids. Close the app, open it again and retry.",unknown:"This masjid is not in the app’s list, so its times can’t be shared.",
   far:"You need to be within 1 km of the masjid to add or confirm its times.",noloc:"Allow location for this site, so the phone can check that you are near the masjid. Your location is not sent."};
@@ -13824,7 +13829,7 @@ async function jtVote(m,t){if(!isPWA())return {e:"app"};   /* only the installed
     const r=await jtCall("/v",{k:I.k,m:m.id,mv:MF_V,la:m.la,lo:m.lo,near:1,app:1,t});if(r.r)jtKeep(r.r);
     if(r.e==="join"&&!i){I.k="";store.set("jt-id",I);continue}
     if(r.e==="blocked"){I.ban={until:r.until,bans:r.bans,days:r.days,next:r.next};I.my={};store.set("jt-id",I)}else if(I.ban&&(r.ok||r.r)){delete I.ban;store.set("jt-id",I)}   /* kept on the phone only to say it early; the service decides */
-    if(r.ok){const y=I.my[m.id]||(I.my[m.id]={});r.ok.forEach(k=>y[k]=t[k]);store.set("jt-id",I)}return r}return {e:"down"}}
+    if(r.ok){const y=I.my[m.id]||(I.my[m.id]={});(Array.isArray(r.ok)?r.ok:[]).forEach(k=>{if(k in t)y[k]=t[k]});store.set("jt-id",I)}return r}return {e:"down"}}
 async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{const x=$("jtF");if(x)x.textContent=t};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
   if(r.ok||r.e==="join"){const I=jtId();I.my={};store.set("jt-id",I);b.remove();say("✓ Deleted. Your votes are gone from the service.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone is banned, and its votes are already deleted.":JT_E[r.e]||JT_E.down)}
 /* asked once, before this phone's first vote */
@@ -15232,7 +15237,7 @@ $("bkFile").addEventListener("change",async()=>{
   try{
     for(const [k,v] of Object.entries(inc)){
       if(typeof v!=="string"||bkSkip(k))continue;
-      if(k==="jt-id"){const a=cur(k),b=J(v,null);if(!(a&&a.k)&&b&&typeof b.k==="string")localStorage.setItem(k,v);continue}   /* a phone that has a voting ID keeps its own */
+      if(k==="jt-id"){const a=cur(k),b=J(v,null);if(!(a&&a.k)&&b&&/^[0-9a-f]{24}\.[0-9a-f]{32}$/.test(b.k))localStorage.setItem(k,v);continue}   /* a phone that has a voting ID keeps its own */
       if(k==="stars"){localStorage.setItem(k,JSON.stringify([...new Set([...(cur(k)||[]),...J(v,[])])].sort((a,b)=>a-b)));continue}
       if(k==="bookmarks"){const m=[...(cur(k)||[])];for(const b of J(v,[]))if(b&&!m.some(x=>x.s===b.s&&x.a===b.a))m.push(b);localStorage.setItem(k,JSON.stringify(m));continue}
       if(k==="collections"){const m=[...(cur(k)||[])];for(const c of J(v,[])){if(!c||!c.name)continue;const t=m.find(x=>x.name.trim().toLowerCase()===c.name.trim().toLowerCase());
