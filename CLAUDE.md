@@ -29,7 +29,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 - Replies short and direct (he reads on a phone).
 - **Do not run the full regression suite after every change — ask first** (it costs a lot). Quick checks of the
   changed part are fine.
-- **Every PR that will be merged into main adds a release note** at the TOP of `RELEASES` in `src/index.html` (📣 What's new):
+- **Every PR that will be merged into main adds a release note** at the TOP of `RELEASES` in `src/js/home/releases.js` (📣 What's new):
   `{v, d (merge date), pr, t (title), i:[plain user-facing lines]}`. Version X.Y.Z (owner's rule): **X** = a new change in the app's UI or
   functionality, **Y** = minor features, **Z** = bug fixes only (reset the lower numbers when one goes up). Tests / docs-only PRs get no entry.
   The chip `#hmVer` (beside ⚙ on home) shows `APP_V` = `RELEASES[0].v` and opens the board (`relOpen`); `relAuto` opens it once on the first
@@ -49,7 +49,12 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 
 ## Layout & build
 
-- `src/index.html` — the entire app (≈13 MB: markup, CSS, JS and inline data). Edit this, never `site/`.
+- `src/` — the whole app. Edit this, never `site/`. `src/index.html` holds the page's markup and one `{{include path}}` line per part; `scripts/source.py` joins them (owner, 2026-12-23: split for readability, checked byte for byte against the old single file):
+  - `src/js/<area>/*.js` — the app's code by feature: `app` (routes, offline, storage, backup, share, reference links), `audio`, `checker`, `collections`, `dua`, `guides`, `hadith`, `home`, `mosques`, `prayer`, `reader`, `search`, `tools`.
+  - `src/data/` — data only: Quran text, tajweed, transliteration, translations, duʿāʾ (`adhkar.json` = `nz-adhkar`), guides, hadith book lists. The Quran files are huge single lines: never print or hand-edit them.
+  - `src/workers/` — the recitation checker (Python + workers), voice and search workers. `src/css/` — styles in page order.
+  - **The parts are NOT ES modules.** They share one scope and run in the order `index.html` lists them (a `const` must be listed before code that runs it at start-up), so no `import` / `export` and no name used twice. A new file needs its `{{include …}}` line at the right place; the build stops if a file is missing or not included. Keep new features in their own file.
+  - To search everything: `grep -rn name src/js`. For the joined page: `python3 scripts/source.py /tmp/app.html`.
 - `static/` — copied verbatim into `site/` (sw.js, manifest, icons, bismillah.svg, robots.txt, llms.txt, _headers,
   Google verification file, `data/pt-lex.json`). Manifest name: “Quran Tajweed Reader”.
 - `review/` — INTERNAL working files for a scholar’s review (e.g. `review/hadith-gradings-for-scholar.md`, every disputed hadith with its status; `review/smart-hadith-search.md` = smart search notes and test results). NOT copied by `build.sh`, NOT in `site/`: never move it into `src/` or `static/`. Regenerate it when `HB_DRBK` / `HB_SHBK` / `HB_DRNG` change.
@@ -58,14 +63,14 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 - `sh scripts/build.sh` → `site/` (split into index.html + css/ + js/app.js + data/surahs/N.json, version stamp,
   splash Bismillah fill, ~188 pre-rendered pages + sitemap). Needs python3 + node. Commit `site/`.
 - Netlify publishes `site/` (see `netlify.toml`); `site/_redirects` proxies `/api/dorar` → dorar.net.
-- **Keep JSON readable in the source tree.** The hand-maintained JSON in `src/index.html` (duʿāʾ `nz-adhkar`, `surahs`, the guides `PRAYERS`/`RAMADAN`/`HAJJ`/`SHIRK`/`BIDAH`/`PIL`, `HBOOKS`, `HB_ENFIX`, `MUSLIM_MAP`, `QM`) and `static/data/hadith-extra/*.json` is formatted (one key per line, short lists on one line; `scripts/jsonfmt.py`). `scripts/minify_json.py` (run by `build.sh`) compacts exactly those blocks in `site/`, and asserts the data is unchanged. After editing one, run `python3 scripts/format_src_json.py` to restore the format. The big generated Quran data (`TEXTS`, `SEGS`, `IPK`, `ENGTR`, `TZ`, `TR`) stays compact on purpose.
+- **Keep JSON readable in the source tree.** The hand-maintained JSON in `src/data/` (duʿāʾ `nz-adhkar`, `surahs`, the guides `PRAYERS`/`RAMADAN`/`HAJJ`/`SHIRK`/`BIDAH`/`PIL`, `HBOOKS`, `HB_ENFIX`, `MUSLIM_MAP`, `QM`) and `static/data/hadith-extra/*.json` is formatted (one key per line, short lists on one line; `scripts/jsonfmt.py`). `scripts/minify_json.py` (run by `build.sh`) compacts exactly those blocks in `site/`, and asserts the data is unchanged. After editing one, run `python3 scripts/format_src_json.py` to restore the format. The big generated Quran data (`TEXTS`, `SEGS`, `IPK`, `ENGTR`, `TZ`, `TR`) stays compact on purpose.
 - Make big edits with small Python scripts that assert each `old` string occurs exactly once, then replace.
   Keep a backup before large changes.
 
-## Code map (search these names in src/index.html)
+## Code map (find a name with `grep -rn name src/js src/data src/workers`)
 
 - **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,
-  **Urdu translation = Maulana Muhammad Junagarhi** (owner's rule 2026-12-21: the Ahl-e-Hadith's translation; `TR.ur`, Tanzil's text via fawazahmed0/quran-api `urd-muhammadjunagar`, presentation-form letters → standard letters; built in, no live fetch). The Urdu translation AUDIO (Shamshad Ali Khan) reads Jalandhry's wording — no Junagarhi recording found. Settings (`qSettings`): **Urdu translation** `ur-tr` = jg (default) / jl (Jalandhry, `static/data/ur-jalandhry/N.json` from `scripts/make_ur_jalandhry.py`, `URJL` / `loadJL`) and **Urdu translation audio** `ur-au` = rec (recording, default) / tts (phone's Urdu voice reads `trText`; `TRT` / `trPlayed()` replace `ta.currentTime>0`; no Urdu voice → recording). Test: `t114`.
+  **Urdu translation = Maulana Muhammad Junagarhi** (owner's rule 2026-12-21: the Ahl-e-Hadith's translation; `TR.ur`, Tanzil's text via fawazahmed0/quran-api `urd-muhammadjunagar`, presentation-form letters → standard letters; built in, no live fetch). The Urdu translation AUDIO (Shamshad Ali Khan) reads Jalandhry's wording — no Junagarhi recording found. Settings (`qSettings`): **Urdu translation** `ur-tr` = jg (default) / jl (Jalandhry, `static/data/ur-jalandhry/N.json` from `scripts/make_ur_jalandhry.py`, `URJL` / `loadJL`) and **Urdu translation audio** `ur-au` = rec (recording, default) / tts (phone's Urdu voice reads `trText`; `TRT` / `trPlayed()` replace `ta.currentTime>0`; no Urdu voice → recording). **Highlight (owner, 2026-12-24):** the translation text on screen (`trEl`) is always tinted while it is read; the word moves only when the voice reads the words shown (`trSame`: the Urdu recording = Jalandhry; the phone voice reads the screen, word by word from `onboundary`; a voice that never reports words is followed by time, `TR_SPEED` = its measured letters a second, re-aligned at each `rdChunks` part). Test: `t114`.
   `SURAHS` (names), `loadSurah(n)` (added by split.py). Full view: `.fa` per āyah, `mark(i)`.
 - **Duʿāʾ data:** `<script type="application/json" id="nz-adhkar">` → key → `{ar, ref, grades[], tr, en, ur, title}`;
   `nzd()`, `nzDhikr(k)`, `dCard(k,sec)`, `dTitle(k)`.
@@ -162,7 +167,7 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 - Inside JS double-quoted strings use single-quoted HTML attributes (`<a href='…'>`) — a double quote breaks the script.
 - Many globals (`TTS`, `DQP`, `PF`, `HZ`, `PT`) are block-scoped consts: Playwright `evaluate` can’t see them; many functions
   (`ptRun`, `offRefresh`, …) are not global either — drive the UI by clicking, or call the few global ones (`ask`, `engineReady`, `show`, `fullEnsure`).
-- `imam.py` (HisnLabs engine) is embedded in `src/index.html` and patched in two places (`_run` clamps its range; `_check_words`
+- `imam.py` (HisnLabs engine) is `src/workers/imam.py`, patched in two places (`_run` clamps its range; `_check_words`
   turns an aligner failure into a plain message). Keep these if the library is updated.
 - Never push or raise / edit / close a PR unless the owner says so in that turn; stop at a local commit and ask.
   **“Push” (owner's rule, 2026-12-21)** = push the branch, and if it has no open PR yet, also raise the PR. Never merge on “Push”: merge only when the owner says “merge”. **Never push to `main` directly** (not even a one-line fix): every change goes on its own branch and reaches `main` only through a PR.

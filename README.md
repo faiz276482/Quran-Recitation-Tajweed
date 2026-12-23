@@ -26,11 +26,17 @@ The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āy
 ## Repository layout
 
 ```
-src/index.html      ← THE source of truth: the whole app (HTML + CSS + JS + data) in one file
+src/                ← THE source of truth: the whole app
+  index.html        ← the page's markup, with one {{include path}} line per part, in running order
+  js/               ← the code by feature: app, audio, checker, collections, dua, guides, hadith, home, mosques, prayer, reader, search, tools
+  data/             ← Quran text, tajweed, translations, duʿāʾ, guides, hadith book lists
+  workers/          ← recitation checker, voice and search workers
+  css/              ← styles
 static/             ← files copied as-is into the site: service worker, manifest, icons, robots, _headers, llms.txt, data/pt-lex.json…
 scripts/
   build.sh          ← full build: src/ + static/  →  site/
-  split.py          ← splits src/index.html into site/index.html, css/, js/ and data/surahs/N.json
+  source.py         ← joins src/index.html and its parts into one page
+  split.py          ← splits that page into site/index.html, css/, js/ and data/surahs/N.json
   bump_version.py   ← stamps a new version (cache-busting + service-worker update)
   prerender.py      ← one real page per section (/dua/morning/, /quran/36/ …) + sitemap.xml, for search engines
   extract.py        ← helper for prerender.py (reads the duʿāʾ sections and Quran-duʿāʾ data)
@@ -50,7 +56,7 @@ Needs **Python 3** and **Node.js** (any recent version).
 sh scripts/build.sh
 ```
 
-This regenerates `site/` from `src/index.html` and `static/` (about 2 seconds). Commit `site/` together with your source changes.
+This regenerates `site/` from `src/` and `static/` (about 2 seconds). Commit `site/` together with your source changes.
 
 To try it locally:
 
@@ -69,7 +75,7 @@ cd site && python3 -m http.server 8099
 2. In Netlify, open the site → **Project configuration → Build & deploy → Continuous deployment → Repository → Link repository**.
 3. Choose **GitHub**, authorise the Netlify GitHub App for this repository, and pick it.
 4. Branch: `main`. Build command: *leave empty*. Publish directory: `site` (both are already set by `netlify.toml`).
-5. Deploy. From now on: edit `src/index.html` → `sh scripts/build.sh` → commit → push.
+5. Deploy. From now on: edit `src/` → `sh scripts/build.sh` → commit → push.
 
 `site/_redirects` holds the `/api/dorar` relay (Netlify proxies the Dorar hadith-search API), and `site/_headers` sets caching — both work the same with Git deploys.
 

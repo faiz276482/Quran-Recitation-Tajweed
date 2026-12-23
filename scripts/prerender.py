@@ -6,8 +6,9 @@ import os as _os, tempfile as _tf
 ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
 
-SRC=_os.path.join(ROOT,'src','index.html'); OUT=_os.path.join(ROOT,'site'); U='https://quran-recitation-tajweed.netlify.app'
-s=open(SRC).read(); base=open(OUT+'/index.html').read()
+import source
+OUT=_os.path.join(ROOT,'site'); U='https://quran-recitation-tajweed.netlify.app'
+s=source.read(); base=open(OUT+'/index.html').read()
 esc=lambda t:html.escape(str(t),quote=True)
 def strip(t): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',str(t))).strip()
 def trplain(t): return re.sub(r'\{[a-z]+:([^}]*)\}',r'\1',t or '')

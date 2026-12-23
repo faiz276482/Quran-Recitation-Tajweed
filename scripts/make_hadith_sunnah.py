@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-check hadith-api against sunnah.com. Writes two small patch files per book (read by the app; see HB_SNG / HB_SNA in src/index.html):
+"""Cross-check hadith-api against sunnah.com. Writes two small patch files per book (read by the app; see HB_SNG / HB_SNA in src/js/hadith/sources.js):
 
   static/data/hadith-sn/<book>.json     {"<hadith number>": [grade, ref]}      the grade sunnah.com shows (Darussalam), e.g. ["Sahih (Darussalam)", "nasai:1"]
   static/data/hadith-ar-sn/<book>.json  {"<hadith number>": [ref, arabic|null]} Arabic for entries whose Arabic is EMPTY in hadith-api.

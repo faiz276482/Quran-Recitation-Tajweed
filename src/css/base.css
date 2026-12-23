@@ -1,0 +1,18 @@
+/* VOICE: calm, reverent, a study companion. IDEA: a mushaf page with a teacher's margin notes.
+   PICTURE: the ayah itself, large. COLOUR: paper, ink, deep green; standard tajweed colours.
+   TYPE: Amiri Quran for the ayah, Amiri for headings, Source Sans for notes. LAYOUT: one column. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f3ea,#121413);--card:light-dark(#fffdf7,#1b1e1c);--ink:light-dark(#1d1f1e,#ece8de);
+--mute:light-dark(#6b6a63,#9d9a90);--line:light-dark(#e4ddcc,#2d312e);--acc:light-dark(#0e6146,#4fc59a);
+--accInk:light-dark(#fff,#0b1a14);
+/* tajweed colours: at night the calmer, less glaring set first made for the Muṣḥaf page; --arink = Arabic text (warm off-white at night) */
+--m:light-dark(#4a78f0,#8fa2cc);--a:light-dark(#3a46e0,#9ea3d2);--L:light-dark(#000eb8,#b1b5dc);
+--d:light-dark(#169777,#7bb9a3);--M:light-dark(#2144c1,#8f9fd2);--g:light-dark(#e06a00,#d39a6a);--q:light-dark(#dd0008,#d97d7d);--sil:light-dark(#9a9a9a,#7c766b);--wq:light-dark(#a01818,#ff7b7b);--i:light-dark(#0a9bd6,#7fb4cc);--h:light-dark(#8a4b14,#c4a07a);--z:light-dark(#7a7a00,#b9b58a);--arink:light-dark(#1d1f1e,#e3d7bd);
+--ok:light-dark(#127a3f,#4fd18a);--bad:light-dark(#c62828,#ff6e6e);--near:light-dark(#b26a00,#ffb547);--warn:light-dark(#b8860b,#ffd54a);--x:light-dark(#7b55c9,#b996ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+:where(.ar,.arn,.arw,.bism,.tsbar,.hdar,.ptar,.pilar,.nzar,.famar,.bmrow .snip,.sa-ar,.w .a,.tfar,.drtx,.hssru){color:var(--arink)}   /* every Arabic text, gentle on the eyes at night (zero specificity: marks and highlights still win) */
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px;cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}

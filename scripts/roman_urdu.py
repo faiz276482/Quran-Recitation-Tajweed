@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Roman Urdu → Urdu script, for smart hadith search ("dene wala haath" → دینے والا ہاتھ).
 
-The app has the SAME rules in JavaScript (romanUrdu / ruConvert in src/index.html): change both together and run
+The app has the SAME rules in JavaScript (romanUrdu / ruConvert in src/js/search/roman-urdu.js): change both together and run
     python3 scripts/roman_urdu.py --test <hadith-emb folder>
 which prints conversions of sample phrases (and writes them for the JS parity check).
 Each Roman word is turned into a consonant key; every Urdu word of the app's own hadith Urdu (ur-words.txt in the index

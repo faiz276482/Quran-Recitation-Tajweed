@@ -1,5 +1,5 @@
 #!/bin/sh
-# Full build: src/index.html + static/  ->  site/  (the folder Netlify publishes).
+# Full build: src/ (joined by scripts/source.py) + static/  ->  site/  (the folder Netlify publishes).
 # Needs python3 and node. Run from anywhere:  sh scripts/build.sh
 set -e
 cd "$(dirname "$0")/.."
