@@ -19,10 +19,18 @@ with sync_playwright() as p:
         say=lambda o,s=200:r.fulfill(status=s,headers=H,content_type="application/json",body=json.dumps(o))
         if u=="/join": return say({"k":"a"*24+"."+"b"*32})
         if u=="/forget": return say({"ok":1})
+        if u=="/unvote":
+            if M["vote"]: return say(*M["vote"])
+            R=DB.get(B["m"],{})
+            for k in ([B["p"]] if "p" in B else list(R)): R.pop(k,None)
+            return say({"ok":1,"n":1,"r":rec(B["m"],R)})
         if u=="/hold": return say({"ok":1,"until":M.get("hold",0)})
         if u=="/v":
             if M["vote"]: return say(*M["vote"])
-            for k,v in B["t"].items(): DB.setdefault(B["m"],{}).setdefault(k,{}).setdefault("o",[]).append([v,1,T0])
+            for k,v in B["t"].items():
+                O=DB.setdefault(B["m"],{}).setdefault(k,{}).setdefault("o",[]); x=next((o for o in O if o[0]==v),None)
+                if x: x[1]+=1
+                else: O.append([v,1,T0])
             return say({"ok":list(B["t"]),"bad":[],"r":rec(B["m"],DB[B["m"]])})
         had=dict(x.split(":") for x in u.split("c=")[1].split(",")); v=int(had.get(C,-1))
         return say({"c":{} if v==M["ver"] else {C:[M["ver"],[rec(i,DB[i]) for i in (DB if not v else M["new"])],0 if v else 1]}})
@@ -62,6 +70,12 @@ with sync_playwright() as p:
     if SHOT: pg.screenshot(path=SHOT+"_agree.png")
     pg.click('[data-jty=""]'); ok("Nothing was sent" in pg.inner_text("#jtM") and not calls,"“Not now” sends nothing"); pg.click("#jtGo"); pg.click('[data-jty="1"]'); pg.wait_for_selector("text=Your vote is saved"); v=[c for c in calls if c[0]=="/v"][0][1]; ok([c[0] for c in calls]==["/join","/v"] and v["t"]=={"asr":960} and v["near"]==1 and v["la"]==A[0][3] and str(LO+0) in str(v["lo"]),"✓ Correct: joins once, sends the vote with the masjid’s place"); ok("Your vote" in pg.inner_text("[data-jp=asr] .jtmy") and pg.locator('[data-jtv="asr:960"]').count()==0,"…and shows it as yours, with no button to vote again")
     if SHOT: pg.locator("[data-jp=asr]").scroll_into_view_if_needed(); pg.screenshot(path=SHOT+"_mine.png")
+    import copy; dbk=copy.deepcopy(DB["n1"]); idk=pg.evaluate("localStorage['jt-id']"); jtk=pg.evaluate("localStorage['jt']"); my=lambda:pg.evaluate("Object.keys(JSON.parse(localStorage['jt-id']).my.n1||{}).join()")
+    ok(pg.locator(".jtx").count()==1 and "Delete my vote for this masjid" in pg.inner_text("#csSheet"),"✕ beside my vote only, and Delete for this masjid"); calls.clear(); pg.once("dialog",lambda d:d.dismiss()); pg.click("[data-jtdel=asr]"); ok(not calls and my()=="asr","asks first; Cancel deletes nothing")
+    M["vote"]=({"e":"bad"},404); pg.once("dialog",lambda d:d.accept()); pg.click("[data-jtdel=asr]"); pg.wait_for_function("document.querySelector('#jtM').textContent.includes('answering')"); ok(my()=="asr","service refuses: said so, the vote stays marked"); M["vote"]=None
+    calls.clear(); pg.once("dialog",lambda d:d.accept()); pg.click("[data-jtdel=asr]"); pg.wait_for_selector("text=Your vote for ʿAṣr is deleted"); ok(len(calls)==1 and calls[0][0]=="/unvote" and calls[0][1]["m"]=="n1" and calls[0][1]["p"]=="asr" and my()=="" and pg.locator(".jtmy,.jtx").count()==0 and "for this masjid" not in pg.inner_text("#csSheet"),"✕ deletes one vote, in one call")
+    pg.click("#csSheet .csdone"); DB["n1"]=dbk; pg.evaluate("a=>{localStorage['jt-id']=a[0];localStorage['jt']=a[1]}",[idk,jtk]); pg.reload(); pg.wait_for_selector("[data-mf=n1] .jtb"); pg.click("[data-jts=n1]"); calls.clear(); pg.once("dialog",lambda d:d.accept()); pg.click("[data-jtdel='']"); pg.wait_for_selector("text=Your votes for this masjid are deleted"); ok(len(calls)==1 and "p" not in calls[0][1] and my()=="","🗑 deletes all my votes for this masjid")
+    pg.click("#csSheet .csdone"); DB["n1"]=copy.deepcopy(dbk); pg.evaluate("a=>{localStorage['jt-id']=a[0];localStorage['jt']=a[1]}",[idk,jtk]); pg.reload(); pg.wait_for_selector("[data-mf=n1] .jtb"); pg.click("[data-jts=n1]")
     keep=pg.evaluate("localStorage['jt-id']"); age=lambda d:(pg.click("#csSheet .csdone"),pg.evaluate("d=>{const I=JSON.parse(localStorage['jt-id']);for(const m in I.at)for(const k in I.at[m])I.at[m][k]=Date.now()-d*864e5;localStorage['jt-id']=JSON.stringify(I)}",d),pg.click("[data-jts=n1]"))
     age(45); ok(pg.locator('[data-jtv="asr:960"]').count()==0,"45 days later: still nothing to tap"); age(47); ok("Renew" in pg.inner_text('[data-jtv="asr:960"]'),"last 14 days: Renew"); calls.clear(); pg.click('[data-jtv="asr:960"]'); pg.click("#jtGo"); pg.wait_for_selector("[data-jp=asr] .jtmy"); ok(len(calls)==1 and calls[0][1]["t"]=={"asr":960},"…renews with one call, then the button goes"); age(61); ok("Correct" in pg.inner_text('[data-jtv="asr:960"]'),"after 60 days the vote is gone: ✓ Correct again")
     pg.click("#csSheet .csdone"); pg.evaluate("k=>{localStorage['jt-id']=k}",keep); pg.click("[data-jts=n1]")
