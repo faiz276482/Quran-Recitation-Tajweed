@@ -16,7 +16,7 @@ CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","R
 function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
-  root.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===PT.mode)));
+  pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
@@ -28,20 +28,14 @@ function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;c
   const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
 function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
 async function ptStart(){
-  if(!canRec){ptState("Recording needs Chrome on an https:// link");return}
   if(PT.res)ptReset(PT.A);
-  ptState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
-  try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  clearInterval(poll);
-  const push=d=>{if(PT.rec)recAdd(PT,d,"ptLvl")};
-  let mic;try{mic=await recOpen(push)}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
   ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
-  clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
+  recLoop(PT,ptTick,1500)}
 async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
   if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
@@ -52,8 +46,7 @@ async function ptTick(final){recDiag(PT,$("ptDiag"));
   const W=r.words||[],total=PT.n-start,done=r.covered>=total&&total>0;let take=done?W.length:Math.max(0,W.length-1),lastEnd=null;
   if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
   for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("practise",(performance.now()-PT.t0)/1000-(PT.cut/16000+w.t[1]))}ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
-  if(take>0&&lastEnd!=null){const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!(start+take>=PT.n)?r.next[0]:null);
-    const at=start+take>=PT.n?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));PT.cut+=Math.round(at*16000)}
+  if(take>0&&lastEnd!=null)PT.cut+=Math.round(recNext(W,take,start+take>=PT.n,r,lastEnd,dur)*16000);
   if(take>0)PT.w+=take;ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
   else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}

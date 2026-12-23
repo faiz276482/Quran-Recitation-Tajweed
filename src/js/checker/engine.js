@@ -2,6 +2,9 @@
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
   return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
+/* the high-accuracy checker could not start: go back to Standard and say so (true); false when Standard was the one in use */
+function noHigh(){if(chkQ()!=="high")return false;chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";barSet($("engBar"),0,1);
+  $("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return true}
 function startEngine(){
   if(worker)return;keepData();
   worker=workerOf("js-mel","js-hear","js-worker");
@@ -9,19 +12,19 @@ function startEngine(){
   worker.onmessage=({data:m})=>{
     if(m.type==="stage")jovPart(m.part);
     if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
-    else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
-    else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
-    else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
-    else if(m.type==="stage"){if(m.part){if(m.part[1]>1)state(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}else $("engTxt").textContent=m.text}
+    else if(m.type==="stage"){const say=m.pt?ptState:m.hz?hzState:state;   // which screen asked
+      if(m.part){if(m.part[1]>1)say(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
+      else if(!(m.pt||m.hz||m.ay))$("engTxt").textContent=m.text;
+      else if(m.text){say(m.text,m.pt?"":m.ay?"Runs on your phone — nothing is uploaded.":"This takes a few seconds.");if(m.pt)jovText(m.text)}}
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";barSet($("engBar"),0,1);return}
+      if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
-  worker.onerror=e=>{if(chkQ()==="high"){chkSet("std");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return}engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
+  worker.onerror=e=>{if(noHigh())return;engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
   worker.postMessage({type:"init",src:engineSrc()});
 }
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
@@ -63,7 +66,6 @@ function devSnap(){const S=DEV.sess;if(!S)return;setTimeout(devPrep,50);S.marks=
 function devWav(pcm,rate){const n=pcm.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   W(0,"RIFF");v.setUint32(4,36+n*2,true);W(8,"WAVE");W(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:"audio/wav"})}
-function devSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
 async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording yet — record in Hifz practice first");
   const h=await ask({type:"devheard",surah:S.surah,first:S.first+1,last:S.last+1+(S.partial?1:0),audio:S.pcm.slice()});
   const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
@@ -82,7 +84,7 @@ async function devExport(kind){const n=document.getElementById("devN"),S=DEV.ses
         n.textContent="preparing the compare…";await S.cmpP;if(!S.cmp){n.textContent="compare failed: "+(S.cmpErr||"?");return}}
       files.push(new File([JSON.stringify(S.cmp,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
     if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Quran Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
-    files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
+    files.forEach(f=>saveFile(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
   catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
   d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <button id="devWav">⬇ Audio</button> <button id="devCmp">⬇ Compare</button> <button id="devShare">📤 Share both</button> <span id="devN"></span>';
@@ -99,8 +101,7 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+function trim(a){const W=320,R=rmsOf(a,W),n=R.length,pk=R.reduce((m,x)=>x>m?x:m,0),on=[];
   /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
   const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
   for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
@@ -124,12 +125,11 @@ async function send(blob){
   finally{jovHide();$("mic").disabled=false}
 }
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
   $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
-  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${esc(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
+  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
@@ -138,11 +138,11 @@ function render(j){
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
   document.querySelectorAll(".w").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
-  const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
-  const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
+  const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
   const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
+  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */

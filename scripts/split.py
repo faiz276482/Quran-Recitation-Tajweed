@@ -2,9 +2,8 @@
 Quran data is copied programmatically (JSON round-trip), never retyped."""
 import re, json, subprocess, os, shutil
 import source
-import os as _os, tempfile as _tf
-ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
+import os as _os
+from source import ROOT, TMP
 
 OUT = _os.path.join(ROOT,"site")
 s = source.read()

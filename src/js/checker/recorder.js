@@ -23,3 +23,17 @@ function recStop(X){X.rec=false;clearTimeout(X.timer);if(X.mic)X.mic.close();X.m
 /* the line under the recorder: microphone, rate, and whether sound was lost */
 function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)/1000,aud=X.len/16000;
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+/* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
+function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* 🎙 tapped: load the checker first (recording never starts before it is ready), then open the microphone; null after say() told why not */
+async function recBegin(say,push){
+  if(!canRec){say("Recording needs Chrome on an https:// link");return null}
+  const P="Preparing the checker…";say(P,engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
+  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))say(P,$("engTxt").textContent)},600);
+  try{await engineReady()}catch(e){say("The checker couldn't load","Check your connection and tap 🎙 again.");return null}finally{clearInterval(poll)}
+  try{return await recOpen(push)}catch(e){say("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return null}}
+/* listen again and again while recording; tick() sets X.gap = the pause before the next listen */
+function recLoop(X,tick,gap){clearTimeout(X.timer);X.gap=gap;const loop=async()=>{if(!X.rec)return;await tick(false);if(X.rec)X.timer=setTimeout(loop,X.gap)};X.timer=setTimeout(loop,X.gap)}
+/* second at which the next listen starts, after word take−1 ended at lastEnd: half way to the next word; fin = nothing more to come */
+function recNext(W,take,fin,r,lastEnd,dur){if(fin)return Math.min(dur,lastEnd+0.3);
+  const nx=take<W.length&&W[take].t?W[take].t[0]:r.next?r.next[0]:null;return nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05)}

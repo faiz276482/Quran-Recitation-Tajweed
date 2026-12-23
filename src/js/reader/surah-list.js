@@ -39,7 +39,7 @@ function renderFamous(){
 function renderList(){
   const q=fold($("q").value.trim());
   renderChips();$("colHead").innerHTML="";
-  document.querySelectorAll("#hm button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===HOME));
+  pressed(document.querySelectorAll("#hm button"),b=>b.dataset.h===HOME);
   document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Search juz — number or name":HOME==="famous"?"Search famous āyāt":"Search surah — name, meaning or number";
   if(HOME==="juz"){renderJuz();return}
   if(HOME==="famous"){renderFamous();return}
@@ -52,7 +52,7 @@ function renderList(){
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
   $("cnt").textContent=`${rows.length} surah${rows.length===1?"":"s"}`+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
   $("list").innerHTML=rows.length?rows.map(([n,t,ar,m,c,pl])=>{const ok=AVAIL.has(n);
-    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${esc(t)}</b><span>${esc(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${esc(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${esc(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
+    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}</b><span>${escH(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${escH(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
     :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet — tap ☆ on an available surah.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);

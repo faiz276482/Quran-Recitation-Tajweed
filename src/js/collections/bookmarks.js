@@ -1,7 +1,7 @@
 /* bookmarks, collections, sections */
 function renderChips(){
   $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Bookmarks &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;
-  document.querySelectorAll(".chips button[data-f]").forEach(b=>b.setAttribute("aria-pressed",F.has(b.dataset.f)));
+  pressed(document.querySelectorAll(".chips button[data-f]"),b=>F.has(b.dataset.f));
 }
 function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");
   const q=fold(((qv!=null?qv:$("q").value)||"").trim()),list=(mode==="hadith"?[]:[...BMS]).sort((x,y)=>x.s-y.s||x.a-y.a).filter(b=>!q||fold(SURAHS[b.s-1][1]).includes(q)||String(b.s)===q||fold(b.n||"").includes(q));

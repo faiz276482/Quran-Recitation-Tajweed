@@ -26,7 +26,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
-    v.querySelectorAll("[data-zt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zt===S.tab));
+    pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
     body.innerHTML=body.innerHTML.replace(/IslamQA ((?:\d{3,6})(?:, \d{3,6})*)/g,(m,ns)=>"IslamQA "+ns.split(", ").map(x=>`<a href="https://islamqa.info/en/answers/${x}" target="_blank" rel="noopener">${x}</a>`).join(", "));
@@ -197,7 +197,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
     if(t.hasAttribute("data-sadd")){metal("silver",1);return}
     if(t.dataset.gdel!=null){metal("gold",0,+t.dataset.gdel);return}
     if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
-    if(t.dataset.nb){S.nb=t.dataset.nb;$("zkNb").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===t));calc();return}
+    if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
   draw();
 }

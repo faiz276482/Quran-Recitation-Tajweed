@@ -15,5 +15,5 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramI
    <div class="panel" id="rcNotes"><p class="small" style="margin:0 0 8px">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time — see Namaz → Times.</p>
     <p class="small" style="margin:0 0 8px">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p>${HJ_NOTE}${hjAdjHTML("rcAdj")}</div>`;
   nzPlaceBind(rcDraw);refLinks($("rcNotes"));
-  $("rcAll").onclick=()=>{const S=nzSet();S.ramAll=!all;store.set("nz-set",S);rcDraw()};
-  $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
+  $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};
+  $("rcAdj").onchange=e=>{nzPut("hijri",+e.target.value);rcDraw()}}

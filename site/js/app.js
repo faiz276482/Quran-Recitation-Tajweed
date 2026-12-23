@@ -93,13 +93,24 @@ const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">$
 
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}
 let FULLSEC=-1;
-let SCRIPT=(()=>{try{return JSON.parse(localStorage.getItem("script"))||"madani"}catch(e){return "madani"}})();
+let SCRIPT=store.get("script")||"madani";
 const IPK_MARKS={"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
 const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
-let TZON=(()=>{try{return JSON.parse(localStorage.getItem("tanzil"))===true}catch(e){return false}})();
-let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return v===null?true:v}catch(e){return true}})();
+let TZON=store.get("tanzil")===true;
+let COLOURS=store.get("colours")!==false;
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
+/* small things used on many screens (functions only: they can be called from any part, also at start-up) */
+/* a row of buttons where the chosen ones are pressed: pressed(buttons, b => is it chosen) */
+function pressed(els,on){els.forEach(b=>b.setAttribute("aria-pressed",String(!!on(b))))}
+/* a button that removes something with a note asks once: the first tap shows msg and returns false, the second returns true */
+function sureTap(b,msg){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=msg;return false}
+/* a tick box of the settings: get() at start, set(v) saves and redraws */
+function tickBox(id,on,set){$(id).checked=on;$(id).addEventListener("change",()=>set($(id).checked))}
+/* a file to the phone's downloads */
+function saveFile(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+/* one prayer / Hijri setting (nz-set) */
+function nzPut(k,v){const S=nzSet();S[k]=v;store.set("nz-set",S)}
 const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے","سب تعریف اللہ تعالیٰ کے لئے ہے جو تمام جہانوں کا پالنے والا ہے","بڑا مہربان نہایت رحم کرنے والا","بدلے کے دن (یعنی قیامت) کا مالک ہے","ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد چاہتے ہیں","ہمیں سیدھی (اور سچی) راه دکھا","ان لوگوں کی راه جن پر تو نے انعام کیا ان کی نہیں جن پر غضب کیا گیا (یعنی وه لوگ جنہوں نے حق کو پہچانا، مگر اس پر عمل پیرا نہیں ہوئے) اور نہ گمراہوں کی (یعنی وه لوگ جو جہالت کے سبب راه حق سے برگشتہ ہوگئے)"]}};
 /* reading a text aloud with its highlight, shared by the reader, the Muṣḥaf and the āyah search */
 /* play one clip from the first address that works. el() = the text on screen: tinted while it plays, and the word moves if `same`
@@ -136,7 +147,7 @@ function urSpeak(raw,el,done,started){const t=raw.replace(/[()]/g," ");let off=f
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
-let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
+let LANG=store.get("lang")||"en";
 /* Urdu = Maulana Muhammad Junagarhi (TR.ur, Tanzil text via fawazahmed0/quran-api, built in; owner's choice 2026-12-21: the
    translation the Ahl-e-Hadith use). It replaced the live Jalandhry (alquran.cloud) + offline Maududi pair; the old urj-* caches are cleared. */
 /* Settings → Urdu translation (ur-tr): "jg" Junagarhi (default) or "jl" Fateh Muhammad Jalandhry, the wording the Urdu recording reads;
@@ -181,10 +192,10 @@ function playTranslation(i,done){
   if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
   taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:()=>msg("Translation audio couldn't load.")})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
-let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"}catch(e){return "surah"}})();
-let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();
-let COLS=(()=>{try{return JSON.parse(localStorage.getItem("collections"))||[]}catch(e){return []}})();
-function saveBM(){try{localStorage.setItem("bookmarks",JSON.stringify(BMS))}catch(e){}}
+let HOME=store.get("home-mode")||"surah";
+let BMS=store.get("bookmarks")||[];
+let COLS=store.get("collections")||[];
+function saveBM(){store.set("bookmarks",BMS)}
 /* a collection = { id, name, items:[ leaf | group ], s:[whole surahs] }. leaf = {u, s, a?, e?, r}: r = times to play it; a alone = a single āyah, a and e = the āyāt a…e of the surah; neither = the whole surah.
    group = {u, g:1, name, r, items:[leaf…]}: plays its items in order, the whole group r times (groups do not nest).
    Items are in the user's order. c.s is derived from the leaves (whole-surah ones) so the surah-list filter and older app versions keep working. */
@@ -222,15 +233,14 @@ function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+
 function escH(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(i){
   bismCancel();cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
-  $("num").textContent=i+1;const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):a.ar);
+  $("num").textContent=i+1;const MK=ayahMarks(SUR,i+1,"");
   $("ar").classList.toggle("ipk",SCRIPT==="ipk");$("bism").classList.toggle("ipk",SCRIPT==="ipk");
-  if(SCRIPT==="ipk"&&IPK[SUR])$("ar").innerHTML=segHTML(IPK[SUR][i]);else $("ar").innerHTML=(MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(a.ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"");
+  $("ar").innerHTML=arHTML(i);
   $("mkTop").innerHTML=MK.top.map(t=>`<span>${t}</span>`).join("");$("mkEnd").innerHTML=MK.end.map(t=>`<span>${t}</span>`).join("");$("tr").innerHTML=fmt(a.tr);$("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";{const [t,src]=trText(i);$("en").textContent=t;$("en").classList.toggle("ur",LANG==="ur");$("trSrc").textContent=src}
   $("bism").textContent=(i===0&&SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";
   const LG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)",w:"Pause mark (see notes)"};
-  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:sg)||[]).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
-  const mkN=ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes;
-  $("notes").innerHTML=a.n.concat(mkN,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join('');
+  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
+  $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
   const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
@@ -301,6 +311,20 @@ function recStop(X){X.rec=false;clearTimeout(X.timer);if(X.mic)X.mic.close();X.m
 /* the line under the recorder: microphone, rate, and whether sound was lost */
 function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)/1000,aud=X.len/16000;
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+/* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
+function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* 🎙 tapped: load the checker first (recording never starts before it is ready), then open the microphone; null after say() told why not */
+async function recBegin(say,push){
+  if(!canRec){say("Recording needs Chrome on an https:// link");return null}
+  const P="Preparing the checker…";say(P,engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
+  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))say(P,$("engTxt").textContent)},600);
+  try{await engineReady()}catch(e){say("The checker couldn't load","Check your connection and tap 🎙 again.");return null}finally{clearInterval(poll)}
+  try{return await recOpen(push)}catch(e){say("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return null}}
+/* listen again and again while recording; tick() sets X.gap = the pause before the next listen */
+function recLoop(X,tick,gap){clearTimeout(X.timer);X.gap=gap;const loop=async()=>{if(!X.rec)return;await tick(false);if(X.rec)X.timer=setTimeout(loop,X.gap)};X.timer=setTimeout(loop,X.gap)}
+/* second at which the next listen starts, after word take−1 ended at lastEnd: half way to the next word; fin = nothing more to come */
+function recNext(W,take,fin,r,lastEnd,dur){if(fin)return Math.min(dur,lastEnd+0.3);
+  const nx=take<W.length&&W[take].t?W[take].t[0]:r.next?r.next[0]:null;return nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05)}
 /* blind mode */
 const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v)};
 $("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked){const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),50)}});
@@ -450,6 +474,9 @@ $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListe
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
   return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
+/* the high-accuracy checker could not start: go back to Standard and say so (true); false when Standard was the one in use */
+function noHigh(){if(chkQ()!=="high")return false;chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";barSet($("engBar"),0,1);
+  $("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return true}
 function startEngine(){
   if(worker)return;keepData();
   worker=workerOf("js-mel","js-hear","js-worker");
@@ -457,19 +484,19 @@ function startEngine(){
   worker.onmessage=({data:m})=>{
     if(m.type==="stage")jovPart(m.part);
     if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
-    else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
-    else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
-    else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
-    else if(m.type==="stage"){if(m.part){if(m.part[1]>1)state(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}else $("engTxt").textContent=m.text}
+    else if(m.type==="stage"){const say=m.pt?ptState:m.hz?hzState:state;   // which screen asked
+      if(m.part){if(m.part[1]>1)say(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
+      else if(!(m.pt||m.hz||m.ay))$("engTxt").textContent=m.text;
+      else if(m.text){say(m.text,m.pt?"":m.ay?"Runs on your phone — nothing is uploaded.":"This takes a few seconds.");if(m.pt)jovText(m.text)}}
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";barSet($("engBar"),0,1);return}
+      if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
-  worker.onerror=e=>{if(chkQ()==="high"){chkSet("std");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return}engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
+  worker.onerror=e=>{if(noHigh())return;engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
   worker.postMessage({type:"init",src:engineSrc()});
 }
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
@@ -511,7 +538,6 @@ function devSnap(){const S=DEV.sess;if(!S)return;setTimeout(devPrep,50);S.marks=
 function devWav(pcm,rate){const n=pcm.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   W(0,"RIFF");v.setUint32(4,36+n*2,true);W(8,"WAVE");W(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:"audio/wav"})}
-function devSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
 async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording yet — record in Hifz practice first");
   const h=await ask({type:"devheard",surah:S.surah,first:S.first+1,last:S.last+1+(S.partial?1:0),audio:S.pcm.slice()});
   const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
@@ -530,7 +556,7 @@ async function devExport(kind){const n=document.getElementById("devN"),S=DEV.ses
         n.textContent="preparing the compare…";await S.cmpP;if(!S.cmp){n.textContent="compare failed: "+(S.cmpErr||"?");return}}
       files.push(new File([JSON.stringify(S.cmp,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
     if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Quran Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
-    files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
+    files.forEach(f=>saveFile(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
   catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
   d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <button id="devWav">⬇ Audio</button> <button id="devCmp">⬇ Compare</button> <button id="devShare">📤 Share both</button> <span id="devN"></span>';
@@ -547,8 +573,7 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+function trim(a){const W=320,R=rmsOf(a,W),n=R.length,pk=R.reduce((m,x)=>x>m?x:m,0),on=[];
   /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
   const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
   for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
@@ -572,12 +597,11 @@ async function send(blob){
   finally{jovHide();$("mic").disabled=false}
 }
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
   $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
-  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${esc(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
+  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
@@ -586,11 +610,11 @@ function render(j){
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
   document.querySelectorAll(".w").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
-  const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
-  const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
+  const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
   const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
+  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
@@ -724,7 +748,7 @@ function renderFamous(){
 function renderList(){
   const q=fold($("q").value.trim());
   renderChips();$("colHead").innerHTML="";
-  document.querySelectorAll("#hm button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===HOME));
+  pressed(document.querySelectorAll("#hm button"),b=>b.dataset.h===HOME);
   document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Search juz — number or name":HOME==="famous"?"Search famous āyāt":"Search surah — name, meaning or number";
   if(HOME==="juz"){renderJuz();return}
   if(HOME==="famous"){renderFamous();return}
@@ -737,7 +761,7 @@ function renderList(){
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
   $("cnt").textContent=`${rows.length} surah${rows.length===1?"":"s"}`+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
   $("list").innerHTML=rows.length?rows.map(([n,t,ar,m,c,pl])=>{const ok=AVAIL.has(n);
-    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${esc(t)}</b><span>${esc(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${esc(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${esc(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
+    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}</b><span>${escH(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${escH(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
     :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet — tap ☆ on an available surah.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);
@@ -757,8 +781,8 @@ const HB_LABEL={bukhari:"Ṣaḥīḥ al-Bukhārī",muslim:"Ṣaḥīḥ Muslim"
 const HB_SHORT={bukhari:"Bukhari",muslim:"Muslim",abudawud:"Abu Dawud",tirmidhi:"Tirmidhi",nasai:"Nasāʾī",ibnmajah:"Ibn Mājah",malik:"Muwaṭṭaʾ",nawawi:"Nawawī 40",qudsi:"Qudsī 40",dehlawi:"Dehlawī 40"};
 const HB_URDU=new Set(["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik"]);
 const HB_SAHIH={bukhari:1,muslim:1};
-let HBM=(()=>{try{return JSON.parse(localStorage.getItem("hadith-bookmarks"))||[]}catch(e){return []}})();
-function saveHBM(){try{localStorage.setItem("hadith-bookmarks",JSON.stringify(HBM))}catch(e){}}
+let HBM=store.get("hadith-bookmarks")||[];
+function saveHBM(){store.set("hadith-bookmarks",HBM)}
 const hbGet=(b,n)=>HBM.find(x=>x.b===b&&x.n===n);
 const HCACHE={};let hTok=0;
 async function hFetch(path){const u=[`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.min.json`,`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.json`,`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/${path}.json`];
@@ -859,7 +883,7 @@ document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.c
 function hLangBar(){return `<div class="vt" id="hdLang" role="group" aria-label="Translations shown" style="margin:6px 0 4px"><button data-htt="en" aria-pressed="${HTR.en}">English</button><button data-htt="ur" aria-pressed="${HTR.ur}" lang="ur">اردو</button></div><p class="small" style="margin:0 0 10px">Tap to show or hide a translation (Urdu where the book has one).</p>`}
 const H_CREDIT=`<p class="small hdsrc">Hadith text and grades: open hadith-api dataset (public domain). Book and hadith numbers follow that dataset; a few may differ from printed editions. Ṣaḥīḥ Muslim is shown with ʿAbd al-Bāqī’s numbers (the ones scholars cite, e.g. Muslim 2137); the library’s own number is shown small beside it.</p>`;
 /* darjah tag: one scholar's grade (al-Albānī by default) turned into a colour-coded label; every grading stays listed below it */
-let HGRADER=(()=>{try{return JSON.parse(localStorage.getItem("hadith-grader"))||"Al-Albani"}catch(e){return "Al-Albani"}})();
+let HGRADER=store.get("hadith-grader")||"Al-Albani";
 const HG_NAME={"Al-Albani":"al-Albānī","Zubair Ali Zai":"Zubair ʿAlī Zaʾī","Shuaib Al Arnaut":"Shuʿayb al-Arnaʾūṭ","Salim al-Hilali":"Salīm al-Hilālī","Ahmad Muhammad Shakir":"Aḥmad Shākir","Abu Ghuddah":"Abū Ghuddah","Bashar Awad Maarouf":"Bashshār ʿAwwād","Muhammad Fouad Abd al-Baqi":"M. Fuʾād ʿAbd al-Bāqī","Muhammad Muhyi Al-Din Abdul Hamid":"M. Muḥyī ad-Dīn"};
 function hCat(g){g=String(g||"").toLowerCase();
   const q=(/mauquf|muquf|mawquf/.test(g)?" · mawqūf":/maqtu/.test(g)?" · maqṭūʿ":/mursal/.test(g)?" · mursal":"")+(/li?ghairihi|lighayrihi/.test(g)?" · li-ghayrihi":"");
@@ -986,7 +1010,7 @@ function hMissing(b,h,ex,ux,showEn,showUr,badEn,ai){const noAr=!(h.text||"").tri
   else{links.push(`<a href="${g(qs)}" target="_blank" rel="noopener">this hadith ↗</a>`);if(showEn||!showUr)links.push(`<a href="${g(qs+" in english translation")}" target="_blank" rel="noopener">English translation ↗</a>`);if(showUr)links.push(`<a href="${g(qs+" in urdu translation")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`);links.push(b==="malik"&&h.reference&&h.reference.book!=null?`<a href="https://sunnah.com/malik/${encodeURIComponent(h.reference.book)}/${encodeURIComponent(h.reference.hadith)}" target="_blank" rel="noopener">open on Sunnah.com ↗</a>`:`<a href="${g(q+" site:sunnah.com")}" target="_blank" rel="noopener">on sunnah.com ↗</a>`)}
   return `${note?`<p class="small hdnoar">${note}</p>`:""}<p class="small" style="margin:2px 0"><b>${escH(lab)}</b>${h.reference&&h.reference.book!=null?` or <b>${escH(q)}</b>`:""}</p><p class="small hdgs" style="margin:2px 0 8px">🌐 ${ai?"Check it on Google":"Search Google"}: ${links.join(" · ")}${h.arfill?"":hDorA(h)}</p>`}   /* a filled-Arabic card already shows hTextLinks (with the same Dorar link) */
 /* Qurʾān verse numbers like (3:77) inside an AI translation were put there by the AI (the Arabic has none): list them as links so they are disclosed and can be checked */
-function hQRefs(t){const r=[];(t||"").replace(/(?<![\d:.\/–-])([1-9]\d{0,2}):([1-9]\d{0,2})(?:[–-]([1-9]\d{0,2}))?(?![\d:])/g,(m,a,b)=>{const c=SURAHS[a-1]&&SURAHS[a-1][4];if(c&&a<=114&&+b<=c&&!r.some(x=>x[0]===m))r.push([m,a,b])});return r}
+function hQRefs(t){const r=[];(t||"").replace(QV_RE,(m,a,b)=>{const c=SURAHS[a-1]&&SURAHS[a-1][4];if(c&&a<=114&&+b<=c&&!r.some(x=>x[0]===m))r.push([m,a,b])});return r}
 function hQNoteAi(t){const r=hQRefs(t);return r.length?`<p class="small hdai">📖 The AI added the Qurʾān verse number${r.length>1?"s":""} ${r.map(x=>`<a class='reflink' href='#surah-${x[1]}-${x[2]}'>${x[0]}</a>`).join(", ")} to this translation; the Arabic does not give ${r.length>1?"them":"it"}. Tap to open the verse and check.</p>`:""}
 function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.grades)||[],gr=eg.concat(eg.length?[]:(h.grades||[])).filter(g=>String(g.grade||"").replace(/[-\s]/g,"")),snc=(c=>c&&c.k==="dispute"&&hDrBk(b,n)?{k:"backed",ag:[]}:c)(hSnCmp(gr,h.sn)),snx=!h.sn?"":snc.k==="backed"?`<br><br><b>⚠ sunnah.com differs:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}” (${escH(hSnWho(h.sn))} edition). The grade above is the one al-Albānī’s own ${hShBk(b,n)?(hArk(b,n)?"ruling printed in an edition of "+hArkN(b)+" (archive.org)":"book on Shamela"):"line on Dorar"} gives, so it is the one shown; sunnah.com’s is listed for information.`:snc.k==="only"?`<br><br><b>Source:</b> hadith-api has no grade for this hadith; this grade (“${escH(hSnG0(h.sn))}”) is shown on ${hSnLink(h.sn[1])} only.`:snc.k==="match"?`<br><br><b>✓ sunnah.com agrees:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”, in line with ${snc.ag.map(escH).join(" and ")}.`:snc.k==="close"?`<br><br><b>sunnah.com:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”, a little different from the hadith-api grade (for example ṣaḥīḥ against ḥasan).`:snc.k==="none"?`<br><br><b>sunnah.com:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”.`:"";   /* a grade of "-" means no grade */
   const badEn=!!(HB_ENBAD[b]&&HB_ENBAD[b].has(n)),fix=(HB_ENFIX[b]||{})[n],en=t&&t.en,apiEn=en&&en.text&&en.text.trim()?hEnP(b,n,en.text.replace(/>br>/g," ")):"",pat=!!(HB_ENPATCH[b]||{})[n]   /* a stray ">br>" in Muslim 4601 (hadith-api issue #140) */,ex=fix?fix[0]:(!badEn&&apiEn?apiEn:""),ux=t&&t.ur&&t.ur.text&&t.ur.text.trim().length>5?t.ur.text:""   /* the dataset has a 4-letter placeholder instead of a translation in two Muwaṭṭaʾ entries: treat anything that short as missing */,showEn=HTR.en,showUr=HTR.ur&&HB_URDU.has(b),uai=!ux&&showUr?(HAIUR[b]||{})[n]:null;
@@ -1390,8 +1414,7 @@ function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,
 const RD_ENV=new Map();
 function rdEnv(url){if(RD_ENV.has(url))return RD_ENV.get(url);
   const p=(async()=>{const r=await fetch(url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
-    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),n=Math.floor(x.length/F),e=new Float32Array(n);
-    for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=x[j]*x[j];e[i]=Math.sqrt(s/F)}
+    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),e=rmsOf(x,F);
     return {e,dt:F/buf.sampleRate}})();
   RD_ENV.set(url,p);p.catch(()=>RD_ENV.delete(url));return p}
 /* word edges: skip the silence at both ends, share the voiced part by word length (long vowels count more),
@@ -1543,7 +1566,7 @@ const csAudio=()=>csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Transl
 function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmode,t:setLang,ut:setUrTr,ua:setUrAu,...own};csBindAudio(el);fsBind(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button"),g=b&&b.parentNode.dataset.csg;if(!set[g])return;
     if(fullOn&&(g==="t"||g==="ut"||g==="ua"))stopFull();
-    csKeep(card,()=>set[g](b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));after&&after(g)});
+    csKeep(card,()=>set[g](b.dataset.v));pressed(b.parentNode.querySelectorAll("button"),x=>x===b);after&&after(g)});
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(c)csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))});after&&after("")})}
 /* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
 function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
@@ -1560,7 +1583,7 @@ function hSettings(btn){const card=btn.closest(".hd"),bk=(card.querySelector("[d
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
     if(b){el.remove();setLang(b.dataset.v);hRefresh(card.id);return}
     });
-  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}el.remove();hRefresh(card.id)}})}
+  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER);el.remove();hRefresh(card.id)}})}
 $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
@@ -1579,7 +1602,7 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   if(t.id==="hssMore"){srMore(HSS,10);return}
   if(t.id==="hdGo"){const v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}location.hash=h;return}location.hash=`#hadith-${b}-${v}`;return}
   const hb=t.closest("[data-hbm]");if(hb){const [b,ns]=hb.dataset.hbm.split("|"),n=+ns,x=hbGet(b,n);
-    if(x){if(x.note&&!hb.dataset.sure){hb.dataset.sure=1;hb.textContent="Tap again — removes the note too";return}HBM=HBM.filter(y=>y!==x)}
+    if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
     saveHBM();hRefresh(hb.closest(".hd")&&hb.closest(".hd").id);return}
   const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd");let ed=card.querySelector(".hdnote");if(ed){ed.remove();return}
@@ -1591,7 +1614,7 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
     if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
   if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}}});
+$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER)}});
 $("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}if(e.target.id==="hdN"&&e.key==="Enter")$("hdGo").click()});
 /* Qibla: great-circle direction from your location to the Kaʿbah, shown on a live compass */
 const KAABA=[21.422487,39.826206];
@@ -1881,15 +1904,15 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
    <label style="margin-top:8px">Night (for midnight and the thirds) ends at<select id="nzNight"><option value="fajr"${S.night!=="sunrise"?" selected":""}>Fajr (default)</option><option value="sunrise"${S.night==="sunrise"?" selected":""}>Sunrise</option></select></label>
    <p style="margin:8px 0 4px"><b>Match your masjid</b> — add or remove minutes:</p>
    <div class="nzadj">${NZ_NAMES.map(([k,en])=>`<label>${en}<input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}"></label>`).join("")}</div>
-   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}
+   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${hjOpts()}</select></label>${hjGoogleHTML()}
    <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button> <span class="small" id="nzReloM" role="status"></span>`}</p>
    <p style="margin:6px 0 0">Times are calculated on your phone with adhan-js. Calculated times can differ from your masjid’s by a few minutes — use the adjustments above to match it.</p></details>
   <details class="panel small" id="nzMD"><summary><b>📅 This month’s timetable</b></summary><div id="nzMonth"></div></details>`;
   nzTick();refLinks($("nzEv"));refLinks($("nzFb"));nzPlaceBind(renderNamazTimes);document.querySelector(".nzset").addEventListener("toggle",e=>{NZ.setOpen=e.target.open});
-  $("nzMeth").onchange=e=>{const S=nzSet();S.method=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
-  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
+  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);nzDraw()};
+  $("nzNight").onchange=e=>{nzPut("night",e.target.value);nzDraw()};
+  $("nzHj").onchange=e=>{nzPut("hijri",+e.target.value);nzDraw()};
+  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{nzPut("adj",{...nzSet().adj,[i.dataset.nzadj]:Math.max(-30,Math.min(30,+i.value||0))});nzDraw()});
   const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");ldSay(m,t)};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
@@ -2533,7 +2556,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
-    v.querySelectorAll("[data-zt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zt===S.tab));
+    pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
     body.innerHTML=body.innerHTML.replace(/IslamQA ((?:\d{3,6})(?:, \d{3,6})*)/g,(m,ns)=>"IslamQA "+ns.split(", ").map(x=>`<a href="https://islamqa.info/en/answers/${x}" target="_blank" rel="noopener">${x}</a>`).join(", "));
@@ -2704,7 +2727,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
     if(t.hasAttribute("data-sadd")){metal("silver",1);return}
     if(t.dataset.gdel!=null){metal("gold",0,+t.dataset.gdel);return}
     if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
-    if(t.dataset.nb){S.nb=t.dataset.nb;$("zkNb").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===t));calc();return}
+    if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
   draw();
 }
@@ -2721,7 +2744,7 @@ const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bm
 function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
-  $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
+  $("namazView").innerHTML="";onlyView("");scrollTo(0,0);
   if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
@@ -2739,7 +2762,8 @@ function hjCard(g){const H=hjOf(g);if(!H.y)return `<p class="small">This browser
    <div class="hjm arw" lang="ar">${escH(hjAr(x,{month:"long"}))}</div>
    <div class="hjd">${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
    <div class="small">${escH(g.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>`}
-function hjAdjHTML(id){const a=hjAdj();return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${a===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}`}
+const hjOpts=()=>[-2,-1,0,1,2].map(x=>`<option value="${x}"${hjAdj()===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("");
+function hjAdjHTML(id){return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${hjOpts()}</select></label>${hjGoogleHTML()}`}
 /* "Check the local sighting": opens a Google search (city + the month that is starting) in a new tab; nothing is sent by the app. On coming back, the adjustment control is highlighted. */
 function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
   let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
@@ -2767,9 +2791,9 @@ function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFu
     if(mode==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=`<div class="panel">${hjCard(new Date(y,m-1,d,12))}</div>`}
     else{const y=+$("hjHy").value,m=+$("hjHm").value,d=+$("hjHd").value,g=hjToG(y,m,d);
       R.innerHTML=g?`<div class="panel">${hjCard(g)}</div>`:`<p class="small">${y<1300||y>1600?"This calendar covers 1300–1600 AH.":"That date doesn’t exist — "+HJ_MON[m-1]+" "+y+" has fewer than "+d+" days."}</p>`}};
-  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;v.querySelectorAll("[data-hjm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
+  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;pressed(v.querySelectorAll("[data-hjm]"),x=>x===b);$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
   $("hjGo").onclick=run;$("hjG").onchange=run;["hjHd","hjHm","hjHy"].forEach(i=>$(i).onchange=run);
-  $("hjAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);renderHijri()};run()}
+  $("hjAdj").onchange=e=>{nzPut("hijri",+e.target.value);renderHijri()};run()}
 /* — days until Ramaḍān (or which day of it): Umm al-Qurā calendar + the Hijri adjustment, for the user's place — */
 function ramInfo(){if(!nzPlace())return null;   /* depends on the user's place (own location or a chosen city); with none set the plain design stays */
   const t0=nzDay(0);
@@ -3185,7 +3209,7 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
 function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("mfhit");setTimeout(()=>c.classList.remove("mfhit"),2500)}return c};
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
-  if(km>mfKm()){store.set("mf-km",km);document.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(+y.dataset.mfkm===km)))}
+  if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
 function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
@@ -3231,7 +3255,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
-  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
+  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);pressed(v.querySelectorAll("[data-mfkm]"),y=>y===x);if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
   if(!P){MF.tok++;MF.L=null;return}
   nzLoad().then(a=>{NZ.a=a;if(mfOn())mfDraw()}).catch(()=>{});
   clearInterval(MF.tm);MF.tm=setInterval(()=>{if(!mfOn()){clearInterval(MF.tm);return}if(!document.hidden&&MF.L&&!$("csSheet")){jtSync();if(jtU()||Object.keys(mfJam()).length)mfDraw()}},3e4);
@@ -3402,8 +3426,8 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramI
    <div class="panel" id="rcNotes"><p class="small" style="margin:0 0 8px">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time — see Namaz → Times.</p>
     <p class="small" style="margin:0 0 8px">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p>${HJ_NOTE}${hjAdjHTML("rcAdj")}</div>`;
   nzPlaceBind(rcDraw);refLinks($("rcNotes"));
-  $("rcAll").onclick=()=>{const S=nzSet();S.ramAll=!all;store.set("nz-set",S);rcDraw()};
-  $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
+  $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};
+  $("rcAdj").onchange=e=>{nzPut("hijri",+e.target.value);rcDraw()}}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
 function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
@@ -3492,6 +3516,8 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
+/* show one view and hide all the others (TL_VIEWS); "" = hide them all */
+function onlyView(id){TL_VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==id))}
 
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
 const DATAV=(document.querySelector('meta[name="app-version"]')||{}).content||"";
@@ -3515,27 +3541,23 @@ function route0(){
   try{stopAll()}catch(e){}
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
-  {const h=location.hash||"#home",MN=h==="#home"||h==="#",BV=h==="#bookmarks",SV=h.startsWith("#soon-"),QV=h==="#qibla",NV=h==="#namaz"||h.startsWith("#namaz-"),DV=h==="#dua"||h.startsWith("#dua-"),ZV=h==="#zakat";$("zakatView").classList.toggle("hide",!ZV);
-   if(ZV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderZakat();refLinks($("zakatView"));return}
-   $("namazView").classList.toggle("hide",!NV);$("duaView").classList.toggle("hide",!DV);
-   if(DV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView"].forEach(i=>$(i).classList.add("hide"));renderDua();refLinks($("duaView"));return}
-   if(NV&&h.startsWith("#namaz-"))NZ.tab=h.slice(7);
-   if(NV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderNamaz();return}
-   $("menuView").classList.toggle("hide",!MN);$("bmView").classList.toggle("hide",!BV);$("soonView").classList.toggle("hide",!SV);$("qiblaView").classList.toggle("hide",!QV);
-   if(QV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderQibla();return}
-   if(MN||BV||SV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-     if(MN){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
-     if(BV){$("bmQ").value="";renderBmPage()}if(SV)renderSoon(h.slice(6));return}}
-  const SRCP=location.hash==="#sources";$("sources").classList.toggle("hide",!SRCP);
-  if(SRCP){["home","surahView","learn","hadithView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);return}
-  const HD=location.hash.startsWith("#hadith");$("hadithView").classList.toggle("hide",!HD);
-  if(HD){$("home").classList.add("hide");$("surahView").classList.add("hide");$("learn").classList.add("hide");renderHadith();return}
-  const LRN=location.hash==="#learn";$("learn").classList.toggle("hide",!LRN);
-  if(LRN){$("home").classList.add("hide");$("surahView").classList.add("hide");scrollTo(0,0);return}
-  if(!s){if(location.hash!=="#quran"&&!/^#surah-/.test(location.hash)){location.replace("#home");return}$("home").classList.remove("hide");$("surahView").classList.add("hide");renderList();return}
+  const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=h==="#zakat"?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"
+    :h==="#sources"?"sources":h.startsWith("#hadith")?"hadithView":h==="#learn"?"learn":s?"surahView":h==="#quran"||/^#surah-/.test(h)?"home":"";
+  if(!V){location.replace("#home");return}
+  onlyView(V);
+  if(V==="zakatView"){scrollTo(0,0);renderZakat();refLinks($(V));return}
+  if(V==="duaView"){renderDua();refLinks($(V));return}
+  if(V==="hadithView"){renderHadith();return}
+  if(V==="home"){renderList();return}
+  if(V!=="surahView"){scrollTo(0,0);
+    if(V==="namazView"){if(h.startsWith("#namaz-"))NZ.tab=h.slice(7);renderNamaz()}
+    else if(V==="qiblaView")renderQibla();
+    else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
+    else if(V==="bmView"){$("bmQ").value="";renderBmPage()}
+    else if(V==="soonView")renderSoon(h.slice(6));
+    return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
-  $("home").classList.add("hide");$("surahView").classList.remove("hide");
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${escH(t)}</h1><p class="meta">${num}. ${escH(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${escH(ar)}</span></div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];
@@ -3557,10 +3579,13 @@ best=store.get(bestKey())||{};show(Math.min(AY.length-1,Math.max(0,store.get(cur
 const FLG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)"};
 let view=store.get("view")||"ayah",fullIdx=-1,fullOn=false;
 const HZ={on:false,rec:false,busy:false,ay:0,w:0,st:{},chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,ok:0,bad:0,miss:0,rate:16000};
+/* the coloured pieces of āyah i in the script in use; its marks (sajda, rubʿ…) need the Madani text; its notes */
+function segsOf(i){return (SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]}
+function noteHTML(i){return AY[i].n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}
 function arHTML(i){if(SCRIPT==="ipk"&&IPK[SUR])return segHTML(IPK[SUR][i]);const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):AY[i].ar);return (MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(AY[i].ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"")}
 function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   const notes=$("fullNotes").checked,tr=$("fullTr").checked,used=new Set();
-  AY.forEach((a,i)=>{if(COLOURS)[...a.tr.matchAll(/\{(\w):/g)].forEach(x=>used.add(x[1]));if(COLOURS)((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1]))});
+  AY.forEach((a,i)=>{if(COLOURS)[...a.tr.matchAll(/\{(\w):/g)].forEach(x=>used.add(x[1]));if(COLOURS)segsOf(i).forEach(x=>x[1]&&used.add(x[1]))});
   $("fullLegend").innerHTML=Object.keys(FLG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("");
   $("fullBism").textContent=(SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";$("fullBism").classList.toggle("ipk",SCRIPT==="ipk");
   const SS=sectionsOf(SUR),R=fullRange();FULLSEC=R[2];try{$("secSel").value=String(R[2])}catch(e){}
@@ -3568,7 +3593,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
     <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="col" data-i="${i}" title="Add to a collection" aria-label="Add to a collection">📁</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
-    ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
+    ${notes?`<ul class="notes">${noteHTML(i)}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
 function fullRange(){const ss=sectionsOf(SUR);if(ss.length<2)return [0,AY.length-1,0];const k=FULLSEC>=0&&FULLSEC<ss.length?FULLSEC:secOf(fullIdx>=0?fullIdx:cur);return [ss[k][0]-1,ss[k][1]-1,k]}
@@ -3595,7 +3620,7 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
 /* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1])));
+function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&used.add(x[1])));
   const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
@@ -3790,7 +3815,7 @@ function musSettings(){const el=csOpen("Settings · Muṣḥaf",csScript()+csAud
   csBind(el,{own:{mt:v=>{store.set("mus-turn",v);renderMus()}}});
   el.addEventListener("change",e=>{const t=e.target;if(!t.hasAttribute("data-musf"))return;store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}})}
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
-  document.querySelectorAll("#vt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
   stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
@@ -3861,7 +3886,7 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
   if(b.dataset.fa==="col"){colAyahSheet(SUR,i+1);return}
-  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
+  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!sureTap(b,"Tap again — removes the note too")){b.classList.add("warn");return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){fullNote(i);return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c,true)}
   if(b.dataset.fa==="go"||b.dataset.fa==="hzfrom"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
@@ -3894,7 +3919,7 @@ function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remo
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  document.querySelectorAll("#hzBar .mswitch [data-hm]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hm==="end"?false:(x.dataset.hm==="read")===!!v)))}
+  pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
@@ -3909,14 +3934,10 @@ hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
 async function hzStart(){
-  if(!canRec){hzState("Recording needs Chrome on an https:// link");return}
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
   const push=d=>{if(!HZ.rec)return;const rms=recAdd(HZ,d,"hzLvl");
     HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000)};
-  hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  let mic;try{mic=await recOpen(push)}
-  catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const mic=await recBegin(hzState,push);if(!mic)return;
   try{au.pause()}catch(e){}
   HZ.mic=mic;HZ.rate=mic.rate;HZ.lvl=0;
   fullEnsure(from);HZ.vc=[];HZ.voiced=0;HZ.nf=0;HZ.anchorT=0;HZ.anchorV=0;HZ.shown=0;HZ.shownAy=-1;HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
@@ -3925,7 +3946,7 @@ async function hzStart(){
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
   HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
-  hzFocus();clearTimeout(HZ.timer);HZ.gap=250;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
+  hzFocus();recLoop(HZ,hzTick,250);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
 async function hzTick(final){recDiag(HZ,$("hzDiag"));
@@ -3950,9 +3971,7 @@ async function hzTick(final){recDiag(HZ,$("hzDiag"));
   let dsum=0,wsum=0;for(let k=0;k<take;k++){const w=W[k];if(w.t){if(w.word){dsum+=Math.min(1.5,Math.max(0.05,w.t[1]-w.t[0]));wsum+=rdW({w:w.word},true)}lastEnd=w.t[1];if(DEVM)devLag("hifz",(performance.now()-HZ.t0)/1000-(HZ.cut/16000+w.t[1]))}hzSet(ay,start+k,"pend","")}
   if(dsum>0&&wsum>0){const s=dsum/wsum;HZ.spw=Math.min(0.3,Math.max(0.04,HZ.spw?0.6*HZ.spw+0.4*s:s))}
   if(take>0&&lastEnd!=null){HZ.anchorT=HZ.cut/16000+lastEnd;HZ.anchorV=hzVAt(HZ.anchorT);
-    const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!finished?r.next[0]:null);
-    if(finished&&pauseAt!=null)HZ.cut=pauseAt;
-    else{const at=finished?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));HZ.cut+=Math.round(at*16000)}}
+    if(finished&&pauseAt!=null)HZ.cut=pauseAt;else HZ.cut+=Math.round(recNext(W,take,finished,r,lastEnd,dur)*16000)}
   if(take>0)HZ.w+=take;
   if(finished){const el=$("fa"+ay);el&&el.querySelector(".hwe")&&el.querySelector(".hwe").classList.add("rev");
     HZ.ay++;HZ.w=0;
@@ -3962,13 +3981,11 @@ async function hzTick(final){recDiag(HZ,$("hzDiag"));
   else if(take===0&&dur>22){HZ.cut=Math.max(HZ.cut,HZ.len-16000*6);hzState(`Listening — āyah ${HZ.ay+1}`,"Couldn’t match the last part to the next word. Continue from the next hidden word, or tap 💡 Hint.")}
 }
 /* was something recited since sample a (≥0.35 s of voice), followed by a pause (≥0.4 s quiet)? On Stop the pause isn't needed. */
-function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const e=rmsOf(hzSegRange(a,a+n*F),F,2);
   const mx=Math.max(...e);if(mx<0.01)return false;const thr=Math.max(0.006,mx*0.25),voiced=e.filter(x=>x>=thr).length*0.02;
   if(voiced<0.35)return false;if(final)return true;return e.slice(-20).every(x=>x<thr)}
 /* the quietest stretch (the breath between āyāt) inside [a,b): returns its middle sample, or null */
-function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=seg[j]*seg[j];e.push(Math.sqrt(s/F))}
+function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const e=rmsOf(hzSegRange(a,a+n*F),F);
   const sorted=[...e].sort((x,y)=>x-y),med=sorted[Math.floor(n/2)],thr=Math.max(0.006,Math.min(0.03,med*0.35));
   // the FIRST quiet stretch of at least 0.15 s after the āyah's last word — not the longest one, which may lie inside the next āyah
   let run=0;for(let i=0;i<=n;i++){if(i<n&&e[i]<thr)run++;else{if(run>=8)return a+(i-run+Math.floor(run/2))*F;run=0}}
@@ -4014,7 +4031,7 @@ function hzAskContinue(first){const old=$("hzCont");if(old)old.remove();const do
   document.body.appendChild(el);el.querySelector(".hzcgo").focus()}
 function hzEnding(msg){HZ.ending={msg,t:performance.now()};HZ.gap=300;hzState("Finish the word — stopping when you pause…","")}
 function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);if(n<Math.ceil(sec*50)+10)return false;
-  const seg=hzSegRange(HZ.len-n*F,HZ.len),e=[];for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+  const e=rmsOf(hzSegRange(HZ.len-n*F,HZ.len),F,2);
   const thr=Math.max(0.006,Math.max(...e)*0.2);return e.slice(-Math.ceil(sec*50)).every(x=>x<thr)}
 /* after Stop: the whole recording is checked in one pass (see judge_many) */
 async function hzJudgeAll(){
@@ -4127,7 +4144,7 @@ CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","R
 function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
-  root.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===PT.mode)));
+  pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
@@ -4139,20 +4156,14 @@ function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;c
   const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
 function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
 async function ptStart(){
-  if(!canRec){ptState("Recording needs Chrome on an https:// link");return}
   if(PT.res)ptReset(PT.A);
-  ptState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
-  try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  clearInterval(poll);
-  const push=d=>{if(PT.rec)recAdd(PT,d,"ptLvl")};
-  let mic;try{mic=await recOpen(push)}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
   ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
-  clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
+  recLoop(PT,ptTick,1500)}
 async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
   if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
@@ -4163,8 +4174,7 @@ async function ptTick(final){recDiag(PT,$("ptDiag"));
   const W=r.words||[],total=PT.n-start,done=r.covered>=total&&total>0;let take=done?W.length:Math.max(0,W.length-1),lastEnd=null;
   if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
   for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("practise",(performance.now()-PT.t0)/1000-(PT.cut/16000+w.t[1]))}ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
-  if(take>0&&lastEnd!=null){const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!(start+take>=PT.n)?r.next[0]:null);
-    const at=start+take>=PT.n?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));PT.cut+=Math.round(at*16000)}
+  if(take>0&&lastEnd!=null)PT.cut+=Math.round(recNext(W,take,start+take>=PT.n,r,lastEnd,dur)*16000);
   if(take>0)PT.w+=take;ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
   else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
@@ -4250,15 +4260,15 @@ updPN();
 
 /* script switch: Madani (tajweed colours) / Indo-Pak */
 function setScript(v){SCRIPT=v;store.set("script",v);
-  document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===v));
+  pressed(document.querySelectorAll("#st button"),b=>b.dataset.s===v);
   rdRedraw();}
-$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;store.set("tanzil",TZON);rdRedraw()});
+tickBox("tzT",TZON,v=>{TZON=v;store.set("tanzil",v);rdRedraw()});
 let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false,SHLG=store.get("showLg")!==false;
-function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN;$("lgShowT").checked=SHLG}
-$("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set("showTr",SHTR);applyShow()});
-$("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});
-$("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set("showLg",SHLG);applyShow()});applyShow();
-$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;store.set("colours",COLOURS);rdRedraw()});
+function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG)}
+tickBox("trShowT",SHTR,v=>{SHTR=v;store.set("showTr",v);applyShow()});
+tickBox("enShowT",SHEN,v=>{SHEN=v;store.set("showEn",v);applyShow()});
+tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow();
+tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
   csBind(csOpen("Settings · "+sec,csScript()+csAudio()+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
@@ -4286,15 +4296,15 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-qchip]"))qSetti
   document.addEventListener("click",e=>{if(sup){e.preventDefault();e.stopPropagation();sup=false}},true);
   document.addEventListener("contextmenu",e=>{if(icon(e.target.closest("button,a")))e.preventDefault()});
   addEventListener("scroll",hide,{passive:true})})();
-document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SCRIPT));
+pressed(document.querySelectorAll("#st button"),b=>b.dataset.s===SCRIPT);
 show(cur);
 
 /* translation switch + translation audio */
-function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}catch(e){}
-  document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===v));
+function setLang(v){LANG=v;store.set("lang",v)
+  pressed(document.querySelectorAll("#tl button"),b=>b.dataset.t===v);
   stopTr();rdRedraw();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
-document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
+pressed(document.querySelectorAll("#tl button"),b=>b.dataset.t===LANG);
 $("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}
   au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
 try{$("fullRec").value=$("rec").value}catch(e){}
@@ -4303,7 +4313,7 @@ show(cur);
 /* bookmarks, collections, sections */
 function renderChips(){
   $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Bookmarks &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;
-  document.querySelectorAll(".chips button[data-f]").forEach(b=>b.setAttribute("aria-pressed",F.has(b.dataset.f)));
+  pressed(document.querySelectorAll(".chips button[data-f]"),b=>F.has(b.dataset.f));
 }
 function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");
   if(mode!=="hadith"){const miss=[...new Set(BMS.map(b=>b.s))].filter(n=>!TEXTS[n]);if(miss.length)Promise.allSettled(miss.map(loadSurah)).then(()=>{if(location.hash==="#bookmarks")renderBmPage();else if(F.has("bm")&&HOME==="surah")renderBookmarks()})}
@@ -4393,7 +4403,7 @@ function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g
   el.addEventListener("input",e=>{if(e.target.id==="saQ")list()});
   el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),m=e.target.closest("[data-sm]");
     if(r){pick=+r.dataset.sa;mode="all";msg="";draw();return}
-    if(m){mode=m.dataset.sm;body.querySelectorAll("[data-sm]").forEach(x=>x.setAttribute("aria-pressed",x===m));body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
+    if(m){mode=m.dataset.sm;pressed(body.querySelectorAll("[data-sm]"),x=>x===m);body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
     if(e.target.closest("#saBack")){pick=0;draw();return}
     if(e.target.closest("#saGo"))add()});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add()});
@@ -4471,8 +4481,8 @@ $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}
   if(e.target.id==="colDel"){colAsk("Delete this collection?",`Delete the collection <b>${escH(col.name)}</b> (${colLeaves(col).length} item${colLeaves(col).length===1?"":"s"})? The surahs themselves are not touched.`,"Delete",()=>{if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()})}});
 document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
-  if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
-document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});
+  if(h&&h.note&&!sureTap(y,"Remove + note?"))return;HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();const [s,a]=x.dataset.unbm.split(":").map(Number);if(getNote(s,a)&&!sureTap(x,"Remove + note?"))return;toggleBM(s,a);bmRefresh()});
 function bmRefresh(){const h=location.hash;if(h==="#bookmarks")renderBmPage();else if(h==="#hadith-bookmarks")renderHadith();else renderList()}
 $("bmList").addEventListener("click",e=>{const y=e.target.closest("[data-unmbm]");if(y){e.preventDefault();const [p,s2]=y.dataset.unmbm.split(":").map(Number);store.set("mus-bm",musBms().filter(z=>!(z.p===p&&z.s===s2)));renderBmPage();return}});
 $("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]");if(!x)return;e.preventDefault();const s=dFav();s.delete(x.dataset.undua);store.set("dua-fav",[...s]);renderBmPage()});
@@ -4489,7 +4499,7 @@ $("intro").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dat
   if(e.target.checked)colAddSurah(c,n);else colDelSurah(c,n);saveCols();
   const k=COLS.filter(x=>x.s.includes(n)).length;$("colB").textContent="＋ Add to collection"+(k?` (in ${k})`:"")});
 /* ayah bookmark */
-$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,cur+1);show(cur)});
+$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
 function openNote(){$("noteTx").value=getNote(SUR,cur+1);$("notePanel").classList.remove("hide");$("noteDel").style.display=getNote(SUR,cur+1)?"":"none";$("noteTx").focus()}
 $("noteB").addEventListener("click",()=>{$("notePanel").classList.contains("hide")?openNote():$("notePanel").classList.add("hide")});
 $("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value);show(cur)});
@@ -4704,7 +4714,7 @@ async function bkExport(){
   const name=`quran-tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
   try{const f=new File([blob],name,{type:"application/json"});
     if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Quran Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  saveFile(blob,name);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;

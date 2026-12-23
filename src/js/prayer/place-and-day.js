@@ -57,15 +57,15 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
    <label style="margin-top:8px">Night (for midnight and the thirds) ends at<select id="nzNight"><option value="fajr"${S.night!=="sunrise"?" selected":""}>Fajr (default)</option><option value="sunrise"${S.night==="sunrise"?" selected":""}>Sunrise</option></select></label>
    <p style="margin:8px 0 4px"><b>Match your masjid</b> — add or remove minutes:</p>
    <div class="nzadj">${NZ_NAMES.map(([k,en])=>`<label>${en}<input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}"></label>`).join("")}</div>
-   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}
+   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${hjOpts()}</select></label>${hjGoogleHTML()}
    <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button> <span class="small" id="nzReloM" role="status"></span>`}</p>
    <p style="margin:6px 0 0">Times are calculated on your phone with adhan-js. Calculated times can differ from your masjid’s by a few minutes — use the adjustments above to match it.</p></details>
   <details class="panel small" id="nzMD"><summary><b>📅 This month’s timetable</b></summary><div id="nzMonth"></div></details>`;
   nzTick();refLinks($("nzEv"));refLinks($("nzFb"));nzPlaceBind(renderNamazTimes);document.querySelector(".nzset").addEventListener("toggle",e=>{NZ.setOpen=e.target.open});
-  $("nzMeth").onchange=e=>{const S=nzSet();S.method=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
-  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
+  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);nzDraw()};
+  $("nzNight").onchange=e=>{nzPut("night",e.target.value);nzDraw()};
+  $("nzHj").onchange=e=>{nzPut("hijri",+e.target.value);nzDraw()};
+  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{nzPut("adj",{...nzSet().adj,[i.dataset.nzadj]:Math.max(-30,Math.min(30,+i.value||0))});nzDraw()});
   const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");ldSay(m,t)};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;

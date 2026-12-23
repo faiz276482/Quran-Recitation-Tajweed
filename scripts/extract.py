@@ -1,7 +1,6 @@
 import re,json,subprocess,source
-import os as _os, tempfile as _tf
-ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
+import os as _os
+from source import ROOT, TMP
 
 s=source.read()
 def block(start,open_ch,close_ch):

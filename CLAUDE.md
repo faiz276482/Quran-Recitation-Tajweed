@@ -81,12 +81,15 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | **Anything that loads or works** | `ldSay(el, text)` (status line: text with “…” gets the ring, other text ends it), `ldLine`, `ldPage` (whole page / list), `ldOn` / `ldOff` (button), `busyStart` / `busyMedia` (pill at the top), `dlShow` / `dlRead` / `barSet` (download bar), `jovShow` / `jovPart` (full-screen card). **Owner's rule (2026-12-24): every wait shows one of these, never its own look and never nothing** | `src/js/app/loading.js` |
 | Start a worker; download a model in it | `workerOf(id…)`; `getBytes(cache, url, name, size)`, `keepFiles`, `errText` (never change the cache names or addresses: phones would download their models again) | `loading.js`; `src/workers/downloads.js` (`js-dl`, put in front of every worker) |
 | A new question to the checker worker | one entry in `ASK` (return the answer or throw) | `src/workers/checker-worker.js` |
-| Record the microphone | `recOpen(push)`, `recAdd`, `recPart`, `recStop`, `recDiag` | `src/js/checker/recorder.js` |
+| Record the microphone | `recBegin(say, push)` (loads the checker first), `recLoop`, `recNext`, `recAdd`, `recPart`, `recStop`, `recDiag`; loudness `rmsOf` | `src/js/checker/recorder.js` |
 | “Practise this word” | `drillWord` (Qurʾān), `drillPhrase`, `drillNote`, `drillToggle`, `drillShow` | `src/js/checker/hifz.js` |
 | The phone's location | `askLocation({say, age, fine, here})` | `src/js/app/location.js` |
 | A meaning-search page | `sr…(S)` (`srRun`, `srMore`, `srIndex`, `srStop`, `srMount`, `srHist…`, `srQuery`), S = `HSS` / `QSS` | `src/js/search/search-page.js` |
 | Home sheet, now-playing bar, guide cards | `hmSheet`, `nowBar`, `pilCards` / `pilBind` | `home/releases.js`, `dua/dua-player.js`, `guides/pillars.js` |
 | A hadith patch file | `hPatch(set, dir, out, book)` | `src/js/hadith/sources.js` |
+| Small things | `pressed(buttons, isOn)`, `sureTap(btn, msg)`, `tickBox`, `saveFile`, `nzPut(key, value)`; saved settings only through `store.get` / `store.set` | `src/js/app/helpers.js` |
+| Show one page and hide the others | `onlyView(id)`, list `TL_VIEWS` | `app/routes.js`, `tools/hijri.js` |
+| An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)` | `reader/full-surah.js` |
 | Keep saved files; redraw the reader | `keepData()`; `rdRedraw()` | `loading.js`; `reader/translation-audio.js` |
 
 Tests: `t118`, `t119` (every loading sign, with requests that never answer) (the panel is identical on every screen, and these pieces exist once in the source).

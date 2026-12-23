@@ -13,7 +13,7 @@ function hSettings(btn){const card=btn.closest(".hd"),bk=(card.querySelector("[d
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
     if(b){el.remove();setLang(b.dataset.v);hRefresh(card.id);return}
     });
-  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}el.remove();hRefresh(card.id)}})}
+  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER);el.remove();hRefresh(card.id)}})}
 $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
@@ -32,7 +32,7 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   if(t.id==="hssMore"){srMore(HSS,10);return}
   if(t.id==="hdGo"){const v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}location.hash=h;return}location.hash=`#hadith-${b}-${v}`;return}
   const hb=t.closest("[data-hbm]");if(hb){const [b,ns]=hb.dataset.hbm.split("|"),n=+ns,x=hbGet(b,n);
-    if(x){if(x.note&&!hb.dataset.sure){hb.dataset.sure=1;hb.textContent="Tap again — removes the note too";return}HBM=HBM.filter(y=>y!==x)}
+    if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
     saveHBM();hRefresh(hb.closest(".hd")&&hb.closest(".hd").id);return}
   const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd");let ed=card.querySelector(".hdnote");if(ed){ed.remove();return}
@@ -44,5 +44,5 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
     if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
   if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}}});
+$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER)}});
 $("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}if(e.target.id==="hdN"&&e.key==="Enter")$("hdGo").click()});

@@ -67,7 +67,7 @@ function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g
   el.addEventListener("input",e=>{if(e.target.id==="saQ")list()});
   el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),m=e.target.closest("[data-sm]");
     if(r){pick=+r.dataset.sa;mode="all";msg="";draw();return}
-    if(m){mode=m.dataset.sm;body.querySelectorAll("[data-sm]").forEach(x=>x.setAttribute("aria-pressed",x===m));body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
+    if(m){mode=m.dataset.sm;pressed(body.querySelectorAll("[data-sm]"),x=>x===m);body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
     if(e.target.closest("#saBack")){pick=0;draw();return}
     if(e.target.closest("#saGo"))add()});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add()});
@@ -145,8 +145,8 @@ $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}
   if(e.target.id==="colDel"){colAsk("Delete this collection?",`Delete the collection <b>${escH(col.name)}</b> (${colLeaves(col).length} item${colLeaves(col).length===1?"":"s"})? The surahs themselves are not touched.`,"Delete",()=>{if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()})}});
 document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
-  if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
-document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});
+  if(h&&h.note&&!sureTap(y,"Remove + note?"))return;HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();const [s,a]=x.dataset.unbm.split(":").map(Number);if(getNote(s,a)&&!sureTap(x,"Remove + note?"))return;toggleBM(s,a);bmRefresh()});
 function bmRefresh(){const h=location.hash;if(h==="#bookmarks")renderBmPage();else if(h==="#hadith-bookmarks")renderHadith();else renderList()}
 $("bmList").addEventListener("click",e=>{const y=e.target.closest("[data-unmbm]");if(y){e.preventDefault();const [p,s2]=y.dataset.unmbm.split(":").map(Number);store.set("mus-bm",musBms().filter(z=>!(z.p===p&&z.s===s2)));renderBmPage();return}});
 $("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]");if(!x)return;e.preventDefault();const s=dFav();s.delete(x.dataset.undua);store.set("dua-fav",[...s]);renderBmPage()});

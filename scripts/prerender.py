@@ -2,9 +2,8 @@
 Each page = the built index.html with its own title/description/canonical, a route that opens the right
 section, and the section's text in plain HTML (removed as soon as the app starts). Run after split.py + bump_version.py."""
 import json,re,os,html,subprocess,sys
-import os as _os, tempfile as _tf
-ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
-TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
+import os as _os
+from source import ROOT, TMP
 
 import source
 OUT=_os.path.join(ROOT,'site'); U='https://quran-recitation-tajweed.netlify.app'

@@ -21,7 +21,7 @@ function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remo
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  document.querySelectorAll("#hzBar .mswitch [data-hm]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hm==="end"?false:(x.dataset.hm==="read")===!!v)))}
+  pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
@@ -36,14 +36,10 @@ hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
 async function hzStart(){
-  if(!canRec){hzState("Recording needs Chrome on an https:// link");return}
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
   const push=d=>{if(!HZ.rec)return;const rms=recAdd(HZ,d,"hzLvl");
     HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000)};
-  hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  let mic;try{mic=await recOpen(push)}
-  catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const mic=await recBegin(hzState,push);if(!mic)return;
   try{au.pause()}catch(e){}
   HZ.mic=mic;HZ.rate=mic.rate;HZ.lvl=0;
   fullEnsure(from);HZ.vc=[];HZ.voiced=0;HZ.nf=0;HZ.anchorT=0;HZ.anchorV=0;HZ.shown=0;HZ.shownAy=-1;HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
@@ -52,7 +48,7 @@ async function hzStart(){
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
   HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
-  hzFocus();clearTimeout(HZ.timer);HZ.gap=250;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
+  hzFocus();recLoop(HZ,hzTick,250);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
 async function hzTick(final){recDiag(HZ,$("hzDiag"));
@@ -77,9 +73,7 @@ async function hzTick(final){recDiag(HZ,$("hzDiag"));
   let dsum=0,wsum=0;for(let k=0;k<take;k++){const w=W[k];if(w.t){if(w.word){dsum+=Math.min(1.5,Math.max(0.05,w.t[1]-w.t[0]));wsum+=rdW({w:w.word},true)}lastEnd=w.t[1];if(DEVM)devLag("hifz",(performance.now()-HZ.t0)/1000-(HZ.cut/16000+w.t[1]))}hzSet(ay,start+k,"pend","")}
   if(dsum>0&&wsum>0){const s=dsum/wsum;HZ.spw=Math.min(0.3,Math.max(0.04,HZ.spw?0.6*HZ.spw+0.4*s:s))}
   if(take>0&&lastEnd!=null){HZ.anchorT=HZ.cut/16000+lastEnd;HZ.anchorV=hzVAt(HZ.anchorT);
-    const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!finished?r.next[0]:null);
-    if(finished&&pauseAt!=null)HZ.cut=pauseAt;
-    else{const at=finished?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));HZ.cut+=Math.round(at*16000)}}
+    if(finished&&pauseAt!=null)HZ.cut=pauseAt;else HZ.cut+=Math.round(recNext(W,take,finished,r,lastEnd,dur)*16000)}
   if(take>0)HZ.w+=take;
   if(finished){const el=$("fa"+ay);el&&el.querySelector(".hwe")&&el.querySelector(".hwe").classList.add("rev");
     HZ.ay++;HZ.w=0;
@@ -89,13 +83,11 @@ async function hzTick(final){recDiag(HZ,$("hzDiag"));
   else if(take===0&&dur>22){HZ.cut=Math.max(HZ.cut,HZ.len-16000*6);hzState(`Listening — āyah ${HZ.ay+1}`,"Couldn’t match the last part to the next word. Continue from the next hidden word, or tap 💡 Hint.")}
 }
 /* was something recited since sample a (≥0.35 s of voice), followed by a pause (≥0.4 s quiet)? On Stop the pause isn't needed. */
-function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const e=rmsOf(hzSegRange(a,a+n*F),F,2);
   const mx=Math.max(...e);if(mx<0.01)return false;const thr=Math.max(0.006,mx*0.25),voiced=e.filter(x=>x>=thr).length*0.02;
   if(voiced<0.35)return false;if(final)return true;return e.slice(-20).every(x=>x<thr)}
 /* the quietest stretch (the breath between āyāt) inside [a,b): returns its middle sample, or null */
-function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=seg[j]*seg[j];e.push(Math.sqrt(s/F))}
+function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const e=rmsOf(hzSegRange(a,a+n*F),F);
   const sorted=[...e].sort((x,y)=>x-y),med=sorted[Math.floor(n/2)],thr=Math.max(0.006,Math.min(0.03,med*0.35));
   // the FIRST quiet stretch of at least 0.15 s after the āyah's last word — not the longest one, which may lie inside the next āyah
   let run=0;for(let i=0;i<=n;i++){if(i<n&&e[i]<thr)run++;else{if(run>=8)return a+(i-run+Math.floor(run/2))*F;run=0}}
@@ -141,7 +133,7 @@ function hzAskContinue(first){const old=$("hzCont");if(old)old.remove();const do
   document.body.appendChild(el);el.querySelector(".hzcgo").focus()}
 function hzEnding(msg){HZ.ending={msg,t:performance.now()};HZ.gap=300;hzState("Finish the word — stopping when you pause…","")}
 function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);if(n<Math.ceil(sec*50)+10)return false;
-  const seg=hzSegRange(HZ.len-n*F,HZ.len),e=[];for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+  const e=rmsOf(hzSegRange(HZ.len-n*F,HZ.len),F,2);
   const thr=Math.max(0.006,Math.max(...e)*0.2);return e.slice(-Math.ceil(sec*50)).every(x=>x<thr)}
 /* after Stop: the whole recording is checked in one pass (see judge_many) */
 async function hzJudgeAll(){

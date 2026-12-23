@@ -14,10 +14,10 @@ const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">$
 
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}
 let FULLSEC=-1;
-let SCRIPT=(()=>{try{return JSON.parse(localStorage.getItem("script"))||"madani"}catch(e){return "madani"}})();
+let SCRIPT=store.get("script")||"madani";
 const IPK_MARKS={"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
 const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
-let TZON=(()=>{try{return JSON.parse(localStorage.getItem("tanzil"))===true}catch(e){return false}})();
-let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return v===null?true:v}catch(e){return true}})();
+let TZON=store.get("tanzil")===true;
+let COLOURS=store.get("colours")!==false;
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}

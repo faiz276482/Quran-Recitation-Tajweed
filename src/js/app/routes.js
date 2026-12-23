@@ -1,29 +1,27 @@
+/* show one view and hide all the others (TL_VIEWS); "" = hide them all */
+function onlyView(id){TL_VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==id))}
 function route(){
   const m=location.hash.match(/^#surah-(\d+)(?:-(\d+))?$/),n=m?+m[1]:0,s=SURAHS[n-1],goA=m&&m[2]?+m[2]:0;
   try{stopAll()}catch(e){}
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
-  {const h=location.hash||"#home",MN=h==="#home"||h==="#",BV=h==="#bookmarks",SV=h.startsWith("#soon-"),QV=h==="#qibla",NV=h==="#namaz"||h.startsWith("#namaz-"),DV=h==="#dua"||h.startsWith("#dua-"),ZV=h==="#zakat";$("zakatView").classList.toggle("hide",!ZV);
-   if(ZV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderZakat();refLinks($("zakatView"));return}
-   $("namazView").classList.toggle("hide",!NV);$("duaView").classList.toggle("hide",!DV);
-   if(DV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView"].forEach(i=>$(i).classList.add("hide"));renderDua();refLinks($("duaView"));return}
-   if(NV&&h.startsWith("#namaz-"))NZ.tab=h.slice(7);
-   if(NV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderNamaz();return}
-   $("menuView").classList.toggle("hide",!MN);$("bmView").classList.toggle("hide",!BV);$("soonView").classList.toggle("hide",!SV);$("qiblaView").classList.toggle("hide",!QV);
-   if(QV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderQibla();return}
-   if(MN||BV||SV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-     if(MN){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
-     if(BV){$("bmQ").value="";renderBmPage()}if(SV)renderSoon(h.slice(6));return}}
-  const SRCP=location.hash==="#sources";$("sources").classList.toggle("hide",!SRCP);
-  if(SRCP){["home","surahView","learn","hadithView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);return}
-  const HD=location.hash.startsWith("#hadith");$("hadithView").classList.toggle("hide",!HD);
-  if(HD){$("home").classList.add("hide");$("surahView").classList.add("hide");$("learn").classList.add("hide");renderHadith();return}
-  const LRN=location.hash==="#learn";$("learn").classList.toggle("hide",!LRN);
-  if(LRN){$("home").classList.add("hide");$("surahView").classList.add("hide");scrollTo(0,0);return}
-  if(!s){if(location.hash!=="#quran"&&!/^#surah-/.test(location.hash)){location.replace("#home");return}$("home").classList.remove("hide");$("surahView").classList.add("hide");renderList();return}
+  const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=h==="#zakat"?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"
+    :h==="#sources"?"sources":h.startsWith("#hadith")?"hadithView":h==="#learn"?"learn":s?"surahView":h==="#quran"||/^#surah-/.test(h)?"home":"";
+  if(!V){location.replace("#home");return}
+  onlyView(V);
+  if(V==="zakatView"){scrollTo(0,0);renderZakat();refLinks($(V));return}
+  if(V==="duaView"){renderDua();refLinks($(V));return}
+  if(V==="hadithView"){renderHadith();return}
+  if(V==="home"){renderList();return}
+  if(V!=="surahView"){scrollTo(0,0);
+    if(V==="namazView"){if(h.startsWith("#namaz-"))NZ.tab=h.slice(7);renderNamaz()}
+    else if(V==="qiblaView")renderQibla();
+    else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
+    else if(V==="bmView"){$("bmQ").value="";renderBmPage()}
+    else if(V==="soonView")renderSoon(h.slice(6));
+    return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
-  $("home").classList.add("hide");$("surahView").classList.remove("hide");
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${escH(t)}</h1><p class="meta">${num}. ${escH(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${escH(ar)}</span></div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];

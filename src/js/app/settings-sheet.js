@@ -32,5 +32,5 @@ const csAudio=()=>csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Transl
 function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmode,t:setLang,ut:setUrTr,ua:setUrAu,...own};csBindAudio(el);fsBind(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button"),g=b&&b.parentNode.dataset.csg;if(!set[g])return;
     if(fullOn&&(g==="t"||g==="ut"||g==="ua"))stopFull();
-    csKeep(card,()=>set[g](b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));after&&after(g)});
+    csKeep(card,()=>set[g](b.dataset.v));pressed(b.parentNode.querySelectorAll("button"),x=>x===b);after&&after(g)});
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(c)csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))});after&&after("")})}
