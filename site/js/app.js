@@ -24,6 +24,31 @@ function surahJuz(n){const a=juzOf(gid(n,1)),b=juzOf(gid(n,SURAHS[n-1][4]));retu
 function qariUrls(s,a,rec=$("rec").value){return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${gid(s,a)}.mp3`]}
 /* the same, then al-ʿAfāsī if the chosen qari can't be loaded */
 const cpUrls=(s,a)=>[...qariUrls(s,a),`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${gid(s,a)}.mp3`];
+/* the ONE way to play a recording (reader, Full surah, Muṣḥaf, collections, Bismillāh, translations, duʿāʾ, āyah search, hifz).
+   Tries the addresses us one after another on the player m until one plays ("api:…" = ask that page for the address first).
+     load(u, k)     address number k is being tried          started(u, k)  it plays
+     done()         played to the end (return true to stay in charge, for a repeat)      fail(e)  none could be played
+   Returns a function that lets go of the player (it does not pause it). Setting m.onerror = null lets go too.
+   Pausing while it still loads is NOT a failure: it stays paused and m.play() carries on. */
+function playClip(m,us,{load,started,done,fail}={}){let k=0,off=false,own=null;
+  const free=()=>{off=true;if(own&&m.onerror===own)m.onerror=m.onended=m.onplaying=null},lost=e=>{free();fail&&fail(e)};
+  const next=async()=>{if(off)return;if(k>=us.length)return lost();
+    const my=++k;let u=us[my-1],told=false;
+    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off||my!==k)return;if(!u)return next()}
+    const mine=()=>!off&&my===k&&m.onerror===again,go=()=>{if(told||!mine())return;told=true;started&&started(u,my-1)},
+      again=e=>{if(!mine()||e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError")lost(e);else next()};
+    own=m.onerror=again;m.onplaying=go;m.onended=()=>{if(mine()&&!(done&&done()))if(m.onerror===again)free()};
+    m.src=u;load&&load(u,my-1);m.play().then(go,again)};
+  next();return free}
+/* a short note at the bottom of the screen about the audio (it goes away by itself) */
+function audNote(t){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
+  e.textContent=t;clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
+/* why no address could be played */
+const audFail=e=>e&&e.name==="NotAllowedError"?"Your browser blocked the sound. Tap play again.":navigator.onLine===false?"You are offline. Recitation audio needs the internet.":"The audio couldn’t load. Check your internet and try again.";
+/* cpUrls: number 2 is al-ʿAfāsī, played when the chosen qari can't be loaded; always say so */
+const AUD_OTHER="This qari’s recording couldn’t load, so al-ʿAfāsī plays instead.",audOther=(u,k)=>{if(k===2)audNote(AUD_OTHER)};
+/* stop the reader's qari player and whatever waited on it */
+function auStop(){au.onended=au.onerror=au.onplaying=null;au.pause();try{if(fpHeld==="au")fpHeld=null}catch(e){}}
 /* buttons used on more than one screen */
 const SAY_LBL={ar:"Arabic",ur:"اردو",en:"English"};
 /* 🔊 read this card aloud (hadith, duʿāʾ): handled by hSay */
@@ -115,35 +140,34 @@ const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especiall
 /* reading a text aloud with its highlight, shared by the reader, the Muṣḥaf and the āyah search */
 /* play one clip from the first address that works. el() = the text on screen: tinted while it plays, and the word moves if `same`
    (the clip reads the words shown). Returns a function that stops it (done is then not called). */
-function playUrls(media,us,{el,same=true,ar=false,done,fail}){let k=0,off=false;
-  const fin=()=>{off=true;media.onended=media.onerror=null;rdClear();done&&done()};
-  const next=async()=>{if(off)return;if(k>=us.length){fail&&fail();return fin()}
-    const my=++k,again=()=>{if(my===k)next()};let u=us[my-1];
-    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off)return;if(!u)return again()}
-    media.onerror=again;media.onended=()=>{if(!off)fin()};media.src=u;
-    media.play().then(()=>{if(off||my!==k)return;const e=el&&el();if(same)rdFollowMedia(media,e,ar,ar?0.25:0.3,ar?0.35:0.3,ar?u:"");else{rdClear();rdBox(e)}}).catch(again)};
-  next();return ()=>{off=true;media.onended=media.onerror=null;media.pause();rdClear()}}
+function playUrls(media,us,{el,same=true,ar=false,done,fail}){
+  const end=()=>{rdClear();done&&done()},free=playClip(media,us,{load:ar?audOther:null,done:end,fail:e=>{fail&&fail(e);end()},
+    started:u=>{const e=el&&el();if(same)rdFollowMedia(media,e,ar,ar?0.25:0.3,ar?0.35:0.3,ar?u:"");else{rdClear();rdBox(e)}}});
+  return ()=>{free();media.pause();rdClear()}}
 /* does the phone's own voice read the Urdu translation? (Settings → Urdu translation audio, and the phone has an Urdu voice) */
 const urVoice=()=>LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length>0;
 let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 /* the phone's Urdu voice reads `raw`, the text of el(). It is read in short parts, so the word lines up again at each part. Many Urdu
    voices never report the word they are on (no boundary events): then the word is worked out from the time, the word lengths and the
-   speed measured on the parts already read. Returns a function that stops it. */
-function urSpeak(raw,el,done,started){const t=raw.replace(/[()]/g," ");let off=false,n=0,told=false;   /* same length as the text on screen: the word positions must match */
+   speed measured on the parts already read. rate() = the speed chosen in the player, used from the next part on.
+   Returns a function that stops it; its .hold() pauses and .go() carries on from the start of the part it was in (phones cannot pause
+   their voice reliably). */
+function urSpeak(raw,el,done,started,rate=()=>1){const t=raw.replace(/[()]/g," ");let off=false,n=0,told=false,run=0;   /* same length as the text on screen: the word positions must match */
   const end=()=>{if(off)return;off=true;rdClear();done&&done()};
-  if(!t.trim()){setTimeout(end,0);return ()=>{off=true}}
+  const stop=()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}};stop.hold=stop.go=()=>{};
+  if(!t.trim()){setTimeout(end,0);return stop}
   const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false),at=w=>{const e=el();if(e&&w)rdSet("rdw",e,w.s,w.e)};
   const say=()=>{if(off)return;if(n>=parts.length){end();return}
-    const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
-    const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
-    u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
-    u.onstart=()=>{if(off)return;started&&started();t0=performance.now();follow()};
-    u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
+    const me=++run,dead=()=>off||me!==run,r=rate(),P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
+    const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(dead()||told)return;at(rdAt(toks,false,sec()*TR_SPEED*r/W));RD.raf=requestAnimationFrame(follow)};
+    u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95*r;
+    u.onstart=()=>{if(dead())return;started&&started();t0=performance.now();follow()};
+    u.onboundary=ev=>{if(dead()||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
       at(toks.find(x=>x.e>P.s+ev.charIndex))};
-    u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
-    u.onerror=end;speechSynthesis.speak(u)};
+    u.onend=()=>{if(dead())return;cancelAnimationFrame(RD.raf);const k=t0?W/sec()/r:0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
+    u.onerror=()=>{if(!dead())end()};speechSynthesis.speak(u)};
   rdClear();rdBox(el());try{speechSynthesis.cancel()}catch(e){}say();
-  return ()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}}}
+  stop.hold=()=>{run++;n=Math.max(0,n-1);cancelAnimationFrame(RD.raf);try{speechSynthesis.cancel()}catch(e){}};stop.go=say;return stop}
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
@@ -169,17 +193,16 @@ const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false}
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
 function bismNeeded(s){return s!==1&&s!==9}
-function bismPlay(then){const us=cpUrls(1,1),t=++BQ.tok;BQ.on=true;let k=0;
-  const fin=()=>{if(t!==BQ.tok)return;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{fpUpdate()}catch(e){}then()};
-  const next=()=>{if(t!==BQ.tok)return;if(k>=us.length){fin();return}const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
-  cpa.onended=fin;try{fpUpdate()}catch(e){}next()}
+function bismPlay(then){const t=++BQ.tok;BQ.on=true;
+  const fin=()=>{if(t!==BQ.tok)return;BQ.on=false;try{fpUpdate()}catch(e){}then()};
+  playClip(cpa,cpUrls(1,1),{done:fin,fail:fin});try{fpUpdate()}catch(e){}}
 function bismCancel(){if(!BQ.on)return;BQ.tok++;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}try{setPlay(false);fpHeld=null;fpUpdate()}catch(e){}}
 const ta=new Audio();let taStop=null;busyMedia(ta,"Loading translation audio…",()=>[$("trB")]);
 function trAudioUrls(n,S=SUR,lg=LANG){const g=gid(S,n),s3=String(S).padStart(3,"0")+String(n).padStart(3,"0");
   return lg==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
-function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
-const TRT={ok:false,say:false};const trOn=()=>!ta.paused||TRT.say;   // say: the phone's voice is reading (ta stays paused then)
+function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();try{if(fpHeld==="ta")fpHeld=null}catch(e){}if(taStop){const f=taStop;taStop=null;f()}}
+const TRT={ok:false,say:false,held:false,ctl:null};const trOn=()=>!ta.paused||TRT.say;   // say: the phone's voice is reading (ta stays paused then); held: paused in the player; ctl: its stop / hold / go (urSpeak)
 const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
 /* the translation text on screen for āyah i (the muṣḥaf shows none: there the āyah itself stays marked) */
 function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p.en"):view==="ayah"?$("en"):null}
@@ -187,10 +210,10 @@ function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p
    (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
 function playTranslation(i,done){
-  stopTr();TRT.ok=false;const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=false;done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
-  if(urVoice()){TRT.say=true;const stop=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true});taStop=()=>{TRT.say=false;stop()};return}
+  stopTr();TRT.ok=false;if(CP.on)cpStop();const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=TRT.held=false;setTimeout(fpUpdate,0);done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
+  if(urVoice()){TRT.say=true;const c=TRT.ctl=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true},()=>fpRate);taStop=()=>{TRT.say=TRT.held=false;c();setTimeout(fpUpdate,0)};fpUpdate();return}
   if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
-  taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:()=>msg("Translation audio couldn't load.")})}
+  taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:e=>{msg(audFail(e));if(view!=="ayah")audNote(audFail(e))}})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
 let HOME=store.get("home-mode")||"surah";
 let BMS=store.get("bookmarks")||[];
@@ -242,7 +265,7 @@ function show(i){
   const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
   $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
-  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
+  auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
@@ -336,27 +359,26 @@ const setPlay=p=>$("playB").textContent=p?"❚❚ Pause":"▶ Listen";
 $("rec").value=store.get("fatiha-rec")||"Alafasy_128kbps";if(!$("rec").value)$("rec").value="Alafasy_128kbps";
 $("rec").addEventListener("change",()=>{store.set("fatiha-rec",$("rec").value);au.pause();au.removeAttribute("src");setPlay(false)});
 const ALT={Husary_128kbps:"ar.husary",Husary_Muallim_128kbps:"ar.husarymujawwad",Alafasy_128kbps:"ar.alafasy",Abdul_Basit_Murattal_192kbps:"ar.abdulbasitmurattal","Abdurrahmaan_As-Sudais_192kbps":"ar.abdurrahmaansudais","Saood_ash-Shuraym_128kbps":"ar.saoodshuraym",Maher_AlMuaiqly_64kbps:"ar.mahermuaiqly",Hudhaify_128kbps:"ar.hudhaify",Muhammad_Ayyoub_128kbps:"ar.muhammadayyoub",Minshawy_Murattal_128kbps:"ar.minshawi",Minshawy_Mujawwad_192kbps:"ar.minshawimujawwad","Abu_Bakr_Ash-Shaatree_128kbps":"ar.shaatree"};
-let srcs=[],si=0,tok=0;
-function failSrc(k){if(k!==tok)return;si++;tryPlay()}
-function tryPlay(){
-  if(si>=srcs.length){$("audioMsg").textContent="Audio couldn't load. If you opened this inside the Claude app or a file viewer, open it in Chrome instead (see the yellow note at the top).";setPlay(false);return}
-  const k=++tok;au.dataset.k=k;if(si===2)$("audioMsg").textContent=`This qari's recording couldn't load — playing al-ʿAfāsī instead.`;
-  au.src=srcs[si];au.play().catch(err=>{if(err&&err.name==="NotAllowedError"){$("audioMsg").textContent="Playback was blocked by this viewer — open the file in Chrome."}else failSrc(k)});
-}
+/* the āyah on the card: the qari, then (Listen plays: both) the translation, then repeat / the next āyah / stop */
+let ayUrl="";   /* the address ▶ Listen last played: tapping it again after a pause carries on there */
+function ayPlay(){const M=$("audioMsg");ldSay(M,"Loading recitation…");
+  playClip(au,cpUrls(SUR,cur+1),{load:(u,k)=>{ayUrl=u;if(k===2)M.textContent=AUD_OTHER},started:(u,k)=>{if(k!==2)M.textContent=""},
+    fail:e=>{M.textContent=audFail(e);setPlay(false)},
+    done:()=>{rdClear();const then=()=>{if($("loop").checked){au.currentTime=0;au.play().catch(()=>{})}else if(!nextAuto())setPlay(false)};
+      if(LMODE==="both"){setPlay(true);playTranslation(cur,then)}else then();return true}})}
 $("playB").addEventListener("click",()=>{
+  if(TRT.held||fpHeld==="ta"){$("fpPause").click();return}   /* translation paused in the player: carry on */
   if(trOn()){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
     playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
-  if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
+  if(au.getAttribute("src")&&ayUrl===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play().catch(()=>{});return}
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
-  const n=cur+1;
-  srcs=cpUrls(SUR,n);
-  si=0;ldSay($("audioMsg"),"Loading recitation…");tryPlay();
+  ayPlay();
 });
-au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;
+au.addEventListener("playing",()=>{setPlay(true);if(typeof view!=="undefined"&&view==="full")return;
   /* the muṣḥaf follows the word on its own page (only with Focus on); never on the hidden āyah-by-āyah text */
   if(typeof view!=="undefined"&&view==="mus"){const m=fullIdx>=0&&musFocus()?$("ma"+fullIdx):null;if(m)rdFollowMedia(au,m,true,0.25,0.35,au.currentSrc||au.src);else rdClear();return}
   rdFollowMedia(au,$("ar"),true,0.25,0.35,au.currentSrc||au.src)});
@@ -364,10 +386,6 @@ au.addEventListener("play",()=>{if(CP.on)cpStop()});ta.addEventListener("play",(
 au.addEventListener("pause",()=>setPlay(false));ta.addEventListener("playing",()=>setPlay(true));ta.addEventListener("ended",()=>setTimeout(()=>{if(au.paused&&ta.paused)setPlay(false)},0));
 /* "keep playing to the end of the surah": after this āyah (and its translation, if chosen) go on to the next one */
 function nextAuto(){if(!$("contPlay").checked||cur>=AY.length-1)return false;show(cur+1);$("card").scrollIntoView({behavior:"smooth",block:"start"});$("playB").click();return true}
-au.addEventListener("ended",()=>{rdClear();if(typeof view!=="undefined"&&view!=="ayah")return;   /* full surah and muṣḥaf: playAyah goes on by itself */
-  const done=()=>{if($("loop").checked){au.currentTime=0;au.play()}else if(!nextAuto())setPlay(false)};
-  if(LMODE==="both"){setPlay(true);playTranslation(cur,done)}else done()});
-au.addEventListener("error",()=>{if(au.getAttribute("src")&&srcs.length)failSrc(+au.dataset.k)});
 
 /* recording -> server */
 let mr=null,chunks=[],stream=null,lastBlob=null,live=false,result=null,lastPCM=null;
@@ -620,7 +638,7 @@ $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)deta
 /* word-by-word compare: qari vs you */
 let actx=null,curSrc=null;const qari={};
 function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}
-function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
+function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;auStop();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
 async function qariFor(n){
@@ -645,7 +663,7 @@ function playApprox(q,i){return new Promise(res=>{
   const go=()=>{const d=au.duration,lead=0.25,body=Math.max(0.5,d-lead-0.3),[a,b]=q.f[i];
     const t0=Math.max(0,lead+a*body-0.15),t1=lead+b*body+0.15;au.currentTime=t0;au.play().catch(()=>res());
     const tick=()=>{if(au.paused)return res();if(au.currentTime>=t1){au.pause();return res()}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
-  if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
+  au.onended=au.onerror=null;if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
 })}
 async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");ldSay(st,"Loading qari…");ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
@@ -1460,9 +1478,9 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
   .replace(/رض[ىي]\s+الله\s+عن(هما|هم|ها|ه)/g,(m,p)=>"رَضِيَ اللّٰهُ "+({"ه":"عَنْهُ","ها":"عَنْهَا","هما":"عَنْهُمَا","هم":"عَنْهُمْ"}[p]))
   .replace(/لَّهُمَّ/g,"لّٰهُمَّ").replace(/لَّه([ُِ]?)(?=[^ء-ْٰ]|$)/g,"لّٰه$1").replace(/(^|\s)ح(?=\s)/g,"$1")}
 /* a real recorded recitation of the duʿāʾ (when its wording matches the text shown exactly) */
-function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio());a.src=url;a.onended=()=>{if(tok===TTS.tok)ttsStop()};
-  a.onerror=()=>{if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");(ttsUsePiper()?piperSay:((b,c,e)=>phoneSay(b,c,"ar",e)))(btn,card,el)};
-  a.play().then(()=>{if(tok===TTS.tok){ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}}).catch(()=>a.onerror())}
+function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
+  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}),done:mine(ttsStop),
+    fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();try{TTS.au&&TTS.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";card.querySelector(".hdplay").after(el)}
@@ -2417,9 +2435,10 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
-    a.src=qariUrls(s,ay)[0];a.onended=()=>{rdClear();next()};a.onerror=next;
-    const at=(i-1)%list.length;a.play().then(()=>{if(tok!==DQP.tok)return;try{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,a.src)}catch(e){}}).catch(next)};next()}
-function dQuranStop(){DQP.tok++;rdClear();try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+    const at=(i-1)%list.length;
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+      started:u=>{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(tok===DQP.tok&&els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u)}})};next()}
+function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=0;
@@ -3819,15 +3838,14 @@ function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
   stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
-function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
-function playAyah(i,cont,pre){
-  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
-  if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
-  srcs=[];const us=qariUrls(SUR,i+1);let k=0;mark(i);
-  let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
-  const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
-  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
-  tryU();const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");rdFollowMedia(au,pe,true,0.25,0.35,au.src);
+function stopFull(){bismCancel();fullOn=false;rdClear();auStop();try{stopTr()}catch(e){}mark(-1);setPlay(false);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
+/* one āyah in Full surah / Muṣḥaf (cont = go on to the end of the surah) */
+function playAyah(i,cont,pre){const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};
+  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);auStop();bismPlay(()=>playAyah(i,cont));return}
+  if(LMODE==="tr"){mark(i);auStop();playTranslation(i,()=>{if(trPlayed())go();else if(cont)stopFull()});return}
+  mark(i);const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");
+  playClip(au,cpUrls(SUR,i+1),{load:(u,k)=>{audOther(u,k);rdFollowMedia(au,pe,true,0.25,0.35,u)},fail:e=>{stopFull();audNote(audFail(e))},
+    done:()=>{rdClear();if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()}});
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
@@ -3849,10 +3867,11 @@ setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change
 let fpHeld=null;
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
-function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused,show=playing||fpHeld||fullOn||CP.on||BQ.on;
+function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
   $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fpHeld=null});
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0));cpa.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
 /* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
@@ -3864,7 +3883,7 @@ $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
 let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=!TRT.say&&isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});
@@ -3874,11 +3893,12 @@ const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
 $("fpPause").addEventListener("click",()=>{
   if(CP.on||BQ.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
-  if(!ta.paused){ta.pause();fpHeld="ta"}else if(!au.paused){au.pause();fpHeld="au"}
-  else if(fpHeld==="ta"){fpHeld=null;ta.play()}else if(fpHeld==="au"){fpHeld=null;au.play()}
+  if(TRT.say){TRT.held=!TRT.held;if(TRT.held)TRT.ctl.hold();else TRT.ctl.go();setPlay(!TRT.held);fpUpdate();return}   // the phone’s voice
+  if(!ta.paused){ta.pause();fpHeld="ta";setPlay(false)}else if(!au.paused){au.pause();fpHeld="au"}
+  else if(fpHeld==="ta"){fpHeld=null;ta.play().catch(()=>{})}else if(fpHeld==="au"){fpHeld=null;au.play().catch(()=>{})}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
-$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
+$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{auStop();try{stopTr()}catch(e){}setPlay(false);$("trB").textContent="▶ Translation"}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
 $("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true,true)});
 $("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
 [$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
@@ -4004,11 +4024,8 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;ldSay(st,"Loading qari…");
-      let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
-      const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
-        const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
-      tryU()})}
+    else await new Promise(res=>{ldSay(st,"Loading qari…");const end=()=>{au.removeEventListener("pause",end);res()};au.addEventListener("pause",end);   // stopped from anywhere
+      playClip(au,cpUrls(SUR,ay+1),{started:(u,k)=>{ldOff(btn);st.textContent=k===2?AUD_OTHER:""},done:end,fail:e=>{st.textContent=audFail(e);end()}})})}
   finally{if(hzAyOn===btn)hzAyStop()}}
 /* flags the model is known to be weak on (tested with three professional qaris): a tanwīn/nūn merged into lām and its shadda — shown as unsure, not as a mistake */
 function hzSoft(notes){const n=notes||[];return n.length>0&&n.every(x=>/idgham: the nun was pronounced|shadda on ل was not pronounced|pronounced ن instead of م/.test(x))}
@@ -4460,15 +4477,13 @@ function cpStart(col,fromU){const plan=colPlan(col);if(!col||!plan.length)return
   CP.on=true;CP.col=col.id;CP.items=plan;CP.i=Math.max(0,fromU?plan.findIndex(x=>x.u===fromU||x.gu===fromU):0);CP.r=1;CP.a=colStart(CP.items[CP.i]);CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
 function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
-const a=CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
-  const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
-    const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
-  cpa.onended=()=>{if(tok!==CP.tok)return;
+  const tok=++CP.tok;cpMark();
+  playClip(cpa,cpUrls(it.s,CP.a),{load:audOther,fail:e=>{cpStop();cpMsg(audFail(e))},done:()=>{if(tok!==CP.tok)return;
     if(CP.a<colEnd(it)){CP.a++}
     else if(CP.r<it.r){CP.r++;CP.a=colStart(it)}
     else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=colStart(n)}
-    cpPlay()};
-  fpUpdate();next()}
+    cpPlay()}});
+  fpUpdate()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
 document.addEventListener("change",e=>{if(e.target.id!=="cpRec")return;$("rec").value=e.target.value;store.set("fatiha-rec",$("rec").value);$("rec").dispatchEvent(new Event("change"));if(CP.on)cpPlay()});
 /* add one āyah to a collection (📁 on the āyah) */

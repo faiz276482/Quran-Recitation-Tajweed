@@ -20,9 +20,9 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
   .replace(/رض[ىي]\s+الله\s+عن(هما|هم|ها|ه)/g,(m,p)=>"رَضِيَ اللّٰهُ "+({"ه":"عَنْهُ","ها":"عَنْهَا","هما":"عَنْهُمَا","هم":"عَنْهُمْ"}[p]))
   .replace(/لَّهُمَّ/g,"لّٰهُمَّ").replace(/لَّه([ُِ]?)(?=[^ء-ْٰ]|$)/g,"لّٰه$1").replace(/(^|\s)ح(?=\s)/g,"$1")}
 /* a real recorded recitation of the duʿāʾ (when its wording matches the text shown exactly) */
-function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio());a.src=url;a.onended=()=>{if(tok===TTS.tok)ttsStop()};
-  a.onerror=()=>{if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");(ttsUsePiper()?piperSay:((b,c,e)=>phoneSay(b,c,"ar",e)))(btn,card,el)};
-  a.play().then(()=>{if(tok===TTS.tok){ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}}).catch(()=>a.onerror())}
+function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
+  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}),done:mine(ttsStop),
+    fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();try{TTS.au&&TTS.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";card.querySelector(".hdplay").after(el)}

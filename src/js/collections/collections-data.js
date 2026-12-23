@@ -44,7 +44,7 @@ function show(i){
   const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
   $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
-  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
+  auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}

@@ -43,9 +43,10 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
-    a.src=qariUrls(s,ay)[0];a.onended=()=>{rdClear();next()};a.onerror=next;
-    const at=(i-1)%list.length;a.play().then(()=>{if(tok!==DQP.tok)return;try{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,a.src)}catch(e){}}).catch(next)};next()}
-function dQuranStop(){DQP.tok++;rdClear();try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+    const at=(i-1)%list.length;
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+      started:u=>{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(tok===DQP.tok&&els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u)}})};next()}
+function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=0;

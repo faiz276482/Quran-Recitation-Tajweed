@@ -75,7 +75,8 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | The audio panel (Listen plays, qari, translation, Urdu translation, Urdu audio) | `csAudio()`: the SAME panel wherever an āyah can be played; a new audio choice goes in it, so every screen gets it | same |
 | Other rows | `csRow`, `csGrp`, `csChk`, `csScript`, `csQari` / `qariOpts`, `csVoice` / `ttsOpts`, `fsRow` | same (`fsRow`: `reader/text-size.js`) |
 | The address of a qari's recording | `qariUrls(s, a, rec)`, `cpUrls(s, a)` (+ al-ʿAfāsī as a last resort) | `src/js/audio/qari-urls.js` |
-| Play a translation with its highlight | `playUrls(media, urls, {el, same, ar, done, fail})` (recording), `urVoice()` + `urSpeak(text, el, done, started)` (phone's Urdu voice); both return a stop function | `src/js/audio/translation-voice.js` |
+| **Play any recording** | `playClip(player, addresses, {load, started, done, fail})`: tries each address, never treats a pause as a failure; `audNote(text)` + `audFail(e)` say why nothing plays (never fail silently), `audOther` says when al-ʿAfāsī replaces the chosen qari, `auStop()` stops the reader's qari | `src/js/audio/play-clip.js` |
+| Play a translation with its highlight | `playUrls(media, urls, {el, same, ar, done, fail})` (recording), `urVoice()` + `urSpeak(text, el, done, started)` (phone's Urdu voice); both return a stop function; `urSpeak`'s also has `.hold()` / `.go()` for Pause / Resume in the floating player (`TRT.say` / `TRT.held` / `TRT.ctl`) | `src/js/audio/translation-voice.js` |
 | 🔊 Arabic / اردو / English, ▶ Qari / You | `sayBtn(lang)`, `cmpBtns(key, extra, mine)` | `src/js/audio/play-buttons.js` |
 | Share | `shareIt({title, text, url})` (phone's share menu, else `shareSheet`) | `src/js/app/share.js` |
 | **Anything that loads or works** | `ldSay(el, text)` (status line: text with “…” gets the ring, other text ends it), `ldLine`, `ldPage` (whole page / list), `ldOn` / `ldOff` (button), `busyStart` / `busyMedia` (pill at the top), `dlShow` / `dlRead` / `barSet` (download bar), `jovShow` / `jovPart` (full-screen card). **Owner's rule (2026-12-24): every wait shows one of these, never its own look and never nothing** | `src/js/app/loading.js` |
@@ -92,7 +93,7 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)` | `reader/full-surah.js` |
 | Keep saved files; redraw the reader | `keepData()`; `rdRedraw()` | `loading.js`; `reader/translation-audio.js` |
 
-Tests: `t118`, `t119` (every loading sign, with requests that never answer) (the panel is identical on every screen, and these pieces exist once in the source).
+Tests: `t119` (every loading sign, with requests that never answer), `t120` (all players with real sound: slow and failing servers, pause, order, repeat, phone voice), `t118` (the panel is identical on every screen, and these pieces exist once in the source).
 
 ## Code map (find a name with `grep -rn name src/js src/data src/workers`)
 

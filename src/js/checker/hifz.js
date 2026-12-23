@@ -106,11 +106,8 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls(SUR,ay+1);let k=0;ldSay(st,"Loading qari…");
-      let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
-      const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
-        const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
-      tryU()})}
+    else await new Promise(res=>{ldSay(st,"Loading qari…");const end=()=>{au.removeEventListener("pause",end);res()};au.addEventListener("pause",end);   // stopped from anywhere
+      playClip(au,cpUrls(SUR,ay+1),{started:(u,k)=>{ldOff(btn);st.textContent=k===2?AUD_OTHER:""},done:end,fail:e=>{st.textContent=audFail(e);end()}})})}
   finally{if(hzAyOn===btn)hzAyStop()}}
 /* flags the model is known to be weak on (tested with three professional qaris): a tanwīn/nūn merged into lām and its shadda — shown as unsure, not as a mistake */
 function hzSoft(notes){const n=notes||[];return n.length>0&&n.every(x=>/idgham: the nun was pronounced|shadda on ل was not pronounced|pronounced ن instead of م/.test(x))}

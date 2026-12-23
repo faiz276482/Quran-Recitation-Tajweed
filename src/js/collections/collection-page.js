@@ -124,15 +124,13 @@ function cpStart(col,fromU){const plan=colPlan(col);if(!col||!plan.length)return
   CP.on=true;CP.col=col.id;CP.items=plan;CP.i=Math.max(0,fromU?plan.findIndex(x=>x.u===fromU||x.gu===fromU):0);CP.r=1;CP.a=colStart(CP.items[CP.i]);CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
 function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
-const a=CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
-  const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
-    const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
-  cpa.onended=()=>{if(tok!==CP.tok)return;
+  const tok=++CP.tok;cpMark();
+  playClip(cpa,cpUrls(it.s,CP.a),{load:audOther,fail:e=>{cpStop();cpMsg(audFail(e))},done:()=>{if(tok!==CP.tok)return;
     if(CP.a<colEnd(it)){CP.a++}
     else if(CP.r<it.r){CP.r++;CP.a=colStart(it)}
     else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=colStart(n)}
-    cpPlay()};
-  fpUpdate();next()}
+    cpPlay()}});
+  fpUpdate()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
 document.addEventListener("change",e=>{if(e.target.id!=="cpRec")return;$("rec").value=e.target.value;store.set("fatiha-rec",$("rec").value);$("rec").dispatchEvent(new Event("change"));if(CP.on)cpPlay()});
 /* add one āyah to a collection (📁 on the āyah) */
