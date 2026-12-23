@@ -45,5 +45,20 @@ with sync_playwright() as p:
     # no Urdu voice on the phone → the recording, with a note
     pg.evaluate("window.__voices=[];window.__src=[];window.__said=[]"); pg.click("#trB"); m=pg.inner_text("#audioMsg"); pg.wait_for_timeout(1500)  # read the note at once (offline test hosts soon replace it with “couldn’t load”)
     ok(any("ur.khan" in x or "shamshad" in x for x in pg.evaluate("window.__src")) and "no Urdu voice" in m and not pg.evaluate("window.__said.length"),"no Urdu voice: falls back to the recording and says so")
+    # highlight: always tinted; the word moves only when the voice reads the words on screen (owner, 2026-12-24)
+    HL="()=>{const h=CSS.highlights.get('rdw');return [[...document.querySelectorAll('.rdcOn')].filter(e=>e.offsetParent).map(e=>e.id||e.className).join(),h?[...h].map(String).join():'']}"
+    INIT2="""(()=>{const P=HTMLMediaElement.prototype;Object.defineProperty(P,'duration',{get(){return 10}});Object.defineProperty(P,'currentTime',{get(){return 5},set(){}});Object.defineProperty(P,'ended',{get(){return false}});
+      Object.defineProperty(P,'src',{set(v){this._s=v},get(){return this._s||''}});Object.defineProperty(P,'paused',{get(){return true}});
+      speechSynthesis.speak=u=>{window.__u=u;setTimeout(()=>{u.onstart();u.onboundary({name:'word',charIndex:u.text.indexOf(' ',12)+1})},20)}})()"""
+    for v in ("ayah","full","full, then ayah"):
+        for tr,au,moves in (("jg","tts",True),("jl","tts",True),("jl","rec",True),("jg","rec",False)):
+            c2=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c2.add_init_script(INIT+INIT2); c2.route("**/api.alquran.cloud/**",lambda r:r.abort()); p2=c2.new_page(); p2.on("pageerror",lambda e:errs.append(str(e)))
+            p2.goto(U+"#surah-78"); p2.evaluate("([v,t,a])=>Object.entries({view:v,lang:'ur','ur-tr':t,'ur-au':a,lmode:'tr'}).forEach(([k,x])=>localStorage.setItem(k,JSON.stringify(x)))",[v.split(",")[0],tr,au]); p2.reload(); p2.wait_for_timeout(2000)
+            if "then" in v: p2.click('#vt button[data-v="ayah"]'); p2.wait_for_timeout(200)
+            p2.click('#fa3 [data-fa="play"]' if v=="full" else "#playB"); p2.wait_for_timeout(700); h=p2.evaluate(HL)
+            ok((h[0]=="en" or v=="full" and "rdcOn" in h[0]) and bool(h[1])==moves,f"{v} · {tr} text · {au}: text tinted, word {'moves' if moves else 'does not move'} {h}")
+            if au=="tts" and v=="ayah":
+                p2.evaluate("window.__u.onend()"); p2.wait_for_timeout(100); ok(p2.evaluate(HL)==["",""],"…and the tint goes when the voice ends")
+            c2.close()
     ok(not errs,"no page errors "+str(errs[:2]))
     b.close()

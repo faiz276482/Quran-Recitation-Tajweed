@@ -126,13 +126,20 @@ function trAudioUrls(n,S=SUR,lg=LANG){const g=gid(S,n),s3=String(S).padStart(3,"
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
 function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
 const TRT={ok:false};const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
+/* the translation text on screen for āyah i (the muṣḥaf shows none: there the āyah itself stays marked) */
+function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p.en"):view==="ayah"?$("en"):null}
+/* owner, 2026-12-24: the text is always tinted while its translation plays; the word moves only if the voice reads the words on screen
+   (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
+const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
 function playTranslation(i,done){
   stopTr();TRT.ok=false;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ").trim();let off=false;
-    const end=()=>{if(off)return;off=true;taStop=null;done&&done()};
+  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ");let off=false;   /* same length as the text on screen: the word positions must match */
+    const end=()=>{if(off)return;off=true;taStop=null;rdClear();done&&done()};
     taStop=()=>{off=true;try{speechSynthesis.cancel()}catch(e){}};
-    if(!t){end();return}
+    if(!t.trim()){end();return}
     const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
+    rdBox(trEl(i));
+    u.onboundary=ev=>{const el=trEl(i);if(off||!el||ev.name&&ev.name!=="word")return;const w=rdTokens(el,false).find(x=>x.e>ev.charIndex);if(w)rdSet("rdw",el,w.s,w.e)};
     u.onstart=()=>{TRT.ok=true};u.onend=end;u.onerror=end;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u);return}
   if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
   const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
@@ -140,7 +147,7 @@ function playTranslation(i,done){
   const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
     let u=us[k++];
     if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0];if(!u)return next()}catch(e){return next()}}
-    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{const fe=$("fa"+i);if(fe&&fe.closest("#fullList"))rdFollowMedia(ta,fe.querySelector("p.en"),false,0.3,0.3);else if(typeof view==="undefined"||view==="ayah")rdFollowMedia(ta,$("en"),false,0.3,0.3)}).catch(()=>next())};
+    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{if(trSame(i))rdFollowMedia(ta,trEl(i),false,0.3,0.3);else{rdClear();rdBox(trEl(i))}}).catch(()=>next())};
   next();
 }
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
@@ -2808,6 +2815,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"11.2.1",d:"2026-12-24",pr:40,t:"Urdu translation stays highlighted",i:["The Urdu text is now highlighted while your phone’s voice reads it, word by word if the voice supports it.","The Urdu recording reads Jalandhry’s translation. With Junagarhi on screen the text is highlighted, but no word moves, because the words are not the same.","In Āyah by āyah, the translation highlight no longer goes missing after you visit Full surah."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
