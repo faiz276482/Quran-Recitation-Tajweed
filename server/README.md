@@ -6,7 +6,7 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 ## Rules (`RULES` in `src/worker.js`)
 
 - Votes only from the installed app (the app says so itself, like the 1 km check); everyone can see the times.
-- Prayers: the five, Jumuʿah and an optional second Jumuʿah (`jumuah2`, always later than the first). “There is no second Jumuʿah here” is a vote too (value -1): 3 such votes remove an unconfirmed one, 5 a confirmed one; it can only be cast when someone claims a second Jumuʿah, and earlier votes are used up once it is removed.
+- Prayers: the five, Jumuʿah and an optional second Jumuʿah (`jumuah2`, always later than the first). A second Jumuʿah needs 5 votes to be confirmed, also the first time. “There is no second Jumuʿah here” is a vote too (value -1): 3 such votes remove an unconfirmed one, 5 a confirmed one; it can only be cast when someone claims a second Jumuʿah, and earlier votes are used up once it is removed.
 - One vote per phone per prayer. Adding a time is the first vote.
 - Confirmed at 3 votes from at least 2 networks, on 2 different days, at least 6 hours apart.
 - To replace a confirmed time: 5 votes (same network and day rules), and 2 more than the confirmed time received since the new one appeared.
