@@ -15,6 +15,16 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 
 Known limit: three real phones on different networks over two days can still confirm a wrong time, and the 1 km check is done by the phone, so a modified app can skip it. The owner page is for undoing that.
 
+## What is stored, and for how long
+
+| What | Why | How long |
+|---|---|---|
+| Masjid, prayer, time | shown to everyone | confirmed: stays; suggestions: 60 days |
+| Random phone code, time of the vote | one vote per phone | 60 days without use; at once with “Delete my votes”; a blocked code is kept |
+| Scrambled network code (HMAC of the IP /24 or /48) | votes must come from 2 networks, daily limits | with the vote; daily counters 2 days |
+
+Never stored: names, contacts, IP addresses, locations. Do not turn on Cloudflare's request logs (Workers Logs / Logpush): they would hold IP addresses. Cloudflare's own database recovery (Time Travel) reaches back 7 days on the free plan. The file from the owner page holds only confirmed times.
+
 ## First setup (once)
 
 1. Make a free account at https://dash.cloudflare.com/sign-up and pick a `workers.dev` name when asked.

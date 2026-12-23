@@ -1,15 +1,15 @@
 -- one row per 0.25-degree square; ver goes up when something a user can see changes in it
 CREATE TABLE IF NOT EXISTS cell (c TEXT PRIMARY KEY, ver INTEGER NOT NULL DEFAULT 0);
--- masjids that have (or had) shared times. pub = the ready-made JSON the app reads
-CREATE TABLE IF NOT EXISTS masjid (id TEXT PRIMARY KEY, c TEXT NOT NULL, n TEXT, la REAL, lo REAL, tz TEXT, lock INTEGER NOT NULL DEFAULT 0, ver INTEGER NOT NULL DEFAULT 0, pub TEXT NOT NULL DEFAULT '{}');
+-- masjids that have (or had) shared times. pub = the ready-made JSON the app reads; rev = guards against two votes at once; dirty = to be counted again
+CREATE TABLE IF NOT EXISTS masjid (id TEXT PRIMARY KEY, c TEXT NOT NULL, n TEXT, la REAL, lo REAL, tz TEXT, lock INTEGER NOT NULL DEFAULT 0, ver INTEGER NOT NULL DEFAULT 0, pub TEXT NOT NULL DEFAULT '{}', rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS masjid_c ON masjid (c, ver);
--- phones: a random code, nothing about the person
+-- phones: a random code, nothing about the person; at = last used. Deleted after 60 days without use (a blocked code stays blocked)
 CREATE TABLE IF NOT EXISTS dev (d TEXT PRIMARY KEY, at INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0);
--- one vote per phone per prayer. v = minutes after midnight on the masjid's clock (maghrib: minutes after sunset). net = scrambled network, wiped after 60 days
-CREATE TABLE IF NOT EXISTS vote (m TEXT NOT NULL, p TEXT NOT NULL, d TEXT NOT NULL, v INTEGER NOT NULL, at INTEGER NOT NULL, day TEXT NOT NULL, net TEXT NOT NULL, PRIMARY KEY (m, p, d));
+-- one vote per phone per prayer, deleted after 60 days. f = when this phone first gave this time, at = last time. v = minutes after midnight on the masjid's clock (maghrib: minutes after sunset).. net = scrambled network
+CREATE TABLE IF NOT EXISTS vote (m TEXT NOT NULL, p TEXT NOT NULL, d TEXT NOT NULL, v INTEGER NOT NULL, f INTEGER NOT NULL, at INTEGER NOT NULL, net TEXT NOT NULL, PRIMARY KEY (m, p, d));
 CREATE INDEX IF NOT EXISTS vote_d ON vote (d, at);
 CREATE INDEX IF NOT EXISTS vote_at ON vote (at);
--- every confirmation, newest last (the newest row of a prayer is the confirmed time; deleting it brings back the one before). by = the phones that confirmed it
+-- every confirmation, newest last (the newest row of a prayer is the confirmed time; deleting it brings back the one before). by = the phones that confirmed it (replaced by x after 60 days, or when a phone deletes its data)
 CREATE TABLE IF NOT EXISTS conf (id INTEGER PRIMARY KEY AUTOINCREMENT, m TEXT NOT NULL, p TEXT NOT NULL, v INTEGER NOT NULL, at INTEGER NOT NULL, by TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS conf_m ON conf (m, p, id);
 -- daily counters (phone or network)

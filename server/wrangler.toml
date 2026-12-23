@@ -14,6 +14,6 @@ database_name = "jamat-times"
 database_id = "PUT-THE-ID-FROM-CLOUDFLARE-HERE"
 
 [triggers]
-crons = ["17 21 * * *"]
+crons = ["17 * * * *"]
 
 # secrets (never in this file): SECRET, ADMIN_KEY, and TURNSTILE (optional) -> see README.md

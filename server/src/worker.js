@@ -1,6 +1,7 @@
 /* Shared jamāʿat times for the Mosque Finder of Quran Tajweed Reader. Runs on Cloudflare Workers + D1 (free plan). Setup: ../README.md
    GET  /t?c=<square>:<version>,…   what changed in those squares since that version (nothing changed = an almost empty answer)
    POST /join                       a new phone code (signed)
+   POST /forget                     delete everything tied to a phone code: {k}
    POST /v                          vote: {k, m, mv, la, lo, near:1, t:{prayer: minutes}}
    GET  /admin, POST /admin         the owner's page */
 import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
@@ -67,26 +68,33 @@ async function masjid(env, b) {
   throw new Err(404, "unknown");
 }
 
-/* count the votes of one masjid, confirm what may be confirmed, and publish if a user would see a difference */
-export async function settle(env, M, now) {
-  const [V, C] = (await env.DB.batch([
-    env.DB.prepare("SELECT p,v,d,at,day,net FROM vote WHERE m=? AND at>?").bind(M.id, now - RULES.live),
-    env.DB.prepare("SELECT id,p,v,at,by FROM conf WHERE m=? ORDER BY id").bind(M.id)])).map(r => r.results);
+/* count the votes of one masjid, confirm what may be confirmed, and publish if a user would see a difference.
+   Two votes at once: every write needs the masjid's rev to be what it was when the votes were read, otherwise count again */
+export async function settle(env, id, now) {
+  for (let i = 0; i < 6; i++) { const r = await count(env, id, now); if (r) return r }
+  await env.DB.prepare("UPDATE masjid SET dirty=1 WHERE id=?").bind(id).run(); return env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id).first();
+}
+async function count(env, id, now) {
+  const [Mr, V, C] = (await env.DB.batch([
+    env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id),
+    env.DB.prepare("SELECT p,v,d,f,at,net FROM vote WHERE m=? AND at>?").bind(id, now - RULES.live),
+    env.DB.prepare("SELECT id,p,v,at FROM conf WHERE m=? ORDER BY id").bind(id)])).map(r => r.results);
+  const M = Mr[0]; if (!M) return { id, pub: "{}" };
   const old = JSON.parse(M.pub), pub = {}, sql = []; let lock = M.lock;
   for (const p of P) {
     const G = {}; let cur = null, flips = 0;
     for (const x of V) if (x.p === p) (G[x.v] ||= { v: x.v, L: [] }).L.push(x);
     for (const x of C) if (x.p === p) { cur = x; if (x.at > now - WEEK) flips++ }
-    const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.at)), last: Math.max(...g.L.map(x => x.at)) }));
+    const all = Object.values(G).map(g => ({ v: g.v, L: g.L, n: g.L.length, first: Math.min(...g.L.map(x => x.f)), last: Math.max(...g.L.map(x => x.at)) }));
     const rivals = all.filter(g => !cur || g.v !== cur.v).sort((a, b) => b.n - a.n || b.last - a.last);
-    if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= RULES.rivals) lock ||= 1;
-    const w = lock ? null : rivals.find(g => g.n >= RULES.need && new Set(g.L.map(x => x.net)).size >= RULES.nets && new Set(g.L.map(x => x.day)).size >= 2 && g.last - g.first >= RULES.gap
+    if (new Set(V.filter(x => x.p === p && x.at > now - 864e5).map(x => x.v)).size >= (p === "maghrib" ? 6 : RULES.rivals)) lock ||= 1; // maghrib: people round “a few minutes after sunset” differently
+    const w = lock ? null : rivals.find(g => g.n >= RULES.need && new Set(g.L.map(x => x.net)).size >= RULES.nets && g.last - g.first >= RULES.gap && dayOf(g.first, M.tz) !== dayOf(g.last, M.tz)
       && (cur ? g.n >= RULES.lead + ((G[cur.v] || { L: [] }).L.filter(x => x.at >= g.first).length) : rivals.every(o => o === g || o.n < g.n)));
     if (w) {
       if (cur && flips + 1 >= RULES.flips) lock ||= 1;
       else {
         cur = { v: w.v, at: now };
-        sql.push(env.DB.prepare("INSERT INTO conf (m,p,v,at,by) SELECT ?1,?2,?3,?4,?5 WHERE NOT EXISTS (SELECT 1 FROM conf WHERE id=(SELECT MAX(id) FROM conf WHERE m=?1 AND p=?2) AND v=?3)").bind(M.id, p, w.v, now, JSON.stringify(w.L.map(x => x.d))));
+        sql.push(env.DB.prepare("INSERT INTO conf (m,p,v,at,by) SELECT ?1,?2,?3,?4,?5 WHERE (SELECT rev FROM masjid WHERE id=?1)=?6").bind(M.id, p, w.v, now, JSON.stringify(w.L.map(x => x.d)), M.rev));
       }
     }
     const was = old[p] || {}, o = {};
@@ -99,11 +107,11 @@ export async function settle(env, M, now) {
   }
   if (lock) pub.lock = 1;
   const s = JSON.stringify(pub);
-  if (lock !== M.lock) sql.push(env.DB.prepare("UPDATE masjid SET lock=? WHERE id=?").bind(lock, M.id));
-  if (s !== M.pub) sql.push(env.DB.prepare("INSERT INTO cell (c,ver) VALUES (?,1) ON CONFLICT(c) DO UPDATE SET ver=ver+1").bind(M.c),
-    env.DB.prepare("UPDATE masjid SET pub=?1, ver=(SELECT ver FROM cell WHERE c=?2) WHERE id=?3").bind(s, M.c, M.id));
-  if (sql.length) await env.DB.batch(sql);
-  M.pub = s; M.lock = lock; return pub;
+  if (s === M.pub && lock === M.lock && !sql.length) return M;
+  if (s !== M.pub) sql.push(env.DB.prepare("INSERT INTO cell (c,ver) VALUES (?,1) ON CONFLICT(c) DO UPDATE SET ver=ver+1").bind(M.c));
+  sql.push(env.DB.prepare("UPDATE masjid SET pub=?1, lock=?2, rev=rev+1, ver=CASE WHEN pub=?1 THEN ver ELSE (SELECT ver FROM cell WHERE c=?3) END WHERE id=?4 AND rev=?5").bind(s, lock, M.c, M.id, M.rev));
+  const R = await env.DB.batch(sql); if (!R[R.length - 1].meta.changes) return null;
+  M.pub = s; M.lock = lock; return M;
 }
 const rec = M => [M.id, M.la, M.lo, M.tz, JSON.parse(M.pub), M.n];
 
@@ -153,19 +161,34 @@ async function vote(env, b, net, now) {
   const o = await env.DB.prepare("SELECT COUNT(DISTINCT m) n FROM vote WHERE d=? AND at>? AND m<>?").bind(d, now - 864e5, M.id).first();
   if (o.n >= RULES.masjids) throw new Err(429, "masjids");
   const sql = M.isNew ? [env.DB.prepare("INSERT OR IGNORE INTO masjid (id,c,n,la,lo,tz) VALUES (?,?,?,?,?,?)").bind(M.id, M.c, M.n, M.la, M.lo, M.tz)] : [];
-  for (const [p, v] of good) sql.push(env.DB.prepare("INSERT INTO vote (m,p,d,v,at,day,net) VALUES (?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(m,p,d) DO UPDATE SET v=?4,at=?5,day=?6,net=?7").bind(M.id, p, d, v, now, dayOf(now, M.tz), net));
-  await env.DB.batch(sql); await settle(env, M, now);
-  return { ok: good.map(x => x[0]), bad, cell: M.c, r: rec(M) };
+  for (const [p, v] of good) sql.push(env.DB.prepare("INSERT INTO vote (m,p,d,v,f,at,net) VALUES (?1,?2,?3,?4,?5,?5,?6) ON CONFLICT(m,p,d) DO UPDATE SET f=CASE WHEN v=?4 THEN f ELSE ?5 END,v=?4,at=?5,net=?6").bind(M.id, p, d, v, now, net));
+  sql.push(env.DB.prepare("UPDATE masjid SET rev=rev+1 WHERE id=?").bind(M.id), env.DB.prepare("UPDATE dev SET at=? WHERE d=?").bind(now, d));
+  await env.DB.batch(sql);
+  return { ok: good.map(x => x[0]), bad, r: rec(await settle(env, M.id, now)) };
 }
 
+/* the free plan allows 50 database calls per request, so big jobs mark masjids as dirty and count them again a few at a time */
+async function tidy(env, now) {
+  const L = (await env.DB.prepare("SELECT id FROM masjid WHERE dirty=1 LIMIT 8").all()).results; let left = 0;
+  for (const x of L) { await env.DB.prepare("UPDATE masjid SET dirty=0 WHERE id=?").bind(x.id).run(); await settle(env, x.id, now) }
+  if (L.length === 8) left = (await env.DB.prepare("SELECT COUNT(*) n FROM masjid WHERE dirty=1").first()).n;
+  return left;
+}
 /* block a phone: its votes go, and a time that was confirmed only thanks to it goes back to the one before */
-export async function block(env, d, now) {
-  const [A, C] = (await env.DB.batch([env.DB.prepare("SELECT DISTINCT m FROM vote WHERE d=?").bind(d), env.DB.prepare("SELECT * FROM conf WHERE instr(by,?)>0").bind(d)])).map(r => r.results);
-  const sql = [env.DB.prepare("UPDATE dev SET blocked=1 WHERE d=?").bind(d), env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d)], ids = new Set(A.map(x => x.m));
-  for (const c of C) { ids.add(c.m); const by = JSON.parse(c.by).filter(x => x !== d); sql.push(by.length < RULES.need ? env.DB.prepare("DELETE FROM conf WHERE id=?").bind(c.id) : env.DB.prepare("UPDATE conf SET by=? WHERE id=?").bind(JSON.stringify(by), c.id)) }
-  await env.DB.batch(sql);
-  for (const id of ids) { const M = await env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(id).first(); if (M) await settle(env, M, now) }
-  return ids.size;
+async function block(env, d, now) {
+  if (!/^[0-9a-f]{24}$/.test(d)) throw new Err(400, "bad");
+  const C = (await env.DB.prepare("SELECT id,by FROM conf WHERE instr(by,?)>0").bind(d).all()).results, less = b => JSON.parse(b).filter(x => x !== d), del = C.filter(c => less(c.by).length < RULES.need).map(c => c.id), up = C.filter(c => !del.includes(c.id));
+  await env.DB.batch([env.DB.prepare("UPDATE dev SET blocked=1 WHERE d=?").bind(d),
+    env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE d=?1 UNION SELECT m FROM conf WHERE instr(by,?1)>0)").bind(d),
+    env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d), ...del.map(id => env.DB.prepare("DELETE FROM conf WHERE id=?").bind(id)), ...up.map(c => env.DB.prepare("UPDATE conf SET by=? WHERE id=?").bind(JSON.stringify(less(c.by)), c.id))]);
+  return tidy(env, now);
+}
+/* “Delete my votes”: everything tied to this phone's code goes. Confirmed times stay, without the code. A blocked code stays blocked */
+async function forget(env, b, now) {
+  const d = await who(env, b.k);
+  await env.DB.batch([env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE d=?)").bind(d), env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d),
+    env.DB.prepare("UPDATE conf SET by=replace(by,?1,'x') WHERE instr(by,?1)>0").bind(d), env.DB.prepare("DELETE FROM used WHERE k=?").bind(d), env.DB.prepare("DELETE FROM dev WHERE d=?").bind(d)]);
+  await tidy(env, now); return { ok: 1 };
 }
 
 async function admin(env, b, net, now) {
@@ -185,19 +208,21 @@ async function admin(env, b, net, now) {
     case "confirm": if (!p || v == null || !possible(M, p, v, now)) throw new Err(422, "time"); await q("INSERT INTO conf (m,p,v,at,by) VALUES (?,?,?,?,?)", M.id, p, v, now, '["owner","owner","owner"]').run(); break;
     case "drop": if (!p || v == null) throw new Err(400, "bad"); await env.DB.batch([q("DELETE FROM vote WHERE m=? AND p=? AND v=?", M.id, p, v), q("DELETE FROM conf WHERE m=? AND p=? AND v=?", M.id, p, v)]); break;
     case "clear": await env.DB.batch([q("DELETE FROM vote WHERE m=?", M.id), q("DELETE FROM conf WHERE m=?", M.id)]); break;
-    case "lock": case "unlock": M.lock = b.do === "lock" ? 1 : 0; await q("UPDATE masjid SET lock=? WHERE id=?", M.lock, M.id).run();
+    case "lock": case "unlock": M.lock = b.do === "lock" ? 1 : 0; await q("UPDATE masjid SET lock=?, rev=rev+1 WHERE id=?", M.lock, M.id).run();
       /* unlocking after an attack: forget the last day's unconfirmed votes, or it would lock again at once */
       if (!M.lock) await q("DELETE FROM vote WHERE m=? AND at>? AND v NOT IN (SELECT v FROM conf WHERE conf.m=vote.m AND conf.p=vote.p)", M.id, now - 864e5).run(); break;
-    case "block": return { undone: await block(env, String(b.d || ""), now) };
-    case "backup": { const o = { at: now }; for (const t of ["cell", "masjid", "dev", "vote", "conf"]) o[t] = await all(`SELECT * FROM ${t}`); return o }
+    case "block": return { left: await block(env, String(b.d || ""), now) };
+    case "tidy": return { left: await tidy(env, now) };
+    /* only masjids and confirmed times: no phone or network codes leave the database */
+    case "backup": { const a = Number.isInteger(b.after) ? b.after : 0, L = await all("SELECT c.id,c.m,c.p,c.v,c.at,m.n,m.la,m.lo,m.tz,m.c cell FROM conf c JOIN masjid m ON m.id=c.m WHERE c.id>? ORDER BY c.id LIMIT 1000", a); return { L, more: L.length === 1000 ? L[999].id : 0 } }
     default: throw new Err(400, "bad");
   }
-  await settle(env, M, now); return { ok: 1 };
+  await q("UPDATE masjid SET rev=rev+1 WHERE id=?", M.id).run(); await settle(env, M.id, now); return { ok: 1 };
 }
 
 export default {
   async fetch(req, env) {
-    const u = new URL(req.url), test = env.TEST === "1", org = req.headers.get("Origin") || "", okO = test || new RegExp(env.ORIGINS).test(org),
+    const u = new URL(req.url), test = env.TEST === "1", org = req.headers.get("Origin") || "", okO = (test && !req.headers.get("x-strict")) || new RegExp(env.ORIGINS).test(org),
       now = test && +req.headers.get("x-now") || Date.now(), ip = test && req.headers.get("x-ip") || req.headers.get("CF-Connecting-IP") || "0.0.0.0",
       H = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", Vary: "Origin" };
     if (okO && org) H["Access-Control-Allow-Origin"] = org;
@@ -213,6 +238,7 @@ export default {
       if (u.pathname === "/join") return say(await join(env, b, ip, net, now));
       if (u.pathname === "/v") return say(await vote(env, b, net, now));
       if (u.pathname === "/admin") return say(await admin(env, b, net, now));
+      if (u.pathname === "/forget") return say(await forget(env, b, now));
       if (u.pathname === "/clean" && test) return say(await clean(env, now));
       return say({ e: "bad" }, 404);
     } catch (e) {
@@ -222,10 +248,14 @@ export default {
   },
   async scheduled(ev, env) { await clean(env, Date.now()) }
 };
-/* once a day: old counters go, votes that no longer count go (with their network code), and masjids that lost a suggestion are published again */
+/* every hour: what is older than 60 days goes (votes with their network codes, unused phone codes, the codes inside old confirmations), and dirty masjids are counted again */
 async function clean(env, now) {
-  const L = (await env.DB.prepare("SELECT DISTINCT m FROM vote WHERE at<=? LIMIT 200").bind(now - RULES.live).all()).results;
-  await env.DB.prepare("DELETE FROM used WHERE day<?").bind(dayOf(now - 2 * 864e5, "UTC")).run();
-  for (const x of L) { const M = await env.DB.prepare("SELECT * FROM masjid WHERE id=?").bind(x.m).first(); if (M) await settle(env, M, now); await env.DB.prepare("DELETE FROM vote WHERE m=? AND at<=?").bind(x.m, now - RULES.live).run() }
-  return { cleaned: L.length };
+  const old = now - RULES.live;
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM used WHERE day<?").bind(dayOf(now - 2 * 864e5, "UTC")),
+    env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE at<=?)").bind(old),
+    env.DB.prepare("DELETE FROM vote WHERE at<=?").bind(old),
+    env.DB.prepare("UPDATE conf SET by='[\"x\",\"x\",\"x\"]' WHERE at<=? AND by NOT IN ('[\"x\",\"x\",\"x\"]','[\"owner\",\"owner\",\"owner\"]')").bind(old),
+    env.DB.prepare("DELETE FROM dev WHERE blocked=0 AND at<=? AND NOT EXISTS (SELECT 1 FROM vote WHERE vote.d=dev.d)").bind(old)]);
+  return { left: await tidy(env, now) };
 }
