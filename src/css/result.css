@@ -1,0 +1,15 @@
+.res{margin-top:22px;display:none}
+.score{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.score strong{font:700 clamp(40px,10vw,56px)/1 Amiri,serif;color:var(--acc)}
+.words{direction:rtl;display:flex;flex-wrap:wrap;gap:10px 8px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.w{display:flex;flex-direction:column;align-items:center;padding:4px 10px 6px;border-radius:12px;border:2px solid transparent;cursor:pointer;background:none;min-height:auto;font:inherit}
+.w .a{font:28px/1.9 "Amiri Quran",Amiri,serif}
+.w .h{font:12px/1.2 "Source Sans 3",sans-serif;direction:ltr;color:var(--mute)}
+.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 9%,transparent)}
+.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.sel{outline:3px solid var(--acc);outline-offset:2px}
+.fb{margin-top:12px;padding:14px 16px;border-radius:14px;background:light-dark(#f3efe3,#202421)}
+.fb h3{font:700 24px/1.3 "Amiri Quran",Amiri,serif;margin:0 0 6px;direction:rtl;text-align:right}
+.fb ul{margin:0;padding-left:20px}.fb li+li{margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid}

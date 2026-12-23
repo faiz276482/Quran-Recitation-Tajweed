@@ -27,7 +27,7 @@ with sync_playwright() as p:
     ok("Mosque Finder" in pg.inner_text("a.mt[href='#mosque-finder']"),"home tile Mosque Finder")
     pg.click("a.mt[href='#mosque-finder']"); pg.wait_for_selector("#mfLoc")
     ok(not sent,"nothing is fetched before a place is set"); pg.evaluate("localStorage.removeItem('wx-cache')"); other.clear(); pg.click("#mfLoc"); pg.wait_for_selector("[data-mf]")
-    src=open(ROOT+"/src/index.html",encoding="utf8").read(); V=re.search(r'MF_V="(\w+)",MF_FILES=(\d+)',src); D=f"{ROOT}/static/data/mosques/{V[1]}"; ix=json.load(open(D+"/index.json"))
+    src=open(ROOT+"/src/js/mosques/mosque-list.js",encoding="utf8").read(); V=re.search(r'MF_V="(\w+)",MF_FILES=(\d+)',src); D=f"{ROOT}/static/data/mosques/{V[1]}"; ix=json.load(open(D+"/index.json"))
     nm=lambda t:"_".join(str(int(x)) if x==int(x) else repr(x) for x in t[:3])
     ok(os.listdir(os.path.dirname(D))==[V[1]] and len(os.listdir(D))==int(V[2]) and all(os.path.exists(f"{D}/{nm(t)}.json") for t in ix["t"]),f"real list: one version, {V[2]} files, all named in the index")
     ok(pg.evaluate("async v=>{const x=await (await fetch(`/data/mosques/${v}/index.json`)).json();const r=await Promise.all(x.t.map(t=>fetch(`/data/mosques/${v}/${t.slice(0,3).join('_')}.json`,{method:'HEAD'}).then(r=>r.ok)));return r.every(Boolean)}",V[1]),"…and the app’s own file names find every one")

@@ -1,0 +1,4 @@
+.pn{display:flex;gap:10px;margin-top:22px}
+.pn button{flex:1;min-height:52px;font-weight:700;font-size:16px}
+.pn button:disabled{opacity:.4}
+.pn .nx{background:var(--acc);color:var(--accInk);border-color:var(--acc)}

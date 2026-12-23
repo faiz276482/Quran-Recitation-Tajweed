@@ -1,0 +1,7 @@
+header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
+.sub{color:var(--mute);margin:4px 0 0}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.nav button{flex:none;width:48px;padding:0;font-weight:700}
+.nav button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.nav button .best{display:block;font-size:11px;font-weight:600;line-height:1;margin-top:-4px;opacity:.8}

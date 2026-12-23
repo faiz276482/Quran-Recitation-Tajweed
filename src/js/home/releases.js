@@ -1,0 +1,149 @@
+/* 📣 What's new: one entry per release merged into main, newest first. Version X.Y.Z (owner's rule):
+   X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
+   EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
+const RELEASES=[
+ {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
+ {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
+ {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
+ {v:"11.0.0",d:"2026-12-23",pr:35,t:"👥 Jamāʿat times shared by everyone",i:["Mosque Finder: add your masjid’s jamāʿat times and everyone sees them. No account is needed. Tick all the times that are right and send your votes together.","Each time you add counts as one vote. When 3 people agree, on at least 2 different days, it is marked ✓ Confirmed; until then it says Unconfirmed.","See a wrong time? Add the right one and people can vote for it. As soon as one person gives another time, the confirmed one is marked ⚠ Contested; 5 people are needed to replace it.","Votes are possible only in the installed app (add it to your home screen); in the browser you can see all times.","You must be within 1 km of the masjid to add or confirm a time. Your phone checks this itself; your location is not sent.","Some masjids pray Jumuʿah twice: you can add a second Jumuʿah time, for everyone or only for yourself. It needs 5 votes to be confirmed. Until then the app warns you not to rely on it, and anyone can report a false one: enough reports remove it.","The masjid list loads by itself as you scroll, and changing the distance is instant.","The times are saved on your phone, so they also show offline, and only changes are downloaded: at most once an hour, plus two ↻ Refresh taps an hour.","You can still note times only for yourself, and delete your votes whenever you like."]},
+ {v:"10.1.0",d:"2026-12-22",pr:33,t:"The app is now called Quran Tajweed Reader",i:["One name everywhere: Quran Tajweed Reader. Nothing else changes: the web address, your bookmarks, settings and old backup files all stay the same.","Share this app: the message now has the new name and also mentions hadith, prayer times and Mosque Finder.","If the app is installed on your phone, the name under its icon can take a few days to change, or you can remove it and install it again (export a backup first, from Storage & data)."]},
+ {v:"10.0.0",d:"2026-12-22",pr:32,t:"📍 Mosque Finder",i:["New on the home screen: Mosque Finder lists the masjids near you (or near any city you search), nearest first, with distance and Directions. Choose 1, 3, 5 or 10 km.","Note the jamāʿat times from your masjid’s board and the app shows the next jamāʿat with a countdown. Maghrib follows the sunset by itself. The times stay on your phone and go into your Backup.","The list of about 125,000 masjids worldwide is the app’s own: your location is not sent to a map service, and the areas you open work offline. Some masjids may be missing or marked “Location not confirmed”: use ⋯ → Report a mistake to correct one, or suggest a missing one, for everyone (no account needed). The app never guesses a jamāʿat time."]},
+ {v:"9.1.0",d:"2026-12-21",pr:31,t:"🔊 Āyah search: listen to the translation too",i:["Find an āyah by its meaning: a new “⚙ Listen & translation” button at the top sets what ▶ Listen plays (qari, translation, or qari then translation), the translation language (English or Urdu), the Urdu translation and its audio, and the qari. They are the same settings as the Quran reader’s.","Each result now shows the Urdu translation you chose (Junagarhi or Jalandhry) and names it under the text."]},
+ {v:"9.0.1",d:"2026-12-21",pr:30,t:"📜 Find an āyah by typing its Arabic",i:["Find an āyah by its meaning: type an āyah in Arabic and it now comes first with 🎯 100% “📜 Exact āyah”. Āyāt that hold your Arabic word for word come right after it.","Arabic typed on a phone keyboard (plain alif, or an Urdu keyboard’s ی ک ہ) now matches the Qurʾān’s own script, so Arabic searches find the āyah more often."]},
+ {v:"9.0.0",d:"2026-12-21",pr:29,t:"✨ Find an āyah by its meaning",i:["New: on the Quran list, “✨ Find an āyah by its meaning”. Type what you remember of an āyah (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest, each with its Arabic, English and Urdu, ▶ Listen, the āyāt before and after, and Open in reader.","It compares your words with the Arabic, the two translations and the al-Mukhtaṣar tafsīr of every āyah, on your phone. It uses the same search model as the hadith search, so only a small extra index (about 11 MB) downloads the first time.","The Urdu translation of the Qurʾān is now Maulana Muhammad Junagarhi’s, the translation the Ahl-e-Hadith use (it replaces Jalandhry online and Maududi offline). It is built in, so it also works offline.","New in the reader’s ⚙ Settings: “Urdu translation” (Junagarhi or Jalandhry) and “Urdu translation audio” (the recording, which reads Jalandhry’s wording, or your phone’s voice reading the Urdu shown on screen).","It finds āyāt by meaning, so always read the āyah itself: in tests it put the right āyah first for 536 of 600 searches (most misses were searches that describe an āyah in very different words, or stories told in several sūrahs).","Āyāt with the same words (for example 26:109, 127, 145, 164 and 180) come as one card that lists the others.","The 🎯 score is stricter for āyāt, so a saying that is not in the Qurʾān rarely looks “very close”; read the āyah before quoting it.","🗄️ Storage & data: new “⤓ Download everything” button saves all the app needs to work without internet in one go, including the hadith in Arabic, English and Urdu. Saved hadith are listed by language, so you can delete the Urdu (or English, or Arabic) alone. Anything you delete there can be downloaded again from its card (now also the model runner, the adhan sound and other saved files). The Qurʾān search index is listed with the hadith one, and the two search histories can be deleted apart."]},
+ {v:"8.2.0",d:"2026-12-21",pr:26,t:"✨ Smart hadith search: Bukhārī and Muslim first",i:["New option “Bukhārī and Muslim first”: when the same hadith is in several books, its copy in Ṣaḥīḥ al-Bukhārī is shown first, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ, and the list of other places follows the same order. With it off, the closest wording comes first, as before.","The box with the same hadith in other books is easier to see, with a “Tap to read them” button.","Smart search leaves out the chain of narrators in more of al-Bukhārī's Urdu (6,843 of 7,019 hadith, up from 6,039) when it compares meanings.","The search index downloads once more (about 49 MB) the next time you search."]},
+ {v:"8.1.0",d:"2026-12-21",pr:25,t:"🕌 Namaz: P for period days, and an after-prayer fix",i:[
+  "Tap counters and the Tasbīḥ now share one count: open the Tasbīḥ from a duʿāʾ card and it carries on from the card’s count; come back and the card shows the Tasbīḥ count.",
+  "Prayer attendance: long-press a prayer circle to mark it P (period or bleeding after childbirth) — for one prayer, the rest of the day or the whole day. A woman does not pray then and does not make those prayers up (al-Bukhārī 306, 321; Abū Dāwūd 311), so P prayers are left out of your % and never break your streak. Tap a P to remove it.",
+  "Namaz → After prayer: “Lā ilāha illā llāhu … yuḥyī wa yumītu …” now has its ×10 tap counter and the “Count it in the Tasbīḥ counter” link, and says what it is for: after Fajr (at-Tirmidhī 3474) and after Maghrib (at-Tirmidhī 3534)."]},
+ {v:"8.0.0",d:"2026-12-20",pr:24,t:"📖 Muṣḥaf: read the Quran like a printed page",i:[
+  "A third reading mode next to Āyah by āyah and Full surah: the surah on real Madani muṣḥaf pages, Arabic only — no translation, transliteration or history.",
+  "Pages look like a printed muṣḥaf: framed page, a ruled line under every line, surah header and Bismillāh, juz and page number.",
+  "Turn pages right-to-left like a real muṣḥaf, with a real page curl that follows your finger from the corner: swipe right (or drag the left corner) for the next page, left for the previous one. ‹ Next page sits on the left. Scrolling up and down never turns a page, and a short drag springs back.",
+  "Page turn (Settings): Two pages — one page in focus; the other page of the open spread slides in, and turning beyond it zooms out to show both pages while the leaf folds — or One page.",
+  "Pages turn into the next or previous surah too.",
+  "Each page is only as tall as its own text, so short pages leave no empty space below.",
+  "Night mode: Arabic everywhere in the app now uses the Muṣḥaf's gentler colours (warm off-white text, calmer tajweed colours).",
+  "🔖 Bookmark a page (listed in Home → Bookmarks) and 📤 share a link that opens that page.",
+  "🎨 Tajweed colour key folded away above the pages.",
+  "‹ Next surah / Previous surah › buttons; turning past the last page carries on into the next surah.",
+  "Tap an āyah and a floating ▶ Play button appears right there, so you need not scroll back up.",
+  "▶ plays the chosen qari from any āyah you tap; pages turn by themselves, and Focus dims the other āyāt and follows each word.",
+  "Easy on the eyes at night: a warm dark page with soft text and calmer tajweed colours.",
+  "Settings: script, qari, page turn (two pages / one page), focus, tajweed colours and text size.",
+  "Text size controls (Arabic, and transliteration / translation) in the settings of every Quran view.",
+  "Tasbīḥ: ⚙ Settings now let you choose the voice (Arabic, Urdu, English) and the qari.",
+  "Also fixed: the version chip squeezed the home screen title; the smart hadith search’s “Ignore narrator names” option is laid out clearly."]},
+ {v:"7.1.0",d:"2026-12-20",pr:23,t:"What’s new board and duʿāʾ section bookmarks",i:[
+  "The app now has a version number, shown at the top of the home screen next to ⚙. Tap it to see what changed in every release.",
+  "After an update, this window opens once by itself so you can see what’s new.",
+  "“☆ Bookmark this section” at the top of every duʿāʾ section and guide (Salah, Morning, How to pray …). Tap again to remove.",
+  "★ Saved lists your sections first, then single duʿāʾ; saved sections also show a ★ on their card.",
+  "Home → Bookmarks lists them too, and Backup keeps them."]},
+ {v:"7.0.0",d:"2026-12-19",pr:21,t:"🗄️ Storage & data",i:[
+  "A new page, opened from a home banner, shows how much space each download takes: recitation checker models, natural voice, smart search, saved hadith, Quran text, adhan sound and the app itself.",
+  "Download or delete each one, whole or a part at a time. Whatever you delete goes back to its default choice.",
+  "Delete one kind of your own data at a time (bookmarks, collections, scores, attendance, Tasbīḥ, Zakat, search history, place, settings).",
+  "Backup (export / import / copy) is on this page too; importing now keeps a collection’s items and groups.",
+  "“Reset the whole app” returns the app to how it was when first opened (asks first).",
+  "Fixed: the smart search download now shows its progress like the recitation checker does."]},
+ {v:"6.0.0",d:"2026-12-19",pr:20,t:"✨ Smart hadith search",i:[
+  "Find a hadith by its meaning: type what you remember in English, Urdu (also Roman Urdu) or Arabic.",
+  "Results are the normal hadith cards with their gradings, sorted by a 🎯 match score; the same hadith in other books is grouped under “📚 also in”.",
+  "Runs on your phone (one-time download), so it also works offline. Search history with edit and delete."]},
+ {v:"5.1.0",d:"2026-12-15",pr:18,t:"Smoother dragging",i:[
+  "When you drag collection items or home tiles, the lifted item follows your finger and the others slide into place."]},
+ {v:"5.0.1",d:"2026-12-15",pr:17,t:"Fix: text selected while dragging",i:[
+  "A long press to drag a collection item or home tile no longer selects text on phones."]},
+ {v:"5.0.0",d:"2026-12-15",pr:16,t:"📁 Collections you can play",i:[
+  "▶ Play a whole collection in the floating player (pause, stop, speed); each item can repeat 1–99 times; drag to reorder.",
+  "Add single āyāt or āyah ranges, not just whole surahs; put items into groups that repeat as a block.",
+  "Bismillāh is recited before each surah (never doubled before al-Fātiḥah, none before at-Tawbah).",
+  "Removing an item, group or collection asks first."]},
+ {v:"4.6.0",d:"2026-12-15",pr:15,t:"Next / previous surah in full view",i:[
+  "Buttons under the āyah list in the full-surah view open the previous or next surah."]},
+ {v:"4.5.0",d:"2026-12-15",pr:14,t:"Separate transliteration and colour key",i:[
+  "In the reader’s ⚙ settings, transliteration and the colour legend / tajweed notes now have their own switches."]},
+ {v:"4.4.0",d:"2026-12-15",pr:13,t:"Āyah jump in every surah",i:[
+  "The “Āyah # / Go” row now shows in short surahs too."]},
+ {v:"4.3.0",d:"2026-12-15",pr:12,t:"New Quran reader layout",i:[
+  "Top bar with the mode switch and one ⚙ Settings sheet for both views.",
+  "Playback speed 0.5×–2× and a new seek bar in the floating player; the playing āyah stays clear of the player.",
+  "Full view: Listen / Practise and icons on each āyah; notes open inside the card.",
+  "Long-press an icon to see what it does.",
+  "Fixed: a word in 4:45 lost a letter while playing; “Practise this word” cut quiet words short."]},
+ {v:"4.2.2",d:"2026-12-15",pr:11,t:"Fix: Dorar link shown twice",i:[
+  "Cards like Muwaṭṭaʾ 1389 showed “Search on Dorar” twice; now once."]},
+ {v:"4.2.1",d:"2026-12-15",pr:9,t:"Fix: attendance percentage",i:[
+  "The 30-day attendance % no longer drops while the current prayer’s time is still running."]},
+ {v:"4.2.0",d:"2026-12-15",pr:8,t:"Disputed hadith gradings checked",i:[
+  "93 of 95 hadith where sources disagree on the grading were checked against al-Albānī’s own books and Dorar; cards show what was found and never claim one scholar is right."]},
+ {v:"4.1.0",d:"2026-12-14",pr:7,t:"Safer AI translations and Resync",i:[
+  "Every AI-written Urdu translation had a second review; AI text is now hidden until you tap to show it.",
+  "Shared hadith carry a warning above each kind of translation.",
+  "Duʿāʾ citations fixed; Muslim numbers shown as commonly cited.",
+  "Offline: “Resync” updates hadith you already saved."]},
+ {v:"4.0.0",d:"2026-12-13",pr:6,t:"Hadith in English and Urdu together",i:[
+  "English and Urdu show together under the Arabic, each can be hidden.",
+  "AI-written Urdu (labelled 🤖) where the data has none; missing Arabic filled from another source with a note.",
+  "⚠ Cautions and Google / Dorar links on doubtful gradings.",
+  "Attendance: mark a prayer as qaḍāʾ (one tap after its time, double tap = on time)."]},
+ {v:"3.0.0",d:"2026-12-10",pr:5,t:"Tasbīḥ, calendars, attendance and your own home screen",i:[
+  "New tools: Tasbīḥ counter, Hijri calendar and converter, Ramaḍān calendar.",
+  "Namaz: night times (sunset, thirds, midnight), city search, ✅ prayer attendance with streaks.",
+  "Home screen: date and weather, today’s prayers, ʿĪd and Ramaḍān greetings; reorder or hide anything with ⚙."]},
+ {v:"2.0.0",d:"2026-12-08",pr:4,t:"New recitation checker controls and offline use",i:[
+  "One set of checker controls everywhere: Standard / High accuracy, One go / Double run, ↻ Re-check the last recording, ■ Stop.",
+  "🎯 Practise a wrong word again on its own or with its neighbours.",
+  "Installed app: the Quran text saves for offline use, and hadith can be saved too (📥 Use offline).",
+  "“⚖ Scholars differ” notes with Dorar links on duʿāʾ cards."]},
+ {v:"1.1.0",d:"2026-12-07",pr:3,t:"🧠 Practise duʿāʾ and hadith",i:[
+  "Practise on duʿāʾ and hadith cards: read along or recite from memory, with live word marking and a check.",
+  "Read along in hifz practice; start from any āyah; play from a chosen āyah.",
+  "Fixed: long checks were slow, the Listen button sat too low, the install button always showed."]},
+ {v:"1.0.0",d:"2026-12-06",pr:1,t:"Quran Tajweed Reader — first release",i:[
+  "Quran: all 114 surahs in Madani or Indo-Pak script with colour-coded tajweed, transliteration, English and Urdu meanings and tafsīr.",
+  "Listen to 12+ qāris with each word highlighted as it is recited.",
+  "Recite from memory: the recitation checker runs on your phone — after each āyah (every word marked with tajweed notes) or live, word by word (hifz practice); Standard or High accuracy; recordings never leave the phone.",
+  "Hadith: al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī, an-Nasāʾī, Ibn Mājah and more, with gradings, read-aloud, bookmarks and notes.",
+  "Duʿāʾ & Dhikr: morning and evening adhkār, daily duʿāʾ, Feelings, Names of Allah — authentic only, weak ones listed apart with their gradings.",
+  "Namaz: prayer times, how to pray step by step, joining late, adhkār after prayer, and the other prayers (janāzah, ʿĪd, eclipse, istisqāʾ, Sunnah prayers).",
+  "Guides: Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.",
+  "Zakat calculator following Shaykh Dil Muhammad Salafi’s lessons, with other scholars’ views as options.",
+  "Qibla compass, bookmarks, collections, backup and restore, share, installable app.",
+  "“Report an issue” link; the app’s own code is under the Apache-2.0 licence (Quran, hadith and duʿāʾ sources keep their own terms)."]}];
+const APP_V=RELEASES[0].v;
+function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
+function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
+function relOpen(){let sh=$("relSheet");if(sh)sh.remove();const seen=store.get("rel-seen");sh=document.createElement("div");sh.id="relSheet";sh.className="hmsheet";
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="What’s new"><div class="hmhd"><b>📣 What’s new</b><button type="button" id="relDone">Done</button></div>
+   <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}</div>`;
+  document.body.appendChild(sh);store.set("rel-seen",APP_V);relChip();
+  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
+  sh.addEventListener("click",e=>{if(e.target===sh||e.target.id==="relDone")close()})}
+function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
+/* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
+function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.webdriver)return;   /* not in automated test browsers (t109 turns webdriver off) */
+  if(!seen){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}if(!old){store.set("rel-seen",APP_V);relChip();return}}
+  if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
+$("hmVer").addEventListener("click",relOpen);relChip();
+addEventListener("load",()=>setTimeout(relAuto,1800));
+function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
+  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
+  document.body.appendChild(sh);hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
+  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
+  sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
+    if(t.id==="hmLoc"){$("hmLocMsg").textContent="Finding your location…";homeLocate();return}
+    if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
+    const li=t.closest&&t.closest("li");if(!li)return;
+    if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
+    else if(t.classList.contains("hmd")&&li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);hmSave()}});
+  sh.addEventListener("change",e=>{const li=e.target.closest("li");if(li){li.classList.toggle("hmoff",!e.target.checked);hmSave()}});
+  let drag=null;
+  sh.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".hmh");if(!h)return;drag=h.closest("li");dragOn(true);drag.classList.add("hmdrag");try{h.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+  sh.addEventListener("pointermove",e=>{if(!drag)return;const ul=drag.parentNode,o=[...ul.children].find(l=>l!==drag&&(r=>e.clientY>=r.top&&e.clientY<=r.bottom)(l.getBoundingClientRect()));
+    if(o){const r=o.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;ul.insertBefore(drag,after?o.nextSibling:o)}
+    const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
+  const end=()=>{if(!drag)return;dragOn(false);drag.classList.remove("hmdrag");drag=null;hmSave()};
+  sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}

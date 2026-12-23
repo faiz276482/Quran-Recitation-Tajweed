@@ -114,7 +114,7 @@ def main():
     import shutil
     for d in os.listdir(OUT):
         if d != v and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
-    print("done. Now set QSS_V=\"%s\" in src/index.html" % v)
+    print("done. Now set QSS_V=\"%s\" in src/js/search/quran-search.js" % v)
 
 
 if __name__ == "__main__":

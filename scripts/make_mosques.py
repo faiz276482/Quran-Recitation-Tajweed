@@ -6,7 +6,7 @@ Apache-2.0; no OpenStreetMap data in it), read from one Parquet file, e.g. the c
   https://huggingface.co/datasets/do-me/overture-places  (places_04_2026.pyramid.parquet, 12 GB)
 
 Usage: python3 scripts/make_mosques.py <places.parquet> <new version folder, e.g. 20261222a>     (needs: pip install duckdb)
-A new build goes in a NEW folder name (the service worker caches by path): change MF_V in src/index.html and delete the old folder.
+A new build goes in a NEW folder name (the service worker caches by path): change MF_V + MF_FILES in src/js/mosques/mosque-list.js and delete the old folder.
 
 Kept: a place whose NAME says it is a masjid (any common spelling or script), or an ʿīdgāh / Islamic centre that the source files
 under mosques. Left out: dargāhs, shrines, imāmbārgāhs, madrasas, shops and hotels "near" a masjid.

@@ -50,7 +50,7 @@ From zero, for a new account:
    - `npx wrangler secret put SECRET`: a long random text (for example from `openssl rand -hex 32`). Changing it later makes every phone join again.
    - `npx wrangler secret put ADMIN_KEY`: your password for `/admin`, at least 12 characters.
 6. `npx wrangler deploy`. It prints the address, like `https://jamat-times.<name>.workers.dev`.
-7. In `src/index.html` set `JT_U` to that address (no slash at the end), run `sh scripts/build.sh`, commit.
+7. In `src/js/mosques/shared-times.js` set `JT_U` to that address (no slash at the end), run `sh scripts/build.sh`, commit.
 
 Optional robot check (Turnstile, free): make a widget for `quran-recitation-tajweed.netlify.app`, put its site key into `JT_TS` in the app and its secret with `npx wrangler secret put TURNSTILE`.
 Set both or neither: with only the secret, no phone can join.

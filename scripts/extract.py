@@ -1,9 +1,9 @@
-import re,json,subprocess
+import re,json,subprocess,source
 import os as _os, tempfile as _tf
 ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
 
-s=open(_os.path.join(ROOT,'src','index.html')).read()
+s=source.read()
 def block(start,open_ch,close_ch):
     i=s.index(start)+len(start)-1;assert s[i]==open_ch
     d=0;q=None;k=i

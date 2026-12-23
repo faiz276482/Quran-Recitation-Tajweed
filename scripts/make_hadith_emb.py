@@ -20,7 +20,7 @@ The app's AI-written translations ARE indexed (owner's decision, 2026-12-19: the
 HB_ENFIX English where the hadith-api English is wrong or missing, and static/data/hadith-ai-ur Urdu where the dataset has
 no Urdu. The card still shows them behind their 🤖 label. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
 
-Output, static/data/hadith-emb/<v>/ (v = today's date, or --v NAME; older folders are removed). Then set HSS_V in src/index.html
+Output, static/data/hadith-emb/<v>/ (v = today's date, or --v NAME; older folders are removed). Then set HSS_V in src/js/search/hadith-search.js
 to <v>. ANY change to the files (a rebuild, new keyword rules) needs a NEW folder name: phones keep files by path, and the app
 reads only that folder, so one build's files always go together and phones drop the old copy:
   index.json      {"v":…, "model":…, "dim":384, "books":[[book, count]…], "langs":["ar","en","ur"]}
@@ -52,7 +52,8 @@ import json, re, sys, os, html, time
 import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SRC = os.path.join(ROOT, "src", "index.html")
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import source
 DATA = os.path.join(ROOT, "static", "data")
 OUT = os.path.join(DATA, "hadith-emb")
 BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
@@ -77,7 +78,7 @@ def js_block(s, name):
 
 
 def load_fixes():
-    s = open(SRC, encoding="utf-8").read()
+    s = source.read()
     enbad = {b: {float(x) for x in nums.split(",") if x.strip()}
              for b, nums in re.findall(r"(\w+):new Set\(\[([\d.,\s]*)\]\)", js_block(s, "HB_ENBAD"))}
     enfix = {b: {float(k): v[0] for k, v in d.items()} for b, d in json.loads(js_block(s, "HB_ENFIX")).items()}
@@ -468,7 +469,7 @@ def main():
     import shutil
     for d in os.listdir(OUT):
         if d != v and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
-    print("done", len(rows), "hadith. Now set HSS_V=\"%s\" in src/index.html" % v)
+    print("done", len(rows), "hadith. Now set HSS_V=\"%s\" in src/js/search/hadith-search.js" % v)
 
 
 if __name__ == "__main__":

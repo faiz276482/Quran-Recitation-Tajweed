@@ -1,13 +1,13 @@
-"""Split build/index.html into site/: index.html + css/ + js/ + data/surahs/N.json.
+"""Split the joined source (scripts/source.py) into site/: index.html + css/ + js/ + data/surahs/N.json.
 Quran data is copied programmatically (JSON round-trip), never retyped."""
-import re, json, subprocess, os, shutil, sys
+import re, json, subprocess, os, shutil
+import source
 import os as _os, tempfile as _tf
 ROOT=_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 TMP=_os.path.join(_tf.gettempdir(),"tajweed-build"); _os.makedirs(TMP,exist_ok=True)
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else _os.path.join(ROOT,"src","index.html")
 OUT = _os.path.join(ROOT,"site")
-s = open(SRC).read()
+s = source.read()
 i = s.index('<script>\n{'); j = s.index('</script>', i)
 js = s[i+len('<script>'):j]
 NAMES = ['TEXTS','SEGS','IPK','ENGTR','TZ','TR']
