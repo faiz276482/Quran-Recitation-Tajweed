@@ -3,8 +3,8 @@ CREATE TABLE IF NOT EXISTS cell (c TEXT PRIMARY KEY, ver INTEGER NOT NULL DEFAUL
 -- masjids that have (or had) shared times. pub = the ready-made JSON the app reads; rev = guards against two votes at once; dirty = to be counted again
 CREATE TABLE IF NOT EXISTS masjid (id TEXT PRIMARY KEY, c TEXT NOT NULL, n TEXT, la REAL, lo REAL, tz TEXT, lock INTEGER NOT NULL DEFAULT 0, ver INTEGER NOT NULL DEFAULT 0, pub TEXT NOT NULL DEFAULT '{}', rev INTEGER NOT NULL DEFAULT 0, dirty INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS masjid_c ON masjid (c, ver);
--- phones: a random ID, nothing about the person; at = last used. Never deleted (owner, 2026-12-23)
-CREATE TABLE IF NOT EXISTS dev (d TEXT PRIMARY KEY, at INTEGER NOT NULL, blocked INTEGER NOT NULL DEFAULT 0);
+-- phones: a random ID, nothing about the person; at = last used. Never deleted (owner, 2026-12-23). bans = how many times banned, until = end of the ban (0 = none, -1 = for good)
+CREATE TABLE IF NOT EXISTS dev (d TEXT PRIMARY KEY, at INTEGER NOT NULL, bans INTEGER NOT NULL DEFAULT 0, until INTEGER NOT NULL DEFAULT 0);
 -- one vote per phone per prayer, deleted after 60 days. f = when this phone first gave this time, at = last time. v = minutes after midnight on the masjid's clock (maghrib: minutes after sunset).. net = scrambled network
 CREATE TABLE IF NOT EXISTS vote (m TEXT NOT NULL, p TEXT NOT NULL, d TEXT NOT NULL, v INTEGER NOT NULL, f INTEGER NOT NULL, at INTEGER NOT NULL, net TEXT NOT NULL, PRIMARY KEY (m, p, d));
 CREATE INDEX IF NOT EXISTS vote_d ON vote (d, at);

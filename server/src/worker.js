@@ -17,6 +17,7 @@ export const RULES = {
   masjids: 5,         // masjids a phone may vote on in 24 hours
   ops: 60,            // votes a phone may send in a day
   netOps: 600, joins: 30, // the same for a network (many phones can share one)
+  bans: [30, 60, 90], // days of the 1st, 2nd and 3rd ban; the 4th is for good (owner, 2026-12-23)
   rivals: 4, flips: 3 // 4 different times for one prayer in 24 h, or 3 confirmations in 7 days: lock the masjid for the owner to look at
 };
 const P = ["fajr", "dhuhr", "asr", "maghrib", "isha", "jumuah"], WEEK = 7 * 864e5;
@@ -115,14 +116,15 @@ async function count(env, id, now) {
 }
 const rec = M => [M.id, M.la, M.lo, M.tz, JSON.parse(M.pub), M.n];
 
+const banned = (r, now) => r.until === -1 || r.until > now;
 async function use(env, k, day, n, max) {
   const r = await env.DB.prepare("INSERT INTO used (k,day,n) VALUES (?1,?2,?3) ON CONFLICT(k,day) DO UPDATE SET n=n+?3 RETURNING n").bind(k, day, n).first();
   if (r.n > max) throw new Err(429, "many");
 }
-async function who(env, k) {
+async function who(env, k, now) {
   const [d, s] = String(k || "").split("."); if (!/^[0-9a-f]{24}$/.test(d) || !s || !same(s, (await mac(env, "d" + d)).slice(0, 32))) throw new Err(401, "join");
-  const r = await env.DB.prepare("SELECT blocked FROM dev WHERE d=?").bind(d).first(); /* a real ID (our signature) that is missing here, for example after restoring a backup, simply works again */
-  if (!r) await env.DB.prepare("INSERT OR IGNORE INTO dev (d,at) VALUES (?,?)").bind(d, Date.now()).run(); else if (r.blocked) throw new Err(403, "blocked"); return d;
+  const r = await env.DB.prepare("SELECT bans,until FROM dev WHERE d=?").bind(d).first(); /* a real ID (our signature) that is missing here, for example after restoring a backup, simply works again */
+  if (!r) await env.DB.prepare("INSERT OR IGNORE INTO dev (d,at) VALUES (?,?)").bind(d, now).run(); else if (banned(r, now)) throw new Err(403, "blocked", { until: r.until, bans: r.bans, days: RULES.bans[r.bans - 1] || 0, next: RULES.bans[r.bans] || 0 }); return d;
 }
 
 async function sync(env, u) {
@@ -150,7 +152,7 @@ async function join(env, b, ip, net, now) {
 }
 
 async function vote(env, b, net, now) {
-  const d = await who(env, b.k), T = Object.entries(b.t && typeof b.t === "object" ? b.t : {}).filter(([p]) => P.includes(p));
+  const d = await who(env, b.k, now), T = Object.entries(b.t && typeof b.t === "object" ? b.t : {}).filter(([p]) => P.includes(p));
   if (!T.length) throw new Err(400, "bad");
   if (b.near !== 1) throw new Err(403, "far");
   const day = dayOf(now, "UTC");
@@ -175,18 +177,20 @@ async function tidy(env, now) {
   if (L.length === 8) left = (await env.DB.prepare("SELECT COUNT(*) n FROM masjid WHERE dirty=1").first()).n;
   return left;
 }
-/* block a phone: its votes go, and a time that was confirmed only thanks to it goes back to the one before */
+/* block a phone (30, 60, 90 days, then for good; blocking it again during a ban does not count as a new one): its votes go, and a time that was confirmed only thanks to it goes back to the one before */
 async function block(env, d, now) {
   if (!/^[0-9a-f]{24}$/.test(d)) throw new Err(400, "bad");
   const C = (await env.DB.prepare("SELECT id,by FROM conf WHERE instr(by,?)>0").bind(d).all()).results, less = b => JSON.parse(b).filter(x => x !== d), del = C.filter(c => less(c.by).length < RULES.need).map(c => c.id), up = C.filter(c => !del.includes(c.id));
-  await env.DB.batch([env.DB.prepare("UPDATE dev SET blocked=1 WHERE d=?").bind(d),
+  const D = await env.DB.prepare("SELECT bans,until FROM dev WHERE d=?").bind(d).first(); if (!D) throw new Err(404, "unknown");
+  const n = banned(D, now) ? D.bans : D.bans + 1, until = banned(D, now) ? D.until : n > RULES.bans.length ? -1 : now + RULES.bans[n - 1] * 864e5;
+  await env.DB.batch([env.DB.prepare("UPDATE dev SET bans=?,until=? WHERE d=?").bind(n, until, d),
     env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE d=?1 UNION SELECT m FROM conf WHERE instr(by,?1)>0)").bind(d),
     env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d), ...del.map(id => env.DB.prepare("DELETE FROM conf WHERE id=?").bind(id)), ...up.map(c => env.DB.prepare("UPDATE conf SET by=? WHERE id=?").bind(JSON.stringify(less(c.by)), c.id))]);
-  return tidy(env, now);
+  return { left: await tidy(env, now), bans: n, until };
 }
 /* “Delete my votes”: all its votes go. Confirmed times stay, without the ID. The ID itself is never deleted (owner), and the daily counters stay so that deleting does not reset the limits */
 async function forget(env, b, now) {
-  const d = await who(env, b.k);
+  const d = await who(env, b.k, now);
   await env.DB.batch([env.DB.prepare("UPDATE masjid SET dirty=1, rev=rev+1 WHERE id IN (SELECT m FROM vote WHERE d=?)").bind(d), env.DB.prepare("DELETE FROM vote WHERE d=?").bind(d),
     env.DB.prepare("UPDATE conf SET by=replace(by,?1,'x') WHERE instr(by,?1)>0").bind(d)]);
   await tidy(env, now); return { ok: 1 };
@@ -203,7 +207,8 @@ async function admin(env, b, net, now) {
     case "home": return {
       locked: await all("SELECT id,n,la,lo FROM masjid WHERE lock=1"),
       recent: await all("SELECT v.m,v.p,v.v,v.at,v.d,m.n FROM vote v JOIN masjid m ON m.id=v.m ORDER BY v.at DESC LIMIT 60"),
-      count: await q("SELECT (SELECT COUNT(*) FROM masjid) masjids,(SELECT COUNT(*) FROM vote) votes,(SELECT COUNT(*) FROM dev) phones,(SELECT COUNT(*) FROM dev WHERE blocked=1) blocked").first() };
+      count: await q("SELECT (SELECT COUNT(*) FROM masjid) masjids,(SELECT COUNT(*) FROM vote) votes,(SELECT COUNT(*) FROM dev) phones,(SELECT COUNT(*) FROM dev WHERE until=-1 OR until>?) blocked", now).first(),
+      banned: await all("SELECT d,bans,until FROM dev WHERE until=-1 OR until>? ORDER BY until LIMIT 100", now) };
     case "find": return { L: await all("SELECT id,n,la,lo,lock FROM masjid WHERE n LIKE ? OR id=? LIMIT 30", "%" + String(b.q || "").replace(/[%_]/g, "") + "%", String(b.q || "")) };
     case "masjid": return { M, votes: await all("SELECT p,v,at,d FROM vote WHERE m=? ORDER BY p,at DESC", M.id), conf: await all("SELECT id,p,v,at,by FROM conf WHERE m=? ORDER BY id DESC", M.id) };
     case "confirm": if (!p || v == null || !possible(M, p, v, now)) throw new Err(422, "time"); await q("INSERT INTO conf (m,p,v,at,by) VALUES (?,?,?,?,?)", M.id, p, v, now, '["owner","owner","owner"]').run(); break;
@@ -212,7 +217,9 @@ async function admin(env, b, net, now) {
     case "lock": case "unlock": M.lock = b.do === "lock" ? 1 : 0; await q("UPDATE masjid SET lock=?, rev=rev+1 WHERE id=?", M.lock, M.id).run();
       /* unlocking after an attack: forget the last day's unconfirmed votes, or it would lock again at once */
       if (!M.lock) await q("DELETE FROM vote WHERE m=? AND at>? AND v NOT IN (SELECT v FROM conf WHERE conf.m=vote.m AND conf.p=vote.p)", M.id, now - 864e5).run(); break;
-    case "block": return { left: await block(env, String(b.d || ""), now) };
+    case "block": return await block(env, String(b.d || ""), now);
+    /* a ban given by mistake: it ends and does not count. The removed votes do not come back */
+    case "lift": await q("UPDATE dev SET bans=MAX(bans-1,0),until=0 WHERE d=? AND (until=-1 OR until>?)", String(b.d || ""), now).run(); return { ok: 1 };
     case "tidy": return { left: await tidy(env, now) };
     /* only masjids and confirmed times: no phone or network codes leave the database */
     case "backup": { const a = Number.isInteger(b.after) ? b.after : 0, L = await all("SELECT c.id,c.m,c.p,c.v,c.at,m.n,m.la,m.lo,m.tz,m.c cell FROM conf c JOIN masjid m ON m.id=c.m WHERE c.id>? ORDER BY c.id LIMIT 1000", a); return { L, more: L.length === 1000 ? L[999].id : 0 } }
