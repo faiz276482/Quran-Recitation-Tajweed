@@ -2,7 +2,7 @@
    GET  /t?c=<square>:<version>,…   what changed in those squares since that version (nothing changed = an almost empty answer)
    POST /join                       a new random ID (signed)
    POST /forget                     delete all votes of a phone: {k}
-   POST /v                          vote: {k, m, mv, la, lo, near:1, t:{prayer: minutes}}
+   POST /v                          vote: {k, m, mv, la, lo, near:1, app:1, t:{prayer: minutes}}
    GET  /admin, POST /admin         the owner's page */
 import { PrayerTimes, Coordinates, CalculationMethod, Madhab } from "adhan";
 import tzlookup from "@photostructure/tz-lookup";
@@ -154,6 +154,7 @@ async function join(env, b, ip, net, now) {
 async function vote(env, b, net, now) {
   const d = await who(env, b.k, now), T = Object.entries(b.t && typeof b.t === "object" ? b.t : {}).filter(([p]) => P.includes(p));
   if (!T.length) throw new Err(400, "bad");
+  if (b.app !== 1) throw new Err(403, "app"); // only the installed app may vote (owner, 2026-12-23); like near, the phone says so itself
   if (b.near !== 1) throw new Err(403, "far");
   const day = dayOf(now, "UTC");
   await use(env, d, day, T.length, RULES.ops); await use(env, net, day, T.length, RULES.netOps);

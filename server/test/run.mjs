@@ -15,7 +15,7 @@ const stop = c => { if (!process.env.KEEP) try { process.kill(-W.pid) } catch (e
 let now = Date.UTC(2026, 11, 23, 4, 0); const H = 36e5, D = 864e5;      // 09:30 in Kolkata
 const post = async (p, b, ip = "10.0.0.1", h = {}) => { const r = await fetch(U + p, { method: "POST", body: JSON.stringify(b), headers: { "x-now": now, "x-ip": ip, ...h } }); return { s: r.status, ...(await r.json()) } };
 const join = async ip => (await post("/join", {}, ip)).k, get = async c => (await (await fetch(U + "/t?c=" + c)).json()).c, adm = b => post("/admin", { key: "owner-password-1", ...b }, "99.0.0.1");
-const cast = (k, m, t, ip) => post("/v", { k, m, mv: "20261222b", la: LA, lo: LO, near: 1, t }, ip);
+const cast = (k, m, t, ip) => post("/v", { k, m, mv: "20261222b", la: LA, lo: LO, near: 1, app: 1, t }, ip);
 const C = Math.floor(LA * 4) + "_" + Math.floor(LO * 4), mins = (h, m) => h * 60 + m, pub = async m => (await get(C + ":0"))[C][1].find(x => x[0] === m)?.[4];
 try {
   // — honest people —
@@ -40,8 +40,8 @@ try {
   const N = []; for (let i = 0; i < 5; i++) { N.push(await join(`67.${i}.0.1`)); r = await cast(N[i], "d", { isha: mins(20, 0) }, `67.${i}.0.1`) } ok(!r.r[4].isha.c, "5 phones on 5 networks in one burst: not confirmed");
   r = await cast(N[0], "e", { fajr: mins(13, 0), dhuhr: mins(3, 0), asr: mins(21, 0), maghrib: 90, isha: mins(12, 0) }, "67.0.0.1"); ok(r.s === 422 && r.bad.length === 5, "impossible times are rejected");
   r = await cast(N[0], "e", { fajr: mins(5, 30), dhuhr: mins(3, 0) }, "67.0.0.1"); ok(r.s === 200 && r.ok.join() === "fajr" && r.bad.join() === "dhuhr", "…only the impossible ones"); ok((await cast(N[0], "e", { fajr: "5; DROP TABLE vote" }, "67.0.0.1")).s === 422, "text instead of a time is rejected");
-  ok((await post("/v", { k: N[0], m: "a", mv: "20261222b", la: LA, lo: LO, t: { fajr: 330 } })).e === "far", "not near the masjid: rejected"); ok((await cast("0".repeat(24) + "." + "0".repeat(32), "a", { fajr: 330 })).e === "join", "a made-up phone code is rejected");
-  ok((await cast(N[0], "zzz", { fajr: 330 })).e === "unknown", "a masjid that is not in the list is rejected"); ok((await post("/v", { k: N[0], m: "g", mv: "20200101", la: LA, lo: LO, near: 1, t: { fajr: 330 } })).e === "update", "an old app version is told to update");
+  ok((await post("/v", { k: N[0], m: "a", mv: "20261222b", la: LA, lo: LO, app: 1, t: { fajr: 330 } })).e === "far", "not near the masjid: rejected"); ok((await post("/v", { k: N[0], m: "a", mv: "20261222b", la: LA, lo: LO, near: 1, t: { fajr: 330 } })).e === "app", "not from the installed app: rejected"); ok((await cast("0".repeat(24) + "." + "0".repeat(32), "a", { fajr: 330 })).e === "join", "a made-up phone code is rejected");
+  ok((await cast(N[0], "zzz", { fajr: 330 })).e === "unknown", "a masjid that is not in the list is rejected"); ok((await post("/v", { k: N[0], m: "g", mv: "20200101", la: LA, lo: LO, near: 1, app: 1, t: { fajr: 330 } })).e === "update", "an old app version is told to update");
   const X = await join("70.0.0.1"); let c = 0; for (const m of "abcdefg") { r = await cast(X, m, { fajr: mins(5, 30) }, "70.0.0.1"); if (r.s === 200) c++ } ok(c === 5 && r.e === "masjids", "one phone: at most 5 masjids in 24 hours");
   c = 0; for (let i = 0; i < 35; i++) if ((await post("/join", {}, "71.0.0." + i)).k) c++; ok(c === 30, "one network: at most 30 new phones a day"); c = 0; for (let i = 0; i < 70 && c < 65; i++) { if ((await cast(X, "a", { fajr: mins(5, 30) }, "70.0.0.1")).s !== 200) break; c++ } ok(c <= 60, `one phone: votes a day are limited (${c} more)`);
   // — flooding one masjid with different times —
@@ -69,7 +69,7 @@ try {
   // — old votes, odd places, plumbing —
   await adm({ do: "find", q: "x" }); now += 61 * D; for (let i = 0; i < 9 && (await post("/clean", {})).left; i++); r = await adm({ do: "home" }); ok(r.count.votes === 0 && r.count.phones > r.count.blocked && (await adm({ do: "backup" })).L.length > 0 && !/[0-9a-f]{24}/.test(JSON.stringify((await adm({ do: "masjid", m: "a" })).conf)), "after 60 days all votes and network codes are gone, confirmed times and the IDs stay"); ok(!(await pub("d")).isha && (await pub("a")).dhuhr.c[0] === 810, "…old suggestions disappear from the app");
   ok((await cast(A, "a", { fajr: 330 }, "10.1.0.1")).s === 200, "an ID unused for 60 days still works"); ok((await cast(big, "a", { fajr: 330 }, "83.0.0.1")).s === 200, "a first ban is over after 61 days"); const A2 = A;
-  r = await post("/v", { k: A2, m: "north", mv: "20261222b", la: 69.6, lo: 25, near: 1, t: { isha: 1200 } }, "10.1.0.1"); ok(r.s === 200, "far north (no normal prayer times): accepted, not judged"); ok(r.r?.[3] === "Europe/Oslo" || /Europe/.test(r.r?.[3]), "…with its own time zone: " + r.r?.[3]);
+  r = await post("/v", { k: A2, m: "north", mv: "20261222b", la: 69.6, lo: 25, near: 1, app: 1, t: { isha: 1200 } }, "10.1.0.1"); ok(r.s === 200, "far north (no normal prayer times): accepted, not judged"); ok(r.r?.[3] === "Europe/Oslo" || /Europe/.test(r.r?.[3]), "…with its own time zone: " + r.r?.[3]);
   ok((await post("/v", "x".repeat(5000))).s === 413 && (await fetch(U + "/v", { method: "POST", body: "{" })).status === 400 && (await fetch(U + "/t?c=nonsense")).status === 400, "broken requests are refused"); ok(!/error/i.test(log.replace(/.*ENOTFOUND.*/g, "")) || (console.log(log.split("\n").filter(l => /error/i.test(l)).slice(0, 5).join("\n")), false), "no crash in the service log");
 } catch (e) { console.log("FAIL crashed", e, log.slice(-2000)); bad++ }
 console.log(`TOTAL ${n - bad} pass, ${bad} fail`); stop(bad ? 1 : 0);

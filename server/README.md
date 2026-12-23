@@ -5,6 +5,7 @@ It is separate from the app's own site: if it stops, the app keeps showing the t
 
 ## Rules (`RULES` in `src/worker.js`)
 
+- Votes only from the installed app (the app says so itself, like the 1 km check); everyone can see the times.
 - One vote per phone per prayer. Adding a time is the first vote.
 - Confirmed at 3 votes from at least 2 networks, on 2 different days, at least 6 hours apart.
 - A different time needs 3 votes, and 2 more than the confirmed time received since the new one appeared.
