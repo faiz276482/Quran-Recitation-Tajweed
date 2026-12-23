@@ -108,6 +108,13 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     ended(); t=st(); ok("002004" in t[0] and t[1]=="ma3","…then the qari goes on with āyah 4 "+str(t)); pg.click("#musPlay")
     pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="lm"] button[data-v="tr"]'); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
     pg.click("#ma2"); pg.click("#musPlay"); pg.wait_for_timeout(1500); t=st(); ok(("en.walk" in t[0] or "Walk" in t[0]) and t[1]=="ma2","Translation only: plays it with the āyah marked "+str(t)); pg.click("#musPlay")
+    # Urdu in the phone's voice (stubbed): reads the Urdu text, the āyah stays marked
+    pg.evaluate("""()=>{const v={lang:'ur-PK',name:'U',voiceURI:'u',localService:true};speechSynthesis.getVoices=()=>[v];Object.defineProperty(window,'SpeechSynthesisUtterance',{value:function(t){this.text=t},configurable:true});speechSynthesis.speak=u=>{window.__say=u.text};speechSynthesis.dispatchEvent(new Event('voiceschanged'))}""")
+    pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="t"] button[data-v="ur"]'); pg.wait_for_timeout(2500); pg.click('#csSheet [data-csg="ua"] button[data-v="tts"]')
+    if os.environ.get("SHOT2"): pg.screenshot(path=os.environ["SHOT2"])
+    pg.click("#csSheet .csdone"); pg.wait_for_timeout(300); pg.click("#ma2"); pg.click("#musPlay"); pg.wait_for_timeout(800)
+    ok(len(pg.evaluate("window.__say||''"))>10 and st()[1]=="ma2" and pg.evaluate("localStorage.getItem('ur-au')")=='"tts"',"Urdu translation audio → Phone voice: reads the Urdu text with the āyah marked"); pg.click("#musPlay")
+    pg.evaluate("localStorage.setItem('ur-au','\"rec\"');localStorage.setItem('lang','\"en\"')")
     pg.evaluate("localStorage.setItem('lmode','\"qari\"')"); pg.reload(); pg.wait_for_timeout(3000)
     # automatic page turn: play the last āyah of page 2 quickly
     pg.click("#ma4"); pg.evaluate("window.__END=30"); pg.click("#musPlay"); pg.wait_for_timeout(2500)
