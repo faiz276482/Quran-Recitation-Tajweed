@@ -24,7 +24,7 @@ with sync_playwright() as p:
     # ■ Stop during the first-time download
     pg.fill("#qssQ","there is no compulsion in religion"); pg.click("#qssGo")
     pg.wait_for_function("!document.getElementById('jov').classList.contains('hide') && document.getElementById('jovStop').textContent.includes('Stop searching')",timeout=60000)
-    pg.click("#jovStop"); pg.wait_for_timeout(500)
+    pg.click("#jovStop"); pg.wait_for_timeout(300); pg.evaluate("(document.querySelector('#dlAsk [data-ok]')||{click(){}}).click()"); pg.wait_for_timeout(500)   # while it downloads, Stop asks first
     ok(pg.evaluate("document.getElementById('jov').classList.contains('hide')") and "Stopped" in pg.inner_text("#qssSt") and not pg.is_disabled("#qssGo"),"■ Stop searching closes the card and stops")
     r=run(pg,"Allah does not burden a soul beyond its capacity")
     ok(r[:1]==["2:286"],"English: 2:286 first "+str(r[:3]))

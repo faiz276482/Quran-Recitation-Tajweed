@@ -29,7 +29,7 @@ function renderColItems(col){const n=colLeaves(col).length;
   $("cnt").textContent=`${n} item${n===1?"":"s"} · in your order`;
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty — open a surah and tap “＋ Add to collection”, or tap 📁 on an āyah.</li>`}
 /* confirm before anything is removed from a collection */
-function colAsk(title,msg,okLabel,fn){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>Cancel</button></div>`);
+function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>${no}</button></div>`,id);
   el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */

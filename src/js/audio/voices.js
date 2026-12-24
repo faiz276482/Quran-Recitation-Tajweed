@@ -64,6 +64,9 @@ function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
+  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
@@ -84,7 +87,7 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
       if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
-  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
+  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,dlGone(e)?"Download stopped. The phone’s own voice is used now; you can choose the natural voice again under ⚙.":"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}

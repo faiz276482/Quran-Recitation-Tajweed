@@ -323,7 +323,7 @@ const chkQ=()=>store.get("chk-q")==="high"?"high":"std";
 const chkMB=()=>chkQ()==="high"?"~105 MB":"~45 MB";
 function chkSync(){document.querySelectorAll(".chkQ").forEach(x=>x.value=chkQ());document.querySelectorAll(".chkMB").forEach(x=>x.textContent=chkMB())}
 function engStop(why){try{worker&&worker.terminate()}catch(e){}worker=null;engineState="idle";engineWaiters.splice(0).forEach(f=>f.rej(new Error(why)));
-  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none"}
+  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
 function chkSet(q,why){store.set("chk-q",q);chkSync();engStop(why||"Checker changed")}
 const chkPasses=()=>store.get("chk-passes")==="1"?1:2;
 /* the ONE recorder of the checker (Full surah, the Practise sheet, “Practise this word”). X = the mode's own state (HZ, PT):
@@ -353,12 +353,17 @@ function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
 /* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
 function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* what the microphone recorded (▶ Your recording) and the sounds the model heard in it, added to host; no pcm = the text alone */
+function meRow(host,pcm,heard){const d=document.createElement("div"),L="▶ Your recording";d.className="merow small";
+  d.innerHTML=(pcm?`<button type="button">${L}</button>`:"")+(heard?`<span>What the checker heard (its own sound signs, <b>not Qurʾān text</b>):</span><span dir="rtl" lang="ar" class="meh">${escH(heard)}</span>`:"");host.append(d);
+  const b=pcm&&d.querySelector("button");let on=false;if(b)b.onclick=async()=>{if(on){stopAll();return}if(DRILL||live||HZ.rec||PT.rec){audNote("Stop recording (■) first, then listen.");return}
+    stopAll();try{ttsStop()}catch(e){}on=true;b.textContent="■ Stop";try{await playBuf(pcmBuf(pcm),0,pcm.length/16000)}finally{on=false;b.textContent=L}}}
 /* 🎙 tapped: load the checker first (recording never starts before it is ready), then open the microphone; null after say() told why not */
 async function recBegin(say,push){
   if(!canRec){say("Recording needs Chrome on an https:// link");return null}
   const P="Preparing the checker…";say(P,engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
   const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))say(P,$("engTxt").textContent)},600);
-  try{await engineReady()}catch(e){say("The checker couldn't load","Check your connection and tap 🎙 again.");return null}finally{clearInterval(poll)}
+  try{await engineReady()}catch(e){say(...engFail(e));return null}finally{clearInterval(poll)}
   try{return await recOpen(push)}catch(e){say("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return null}}
 /* listen again and again while recording; tick() sets X.gap = the pause before the next listen */
 function recLoop(X,tick,gap){clearTimeout(X.timer);X.gap=gap;const loop=async()=>{if(!X.rec)return;await tick(false);if(X.rec)X.timer=setTimeout(loop,X.gap)};X.timer=setTimeout(loop,X.gap)}
@@ -416,6 +421,7 @@ const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h
    ldLine(html)      the same as HTML, for a box that is being filled          ldPage(text, sub)  the big one, for a whole page or list
    ldOn / ldOff(btn) the ring inside a button                                  busyStart(text)    the small pill at the top; returns “done”
    dlShow / dlHide   the download bar at the top (name, {got, total, cached})  dlRead             reads a file and moves that bar
+   DL.stop[name] = how to give up that download: then the bar has ■ Stop, which asks first (dlAsk)
    barSet(bar, got, total)  any .dlbar; without a total it keeps moving        jovShow…           the full-screen card with ■ Stop */
 const SPIN=`<span class="spin" aria-hidden="true"></span>`,LD_WORK=/^(?!Record|Listen|Finish the word)(?:(?![.!?✓]\s).)*…/;
 function ldSay(el,t){if(!el)return;t=t||"";if(!LD_WORK.test(t)){el.textContent=t;return}
@@ -428,9 +434,9 @@ let jovOn=false;
 const CHKRUN={stopped:false,on:false};   /* the one final check that is running now (any mode): ■ Stop checking sets .stopped and ends the checker */
 /* ONE full-screen card (#jov) with ONE ■ Stop button, shared: the recitation checker (chkBegin) and smart hadith search
    (hssRun) each register what Stop does and its label with jovStopBtn; jovHide clears it */
-let JOVSTOP=null;
-function jovStopBtn(label,fn){JOVSTOP=fn;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
-function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow)}
+let JOVSTOP=null,JOVDL=null;   /* JOVDL = the downloads this card may be waiting for: Stop then asks first, like the bar */
+function jovStopBtn(label,fn,dl){JOVSTOP=fn;JOVDL=dl;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
+function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow,/checker/)}
 function chkStopNow(){if(!CHKRUN.on)return;CHKRUN.stopped=true;engStop("stopped")}
 function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");barSet($("jovBar"));jovText(t,h)}
 function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$("jovS").textContent=h}
@@ -455,17 +461,23 @@ function ldOn(b){b&&b.classList&&b.classList.add("ld")}function ldOff(b){b&&b.cl
 function keepData(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
 const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
+/* any download can be given up midway (owner, 2026-12-24): ■ Stop asks once, says what is lost, then ends it. stop[name] = how;
+   keep[name] = what to say when nothing is lost. The code that waited for the download gets the error “stopped” (dlGone) */
+const DL={name:"",on:false,stop:{},keep:{}},dlGone=e=>/^stopped|abort/i.test(e&&(e.name==="AbortError"?"abort":e.message)||e||"");
+function dlAsk(name){colAsk("Stop this download?",DL.keep[name]||`The ${escH(name)} has not finished downloading. If you stop now, <b>its progress is lost</b>: the next time it starts from the beginning.`,"■ Stop the download",()=>DL.stop[name](),{id:"dlAsk",no:"Keep downloading"})}
+document.addEventListener("click",e=>{if(e.target.id==="dlX")dlAsk(DL.name)});
 /* download bar for any model (recitation checker, natural voice) */
 function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
   document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
   document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
+  DL.name=name;DL.on=!m.cached&&!!DL.stop[name];$("dlX").classList.toggle("hide",!DL.on);
   barSet(document.getElementById("dlFill").parentNode,m.got,ind?0:tot);el.classList.add("on")}
 /* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */
 async function dlRead(name,r,guess,G,key){G=G||{n:{},t:performance.now()};if(!r.body||!r.body.getReader)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[key||""]=got;
     if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(name,{got:g,total:Math.max(g,guess)})}}
   return new Blob(parts,{type:r.headers.get("content-type")||""})}
-function dlHide(){const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
+function dlHide(){DL.on=false;const q=$("dlAsk");if(q)q.remove();const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
 function busyMedia(el,label,btns){let done=null,held=[];const on=()=>{if(!done)done=busyStart(label);if(btns){try{held=btns().filter(Boolean)}catch(e){held=[]}held.forEach(ldOn)}},off=()=>{if(done){done();done=null}held.forEach(ldOff);held=[]};
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}
@@ -501,7 +513,7 @@ $("mic").addEventListener("click",async()=>{if(live)return stopRec();
   if(canRec&&engineState!=="ready"){recWait=true;
     state("Preparing the checker…","Recording starts as soon as it is ready"+(engineState==="idle"?" — the first time this downloads it ("+chkMB()+")":"")+". Tap the mic again to cancel.");
     const poll=setInterval(()=>{if(recWait&&engineState!=="ready"&&$("engTxt")&&$("engTxt").textContent)state("Preparing the checker…",$("engTxt").textContent+" — recording starts when it is ready.")},600);
-    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state("The checker couldn't load","Check your connection and tap the mic again.")}return}
+    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state(...engFail(e))}return}
     clearInterval(poll);if(!recWait)return;recWait=false}
   startRec()});
 $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListener("change",()=>{store.set("fatiha-strict",$("strict").checked);if(lastBlob&&engineState==="ready")send(lastBlob)});
@@ -534,6 +546,10 @@ function startEngine(){
   worker.onerror=e=>{if(noHigh())return;engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
   worker.postMessage({type:"init",src:engineSrc()});
 }
+/* ■ Stop on the download bar: end the checker's download; High goes back to Standard, or the next tap would download it again */
+DL.stop["recitation checker"]=()=>{if(CHKRUN.on)CHKRUN.stopped=true;const hi=chkQ()==="high";if(hi){store.set("chk-q","std");chkSync()}engStop(hi?"stopped-high":"stopped")};
+/* why the checker is not there: [title, what to do] */
+const engFail=e=>dlGone(e)?["Download stopped",(e.message==="stopped-high"?"The Checker is back on Standard. ":"")+"Tap 🎙 when you want to download it."]:["The checker couldn't load","Check your connection and tap 🎙 again."];
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
 function showEngine(err){
   document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
@@ -636,6 +652,7 @@ function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
   $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
+  $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
   $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);
@@ -855,6 +872,7 @@ async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigat
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
+DL.stop.hadith=()=>{OFF.cancel=true};DL.keep.hadith="The hadith already saved stay on this phone. You can carry on from there later.";
 async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
@@ -867,7 +885,7 @@ async function offHadith(resync){if(OFF.busy)return;
   if(!OFF.cancel&&!fail){const s2=await offStat();if(s2&&s2.had+s2.ptHave>=s2.urls.length+s2.pt.length){OFFL.rev=HOFF_REV;store.set("hadith-off",OFFL)}}
   offRefresh(OFF.cancel?(resync?"resync stopped — tap Resync to start again":"stopped — tap to continue"):fail?`${fail} files could not be ${resync?"resynced":"saved"} — tap to continue`:resync?"resynced ✓":"")}
 document.addEventListener("change",e=>{if(e.target.id==="offUr"){OFFL.ur=e.target.checked;store.set("hadith-off",OFFL);offRefresh()}});
-document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(true);else if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
+document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(true);else if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop"))dlAsk("hadith")
   else if(e.target.closest("#offX")){colAsk("Remove the saved hadith?","They will load from the internet again.","Remove",()=>caches.delete("hadith-v1").then(()=>{delete OFFL.rev;store.set("hadith-off",OFFL);offRefresh()}))}});
 addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
 setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
@@ -1152,9 +1170,10 @@ function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker tha
     try{const c=await caches.open("data-v1"),up=S.dir.replace(/[^/]+\/$/,"");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith(up)&&!p.startsWith(S.dir))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{S.idx=null;throw e})}return S.idx}
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
-function srStop(S){if(!S.busy)return;dlHide();S.stopped=true;S.tok++;try{S.ac&&S.ac.abort()}catch(e){}
-  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=QSS.idx=HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
-  srDone(S);S.say("Stopped. Tap Search to try again.")}
+function srHalt(){dlHide();HSS.mdl=false;[HSS,QSS].forEach(S=>{try{S.ac&&S.ac.abort()}catch(e){}});
+  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=QSS.idx=HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}))}
+DL.stop["smart search model"]=DL.stop["smart search index"]=DL.stop["Qurʾān search index"]=()=>{const S=[HSS,QSS].find(x=>x.busy);if(S)srStop(S);else srHalt()};   /* no search running = a download from Storage */
+function srStop(S){if(!S.busy)return;S.stopped=true;S.tok++;srHalt();srDone(S);S.say("Stopped. Tap Search to try again.")}
 function srCard(S){if(S.jov){S.jov=false;jovHide()}}
 function srDone(S){srCard(S);S.busy=false;const g=$(S.p+"Go");if(g)g.disabled=false}
 /* 🕘 search history: [{q, b (book / sūrah or ""), t (time)}], newest first, at most 50, one entry per text + book. Tapping one
@@ -1180,7 +1199,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
 async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;
   if(!q){S.say(o.empty);return}
   if(S.busy)return;S.busy=true;S.stopped=false;S.text=q;S.only=only;const tok=++S.tok,go=$(S.p+"Go");if(go)go.disabled=true;
-  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S));
+  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S),/search/);
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);
@@ -1538,6 +1557,9 @@ function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
+  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
@@ -1558,7 +1580,7 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
       if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
-  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
+  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,dlGone(e)?"Download stopped. The phone’s own voice is used now; you can choose the natural voice again under ⚙.":"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
@@ -1568,7 +1590,7 @@ function hRefresh(id){const c=id&&$(id),off=c?c.getBoundingClientRect().top:0,y=
   renderHadith().then(()=>{H_KEEP=0;const n=id&&$(id);if(n)scrollBy(0,n.getBoundingClientRect().top-off);else scrollTo(0,y)},()=>{H_KEEP=0})}
 /* the ONE settings sheet (#csSheet) and its rows. Every ⚙ in the app opens it with csOpen(title, rows); a row used on more than one
    screen is written here once. csBind(el) makes all shared rows work. */
-function csOpen(title,rows){return popUp("csSheet",title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
+function csOpen(title,rows,id="csSheet"){return popUp(id,title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
 function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
@@ -1833,7 +1855,8 @@ async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.m
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
 function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
 async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
-async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
+let ntSndAc=null;DL.stop["adhan sound"]=()=>{if(ntSndAc)ntSndAc.abort()};
+async function ntSndGet(x){ntSndAc=new AbortController();const r=await fetch(x[2],{signal:ntSndAc.signal});if(!r.ok)throw new Error("HTTP "+r.status);
   let b;try{b=await dlRead("adhan sound",r,x[4]*1048576)}finally{dlHide()}if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
 async function ntSndPlay(label){ntSndStop();const b=await ntSndBlob();if(!b)return false;
@@ -1863,7 +1886,7 @@ function ntSndBind(card,redraw){const S=$("ntSnd"),F=$("ntSndF");if(!S)return;nt
     if(v==="c"){const m=ntSndMeta();if(!(m&&m.id==="c")){setC(ntCfg().snd);$("ntSndPick").hidden=false;ntSndPaint("Choose an audio file from your phone (up to 15 MB).");F.click();return}setC("c");redraw();return}
     const x=NT_SND.find(y=>"w:"+y[0]===v),m=ntSndMeta();if(m&&m.id===v){setC(v);redraw();return}
     S.disabled=true;ntSndPaint("Downloading "+x[1]+" (~"+x[4]+" MB)…");
-    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint("Could not download — check your internet and try again.")}};
+    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint(dlGone(e)?"Download stopped.":"Could not download — check your internet and try again.")}};
   const pick=$("ntSndPick");if(pick)pick.onclick=()=>F.click();
   F.onchange=async()=>{const f=F.files&&F.files[0];if(!f)return;
     if(!(f.type.startsWith("audio/")||/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name))){ntSndPaint("That is not an audio file.");return}
@@ -2887,7 +2910,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
+ {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
@@ -4082,7 +4105,7 @@ async function hzRunJudge(run,recheck,nextMsg){
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   if(DEVM)devSnap();nextMsg()}
-$("jovStop").addEventListener("click",()=>{if(JOVSTOP)JOVSTOP()});
+$("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
   hzRunJudge(r,true)};
@@ -4111,13 +4134,13 @@ async function clipRec(){const X={chunks:[],len:0},mic=await recOpen(d=>{X.chunk
 let DRILL=null;
 function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.tm);try{d.rec.stop()}catch(e){}d.btn.textContent=d.label;d.btn.classList.remove("live")}
 async function drillToggle(btn,st,check,phrase){
-  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
-    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
-    ldSay(st,"Checking…");try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
+  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const raw=d.rec.stop(),a=trim(raw);
+    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";if(raw.length)meRow(st,raw);return}
+    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
-  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
+  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent=engFail(e).join(". ");return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
   DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
@@ -4131,7 +4154,7 @@ function drillNote(st,mid,sub,i,i0,i1){if(mid&&(sub[0]!==i0||sub[1]!==i1))st.ins
 /* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
 function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1)},drillPhrase(W,k,i0,i1))}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return y&&y.all},drillPhrase(W,k,i0,i1))}
 function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
   const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
   const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})}
@@ -4156,7 +4179,7 @@ function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div")
   <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
   <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
   <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
-  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div>
+  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div><div id="ptMe"></div>
   <div class="chkctl">${chkCtlHTML("pt")}</div>
   <div id="ptDet"></div>
   <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
@@ -4169,7 +4192,7 @@ function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
-function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";ptRender();
+function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";$("ptMe").replaceChildren();ptRender();
   ptState("Ready",`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"}${PT.A?` from word ${PT.A+1}`:""} — words are marked as you say them.`)}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
@@ -4219,6 +4242,7 @@ async function ptRun(text,keep,A,n,re){
     const a=keep.slice(),r=await ask({type:"ptcheck",text,audio:a,strict:false,passes:chkPasses()},[a.buffer]);PT.res={r,pcm:keep};
     r.words.forEach((w,k)=>ptSet(PT.A+k,w.ok===null?"skip":w.ok?"ok":"bad"));
     const j=r.words.filter(w=>w.ok!==null),ok=j.filter(w=>w.ok).length,cfg=(chkQ()==="high"?"High":"Standard"),was=PT.lastSc;PT.lastSc={ok,n:j.length,cfg};
+    $("ptMe").replaceChildren();meRow($("ptMe"),keep,r.all);
     $("ptScore").textContent=`${ok} of ${j.length} words right`;
     ptState(re?`Re-checked · ${cfg}: ${ok} of ${j.length} words right`:(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`),
       re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change Checker or Passes and tap ↻ to compare.`:"Change Checker or Passes and tap ↻ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
@@ -4235,7 +4259,7 @@ function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.tok
     (r.alts||[]).forEach((y,j)=>{const ex=y.expected?y.expected.length:0,hd=y.heard?y.heard.length:0,d=ex?Math.abs(Math.log((hd||1)/ex)):9;if(j===0||d<bd-0.08){bi=j;bd=d}});
     const y=(r.alts||[])[bi],sub=subs[bi],mid=y&&y.words&&y.words[i-sub[0]];
     drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}});
-    drillNote(st,mid,sub,i,i0,i1)},drillPhrase(PT.toks,i,i0,i1))}
+    drillNote(st,mid,sub,i,i0,i1);return r.all},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
@@ -4386,7 +4410,7 @@ function renderColItems(col){const n=colLeaves(col).length;
   $("cnt").textContent=`${n} item${n===1?"":"s"} · in your order`;
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty — open a surah and tap “＋ Add to collection”, or tap 📁 on an āyah.</li>`}
 /* confirm before anything is removed from a collection */
-function colAsk(title,msg,okLabel,fn){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>Cancel</button></div>`);
+function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>${no}</button></div>`,id);
   el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
@@ -4560,22 +4584,23 @@ const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/104857
    - opt:[…]    parts that may be missing while ok stays true (an option not chosen now, e.g. the high-accuracy model);
    - need(H)    optional: false = nothing to bring back for the current choices (no button, a note instead: needNote);
    - all        true / false / ()=>bool: included in “⤓ Download everything” (what the whole app needs to work offline);
+   - stop       name of its download in DL.stop: the card then has ■ Stop while it downloads (it asks first)
    - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,stop:"recitation checker",dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),stop:"Arabic voice",dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
   need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
-  dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
+  stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
@@ -4584,7 +4609,7 @@ const ST_DL=[
   ok:h=>h("ar")&&h("en")&&(!OFFL.ur||h("ur"))&&OFFL.rev===HOFF_REV,opt:["ur"],pwa:1,all:1,
   /* Download everything saves all three languages (owner's rule 2026-12-21); the card's own Download keeps the Urdu choice */
   allT:"Hadith for offline (Arabic, English and Urdu)",allOk:h=>h("ar")&&h("en")&&h("ur")&&OFFL.ur&&OFFL.rev===HOFF_REV,
-  allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  stop:"hadith",allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
@@ -4598,7 +4623,7 @@ const ST_DL=[
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
   dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
-  dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
+  stop:"adhan sound",dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
   need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
@@ -4628,17 +4653,18 @@ function stMineHTML(){const R=stMine();
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
-const ST_TABNOTE="Only the installed app can save this. A browser tab may delete saved files when the phone runs low on space, so the app saves it only after you add it to your home screen.";
+const ST_TABNOTE="Only the installed app can save this.";
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-stinst]")){try{installApp()}catch(x){}}});
 /* what ok / allOk are asked with: is a part saved, how many files, is another group's part saved */
 const stHave=(G,L)=>[k=>stSum(L,G.id,k).n>0,k=>stSum(L,G.id,k).n,(g,k)=>stSum(L,g,k).n>0];
 function stOk(G,L){return G.ok(...stHave(G,L))}
 function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
+const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stStopped=(G,e)=>dlGone(e)||G.id==="hadith"&&OFF.cancel&&navigator.onLine;
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
@@ -4670,11 +4696,11 @@ async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLin
   const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
   if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
   M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
-    B.disabled=true;const bad=[];let i=0;
+    B.disabled=true;const bad=[];let i=0,off=false;
     for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
       ldSay($("stAllMsg"),`Downloading ${i} of ${list.length}: ${G.t}…`);ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
-      try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
-    const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
+      let er=null;try{await (G.allDl||G.dl)()}catch(e){er=e}delete ST.dl[G.id];if(stStopped(G,er)){off=true;break}if(er)bad.push(G.t+" ("+(er.message||er)+")")}   /* ■ Stop on one = stop the rest too */
+    const m=$("stAllMsg");if(m)m.textContent=(off?"Stopped. What had finished stays saved; tap again to download the rest.":bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
     if(location.hash==="#storage")stDraw()})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stAllB"))stDlAll()});
 /* tests only: the group list and a way to swap each dl, so t107 can check every group (present and future) against the rules */
@@ -4698,7 +4724,8 @@ async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
   location.replace(location.pathname.replace(/[^/]*$/,"")+"#home");setTimeout(()=>location.reload(),50)}
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-ststop],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+  if(t.dataset.ststop){dlAsk(ST_DL.find(x=>x.id===t.dataset.ststop).stop);return}
   if(t.id==="stPer"){try{await navigator.storage.persist()}catch(x){}stUsage(ST.scan);return}
   if(t.id==="stReset"){if(!navigator.onLine){$("stRsMsg").textContent="You are offline. Connect to the internet first: after a reset the app downloads itself again.";return}
     colAsk("Reset the whole app?",`This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit.${(store.get("jt-id")||{}).k?" Only the random ID for jamāʿat time votes stays (it is not your phone number). Votes you sent stay on our service for up to 60 days; you can delete them in Mosque Finder → About jamāʿat times and your privacy.":""} Export a backup first if you may want any of it back.`,"Reset everything",stResetAll);return}
@@ -4706,10 +4733,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
   const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
-  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);t.insertAdjacentHTML("afterend",stStopB(G));ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
     const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o){ldSay(m,o.textContent);barSet(card.querySelector(".dlbar"),OFF.done,OFF.total)}},700):0;
     let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
-    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
+    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=stStopped(G,err)?"Stopped.":err?"Couldn’t download: "+(err.message||err):stOk(G,ST.scan||[])?"":"Done ✓"}return}   /* the card itself says ✓ Saved */
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
     if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after(pk);await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});

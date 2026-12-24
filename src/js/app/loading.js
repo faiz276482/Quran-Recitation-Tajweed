@@ -3,6 +3,7 @@
    ldLine(html)      the same as HTML, for a box that is being filled          ldPage(text, sub)  the big one, for a whole page or list
    ldOn / ldOff(btn) the ring inside a button                                  busyStart(text)    the small pill at the top; returns “done”
    dlShow / dlHide   the download bar at the top (name, {got, total, cached})  dlRead             reads a file and moves that bar
+   DL.stop[name] = how to give up that download: then the bar has ■ Stop, which asks first (dlAsk)
    barSet(bar, got, total)  any .dlbar; without a total it keeps moving        jovShow…           the full-screen card with ■ Stop */
 const SPIN=`<span class="spin" aria-hidden="true"></span>`,LD_WORK=/^(?!Record|Listen|Finish the word)(?:(?![.!?✓]\s).)*…/;
 function ldSay(el,t){if(!el)return;t=t||"";if(!LD_WORK.test(t)){el.textContent=t;return}
@@ -15,9 +16,9 @@ let jovOn=false;
 const CHKRUN={stopped:false,on:false};   /* the one final check that is running now (any mode): ■ Stop checking sets .stopped and ends the checker */
 /* ONE full-screen card (#jov) with ONE ■ Stop button, shared: the recitation checker (chkBegin) and smart hadith search
    (hssRun) each register what Stop does and its label with jovStopBtn; jovHide clears it */
-let JOVSTOP=null;
-function jovStopBtn(label,fn){JOVSTOP=fn;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
-function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow)}
+let JOVSTOP=null,JOVDL=null;   /* JOVDL = the downloads this card may be waiting for: Stop then asks first, like the bar */
+function jovStopBtn(label,fn,dl){JOVSTOP=fn;JOVDL=dl;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
+function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow,/checker/)}
 function chkStopNow(){if(!CHKRUN.on)return;CHKRUN.stopped=true;engStop("stopped")}
 function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");barSet($("jovBar"));jovText(t,h)}
 function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$("jovS").textContent=h}
@@ -42,17 +43,23 @@ function ldOn(b){b&&b.classList&&b.classList.add("ld")}function ldOff(b){b&&b.cl
 function keepData(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
 const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
+/* any download can be given up midway (owner, 2026-12-24): ■ Stop asks once, says what is lost, then ends it. stop[name] = how;
+   keep[name] = what to say when nothing is lost. The code that waited for the download gets the error “stopped” (dlGone) */
+const DL={name:"",on:false,stop:{},keep:{}},dlGone=e=>/^stopped|abort/i.test(e&&(e.name==="AbortError"?"abort":e.message)||e||"");
+function dlAsk(name){colAsk("Stop this download?",DL.keep[name]||`The ${escH(name)} has not finished downloading. If you stop now, <b>its progress is lost</b>: the next time it starts from the beginning.`,"■ Stop the download",()=>DL.stop[name](),{id:"dlAsk",no:"Keep downloading"})}
+document.addEventListener("click",e=>{if(e.target.id==="dlX")dlAsk(DL.name)});
 /* download bar for any model (recitation checker, natural voice) */
 function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
   document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
   document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
+  DL.name=name;DL.on=!m.cached&&!!DL.stop[name];$("dlX").classList.toggle("hide",!DL.on);
   barSet(document.getElementById("dlFill").parentNode,m.got,ind?0:tot);el.classList.add("on")}
 /* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */
 async function dlRead(name,r,guess,G,key){G=G||{n:{},t:performance.now()};if(!r.body||!r.body.getReader)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[key||""]=got;
     if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(name,{got:g,total:Math.max(g,guess)})}}
   return new Blob(parts,{type:r.headers.get("content-type")||""})}
-function dlHide(){const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
+function dlHide(){DL.on=false;const q=$("dlAsk");if(q)q.remove();const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
 function busyMedia(el,label,btns){let done=null,held=[];const on=()=>{if(!done)done=busyStart(label);if(btns){try{held=btns().filter(Boolean)}catch(e){held=[]}held.forEach(ldOn)}},off=()=>{if(done){done();done=null}held.forEach(ldOff);held=[]};
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}

@@ -24,9 +24,10 @@ function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker tha
     try{const c=await caches.open("data-v1"),up=S.dir.replace(/[^/]+\/$/,"");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith(up)&&!p.startsWith(S.dir))c.delete(k)}}catch(e){} // drop an older index
   })().catch(e=>{S.idx=null;throw e})}return S.idx}
 /* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
-function srStop(S){if(!S.busy)return;dlHide();S.stopped=true;S.tok++;try{S.ac&&S.ac.abort()}catch(e){}
-  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=QSS.idx=HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
-  srDone(S);S.say("Stopped. Tap Search to try again.")}
+function srHalt(){dlHide();HSS.mdl=false;[HSS,QSS].forEach(S=>{try{S.ac&&S.ac.abort()}catch(e){}});
+  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=QSS.idx=HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}))}
+DL.stop["smart search model"]=DL.stop["smart search index"]=DL.stop["Qurʾān search index"]=()=>{const S=[HSS,QSS].find(x=>x.busy);if(S)srStop(S);else srHalt()};   /* no search running = a download from Storage */
+function srStop(S){if(!S.busy)return;S.stopped=true;S.tok++;srHalt();srDone(S);S.say("Stopped. Tap Search to try again.")}
 function srCard(S){if(S.jov){S.jov=false;jovHide()}}
 function srDone(S){srCard(S);S.busy=false;const g=$(S.p+"Go");if(g)g.disabled=false}
 /* 🕘 search history: [{q, b (book / sūrah or ""), t (time)}], newest first, at most 50, one entry per text + book. Tapping one
@@ -52,7 +53,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
 async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;
   if(!q){S.say(o.empty);return}
   if(S.busy)return;S.busy=true;S.stopped=false;S.text=q;S.only=only;const tok=++S.tok,go=$(S.p+"Go");if(go)go.disabled=true;
-  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S));
+  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S),/search/);
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);

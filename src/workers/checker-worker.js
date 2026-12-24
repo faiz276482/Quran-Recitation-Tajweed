@@ -108,13 +108,13 @@ const ASK = {
       const ex = y.expected ? y.expected.length : 0, hd = y.heard ? y.heard.length : 0, d = ex ? Math.abs(Math.log((hd || 1) / ex)) : 9;
       if (!best || d < best.d - 0.08) best = { y, d, sub: [a, b] };
     }
-    best.y.sub = best.sub;
+    best.y.sub = best.sub; best.y.all = String(heard);   /* all = everything the model heard, shown to the learner */
     return best.y;
   },
   async ptcheck(m) {
     const [heard, probs, times] = await hearIt(m, { pt: 1 });
-    if (m.alts) return { alts: m.alts.map(t => JSON.parse(self.ptCheckPy(t, heard, py.toPy(probs), py.toPy(times), !!m.strict))) };
-    const r = JSON.parse(self.ptCheckPy(m.text, heard, py.toPy(probs), py.toPy(times), !!m.strict));
+    if (m.alts) return { alts: m.alts.map(t => JSON.parse(self.ptCheckPy(t, heard, py.toPy(probs), py.toPy(times), !!m.strict))), all: String(heard) };
+    const r = JSON.parse(self.ptCheckPy(m.text, heard, py.toPy(probs), py.toPy(times), !!m.strict)); r.all = String(heard);
     if (m.passes !== 1) { const toks = m.text.split(/\s+/).filter(t => /[\u0621-\u064a\u0671]/.test(t)); await relisten([{ words: r.words, win: (i0, i1, h, p, t) => JSON.parse(self.ptCheckPy(toks.slice(i0, i1 + 1).join(" "), h, p, t, !!m.strict)) }], m.audio, { pt: 1 }); }
     return r;
   },
@@ -149,7 +149,7 @@ const ASK = {
     const [heard, probs, times] = await hearIt(m, {});
     const out = JSON.parse(check(m.surah, m.ayah, heard, py.toPy(probs), py.toPy(times), !!m.strict));
     if (m.passes !== 1) await relisten([{ words: out.words, win: (i0, i1, h, p, t) => JSON.parse(self.winPy(m.surah, m.ayah, i0, i1, h, py.toPy(p), py.toPy(t), !!m.strict)) }], m.audio, { ay: 1 });
-    out.ms = Math.round(performance.now() - t0);
+    out.all = String(heard); out.ms = Math.round(performance.now() - t0);
     return out;
   },
 };

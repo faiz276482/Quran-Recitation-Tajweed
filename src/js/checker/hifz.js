@@ -158,7 +158,7 @@ async function hzRunJudge(run,recheck,nextMsg){
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   if(DEVM)devSnap();nextMsg()}
-$("jovStop").addEventListener("click",()=>{if(JOVSTOP)JOVSTOP()});
+$("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
   hzRunJudge(r,true)};
@@ -187,13 +187,13 @@ async function clipRec(){const X={chunks:[],len:0},mic=await recOpen(d=>{X.chunk
 let DRILL=null;
 function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.tm);try{d.rec.stop()}catch(e){}d.btn.textContent=d.label;d.btn.classList.remove("live")}
 async function drillToggle(btn,st,check,phrase){
-  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
-    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
-    ldSay(st,"Checking…");try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
+  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const raw=d.rec.stop(),a=trim(raw);
+    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";if(raw.length)meRow(st,raw);return}
+    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
-  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
+  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent=engFail(e).join(". ");return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
   DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
@@ -207,7 +207,7 @@ function drillNote(st,mid,sub,i,i0,i1){if(mid&&(sub[0]!==i0||sub[1]!==i1))st.ins
 /* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
 function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1)},drillPhrase(W,k,i0,i1))}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return y&&y.all},drillPhrase(W,k,i0,i1))}
 function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
   const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
   const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})}

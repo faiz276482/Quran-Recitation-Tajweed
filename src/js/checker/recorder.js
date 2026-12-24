@@ -25,12 +25,17 @@ function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
 /* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
 function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* what the microphone recorded (▶ Your recording) and the sounds the model heard in it, added to host; no pcm = the text alone */
+function meRow(host,pcm,heard){const d=document.createElement("div"),L="▶ Your recording";d.className="merow small";
+  d.innerHTML=(pcm?`<button type="button">${L}</button>`:"")+(heard?`<span>What the checker heard (its own sound signs, <b>not Qurʾān text</b>):</span><span dir="rtl" lang="ar" class="meh">${escH(heard)}</span>`:"");host.append(d);
+  const b=pcm&&d.querySelector("button");let on=false;if(b)b.onclick=async()=>{if(on){stopAll();return}if(DRILL||live||HZ.rec||PT.rec){audNote("Stop recording (■) first, then listen.");return}
+    stopAll();try{ttsStop()}catch(e){}on=true;b.textContent="■ Stop";try{await playBuf(pcmBuf(pcm),0,pcm.length/16000)}finally{on=false;b.textContent=L}}}
 /* 🎙 tapped: load the checker first (recording never starts before it is ready), then open the microphone; null after say() told why not */
 async function recBegin(say,push){
   if(!canRec){say("Recording needs Chrome on an https:// link");return null}
   const P="Preparing the checker…";say(P,engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
   const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))say(P,$("engTxt").textContent)},600);
-  try{await engineReady()}catch(e){say("The checker couldn't load","Check your connection and tap 🎙 again.");return null}finally{clearInterval(poll)}
+  try{await engineReady()}catch(e){say(...engFail(e));return null}finally{clearInterval(poll)}
   try{return await recOpen(push)}catch(e){say("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return null}}
 /* listen again and again while recording; tick() sets X.gap = the pause before the next listen */
 function recLoop(X,tick,gap){clearTimeout(X.timer);X.gap=gap;const loop=async()=>{if(!X.rec)return;await tick(false);if(X.rec)X.timer=setTimeout(loop,X.gap)};X.timer=setTimeout(loop,X.gap)}

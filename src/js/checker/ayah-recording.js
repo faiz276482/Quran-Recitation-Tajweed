@@ -20,7 +20,7 @@ $("mic").addEventListener("click",async()=>{if(live)return stopRec();
   if(canRec&&engineState!=="ready"){recWait=true;
     state("Preparing the checker…","Recording starts as soon as it is ready"+(engineState==="idle"?" — the first time this downloads it ("+chkMB()+")":"")+". Tap the mic again to cancel.");
     const poll=setInterval(()=>{if(recWait&&engineState!=="ready"&&$("engTxt")&&$("engTxt").textContent)state("Preparing the checker…",$("engTxt").textContent+" — recording starts when it is ready.")},600);
-    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state("The checker couldn't load","Check your connection and tap the mic again.")}return}
+    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state(...engFail(e))}return}
     clearInterval(poll);if(!recWait)return;recWait=false}
   startRec()});
 $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListener("change",()=>{store.set("fatiha-strict",$("strict").checked);if(lastBlob&&engineState==="ready")send(lastBlob)});

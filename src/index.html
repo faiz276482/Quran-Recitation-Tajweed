@@ -419,6 +419,7 @@
 </style>
 <section class="res" id="res" aria-live="polite">
   <div class="score"><strong id="pct">0%</strong><span id="sumTxt"></span></div>
+  <div id="ayMe"></div>
   <div class="words" id="words"></div>
   <div class="key"><span><i style="border-color:var(--ok)"></i>Correct</span><span><i style="border-color:var(--warn)"></i>Unsure</span><span><i style="border-color:var(--bad)"></i>Needs work — tap for details</span></div>
   <div class="fb" id="fb"></div>
@@ -569,7 +570,7 @@
 </script>
 <script>{{include js/app/install.js}}
 </script>
-<div id="dlToast" role="status" aria-live="polite"><div class="dlt"><b id="dlTx"></b><span id="dlPc"></span></div><div class="dlbar"><i id="dlFill"></i></div></div>
+<div id="dlToast" role="status" aria-live="polite"><div class="dlt"><b id="dlTx"></b><span id="dlPc"></span></div><div class="dlb"><div class="dlbar"><i id="dlFill"></i></div><button id="dlX" class="hide">■ Stop</button></div></div>
 <button id="tobot" aria-label="Jump to bottom of page" title="Jump to bottom">↓</button>
 <button id="totop" aria-label="Jump to top of page" title="Jump to top">↑</button>
 <div id="sk" aria-hidden="true"><i>⇅</i></div>
