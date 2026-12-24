@@ -12,13 +12,13 @@ au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fp
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
 function fpApplyRate(){[au,ta,cpa].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
   document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
-$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
+$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false);if(TRT.say&&!TRT.held){TRT.ctl.hold();TRT.ctl.go()}});   // the phone’s voice takes a new speed only when it starts again
 function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
 $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
-/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
-let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=!TRT.say&&isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
+/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari, the translation, or the phone’s Urdu voice: urSpeak’s result acts like an <audio>) */
+let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:TRT.say?TRT.ctl:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});

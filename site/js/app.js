@@ -160,25 +160,30 @@ const urVoice=()=>LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVo
 let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 /* the phone's Urdu voice reads `raw`, the text of el(). It is read in short parts, so the word lines up again at each part. Many Urdu
    voices never report the word they are on (no boundary events): then the word is worked out from the time, the word lengths and the
-   speed measured on the parts already read. rate() = the speed chosen in the player, used from the next part on.
-   Returns a function that stops it; its .hold() pauses and .go() carries on from the start of the part it was in (phones cannot pause
-   their voice reliably). */
-function urSpeak(raw,el,done,started,rate=()=>1){const t=raw.replace(/[()]/g," ");let off=false,n=0,told=false,run=0;   /* same length as the text on screen: the word positions must match */
+   speed measured on the parts already read. rate() = the speed chosen in the player. Returns a function that stops it. For the player it
+   also looks like an <audio>: .duration and .currentTime (seconds at normal speed, worked out the same way; set it to jump to that word),
+   .ontimeupdate, and .hold() / .go() = pause / carry on, two words back so none is lost (phones cannot pause their voice reliably, nor
+   change its speed while it reads: hold + go does that too). */
+function urSpeak(raw,el,done,started,rate=()=>1){const t=raw.replace(/[()]/g," ");let off=false,k=0,told=false,run=0,held=false;   /* same length as the text on screen: the word positions must match; k = the word being read */
   const end=()=>{if(off)return;off=true;rdClear();done&&done()};
-  const stop=()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}};stop.hold=stop.go=()=>{};
-  if(!t.trim()){setTimeout(end,0);return stop}
-  const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false),at=w=>{const e=el();if(e&&w)rdSet("rdw",e,w.s,w.e)};
-  const say=()=>{if(off)return;if(n>=parts.length){end();return}
-    const me=++run,dead=()=>off||me!==run,r=rate(),P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
+  const stop=()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}};
+  const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false),sum=[0];all.forEach((x,i)=>sum.push(sum[i]+rdW(x,false)));
+  const at=w=>{const e=el();if(!w)return;if(e)rdSet("rdw",e,w.s,w.e);const i=all.indexOf(w);if(i!==k){k=i;stop.ontimeupdate()}};
+  const say=()=>{if(off)return;if(k>=all.length){end();return}
+    const me=++run,dead=()=>off||me!==run,r=rate(),from=k,s=all[k].s,P=parts.find(p=>p.e>s),toks=all.slice(k).filter(x=>x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(s,P.e));let t0=0;
     const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(dead()||told)return;at(rdAt(toks,false,sec()*TR_SPEED*r/W));RD.raf=requestAnimationFrame(follow)};
     u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95*r;
     u.onstart=()=>{if(dead())return;started&&started();t0=performance.now();follow()};
     u.onboundary=ev=>{if(dead()||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
-      at(toks.find(x=>x.e>P.s+ev.charIndex))};
-    u.onend=()=>{if(dead())return;cancelAnimationFrame(RD.raf);const k=t0?W/sec()/r:0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
+      at(toks.find(x=>x.e>s+ev.charIndex))};
+    u.onend=()=>{if(dead())return;cancelAnimationFrame(RD.raf);const q=t0?W/sec()/r:0;if(W>=15&&q>4&&q<40)TR_SPEED=q;k=from+Math.max(1,toks.length);say()};
     u.onerror=()=>{if(!dead())end()};speechSynthesis.speak(u)};
-  rdClear();rdBox(el());try{speechSynthesis.cancel()}catch(e){}say();
-  stop.hold=()=>{run++;n=Math.max(0,n-1);cancelAnimationFrame(RD.raf);try{speechSynthesis.cancel()}catch(e){}};stop.go=say;return stop}
+  const quiet=()=>{run++;cancelAnimationFrame(RD.raf);try{speechSynthesis.cancel()}catch(e){}};
+  const jump=i=>{if(off)return;quiet();at(all[Math.min(all.length-1,Math.max(0,i))]);if(!held)say()};
+  stop.ontimeupdate=()=>{};stop.hold=()=>{held=true;quiet()};stop.go=()=>{held=false;jump(k-2)};
+  Object.defineProperties(stop,{duration:{get:()=>sum[all.length]/TR_SPEED},currentTime:{get:()=>sum[Math.min(k,all.length)]/TR_SPEED,set:x=>jump(sum.filter(y=>y<=x*TR_SPEED+1e-6).length-1)}});
+  if(!all.length){setTimeout(end,0);return stop}
+  rdClear();rdBox(el());quiet();say();return stop}
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
@@ -223,7 +228,7 @@ function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
 function playTranslation(i,done){
   stopTr();TRT.ok=false;if(CP.on)cpStop();const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=TRT.held=false;setTimeout(fpUpdate,0);done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
-  if(urVoice()){TRT.say=true;const c=TRT.ctl=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true},()=>fpRate);taStop=()=>{TRT.say=TRT.held=false;c();setTimeout(fpUpdate,0)};fpUpdate();return}
+  if(urVoice()){TRT.say=true;const c=TRT.ctl=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true},()=>fpRate);c.ontimeupdate=fpSeekUpdate;taStop=()=>{TRT.say=TRT.held=false;c();setTimeout(fpUpdate,0)};fpUpdate();return}
   if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
   taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:e=>{msg(audFail(e));if(view!=="ayah")audNote(audFail(e))}})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
@@ -2882,7 +2887,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same sentence), Stop and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
+ {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
@@ -3878,13 +3883,13 @@ au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fp
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
 function fpApplyRate(){[au,ta,cpa].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
   document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
-$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
+$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false);if(TRT.say&&!TRT.held){TRT.ctl.hold();TRT.ctl.go()}});   // the phone’s voice takes a new speed only when it starts again
 function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
 $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
-/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
-let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=!TRT.say&&isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
+/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari, the translation, or the phone’s Urdu voice: urSpeak’s result acts like an <audio>) */
+let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:TRT.say?TRT.ctl:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});
