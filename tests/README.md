@@ -24,6 +24,7 @@ python3 tests/run_all.py t38 t100   # chosen scripts
 - `t118` = shared parts (one audio panel everywhere; no second copy in the source), `t119` = the one loading look: each page and button with requests that never answer, and with “reduce motion” on.
 - `t120` = every player with real sound (a tone from the test itself): order, repeat, pause while loading, failing servers, the phone's Urdu voice in the floating player.
 - `t121`: ■ Stop on every download (asks first), ▶ Your recording and what the checker heard
+- `t123`: 🎯 Practise this word in Full surah and the duʿāʾ sheet: words stay, old result goes, joining tip
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
 

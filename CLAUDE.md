@@ -97,7 +97,7 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)` | `reader/full-surah.js` |
 | Keep saved files; redraw the reader | `keepData()`; `rdRedraw()` | `loading.js`; `reader/translation-audio.js` |
 
-Tests: `t119` (every loading sign, with requests that never answer), `t120` (all players with real sound: slow and failing servers, pause, order, repeat, phone voice with seek bar and speed), `t121` (■ Stop on every download; hear your recording and what the checker heard), `t122` (word judging, the checker's Python run directly: needs `pip install quran-transcript==0.7.1`), `t118` (the panel is identical on every screen, and these pieces exist once in the source).
+Tests: `t119` (every loading sign, with requests that never answer), `t120` (all players with real sound: slow and failing servers, pause, order, repeat, phone voice with seek bar and speed), `t121` (■ Stop on every download; hear your recording and what the checker heard), `t122` (word judging, the checker's Python run directly: needs `pip install quran-transcript==0.7.1`), `t123` (🎯 Practise this word in Full surah and the duʿāʾ sheet), `t118` (the panel is identical on every screen, and these pieces exist once in the source).
 
 ## Code map (find a name with `grep -rn name src/js src/data src/workers`)
 
