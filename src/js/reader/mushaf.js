@@ -139,6 +139,17 @@ async function musBuild(){const bk=$("musBook");if(!bk)return;MZG++;MT.back=MT.d
 function musPH(k){return MPF&&MPF.hN[k]||MPF&&MPF.H||0}
 function musFitH(turning){const bk=$("musBook");if(!bk||!MPF||MPF.two)return;const h=turning?Math.max(musPH(MUS.pg),musHas(MUS.pg-1)?musPH(MUS.pg-1):0,musHas(MUS.pg+1)?musPH(MUS.pg+1):0):musPH(MUS.pg);bk.style.height=Math.ceil(h)+"px"}
 let musRsz=0;addEventListener("resize",()=>{clearTimeout(musRsz);musRsz=setTimeout(()=>{if(view==="mus"&&$("musBook")&&Math.abs(($("musBook").clientWidth||0)-(MPF&&MPF.w||0))>4)renderMus()},300)});
+/* keep the reader's place while the text size changes: the āyah at (x, y), and how far down it that point is. x, y = the fingers; without
+   them (⚙) the āyah nearest the middle of the screen, and only once the page is scrolled */
+function musAnchor(x,y){const v=$("musView");if(x==null&&v.getBoundingClientRect().top>=0)return null;const yy=y??innerHeight/2,
+    L=[...v.querySelectorAll(`#musBook .muspage[data-k="${MUS.pg}"] .ma`)].map(e=>[e.id,[...e.getClientRects()]]),
+    far=q=>Math.min(...q[1].map(c=>Math.max(c.top-yy,yy-c.bottom,0)*3+(x==null?0:Math.max(c.left-x,x-c.right,0))));if(!L.length)return null;
+  const m=L.reduce((a,b)=>far(b)<far(a)?b:a),R=$(m[0]).getBoundingClientRect();return{id:m[0],yy,fr:R.height?Math.max(0,Math.min(1,(yy-R.top)/R.height)):0}}
+function musHold(a){const e=a&&$(a.id),q=e&&e.getBoundingClientRect();if(q&&q.height)scrollBy({top:q.top+a.fr*q.height-a.yy,behavior:"instant"})}
+/* a new text size: measure and build the pages again (the box keeps its height meanwhile, so nothing jumps) */
+async function musResize(a){const bk=$("musBook");if(!bk)return;bk.style.minHeight=bk.offsetHeight+"px";await musBuild();
+  for(let i=0;a&&i<20&&!($(a.id)||{}).offsetHeight;i++)await new Promise(requestAnimationFrame);   /* Two pages: the library lays the page out a frame later */
+  bk.style.minHeight="";musHold(a)}
 /* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
 function musSurahGo(d){if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
 async function musGo(d){if(MT.back&&MT.end)MT.end();const P=musPages(),N=P.length,k=MUS.pg+d;
@@ -169,10 +180,29 @@ function musFab(){let f=$("musFab");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   f.textContent="▶ Play from āyah "+(MUS.sel+1)}
 /* gestures (both modes; the library's own touch handling is off). A turn starts only on a clearly sideways drag (more than twice as wide as
    it is tall), so scrolling never turns a page. The fold always starts at the page edge that belongs to the direction — swipe right (next)
-   lifts the LEFT edge, swipe left (previous) the RIGHT edge — and then follows the finger. Two pages: the other page of the spread slides in. */
-(()=>{const V=$("musView");let T=null;
-  V.addEventListener("touchstart",e=>{if(!e.target.closest("#musBook")||!e.touches[0]||e.touches.length>1){T=null;return}const t=e.touches[0];T={x0:t.clientX,y0:t.clientY,t0:performance.now(),lock:0,mode:null}},{passive:true});
-  V.addEventListener("touchmove",e=>{if(!T)return;if(e.touches.length>1){T=null;return}const t=e.touches[0],dx=t.clientX-T.x0,dy=t.clientY-T.y0;
+   lifts the LEFT edge, swipe left (previous) the RIGHT edge — and then follows the finger. Two pages: the other page of the spread slides in.
+   Two fingers: pinch out = bigger Arabic, pinch in = smaller, one step of FS_STEPS at a time. The open page changes at once; the rest is built when the fingers lift. */
+(()=>{const V=$("musView");let T=null,P=null;
+  const span=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  const pinch=e=>{const v=P.n0*span(e)/P.d,n=FS_STEPS.reduce((a,b)=>Math.abs(b-v)<Math.abs(a-v)?b:a);if(n===P.n)return;
+    P.n=n;P.o.textContent=Math.round(n*100)+"%";P.pg.style.setProperty("--arfs",n);$("musBook").style.minHeight=P.pg.offsetHeight+"px";musHold(P.a)};
+  const unpinch=()=>{const S=P;P=null;S.o.remove();if(S.n!==S.n0)fsSet("mus",S.n,S.a);else $("musBook").style.minHeight="";S.pg.style.removeProperty("--arfs")};
+  /* let go of a fold held at p: go = finish the turn (carry the corner on beyond the far edge, as the library needs), else it falls back */
+  const unfold=(S,p,go)=>{const W=MPF.w,M=MPF;
+    if(S.back!=null){musBackDrop(S.back,p,S.sy,go);return}
+    let q;if(go)q={x:MPF.two?(S.d>0?Math.max(p.x,W+8):Math.min(p.x,W-8)):Math.max(p.x,8),y:p.y};   /* past the spine (one page: anywhere on it) the library finishes the turn */
+    else q={x:S.d>0?(MPF.two?S.sx+6:-10):S.sx-6,y:S.sy};   /* a short drag falls back (one page: just outside the edge) */
+    musCarry(p,q,Math.abs(q.x-p.x)*1.2,()=>{MT.drag=0;M.pf.userStop(q);setTimeout(()=>{if(MPF&&MPF.two&&MZ.s<1&&MPF.pf.getState()==="read")musZoomTo(1,musSide(MUS.pg),260)},80)})};
+  /* the drag is given up (second finger, or the phone took the touch): back to the open page */
+  const drop=()=>{const S=T;T=null;if(!S||!MPF)return;if(S.mode==="fold")unfold(S,S.p||{x:S.sx,y:S.sy},false);else if(S.mode==="pan")musZoomTo(1,MZ.side,120)};
+  V.addEventListener("touchstart",e=>{
+    if(P){unpinch();return}   /* a third finger ends it */
+    if(e.touches.length===2&&[...e.touches].every(t=>t.target.closest&&t.target.closest("#musBook"))){const turning=T&&T.lock;drop();if(turning||MPF&&MPF.pf.getState()!=="read"||MT.drag)return;
+      const pg=document.querySelector(`#musBook .muspage[data-k="${MUS.pg}"]:not(.musmeasure *)`),d=span(e),n=fsGet("mus"),[a,b]=e.touches;if(!pg||d<20)return;
+      const o=document.createElement("div");o.className="muspct";o.setAttribute("role","status");o.textContent=Math.round(n*100)+"%";V.append(o);
+      P={pg,d,n0:n,n,o,a:musAnchor((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)};return}
+    if(!e.target.closest("#musBook")||!e.touches[0]||e.touches.length>1){drop();return}const t=e.touches[0];T={x0:t.clientX,y0:t.clientY,t0:performance.now(),lock:0,mode:null}},{passive:true});
+  V.addEventListener("touchmove",e=>{if(P){if(e.touches.length===2){if(e.cancelable)e.preventDefault();pinch(e)}return}if(!T)return;if(e.touches.length>1){drop();return}const t=e.touches[0],dx=t.clientX-T.x0,dy=t.clientY-T.y0;
     if(!T.lock){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)/2){T=null;return}   /* a scroll: leave it alone */
       if(Math.abs(dx)<16||Math.abs(dx)<2*Math.abs(dy))return;
       T.lock=1;T.d=dx>0?1:-1;const k=MUS.pg+T.d;
@@ -185,15 +215,9 @@ function musFab(){let f=$("musFab");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
         MPF.pf.startUserTouch({x:T.sx,y:T.sy});
         MPF.pf.userMove({x:T.sx+(T.d>0?8:-8),y:T.sy},true)}}   /* lift the fold at once, at the right edge: the library picks the direction from its first fold point */
     if(T.mode==="pan"){if(e.cancelable)e.preventDefault();MZ.tx=Math.max(-MPF.w,Math.min(0,musTx(1,MZ.side)+dx));musApplyZ()}
-    else if(T.mode==="fold"){if(e.cancelable)e.preventDefault();MPF.pf.userMove({x:T.sx+(t.clientX-T.fx)/MZ.s,y:T.sy+(t.clientY-T.fy)/MZ.s},true)}},{passive:false});
-  const end=e=>{if(!T)return;const t=e.changedTouches[0],S=T;T=null;if(!t||!S.lock)return;const dx=t.clientX-S.x0,quick=performance.now()-S.t0<350&&Math.abs(dx)>50;
+    else if(T.mode==="fold"){if(e.cancelable)e.preventDefault();T.p={x:T.sx+(t.clientX-T.fx)/MZ.s,y:T.sy+(t.clientY-T.fy)/MZ.s};MPF.pf.userMove(T.p,true)}},{passive:false});
+  const end=e=>{if(P){unpinch();return}if(!T)return;const t=e.changedTouches[0],S=T;T=null;if(!t||!S.lock)return;const dx=t.clientX-S.x0,quick=performance.now()-S.t0<350&&Math.abs(dx)>50;
     if(S.mode==="edge"){if(Math.abs(dx)>80)musSurahGo(S.d);return}
     if(S.mode==="pan"){if(Math.abs(dx)>MPF.w*.25||quick){MUS.pg+=S.d;musChrome()}musZoomTo(1,musSide(MUS.pg),220).then(musLand);return}
-    if(S.mode==="fold"){let p={x:S.sx+(t.clientX-S.fx)/MZ.s,y:S.sy+(t.clientY-S.fy)/MZ.s};
-      /* past a third of the page (or a flick) finishes the turn: carry the corner on beyond the far edge, as the library needs */
-      const go=quick||Math.abs(dx)>MPF.w*.33,W=MPF.w,M=MPF;
-      if(S.back!=null){musBackDrop(S.back,p,S.sy,go);return}
-      let q;if(go)q={x:MPF.two?(S.d>0?Math.max(p.x,W+8):Math.min(p.x,W-8)):Math.max(p.x,8),y:p.y};   /* past the spine (one page: anywhere on it) the library finishes the turn */
-      else q={x:S.d>0?(MPF.two?S.sx+6:-10):S.sx-6,y:S.sy};   /* a short drag falls back (one page: just outside the edge) */
-      musCarry(p,q,Math.abs(q.x-p.x)*1.2,()=>{MT.drag=0;M.pf.userStop(q);setTimeout(()=>{if(MPF&&MPF.two&&MZ.s<1&&MPF.pf.getState()==="read")musZoomTo(1,musSide(MUS.pg),260)},80)})}};
-  V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",e=>{if(T&&T.mode==="fold"){if(T.back!=null)musBackDrop(T.back,{x:T.sx,y:T.sy},T.sy,false);else{MT.drag=0;try{MPF.pf.userStop({x:T.sx,y:T.sy})}catch(_){}}}T=null},{passive:true})})();
+    if(S.mode==="fold")unfold(S,{x:S.sx+(t.clientX-S.fx)/MZ.s,y:S.sy+(t.clientY-S.fy)/MZ.s},quick||Math.abs(dx)>MPF.w*.33)};   /* past a third of the page (or a flick) finishes the turn */
+  V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",()=>{if(P)unpinch();else drop()},{passive:true})})();

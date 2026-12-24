@@ -8,7 +8,8 @@
 #reader.mus>*:not(#envWarn):not(style):not(.vrow):not(#musView){display:none!important}
 #surahView.musOn #intro,#surahView.musOn #soonBox{display:none}
 .musbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.musbar .pri{min-height:42px}
-.musbook{position:relative;margin:0 0 4px;isolation:isolate;z-index:0}
+.muspct{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:60;padding:10px 20px;border-radius:999px;background:#111d;color:#fff;font-weight:700;font-size:22px;pointer-events:none}
+.musbook{touch-action:pan-y;position:relative;margin:0 0 4px;isolation:isolate;z-index:0}
 /* page colours: warm paper by day; at night a soft warm-dark page, off-white text, muted gold frame and calmer tajweed colours (less glare) */
 .muspage{--paper:light-dark(#fbf3dc,#1f1c17);--ink:light-dark(#1d1f1e,#e3d7bd);--ink2:light-dark(color-mix(in srgb,var(--acc) 62%,#1d1f1e),#a08a5c);--rule:light-dark(color-mix(in srgb,var(--acc) 30%,transparent),#d6be8c26);
   --m:light-dark(#4a78f0,#8fa2cc);--a:light-dark(#3a46e0,#9ea3d2);--L:light-dark(#000eb8,#b1b5dc);--d:light-dark(#169777,#7bb9a3);--M:light-dark(#2144c1,#8f9fd2);--g:light-dark(#e06a00,#d39a6a);--q:light-dark(#dd0008,#d97d7d);--sil:light-dark(#9a9a9a,#7c766b);--i:light-dark(#0a9bd6,#7fb4cc);--h:light-dark(#8a4b14,#c4a07a);--z:light-dark(#7a7a00,#b9b58a);

@@ -124,7 +124,7 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     pg.click("#readSet"); pg.wait_for_timeout(300); t=pg.inner_text("#csSheet")
     ok("Qari" in t and "Page turn" in t and "Focus while playing" in t and "Tajweed colours" in t and "Arabic text size" in t and "Listen plays" in t and "Repeat the āyah" not in t and "Show translation" not in t,"Muṣḥaf settings: qari, Listen plays, focus, tajweed colours, text size only")
     fs=lambda:pg.evaluate("getComputedStyle(document.querySelector('.musp')).fontSize")
-    a=fs(); pg.click('#csSheet [data-fs="ar"][data-d="1"]'); pg.wait_for_timeout(1500)
+    a=fs(); pg.click('#csSheet [data-fs="mus"][data-d="1"]'); pg.wait_for_timeout(1500)
     ok(float(fs()[:-2])>float(a[:-2]) and "110%" in pg.inner_text("#csSheet"),"＋ makes the muṣḥaf text bigger (%s → %s)"%(a,fs()))
     pg.click('#csSheet [data-musf]'); pg.wait_for_timeout(100); ok(pg.evaluate("localStorage.getItem('mus-focus')")=="false","focus can be turned off")
     pg.click("#csSheet .csdone")
