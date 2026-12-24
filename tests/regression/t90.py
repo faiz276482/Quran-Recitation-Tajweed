@@ -15,5 +15,5 @@ with sync_playwright() as p:
     n=pg.evaluate("""async()=>{const ks=[];const r=await fetch('/js/app.js');const t=await r.text();
       const base='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/';
       const m=t.match(/const HBOOKS=\\{|HBOOKS=/);return t.length}""")
-    print('app.js len',n)
+    print('app.js loaded',n>5e5)
     b.close();print(errs)

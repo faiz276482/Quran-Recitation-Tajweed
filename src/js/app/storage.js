@@ -146,7 +146,7 @@ async function stRefetch(g){const A=stGone(g),left=[];let n=0;
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
-async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
+async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();LS0=[];if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}

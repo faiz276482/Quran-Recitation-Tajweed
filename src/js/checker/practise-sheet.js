@@ -83,15 +83,15 @@ function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
   if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
 function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),T=(a,b)=>PT.toks.slice(a,b+1).join(" "),
     subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j);
-  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
+  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),mid:subs.map(x=>x[0]>0),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
     (r.alts||[]).forEach((y,j)=>{const ex=y.expected?y.expected.length:0,hd=y.heard?y.heard.length:0,d=ex?Math.abs(Math.log((hd||1)/ex)):9;if(j===0||d<bd-0.08){bi=j;bd=d}});
     const y=(r.alts||[])[bi],sub=subs[bi],mid=y&&y.words&&y.words[i-sub[0]];
     drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}});
-    drillNote(st,mid,sub,i,i0,i1);return r.all},drillPhrase(PT.toks,i,i0,i1))}
+    drillNote(st,mid,sub,i,i0,i1);return drillHeard(mid,r.all)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
-  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=sndCmp(w);
+  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><div class="hzold"><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}</div><div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}

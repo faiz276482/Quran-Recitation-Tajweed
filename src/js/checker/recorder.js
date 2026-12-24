@@ -25,6 +25,8 @@ function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
 /* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
 function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* the sounds a word should have next to the ones heard (the checker's own signs, not Qurʾān text); "" when there are none */
+const sndCmp=w=>w.expected||w.heard?`<div class="small hzcmp"><span>Expected sounds</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard sounds</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
 /* what the microphone recorded (▶ Your recording) and the sounds the model heard in it, added to host; no pcm = the text alone */
 function meRow(host,pcm,heard){const d=document.createElement("div"),L="▶ Your recording";d.className="merow small";
   d.innerHTML=(pcm?`<button type="button">${L}</button>`:"")+(heard?`<span>What the checker heard (its own sound signs, <b>not Qurʾān text</b>):</span><span dir="rtl" lang="ar" class="meh">${escH(heard)}</span>`:"");host.append(d);

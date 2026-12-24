@@ -33,7 +33,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
   `{v, d (merge date), pr, t (title), i:[plain user-facing lines]}`. Version X.Y.Z (owner's rule): **X** = a new change in the app's UI or
   functionality, **Y** = minor features, **Z** = bug fixes only (reset the lower numbers when one goes up). Tests / docs-only PRs get no entry.
   The chip `#hmVer` (beside ⚙ on home) shows `APP_V` = `RELEASES[0].v` and opens the board (`relOpen`); `relAuto` opens it once on the first
-  launch of a new release for returning users (`rel-seen`; brand-new visitors are marked seen silently; skipped when `navigator.webdriver`). Test: `t109`.
+  launch of a new release for returning users (`rel-seen`; brand-new visitors are marked seen silently, whichever page they open first: `hmOld()` reads `LS0`, the storage keys as they were before this page saved anything (`splash.js`); skipped when `navigator.webdriver`). Test: `t109`.
 - Every change must also update the in-app **Sources & credits** page (`id="sources"`) (and the mirrored list in README.md) when it adds a source,
   model, scholar or data set, and the 🧪 Experimental note (`id="hzExp"`) for recitation-checker changes.
 
@@ -164,7 +164,7 @@ Tests: `t119` (every loading sign, with requests that never answer), `t120` (all
   Single-āyah reader highlight timing is read from each recording.
 - **Recording waits for the checker.** Every mode awaits `engineReady()` before opening the mic (Āyah by āyah via `recWait` in the `#mic` click handler; hifz `hzStart`; Practise `ptStart`). Never start recording while the model is still loading.
 - **Practise this word** (`winCheck` in the worker; `clipRec`, `drillToggle`, `drillShow`, `drillCancel`; `hzDrill` / `ayDrill` /
-  `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard.
+  `ptDrill`): records the word alone, with one neighbour or with both and keeps the stretch whose length best matches what was heard. **A word inside an āyah that starts with hamzat waṣl may be said joined or as a fresh start** (owner, 2026-12-24; `_joined_start` in `checker-glue.py`, `mid`); at the start of an āyah its hamza is still required. After a try the words to say stay on screen (`.drsay`), the first result (`.hzold`) is removed; expected / heard sounds = `sndCmp(w)`.
 - **Offline (installed app only):** `isPWA()`; `offQuran()` fetches all 114 `/data/surahs/N.json` + `pt-lex.json` in the background,
   `offHadith()` fetches every hadith section and also the patch files (`offPatchURLs`: `hadith-extra`, `hadith-ar`, and `hadith-ai-ur` when Urdu is ticked; they count in the “files saved” total; `offQuran` also fetches them in the background) (ara + eng always — English holds the gradings — plus urd if the `#offUr` box is ticked, saved in localStorage `hadith-off`, default = Urdu shown: ~72 MB, ~115 MB with Urdu, opt-in button `#offH` inside the collapsed `<details id="offD">` of the menu card `#offl`; the card also states what works offline, `#offOK`), `offStat` /
   `offRefresh` show what is saved. The service worker caches what the page fetches: `data-v1` (surahs/lex, by pathname) and

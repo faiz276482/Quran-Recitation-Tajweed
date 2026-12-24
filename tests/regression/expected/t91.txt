@@ -1,0 +1,6 @@
+A all saved, no rev | Quran text: 0 of 114 surahs saved · Hadith: 807 of 815 files saved | badge hidden: True | card offnew: False | RS hidden: False
+C after full resync | Quran text: all 114 surahs saved · Hadith: all saved — resynced ✓ | badge hidden: True | card offnew: False | RS hidden: False
+stored: {"ur":false,"set":true,"rev":"20261214b"}
+D after reload | Quran text: all 114 surahs saved · Hadith: all saved | badge hidden: True | card offnew: False | RS hidden: False
+E old rev | Quran text: all 114 surahs saved · Hadith: all saved · resync available: the saved hadith may be out of date | badge hidden: False | card offnew: True | RS hidden: False
+[]

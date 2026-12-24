@@ -1,0 +1,5 @@
+namaz-after -> no section desc
+namaz-pray -> no section desc
+dua -> no section desc
+namaz -> no section desc
+[]

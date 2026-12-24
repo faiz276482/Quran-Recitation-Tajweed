@@ -21,8 +21,9 @@ const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zak
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
 const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","jt-id"];
+const hmOld=()=>LS0.some(k=>!HM_FRESH.includes(k));   /* this person used the app before today's visit */
 function hmSeenInit(all){let S=store.get("home-seen");
-  if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
+  if(!S||!Array.isArray(S.k)){S={k:hmOld()?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));

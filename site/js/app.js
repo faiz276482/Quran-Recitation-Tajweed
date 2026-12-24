@@ -353,6 +353,8 @@ function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)
   el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
 /* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
 function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* the sounds a word should have next to the ones heard (the checker's own signs, not Qurʾān text); "" when there are none */
+const sndCmp=w=>w.expected||w.heard?`<div class="small hzcmp"><span>Expected sounds</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard sounds</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
 /* what the microphone recorded (▶ Your recording) and the sounds the model heard in it, added to host; no pcm = the text alone */
 function meRow(host,pcm,heard){const d=document.createElement("div"),L="▶ Your recording";d.className="merow small";
   d.innerHTML=(pcm?`<button type="button">${L}</button>`:"")+(heard?`<span>What the checker heard (its own sound signs, <b>not Qurʾān text</b>):</span><span dir="rtl" lang="ar" class="meh">${escH(heard)}</span>`:"");host.append(d);
@@ -664,9 +666,9 @@ function detail(i){
   document.querySelectorAll(".w").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
   const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
+  const cmp=sndCmp(w);
   const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
+  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}</div>`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
@@ -2888,8 +2890,9 @@ const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zak
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
 const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","jt-id"];
+const hmOld=()=>LS0.some(k=>!HM_FRESH.includes(k));   /* this person used the app before today's visit */
 function hmSeenInit(all){let S=store.get("home-seen");
-  if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
+  if(!S||!Array.isArray(S.k)){S={k:hmOld()?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
@@ -2910,7 +2913,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
+ {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The words to say stay on the screen, each new try replaces the old result, and a word that joins to the one before it may be said joined or on its own. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Opening a sūrah or the Zakat calculator from a link for the first time no longer shows this What’s new board.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
@@ -3034,9 +3037,9 @@ function relOpen(){const seen=store.get("rel-seen");
 function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
 /* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
 function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.webdriver)return;   /* not in automated test browsers (t109 turns webdriver off) */
-  if(!seen){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}if(!old){store.set("rel-seen",APP_V);relChip();return}}
+  if(!seen&&!hmOld()){store.set("rel-seen",APP_V);relChip();return}
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
-$("hmVer").addEventListener("click",relOpen);relChip();
+$("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
 function hmOpen(){const sh=hmSheet("hmSheet","Customize home","Customize home","hmDone",`<div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button>`);
   hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
@@ -4125,7 +4128,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));const we=el.querySelector(`.hw[data-w="${k}"]`);we&&we.classList.add("sel");
   if(!w){box.innerHTML=`<b>${escH(hzWords(ay)[k])}</b><p class="small">Not checked yet — this āyah is checked as a whole when you finish it.</p>`;return}
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
+  const cmp=sndCmp(w);
   box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
@@ -4136,7 +4139,7 @@ function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.
 async function drillToggle(btn,st,check,phrase){
   if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const raw=d.rec.stop(),a=trim(raw);
     if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";if(raw.length)meRow(st,raw);return}
-    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
+    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}st.insertAdjacentHTML("afterbegin",`<div class="drsay" dir="rtl" lang="ar">${phrase}</div>`);meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
@@ -4146,18 +4149,22 @@ async function drillToggle(btn,st,check,phrase){
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
 function drillShow(mid,st,fixed){
   if(!mid){st.textContent="That word wasn't found in what you said. Say it together with the word before and after it, then try again.";return}
+  const old=st.parentNode&&st.parentNode.querySelector(".hzold");if(old)old.remove();   /* this try replaces the first result */
   if(mid.ok){fixed();st.innerHTML="<b>This try:</b> ✓ correct — mā shāʾ Allāh. Say it once more to make it stick."}
-  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
+  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+sndCmp(mid)}}
 /* i0…i1 = the words asked for (i with its neighbours); say so when only part of them was judged */
 const drillPhrase=(W,i,i0,i1)=>W.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-function drillNote(st,mid,sub,i,i0,i1){if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
+/* everything the model heard, unless the result above already shows exactly that */
+const drillHeard=(mid,all)=>mid&&!mid.ok&&mid.heard===all?"":all;
+function drillNote(st,mid,sub,i,i0,i1){if(mid&&!mid.ok&&i>i0&&sub[0]===i&&/^[\u0671\u0627]/.test(mid.word||"")){st.insertAdjacentHTML("beforeend",`<div class="small">This word joins to the one before it. Say them <b>together</b>, without a stop between them: that is how it sounds here.</div>`);return}
+  if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
 /* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
 function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return y&&y.all},drillPhrase(W,k,i0,i1))}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return drillHeard(mid,y&&y.all)},drillPhrase(W,k,i0,i1))}
 function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
   const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
-  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})}
+  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst");h&&(h.textContent="✓ correct (practised)")}})}
 async function hzPlay(mode,ay,k,st,btn){if(HZ.rec){st.textContent="Stop reciting (■) to listen.";return}
   const res=HZ.res&&HZ.res[ay],w=res&&res.r.words[k];
   const me=async()=>{if(!res||!w||!w.t){st.textContent="This word wasn't found in your recording.";return}stopAll();st.textContent="";await playBuf(pcmBuf(res.pcm),w.t[0],w.t[1])};
@@ -4255,15 +4262,15 @@ function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
   if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
 function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),T=(a,b)=>PT.toks.slice(a,b+1).join(" "),
     subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j);
-  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
+  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),mid:subs.map(x=>x[0]>0),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
     (r.alts||[]).forEach((y,j)=>{const ex=y.expected?y.expected.length:0,hd=y.heard?y.heard.length:0,d=ex?Math.abs(Math.log((hd||1)/ex)):9;if(j===0||d<bd-0.08){bi=j;bd=d}});
     const y=(r.alts||[])[bi],sub=subs[bi],mid=y&&y.words&&y.words[i-sub[0]];
     drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}});
-    drillNote(st,mid,sub,i,i0,i1);return r.all},drillPhrase(PT.toks,i,i0,i1))}
+    drillNote(st,mid,sub,i,i0,i1);return drillHeard(mid,r.all)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
-  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=sndCmp(w);
+  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><div class="hzold"><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}</div><div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
@@ -4719,7 +4726,7 @@ async function stRefetch(g){const A=stGone(g),left=[];let n=0;
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
-async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
+async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();LS0=[];if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}

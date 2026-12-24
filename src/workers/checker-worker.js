@@ -113,9 +113,9 @@ const ASK = {
   },
   async ptcheck(m) {
     const [heard, probs, times] = await hearIt(m, { pt: 1 });
-    if (m.alts) return { alts: m.alts.map(t => JSON.parse(self.ptCheckPy(t, heard, py.toPy(probs), py.toPy(times), !!m.strict))), all: String(heard) };
+    if (m.alts) return { alts: m.alts.map((t, j) => JSON.parse(self.ptCheckPy(t, heard, py.toPy(probs), py.toPy(times), !!m.strict, !!(m.mid && m.mid[j])))), all: String(heard) };
     const r = JSON.parse(self.ptCheckPy(m.text, heard, py.toPy(probs), py.toPy(times), !!m.strict)); r.all = String(heard);
-    if (m.passes !== 1) { const toks = m.text.split(/\s+/).filter(t => /[\u0621-\u064a\u0671]/.test(t)); await relisten([{ words: r.words, win: (i0, i1, h, p, t) => JSON.parse(self.ptCheckPy(toks.slice(i0, i1 + 1).join(" "), h, p, t, !!m.strict)) }], m.audio, { pt: 1 }); }
+    if (m.passes !== 1) { const toks = m.text.split(/\s+/).filter(t => /[\u0621-\u064a\u0671]/.test(t)); await relisten([{ words: r.words, win: (i0, i1, h, p, t) => JSON.parse(self.ptCheckPy(toks.slice(i0, i1 + 1).join(" "), h, p, t, !!m.strict, i0 > 0)) }], m.audio, { pt: 1 }); }
     return r;
   },
   async judgeMany(m) {

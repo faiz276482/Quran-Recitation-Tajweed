@@ -1,0 +1,4 @@
+bukhari-2624 -> "🏷️ Ṣaḥīḥ — in Ṣaḥīḥ al-Bukhārī, accepted by the scholars of hadith (scholars' ruling, except its unconnected muʿallaq reports, which are judged one by one). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.\n— "
+nasai-4437 -> "🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: Abū Ghuddah: Sahih Isnaad · al-Albānī: Sahih Isnaad · Zubair ʿAlī Zaʾī: Isnaad Hasan\n— Nasāʾī 4437\n\n— via Quran Tajweed Reader"
+malik-524 -> "🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: Salīm al-Hilālī: Sahih Lighairihi\n— Muwaṭṭaʾ 524\n\n— via Quran Tajweed Reader"
+[]

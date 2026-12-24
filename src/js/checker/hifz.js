@@ -178,7 +178,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));const we=el.querySelector(`.hw[data-w="${k}"]`);we&&we.classList.add("sel");
   if(!w){box.innerHTML=`<b>${escH(hzWords(ay)[k])}</b><p class="small">Not checked yet — this āyah is checked as a whole when you finish it.</p>`;return}
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
+  const cmp=sndCmp(w);
   box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
@@ -189,7 +189,7 @@ function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.
 async function drillToggle(btn,st,check,phrase){
   if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const raw=d.rec.stop(),a=trim(raw);
     if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";if(raw.length)meRow(st,raw);return}
-    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
+    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}st.insertAdjacentHTML("afterbegin",`<div class="drsay" dir="rtl" lang="ar">${phrase}</div>`);meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
@@ -199,18 +199,22 @@ async function drillToggle(btn,st,check,phrase){
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
 function drillShow(mid,st,fixed){
   if(!mid){st.textContent="That word wasn't found in what you said. Say it together with the word before and after it, then try again.";return}
+  const old=st.parentNode&&st.parentNode.querySelector(".hzold");if(old)old.remove();   /* this try replaces the first result */
   if(mid.ok){fixed();st.innerHTML="<b>This try:</b> ✓ correct — mā shāʾ Allāh. Say it once more to make it stick."}
-  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
+  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+sndCmp(mid)}}
 /* i0…i1 = the words asked for (i with its neighbours); say so when only part of them was judged */
 const drillPhrase=(W,i,i0,i1)=>W.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-function drillNote(st,mid,sub,i,i0,i1){if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
+/* everything the model heard, unless the result above already shows exactly that */
+const drillHeard=(mid,all)=>mid&&!mid.ok&&mid.heard===all?"":all;
+function drillNote(st,mid,sub,i,i0,i1){if(mid&&!mid.ok&&i>i0&&sub[0]===i&&/^[\u0671\u0627]/.test(mid.word||"")){st.insertAdjacentHTML("beforeend",`<div class="small">This word joins to the one before it. Say them <b>together</b>, without a stop between them: that is how it sounds here.</div>`);return}
+  if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
 /* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
 function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return y&&y.all},drillPhrase(W,k,i0,i1))}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return drillHeard(mid,y&&y.all)},drillPhrase(W,k,i0,i1))}
 function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
   const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
-  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}})}
+  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst");h&&(h.textContent="✓ correct (practised)")}})}
 async function hzPlay(mode,ay,k,st,btn){if(HZ.rec){st.textContent="Stop reciting (■) to listen.";return}
   const res=HZ.res&&HZ.res[ay],w=res&&res.r.words[k];
   const me=async()=>{if(!res||!w||!w.t){st.textContent="This word wasn't found in your recording.";return}stopAll();st.textContent="";await playBuf(pcmBuf(res.pcm),w.t[0],w.t[1])};
