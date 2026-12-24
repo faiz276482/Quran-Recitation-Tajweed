@@ -66,6 +66,10 @@ with sync_playwright() as p:
     ok(sz("hss")=="—" and pg.evaluate("caches.open('data-v1').then(c=>c.match('/data/hadith-emb/20261219k/ar.bin')).then(r=>!r)"),"🗑 Delete all removed the smart-search model and its index")
     ok(sz("voice")=="1.0 MB" and sz("ort")=="1.0 MB","other downloads untouched")
     # hadith: Arabic / English / Urdu listed and deleted apart; Download everything saves all three
+    for vw in (390,320):
+        pg.set_viewport_size({"width":vw,"height":844}); pg.wait_for_timeout(200)
+        o=pg.evaluate("[...document.querySelectorAll('.stg button,.stg .stparts span')].filter(e=>{const r=e.getBoundingClientRect(),c=e.closest('.stg').getBoundingClientRect();return r.width&&(r.right>c.right-4||e.tagName==='BUTTON'&&(r.height>56||e.scrollWidth>e.clientWidth+2))}).map(e=>e.textContent.slice(0,30))"); ok(not o,f"cards at {vw} px: nothing over the edge, no squeezed button {o[:3]}")
+    pg.set_viewport_size({"width":390,"height":844})
     hp=pg.inner_text("[data-stg='hadith'] .stparts")
     ok("Arabic" in hp and "English" in hp and "Urdu" in hp and pg.query_selector("[data-stx='hadith:ur']") is not None,"saved hadith: Arabic, English and Urdu listed, each with ✕")
     pg.evaluate("localStorage.setItem('hadith-off',JSON.stringify({ur:true,rev:'x'}))")

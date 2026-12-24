@@ -32,3 +32,5 @@ python3 tests/run_all.py t38 t100   # chosen scripts
 34 older scripts (t39 … t98) print what they see. Their right output is saved in `regression/expected/<name>.txt` (taken 2026-12-24, when the live build
 and the new one printed the same); `run_all.py` fails when it changes. After a change made on purpose, read the difference, then
 `python3 tests/run_all.py --save t73`. A script that neither checks nor has a saved output fails.
+
+`t122` runs the checker's Python directly: `pip install quran-transcript==0.7.1 xmltodict numpy pydantic` first.
