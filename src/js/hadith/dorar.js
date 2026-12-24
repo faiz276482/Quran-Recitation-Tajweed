@@ -26,10 +26,10 @@ function dorarQuery(ar){let t=arPlain(ar).replace(/[«»"“”]/g,'"');
 /* a Google search for the hadith on this card: its Arabic words, or — when the source has no Arabic — its translation and reference */
 function hGoogleLink(card,noAr){const ar=card.querySelector(".hdar"),tr=card.querySelector(".hdtr[data-tl=en]:not([data-ai])")||card.querySelector(".hdtr:not([data-ai])"),ref=card.querySelector(".hdref");
   let url;if(ar)return `<p class="drg small" style="margin:6px 0">${gLinks(dorarQuery(ar.textContent)||ar.textContent,"🌐 Search this hadith on Google")}</p>`;else{const w=(tr?tr.textContent:"").replace(/[^\p{L}\s]/gu," ").split(/\s+/).filter(x=>x.length>1).slice(0,12).join(" ");
-    const r=ref?ref.firstChild.textContent.trim():"";url="https://www.google.com/search?q="+encodeURIComponent(w?w+" "+r:"Sahih "+r+(/^Muslim \d+$/.test(r)&&+r.split(" ")[1]<=92?" introduction muqaddimah":" hadith")+(tr&&tr.dataset.tl==="ur"?" اردو ترجمہ":" English"))}
+    const r=ref?ref.firstChild.textContent.trim():"";url=googleURL(w?w+" "+r:"Sahih "+r+(/^Muslim \d+$/.test(r)&&+r.split(" ")[1]<=92?" introduction muqaddimah":" hadith")+(tr&&tr.dataset.tl==="ur"?" اردو ترجمہ":" English"))}
   return `${noAr?`<p class="small" style="margin:6px 0 0">This entry has no Arabic text in the source, so Dorar can’t be searched automatically — type or paste a few Arabic words from the hadith above.</p>`:""}<p class="drg small" style="margin:6px 0"><a href="${url}" target="_blank" rel="noopener">🌐 Search this hadith on Google ↗</a></p>`}
 function gTrUrl(ar,l){const w=arPlain(ar).replace(/[^\u0600-\u06FF\s]/g," ").replace(/[،؛؟۔]/g," ").split(/\s+/).filter(x=>x.length>1).slice(0,14).join(" ");
-  return "https://www.google.com/search?q="+encodeURIComponent(w+((l||LANG)==="ur"?" حدیث اردو ترجمہ":" hadith English translation"))}
+  return googleURL(w+((l||LANG)==="ur"?" حدیث اردو ترجمہ":" hadith English translation"))}
 /* two Google links: with English and with Urdu translation */
 function gLinks(ar,label){return `${label||"🌐 Google"}: <a href="${gTrUrl(ar,"en")}" target="_blank" rel="noopener">English translation ↗</a> · <a href="${gTrUrl(ar,"ur")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`}
 function dorarRender(list,only){const L=only?list.filter(x=>DORAR_SALAFI.some(n=>x.mohdith.includes(n))):list;
@@ -46,7 +46,7 @@ async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
   return (await tryJSON("relay","/api/dorar?skey="+k))||(await tryJSON("direct","https://dorar.net/dorar_api.json?skey="+k))
     ||dorarJSONP(q).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
-  out.innerHTML=`<p class="small">Asking Dorar…</p>`;
+  out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
   catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). <button class="drRetry">Retry</button></p><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
 function dorarBox(q,editable){return `<div class="panel drbox"><b>Dorar — al-Durar as-Saniyyah</b>

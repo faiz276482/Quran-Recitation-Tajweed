@@ -13,12 +13,14 @@ function colSync(c){if(!Array.isArray(c.items))c.items=(c.s||[]).map(s=>({s,r:1}
     if(!x.u)x.u=colUid();x.g=1;x.name=String(x.name||"Group").slice(0,40);x.r=colR(x.r);x.items=(Array.isArray(x.items)?x.items:[]).filter(okLeaf).map(leaf);return x});
   c.s=[...new Set(colLeaves(c).filter(x=>!x.a).map(x=>x.s))].sort((a,b)=>a-b)}
 COLS.forEach(colSync);
-function saveCols(){COLS.forEach(colSync);try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
+function saveCols(){COLS.forEach(colSync);store.set("collections",COLS)}
 const colHasSurah=(c,n)=>colLeaves(c).some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>colLeaves(c).some(x=>x.s===s&&x.a===a&&!x.e);
 function colAddSurah(c,n){if(!colHasSurah(c,n))c.items.push({u:colUid(),s:n,r:1})}
-function colDelSurah(c,n){const k=x=>!(x.s===n&&!x.a);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+/* drop what hit(x) names, inside groups too */
+function colDrop(c,hit){const k=x=>!hit(x);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelSurah(c,n){colDrop(c,x=>x.s===n&&!x.a)}
 function colAddAyah(c,s,a){if(!colHasAyah(c,s,a))c.items.push({u:colUid(),s,a,r:1})}
-function colDelAyah(c,s,a){const k=x=>!(x.s===s&&x.a===a&&!x.e);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelAyah(c,s,a){colDrop(c,x=>x.s===s&&x.a===a&&!x.e)}
 function isBM(s,a){return BMS.some(b=>b.s===s&&b.a===a)}
 function getNote(s,a){const b=BMS.find(b=>b.s===s&&b.a===a);return b&&b.n||""}
 function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&b.a===a);if(!b){if(!txt)return;b={s,a,t:Date.now()};BMS.push(b)}if(txt)b.n=txt;else delete b.n;saveBM()}
@@ -33,17 +35,16 @@ function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+
 function escH(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(i){
   bismCancel();cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
-  $("num").textContent=i+1;const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):a.ar);
+  $("num").textContent=i+1;const MK=ayahMarks(SUR,i+1,"");
   $("ar").classList.toggle("ipk",SCRIPT==="ipk");$("bism").classList.toggle("ipk",SCRIPT==="ipk");
-  if(SCRIPT==="ipk"&&IPK[SUR])$("ar").innerHTML=segHTML(IPK[SUR][i]);else $("ar").innerHTML=(MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(a.ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"");
+  $("ar").innerHTML=arHTML(i);
   $("mkTop").innerHTML=MK.top.map(t=>`<span>${t}</span>`).join("");$("mkEnd").innerHTML=MK.end.map(t=>`<span>${t}</span>`).join("");$("tr").innerHTML=fmt(a.tr);$("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";{const [t,src]=trText(i);$("en").textContent=t;$("en").classList.toggle("ur",LANG==="ur");$("trSrc").textContent=src}
   $("bism").textContent=(i===0&&SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";
   const LG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)",w:"Pause mark (see notes)"};
-  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:sg)||[]).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
-  const mkN=ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes;
-  $("notes").innerHTML=a.n.concat(mkN,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join('');
+  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
+  $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
-  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
+  auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}

@@ -20,6 +20,41 @@ function ayahMarks(s,a,text){
   return {top,end,notes,ruku,sajda:QM.sajda.includes(g),rub:ri>=0,juz:j};
 }
 function surahJuz(n){const a=juzOf(gid(n,1)),b=juzOf(gid(n,SURAHS[n-1][4]));return a===b?`Juz ${a}`:`Juz ${a}–${b}`}
+/* where the recordings of one āyah are: the chosen qari on two servers. The ONLY place that builds these addresses. */
+function qariUrls(s,a,rec=$("rec").value){return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${gid(s,a)}.mp3`]}
+/* the same, then al-ʿAfāsī if the chosen qari can't be loaded */
+const cpUrls=(s,a)=>[...qariUrls(s,a),`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${gid(s,a)}.mp3`];
+/* the ONE way to play a recording (reader, Full surah, Muṣḥaf, collections, Bismillāh, translations, duʿāʾ, āyah search, hifz).
+   Tries the addresses us one after another on the player m until one plays ("api:…" = ask that page for the address first).
+     load(u, k)     address number k is being tried          started(u, k)  it plays
+     done()         played to the end (return true to stay in charge, for a repeat)      fail(e)  none could be played
+   Returns a function that lets go of the player (it does not pause it). Setting m.onerror = null lets go too.
+   Pausing while it still loads is NOT a failure: it stays paused and m.play() carries on. */
+function playClip(m,us,{load,started,done,fail}={}){let k=0,off=false,own=null;
+  const free=()=>{off=true;if(own&&m.onerror===own)m.onerror=m.onended=m.onplaying=null},lost=e=>{free();fail&&fail(e)};
+  const next=async()=>{if(off)return;if(k>=us.length)return lost();
+    const my=++k;let u=us[my-1],told=false;
+    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off||my!==k)return;if(!u)return next()}
+    const mine=()=>!off&&my===k&&m.onerror===again,go=()=>{if(told||!mine())return;told=true;started&&started(u,my-1)},
+      again=e=>{if(!mine()||e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError")lost(e);else next()};
+    own=m.onerror=again;m.onplaying=go;m.onended=()=>{if(mine()&&!(done&&done()))if(m.onerror===again)free()};
+    m.src=u;load&&load(u,my-1);m.play().then(go,again)};
+  next();return free}
+/* a short note at the bottom of the screen about the audio (it goes away by itself) */
+function audNote(t){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
+  e.textContent=t;clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
+/* why no address could be played */
+const audFail=e=>e&&e.name==="NotAllowedError"?"Your browser blocked the sound. Tap play again.":navigator.onLine===false?"You are offline. Recitation audio needs the internet.":"The audio couldn’t load. Check your internet and try again.";
+/* cpUrls: number 2 is al-ʿAfāsī, played when the chosen qari can't be loaded; always say so */
+const AUD_OTHER="This qari’s recording couldn’t load, so al-ʿAfāsī plays instead.",audOther=(u,k)=>{if(k===2)audNote(AUD_OTHER)};
+/* stop the reader's qari player and whatever waited on it */
+function auStop(){au.onended=au.onerror=au.onplaying=null;au.pause();try{if(fpHeld==="au")fpHeld=null}catch(e){}}
+/* buttons used on more than one screen */
+const SAY_LBL={ar:"Arabic",ur:"اردو",en:"English"};
+/* 🔊 read this card aloud (hadith, duʿāʾ): handled by hSay */
+const sayBtn=l=>`<button class="bm" data-hsay="${l}">🔊 ${SAY_LBL[l]}</button>`;
+/* ▶ compare one word: the qari, then you / the qari / you. key = the data attribute the screen listens to, extra = its other attributes */
+const cmpBtns=(key,extra,mine)=>[["b","▶ Qari, then you",' class="play" style="min-width:0"'],["q","▶ Qari",""],["m","▶ You",mine?"":" disabled"]].map(([k,l,x])=>`<button data-${key}="${k}" ${extra}${x}>${l}</button>`).join("");
 const TEXTS={"1":[{"ar":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"Bismil-l{m:ā}hi{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"In the name of Allah, the Most Gracious, the Most Merciful.","n":["<b>Lām of Allāh is light</b> here (tarqīq) because it follows a kasra (bismi-).","<b>Lām shamsiyyah</b>: the l of al- is silent before r — say <i>ar-Raḥmān</i>, not <i>al-Raḥmān</i>; the r is doubled.","<b>Rā with fatḥa is heavy</b> (tafkhīm) in Raḥmān and Raḥīm.","<b>Madd ʿāriḍ lis-sukūn</b>: stopping on Raḥīm lets the ī stretch 2, 4 or 6 counts — keep it consistent."]},{"ar":"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","tr":"A{z:l}-ḥamdu lil-l{m:ā}hi {h:R}a{d:bb}i{z:l}-ʿ{m:ā}lam{a:ī}n","en":"All praise belongs to Allah, Lord of all the worlds.","n":["<b>Lām qamariyyah</b>: the l of al- is pronounced clearly before ḥ and ʿ.","<b>Ḥ (ح)</b> is a smooth breath from the middle of the throat — not a h (ه) and not a kh.","<b>Rabbi</b>: hold the doubled b; the r is heavy.","Say the <b>ʿayn</b> of ʿālamīn from the throat; stop on -mīn with madd ʿāriḍ (2/4/6)."]},{"ar":"ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"A{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"The Most Gracious, the Most Merciful.","n":["Same rules as the Basmalah: silent lām, doubled heavy r.","Keep the ḥ soft; don't let Raḥmān become Rahmān.","Madd ʿāriḍ on Raḥīm when you stop — match the length you used in āyah 1."]},{"ar":"مَـٰلِكِ يَوْمِ ٱلدِّينِ","tr":"M{m:ā}liki yawmi{d:d}-d{a:ī}n","en":"Master of the Day of Judgement.","n":["<b>Madd ṭabīʿī</b> on Mā- — exactly 2 counts (the reading Māliki; Maliki is also a valid qirāʾah).","<b>Yawm</b>: w sākin after fatḥa is a <b>līn</b> letter — glide, don't stretch it here.","<b>Lām shamsiyyah</b> before d: say <i>yawmid-dīn</i>.","Madd ʿāriḍ on -dīn at the stop."]},{"ar":"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","tr":"I{d:yy}{m:ā}ka naʿbudu wa i{d:yy}{m:ā}ka nastaʿ{a:ī}n","en":"You alone we worship, and You alone we ask for help.","n":["<b>Shadda on yā</b> in iyyāka is essential — dropping it changes the meaning. Hold the y.","Madd ṭabīʿī on -yā- (2 counts).","Clear <b>ʿayn</b> sākin in naʿbudu and nastaʿīn — a light catch in the throat.","Madd ʿāriḍ on -ʿīn at the stop."]},{"ar":"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","tr":"Ihdina{d:ṣ}-{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{z:l}-musta{h:q}{a:ī}m","en":"Guide us along the straight path.","n":["<b>Ihdinā</b>: the h sākin must be heard; the final ā drops when joined to aṣ-ṣirāṭ.","<b>Lām shamsiyyah</b> before ṣ: <i>ihdinaṣ-ṣirāṭ</i>.","<b>Ṣ, ṭ, q are heavy</b> letters — full mouth; don't turn ṣ into s or ṭ into t.","Lām qamariyyah in al-mustaqīm; madd ʿāriḍ on -qīm at the stop."]},{"ar":"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","tr":"{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{d:l}-ladh{m:ī}na an{z:n}ʿamta ʿalayhi{z:m} {h:gh}ayri{z:l}-ma{h:gh}{h:ḍ}{m:ū}bi ʿalayhi{z:m} wa la{d:ḍ}-{h:ḍ}{L:ā}{d:ll}{a:ī}n","en":"The path of those You have blessed — not of those who earned Your anger, nor of those who went astray.","n":["<b>Iẓhār ḥalqī</b>: n sākin before ʿayn in anʿamta — pronounce the n clearly, no ghunnah.","<b>Iẓhār shafawī</b>: m sākin in ʿalayhim before gh and before w — close the lips cleanly, no nasal blending.","<b>Ḍ (ض)</b> in maghḍūb and ḍāllīn is heavy and distinct from d and ẓ.","<b>Madd lāzim kalimī muthaqqal</b> in aḍ-ḍāāāllīn — a full <b>6 counts</b>, the longest madd in the sūrah.","End with madd ʿāriḍ on -līn, then say Āmīn separately (not part of the sūrah)."]}]};
 const SEGS={"1":[[["بِسْمِ ",""],["ٱ","x"],["للَّهِ ",""],["ٱل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["ٱلْحَمْدُ لِلَّهِ رَبِّ ",""],["ٱ","x"],["لْعَ",""],["ـٰ","m"],["لَم",""],["ِي","a"],["نَ",""]],[["ٱ",""],["ل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["مَ",""],["ـٰ","m"],["لِكِ يَوْمِ ",""],["ٱل","x"],["دّ",""],["ِي","a"],["نِ",""]],[["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَع",""],["ِي","a"],["نُ",""]],[["ٱهْدِنَا ",""],["ٱل","x"],["صِّر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لْمُسْتَق",""],["ِي","a"],["مَ",""]],[["صِر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ",""],["ٱ","x"],["لْمَغْضُوبِ عَلَيْهِمْ وَلَا ",""],["ٱل","x"],["ضّ",""],["َا","L"],["ٓلّ",""],["ِي","a"],["نَ",""]]]};
 const IPK={"1":[[["بِسْمِ ",""],["ا","x"],["للّٰهِ ",""],["ال","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟",""]],[["اَلْحَمْدُ لِلّٰهِ رَبِّ ",""],["ا","x"],["لْ",""],["عٰ","m"],["لَ",""],["مِیْ","a"],["نَ ۟ۙ",""]],[["ا",""],["ل","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟ۙ",""]],[["مٰ","m"],["لِكِ یَوْمِ ",""],["ال","x"],["دِّیْ","a"],["نِ ۟ؕ",""]],[["اِیَّاكَ نَعْبُدُ وَاِیَّاكَ نَسْتَ",""],["عِیْ","a"],["نُ ۟ؕ",""]],[["اِهْدِنَا ",""],["ال","x"],["صِّ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لْمُسْتَ",""],["قِیْ","a"],["مَ ۟ۙ",""]],[["صِ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لَّذِیْنَ اَنْعَمْتَ عَلَیْهِمْ ۙ۬— غَیْرِ ",""],["ا","x"],["لْمَغْضُوْبِ عَلَیْهِمْ وَلَا ",""],["ال","x"],["ضَّآ","L"],["لِّیْ","a"],["نَ ۟۠",""]]]};
@@ -79,94 +114,128 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 let cur=0,best={};
 const bestKey=()=>SUR===1?"fatiha-best":"best-"+SUR,curKey=()=>SUR===1?"fatiha-cur":"cur-"+SUR;
 const pad3=n=>String(n).padStart(3,"0");
-function globalAyah(n){let g=0;for(let k=1;k<SUR;k++)g+=SURAHS[k-1][4];return g+n}
 const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">${t}</b>`:t);
 
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}
 let FULLSEC=-1;
-let SCRIPT=(()=>{try{return JSON.parse(localStorage.getItem("script"))||"madani"}catch(e){return "madani"}})();
+let SCRIPT=store.get("script")||"madani";
 const IPK_MARKS={"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
 const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
-let TZON=(()=>{try{return JSON.parse(localStorage.getItem("tanzil"))===true}catch(e){return false}})();
-let COLOURS=(()=>{try{const v=JSON.parse(localStorage.getItem("colours"));return v===null?true:v}catch(e){return true}})();
+let TZON=store.get("tanzil")===true;
+let COLOURS=store.get("colours")!==false;
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
+/* small things used on many screens (functions only: they can be called from any part, also at start-up) */
+/* a row of buttons where the chosen ones are pressed: pressed(buttons, b => is it chosen) */
+function pressed(els,on){els.forEach(b=>b.setAttribute("aria-pressed",String(!!on(b))))}
+/* a button that removes something with a note asks once: the first tap shows msg and returns false, the second returns true */
+function sureTap(b,msg){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=msg;return false}
+/* a tick box of the settings: get() at start, set(v) saves and redraws */
+function tickBox(id,on,set){$(id).checked=on;$(id).addEventListener("change",()=>set($(id).checked))}
+/* a file to the phone's downloads */
+function saveFile(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+/* one prayer / Hijri setting (nz-set) */
+function nzPut(k,v){const S=nzSet();S[k]=v;store.set("nz-set",S)}
+/* the ONE pop-up over the page (settings sheet, Share, What's new, Customize home, “Continue reciting?”). close = what closes it, besides a tap
+   outside and Esc (Esc closes only the top one). Its box gets its look from #id / cls in the styles; a new one with the same id replaces the old. */
+function popUp(id,label,html,{cls="",close}={}){const old=$(id);if(old)old.remove();const el=document.createElement("div");el.id=id;el.className=("pop "+cls).trim();
+  el.setAttribute("role","dialog");el.setAttribute("aria-label",label);el.innerHTML=html;document.body.appendChild(el);
+  el.addEventListener("click",e=>{if(e.target===el||close&&e.target.closest(close))el.remove()});
+  const esc=e=>{if(!el.isConnected)removeEventListener("keydown",esc);else if(e.key==="Escape"&&[...document.querySelectorAll(".pop")].pop()===el){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);return el}
+/* search pages opened in a new tab: the words must be Arabic for Dorar */
+function dorarURL(q){return "https://dorar.net/hadith/search?q="+encodeURIComponent(q)}
+function googleURL(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
+/* bring something into view and tint it for a moment */
+function flashAt(el,cls="duhl",block="start"){el.scrollIntoView({block});el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),2500)}
 const TR={"en":{"1":["In the name of Allah, the Entirely Merciful, the Especially Merciful","[All] praise is [due] to Allah, Lord of the worlds","The Entirely Merciful, the Especially Merciful","Sovereign of the Day of Recompense","It is You we worship and You we ask for help","Guide us to the straight path","The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray"]},"ur":{"1":["شروع کرتا ہوں اللہ تعالیٰ کے نام سے جو بڑا مہربان نہایت رحم والا ہے","سب تعریف اللہ تعالیٰ کے لئے ہے جو تمام جہانوں کا پالنے والا ہے","بڑا مہربان نہایت رحم کرنے والا","بدلے کے دن (یعنی قیامت) کا مالک ہے","ہم صرف تیری ہی عبادت کرتے ہیں اور صرف تجھ ہی سے مدد چاہتے ہیں","ہمیں سیدھی (اور سچی) راه دکھا","ان لوگوں کی راه جن پر تو نے انعام کیا ان کی نہیں جن پر غضب کیا گیا (یعنی وه لوگ جنہوں نے حق کو پہچانا، مگر اس پر عمل پیرا نہیں ہوئے) اور نہ گمراہوں کی (یعنی وه لوگ جو جہالت کے سبب راه حق سے برگشتہ ہوگئے)"]}};
+/* reading a text aloud with its highlight, shared by the reader, the Muṣḥaf and the āyah search */
+/* play one clip from the first address that works. el() = the text on screen: tinted while it plays, and the word moves if `same`
+   (the clip reads the words shown). Returns a function that stops it (done is then not called). */
+function playUrls(media,us,{el,same=true,ar=false,done,fail}){
+  const end=()=>{rdClear();done&&done()},free=playClip(media,us,{load:ar?audOther:null,done:end,fail:e=>{fail&&fail(e);end()},
+    started:u=>{const e=el&&el();if(same)rdFollowMedia(media,e,ar,ar?0.25:0.3,ar?0.35:0.3,ar?u:"");else{rdClear();rdBox(e)}}});
+  return ()=>{free();media.pause();rdClear()}}
+/* does the phone's own voice read the Urdu translation? (Settings → Urdu translation audio, and the phone has an Urdu voice) */
+const urVoice=()=>LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length>0;
+let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
+/* the phone's Urdu voice reads `raw`, the text of el(). It is read in short parts, so the word lines up again at each part. Many Urdu
+   voices never report the word they are on (no boundary events): then the word is worked out from the time, the word lengths and the
+   speed measured on the parts already read. rate() = the speed chosen in the player. Returns a function that stops it. For the player it
+   also looks like an <audio>: .duration and .currentTime (seconds at normal speed, worked out the same way; set it to jump to that word),
+   .ontimeupdate, and .hold() / .go() = pause / carry on, two words back so none is lost (phones cannot pause their voice reliably, nor
+   change its speed while it reads: hold + go does that too). */
+function urSpeak(raw,el,done,started,rate=()=>1){const t=raw.replace(/[()]/g," ");let off=false,k=0,told=false,run=0,held=false;   /* same length as the text on screen: the word positions must match; k = the word being read */
+  const end=()=>{if(off)return;off=true;rdClear();done&&done()};
+  const stop=()=>{off=true;rdClear();try{speechSynthesis.cancel()}catch(e){}};
+  const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false),sum=[0];all.forEach((x,i)=>sum.push(sum[i]+rdW(x,false)));
+  const at=w=>{const e=el();if(!w)return;if(e)rdSet("rdw",e,w.s,w.e);const i=all.indexOf(w);if(i!==k){k=i;stop.ontimeupdate()}};
+  const say=()=>{if(off)return;if(k>=all.length){end();return}
+    const me=++run,dead=()=>off||me!==run,r=rate(),from=k,s=all[k].s,P=parts.find(p=>p.e>s),toks=all.slice(k).filter(x=>x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(s,P.e));let t0=0;
+    const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(dead()||told)return;at(rdAt(toks,false,sec()*TR_SPEED*r/W));RD.raf=requestAnimationFrame(follow)};
+    u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95*r;
+    u.onstart=()=>{if(dead())return;started&&started();t0=performance.now();follow()};
+    u.onboundary=ev=>{if(dead()||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
+      at(toks.find(x=>x.e>s+ev.charIndex))};
+    u.onend=()=>{if(dead())return;cancelAnimationFrame(RD.raf);const q=t0?W/sec()/r:0;if(W>=15&&q>4&&q<40)TR_SPEED=q;k=from+Math.max(1,toks.length);say()};
+    u.onerror=()=>{if(!dead())end()};speechSynthesis.speak(u)};
+  const quiet=()=>{run++;cancelAnimationFrame(RD.raf);try{speechSynthesis.cancel()}catch(e){}};
+  const jump=i=>{if(off)return;quiet();at(all[Math.min(all.length-1,Math.max(0,i))]);if(!held)say()};
+  stop.ontimeupdate=()=>{};stop.hold=()=>{held=true;quiet()};stop.go=()=>{held=false;jump(k-2)};
+  Object.defineProperties(stop,{duration:{get:()=>sum[all.length]/TR_SPEED},currentTime:{get:()=>sum[Math.min(k,all.length)]/TR_SPEED,set:x=>jump(sum.filter(y=>y<=x*TR_SPEED+1e-6).length-1)}});
+  if(!all.length){setTimeout(end,0);return stop}
+  rdClear();rdBox(el());quiet();say();return stop}
 /* what “Listen” plays: the qari only, the translation only, or the qari and then the translation */
 let LMODE=(()=>{const v=store.get("lmode");return v==="tr"||v==="both"||v==="qari"?v:(store.get("trAfter")?"both":"qari")})();
 function setLmode(v){LMODE=v;store.set("lmode",v);["lmode","fullLmode"].forEach(id=>{const e=document.getElementById(id);if(e)e.value=v})}
-let LANG=(()=>{try{return JSON.parse(localStorage.getItem("lang"))||"en"}catch(e){return "en"}})();
+let LANG=store.get("lang")||"en";
 /* Urdu = Maulana Muhammad Junagarhi (TR.ur, Tanzil text via fawazahmed0/quran-api, built in; owner's choice 2026-12-21: the
    translation the Ahl-e-Hadith use). It replaced the live Jalandhry (alquran.cloud) + offline Maududi pair; the old urj-* caches are cleared. */
 /* Settings → Urdu translation (ur-tr): "jg" Junagarhi (default) or "jl" Fateh Muhammad Jalandhry, the wording the Urdu recording reads;
    Jalandhry comes per sūrah from /data/ur-jalandhry/N.json (scripts/make_ur_jalandhry.py), Junagarhi shows until it has loaded.
    Settings → Urdu translation audio (ur-au): "rec" Shamshad Ali Khan's recording (default) or "tts" the phone's Urdu voice reading the
    Urdu text on screen. Test: t114. */
+/* a text setting changed: draw the āyah and the open view again */
+function rdRedraw(){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}
 let UR_TR=store.get("ur-tr")==="jl"?"jl":"jg",UR_AU=store.get("ur-au")==="tts"?"tts":"rec";const URJL={};
 function trText(i){if(LANG==="en")return [TR.en[SUR]?TR.en[SUR][i]:AY[i].en,"Saheeh International"];
   if(UR_TR==="jl"){if(URJL[SUR])return [URJL[SUR][i]||"","Fateh Muhammad Jalandhry"];loadJL(SUR)}
   return [TR.ur[SUR]?TR.ur[SUR][i]:"","Muhammad Junagarhi"]}
-function loadJL(n){if(URJL["p"+n])return;URJL["p"+n]=1;
-  fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{URJL[n]=a;if(SUR===n&&LANG==="ur"&&UR_TR==="jl"){show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}}).catch(()=>{URJL["p"+n]=0})}
-function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()}
+/* Jalandhry's text of sūrah n, fetched once (null when it can't be loaded; then it is tried again next time) */
+function jlGet(n){return URJL["p"+n]||(URJL["p"+n]=fetch(`/data/ur-jalandhry/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>URJL[n]=a).catch(()=>{delete URJL["p"+n];return null}))}
+function loadJL(n){if(!URJL["p"+n])jlGet(n).then(a=>{if(a&&SUR===n&&LANG==="ur"&&UR_TR==="jl")rdRedraw()})}
+function setUrTr(v){UR_TR=v==="jl"?"jl":"jg";store.set("ur-tr",UR_TR);stopTr();rdRedraw()}
 function setUrAu(v){UR_AU=v==="tts"?"tts":"rec";store.set("ur-au",UR_AU);stopTr()}
 try{Object.keys(localStorage).filter(k=>k.startsWith("urj-")).forEach(k=>localStorage.removeItem(k))}catch(e){}
-const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};
+const cpa=new Audio(),CP={on:false,col:null,items:[],i:0,r:1,a:1,tok:0,nb:false};busyMedia(cpa,"Loading the recitation…",()=>BQ.on?[$("playB"),$("fullPlay")]:[]);
 /* Bismillāh before a surah: the recitation of 1:1 (same qari), played on cpa, then `then()`. Not before 1 (its āyah 1 IS the Bismillāh) or 9 (has none). */
 const BQ={on:false,tok:0};
 function bismNeeded(s){return s!==1&&s!==9}
-function bismPlay(then){const us=cpUrls(1,1),t=++BQ.tok;BQ.on=true;let k=0;
-  const fin=()=>{if(t!==BQ.tok)return;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{fpUpdate()}catch(e){}then()};
-  const next=()=>{if(t!==BQ.tok)return;if(k>=us.length){fin();return}const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
-  cpa.onended=fin;try{fpUpdate()}catch(e){}next()}
+function bismPlay(then){const t=++BQ.tok;BQ.on=true;
+  const fin=()=>{if(t!==BQ.tok)return;BQ.on=false;try{fpUpdate()}catch(e){}then()};
+  playClip(cpa,cpUrls(1,1),{done:fin,fail:fin});try{fpUpdate()}catch(e){}}
 function bismCancel(){if(!BQ.on)return;BQ.tok++;BQ.on=false;cpa.onended=null;cpa.onerror=null;try{cpa.pause()}catch(e){}try{setPlay(false);fpHeld=null;fpUpdate()}catch(e){}}
 const ta=new Audio();let taStop=null;busyMedia(ta,"Loading translation audio…",()=>[$("trB")]);
 function trAudioUrls(n,S=SUR,lg=LANG){const g=gid(S,n),s3=String(S).padStart(3,"0")+String(n).padStart(3,"0");
   return lg==="en"?[`api:https://api.alquran.cloud/v1/ayah/${g}/en.walk`,`https://cdn.islamic.network/quran/audio/192/en.walk/${g}.mp3`,`https://everyayah.com/data/English/Sahih_Intnl_Ibrahim_Walk_192kbps/${s3}.mp3`]
     :[`api:https://api.alquran.cloud/v1/ayah/${g}/ur.khan`,`https://cdn.islamic.network/quran/audio/64/ur.khan/${g}.mp3`,`https://everyayah.com/data/translations/urdu_shamshad_ali_khan_46kbps/${s3}.mp3`]}
-function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();if(taStop){const f=taStop;taStop=null;f()}}
-const TRT={ok:false,say:false};const trOn=()=>!ta.paused||TRT.say;   // say: the phone's voice is reading (ta stays paused then)
+function stopTr(){rdClear();ta.onended=null;ta.onerror=null;ta.pause();try{if(fpHeld==="ta")fpHeld=null}catch(e){}if(taStop){const f=taStop;taStop=null;f()}}
+const TRT={ok:false,say:false,held:false,ctl:null};const trOn=()=>!ta.paused||TRT.say;   // say: the phone's voice is reading (ta stays paused then); held: paused in the player; ctl: its stop / hold / go (urSpeak)
 const trPlayed=()=>ta.currentTime>0||TRT.ok;   // did the translation actually play (recording or phone voice)?
 /* the translation text on screen for āyah i (the muṣḥaf shows none: there the āyah itself stays marked) */
 function trEl(i){const fe=$("fa"+i);return view==="full"?fe&&fe.querySelector("p.en"):view==="ayah"?$("en"):null}
 /* owner, 2026-12-24: the text is always tinted while its translation plays; the word moves only if the voice reads the words on screen
    (the Urdu recording reads Jalandhry, so with Junagarhi on screen nothing moves) */
 const trSame=i=>LANG!=="ur"||/Jalandhry/.test(trText(i)[1]);
-let TR_SPEED=13;   /* letters a second of the phone's Urdu voice: a first guess, then measured */
 function playTranslation(i,done){
-  stopTr();TRT.ok=false;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const t=(trText(i)[0]||"").replace(/[()]/g," ");let off=false;   /* same length as the text on screen: the word positions must match */
-    const end=()=>{if(off)return;off=true;taStop=null;TRT.say=false;rdClear();done&&done()};
-    TRT.say=true;taStop=()=>{off=true;TRT.say=false;try{speechSynthesis.cancel()}catch(e){}};
-    if(!t.trim()){end();return}
-    /* read in short parts, so the word lines up again at each part. Many Urdu voices never report the word they are on (no boundary
-       events): then the word is worked out from the time, the word lengths and the speed measured on the parts already read */
-    const v=ttsVoice("ur"),parts=rdChunks(t,180),all=rdTokens({textContent:t},false);let n=0,told=false;
-    const at=w=>{const el=trEl(i);if(el&&w)rdSet("rdw",el,w.s,w.e)};
-    const say=()=>{if(off)return;if(n>=parts.length){end();return}
-      const P=parts[n++],toks=all.filter(x=>x.s>=P.s&&x.e<=P.e),W=toks.reduce((a,x)=>a+rdW(x,false),0),u=new SpeechSynthesisUtterance(t.slice(P.s,P.e));let t0=0;
-      const sec=()=>(performance.now()-t0)/1000,follow=()=>{if(off||told)return;at(rdAt(toks,false,sec()*TR_SPEED/W));RD.raf=requestAnimationFrame(follow)};
-      u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;
-      u.onstart=()=>{TRT.ok=true;t0=performance.now();follow()};
-      u.onboundary=ev=>{if(off||ev.name&&ev.name!=="word"||!ev.charIndex)return;told=true;   /* some voices send one event at 0 and no more: that is no word report */
-        at(toks.find(x=>x.e>P.s+ev.charIndex))};
-      u.onend=()=>{if(off)return;cancelAnimationFrame(RD.raf);const k=t0?W/sec():0;if(W>=15&&k>4&&k<40)TR_SPEED=k;say()};
-      u.onerror=end;speechSynthesis.speak(u)};
-    rdBox(trEl(i));try{speechSynthesis.cancel()}catch(e){}say();return}
-  if(LANG==="ur"&&UR_AU==="tts"){const m=document.getElementById("audioMsg");if(m)m.textContent="This phone has no Urdu voice, so the Urdu recording plays instead."}
-  const us=trAudioUrls(i+1);let k=0;taStop=()=>{};
-  const fin=()=>{taStop=null;ta.onended=null;ta.onerror=null;done&&done()};
-  const next=async()=>{if(k>=us.length){const m=document.getElementById("audioMsg");if(m)m.textContent="Translation audio couldn't load.";return fin()}
-    let u=us[k++];
-    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0];if(!u)return next()}catch(e){return next()}}
-    ta.src=u;ta.onerror=next;ta.onended=()=>{rdClear();fin()};ta.play().then(()=>{if(trSame(i))rdFollowMedia(ta,trEl(i),false,0.3,0.3);else{rdClear();rdBox(trEl(i))}}).catch(()=>next())};
-  next();
-}
+  stopTr();TRT.ok=false;if(CP.on)cpStop();const el=()=>trEl(i),fin=()=>{taStop=null;TRT.say=TRT.held=false;setTimeout(fpUpdate,0);done&&done()},msg=t=>{const m=$("audioMsg");if(m)m.textContent=t};
+  if(urVoice()){TRT.say=true;const c=TRT.ctl=urSpeak(trText(i)[0]||"",el,fin,()=>{TRT.ok=true},()=>fpRate);c.ontimeupdate=fpSeekUpdate;taStop=()=>{TRT.say=TRT.held=false;c();setTimeout(fpUpdate,0)};fpUpdate();return}
+  if(LANG==="ur"&&UR_AU==="tts")msg("This phone has no Urdu voice, so the Urdu recording plays instead.");
+  taStop=playUrls(ta,trAudioUrls(i+1),{el,same:trSame(i),done:fin,fail:e=>{msg(audFail(e));if(view!=="ayah")audNote(audFail(e))}})}
 const JUZN=[["Alif Lām Mīm","الٓمٓ"],["Sayaqūl","سَيَقُولُ"],["Tilka r-Rusul","تِلْكَ ٱلرُّسُلُ"],["Lan Tanālū","لَن تَنَالُوا۟"],["Wal-Muḥṣanāt","وَٱلْمُحْصَنَٰتُ"],["Lā Yuḥibbullāh","لَا يُحِبُّ ٱللَّهُ"],["Wa Idhā Samiʿū","وَإِذَا سَمِعُوا۟"],["Wa Law Annanā","وَلَوْ أَنَّنَا"],["Qālal-Malaʾ","قَالَ ٱلْمَلَأُ"],["Waʿlamū","وَٱعْلَمُوٓا۟"],["Yaʿtadhirūn","يَعْتَذِرُونَ"],["Wa Mā Min Dābbah","وَمَا مِن دَآبَّةٍ"],["Wa Mā Ubarriʾu","وَمَآ أُبَرِّئُ"],["Rubamā","رُبَمَا"],["Subḥānalladhī","سُبْحَٰنَ ٱلَّذِىٓ"],["Qāla Alam","قَالَ أَلَمْ"],["Iqtaraba","ٱقْتَرَبَ"],["Qad Aflaḥa","قَدْ أَفْلَحَ"],["Wa Qālalladhīna","وَقَالَ ٱلَّذِينَ"],["Amman Khalaqa","أَمَّنْ خَلَقَ"],["Utlu Mā Ūḥiya","ٱتْلُ مَآ أُوحِىَ"],["Wa Man Yaqnut","وَمَن يَقْنُتْ"],["Wa Mā Liya","وَمَا لِىَ"],["Fa Man Aẓlamu","فَمَنْ أَظْلَمُ"],["Ilayhi Yuraddu","إِلَيْهِ يُرَدُّ"],["Ḥā Mīm","حمٓ"],["Qāla Fa Mā Khaṭbukum","قَالَ فَمَا خَطْبُكُمْ"],["Qad Samiʿallāh","قَدْ سَمِعَ ٱللَّهُ"],["Tabārakalladhī","تَبَٰرَكَ ٱلَّذِى"],["ʿAmma","عَمَّ"]];
-let HOME=(()=>{try{return JSON.parse(localStorage.getItem("home-mode"))||"surah"}catch(e){return "surah"}})();
-let BMS=(()=>{try{return JSON.parse(localStorage.getItem("bookmarks"))||[]}catch(e){return []}})();
-let COLS=(()=>{try{return JSON.parse(localStorage.getItem("collections"))||[]}catch(e){return []}})();
-function saveBM(){try{localStorage.setItem("bookmarks",JSON.stringify(BMS))}catch(e){}}
+let HOME=store.get("home-mode")||"surah";
+let BMS=store.get("bookmarks")||[];
+let COLS=store.get("collections")||[];
+function saveBM(){store.set("bookmarks",BMS)}
 /* a collection = { id, name, items:[ leaf | group ], s:[whole surahs] }. leaf = {u, s, a?, e?, r}: r = times to play it; a alone = a single āyah, a and e = the āyāt a…e of the surah; neither = the whole surah.
    group = {u, g:1, name, r, items:[leaf…]}: plays its items in order, the whole group r times (groups do not nest).
    Items are in the user's order. c.s is derived from the leaves (whole-surah ones) so the surah-list filter and older app versions keep working. */
@@ -182,12 +251,14 @@ function colSync(c){if(!Array.isArray(c.items))c.items=(c.s||[]).map(s=>({s,r:1}
     if(!x.u)x.u=colUid();x.g=1;x.name=String(x.name||"Group").slice(0,40);x.r=colR(x.r);x.items=(Array.isArray(x.items)?x.items:[]).filter(okLeaf).map(leaf);return x});
   c.s=[...new Set(colLeaves(c).filter(x=>!x.a).map(x=>x.s))].sort((a,b)=>a-b)}
 COLS.forEach(colSync);
-function saveCols(){COLS.forEach(colSync);try{localStorage.setItem("collections",JSON.stringify(COLS))}catch(e){}}
+function saveCols(){COLS.forEach(colSync);store.set("collections",COLS)}
 const colHasSurah=(c,n)=>colLeaves(c).some(x=>x.s===n&&!x.a),colHasAyah=(c,s,a)=>colLeaves(c).some(x=>x.s===s&&x.a===a&&!x.e);
 function colAddSurah(c,n){if(!colHasSurah(c,n))c.items.push({u:colUid(),s:n,r:1})}
-function colDelSurah(c,n){const k=x=>!(x.s===n&&!x.a);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+/* drop what hit(x) names, inside groups too */
+function colDrop(c,hit){const k=x=>!hit(x);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelSurah(c,n){colDrop(c,x=>x.s===n&&!x.a)}
 function colAddAyah(c,s,a){if(!colHasAyah(c,s,a))c.items.push({u:colUid(),s,a,r:1})}
-function colDelAyah(c,s,a){const k=x=>!(x.s===s&&x.a===a&&!x.e);c.items=c.items.filter(x=>x.g||k(x));c.items.forEach(x=>{if(x.g)x.items=x.items.filter(k)})}
+function colDelAyah(c,s,a){colDrop(c,x=>x.s===s&&x.a===a&&!x.e)}
 function isBM(s,a){return BMS.some(b=>b.s===s&&b.a===a)}
 function getNote(s,a){const b=BMS.find(b=>b.s===s&&b.a===a);return b&&b.n||""}
 function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&b.a===a);if(!b){if(!txt)return;b={s,a,t:Date.now()};BMS.push(b)}if(txt)b.n=txt;else delete b.n;saveBM()}
@@ -202,17 +273,16 @@ function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+
 function escH(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(i){
   bismCancel();cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
-  $("num").textContent=i+1;const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):a.ar);
+  $("num").textContent=i+1;const MK=ayahMarks(SUR,i+1,"");
   $("ar").classList.toggle("ipk",SCRIPT==="ipk");$("bism").classList.toggle("ipk",SCRIPT==="ipk");
-  if(SCRIPT==="ipk"&&IPK[SUR])$("ar").innerHTML=segHTML(IPK[SUR][i]);else $("ar").innerHTML=(MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(a.ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"");
+  $("ar").innerHTML=arHTML(i);
   $("mkTop").innerHTML=MK.top.map(t=>`<span>${t}</span>`).join("");$("mkEnd").innerHTML=MK.end.map(t=>`<span>${t}</span>`).join("");$("tr").innerHTML=fmt(a.tr);$("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";{const [t,src]=trText(i);$("en").textContent=t;$("en").classList.toggle("ur",LANG==="ur");$("trSrc").textContent=src}
   $("bism").textContent=(i===0&&SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";
   const LG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)",w:"Pause mark (see notes)"};
-  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:sg)||[]).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
-  const mkN=ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes;
-  $("notes").innerHTML=a.n.concat(mkN,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join('');
+  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
+  $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
-  const au=$("au");au.pause();au.removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
+  auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
@@ -253,9 +323,55 @@ const chkQ=()=>store.get("chk-q")==="high"?"high":"std";
 const chkMB=()=>chkQ()==="high"?"~105 MB":"~45 MB";
 function chkSync(){document.querySelectorAll(".chkQ").forEach(x=>x.value=chkQ());document.querySelectorAll(".chkMB").forEach(x=>x.textContent=chkMB())}
 function engStop(why){try{worker&&worker.terminate()}catch(e){}worker=null;engineState="idle";engineWaiters.splice(0).forEach(f=>f.rej(new Error(why)));
-  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none"}
+  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
 function chkSet(q,why){store.set("chk-q",q);chkSync();engStop(why||"Checker changed")}
 const chkPasses=()=>store.get("chk-passes")==="1"?1:2;
+/* the ONE recorder of the checker (Full surah, the Practise sheet, “Practise this word”). X = the mode's own state (HZ, PT):
+   X.chunks = the pieces so far, X.len = their length in samples, always 16 kHz mono */
+/* open the microphone and hand every piece to push(); throws when the microphone is refused. {rate, close()} */
+async function recOpen(push){
+  const stream=await getMic(),AC=window.AudioContext||window.webkitAudioContext;let ctx,src,proc;
+  try{ctx=new AC({sampleRate:16000});src=ctx.createMediaStreamSource(stream)}
+  catch(e){try{ctx&&ctx.close()}catch(_){}ctx=new AC();src=ctx.createMediaStreamSource(stream)}   // some browsers only record at the phone's own rate
+  const rate=ctx.sampleRate,rs=rate===16000?null:mkResampler(rate),got=d=>push(rs?rs(d):d);
+  try{   // AudioWorklet: audio is captured on the audio thread, so nothing is lost when the page is busy
+    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("reccap",C)`;
+    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
+    proc=new AudioWorkletNode(ctx,"reccap");proc.port.onmessage=e=>got(e.data);src.connect(proc)}
+  catch(e){proc=ctx.createScriptProcessor(4096,1,1);proc.onaudioprocess=ev=>got(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination)}
+  return {rate,close(){try{proc.disconnect()}catch(e){}try{stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ctx.close()}catch(e){}}}}
+/* keep a piece and move the level bar (#bar); returns how loud the piece is */
+function recAdd(X,d,bar){X.chunks.push(d);X.len+=d.length;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];
+  const rms=Math.sqrt(s/(d.length/4));X.lvl=Math.max((X.lvl||0)*0.6,Math.min(1,rms*6));
+  if(!X.raf)X.raf=requestAnimationFrame(()=>{X.raf=0;const b=$(bar);if(b)b.style.width=Math.round(X.lvl*100)+"%"});return rms}
+/* the samples a … b (to the end when b is left out) */
+function recPart(X,a,b){if(b==null)b=X.len;const out=new Float32Array(Math.max(0,b-a));let o=0,p=0;
+  for(const c of X.chunks){const e=p+c.length;if(e>a&&p<b){const s=Math.max(0,a-p),z=Math.min(c.length,b-p);out.set(c.subarray(s,z),o);o+=z-s}p=e}return out}
+function recStop(X){X.rec=false;clearTimeout(X.timer);if(X.mic)X.mic.close();X.mic=null}
+/* the line under the recorder: microphone, rate, and whether sound was lost */
+function recDiag(X,el){if(!el||!X.rec)return;const wall=(performance.now()-X.t0)/1000,aud=X.len/16000;
+  el.textContent=`${micInfo()} · recording ${X.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
+/* loudness (RMS) of every frame of F samples; step 2 looks at every second sample */
+function rmsOf(a,F,step=1){const n=Math.floor(a.length/F),e=new Float32Array(n);for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=step)s+=a[j]*a[j];e[i]=Math.sqrt(s/(F/step))}return e}
+/* the sounds a word should have next to the ones heard (the checker's own signs, not Qurʾān text); "" when there are none */
+const sndCmp=w=>w.expected||w.heard?`<div class="small hzcmp"><span>Expected sounds</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard sounds</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
+/* what the microphone recorded (▶ Your recording) and the sounds the model heard in it, added to host; no pcm = the text alone */
+function meRow(host,pcm,heard){const d=document.createElement("div"),L="▶ Your recording";d.className="merow small";
+  d.innerHTML=(pcm?`<button type="button">${L}</button>`:"")+(heard?`<span>What the checker heard (its own sound signs, <b>not Qurʾān text</b>):</span><span dir="rtl" lang="ar" class="meh">${escH(heard)}</span>`:"");host.append(d);
+  const b=pcm&&d.querySelector("button");let on=false;if(b)b.onclick=async()=>{if(on){stopAll();return}if(DRILL||live||HZ.rec||PT.rec){audNote("Stop recording (■) first, then listen.");return}
+    stopAll();try{ttsStop()}catch(e){}on=true;b.textContent="■ Stop";try{await playBuf(pcmBuf(pcm),0,pcm.length/16000)}finally{on=false;b.textContent=L}}}
+/* 🎙 tapped: load the checker first (recording never starts before it is ready), then open the microphone; null after say() told why not */
+async function recBegin(say,push){
+  if(!canRec){say("Recording needs Chrome on an https:// link");return null}
+  const P="Preparing the checker…";say(P,engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
+  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))say(P,$("engTxt").textContent)},600);
+  try{await engineReady()}catch(e){say(...engFail(e));return null}finally{clearInterval(poll)}
+  try{return await recOpen(push)}catch(e){say("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return null}}
+/* listen again and again while recording; tick() sets X.gap = the pause before the next listen */
+function recLoop(X,tick,gap){clearTimeout(X.timer);X.gap=gap;const loop=async()=>{if(!X.rec)return;await tick(false);if(X.rec)X.timer=setTimeout(loop,X.gap)};X.timer=setTimeout(loop,X.gap)}
+/* second at which the next listen starts, after word take−1 ended at lastEnd: half way to the next word; fin = nothing more to come */
+function recNext(W,take,fin,r,lastEnd,dur){if(fin)return Math.min(dur,lastEnd+0.3);
+  const nx=take<W.length&&W[take].t?W[take].t[0]:r.next?r.next[0]:null;return nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05)}
 /* blind mode */
 const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v)};
 $("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked){const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),50)}});
@@ -267,29 +383,26 @@ const setPlay=p=>$("playB").textContent=p?"❚❚ Pause":"▶ Listen";
 $("rec").value=store.get("fatiha-rec")||"Alafasy_128kbps";if(!$("rec").value)$("rec").value="Alafasy_128kbps";
 $("rec").addEventListener("change",()=>{store.set("fatiha-rec",$("rec").value);au.pause();au.removeAttribute("src");setPlay(false)});
 const ALT={Husary_128kbps:"ar.husary",Husary_Muallim_128kbps:"ar.husarymujawwad",Alafasy_128kbps:"ar.alafasy",Abdul_Basit_Murattal_192kbps:"ar.abdulbasitmurattal","Abdurrahmaan_As-Sudais_192kbps":"ar.abdurrahmaansudais","Saood_ash-Shuraym_128kbps":"ar.saoodshuraym",Maher_AlMuaiqly_64kbps:"ar.mahermuaiqly",Hudhaify_128kbps:"ar.hudhaify",Muhammad_Ayyoub_128kbps:"ar.muhammadayyoub",Minshawy_Murattal_128kbps:"ar.minshawi",Minshawy_Mujawwad_192kbps:"ar.minshawimujawwad","Abu_Bakr_Ash-Shaatree_128kbps":"ar.shaatree"};
-let srcs=[],si=0,tok=0;
-function failSrc(k){if(k!==tok)return;si++;tryPlay()}
-function tryPlay(){
-  if(si>=srcs.length){$("audioMsg").textContent="Audio couldn't load. If you opened this inside the Claude app or a file viewer, open it in Chrome instead (see the yellow note at the top).";setPlay(false);return}
-  const k=++tok;au.dataset.k=k;if(si===2)$("audioMsg").textContent=`This qari's recording couldn't load — playing al-ʿAfāsī instead.`;
-  au.src=srcs[si];au.play().catch(err=>{if(err&&err.name==="NotAllowedError"){$("audioMsg").textContent="Playback was blocked by this viewer — open the file in Chrome."}else failSrc(k)});
-}
+/* the āyah on the card: the qari, then (Listen plays: both) the translation, then repeat / the next āyah / stop */
+let ayUrl="";   /* the address ▶ Listen last played: tapping it again after a pause carries on there */
+function ayPlay(){const M=$("audioMsg");ldSay(M,"Loading recitation…");
+  playClip(au,cpUrls(SUR,cur+1),{load:(u,k)=>{ayUrl=u;if(k===2)M.textContent=AUD_OTHER},started:(u,k)=>{if(k!==2)M.textContent=""},
+    fail:e=>{M.textContent=audFail(e);setPlay(false)},
+    done:()=>{rdClear();const then=()=>{if($("loop").checked){au.currentTime=0;au.play().catch(()=>{})}else if(!nextAuto())setPlay(false)};
+      if(LMODE==="both"){setPlay(true);playTranslation(cur,then)}else then();return true}})}
 $("playB").addEventListener("click",()=>{
+  if(TRT.held||fpHeld==="ta"){$("fpPause").click();return}   /* translation paused in the player: carry on */
   if(trOn()){stopTr();setPlay(false);return}   /* while the translation plays the button reads Pause and stops it */
   if(LMODE==="tr"){
     au.pause();setPlay(true);$("audioMsg").textContent="";
     playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
-  if(au.getAttribute("src")&&srcs[si]===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play();return}
+  if(au.getAttribute("src")&&ayUrl===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play().catch(()=>{});return}
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
-  const n=cur+1;
-  srcs=[`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`,
-        `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalAyah(n)}.mp3`];
-  si=0;$("audioMsg").textContent="Loading recitation…";tryPlay();
+  ayPlay();
 });
-au.addEventListener("playing",()=>{setPlay(true);if(si!==2)$("audioMsg").textContent="";if(typeof view!=="undefined"&&view==="full")return;
+au.addEventListener("playing",()=>{setPlay(true);if(typeof view!=="undefined"&&view==="full")return;
   /* the muṣḥaf follows the word on its own page (only with Focus on); never on the hidden āyah-by-āyah text */
   if(typeof view!=="undefined"&&view==="mus"){const m=fullIdx>=0&&musFocus()?$("ma"+fullIdx):null;if(m)rdFollowMedia(au,m,true,0.25,0.35,au.currentSrc||au.src);else rdClear();return}
   rdFollowMedia(au,$("ar"),true,0.25,0.35,au.currentSrc||au.src)});
@@ -297,10 +410,6 @@ au.addEventListener("play",()=>{if(CP.on)cpStop()});ta.addEventListener("play",(
 au.addEventListener("pause",()=>setPlay(false));ta.addEventListener("playing",()=>setPlay(true));ta.addEventListener("ended",()=>setTimeout(()=>{if(au.paused&&ta.paused)setPlay(false)},0));
 /* "keep playing to the end of the surah": after this āyah (and its translation, if chosen) go on to the next one */
 function nextAuto(){if(!$("contPlay").checked||cur>=AY.length-1)return false;show(cur+1);$("card").scrollIntoView({behavior:"smooth",block:"start"});$("playB").click();return true}
-au.addEventListener("ended",()=>{rdClear();if(typeof view!=="undefined"&&view!=="ayah")return;   /* full surah and muṣḥaf: playAyah goes on by itself */
-  const done=()=>{if($("loop").checked){au.currentTime=0;au.play()}else if(!nextAuto())setPlay(false)};
-  if(LMODE==="both"){setPlay(true);playTranslation(cur,done)}else done()});
-au.addEventListener("error",()=>{if(au.getAttribute("src")&&srcs.length)failSrc(+au.dataset.k)});
 
 /* recording -> server */
 let mr=null,chunks=[],stream=null,lastBlob=null,live=false,result=null,lastPCM=null;
@@ -308,18 +417,33 @@ const canRec=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaD
 $("micHint").textContent=canRec?"Recite one āyah per recording (up to 5 minutes). Checking runs on your phone.":"Recording needs Chrome on an https:// link.";
 if(!canRec){$("mic").disabled=true;$("mic").style.opacity=.4}
 function ui(){$("mic").classList.toggle("live",live);$("mic").textContent=live?"■":"🎙";$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
-const state=(t,h)=>{$("micState").textContent=t;if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+/* ===== the ONE loading look (owner, 2026-12-24): every place that loads or works uses one of these, never its own =====
+   ldSay(el, text)   a status line: text with “…” gets the turning ring, any other text is plain (so the same call also ends it)
+   ldLine(html)      the same as HTML, for a box that is being filled          ldPage(text, sub)  the big one, for a whole page or list
+   ldOn / ldOff(btn) the ring inside a button                                  busyStart(text)    the small pill at the top; returns “done”
+   dlShow / dlHide   the download bar at the top (name, {got, total, cached})  dlRead             reads a file and moves that bar
+   DL.stop[name] = how to give up that download: then the bar has ■ Stop, which asks first (dlAsk)
+   barSet(bar, got, total)  any .dlbar; without a total it keeps moving        jovShow…           the full-screen card with ■ Stop */
+const SPIN=`<span class="spin" aria-hidden="true"></span>`,LD_WORK=/^(?!Record|Listen|Finish the word)(?:(?![.!?✓]\s).)*…/;
+function ldSay(el,t){if(!el)return;t=t||"";if(!LD_WORK.test(t)){el.textContent=t;return}
+  let x=el.querySelector(":scope>.ldt");if(!x){el.innerHTML=SPIN+`<span class="ldt"></span>`;x=el.lastChild}x.textContent=t}
+const ldLine=h=>`<p class="small" role="status">${SPIN}${h}</p>`;
+const ldPage=(t,sub)=>`<div class="hdload" role="status" aria-live="polite"><span class="spin big" aria-hidden="true"></span><b>${escH(t)}</b>${sub?`<small>${escH(sub)}</small>`:""}</div>`;
+function barSet(bar,got,total){if(!bar)return;bar.classList.toggle("ind",!total);bar.firstElementChild.style.width=total?Math.min(100,100*got/total)+"%":""}
 /* full-screen “checking” card while a recitation is being judged */
 let jovOn=false;
 const CHKRUN={stopped:false,on:false};   /* the one final check that is running now (any mode): ■ Stop checking sets .stopped and ends the checker */
 /* ONE full-screen card (#jov) with ONE ■ Stop button, shared: the recitation checker (chkBegin) and smart hadith search
    (hssRun) each register what Stop does and its label with jovStopBtn; jovHide clears it */
-let JOVSTOP=null;
-function jovStopBtn(label,fn){JOVSTOP=fn;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
-function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow)}
+let JOVSTOP=null,JOVDL=null;   /* JOVDL = the downloads this card may be waiting for: Stop then asks first, like the bar */
+function jovStopBtn(label,fn,dl){JOVSTOP=fn;JOVDL=dl;const b=$("jovStop");b.textContent=label;b.classList.remove("hide")}
+function chkBegin(t,h){CHKRUN.stopped=false;CHKRUN.on=true;jovShow(t,h,"Checking");jovStopBtn("■ Stop checking",chkStopNow,/checker/)}
 function chkStopNow(){if(!CHKRUN.on)return;CHKRUN.stopped=true;engStop("stopped")}
-function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");jovText(t,h)}
+function jovShow(t,h,aria){jovOn=true;const j=$("jov");if(aria)j.setAttribute("aria-label",aria);j.classList.remove("hide");barSet($("jovBar"));jovText(t,h)}
 function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$("jovS").textContent=h}
+/* part i of n of a long recording: the bar on the card shows how far it is; no part = it just keeps moving */
+function jovPart(p){if(p&&p[1]>1)barSet($("jovBar"),p[0]-0.5,p[1]);else barSet($("jovBar"))}
 function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
@@ -335,16 +459,41 @@ function busyLabel(u){u=String(u||"");
     const c=r.clone();c.text().then(done,done);return r},e=>{done();throw e})}}
 /* recitation and translation audio: show “loading” while the player is buffering */
 function ldOn(b){b&&b.classList&&b.classList.add("ld")}function ldOff(b){b&&b.classList&&b.classList.remove("ld")}
+/* ask the browser to keep the app's saved files (models, hadith…) when the phone runs low on space */
+function keepData(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
+/* start a worker from its text blocks in the page; the shared download part (js-dl) always comes first */
+const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...ids].map(id=>document.getElementById(id).textContent).join("\n")],{type:"text/javascript"})));
+/* any download can be given up midway (owner, 2026-12-24): ■ Stop asks once, says what is lost, then ends it. stop[name] = how;
+   keep[name] = what to say when nothing is lost. The code that waited for the download gets the error “stopped” (dlGone) */
+const DL={name:"",on:false,stop:{},keep:{}},dlGone=e=>/^stopped|abort/i.test(e&&(e.name==="AbortError"?"abort":e.message)||e||"");
+function dlAsk(name){colAsk("Stop this download?",DL.keep[name]||`The ${escH(name)} has not finished downloading. If you stop now, <b>its progress is lost</b>: the next time it starts from the beginning.`,"■ Stop the download",()=>DL.stop[name](),{id:"dlAsk",no:"Keep downloading"})}
+document.addEventListener("click",e=>{if(e.target.id==="dlX")dlAsk(DL.name)});
 /* download bar for any model (recitation checker, natural voice) */
-const DL={};
-function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot,f=document.getElementById("dlFill");
+function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
   document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
   document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
-  f.parentNode.classList.toggle("ind",ind);f.style.width=ind?"":Math.min(100,100*m.got/tot)+"%";el.classList.add("on")}
-function dlHide(){const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
+  DL.name=name;DL.on=!m.cached&&!!DL.stop[name];$("dlX").classList.toggle("hide",!DL.on);
+  barSet(document.getElementById("dlFill").parentNode,m.got,ind?0:tot);el.classList.add("on")}
+/* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */
+async function dlRead(name,r,guess,G,key){G=G||{n:{},t:performance.now()};if(!r.body||!r.body.getReader)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[key||""]=got;
+    if(performance.now()-G.t>500){const g=Object.values(G.n).reduce((a,x)=>a+x,0);dlShow(name,{got:g,total:Math.max(g,guess)})}}
+  return new Blob(parts,{type:r.headers.get("content-type")||""})}
+function dlHide(){DL.on=false;const q=$("dlAsk");if(q)q.remove();const el=document.getElementById("dlToast");el&&el.classList.remove("on")}
 function busyMedia(el,label,btns){let done=null,held=[];const on=()=>{if(!done)done=busyStart(label);if(btns){try{held=btns().filter(Boolean)}catch(e){held=[]}held.forEach(ldOn)}},off=()=>{if(done){done();done=null}held.forEach(ldOff);held=[]};
   el.addEventListener("loadstart",()=>{if(el.getAttribute("src"))on()});el.addEventListener("waiting",on);
   ["playing","canplay","pause","error","ended","emptied","abort"].forEach(ev=>el.addEventListener(ev,off))}
+
+/* the ONE “where am I”: asks the phone, saves it as qibla-loc and returns [lat, lon], or null after say(text, code) told why
+   (code 1 = permission denied). age = how old a fix may be (ms); fine = GPS; here = forget a searched city, use the phone's place.
+   (Two places ask on their own on purpose: the Suggest-a-masjid form and jtNear, which must not save or send it.) */
+const LOC_DENIED="Location permission was denied — allow location for this site in your browser settings and try again.",LOC_FAIL="Couldn’t get your location — check that location is on and try again.",LOC_NONE="This browser can’t give your location.";
+function askLocation({say=()=>{},age=0,fine=false,here=false}={}){return new Promise(res=>{
+  if(!navigator.geolocation){say(LOC_NONE,0);return res(null)}
+  const done=busyStart("Finding your location…");say("Finding your location…");
+  navigator.geolocation.getCurrentPosition(p=>{done();const L=[p.coords.latitude,p.coords.longitude];store.set("qibla-loc",[...L,Date.now()]);if(here)store.set("nz-place",null);res(L)},
+    e=>{done();say(e.code===1?LOC_DENIED:LOC_FAIL,e.code);res(null)},{enableHighAccuracy:fine,timeout:20000,maximumAge:age})})}
+/* Āyah by āyah: the 🎙 button (record, stop, wait for the checker first) */
 async function startRec(){
   try{stream=await getMic()}
   catch(e){state("Microphone permission denied","Tap the icon left of the address → Permissions → Microphone → Allow, then reload.");return}
@@ -366,42 +515,48 @@ $("mic").addEventListener("click",async()=>{if(live)return stopRec();
   if(canRec&&engineState!=="ready"){recWait=true;
     state("Preparing the checker…","Recording starts as soon as it is ready"+(engineState==="idle"?" — the first time this downloads it ("+chkMB()+")":"")+". Tap the mic again to cancel.");
     const poll=setInterval(()=>{if(recWait&&engineState!=="ready"&&$("engTxt")&&$("engTxt").textContent)state("Preparing the checker…",$("engTxt").textContent+" — recording starts when it is ready.")},600);
-    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state("The checker couldn't load","Check your connection and tap the mic again.")}return}
+    try{await engineReady()}catch(e){clearInterval(poll);if(recWait){recWait=false;state(...engFail(e))}return}
     clearInterval(poll);if(!recWait)return;recWait=false}
   startRec()});
 $("strict").checked=store.get("fatiha-strict")!==false;$("strict").addEventListener("change",()=>{store.set("fatiha-strict",$("strict").checked);if(lastBlob&&engineState==="ready")send(lastBlob)});
-
 /* on-device checker */
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
   return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
+/* the high-accuracy checker could not start: go back to Standard and say so (true); false when Standard was the one in use */
+function noHigh(){if(chkQ()!=="high")return false;chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";barSet($("engBar"),0,1);
+  $("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return true}
 function startEngine(){
-  if(worker)return;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const code=document.getElementById("js-mel").textContent+"\n"+document.getElementById("js-hear").textContent+"\n"+document.getElementById("js-worker").textContent;
-  worker=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+  if(worker)return;keepData();
+  worker=workerOf("js-mel","js-hear","js-worker");
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
-    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
-    else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
-    else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
-    else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
-    else if(m.type==="stage"){if(m.part){if(m.part[1]>1)state(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}else $("engTxt").textContent=m.text}
+    if(m.type==="stage")jovPart(m.part);
+    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    else if(m.type==="stage"){const say=m.pt?ptState:m.hz?hzState:state;   // which screen asked
+      if(m.part){if(m.part[1]>1)say(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
+      else if(!(m.pt||m.hz||m.ay))$("engTxt").textContent=m.text;
+      else if(m.text){say(m.text,m.pt?"":m.ay?"Runs on your phone — nothing is uploaded.":"This takes a few seconds.");if(m.pt)jovText(m.text)}}
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";$("engBar").style.width="0";return}
+      if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
-  worker.onerror=e=>{if(chkQ()==="high"){chkSet("std");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return}engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
+  worker.onerror=e=>{if(noHigh())return;engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
   worker.postMessage({type:"init",src:engineSrc()});
 }
+/* ■ Stop on the download bar: end the checker's download; High goes back to Standard, or the next tap would download it again */
+DL.stop["recitation checker"]=()=>{if(CHKRUN.on)CHKRUN.stopped=true;const hi=chkQ()==="high";if(hi){store.set("chk-q","std");chkSync()}engStop(hi?"stopped-high":"stopped")};
+/* why the checker is not there: [title, what to do] */
+const engFail=e=>dlGone(e)?["Download stopped",(e.message==="stopped-high"?"The Checker is back on Standard. ":"")+"Tap 🎙 when you want to download it."]:["The checker couldn't load","Check your connection and tap 🎙 again."];
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
 function showEngine(err){
   document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
-  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";$("engBar").style.width="0"}
+  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }
 function ask(msg,transfer){const id=++reqId,t0=performance.now(),au=msg.audio?msg.audio.length/16000:0;return new Promise((res,rej)=>{pending[id]={res:r=>{if(DEVM)devLog(msg.type,au,performance.now()-t0,r);res(r)},rej};worker.postMessage({...msg,id},transfer||[])})}
 /* ===== DEV ONLY — delete this block and the DEVM hooks before release. Active only when the page is opened with ?dev=1 ===== */
@@ -436,7 +591,6 @@ function devSnap(){const S=DEV.sess;if(!S)return;setTimeout(devPrep,50);S.marks=
 function devWav(pcm,rate){const n=pcm.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   W(0,"RIFF");v.setUint32(4,36+n*2,true);W(8,"WAVE");W(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:"audio/wav"})}
-function devSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
 async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording yet — record in Hifz practice first");
   const h=await ask({type:"devheard",surah:S.surah,first:S.first+1,last:S.last+1+(S.partial?1:0),audio:S.pcm.slice()});
   const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
@@ -455,7 +609,7 @@ async function devExport(kind){const n=document.getElementById("devN"),S=DEV.ses
         n.textContent="preparing the compare…";await S.cmpP;if(!S.cmp){n.textContent="compare failed: "+(S.cmpErr||"?");return}}
       files.push(new File([JSON.stringify(S.cmp,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
     if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Quran Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
-    files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
+    files.forEach(f=>saveFile(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
   catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
   d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <button id="devWav">⬇ Audio</button> <button id="devCmp">⬇ Compare</button> <button id="devShare">📤 Share both</button> <span id="devN"></span>';
@@ -472,8 +626,7 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+function trim(a){const W=320,R=rmsOf(a,W),n=R.length,pk=R.reduce((m,x)=>x>m?x:m,0),on=[];
   /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
   const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
   for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
@@ -497,12 +650,12 @@ async function send(blob){
   finally{jovHide();$("mic").disabled=false}
 }
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
   $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
-  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${esc(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
+  $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
+  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
@@ -511,24 +664,23 @@ function render(j){
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
   document.querySelectorAll(".w").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
-  const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
-  const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px"><button data-play="b" data-w="${i}" class="play" style="min-width:0">▶ Qari, then you</button><button data-play="q" data-w="${i}">▶ Qari</button><button data-play="m" data-w="${i}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
+  const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  const cmp=sndCmp(w);
+  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
+  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}</div>`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
 let actx=null,curSrc=null;const qari={};
 function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}
-function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
+function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;auStop();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
-function qariUrls(rec,n){return [`https://everyayah.com/data/${rec}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${globalAyah(n)}.mp3`]}
 async function qariFor(n){
   const rec=$("rec").value,key=rec+":"+SUR+":"+n;if(qari[key])return qari[key];
   const p=(async()=>{
-    for(const u of qariUrls(rec,n)){
+    for(const u of qariUrls(SUR,n,rec)){
       try{
         const r=await fetch(u);if(!r.ok)continue;
         const buf=await ac().decodeAudioData(await r.arrayBuffer());
@@ -539,7 +691,7 @@ async function qariFor(n){
       }catch(e){}
     }
     await engineReady();
-    return {mode:"approx",url:qariUrls(rec,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
+    return {mode:"approx",url:qariUrls(SUR,n,rec)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
   })();
   qari[key]=p;p.catch(()=>delete qari[key]);return p;
 }
@@ -547,20 +699,17 @@ function playApprox(q,i){return new Promise(res=>{
   const go=()=>{const d=au.duration,lead=0.25,body=Math.max(0.5,d-lead-0.3),[a,b]=q.f[i];
     const t0=Math.max(0,lead+a*body-0.15),t1=lead+b*body+0.15;au.currentTime=t0;au.play().catch(()=>res());
     const tick=()=>{if(au.paused)return res();if(au.currentTime>=t1){au.pause();return res()}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
-  if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
+  au.onended=au.onerror=null;if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
 })}
-async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
+async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");ldSay(st,"Loading qari…");ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
-    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls($("rec").value,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
+    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}
 }
 async function playMe(i){const w=result&&result.words[i];if(!lastPCM||!w||!w.t){$("pq").textContent="This word wasn't found in your recording.";return}stopAll();await playBuf(pcmBuf(lastPCM),w.t[0],w.t[1])}
 async function playBoth(i,btn){await playQari(i,undefined,undefined,btn);await new Promise(r=>setTimeout(r,450));await playMe(i)}
-function ayDrill(k,btn){const st=$("drl"),ay=cur,W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-  drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===k&&sub[1]===k?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+function ayDrill(k,btn){drillWord(cur,k,btn,$("drl"),()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}
+  const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}})}
 $("fb").addEventListener("click",e=>{const dr=e.target.closest("[data-drl]");if(dr){ayDrill(+dr.dataset.drl,dr);return}const b=e.target.closest("[data-play]");if(!b)return;const i=+b.dataset.w;({q:(i,b)=>playQari(i,undefined,undefined,b),m:playMe,b:playBoth})[b.dataset.play](i,b)});
 
 blind(false);   /* always start with the text visible */
@@ -653,7 +802,7 @@ function renderFamous(){
 function renderList(){
   const q=fold($("q").value.trim());
   renderChips();$("colHead").innerHTML="";
-  document.querySelectorAll("#hm button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.h===HOME));
+  pressed(document.querySelectorAll("#hm button"),b=>b.dataset.h===HOME);
   document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Search juz — number or name":HOME==="famous"?"Search famous āyāt":"Search surah — name, meaning or number";
   if(HOME==="juz"){renderJuz();return}
   if(HOME==="famous"){renderFamous();return}
@@ -666,7 +815,7 @@ function renderList(){
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
   $("cnt").textContent=`${rows.length} surah${rows.length===1?"":"s"}`+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
   $("list").innerHTML=rows.length?rows.map(([n,t,ar,m,c,pl])=>{const ok=AVAIL.has(n);
-    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${esc(t)}</b><span>${esc(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${esc(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${esc(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
+    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}</b><span>${escH(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${escH(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
     :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet — tap ☆ on an available surah.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);
@@ -686,8 +835,8 @@ const HB_LABEL={bukhari:"Ṣaḥīḥ al-Bukhārī",muslim:"Ṣaḥīḥ Muslim"
 const HB_SHORT={bukhari:"Bukhari",muslim:"Muslim",abudawud:"Abu Dawud",tirmidhi:"Tirmidhi",nasai:"Nasāʾī",ibnmajah:"Ibn Mājah",malik:"Muwaṭṭaʾ",nawawi:"Nawawī 40",qudsi:"Qudsī 40",dehlawi:"Dehlawī 40"};
 const HB_URDU=new Set(["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik"]);
 const HB_SAHIH={bukhari:1,muslim:1};
-let HBM=(()=>{try{return JSON.parse(localStorage.getItem("hadith-bookmarks"))||[]}catch(e){return []}})();
-function saveHBM(){try{localStorage.setItem("hadith-bookmarks",JSON.stringify(HBM))}catch(e){}}
+let HBM=store.get("hadith-bookmarks")||[];
+function saveHBM(){store.set("hadith-bookmarks",HBM)}
 const hbGet=(b,n)=>HBM.find(x=>x.b===b&&x.n===n);
 const HCACHE={};let hTok=0;
 async function hFetch(path){const u=[`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.min.json`,`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.json`,`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/${path}.json`];
@@ -725,31 +874,34 @@ async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigat
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
+DL.stop.hadith=()=>{OFF.cancel=true};DL.keep.hadith="The hadith already saved stay on this phone. You can carry on from there later.";
 async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
-  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  keepData();
   const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
-    $("offP").style.width=Math.round(100*(done+fail)/total)+"%";$("offS").textContent=`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`}};
+    OFF.done=done+fail;OFF.total=total;barSet($("offBar"),OFF.done,total);ldSay($("offS"),`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`)}};
   await Promise.all([run(),run(),run()]);OFF.busy=false;
   if(!OFF.cancel&&!fail){const s2=await offStat();if(s2&&s2.had+s2.ptHave>=s2.urls.length+s2.pt.length){OFFL.rev=HOFF_REV;store.set("hadith-off",OFFL)}}
   offRefresh(OFF.cancel?(resync?"resync stopped — tap Resync to start again":"stopped — tap to continue"):fail?`${fail} files could not be ${resync?"resynced":"saved"} — tap to continue`:resync?"resynced ✓":"")}
 document.addEventListener("change",e=>{if(e.target.id==="offUr"){OFFL.ur=e.target.checked;store.set("hadith-off",OFFL);offRefresh()}});
-document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(true);else if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop")){OFF.cancel=true}
-  else if(e.target.closest("#offX")){if(confirm("Remove the saved hadith from this phone? They will load from the internet again."))caches.delete("hadith-v1").then(()=>{delete OFFL.rev;store.set("hadith-off",OFFL);offRefresh()})}});
+document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(true);else if(e.target.closest("#offH"))offHadith();else if(e.target.closest("#offStop"))dlAsk("hadith")
+  else if(e.target.closest("#offX")){colAsk("Remove the saved hadith?","They will load from the internet again.","Remove",()=>caches.delete("hadith-v1").then(()=>{delete OFFL.rev;store.set("hadith-off",OFFL);offRefresh()}))}});
 addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
 setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
 /* hadith-api's chapter files leave out hadith that have no book/hadith reference (311 in al-Bukhari, e.g. 299 and 300; also 82 in an-Nasa'i and 18 in the Muwatta that are empty in the dataset but graded); they are copied from the full dataset into /data/hadith-extra/<book>.json (scripts/make_hadith_extra.py) and merged here into the chapter whose number range contains them */
-const HB_EXTRA=new Set(["bukhari","nasai","malik"]),HXC={};
+const HB_EXTRA=new Set(["bukhari","nasai","malik"]);
+/* one patch file, /data/<dir>/<book>.json, for the books in set: fetched once, kept in out[book]; null when missing (a failed load is tried again) */
+const HPC={};
+function hPatch(set,dir,out,b){if(!set.has(b))return Promise.resolve(null);const k=dir+"/"+b;return HPC[k]||(HPC[k]=fetch(`/data/${k}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)out[b]=x;else delete HPC[k];return x}))}
 /* AI-written Urdu (from the Arabic only) for hadith whose Urdu the dataset lacks: /data/hadith-ai-ur/<book>.json = {"<number>":[urdu, translator's note]} (scripts/make_hadith_ai_ur.py); shown with a 🤖 label */
 /* Arabic for hadith whose Arabic is EMPTY in hadith-api: /data/hadith-ar/<book>.json = {"<number>":"<Arabic>"}, copied by program from the hadith-json dataset (Sunnah.com text) by scripts/make_hadith_arfill.py */
-const HB_ARF=new Set(["abudawud","ibnmajah","malik","muslim","nasai","tirmidhi"]),HARF={},HARC={};
+const HB_ARF=new Set(["abudawud","ibnmajah","malik","muslim","nasai","tirmidhi"]),HARF={};
 /* sunnah.com cross-check, made by scripts/make_hadith_sunnah.py: /data/hadith-sn/<book>.json = {"<number>":[grade,ref]} (the Darussalam grade sunnah.com shows) and /data/hadith-ar-sn/<book>.json = {"<number>":[ref,Arabic|null]} (Arabic for entries empty in hadith-api; null = same text as hadith-json, so the two sources agree) */
-const HB_SNG=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HB_SNA=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HSNG={},HSNA={},HSNC={};
-function hSnF(set,dir,store,b){if(!set.has(b))return Promise.resolve();const k=dir+b;return HSNC[k]||(HSNC[k]=fetch(`/data/${dir}/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)store[b]=x;else delete HSNC[k]}))}
-const hSnG=b=>hSnF(HB_SNG,"hadith-sn",HSNG,b),hSnA=b=>hSnF(HB_SNA,"hadith-ar-sn",HSNA,b);
+const HB_SNG=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HB_SNA=new Set(["abudawud","ibnmajah","nasai","tirmidhi"]),HSNG={},HSNA={};
+const hSnG=b=>hPatch(HB_SNG,"hadith-sn",HSNG,b),hSnA=b=>hPatch(HB_SNA,"hadith-ar-sn",HSNA,b),hArF=b=>hPatch(HB_ARF,"hadith-ar",HARF,b),hAiUr=b=>hPatch(HB_AIUR,"hadith-ai-ur",HAIUR,b),hExtra=b=>hPatch(HB_EXTRA,"hadith-extra",{},b);
 const hSnCls=t=>{t=String(t||"").toLowerCase().replace(/['’]/g,"");if(/daif|weak|mawdu|munkar|shadh|batil/.test(t))return 0;const sh=/sahih/.test(t),hs=/hasan/.test(t);return sh&&hs?1.5:sh?2:hs?1:null};
 /* "dispute" only when sunnah.com's grade contradicts EVERY hadith-api grade (ṣaḥīḥ/ḥasan against ḍaʿīf); if one grader is within a step of it the sources do not conflict ("match" when one gives the same grade, else "close"). When the hadith-api graders differ among themselves the card already says "scholars differ". */
 function hSnCmp(gr,sn){if(!sn)return null;const sc=hSnCls(sn[0]);if(!gr.length)return{k:"only"};const ag=[];let n=0,same=false;for(const g of gr){const c=hSnCls(g.grade);if(c==null||sc==null)continue;n++;const d=Math.abs(c-sc);if(d<2)ag.push(HG_NAME[g.name]||g.name);if(d===0)same=true}return{k:!n?"none":!ag.length?"dispute":same?"match":"close",ag}}
@@ -764,17 +916,14 @@ const hArk=(b,n)=>b==="ibnmajah"||!!(HB_ARK[b]&&HB_ARK[b].includes(+n)),hArkN=b=
 const hShBk=(b,n)=>!!(HB_SHBK[b]&&HB_SHBK[b].includes(+n));
 const hDrBk=(b,n)=>!!(HB_DRBK[b]&&HB_DRBK[b].includes(+n))||hShBk(b,n);
 const hSnG0=sn=>String(sn[0]).replace(/\s*\([^)]*\)\s*$/,""),hSnWho=sn=>(String(sn[0]).match(/\(([^)]*)\)\s*$/)||[0,"as shown there"])[1],hSnLink=r=>`<a href='https://sunnah.com/${escH(r)}' target='_blank' rel='noopener'>sunnah.com ${escH(r)}</a>`;
-function hArF(b){if(!HB_ARF.has(b))return Promise.resolve();return HARC[b]||(HARC[b]=fetch(`/data/hadith-ar/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)HARF[b]=x;else delete HARC[b]}))}
-const HB_AIUR=new Set(["malik","muslim","tirmidhi","abudawud","ibnmajah","bukhari","nasai"]),HAIUR={},HAUC={};
-function hAiUr(b){if(!HB_AIUR.has(b))return Promise.resolve();return HAUC[b]||(HAUC[b]=fetch(`/data/hadith-ai-ur/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(x)HAIUR[b]=x;else delete HAUC[b]}))}
-function hExtra(b){if(!HB_EXTRA.has(b))return Promise.resolve(null);return HXC[b]||(HXC[b]=fetch(`/data/hadith-extra/${b}.json`).then(r=>r.ok?r.json():null).catch(()=>null).then(x=>{if(!x)delete HXC[b];return x}))}
+const HB_AIUR=new Set(["malik","muslim","tirmidhi","abudawud","ibnmajah","bukhari","nasai"]),HAIUR={};
 function hMerge(b,sec,[ar,en,ur],x){if(!x)return [ar,en,ur];const S=HBOOKS[b].secs,i=S.findIndex(q=>q[0]===sec),lo=S[i][2],hi=S[i+1]?S[i+1][2]:1e9;
   const mg=(base,ex)=>base?Object.assign({},base,{hadiths:base.hadiths.concat((ex||[]).filter(h=>h.hadithnumber>=lo&&h.hadithnumber<hi)).sort((p,q)=>p.hadithnumber-q.hadithnumber)}):base;
   return [mg(ar,x.ar),mg(en,x.en),mg(ur,x.ur)]}
 function hSection(b,sec){const ur=hUrdu(b),k=b+"/"+sec+"/"+(ur?"u":"e");if(!HCACHE[k])HCACHE[k]=Promise.all([hFetch(`editions/ara-${b}/sections/${sec}`),hFetch(`editions/eng-${b}/sections/${sec}`),ur?hFetch(`editions/urd-${b}/sections/${sec}`).catch(()=>null):Promise.resolve(null)]).then(async r=>{if(ur)await hAiUr(b);await hArF(b);await hSnG(b);await hSnA(b);const m=hMerge(b,sec,r,await hExtra(b)),f=HARF[b],sa=HSNA[b],sg=HSNG[b];if(m[0])m[0].hadiths.forEach(h=>{const k=h.hadithnumber;if(!(h.text||"").trim()){const t=f&&f[k],x=sa&&sa[k];if(t){h.text=t;h.arfill=1;if(x)h.arsn=x[0]}else if(x&&x[1]){h.text=x[1];h.arfill=2;h.arsn=x[0]}}if(sg&&sg[k])h.sn=sg[k]});return m}).catch(e=>{delete HCACHE[k];throw e});return HCACHE[k]}
 const hSecOf=(b,n)=>{const s=HBOOKS[b].secs,c=s.filter(x=>n>=x[2]&&n<=x[3]);if(c.length)return c.reduce((p,x)=>x[2]>p[2]?x:p);return (n>=s[0][2]&&n<=s[s.length-1][3]?[...s].reverse().find(x=>x[2]<=n):null)};
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */
-const hLoading=msg=>`<div class="ldbar" aria-hidden="true"></div><div class="hdload" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><b>${escH(msg)}</b><small>Fetching the hadith from the library — this can take a few seconds on a slow connection.</small></div><div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+const hLoading=msg=>ldPage(msg,"Fetching the hadith from the library — this can take a few seconds on a slow connection.")+`<div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
 function hAnchor(el,tok){let on=true;const evs=["touchstart","wheel","keydown","pointerdown"],off=()=>{on=false;evs.forEach(v=>removeEventListener(v,off))};
   evs.forEach(v=>addEventListener(v,off,{passive:true}));
   const go=()=>{if(on&&tok===hTok&&el.isConnected&&Math.abs(el.getBoundingClientRect().top)>1)el.scrollIntoView({block:"start"})};
@@ -789,7 +938,7 @@ document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.c
 function hLangBar(){return `<div class="vt" id="hdLang" role="group" aria-label="Translations shown" style="margin:6px 0 4px"><button data-htt="en" aria-pressed="${HTR.en}">English</button><button data-htt="ur" aria-pressed="${HTR.ur}" lang="ur">اردو</button></div><p class="small" style="margin:0 0 10px">Tap to show or hide a translation (Urdu where the book has one).</p>`}
 const H_CREDIT=`<p class="small hdsrc">Hadith text and grades: open hadith-api dataset (public domain). Book and hadith numbers follow that dataset; a few may differ from printed editions. Ṣaḥīḥ Muslim is shown with ʿAbd al-Bāqī’s numbers (the ones scholars cite, e.g. Muslim 2137); the library’s own number is shown small beside it.</p>`;
 /* darjah tag: one scholar's grade (al-Albānī by default) turned into a colour-coded label; every grading stays listed below it */
-let HGRADER=(()=>{try{return JSON.parse(localStorage.getItem("hadith-grader"))||"Al-Albani"}catch(e){return "Al-Albani"}})();
+let HGRADER=store.get("hadith-grader")||"Al-Albani";
 const HG_NAME={"Al-Albani":"al-Albānī","Zubair Ali Zai":"Zubair ʿAlī Zaʾī","Shuaib Al Arnaut":"Shuʿayb al-Arnaʾūṭ","Salim al-Hilali":"Salīm al-Hilālī","Ahmad Muhammad Shakir":"Aḥmad Shākir","Abu Ghuddah":"Abū Ghuddah","Bashar Awad Maarouf":"Bashshār ʿAwwād","Muhammad Fouad Abd al-Baqi":"M. Fuʾād ʿAbd al-Bāqī","Muhammad Muhyi Al-Din Abdul Hamid":"M. Muḥyī ad-Dīn"};
 function hCat(g){g=String(g||"").toLowerCase();
   const q=(/mauquf|muquf|mawquf/.test(g)?" · mawqūf":/maqtu/.test(g)?" · maqṭūʿ":/mursal/.test(g)?" · mursal":"")+(/li?ghairihi|lighayrihi/.test(g)?" · li-ghayrihi":"");
@@ -868,10 +1017,10 @@ function dorarQuery(ar){let t=arPlain(ar).replace(/[«»"“”]/g,'"');
 /* a Google search for the hadith on this card: its Arabic words, or — when the source has no Arabic — its translation and reference */
 function hGoogleLink(card,noAr){const ar=card.querySelector(".hdar"),tr=card.querySelector(".hdtr[data-tl=en]:not([data-ai])")||card.querySelector(".hdtr:not([data-ai])"),ref=card.querySelector(".hdref");
   let url;if(ar)return `<p class="drg small" style="margin:6px 0">${gLinks(dorarQuery(ar.textContent)||ar.textContent,"🌐 Search this hadith on Google")}</p>`;else{const w=(tr?tr.textContent:"").replace(/[^\p{L}\s]/gu," ").split(/\s+/).filter(x=>x.length>1).slice(0,12).join(" ");
-    const r=ref?ref.firstChild.textContent.trim():"";url="https://www.google.com/search?q="+encodeURIComponent(w?w+" "+r:"Sahih "+r+(/^Muslim \d+$/.test(r)&&+r.split(" ")[1]<=92?" introduction muqaddimah":" hadith")+(tr&&tr.dataset.tl==="ur"?" اردو ترجمہ":" English"))}
+    const r=ref?ref.firstChild.textContent.trim():"";url=googleURL(w?w+" "+r:"Sahih "+r+(/^Muslim \d+$/.test(r)&&+r.split(" ")[1]<=92?" introduction muqaddimah":" hadith")+(tr&&tr.dataset.tl==="ur"?" اردو ترجمہ":" English"))}
   return `${noAr?`<p class="small" style="margin:6px 0 0">This entry has no Arabic text in the source, so Dorar can’t be searched automatically — type or paste a few Arabic words from the hadith above.</p>`:""}<p class="drg small" style="margin:6px 0"><a href="${url}" target="_blank" rel="noopener">🌐 Search this hadith on Google ↗</a></p>`}
 function gTrUrl(ar,l){const w=arPlain(ar).replace(/[^\u0600-\u06FF\s]/g," ").replace(/[،؛؟۔]/g," ").split(/\s+/).filter(x=>x.length>1).slice(0,14).join(" ");
-  return "https://www.google.com/search?q="+encodeURIComponent(w+((l||LANG)==="ur"?" حدیث اردو ترجمہ":" hadith English translation"))}
+  return googleURL(w+((l||LANG)==="ur"?" حدیث اردو ترجمہ":" hadith English translation"))}
 /* two Google links: with English and with Urdu translation */
 function gLinks(ar,label){return `${label||"🌐 Google"}: <a href="${gTrUrl(ar,"en")}" target="_blank" rel="noopener">English translation ↗</a> · <a href="${gTrUrl(ar,"ur")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`}
 function dorarRender(list,only){const L=only?list.filter(x=>DORAR_SALAFI.some(n=>x.mohdith.includes(n))):list;
@@ -888,7 +1037,7 @@ async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
   return (await tryJSON("relay","/api/dorar?skey="+k))||(await tryJSON("direct","https://dorar.net/dorar_api.json?skey="+k))
     ||dorarJSONP(q).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
-  out.innerHTML=`<p class="small">Asking Dorar…</p>`;
+  out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
   catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). <button class="drRetry">Retry</button></p><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
 function dorarBox(q,editable){return `<div class="panel drbox"><b>Dorar — al-Durar as-Saniyyah</b>
@@ -901,29 +1050,28 @@ const HB_ENBAD={malik:new Set([58, 237, 238, 239, 292, 441, 444, 458, 524, 580, 
 /* English written by AI from the Arabic for Muwaṭṭaʾ entries where hadith-api has none or the wrong passage; each is [translation, translator's note]. Shown with a clear label; the dataset's own English stays behind a button. */
 const HB_ENFIX={"malik":{"58":["He related to me from Malik, from al-Ala ibn Abd ar-Rahman, from his father, from Abu Hurayra that the Messenger of Allah, may Allah bless him and grant him peace, went out to the graveyard and said, “Peace be upon you, abode of a believing people. We shall, if Allah wills, be joining you. I would have loved to see our brothers.” They said, “Messenger of Allah, are we not your brothers?” He said, “Rather, you are my Companions, and our brothers are those who have not yet come, and I shall be their forerunner at the Pool.” They said, “Messenger of Allah, how will you recognise those of your community who come after you?” He said, “Do you not think that if a man had horses with white blazes and white legs among horses that were all black, he would recognise his horses?” They said, “Yes indeed, Messenger of Allah.” He said, “They will come on the Day of Rising with white blazes and white limbs from wudu, and I shall be their forerunner at the Pool. Let no men be driven away from my Pool as a stray camel is driven away. I will call to them, ‘Come! Come! Come!’ and it will be said, ‘They changed after you,’ and I will say, ‘Away, away, away!’”","duhm buhm rendered 'all black' (buhm = of a single colour with no other markings); ghurr muhajjala = white blazes and white legs/limbs."],"237":["Yahya related to me from Malik that he asked Ibn Shihab about the words of Allah, Mighty and Majestic, {O you who believe, when the call is made for the prayer on the day of Jumu'a, hasten (fas'aw) to the remembrance of Allah}. Ibn Shihab said, “Umar ibn al-Khattab used to recite it: ‘When the call is made for the prayer on the day of Jumu'a, go on (famdu) to the remembrance of Allah.’” Malik said, “Sa'y in the Book of Allah is only work and action. Allah, Blessed and Exalted, says, {And when he turns away, he strives (sa'a) in the earth}, and He, Exalted, says, {And as for him who came to you striving (yas'a) while fearing}, and He said, {Then he turned his back, striving (yas'a)}, and He said, {Truly your striving (sa'y) is diverse}.” Malik said, “So the sa'y that Allah mentions in His Book is not sa'y on the feet, nor hurrying; what He meant is only work and action.”",""],"238":["Yahya related to me from Malik, from Abu az-Zinad, from al-A'raj, from Abu Hurayra that the Messenger of Allah, may Allah bless him and grant him peace, mentioned the day of Jumu'a and said, “In it there is an hour which no Muslim servant happens upon while standing in prayer, asking Allah for something, except that He gives it to him.” And the Messenger of Allah, may Allah bless him and grant him peace, gestured with his hand, making it little.",""],"239":["He related to me from Malik, from Yazid ibn Abdullah ibn al-Hadi, from Muhammad ibn Ibrahim ibn al-Harith at-Taymi, from Abu Salama ibn Abd ar-Rahman ibn Awf, from Abu Hurayra that he said, “I went out to at-Tur and met Ka'b al-Ahbar and sat with him. He told me about the Torah and I told him about the Messenger of Allah, may Allah bless him and grant him peace. Among what I told him was that I said that the Messenger of Allah, may Allah bless him and grant him peace, said, ‘The best day on which the sun has risen is the day of Jumu'a. On it Adam was created, on it he was sent down from the Garden, on it his repentance was accepted, on it he died, and on it the Hour will come. There is no creature that is not listening attentively on the day of Jumu'a from the time it is morning until the sun rises, out of fear of the Hour, except jinn and men. And on it there is an hour which no Muslim servant happens upon while praying, asking Allah for something, except that He gives it to him.’ Ka'b said, ‘That is one day in every year.’ I said, ‘Rather, in every Jumu'a.’ Ka'b read the Torah and said, ‘The Messenger of Allah, may Allah bless him and grant him peace, spoke the truth.’”\n\nAbu Hurayra said, “Then I met Basra ibn Abi Basra al-Ghifari, and he said, ‘Where have you come from?’ I said, ‘From at-Tur.’ He said, ‘If I had met you before you went out to it, you would not have gone. I heard the Messenger of Allah, may Allah bless him and grant him peace, say, “Riding animals are not to be set out on a journey except to three mosques: the Sacred Mosque, this mosque of mine, and the mosque of Iliya or Bayt al-Maqdis”’ — he was in doubt which.”\n\nAbu Hurayra said, “Then I met Abdullah ibn Salam and told him about my sitting with Ka'b al-Ahbar and what I had told him about the day of Jumu'a, and I said that Ka'b had said, ‘That is one day in every year.’” He said, “Abdullah ibn Salam said, ‘Ka'b lied.’ I said, ‘Then Ka'b read the Torah and said, “Rather, it is in every Jumu'a.”’ Abdullah ibn Salam said, ‘Ka'b spoke the truth.’ Then Abdullah ibn Salam said, ‘I know which hour it is.’ Abu Hurayra said, ‘I said to him, “Tell me of it and do not be stingy with me.” Abdullah ibn Salam said, “It is the last hour of the day of Jumu'a.” Abu Hurayra said, ‘I said, “How can it be the last hour of the day of Jumu'a when the Messenger of Allah, may Allah bless him and grant him peace, said, ‘No Muslim servant happens upon it while praying,’ and that is an hour in which no prayer is performed?” Abdullah ibn Salam said, “Did not the Messenger of Allah, may Allah bless him and grant him peace, say, ‘Whoever sits in a sitting waiting for the prayer is in prayer until he prays’?” Abu Hurayra said, ‘I said, “Yes.”’ He said, “That is it.”’”",""],"292":["He related to me from Malik, from Sumayy, the freed slave of Abu Bakr ibn Abd ar-Rahman, from Abu Salih, from Abu Hurayra that the Messenger of Allah, may Allah bless him and grant him peace, said, “While a man was walking along a road he found a branch of thorns on the road and removed it, so Allah thanked him and forgave him.” And he said, “The martyrs are five: the one who dies of the plague, the one who dies of a stomach illness, the one who drowns, the one killed by a collapse, and the martyr in the way of Allah.” And he said, “If people knew what is in the call to prayer and the first row, and then found no way except to draw lots for it, they would draw lots; and if they knew what is in tahjir, they would race to it; and if they knew what is in the Isha and the Subh prayers, they would come to them even if crawling.”","tahjir (hajir) kept transliterated; it is understood as going early to the prayer (Zuhr/Jumu'a) but the Arabic itself does not say so. al-mabtun rendered 'stomach illness'."],"441":["Yahya related to me from Malik, from Yazid ibn Ruman, from Salih ibn Khawwat, from one who prayed with the Messenger of Allah, may Allah bless him and grant him peace, on the day of Dhat ar-Riqa' the fear prayer: that one group formed a row with him and another group formed a row facing the enemy. He prayed one rak'a with those who were with him, then remained standing while they completed the prayer for themselves, then they left and formed a row facing the enemy, and the other group came and he prayed with them the rak'a that remained of his prayer. Then he remained sitting while they completed the prayer for themselves, and then he said the salam with them.",""],"444":["He related to me from Malik, from Yahya ibn Said, from Said ibn al-Musayyab that he said, “The Messenger of Allah, may Allah bless him and grant him peace, did not pray the Zuhr and the Asr on the day of the Khandaq until the sun had set.” Malik said, “The hadith of al-Qasim ibn Muhammad from Salih ibn Khawwat is the dearest to me of what I have heard about the fear prayer.”",""],"458":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar that the Messenger of Allah, may Allah bless him and grant him peace, saw spittle on the wall of the qibla and scraped it off. Then he turned to the people and said, “When one of you is praying, he must not spit in front of his face, for Allah, Blessed and Exalted, is in front of his face when he prays.”",""],"471":["Yahya related to me from Malik, from Ayyub ibn Abi Tamima as-Sakhtiyani, from Muhammad ibn Sirin that Umar ibn al-Khattab was among some people who were reciting the Quran. He went off to relieve himself, then came back while reciting the Quran. A man said to him, “Commander of the Believers, do you recite the Quran when you are not in wudu?” Umar said to him, “Who gave you a fatwa on this? Musaylima?”",""],"486":["Yahya related to me from Malik, from Abd ar-Rahman ibn Abdullah ibn Abi Sa'sa'a, from his father, from Abu Sa'id al-Khudri that he heard a man reciting {Say: He is Allah, One}, repeating it. When morning came he went to the Messenger of Allah, may Allah bless him and grant him peace, and mentioned that to him, and the man seemed to regard it as little. The Messenger of Allah, may Allah bless him and grant him peace, said, “By Him in whose hand is my soul, it is equal to a third of the Quran.”",""],"523":["Yahya related to me from Malik, from Hisham ibn Urwa, from his father, from Aisha, the wife of the Prophet, may Allah bless him and grant him peace, that the Messenger of Allah, may Allah bless him and grant him peace, was shrouded in three white Suhuli garments, among which there was no shirt and no turban.","sahuliyya/suhuliyya rendered 'Suhuli' (relating to Suhul/Sahul, apparently a place or a type of cotton cloth) - kept transliterated."],"524":["He related to me from Malik, from Yahya ibn Said that the Messenger of Allah, may Allah bless him and grant him peace, was shrouded in three white Suhuli garments.","sahuliyya/suhuliyya kept transliterated as 'Suhuli'."],"580":["He related to me from Malik that it had reached him that Umar ibn Abd al-Aziz wrote to his governor in Damascus about sadaqa: “Sadaqa is only on crops, ready money (al-ayn) and livestock.” Malik said, “Sadaqa is due only on three things: on crops, on ready money (al-ayn) and on livestock.”","al-'ayn rendered 'ready money' (taken as minted gold/silver); al-harth = crops."],"586":["Yahya related to me from Malik, from Ibn Shihab, from Said ibn al-Musayyab and from Abu Salama ibn Abd ar-Rahman, from Abu Hurayra that the Messenger of Allah, may Allah bless him and grant him peace, said, “On buried treasure (rikaz) a fifth is due.”",""],"587":["Yahya related to me from Malik, from Abd ar-Rahman ibn al-Qasim, from his father that Aisha, the wife of the Prophet, may Allah bless him and grant him peace, used to look after the daughters of her brother, orphans in her care, who owned jewellery, and she did not take zakat out of their jewellery.",""],"593":["Yahya related to me from Malik, from Ibn Shihab, from as-Sa'ib ibn Yazid that Uthman ibn Affan used to say, “This is the month of your zakat. Whoever has a debt, let him pay his debt so that your wealth is in hand and you pay the zakat from it.”",""],"599":["Yahya related to me from Malik that he read the letter of Umar ibn al-Khattab about sadaqa. He said, “I found in it: In the name of Allah, the Merciful, the Compassionate. The book of sadaqa. For twenty-four camels or fewer, it is sheep: in every five, one sheep. For what is above that up to thirty-five, a bint makhad; if there is no bint makhad, then a male ibn labun. For what is above that up to forty-five, a bint labun. For what is above that up to sixty, a hiqqa fit to be covered by the stallion. For what is above that up to seventy-five, a jadha'a. For what is above that up to ninety, two bint labun. For what is above that up to one hundred and twenty, two hiqqas fit to be covered by the stallion. For what exceeds that of camels, in every forty a bint labun and in every fifty a hiqqa. For grazing sheep, when they reach forty up to one hundred and twenty, one sheep; for what is above that up to two hundred, two sheep; for what is above that up to three hundred, three sheep; for what exceeds that, in every hundred one sheep. No he-goat, no old ewe and none with a defect is to be taken in sadaqa, unless the collector wishes. Those that are separate are not to be brought together, and those that are together are not to be separated, for fear of sadaqa. Whatever belongs to two partners, they settle accounts between them equally. And for silver (riqqa), when it reaches five awaq, a quarter of a tenth.”","Technical terms kept transliterated: bint makhad, ibn labun, bint labun, hiqqa, jadha'a, awaq (plural of uqiya). 'tays' rendered 'he-goat'; 'hiqqa tarouqat al-fahl' rendered 'a hiqqa fit to be covered by the stallion'; 'al-musaddiq' = collector; 'khalitayn' = two partners."],"601":["Yahya related to me from Malik, from Thawr ibn Zayd ad-Dili, from a son of Abdullah ibn Sufyan ath-Thaqafi, from his grandfather Sufyan ibn Abdullah that Umar ibn al-Khattab sent him as a collector of sadaqa. He used to count the lambs (sakhl) against the people, and they said, “Do you count the lambs against us and not take any of them?” When he came to Umar ibn al-Khattab he mentioned that to him. Umar said, “Yes, you count against them the lamb that the shepherd carries, but you do not take it, and you do not take the akula, nor the rubba, nor the makhid, nor the stud ram of the flock. You take the jadha'a and the thaniyya, and that is fair between the young of the flock and the best of it.” Malik said, “The sakhla is the small one when it is born. The rubba is the one that has given birth and is rearing its young. The makhid is the pregnant one. The akula is the meat sheep that is fattened to be eaten.”\n\nMalik said, concerning a man who has sheep on which sadaqa is not due, and they give birth one day before the collector comes to them, and with their offspring they reach the number on which sadaqa is due: Malik said, “If the sheep with their offspring reach what sadaqa is due on, he owes sadaqa on them, because the birth of sheep is from them. That is different from what is acquired in addition by purchase, gift or inheritance. Similar to that is merchandise whose price does not reach what sadaqa is due on, and then its owner sells it and with its profit it reaches what sadaqa is due on; he pays sadaqa on its profit together with the capital. But if its profit were an acquisition or an inheritance, sadaqa would not be due on it until a year has passed over it from the day he acquired it or inherited it.” Malik said, “The young of the sheep are part of them just as the profit on wealth is part of it, except that they differ in another respect: if a man has gold or silver on which zakat is due, and then acquires further money, he leaves the money he acquired and does not pay zakat on it with his first money when he pays zakat on that, until a year has passed over the acquired money from the day he acquired it. And if a man has sheep, cattle or camels, on each kind of which sadaqa is due, and then acquires in addition a camel, a cow or a sheep, he pays sadaqa on it with the kind of what he acquired when he pays sadaqa on it, provided he has of that kind that he acquired the nisab of livestock.” Malik said, “This is the best of what I have heard about that.”","Technical terms kept transliterated: akula, rubba, makhid, jadha'a, thaniyya, nisab. 'ghidha' al-ghanam' rendered 'young of the flock'. 'ufida minha' rendered 'acquired in addition' (literally 'acquired of it'); 'fa'ida' rendered 'an acquisition'."],"602":["Yahya related to me from Malik, from Yahya ibn Said, from Muhammad ibn Yahya ibn Habban, from al-Qasim ibn Muhammad, from Aisha, the wife of the Prophet, may Allah bless him and grant him peace, that she said, “Sheep from the sadaqa were brought past Umar ibn al-Khattab, and he saw among them a hafil sheep with a large udder. Umar said, ‘What is this sheep?’ They said, ‘A sheep from the sadaqa.’ Umar said, ‘Its owners did not give this willingly. Do not put the people to trial. Do not take the hazarat of the Muslims. Keep away from the food.’”","hafil rendered 'with a large udder' per the text (full of milk); hazarat (prized/choice property) kept transliterated; 'nakkibu 'an at-ta'am' rendered literally 'Keep away from the food' - meaning not fully clear from the Arabic alone."],"604":["Yahya related to me from Malik, from Zayd ibn Aslam, from Ata ibn Yasar that the Messenger of Allah, may Allah bless him and grant him peace, said, “Sadaqa is not lawful for a rich man except for five: for a fighter in the way of Allah, or for one who works to collect it, or for one in debt, or for a man who bought it with his own money, or for a man who has a poor neighbour who is given sadaqa and the poor man then gives a gift to the rich man.” Malik said, “What we follow in the distribution of sadaqa is that this is done only by the ijtihad of the ruler. Whichever of the categories has the need and the numbers is given preference, as much as the ruler sees fit. Perhaps it will pass to another category after a year, or two years, or years, and then those with need and numbers are given preference wherever they are. This is what I found those of the people of knowledge with whom I am satisfied to be following.” Malik said, “The collector of sadaqa has no fixed named share, except according to what the Imam sees.”",""],"610":["Yahya related to me from Malik that he asked Ibn Shihab about olives, and he said, “The tenth is due on them.” Malik said, “The tenth is taken from olives only after they are pressed and the olives reach five awsuq. If a man's olives do not reach five awsuq, there is no zakat on them. Olives are like date palms: whatever is watered by the sky and springs, or is ba'l, has the tenth due on it, and whatever is watered by nadh has half a tenth due on it. No estimate is made of any olives on their trees. The sunna with us concerning the grains that people store and eat is that from what the sky has watered of it, and what springs have watered, and what is ba'l, a tenth is taken, and from what is watered by nadh, half a tenth, when it reaches five awsuq by the first sa', the sa' of the Prophet, may Allah bless him and grant him peace. What is more than five awsuq has zakat due on it in proportion to that.” Malik said, “The grains on which zakat is due are wheat, barley, sult, sorghum, millet, rice, lentils, julban, lubiya, juljulan and whatever resembles them of the grains that become food. The zakat is taken from them after they are harvested and have become grain.” He said, “People are believed in that, and what they hand over is accepted from them.”\n\nMalik was asked when the tenth, or half of it, is taken from olives, whether before the expenses or after. He said, “The expenses are not considered; rather their owners are asked about it, as the owners of food are asked about food, and they are believed in what they say. Whoever has five awsuq or more of his olives lifted, the tenth is taken from his oil after it is pressed, and whoever does not have five awsuq of his olives lifted, no zakat is due on his oil.”\n\nMalik said, “Whoever sells his crop when it has become sound and has dried in its husks, its zakat is on him, and there is no zakat on the one who bought it. The sale of a crop is not sound until it has dried in its husks and needs no water.” Malik said, concerning the words of Allah, Exalted, {And give its due on the day of its harvest}, that this is the zakat, and I have heard those who say that. Malik said, “Whoever sells the base of his orchard or his land, and in it there is a crop or fruit whose soundness has not yet appeared, its zakat is on the buyer. If it has ripened and its sale has become lawful, its zakat is on the seller, unless he stipulates it on the buyer.”","Technical terms kept transliterated: awsuq (plural of wasq), ba'l (rain-fed/ground-water crops), nadh (irrigation by drawing water), sult, julban, lubiya, jul-julan (grain/legume names not glossed), sa'. 'la yukhras' rendered 'no estimate is made'."],"611":["Yahya related to me from Malik, from Abdullah ibn Dinar, from Sulayman ibn Yasar, from Irak ibn Malik, from Abu Hurayra that the Messenger of Allah, may Allah bless him and grant him peace, said, “A Muslim has no sadaqa due on his slave or on his horse.”",""],"625":["Yahya related to me from Malik, from Nafi, that Abdullah ibn Umar used to pay zakat al-fitr on behalf of his young male slaves who were at Wadi al-Qura and at Khaybar.\n\nMalik said: The best of what I have heard about what is obligatory for a man of zakat al-fitr is that a man pays it on behalf of everyone whose maintenance he is responsible for and whom he must spend on. A man pays it for his mukatab, his mudabbar, and all his slaves, whether absent or present, those of them who are Muslim, and whether they are for trade or not for trade. As for any of them who is not a Muslim, there is no zakat due on him.\n\nMalik said about the runaway slave: If his master knows where he is, or does not know but his absence is recent and he hopes for his survival and return, then I think he should pay zakat on his behalf. If his running away has lasted long and he has despaired of him, I do not think he should pay zakat on his behalf.\n\nMalik said: Zakat al-fitr is obligatory for the people of the desert just as it is obligatory for the people of the towns, because the Messenger of Allah, may Allah bless him and grant him peace, made zakat al-fitr of Ramadan obligatory on the people: on every free person or slave, male or female, of the Muslims.","Entry has a first sentence from the chain narration plus separate sayings of Malik; mukatab (slave with a contract to buy his freedom) and mudabbar (slave promised freedom at his master's death) kept transliterated. Wadi al-Qura/Khaybar are places. 'gilman' rendered 'young male slaves' (literally 'boys/lads')."],"629":["Yahya related to me from Malik, from Nafi, that Abdullah ibn Umar used to send the zakat al-fitr to the one with whom it was collected, two or three days before the Fitr.",""],"630":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that the Messenger of Allah, may Allah bless him and grant him peace, mentioned Ramadan and said: \"Do not fast until you see the new moon, and do not break the fast until you see it. If it is overcast for you, then calculate for it.\"","'faqdiru lahu' (calculate/estimate for it) rendered literally; its exact legal sense is disputed"],"661":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that he used to have himself cupped while fasting. He said: Then he gave that up afterwards, and when he fasted he would not be cupped until he broke his fast.","Inner 'he said' appears to be the narrator's interjection; kept as is"],"672":["Malik said: It has reached me from Sulayman ibn Yasar something like that.\n\nMalik said: If someone dies owing a vow of freeing a slave, or of fasting, or of charity, or of a camel for sacrifice (badana), and he bequeaths that it be fulfilled on his behalf out of his wealth, then the charity and the badana come out of his third, and it takes precedence over the other bequests, except what is like it. That is because what is obligatory on him of vows and the like is not in the same position as what he gives voluntarily which is not obligatory. It is put in his third in particular, and not in the principal of his wealth, because if that were permitted for him from the principal of his wealth, the deceased would put off such obligatory matters until, when death came to him and the wealth was about to pass to his heirs, he would name such things which no creditor had been demanding from him. If that were permitted to him, he would delay these things until, at his death, he named them, and perhaps they would encompass all of his wealth. That is not for him.","'badana' (camel for sacrifice) kept transliterated; 'the third' = one third of the estate. First sentence 'something like that' refers to a preceding text not included."],"681":["Yahya related to me from Malik that it had reached him that Anas ibn Malik grew old until he was unable to fast, so he used to pay the fidya.\n\nMalik said: I do not consider that to be obligatory, and I prefer that he do it (i.e. pay the fidya) if he is able to. Whoever pays the fidya should feed, in place of each day, one mudd, by the mudd of the Prophet, may Allah bless him and grant him peace.","fidya and mudd are transliterated."],"686":["Yahya related to me from Malik, from Abu al-Nadr, the freed slave of Umar ibn Ubaydullah, from Abu Salama ibn Abd al-Rahman, from Aisha, the wife of the Prophet, may Allah bless him and grant him peace, that she said: The Messenger of Allah, may Allah bless him and grant him peace, would fast until we said, \"He does not break his fast,\" and he would break his fast until we said, \"He does not fast.\" And I never saw the Messenger of Allah, may Allah bless him and grant him peace, complete the fasting of a month at all except Ramadan, and I never saw him fast more in any month than he did in Shaban.",""],"690":["Yahya related to me from Malik, from Ibn Shihab, from Urwa ibn al-Zubayr, from Amra bint Abd al-Rahman, from Aisha, the wife of the Prophet, may Allah bless him and grant him peace, that she said: When the Messenger of Allah, may Allah bless him and grant him peace, was in itikaf, he would bring his head close to me and I would comb his hair, and he would not enter the house except for the need of a human being.","itikaf (retreat in the mosque) kept transliterated"],"695":["Ziyad related to me from Malik, from Ibn Shihab, from Amra bint Abd al-Rahman, from Aisha, that the Messenger of Allah, may Allah bless him and grant him peace, wanted to go into itikaf. When he went to the place where he wanted to do itikaf, he found some tents: the tent of Aisha, the tent of Hafsa and the tent of Zaynab. When he saw them he asked about them, and was told, \"This is the tent of Aisha, Hafsa and Zaynab.\" The Messenger of Allah, may Allah bless him and grant him peace, said: \"Is it piety that you say they are doing?\" Then he left and did not go into itikaf until he did itikaf for ten days of Shawwal.","'a-l-birra taqulna bihinna' translated as 'Is it piety that you say they are doing?' - the exact sense (literally 'Is it righteousness you attribute to them?') is somewhat uncertain; 'ashran min Shawwal' taken as ten days"],"696":["Ziyad also related to me from Malik, from Ibn Shihab, that the Messenger of Allah, may Allah bless him and grant him peace, used to go for the need of a human being into the houses.\n\nMalik said: The one in itikaf does not go out with the funeral of his parents, nor with any other.","The first report breaks off in the chain ('from Ibn Shihab, that the Messenger of Allah...') with no Companion named, so it is a mursal report; translated as is"],"697":["Ziyad related to me from Malik, from Yazid ibn Abdullah ibn al-Had, from Muhammad ibn Ibrahim ibn al-Harith al-Taymi, from Abu Salama ibn Abd al-Rahman, from Abu Said al-Khudri, that he said: The Messenger of Allah, may Allah bless him and grant him peace, used to do itikaf in the middle ten days of Ramadan. One year he did itikaf, until when it was the night of the twenty-first, which is the night on whose morning he would come out of his itikaf, he said: \"Whoever did itikaf with me, let him do itikaf in the last ten. I saw this night and then was made to forget it, and I saw myself prostrating on the morning of it in water and mud. So seek it in the last ten, and seek it in every odd night.\" Abu Said said: The sky rained that night, and the mosque was on a roof of palm branches (arish), and the mosque dripped. Abu Said said: My own eyes saw the Messenger of Allah, may Allah bless him and grant him peace, leave with the mark of water and mud on his forehead and nose, from the morning of the night of the twenty-first.","'arish' glossed as 'roof of palm branches' (a booth/shelter of palm branches); rendering of 'ala arish' is slightly uncertain"],"740":["Yahya related to me from Malik, from Abu al-Aswad Muhammad ibn Abd al-Rahman, from Urwa ibn al-Zubayr, from Aisha, the wife of the Prophet, may Allah bless him and grant him peace, that she said: We went out with the Messenger of Allah, may Allah bless him and grant him peace, in the year of the Farewell Pilgrimage. Some of us entered ihram for umra, some of us entered ihram for hajj and umra together, and some of us entered ihram for hajj; and the Messenger of Allah, may Allah bless him and grant him peace, entered ihram for hajj. As for those who entered ihram for umra, they came out of ihram; and as for those who entered ihram for hajj, or combined hajj and umra, they did not come out of ihram until the day of sacrifice.","'ahalla' rendered 'entered ihram'; 'halla' rendered 'came out of ihram'"],"743":["Yahya related to me from Malik, from Jafar ibn Muhammad, from his father, that al-Miqdad ibn al-Aswad went in to Ali ibn Abi Talib at al-Suqya while he was feeding some young she-camels of his with flour and khabat. He said: \"This is Uthman ibn Affan forbidding that hajj and umra be combined.\" So Ali ibn Abi Talib came out with the mark of flour and khabat on his hands - and I do not forget the mark of the flour and khabat on his forearms - until he went in to Uthman ibn Affan and said: \"Are you forbidding that hajj and umra be combined?\" Uthman said: \"That is my opinion.\" So Ali went out angry, saying: \"Labbayka, O Allah, labbayka, with hajj and umra together.\"\n\nMalik said: The established practice with us is that whoever combines hajj and umra does not take anything from his hair, and does not come out of ihram from anything until he sacrifices the hadi if he has one with him, and he comes out of ihram at Mina on the day of sacrifice.","'yanja'u bakarat lahu daqiqan wa khabatan' - 'yanja'u' rendered 'feeding' (it means giving fodder), 'bakarat' as young she-camels, 'khabat' (leaves beaten from trees) kept transliterated; 'hadi' (sacrificial animal) transliterated"],"745":["Yahya related to me from Malik, from Muhammad ibn Abi Bakr al-Thaqafi, that he asked Anas ibn Malik - as the two of them were going out in the morning from Mina to Arafa - \"How did you used to do on this day with the Messenger of Allah, may Allah bless him and grant him peace?\" He said: \"One of us would say the talbiya and no objection was made to him, and one of us would say the takbir and no objection was made to him.\"",""],"758":["Yahya related to me from Malik that it had reached him that the Messenger of Allah, may Allah bless him and grant him peace, performed umra three times: in the year of al-Hudaybiya, in the year of al-Qadiyya, and in the year of al-Jirrana.","Place name al-Ji'irrana transliterated as al-Jirrana"],"788":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"There are five animals for whose killing there is no blame on the one in ihram: the crow, the kite, the scorpion, the mouse, and the biting dog.\"",""],"790":["He also related to me from Malik, from Hisham ibn Urwa, from his father, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"Five wicked ones are to be killed in the Haram: the mouse, the scorpion, the crow, the kite, and the biting dog.\"","'fawasiq' rendered 'wicked ones'; mursal report (from Urwa, no Companion named)"],"798":["He also related to me from Malik that it had reached him that the Messenger of Allah, may Allah bless him and grant him peace, and his Companions came out of ihram at al-Hudaybiya: they sacrificed the hadi, shaved their heads, and came out of ihram from everything before they had circled the House and before the hadi had reached it. Then it was not known that the Messenger of Allah, may Allah bless him and grant him peace, ordered any of his Companions, or any of those with him, to make up anything or to go back to anything.",""],"859":["Yahya related to me from Malik that it had reached him that Umar ibn al-Khattab, Ali ibn Abi Talib and Abu Hurayra were asked about a man who had relations with his wife while in ihram for hajj. They said: \"The two of them are to go on, proceeding on their way, until they complete their hajj; then they owe a hajj the following year, and the hadi.\" He said: Ali ibn Abi Talib said: \"When they enter ihram for the hajj in the following year, they are to separate until they complete their hajj.\"","'yanfudhani yamdhiyani li-wajhihima' rendered 'go on, proceeding on their way'; 'hadi' transliterated"],"872":["He also related to me from Malik, from Yahya ibn Said, from Yaqub ibn Khalid al-Makhzumi, from Abu Asma, the freed slave of Abdullah ibn Jafar, that he told him that he was with Abdullah ibn Jafar and went out with him from Medina, and they passed Husayn ibn Ali, who was ill at al-Suqya. Abdullah ibn Jafar stayed with him, until when he feared missing it he left, and he sent for Ali ibn Abi Talib and Asma bint Umays, who were in Medina, and they came to him. Then Husayn pointed to his head, so Ali ordered about his head and it was shaved, and then he performed the sacrifice (nusuk) for him at al-Suqya and slaughtered a camel on his behalf.\n\nYahya ibn Said said: Husayn had gone out with Uthman ibn Affan on that journey of his to Mecca.","'khafa al-fawat' rendered 'feared missing it' (the hajj, implied); 'nasaka anhu' rendered 'performed the sacrifice for him' (presumably the compensation for shaving in ihram, not stated)"],"875":["Yahya related to me from Malik, from Nafi, that Abdullah ibn Umar used to say: \"Whoever has not stood at Arafa on the night of Muzdalifa before dawn rises has missed the hajj, and whoever has stood at Arafa on the night of Muzdalifa before dawn rises has caught the hajj.\"",""],"880":["He also related to me from Malik, from Hisham ibn Urwa, from Fatima bint al-Mundhir, who told him that she used to see Asma bint Abi Bakr at Muzdalifa, ordering the one who prayed for her and her companions to pray the Subh prayer for them when dawn rose; then she would ride and travel to Mina and not stop.",""],"905":["Yahya related to me from Malik, from Hisham ibn Urwa, from his father, that the Messenger of Allah, may Allah bless him and grant him peace, prayed the four-rak'a prayer at Mina as two rak'as; that Abu Bakr prayed it at Mina as two rak'as; that Umar ibn al-Khattab prayed it at Mina as two rak'as; and that Uthman prayed it at Mina as two rak'as for the first half of his term of leadership, and afterwards he completed it.",""],"908":["Yahya related to me from Malik, from Yahya ibn Said, that it had reached him that Umar ibn al-Khattab went out on the day after the Day of Sacrifice when the day had risen a little, and said the takbir, and the people said the takbir with his takbir. Then he went out a second time that same day, after the day had risen further, and said the takbir, and the people said the takbir with his takbir. Then he went out a third time when the sun had passed its zenith, and said the takbir, and the people said the takbir with his takbir, until the takbir was continuous and reached the House, and so it was known that Umar had gone out to throw the pebbles.\nMalik said: The practice among us is that the takbir in the days of tashriq is after the prayers. The first of it is the takbir of the imam, and the people with him, after the Dhuhr prayer on the Day of Sacrifice, and the last of it is the takbir of the imam, and the people with him, after the Subh prayer on the last of the days of tashriq. Then he stops the takbir.\nMalik said: The takbir in the days of tashriq is obligatory upon men and women, whether one is in a group or alone, at Mina or in all the regions. The people follow the imam of the pilgrims, and the people at Mina, in this, because when the pilgrims return and the ihram is over, the people follow them so that they are like them in being out of ihram. As for someone who is not a pilgrim, he does not follow them except in the takbir of the days of tashriq.\nMalik said: The counted days are the days of tashriq.","Technical terms kept transliterated: tashriq, ihram; 'the House' = the Kaaba; 'followed/takes as imam' (ya'tammu) rendered as 'follow'."],"938":["Yahya related to me from Malik, from Zayd ibn Aslam, that a man came to Umar ibn al-Khattab and said, \"Commander of the Believers, I struck some locusts with my whip while I was in ihram.\" Umar said to him, \"Feed a handful of food.\"",""],"944":["Yahya related to me from Malik, from Ibn Shihab, from Isa ibn Talha, from Abdullah ibn Amr ibn al-As, that he said: The Messenger of Allah, may Allah bless him and grant him peace, stood for the people at Mina, and the people were asking him questions. A man came to him and said, \"Messenger of Allah, I did not realise, and I shaved my head before I sacrificed.\" The Messenger of Allah, may Allah bless him and grant him peace, said, \"Sacrifice, and there is no harm.\" Then another came to him and said, \"Messenger of Allah, I did not realise, and I sacrificed before I threw the pebbles.\" He said, \"Throw, and there is no harm.\" He said: Whenever the Messenger of Allah, may Allah bless him and grant him peace, was asked about anything done earlier or later than it should be, he said only, \"Do it, and there is no harm.\"",""],"957":["Yahya related to me from Malik, from Ibn Shihab, from Urwa ibn az-Zubayr, from Aisha, the Mother of the Believers, that she used to say: The fast for the one who performs tamattu with the umra before the hajj, if he cannot find a sacrificial animal, is from when he enters ihram for the hajj until the day of Arafa; and if he has not fasted, he fasts the days of Mina.\nAnd he related to me from Malik, from Ibn Shihab, from Salim ibn Abdullah, from Abdullah ibn Umar, that he used to say the same as the saying of Aisha, may Allah Most High be pleased with her.","Arabic ends with a stray closing quotation mark with no opening one (text appears slightly cut/garbled at the end). 'tamattu' kept transliterated."],"968":["And he related to me from Malik, from Yahya ibn Said, that Abu Bakr as-Siddiq sent armies to ash-Sham, and went out walking with Yazid ibn Abi Sufyan - who was the commander of a quarter of those quarters. They claimed that Yazid said to Abu Bakr, \"Either you ride, or I will dismount.\" Abu Bakr said, \"You will not dismount, and I will not ride. I count these steps of mine as being in the way of Allah.\" Then he said to him, \"You will find a people who claim that they have confined themselves to Allah; leave them and what they claim they have confined themselves to Him for. And you will find a people who have shaved the middle of their heads of hair; strike with the sword what they have shaved. And I command you ten things: Do not kill a woman, nor a child, nor a very old man; do not cut down a fruit-bearing tree; do not destroy an inhabited place; do not hamstring a sheep or a camel except for food; do not burn bees, nor scatter them; do not take spoils dishonestly; and do not be cowardly.\"","'ash-Sham' kept transliterated (Syria region); 'amir rub'' rendered 'commander of a quarter'; 'la tughlul' rendered 'do not take spoils dishonestly' (ghulul); 'la tajbun' = do not be cowardly; 'ahtasibu khutaya' rendered 'I count these steps of mine as being in the way of Allah' (hope-for-reward sense not spelled out)."],"975":["Yahya related to me from Malik that it had reached him that a slave of Abdullah ibn Umar ran away, and a horse of his bolted, and the idolaters got hold of both of them. Then the Muslims took them as spoils, and they were returned to Abdullah ibn Umar, and that was before the shares of the spoils had reached them.","'ara' (of the horse) rendered 'bolted'; 'al-maqasim' rendered 'the shares of the spoils' (division of spoils)."],"995":["Yahya related to me from Malik, from Yahya ibn Said, that Umar ibn al-Khattab used to provide transport in a single year on forty thousand camels. He would carry one man to ash-Sham on a camel, and carry two men to Iraq on a camel. A man from the people of Iraq came to him and said, \"Carry me and Suhaym.\" Umar ibn al-Khattab said to him, \"I ask you by Allah, is Suhaym a wineskin?\" He said to him, \"Yes.\"","Literal 'ziqq' = wineskin; the point of the exchange (Suhaym presumably being a large/bulky or wineskin-like person or his load) is not explained in the Arabic, so left literal."],"1007":["Yahya related to me from Malik, from Abd ar-Rahman ibn Abi Sa'sa'a, that it had reached him that Amr ibn al-Jamuh and Abdullah ibn Amr, both of the Ansar and then of Banu Salima, had had their grave dug out by a flood; their grave was on the side next to the watercourse, and they were in one grave. They were among those who were martyred on the day of Uhud. They were dug out so that they could be moved from their place, and they were found unchanged, as if they had died the day before. One of them had been wounded, and he had put his hand on his wound and was buried like that. His hand was moved away from his wound, then let go, and it returned as it had been. Between Uhud and the day they were dug out was forty-six years.\nMalik said: There is no harm in burying two men or three in one grave out of necessity, and the eldest is placed nearest the qibla.",""],"1015":["Yahya related to me from Malik, from Humayd ibn Qays and Thawr ibn Zayd ad-Dili, that both of them reported from the Messenger of Allah, may Allah bless him and grant him peace - one of them adding to the hadith over his companion - that the Messenger of Allah, may Allah bless him and grant him peace, saw a man standing in the sun and said, \"What is the matter with this man?\" They said, \"He has vowed not to speak, not to take shade from the sun, not to sit, and to fast.\" The Messenger of Allah, may Allah bless him and grant him peace, said, \"Command him to speak, to take shade, to sit, and to complete his fast.\"\nMalik said: I have not heard that the Messenger of Allah, may Allah bless him and grant him peace, commanded him to make expiation. The Messenger of Allah, may Allah bless him and grant him peace, commanded him to complete what is obedience to Allah and to leave what is disobedience to Allah.",""],"1055":["And Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that he used to say about the trained dog: \"Eat what it catches for you, whether it kills it or does not kill it.\"",""],"1058":["And Yahya related to me from Malik, from Nafi, that Abd ar-Rahman ibn Abi Hurayra asked Abdullah ibn Umar about what the sea casts up, and he forbade him from eating it. Nafi said: Then Abdullah turned back and called for the Quran and read, \"Game of the sea and its food are made lawful for you.\" Nafi said: So Abdullah ibn Umar sent me to Abd ar-Rahman ibn Abi Hurayra to say that there is no harm in eating it.",""],"1067":["Yahya related to me from Malik, from Zayd ibn Aslam, from a man of Banu Damra, from his father, that he said: The Messenger of Allah, may Allah bless him and grant him peace, was asked about the aqiqa, and he said, \"I do not like uquq.\" It was as though he disliked only the name. And he said, \"Whoever has a child born to him and wishes to offer a sacrifice for his child, let him do so.\"","'aqiqa' and 'uquq' kept transliterated (uquq = disobedience/undutifulness, a word of the same root); 'yansuku' rendered 'offer a sacrifice'."],"1074":["Yahya related to me from Malik, from Yahya ibn Said, that it had reached him that Muawiya ibn Abi Sufyan wrote to Zayd ibn Thabit asking him about the grandfather. Zayd ibn Thabit wrote back to him: \"You wrote to me asking me about the grandfather, and Allah knows best. This is one of the matters in which only the rulers - meaning the caliphs - would judge. I was present with the two caliphs before you, and they gave him a half with one brother and a third with two; and if the brothers were many, they did not reduce him below a third.\"",""],"1083":["Yahya related to me from Malik, from Ibn Shihab, from Ali ibn Husayn ibn Ali, from Umar ibn Uthman ibn Affan, from Usama ibn Zayd, that the Messenger of Allah, may Allah bless him and grant him peace, said, \"The Muslim does not inherit from the disbeliever.\"",""],"1115":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that the Messenger of Allah, may Allah bless him and grant him peace, forbade shighar. Shighar is that a man gives his daughter in marriage on condition that the other gives him his daughter in marriage, with no bridal payment (sadaq) between them.","'shighar' kept transliterated; 'sadaq' rendered 'bridal payment'."],"1131":["Yahya related to me from Malik, from Ibn Shihab, from Said ibn al-Musayyab, that he said: The muhsanat among women are those who have husbands, and that goes back to Allah having forbidden adultery (zina).","'muhsanat' kept transliterated (refers to the Quranic term; sense here 'married women')."],"1148":["And he related to me from Malik, from Yahya ibn Said, from Said ibn al-Musayyab, that he said: Three things there is no play in: marriage, divorce, and freeing a slave.",""],"1179":["Yahya related to me from Malik, from Rabia ibn Abi Abd ar-Rahman, from al-Qasim ibn Muhammad, from Aisha, the Mother of the Believers, that she said: There were three sunan in the case of Barira. One of the three sunan was that she was set free and given the choice concerning her husband, and the Messenger of Allah, may Allah bless him and grant him peace, said, \"Wala belongs to the one who sets free.\" And the Messenger of Allah, may Allah bless him and grant him peace, came in while a pot was boiling with meat. Bread and a condiment from the household's condiments were brought near to him, and the Messenger of Allah, may Allah bless him and grant him peace, said, \"Did I not see a pot with meat in it?\" They said, \"Yes, Messenger of Allah, but that is meat given in charity to Barira, and you do not eat charity.\" The Messenger of Allah, may Allah bless him and grant him peace, said, \"It is charity for her, and it is a gift for us.\"","'sunan' (plural of sunna) kept transliterated; 'wala' kept transliterated (patronage/bond of a freed slave)."],"1183":["And he related to me from Malik, from Ibn Shihab, that he heard him say: If a man gives his wife the choice and she chooses him, that is not a divorce.\nMalik said: That is the best of what I have heard.\nMalik said, concerning a woman given the choice: If her husband gives her the choice and she chooses herself, she is divorced three times. If her husband says, \"I only gave you the choice of one,\" he has no such right. That is the best of what I have heard.\nMalik said: If he gives her the choice and she says, \"I have accepted one,\" and he says, \"I did not intend this; I only gave you the choice over all three,\" then if she accepted only one, she stays with him in her marriage and that is not a separation, if Allah the Exalted wills.","In the last sentence, the meaning of 'if she did not accept except one ... that is not a separation' is translated literally; the sense of the ruling may be worth checking."],"1227":["Yahya related to me from Malik, from Yahya ibn Said and from Yazid ibn Abdullah ibn Qusayt al-Laythi, from Said ibn al-Musayyab, that he said: Umar ibn al-Khattab said: Any woman who is divorced and has one menstrual period or two, and then her menstruation is lifted from her, waits nine months. If pregnancy becomes apparent in her, then that is that; otherwise she observes the waiting period (idda) of three months after the nine months, and then she is permitted (to marry).","'idda' kept transliterated; 'rafa'at-ha haydatuha' rendered 'her menstruation is lifted from her' (i.e. it stops/is withheld)."],"1232":["And he related to me from Malik that it had reached him that Abdullah ibn Masud used to say, about someone who says, \"Every woman I marry is divorced\": If he has not named a tribe or a particular woman, then nothing is incumbent on him.\nMalik said: This is the best of what I have heard.\nMalik said, concerning a man who says to his wife, \"You are the divorce, and every woman I marry is divorced, and his property is charity if he does not do such and such,\" and then he breaks his oath: As for his wives, they are divorced as he said. As for his saying, \"Every woman I marry is divorced,\" if he did not name a particular woman, or a tribe, or a land, or the like, that does not bind him, and let him marry whom he wishes. As for his property, let him give a third of it in charity.","'You are the divorce' (anti at-talaq) rendered literally; the clause 'his property is charity' is third person in the Arabic as printed (kept as is)."],"1316":["Yahya related to me from Malik, from Yahya ibn Said, that he said: The Messenger of Allah, may Allah bless him and grant him peace, commanded the two Sads to sell some vessels of gold or silver from the spoils. So they sold every three for four in coin, or every four for three in coin. The Messenger of Allah, may Allah bless him and grant him peace, said to them: \"You two have practised riba. So return (it)...\" [The text breaks off here.]","Arabic text ends abruptly after the words 'so return (it)'; no closing quotation and the rest of the report seems cut off. 'Ayn = coin/ready money."],"1345":["Yahya related to me from Malik that it had reached him that Umar ibn al-Khattab said: There is no hoarding in our market. Men with surplus gold in their hands must not set out for a provision from the provision of Allah that has come down in our courtyard and hoard it against us. Rather, any importer who brings goods in by his own toil (literally, 'on the pillar of his liver'), in winter and summer, he is the guest of Umar; let him sell as Allah wills and keep as Allah wills.",""],"1356":["Yahya related to me from Malik, from Ibn Shihab, from Abu Bakr ibn Abd al-Rahman ibn al-Harith ibn Hisham, from Abu Masud al-Ansari, that the Messenger of Allah, may Allah bless him and grant him peace, forbade the price of a dog, the mahr of a prostitute, and the hulwan of a soothsayer. By the mahr of the prostitute he means what a woman is given for fornication, and the hulwan of the soothsayer is his bribe and what is given so that he may practise soothsaying.",""],"1358":["Yahya related to me from Malik, from Yahya ibn Said, from al-Qasim ibn Muhammad, that he said: I heard Abdullah ibn Abbas, while a man was asking him about a man who had paid in advance (salaf) for sabaib and wanted to sell them before taking possession of them. Ibn Abbas said: \"That is silver for silver,\" and he disliked it.\n\nMalik said: That, as we see, and Allah knows best, is because he wanted to sell them to the one from whom he had bought them for more than the price at which he had bought them; had he sold them to someone other than the one from whom he bought them, there would have been no harm in it.\n\nMalik said: The agreed matter among us, concerning one who pays in advance for slaves, livestock or goods (urud): if each of these is described and he pays in advance for it up to a term, and the term falls due, the buyer must not sell any of it back to the one from whom he bought it for more than the price he paid in advance for it, before he takes possession of what he paid in advance for. That is because if he does this, it is riba: the buyer gave the seller dinars or dirhams, and the seller benefited from them; then when the goods fell due for him and the buyer had not taken possession of them, he sold them back to their owner for more than he had paid in advance for them, so it amounts to his having returned to him what he paid in advance and added to it something of his own.\n\nMalik said: Whoever pays in advance gold or silver for an animal or goods, when it is described, up to a named term, and then the term falls due: there is no harm in the buyer selling that commodity back to the seller, before the term falls due or after it falls due, for some other goods that he hands over immediately and does not delay, however much those goods may amount to, except food, for it is not lawful to sell it until he has taken possession of it. And the buyer may sell that commodity to someone other than the one from whom he bought it, for gold or silver or some goods, provided he takes possession of that and does not delay it; because if he delays that, it becomes objectionable and enters into what is disliked of kali' for kali'. Kali' for kali' is that a man sells a debt owed to him by one man for a debt owed by another man.\n\nMalik said: Whoever pays in advance for a commodity up to a term, and that commodity is of what is neither eaten nor drunk, the buyer may sell it to whomever he wishes for cash or goods before he has received it in full, to someone other than the one from whom he bought it; but it is not proper for him to sell it to the one from whom he bought it except for goods that he takes possession of and does not delay.\n\nMalik said: And if the commodity has not yet fallen due, there is no harm in selling it to its owner for goods that differ from it, clearly different, provided he takes possession of them and does not delay.\n\nMalik said, concerning one who paid in advance dinars or dirhams for four described garments up to a term, and when the term fell due he demanded them from their owner and did not find them with him, but found with him garments of lesser quality of the same kind, and the one who owed the garments said to him: \"I will give you eight of these garments of mine in exchange for them\": there is no harm in that if he takes those garments that he gives him before they part. But if the term enters into it, it is not valid; and if that was before the term fell due, it is also not valid, unless he sells him garments that are not of the kind of garments for which he paid in advance.","'sabaib' left transliterated (a kind of cloth); 'salaf' = payment in advance (salam-type sale); 'urud' = goods/commodities other than coin; 'kali' for kali'' left transliterated (explained in the text itself); 'if the term enters into it, it is not valid' is literal and the sense of the last clause is somewhat compressed in the Arabic; 'wariq' rendered silver."],"1359":["Yahya related to me from Malik that it had reached him that the Messenger of Allah, may Allah bless him and grant him peace, forbade two sales in one sale.",""],"1364":["Yahya related to me from Malik, from Nafi, from Abdullah ibn Umar, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"The two parties to a sale each have the option against the other as long as they have not parted, except for a sale of option.\"",""],"1371":["Yahya related to me from Malik, from Ibn Shihab, from Abu Bakr ibn Abd al-Rahman ibn al-Harith ibn Hisham, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"Any man who sells goods, and the one who bought them from him becomes bankrupt, and the seller has not received any of the price, and he finds his goods exactly as they were, he has more right to them. And if the buyer dies, then the owner of the goods is like the creditors in respect of them.\"",""],"1376":["Malik related to me that it had reached him that a man came to Abdullah ibn Umar and said: \"Abu Abd al-Rahman, I lent a man a loan and stipulated that he give me more than what I lent him.\" Abdullah ibn Umar said: \"That is riba.\" He said: \"Then how do you order me, Abu Abd al-Rahman?\" Abdullah said: \"A loan is of three kinds: a loan you lend desiring the face of Allah, so yours is the face of Allah; a loan you lend desiring the face of your companion, so yours is the face of your companion; and a loan you lend in order to take the bad for the good, and that is riba.\" He said: \"Then how do you order me, Abu Abd al-Rahman?\" He said: \"I think you should tear up the document. If he gives you the like of what you lent him, accept it; if he gives you less than what you lent him and you take it, you will be rewarded; and if he gives you more than what you lent him, being of good heart about it, that is thanks he is showing you, and you have the reward for the time you gave him.\"",""],"1388":["Yahya related to me from Malik, from Ibn Shihab, from Said ibn al-Musayyab, that the Messenger of Allah, may Allah bless him and grant him peace, said to the Jews of Khaybar on the day he conquered Khaybar: \"I confirm you in it for as long as Allah, Mighty and Majestic, confirms you, on condition that the fruit is shared between us and you.\" He said: The Messenger of Allah, may Allah bless him and grant him peace, would send Abdullah ibn Rawaha, who would assess the yield between him and them. Then he would say: \"If you wish, it is yours, and if you wish, it is mine.\" And they would take it.",""],"1390":["Yahya related to me from Malik, from Rabia ibn Abi Abd al-Rahman, from Hanzala ibn Qays al-Zuraqi, from Rafi ibn Khadij, that the Messenger of Allah, may Allah bless him and grant him peace, forbade the renting of farmlands. Hanzala said: I asked Rafi ibn Khadij about renting them for gold and silver. He said: As for gold and silver, there is no harm in it.",""],"1405":["Malik related to me that he heard Ibn Shihab being asked about that, and he said the same as Sulayman ibn Yasar said.\n\nMalik said: That is the rule among us, and it is because of the saying of Allah, Blessed and Exalted: \"Those who accuse chaste women and then do not bring four witnesses, flog them with eighty lashes, and never accept any testimony from them; it is they who are the transgressors, except those who repent after that and make amends; for Allah is Forgiving, Merciful.\"\n\nMalik said: The matter about which there is no disagreement among us is that one who is flogged with the hadd punishment and then repents and makes amends, his testimony is acceptable; and that is what I like best of what I have heard on the subject.","The Quran verse (24:4-5) is rendered here in my own wording from the Arabic; the entry begins mid-discussion ('that') so the matter Ibn Shihab was asked about is not in this entry."],"1409":["Yahya said: Malik said, from Jamil ibn Abd al-Rahman the muadhdhin, that he used to attend Umar ibn Abd al-Aziz while he was judging between people. When a man came to him claiming a right against another man, he would look: if there was dealing (mukhalata) or association (mulabasa) between the two, he would have the one claimed against swear an oath; and if there was nothing of that, he would not make him swear.\n\nMalik said: And it is on that basis that the matter stands among us: whoever makes a claim against a man, it is looked into; if there is dealing or association between them, the defendant is made to swear; if he swears, that right against him is void; and if he refuses to swear and returns the oath to the claimant, and the claimant swears, he takes his right.","'mukhalata' and 'mulabasa' glossed literally as dealing/association (legal terms of prior dealings between the parties)."],"1415":["Malik related to me from Ibn Shihab that Abd al-Malik ibn Marwan judged, regarding a woman who was violated against her will, that she was to have her sadaq from the one who did that to her.\n\nYahya said: I heard Malik say: The rule among us concerning a man who rapes a woman, whether she was a virgin or previously married, is that if she is free, he owes the sadaq of the like of her; and if she is a slave woman, he owes the amount by which her value has decreased. The punishment in that is on the rapist, and there is no punishment on the woman who was raped in any of this. And if the rapist is a slave, then that is on his master, unless he chooses to hand him over.","'sadaq' (bridal payment) kept transliterated; 'sadaq of the like of her' = sadaq mithliha."],"1416":["Yahya related to me from Malik, from Zayd ibn Aslam, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"Whoever changes his religion, strike his neck.\"\n\nMalik said: The meaning of the saying of the Prophet, may Allah bless him and grant him peace, \"Whoever changes his religion, strike his neck,\" as we see, and Allah knows best, is that it refers to one who leaves Islam for something else, such as the zindiqs and their like. When such people are overcome, they are killed and are not asked to repent, because their repentance cannot be known, and they used to conceal disbelief and display Islam. So I do not think that these should be asked to repent, nor that their word should be accepted from them. But as for one who leaves Islam for something else and makes that open, he is asked to repent; if he repents, well and good, otherwise he is killed. And if a group of people were in that state, I think they should be called to Islam and asked to repent; if they repent, that is accepted from them, and if they do not repent, they are killed. By this, as we see, and Allah knows best, is not meant one who leaves Judaism for Christianity, nor Christianity for Judaism, nor one who changes his religion among the people of all the religions except Islam. Whoever leaves Islam for something else and makes that open, that is the one who is meant by it, and Allah knows best.","'zindiqs' (zanadiqa) kept transliterated."],"1425":["Yahya said: Malik said, from Ibn Shihab, from Salim ibn Abdullah ibn Umar, from his father, that Umar ibn al-Khattab said: What is the matter with men who have intercourse with their slave girls and then practise withdrawal from them? No slave girl will come to me whose master admits that he has been with her without my attaching her child to him. So practise withdrawal after this, or leave it.","'alamma biha' rendered 'has been with her' (euphemism for intercourse)."],"1437":["Yahya related to me from Malik, from Ibn Shihab, from Haram ibn Sad ibn Muhayyisa, that a she-camel belonging to al-Bara ibn Azib entered the garden of a man and did damage in it. The Messenger of Allah, may Allah bless him and grant him peace, judged that the owners of gardens are responsible for guarding them by day, and that what the livestock damage by night, their owners are liable for.",""],"1439":["Yahya related to us from Malik, from Ibn Shihab, from Humayd ibn Abd al-Rahman ibn Awf and from Muhammad ibn al-Numan ibn Bashir, that both of them related to him from al-Numan ibn Bashir, that he said: His father Bashir brought him to the Messenger of Allah, may Allah bless him and grant him peace, and said: \"I have given this son of mine a slave I had.\" The Messenger of Allah, may Allah bless him and grant him peace, said: \"Have you given the like of this to all your children?\" He said: \"No.\" The Messenger of Allah, may Allah bless him and grant him peace, said: \"Then take it back.\"",""],"1442":["Malik related to me from Dawud ibn al-Husayn, from Abu Ghatafan ibn Tarif al-Murri, that Umar ibn al-Khattab said: Whoever gives a gift to maintain ties of kinship or as sadaqa may not take it back. And whoever gives a gift in which it is understood that he intended only a return, then he retains his right over his gift and may take it back if he is not satisfied with it.\n\nYahya said: I heard Malik say: The agreed matter among us is that when a gift has changed in the hands of the recipient, where it was given for a return, by increase or decrease, the recipient must give its owner its value on the day he took possession of it.","'li-l-thawab' rendered 'for a return/recompense'; 'sadaqa' left transliterated."],"1443":["Malik related to me from Ibn Shihab, from Abu Salama ibn Abd al-Rahman ibn Awf, from Jabir ibn Abdullah al-Ansari, that the Messenger of Allah, may Allah bless him and grant him peace, said: \"Any man who is granted an umra for himself and his descendants, it belongs to the one to whom it is given; it never returns to the one who gave it.\" This is because he gave a gift in which inheritance has taken effect.","'umra' (a lifelong grant) kept transliterated; the last sentence ('because he gave a gift...') looks like the narrator's/Malik's comment rather than part of the Prophet's saying."],"1449":["Malik related to me from Yahya ibn Said, from Sulayman ibn Yasar, that Thabit ibn al-Dahhak al-Ansari informed him that he found a camel at al-Harra and tethered it, then mentioned it to Umar ibn al-Khattab. Umar ordered him to announce it three times. Thabit said to him: \"It has kept me from my estate.\" Umar said to him: \"Release it where you found it.\"",""],"1459":["Malik related to me from Hisham ibn Urwa, from his father, that a mukhannath was with Umm Salama, the wife of the Prophet, may Allah bless him and grant him peace. He said to Abdullah ibn Abi Umayya, while the Messenger of Allah, may Allah bless him and grant him peace, was listening: \"Abdullah, if Allah gives you victory over at-Taif tomorrow, I will show you the daughter of Ghaylan, for she comes forward with four and turns away with eight.\" The Messenger of Allah, may Allah bless him and grant him peace, said: \"These people must not enter upon you.\"","'mukhannath' kept transliterated; 'comes forward with four and turns away with eight' is translated literally (an allusive description of her body)."],"1461":["Malik related to me from Yahya ibn Said that Abu al-Darda wrote to Salman al-Farisi: \"Come to the Holy Land.\" Salman wrote back to him: \"The land does not make anyone holy; only a person's deeds make him holy. It has reached me that you have been made a physician, treating people. If you cure, then good for you; but if you are a pretender to medicine, beware of killing a person and so entering the Fire.\" So when Abu al-Darda judged between two people and they turned away from him, he would look at them and say: \"Come back to me, repeat your case to me. A pretender to medicine, by Allah!\"\n\nHe said: And I heard Malik say: Whoever employs a slave without his master's permission in something of significance for which a wage would be paid, is liable for whatever befalls the slave if the slave suffers any harm. And if the slave is unharmed and his master asks for the wage for the work he did, that goes to his master, and that is the rule among us.\n\nHe said: And I heard Malik say, concerning a slave who is partly free and partly enslaved: his property is held in his hand and he is not to make any new disposal of it, but he eats from it and clothes himself from it in a reasonable manner. When he dies, his property goes to the one who still has ownership of the enslaved part of him.\n\nHe said: And I heard Malik say: The rule among us is that a father may call his son to account for what he spent on him from the day the son has property, whether ready cash or goods, if the father wishes that.","'mutatabbib' translated 'pretender to medicine' (one who practises as a physician without real skill); 'the Holy Land' = al-ard al-muqaddasa; 'something of significance' = shay' lahu bal; 'ready cash' = nadd."],"1463":["Malik related to me from Ibn Shihab, from Said ibn al-Musayyab that Uthman ibn Affan said, \"Whoever gives a gift to a young child of his who has not yet reached the age of taking possession of his gift, and he makes that known and calls witnesses to it, then it is valid, even if the father is the one who administers it.\" Malik said, \"The practice with us is that if a man gives his young son gold or silver as a gift and then dies while he is still the one administering it, the son gets nothing of it, unless the father had set it apart specifically, or handed it over to a man and placed it for his son in that man's keeping. If he did that, it is valid for the son.\"",""],"1465":["Malik related to me from Yahya ibn Said, and from more than one person, from al-Hasan ibn Abi al-Hasan al-Basri, and from Muhammad ibn Sirin, that a man in the time of the Messenger of Allah, may Allah bless him and grant him peace, freed six slaves of his at his death. The Messenger of Allah, may Allah bless him and grant him peace, cast lots among them and freed a third of those slaves. Malik said, \"It has reached me that that man had no property other than them.\"",""],"1483":["Malik related to me from Rabia ibn Abi Abd ar-Rahman that az-Zubayr ibn al-Awwam bought a slave and freed him. That slave had sons by a free woman. When az-Zubayr freed him, he said, \"They are my mawali.\" The mawali of their mother said, \"No, they are our mawali.\" They took their dispute to Uthman ibn Affan, and Uthman ruled in favour of az-Zubayr as to the wala of them.","mawali / wala kept transliterated (clients/patronage of manumission)"],"1493":["Malik related to me that it reached him that Umm Salama, the wife of the Prophet, may Allah bless him and grant him peace, used to settle with her mukatabs for gold and silver. Malik said, \"The agreed practice with us concerning a mukatab who belongs to two partners is that it is not permitted for one of them to settle with him for his share except with the permission of his partner, because the slave and his property are shared between them, so it is not permitted for one of them to take anything of his property except with his partner's permission. If one of them settled with him without his companion, and took possession of that, and then the mukatab died leaving property, or became unable to pay, the one who settled with him gets nothing of his property, and he may not return what he settled for and have his right go back to the slave's person. However, if someone settled with a mukatab with the permission of his partner and then the mukatab became unable to pay, then if the one who settled with him wishes to return what he took from him of the settlement and be entitled to his share of the person of the mukatab, that is his right. If the mukatab died and left property, the one whose kitaba remained takes in full the right that remains for him from the mukatab out of his property, and then what remains of the mukatab's property is divided between the one who settled with him and his partner in proportion to their shares in the mukatab. If one of them settled with him and his companion held on to the kitaba, and then the mukatab became unable to pay, the one who settled with him is told, 'If you wish, return to your companion half of what you took, and the slave will be shared between you in two halves; if you refuse, the whole slave belongs outright to the one who held on to slavery.'\"\n\nMalik said about a mukatab who belongs to two men, and one of them settles with him with his companion's permission, and then the one who held on to slavery collects as much as what his companion settled for, or more than that, and then the mukatab becomes unable to pay, \"Then he is shared between them, because he has only collected what is owed to him. If he collects less than what the one who settled took, and then the mukatab becomes unable to pay, and the one who settled wishes to return to his companion half of the surplus he gained and have the slave shared between them in two halves, that is his right. If he refuses, the whole slave belongs to the one who did not settle. If the mukatab dies and leaves property, and the one who settled wishes to return to his companion half of the surplus he gained and have the inheritance shared between them, that is his right. If the one who held on to the kitaba has taken as much as what his partner settled for, or more, then the inheritance is shared between them according to their ownership, because he has only taken his right.\"\n\nMalik said about a mukatab who belongs to two men, and one of them settles with him for half of his right with his companion's permission, and then the one who held on to slavery receives less than what his companion settled for, and then the mukatab becomes unable to pay, Malik said, \"If the one who settled with the slave wishes to return to his companion half of the surplus he gained, the slave is shared between them in two halves. If he refuses to return it, the one who held on to slavery gets the share of his companion for which the mukatab had settled.\" Malik said, \"The explanation of that is that the slave is shared between them in two halves, and they both make a kitaba with him; then one of them settles with the mukatab for half of his right with his companion's permission, which is a quarter of the whole slave; then the mukatab becomes unable to pay. The one who settled is told, 'If you wish, return to your companion half of what you gained over him, and the slave will be shared between you in two halves.' If he refuses, the one who held on to the kitaba gets outright the quarter of his companion for which the mukatab had settled, and he already had half of the slave, so that is three quarters of the slave, and the one who settled gets a quarter of the slave, because he refused to return the price of the quarter for which he settled.\"\n\nMalik said about a mukatab whose master settles with him, so he is freed, and what remains of his settlement is written against him as a debt, and then the mukatab dies owing debts to other people, Malik said, \"His master does not share with his creditors in respect of what is owed to him from the settlement, and his creditors are to be paid first.\" Malik said, \"A mukatab may not settle with his master when he owes debts to other people, so that he is freed and is left with nothing, because the people of the debt have a greater right to his property than his master, so that is not permitted for him.\"\n\nMalik said, \"The practice with us concerning a man who makes a kitaba with his slave and then settles with him for gold, remitting part of what is owed on the kitaba on condition that he pays promptly what he settled for, is that there is no harm in that. Those who disliked it only disliked it because they put it in the position of a debt that one man owes another for a fixed term, and he remits part of it in return for prompt payment. But this is not like a debt. The settlement of a mukatab with his master is only that he gives him money so as to hasten his freedom, whereby inheritance, testimony and the hudud become due to him and the sanctity of freed status is established for him. He has not bought dirhams with dirhams nor gold with gold. The example of that is that of a man who says to his slave, 'Bring me such and such a number of dinars and you are free,' and then he remits some of it and says, 'If you bring me less than that, you are free.' That is not an established debt. If it were an established debt, the master would share with the creditors of the mukatab when he dies or becomes bankrupt, and would enter with them into the property of his mukatab.\"","mukatab / kitaba / qataa (settlement) kept transliterated; 'hudud' kept; 'yuhassu' (share with creditors) rendered 'share with'; 'yubdaʼu' rendered 'paid first'"],"1494":["Malik related to me that it reached him that Urwa ibn az-Zubayr and Sulayman ibn Yasar were asked about a man who made a kitaba for himself and his sons and then died: do the sons of the mukatab strive to pay the kitaba of their father, or are they slaves? They both said, \"No, they strive to pay their father's kitaba, and nothing is remitted from them because of their father's death.\" Malik said, \"If they are small and cannot manage to strive, they are not waited for until they grow up, and they are slaves of their father's master, unless the mukatab left enough to pay on their behalf their instalments until they are able to take on striving. If what he left is enough to be paid on their behalf, it is paid for them and they are left as they are until they reach the age of striving. If they pay, they are freed, and if they are unable, they become slaves.\"\n\nMalik said about a mukatab who dies and leaves property that is not enough to complete the kitaba, and leaves a child who was with him in his kitaba, and an umm walad, and his umm walad wishes to strive on their behalf, \"The property is handed over to her if she can be trusted with it and is strong enough to strive. If she is not strong enough to strive, or cannot be trusted with the property, she is given none of it, and she and the child of the mukatab return to being slaves of the mukatab's master.\"\n\nMalik said, \"If a group of people make one kitaba all together and there is no kinship between them, and some of them are unable to pay while some strive until they are all freed, then those who strove may claim from those who were unable a share of what they paid on their behalf, because they are guarantors for one another.\"",""],"1497":["Malik related to me from Nafi that Abd Allah ibn Umar made two slave girls of his mudabbara, and he used to have intercourse with them while they were mudabbara.","mudabbara kept transliterated (slave to be freed at the master's death)"],"1499":["Malik related to me that it reached him that Umar ibn Abd al-Aziz judged concerning a mudabbar who wounds someone that his master may hand over to the wounded person whatever he owns of him, so the wounded person has his service and sets off his wound against the diya of his wound; if he pays it off before his master dies, he returns to his master. Malik said, \"The practice with us concerning a mudabbar who wounds someone and then his master dies, and he has no property other than him, is that a third of him is freed, and then the aql of the wound is divided into thirds: a third of the aql falls on the third that was freed from him, and two thirds on the two thirds that are in the hands of the heirs. If they wish, they hand over what they own of him to the owner of the wound, and if they wish, they give him two thirds of the aql and keep their share of the slave. That is because the aql of that wound is only the liability of the slave's own offence; it was not a debt on the master, so what the slave did does not invalidate what the master did in freeing him and making him mudabbar. If the master of the slave owes debts to people in addition to the slave's offence, part of the mudabbar is sold to the amount of the aql of the wound and the amount of the debt. The aql that arose from the slave's offence is begun with and is paid out of the price of the slave, then the master's debt is paid, then what remains of the slave is looked at, and a third of it is freed and two thirds remain for the heirs. That is because the slave's offence takes precedence over his master's debt. For example, if a man dies leaving a mudabbar slave whose value is one hundred and fifty dinars, and the slave had inflicted a mudiha wound on a free man whose aql is fifty dinars, and the master of the slave owed fifty dinars in debt,\" Malik said, \"then the fifty dinars of the aql of the wound is begun with and is paid out of the price of the slave, then his master's debt is paid, then what remains of the slave is looked at, and a third of it is freed and two thirds remain for the heirs. The aql is more binding on his person than his master's debt, and his master's debt is more binding than the tadbir, which is only a bequest from the third of the dead man's property. So no part of a tadbir should be allowed while his master has an unpaid debt, since it is only a bequest, and that is because Allah, Blessed and Exalted, said, 'after any bequest that is made or any debt' (Quran 4:12).\"\n\nMalik said, \"If the third of the dead man's property is enough for the whole mudabbar to be freed in it, he is freed, and the aql of his offence is a debt against him which is pursued after his freedom, even if that aql is the full diya, and that is when his master had no debt.\"\n\nMalik said about a mudabbar who wounds a man, and his master hands him over to the wounded person, and then the master dies owing a debt and leaves no property other than him, and the heirs say, \"We will hand him over to the owner of the wound,\" and the creditor says, \"I will offer more than that,\" \"If the creditor offers any increase, he has the better claim to him, and from the one who owes the debt is deducted the amount by which the creditor exceeded the diya of the wound. If he does not offer any increase, he does not take the slave.\"\n\nMalik said about a mudabbar who wounds someone while he has property, and his master refuses to ransom him, \"The wounded person takes the property of the mudabbar for the diya of his wound. If it is enough, the wounded person receives in full the diya of his wound and returns the mudabbar to his master. If it is not enough, he collects it towards the diya of his wound and makes use of the mudabbar's labour for the remainder owed to him of the diya of his wound.\"","aql/diya (blood-money) kept; mudabbar/tadbir kept; mudiha kept (wound to the bone); 'yuqassuhu bi-jirahihi' rendered 'sets off his wound against'; 'jinayatuhu' rendered 'offence'"],"1500":["Malik related to us from Nafi, from Abd Allah ibn Umar, that he said, \"The Jews came to the Messenger of Allah, may Allah bless him and grant him peace, and told him that a man and a woman of theirs had committed adultery. The Messenger of Allah, may Allah bless him and grant him peace, said to them, 'What do you find in the Torah about stoning?' They said, 'We disgrace them and they are flogged.' Abd Allah ibn Salam said, 'You have lied; it contains stoning.' So they brought the Torah and spread it open, and one of them put his hand over the verse of stoning and then read what was before it and what was after it. Abd Allah ibn Salam said to him, 'Raise your hand.' He raised his hand, and there was the verse of stoning. They said, 'He has spoken the truth, Muhammad; it contains the verse of stoning.' The Messenger of Allah, may Allah bless him and grant him peace, gave the order concerning the two of them, and they were stoned.\" Abd Allah ibn Umar said, \"I saw the man bending over the woman, shielding her from the stones.\"",""],"1516":["Malik related to me from Abu az-Zinad that he said, \"Umar ibn Abd al-Aziz flogged a slave eighty lashes for a slander.\" Abu az-Zinad said, \"I asked Abd Allah ibn Amir ibn Rabia about that, and he said, 'I knew Umar ibn al-Khattab and Uthman ibn Affan and the caliphs from then on, and I never saw anyone flog a slave for a slander more than forty.'\"",""],"1520":["Malik related to me from Rabia ibn Abi Abd ar-Rahman that Umar ibn al-Khattab spoke to a man who had gone out on a journey with a slave girl belonging to his wife and had intercourse with her, and his wife became jealous. She told Umar ibn al-Khattab about it, and he asked the man about it. He said, \"She gave her to me.\" Umar said, \"Bring me proof, or I will stone you.\" He (the narrator) said: Then his wife admitted that she had given her to him.",""],"1558":["Yahya related to me from Malik, from Yahya ibn Said, from Said ibn al-Musayyab, that he used to say, \"A woman's blood-money is equal to a man's up to a third of the diya: her finger is like his finger, her tooth like his tooth, her mudiha like his mudiha, and her munaqqila like his munaqqila.\"","mudiha / munaqqila kept transliterated (types of head wounds); 'tuʻaqil' rendered 'shares in aql with'"],"1571":["Yahya related to me from Malik, from Rabia ibn Abi Abd ar-Rahman that he said, \"I asked Said ibn al-Musayyab, 'How much is for a woman's finger?' He said, 'Ten camels.' I said, 'How much for two fingers?' He said, 'Twenty camels.' I said, 'How much for three?' He said, 'Thirty camels.' I said, 'How much for four?' He said, 'Twenty camels.' I said, 'When her wound becomes greater and her affliction more severe, her aql is reduced?' Said said, 'Are you an Iraqi?' I said, 'No, a scholar who is careful, or an ignorant person who is learning.' Said said, 'It is the sunna, son of my brother.'\" Malik said, \"The practice with us concerning the fingers of the hand is that if they are cut off, their aql is complete. That is because if the five fingers are cut off, their aql is the aql of the hand, fifty camels, ten camels for each finger.\" Malik said, \"The reckoning for the fingers is thirty-three dinars and a third of a dinar for each finger joint, which in camels is three fara'id and a third of a farida.\"","aql kept; 'fara'id' (sing. farida) kept transliterated; 'anmula' rendered 'finger joint'; 'a-'iraqi anta' translated literally"],"1589":["Yahya related to me from Malik, from Ibn Shihab, from Said ibn al-Musayyab and Abu Salama ibn Abd ar-Rahman, from Abu Hurayra, that the Messenger of Allah, may Allah bless him and grant him peace, said, \"The injury caused by a beast is without liability, a well is without liability, a mine is without liability, and on rikaz there is the fifth.\"","'jubar' rendered 'without liability' (no compensation due); 'rikaz' kept (buried treasure / mineral find)"],"1595":["Yahya related to me from Malik, from Abu az-Zinad, from Sulayman ibn Yasar, that a sa'iba, whom one of the pilgrims had freed, killed the son of a man of Banu Ayidh. The Ayidhi, the father of the slain man, came to Umar ibn al-Khattab seeking the diya for his son. Umar said, \"There is no diya for him.\" The Ayidhi said, \"What if my son had killed him?\" Umar said, \"Then you would pay out his diya.\" He said, \"Then he is like the arqam: if he is left alone, he swallows, and if he is killed, he takes vengeance.\"","sa'iba kept (a freed slave with no wala); 'arqam' kept (a kind of snake); last line's speaker is the Ayidhi and the proverb 'yalqam / yanqam' is rendered loosely; 'la diya lahu' = no diya is due for him"],"1598":["Yahya ibn Yahya related to me: Malik related to me from Ishaq ibn Abd Allah ibn Abi Talha al-Ansari, from Anas ibn Malik, that the Messenger of Allah, may Allah bless him and grant him peace, said, \"O Allah, bless them in their measure, and bless them in their sa and their mudd,\" meaning the people of Madina.",""],"1706":["He related to me from Malik, from Yahya ibn Said, that Umar ibn al-Khattab said, \"Beware of meat, for it has a craving like the craving for wine.\"","'darawa' rendered 'craving' (habituation / addictive hold)"],"1729":["He related to me from Malik that it reached him from Bukayr ibn Abd Allah ibn al-Ashajj, from Ibn Atiyya, that the Messenger of Allah, may Allah bless him and grant him peace, said, \"There is no contagion, no hama, and no safar, and let not one with a sick animal camp beside one with a healthy one, and let the one with a healthy animal camp wherever he wishes.\" They said, \"O Messenger of Allah, why is that?\" The Messenger of Allah, may Allah bless him and grant him peace, said, \"It is a harm.\"","hama and safar kept transliterated; 'Ibn Atiyya' as given; 'al-mumrid/al-musihh' rendered as owner of sick / healthy animals (implied)"],"1743":["He related to me from Malik, from Khubayb ibn Abd ar-Rahman al-Ansari, from Hafs ibn Asim, from Abu Said al-Khudri or from Abu Hurayra, that he said, \"The Messenger of Allah, may Allah bless him and grant him peace, said, 'Seven will be shaded by Allah in His shade on the day when there is no shade but His shade: a just leader, and a young man who grew up in the worship of Allah","Arabic text ends abruptly after the second of the seven; translation stops there too"],"1763":["Malik related to me from Safwan ibn Sulaym, from Ata ibn Yasar, that a man asked the Messenger of Allah, may Allah bless him and grant him peace, and said, \"O Messenger of Allah, should I ask permission to enter upon my mother?\" He said, \"Yes.\" The man said, \"I live with her in the house.\" The Messenger of Allah, may Allah bless him and grant him peace, said, \"Ask permission to enter upon her.\" The man said, \"I am her servant.\" The Messenger of Allah, may Allah bless him and grant him peace, said to him, \"Ask permission to enter upon her. Would you like to see her naked?\" He said, \"No.\" He said, \"Then ask permission to enter upon her.\"",""]},"bukhari":{"2624":["Ibrahim ibn Musa narrated to us: Hisham ibn Yusuf informed us that Ibn Juraij informed them, saying: Abdullah ibn Ubaydullah ibn Abi Mulaykah informed me that the sons of Suhayb, the freed slave of Ibn Jud'an, laid claim to two houses and a room, saying that the Messenger of Allah, may Allah bless him and grant him peace, had given that to Suhayb. Marwan said, \"Who testifies for you two on that?\" They said, \"Ibn Umar.\" So he called him, and he testified: \"The Messenger of Allah, may Allah bless him and grant him peace, gave Suhayb two houses and a room.\" So Marwan ruled in their favour on the strength of his testimony.",""]}};
 /* one note when the source dataset has no Arabic / English / Urdu text for an entry, with Google searches to find it elsewhere */
-const hGg=x=>"https://www.google.com/search?q="+encodeURIComponent(x);
 /* a link to search this hadith's Arabic words on Dorar (only when the card has Arabic) */
-const hDorA=h=>{const q=(h.text||"").trim()?dorarQuery(h.text):"";return q?` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 Search on Dorar ↗</a>`:""};
-const hGradeLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the grade: <a href="${hGg(hLabel(b,h.hadithnumber,h.arabicnumber)+" hadith grade darajah")}" target="_blank" rel="noopener">on Google ↗</a>${hDorA(h)}</p>`;
-const hTextLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the text: <a href="${hGg(hLabel(b,h.hadithnumber,h.arabicnumber)+" sunnah.com")}" target="_blank" rel="noopener">this hadith on Google ↗</a>${hDorA(h)}</p>`;
+const hDorA=h=>{const q=(h.text||"").trim()?dorarQuery(h.text):"";return q?` · <a href="${dorarURL(q)}" target="_blank" rel="noopener">🔎 Search on Dorar ↗</a>`:""};
+const hGradeLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the grade: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" hadith grade darajah")}" target="_blank" rel="noopener">on Google ↗</a>${hDorA(h)}</p>`;
+const hTextLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the text: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" sunnah.com")}" target="_blank" rel="noopener">this hadith on Google ↗</a>${hDorA(h)}</p>`;
 function hMissing(b,h,ex,ux,showEn,showUr,badEn,ai){const noAr=!(h.text||"").trim(),mEn=showEn&&!ex,mUr=showUr&&!ux;if(!noAr&&!mEn&&!mUr&&!ai)return "";
   const L=[noAr&&"Arabic",mEn&&!badEn&&"English",mUr&&"Urdu"].filter(Boolean),all=noAr&&(!showEn||mEn)&&(!showUr||mUr);
   let note=!L.length?"":all?"This entry has no text in the source dataset (hadith-api).":`The source dataset (hadith-api) has no ${L.join(" / ")} text for this entry.`;
   if(badEn)note=(note?note+" ":"")+"The English in the source dataset (hadith-api) for this entry belongs to a different passage, so it is hidden here.";
-  const bk=(HBOOKS[b]&&HBOOKS[b].name)||b,q=h.reference&&h.reference.book!=null?`${bk} book ${h.reference.book} hadith ${h.reference.hadith}`:`${bk} ${h.hadithnumber}`,g=x=>"https://www.google.com/search?q="+encodeURIComponent(x);
+  const bk=(HBOOKS[b]&&HBOOKS[b].name)||b,q=h.reference&&h.reference.book!=null?`${bk} book ${h.reference.book} hadith ${h.reference.hadith}`:`${bk} ${h.hadithnumber}`,g=googleURL;
   const lab=hLabel(b,h.hadithnumber,h.arabicnumber),qs=h.reference&&h.reference.book!=null?`${lab} or ${q}`:q,links=[];
   if(!noAr&&!ai){if(mEn)links.push(`<a href="${gTrUrl(h.text,"en")}" target="_blank" rel="noopener">English translation ↗</a>`);if(mUr)links.push(`<a href="${gTrUrl(h.text,"ur")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`)}
   else{links.push(`<a href="${g(qs)}" target="_blank" rel="noopener">this hadith ↗</a>`);if(showEn||!showUr)links.push(`<a href="${g(qs+" in english translation")}" target="_blank" rel="noopener">English translation ↗</a>`);if(showUr)links.push(`<a href="${g(qs+" in urdu translation")}" target="_blank" rel="noopener">اردو ترجمہ ↗</a>`);links.push(b==="malik"&&h.reference&&h.reference.book!=null?`<a href="https://sunnah.com/malik/${encodeURIComponent(h.reference.book)}/${encodeURIComponent(h.reference.hadith)}" target="_blank" rel="noopener">open on Sunnah.com ↗</a>`:`<a href="${g(q+" site:sunnah.com")}" target="_blank" rel="noopener">on sunnah.com ↗</a>`)}
   return `${note?`<p class="small hdnoar">${note}</p>`:""}<p class="small" style="margin:2px 0"><b>${escH(lab)}</b>${h.reference&&h.reference.book!=null?` or <b>${escH(q)}</b>`:""}</p><p class="small hdgs" style="margin:2px 0 8px">🌐 ${ai?"Check it on Google":"Search Google"}: ${links.join(" · ")}${h.arfill?"":hDorA(h)}</p>`}   /* a filled-Arabic card already shows hTextLinks (with the same Dorar link) */
 /* Qurʾān verse numbers like (3:77) inside an AI translation were put there by the AI (the Arabic has none): list them as links so they are disclosed and can be checked */
-function hQRefs(t){const r=[];(t||"").replace(/(?<![\d:.\/–-])([1-9]\d{0,2}):([1-9]\d{0,2})(?:[–-]([1-9]\d{0,2}))?(?![\d:])/g,(m,a,b)=>{const c=SURAHS[a-1]&&SURAHS[a-1][4];if(c&&a<=114&&+b<=c&&!r.some(x=>x[0]===m))r.push([m,a,b])});return r}
+function hQRefs(t){const r=[];(t||"").replace(QV_RE,(m,a,b)=>{const c=SURAHS[a-1]&&SURAHS[a-1][4];if(c&&a<=114&&+b<=c&&!r.some(x=>x[0]===m))r.push([m,a,b])});return r}
 function hQNoteAi(t){const r=hQRefs(t);return r.length?`<p class="small hdai">📖 The AI added the Qurʾān verse number${r.length>1?"s":""} ${r.map(x=>`<a class='reflink' href='#surah-${x[1]}-${x[2]}'>${x[0]}</a>`).join(", ")} to this translation; the Arabic does not give ${r.length>1?"them":"it"}. Tap to open the verse and check.</p>`:""}
 function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.grades)||[],gr=eg.concat(eg.length?[]:(h.grades||[])).filter(g=>String(g.grade||"").replace(/[-\s]/g,"")),snc=(c=>c&&c.k==="dispute"&&hDrBk(b,n)?{k:"backed",ag:[]}:c)(hSnCmp(gr,h.sn)),snx=!h.sn?"":snc.k==="backed"?`<br><br><b>⚠ sunnah.com differs:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}” (${escH(hSnWho(h.sn))} edition). The grade above is the one al-Albānī’s own ${hShBk(b,n)?(hArk(b,n)?"ruling printed in an edition of "+hArkN(b)+" (archive.org)":"book on Shamela"):"line on Dorar"} gives, so it is the one shown; sunnah.com’s is listed for information.`:snc.k==="only"?`<br><br><b>Source:</b> hadith-api has no grade for this hadith; this grade (“${escH(hSnG0(h.sn))}”) is shown on ${hSnLink(h.sn[1])} only.`:snc.k==="match"?`<br><br><b>✓ sunnah.com agrees:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”, in line with ${snc.ag.map(escH).join(" and ")}.`:snc.k==="close"?`<br><br><b>sunnah.com:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”, a little different from the hadith-api grade (for example ṣaḥīḥ against ḥasan).`:snc.k==="none"?`<br><br><b>sunnah.com:</b> ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}”.`:"";   /* a grade of "-" means no grade */
   const badEn=!!(HB_ENBAD[b]&&HB_ENBAD[b].has(n)),fix=(HB_ENFIX[b]||{})[n],en=t&&t.en,apiEn=en&&en.text&&en.text.trim()?hEnP(b,n,en.text.replace(/>br>/g," ")):"",pat=!!(HB_ENPATCH[b]||{})[n]   /* a stray ">br>" in Muslim 4601 (hadith-api issue #140) */,ex=fix?fix[0]:(!badEn&&apiEn?apiEn:""),ux=t&&t.ur&&t.ur.text&&t.ur.text.trim().length>5?t.ur.text:""   /* the dataset has a 4-letter placeholder instead of a translation in two Muwaṭṭaʾ entries: treat anything that short as missing */,showEn=HTR.en,showUr=HTR.ur&&HB_URDU.has(b),uai=!ux&&showUr?(HAIUR[b]||{})[n]:null;
   return `<article class="hd" id="${hId(n)}" data-an="${escH(h.arabicnumber==null?"":h.arabicnumber)}"><div class="hdtop"><span class="hdref">${escH(hLabel(b,n,h.arabicnumber))}${h.reference?` <span class="small">· book ${escH(h.reference.book)}, hadith ${escH(h.reference.hadith)}${b==="muslim"?` · library no. ${escH(n)}`:""}</span>`:""}</span><span><button class="bm" data-hbm="${b}|${n}">${bm?"★ Bookmarked":"☆ Bookmark"}</button><button class="bm" data-hnote="${b}|${n}">📝 ${bm&&bm.note?"Edit note":"Note"}</button><button class="bm" data-hdr aria-expanded="false">🔎 Dorar</button></span></div>
     ${hDarjah(b,n,gr.length?gr:(h.sn?[{name:"sunnah.com ("+hSnWho(h.sn)+")",grade:h.sn[0].replace(/['’]/g,"")}]:[]),snx)}${snc&&snc.k==="backed"?`<p class="small hdsn hdwarn"><b>⚠ sunnah.com shows a different grade.</b> ${hSnLink(h.sn[1])} shows <b>${escH(hSnG0(h.sn))}</b> (${escH(hSnWho(h.sn))} edition), while hadith-api gives ${gr.map(g=>`${escH(HG_NAME[g.name]||g.name)} <b>${escH(g.grade)}</b>`).join(" · ")}. Checked ${hShBk(b,n)?(hArk(b,n)?"in an edition of "+hArkN(b)+" that prints al-Albānī’s rulings (archive.org)":`in al-Albānī’s own ${b==="tirmidhi"?"Ḍaʿīf Sunan at-Tirmidhī":b==="abudawud"?"Ṣaḥīḥ / Ḍaʿīf Sunan Abī Dāwūd":"Ṣaḥīḥ / Ḍaʿīf Sunan an-Nasāʾī"} on Shamela`):"on Dorar"}: al-Albānī’s grade there is the same as hadith-api’s, so the grade above is the one shown. sunnah.com’s grade comes from a printed edition and can differ from the scholar’s own. Ask a scholar before relying on it.</p><p class="small" style="margin:2px 0 6px"><button class="bm" data-hdr aria-expanded="false">🔎 Check on Dorar</button></p>`:""}${snc&&(snc.k==="only"||(snc.k==="dispute"&&hDrNg(b,n)&&hDrNg(b,n)[3]))&&hDrNg(b,n)?(d=>`<p class="small hdsn${d[2]?"":" hdwarn"}"><b>${d[2]?"🔎 Checked against al-Albānī:":"⚠ Scholars differ:"}</b> al-Albānī’s grade in ${escH(d[1])}${d[3]?"":" (Dorar / Shamela)"} is <b>${escH(d[0])}</b>${d[2]?`, the same as ${hSnLink(h.sn[1])} (“${escH(hSnG0(h.sn))}”, ${escH(hSnWho(h.sn))} edition).${d[3]?" The gradings hadith-api records are listed above and do not match it.":""}`:`, while ${hSnLink(h.sn[1])} shows “${escH(hSnG0(h.sn))}” (${escH(hSnWho(h.sn))} edition). ${d[3]?"hadith-api’s own gradings are listed above; this app cannot tell which is right.":"hadith-api has no grade here."} Ask a scholar before relying on either.`}</p>`)(hDrNg(b,n)):""}${snc&&snc.k==="dispute"?`<p class="small hdsn hdwarn"><b>⚠ Graders differ.</b> hadith-api: ${gr.map(g=>`${escH(HG_NAME[g.name]||g.name)} <b>${escH(g.grade)}</b>`).join(" · ")}. ${hSnLink(h.sn[1])} shows <b>${escH(hSnG0(h.sn))}</b>, ${hSnWho(h.sn)==="Al-Albani"&&gr.some(g=>g.name==="Al-Albani")?`given there as al-Albānī’s own grade — so the two sources give different grades for the same scholar, and one of them may be wrong (hadith-api’s extracted grades have known mistakes, issues #32 and #139).`:`the ${escH(hSnWho(h.sn))} edition’s grading. ${gr.some(g=>g.name==="Zubair Ali Zai")?`It differs from every grade recorded in hadith-api, including Zubair ʿAlī Zaʾī’s, so the two sources conflict and this app cannot tell which is right (hadith-api’s extracted grades have known mistakes, issues #88 and #39, and a printed edition’s grade can differ from the scholar’s own).`:`It differs from every grade recorded in hadith-api; different scholars do grade a hadith differently (scholars’ ruling), and the app does not pick one.`}`} To see what each scholar said, tap <b>🔎 Dorar</b> (top of this card) or the button below, and ask a scholar before relying on it.</p><p class="small" style="margin:2px 0 6px"><button class="bm" data-hdr aria-expanded="false">🔎 Check on Dorar</button></p>`:""}${HQ_BOOKS.has(b)&&gr.some(g=>hGrQ(b,n,g))?`<p class="small hdgq hdwarn"><b>⚠ Check this grade.</b> A reader’s comparison with Turath found that al-Albānī’s grade here differs from the book (hadith-api issue #32).</p>${hGradeLinks(b,h)}`:""}${gr.length?`<details class="hdgrd"><summary>All gradings (${gr.length})</summary><p class="hdgr">${gr.map(g=>`<span>${escH(HG_NAME[g.name]||g.name)}: <b>${escH(g.grade)}</b>${hGrQ(b,n,g)?" ⚠":""}</span>`).join("")}</p>${HQ_BOOKS.has(b)?`<p class="small hdgq">${gr.some(g=>hGrQ(b,n,g))?"⚠ al-Albānī’s grade for this hadith is reported as different in the book (hadith-api issue #32). ":""}${hQNote(b)}</p>${hGradeLinks(b,h)}`:""}</details>`:""}
-    <div class="hdplay">${(h.text||"").trim()?`<button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>`:""}${showEn&&ex&&!fix?`<button class="bm" data-hsay="en">🔊 English</button>`:""}${showUr&&ux?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hset>⚙ Settings</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
-    ${(h.text||"").trim()?`<p class="hdar" lang="ar" dir="rtl">${escH(h.text)}</p>${h.arfill===2?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic comes from <b>sunnah.com only</b> (${hSnLink(h.arsn)}); it was added by program, matched by the hadith’s place between its neighbours — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:h.arfill?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic was added by program from the hadith-json dataset (Sunnah.com text), matched by book and hadith number${h.arsn?` — and <b>sunnah.com gives the same text</b> (${hSnLink(h.arsn)}), so the two sources agree`:""} — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:""}`:""}${showEn?(ex?`${fix?"":`<p class="hdtr" data-tl="en">${escH(ex)}</p>`}${pat&&!fix?`<p class="small hdai">✎ The narrator’s name in the dataset’s English was wrong here (hadith-api issue #155); it is corrected from the Arabic chain.</p>${hTextLinks(b,h)}`:""}${fix?`<details class="hdapi hdaid" data-ail="en"><summary>🤖 AI-written English translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0"><button class="bm" data-hsay="en">🔊 English</button></div><p class="hdtr" data-tl="en" data-ai='1'>${escH(ex)}</p><p class="small hdai">🤖 Translated from the Arabic by AI, not by a scholar — please verify.${fix[1]?` Translator’s note: ${escH(fix[1])}`:""}</p>${hQNoteAi(fix[0])}</details>${badEn&&apiEn?`<details class="hdapi"><summary>Show hadith-api translation</summary><p class="small" style="margin:4px 0">This English is what hadith-api has under this number, but it belongs to a different passage.</p><p class="hdapitx">${escH(apiEn)}</p></details>`:""}`:""}`:""):""}${showUr?(ux?`<p class="hdtr ur" data-tl="ur" lang="ur" dir="rtl">${escH(ux)}</p>`:uai?`<details class="hdapi hdaid" data-ail="ur"><summary>🤖 AI-written Urdu translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0"><button class="bm" data-hsay="ur">🔊 اردو</button></div><p class="hdtr ur" data-tl="ur" data-ai="1" lang="ur" dir="rtl">${escH(uai[0])}</p><p class="small hdai">🤖 Urdu translated from the Arabic by AI, not by a scholar — please verify.${uai[1]?` Translator’s note: ${escH(uai[1])}`:""}</p>${hQNoteAi(uai[0])}</details>`:""):""}${hMissing(b,h,ex,ux||(uai?uai[0]:""),showEn,showUr,badEn&&!fix,!!fix||!!uai)}
+    <div class="hdplay">${(h.text||"").trim()?`${sayBtn("ar")}<button class="bm" data-ptpractice>🧠 Practise</button>`:""}${showEn&&ex&&!fix?sayBtn("en"):""}${showUr&&ux?sayBtn("ur"):""}<button class="bm" data-hset>⚙ Settings</button><button class="bm" data-hshare="${b}|${n}">📤 Share</button></div>
+    ${(h.text||"").trim()?`<p class="hdar" lang="ar" dir="rtl">${escH(h.text)}</p>${h.arfill===2?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic comes from <b>sunnah.com only</b> (${hSnLink(h.arsn)}); it was added by program, matched by the hadith’s place between its neighbours — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:h.arfill?`<p class="small hdai">ⓘ hadith-api has no Arabic for this entry. This Arabic was added by program from the hadith-json dataset (Sunnah.com text), matched by book and hadith number${h.arsn?` — and <b>sunnah.com gives the same text</b> (${hSnLink(h.arsn)}), so the two sources agree`:""} — please verify it. Any translation shown is from hadith-api.</p>${hTextLinks(b,h)}`:""}`:""}${showEn?(ex?`${fix?"":`<p class="hdtr" data-tl="en">${escH(ex)}</p>`}${pat&&!fix?`<p class="small hdai">✎ The narrator’s name in the dataset’s English was wrong here (hadith-api issue #155); it is corrected from the Arabic chain.</p>${hTextLinks(b,h)}`:""}${fix?`<details class="hdapi hdaid" data-ail="en"><summary>🤖 AI-written English translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0">${sayBtn("en")}</div><p class="hdtr" data-tl="en" data-ai='1'>${escH(ex)}</p><p class="small hdai">🤖 Translated from the Arabic by AI, not by a scholar — please verify.${fix[1]?` Translator’s note: ${escH(fix[1])}`:""}</p>${hQNoteAi(fix[0])}</details>${badEn&&apiEn?`<details class="hdapi"><summary>Show hadith-api translation</summary><p class="small" style="margin:4px 0">This English is what hadith-api has under this number, but it belongs to a different passage.</p><p class="hdapitx">${escH(apiEn)}</p></details>`:""}`:""}`:""):""}${showUr?(ux?`<p class="hdtr ur" data-tl="ur" lang="ur" dir="rtl">${escH(ux)}</p>`:uai?`<details class="hdapi hdaid" data-ail="ur"><summary>🤖 AI-written Urdu translation (not by a scholar) — tap to show / hide</summary><div class="hdplay" style="margin:4px 0">${sayBtn("ur")}</div><p class="hdtr ur" data-tl="ur" data-ai="1" lang="ur" dir="rtl">${escH(uai[0])}</p><p class="small hdai">🤖 Urdu translated from the Arabic by AI, not by a scholar — please verify.${uai[1]?` Translator’s note: ${escH(uai[1])}`:""}</p>${hQNoteAi(uai[0])}</details>`:""):""}${hMissing(b,h,ex,ux||(uai?uai[0]:""),showEn,showUr,badEn&&!fix,!!fix||!!uai)}
     ${bm&&bm.note?`<p class="myNote">📝 ${escH(bm.note)}</p>`:""}</article>`}
 /* 🔤 Roman Urdu → Urdu script for smart search ("dene wala haath" → دینے والا ہاتھ). The SAME rules as
    scripts/roman_urdu.py (change both together; its --test phrases are checked equal in tests). Candidates come only from
@@ -998,56 +1146,105 @@ function ruConvert(text,idx){const ws=text.split(/\s+/).filter(Boolean),out=[],L
 const RU_MARK=new Set("hai hain ka ki ke se mein mai ko aur nahi nahin wala wale wali kar karo karna kiya kya tha thi ho hon ek ye yeh woh wo apne apni apna jab jis jo liye par na bhi sab kisi hota hoti hum tum mujhe uska uski unka unki dena dene lena lene gaya gayi diya liya raha rahi baad pehle saath sath kyun kyunke agar toh phir lekin magar koi kuch bohat bahut zyada ziada".split(" "));
 function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLowerCase().match(/[a-z]+/g)||[]);if(!w.length)return false;
   const m=w.filter(x=>RU_MARK.has(x)).length;return m>=2||(m>=1&&m/w.length>=0.2)}
+/* the parts both meaning-search pages share (✨ hadith = HSS, ✨ Qurʾān = QSS). S = the page's state plus what differs:
+   p id prefix · hist its history key · dir its index folder · mb index size · ixT name on the bar · files / pack the index ·
+   say(text, sub) status line · run · card(r, pre) → {ok, html} · bk(b) name of a book / sūrah */
+/* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
+function srRu(S){if(!S.ru)S.ru=fetch(S.dir+"ur-words.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{S.ru=null;return null});return S.ru}
+/* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
+async function srQuery(S,q){if(S.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await srRu(S);if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
+async function srRuShow(S){const e=$(S.p+"Ru"),q=($(S.p+"Q")||{value:""}).value.trim();if(!e)return;
+  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
+  if(S.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="${S.p}RuOn">turn Roman Urdu into Urdu</a>`;return}
+  const t=++S.ruT,{ur}=await srQuery(S,q);if(t!==S.ruT)return;
+  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:""}
+/* the index files, all from ONE versioned folder, so a phone never mixes two builds */
+function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker that held this index was stopped
+  if(!S.idx){S.wk=null;S.idx=(async()=>{const ac=S.ac=new AbortController(),G={n:{},t:performance.now()},F={};
+    S.say(S.ixSay,`Runs on your phone. The first time it downloads about ${S.mb} MB.`);
+    if(S===HSS)HSS.kwm=null;HSS.ixl=true;
+    try{await Promise.all(S.files.map(async f=>{const r=await fetch(S.dir+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");
+      const b=await (await dlRead(S.ixT,r,S.mb*1048576,G,f)).arrayBuffer();F[f.replace(".","_")]=/json$/.test(f)?JSON.parse(new TextDecoder().decode(b)):b}))}
+    finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}
+    const n=Object.values(F.ids_json).reduce((a,x)=>a+x.length,0),
+      m=await hssAsk({type:"index",ids:F.ids_json,n,len:F.len_bin,kwt:F.kw_txt,kwb:F.kw_bin,links:F.links_json,same:F.same_bin,...S.pack(F)},Object.values(F).filter(x=>x instanceof ArrayBuffer));
+    S.wk=HSS.w;if(m.type==="error")throw new Error(m.text);
+    try{const c=await caches.open("data-v1"),up=S.dir.replace(/[^/]+\/$/,"");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith(up)&&!p.startsWith(S.dir))c.delete(k)}}catch(e){} // drop an older index
+  })().catch(e=>{S.idx=null;throw e})}return S.idx}
+/* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
+function srHalt(){dlHide();HSS.mdl=false;[HSS,QSS].forEach(S=>{try{S.ac&&S.ac.abort()}catch(e){}});
+  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=QSS.idx=HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}))}
+DL.stop["smart search model"]=DL.stop["smart search index"]=DL.stop["Qurʾān search index"]=()=>{const S=[HSS,QSS].find(x=>x.busy);if(S)srStop(S);else srHalt()};   /* no search running = a download from Storage */
+function srStop(S){if(!S.busy)return;S.stopped=true;S.tok++;srHalt();srDone(S);S.say("Stopped. Tap Search to try again.")}
+function srCard(S){if(S.jov){S.jov=false;jovHide()}}
+function srDone(S){srCard(S);S.busy=false;const g=$(S.p+"Go");if(g)g.disabled=false}
+/* 🕘 search history: [{q, b (book / sūrah or ""), t (time)}], newest first, at most 50, one entry per text + book. Tapping one
+   fills the box and searches again; ✎ only copies it into the box; ✕ deletes one; “Clear history” deletes all (asks first). In Backup. */
+function srHist(S){const h=store.get(S.hist);return Array.isArray(h)?h:[]}
+function srHistAdd(S,q,b){const h=srHist(S).filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set(S.hist,h.slice(0,50))}
+function srHistHTML(S){const h=srHist(S);
+  return `<details class="hsshist" id="${S.p}H"${S.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(S.bk(x.b))+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="${S.p}HC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
+function srHistDraw(S){const e=$(S.p+"H");if(!e)return;S.histOpen=e.open;e.outerHTML=srHistHTML(S)}
+/* the box, the Roman Urdu line and the history; brings back the last results */
+function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
+  D.addEventListener("toggle",e=>{if(e.target.id===S.p+"H")S.histOpen=e.target.open},true);
+  D.addEventListener("click",e=>{const at=k=>{const b=e.target.closest(`[data-${k}]`);return b?+b.dataset[k]:null},put=i=>{const it=srHist(S)[i];if(!it)return false;q.value=it.q;const b=$(S.p+"B");if(b)b.value=it.b||"";ru();q.scrollIntoView({block:"center"});return true};
+    if(at("hhe")!=null){if(put(at("hhe"))){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(_){}S.say("Edit your words, then tap Search.")}return}
+    if(at("hh")!=null){if(put(at("hh")))S.run();return}
+    if(at("hhx")!=null){const h=srHist(S);h.splice(at("hhx"),1);store.set(S.hist,h);srHistDraw(S);return}
+    if(e.target.id===S.p+"HC")colAsk("Clear search history?","All "+srHist(S).length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set(S.hist,[]);srHistDraw(S)})});
+  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.run()}});
+  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(ru,250)});
+  $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();S.ruOff=a.id===S.p+"RuOff";ru()});
+  ru();if(S.res){const n=S.shown;S.shown=0;return srMore(S,n||10)}}
+/* one search: ask(Q) sends it and returns the worker's answer; tell(m, Q, words) = the line above the results */
+async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;
+  if(!q){S.say(o.empty);return}
+  if(S.busy)return;S.busy=true;S.stopped=false;S.text=q;S.only=only;const tok=++S.tok,go=$(S.p+"Go");if(go)go.disabled=true;
+  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S),/search/);
+  try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
+    S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
+    srCard(S);if(m.type==="error")throw new Error(m.text);
+    S.res=m.res;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
+    S.say(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+o.tell(m,S.miss.map(w=>"“"+w+"”").join(", "),S.miss.length>1?"s":""):"Nothing found.");
+    await srMore(S,10)}
+  catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}
+  finally{if(tok===S.tok)srDone(S)}}
+/* the next k result cards */
+async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;const tok=S.tok,from=S.shown,part=S.res.slice(from,from+k);S.shown=from+part.length;
+  const mb=$(S.p+"More");if(mb)mb.remove();
+  const html=await Promise.all(part.map(async(r,i)=>{const c=await S.card(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html}));
+  if(tok!==S.tok||!R.isConnected)return;
+  R.insertAdjacentHTML("beforeend",html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
+  if(S.after)S.after(R,fail)}
 /* ✨ Smart hadith search — find a hadith by its meaning. The multilingual-e5-small model (MIT; downloaded once from Hugging Face,
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
 const HSS_V="20261221b",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
-const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,got:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false};
-/* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
-function hssRu(){if(!HSS.ru)HSS.ru=fetch(`/data/hadith-emb/${HSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{HSS.ru=null;return null});return HSS.ru}
-/* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
-async function hssQuery(q){if(HSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await hssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
-async function hssRuShow(){const e=$("hssRu"),q=($("hssQ")||{value:""}).value.trim();if(!e)return;
-  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
-  if(HSS.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="hssRuOn">turn Roman Urdu into Urdu</a>`;return}
-  const t=++HSS.ruT,{ur}=await hssQuery(q);if(t!==HSS.ruT)return;
-  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="hssRuOff">search my words as typed</a>`:""}
+const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
+  p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
+  files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json"],pack:F=>({chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
+  say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {ok:c.ok,html:c.html+hssAlso(r)}},
+  after(R,fail){if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}};
 function hssWorker(){if(HSS.w)return HSS.w;
-  const w=new Worker(URL.createObjectURL(new Blob([$("js-hsearch").textContent],{type:"text/javascript"})));
-  w.onmessage=({data:m})=>{if(m.type==="progress"){HSS.mdl=m.got<m.total;if(m.total)dlShow("smart search model",{got:m.got,total:m.total,cached:!m.net});if(!HSS.mdl&&!HSS.ixl)dlHide();if(m.net)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`,"Only the first time. Stopping now means it starts again from the beginning next time.")}
+  const w=workerOf("js-hsearch");
+  w.onmessage=({data:m})=>{if(m.type==="progress"){HSS.mdl=m.got<m.total;if(m.total)dlShow("smart search model",m);if(!HSS.mdl&&!HSS.ixl)dlHide();if(!m.cached)hssSt(`Downloading the search model (once)… ${Math.round(m.got/1e6)} of ${Math.round(m.total/1e6)} MB`,"Only the first time. Stopping now means it starts again from the beginning next time.")}
     else if(m.type==="stage")hssSt(m.text,"Runs on your phone — nothing is uploaded.");
     else if(m.id&&HSS.cb[m.id]){if(!HSS.ixl)dlHide();const f=HSS.cb[m.id];delete HSS.cb[m.id];f(m)}
     else if(m.type==="error")hssSt("Smart search failed: "+m.text)};
   w.onerror=e=>{dlHide();hssSt("Smart search could not start on this browser.");Object.values(HSS.cb).forEach(f=>f({type:"error",text:"worker error"}));HSS.cb={};HSS.w=null;HSS.idx=null};
   return HSS.w=w}
 function hssAsk(msg,tr){return new Promise(res=>{const id=++HSS.q;HSS.cb[id]=res;hssWorker().postMessage({...msg,id},tr||[])})}
-function hssSt(t,sub){const e=$("hssSt");if(e)e.textContent=t;const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)se.textContent=t;if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");if(q)q.textContent=t;if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
-/* ■ Stop searching: ends the worker (model download, loading, searching) and any index download; nothing half-done is kept */
-/* the index files with a progress count, so the same download bar as the checker's can show it (only when it is slow, i.e. really downloading) */
-async function hssRead(r,f){if(!r.body||!r.body.getReader)return r.arrayBuffer();const rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;HSS.ixg[f]=got;
-    if(performance.now()-HSS.ixt>500){const g=Object.values(HSS.ixg).reduce((a,x)=>a+x,0);dlShow("smart search index",{got:g,total:Math.max(g,HSS_IXMB*1048576)})}}
-  const out=new Uint8Array(got);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out.buffer}
-function hssStop(){if(!HSS.busy)return;dlHide();HSS.stopped=true;HSS.tok++;try{HSS.ac&&HSS.ac.abort()}catch(e){}
-  if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));
-  HSS.jov=false;jovHide();HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false;hssSt("Stopped. Tap Search to try again.")}
+function hssSt(t,sub){ldSay($("hssSt"),t);const se=document.querySelector("[data-stg='hss'] .stmsg");if(se&&ST.dl.hss)ldSay(se,t);if(HSS.jov)jovText(t,sub);if(typeof QSS!=="undefined"&&QSS.busy){const q=$("qssSt");ldSay(q,t);if(QSS.jov&&!HSS.jov)jovText(t,sub)}} // also on the full-screen card while it shows
 /* “Ignore narrator names”: the matn-only keyword index (kwm.*, same versioned folder), fetched the first time the option is used */
 function hssKwm(){if(!HSS.kwm)HSS.kwm=(async()=>{hssSt("Loading the narrator-free word list…",`Once only: about ${HSS_KWMMB} MB.`);
-    const base=`/data/hadith-emb/${HSS_V}/`,g=async f=>{const r=await fetch(base+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return r.arrayBuffer()};
+    const g=async f=>{const r=await fetch(HSS.dir+f);if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");return r.arrayBuffer()};
     const [kwt,kwb]=await Promise.all([g("kwm.txt"),g("kwm.bin")]);const m=await hssAsk({type:"kwm",kwt,kwb},[kwt,kwb]);if(m.type==="error")throw new Error(m.text)})().catch(e=>{HSS.kwm=null;throw e});
   return HSS.kwm}
-/* the index: ids.json + one int8 file per language, all from ONE versioned folder, so a phone never mixes two builds */
-function hssIndex(){if(HSS.idx&&HSS.wk&&HSS.wk!==HSS.w)HSS.idx=null;if(!HSS.idx){HSS.wk=null;HSS.idx=(async()=>{const ac=HSS.ac=new AbortController(),base=`/data/hadith-emb/${HSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await hssRead(r,f);return bin?b:JSON.parse(new TextDecoder().decode(b))};
-    hssSt("Loading the search index…",`Runs on your phone. The first time it downloads about ${HSS_IXMB} MB.`);
-    HSS.kwm=null;HSS.ixg={};HSS.ixl=true;HSS.ixt=performance.now();let ixr;try{ixr=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("chain.bin",1),get("sahih.json")])}finally{HSS.ixl=false;if(!HSS.mdl)dlHide()}const [ids,ar,en,ur,len,kwt,kwb,links,same,chain,sahih]=ixr;
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",ids,n,len,kwt,kwb,links,same,chain,sahih,bins:{ar,en,ur}},[ar,en,ur,len,kwt,kwb,same,chain]);HSS.wk=HSS.w; // the worker that holds this index
-    if(m.type==="error")throw new Error(m.text);
-    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/hadith-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
-  })().catch(e=>{HSS.idx=null;throw e})}return HSS.idx}
 const hssNote=()=>`Describe the hadith in your own words (English, Urdu or Arabic) and the app lists the hadith whose meaning is closest. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; after that it also works offline. It finds hadith by meaning only, so it can miss one or rank it low: always read the hadith and its grading.`;
 /* ✨ smart search has its own page (#hadith-search); the library page links to it (hssLinkHTML) */
-const hssLinkHTML=()=>`<ul class="list hsslink"><li class="on"><a href="#hadith-search"><span class="badge">✨</span><span class="nm"><b>Find a hadith by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental${hssHist().length?" · 🕘 "+hssHist().length+" in history":""}</span></span></a></li></ul>`;
+const hssLinkHTML=()=>`<ul class="list hsslink"><li class="on"><a href="#hadith-search"><span class="badge">✨</span><span class="nm"><b>Find a hadith by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental${srHist(HSS).length?" · 🕘 "+srHist(HSS).length+" in history":""}</span></span></a></li></ul>`;
 function hssHTML(){return `<div class="panel hss" id="hssD"><div class="hssx"><button class="hzexpT" id="hssExpT" aria-expanded="false" aria-controls="hssExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button></div>
   <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Roman Urdu (“muskurana sadqa hai”) is turned into Urdu script first, using only words found in this app’s Urdu hadith (shown under the box, and you can switch it off); Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. Each result shows a 🎯 match score: how close it is to what you typed (meaning and shared words), not how authentic it is — the grading tells that. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The 🎯 score only says how close a hadith’s topic is to your words — not that a hadith says exactly what you typed (in a test with 100 made-up hadith-like sayings, a quarter found a hadith on the same topic scored 50 % or more), and never how authentic it is: it is the lower of a meaning part and a words part (a hadith must both say something close and use your key words), it weighs your specific words more than common ones, lists which of them are in the hadith, stays at “Related” or below when you type a word no hadith in the app has, and shows 📜 when your words stand in the hadith word for word (its wording, not just its meaning). “Ignore narrator names (stricter)” (being tested) counts only words in the hadith itself for “In it” and the 🎯 score: the chain of narrators is cut off by a rule, not by hand, so a name inside the hadith’s own story still counts, and a few chains are not cut. Your searches are kept in 🕘 Search history on this phone only (✎ edit one, ✕ delete one, or Clear history). The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p>
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="e.g. smiling at your brother is charity — or Roman Urdu: muskurana sadqa hai" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
@@ -1055,46 +1252,16 @@ function hssHTML(){return `<div class="panel hss" id="hssD"><div class="hssx"><b
   <label class="small hssstr"><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}><span class="hssstrT">Ignore narrator names (stricter)</span><span class="hssstrN">“In it” and the 🎯 score count only words in the hadith itself, not names in its chain of narrators. Being tested: about ${HSS_KWMMB} MB more to download once.</span></label>
   <label class="small hssstr"><input type="checkbox" id="hssBooks"${HSS.books?" checked":""}><span class="hssstrT">Bukhārī and Muslim first</span><span class="hssstrN">When the same hadith is in several books, show its copy in Ṣaḥīḥ al-Bukhārī, then Ṣaḥīḥ Muslim, then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ; the “also in” list follows the same order. Off: the copy whose wording is closest to your words.</span></label>
   <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo">Search</button></div>
-  <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p>${hssHistHTML()}<div id="hssR"></div></div>`}
-/* 🕘 search history: localStorage hss-hist = [{q, b (book or ""), t (time)}], newest first, at most 50, one entry per text+book.
-   Tapping one fills the box and searches again; ✎ only copies it into the box to edit; ✕ deletes one, “Clear history” deletes all (asks first). It travels with Backup. */
-function hssHist(){const h=store.get("hss-hist");return Array.isArray(h)?h:[]}
-function hssHistAdd(q,b){const h=hssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("hss-hist",h.slice(0,50))}
-function hssHistHTML(){const h=hssHist();
-  return `<details class="hsshist" id="hssH"${HSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(HB_LABEL[x.b]||x.b)+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="hssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
-function hssHistDraw(){const e=$("hssH");if(!e)return;HSS.histOpen=e.open;e.outerHTML=hssHistHTML()}
+  <p class="small" id="hssSt" role="status" aria-live="polite" style="margin:6px 0 0">${HSS.res?"":hssNote()}</p>${srHistHTML(HSS)}<div id="hssR"></div></div>`}
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
-function hssMount(){const q=$("hssQ");if(!q)return;
+function hssMount(){if(!$("hssQ"))return;
   $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});
   $("hssBooks").addEventListener("change",e=>{HSS.books=e.target.checked;store.set("hss-books",HSS.books)});
-  $("hssD").addEventListener("toggle",e=>{if(e.target.id==="hssH")HSS.histOpen=e.target.open},true);
-  $("hssD").addEventListener("click",e=>{const o=e.target.closest("[data-hh]"),x=e.target.closest("[data-hhx]"),ed=e.target.closest("[data-hhe]");
-    if(ed){const it=hssHist()[+ed.dataset.hhe];if(!it)return;q.value=it.q;const b=$("hssB");if(b)b.value=it.b||"";hssRuShow();q.scrollIntoView({block:"center"});q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(_){}hssSt("Edit your words, then tap Search.");return} // ✎ edit: copy to the box, no search
-    if(o){const it=hssHist()[+o.dataset.hh];if(!it)return;q.value=it.q;const b=$("hssB");if(b)b.value=it.b||"";hssRuShow();q.scrollIntoView({block:"center"});hssRun();return}
-    if(x){const h=hssHist();h.splice(+x.dataset.hhx,1);store.set("hss-hist",h);hssHistDraw();return}
-    if(e.target.id==="hssHC")colAsk("Clear search history?","All "+hssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("hss-hist",[]);hssHistDraw()})});
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();hssRun()}});
-  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(hssRuShow,250)});
-  $("hssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();HSS.ruOff=a.id==="hssRuOff";hssRuShow()});
-  hssRuShow();
-  if(HSS.res){const n=HSS.shown;HSS.shown=0;return hssMore(n||10)}}
-async function hssRun(){const q=($("hssQ")||{value:""}).value.trim(),only=($("hssB")||{value:""}).value;
-  if(!q){hssSt("Type a few words you remember of the hadith first.");return}
-  if(HSS.busy)return;HSS.busy=true;HSS.stopped=false;HSS.text=q;HSS.only=only;const tok=++HSS.tok,go=$("hssGo");if(go)go.disabled=true;
-  HSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching hadith");jovStopBtn("■ Stop searching",hssStop);
-  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-    $("hssR").innerHTML="";const Q=await hssQuery(q);await hssIndex();hssSt("Searching…");
-    hssSt("Searching…","Comparing with every hadith in the app.");
-    const strict=!!HSS.strict;if(strict)await hssKwm();
-    const m=await hssAsk({type:"search",q:Q.q,k:60,only:only?[only]:null,strict,books:!!HSS.books});if(tok!==HSS.tok)return;
-    HSS.jov=false;jovHide();
-    if(m.type==="error")throw new Error(m.text);
-    HSS.res=m.res;HSS.miss=m.miss||[];HSS.qq=Q.q;HSS.shown=0;hssHistAdd(q,only);hssHistDraw();const ms=(m.miss||[]).map(w=>"“"+w+"”").join(", ");
-    const nr=strict&&m.nar&&m.nar.length?`Left out as narrator names (found only in chains of narrators): ${m.nar.map(w=>"“"+w+"”").join(", ")}. `:"";
-    hssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(strict?"Ignoring narrator names. ":"")+nr+(ms?`No hadith in this app has the word${m.miss.length>1?"s":""} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close the topic is, not whether a hadith says your exact words: read the hadith before quoting it. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚).":"Nothing found.");
-    await hssMore(10)}
-  catch(e){if(HSS.stopped||tok!==HSS.tok)return;HSS.jov=false;jovHide();hssSt((navigator.onLine?"Smart search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
-  finally{if(tok===HSS.tok){if(HSS.jov){HSS.jov=false;jovHide()}HSS.busy=false;const g=$("hssGo");if(g)g.disabled=false}}}
+  return srMount(HSS)}
+function hssRun(){const strict=!!HSS.strict;return srRun(HSS,{aria:"Searching hadith",empty:"Type a few words you remember of the hadith first.",sub:"Comparing with every hadith in the app.",fail:"Smart search failed: ",
+  ask:async(q,only)=>{if(strict)await hssKwm();return hssAsk({type:"search",q,k:60,only,strict,books:!!HSS.books})},
+  tell:(m,ms,s)=>(strict?"Ignoring narrator names. ":"")+(strict&&m.nar&&m.nar.length?`Left out as narrator names (found only in chains of narrators): ${m.nar.map(w=>"“"+w+"”").join(", ")}. `:"")
+    +(ms?`No hadith in this app has the word${s} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close the topic is, not whether a hadith says your exact words: read the hadith before quoting it. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚)."})}
 /* results are the app's own hadith cards (hCard), loaded through the same chapter files as the reader, so corrections, gradings and warnings all show */
 /* 🎯 match score: how close a hadith is to what was typed, NOT how authentic it is. A scholar counts a hadith as a match
    when it says the same thing AND uses the key words, so the score is the LOWER of two parts:
@@ -1136,20 +1303,13 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
 function hssAlso(r){if(!r.also||!r.also.length)return "";
   return `<details class="hssalso" data-also='${escH(JSON.stringify(r.also))}'><summary><span class="hssat">📚 Read the same hadith in ${r.also.length} more place${r.also.length>1?"s":""}</span><span class="hssal">${(L=>L.map((l,i)=>escH((L.indexOf(l)!==L.lastIndexOf(l)?l+" (library no. "+r.also[i].n+")":l)+(r.also[i].ch?" (another chain)":""))).join(" · "))(r.also.map(x=>hLabel(x.b,x.n)))}</span><span class="hssago"><span class="hssgo1">▾ Tap to read them</span><span class="hssgo2">▴ Hide</span></span></summary><p class="small">Each opens with its own chain and its own grading — gradings can differ between books. “Another chain” = an entry that only gives a further chain for this hadith (“with the same chain / like it”), as the book itself places it after the hadith.</p><div class="hssalsoB"></div></details>`}
 document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&d.classList.contains("hssalso"))||!d.open||d.dataset.done)return;d.dataset.done=1;
-  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.textContent="Loading…";
+  const B=d.querySelector(".hssalsoB"),L=JSON.parse(d.dataset.also);B.innerHTML=ldLine("Loading…");
   const cs=await Promise.all(L.map(x=>hssCard(x,"")));B.innerHTML=cs.map(c=>c.html).join("");B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)},true);
 /* offline and a result's hadith isn't saved: say so, and offer the home page's offline card (the ← Back pill returns here, results kept) */
 function hssOffHTML(){const pwa=typeof isPWA==="function"&&isPWA();
   return `<p class="panel small hdwarn" id="hssOff">📶 You are offline, and some of these hadith aren’t saved on this phone. Connect to the internet to read them${pwa?`, or save the hadith for offline use once: <a class="reflink hssoffgo" href="#home">📥 Save hadith offline (home page)</a>`:" — saving hadith for offline use needs the installed app (Add to Home screen)."}</p>`}
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("a.hssoffgo")))return;
   let n=0;const go=()=>{const c=$("offl"),d=$("offD");if(location.hash==="#home"&&c&&!c.classList.contains("hide")){if(d)d.open=true;c.scrollIntoView({block:"center"});return}if(++n<15)setTimeout(go,100)};setTimeout(go,60)});
-async function hssMore(k){const R=$("hssR");if(!R||!HSS.res)return;let fail=0;const tok=HSS.tok,from=HSS.shown,part=HSS.res.slice(from,from+k);HSS.shown=from+part.length;
-  const mb=$("hssMore");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>{const c=await hssCard(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html+hssAlso(r)}));
-  if(tok!==HSS.tok||!R.isConnected)return;
-  if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());
-  R.insertAdjacentHTML("beforeend",html.join("")+(HSS.shown<HSS.res.length?`<button id="hssMore" class="hssmore">Show 10 more</button>`:""));
-  R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}
 /* ✨ Qurʾān meaning search (#quran-search): the same worker (js-hsearch), model and 🎯 score as the hadith search, with its own
    index /data/quran-emb/<QSS_V>/ (scripts/make_quran_emb.py: Arabic, Saheeh International, Junagarhi's Urdu and the al-Mukhtaṣar
    tafsīr as four meaning vectors per āyah; the words index uses the Arabic and the two translations only). Results are āyah cards
@@ -1159,85 +1319,37 @@ const QSS_V="20261221d",QSS_IXMB=11,QSS_KWW=0.1;
    test (review/quran-search.md) the right āyah shows ≥ 75 in 316 / 524 (was 336) and a made-up claim in 1 / 100 (was 7);
    it changes only the number shown, never the order */
 const QSS_PM=[0.03,0.04];
-const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false};
-function qssRu(){if(!QSS.ru)QSS.ru=fetch(`/data/quran-emb/${QSS_V}/ur-words.txt`).then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{QSS.ru=null;return null});return QSS.ru}
-async function qssQuery(q){if(QSS.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await qssRu();if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
-async function qssRuShow(){const e=$("qssRu"),q=($("qssQ")||{value:""}).value.trim();if(!e)return;
-  if(!q||!ruIsRoman(q)){e.innerHTML="";return}
-  if(QSS.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="qssRuOn">turn Roman Urdu into Urdu</a>`;return}
-  const t=++QSS.ruT,{ur}=await qssQuery(q);if(t!==QSS.ruT)return;
-  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="qssRuOff">search my words as typed</a>`:""}
-function qssSt(t,sub){const e=$("qssSt");if(e)e.textContent=t;if(QSS.jov)jovText(t,sub)}
-function qssIndex(){if(QSS.idx&&QSS.wk&&QSS.wk!==HSS.w)QSS.idx=null;if(!QSS.idx){QSS.wk=null;QSS.idx=(async()=>{const ac=QSS.ac=new AbortController(),base=`/data/quran-emb/${QSS_V}/`,get=async(f,bin)=>{const r=await fetch(base+f,{signal:ac.signal});if(!r.ok)throw new Error("index file "+f+" ("+r.status+")");const b=await r.arrayBuffer();return bin?b:JSON.parse(new TextDecoder().decode(b))};
-    qssSt("Loading the Qurʾān search index…",`Runs on your phone. The first time it downloads about ${QSS_IXMB} MB.`);
-    const [ids,ar,en,ur,tf,len,kwt,kwb,links,same,atx]=await Promise.all([get("ids.json"),get("ar.bin",1),get("en.bin",1),get("ur.bin",1),get("tf.bin",1),get("len.bin",1),get("kw.txt",1),get("kw.bin",1),get("links.json"),get("same.bin",1),get("ar.txt",1)]);
-    const n=Object.values(ids).reduce((a,x)=>a+x.length,0),m=await hssAsk({type:"index",name:"q",ids,n,len,kwt,kwb,links,same,artxt:new TextDecoder().decode(atx),bins:{ar,en,ur,tf}},[ar,en,ur,tf,len,kwt,kwb,same]);QSS.wk=HSS.w;
-    if(m.type==="error")throw new Error(m.text);
-    try{const c=await caches.open("data-v1");for(const k of await c.keys()){const p=new URL(k.url).pathname;if(p.startsWith("/data/quran-emb/")&&!p.startsWith(base))c.delete(k)}}catch(e){} // drop an older index
-  })().catch(e=>{QSS.idx=null;throw e})}return QSS.idx}
-function qssStop(){if(!QSS.busy)return;QSS.stopped=true;QSS.tok++;dlHide();try{QSS.ac&&QSS.ac.abort()}catch(e){}if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null;const cb=HSS.cb;HSS.cb={};Object.values(cb).forEach(f=>f({type:"error",text:"stopped"}));QSS.jov=false;jovHide();QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false;qssSt("Stopped. Tap Search to try again.")}
-function qssHist(){const h=store.get("qss-hist");return Array.isArray(h)?h:[]}
-function qssHistAdd(q,b){const h=qssHist().filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set("qss-hist",h.slice(0,50))}
-function qssHistHTML(){const h=qssHist();
-  return `<details class="hsshist" id="qssH"${QSS.histOpen?" open":""}><summary>🕘 Search history (${h.length})</summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-qh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(SURAHS[+x.b-1][1])+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-qhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-qhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="qssHC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
-function qssHistDraw(){const e=$("qssH");if(!e)return;QSS.histOpen=e.open;e.outerHTML=qssHistHTML()}
+const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:null,ruOff:false,ruT:0,histOpen:false,au:null,stopped:false,
+  p:"qss",hist:"qss-hist",dir:`/data/quran-emb/${QSS_V}/`,mb:QSS_IXMB,ixT:"Qurʾān search index",ixSay:"Loading the Qurʾān search index…",
+  files:["ids.json","ar.bin","en.bin","ur.bin","tf.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","ar.txt"],pack:F=>({name:"q",artxt:new TextDecoder().decode(F.ar_txt),bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin,tf:F.tf_bin}}),
+  say:(t,s)=>qssSt(t,s),run:()=>qssRun(),bk:b=>SURAHS[+b-1][1],card:(r,pre)=>qssCard(r,pre)};
+function qssSt(t,sub){ldSay($("qssSt"),t);if(QSS.jov)jovText(t,sub)}
 const qssNote=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 /* ⚙ Listen & translation settings on the search page: the same choices as the reader's full-sūrah menu (shared: LMODE, LANG,
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
 function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replace(/\s*\(default\)/,""):"Qari",tr=LANG==="en"?"English":"Urdu"+(UR_AU==="tts"?" (phone voice)":" (recording)");
   return "▶ Listen plays: "+(LMODE==="qari"?"🎙 "+q:LMODE==="tr"?tr+" translation":"🎙 "+q+", then the "+tr+" translation")+" · Urdu text: "+(UR_TR==="jl"?"Jalandhry":"Junagarhi")}
-function qssSettings(){qssPlayStop();const el=csOpen("Settings · āyah search",`<div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <div class="csr"><span>Translation audio</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu shown on the card. These settings are the same as the Quran reader’s.</p>
-   ${csQari()}`);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg,v=b.dataset.v;
-    if(g==="lm")setLmode(v);else if(g==="t")setLang(v);else if(g==="ua")setUrAu(v);else if(g==="ut"){setUrTr(v);qssRedraw()}
-    b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));qssLsUpd()});
-  csBindAudio(el);el.addEventListener("change",()=>setTimeout(qssLsUpd,0))}
+function qssSettings(){qssPlayStop();csBind(csOpen("Settings · āyah search",csAudio()),{after:g=>{if(g==="ut")qssRedraw();qssLsUpd()}})}
 function qssLsUpd(){const e=$("qssLs");if(e)e.textContent=qssLsTxt()}
-function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;qssMore(n||10)}
+function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;srMore(QSS,n||10)}
 function qssHTML(){return `<div class="panel hss" id="qssD"><div class="hssx"><span class="small">🧪 Experimental</span></div>
   <div class="row2 qsset"><button id="qssSet" type="button">⚙ Listen &amp; translation</button><span class="small" id="qssLs">${escH(qssLsTxt())}</span></div>
   <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
   <div class="small" id="qssRu" aria-live="polite"></div>
   <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo">Search</button></div>
-  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${qssHistHTML()}</div><div id="qssR"></div>`}
+  <p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${srHistHTML(QSS)}</div><div id="qssR"></div>`}
 function renderQss(){const V=$("toolView");V.innerHTML=`<a class="back" href="#quran">← Quran</a><h1 style="margin:8px 0 4px">✨ Find an āyah by its meaning</h1><p class="small" style="margin:0 0 8px">Type what you remember of an āyah, in English, Urdu, Roman Urdu or Arabic. Each result shows the āyah with its translation; tap “Open in reader” to read it in its sūrah.</p>${qssHTML()}`;
-  const q=$("qssQ");
-  $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;
-  q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();qssRun()}});
-  let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(qssRuShow,250)});
-  $("qssRu").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();QSS.ruOff=a.id==="qssRuOff";qssRuShow()});
-  $("qssD").addEventListener("toggle",e=>{if(e.target.id==="qssH")QSS.histOpen=e.target.open},true);
-  $("qssD").addEventListener("click",e=>{const o=e.target.closest("[data-qh]"),x=e.target.closest("[data-qhx]"),ed=e.target.closest("[data-qhe]");
-    const put=it=>{q.value=it.q;const b=$("qssB");if(b)b.value=it.b||"";qssRuShow();q.scrollIntoView({block:"center"})};
-    if(ed){const it=qssHist()[+ed.dataset.qhe];if(!it)return;put(it);q.focus();qssSt("Edit your words, then tap Search.");return}
-    if(o){const it=qssHist()[+o.dataset.qh];if(!it)return;put(it);qssRun();return}
-    if(x){const h=qssHist();h.splice(+x.dataset.qhx,1);store.set("qss-hist",h);qssHistDraw();return}
-    if(e.target.id==="qssHC")colAsk("Clear search history?","All "+qssHist().length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set("qss-hist",[]);qssHistDraw()})});
-  qssRuShow();if(QSS.res){const n=QSS.shown;QSS.shown=0;qssMore(n||10)}}
-async function qssRun(){const q=($("qssQ")||{value:""}).value.trim(),only=($("qssB")||{value:""}).value;
-  if(!q){qssSt("Type a few words you remember of the āyah first.");return}
-  if(QSS.busy)return;QSS.busy=true;QSS.stopped=false;QSS.text=q;QSS.only=only;const tok=++QSS.tok,go=$("qssGo");if(go)go.disabled=true;
-  QSS.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.","Searching the Qurʾān");jovStopBtn("■ Stop searching",qssStop);
-  try{try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-    $("qssR").innerHTML="";const Q=await qssQuery(q);if(tok!==QSS.tok)return;await qssIndex();if(tok!==QSS.tok)return;qssSt("Searching…","Comparing with every āyah of the Qurʾān.");
-    const m=await hssAsk({type:"search",ix:"q",q:Q.q,k:60,only:only?[only]:null,kww:QSS_KWW});if(tok!==QSS.tok)return;
-    QSS.jov=false;jovHide();if(m.type==="error")throw new Error(m.text);
-    QSS.res=m.res;QSS.miss=m.miss||[];QSS.qq=Q.q;QSS.shown=0;qssHistAdd(q,only);qssHistDraw();const ms=QSS.miss.map(w=>"“"+w+"”").join(", ");
-    qssSt(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+(ms?`No āyah has the word${QSS.miss.length>1?"s":""} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it.":"Nothing found.");
-    await qssMore(10)}
-  catch(e){if(QSS.stopped||tok!==QSS.tok)return;QSS.jov=false;jovHide();qssSt((navigator.onLine?"Qurʾān search failed: ":"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")+(navigator.onLine?String(e.message||e):""))}
-  finally{if(tok===QSS.tok){if(QSS.jov){QSS.jov=false;jovHide()}QSS.busy=false;const g=$("qssGo");if(g)g.disabled=false}}}
+  $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;srMount(QSS)}
+function qssRun(){return srRun(QSS,{aria:"Searching the Qurʾān",empty:"Type a few words you remember of the āyah first.",sub:"Comparing with every āyah of the Qurʾān.",fail:"Qurʾān search failed: ",
+  ask:(q,only)=>hssAsk({type:"search",ix:"q",q,k:60,only,kww:QSS_KWW}),
+  tell:(m,ms,s)=>(ms?`No āyah has the word${s} ${ms} in its Arabic or translation (check the spelling), so the results only come near your words. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close an āyah’s meaning is to your words, not that it says them exactly: read the āyah before quoting it."})}
 /* one āyah: Arabic (the app's own Qurʾān data, never typed), Saheeh International, Junagarhi; the sūrah file is the reader's own */
 /* the Urdu shown (and read by the phone voice) follows Settings → Urdu translation, shared with the reader (UR_TR); its name is shown */
-async function qssUr(s,a){if(UR_TR==="jl"){if(!URJL[s])try{const r=await fetch(`/data/ur-jalandhry/${s}.json`);if(r.ok)URJL[s]=await r.json()}catch(e){}
+async function qssUr(s,a){if(UR_TR==="jl"){await jlGet(s);
     if(URJL[s])return [URJL[s][a-1]||"","Fateh Muhammad Jalandhry"]}
   return [TR.ur[s]?TR.ur[s][a-1]:"","Muhammad Junagarhi"]}
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;const [ur,urN]=await qssUr(s,a);return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur,urN}}
-const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen">${escH(x.en)} <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen"><span>${escH(x.en)}</span> <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
 /* āyāt with (almost) the same Arabic (same.bin, e.g. 26:127 = 26:145 = 26:164) come as ONE card: the closest is shown, the
    others are listed here as links */
 function qssAlso(r){const A=(r.also||[]).filter(x=>!x.ch);if(!A.length)return "";
@@ -1246,36 +1358,29 @@ async function qssCard(r,pre){const s=+r.b,a=+r.n,nm=SURAHS[s-1][1],lk=`<a href=
   try{const x=await qssAyah(s,a),lz=hssLafz(QSS.qq||QSS.text,[x.ar,x.en,x.ur]);
     return {ok:1,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} · ${lk}${hssMatch(r,lz,QSS.miss,"ayah")}</p>${qssAlso(r)}<div class="qsc" data-s="${s}" data-a="${a}">${qssAyHTML(s,a,x)}<div class="qsact"><button data-qplay>▶ Listen</button>${SURAHS[s-1][4]>1?`<button data-qctx>Show the āyāt before and after</button>`:""}</div><div class="qsctx"></div></div>`}}
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}Sūrah ${escH(nm)} · ${s}:${a} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r,0,QSS.miss,"ayah")}</p>`}}}
-async function qssMore(k){const R=$("qssR");if(!R||!QSS.res)return;const tok=QSS.tok,from=QSS.shown,part=QSS.res.slice(from,from+k);QSS.shown=from+part.length;
-  const mb=$("qssMore");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>(await qssCard(r,`<b>${from+i+1}.</b> `)).html));
-  if(tok!==QSS.tok||!R.isConnected)return;
-  R.insertAdjacentHTML("beforeend",html.join("")+(QSS.shown<QSS.res.length?`<button id="qssMore" class="hssmore">Show 10 more</button>`:""))}
 /* ▶ Listen on a search card: as Settings → Listen plays says (Qari / Translation / Qari + translation), with the translation in the
    chosen language: English = Ibrahim Walk's recording; Urdu = Shamshad Ali Khan's recording, or the phone's Urdu voice reading the card's Urdu */
-async function qssListen(s,a,card){const tok=QSS.ptok,alive=()=>tok===QSS.ptok;
-  const urls=U=>new Promise(res=>{let i=0;const au=QSS.au=new Audio();const nx=async()=>{if(!alive())return res();if(i>=U.length)return res();let u=U[i++];
-      if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(!u||!alive())return nx()}
-      au.src=u;au.play().catch(()=>{})};au.onerror=nx;au.onended=()=>res();nx()});
-  const say=t=>new Promise(res=>{if(!t)return res();const u=new SpeechSynthesisUtterance(t),v=ttsVoice("ur");u.lang=v?v.lang:"ur-PK";if(v)u.voice=v;u.rate=0.95;u.onend=u.onerror=()=>res();QSS.tts=true;try{speechSynthesis.cancel()}catch(e){}speechSynthesis.speak(u)});
-  if(LMODE!=="tr")await urls(cpUrls(s,a));
-  if(!alive()||LMODE==="qari")return;
-  if(LANG==="ur"&&UR_AU==="tts"&&"speechSynthesis" in window&&ttsVoices("ur").length){const p=card.querySelector(".qsur");await say(p?p.firstChild.textContent.replace(/[()]/g," ").trim():"");QSS.tts=false;return}
-  await urls(trAudioUrls(a,s,LANG))}
-function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.au){QSS.au.pause();QSS.au=null}if(QSS.tts){QSS.tts=false;try{speechSynthesis.cancel()}catch(e){}}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
+function qssAu(){if(!QSS.au){QSS.au=new Audio();busyMedia(QSS.au,"Loading the recitation…",()=>[document.querySelector("#qssR [data-qplay].on")])}return QSS.au}
+async function qssListen(s,a,card){const tok=QSS.ptok,q=x=>card.querySelector(x),n=q(".qsurn"),el=()=>q(LANG==="ur"?".qsur":".qsen>span");
+  const step=f=>new Promise(res=>{QSS.stop=f(res)}),play=(us,o)=>step(done=>playUrls(qssAu(),us,{...o,done}));
+  if(LMODE!=="tr")await play(cpUrls(s,a),{el:()=>q(".qsar"),ar:true});
+  if(tok===QSS.ptok&&LMODE!=="qari"){if(urVoice())await step(done=>urSpeak((el()||{textContent:""}).textContent,el,done));
+    else await play(trAudioUrls(a,s,LANG),{el,same:LANG!=="ur"||!!n&&/Jalandhry/.test(n.textContent)})}
+  if(tok===QSS.ptok)QSS.stop=null}
+function qssPlayStop(){QSS.ptok=(QSS.ptok||0)+1;if(QSS.stop){const f=QSS.stop;QSS.stop=null;f()}document.querySelectorAll("[data-qplay].on").forEach(b=>{b.classList.remove("on");b.textContent="▶ Listen"})}
 document.addEventListener("click",async e=>{const t=e.target;if(!t.closest)return;
-  if(t.id==="qssMore"){qssMore(10);return}
+  if(t.id==="qssMore"){srMore(QSS,10);return}
   const pl=t.closest("[data-qplay]");
   if(pl){const on=pl.classList.contains("on");qssPlayStop();if(on)return;const c=pl.closest(".qsc");pl.classList.add("on");pl.textContent="■ Stop";
     qssListen(+c.dataset.s,+c.dataset.a,c).then(()=>{if(pl.classList.contains("on")){pl.classList.remove("on");pl.textContent="▶ Listen"}});return}
   const cx=t.closest("[data-qctx]");
   if(cx){const c=cx.closest(".qsc"),B=c.querySelector(".qsctx");if(B.innerHTML){B.innerHTML="";cx.textContent="Show the āyāt before and after";return}
-    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.textContent="Loading…";
+    const s=+c.dataset.s,a=+c.dataset.a,N=SURAHS[s-1][4];B.innerHTML=ldLine("Loading…");
     try{const P=a>1?await qssAyah(s,a-1):null,X=a<N?await qssAyah(s,a+1):null;
       B.innerHTML=(P?`<div class="qsnb"><p class="small"><b>Before:</b> ${s}:${a-1}</p>${qssAyHTML(s,a-1,P)}</div>`:"")+(X?`<div class="qsnb"><p class="small"><b>After:</b> ${s}:${a+1}</p>${qssAyHTML(s,a+1,X)}</div>`:"");cx.textContent="Hide the āyāt before and after"}
     catch(_){B.textContent=navigator.onLine?"Couldn’t load them, try again.":"Not saved on this phone."}}});
 addEventListener("hashchange",()=>{if(location.hash!=="#quran-search")qssPlayStop()});
-if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await qssIndex();const Q=await qssQuery(q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
+if(navigator.webdriver)window.qssTest=async(q,k,kww)=>{await srIndex(QSS);const Q=await srQuery(QSS,q),m=await hssAsk({type:"search",ix:"q",q:Q.q,k:k||20,kww:kww??QSS_KWW});return {ur:Q.ur,miss:m.miss,res:m.res}}; // tests only (scripts/quran search test set, t113)
 async function renderHadith(){arPrewarm();
   const B=$("hdBody"),HT=n=>`<div class="vt" role="group" aria-label="Hadith" style="margin:6px 0 10px"><button data-hgo="#hadith" aria-pressed="${n===0}">📚 Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">★ Bookmarks (${HBM.length})</button></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`<button class="back" data-hgo="#home">← Home</button><h1 style="margin:8px 0 4px">Hadith</h1>${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}
@@ -1333,7 +1438,7 @@ function tfHTML(i){return `<details class="tfs" data-tfi="${i}"><summary>📜 Hi
   ${tfSources().map(x=>`<details class="tfsec" data-tfk="${x.k}"><summary><b>${x.title}</b> <span class="small">· ${x.by}</span></summary><div class="tfo"></div></details>`).join("")}</div></details>`}
 function tfFmt(t,l){const rtl=l!=="en";return t.split(/\n{1,}/).map(p=>p.trim()).filter(Boolean).slice(0,400).map(p=>`<p${rtl?` dir="rtl" lang="${l}" class="${l==="ur"?"tfur":"tfar"}"`:""}>${escH(p)}</p>`).join("")}
 async function tfOpen(sec){const o=sec.querySelector(".tfo");if(o.dataset.done)return;const i=+sec.closest(".tfs").dataset.tfi,x=tfSources().find(z=>z.k===sec.dataset.tfk);if(!x)return;
-  o.innerHTML=`<p class="small">Loading…</p>`;
+  o.innerHTML=ldLine("Loading the tafsīr…");
   try{const t=await tfGet(x.slug,SUR,i+1);o.dataset.done="1";
     o.innerHTML=(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
   catch(e){o.innerHTML=`<p class="small">Couldn’t load — check your connection. <button class="bm tfretry">Retry</button></p>`}}
@@ -1364,8 +1469,7 @@ function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,
 const RD_ENV=new Map();
 function rdEnv(url){if(RD_ENV.has(url))return RD_ENV.get(url);
   const p=(async()=>{const r=await fetch(url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
-    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),n=Math.floor(x.length/F),e=new Float32Array(n);
-    for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=x[j]*x[j];e[i]=Math.sqrt(s/F)}
+    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),e=rmsOf(x,F);
     return {e,dt:F/buf.sampleRate}})();
   RD_ENV.set(url,p);p.catch(()=>RD_ENV.delete(url));return p}
 /* word edges: skip the silence at both ends, share the voiced part by word length (long vowels count more),
@@ -1410,16 +1514,14 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
   .replace(/صلى\s+الله\s+عليه\s+و\s?سلم/g,"صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ")
   .replace(/رض[ىي]\s+الله\s+عن(هما|هم|ها|ه)/g,(m,p)=>"رَضِيَ اللّٰهُ "+({"ه":"عَنْهُ","ها":"عَنْهَا","هما":"عَنْهُمَا","هم":"عَنْهُمْ"}[p]))
   .replace(/لَّهُمَّ/g,"لّٰهُمَّ").replace(/لَّه([ُِ]?)(?=[^ء-ْٰ]|$)/g,"لّٰه$1").replace(/(^|\s)ح(?=\s)/g,"$1")}
-function ttsChunks(tx,max){const out=[];let cur="";for(const p of tx.replace(/\s+/g," ").trim().split(/(?<=[.!?؟،,؛:۔])\s+/)){if((cur+" "+p).length>max&&cur){out.push(cur);cur=p}else cur=cur?cur+" "+p:p;
-  while(cur.length>max+40){let k=cur.lastIndexOf(" ",max);if(k<40)k=max;out.push(cur.slice(0,k));cur=cur.slice(k).trim()}}if(cur)out.push(cur);return out}
 /* a real recorded recitation of the duʿāʾ (when its wording matches the text shown exactly) */
-function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio());a.src=url;a.onended=()=>{if(tok===TTS.tok)ttsStop()};
-  a.onerror=()=>{if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");(ttsUsePiper()?piperSay:((b,c,e)=>phoneSay(b,c,"ar",e)))(btn,card,el)};
-  a.play().then(()=>{if(tok===TTS.tok){ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}}).catch(()=>a.onerror())}
+function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
+  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}),done:mine(ttsStop),
+    fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();try{TTS.au&&TTS.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";card.querySelector(".hdplay").after(el)}
-  if(html)el.innerHTML=m;else el.textContent=m;return el}
+  if(html)el.innerHTML=m;else ldSay(el,m);return el}
 function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");ldOn(btn);TTS.btn=btn}
 function hSay(btn){
   const same=TTS.btn===btn;ttsStop();if(same)return;
@@ -1449,14 +1551,17 @@ let arW=null,arWState="idle",arWWait=[],arWId=0,arWOn={},arWLast=0,arWDog=null,a
 function arWatch(){clearInterval(arWDog);arWDog=setInterval(()=>{if(arWState!=="loading"){clearInterval(arWDog);return}
   if(performance.now()-arWLast>(arWStage?90000:40000)){try{arW.terminate()}catch(e){}arW=null;arWState="idle";
     if(arWTries++<1){arWorker()}else{clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.rej(new Error("the voice took too long to load")))}}},3000)}
-function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  arW=new Worker(URL.createObjectURL(new Blob([document.getElementById("js-tts").textContent],{type:"text/javascript"})));arWState="loading";
+function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData();
+  arW=workerOf("js-tts");arWState="loading";
   arW.onmessage=({data:m})=>{const f=arWOn.fn;arWLast=performance.now();if(m.type==="stage")arWStage=m.text;if(m.type==="progress")dlShow("Arabic voice",m);else if(m.type==="ready"||m.type==="error"||m.type==="pcm")dlHide();
     if(m.type==="ready"){arWState="ready";arWTries=0;clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.res())}
     else if(m.type==="error"&&m.id==null){arWState="idle";arW.terminate();arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(m.message)))}
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
+  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
@@ -1476,33 +1581,18 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
-      if(el&&!/MB/.test(el.textContent))el.textContent=(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`},1000)}
-  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
+      if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
+  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,dlGone(e)?"Download stopped. The phone’s own voice is used now; you can choose the natural voice again under ⚙.":"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
-/* ⚙ Voice: choose the voice per language */
-function hVoicePanel(btn){const card=btn.closest(".hd");let p=card.querySelector(".hdvoice");if(p){p.remove();return}
-  const tl=card.querySelector("[data-hsay=ur]")?"ur":"en";
-  const opt=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  p=document.createElement("div");p.className="hdvoice";
-  p.innerHTML=`<label class="small">Arabic voice<select data-hvsel="ar">${opt("ar")}</select></label><label class="small">${TTS_NAMES[tl]} voice<select data-hvsel="${tl}">${opt(tl)}</select></label>
-    <p class="small">Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural. Missing Urdu? Android: Settings → Text-to-speech → Google Speech Services → install voice data → Urdu. iPhone: Settings → Accessibility → Spoken Content → Voices.</p>`;
-  card.querySelector(".hdplay").after(p);
-  p.querySelectorAll("[data-hvsel]").forEach(s=>s.onchange=()=>{store.set("tts-voice-"+s.dataset.hvsel,s.value);ttsStop();arPrewarm()})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 addEventListener("hashchange",ttsStop);
 document.addEventListener("click",e=>{const b=e.target.closest(".nzdk [data-hsay]");if(b){e.preventDefault();hSay(b)}});
 function hRefresh(id){const c=id&&$(id),off=c?c.getBoundingClientRect().top:0,y=scrollY;H_KEEP=1;
   renderHadith().then(()=>{H_KEEP=0;const n=id&&$(id);if(n)scrollBy(0,n.getBoundingClientRect().top-off);else scrollTo(0,y)},()=>{H_KEEP=0})}
-/* per-card settings (sheet): same controls as the page top, reachable from the card itself */
-function csOpen(title,rows){const old=$("csSheet");if(old)old.remove();
-  const el=document.createElement("div");el.id="csSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label",title);
-  el.innerHTML=`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`;
-  el.addEventListener("click",e=>{if(e.target===el||e.target.closest("[data-csx]"))el.remove()});
-  const esc=e=>{if(e.key==="Escape"||!el.isConnected){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);
-  document.body.appendChild(el);return el}
+/* the ONE settings sheet (#csSheet) and its rows. Every ⚙ in the app opens it with csOpen(title, rows); a row used on more than one
+   screen is written here once. csBind(el) makes all shared rows work. */
+function csOpen(title,rows,id="csSheet"){return popUp(id,title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
 function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
@@ -1513,7 +1603,25 @@ function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
   if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
   else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
-const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`)}</select></div>`;
+const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
+const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${qariOpts()}</select></div>`;
+const csRow=(label,ctl)=>`<div class="csr"><span>${label}</span>${ctl}</div>`;
+/* a tick box that mirrors a hidden one of the page (id = csc) */
+const csChk=(csc,label,on)=>`<label class="csr"><span>${label}</span><input type="checkbox" data-csc="${csc}"${(on===undefined?$(csc).checked:on)?" checked":""}></label>`;
+const csScript=()=>csRow("Script",csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT));
+/* 🔊 the audio panel: the same everywhere an āyah can be played (āyah by āyah, full surah, Muṣḥaf, āyah search); one set of choices */
+const csAudio=()=>csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE))+csQari()
+  +csRow("Translation",csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG))
+  +csRow("Urdu translation",csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR))
+  +csRow("Urdu translation audio",csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU))
+  +`<p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu translation chosen here. If this phone has no Urdu voice, the recording plays. These choices are the same in the reader, the Muṣḥaf and the āyah search.</p>`;
+/* card = keep this card in place on the screen while the page is redrawn; own = {group: fn} for the screen's own buttons; after(group) */
+function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmode,t:setLang,ut:setUrTr,ua:setUrAu,...own};csBindAudio(el);fsBind(el);
+  el.addEventListener("click",e=>{const b=e.target.closest(".vt button"),g=b&&b.parentNode.dataset.csg;if(!set[g])return;
+    if(fullOn&&(g==="t"||g==="ut"||g==="ua"))stopFull();
+    csKeep(card,()=>set[g](b.dataset.v));pressed(b.parentNode.querySelectorAll("button"),x=>x===b);after&&after(g)});
+  el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(c)csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))});after&&after("")})}
+/* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
 function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
   const el=csOpen(q?"Settings · qari":"Settings · audio",q?csQari()+`<p class="small">Qari recitations come from EveryAyah / Islamic Network.</p>`
     :csVoice(["ar"].concat(card.querySelector(".nzur")?["ur"]:[],["en"]))+(card.dataset.au?`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`:""));
@@ -1528,7 +1636,7 @@ function hSettings(btn){const card=btn.closest(".hd"),bk=(card.querySelector("[d
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
     if(b){el.remove();setLang(b.dataset.v);hRefresh(card.id);return}
     });
-  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}el.remove();hRefresh(card.id)}})}
+  el.addEventListener("change",e=>{if(e.target.dataset.hst){hTrSet(e.target.dataset.hst,e.target.checked);el.remove();hRefresh(card.id);try{offRefresh()}catch(_){}return}if(e.target.dataset.csg==="g"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER);el.remove();hRefresh(card.id)}})}
 $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
@@ -1544,10 +1652,10 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   const lg=t.closest("[data-htt]");if(lg){hTrSet(lg.dataset.htt,!HTR[lg.dataset.htt]);hRefresh();try{offRefresh()}catch(e){}return}
   if(t.id==="hdRetry"){renderHadith();return}
   if(t.id==="hssGo"){hssRun();return}
-  if(t.id==="hssMore"){hssMore(10);return}
+  if(t.id==="hssMore"){srMore(HSS,10);return}
   if(t.id==="hdGo"){const v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}location.hash=h;return}location.hash=`#hadith-${b}-${v}`;return}
   const hb=t.closest("[data-hbm]");if(hb){const [b,ns]=hb.dataset.hbm.split("|"),n=+ns,x=hbGet(b,n);
-    if(x){if(x.note&&!hb.dataset.sure){hb.dataset.sure=1;hb.textContent="Tap again — removes the note too";return}HBM=HBM.filter(y=>y!==x)}
+    if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
     saveHBM();hRefresh(hb.closest(".hd")&&hb.closest(".hd").id);return}
   const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd");let ed=card.querySelector(".hdnote");if(ed){ed.remove();return}
@@ -1559,7 +1667,7 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
     if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
   if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;try{localStorage.setItem("hadith-grader",JSON.stringify(HGRADER))}catch(_){}}});
+$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER)}});
 $("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}if(e.target.id==="hdN"&&e.key==="Enter")$("hdGo").click()});
 /* Qibla: great-circle direction from your location to the Kaʿbah, shown on a live compass */
 const KAABA=[21.422487,39.826206];
@@ -1588,11 +1696,8 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
   $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
-function qLocate(force){return new Promise(res=>{if(!navigator.geolocation){$("qMsg").textContent="This browser can’t give your location.";return res(false)}
-  $("qMsg").textContent="Finding your location…";const done=busyStart("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();const la=p.coords.latitude,lo=p.coords.longitude;store.set("qibla-loc",[la,lo,Date.now()]);qSetLoc(la,lo);if(!QB.got)$("qMsg").textContent="Location found.";res(true)},
-    e=>{done();$("qMsg").textContent=e.code===1?"Location permission was denied — allow location for this site in your browser settings, then tap 📍 again.":"Couldn’t get your location — check that location is on, then tap 📍 again.";res(false)},
-    {enableHighAccuracy:false,timeout:20000,maximumAge:force?0:6*3600e3})})}
+async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
+  qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
   if(typeof e.webkitCompassHeading==="number"&&!isNaN(e.webkitCompassHeading))h=e.webkitCompassHeading;
   else if((e.absolute||e.type==="deviceorientationabsolute")&&e.alpha!=null)h=(360-e.alpha)%360;
@@ -1646,7 +1751,7 @@ function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
   <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button><button data-nztab="att" aria-pressed="false">✅ Attendance</button></div>
   <a class="givebn nzmore" href="#dua-s-prayers"><span class="gvcup" aria-hidden="true">🕌</span><span><b>More prayers</b><small>12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah…</small></span><span aria-hidden="true">→</span></a>
   ${ntCardHTML()}
-  <div id="nzBody"><p class="small"><span class="spin"></span> Loading prayer times…</p></div>`;
+  <div id="nzBody">${ldPage("Loading prayer times…")}</div>`;
   ntBind();
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>nzTab(b.dataset.nztab));
   nzTab(NZ.tab||"times")}
@@ -1752,8 +1857,9 @@ async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.m
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
 function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
 async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
-async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
-  const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
+let ntSndAc=null;DL.stop["adhan sound"]=()=>{if(ntSndAc)ntSndAc.abort()};
+async function ntSndGet(x){ntSndAc=new AbortController();const r=await fetch(x[2],{signal:ntSndAc.signal});if(!r.ok)throw new Error("HTTP "+r.status);
+  let b;try{b=await dlRead("adhan sound",r,x[4]*1048576)}finally{dlHide()}if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
 async function ntSndPlay(label){ntSndStop();const b=await ntSndBlob();if(!b)return false;
   const u=URL.createObjectURL(b),a=new Audio(u);NT.au=a;NT.auU=u;a.onended=ntSndStop;a.onerror=ntSndStop;
@@ -1766,7 +1872,7 @@ function ntMaybeSound(it){const C=ntCfg();if(!C.snd||C.lead||!/^(fajr|dhuhr|asr|
 function ntSndSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 async function ntSndPaint(msg){const st=$("ntSndSt");if(!st)return;const C=ntCfg();let m=ntSndMeta();
   if(m&&!(await ntSndBlob())){store.set("nt-snd",null);m=null}
-  st.textContent=msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved.");
+  ldSay(st,msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved."));
   const pv=$("ntSndPv"),rm=$("ntSndRm");if(pv)pv.hidden=!m;if(rm)rm.hidden=!m}
 function ntSndHTML(C,dis){const m=ntSndMeta(),sel=C.snd||"";
   return `<div class="nth">Adhan sound</div>
@@ -1782,7 +1888,7 @@ function ntSndBind(card,redraw){const S=$("ntSnd"),F=$("ntSndF");if(!S)return;nt
     if(v==="c"){const m=ntSndMeta();if(!(m&&m.id==="c")){setC(ntCfg().snd);$("ntSndPick").hidden=false;ntSndPaint("Choose an audio file from your phone (up to 15 MB).");F.click();return}setC("c");redraw();return}
     const x=NT_SND.find(y=>"w:"+y[0]===v),m=ntSndMeta();if(m&&m.id===v){setC(v);redraw();return}
     S.disabled=true;ntSndPaint("Downloading "+x[1]+" (~"+x[4]+" MB)…");
-    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint("Could not download — check your internet and try again.")}};
+    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint(dlGone(e)?"Download stopped.":"Could not download — check your internet and try again.")}};
   const pick=$("ntSndPick");if(pick)pick.onclick=()=>F.click();
   F.onchange=async()=>{const f=F.files&&F.files[0];if(!f)return;
     if(!(f.type.startsWith("audio/")||/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name))){ntSndPaint("That is not an audio file.");return}
@@ -1813,7 +1919,7 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
   B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
   const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
   $("nzCF").onsubmit=async e=>{e.preventDefault();const q=$("nzCQ").value.trim(),R=$("nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
-    R.innerHTML=`<span class="spin"></span> Searching…`;
+    ldSay(R,"Searching…");
     try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name="+encodeURIComponent(q));if(!r.ok)throw 0;
       const L=((await r.json()).results||[]).filter(x=>x.timezone);if(!L.length){R.textContent="No city found — try another spelling.";return}
       R.innerHTML=L.map((x,i)=>`<button type="button" class="nzcb" data-i="${i}"><b>${escH(x.name)}</b> <span class="small">${escH([x.admin1,x.country].filter((v,k,a)=>v&&v!==x.name&&a.indexOf(v)===k).join(", "))}</span></button>`).join("");
@@ -1821,10 +1927,8 @@ function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
     catch(err){R.textContent=navigator.onLine===false?"You are offline. Turn on the internet to search for another city.":"Couldn’t search — check your internet connection and try again."}}}
 function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
-  $("nzLocB").onclick=()=>{const done=busyStart("Finding your location…");$("nzLocMsg").textContent="Finding your location…";
-    navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);redraw()},
-      e=>{done();$("nzLocMsg").textContent=e.code===1?"Location permission was denied — allow location for this site in your browser settings and try again.":"Couldn’t get your location — check that location is on and try again."},{timeout:20000,maximumAge:6*3600e3}):($("nzLocMsg").textContent="This browser can’t give your location.")}}
-function renderNamazTimes(){$("nzBody").innerHTML=`<p class="small"><span class="spin"></span> Loading prayer times…</p>`;
+  $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
+function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
   nzLoad().then(a=>{if(NZ.tab&&NZ.tab!=="times")return;NZ.a=a;nzDraw();clearInterval(NZ.timer);NZ.timer=setInterval(()=>{if(location.hash!=="#namaz"||NZ.tab!=="times"){clearInterval(NZ.timer);return}nzTick()},1000)})
     .catch(e=>{$("nzBody").innerHTML=`<p>Couldn’t load prayer times — check your connection. <button id="nzRetry">Retry</button></p>`;$("nzRetry").onclick=renderNamazTimes})}
@@ -1854,16 +1958,16 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
    <label style="margin-top:8px">Night (for midnight and the thirds) ends at<select id="nzNight"><option value="fajr"${S.night!=="sunrise"?" selected":""}>Fajr (default)</option><option value="sunrise"${S.night==="sunrise"?" selected":""}>Sunrise</option></select></label>
    <p style="margin:8px 0 4px"><b>Match your masjid</b> — add or remove minutes:</p>
    <div class="nzadj">${NZ_NAMES.map(([k,en])=>`<label>${en}<input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}"></label>`).join("")}</div>
-   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${(+S.hijri||0)===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}
-   <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button>`}</p>
+   <label style="margin-top:8px">Hijri date adjustment<select id="nzHj">${hjOpts()}</select></label>${hjGoogleHTML()}
+   <p style="margin:8px 0 0">${P.city?`Coordinates: ${P.lat.toFixed(3)}, ${P.lon.toFixed(3)}`:`Location: ${L?`${L[0].toFixed(3)}, ${L[1].toFixed(3)}`:"—"} <button class="bm" id="nzRelo">📍 Update</button> <span class="small" id="nzReloM" role="status"></span>`}</p>
    <p style="margin:6px 0 0">Times are calculated on your phone with adhan-js. Calculated times can differ from your masjid’s by a few minutes — use the adjustments above to match it.</p></details>
   <details class="panel small" id="nzMD"><summary><b>📅 This month’s timetable</b></summary><div id="nzMonth"></div></details>`;
   nzTick();refLinks($("nzEv"));refLinks($("nzFb"));nzPlaceBind(renderNamazTimes);document.querySelector(".nzset").addEventListener("toggle",e=>{NZ.setOpen=e.target.open});
-  $("nzMeth").onchange=e=>{const S=nzSet();S.method=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzNight").onchange=e=>{const S=nzSet();S.night=e.target.value;store.set("nz-set",S);nzDraw()};
-  $("nzHj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);nzDraw()};
-  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{const S=nzSet();S.adj=S.adj||{};S.adj[i.dataset.nzadj]=Math.max(-30,Math.min(30,+i.value||0));store.set("nz-set",S);nzDraw()});
-  const rl=$("nzRelo");if(rl)rl.onclick=()=>{const done=busyStart("Finding your location…");navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);nzDraw()},()=>done(),{timeout:20000,maximumAge:0})};
+  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);nzDraw()};
+  $("nzNight").onchange=e=>{nzPut("night",e.target.value);nzDraw()};
+  $("nzHj").onchange=e=>{nzPut("hijri",+e.target.value);nzDraw()};
+  document.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>{nzPut("adj",{...nzSet().adj,[i.dataset.nzadj]:Math.max(-30,Math.min(30,+i.value||0))});nzDraw()});
+  const rl=$("nzRelo");if(rl)rl.onclick=async()=>{const say=t=>{const m=$("nzReloM");ldSay(m,t)};if(await askLocation({say}))nzDraw()};
   $("nzMD").addEventListener("toggle",e=>{if(e.target.open)nzMonth()},{once:true})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
   for(let d=1;d<=n;d++){const dt=new Date(y,mo,d,12),t=nzTimes(dt);h+=`<tr${d===now.getDate()?' class="nzme"':""}><td>${d} ${dt.toLocaleDateString([], {weekday:"short"})}</td>${NZ_NAMES.map(x=>`<td>${nzT(t[x[0]]).replace(/\s?[AP]M$/i,"")}</td>`).join("")}</tr>`}
@@ -1901,7 +2005,7 @@ const NZ_EN={
 function nzGrade(k){const d=nzd()[k]||{},g=d.grades||[];if(!g.length)return "";const weak=g.some(x=>/da[ʿ']?if|daif/i.test(x)),ok=g.some(x=>/sahih|hasan/i.test(x));
   /* these grades were copied from hadith-api, whose Abū Dāwūd / Tirmidhī / Nasāʾī / Ibn Mājah gradings have known extraction mistakes (issues #32, #139, #65, #88, #39) */
   const q=/Abū Dāwūd|Tirmidhī|Nasā|Ibn Mājah/.test(String(d.ref||"")),dq=q?dorarQuery(d.ar||""):"";
-  return ` · <span class="small">${escH(g.filter(x=>/Albani|Zubair/.test(x)).join("; ")||g[0])}${weak&&ok?" · <b>scholars differ</b>":""}</span>`+(q?` · <span class="small nzgq">⚠ grades from hadith-api can be wrong (known mistakes) — check: <a href="${hGg(String(d.ref).split(";")[0]+" hadith grade darajah")}" target="_blank" rel="noopener">Google ↗</a>${dq?` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(dq)}" target="_blank" rel="noopener">🔎 Dorar ↗</a>`:""}</span>`:"")}
+  return ` · <span class="small">${escH(g.filter(x=>/Albani|Zubair/.test(x)).join("; ")||g[0])}${weak&&ok?" · <b>scholars differ</b>":""}</span>`+(q?` · <span class="small nzgq">⚠ grades from hadith-api can be wrong (known mistakes) — check: <a href="${googleURL(String(d.ref).split(";")[0]+" hadith grade darajah")}" target="_blank" rel="noopener">Google ↗</a>${dq?` · <a href="${dorarURL(dq)}" target="_blank" rel="noopener">🔎 Dorar ↗</a>`:""}</span>`:"")}
 /* the source line of a duʿāʾ: Qurʾān refs link to the āyah; a hadith that isn't in this app's data (Aḥmad, Ibn Ḥibbān, al-Ḥākim…) or a duʿāʾ with no hadith reference gets a Dorar search made from its own Arabic text */
 /* where Dorar (dorar.net, the Dorar as-Saniyyah hadith encyclopedia) shows graders disagreeing, the card says so — only what Dorar shows, as read from its result pages in December 2026 */
 const NZ_DIFF={
@@ -1913,13 +2017,13 @@ const NZ_DIFF={
  ru_shayatin:"Dorar shows this as Aḥmad 15461 — numbering differs by edition (this app: 15460). Shuʿayb al-Arnaʾūṭ: ḍaʿīf. al-Albānī: ḍaʿīf for the narration of Khālid ibn al-Walīd. Ibn Ḥajar: some weakness. al-Albānī: ṣaḥīḥ for this narration (aṣ-Ṣaḥīḥah 840, as cited above).",
  im_shirk:"Dorar shows 25 results (in its second tab). al-Albānī: ṣaḥīḥ for Maʿqil ibn Yasār (Ṣaḥīḥ al-Adab al-Mufrad 551) and ṣaḥīḥ for Abū Bakr’s narration (Ṣaḥīḥ al-Jāmiʿ 3731), but ḍaʿīf for the “three times” wording of Abū Bakr’s (Ḍaʿīf al-Jāmiʿ 3433). Shuʿayb al-Arnaʾūṭ: isnād ḍaʿīf (Takhrīj Musnad Abī Bakr 17, 18). al-Būṣīrī and Ibn Ḥajar: Layth ibn Abī Sulaym weak. al-Haythamī: ʿAmr ibn al-Ḥuṣayn matrūk. ad-Dāraquṭnī: lā yaṣiḥḥ. Ibn ʿUthaymīn: “I do not know this hadith” (Fatāwā Nūr ʿalā ad-Darb 2/535)."};
 const NZ_DORHINT="If this tab shows nothing, open Dorar’s second tab (for specialists).";
-function nzDorarURL(k){const q=dorarQuery((nzd()[k]||{}).ar||"");return q?"https://dorar.net/hadith/search?q="+encodeURIComponent(q):""}
+function nzDorarURL(k){const q=dorarQuery((nzd()[k]||{}).ar||"");return q?dorarURL(q):""}
 function nzDiffHTML(k){const t=NZ_DIFF[k];if(!t)return "";const u=nzDorarURL(k);
   return `<p class="small nzdiff"><b>⚖ Scholars differ</b> — ${escH(t)}${u?` <a class="reflink nzdor" href="${u}" target="_blank" rel="noopener">🔎 Check the gradings on Dorar ↗</a> <span class="nzdh">${NZ_DORHINT}</span>`:""}</p>`}
 function nzRefHTML(k,ref){ref=String(ref||"");const x=nzd()[k]||{};
   let h=escH(ref).replace(/Qurʾān (\d{1,3}):(\d{1,3})/g,(m,sr,a)=>`<a class="reflink" href="#surah-${sr}-${a}">${m}</a>`);
   const hd=/(al-Bukhārī|Muslim|Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah)\s\d/.test(ref),oth=/(Aḥmad|Ibn Ḥibbān|al-Ḥākim|aṭ-Ṭabarānī|Adab al-Mufrad|ad-Dārimī|al-Bayhaqī|Sunan al-Kubrā|ʿAmal al-Yawm|Ibn Khuzaymah|Mālik)/.test(ref),q=dorarQuery(x.ar||"");
-  if(q&&(!hd||oth)&&!NZ_DIFF[k]&&!(/Qurʾān/.test(ref)&&!hd&&!oth))h+=` · <a class="reflink nzdor" href="https://dorar.net/hadith/search?q=${encodeURIComponent(q)}" target="_blank" rel="noopener">${hd?"🔎 other sources on Dorar":/Qurʾān/.test(ref)?"🔎 Hadith on Dorar":"🔎 Find this hadith on Dorar"} ↗</a> <span class="nzdh">(${NZ_DORHINT})</span>${hd?"":` <span class="nzwarn">⚠ No hadith reference found in this app’s data — please verify at Dorar; we are not 100% sure.</span>`}`;
+  if(q&&(!hd||oth)&&!NZ_DIFF[k]&&!(/Qurʾān/.test(ref)&&!hd&&!oth))h+=` · <a class="reflink nzdor" href="${dorarURL(q)}" target="_blank" rel="noopener">${hd?"🔎 other sources on Dorar":/Qurʾān/.test(ref)?"🔎 Hadith on Dorar":"🔎 Find this hadith on Dorar"} ↗</a> <span class="nzdh">(${NZ_DORHINT})</span>${hd?"":` <span class="nzwarn">⚠ No hadith reference found in this app’s data — please verify at Dorar; we are not 100% sure.</span>`}`;
   return h}
 /* one count per duʿāʾ, shared by every card's “Tap to count” and the Tasbīḥ counter (opened from a card it starts at the card's count; coming back, the card shows the Tasbīḥ count). Kept for this visit (memory only). */
 const NZC={};
@@ -1928,7 +2032,7 @@ function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max
 addEventListener("hashchange",()=>setTimeout(nzcSync,0));
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
-   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button><button class="bm" data-hsay="ar">🔊 Arabic</button><button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?`<button class="bm" data-hsay="ur">🔊 اردو</button>`:""}<button class="bm" data-hsay="en">🔊 English</button><button class="bm" data-dset>⚙ Settings</button></div>
+   <div class="hdplay"><button class="bm" data-dshare="${k}">📤 Share</button>${sayBtn("ar")}<button class="bm" data-ptpractice>🧠 Practise</button>${x.ur?sayBtn("ur"):""}${sayBtn("en")}<button class="bm" data-dset>⚙ Settings</button></div>
    <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt${nzcGet(k,n)>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${nzcGet(k,n)}">Tap to count · <b>${nzcGet(k,n)}</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
@@ -2008,7 +2112,7 @@ function nzAfterHTML(){return nzLegend()+`<p class="small">Say these after the s
  ${nzDhikr("astaghfirullah",{n:3})}${nzDhikr("after1")}${nzDhikr("after2")}${nzDhikr("after3")}
  <div class="nzstep"><b>Tasbīḥ — 33 + 33 + 33, then one to make 100</b><p class="small">Whoever says these after every prayer, his sins are forgiven even if they are like the foam of the sea (Muslim 597).</p>
  ${["subhanallah","alhamdulillah","takbir"].map(k=>nzDhikr(k,{n:33,ref:"count: Muslim 597 · wording: Muslim 2137"})).join("")}${nzDhikr("after4",{note:"the 100th"})}</div>
- <div class="nzstep"><b>Āyat al-Kursī</b><p class="small">Whoever recites it after every obligatory prayer, nothing but death stands between him and Paradise — an-Nasāʾī (as-Sunan al-Kubrā), ṣaḥīḥ per al-Albānī (<a href="https://dorar.net/hadith/search?q=${encodeURIComponent("من قرأ آية الكرسي دبر كل صلاة مكتوبة")}" target="_blank" rel="noopener">verify on Dorar ↗</a>). ${nzQ(2,255,"Read Āyat al-Kursī")}</p></div>
+ <div class="nzstep"><b>Āyat al-Kursī</b><p class="small">Whoever recites it after every obligatory prayer, nothing but death stands between him and Paradise — an-Nasāʾī (as-Sunan al-Kubrā), ṣaḥīḥ per al-Albānī (<a href="${dorarURL("من قرأ آية الكرسي دبر كل صلاة مكتوبة")}" target="_blank" rel="noopener">verify on Dorar ↗</a>). ${nzQ(2,255,"Read Āyat al-Kursī")}</p></div>
  <div class="nzstep"><b>al-Muʿawwidhāt</b><p class="small">The Prophet ﷺ told ʿUqbah ibn ʿĀmir ؓ to recite them after every prayer (Abū Dāwūd 1523${nzGrade("muawwidhat")}). ${nzQ(112,0,"al-Ikhlāṣ")} · ${nzQ(113,0,"al-Falaq")} · ${nzQ(114,0,"an-Nās")}</p></div>
  ${nzDhikr("after5",{note:"the Prophet ﷺ told Muʿādh ؓ not to leave it after any prayer"})}${nzDhikr("af_tahlil10",{n:10,note:"Sunnah: ten times after Fajr, before speaking and while still sitting as in the prayer — ten good deeds are written, ten sins wiped out, ten degrees raised, and he is kept safe that day from every disliked thing and from Shayṭān (at-Tirmidhī 3474); and ten times after Maghrib — Allah sends guards to protect him from Shayṭān until morning, writes ten good deeds, wipes out ten sins, and it equals freeing ten believing slaves (at-Tirmidhī 3534)"})}${nzDhikr("me_ilm",{note:"after the salām of Fajr"})}${nzDhikr("af_ajirni",{n:7,note:"Sunnah: after Fajr and after Maghrib (Abū Dāwūd 5079); after the other prayers it is a suggestion"})}${nzDhikr("af_jannah3",{n:3,note:"Any time, not fixed to a prayer (at-Tirmidhī 2572: whoever asks Allah for Paradise three times, Paradise says “O Allah, admit him”) — shown here beside the Fajr and Maghrib duʿāʾ. The words are a Companion’s that the Prophet ﷺ approved (Abū Dāwūd 792: ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī)"})}<div class="nzstep"><b>More duʿāʾ you may add after the prayer</b><p class="small">Suggestions — the card of each says what the Sunnah is for it.</p>${nzDhikr("sb_jannah",{n:3,note:"Sunnah: asked in the prayer (Abū Dāwūd 792); ×3 for the reward of at-Tirmidhī 2572. After the prayer it is a suggestion"})}${nzDhikr("rm_qadr",{note:"Sunnah: Laylat al-Qadr (at-Tirmidhī 3513). After the prayer it is a suggestion"})}</div><div class="nzstep"><b>Innā lillāhi wa innā ilayhi rājiʿūn</b><p class="small">Meaning: we belong to Allah — ourselves and everything we have — and to Him we return (al-Baqarah 2:156). It is what the patient say when a calamity strikes, and Allah praises them (al-Baqarah 2:155–157); the full duʿāʾ the Prophet ﷺ taught is in Muslim 918 <a class="nzq" href="#dua-dif_musibah">🤲 When struck by a calamity</a>. Saying it after the prayer, as in the last sitting, is a suggestion of this app, not a reported Sunnah. ${nzQ(2,155,"al-Baqarah 2:155–157")}</p>${nzDhikr("inna_lillah",{nolink:1})}</div><div class="nzstep"><b>Pray for the believers too</b><p class="small">When a Muslim prays for his brother in his absence, the angel says “Āmīn, and for you the same” (Muslim 2732). So when you ask forgiveness for the believers, it is asked for you as well. <a class="nzq" href="#dua-s-ummah">🌍 More duʿāʾ for the Ummah</a></p>${nzDhikr("dt_jan2",{note:"for the living and the dead"})}</div>`}
 function nzTab(t){NZ.tab=t;document.querySelectorAll("#namazView .vt button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===["times","pray","after","att"].indexOf(t))));
@@ -2031,19 +2135,6 @@ Object.assign(NZ_EN,{
  adhan_after:"O Allah, Lord of this perfect call and of the prayer about to be established, grant Muhammad al-Wasīlah and excellence, and raise him to the praised station that You have promised him.",
  finger_53:"…and he formed (his right hand as when counting) fifty-three, and pointed with the index finger.",
  finger_ring:"…he closed two (fingers) and made a ring.",finger_move:"…and I saw him moving it, supplicating with it."});
-const DUA_CATS=[
- ["prayer-open","Opening the prayer","After the first takbīr, silently.",["open1","open2","open3"]],
- ["prayer-ruku","In rukūʿ","",["ruku1","ruku2","ruku3","ruku4"]],
- ["prayer-rise","Rising from rukūʿ","",["rise1","rise2","rise3","rise4"]],
- ["prayer-sujud","In sujūd","“The closest a slave is to his Lord is when he is prostrating, so supplicate much.” (Muslim 482)",["sujud1","ruku2","ruku3","sujud2","sujud3"]],
- ["prayer-between","Between the two sujūd","",["between","between2"]],
- ["prayer-tash","Tashahhud","",["tashahhud","salawat"]],
- ["prayer-end","After the tashahhud, before the salām","",["beforesalam","tash2","tash3","tash4","sb_jannah","inna_lillah"]],
- ["prayer-after","After the salām","",["astaghfirullah","after1","after2","after3","after4","after5"]],
- ["witr","Witr","",["witr_qunut","witr_after"]],
- ["wudu","Wuḍūʾ","",["wudu_after","wudu_after2"]],
- ["masjid","The masjid","Entering with the right foot and leaving with the left; these are said on entering and leaving.",["masjid_in","masjid_out"]],
- ["adhan","The adhān","Repeat what the muʾadhdhin says (al-Bukhārī 611), then:",["adhan_after"]]];
 const DUA_NOTE={ruku2:"said in rukūʿ and sujūd (al-Bukhārī 794)",ruku3:"said in rukūʿ and sujūd (Muslim 487)",adhan_after:"whoever says it will have the Prophet’s ﷺ intercession (al-Bukhārī 614)",
   wudu_after:"the eight gates of Paradise are opened for whoever says it",
   sb_jannah:"say it three times for the reward of at-Tirmidhī 2572 (Paradise says “O Allah, admit him”; the Fire says “O Allah, save him”). That hadith does not mention the prayer; the last sitting, after the ṣalāt on the Prophet ﷺ, is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
@@ -2051,7 +2142,6 @@ const DUA_NOTE={ruku2:"said in rukūʿ and sujūd (al-Bukhārī 794)",ruku3:"sai
   af_ajirni:"the Sunnah is to say it seven times after Fajr and after Maghrib (Abū Dāwūd 5079; gradings differ, see the card). Saying it in the last sitting is a suggestion — any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
   rm_qadr:"taught for Laylat al-Qadr (at-Tirmidhī 3513; gradings differ, see the card). Saying it in the last sitting, especially in the last ten nights of Ramaḍān, is a suggestion — any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",
   inna_lillah:"said when a calamity strikes (full duʿāʾ: Muslim 918). Saying it in the last sitting is this app’s suggestion, not a reported Sunnah of the prayer; any duʿāʾ may be asked there, as it is a time when duʿāʾ is answered (at-Tirmidhī 593; 3499 — scholars differ)",astaghfirullah:"three times"};
-function duaCat(k){const c=DUA_CATS.find(c=>c[3].includes(k));return c?c[0]:""}
 /* in a prayer step: “More duʿāʾ for this position” */
 function nzMore(ks,label){return `<details class="nzmore"><summary>➕ More duʿāʾ ${label||"for this position"} (${ks.length})</summary>${ks.map(k=>nzDhikr(k,{note:DUA_NOTE[k],link:1})).join("")}</details>`}
 /* diagrams (simple side views, facing the Qibla to the right) */
@@ -2238,16 +2328,16 @@ function dTitle(k){if(k.startsWith("s:")){const s=DSEC.find(x=>x.id===k.slice(2)
 function dSecOf(k){return DSEC.find(s=>s.items&&s.items.includes(k))}
 function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
   <div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button><button class="bm" data-dshare="q:${id}">📤 Share</button><button class="bm" data-dset>⚙ Settings</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>
-  <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
+  <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="${dorarURL(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
-    return `<p class="small" id="${id}">Loading the āyah text…</p>`}
+    return `<p class="small" id="${id}" role="status">${SPIN}Loading the āyah text…</p>`}
   let o="";for(const [s,a,b] of q.q)for(let i=a;i<=b;i++){const t=TEXTS[s][i-1];o+=`<p class="nzar" dir="rtl" lang="ar">${(SEGS[s]&&SEGS[s][i-1])?segHTML(SEGS[s][i-1]):escH(t.ar)} <span class="small">﴿${i}﴾</span></p><p class="nztl">${nzFmt(t.tr||"")}</p><p class="small">${escH((TR.en[s]||[])[i-1]||t.en||"")}</p><p class="small nzur" dir="rtl" lang="ur">${escH((TR.ur[s]||[])[i-1]||"")}</p>`}return o}
 function dCard(k,sec){if(k.startsWith("q:"))return dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
   let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);
   if(x.src==="hisn")h=h.replace('<p class="small nzref">','<p class="small nzref">Wording as in Ḥiṣn al-Muslim · ');
-  if(!x.grades||!x.grades.length){if(/al-Albānī \(|per al-Albānī/.test(x.ref)&&!/Muslim|al-Bukhārī/.test(x.ref))h=h.replace('</p><div','</p><div').replace(/(<p class="small nzref">[^]*?)(<\/p>)/,`$1 · <a href="https://dorar.net/hadith/search?q=${encodeURIComponent(x.ar.split(" ").slice(0,6).join(" "))}" target="_blank" rel="noopener">verify on Dorar ↗</a>$2`)}
+  if(!x.grades||!x.grades.length){if(/al-Albānī \(|per al-Albānī/.test(x.ref)&&!/Muslim|al-Bukhārī/.test(x.ref))h=h.replace('</p><div','</p><div').replace(/(<p class="small nzref">[^]*?)(<\/p>)/,`$1 · <a href="${dorarURL(x.ar.split(" ").slice(0,6).join(" "))}" target="_blank" rel="noopener">verify on Dorar ↗</a>$2`)}
   return h}
 const ICO={sujud:`<svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg>`};function emH(e){return e&&e.startsWith("svg:")?(ICO[e.slice(4)]||""):e}
 function renderDua(){const v=$("duaView"),h=location.hash;let m;
@@ -2269,33 +2359,36 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;dAudioBind(v);body();scrollTo(0,0)}
 /* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
-function dAudioHtml(){const o=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
-   <label class="small">Arabic duʿāʾ voice<select data-dvsel="ar">${o("ar")}</select></label>
-   <label class="small">Urdu voice<select data-dvsel="ur">${o("ur")}</select></label>
-   <label class="small">English voice<select data-dvsel="en">${o("en")}</select></label>
-   <label class="small">Qari for Quranic duʿāʾ<select data-dqsel>${$("rec").innerHTML}</select></label>
+function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
+   <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>
+   <label class="small">Urdu voice<select data-csv="ur">${ttsOpts("ur")}</select></label>
+   <label class="small">English voice<select data-csv="en">${ttsOpts("en")}</select></label>
+   <label class="small">Qari for Quranic duʿāʾ<select data-csq>${qariOpts()}</select></label>
    <p class="small">The natural voice is optional (one-time download). If it isn’t chosen or can’t load, your phone’s own voice is used. Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural.</p></details>`}
 function dAudioBind(root){const d=root.querySelector(".dAud");if(!d)return;
-  d.addEventListener("toggle",()=>{if(!d.open)return;const q=d.querySelector("[data-dqsel]");q.value=$("rec").value||"Alafasy_128kbps";d.querySelectorAll("[data-dvsel]").forEach(s=>{const l=s.dataset.dvsel;s.innerHTML=dAudioHtml().match(new RegExp('data-dvsel="'+l+'">([\\s\\S]*?)</select>'))[1]})});
-  d.addEventListener("change",e=>{const s=e.target;if(s.dataset.dvsel){store.set("tts-voice-"+s.dataset.dvsel,s.value);ttsStop();try{arPrewarm()}catch(_){}}
-    else if(s.hasAttribute("data-dqsel")){$("rec").value=s.value;store.set("fatiha-rec",s.value);try{dQuranStop()}catch(_){}}})}
+  d.addEventListener("toggle",()=>{if(!d.open)return;d.querySelector("[data-csq]").innerHTML=qariOpts();d.querySelectorAll("[data-csv]").forEach(s=>s.innerHTML=ttsOpts(s.dataset.csv))});csBindAudio(d)}
 /* Pillars of Islam: an explainer of the five pillars, each with its evidence from the Qurʾān and authentic Sunnah */
 const PIL=[{"id":"shahadah","n":"1","t":"Shahādah — the testimony of faith","ar":"الشهادة","what":"Lā ilāha illā Allāh, Muḥammadun rasūlu Allāh. It is the first pillar Islam is built on (al-Bukhārī 8); whoever dies knowing it enters Paradise (Muslim 26). It is said with the tongue, believed in the heart and lived by in action (consensus of Ahl as-Sunnah — IslamQA 358160).","pts":["Lā ilāha illā Allāh has two parts: a denial — no one has the right to be worshipped — and an affirmation — except Allah. Every act of worship (duʿāʾ, prayer, sacrifice, vows, reliance, fear and hope) is for Allah alone (al-Bayyinah 98:5).","Muḥammadun rasūlu Allāh means: believe what he ﷺ told, obey what he commanded, keep away from what he forbade, and worship Allah only in the way he taught (al-Ḥashr 59:7).","Scholars gather its conditions from the Qurʾān and Sunnah: knowledge, certainty, acceptance, submission, truthfulness, sincerity and love (IslamQA 9104, 12295).","Shirk — giving any worship to other than Allah — cancels it; Allah does not forgive shirk for one who dies upon it (an-Nisāʾ 4:48)."],"ev":["q:pq_shahadah","pl_shahadah"],"links":[["🧭 Names of Allah","#dua-s-names"]],"steps":[]},{"id":"salah","n":"2","t":"Ṣalāh — the five daily prayers","ar":"الصلاة","what":"The five prayers every day and night — the greatest pillar after the Shahādah and the dividing line between a person and disbelief (Muslim 82).","pts":["Obligatory on every Muslim who is sane and has reached puberty. Farḍ rakʿahs: Fajr 2, Ẓuhr 4, ʿAṣr 4, Maghrib 3, ʿIshāʾ 4. On a journey the four-rakʿah prayers are shortened to two (an-Nisāʾ 4:101).","Each prayer has its fixed time (an-Nisāʾ 4:103).","Conditions: purity with wuḍūʾ (al-Māʾidah 5:6), or tayammum when there is no water; a clean body, clothes and place; covering the ʿawrah; facing the qiblah; and the time having begun.","Pray as the Prophet ﷺ prayed (al-Bukhārī 631) — the “How to pray” page in this app follows al-Albānī’s Ṣifat Ṣalāt an-Nabī.","Men pray in congregation in the masjid; on Friday the Jumuʿah prayer replaces Ẓuhr (al-Jumuʿah 62:9)."],"ev":["q:pq_salah","pe_sallu","pl_salah"],"links":[["🕌 How to pray & prayer times","#namaz"],["🧭 Qibla","#qibla"]],"steps":[]},{"id":"zakah","n":"3","t":"Zakāh — the obligatory charity","ar":"الزكاة","what":"A fixed share of wealth given once a year to those Allah named. It purifies the wealth and the soul (at-Tawbah 9:103).","pts":["Due when your wealth reaches the niṣāb and a full lunar year passes over it. The niṣāb is the value of about 87.48 g of gold or 612.36 g of silver — the weights used in the calculator (Abū Dāwūd 1573 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).","Gold, silver, cash, savings and trade goods: 2.5% (one-fortieth). Crops: one-tenth if watered by rain or springs, one-twentieth if irrigated with effort (al-Bukhārī 1483). Livestock have their own fixed amounts.","Given to the eight named in at-Tawbah 9:60: the poor, the needy, those who collect it, those whose hearts are being drawn to Islam, freeing captives, those in debt, in the path of Allah, and the stranded traveller.","Withholding zakāh is a grave sin (at-Tawbah 9:34–35).","Zakāt al-Fiṭr is separate: one ṣāʿ of food for every Muslim, young and old, given before the ʿĪd prayer (al-Bukhārī 1503)."],"ev":["q:pq_zakah","pl_zakah","pe_ushr","q:pq_masarif"],"links":[["🪙 Zakat calculator","#zakat"]],"steps":[]},{"id":"sawm","n":"4","t":"Ṣawm — fasting Ramaḍān","ar":"الصوم","what":"Fasting every day of Ramaḍān from true dawn (Fajr) until sunset — leaving food, drink and marital relations for the sake of Allah, to attain taqwā (al-Baqarah 2:183).","pts":["Obligatory on every sane, adult Muslim who is resident and able. The sick and the traveller may break the fast and make up the days later (al-Baqarah 2:184–185). A woman in menses or post-natal bleeding does not fast and makes the days up — but not the prayers (Muslim 335).","The intention is made in the heart before Fajr for the obligatory fast (Abū Dāwūd 2454 — ṣaḥīḥ per al-Albānī; Zubair ʿAlī Zaʾī grades it ḍaʿīf). No spoken formula is reported.","Eat suḥūr — there is blessing in it — and break the fast as soon as the sun has set (al-Bukhārī 1923, 1957).","Fasting includes the tongue and limbs: leave lying, false speech and acting on it (al-Bukhārī 1903).","Whoever fasts Ramaḍān with faith, seeking reward, has his past sins forgiven (al-Bukhārī 38)."],"ev":["q:pq_sawm","pl_sawm","pe_suhur","pe_iftar","pe_zur","pe_qada","q:pq_rukhsah"],"links":[["🌙 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"steps":[]},{"id":"hajj","n":"5","t":"Ḥajj — pilgrimage to the House","ar":"الحج","what":"Pilgrimage to the Kaʿbah in Makkah in Dhul-Ḥijjah — obligatory once in a lifetime on whoever is able (Āl ʿImrān 3:97).","pts":["Obligatory once in a lifetime on every adult Muslim who is able: healthy, with provision beyond their needs and debts, and a safe route. More than once is voluntary (Muslim 1337).","A woman travels for Ḥajj with a maḥram (al-Bukhārī 1862).","Its pillars, as most scholars list them: iḥrām (entering the rites with intention); standing at ʿArafah on 9 Dhul-Ḥijjah — “Ḥajj is ʿArafah” (Abū Dāwūd 1949), whoever misses it misses the Ḥajj; ṭawāf al-ifāḍah; and saʿy between aṣ-Ṣafā and al-Marwah.","An accepted Ḥajj, free of obscenity and sin, returns a person like the day his mother bore him (al-Bukhārī 1521).","ʿUmrah — iḥrām, ṭawāf, saʿy and shaving or shortening the hair — can be done at any time of the year (al-Bukhārī 1775, 1782)."],"ev":["q:pq_hajj","pl_hajj","pe_arafah","pe_mahram","pl_hajj2"],"links":[["🕋 Ḥajj & ʿUmrah duʿāʾ","#dua-s-hajj"]],"steps":[]}];
+/* the numbered cards of every guide page (Pillars, Ḥajj, Ramaḍān, Prayers, Bidʿah, Shirk, Give). id = the DSEC section its evidence belongs to */
+const pilCards=(L,open)=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"${open?" open":""}><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
+     <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p>
+     ${p.orgs?`<div class="gvorgs">${p.orgs.map(([n,d,u])=>`<a class="gvorg" href="${u}" target="_blank" rel="noopener"><b>${escH(n)} ↗</b><small>${escH(d)}</small></a>`).join("")}</div>`:""}
+     ${p.steps&&p.steps.length?`<h3>Step by step</h3><ol class="pilsteps">${p.steps.map(x=>`<li>${escH(x)}</li>`).join("")}</ol>`:""}
+     ${p.pts&&p.pts.length?`<h3>Key points</h3><ul>${p.pts.map(x=>`<li>${escH(x)}</li>`).join("")}</ul>`:""}
+     ${p.ev.length?`<h3>Evidence</h3><div class="pilev" data-ev="${p.ev.join(",")}"></div>`:""}
+     ${p.links.length?`<div class="dlinks">${p.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}</div></details>`).join("");
+/* evidence is filled in when a card is opened; open = a card id or a piece of evidence to go to */
+function pilBind(v,L,id,open){const fill=d=>{const e=d.querySelector("[data-ev]");if(e&&!e.innerHTML){e.innerHTML=e.dataset.ev.split(",").map(k=>dCard(k,id)).join("");refLinks(e)}};
+  v.querySelectorAll("details.pil").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open)fill(d)});if(d.open)fill(d)});
+  dAudioBind(v);refLinks(v);if(id==="ramadan")darsLinks(v);
+  const p=open&&L.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
 function renderPillars(open){const v=$("duaView");
   v.innerHTML=`<div class="dhead"><a class="back" href="#home">← Home</a><h1>🏛️ Pillars of Islam</h1><p>Islam is built on five pillars (al-Bukhārī 8, Muslim 16). Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.</p></div>
    ${dAudioHtml()}
    <div class="pilev">${dCard("pe_jibril","pillars")}</div>
-   ${PIL.map(p=>`<details class="panel pil" id="pil-${p.id}"><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
-     <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p><h3>Key points</h3><ul>${p.pts.map(x=>`<li>${escH(x)}</li>`).join("")}</ul>
-     <h3>Evidence</h3><div class="pilev" data-ev="${p.ev.join(",")}"></div>
-     <div class="dlinks">${p.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div></div></details>`).join("")}
+   ${pilCards(PIL)}
    ${GIVEBN}<p class="small">Arabic of every hadith is copied by program from the hadith data, with its grading; āyāt play your chosen qari. The explanations are a summary — ask a scholar for detailed rulings.</p>`;
-  v.querySelectorAll("details.pil").forEach(d=>d.addEventListener("toggle",()=>{if(!d.open)return;const e=d.querySelector("[data-ev]");if(!e.innerHTML){e.innerHTML=e.dataset.ev.split(",").map(k=>dCard(k,"pillars")).join("");refLinks(e)}}));
-  dAudioBind(v);refLinks(v);
-  const p=open&&PIL.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
+  pilBind(v,PIL,"pillars",open)}
 /* Guide pages (Pillars, Ḥajj & ʿUmrah, Give): sections with explanation, steps, evidence cards and links */
 const PRAYERS={"id":"prayers","em":"🕌","t":"More prayers","back":["#namaz","← Namaz"],"intro":"Sunnah and special prayers proven from the Prophet ﷺ with authentic hadith — the 12 daily Sunnah, Witr, the night prayer, ʿĪd, Janāzah, eclipse, rain and more. Each has its method and its evidence; weak or invented prayers are listed at the end.","top":[],"secs":[{"pts":["Praying these at home is best (an-Nasāʾī 1599); Sunnah prayers are prayed two by two (Abū Dāwūd 1295).","If you miss the 2 before Fajr, you may pray them after Fajr or after sunrise (at-Tirmidhī 423 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).","Also from the Sunnah (not part of the 12): two rakʿahs before Maghrib (al-Bukhārī 1183), and four before ʿAṣr (Abū Dāwūd 1271 — ḥasan)."],"steps":["Fajr: 2 rakʿahs before — light and short (al-Bukhārī 1165). He ﷺ was most regular about them of all voluntary prayers (al-Bukhārī 1163).","Ẓuhr: 4 rakʿahs before (prayed two by two) and 2 after (at-Tirmidhī 415; al-Bukhārī 1182).","Maghrib: 2 after (at-Tirmidhī 415).","ʿIshāʾ: 2 after (at-Tirmidhī 415)."],"links":[],"id":"sunnah12","n":"1","t":"The 12 daily Sunnah (rawātib)","ar":"","what":"Twelve rakʿahs a day with the five prayers — a house in Paradise for whoever keeps them (at-Tirmidhī 415; Muslim 728).","ev":["op_12t","op_12","op_fajr2","op_zuhr4"]},{"pts":[],"steps":["Time: after ʿIshāʾ until Fajr. Best at the end of the night if you will wake; otherwise before sleeping (Muslim 755).","Pray 1, 3, 5 or more (Abū Dāwūd 1422). Three can be prayed as 2 + 1 with a salām after two (al-Bukhārī 991), or three together with one sitting at the end (scholars’ ruling — the report of this in an-Nasāʾī 1698 is graded shādh/ḍaʿīf).","Qunūt (optional): in the last rakʿah, before the rukūʿ (an-Nasāʾī 1699; Ibn Mājah 1182) or after it (scholars allow both), say the duʿāʾ the Prophet ﷺ taught al-Ḥasan (Abū Dāwūd 1425, below). Raising the hands is from the practice of the Companions (Companions’ practice).","After the salām say “Subḥāna l-maliki l-quddūs” three times, the third aloud (Abū Dāwūd 1430; an-Nasāʾī 1732)."],"links":[["🌙 Tahajjud duʿāʾ","#dua-s-tahajjud"]],"id":"witr","n":"2","t":"Witr","ar":"","what":"An odd number of rakʿahs that closes the night prayer (al-Bukhārī 998) — he ﷺ prayed it even on his mount while travelling (al-Bukhārī 1000).","ev":["op_witrlast","op_witr1","op_witrhaqq","witr_qunut","witr_after"]},{"pts":[],"steps":["Sleep, then wake in the night — the last third is best. Recite the last ten āyāt of Āl ʿImrān and make wuḍūʾ (al-Bukhārī 183; al-Bukhārī 1145).","Open with two short rakʿahs, then pray two by two, with long recitation and long rukūʿ and sujūd (Muslim 768; al-Bukhārī 990).","The Prophet’s ﷺ usual number was eleven rakʿahs, including witr (al-Bukhārī 1147); sometimes thirteen (al-Bukhārī 1138).","End with witr. If you fear sleeping through it, pray witr before sleeping (al-Bukhārī 998; Muslim 755)."],"links":[["🌙 Tahajjud duʿāʾ","#dua-s-tahajjud"]],"id":"tahajjud","n":"3","t":"Tahajjud — the night prayer","ar":"","what":"The best prayer after the obligatory ones. Allah descends in the last third of every night asking who will call on Him (Muslim 1163; al-Bukhārī 1145).","ev":["op_layl","op_mathna","op_11","wk_taarra","q:wk_imran","open6","open4","ms_nur"]},{"pts":[],"steps":["After ʿIshāʾ and its two Sunnah, pray two by two (al-Bukhārī 990).","Eleven rakʿahs, as ʿĀʾishah described: 8 two by two, then 3 witr — the practice of the Ahl al-Ḥadīth following this hadith (al-Bukhārī 1147).","Praying with the imam until he finishes is written as a whole night’s prayer (at-Tirmidhī 806 — ṣaḥīḥ)."],"links":[["🌙 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"id":"tarawih","n":"4","t":"Tarāwīḥ — qiyām in Ramaḍān","ar":"","what":"The night prayer of Ramaḍān, prayed in congregation in the masjid or at home (al-Bukhārī 2009, 1147; at-Tirmidhī 806).","ev":["op_qiyamram","op_11"]},{"pts":[],"steps":["Time: after the sun has risen well above the horizon until shortly before it reaches its zenith — the times of prohibition are at sunrise and at noon (Muslim 831); best when the sun is hot (Muslim 748).","Pray at least 2 rakʿahs (Muslim 720); he ﷺ prayed four and more (Muslim 719) and eight on the day of the Conquest (al-Bukhārī 1176)."],"links":[],"id":"duha","n":"5","t":"Ḍuḥā (Ishrāq / Chāsht)","ar":"","what":"The forenoon prayer — it is charity for every joint of your body. Its late time is “the prayer of the awwābīn” (Muslim 720, 748).","ev":["op_sulama","op_wasiyyah","op_awwabin"]},{"pts":[],"steps":["On entering the masjid, pray two rakʿahs before you sit — even during the Friday khuṭbah (keep them short) (al-Bukhārī 444; Muslim 875).","After wuḍūʾ, pray two rakʿahs with focus — your past sins are forgiven (al-Bukhārī 159)."],"links":[],"id":"masjid","n":"6","t":"Taḥiyyat al-Masjid and two rakʿahs after wuḍūʾ","ar":"","what":"Two rakʿahs to greet the masjid before sitting, and two after making wuḍūʾ (al-Bukhārī 444, 159).","ev":["op_tahiyyah","op_wudu2","op_jumtah","masjid_in","ms_in2","masjid_out"]},{"pts":[],"steps":["Pray two rakʿahs other than the obligatory prayer (al-Bukhārī 1166).","After the two rakʿahs, say the duʿāʾ of istikhārah, naming your matter where it says “this matter” (al-Bukhārī 1166).","Then go ahead with what seems best; it can be repeated. No dream is needed (IslamQA 5882, 72255)."],"links":[],"id":"istikharah","n":"7","t":"Ṣalāt al-Istikhārah","ar":"","what":"Asking Allah to choose for you in any permissible decision (al-Bukhārī 1166).","ev":["istikharah"]},{"pts":[],"steps":["Make wuḍūʾ well, pray two rakʿahs, then ask Allah’s forgiveness (Abū Dāwūd 1521). True repentance: regret — “regret is repentance” (Ibn Mājah 4252) — leaving the sin, resolving not to return (at-Taḥrīm 66:8), and returning any right you took (al-Bukhārī 6534)."],"links":[["🤲 Istighfār","#dua-s-istighfar"]],"id":"tawbah","n":"8","t":"Ṣalāt at-Tawbah — after a sin","ar":"","what":"Two rakʿahs of repentance (Abū Dāwūd 1521).","ev":["op_tawbah","me_sayyid","tash2","sujud3"]},{"pts":[],"steps":["Take a bath, wear your best clothes and perfume (men), and go early (al-Bukhārī 877, 883).","Pray what you can on arrival (at least two rakʿahs), then listen quietly to the khuṭbah (al-Bukhārī 883; Muslim 875).","Pray two rakʿahs with the imam (an-Nasāʾī 1420).","After it pray four rakʿahs in the masjid, or two at home (Muslim 881; al-Bukhārī 937)."],"links":[],"id":"jumuah","n":"9","t":"Jumuʿah","ar":"","what":"Two rakʿahs after the khuṭbah, in place of Ẓuhr — obligatory on men (al-Jumuʿah 62:9).","ev":["op_ghusl","op_jumtah","op_jumafter","salawat"]},{"pts":[],"steps":["ʿĪd al-Fiṭr: eat an odd number of dates before going out. ʿĪd al-Aḍḥā: eat after the prayer, from your sacrifice (al-Bukhārī 953; at-Tirmidhī 542).","Go to the open prayer ground (ʿĪdgāh) (al-Bukhārī 956); women and girls also attend (al-Bukhārī 974). Saying the takbīr on the way is from the Companions (Companions’ practice).","First rakʿah: the opening takbīr plus extra takbīrs to make seven, then al-Fātiḥah and a surah (al-Aʿlā) (Abū Dāwūd 1151; Muslim 878).","Second rakʿah: five takbīrs after standing up, then al-Fātiḥah and a surah (al-Ghāshiyah) (Abū Dāwūd 1151; Muslim 878).","After the prayer, listen to the khuṭbah. Return by a different route (al-Bukhārī 956, 986)."],"links":[],"id":"eid","n":"10","t":"ʿĪd prayer","ar":"","what":"Two rakʿahs on ʿĪd al-Fiṭr and ʿĪd al-Aḍḥā, prayed before the khuṭbah, with no adhān or iqāmah (al-Bukhārī 956; Muslim 887).","ev":["op_takbirat","op_eidsur","op_eidfirst","op_tamrat","op_tariq"]},{"pts":["Follow the funeral until the burial for a second qīrāṭ (al-Bukhārī 1325)."],"steps":["1st takbīr: recite al-Fātiḥah (al-Bukhārī 1335; an-Nasāʾī 1989) and a short surah (an-Nasāʾī 1987 — ṣaḥīḥ). Raising the hands with the takbīrs is reported from Ibn ʿUmar (Companions’ practice).","2nd takbīr: send ṣalāh on the Prophet ﷺ, as in the tashahhud (aṣ-Ṣalāt al-Ibrāhīmiyyah) (IslamQA 12363) — from the Sunnah described by the Companions.","3rd takbīr: make duʿāʾ sincerely for the deceased — the duʿāʾ below (Abū Dāwūd 3199 — ḥasan; Muslim 963).","4th takbīr: then the salām — “the Sunnah in the funeral prayer is to recite the Umm al-Qurʾān quietly after the first takbīr, then three takbīrs, and the salām at the end” (an-Nasāʾī 1989 — ṣaḥīḥ)."],"links":[["🕯️ Death & funeral duʿāʾ","#dua-s-death"]],"id":"janazah","n":"11","t":"Ṣalāt al-Janāzah — the funeral prayer","ar":"","what":"Prayed standing, with four takbīrs (al-Bukhārī 1334), no rukūʿ or sujūd — a communal obligation (Standing Committee — IslamQA 14040) with a great reward (al-Bukhārī 1325).","ev":["op_najashi","op_janfat","dt_jan1","dt_jan2","dt_jan3","op_qirat","dt_qabr"]},{"pts":[],"steps":["Call “aṣ-ṣalātu jāmiʿah” — no adhān or iqāmah (al-Bukhārī 1045).","Two rakʿahs, each with two standings, two recitations and two rukūʿ: recite al-Fātiḥah and a long surah aloud, a long rukūʿ, rise and recite again (shorter), a second rukūʿ, then rise and make two long sujūd (al-Bukhārī 1044, 1065).","The second rakʿah is the same but shorter. Then the imam gives a khuṭbah (al-Bukhārī 1044).","Make duʿāʾ, takbīr, istighfār and give charity until the eclipse ends (al-Bukhārī 1044, 1059)."],"links":[],"id":"kusuf","n":"12","t":"Eclipse prayer (Kusūf / Khusūf)","ar":"","what":"When the sun or moon is eclipsed: pray, make duʿāʾ, say the takbīr and give charity until it clears (al-Bukhārī 1044, 1059).","ev":["op_kusuf","op_kusufway","op_jamiah"]},{"pts":[],"steps":["Go out to the prayer ground in humility, without adornment (Abū Dāwūd 1165).","The imam faces the qiblah and makes duʿāʾ, raising his hands high, and turns his cloak inside out (al-Bukhārī 1024, 1031).","Pray two rakʿahs, reciting aloud, like the ʿĪd prayer (al-Bukhārī 1024; Abū Dāwūd 1165)."],"links":[],"id":"istisqa","n":"13","t":"Rain prayer (Istisqāʾ)","ar":"","what":"When rain is withheld, go out humbly to ask Allah for rain (Abū Dāwūd 1165 — ḥasan).","ev":["op_istisqa","na_ghayth","na_aghithna","na_isqi","na_sayyib","na_mutirna","na_hawalayna"]},{"pts":[],"steps":["Ẓuhr, ʿAṣr and ʿIshāʾ: 2 rakʿahs each. Fajr stays 2 and Maghrib 3 (Muslim 686) (an-Nawawī, al-Majmūʿ 4/322 — IslamQA 244044) for Fajr and Maghrib, which are never shortened.","Combine Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, at the time of either, while travelling (al-Bukhārī 1107).","Behind a resident imam, pray the full number with him (Muslim 688 — Ibn ʿAbbās: “That is the Sunnah of Abū l-Qāsim ﷺ”)."],"links":[["✈️ Travel duʿāʾ","#dua-s-travel"]],"id":"travel","n":"14","t":"The traveller’s prayer","ar":"","what":"On a journey the four-rakʿah prayers are shortened to two, and prayers may be combined (Muslim 686; al-Bukhārī 1107).","ev":["op_qasr","op_jam","tr_safar","tr_rukub"]},{"pts":[],"steps":["If you forget something (like the first tashahhud) or add something, or are unsure of the count — build on what you are sure of (al-Bukhārī 1230; Muslim 571).","Make two sujūd, like those of the prayer, before or after the salām — both are reported from the Prophet ﷺ — then the salām (al-Bukhārī 1230, 1226)."],"links":[],"id":"sahw","n":"15","t":"Sujūd as-Sahw — forgetting in prayer","ar":"","what":"Two prostrations to make up for adding, missing or doubting something in the prayer (Muslim 572).","ev":["op_sahw","op_sahw2"]},{"pts":[],"steps":["In each rakʿah: after al-Fātiḥah and a surah, 15 times; in rukūʿ 10; after rising 10; in the first sujūd 10; sitting between 10; second sujūd 10; then sitting before standing 10 (Abū Dāwūd 1297).","Pray it once a day, a week, a month, a year — or once in a lifetime (Abū Dāwūd 1297)."],"links":[],"id":"tasbih","n":"16","t":"Ṣalāt at-Tasbīḥ — scholars differ","ar":"","what":"Four rakʿahs with this dhikr said 75 times in each (300 in all). Abū Dāwūd 1297 is graded ṣaḥīḥ by al-Albānī and isnād ḥasan by Zubair ʿAlī Zaʾī in the data; some scholars, such as Ibn Taymiyyah, judged it weak. Pray it if you follow those who authenticate it; do not make it a fixed custom.","ev":["op_tasbih"]},{"pts":["Ṣalāt al-Ḥājah (at-Tirmidhī 479) — graded very weak by al-Albānī and Aḥmad Shākir. For a need, make wuḍūʾ, pray any voluntary prayer and ask Allah.","Six rakʿahs after Maghrib called “Awwābīn” (at-Tirmidhī 435) — very weak. The authentic “prayer of the awwābīn” is Ḍuḥā (Muslim 748).","Special prayer on the night of 15 Shaʿbān (Shab-e-Barāʾat) — Ibn Mājah 1388 is graded very weak; no special prayer is proven for that night.","Qaḍāʾ-e-ʿUmrī (making up a lifetime of missed prayers in one set prayer) — no hadith; a missed prayer is prayed when remembered (al-Bukhārī 597) (Standing Committee — IslamQA 157541; Fatāwā ad-Dīn al-Khāliṣ 1/201).","Ṣalāt ar-Raghāʾib (first Friday night of Rajab) and set prayers for the Islamic new year or other dates — no basis in the Sunnah (at-Tibyān, ʿAbd as-Salām Rustamī p. 197; IslamQA 157541).","Twenty rakʿahs of Tarāwīḥ as the Prophet’s ﷺ own practice — his practice was eleven (al-Bukhārī 1147)."],"steps":[],"links":[],"id":"weak","n":"ⓘ","t":"Left out — weak or no basis","ar":"","what":"Commonly prayed, but not proven from the Prophet ﷺ — each item gives its reason.","ev":[]}],"foot":"Arabic of every hadith is copied by program from the hadith data, with its grading. This is a summary — learn the detailed rulings from a scholar."};
 const RAMADAN={"id":"ramadan","em":"🌙","t":"Ramaḍān & ʿĪd","intro":"Ramaḍān, ʿĪd al-Fiṭr, the ten days of Dhul-Ḥijjah and ʿĪd al-Aḍḥā (Bakrīd) — as the Prophet ﷺ and his Companions practised them, with evidence from the Qurʾān and authentic Sunnah. Weak or invented practices are listed at the end.","top":["q:pq_ramadan"],"secs":[{"pts":["Do not fast the “day of doubt” or a day or two before Ramaḍān as a precaution — unless it is a fast you regularly keep (al-Bukhārī 1914).","Scholars differ on following a sighting from another country; following your own country’s Muslims keeps the community together — Ibn ʿAbbās followed his own city’s sighting and said “this is what the Messenger of Allah ﷺ commanded us” (Muslim 1087).","Late news — Ramaḍān: if you did not know the month had begun (you didn’t see the moon, the news reached you late) and you only learn during the day that others started fasting: stop eating and drinking at once and abstain for the rest of the day out of respect for Ramaḍān — even if you had already eaten. That day does not count, because you had no intention from the night; make it up after ʿĪd. The Prophet ﷺ ordered the same abstaining when the news of ʿĀshūrāʾ came during the day (al-Bukhārī 2007).","Late news — ʿĪd: if, on the day after the 29th fast, trustworthy witnesses report that the Shawwāl moon was seen the night before, the fast must be broken at once — fasting on ʿĪd is forbidden (al-Bukhārī 1990). The Prophet ﷺ ordered the people to break their fast, and to go out for the ʿĪd prayer the next morning (Abū Dāwūd 1157 — ṣaḥīḥ).","Watch for the Shawwāl moon on the evening of your 29th fast. If it is seen, the next day is ʿĪd and the month was 29 days; if not, fast a 30th day. If the sighting is only announced during that 30th day, break the fast at once (as above) (al-Bukhārī 1907, 1909).","Witnesses: for the start of Ramaḍān one upright adult Muslim is enough; to end Ramaḍān (the Shawwāl crescent) two are needed — the view of the majority of scholars (Shaykh Madanī, dars 2 (17:27, 19:09)).","Which country’s moon: the Shaykh prefers that each region follows its own sighting (scholars differ), from the report of Kurayb and Ibn ʿAbbās (Muslim 1087, above) and the distances in the Companions’ time (Shaykh Madanī, dars 2 (20:07, 21:15, 26:14)).","Tools: looking through binoculars or a telescope from the ground still counts as seeing the moon; a satellite picture does not (Ibn ʿUthaymīn), and astronomers’ calculation cannot replace sighting (scholars’ ruling; Shaykh Madanī, dars 2 (30:38, 32:03, 33:02)).","Cloud on the 29th of Shaʿbān: complete thirty days. Do not fast the 30th “as a precaution” (the day of doubt) (Shaykh Madanī, dars 2 (12:03, 12:51)).","A crescent seen only in the daytime counts for nothing — do not break the fast or call ʿĪd, however big it looks, until it is seen at night. This follows ʿUmar’s letter and Ibn ʿUmar’s practice (Companions’ practice; Shaykh Madanī, dars 2 (40:25, 43:12, 45:09)).","Late ʿĪd news — if it reaches you before zawāl (the sun passing its peak): break the fast and pray ʿĪd that day; after zawāl: break the fast and pray ʿĪd the next morning, as in Abū Dāwūd 1157 above (Shaykh Madanī, dars 2 (36:45, 37:52))."],"steps":["On the evening of 29 Shaʿbān, look for the crescent after sunset (al-Bukhārī 1909).","If it is seen — even one trustworthy Muslim’s testimony is enough for the start of Ramaḍān (Abū Dāwūd 2342) — Ramaḍān begins and the first fast is the next morning. Tarāwīḥ starts that night.","If it is not seen (or clouds hide it), complete Shaʿbān as 30 days (al-Bukhārī 1909).","ʿĪd: on the evening of 29 Ramaḍān look again. ʿĪd needs two witnesses (an-Nasāʾī 2116); if not seen, complete 30 days of fasting. ʿĪd al-Aḍḥā follows the Dhul-Ḥijjah crescent the same way.","Fast and celebrate ʿĪd with the Muslims of your land — follow the announcement of the trusted moon-sighting committee (ruʾyat-e-hilāl) of your country (at-Tirmidhī 697)."],"links":[],"ev":["rz_ruyah","rz_shahid","rz_shahidan","rz_maan","rz_lataqaddam","rz_ashura","rz_rakb","na_hilal"],"ar":"","id":"moon","n":"1","t":"Moon sighting — when Ramaḍān and ʿĪd begin","what":"The Islamic month begins by seeing the new crescent (hilāl), not by calculation alone (al-Bukhārī 1909, 1913)."},{"pts":["Make up any fasts you owe from last Ramaḍān before it begins (al-Bukhārī 1950).","Learn the rulings of fasting now — what breaks it and what doesn’t (below) — knowledge comes before action (al-Bukhārī, Book of Knowledge, ch. 10; Muḥammad 47:19).","Plan your Qurʾān: the Prophet ﷺ reviewed the Qurʾān with Jibrīl every night of Ramaḍān (al-Bukhārī 6).","Repent, settle disputes, and reduce screens, music and idle talk so the month is not wasted (al-Bukhārī 1903; Abū Dāwūd 4916).","Women: plan for the days of menses — you will make them up later; keep dhikr and duʿāʾ during them (al-Bukhārī 304; Muslim 335).","Begin in Shaʿbān, as the Salaf did: recitation, memorising the Qurʾān and fasting. The Prophet ﷺ fasted most in Shaʿbān, a month people neglect between Rajab and Ramaḍān, and said that deeds are raised to the Lord of the worlds in it (an-Nasāʾī 2357 — ḥasan per al-Albānī and Abū Ghuddah; isnād ḥasan per Zubair ʿAlī Zaʾī) (Shaykh Madanī, dars 1 (01:55, 02:44)).","Learn the rulings before the month, as you would before a job or a business: the Shaykh’s four lessons cover fasting, Tarāwīḥ, iʿtikāf and zakāt al-fiṭr (Shaykh Madanī, dars 1 (04:12); dars 2 (00:47))."],"steps":[],"links":[],"ev":["rz_qada"],"ar":"","id":"prep","n":"2","t":"Preparing for Ramaḍān","what":"Enter the month ready — each step below gives its evidence."},{"pts":["The gates of heaven open, the gates of Hell close and the devils are chained (al-Bukhārī 1899).","Fasting is for Allah and He rewards it Himself (al-Bukhārī 1904).","Ar-Rayyān is the gate of Paradise for those who fast (al-Bukhārī 1896).","Fasting Ramaḍān with faith and seeking reward forgives past sins (al-Bukhārī 38).","Fasting and qiyām forgive minor sins; major sins need sincere tawbah (an-Nawawī and others — scholars’ ruling). What remains raises ranks (Shaykh Madanī, dars 1 (23:10, 24:35)).","The devils chained in Ramaḍān are the rebellious ones, not every devil (Shaykh Madanī, dars 1 (09:27)).","Fasting trains the belly and the private part: the Prophet ﷺ told the young man who cannot afford to marry to fast (al-Bukhārī 1905) (Shaykh Madanī, dars 1 (35:41, 39:02)).","Whoever lives through Ramaḍān unchanged is truly wretched — the Shaykh’s warning, and why “fasting is for Me” is the deepest reward (Shaykh Madanī, dars 1 (12:54, 26:42, 29:39))."],"steps":[],"links":[],"ev":["rz_abwab","rz_li","rz_rayyan"],"ar":"","id":"virtue","n":"3","t":"Virtues of Ramaḍān and fasting","what":"A month of mercy, forgiveness and release from the Fire from beginning to end (at-Tirmidhī 682 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī)."},{"pts":["True dawn is a broad light spreading along the horizon: Fajr begins and suḥūr ends. The false dawn is a thin vertical streak that fades back into darkness — keep eating then. The fast ends only when the whole disc of the sun has gone (Shaykh Madanī, dars 2 (04:56, 07:46)).","Fasting is worship only when done to please Allah; abstaining from food for dieting alone is not fasting (Shaykh Madanī, dars 2 (08:38)).","Intention: in the heart before dawn, no words; one intention at the start of the month covers it and is renewed after a break such as illness or travel (Ibn ʿUthaymīn — scholars’ ruling) (Shaykh Madanī, dars 3 (47:27, 49:30)).","Suḥūr is a Sunnah act of worship even if it is only a sip of water; its time runs from midnight to true dawn and delaying it is better (Shaykh Madanī, dars 3 (01:30, 07:38)). Dates are the best suḥūr (Abū Dāwūd 2345 — ṣaḥīḥ per al-Albānī, Shuʿayb al-Arnaʾūṭ and Muḥyī d-Dīn ʿAbd al-Ḥamīd; isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī) (Shaykh Madanī, dars 3 (15:21)).","If the adhān is heard with a cup in the hand: drink it, and a morsel already in the mouth may be swallowed, but do not begin new food or medicine — the view the Shaykh takes from Shaykh Sulaymān ar-Ruhaylī, as an explanation of Abū Dāwūd 2350 above (Shaykh Madanī, dars 3 (10:07, 11:27, 13:13)).","The popular duʿāʾ “Allāhumma laka ṣumtu…” is very weak; the duʿāʾ of Abū Dāwūd 2357 is ḥasan per al-Albānī, Shuʿayb al-Arnaʾūṭ and Muḥyī d-Dīn ʿAbd al-Ḥamīd, and isnād ḥasan per Zubair ʿAlī Zaʾī (Shaykh Madanī, dars 3 (16:16)).","Feeding a fasting person earns the same reward, whether he is rich or poor (Ibn Bāz — scholars’ ruling) (Shaykh Madanī, dars 3 (18:23))."],"steps":["Intention: in the heart, the night before — no words are reported; waking for suḥūr is itself intention (al-Bukhārī 1; Abū Dāwūd 2454).","Suḥūr: eat — there is blessing in it — and delay it close to Fajr; the Companions left about fifty āyāt’ time between suḥūr and the adhān (al-Bukhārī 1923, 1921).","Stop eating at the Fajr adhān (true dawn). Water in hand when the adhān starts may be finished (al-Bukhārī 617; Abū Dāwūd 2350 — ḥasan).","During the day: guard the tongue and eyes; if insulted, say “I am fasting” (al-Bukhārī 1894, 1903). Make lots of duʿāʾ, Qurʾān and dhikr.","Iftār: break the fast as soon as the sun has set — do not delay (al-Bukhārī 1957) — with fresh dates, else dry dates, else water (Abū Dāwūd 2356).","After breaking the fast say “Dhahaba ẓ-ẓamaʾ…” (Abū Dāwūd 2357), then pray Maghrib.","Feed others: whoever gives a fasting person iftār gets his reward (at-Tirmidhī 807)."],"links":[["🤲 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"ev":["pe_suhur","rz_50","pe_iftar","rz_rutab","rz_dhahaba","rz_fattar","rz_junnah","pe_zur","fd_iftar_host"],"ar":"","id":"day","n":"4","t":"The fasting day — the Sunnah way","what":"From true dawn (Fajr) until sunset: no food, drink or marital relations (al-Baqarah 2:187)."},{"pts":["BREAKS (make up the day): eating or drinking deliberately — including smoking and nutritional drips or injections; deliberate vomiting (at-Tirmidhī 720 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī); deliberate ejaculation; menstruation or post-natal bleeding, even if it starts just before sunset.","BREAKS + KAFFĀRAH: marital relations during the fasting day — make up the day and expiate: free a slave, else fast two consecutive months, else feed sixty poor people (al-Bukhārī 1936).","DOES NOT BREAK: eating or drinking by forgetting — complete your fast (al-Bukhārī 1933); vomiting that overcomes you; waking up in janābah or a wet dream — bathe and fast (al-Bukhārī 1926); swallowing your own saliva.","ALSO FINE: siwāk and brushing without swallowing; bath, wuḍūʾ and rinsing the mouth (without exaggerating); tasting food on the tip of the tongue without swallowing — when needed (Ibn ʿAbbās, in al-Bukhārī’s Book of Fasting, mu‘allaq; Standing Committee 10/332 — IslamQA 49658); blood tests; non-nutritional injections; eye or ear drops (Islamic Fiqh Council — IslamQA 2299) (scholars differ on nose drops — avoid swallowing).","If you ate thinking it was still night or the sun had set, and then learnt otherwise — scholars differ; many say complete the fast and make it up to be safe.","Deliberate eating or drinking voids the fast: repent, keep abstaining until sunset and make up the day. The Shaykh says there is no kaffārah for it (some scholars differ — see the next section) (Shaykh Madanī, dars 4 (20:07)).","Does NOT break it: swallowing your own saliva, smelling perfume, an asthma inhaler, oxygen, eye and ear drops, surma, a blood test, pouring water on the head or bathing, spontaneous vomiting, a wet dream, madhy (it breaks wuḍūʾ only), and eating by forgetting (Shaykh Madanī, dars 4 (21:13, 23:06, 24:05, 26:27, 28:10, 33:04, 33:57)).","BREAKS it: smoking; vomiting on purpose; deliberate discharge of semen; nose drops that reach the throat; breathing in steam on purpose; and an injection that nourishes (a purely medical one does not) (Shaykh Madanī, dars 4 (21:13, 24:05, 25:44, 26:27, 31:50, 33:57)).","Food stuck between the teeth after suḥūr: spit out what you can remove; a trace that cannot be removed does not matter. Brushing is fine if nothing goes down the throat (Shaykh Madanī, dars 4 (21:13, 23:30)).","Dialysis and receiving blood: scholars differ; the Shaykh gives the careful view that they break the fast. Cupping (ḥijāmah): scholars differ strongly — leave it for the night, and if it was done by day make the fast up (Ibn Bāz and Ibn ʿUthaymīn) (Shaykh Madanī, dars 4 (27:21, 35:29)).","Apostasy voids the fast; if the person returns to Islam later that day he keeps abstaining until sunset and makes the day up (Shaykh Madanī, dars 4 (34:48))."],"steps":[],"links":[],"ev":["rz_nasiya","rz_qay","rz_junub","rz_waqatu"],"ar":"","id":"breaks","n":"5","t":"What breaks the fast — and what doesn’t","what":"The fast is broken only by what the Qurʾān and Sunnah name, done knowingly, deliberately and by choice (al-Aḥzāb 33:5; al-Bukhārī 1933)."},{"pts":["Other expiations in the Qurʾān that name these same options: a broken oath — feed ten poor people, clothe them or free a slave; if unable, fast three days (al-Māʾidah 5:89). Ẓihār — free a slave, else fast two consecutive months, else feed sixty (al-Mujādilah 58:3–4). Killing someone by mistake — free a believing slave, else fast two consecutive months, plus blood money to the family (an-Nisāʾ 4:92).","Illness: a temporary one — qaḍāʾ only; a chronic one — fidyah. After paying fidyah, if you recover, nothing more is owed (Ibn ʿUthaymīn) (Shaykh Madanī, dars 3 (51:08, 53:08, 54:33)).","Fidyah is food, not cash; it may be paid all at once and need not be in Ramaḍān; the poor person need not be fasting, and it is not given to a non-Muslim, by analogy with zakāh (Shaykh Madanī, dars 3 (59:37, 60:51); dars 4 (00:50)).","If the next Ramaḍān arrives before you made up the old days: fast the new Ramaḍān first, then make up. Delay with a valid excuse — qaḍāʾ only; delay without one — qaḍāʾ and feeding a poor person for each day (Abū Hurayrah’s ruling — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).","A person who died owing fasts — three cases: (1) the excuse had ended but he did not make up — his guardian fasts for him; (2) the excuse never ended — nothing is due; (3) fidyah was due and unpaid — the heirs pay it, they do not fast (Shaykh Madanī, dars 4 (15:45))."],"steps":["Missed a fast for a valid reason (illness, travel, menses, pregnancy, nursing): qaḍāʾ only — make up one day for each day, any time before the next Ramaḍān (al-Baqarah 2:184; al-Bukhārī 1950).","Broke the fast deliberately by eating or drinking without an excuse: a major sin — repent and make up the day. Kaffārah is reported only for intercourse; some scholars also require it for deliberate eating — scholars differ.","Marital relations during a Ramaḍān day: make up the day and pay kaffārah, in this order (al-Bukhārī 1936): (1) free a slave; if not possible — and today it is not — (2) fast two consecutive months (60 days in a row; a break for menses, illness or travel does not cut the sequence, but missing a day without excuse restarts it); if you truly cannot, (3) feed sixty poor people. The wife owes the same if she agreed willingly; if forced, she owes nothing.","Fidyah — feeding instead of fasting: for the elderly who cannot fast and the chronically ill with no hope of cure — feed one poor person for each day missed, with no make-up (al-Bukhārī 4505). It can be given each day or all together at the end of the month (Ibn Bāz 15/203 — IslamQA 49944, 231840).","How much fidyah: a meal for one poor person per day, or about half a ṣāʿ (roughly 1.25–1.5 kg) of the staple food — rice, wheat, dates. Scholars differ on paying cash; food follows the āyah (al-Baqarah 2:184) (Standing Committee 10/198 — IslamQA 93243, 66886).","Delayed your qaḍāʾ until the next Ramaḍān without an excuse: make it up; some Companions also required feeding a poor person per day — scholars differ.","A sick person who could have made up but died before doing so: the heir may fast on his behalf (al-Bukhārī 1952); feeding for each day instead is also accepted (IslamQA 81030, 130647)."],"links":[],"ev":["rz_waqatu","rz_kabir","q:pq_yamin","q:pq_zihar","q:pq_khata"],"ar":"","id":"kaffarah","n":"6","t":"Qaḍāʾ, kaffārah and fidyah — which one, when?","what":"Three different things: qaḍāʾ is making up a missed fast; kaffārah is an expiation for a serious violation; fidyah is feeding a poor person in place of a fast you cannot keep (al-Baqarah 2:184; al-Bukhārī 1936)."},{"pts":["From sunset until true dawn, marital relations are permitted (al-Baqarah 2:187).","During the day: no relations — it breaks the fast and requires kaffārah (al-Bukhārī 1936).","A kiss or embrace does not break the fast for one who can control himself; the Prophet ﷺ did so, but he was the most in control of his desire (al-Bukhārī 1927). If you fear going further, avoid it.","If Fajr comes while in janābah, bathe and fast — the fast is valid (al-Bukhārī 1926).","During iʿtikāf there is no intimacy, even at night (al-Baqarah 2:187).","Intentional intercourse in the day voids both fasts; the kaffārah is the husband’s alone if he forced her, and both owe it if she agreed. If it was by forgetfulness the fast stays valid with no kaffārah (Shaykh Madanī, dars 4 (29:45)).","Self-caused discharge of semen breaks the fast; a wet dream does not; madhy does not break it (only wuḍūʾ) (Shaykh Madanī, dars 4 (31:50, 33:04))."],"steps":[],"links":[],"ev":["q:pq_rafath","rz_yuqabbil","rz_junub"],"ar":"","id":"couples","n":"7","t":"Husband and wife in Ramaḍān","what":"Intimacy is fully permitted at night and forbidden during the fasting day (al-Baqarah 2:187)."},{"pts":["She does not fast or pray during the bleeding (al-Bukhārī 304).","She makes up the missed fasts later, but not the prayers (Muslim 335).","If the bleeding stops before Fajr, she fasts that day even if she takes the bath after Fajr (Ibn ʿUthaymīn — IslamQA 37926, 66062), like the one in janābah (al-Bukhārī 1926).","If it starts during the day, even just before sunset, that day’s fast is broken and is made up (al-Bukhārī 304) (Ibn ʿUthaymīn, Majālis Shahr Ramaḍān p. 39 — IslamQA 50282, 38027).","She can still make duʿāʾ, dhikr, istighfār, listen to Qurʾān and seek Laylat al-Qadr with these (by analogy with al-Bukhārī 305, 324).","Pills to delay the period: scholars differ — many allow them if a doctor says they are harmless (IslamWeb 85015); Ibn ʿUthaymīn advised against them because of their harm (IslamQA 7416). Leaving the natural course is better.","Bleeding outside the normal period (istiḥāḍah) is not menstruation: she prays and fasts as normal, after washing and wuḍūʾ for each prayer (al-Bukhārī 306).","Scholars agree that fasting is ḥarām during ḥayḍ and nifās; the days are made up later (Shaykh Madanī, dars 3 (39:37))."],"steps":[],"links":[],"ev":["rz_haid","pe_qada","rz_istihadah"],"ar":"","id":"menses","n":"8","t":"Menstruation and post-natal bleeding","what":"A woman in ḥayḍ or nifās does not pray or fast — Allah has excused her, and she is not sinful (al-Bukhārī 304)."},{"pts":["Minor illness — a cold, mild headache or toothache — that fasting does not make worse: fast (IslamQA 12488) (al-Baqarah 2:185).","Illness that fasting makes worse, slows recovery or causes real hardship: you may break the fast and make up later (al-Baqarah 2:184).","Illness where fasting is dangerous (a trustworthy doctor says so — e.g. uncontrolled diabetes, kidney disease, needing tablets or insulin during the day): you must not fast; make up later if you recover (al-Baqarah 2:195) (IslamQA 11107, 506809).","Chronic or incurable illness, and old age, where you will never be able to make up: pay fidyah — feed one poor person for each day (al-Bukhārī 4505).","Medicines: anything swallowed or taken as nourishment breaks the fast; non-nutritional injections, blood tests, eye drops and inhalers for asthma are judged not to break it by many scholars (Islamic Fiqh Council — IslamQA 2299; inhalers: Ibn Bāz, Ibn ʿUthaymīn — IslamQA 37650, 124204).","Pregnant or nursing woman who fears for herself or the child: Allah has lifted fasting from her (an-Nasāʾī 2275 — ḥasan). She breaks and makes up later; Ibn ʿAbbās held she feeds a poor person per day instead — scholars differ, so ask a scholar for your case.","The traveller: may fast or break the fast and make up later; choose what is easier (al-Bukhārī 1943).","Children: not obliged, but the Companions trained their children to fast before maturity (al-Bukhārī 1960).","Who must fast: every sane, adult Muslim who is able and not travelling (al-Baqarah 2:183, 2:185). Denying that fasting is obligatory is kufr; neglecting it is a major sin (Shaykh Madanī, dars 3 (20:48, 22:18, 24:57)).","Scholars differ on whether a non-Muslim is accountable for the fast; the Shaykh holds that he is, as in al-Muddaththir 74:42–43 — but being Muslim is the first condition for the act to be accepted (Shaykh Madanī, dars 3 (26:55); dars 4 (01:49)).","A child is not obliged, but the discerning child (about seven) is trained. Someone who reaches puberty, regains sanity or accepts Islam during the day abstains until sunset (Shaykh Madanī, dars 3 (32:35, 33:00, 34:56)). Someone unconscious for the whole day makes it up (Shaykh Madanī, dars 3 (37:09)).","The traveller may break and make up later, on three conditions: (1) a journey of about 80 km or more, and he may break only after leaving the boundary of his city, not while packing or leaving home; (2) the journey is not a sin; (3) it is not made only to avoid the fast. Fast or not — do what is easier. People always on the road (drivers, pilots, sailors) may break (Shaykh Madanī, dars 4 (04:59, 07:09, 07:46, 08:28)).","A traveller who did not fast and reaches home before sunset may keep eating that day; one who was fasting may not break it once he is home (Shaykh Madanī, dars 4 (08:46)).","The very old who cannot fast: feed a poor person for each day, with no make-up (Shaykh Madanī, dars 4 (09:46)).","Pregnant and nursing women: scholars differ between qaḍāʾ and fidyah. The Shaykh prefers fidyah without qaḍāʾ if she cannot fast, from reports of Ibn ʿAbbās; ask a scholar about your own case (Shaykh Madanī, dars 4 (11:17)).","If you recover during the day after eating under an excuse, you may keep eating, discreetly (Ibn Masʿūd — Companions’ practice) (Shaykh Madanī, dars 3 (55:31))."],"steps":[],"links":[],"ev":["rz_hamil","q:pq_rukhsah","rz_kabir"],"ar":"","id":"excused","n":"9","t":"Illness, pregnancy, nursing, travel and old age","what":"Allah wants ease for you (al-Baqarah 2:185)."},{"pts":["Tarāwīḥ: eleven rakʿahs as ʿĀʾishah described (al-Bukhārī 1147); praying it with faith forgives past sins (al-Bukhārī 2009).","Recite and study the Qurʾān; be most generous in Ramaḍān (al-Bukhārī 6).","ʿUmrah in Ramaḍān equals a Ḥajj in reward (al-Bukhārī 1782) — though it does not replace the obligatory Ḥajj.","Tarāwīḥ is Sunnah muʾakkadah, not obligatory (an-Nawawī reports agreement). The Shaykh holds eleven rakʿahs (eight and three witr), as in al-Bukhārī 1147 above, and says ʿUmar told Ubayy ibn Kaʿb and Tamīm ad-Dārī to lead eleven (Muwaṭṭaʾ Mālik; al-Albānī, Ṣalāt at-Tarāwīḥ). Scholars differ on the number (Shaykh Madanī, dars 4 (36:12, 36:49, 39:24)).","Pray it with the imam to the end: whoever stands with the imam until he finishes has a whole night’s qiyām written for him (at-Tirmidhī 806 — ṣaḥīḥ per al-Albānī and Aḥmad Shākir; Abū Dāwūd 1375 — ṣaḥīḥ per al-Albānī; isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī) (Shaykh Madanī, dars 1 (54:25)).","Tarāwīḥ right after ʿIshāʾ keeps the congregation together (ʿUmar’s practice), though the last part of the night is better for qiyām. Completing the Qurʾān is better but not obligatory; do not rush past understanding (Shaykh Madanī, dars 1 (47:48, 49:48)).","Joining the imam’s tarāwīḥ while you still owe ʿIshāʾ: pray with the intention of ʿIshāʾ, then complete your rakʿahs after his salām (Muʿādh ibn Jabal’s practice) (Shaykh Madanī, dars 4 (65:15)).","Witr is not obligatory; if you slept through it, the Shaykh says to pray after sunrise in an even number (Shaykh Madanī, dars 2 (50:32, 51:13))."],"steps":[],"links":[["🕌 Tarāwīḥ method","#dua-s-prayers/tarawih"]],"ev":["op_qiyamram","op_11","rz_ajwad","hj_ramumrah"],"ar":"","id":"nights","n":"10","t":"Nights of Ramaḍān — Tarāwīḥ and Qurʾān","what":"Stand at night in prayer, and live with the Qurʾān (al-Bukhārī 2009, 6)."},{"pts":["That hadith (narrated by Ibn Khuzaymah from Salmān) is graded weak / munkar by the scholars of hadith, including al-Albānī. It is not in the six books (al-Albānī, Silsilat al-Aḥādīth aḍ-Ḍaʿīfah — not in this app’s data).","The whole month is mercy, forgiveness and release from the Fire — every night Allah frees people from the Fire (at-Tirmidhī 682; al-Bukhārī 1899).","No special duʿāʾ is fixed for the first, second or third ten. Make any authentic duʿāʾ in any part of the month (IslamQA 220647).","What the Sunnah does single out is the last ten nights (next section) (Muslim 1175; al-Bukhārī 2024)."],"steps":[],"links":[],"ev":[],"ar":"","id":"ashrah","n":"11","t":"The three ʿashrahs — what is authentic?","what":"A popular hadith divides Ramaḍān into three tens: mercy, forgiveness and freedom from the Fire (Ibn Khuzaymah — not in this app’s hadith data)."},{"pts":["Iʿtikāf: ten days is the Sunnah but a day or part of a day is allowed; it begins as the 20th ends (enter before Maghrib on the night of the 21st). Fasting is not a condition (Shaykh Madanī, dars 4 (42:50)).","It must be in a masjid, women too — the Prophet’s ﷺ wives did it in the masjid, not at home (al-Baqarah 2:187). Leave only for urgent need; intercourse voids it (Ibn ʿAbbās) (Shaykh Madanī, dars 4 (44:05, 45:05, 46:05))."],"steps":["Strive more than at any other time: the Prophet ﷺ tightened his waist-wrapper, stayed up the night and woke his family (al-Bukhārī 2024; Muslim 1175).","Seek Laylat al-Qadr in the odd nights — 21, 23, 25, 27, 29 — not only the 27th (al-Bukhārī 2017).","Stand in prayer on it with faith (al-Bukhārī 1901) and say: “Allāhumma innaka ʿafuwwun tuḥibbu l-ʿafwa faʿfu ʿannī” (the duʿāʾ below).","Iʿtikāf: stay in the masjid for the last ten (or what you can), leaving only for necessity; the Prophet’s ﷺ wives did iʿtikāf after him (al-Bukhārī 2026); for women, with the guardian’s permission and safety (IslamQA 48956)."],"links":[],"ev":["q:pq_qadr","rz_yajtahid","rz_mizar","rz_taharraw","rz_qamaqadr","rm_qadr","rz_itikaf"],"ar":"","id":"last10","n":"12","t":"The last ten nights, Laylat al-Qadr and iʿtikāf","what":"The best nights of the year (al-Qadr 97:3)."},{"pts":["Amount: one ṣāʿ (about 2.5–3 kg) of the local staple food — rice, wheat, dates — per person (al-Bukhārī 1503).","Time: before the ʿĪd prayer; it may be given a day or two before ʿĪd (al-Bukhārī 1511). After the prayer it is only ordinary charity (Abū Dāwūd 1609).","Give it to the poor and needy. The Sunnah is food; scholars differ on giving its value in cash.","Obligatory on every Muslim, young or old, male or female, who has a ṣāʿ to spare beyond the food of his family for the night and day of ʿĪd. Not obligatory for an unborn child, though giving for it is good (Shaykh Madanī, dars 4 (47:20, 48:35)).","It makes up slips in the fast and feeds the poor so that they do not have to beg on ʿĪd (Shaykh Madanī, dars 4 (49:14)).","Time: from sunset on the last night until the ʿĪd prayer; best just before the prayer. Up to two days early (al-Bukhārī 1511); the Shaykh also mentions three days (Muwaṭṭaʾ Mālik) as the limit. After the prayer it is ordinary charity (Shaykh Madanī, dars 4 (50:18)).","Amount: the food of your land — wheat, barley, dates, raisins, dried curd, or rice and flour (al-Bukhārī 1503, above). A ṣāʿ is four mudd. Ibn Bāz and the Permanent Committee ruled that 3 kg is enough for every kind; Shaykh Sulaymān ar-Ruhaylī says 2.5 kg or 2.6 kg; 3 kg is the careful figure (Shaykh Madanī, dars 4 (54:50, 56:03, 61:09)).","Food, not money: the hadith says food and the aim is feeding the poor; this is the view of al-Albānī and Ibn ʿUthaymīn. Scholars differ on cash (Shaykh Madanī, dars 4 (57:50)).","Give it yourself if you can; through an agent only if it reaches the poor before the ʿĪd prayer (Ibn ʿUthaymīn). It goes only to the poor and needy, not to the other categories of zakāh (Shaykh Madanī, dars 4 (53:03, 62:44, 63:54))."],"steps":[],"links":[["🪙 Zakat calculator","#zakat"]],"ev":["rz_fitr1","rz_fitr2","rz_yawmayn"],"ar":"","id":"fitr","n":"13","t":"Zakāt al-Fiṭr","what":"Obligatory on every Muslim — young and old — paid by the head of the household before the ʿĪd prayer (al-Bukhārī 1503)."},{"pts":["ʿĪd prayer time: from about 15–20 minutes after sunrise until just before zawāl; earlier is better (Shaykh Madanī, dars 2 (35:35)).","The Sunnah is the open ground (muṣallā); the Prophet ﷺ did not pray ʿĪd in the masjid. Rain or lack of room are excuses (Shaykh Madanī, dars 2 (49:37))."],"steps":["Pay Zakāt al-Fiṭr before you go out to the prayer — a day or two before ʿĪd is allowed (al-Bukhārī 1503, 1511).","Takbīr from the sighting of the moon until the prayer — men aloud, women quietly. The Companions said: “Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh, wa Allāhu akbar, Allāhu akbar, wa lillāhi l-ḥamd.” (al-Baqarah 2:185) — the wording is from the Companions (Companions’ practice), not in this app’s hadith data","Bathe, wear your best clothes (al-Bukhārī 948), men use perfume (Ibn ʿUmar’s practice, al-Firyābī p. 83 — IslamQA 148039) — the bath is from Ibn ʿUmar (Companions’ practice).","Eat an odd number of dates before going out (al-Bukhārī 953).","Go to the open prayer ground; women and girls attend too. Pray the two rakʿahs with 7 and 5 takbīrs, then listen to the khuṭbah (al-Bukhārī 956, 974; Abū Dāwūd 1151).","Return by a different route (al-Bukhārī 986). The Companions greeted each other: “Taqabbala Allāhu minnā wa minkum.”","Enjoy the day with family — lawful play and joy are part of ʿĪd (al-Bukhārī 952). Do not fast on ʿĪd (al-Bukhārī 1990)."],"links":[["🕌 ʿĪd prayer method","#dua-s-prayers/eid"]],"ev":["op_tamrat","op_tariq","rz_iduna","rz_eidnofast","rz_shawwal"],"ar":"","id":"eidfitr","n":"14","t":"ʿĪd al-Fiṭr — the Sunnah of the day","what":"A day of gratitude and lawful joy (al-Bukhārī 952)."},{"pts":["Six days of Shawwāl after Ramaḍān are like fasting the whole year (Muslim 1164): Ramaḍān’s month counts as ten months and the six days as two — every good deed is rewarded tenfold (Ibn Mājah 1715 — ṣaḥīḥ; al-Anʿām 6:160).","Fast any six days of Shawwāl, from the 2nd onwards — together or spread out. Not on ʿĪd day itself (al-Bukhārī 1990) (Standing Committee 10/391 — IslamQA 7858, 7860).","If you owe Ramaḍān fasts, making them up first is better, so the six follow a complete Ramaḍān as in the hadith — scholars differ on fasting the six before qaḍāʾ.","Keep up some voluntary fasting after Ramaḍān: Mondays and Thursdays, and three days each month (at-Tirmidhī 747; al-Bukhārī 1981).","The six days follow a completed Ramaḍān, so make up owed days first. Ibn ʿUthaymīn’s exception: someone ill who recovers late in Shawwāl and cannot finish the qaḍāʾ in the month may fast the six first (Shaykh Madanī, dars 4 (68:30))."],"steps":[],"links":[],"ev":["rz_shawwal","rz_shawwal2"],"ar":"","id":"shawwal","n":"15","t":"Six fasts of Shawwāl","what":"A Sunnah right after ʿĪd al-Fiṭr with a very great reward (Muslim 1164)."},{"pts":["No deeds are better than deeds in these days (al-Bukhārī 969): fast, pray, give, recite, and say lots of takbīr, taḥmīd and tahlīl — the Companions said the takbīr aloud in the markets.","Fast the 9th — the day of ʿArafah — for those not on Ḥajj: it expiates the past and coming year (Muslim 1162).","If you intend to sacrifice, do not cut your hair or nails from the 1st of Dhul-Ḥijjah until you sacrifice (Muslim 1977).","If you cannot afford a sacrifice: hold back from cutting your hair and nails in the ten days too, then on ʿĪd cut your hair and nails, trim the moustache and remove pubic hair — “that is your complete sacrifice with Allah” (Abū Dāwūd 2789; an-Nasāʾī 4365). Scholars differ on this hadith: isnād ḥasan per Zubair ʿAlī Zaʾī, ḍaʿīf per al-Albānī."],"steps":[],"links":[],"ev":["rz_ashr","rz_arafah","rz_shaar","rz_tamam"],"ar":"","id":"dhulhijjah","n":"16","t":"The first ten days of Dhul-Ḥijjah","what":"The best days of the year for good deeds (al-Bukhārī 969)."},{"pts":["Who: every Muslim household that can afford it — a strongly emphasised Sunnah; some scholars hold it obligatory on the able (Ibn Mājah 3123 — ḥasan: “Whoever has the means and does not sacrifice, let him not come near our prayer place”).","One sheep or goat covers a man and his whole household (at-Tirmidhī 1505). A cow or camel can be shared by seven households (Muslim 1318).","Age: a mature animal (musinnah — Muslim 1963), explained by scholars as goat at least one year, cow two years, camel five years (Standing Committee 11/376 — IslamQA 41899, 106597); a six-month sheep (jadhaʿah) if a mature one is hard to find.","Including deceased relatives in the reward of your sacrifice is fine; a separate sacrifice for the dead is something scholars differ on.","Do not sell any part of it, including the skin; give the skin in charity or use it. Pay the butcher from your own money (al-Bukhārī 1717).","If you will sacrifice, do not cut hair or nails from 1 Dhul-Ḥijjah until it is done (Muslim 1977).","If you cannot afford a sacrifice: hold back from cutting your hair and nails in the ten days too, then on ʿĪd cut your hair and nails, trim the moustache and remove pubic hair — “that is your complete sacrifice with Allah” (Abū Dāwūd 2789; an-Nasāʾī 4365). Scholars differ on this hadith: isnād ḥasan per Zubair ʿAlī Zaʾī, ḍaʿīf per al-Albānī."],"steps":["Do not eat before the prayer; eat after it, from your sacrifice (at-Tirmidhī 542).","Pray the ʿĪd prayer and listen to the khuṭbah. Keep saying the takbīr through the days of Tashrīq (11–13) (al-Bukhārī 956; al-Baqarah 2:203).","Sacrifice only after the ʿĪd prayer — before it, it is just meat (al-Bukhārī 5546). The days of sacrifice are the 10th and the days of Tashrīq.","The animal: a goat or sheep for a man and his household (at-Tirmidhī 1505); a cow or camel can be shared by seven (Muslim 1318). It must be of the proper age (musinnah — Muslim 1963) and free of clear defects: blindness in one eye, sickness, lameness, or severe thinness (an-Nasāʾī 4369).","Slaughter well: sharpen the blade (Muslim 1955) and say “Bismillāh, Allāhu akbar”, placing your foot on its side (al-Bukhārī 5565); keeping the blade out of its sight and laying it on its left side facing the qiblah (IslamQA 288000). Slaughter it yourself if you can.","Eat, give to the poor, gift to relatives and neighbours, and store some (al-Bukhārī 5569). Do not give the butcher his wage from the meat or the skin.","Do not fast in the days of Tashrīq — they are days of eating, drinking and remembering Allah (Muslim 1141)."],"links":[],"ev":["q:pq_nahr","rz_tamfitr","rz_qablsalah","rz_shah","rz_badanah","rz_musinnah","rz_uyub","rz_kabshayn","rz_ihsan","rz_kulu","rz_tashriq","rz_tamam","hj_dhabh"],"ar":"","id":"adha","n":"17","t":"ʿĪd al-Aḍḥā (Bakrīd) and the qurbānī — step by step","what":"The day of sacrifice, following Ibrāhīm ﷺ (aṣ-Ṣāffāt 37:107; al-Kawthar 108:2)."},{"pts":["“Allāhumma laka ṣumtu wa ʿalā rizqika afṭartu” at iftār (Abū Dāwūd 2358) — graded ḍaʿīf by al-Albānī, Shuʿayb al-Arnaʾūṭ and Zubair ʿAlī Zaʾī. Say “Dhahaba ẓ-ẓamaʾ…” (ḥasan) instead.","Spoken intention “Wa bi ṣawmi ghadin nawaytu min shahri Ramaḍān” — no basis; the intention is in the heart (al-Bukhārī 1).","Fixed duʿāʾ for each ʿashrah — the three-ʿashrah hadith is weak (see above) (IslamQA 220647).","Deciding that Laylat al-Qadr is surely the 27th and worshipping only that night, or special set prayers for it — seek it in all the odd nights (al-Bukhārī 2017).","Special “Jumuʿat al-Widāʿ” (last Friday of Ramaḍān) prayers or rituals — no basis (IslamQA 157541).","Waiting to begin the fast by calculation alone, or fasting the day of doubt as a precaution (al-Bukhārī 1913, 1914).","Making a point of visiting graves on the day of ʿĪd — no basis for singling out that day (IslamQA 49014).","Cutting hair and nails in the ten days when you intend to sacrifice; sacrificing before the ʿĪd prayer (Muslim 1977; al-Bukhārī 5546)."],"steps":[],"links":[],"ev":["rz_lakasumtu"],"ar":"","id":"weak","n":"ⓘ","t":"Left out — weak or no basis","what":"Commonly done, but not proven — each item gives its reason."}],"foot":"Arabic of every hadith is copied by program from the hadith data, with its grading. This is a summary — for your own case (illness, pregnancy, travel) ask a scholar. Points that end “Shaykh Madanī, dars N (mm:ss)” come from the four lessons “Ramaḍān ke Aḥkām o Masāʾil” by Shaikh Abdullah Abdur Rasheed Madani (Tanti Bagh Ahle Hadith Masjid, February 2025) — his own rulings as he taught them (scholars’ ruling). He mostly gave rulings without hadith numbers; a number or grading shown here was checked against the hadith data. Tap a time to hear him."};
@@ -2312,19 +2405,10 @@ function renderGuide(G,open){const v=$("duaView");
    ${G.id==="ramadan"?RMDM:""}
    ${G.top.length||G.secs.some(x=>x.ev.length)?dAudioHtml():""}
    ${G.top.length&&G.id!=="give"?`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`:""}
-   ${G.secs.map(p=>`<details class="panel pil" id="pil-${p.id}"${G.secs.length<3?" open":""}><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
-     <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p>
-     ${p.orgs?`<div class="gvorgs">${p.orgs.map(([n,d,u])=>`<a class="gvorg" href="${u}" target="_blank" rel="noopener"><b>${escH(n)} ↗</b><small>${escH(d)}</small></a>`).join("")}</div>`:""}
-     ${p.steps&&p.steps.length?`<h3>Step by step</h3><ol class="pilsteps">${p.steps.map(x=>`<li>${escH(x)}</li>`).join("")}</ol>`:""}
-     ${p.pts&&p.pts.length?`<h3>Key points</h3><ul>${p.pts.map(x=>`<li>${escH(x)}</li>`).join("")}</ul>`:""}
-     ${p.ev.length?`<h3>Evidence</h3><div class="pilev" data-ev="${p.ev.join(",")}"></div>`:""}
-     ${p.links.length?`<div class="dlinks">${p.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}</div></details>`).join("")}
+   ${pilCards(G.secs,G.secs.length<3)}
    ${G.id==="give"?`<h2 style="margin:18px 0 6px">Why give</h2><div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`:GIVEBN}
    <p class="small">${escH(G.foot)}</p>`;
-  const fill=d=>{const e=d.querySelector("[data-ev]");if(e&&!e.innerHTML){e.innerHTML=e.dataset.ev.split(",").map(k=>dCard(k,G.id)).join("");refLinks(e)}};
-  v.querySelectorAll("details.pil").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open)fill(d)});if(d.open)fill(d)});
-  dAudioBind(v);refLinks(v);if(G.id==="ramadan")darsLinks(v);
-  const p=open&&G.secs.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
+  pilBind(v,G.secs,G.id,open)}
 const GIVEBN=`<a class="givebn" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>`;
 function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
   if(GD[id]){const r=GD[id](),h=$("duaView").querySelector(".dhead");if(h&&!h.querySelector(".dsfav"))h.insertAdjacentHTML("beforeend",dSecFavBtn(id));return r}const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}
@@ -2339,19 +2423,20 @@ function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:(
    <div class="dbar"><button class="play" id="dPlayAll">▶ Play all</button></div>`;
   v.querySelectorAll("details[data-dk]").forEach(d=>d.addEventListener("toggle",()=>{if(d.open){const b=d.querySelector(".dbody");if(!b.innerHTML)b.innerHTML=dCard(d.dataset.dk,id);refLinks(b)}}));
   $("dPlayAll").onclick=()=>dPlayAll(s);dAudioBind(v);refLinks(v);
-  if(open){const el=$("dli-"+open);el&&setTimeout(()=>{el.scrollIntoView({block:"start"});el.classList.add("duhl");setTimeout(()=>el.classList.remove("duhl"),2500)},60)}else scrollTo(0,0)}
+  if(open){const el=$("dli-"+open);el&&setTimeout(()=>flashAt(el),60)}else scrollTo(0,0)}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.textContent=f.dataset.lbl?(s.has(k)?"★ Bookmarked":"☆ Bookmark this section"):s.has(k)?"★":"☆";f.classList.toggle("on",s.has(k));if(f.dataset.lbl)f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});
 /* Focus while a duʿāʾ plays: ring the card, dim the rest, keep it in view, and show a stop bar (like the Quran and hadith pages) */
 const DF={k:null,t:0};
+/* the “🔊 now playing … ⏹ Stop” bar at the bottom; pf = shown by pFocus (it removes only its own) */
+function nowBar(html,stop,pf){let b=$("dFocusBar");if(!b){b=document.createElement("div");b.id="dFocusBar";b.className="dfbar";document.body.append(b)}
+  if(pf)b.dataset.pf=1;b.innerHTML=`<span class="dfl">🔊 ${html}</span><button id="dfStop">⏹ Stop</button>`;$("dfStop").onclick=stop}
 function dPlaying(){return !!(TTS.btn||DQP.btn||($("dPlayAll")&&$("dPlayAll").dataset.on))}
 function dFocus(k){const v=$("duaView");v.querySelectorAll(".dsec li.now").forEach(x=>x.classList.remove("now"));const ol=v.querySelector(".dsec");
   if(!k){if(ol)ol.classList.remove("focusing");clearInterval(DF.t);DF.k=null;const b=$("dFocusBar");if(b)b.remove();return}
   const li=document.getElementById("dli-"+k);if(!li||!ol)return;DF.k=k;li.classList.add("now");ol.classList.add("focusing");
   const items=[...ol.children],i=items.indexOf(li);li.scrollIntoView({behavior:"smooth",block:"center"});
-  let bar=$("dFocusBar");if(!bar){bar=document.createElement("div");bar.id="dFocusBar";bar.className="dfbar";document.body.append(bar)}
-  bar.innerHTML=`<span class="dfl">🔊 <b>${i+1}/${items.length}</b> · ${escH(li.querySelector("summary b").textContent)}</span><button id="dfStop">⏹ Stop</button>`;
-  $("dfStop").onclick=()=>{const p=$("dPlayAll");if(p&&p.dataset.on)p.click();else{ttsStop();dQuranStop()}dFocus(null)};
+  nowBar(`<b>${i+1}/${items.length}</b> · ${escH(li.querySelector("summary b").textContent)}`,()=>{const p=$("dPlayAll");if(p&&p.dataset.on)p.click();else{ttsStop();dQuranStop()}dFocus(null)});
   clearInterval(DF.t);DF.t=setInterval(()=>{if(!dPlaying()||!$("duaView")||$("duaView").classList.contains("hide"))dFocus(null)},500)}
 $("duaView").addEventListener("click",e=>{const b=e.target.closest("[data-hsay],[data-dqplay]"),d=b&&b.closest("details[data-dk]");if(d)setTimeout(()=>{if(dPlaying())dFocus(d.dataset.dk);else dFocus(null)},60)});
 
@@ -2363,9 +2448,7 @@ function pFocus(card){document.querySelectorAll(".pnow").forEach(x=>x.classList.
   if(!card){PF.el=null;const b=$("dFocusBar");if(b&&b.dataset.pf)b.remove();return}
   PF.el=card;card.classList.add("pnow");const v=card.closest('[id$="View"]');if(v)v.classList.add("pfocusing");
   card.scrollIntoView({behavior:"smooth",block:"center"});
-  let bar=$("dFocusBar");if(!bar){bar=document.createElement("div");bar.id="dFocusBar";bar.className="dfbar";document.body.append(bar)}
-  bar.dataset.pf=1;bar.innerHTML=`<span class="dfl">🔊 ${escH(pfTitle(card).trim())}</span><button id="dfStop">⏹ Stop</button>`;
-  $("dfStop").onclick=()=>{ttsStop();dQuranStop();pFocus(null)};
+  nowBar(escH(pfTitle(card).trim()),()=>{ttsStop();dQuranStop();pFocus(null)},1);
   PF.t=setInterval(()=>{if(!(TTS.btn||DQP.btn)||!card.isConnected||(v&&v.classList.contains("hide")))pFocus(null)},500)}
 /* follow whatever is playing — however it was started (tap, voice chooser, play-all) */
 let PF_LAST=null;
@@ -2387,10 +2470,11 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const list=[];for(const [s,a,b] of q.q){const n=a||1,m=b||(a?a:SURAHS[s-1][4]);for(let i=n;i<=m;i++)list.push([s,i])}
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
-  const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++],rec=$("rec").value;
-    a.src=`https://everyayah.com/data/${rec}/${String(s).padStart(3,"0")}${String(ay).padStart(3,"0")}.mp3`;a.onended=()=>{rdClear();next()};a.onerror=next;
-    const at=(i-1)%list.length;a.play().then(()=>{if(tok!==DQP.tok)return;try{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,a.src)}catch(e){}}).catch(next)};next()}
-function dQuranStop(){DQP.tok++;rdClear();try{DQP.a&&DQP.a.pause()}catch(e){}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+  const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
+    const at=(i-1)%list.length;
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+      started:u=>{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(tok===DQP.tok&&els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u)}})};next()}
+function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=0;
@@ -2457,9 +2541,8 @@ document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.clos
 addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
-function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
-  const el=document.createElement("div");el.id="shSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label","Share");
-  el.innerHTML=`<div class="sh"><b>Share ${escH(d.title)}</b><div class="shg">
+function shareSheet(d){const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
+  popUp("shSheet","Share",`<div class="sh"><b>Share ${escH(d.title)}</b><div class="shg">
    <a href="https://wa.me/?text=${E(full)}" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
    <a href="https://t.me/share/url?url=${E(d.url)}&text=${E(d.text)}" target="_blank" rel="noopener"><span>✈️</span>Telegram</a>
    <a href="https://www.facebook.com/sharer/sharer.php?u=${E(d.url)}" target="_blank" rel="noopener"><span>📘</span>Facebook</a>
@@ -2467,10 +2550,7 @@ function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.t
    <a href="mailto:?subject=${E(d.title)}&body=${E(full)}"><span>✉️</span>Email</a>
    <a href="sms:?&body=${E(full)}"><span>📱</span>SMS</a>
    <button data-shc="t"><span>📋</span>Copy text</button><button data-shc="l"><span>🔗</span>Copy link</button></div>
-   <pre>${escH(full)}</pre><p class="small" id="shMsg" style="margin:8px 0" aria-live="polite"></p><button data-shx style="width:100%">Close</button></div>`;
-  el.addEventListener("click",async e=>{if(e.target===el||e.target.closest("[data-shx]")){el.remove();return}
-    const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}});
-  document.body.appendChild(el)}
+   <pre>${escH(full)}</pre><p class="small" id="shMsg" style="margin:8px 0" aria-live="polite"></p><button data-shx style="width:100%">Close</button></div>`,{close:"[data-shx]"}).addEventListener("click",async e=>{const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}})}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
 async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");
@@ -2527,7 +2607,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
-    v.querySelectorAll("[data-zt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zt===S.tab));
+    pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
     body.innerHTML=body.innerHTML.replace(/IslamQA ((?:\d{3,6})(?:, \d{3,6})*)/g,(m,ns)=>"IslamQA "+ns.split(", ").map(x=>`<a href="https://islamqa.info/en/answers/${x}" target="_blank" rel="noopener">${x}</a>`).join(", "));
@@ -2635,18 +2715,22 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   /* ---------- calculations ---------- */
   const karat=r=>r.k==="other"?Math.min(24,n(r.ko)):+r.k,purity=r=>r.p==="other"?Math.min(1000,n(r.po)):+r.p;
   const sum=keys=>keys.reduce((a,k)=>a+n(S[k]),0);
+  /* one animal for every a head and one for every b head: the mix that covers the most of the herd (a first when equal) */
+  function herd(c,a,an,b,bn){let best=[0,0,-1];for(let i=0;i*a<=c;i++){const k=Math.floor((c-i*a)/b),cov=i*a+k*b;if(cov>best[2]||(cov===best[2]&&i>best[0]))best=[i,k,cov]}
+    return [best[1]?best[1]+" "+bn:"",best[0]?best[0]+" "+an:""].filter(Boolean).join(" + ")}
   function camels(c){if(c<5)return "nothing";if(c<25){const s=Math.floor(c/5);return s+" sheep"+(s>1?"":"")}
     if(c<=35)return "1 bint makhāḍ";if(c<=45)return "1 bint labūn";if(c<=60)return "1 ḥiqqah";if(c<=75)return "1 jadhaʿah";if(c<=90)return "2 bint labūn";if(c<=120)return "2 ḥiqqah";
-    let best=[0,0,-1];for(let h=0;h*50<=c;h++){const b=Math.floor((c-h*50)/40),cov=h*50+b*40;if(cov>best[2]||(cov===best[2]&&h>best[0]))best=[h,b,cov]}
-    return [best[1]?best[1]+" bint labūn":"",best[0]?best[0]+" ḥiqqah":""].filter(Boolean).join(" + ")}
-  function cattle(c){if(c<30)return "nothing";let best=[0,0,-1];for(let m=0;m*40<=c;m++){const t=Math.floor((c-m*40)/30),cov=m*40+t*30;if(cov>best[2]||(cov===best[2]&&m>best[0]))best=[m,t,cov]}
-    return [best[1]?best[1]+" tabīʿ (or tabīʿah)":"",best[0]?best[0]+" musinnah":""].filter(Boolean).join(" + ")}
+    return herd(c,50,"ḥiqqah",40,"bint labūn")}
+  function cattle(c){if(c<30)return "nothing";return herd(c,40,"musinnah",30,"tabīʿ (or tabīʿah)")}
   function sheep(c){if(c<40)return "nothing";if(c<=120)return "1 sheep or goat";if(c<=200)return "2";if(c<=300)return "3";return Math.floor(c/100)+""}
+  /* the gold / silver rows: add one, delete row del, draw them again */
+  const METAL={gold:["zkGold",goldRow,()=>({g:"",k:"22"})],silver:["zkSilv",silvRow,()=>({g:"",p:"925"})]};
+  function metal(k,add,del){const [box,row,blank]=METAL[k];if(del!=null)S[k].splice(del,1);if(add||!S[k].length)S[k].push(blank());$(box).innerHTML=S[k].map(row).join("");calc()}
   function calc(){save();
     if(S.tab==="wealth"){
       const gp=n(S.gp),sp=n(S.sp);
-      let g24=0;S.gold.forEach((r,i)=>{const p=n(r.g)*karat(r)/24;g24+=p;const el=v.querySelector(`[data-gp="${i}"]`);if(el)el.textContent=n(r.g)&&karat(r)?`= ${(Math.round(p*1000)/1000)} g of 24K`:""});
-      let s999=0;S.silver.forEach((r,i)=>{const p=n(r.g)*purity(r)/1000;s999+=p;const el=v.querySelector(`[data-sp="${i}"]`);if(el)el.textContent=n(r.g)&&purity(r)?`= ${(Math.round(p*1000)/1000)} g pure`:""});
+      const pureOf=(L,part,at,unit)=>L.reduce((a,r,i)=>{const p=n(r.g)*part(r),el=v.querySelector(`[data-${at}="${i}"]`);if(el)el.textContent=p?`= ${(Math.round(p*1000)/1000)} g ${unit}`:"";return a+p},0);
+      const g24=pureOf(S.gold,r=>karat(r)/24,"gp","of 24K"),s999=pureOf(S.silver,r=>purity(r)/1000,"sp","pure");
       $("zkGoldT").textContent=g24?`Total: ${Math.round(g24*1000)/1000} g of pure gold (niṣāb ${ZK_NB.gold} g)`+(gp?` — worth ${fmt(g24*gp)}`:""):"";
       $("zkSilvT").textContent=s999?`Total: ${Math.round(s999*1000)/1000} g of pure silver (niṣāb ${ZK_NB.silver} g)`+(sp?` — worth ${fmt(s999*sp)}`:""):"";
       const G=g24*gp,Sv=s999*sp,cash=sum(ZK_CASH.map(x=>x[0]))+sum(ZK_BIZ.map(x=>x[0])),debts=sum(ZK_DEBT.map(x=>x[0])),Ng=ZK_NB.gold*gp,Ns=ZK_NB.silver*sp;
@@ -2686,15 +2770,15 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
     if(t.type==="radio"){S[t.name]=t.value;if(t.name==="mix"){$("zkNbBox").hidden=t.value!=="join"}calc();return}
     if(t.dataset.c){S[t.dataset.c]=t.checked;calc();return}
     const gi=t.closest("[data-gi]"),si=t.closest("[data-si]");
-    if(gi&&t.dataset.gold==="k"){S.gold[+gi.dataset.gi].k=t.value;$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(si&&t.dataset.silv==="p"){S.silver[+si.dataset.si].p=t.value;$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}};
+    if(gi&&t.dataset.gold==="k"){S.gold[+gi.dataset.gi].k=t.value;metal("gold");return}
+    if(si&&t.dataset.silv==="p"){S.silver[+si.dataset.si].p=t.value;metal("silver");return}};
   v.onclick=e=>{const t=e.target.closest("button");if(!t)return;
     if(t.dataset.zt){S.tab=t.dataset.zt;draw();return}
-    if(t.hasAttribute("data-gadd")){S.gold.push({g:"",k:"22"});$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(t.hasAttribute("data-sadd")){S.silver.push({g:"",p:"925"});$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}
-    if(t.dataset.gdel!=null){S.gold.splice(+t.dataset.gdel,1);if(!S.gold.length)S.gold.push({g:"",k:"22"});$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(t.dataset.sdel!=null){S.silver.splice(+t.dataset.sdel,1);if(!S.silver.length)S.silver.push({g:"",p:"925"});$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}
-    if(t.dataset.nb){S.nb=t.dataset.nb;$("zkNb").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===t));calc();return}
+    if(t.hasAttribute("data-gadd")){metal("gold",1);return}
+    if(t.hasAttribute("data-sadd")){metal("silver",1);return}
+    if(t.dataset.gdel!=null){metal("gold",0,+t.dataset.gdel);return}
+    if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
+    if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
   draw();
 }
@@ -2711,7 +2795,7 @@ const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bm
 function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
-  $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
+  $("namazView").innerHTML="";onlyView("");scrollTo(0,0);
   if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
@@ -2729,12 +2813,13 @@ function hjCard(g){const H=hjOf(g);if(!H.y)return `<p class="small">This browser
    <div class="hjm arw" lang="ar">${escH(hjAr(x,{month:"long"}))}</div>
    <div class="hjd">${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
    <div class="small">${escH(g.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>`}
-function hjAdjHTML(id){const a=hjAdj();return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${a===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}`}
+const hjOpts=()=>[-2,-1,0,1,2].map(x=>`<option value="${x}"${hjAdj()===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("");
+function hjAdjHTML(id){return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${hjOpts()}</select></label>${hjGoogleHTML()}`}
 /* "Check the local sighting": opens a Google search (city + the month that is starting) in a new tab; nothing is sent by the app. On coming back, the adjustment control is highlighted. */
 function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
   let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
   const mn=(HJ_MON[m-1]||"").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g,"");
-  return "https://www.google.com/search?q="+encodeURIComponent((city+" "+mn+" "+y+" moon sighting announcement").trim())}
+  return googleURL((city+" "+mn+" "+y+" moon sighting announcement").trim())}
 function hjGoogleHTML(){return `<a class="bm" data-hjg href="${hjSearchURL()}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;text-decoration:none">🔎 Search Google for the local moon-sighting news</a><p class="small" style="margin:4px 0 0">Opens Google in your browser with your city and the month; the app sends nothing. Then come back and set the adjustment above to match.</p>`}
 const HJG={back:false};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-hjg]"))HJG.back=true});
@@ -2757,9 +2842,9 @@ function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFu
     if(mode==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=`<div class="panel">${hjCard(new Date(y,m-1,d,12))}</div>`}
     else{const y=+$("hjHy").value,m=+$("hjHm").value,d=+$("hjHd").value,g=hjToG(y,m,d);
       R.innerHTML=g?`<div class="panel">${hjCard(g)}</div>`:`<p class="small">${y<1300||y>1600?"This calendar covers 1300–1600 AH.":"That date doesn’t exist — "+HJ_MON[m-1]+" "+y+" has fewer than "+d+" days."}</p>`}};
-  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;v.querySelectorAll("[data-hjm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
+  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;pressed(v.querySelectorAll("[data-hjm]"),x=>x===b);$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
   $("hjGo").onclick=run;$("hjG").onchange=run;["hjHd","hjHm","hjHy"].forEach(i=>$(i).onchange=run);
-  $("hjAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);renderHijri()};run()}
+  $("hjAdj").onchange=e=>{nzPut("hijri",+e.target.value);renderHijri()};run()}
 /* — days until Ramaḍān (or which day of it): Umm al-Qurā calendar + the Hijri adjustment, for the user's place — */
 function ramInfo(){if(!nzPlace())return null;   /* depends on the user's place (own location or a chosen city); with none set the plain design stays */
   const t0=nzDay(0);
@@ -2805,8 +2890,9 @@ const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zak
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
 const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","jt-id"];
+const hmOld=()=>LS0.some(k=>!HM_FRESH.includes(k));   /* this person used the app before today's visit */
 function hmSeenInit(all){let S=store.get("home-seen");
-  if(!S||!Array.isArray(S.k)){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}S={k:old?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
+  if(!S||!Array.isArray(S.k)){S={k:hmOld()?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
@@ -2827,6 +2913,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The words to say stay on the screen, each new try replaces the old result, and a word that joins to the one before it may be said joined or on its own. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Opening a sūrah or the Zakat calculator from a link for the first time no longer shows this What’s new board.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
@@ -2940,26 +3027,24 @@ const RELEASES=[
 const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
-function relOpen(){let sh=$("relSheet");if(sh)sh.remove();const seen=store.get("rel-seen");sh=document.createElement("div");sh.id="relSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="What’s new"><div class="hmhd"><b>📣 What’s new</b><button type="button" id="relDone">Done</button></div>
+/* a big sheet over the home screen (What's new, Customize home): title, Done button (#done), closes on Done, outside tap or Esc */
+function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
+function relOpen(){const seen=store.get("rel-seen");
+  hmSheet("relSheet","What’s new","📣 What’s new","relDone",`
    <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
-   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}</div>`;
-  document.body.appendChild(sh);store.set("rel-seen",APP_V);relChip();
-  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
-  sh.addEventListener("click",e=>{if(e.target===sh||e.target.id==="relDone")close()})}
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}`);
+  store.set("rel-seen",APP_V);relChip()}
 function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
 /* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
 function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.webdriver)return;   /* not in automated test browsers (t109 turns webdriver off) */
-  if(!seen){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}if(!old){store.set("rel-seen",APP_V);relChip();return}}
+  if(!seen&&!hmOld()){store.set("rel-seen",APP_V);relChip();return}
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
-$("hmVer").addEventListener("click",relOpen);relChip();
+$("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
-function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
-  document.body.appendChild(sh);hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
-  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
-  sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
-    if(t.id==="hmLoc"){$("hmLocMsg").textContent="Finding your location…";homeLocate();return}
+function hmOpen(){const sh=hmSheet("hmSheet","Customize home","Customize home","hmDone",`<div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button>`);
+  hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
+  sh.addEventListener("click",e=>{const t=e.target;
+    if(t.id==="hmLoc"){homeLocate();return}
     if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}
@@ -3061,7 +3146,7 @@ document.addEventListener("contextmenu",e=>{const b=e.target.closest&&e.target.c
 function drawPray(){const pw=$("pwBox");if(!pw||!nzPlace()){if(pw)pw.innerHTML="";return}if(hmCfg().h.includes("s:prayers"))return;
   const rw=attRow(attKey(nzDay(0))),{n,ex,pct}=attToday(rw),q=rw.filter(x=>x===2).length;
   pw.innerHTML=`<div class="pwcard" data-attbox="1"><div class="pwh"><b>Today’s prayers</b>${attSun()}</div><div class="pwrow">${attCircles()}</div><div class="pwbar"><i style="width:${pct}%"></i></div><div class="pwf"><span>${attSumTxt(n,ex,pct,q)}</span><a class="pwhist" href="#namaz-att">🕘 History</a></div><p class="small pwm" aria-live="polite"></p></div>`}
-function renderAtt(){$("nzBody").innerHTML=`<div id="attBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;attInit().then(()=>attDraw())}
+function renderAtt(){$("nzBody").innerHTML=`<div id="attBody">${ldPage("Loading your prayers…")}</div>`;attInit().then(()=>attDraw())}
 /* a day counts when each prayer is prayed or excused (P); a day that is all P neither counts nor breaks the streak */
 function attStreaks(A){const ks=Object.keys(A).sort();if(!ks.length)return [0,0];const st=k=>{const r=A[k]||[];return ATT_K.every((_,i)=>r[i]===3)?2:ATT_K.every((_,i)=>r[i])?1:0},today=nzDay(0),first=new Date(ks[0]+"T12:00:00");
   let best=0,run=0;for(let d=new Date(first);d<=today;d.setDate(d.getDate()+1)){const v=st(attKey(d));if(v===1){run++;best=Math.max(best,run)}else if(!v)run=0}
@@ -3078,7 +3163,7 @@ function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=n
   <p class="small" style="margin:0 2px 8px">${sum(7)} of ${35-sum(7,exs)} prayers marked in the last 7 days. Tap a circle to mark a prayer. Once its time has passed, one tap marks it as <b>qaḍāʾ</b> (prayed late, shown as Q) and a <b>double tap</b> marks it as prayed on time. A qaḍāʾ prayer still counts for your streak, as a missed prayer is to be prayed when remembered (al-Bukhārī 597, Muslim 684). <b>Long-press</b> a circle for <b>P</b> (period or bleeding after childbirth): a woman does not pray then and does not make those prayers up (al-Bukhārī 306, 321; Abū Dāwūd 311), so P prayers are left out of the % and never break the streak. Tap a past day’s circle to fix it (F Fajr · D Dhuhr · A ʿAṣr · M Maghrib · I ʿIshāʾ).</p>
   <h2 class="hjh">Previous days</h2>${rows}${N<360?`<button type="button" class="bm" id="attMore" style="margin-top:6px">Show 30 more days</button>`:""}
   <div class="panel small" style="margin-top:12px"><p style="margin:0">Prayer is prescribed for the believers at fixed times (an-Nisāʾ 4:103). This is only a private reminder for you — the marks stay on this phone (and in Backup), and are never sent anywhere.</p><button type="button" class="bm" id="attClr" style="margin-top:8px">Clear my attendance history</button></div>`;
-  refLinks(B);const m=$("attMore");if(m)m.onclick=()=>{ATT.days+=30;attDraw()};const c=$("attClr");if(c)c.onclick=()=>{if(confirm("Clear all your prayer attendance marks on this phone?")){store.set("nz-att",null);attDraw()}}}
+  refLinks(B);const m=$("attMore");if(m)m.onclick=()=>{ATT.days+=30;attDraw()};const c=$("attClr");if(c)c.onclick=()=>{colAsk("Clear all attendance marks?","Every prayer you marked on this phone is deleted. It cannot be undone.","Clear all",()=>{store.set("nz-att",null);attDraw()})}}
 /* weather: Open-Meteo forecast (current conditions), the place's coordinates rounded to 2 decimals; cached 30 min */
 const WX={0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],45:["Fog","🌫️"],48:["Freezing fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌦️"],56:["Freezing drizzle","🌧️"],57:["Freezing drizzle","🌧️"],61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],66:["Freezing rain","🌧️"],67:["Freezing rain","🌧️"],71:["Light snow","🌨️"],73:["Snow","🌨️"],75:["Heavy snow","❄️"],77:["Snow grains","🌨️"],80:["Rain showers","🌦️"],81:["Rain showers","🌦️"],82:["Violent rain showers","⛈️"],85:["Snow showers","🌨️"],86:["Snow showers","🌨️"],95:["Thunderstorm","⛈️"],96:["Thunderstorm, hail","⛈️"],99:["Thunderstorm, hail","⛈️"]};
 async function wxGet(P){const key=P.lat.toFixed(2)+","+P.lon.toFixed(2),c=store.get("wx-cache");if(c&&c.k===key&&Date.now()-c.t<18e5)return c;
@@ -3092,11 +3177,10 @@ function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.
 function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
   box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
-  if(!off)drawWx(P)}
-function homeLocate(){const done=busyStart("Finding your location…"),say=t=>{const m=$("tdMsg");if(m){m.textContent=t;setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");if(h)h.textContent=t;const x=$("hmLocT");if(x)x.textContent=hmLocText()};
-  if(!navigator.geolocation){done();say("This browser can’t give your location.");return}
-  navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))},
-    e=>{done();say(e.code===1?"Location permission was denied — allow it for this site in your browser settings.":"Couldn’t get your location — check that location is on and try again.")},{timeout:20000,maximumAge:0})}
+  if(!off){if(!(store.get("wx-cache")||{}).k)$("tdW").innerHTML=SPIN;drawWx(P)}}
+async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){ldSay(m,t);setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");ldSay(h,t);const x=$("hmLocT");if(x)x.textContent=hmLocText()};
+  if(!await askLocation({say,here:true}))return;
+  store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
 /* both widgets stay hidden until a place is set (own location or a chosen city) */
 function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
@@ -3141,9 +3225,10 @@ function mfNext(r){const N=mfNow(r.tz),sun=mfSun(r,N.day),pick=(day,after)=>{con
   const a=pick(N.day,N.m);if(a)return Object.assign(a,{in:a.m-N.m});
   const t=pick(new Date(N.day.getFullYear(),N.day.getMonth(),N.day.getDate()+1,12),0);return t?Object.assign(t,{in:t.m+1440-N.m,tom:1}):null}
 function mfIn(n){return n<1?"now":"in "+(n>=60?Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":""):n+" min")}
+const mfNxHTML=(nx,more="")=>nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}${more}</p>`:"";
 function mfJamHTML(r){const sun=mfSun(r,mfNow(r.tz).day),nx=mfNext(r),old=Math.floor((Date.now()-r.at)/864e5);
   const cells=MF_P.filter(([k])=>k==="maghrib"?typeof r.t.maghrib==="number":r.t[k]).map(([k,l])=>{const m=mfAt(r,k,sun);return `<span class="mfj${nx&&nx.k===k?" on":""}"><small>${l}</small><b>${m!=null?mfClock(m):r.t.maghrib?`sunset + ${r.t.maghrib} min`:"at sunset"}</b></span>`}).join("");
-  return `${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}</p>`:""}<div class="mfjs">${cells}</div>
+  return `${mfNxHTML(nx)}<div class="mfjs">${cells}</div>
    <p class="small mfat${old>=30?" old":""}">${old>=30?"⚠ ":""}Noted by you ${old<1?"today":old===1?"yesterday":old+" days ago"}${old>=30?" — masjids change their times through the year, so check them again":""}</p>`}
 function mfNm(m){return m.n||"Masjid (no name on the map)"}
 /* links: the same spot on Google Maps, and the owner's Google Form (“Mosque Finder reports”, no account needed) with the masjid's public details filled in.
@@ -3169,13 +3254,13 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
   N.oninput=up;up();
   $("mfsL").onclick=e=>{const b=e.target.closest("[data-mfgo]");if(!b)return;el.remove();mfShow(b.dataset.mfgo)};
-  $("mfsP").onchange=e=>{const c=e.target,M=t=>{const x=$("mfsM");if(x)x.textContent=t};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
+  $("mfsP").onchange=e=>{const c=e.target,M=t=>{ldSay($("mfsM"),t)};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
     navigator.geolocation.getCurrentPosition(p=>{if(!c.isConnected||!c.checked)return;loc=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;M(`✓ Your location will be in the form (accurate to about ${Math.round(p.coords.accuracy)} m).`);up()},
       ()=>{if(!c.isConnected)return;c.checked=false;M("Couldn’t get your location. You can paste a Google Maps link in the form.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
-function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("mfhit");setTimeout(()=>c.classList.remove("mfhit"),2500)}return c};
+function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c)flashAt(c,"mfhit","center");return c};
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
-  if(km>mfKm()){store.set("mf-km",km);document.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(+y.dataset.mfkm===km)))}
+  if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
 function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
@@ -3183,8 +3268,8 @@ function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=es
    <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"🕌 Jamāʿat times":"＋ Jamāʿat times":r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
-  const q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
-  csOpen(mfNm(m),`<div class="mfl">${row("https://www.google.com/search?q="+q,"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
+  csOpen(mfNm(m),`<div class="mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -3202,16 +3287,15 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   const more=()=>{b.insertAdjacentHTML("beforebegin",rest.slice(MF.n,MF.n+MF_PAGE).map(m=>mfCard(m,P)).join(""));MF.n+=MF_PAGE;const n=rest.length-MF.n;if(n>0){b.textContent=`Show ${Math.min(MF_PAGE,n)} more`;if(MF.io){MF.io.unobserve(b);MF.io.observe(b)}}else{b.remove();if(MF.io){MF.io.disconnect();MF.io=null}}};
   b.onclick=more;if("IntersectionObserver" in window){MF.io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting))more()},{rootMargin:"700px 0px"});MF.io.observe(b)}}
 /* always loads the widest distance once (owner, 2026-12-23): 1 / 3 / 5 / 10 km only filter what is already here, like jtSync, which always asks for 10 km */
-async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
+async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=ldPage(`Looking for masjids near ${P.city?P.name:"you"}…`);
   try{const L=await mfFetch(P,Math.max(...MF_KM));if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();jtSync()}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
-function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};if(!navigator.geolocation){say("This browser can’t give your location. Search for your city above.");if(quiet)mfLoad();return}
-  const done=busyStart("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);if(mfOn())renderMosques(true)},
-    e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
-      if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
+async function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};let why="",code;
+  const L=await askLocation({say:(t,c)=>{if(c==null)return;why=t;code=c},age:6e4,fine:true,here:true});if(!mfOn())return;if(L){renderMosques(true);return}
+  if(code!==2&&code!==3)why+=" You can also search for your city above.";
+  say(quiet&&nzPlace()&&code?"Couldn’t update your location, so this uses your last known one.":why);if(quiet&&(nzPlace()||!code))mfLoad()}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
@@ -3222,7 +3306,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
-  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
+  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);pressed(v.querySelectorAll("[data-mfkm]"),y=>y===x);if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
   if(!P){MF.tok++;MF.L=null;return}
   nzLoad().then(a=>{NZ.a=a;if(mfOn())mfDraw()}).catch(()=>{});
   clearInterval(MF.tm);MF.tm=setInterval(()=>{if(!mfOn()){clearInterval(MF.tm);return}if(!document.hidden&&MF.L&&!$("csSheet")){jtSync();if(jtU()||Object.keys(mfJam()).length)mfDraw()}},3e4);
@@ -3268,7 +3352,7 @@ function jtHTML(m,noted){const R=jtRec(m);if(!R)return "";const N=mfNow(R.tz),su
     if(x.c&&!odd&&!x.no)t[k]=k==="maghrib"?x.c[0]:jtHM(x.c[0]);
     return `<span class="mfj${x.c&&!odd&&!cn?" jtc":" jtn"}" data-jk="${k}"><small>${l}</small><b>${jtTime(k,x.c?x.c[0]:x.o[0][0],sun)}</b><em>${x.c?odd?"⚠ Old time?":cn?"⚠ Contested":"✓ Confirmed":jtTag(x.o[0][1],0,jtN(k,x)).replace(" (","<br>").replace(")","")}</em>${alt?`<em class="jtr">or ${jtTime(k,alt[0],sun)}? (${alt[1]} of ${jtN(k,x)})</em>`:""}${x.no?`<em class="jtr">✗ ${x.no} say${x.no===1?"s":""} it is false</em>`:""}</span>`}).join("");
   if(!any)return "";const nx=!noted&&Object.keys(t).length?mfNext({la:R.la,lo:R.lo,tz:R.tz,t}):null;
-  return `<div class="jtb">${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}${jtCon(jtOne(R,nx.k))?" · ⚠ contested":""}</p>`:""}<div class="mfjs">${cells}</div>${con?`<p class="small mfat old">⚠ Contested: someone gave a different time. Check the masjid’s board.</p>`:""}${j2?`<p class="small mfat old">${j2}</p>`:""}<p class="small mfat${old||R.t.lock?" old":""}">${R.t.lock?"⚠ Being checked: too many different times were sent. ":""}${old?`⚠ Nobody has checked some of these for ${old} days. `:""}Shared by worshippers</p></div>`}
+  return `<div class="jtb">${mfNxHTML(nx,nx&&jtCon(jtOne(R,nx.k))?" · ⚠ contested":"")}<div class="mfjs">${cells}</div>${con?`<p class="small mfat old">⚠ Contested: someone gave a different time. Check the masjid’s board.</p>`:""}${j2?`<p class="small mfat old">${j2}</p>`:""}<p class="small mfat${old||R.t.lock?" old":""}">${R.t.lock?"⚠ Being checked: too many different times were sent. ":""}${old?`⚠ Nobody has checked some of these for ${old} days. `:""}Shared by worshippers</p></div>`}
 /* our stance on the data people share (owner, 2026-12-23). ONE text, shown in Mosque Finder → About and before the first vote; it must match what server/src/worker.js really does */
 function jtPolicy(){return `<p><b>What is public.</b> The masjid, the time you give and the number of votes. Never who voted.</p>
    <p><b>What we keep about your vote.</b> A random ID (not your phone number, and not made from anything about you or your phone), so that one phone has one vote; when you voted; and a scrambled code of your internet network against misuse. They are used only to count votes and to stop spam.</p>
@@ -3303,7 +3387,7 @@ function jtRestored(own,bak){const I=jtId();I.hold=Date.now()+864e5;I.tell=[...n
 async function jtTell(){const I=jtId();if(!I.tell||!jtU())return null;const r=await jtCall("/hold",{ids:I.tell}),N=jtId();if(r.ok||r.e==="bad"){delete N.tell;if(r.ok)N.hold=+r.until;store.set("jt-id",N)}return r}
 function jtWhen(t){return new Date(t).toLocaleString([],{day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})}
 setTimeout(()=>{if(jtId().tell)jtTell()},1500);
-async function jtRefresh(b){if(jtTaps().length>=JT_RF)return;const was=JT.busy,r=jtSync(true);if(r&&!was){const J=jtAll();J.rf=jtTaps().concat(Date.now());store.set("jt",J)}b.textContent="Checking…";const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{const l=n.isConnected&&n.closest(".jtl");if(l)l.outerHTML=jtLine()},2500)}
+async function jtRefresh(b){if(jtTaps().length>=JT_RF)return;const was=JT.busy,r=jtSync(true);if(r&&!was){const J=jtAll();J.rf=jtTaps().concat(Date.now());store.set("jt",J)}b.textContent="Checking…";ldOn(b);const k=r===null?navigator.onLine!==false:await r;const n=document.querySelector("[data-jtsync]");if(!n)return;ldOff(n);n.textContent=k?"✓ Up to date":navigator.onLine===false?"You are offline":"Not answering";setTimeout(()=>{const l=n.isConnected&&n.closest(".jtl");if(l)l.outerHTML=jtLine()},2500)}
 function jtKeep(r){r=jtClean(r);if(!r)return;const J=jtAll(),k=jtCell(r[1],r[2]),o=J.c[k]||(J.c[k]={v:0,at:0,m:{}});if(Object.keys(r[4]).length)o.m[r[0]]=r;else delete o.m[r[0]];store.set("jt",J)}
 const JT_E={app:"Install the app first: only the installed app can add or confirm times.",offline:"You are offline. Turn on the internet and try again.",down:"The shared times service isn’t answering now. Please try again later.",list:"The shared times service isn’t answering now. Please try again later.",setup:"The shared times service isn’t answering now. Please try again later.",locked:"This masjid is being checked because too many different times were sent. Please try again in a few days.",
   masjids:"You can add times for up to 5 masjids in 24 hours. Please try again tomorrow.",many:"Too many votes from this phone or network today. Please try again tomorrow.",robot:"Couldn’t check that you are a person. Please try again.",update:"The app has a newer list of masjids. Close the app, open it again and retry.",unknown:"This masjid is not in the app’s list, so its times can’t be shared.",
@@ -3324,7 +3408,7 @@ async function jtVote(m,t){if(!isPWA())return {e:"app"};if(jtId().tell){const r=
     if(r.ok){const y=I.my[m.id]||(I.my[m.id]={}),w=I.at[m.id]||(I.at[m.id]={});(Array.isArray(r.ok)?r.ok:[]).forEach(k=>{if(k in t){y[k]=t[k];w[k]=Date.now()}});store.set("jt-id",I)}return r}return {e:"down"}}
 /* delete this phone's votes for one masjid, or only one prayer there (k); the confirmed time stays, like in jtForget */
 async function jtUnvote(m,k){const r=await jtCall("/unvote",k?{k:jtId().k,m:m.id,p:k}:{k:jtId().k,m:m.id});if(!r.ok&&r.e!=="join")return r;if(r.r)jtKeep(r.r);const I=jtId();for(const o of [I.my,I.at])if(k){if(o[m.id])delete o[m.id][k]}else delete o[m.id];store.set("jt-id",I);return {ok:1}}
-async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{const x=$("jtF");if(x)x.textContent=t};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
+async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{ldSay($("jtF"),t)};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
   if(r.ok||r.e==="join"){const I=jtId();I.my={};I.at={};store.set("jt-id",I);b.remove();say("✓ Deleted. Your votes are gone from the service.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone is banned, and its votes are already deleted.":JT_E[r.e]||JT_E.down)}
 /* asked once, before this phone's first vote */
 function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. To stop spam, our service keeps a random ID (not your phone number) that is not deleted, and your votes and a scrambled network code for 60 days. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="mfb"><button type="button" data-jty="1">I agree, share it</button><button type="button" data-jty="">Not now</button></div></div>`;B.scrollIntoView({block:"nearest"});
@@ -3348,7 +3432,7 @@ function jtSheet(id,msg){const m=mfFind(id);if(!m)return;const R=jtRec(m),ID=jtI
   const pick={},all=()=>{const t=Object.assign({},pick);el.querySelectorAll("[data-jti]").forEach(i=>{if(i.value!=="")t[i.dataset.jti]=i.dataset.jti==="maghrib"?+i.value:mfHM(i.value)});return t},
     draw=()=>{const n=Object.keys(all()).length,g=$("jtGo");if(g)g.textContent=n?`👥 Send ${n} vote${n===1?"":"s"}`:"👥 Send my votes";el.querySelectorAll("[data-jtv]").forEach(b=>{const [k,v]=b.dataset.jtv.split(":"),on=pick[k]===+v;b.setAttribute("aria-pressed",String(on));b.classList.toggle("sel",on);b.textContent=on?"✓ Selected":own(k,+v)?"↻ Still right? Renew":+v<0?"✗ It is false":"✓ Correct"})};draw();
   const again=t=>{const sc=x=>[x,...x.querySelectorAll(".cs,.csb")],y=Math.max(...sc(el).map(x=>x.scrollTop));jtSheet(id,t);const n=$("csSheet");if(n)sc(n).forEach(x=>x.scrollTop=y)};   /* draw the sheet again at the same place */
-  const say=t=>{const M=$("jtM");if(M){M.textContent=t;M.scrollIntoView({block:"nearest"})}},send=async t=>{if(el.dataset.busy)return;el.dataset.busy=1;say("");if(!await jtAgree(el)){delete el.dataset.busy;say("Nothing was sent.");return}say("Checking that you are near the masjid…");const r=await jtVote(m,t);delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;
+  const say=t=>{const M=$("jtM");if(M){ldSay(M,t);M.scrollIntoView({block:"nearest"})}},send=async t=>{if(el.dataset.busy)return;el.dataset.busy=1;say("");if(!await jtAgree(el)){delete el.dataset.busy;say("Nothing was sent.");return}say("Checking that you are near the masjid…");const r=await jtVote(m,t);delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;
       const nm=L=>L.map(k=>MF_P.find(p=>p[0]===k)[1]).join(", ");
       if((r.bad||[]).includes("jumuah2")&&!(r.ok||[]).length)say("2nd Jumuʿah: it must be later than the first one, and before ʿAṣr. Check AM / PM.");
       else if(r.e==="time"||r.bad&&r.bad.length&&!(r.ok||[]).length)say(`${nm(r.bad||Object.keys(t))}: this is outside the time of that prayer. Check AM / PM.`);
@@ -3377,7 +3461,7 @@ function mfEdit(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;const old=mf
   $("mfDel").onclick=()=>{const J=mfJam();delete J[id];store.set("mf-jam",J);el.remove();mfDraw()};warn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfe],[data-mfm],[data-mfnew],[data-jts],[data-jtsync],[data-jtforget]");if(b)"jtforget" in b.dataset?jtForget(b):b.dataset.jts?jtSheet(b.dataset.jts):"jtsync" in b.dataset?jtRefresh(b):b.dataset.mfe?mfEdit(b.dataset.mfe):b.dataset.mfm?mfMenu(b.dataset.mfm):mfNew()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
-function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody"><p class="small"><span class="spin"></span> Loading…</p></div>`;rcLoad()}
+function renderRamCal(){$("toolView").innerHTML=`<a class="back" href="#dua-s-ramguide">← Ramaḍān &amp; ʿĪd</a><h1 style="margin:8px 0 4px">📅 Ramaḍān calendar</h1><div id="rcBody">${ldPage("Loading the calendar…")}</div>`;rcLoad()}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
   nzLoad().then(a=>{NZ.a=a;if(location.hash==="#ramadan-calendar")rcDraw()}).catch(()=>{B.innerHTML=`<p>Couldn’t load the prayer-time calculator — check your connection. <button id="rcRetry">Retry</button></p>`;$("rcRetry").onclick=rcLoad})}
 function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramInfo();
@@ -3393,8 +3477,8 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramI
    <div class="panel" id="rcNotes"><p class="small" style="margin:0 0 8px">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time — see Namaz → Times.</p>
     <p class="small" style="margin:0 0 8px">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p>${HJ_NOTE}${hjAdjHTML("rcAdj")}</div>`;
   nzPlaceBind(rcDraw);refLinks($("rcNotes"));
-  $("rcAll").onclick=()=>{const S=nzSet();S.ramAll=!all;store.set("nz-set",S);rcDraw()};
-  $("rcAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);rcDraw()}}
+  $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};
+  $("rcAdj").onchange=e=>{nzPut("hijri",+e.target.value);rcDraw()}}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
 function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
@@ -3458,7 +3542,7 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
-  if(a==="rtotal"){if(confirm("Reset the total count to 0?")){tsbPush();S.total=0;tsbSave();tsbUpd()}return}
+  if(a==="rtotal"){colAsk("Reset the total?","The total count goes back to 0.","Reset",()=>{tsbPush();S.total=0;tsbSave();tsbUpd()});return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
@@ -3483,6 +3567,8 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
+/* show one view and hide all the others (TL_VIEWS); "" = hide them all */
+function onlyView(id){TL_VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==id))}
 
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
 const DATAV=(document.querySelector('meta[name="app-version"]')||{}).content||"";
@@ -3506,27 +3592,23 @@ function route0(){
   try{stopAll()}catch(e){}
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
-  {const h=location.hash||"#home",MN=h==="#home"||h==="#",BV=h==="#bookmarks",SV=h.startsWith("#soon-"),QV=h==="#qibla",NV=h==="#namaz"||h.startsWith("#namaz-"),DV=h==="#dua"||h.startsWith("#dua-"),ZV=h==="#zakat";$("zakatView").classList.toggle("hide",!ZV);
-   if(ZV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderZakat();refLinks($("zakatView"));return}
-   $("namazView").classList.toggle("hide",!NV);$("duaView").classList.toggle("hide",!DV);
-   if(DV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView"].forEach(i=>$(i).classList.add("hide"));renderDua();refLinks($("duaView"));return}
-   if(NV&&h.startsWith("#namaz-"))NZ.tab=h.slice(7);
-   if(NV){["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","duaView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderNamaz();return}
-   $("menuView").classList.toggle("hide",!MN);$("bmView").classList.toggle("hide",!BV);$("soonView").classList.toggle("hide",!SV);$("qiblaView").classList.toggle("hide",!QV);
-   if(QV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);renderQibla();return}
-   if(MN||BV||SV){["home","surahView","learn","hadithView","sources"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
-     if(MN){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
-     if(BV){$("bmQ").value="";renderBmPage()}if(SV)renderSoon(h.slice(6));return}}
-  const SRCP=location.hash==="#sources";$("sources").classList.toggle("hide",!SRCP);
-  if(SRCP){["home","surahView","learn","hadithView"].forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);return}
-  const HD=location.hash.startsWith("#hadith");$("hadithView").classList.toggle("hide",!HD);
-  if(HD){$("home").classList.add("hide");$("surahView").classList.add("hide");$("learn").classList.add("hide");renderHadith();return}
-  const LRN=location.hash==="#learn";$("learn").classList.toggle("hide",!LRN);
-  if(LRN){$("home").classList.add("hide");$("surahView").classList.add("hide");scrollTo(0,0);return}
-  if(!s){if(location.hash!=="#quran"&&!/^#surah-/.test(location.hash)){location.replace("#home");return}$("home").classList.remove("hide");$("surahView").classList.add("hide");renderList();return}
+  const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=h==="#zakat"?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"
+    :h==="#sources"?"sources":h.startsWith("#hadith")?"hadithView":h==="#learn"?"learn":s?"surahView":h==="#quran"||/^#surah-/.test(h)?"home":"";
+  if(!V){location.replace("#home");return}
+  onlyView(V);
+  if(V==="zakatView"){scrollTo(0,0);renderZakat();refLinks($(V));return}
+  if(V==="duaView"){renderDua();refLinks($(V));return}
+  if(V==="hadithView"){renderHadith();return}
+  if(V==="home"){renderList();return}
+  if(V!=="surahView"){scrollTo(0,0);
+    if(V==="namazView"){if(h.startsWith("#namaz-"))NZ.tab=h.slice(7);renderNamaz()}
+    else if(V==="qiblaView")renderQibla();
+    else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
+    else if(V==="bmView"){$("bmQ").value="";renderBmPage()}
+    else if(V==="soonView")renderSoon(h.slice(6));
+    return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
-  $("home").classList.add("hide");$("surahView").classList.remove("hide");
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${esc(t)}</h1><p class="meta">${num}. ${esc(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${esc(ar)}</span></div>`+(INTRO[num]||`<p>${esc(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${escH(t)}</h1><p class="meta">${num}. ${escH(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">＋ Add to collection${(k=>k?` (in ${k})`:"")(COLS.filter(x=>x.s.includes(num)).length)}</button></div><span class="arn" style="font-size:34px">${escH(ar)}</span></div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];
@@ -3548,10 +3630,13 @@ best=store.get(bestKey())||{};show(Math.min(AY.length-1,Math.max(0,store.get(cur
 const FLG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)"};
 let view=store.get("view")||"ayah",fullIdx=-1,fullOn=false;
 const HZ={on:false,rec:false,busy:false,ay:0,w:0,st:{},chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,ok:0,bad:0,miss:0,rate:16000};
+/* the coloured pieces of āyah i in the script in use; its marks (sajda, rubʿ…) need the Madani text; its notes */
+function segsOf(i){return (SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]}
+function noteHTML(i){return AY[i].n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}
 function arHTML(i){if(SCRIPT==="ipk"&&IPK[SUR])return segHTML(IPK[SUR][i]);const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):AY[i].ar);return (MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(AY[i].ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"")}
 function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   const notes=$("fullNotes").checked,tr=$("fullTr").checked,used=new Set();
-  AY.forEach((a,i)=>{if(COLOURS)[...a.tr.matchAll(/\{(\w):/g)].forEach(x=>used.add(x[1]));if(COLOURS)((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1]))});
+  AY.forEach((a,i)=>{if(COLOURS)[...a.tr.matchAll(/\{(\w):/g)].forEach(x=>used.add(x[1]));if(COLOURS)segsOf(i).forEach(x=>x[1]&&used.add(x[1]))});
   $("fullLegend").innerHTML=Object.keys(FLG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("");
   $("fullBism").textContent=(SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";$("fullBism").classList.toggle("ipk",SCRIPT==="ipk");
   const SS=sectionsOf(SUR),R=fullRange();FULLSEC=R[2];try{$("secSel").value=String(R[2])}catch(e){}
@@ -3559,7 +3644,7 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
     <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="col" data-i="${i}" title="Add to a collection" aria-label="Add to a collection">📁</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
-    ${notes?`<ul class="notes">${a.n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
+    ${notes?`<ul class="notes">${noteHTML(i)}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
 function fullRange(){const ss=sectionsOf(SUR);if(ss.length<2)return [0,AY.length-1,0];const k=FULLSEC>=0&&FULLSEC<ss.length?FULLSEC:secOf(fullIdx>=0?fullIdx:cur);return [ss[k][0]-1,ss[k][1]-1,k]}
@@ -3586,7 +3671,7 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
 /* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1])));
+function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&used.add(x[1])));
   const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
@@ -3648,7 +3733,6 @@ function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.sid
   return new Promise(res=>{const f=now=>{if(g!==MZG)return res();const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 /* programmatic turns (buttons, playback): the library only turns by API when "turn by tapping" is allowed, so allow it for that one call */
 function musLibTurn(fn){const st=MPF.pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{fn(MPF.pf)}finally{st.disableFlipByClick=o}}
-function musLibPos(cx,cy){const r=$("musFlip").querySelector(".stf__block").getBoundingClientRect();return {x:(cx-r.left)/MZ.s,y:(cy-r.top)/MZ.s}}
 /* move a lifted leaf smoothly from a to b (library coordinates), then done(); MT.end() jumps to the end */
 function musCarry(a,b,ms,done){const M=MPF,t0=performance.now(),D=musReduce()?1:Math.max(1,ms);
   const end=()=>{if(MT.end!==end)return;MT.end=null;M.pf.userMove(b,true);done()};MT.end=end;
@@ -3774,37 +3858,26 @@ function fsRow(k,l){return `<div class="csr"><span>${l}</span><span class="csfs"
 function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const k=b.dataset.fs,i=FS_STEPS.indexOf(fsGet(k)),n=FS_STEPS[Math.max(0,Math.min(FS_STEPS.length-1,i+ +b.dataset.d))];
   store.set("fs-"+k,n);fsApply();el.querySelector(`[data-fso="${k}"]`).textContent=Math.round(n*100)+"%"})}
 fsApply();
-function musSettings(){const el=csOpen("Settings · Muṣḥaf",`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
-   ${csQari()}
-   <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">The recording (Shamshad Ali Khan) reads Jalandhry’s translation. The phone voice reads ${UR_TR==="jl"?"Jalandhry":"Junagarhi"}’s; if this phone has no Urdu voice, the recording plays.</p>
-   <div class="csr"><span>Page turn</span>${csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode())}</div>
-   <label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>
-   <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   ${fsRow("ar","Arabic text size")}
-   <p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
-  csBindAudio(el);fsBind(el);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg,x=b.dataset.v;
-    if(g==="mt"){store.set("mus-turn",x);renderMus()}else if(g==="lm")setLmode(x);else if(g==="t"){stopFull();setLang(x)}else if(g==="ua"){stopFull();setUrAu(x)}else setScript(x);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  el.addEventListener("change",e=>{const t=e.target;if(t.hasAttribute("data-musf")){store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}return}
-    const c=t.dataset.csc;if(c){const x=$(c);x.checked=t.checked;x.dispatchEvent(new Event("change"))}})}
+function musSettings(){const el=csOpen("Settings · Muṣḥaf",csScript()+csAudio()
+   +csRow("Page turn",csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode()))
+   +`<label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`
+   +csChk("colT","Tajweed colours",COLOURS)+fsRow("ar","Arabic text size")
+   +`<p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one.</p>`);
+  csBind(el,{own:{mt:v=>{store.set("mus-turn",v);renderMus()}}});
+  el.addEventListener("change",e=>{const t=e.target;if(!t.hasAttribute("data-musf"))return;store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}})}
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
-  document.querySelectorAll("#vt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
   stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
-function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`]}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
-function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
-function playAyah(i,cont,pre){
-  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
-  if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
-  srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
-  let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
-  const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
-  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
-  tryU();const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");rdFollowMedia(au,pe,true,0.25,0.35,au.src);
+function stopFull(){bismCancel();fullOn=false;rdClear();auStop();try{stopTr()}catch(e){}mark(-1);setPlay(false);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
+/* one āyah in Full surah / Muṣḥaf (cont = go on to the end of the surah) */
+function playAyah(i,cont,pre){const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};
+  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);auStop();bismPlay(()=>playAyah(i,cont));return}
+  if(LMODE==="tr"){mark(i);auStop();playTranslation(i,()=>{if(trPlayed())go();else if(cont)stopFull()});return}
+  mark(i);const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");
+  playClip(au,cpUrls(SUR,i+1),{load:(u,k)=>{audOther(u,k);rdFollowMedia(au,pe,true,0.25,0.35,u)},fail:e=>{stopFull();audNote(audFail(e))},
+    done:()=>{rdClear();if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()}});
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
@@ -3826,21 +3899,22 @@ setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change
 let fpHeld=null;
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
-function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused,show=playing||fpHeld||fullOn||CP.on||BQ.on;
+function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
   $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
   $("fpPause").textContent=playing?"❚❚ Pause":"▶ Resume";
-  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(!ta.paused?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+  const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
+au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fpHeld=null});
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0));cpa.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
 /* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
 function fpApplyRate(){[au,ta,cpa].forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
   document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
-$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false)});
+$("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false);if(TRT.say&&!TRT.held){TRT.ctl.hold();TRT.ctl.go()}});   // the phone’s voice takes a new speed only when it starts again
 function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
 $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains("hide")));fpSpdOpen(false);
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
-/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari or the translation) */
-let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+/* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari, the translation, or the phone’s Urdu voice: urSpeak’s result acts like an <audio>) */
+let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:TRT.say?TRT.ctl:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
@@ -3851,11 +3925,12 @@ const fpJump=d=>{const m=fpMedia();if(!isFinite(m.duration))return;m.currentTime
 $("fpBack").addEventListener("click",()=>fpJump(-5));$("fpFwd").addEventListener("click",()=>fpJump(5));
 $("fpPause").addEventListener("click",()=>{
   if(CP.on||BQ.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
-  if(!ta.paused){ta.pause();fpHeld="ta"}else if(!au.paused){au.pause();fpHeld="au"}
-  else if(fpHeld==="ta"){fpHeld=null;ta.play()}else if(fpHeld==="au"){fpHeld=null;au.play()}
+  if(TRT.say){TRT.held=!TRT.held;if(TRT.held)TRT.ctl.hold();else TRT.ctl.go();setPlay(!TRT.held);fpUpdate();return}   // the phone’s voice
+  if(!ta.paused){ta.pause();fpHeld="ta";setPlay(false)}else if(!au.paused){au.pause();fpHeld="au"}
+  else if(fpHeld==="ta"){fpHeld=null;ta.play().catch(()=>{})}else if(fpHeld==="au"){fpHeld=null;au.play().catch(()=>{})}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
-$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{au.pause();try{stopTr()}catch(e){}}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
+$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{auStop();try{stopTr()}catch(e){}setPlay(false);$("trB").textContent="▶ Translation"}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
 $("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true,true)});
 $("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
 [$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
@@ -3863,11 +3938,10 @@ $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]
   if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
   if(b.dataset.fa==="col"){colAyahSheet(SUR,i+1);return}
-  if(b.dataset.fa==="hzfrom"){if(HZ.rec)return;HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!b.dataset.sure){b.dataset.sure=1;b.classList.add("warn");b.textContent="Tap again — removes the note too";return}toggleBM(SUR,i+1);renderFull();return}
+  if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!sureTap(b,"Tap again — removes the note too")){b.classList.add("warn");return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){fullNote(i);return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c,true)}
-  if(b.dataset.fa==="go"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(b.dataset.fa==="go"||b.dataset.fa==="hzfrom"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
   if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");blind(false);show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
 addEventListener("hashchange",()=>{if(HZ.on)hzExit();if(view==="full"&&$("surahView")&&!$("surahView").classList.contains("hide"))setView("full");else stopFull()});
 setView(view);
@@ -3892,12 +3966,12 @@ function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.query
   if(el){el.className="hw rev "+c;el.title=n||""}hzScore()}
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
   $("hzScore").textContent=ok+bad+mb?`${ok} correct · ${bad} mistake${bad===1?"":"s"}${mb?` · ${mb} unsure`:""}`:""}
-function hzState(t,h){$("hzState").textContent=t;if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
+function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hifzB").classList.add("hide");$("hzFrom").max=AY.length;
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  document.querySelectorAll("#hzBar .mswitch [data-hm]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.hm==="end"?false:(x.dataset.hm==="read")===!!v)))}
+  pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
@@ -3911,50 +3985,28 @@ setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
-function hzSeg(from){const out=new Float32Array(HZ.len-from);let o=0,p=0;for(const c of HZ.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
-function hzToRate(a){return HZ.rs?HZ.rs(a):a}
 async function hzStart(){
-  if(!canRec){hzState("Recording needs Chrome on an https:// link");return}
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
-  hzState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  try{await engineReady()}catch(e){hzState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  try{HZ.stream=await getMic()}
-  catch(e){hzState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const push=d=>{if(!HZ.rec)return;const rms=recAdd(HZ,d,"hzLvl");
+    HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000)};
+  const mic=await recBegin(hzState,push);if(!mic)return;
   try{au.pause()}catch(e){}
-  let src;const AC=window.AudioContext||window.webkitAudioContext;
-  try{HZ.ctx=new AC({sampleRate:16000});src=HZ.ctx.createMediaStreamSource(HZ.stream)}
-  catch(e){try{HZ.ctx&&HZ.ctx.close()}catch(_){}HZ.ctx=new AC();src=HZ.ctx.createMediaStreamSource(HZ.stream)} // some browsers only record at the phone's own rate
-  HZ.rate=HZ.ctx.sampleRate;HZ.rs=HZ.rate===16000?null:mkResampler(HZ.rate);
+  HZ.mic=mic;HZ.rate=mic.rate;HZ.lvl=0;
   fullEnsure(from);HZ.vc=[];HZ.voiced=0;HZ.nf=0;HZ.anchorT=0;HZ.anchorV=0;HZ.shown=0;HZ.shownAy=-1;HZ.chunks=[];HZ.len=0;HZ.cut=0;HZ.ayStart=0;HZ.lastSent=0;HZ.ay=from;HZ.w=0;const doneAy=(HZ.st[from]||[]).filter(x=>x&&x.c!=="pend").length>=hzWords(from).length;if(doneAy){HZ.ay=Math.min(AY.length-1,from+1)}
   if(HZ.st[HZ.ay]&&HZ.st[HZ.ay].some(x=>x&&x.c==="pend")){HZ.st[HZ.ay]=[];renderFull()}
   // one recording holds up to 10 āyāt or about 60 words (at least one āyah)
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
-  const push=d=>{if(!HZ.rec)return;d=hzToRate(d);HZ.chunks.push(d);HZ.len+=d.length;
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];const rms=Math.sqrt(s/(d.length/4));HZ.lvl=Math.max(HZ.lvl*0.6,Math.min(1,rms*6));
-    HZ.nf=rms<(HZ.nf||0.004)?(HZ.nf||0.004)*0.8+rms*0.2:(HZ.nf||0.004)*1.002;if(rms>Math.max(0.01,HZ.nf*2.5))HZ.voiced+=d.length/16000;(HZ.vc=HZ.vc||[]).push([HZ.len/16000,HZ.voiced]);if(HZ.vc.length>6000)HZ.vc.splice(0,2000);
-    if(!HZ.raf)HZ.raf=requestAnimationFrame(()=>{HZ.raf=0;const b=$("hzLvl");if(b)b.style.width=Math.round(HZ.lvl*100)+"%"})};HZ.lvl=0;
-  try{
-    // AudioWorklet: audio is captured on the audio thread, so nothing is lost when the page is busy
-    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("hzcap",C)`;
-    await HZ.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    HZ.proc=new AudioWorkletNode(HZ.ctx,"hzcap");HZ.proc.port.onmessage=e=>push(e.data);
-    src.connect(HZ.proc);
-  }catch(e){
-    HZ.proc=HZ.ctx.createScriptProcessor(4096,1,1);HZ.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));
-    src.connect(HZ.proc);HZ.proc.connect(HZ.ctx.destination)}
   HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
-  hzFocus();clearTimeout(HZ.timer);HZ.gap=250;const loop=async()=>{if(!HZ.rec)return;await hzTick(false);if(HZ.rec)HZ.timer=setTimeout(loop,HZ.gap)};HZ.timer=setTimeout(loop,HZ.gap);
+  hzFocus();recLoop(HZ,hzTick,250);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
-function hzDiag(){const d=$("hzDiag");if(!d||!HZ.rec)return;const wall=(performance.now()-HZ.t0)/1000,aud=HZ.len/16000;
-  d.textContent=`${micInfo()} · recording ${HZ.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
-async function hzTick(final){hzDiag();
+async function hzTick(final){recDiag(HZ,$("hzDiag"));
   if(HZ.ending&&!final){if(hzQuietTail(0.7)||performance.now()-HZ.ending.t>5000){const m=HZ.ending.msg;HZ.ending=null;hzFinish(m)}return}
   if(HZ.busy||HZ.ay>=AY.length)return;const avail=HZ.len-HZ.cut;
   if(!final&&(avail<16000*0.8||HZ.len-HZ.lastSent<16000*0.5))return;if(avail<3200)return;
   const t0=performance.now();
-  HZ.busy=true;$("hzBar").classList.add("busy");HZ.lastSent=HZ.len;HZ.ayCut0=HZ.cut;const seg=hzSeg(HZ.cut),dur=seg.length/16000,ay=HZ.ay,start=HZ.w;
+  HZ.busy=true;$("hzBar").classList.add("busy");HZ.lastSent=HZ.len;HZ.ayCut0=HZ.cut;const seg=recPart(HZ,HZ.cut),dur=seg.length/16000,ay=HZ.ay,start=HZ.w;
   let r;try{r=await(window.__hzFollow?window.__hzFollow(SUR,ay+1,start,dur):ask({type:"follow",surah:SUR,ayah:ay+1,start,audio:seg,strict:false},[seg.buffer]))}
   catch(e){HZ.busy=false;$("hzBar").classList.remove("busy");hzState("Couldn't check that part","Keep reciting — it will try again.");return}
   HZ.busy=false;$("hzBar").classList.remove("busy");const lat=performance.now()-t0;HZ.gap=Math.min(2000,Math.max(250,0.25*lat));
@@ -3971,9 +4023,7 @@ async function hzTick(final){hzDiag();
   let dsum=0,wsum=0;for(let k=0;k<take;k++){const w=W[k];if(w.t){if(w.word){dsum+=Math.min(1.5,Math.max(0.05,w.t[1]-w.t[0]));wsum+=rdW({w:w.word},true)}lastEnd=w.t[1];if(DEVM)devLag("hifz",(performance.now()-HZ.t0)/1000-(HZ.cut/16000+w.t[1]))}hzSet(ay,start+k,"pend","")}
   if(dsum>0&&wsum>0){const s=dsum/wsum;HZ.spw=Math.min(0.3,Math.max(0.04,HZ.spw?0.6*HZ.spw+0.4*s:s))}
   if(take>0&&lastEnd!=null){HZ.anchorT=HZ.cut/16000+lastEnd;HZ.anchorV=hzVAt(HZ.anchorT);
-    const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!finished?r.next[0]:null);
-    if(finished&&pauseAt!=null)HZ.cut=pauseAt;
-    else{const at=finished?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));HZ.cut+=Math.round(at*16000)}}
+    if(finished&&pauseAt!=null)HZ.cut=pauseAt;else HZ.cut+=Math.round(recNext(W,take,finished,r,lastEnd,dur)*16000)}
   if(take>0)HZ.w+=take;
   if(finished){const el=$("fa"+ay);el&&el.querySelector(".hwe")&&el.querySelector(".hwe").classList.add("rev");
     HZ.ay++;HZ.w=0;
@@ -3983,25 +4033,15 @@ async function hzTick(final){hzDiag();
   else if(take===0&&dur>22){HZ.cut=Math.max(HZ.cut,HZ.len-16000*6);hzState(`Listening — āyah ${HZ.ay+1}`,"Couldn’t match the last part to the next word. Continue from the next hidden word, or tap 💡 Hint.")}
 }
 /* was something recited since sample a (≥0.35 s of voice), followed by a pause (≥0.4 s quiet)? On Stop the pause isn't needed. */
-function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const e=rmsOf(hzSegRange(a,a+n*F),F,2);
   const mx=Math.max(...e);if(mx<0.01)return false;const thr=Math.max(0.006,mx*0.25),voiced=e.filter(x=>x>=thr).length*0.02;
   if(voiced<0.35)return false;if(final)return true;return e.slice(-20).every(x=>x<thr)}
 /* the quietest stretch (the breath between āyāt) inside [a,b): returns its middle sample, or null */
-function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const seg=hzSegRange(a,a+n*F),e=[];
-  for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=seg[j]*seg[j];e.push(Math.sqrt(s/F))}
+function hzPause(a,b){const F=320,n=Math.floor((b-a)/F);if(n<5)return null;const e=rmsOf(hzSegRange(a,a+n*F),F);
   const sorted=[...e].sort((x,y)=>x-y),med=sorted[Math.floor(n/2)],thr=Math.max(0.006,Math.min(0.03,med*0.35));
   // the FIRST quiet stretch of at least 0.15 s after the āyah's last word — not the longest one, which may lie inside the next āyah
   let run=0;for(let i=0;i<=n;i++){if(i<n&&e[i]<thr)run++;else{if(run>=8)return a+(i-run+Math.floor(run/2))*F;run=0}}
   return null}
-/* judge a finished āyah on its whole recording with the regular checker (the same one as single-āyah practice) */
-async function hzJudge(ay,a,b,b2){const el=$("fa"+ay);el&&el.querySelector(".hwe")&&el.querySelector(".hwe").classList.add("rev");
-  const ends=[b];if(b2!=null&&Math.abs(b2-b)>16000*0.15&&b2>a)ends.push(b2);
-  let best=null;
-  for(const end of ends){const audio=trim(hzSegRange(a,end));if(audio.length<4800)continue;const keep=audio.slice();
-    try{const r=window.__hzCheck?await window.__hzCheck(SUR,ay+1,audio):await ask({type:"check",surah:SUR,ayah:ay+1,audio,strict:$("strict").checked},[audio.buffer]);
-      if(!best||r.score>best.r.score)best={pcm:keep,r};if(r.score===100)break}catch(e){}}
-  if(!best){hzMark(ay,null);return}(HZ.res=HZ.res||{})[ay]=best;hzMark(ay,best.r)}
 /* after checking: hear the whole āyah — the qari, then your own recitation of it — to judge words that join into each other */
 function hzAySpan(ay){const res=HZ.res&&HZ.res[ay];if(!res)return null;const r=res.r,d=res.pcm.length/16000;
   if(r.span&&r.span[1]>r.span[0])return [Math.max(0,r.span[0]-0.15),Math.min(d,r.span[1]+0.25)];
@@ -4016,11 +4056,8 @@ async function hzAyPlay(btn){const ay=+btn.dataset.a,st=btn.parentNode.querySele
   if(hzAyOn===btn){stopAll();hzAyStop();return}
   stopAll();hzAyStop();btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");hzAyOn=btn;st.textContent="";if(btn.dataset.hzay==="q")ldOn(btn);
   try{if(btn.dataset.hzay==="m"){const sp=hzAySpan(ay);if(!sp)st.textContent="This āyah wasn't found in your recording.";else await playBuf(pcmBuf(HZ.res[ay].pcm),sp[0],sp[1])}
-    else await new Promise(res=>{const urls=qariUrls($("rec").value,ay+1);let k=0;st.textContent="Loading qari…";
-      let att=0;const done=()=>{au.removeEventListener("ended",done);au.removeEventListener("pause",done);au.onerror=null;res()};
-      const tryU=()=>{const x=++att;if(k>=urls.length){au.onerror=null;st.textContent="Couldn't load the qari's audio.";return res()}
-        const fail=()=>{if(x===att)tryU()};au.src=urls[k++];au.onerror=fail;au.play().then(()=>{if(x!==att)return;ldOff(btn);st.textContent="";au.addEventListener("ended",done);au.addEventListener("pause",done)}).catch(fail)};
-      tryU()})}
+    else await new Promise(res=>{ldSay(st,"Loading qari…");const end=()=>{au.removeEventListener("pause",end);res()};au.addEventListener("pause",end);   // stopped from anywhere
+      playClip(au,cpUrls(SUR,ay+1),{started:(u,k)=>{ldOff(btn);st.textContent=k===2?AUD_OTHER:""},done:end,fail:e=>{st.textContent=audFail(e);end()}})})}
   finally{if(hzAyOn===btn)hzAyStop()}}
 /* flags the model is known to be weak on (tested with three professional qaris): a tanwīn/nūn merged into lām and its shadda — shown as unsure, not as a mistake */
 function hzSoft(notes){const n=notes||[];return n.length>0&&n.every(x=>/idgham: the nun was pronounced|shadda on ل was not pronounced|pronounced ن instead of م/.test(x))}
@@ -4029,22 +4066,19 @@ function hzMark(ay,r){hzAyDraw(ay);const n=r&&r.words&&r.words.length?r.words.le
     hzSet(ay,k,c,note)}
   if(r&&r.words){const el=$("fa"+ay);if(el)el.dataset.score=r.score}
 }
-function hzSegRange(a,b){const out=new Float32Array(Math.max(0,b-a));let o=0,p=0;for(const c of HZ.chunks){const e=p+c.length;if(e>a&&p<b){const s=Math.max(0,a-p),z=Math.min(c.length,b-p);out.set(c.subarray(s,z),o);o+=z-s}p=e}return out}
-function hzStop(silent){const was=HZ.rec;HZ.rec=false;$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}clearTimeout(HZ.timer);{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
-  try{HZ.stream&&HZ.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{HZ.proc&&HZ.proc.disconnect();HZ.ctx&&HZ.ctx.close()}catch(e){}HZ.stream=HZ.proc=HZ.ctx=null;
+function hzSegRange(a,b){return recPart(HZ,a,b)}
+function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
   if(was&&!silent){hzState("Finishing…");const fin=()=>HZ.busy?setTimeout(fin,250):hzTick(true).then(()=>hzJudgeAll());fin()}}
 function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
 /* after a recording stopped at its 10-āyah limit: offer to carry on with the next āyāt */
-function hzAskContinue(first){const old=$("hzCont");if(old)old.remove();const done=HZ.ay-first,left=AY.length-HZ.ay;
-  const el=document.createElement("div");el.id="hzCont";el.setAttribute("role","dialog");el.setAttribute("aria-label","Continue reciting?");
-  el.innerHTML=`<div class="hzc"><b>✅ ${done} āyāt checked</b><p class="small" style="margin:6px 0 12px">${left} more āyāt in this sūrah. Continue reciting from āyah ${HZ.ay+1}?</p>
-   <button class="hzcgo">🎙 Continue from āyah ${HZ.ay+1}</button><button class="hzcno">Review first</button></div>`;
-  el.addEventListener("click",e=>{if(e.target.closest(".hzcgo")){el.remove();HZ.next=HZ.ay;hzStart()}else if(e.target.closest(".hzcno")||e.target===el)el.remove()});
-  document.body.appendChild(el);el.querySelector(".hzcgo").focus()}
+function hzAskContinue(first){const done=HZ.ay-first,left=AY.length-HZ.ay;
+  const el=popUp("hzCont","Continue reciting?",`<div class="hzc"><b>✅ ${done} āyāt checked</b><p class="small" style="margin:6px 0 12px">${left} more āyāt in this sūrah. Continue reciting from āyah ${HZ.ay+1}?</p>
+   <button class="hzcgo">🎙 Continue from āyah ${HZ.ay+1}</button><button class="hzcno">Review first</button></div>`,{close:".hzcno,.hzcgo"});
+  el.querySelector(".hzcgo").addEventListener("click",()=>{HZ.next=HZ.ay;hzStart()});el.querySelector(".hzcgo").focus()}
 function hzEnding(msg){HZ.ending={msg,t:performance.now()};HZ.gap=300;hzState("Finish the word — stopping when you pause…","")}
 function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);if(n<Math.ceil(sec*50)+10)return false;
-  const seg=hzSegRange(HZ.len-n*F,HZ.len),e=[];for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j+=2)s+=seg[j]*seg[j];e.push(Math.sqrt(s/(F/2)))}
+  const e=rmsOf(hzSegRange(HZ.len-n*F,HZ.len),F,2);
   const thr=Math.max(0.006,Math.max(...e)*0.2);return e.slice(-Math.ceil(sec*50)).every(x=>x<thr)}
 /* after Stop: the whole recording is checked in one pass (see judge_many) */
 async function hzJudgeAll(){
@@ -4074,7 +4108,7 @@ async function hzRunJudge(run,recheck,nextMsg){
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   if(DEVM)devSnap();nextMsg()}
-$("jovStop").addEventListener("click",()=>{if(JOVSTOP)JOVSTOP()});
+$("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
   hzRunJudge(r,true)};
@@ -4094,42 +4128,43 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   document.querySelectorAll(".hifz .hw.sel").forEach(x=>x.classList.remove("sel"));const we=el.querySelector(`.hw[data-w="${k}"]`);we&&we.classList.add("sel");
   if(!w){box.innerHTML=`<b>${escH(hzWords(ay)[k])}</b><p class="small">Not checked yet — this āyah is checked as a whole when you finish it.</p>`;return}
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(w.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(w.heard||"")||"— nothing —"}</span></div>`:"";
+  const cmp=sndCmp(w);
   box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0"><button data-hzp="b" data-a="${ay}" data-w="${k}" class="play" style="min-width:0">▶ Qari, then you</button><button data-hzp="q" data-a="${ay}" data-w="${k}">▶ Qari</button><button data-hzp="m" data-a="${ay}" data-w="${k}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
     <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
-async function clipRec(){
-  const stream=await getMic(),AC=window.AudioContext||window.webkitAudioContext;let ctx,src,proc;
-  try{ctx=new AC({sampleRate:16000});src=ctx.createMediaStreamSource(stream)}catch(e){try{ctx&&ctx.close()}catch(_){}ctx=new AC();src=ctx.createMediaStreamSource(stream)}
-  const rs=ctx.sampleRate===16000?null:mkResampler(ctx.sampleRate),ch=[];let n=0;const push=d=>{d=rs?rs(d):d;ch.push(d);n+=d.length};
-  try{const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("clipcap",C)`;
-    await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    proc=new AudioWorkletNode(ctx,"clipcap");proc.port.onmessage=e=>push(e.data);src.connect(proc)}
-  catch(e){proc=ctx.createScriptProcessor(4096,1,1);proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(proc);proc.connect(ctx.destination)}
-  return{stop(){try{proc.disconnect()}catch(e){}try{stream.getTracks().forEach(t=>t.stop())}catch(e){}try{ctx.close()}catch(e){}const o=new Float32Array(n);let p=0;for(const c of ch){o.set(c,p);p+=c.length}return o}}}
+async function clipRec(){const X={chunks:[],len:0},mic=await recOpen(d=>{X.chunks.push(d);X.len+=d.length});return {stop(){mic.close();return recPart(X,0)}}}
 let DRILL=null;
 function drillCancel(){if(!DRILL)return;const d=DRILL;DRILL=null;clearTimeout(d.tm);try{d.rec.stop()}catch(e){}d.btn.textContent=d.label;d.btn.classList.remove("live")}
 async function drillToggle(btn,st,check,phrase){
-  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const a=trim(d.rec.stop());
-    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";return}
-    st.textContent="Checking…";try{await engineReady();await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}return}
+  if(DRILL&&DRILL.btn===btn){const d=DRILL;DRILL=null;clearTimeout(d.tm);btn.textContent=d.label;btn.classList.remove("live");const raw=d.rec.stop(),a=trim(raw);
+    if(a.length<4800){st.textContent="Nothing heard — hold the phone closer and try again.";if(raw.length)meRow(st,raw);return}
+    const keep=a.slice();let heard="";ldSay(st,"Checking…");try{await engineReady();heard=await check(a,st)}catch(e){st.textContent="Couldn't check: "+(e&&e.message||e)}st.insertAdjacentHTML("afterbegin",`<div class="drsay" dir="rtl" lang="ar">${phrase}</div>`);meRow(st,keep,heard);return}   /* check() returns the sounds the model heard */
   if(DRILL||live||HZ.rec||PT.rec||CHKRUN.on){st.textContent="Finish the other recording first.";return}
   if(!canRec){st.textContent="Recording needs Chrome on an https:// link";return}
   stopAll();try{ttsStop()}catch(e){}
-  st.textContent="Preparing the checker…";try{await engineReady()}catch(e){st.textContent="The checker couldn't load. Check your connection and try again.";return}
+  ldSay(st,"Preparing the checker…");try{await engineReady()}catch(e){st.textContent=engFail(e).join(". ");return}
   let rec;try{rec=await clipRec()}catch(e){st.textContent="Microphone permission denied — allow it for this site.";return}
   DRILL={btn,rec,label:btn.textContent,tm:setTimeout(()=>{if(DRILL&&DRILL.btn===btn)drillToggle(btn,st,check,phrase)},15000)};btn.textContent="■ Stop";btn.classList.add("live");
   st.innerHTML=`Listening — say these words together, then tap ■:<br><span dir="rtl" lang="ar" style="font-size:1.3em">${phrase}</span>`}
 function drillShow(mid,st,fixed){
   if(!mid){st.textContent="That word wasn't found in what you said. Say it together with the word before and after it, then try again.";return}
+  const old=st.parentNode&&st.parentNode.querySelector(".hzold");if(old)old.remove();   /* this try replaces the first result */
   if(mid.ok){fixed();st.innerHTML="<b>This try:</b> ✓ correct — mā shāʾ Allāh. Say it once more to make it stick."}
-  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+((mid.expected||mid.heard)?`<div class="small hzcmp"><span>Expected</span><span dir="rtl">${escH(mid.expected||"")}</span><span>Heard</span><span dir="rtl">${escH(mid.heard||"")||"— nothing —"}</span></div>`:"")}}
-function hzDrill(ay,k,btn){const st=btn.closest(".hzdet").querySelector(".hzdrill"),W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
+  else{const n=(mid.notes||[]).map(x=>`<li>${escH(x)}</li>`).join("");st.innerHTML=`<b>This try:</b> not right yet — listen to ▶ Qari and try again.${n?`<ul style="margin:4px 0 0;padding-left:18px">${n}</ul>`:""}`+sndCmp(mid)}}
+/* i0…i1 = the words asked for (i with its neighbours); say so when only part of them was judged */
+const drillPhrase=(W,i,i0,i1)=>W.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
+/* everything the model heard, unless the result above already shows exactly that */
+const drillHeard=(mid,all)=>mid&&!mid.ok&&mid.heard===all?"":all;
+function drillNote(st,mid,sub,i,i0,i1){if(mid&&!mid.ok&&i>i0&&sub[0]===i&&/^[\u0671\u0627]/.test(mid.word||"")){st.insertAdjacentHTML("beforeend",`<div class="small">This word joins to the one before it. Say them <b>together</b>, without a stop between them: that is how it sounds here.</div>`);return}
+  if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)}
+/* a word of the Qurʾān (Āyah by āyah and Full surah); fixed() marks it right on its own screen */
+function drillWord(ay,k,btn,st,fixed){const W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
   drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,()=>{const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst"),o=bx.querySelector(".hzold");h&&(h.textContent="✓ correct (practised)");o&&(o.style.display="none")}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===k&&sub[1]===k?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+    drillShow(mid,st,fixed);drillNote(st,mid,sub,k,i0,i1);return drillHeard(mid,y&&y.all)},drillPhrase(W,k,i0,i1))}
+function hzDrill(ay,k,btn){drillWord(ay,k,btn,btn.closest(".hzdet").querySelector(".hzdrill"),()=>{
+  const res=HZ.res&&HZ.res[ay],w=res&&res.r&&res.r.words&&res.r.words[k];if(w){w.ok=true;w.maybe=0;w.notes=[];w.fixed=1;hzMark(ay,res.r);hzScore()}
+  const bx=btn.closest(".hzdet");if(bx){const h=bx.querySelector(".hzst");h&&(h.textContent="✓ correct (practised)")}})}
 async function hzPlay(mode,ay,k,st,btn){if(HZ.rec){st.textContent="Stop reciting (■) to listen.";return}
   const res=HZ.res&&HZ.res[ay],w=res&&res.r.words[k];
   const me=async()=>{if(!res||!w||!w.t){st.textContent="This word wasn't found in your recording.";return}stopAll();st.textContent="";await playBuf(pcmBuf(res.pcm),w.t[0],w.t[1])};
@@ -4151,20 +4186,20 @@ function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div")
   <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
   <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
   <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
-  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div>
+  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div><div id="ptMe"></div>
   <div class="chkctl">${chkCtlHTML("pt")}</div>
   <div id="ptDet"></div>
   <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};
-function ptState(t,h){const a=$("ptState");if(a)a.textContent=t;const b=$("ptHint");if(b&&h!=null)b.textContent=h}
+function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
-  root.querySelectorAll("[data-pm]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.pm===PT.mode)));
+  pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
-function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";ptRender();
+function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";$("ptMe").replaceChildren();ptRender();
   ptState("Ready",`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"}${PT.A?` from word ${PT.A+1}`:""} — words are marked as you say them.`)}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
@@ -4172,49 +4207,29 @@ function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;c
   const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
 function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
 async function ptStart(){
-  if(!canRec){ptState("Recording needs Chrome on an https:// link");return}
   if(PT.res)ptReset(PT.A);
-  ptState("Preparing the checker…",engineState==="ready"?"":"The first time this downloads the recitation checker ("+chkMB()+") — please wait.");
-  const poll=setInterval(()=>{if(engineState!=="ready"&&$("engTxt"))ptState("Preparing the checker…",$("engTxt").textContent)},600);
-  try{await engineReady()}catch(e){clearInterval(poll);ptState("The checker couldn't load","Check your connection and tap 🎙 again.");return}
-  clearInterval(poll);
-  try{PT.stream=await getMic()}catch(e){ptState("Microphone permission denied","Allow the microphone for this site, then tap 🎙 again.");return}
+  const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
-  let src;const AC=window.AudioContext||window.webkitAudioContext;
-  try{PT.ctx=new AC({sampleRate:16000});src=PT.ctx.createMediaStreamSource(PT.stream)}
-  catch(e){try{PT.ctx&&PT.ctx.close()}catch(_){}PT.ctx=new AC();src=PT.ctx.createMediaStreamSource(PT.stream)}
-  PT.rate=PT.ctx.sampleRate;PT.rs=PT.rate===16000?null:mkResampler(PT.rate);
+  PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
-  const push=d=>{if(!PT.rec)return;d=PT.rs?PT.rs(d):d;PT.chunks.push(d);PT.len+=d.length;
-    let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];PT.lvl=Math.max(PT.lvl*0.6,Math.min(1,Math.sqrt(s/(d.length/4))*6));
-    if(!PT.raf)PT.raf=requestAnimationFrame(()=>{PT.raf=0;const b=$("ptLvl");if(b)b.style.width=Math.round(PT.lvl*100)+"%"})};
-  try{
-    const code=`class C extends AudioWorkletProcessor{constructor(){super();this.b=[];this.n=0}process(i){const c=i[0]&&i[0][0];if(c){this.b.push(c.slice());this.n+=c.length;if(this.n>=2048){const o=new Float32Array(this.n);let p=0;for(const x of this.b){o.set(x,p);p+=x.length}this.port.postMessage(o,[o.buffer]);this.b=[];this.n=0}}return true}}registerProcessor("ptcap",C)`;
-    await PT.ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:"application/javascript"})));
-    PT.proc=new AudioWorkletNode(PT.ctx,"ptcap");PT.proc.port.onmessage=e=>push(e.data);src.connect(PT.proc);
-  }catch(e){PT.proc=PT.ctx.createScriptProcessor(4096,1,1);PT.proc.onaudioprocess=ev=>push(new Float32Array(ev.inputBuffer.getChannelData(0)));src.connect(PT.proc);PT.proc.connect(PT.ctx.destination)}
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
   ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
-  clearTimeout(PT.timer);PT.gap=1500;const loop=async()=>{if(!PT.rec)return;await ptTick(false);if(PT.rec)PT.timer=setTimeout(loop,PT.gap)};PT.timer=setTimeout(loop,PT.gap)}
-function ptSeg(from){const out=new Float32Array(PT.len-from);let o=0,p=0;for(const c of PT.chunks){const e=p+c.length;if(e>from){const s=Math.max(0,from-p);out.set(c.subarray(s),o);o+=c.length-s}p=e}return out}
-function ptDiag(){const d=$("ptDiag");if(!d||!PT.rec)return;const wall=(performance.now()-PT.t0)/1000,aud=PT.len/16000;
-  d.textContent=`🎙 ${MIC.label||"mic"}${MIC.hz?" · "+MIC.hz+" Hz":""} · recording ${PT.rate} Hz · ${aud.toFixed(1)} s of sound in ${wall.toFixed(1)} s`+(wall>4&&(aud/wall<0.8||aud/wall>1.25)?" ⚠️ mismatch":"")}
-async function ptTick(final){ptDiag();
+  recLoop(PT,ptTick,1500)}
+async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
   if(!final&&(avail<16000||PT.len-PT.lastSent<11200))return;if(avail<3200)return;
-  const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=ptSeg(PT.cut),dur=seg.length/16000,start=PT.w;let r;
+  const t0=performance.now();PT.busy=true;PT.lastSent=PT.len;const seg=recPart(PT,PT.cut),dur=seg.length/16000,start=PT.w;let r;
   try{r=await ask({type:"ptfollow",text:ptWin(),start,audio:seg},[seg.buffer])}catch(e){PT.busy=false;ptState("Couldn't check that part","Keep reciting — it will try again.");return}
   PT.busy=false;PT.gap=Math.min(6000,Math.max(1500,1.2*(performance.now()-t0)));
   if(!PT.on||start!==PT.w)return;
   const W=r.words||[],total=PT.n-start,done=r.covered>=total&&total>0;let take=done?W.length:Math.max(0,W.length-1),lastEnd=null;
   if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
   for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("practise",(performance.now()-PT.t0)/1000-(PT.cut/16000+w.t[1]))}ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
-  if(take>0&&lastEnd!=null){const nx=take<W.length&&W[take].t?W[take].t[0]:(r.next&&!(start+take>=PT.n)?r.next[0]:null);
-    const at=start+take>=PT.n?Math.min(dur,lastEnd+0.3):(nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05));PT.cut+=Math.round(at*16000)}
+  if(take>0&&lastEnd!=null)PT.cut+=Math.round(recNext(W,take,start+take>=PT.n,r,lastEnd,dur)*16000);
   if(take>0)PT.w+=take;ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
   else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
-function ptRelease(){PT.rec=false;clearTimeout(PT.timer);try{PT.proc&&PT.proc.disconnect()}catch(e){}try{PT.stream&&PT.stream.getTracks().forEach(x=>x.stop())}catch(e){}try{PT.ctx&&PT.ctx.close()}catch(e){}PT.proc=PT.stream=PT.ctx=null;
+function ptRelease(){recStop(PT);
   const m=$("ptMic");if(m){m.classList.remove("live");m.textContent="🎙";m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
 async function ptStop(silent){
   if(!PT.rec){if(silent){PT.busy=false}return}
@@ -4222,7 +4237,7 @@ async function ptStop(silent){
   ptState("Finishing…","");const t0=performance.now();while(PT.busy&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,100));
   await ptTick(true);while(PT.busy&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,100));
   const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap 🎙 and try again.");ptRender();return}
-  const audio=trim(ptSeg(0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
+  const audio=trim(recPart(PT,0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
   if(audio.length<4800){ptState("Couldn't check","No recitation heard. Hold the phone closer and try again.");return}
   await ptRun(text,audio,PT.A,n,false)}
 /* judge a finished recording (or run the saved one again, with the Checker now chosen); the recording is kept for ↻ Re-check */
@@ -4234,6 +4249,7 @@ async function ptRun(text,keep,A,n,re){
     const a=keep.slice(),r=await ask({type:"ptcheck",text,audio:a,strict:false,passes:chkPasses()},[a.buffer]);PT.res={r,pcm:keep};
     r.words.forEach((w,k)=>ptSet(PT.A+k,w.ok===null?"skip":w.ok?"ok":"bad"));
     const j=r.words.filter(w=>w.ok!==null),ok=j.filter(w=>w.ok).length,cfg=(chkQ()==="high"?"High":"Standard"),was=PT.lastSc;PT.lastSc={ok,n:j.length,cfg};
+    $("ptMe").replaceChildren();meRow($("ptMe"),keep,r.all);
     $("ptScore").textContent=`${ok} of ${j.length} words right`;
     ptState(re?`Re-checked · ${cfg}: ${ok} of ${j.length} words right`:(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`),
       re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change Checker or Passes and tap ↻ to compare.`:"Change Checker or Passes and tap ↻ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
@@ -4245,17 +4261,16 @@ function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
   const el=document.querySelector(`#ptText .pw[data-i="${i}"]`),card=PT.card;if(!el||!card)return;
   if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)}
 function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.toks.length-1,i+1),T=(a,b)=>PT.toks.slice(a,b+1).join(" "),
-    subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j),
-    phrase=PT.toks.slice(i0,i1+1).map((w,j)=>i0+j===i?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
+    subs=[[i0,i1],[i,i1],[i0,i],[i,i]].filter((x,j,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===j);
+  drillToggle(btn,st,async a=>{const r=await ask({type:"ptcheck",alts:subs.map(x=>T(x[0],x[1])),mid:subs.map(x=>x[0]>0),audio:a,strict:false},[a.buffer]);let bi=0,bd=9;
     (r.alts||[]).forEach((y,j)=>{const ex=y.expected?y.expected.length:0,hd=y.heard?y.heard.length:0,d=ex?Math.abs(Math.log((hd||1)/ex)):9;if(j===0||d<bd-0.08){bi=j;bd=d}});
     const y=(r.alts||[])[bi],sub=subs[bi],mid=y&&y.words&&y.words[i-sub[0]];
     drillShow(mid&&mid.ok===null?null:mid,st,()=>{ptSet(i,"ok");const w=PT.res&&PT.res.r.words[i-PT.A];if(w){w.ok=true;w.notes=[]}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===i&&sub[1]===i?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+    drillNote(st,mid,sub,i,i0,i1);return drillHeard(mid,r.all)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
-  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=(w.expected||w.heard)?`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${escH(w.heard)||"— nothing —"}</span></div>`:"";
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}<div class="small" id="ptPq"></div></div>`}
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=sndCmp(w);
+  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><div class="hzold"><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}</div><div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
@@ -4296,37 +4311,22 @@ $("prevA").addEventListener("click",()=>goAyah(-1));$("nextA").addEventListener(
 updPN();
 
 /* script switch: Madani (tajweed colours) / Indo-Pak */
-function setScript(v){SCRIPT=v;try{localStorage.setItem("script",JSON.stringify(v))}catch(e){}
-  document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===v));
-  show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
-$("tzT").checked=TZON;$("tzT").addEventListener("change",()=>{TZON=$("tzT").checked;try{localStorage.setItem("tanzil",JSON.stringify(TZON))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
+function setScript(v){SCRIPT=v;store.set("script",v);
+  pressed(document.querySelectorAll("#st button"),b=>b.dataset.s===v);
+  rdRedraw();}
+tickBox("tzT",TZON,v=>{TZON=v;store.set("tanzil",v);rdRedraw()});
 let SHTR=store.get("showTr")!==false,SHEN=store.get("showEn")!==false,SHLG=store.get("showLg")!==false;
-function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG);$("trShowT").checked=SHTR;$("enShowT").checked=SHEN;$("lgShowT").checked=SHLG}
-$("trShowT").addEventListener("change",()=>{SHTR=$("trShowT").checked;store.set("showTr",SHTR);applyShow()});
-$("enShowT").addEventListener("change",()=>{SHEN=$("enShowT").checked;store.set("showEn",SHEN);applyShow()});
-$("lgShowT").addEventListener("change",()=>{SHLG=$("lgShowT").checked;store.set("showLg",SHLG);applyShow()});applyShow();
-$("colT").checked=COLOURS;$("colT").addEventListener("change",()=>{COLOURS=$("colT").checked;try{localStorage.setItem("colours",JSON.stringify(COLOURS))}catch(e){}show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus()});
+function applyShow(){$("reader").classList.toggle("hidetr",!SHTR);$("reader").classList.toggle("hiden",!SHEN);$("reader").classList.toggle("hidelg",!SHLG)}
+tickBox("trShowT",SHTR,v=>{SHTR=v;store.set("showTr",v);applyShow()});
+tickBox("enShowT",SHEN,v=>{SHEN=v;store.set("showEn",v);applyShow()});
+tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow();
+tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  const el=csOpen("Settings · "+sec,`<div class="csr"><span>Script</span>${csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT)}</div>
-   <div class="csr"><span>Translation</span>${csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)}</div>
-   <div class="csr"><span>Urdu translation</span>${csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR)}</div>
-   <div class="csr"><span>Urdu translation audio</span>${csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU)}</div>
-   <p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu text shown on screen.</p>
-   <label class="csr"><span>Show transliteration</span><input type="checkbox" data-csc="trShowT"${SHTR?" checked":""}></label>
-   <label class="csr"><span>Show translation</span><input type="checkbox" data-csc="enShowT"${SHEN?" checked":""}></label>
-   <label class="csr"><span>Show colour legend &amp; tajweed notes</span><input type="checkbox" data-csc="lgShowT"${SHLG?" checked":""}></label>
-   ${csQari()}
-   ${fv?"":`<label class="csr"><span>Repeat the āyah</span><input type="checkbox" data-csc="loop"${$("loop").checked?" checked":""}></label>`}
-   <div class="csr"><span>Listen plays</span>${csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)}</div>
-   <label class="csr"><span>Keep playing to the end of the surah</span><input type="checkbox" data-csc="contPlay"${$("contPlay").checked?" checked":""}></label>
-   <label class="csr"><span>Tajweed colours</span><input type="checkbox" data-csc="colT"${COLOURS?" checked":""}></label>
-   <label class="csr"><span>Tanzil transliteration</span><input type="checkbox" data-csc="tzT"${TZON?" checked":""}></label>
-   ${fsRow("ar","Arabic text size")}${fsRow("tr","Transliteration &amp; translation size")}${fv?`<label class="csr"><span>Show tajweed notes under each āyah</span><input type="checkbox" data-csc="fullNotes"${$("fullNotes").checked?" checked":""}></label>`:""}`);
-  el.addEventListener("click",e=>{const b=e.target.closest(".vt button");if(!b)return;const g=b.parentNode.dataset.csg;
-    if(g==="lm")setLmode(b.dataset.v);else if(g==="ua")setUrAu(b.dataset.v);else csKeep(card,()=>g==="s"?setScript(b.dataset.v):g==="ut"?setUrTr(b.dataset.v):setLang(b.dataset.v));b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))});
-  csBindAudio(el);fsBind(el);
-  el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(!c)return;csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))})})}
+  csBind(csOpen("Settings · "+sec,csScript()+csAudio()+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
+    +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
+    +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Show tajweed notes under each āyah"):"")
+    +fsRow("ar","Arabic text size")+fsRow("tr","Transliteration &amp; translation size")),{card})}
 $("setB").addEventListener("click",()=>qSettings($("card")));
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
@@ -4348,15 +4348,15 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-qchip]"))qSetti
   document.addEventListener("click",e=>{if(sup){e.preventDefault();e.stopPropagation();sup=false}},true);
   document.addEventListener("contextmenu",e=>{if(icon(e.target.closest("button,a")))e.preventDefault()});
   addEventListener("scroll",hide,{passive:true})})();
-document.querySelectorAll("#st button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SCRIPT));
+pressed(document.querySelectorAll("#st button"),b=>b.dataset.s===SCRIPT);
 show(cur);
 
 /* translation switch + translation audio */
-function setLang(v){LANG=v;try{localStorage.setItem("lang",JSON.stringify(v))}catch(e){}
-  document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===v));
-  stopTr();show(cur);if(view==="full")renderFull();else if(view==="mus")renderMus();}
+function setLang(v){LANG=v;store.set("lang",v)
+  pressed(document.querySelectorAll("#tl button"),b=>b.dataset.t===v);
+  stopTr();rdRedraw();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
-document.querySelectorAll("#tl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===LANG));
+pressed(document.querySelectorAll("#tl button"),b=>b.dataset.t===LANG);
 $("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}
   au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
 try{$("fullRec").value=$("rec").value}catch(e){}
@@ -4365,7 +4365,7 @@ show(cur);
 /* bookmarks, collections, sections */
 function renderChips(){
   $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Bookmarks &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;
-  document.querySelectorAll(".chips button[data-f]").forEach(b=>b.setAttribute("aria-pressed",F.has(b.dataset.f)));
+  pressed(document.querySelectorAll(".chips button[data-f]"),b=>F.has(b.dataset.f));
 }
 function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");
   if(mode!=="hadith"){const miss=[...new Set(BMS.map(b=>b.s))].filter(n=>!TEXTS[n]);if(miss.length)Promise.allSettled(miss.map(loadSurah)).then(()=>{if(location.hash==="#bookmarks")renderBmPage();else if(F.has("bm")&&HOME==="surah")renderBookmarks()})}
@@ -4417,7 +4417,7 @@ function renderColItems(col){const n=colLeaves(col).length;
   $("cnt").textContent=`${n} item${n===1?"":"s"} · in your order`;
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty — open a surah and tap “＋ Add to collection”, or tap 📁 on an āyah.</li>`}
 /* confirm before anything is removed from a collection */
-function colAsk(title,msg,okLabel,fn){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>Cancel</button></div>`);
+function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>${no}</button></div>`,id);
   el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
@@ -4455,7 +4455,7 @@ function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g
   el.addEventListener("input",e=>{if(e.target.id==="saQ")list()});
   el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),m=e.target.closest("[data-sm]");
     if(r){pick=+r.dataset.sa;mode="all";msg="";draw();return}
-    if(m){mode=m.dataset.sm;body.querySelectorAll("[data-sm]").forEach(x=>x.setAttribute("aria-pressed",x===m));body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
+    if(m){mode=m.dataset.sm;pressed(body.querySelectorAll("[data-sm]"),x=>x===m);body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
     if(e.target.closest("#saBack")){pick=0;draw();return}
     if(e.target.closest("#saGo"))add()});
   el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add()});
@@ -4502,8 +4502,6 @@ $("list").addEventListener("keydown",e=>{const g=e.target.closest&&e.target.clos
   const u=g.closest("li").dataset.u,f=colFind(c,u);if(!f)return;const j=f.i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=f.arr.length)return;
   [f.arr[f.i],f.arr[j]]=[f.arr[j],f.arr[f.i]];saveCols();colRefresh(c);const n=$("list").querySelector(`li[data-u="${u}"] .cgrip`);n&&n.focus()});
 /* play the collection: each item in order, each played its own number of times; surah = all its āyāt */
-const cpUrls=(s,a)=>{let g=0;for(let k=1;k<s;k++)g+=SURAHS[k-1][4];g+=a;const rec=$("rec").value;
-  return [`https://everyayah.com/data/${rec}/${pad3(s)}${pad3(a)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${g}.mp3`,`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${g}.mp3`]};
 function cpLabel(){const it=CP.items[CP.i];if(!it)return "Collection";return `📁 ${it.gu?`${it.gn}${it.gr>1?` ${it.gk}/${it.gr}`:""} · `:""}${SURAHS[it.s-1][1]} ${CP.a}${it.r>1?` · ${CP.r}/${it.r}`:""}`}
 function cpMark(){const c=colCur();if(c)document.querySelectorAll("#list li.colrow").forEach(li=>{const cu=CP.items[CP.i];li.classList.toggle("now",CP.on&&CP.col===c.id&&(li.dataset.u===CP.u||(!!cu&&li.dataset.u===cu.gu)))});
   const b=$("cpPlayB");if(b&&c)b.textContent=CP.on&&CP.col===c.id?"■ Stop":"▶ Play collection"}
@@ -4514,15 +4512,13 @@ function cpStart(col,fromU){const plan=colPlan(col);if(!col||!plan.length)return
   CP.on=true;CP.col=col.id;CP.items=plan;CP.i=Math.max(0,fromU?plan.findIndex(x=>x.u===fromU||x.gu===fromU):0);CP.r=1;CP.a=colStart(CP.items[CP.i]);CP.u=CP.items[CP.i].u;CP.nb=true;cpMsg("");cpPlay()}
 function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
-const a=CP.a,us=cpUrls(it.s,a),tok=++CP.tok;let k=0;cpMark();
-  const next=()=>{if(tok!==CP.tok)return;if(k>=us.length){cpMsg("Couldn't load the audio — check your connection.");cpStop();return}
-    const my=++k;cpa.onerror=()=>{if(my===k)next()};cpa.src=us[my-1];cpa.play().catch(()=>{if(my===k)next()})};
-  cpa.onended=()=>{if(tok!==CP.tok)return;
+  const tok=++CP.tok;cpMark();
+  playClip(cpa,cpUrls(it.s,CP.a),{load:audOther,fail:e=>{cpStop();cpMsg(audFail(e))},done:()=>{if(tok!==CP.tok)return;
     if(CP.a<colEnd(it)){CP.a++}
     else if(CP.r<it.r){CP.r++;CP.a=colStart(it)}
     else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=colStart(n)}
-    cpPlay()};
-  fpUpdate();next()}
+    cpPlay()}});
+  fpUpdate()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
 document.addEventListener("change",e=>{if(e.target.id!=="cpRec")return;$("rec").value=e.target.value;store.set("fatiha-rec",$("rec").value);$("rec").dispatchEvent(new Event("change"));if(CP.on)cpPlay()});
 /* add one āyah to a collection (📁 on the āyah) */
@@ -4535,8 +4531,8 @@ $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}
   if(e.target.id==="colDel"){colAsk("Delete this collection?",`Delete the collection <b>${escH(col.name)}</b> (${colLeaves(col).length} item${colLeaves(col).length===1?"":"s"})? The surahs themselves are not touched.`,"Delete",()=>{if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()})}});
 document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
-  if(h&&h.note&&!y.dataset.sure){y.dataset.sure=1;y.textContent="Remove + note?";return}HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
-document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();{const [s0,a0]=x.dataset.unbm.split(":").map(Number);if(getNote(s0,a0)&&!x.dataset.sure){x.dataset.sure=1;x.textContent="Remove + note?";return}}const [s1,a1]=x.dataset.unbm.split(":").map(Number);toggleBM(s1,a1);bmRefresh()});
+  if(h&&h.note&&!sureTap(y,"Remove + note?"))return;HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
+document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();const [s,a]=x.dataset.unbm.split(":").map(Number);if(getNote(s,a)&&!sureTap(x,"Remove + note?"))return;toggleBM(s,a);bmRefresh()});
 function bmRefresh(){const h=location.hash;if(h==="#bookmarks")renderBmPage();else if(h==="#hadith-bookmarks")renderHadith();else renderList()}
 $("bmList").addEventListener("click",e=>{const y=e.target.closest("[data-unmbm]");if(y){e.preventDefault();const [p,s2]=y.dataset.unmbm.split(":").map(Number);store.set("mus-bm",musBms().filter(z=>!(z.p===p&&z.s===s2)));renderBmPage();return}});
 $("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]");if(!x)return;e.preventDefault();const s=dFav();s.delete(x.dataset.undua);store.set("dua-fav",[...s]);renderBmPage()});
@@ -4553,7 +4549,7 @@ $("intro").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dat
   if(e.target.checked)colAddSurah(c,n);else colDelSurah(c,n);saveCols();
   const k=COLS.filter(x=>x.s.includes(n)).length;$("colB").textContent="＋ Add to collection"+(k?` (in ${k})`:"")});
 /* ayah bookmark */
-$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,cur+1);show(cur)});
+$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
 function openNote(){$("noteTx").value=getNote(SUR,cur+1);$("notePanel").classList.remove("hide");$("noteDel").style.display=getNote(SUR,cur+1)?"":"none";$("noteTx").focus()}
 $("noteB").addEventListener("click",()=>{$("notePanel").classList.contains("hide")?openNote():$("notePanel").classList.add("hide")});
 $("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value);show(cur)});
@@ -4595,22 +4591,23 @@ const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/104857
    - opt:[…]    parts that may be missing while ok stays true (an option not chosen now, e.g. the high-accuracy model);
    - need(H)    optional: false = nothing to bring back for the current choices (no button, a note instead: needNote);
    - all        true / false / ()=>bool: included in “⤓ Download everything” (what the whole app needs to work offline);
+   - stop       name of its download in DL.stop: the card then has ■ Stop while it downloads (it asks first)
    - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,stop:"recitation checker",dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),stop:"Arabic voice",dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
   need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
-  dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
+  stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dl:async()=>{await hssIndex();await qssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
@@ -4619,7 +4616,7 @@ const ST_DL=[
   ok:h=>h("ar")&&h("en")&&(!OFFL.ur||h("ur"))&&OFFL.rev===HOFF_REV,opt:["ur"],pwa:1,all:1,
   /* Download everything saves all three languages (owner's rule 2026-12-21); the card's own Download keeps the Urdu choice */
   allT:"Hadith for offline (Arabic, English and Urdu)",allOk:h=>h("ar")&&h("en")&&h("ur")&&OFFL.ur&&OFFL.rev===HOFF_REV,
-  allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  stop:"hadith",allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
@@ -4633,7 +4630,7 @@ const ST_DL=[
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
   dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
-  dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
+  stop:"adhan sound",dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
   need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
@@ -4663,16 +4660,19 @@ function stMineHTML(){const R=stMine();
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
-const ST_TABNOTE="Only the installed app can save this. A browser tab may delete saved files when the phone runs low on space, so the app saves it only after you add it to your home screen.";
+const ST_TABNOTE="Only the installed app can save this.";
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-stinst]")){try{installApp()}catch(x){}}});
-function stOk(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.ok(has,cnt,H)}
+/* what ok / allOk are asked with: is a part saved, how many files, is another group's part saved */
+const stHave=(G,L)=>[k=>stSum(L,G.id,k).n>0,k=>stSum(L,G.id,k).n,(g,k)=>stSum(L,g,k).n>0];
+function stOk(G,L){return G.ok(...stHave(G,L))}
 function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
+const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stStopped=(G,e)=>dlGone(e)||G.id==="hadith"&&OFF.cancel&&navigator.onLine;
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
-   <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
@@ -4684,8 +4684,8 @@ async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await 
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
-   <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -4695,19 +4695,19 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   bkInfo();stUsage(null);stDraw()}
 /* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
    another; the counterpart of “Reset the whole app”, which clears everything generically */
-function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
+function stAllOk(G,L){return G.allOk?G.allOk(...stHave(G,L)):stOk(G,L)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
 function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
 async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
-  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  ldSay(M,"Checking what is missing…");let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
   const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
   const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
   if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
   M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
-    B.disabled=true;const bad=[];let i=0;
+    B.disabled=true;const bad=[];let i=0,off=false;
     for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
-      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
-      try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
-    const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
+      ldSay($("stAllMsg"),`Downloading ${i} of ${list.length}: ${G.t}…`);ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      let er=null;try{await (G.allDl||G.dl)()}catch(e){er=e}delete ST.dl[G.id];if(stStopped(G,er)){off=true;break}if(er)bad.push(G.t+" ("+(er.message||er)+")")}   /* ■ Stop on one = stop the rest too */
+    const m=$("stAllMsg");if(m)m.textContent=(off?"Stopped. What had finished stays saved; tap again to download the rest.":bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
     if(location.hash==="#storage")stDraw()})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stAllB"))stDlAll()});
 /* tests only: the group list and a way to swap each dl, so t107 can check every group (present and future) against the rules */
@@ -4726,12 +4726,13 @@ async function stRefetch(g){const A=stGone(g),left=[];let n=0;
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
-async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
+async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();LS0=[];if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
   location.replace(location.pathname.replace(/[^/]*$/,"")+"#home");setTimeout(()=>location.reload(),50)}
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-ststop],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+  if(t.dataset.ststop){dlAsk(ST_DL.find(x=>x.id===t.dataset.ststop).stop);return}
   if(t.id==="stPer"){try{await navigator.storage.persist()}catch(x){}stUsage(ST.scan);return}
   if(t.id==="stReset"){if(!navigator.onLine){$("stRsMsg").textContent="You are offline. Connect to the internet first: after a reset the app downloads itself again.";return}
     colAsk("Reset the whole app?",`This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit.${(store.get("jt-id")||{}).k?" Only the random ID for jamāʿat time votes stays (it is not your phone number). Votes you sent stay on our service for up to 60 days; you can delete them in Mosque Finder → About jamāʿat times and your privacy.":""} Export a backup first if you may want any of it back.`,"Reset everything",stResetAll);return}
@@ -4739,10 +4740,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
   const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
-  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="⤓ Downloading…";if(msg)msg.textContent="Downloading… you can leave this page; it carries on.";
-    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o)m.textContent=o.textContent},700):0;
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);t.insertAdjacentHTML("afterend",stStopB(G));ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
+    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o){ldSay(m,o.textContent);barSet(card.querySelector(".dlbar"),OFF.done,OFF.total)}},700):0;
     let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
-    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
+    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=stStopped(G,err)?"Stopped.":err?"Couldn’t download: "+(err.message||err):stOk(G,ST.scan||[])?"":"Done ✓"}return}   /* the card itself says ✓ Saved */
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
     if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after(pk);await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});
@@ -4768,7 +4769,7 @@ async function bkExport(){
   const name=`quran-tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
   try{const f=new File([blob],name,{type:"application/json"});
     if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Quran Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  saveFile(blob,name);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;

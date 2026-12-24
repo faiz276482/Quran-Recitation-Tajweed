@@ -23,8 +23,7 @@ function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,
 const RD_ENV=new Map();
 function rdEnv(url){if(RD_ENV.has(url))return RD_ENV.get(url);
   const p=(async()=>{const r=await fetch(url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
-    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),n=Math.floor(x.length/F),e=new Float32Array(n);
-    for(let i=0;i<n;i++){let s=0;for(let j=i*F;j<(i+1)*F;j++)s+=x[j]*x[j];e[i]=Math.sqrt(s/F)}
+    const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),e=rmsOf(x,F);
     return {e,dt:F/buf.sampleRate}})();
   RD_ENV.set(url,p);p.catch(()=>RD_ENV.delete(url));return p}
 /* word edges: skip the silence at both ends, share the voiced part by word length (long vowels count more),

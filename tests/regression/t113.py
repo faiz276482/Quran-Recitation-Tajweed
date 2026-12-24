@@ -24,7 +24,7 @@ with sync_playwright() as p:
     # ■ Stop during the first-time download
     pg.fill("#qssQ","there is no compulsion in religion"); pg.click("#qssGo")
     pg.wait_for_function("!document.getElementById('jov').classList.contains('hide') && document.getElementById('jovStop').textContent.includes('Stop searching')",timeout=60000)
-    pg.click("#jovStop"); pg.wait_for_timeout(500)
+    pg.click("#jovStop"); pg.wait_for_timeout(300); pg.evaluate("(document.querySelector('#dlAsk [data-ok]')||{click(){}}).click()"); pg.wait_for_timeout(500)   # while it downloads, Stop asks first
     ok(pg.evaluate("document.getElementById('jov').classList.contains('hide')") and "Stopped" in pg.inner_text("#qssSt") and not pg.is_disabled("#qssGo"),"■ Stop searching closes the card and stops")
     r=run(pg,"Allah does not burden a soul beyond its capacity")
     ok(r[:1]==["2:286"],"English: 2:286 first "+str(r[:3]))
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     r=run(pg,"patience",sur="2"); ok(r and all(x.startswith("2:") for x in r),"sūrah filter: only Sūrah al-Baqarah "+str(r[:3]))
     pg.click("#qssH summary"); h=pg.inner_text("#qssH")
     ok("Search history (4)" in h and "patience" in h and "Baqarah" in h,"history keeps the searches (with the sūrah filter)")
-    pg.click("[data-qh='1']"); pg.wait_for_timeout(300)
+    pg.click("[data-hh='1']"); pg.wait_for_timeout(300)
     pg.wait_for_function("document.getElementById('jov').classList.contains('hide') && document.querySelector('#qssR .qsc')",timeout=600000)
     ok(pg.input_value("#qssQ")==" ".join(w[6:11]) and pg.evaluate("document.querySelector('#qssR .qsc').dataset.s")=="13","history entry fills the box and searches again (13:28)")
     r=run(pg,"I don't ask you any payment, my reward is from the Lord of the worlds"); a=pg.inner_text("#qssR .qsalso") if pg.query_selector("#qssR .qsalso") else ""
@@ -84,6 +84,21 @@ with sync_playwright() as p:
     pg.click("#qssSet"); pg.click("#csSheet [data-csg='lm'] [data-v='tr']"); pg.click("#csSheet [data-csg='t'] [data-v='en']"); pg.click("#csSheet [data-csg='ut'] [data-v='jg']"); pg.click("#csSheet .csdone")
     pg.evaluate("__src=[]"); pg.click("#qssR .qsc [data-qplay]"); pg.wait_for_function("document.querySelector('#qssR .qsc [data-qplay]').textContent.includes('Listen')",timeout=20000)
     S=[x for x in pg.evaluate("__src") if x]; ok(S and all("en.walk" in x or "Sahih_Intnl" in x for x in S),"Translation only, English → the English recording, no qari "+str(S))
+    # the text is highlighted while it is read, as in the reader (shared player: audio/translation-voice.js)
+    HL="()=>{const h=CSS.highlights.get('rdw');return [[...document.querySelectorAll('.rdcOn')].map(e=>e.closest('.qsar,.qsur,.qsen')?.className.split(' ').find(x=>x.startsWith('qs'))).join(),h?[...h].map(String).join():'']}"
+    pg.evaluate("""()=>{const P=HTMLMediaElement.prototype;Object.defineProperty(P,'duration',{get(){return 10},configurable:true});Object.defineProperty(P,'currentTime',{get(){return 5},set(){},configurable:true});Object.defineProperty(P,'ended',{get(){return false},configurable:true});
+      P.play=function(){window.__m=this;return Promise.resolve()};const v={lang:'ur-PK',name:'U',voiceURI:'u',localService:true};speechSynthesis.getVoices=()=>[v];speechSynthesis.cancel=()=>{};window.SpeechSynthesisUtterance=function(t){this.text=t};
+      speechSynthesis.speak=u=>{window.__u=u;setTimeout(()=>u.onstart(),20)}}""")
+    def listen(**ch):
+        pg.click("#qssSet"); [pg.click(f"#csSheet [data-csg='{g}'] [data-v='{v}']") for g,v in ch.items()]; pg.click("#csSheet .csdone"); pg.wait_for_timeout(300); pg.click("#qssR .qsc [data-qplay]"); pg.wait_for_timeout(700)
+    stop=lambda:(pg.click("#qssR .qsc [data-qplay]"),pg.wait_for_timeout(200))
+    listen(lm="both",t="ur",ut="jg",ua="tts"); h=pg.evaluate(HL); ok(h[0]=="qsar" and h[1],"search card: the qari's words are followed in the Arabic "+str(h))
+    pg.evaluate("__m.onended()"); pg.wait_for_timeout(900); h=pg.evaluate(HL); ok(h[0]=="qsur" and h[1],"…then the phone voice's words in the Urdu "+str(h))
+    stop(); ok(pg.evaluate(HL)==["",""],"■ Stop clears the highlight")
+    listen(lm="tr",ua="rec"); h=pg.evaluate(HL); ok(h==["qsur",""],"Urdu recording with Junagarhi on the card: tinted, no word moves "+str(h)); stop()
+    listen(ut="jl"); h=pg.evaluate(HL); ok(h[0]=="qsur" and h[1],"…with Jalandhry the word moves "+str(h)); stop()
+    listen(t="en"); h=pg.evaluate(HL); ok(h[0]=="qsen" and h[1] and "Saheeh" not in h[1],"English translation followed too "+str(h)); stop()
+    pg.evaluate("localStorage.removeItem('ur-tr');localStorage.removeItem('ur-au')")
     pg.evaluate("localStorage.removeItem('lmode');localStorage.removeItem('lang')")
     ok(not errs,"no page errors "+str(errs[:2]))
     b.close()

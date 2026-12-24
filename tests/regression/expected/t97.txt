@@ -1,0 +1,5 @@
+#hadith-ibnmajah-171 | warn: ⚠ sunnah.com shows a different grade. sunnah.com ibnmajah:171 shows Da'if (Darussalam edition), while hadith-api gives al-Albānī Sahih · M. Fuʾād ʿAbd al-Bāqī Sahih · Shuʿayb al-Arnaʾūṭ Sahih Lighairihi · Zubair ʿAlī Zaʾī Sahih. C
+#hadith-ibnmajah-3917 | warn: ⚠ sunnah.com shows a different grade. sunnah.com ibnmajah:3917 shows Da’if (Darussalam edition), while hadith-api gives al-Albānī Sahih · M. Fuʾād ʿAbd al-Bāqī Sahih · Shuʿayb al-Arnaʾūṭ Sahih · Zubair ʿAlī Zaʾī Isnaad Sahih. Chec
+#hadith-ibnmajah-1271 | warn: 🔎 Checked against al-Albānī: al-Albānī’s grade in an edition of Sunan Ibn Mājah that prints his rulings (archive.org) is Ṣaḥīḥ, the same as sunnah.com ibnmajah:1271 (“Sahih”, Darussalam edition). The gradings hadith-api records ar
+#hadith-ibnmajah-694 | warn: ⚠ Scholars differ: al-Albānī’s grade in Tamām al-Minnah p. 140 (shamela.ws) and Dorar (Irwāʾ al-Ghalīl 255) is Ḍaʿīf in the full Ibn Mājah wording; only “whoever misses the ʿAṣr prayer, his deeds are void” is ṣaḥīḥ as the Prophet’
+errors []

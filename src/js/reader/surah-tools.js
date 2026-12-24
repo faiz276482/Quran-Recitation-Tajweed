@@ -9,7 +9,7 @@ $("intro").addEventListener("change",e=>{const id=e.target.dataset&&e.target.dat
   if(e.target.checked)colAddSurah(c,n);else colDelSurah(c,n);saveCols();
   const k=COLS.filter(x=>x.s.includes(n)).length;$("colB").textContent="＋ Add to collection"+(k?` (in ${k})`:"")});
 /* ayah bookmark */
-$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again — removes the note too";return}toggleBM(SUR,cur+1);show(cur)});
+$("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
 function openNote(){$("noteTx").value=getNote(SUR,cur+1);$("notePanel").classList.remove("hide");$("noteDel").style.display=getNote(SUR,cur+1)?"":"none";$("noteTx").focus()}
 $("noteB").addEventListener("click",()=>{$("notePanel").classList.contains("hide")?openNote():$("notePanel").classList.add("hide")});
 $("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value);show(cur)});

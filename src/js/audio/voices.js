@@ -19,16 +19,14 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
   .replace(/صلى\s+الله\s+عليه\s+و\s?سلم/g,"صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ")
   .replace(/رض[ىي]\s+الله\s+عن(هما|هم|ها|ه)/g,(m,p)=>"رَضِيَ اللّٰهُ "+({"ه":"عَنْهُ","ها":"عَنْهَا","هما":"عَنْهُمَا","هم":"عَنْهُمْ"}[p]))
   .replace(/لَّهُمَّ/g,"لّٰهُمَّ").replace(/لَّه([ُِ]?)(?=[^ء-ْٰ]|$)/g,"لّٰه$1").replace(/(^|\s)ح(?=\s)/g,"$1")}
-function ttsChunks(tx,max){const out=[];let cur="";for(const p of tx.replace(/\s+/g," ").trim().split(/(?<=[.!?؟،,؛:۔])\s+/)){if((cur+" "+p).length>max&&cur){out.push(cur);cur=p}else cur=cur?cur+" "+p:p;
-  while(cur.length>max+40){let k=cur.lastIndexOf(" ",max);if(k<40)k=max;out.push(cur.slice(0,k));cur=cur.slice(k).trim()}}if(cur)out.push(cur);return out}
 /* a real recorded recitation of the duʿāʾ (when its wording matches the text shown exactly) */
-function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio());a.src=url;a.onended=()=>{if(tok===TTS.tok)ttsStop()};
-  a.onerror=()=>{if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");(ttsUsePiper()?piperSay:((b,c,e)=>phoneSay(b,c,"ar",e)))(btn,card,el)};
-  a.play().then(()=>{if(tok===TTS.tok){ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}}).catch(()=>a.onerror())}
+function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
+  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4)}),done:mine(ttsStop),
+    fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();try{TTS.au&&TTS.au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";card.querySelector(".hdplay").after(el)}
-  if(html)el.innerHTML=m;else el.textContent=m;return el}
+  if(html)el.innerHTML=m;else ldSay(el,m);return el}
 function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");ldOn(btn);TTS.btn=btn}
 function hSay(btn){
   const same=TTS.btn===btn;ttsStop();if(same)return;
@@ -58,14 +56,17 @@ let arW=null,arWState="idle",arWWait=[],arWId=0,arWOn={},arWLast=0,arWDog=null,a
 function arWatch(){clearInterval(arWDog);arWDog=setInterval(()=>{if(arWState!=="loading"){clearInterval(arWDog);return}
   if(performance.now()-arWLast>(arWStage?90000:40000)){try{arW.terminate()}catch(e){}arW=null;arWState="idle";
     if(arWTries++<1){arWorker()}else{clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.rej(new Error("the voice took too long to load")))}}},3000)}
-function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  arW=new Worker(URL.createObjectURL(new Blob([document.getElementById("js-tts").textContent],{type:"text/javascript"})));arWState="loading";
+function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData();
+  arW=workerOf("js-tts");arWState="loading";
   arW.onmessage=({data:m})=>{const f=arWOn.fn;arWLast=performance.now();if(m.type==="stage")arWStage=m.text;if(m.type==="progress")dlShow("Arabic voice",m);else if(m.type==="ready"||m.type==="error"||m.type==="pcm")dlHide();
     if(m.type==="ready"){arWState="ready";arWTries=0;clearInterval(arWDog);arWWait.splice(0).forEach(w=>w.res())}
     else if(m.type==="error"&&m.id==null){arWState="idle";arW.terminate();arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(m.message)))}
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
+  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
@@ -85,21 +86,10 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
-      if(el&&!/MB/.test(el.textContent))el.textContent=(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`},1000)}
-  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
+      if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
+  try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,dlGone(e)?"Download stopped. The phone’s own voice is used now; you can choose the natural voice again under ⚙.":"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
   clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
-/* ⚙ Voice: choose the voice per language */
-function hVoicePanel(btn){const card=btn.closest(".hd");let p=card.querySelector(".hdvoice");if(p){p.remove();return}
-  const tl=card.querySelector("[data-hsay=ur]")?"ur":"en";
-  const opt=(l)=>{const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-    if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (~82 MB once)</option>`+h;
-    for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h};
-  p=document.createElement("div");p.className="hdvoice";
-  p.innerHTML=`<label class="small">Arabic voice<select data-hvsel="ar">${opt("ar")}</select></label><label class="small">${TTS_NAMES[tl]} voice<select data-hvsel="${tl}">${opt(tl)}</select></label>
-    <p class="small">Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural. Missing Urdu? Android: Settings → Text-to-speech → Google Speech Services → install voice data → Urdu. iPhone: Settings → Accessibility → Spoken Content → Voices.</p>`;
-  card.querySelector(".hdplay").after(p);
-  p.querySelectorAll("[data-hvsel]").forEach(s=>s.onchange=()=>{store.set("tts-voice-"+s.dataset.hvsel,s.value);ttsStop();arPrewarm()})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 addEventListener("hashchange",ttsStop);
 document.addEventListener("click",e=>{const b=e.target.closest(".nzdk [data-hsay]");if(b){e.preventDefault();hSay(b)}});

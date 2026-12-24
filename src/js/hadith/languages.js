@@ -2,8 +2,8 @@ const HB_LABEL={bukhari:"Ṣaḥīḥ al-Bukhārī",muslim:"Ṣaḥīḥ Muslim"
 const HB_SHORT={bukhari:"Bukhari",muslim:"Muslim",abudawud:"Abu Dawud",tirmidhi:"Tirmidhi",nasai:"Nasāʾī",ibnmajah:"Ibn Mājah",malik:"Muwaṭṭaʾ",nawawi:"Nawawī 40",qudsi:"Qudsī 40",dehlawi:"Dehlawī 40"};
 const HB_URDU=new Set(["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik"]);
 const HB_SAHIH={bukhari:1,muslim:1};
-let HBM=(()=>{try{return JSON.parse(localStorage.getItem("hadith-bookmarks"))||[]}catch(e){return []}})();
-function saveHBM(){try{localStorage.setItem("hadith-bookmarks",JSON.stringify(HBM))}catch(e){}}
+let HBM=store.get("hadith-bookmarks")||[];
+function saveHBM(){store.set("hadith-bookmarks",HBM)}
 const hbGet=(b,n)=>HBM.find(x=>x.b===b&&x.n===n);
 const HCACHE={};let hTok=0;
 async function hFetch(path){const u=[`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.min.json`,`https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/${path}.json`,`https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/${path}.json`];

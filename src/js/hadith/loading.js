@@ -1,5 +1,5 @@
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */
-const hLoading=msg=>`<div class="ldbar" aria-hidden="true"></div><div class="hdload" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span><b>${escH(msg)}</b><small>Fetching the hadith from the library — this can take a few seconds on a slow connection.</small></div><div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
+const hLoading=msg=>ldPage(msg,"Fetching the hadith from the library — this can take a few seconds on a slow connection.")+`<div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
 function hAnchor(el,tok){let on=true;const evs=["touchstart","wheel","keydown","pointerdown"],off=()=>{on=false;evs.forEach(v=>removeEventListener(v,off))};
   evs.forEach(v=>addEventListener(v,off,{passive:true}));
   const go=()=>{if(on&&tok===hTok&&el.isConnected&&Math.abs(el.getBoundingClientRect().top)>1)el.scrollIntoView({block:"start"})};

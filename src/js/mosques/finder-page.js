@@ -12,9 +12,10 @@ function mfNext(r){const N=mfNow(r.tz),sun=mfSun(r,N.day),pick=(day,after)=>{con
   const a=pick(N.day,N.m);if(a)return Object.assign(a,{in:a.m-N.m});
   const t=pick(new Date(N.day.getFullYear(),N.day.getMonth(),N.day.getDate()+1,12),0);return t?Object.assign(t,{in:t.m+1440-N.m,tom:1}):null}
 function mfIn(n){return n<1?"now":"in "+(n>=60?Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":""):n+" min")}
+const mfNxHTML=(nx,more="")=>nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}${more}</p>`:"";
 function mfJamHTML(r){const sun=mfSun(r,mfNow(r.tz).day),nx=mfNext(r),old=Math.floor((Date.now()-r.at)/864e5);
   const cells=MF_P.filter(([k])=>k==="maghrib"?typeof r.t.maghrib==="number":r.t[k]).map(([k,l])=>{const m=mfAt(r,k,sun);return `<span class="mfj${nx&&nx.k===k?" on":""}"><small>${l}</small><b>${m!=null?mfClock(m):r.t.maghrib?`sunset + ${r.t.maghrib} min`:"at sunset"}</b></span>`}).join("");
-  return `${nx?`<p class="mfnx">Next jamāʿat: <b>${nx.l} ${mfClock(nx.m)}</b>${nx.tom?" tomorrow":""} · ${mfIn(nx.in)}</p>`:""}<div class="mfjs">${cells}</div>
+  return `${mfNxHTML(nx)}<div class="mfjs">${cells}</div>
    <p class="small mfat${old>=30?" old":""}">${old>=30?"⚠ ":""}Noted by you ${old<1?"today":old===1?"yesterday":old+" days ago"}${old>=30?" — masjids change their times through the year, so check them again":""}</p>`}
 function mfNm(m){return m.n||"Masjid (no name on the map)"}
 /* links: the same spot on Google Maps, and the owner's Google Form (“Mosque Finder reports”, no account needed) with the masjid's public details filled in.
@@ -40,13 +41,13 @@ function mfNew(){const P=nzPlace(),L=MF.L||[];if(!P)return;let loc="";
     $("mfsL").innerHTML=R.length?`<p class="small" style="margin:8px 0 4px">Already in the list. Is it one of these?</p>${R.map(({m,d})=>`<button type="button" class="mfso" data-mfgo="${escH(m.id)}"><b dir="auto">${escH(mfNm(m))}</b><small dir="auto">${mfKmT(d)}${m.ad?" · "+escH(m.ad):""}</small></button>`).join("")}`:mfWords(q).length?`<p class="small" style="margin:8px 0 4px">No masjid with this name in the list near here.</p>`:""};
   N.oninput=up;up();
   $("mfsL").onclick=e=>{const b=e.target.closest("[data-mfgo]");if(!b)return;el.remove();mfShow(b.dataset.mfgo)};
-  $("mfsP").onchange=e=>{const c=e.target,M=t=>{const x=$("mfsM");if(x)x.textContent=t};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
+  $("mfsP").onchange=e=>{const c=e.target,M=t=>{ldSay($("mfsM"),t)};loc="";M("");up();if(!c.checked)return;if(!navigator.geolocation){c.checked=false;M("This browser can’t give your location.");return}M("Finding your location…");
     navigator.geolocation.getCurrentPosition(p=>{if(!c.isConnected||!c.checked)return;loc=`https://www.google.com/maps?q=${p.coords.latitude.toFixed(5)},${p.coords.longitude.toFixed(5)}`;M(`✓ Your location will be in the form (accurate to about ${Math.round(p.coords.accuracy)} m).`);up()},
       ()=>{if(!c.isConnected)return;c.checked=false;M("Couldn’t get your location. You can paste a Google Maps link in the form.")},{enableHighAccuracy:true,timeout:20000,maximumAge:0})}}
 /* go to one masjid's card: widen the distance and the page if it is not on screen yet */
-function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c){c.scrollIntoView({block:"center"});c.classList.add("mfhit");setTimeout(()=>c.classList.remove("mfhit"),2500)}return c};
+function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDist(P.lat,P.lon,m.la,m.lo),pin=()=>{const c=document.querySelector(`[data-mf="${CSS.escape(id)}"]`);if(c)flashAt(c,"mfhit","center");return c};
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
-  if(km>mfKm()){store.set("mf-km",km);document.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(+y.dataset.mfkm===km)))}
+  if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
 function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
@@ -54,8 +55,8 @@ function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=es
    <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"🕌 Jamāʿat times":"＋ Jamāʿat times":r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
-  const q=encodeURIComponent([m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" ")),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
-  csOpen(mfNm(m),`<div class="mfl">${row("https://www.google.com/search?q="+q,"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
+  csOpen(mfNm(m),`<div class="mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -73,16 +74,15 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   const more=()=>{b.insertAdjacentHTML("beforebegin",rest.slice(MF.n,MF.n+MF_PAGE).map(m=>mfCard(m,P)).join(""));MF.n+=MF_PAGE;const n=rest.length-MF.n;if(n>0){b.textContent=`Show ${Math.min(MF_PAGE,n)} more`;if(MF.io){MF.io.unobserve(b);MF.io.observe(b)}}else{b.remove();if(MF.io){MF.io.disconnect();MF.io=null}}};
   b.onclick=more;if("IntersectionObserver" in window){MF.io=new IntersectionObserver(E=>{if(E.some(e=>e.isIntersecting))more()},{rootMargin:"700px 0px"});MF.io.observe(b)}}
 /* always loads the widest distance once (owner, 2026-12-23): 1 / 3 / 5 / 10 km only filter what is already here, like jtSync, which always asks for 10 km */
-async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=`<p class="small" role="status"><span class="spin"></span> Looking for masjids near ${escH(P.city?P.name:"you")}…</p>`;
+async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)return;MF.n=MF_PAGE;MF.L=null;mfDraw();B.innerHTML=ldPage(`Looking for masjids near ${P.city?P.name:"you"}…`);
   try{const L=await mfFetch(P,Math.max(...MF_KM));if(tok!==MF.tok||!mfOn())return;MF.L=L;mfDraw();jtSync()}
   catch(e){if(tok!==MF.tok||!mfOn())return;
     B.innerHTML=`<div class="panel"><p style="margin:0 0 8px">${navigator.onLine===false?`You are offline, and the masjids ${P.city?"in "+escH(P.name):"around you"} are not saved on this phone yet. Turn on the internet and they will load by themselves, then stay saved for offline use.`:"Couldn’t load the masjid list. Check your internet connection and try again."}</p><button type="button" class="play" id="mfRetry">Try again</button></div>`;$("mfRetry").onclick=mfLoad}}
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
-function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};if(!navigator.geolocation){say("This browser can’t give your location. Search for your city above.");if(quiet)mfLoad();return}
-  const done=busyStart("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{done();store.set("qibla-loc",[p.coords.latitude,p.coords.longitude,Date.now()]);store.set("nz-place",null);if(mfOn())renderMosques(true)},
-    e=>{done();if(!mfOn())return;const why=e.code===1?"Location permission was denied. Allow location for this site in your browser settings, or search for your city above.":"Couldn’t get your location. Check that location is on and try again.";
-      if(nzPlace()){say(quiet?"Couldn’t update your location, so this uses your last known one.":why);if(quiet)mfLoad()}else say(why)},{enableHighAccuracy:true,timeout:20000,maximumAge:6e4})}
+async function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};let why="",code;
+  const L=await askLocation({say:(t,c)=>{if(c==null)return;why=t;code=c},age:6e4,fine:true,here:true});if(!mfOn())return;if(L){renderMosques(true);return}
+  if(code!==2&&code!==3)why+=" You can also search for your city above.";
+  say(quiet&&nzPlace()&&code?"Couldn’t update your location, so this uses your last known one.":why);if(quiet&&(nzPlace()||!code))mfLoad()}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
@@ -93,7 +93,7 @@ function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=stor
    <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
   nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
-  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);v.querySelectorAll("[data-mfkm]").forEach(y=>y.setAttribute("aria-pressed",String(y===x)));if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
+  v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);pressed(v.querySelectorAll("[data-mfkm]"),y=>y===x);if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
   if(!P){MF.tok++;MF.L=null;return}
   nzLoad().then(a=>{NZ.a=a;if(mfOn())mfDraw()}).catch(()=>{});
   clearInterval(MF.tm);MF.tm=setInterval(()=>{if(!mfOn()){clearInterval(MF.tm);return}if(!document.hidden&&MF.L&&!$("csSheet")){jtSync();if(jtU()||Object.keys(mfJam()).length)mfDraw()}},3e4);

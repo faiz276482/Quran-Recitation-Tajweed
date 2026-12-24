@@ -14,7 +14,7 @@ async function bkExport(){
   const name=`quran-tajweed-reader-backup-${localDate()}.json`,blob=new Blob([bkPayload()],{type:"application/json"});
   try{const f=new File([blob],name,{type:"application/json"});
     if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){await navigator.share({files:[f],title:"Quran Tajweed Reader backup"});bkMsg("Backup shared.");return}}catch(e){if(e&&e.name==="AbortError")return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  saveFile(blob,name);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;

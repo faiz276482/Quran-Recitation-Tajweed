@@ -175,8 +175,23 @@ def check(surah, ayah, heard, probs, times, strict=False):
     return _check_words(_words(surah, ayah), heard, probs, times, strict)
 
 
-def _check_words(words, heard, probs, times, strict=False, jali_only=False):
-    times = list(times)
+def _joined_start(words, heard):
+    """What to put back in front of a recording that starts inside the text with a hamzat wasl said joined (r-raheem, not
+    ar-raheem): in the text that hamza is silent, so leaving it out is right; starting on it is right too."""
+    if not (words and heard and words[0].startswith("\u0671")):
+        return ""
+    ph = imam.expected(words).phonemes
+    if ph[:1] != "\u0621" or heard[0] == "\u0621":
+        return ""
+    return ph[:1] if heard[0] == ph[1:2] else ph[:2]
+
+
+def _check_words(words, heard, probs, times, strict=False, jali_only=False, mid=False):
+    """mid: the words start inside the text, not at its beginning"""
+    times, said = list(times), heard
+    pre = _joined_start(words, heard) if mid else ""
+    if pre:
+        heard, probs, times = pre + heard, [1.0] * len(pre) + list(probs), times[:1] * len(pre) + times
     imam.ONSET = 0 if strict else 3
     ref = imam.recited(words, heard, riwaya="hafs")
     try:
@@ -196,6 +211,8 @@ def _check_words(words, heard, probs, times, strict=False, jali_only=False):
     out = []
     for k, w in enumerate(res):
         exp, got = spans[k] if k < len(spans) else ("", "")
+        if k == 0 and pre and got.startswith(pre):   # shown as it was said
+            exp, got = exp[len(pre):], got[len(pre):]
         notes = [n for n in w["notes"] if not _is_echo(n, exp)]
         if len(notes) != len(w["notes"]):
             w = dict(w, notes=notes, ok=not notes)
@@ -204,13 +221,13 @@ def _check_words(words, heard, probs, times, strict=False, jali_only=False):
                     "madd": [{"name": m["name"]["en"], "heard": m["heard"]} for m in w["madd"]],
                     "notes": [n["msg"]["en"] for n in w["notes"]]})
     ok = sum(1 for w in out if w["ok"])
-    return json.dumps({"words": out, "score": round(100 * ok / max(len(out), 1)), "heard": heard,
+    return json.dumps({"words": out, "score": round(100 * ok / max(len(out), 1)), "heard": said,
                        "expected": ref.phonemes, "strict": bool(strict)}, ensure_ascii=False)
 
 
 def check_window(surah, ayah, i0, i1, heard, probs, times, strict=False):
     """A few connected words of an ayah, heard on their own short stretch (the word before and after give the joined sounds)."""
-    return _check_words(_words(int(surah), int(ayah))[int(i0):int(i1) + 1], heard, probs, times, strict)
+    return _check_words(_words(int(surah), int(ayah))[int(i0):int(i1) + 1], heard, probs, times, strict, mid=int(i0) > 0)
 
 
 def align(surah, ayah, heard, times):
@@ -324,10 +341,10 @@ def pt_follow(text, start, heard, probs, times):
     return json.dumps({"words": words, "covered": last + 1 - start, "total": len(toks) - start, "next": r.get("next")}, ensure_ascii=False)
 
 
-def pt_check(text, heard, probs, times, strict=False):
+def pt_check(text, heard, probs, times, strict=False, mid=False):
     toks = _pt(text)
     ix = [k for k, x in enumerate(toks) if x["ok"]]
-    res = json.loads(_check_words([toks[k]["n"] for k in ix], heard, probs, times, strict, True))
+    res = json.loads(_check_words([toks[k]["n"] for k in ix], heard, probs, times, strict, True, mid))
     words, j = [], 0
     for x in toks:
         if x["ok"]:

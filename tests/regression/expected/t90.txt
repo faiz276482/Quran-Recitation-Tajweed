@@ -1,0 +1,5 @@
+controller True
+1 initial: Quran text: 0 of 114 surahs saved · Hadith: 0 of 1218 files saved
+hidden card? False
+app.js loaded True
+[]

@@ -2,9 +2,11 @@
 """The app's source, joined: src/index.html with every {{include path}} replaced by the file src/<path>.
 The parts are plain pieces of ONE page, not ES modules: they share one scope and run in the order index.html lists them.
 Other scripts call read(); `python3 scripts/source.py OUT.html` writes the joined page (handy for searching or comparing)."""
-import os, re, sys
+import os, re, sys, tempfile
 
-SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "src")
+TMP = os.path.join(tempfile.gettempdir(), "tajweed-build"); os.makedirs(TMP, exist_ok=True)   # scratch folder of the build
 INC = re.compile(r"\{\{include ([\w./-]+)\}\}")
 
 def _file(rel):

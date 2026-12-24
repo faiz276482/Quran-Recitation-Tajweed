@@ -1,18 +1,16 @@
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
-  document.querySelectorAll("#vt button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+  pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
   stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
-function urlsFor(n){return [`https://everyayah.com/data/${$("rec").value}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[$("rec").value]}/${globalAyah(n)}.mp3`]}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
-function stopFull(){bismCancel();fullOn=false;rdClear();au.onended=null;au.pause();try{stopTr()}catch(e){}mark(-1);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
-function playAyah(i,cont,pre){
-  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);au.onended=null;au.pause();bismPlay(()=>playAyah(i,cont));return}
-  if(LMODE==="tr"){mark(i);au.onended=null;au.pause();playTranslation(i,()=>{if(trPlayed()&&cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()});return}
-  srcs=[];const us=urlsFor(i+1);let k=0;mark(i);
-  let att=0;const fail=x=>{if(x!==att)return;k++;tryU()};
-  const tryU=()=>{if(k>=us.length){stopFull();return}const x=++att;au.onerror=()=>fail(x);au.src=us[k];au.play().catch(()=>fail(x))};
-  au.onended=()=>{rdClear();const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()};
-  tryU();const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");rdFollowMedia(au,pe,true,0.25,0.35,au.src);
+function stopFull(){bismCancel();fullOn=false;rdClear();auStop();try{stopTr()}catch(e){}mark(-1);setPlay(false);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
+/* one āyah in Full surah / Muṣḥaf (cont = go on to the end of the surah) */
+function playAyah(i,cont,pre){const go=()=>{if(cont&&fullOn&&i+1<AY.length)playAyah(i+1,true);else if(cont)stopFull()};
+  if(pre&&i===0&&LMODE!=="tr"&&bismNeeded(SUR)){mark(0);auStop();bismPlay(()=>playAyah(i,cont));return}
+  if(LMODE==="tr"){mark(i);auStop();playTranslation(i,()=>{if(trPlayed())go();else if(cont)stopFull()});return}
+  mark(i);const pa=$("fa"+i),pe=view==="mus"?(musFocus()?$("ma"+i):null):pa&&pa.querySelector("p.ar:not(.hzar)");
+  playClip(au,cpUrls(SUR,i+1),{load:(u,k)=>{audOther(u,k);rdFollowMedia(au,pe,true,0.25,0.35,u)},fail:e=>{stopFull();audNote(audFail(e))},
+    done:()=>{rdClear();if(LMODE==="both"&&(fullOn||!cont))playTranslation(i,go);else go()}});
 }
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);

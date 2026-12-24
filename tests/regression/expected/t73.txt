@@ -1,0 +1,8 @@
+bukhari-1288 | inline links: ['6:164', '53:43'] | notes: ['📖 The AI added the Qurʾān verse numbers 6:164, 53:43 to this translation; the Arabic does not give them. Tap t']
+nasai-5436 | inline links: ['113:1–5', '114:1–6'] | notes: ['📖 The AI added the Qurʾān verse numbers 113:1–5, 114:1–6 to this translation; the Arabic does not give them. T']
+bukhari-4549 | inline links: ['3:77'] | notes: ['📖 The AI added the Qurʾān verse number 3:77 to this translation; the Arabic does not give it. Tap to open the ']
+malik-1405 | inline links: [] | notes: []
+bukhari-4695 | inline links: ['12:110'] | notes: ['📖 The AI added the Qurʾān verse number 12:110 to this translation; the Arabic does not give it. Tap to open th']
+bukhari-1157 | inline links: [] | notes: []
+http://localhost:8099/#surah-6-164
+errors []

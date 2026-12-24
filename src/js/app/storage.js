@@ -11,22 +11,23 @@ const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/104857
    - opt:[…]    parts that may be missing while ok stays true (an option not chosen now, e.g. the high-accuracy model);
    - need(H)    optional: false = nothing to bring back for the current choices (no button, a note instead: needNote);
    - all        true / false / ()=>bool: included in “⤓ Download everything” (what the whole app needs to work offline);
+   - stop       name of its download in DL.stop: the card then has ■ Stop while it downloads (it asks first)
    - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
  {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,stop:"recitation checker",dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
  {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),stop:"Arabic voice",dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
  {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
   need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
-  dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
+  stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dl:async()=>{await hssIndex();await qssIndex();const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
@@ -35,7 +36,7 @@ const ST_DL=[
   ok:h=>h("ar")&&h("en")&&(!OFFL.ur||h("ur"))&&OFFL.rev===HOFF_REV,opt:["ur"],pwa:1,all:1,
   /* Download everything saves all three languages (owner's rule 2026-12-21); the card's own Download keeps the Urdu choice */
   allT:"Hadith for offline (Arabic, English and Urdu)",allOk:h=>h("ar")&&h("en")&&h("ur")&&OFFL.ur&&OFFL.rev===HOFF_REV,
-  allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
+  stop:"hadith",allDl:async()=>{OFFL.ur=true;store.set("hadith-off",OFFL);await offHadith()},dl:()=>offHadith(),busy:()=>OFF.busy,dlTxt:()=>"Save all for offline ("+offHSize()+")",
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
@@ -49,7 +50,7 @@ const ST_DL=[
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
   dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
-  dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
+  stop:"adhan sound",dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
   need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
@@ -79,16 +80,19 @@ function stMineHTML(){const R=stMine();
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
-const ST_TABNOTE="Only the installed app can save this. A browser tab may delete saved files when the phone runs low on space, so the app saves it only after you add it to your home screen.";
+const ST_TABNOTE="Only the installed app can save this.";
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-stinst]")){try{installApp()}catch(x){}}});
-function stOk(G,L){const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.ok(has,cnt,H)}
+/* what ok / allOk are asked with: is a part saved, how many files, is another group's part saved */
+const stHave=(G,L)=>[k=>stSum(L,G.id,k).n>0,k=>stSum(L,G.id,k).n,(g,k)=>stSum(L,g,k).n>0];
+function stOk(G,L){return G.ok(...stHave(G,L))}
 function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
+const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stStopped=(G,e)=>dlGone(e)||G.id==="hadith"&&OFF.cancel&&navigator.onLine;
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>⤓ ${run?"Downloading…":escH(G.dlTxt?G.dlTxt():"Download")}</button>`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
-   <p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
@@ -100,8 +104,8 @@ async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await 
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
   v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
-   <div class="panel" id="stUse"><p class="small" style="margin:0">Measuring…</p></div>
-   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl"><p class="small">Measuring the saved files…</p></div>
+   <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
+   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>
    <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
@@ -111,19 +115,19 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   bkInfo();stUsage(null);stDraw()}
 /* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
    another; the counterpart of “Reset the whole app”, which clears everything generically */
-function stAllOk(G,L){if(!G.allOk)return stOk(G,L);const has=k=>stSum(L,G.id,k).n>0,cnt=k=>stSum(L,G.id,k).n,H=(g,k)=>stSum(L,g,k).n>0;return G.allOk(has,cnt,H)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
+function stAllOk(G,L){return G.allOk?G.allOk(...stHave(G,L)):stOk(G,L)}   /* allOk / allDl: what Download everything wants, when it is more than the card's own Download (e.g. hadith in all three languages) */
 function stAllList(L){return ST_DL.filter(G=>!G.keep&&G.dl&&(typeof G.all==="function"?G.all():!!G.all)&&stNeed(G,L)&&!stAllOk(G,L))}
 async function stDlAll(){const M=$("stAllMsg"),B=$("stAllB");if(!navigator.onLine){M.textContent="You are offline. Connect to the internet first.";return}
-  M.textContent="Checking what is missing…";let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
+  ldSay(M,"Checking what is missing…");let L=[];try{L=await stScan()}catch(e){}ST.scan=L;
   const all=stAllList(L),tab=all.filter(G=>G.pwa&&!isPWA()),list=all.filter(G=>!(G.pwa&&!isPWA()));
   const tabNote=tab.length?` Not saved here: ${tab.map(G=>G.allT||G.t).join(" and ")}. Install the app to save ${tab.length>1?"them":"it"} (see below).`:"";
   if(!list.length){M.textContent=(tab.length?"Everything a browser tab can save is saved ✓":"Everything is already saved ✓")+tabNote;return}
   M.textContent="";colAsk("Download everything?",`This downloads:<ul>${list.map(G=>`<li>${G.em} ${escH(G.allT||G.t)}</li>`).join("")}</ul>It can take a while and use a lot of mobile data, so Wi-Fi is best. You can leave this page; it carries on.${escH(tabNote)}`,"Download",async()=>{
-    B.disabled=true;const bad=[];let i=0;
+    B.disabled=true;const bad=[];let i=0,off=false;
     for(const G of list){i++;let L2=[];try{L2=await stScan()}catch(e){}if(stAllOk(G,L2))continue;
-      M.textContent=`Downloading ${i} of ${list.length}: ${G.t}…`;ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
-      try{await (G.allDl||G.dl)()}catch(e){bad.push(G.t+" ("+(e.message||e)+")")}delete ST.dl[G.id]}
-    const m=$("stAllMsg");if(m)m.textContent=(bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
+      ldSay($("stAllMsg"),`Downloading ${i} of ${list.length}: ${G.t}…`);ST.dl[G.id]=1;if(location.hash==="#storage")stDraw();
+      let er=null;try{await (G.allDl||G.dl)()}catch(e){er=e}delete ST.dl[G.id];if(stStopped(G,er)){off=true;break}if(er)bad.push(G.t+" ("+(er.message||er)+")")}   /* ■ Stop on one = stop the rest too */
+    const m=$("stAllMsg");if(m)m.textContent=(off?"Stopped. What had finished stays saved; tap again to download the rest.":bad.length?"Done, but these couldn’t download: "+bad.join("; "):tab.length?"Done ✓ Everything a browser tab can save is saved.":"Done ✓ Everything is saved.")+tabNote;const b=$("stAllB");if(b)b.disabled=false;
     if(location.hash==="#storage")stDraw()})}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#stAllB"))stDlAll()});
 /* tests only: the group list and a way to swap each dl, so t107 can check every group (present and future) against the rules */
@@ -142,12 +146,13 @@ async function stRefetch(g){const A=stGone(g),left=[];let n=0;
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
-async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
+async function stResetAll(){try{const I=store.get("jt-id");localStorage.clear();LS0=[];if(I&&I.k)store.set("jt-id",{k:I.k,my:{},ban:I.ban,hold:I.hold,tell:I.tell})}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{for(const c of await caches.keys())await caches.delete(c)}catch(e){}
   try{if(indexedDB.databases)for(const d of await indexedDB.databases())if(d.name)indexedDB.deleteDatabase(d.name)}catch(e){}
   try{if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}
   location.replace(location.pathname.replace(/[^/]*$/,"")+"#home");setTimeout(()=>location.reload(),50)}
-document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.closest("[data-stdl],[data-ststop],[data-stdel],[data-stx],[data-stmx],#stPer,#stReset");if(!t)return;
+  if(t.dataset.ststop){dlAsk(ST_DL.find(x=>x.id===t.dataset.ststop).stop);return}
   if(t.id==="stPer"){try{await navigator.storage.persist()}catch(x){}stUsage(ST.scan);return}
   if(t.id==="stReset"){if(!navigator.onLine){$("stRsMsg").textContent="You are offline. Connect to the internet first: after a reset the app downloads itself again.";return}
     colAsk("Reset the whole app?",`This deletes <b>everything</b> on this phone: bookmarks, collections, notes, practice scores, prayer attendance, Tasbīḥ counts, settings, history and every download. The app then opens as on the first visit.${(store.get("jt-id")||{}).k?" Only the random ID for jamāʿat time votes stays (it is not your phone number). Votes you sent stay on our service for up to 60 days; you can delete them in Mosque Finder → About jamāʿat times and your privacy.":""} Export a backup first if you may want any of it back.`,"Reset everything",stResetAll);return}
@@ -155,10 +160,10 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
     colAsk(`Delete ${r.t.toLowerCase()}?`,`This deletes your ${escH(r.t.toLowerCase())} from this phone${r.id==="set"?" (the app goes back to its default settings)":""}. It cannot be undone: export a backup first if you may want it back.`,"Delete",()=>{r.ks.forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});sessionStorage.setItem("st-msg",`Deleted: ${r.t}.`);location.reload()});return}
   const [g,pk]=(t.dataset.stdl||t.dataset.stdel||t.dataset.stx).split(":"),G=ST_DL.find(x=>x.id===g);if(!G)return;
   const card=t.closest(".stg"),msg=card&&card.querySelector(".stmsg");
-  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="⤓ Downloading…";if(msg)msg.textContent="Downloading… you can leave this page; it carries on.";
-    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o)m.textContent=o.textContent},700):0;
+  if(t.dataset.stdl){ST.dl[g]=1;t.disabled=true;t.textContent="Downloading…";ldOn(t);t.insertAdjacentHTML("afterend",stStopB(G));ldSay(msg,"Downloading… you can leave this page; it carries on.");if(msg)msg.insertAdjacentHTML("beforebegin",`<div class="dlbar ind"><i></i></div>`);
+    const tick=g==="hadith"?setInterval(()=>{const m=card.isConnected&&card.querySelector(".stmsg"),o=$("offS");if(m&&o){ldSay(m,o.textContent);barSet(card.querySelector(".dlbar"),OFF.done,OFF.total)}},700):0;
     let err=null;try{await G.dl()}catch(x){err=x}clearInterval(tick);delete ST.dl[g];
-    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=err?"Couldn’t download: "+(err.message||err):"Done ✓"}return}
+    if(location.hash==="#storage"){await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent=stStopped(G,err)?"Stopped.":err?"Couldn’t download: "+(err.message||err):stOk(G,ST.scan||[])?"":"Done ✓"}return}   /* the card itself says ✓ Saved */
   const L=ST.scan||[],part=pk&&G.parts.find(x=>x[0]===pk),sz=stSum(L,g,pk).s,what=part?part[1]:G.t;
   colAsk(`Delete ${what.toLowerCase()}?`,`This frees about ${stMB(sz)}. ${G.id==="other"?"These files":"It"} will download again the next time ${G.id==="adhan"?"you choose an adhan sound":"you use it"}.${G.id==="ort"?" The recitation checker and the natural voice both need it.":""}`,"Delete",async()=>{
     if(G.del&&!pk)await G.del();else await stDelete(g,pk);if(G.after)G.after(pk);await stDraw();const m=document.querySelector(`[data-stg="${g}"] .stmsg`);if(m)m.textContent="Deleted ✓"})});

@@ -1,0 +1,7 @@
+bukhari-2624 details 1 open? False ai text visible? False
+ SHARE closed: " by the scholars of hadith (scholars' ruling, except its unconnected muʿallaq reports, which are judged one by one). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.\n— Bukhari 2624\n\n— via Quran Tajweed Reader"
+ ai text leaked: False
+ after click visible: True play btn 1
+ SHARE open: "ہی دی کہ واقعی رسول اللہ صلی اللہ علیہ وسلم نے صہیب رضی اللہ عنہ کو دو مکان اور ایک حجرہ دیا تھا۔ مروان نے آپ کی گواہی پر فیصلہ ان کے حق میں کر دیا۔\n\n🏷️ Ṣaḥīḥ — in Ṣaḥīḥ al-Bukhārī, accepted by the scholars of hadith (scholars' ruling, except its unconnected muʿallaq reports, which are judged one by one). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.\n— Bukhari 2624\n\n— via Quran Tajweed Reader"
+ ai text in: True
+errors []

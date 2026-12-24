@@ -33,6 +33,9 @@ with sync_playwright() as p:
     ok(new and all(key(x)>key("6.0.0") for x in new) and "6.0.0" not in new,"releases after the one seen are highlighted "+str(new))
     pg.keyboard.press("Escape"); pg.reload(); pg.wait_for_timeout(3500)
     ok(pg.locator("#relSheet").count()==0,"not shown again after it was seen")
+    # 2b. a new visitor who lands on a page that saves its own values
+    for h in ("#surah-112-1","quran/2/","#page-604","#zakat"):
+        c2,p2=page(); p2.goto(U+h); p2.wait_for_timeout(2600); ok(not p2.query_selector("#relSheet") and p2.evaluate("!!localStorage.getItem('rel-seen')"),"new visitor on "+h+": no board"); p2.goto("about:blank"); p2.goto(U+h); p2.wait_for_timeout(2600); ok(not p2.query_selector("#relSheet"),"…nor on the next visit"); c2.close()
     # 3. returning user from before this feature (no rel-seen)
     pg.evaluate("localStorage.removeItem('rel-seen')"); pg.reload(); pg.wait_for_selector("#relSheet",timeout=8000); ok(True,"pre-feature user sees it once")
     c.close()

@@ -30,7 +30,7 @@ with sync_playwright() as p:
     pg.fill("#hssQ","a man gave water to a thirsty dog and was forgiven"); pg.click("#hssGo")
     pg.wait_for_function("!document.getElementById('jov').classList.contains('hide') && document.getElementById('jovStop').textContent.includes('Stop searching')",timeout=60000)
     ok(True,"search shows the full-screen card with ■ Stop searching")
-    pg.click("#jovStop"); pg.wait_for_timeout(500)
+    pg.click("#jovStop"); pg.wait_for_timeout(300); pg.evaluate("(document.querySelector('#dlAsk [data-ok]')||{click(){}}).click()"); pg.wait_for_timeout(500)   # while it downloads, Stop asks first
     ok(pg.evaluate("document.getElementById('jov').classList.contains('hide')") and "Stopped" in pg.inner_text("#hssSt") and not pg.is_disabled("#hssGo"),"■ Stop searching closes the card and stops ("+pg.inner_text("#hssSt")[:40]+")")
     r=run(pg,"a man gave water to a thirsty dog and was forgiven")
     ok(has(r,5,["Bukhari 3321","Bukhari 2363","Bukhari 2466","Bukhari 173","Bukhari 3467"]),"English: thirsty-dog hadith in the top 5 "+str([x[:40] for x in r[:3]]))

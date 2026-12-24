@@ -2,33 +2,40 @@
 let worker=null,engineState="idle",engineWaiters=[],reqId=0;const pending={};
 function engineSrc(){const g=id=>document.getElementById(id).textContent;
   return {lexUrl:location.origin+"/data/pt-lex.json",quality:chkQ(),imam:g("py-imam"),lev:g("py-lev"),fuzzy:g("py-fuzzy"),glue:g("py-glue"),phonemes:JSON.parse(g("phonemes"))}}
+/* the high-accuracy checker could not start: go back to Standard and say so (true); false when Standard was the one in use */
+function noHigh(){if(chkQ()!=="high")return false;chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";barSet($("engBar"),0,1);
+  $("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return true}
 function startEngine(){
-  if(worker)return;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-  const code=document.getElementById("js-mel").textContent+"\n"+document.getElementById("js-hear").textContent+"\n"+document.getElementById("js-worker").textContent;
-  worker=new Worker(URL.createObjectURL(new Blob([code],{type:"text/javascript"})));
+  if(worker)return;keepData();
+  worker=workerOf("js-mel","js-hear","js-worker");
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
-    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);$("engBar").style.width=(m.total?Math.min(100,100*m.got/m.total):5)+"%";$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
-    else if(m.type==="stage"&&m.pt){if(m.part&&m.part[1]>1)ptState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text){ptState(m.text,"");jovText(m.text)}}
-    else if(m.type==="stage"&&m.ay){if(m.text)state(m.text,"Runs on your phone — nothing is uploaded.")}
-    else if(m.type==="stage"&&m.hz){if(m.part&&m.part[1]>1)hzState(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`);else if(m.text)hzState(m.text,"This takes a few seconds.")}
-    else if(m.type==="stage"){if(m.part){if(m.part[1]>1)state(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}else $("engTxt").textContent=m.text}
+    if(m.type==="stage")jovPart(m.part);
+    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    else if(m.type==="stage"){const say=m.pt?ptState:m.hz?hzState:state;   // which screen asked
+      if(m.part){if(m.part[1]>1)say(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
+      else if(!(m.pt||m.hz||m.ay))$("engTxt").textContent=m.text;
+      else if(m.text){say(m.text,m.pt?"":m.ay?"Runs on your phone — nothing is uploaded.":"This takes a few seconds.");if(m.pt)jovText(m.text)}}
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
       if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
-      if(m.id==null&&chkQ()==="high"){chkSet("std","High-accuracy checker couldn’t start on this phone");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";$("engBar").style.width="0";return}
+      if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
   };
-  worker.onerror=e=>{if(chkQ()==="high"){chkSet("std");$("eng").style.display="block";$("engTxt").textContent="The high-accuracy checker couldn’t start (download failed or not enough memory on this phone), so it’s switched back to Standard. Tap the mic again.";return}engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
+  worker.onerror=e=>{if(noHigh())return;engineState="failed";showEngine(e.message||"The checker could not start.");engineWaiters.splice(0).forEach(f=>f.rej(new Error("checker failed")));worker=null};
   worker.postMessage({type:"init",src:engineSrc()});
 }
+/* ■ Stop on the download bar: end the checker's download; High goes back to Standard, or the next tap would download it again */
+DL.stop["recitation checker"]=()=>{if(CHKRUN.on)CHKRUN.stopped=true;const hi=chkQ()==="high";if(hi){store.set("chk-q","std");chkSync()}engStop(hi?"stopped-high":"stopped")};
+/* why the checker is not there: [title, what to do] */
+const engFail=e=>dlGone(e)?["Download stopped",(e.message==="stopped-high"?"The Checker is back on Standard. ":"")+"Tap 🎙 when you want to download it."]:["The checker couldn't load","Check your connection and tap 🎙 again."];
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
 function showEngine(err){
   document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
-  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";$("engBar").style.width="0"}
+  if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }
 function ask(msg,transfer){const id=++reqId,t0=performance.now(),au=msg.audio?msg.audio.length/16000:0;return new Promise((res,rej)=>{pending[id]={res:r=>{if(DEVM)devLog(msg.type,au,performance.now()-t0,r);res(r)},rej};worker.postMessage({...msg,id},transfer||[])})}
 /* ===== DEV ONLY — delete this block and the DEVM hooks before release. Active only when the page is opened with ?dev=1 ===== */
@@ -63,7 +70,6 @@ function devSnap(){const S=DEV.sess;if(!S)return;setTimeout(devPrep,50);S.marks=
 function devWav(pcm,rate){const n=pcm.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),W=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
   W(0,"RIFF");v.setUint32(4,36+n*2,true);W(8,"WAVE");W(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);W(36,"data");v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}return new Blob([b],{type:"audio/wav"})}
-function devSave(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},4000)}
 async function devCompare(){const S=DEV.sess;if(!S)throw new Error("no recording yet — record in Hifz practice first");
   const h=await ask({type:"devheard",surah:S.surah,first:S.first+1,last:S.last+1+(S.partial?1:0),audio:S.pcm.slice()});
   const ays=[];for(let a=S.first;a<=S.last+(S.partial?1:0);a++){const e=(h.exp||[]).find(x=>x.ayah===a+1)||{};
@@ -82,7 +88,7 @@ async function devExport(kind){const n=document.getElementById("devN"),S=DEV.ses
         n.textContent="preparing the compare…";await S.cmpP;if(!S.cmp){n.textContent="compare failed: "+(S.cmpErr||"?");return}}
       files.push(new File([JSON.stringify(S.cmp,null,1)],`compare-${stamp}.json`,{type:"application/json"}))}
     if(kind==="share"&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:"Quran Tajweed Reader recording"});n.textContent="shared ✓";return}catch(e){if(e&&e.name==="AbortError"){n.textContent="cancelled";return}}}
-    files.forEach(f=>devSave(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
+    files.forEach(f=>saveFile(f,f.name));n.textContent="saved "+files.length+" file"+(files.length>1?"s":"")+" ✓"}
   catch(e){n.textContent=String(e&&e.message||e).slice(0,60)}}
 if(DEVM)document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.id="devp";
   d.innerHTML='<b>DEV</b> <button id="devCopy">📋 Copy metrics</button> <button id="devClr">Clear</button> <button id="devWav">⬇ Audio</button> <button id="devCmp">⬇ Compare</button> <button id="devShare">📤 Share both</button> <span id="devN"></span>';
@@ -99,8 +105,7 @@ async function toPCM16k(blob){
   s.buffer=buf;s.connect(oc.destination);s.start();const r=await oc.startRendering();
   return trim(r.getChannelData(0).slice());
 }
-function trim(a){const W=320,n=Math.floor(a.length/W),R=new Float32Array(n);let on=[],pk=0;
-  for(let i=0;i<n;i++){let s=0;for(let j=i*W;j<(i+1)*W;j++)s+=a[j]*a[j];R[i]=Math.sqrt(s/W);if(R[i]>pk)pk=R[i]}
+function trim(a){const W=320,R=rmsOf(a,W),n=R.length,pk=R.reduce((m,x)=>x>m?x:m,0),on=[];
   /* the silence level follows how loud the recording is: a fixed 0.01 cut the soft start off a quietly said word (raw mic), leaving only its last letter */
   const thr=Math.min(0.01,Math.max(0.0015,pk*0.06));
   for(let i=0;i<n;i++)if(R[i]>thr)on.push(i);
@@ -124,12 +129,12 @@ async function send(blob){
   finally{jovHide();$("mic").disabled=false}
 }
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
   $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
-  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${esc(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
+  $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
+  $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
@@ -138,24 +143,23 @@ function render(j){
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
   document.querySelectorAll(".w").forEach(b=>b.classList.toggle("sel",+b.dataset.i===i));
-  const madd=w.madd.map(m=>`<li><b>${esc(m.name)}</b>: held ${esc(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${esc(m.expected)})`:""}</li>`).join("");
-  const notes=w.notes.map(n=>`<li>${esc(n)}</li>`).join("");
-  const cmp=(w.expected||w.heard)?`<div class="small" style="margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline"><span>Expected</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.expected)}</span><span>Heard</span><span dir="rtl" style="font:20px/1.6 Amiri,serif;color:var(--ink)">${esc(w.heard)||"— nothing —"}</span></div>`:"";
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px"><button data-play="b" data-w="${i}" class="play" style="min-width:0">▶ Qari, then you</button><button data-play="q" data-w="${i}">▶ Qari</button><button data-play="m" data-w="${i}" ${w.t?"":"disabled"}>▶ You</button>${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${esc(w.word)}</h3>${btns}<ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}`;
+  const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  const cmp=sndCmp(w);
+  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
+  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}</div>`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
 let actx=null,curSrc=null;const qari={};
 function ac(){if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx}
-function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;au.pause();try{stopTr()}catch(e){}}
+function stopAll(){bismCancel();try{curSrc&&curSrc.stop()}catch(e){}curSrc=null;auStop();try{stopTr()}catch(e){}}
 function playBuf(buf,t0,t1){return new Promise(r=>{const c=ac(),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.onended=r;curSrc=s;s.start(0,Math.max(0,t0),Math.max(0.1,t1-t0))})}
 function pcmBuf(pcm){const c=ac(),b=c.createBuffer(1,pcm.length,16000);b.copyToChannel(pcm,0);return b}
-function qariUrls(rec,n){return [`https://everyayah.com/data/${rec}/${pad3(SUR)}${pad3(n)}.mp3`,`https://cdn.islamic.network/quran/audio/128/${ALT[rec]}/${globalAyah(n)}.mp3`]}
 async function qariFor(n){
   const rec=$("rec").value,key=rec+":"+SUR+":"+n;if(qari[key])return qari[key];
   const p=(async()=>{
-    for(const u of qariUrls(rec,n)){
+    for(const u of qariUrls(SUR,n,rec)){
       try{
         const r=await fetch(u);if(!r.ok)continue;
         const buf=await ac().decodeAudioData(await r.arrayBuffer());
@@ -166,7 +170,7 @@ async function qariFor(n){
       }catch(e){}
     }
     await engineReady();
-    return {mode:"approx",url:qariUrls(rec,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
+    return {mode:"approx",url:qariUrls(SUR,n,rec)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})};
   })();
   qari[key]=p;p.catch(()=>delete qari[key]);return p;
 }
@@ -174,20 +178,17 @@ function playApprox(q,i){return new Promise(res=>{
   const go=()=>{const d=au.duration,lead=0.25,body=Math.max(0.5,d-lead-0.3),[a,b]=q.f[i];
     const t0=Math.max(0,lead+a*body-0.15),t1=lead+b*body+0.15;au.currentTime=t0;au.play().catch(()=>res());
     const tick=()=>{if(au.paused)return res();if(au.currentTime>=t1){au.pause();return res()}requestAnimationFrame(tick)};requestAnimationFrame(tick)};
-  if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
+  au.onended=au.onerror=null;if(au.getAttribute("src")!==q.url){au.src=q.url;au.addEventListener("loadedmetadata",go,{once:true});au.load()}else if(isFinite(au.duration))go();else au.addEventListener("loadedmetadata",go,{once:true});
 })}
-async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");st.textContent="Loading qari…";ldOn(btn);
+async function playQari(i,n,st,btn){n=n||cur+1;st=st||$("pq");ldSay(st,"Loading qari…");ldOn(btn);
   try{const q=await qariFor(n);ldOff(btn);stopAll();st.textContent=q.mode==="exact"?"":"Approximate cut (reciter audio couldn't be analysed)";
-    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls($("rec").value,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
+    if(q.mode==="exact"&&q.t[i])await playBuf(q.buf,q.t[i][0],q.t[i][1]);else await playApprox(q.mode==="exact"?{...q,mode:"approx",url:qariUrls(SUR,n)[0],f:await ask({type:"fractions",surah:SUR,ayah:n})}:q,i)}
   catch(e){ldOff(btn);st.textContent="Couldn't load the qari's audio."}
 }
 async function playMe(i){const w=result&&result.words[i];if(!lastPCM||!w||!w.t){$("pq").textContent="This word wasn't found in your recording.";return}stopAll();await playBuf(pcmBuf(lastPCM),w.t[0],w.t[1])}
 async function playBoth(i,btn){await playQari(i,undefined,undefined,btn);await new Promise(r=>setTimeout(r,450));await playMe(i)}
-function ayDrill(k,btn){const st=$("drl"),ay=cur,W=hzWords(ay),i0=Math.max(0,k-1),i1=Math.min(W.length-1,k+1);
-  const phrase=W.slice(i0,i1+1).map((w,j)=>i0+j===k?`<b>${escH(w)}</b>`:escH(w)).join(" ");
-  drillToggle(btn,st,async a=>{const y=await ask({type:"winCheck",surah:SUR,ayah:ay+1,i0,i1,k,audio:a,strict:$("strict").checked},[a.buffer]),sub=(y&&y.sub)||[i0,i1],mid=y&&y.words&&y.words[k-sub[0]];
-    drillShow(mid,st,()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}});
-    if(mid&&(sub[0]!==i0||sub[1]!==i1))st.insertAdjacentHTML("beforeend",`<div class="small" style="opacity:.75">Judged on the part you said: ${sub[0]===k&&sub[1]===k?"the word alone":"the word with one neighbour"}.</div>`)},phrase)}
+function ayDrill(k,btn){drillWord(cur,k,btn,$("drl"),()=>{const w=result&&result.words[k];if(w){w.ok=true;w.notes=[]}
+  const b=document.querySelector(`#words .w[data-i="${k}"]`);if(b){b.classList.remove("bad");b.classList.add("ok");const h=b.querySelector(".h");h&&(h.textContent="✓")}})}
 $("fb").addEventListener("click",e=>{const dr=e.target.closest("[data-drl]");if(dr){ayDrill(+dr.dataset.drl,dr);return}const b=e.target.closest("[data-play]");if(!b)return;const i=+b.dataset.w;({q:(i,b)=>playQari(i,undefined,undefined,b),m:playMe,b:playBoth})[b.dataset.play](i,b)});
 
 blind(false);   /* always start with the text visible */

@@ -18,7 +18,7 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
 /* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>((SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]).forEach(x=>x[1]&&used.add(x[1])));
+function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&used.add(x[1])));
   const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
@@ -80,7 +80,6 @@ function musZoomTo(s,side,dur){if(!MPF||!MPF.two)return Promise.resolve();MZ.sid
   return new Promise(res=>{const f=now=>{if(g!==MZG)return res();const x=Math.min(1,(now-st)/D),e=x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;MZ.s=s0+(s-s0)*e;MZ.tx=t0+(t1-t0)*e;musApplyZ();x<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
 /* programmatic turns (buttons, playback): the library only turns by API when "turn by tapping" is allowed, so allow it for that one call */
 function musLibTurn(fn){const st=MPF.pf.getSettings(),o=st.disableFlipByClick;st.disableFlipByClick=false;try{fn(MPF.pf)}finally{st.disableFlipByClick=o}}
-function musLibPos(cx,cy){const r=$("musFlip").querySelector(".stf__block").getBoundingClientRect();return {x:(cx-r.left)/MZ.s,y:(cy-r.top)/MZ.s}}
 /* move a lifted leaf smoothly from a to b (library coordinates), then done(); MT.end() jumps to the end */
 function musCarry(a,b,ms,done){const M=MPF,t0=performance.now(),D=musReduce()?1:Math.max(1,ms);
   const end=()=>{if(MT.end!==end)return;MT.end=null;M.pf.userMove(b,true);done()};MT.end=end;

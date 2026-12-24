@@ -2,6 +2,7 @@
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The words to say stay on the screen, each new try replaces the old result, and a word that joins to the one before it may be said joined or on its own. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Opening a sūrah or the Zakat calculator from a link for the first time no longer shows this What’s new board.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
  {v:"11.2.0",d:"2026-12-23",pr:38,t:"Translation audio in the Muṣḥaf, smoother page turns",i:["Muṣḥaf → ⚙ → Listen plays: Qari, Translation, or Qari + translation (English or Urdu; Urdu as a recording or in your phone’s voice). The āyah stays highlighted while its translation plays.","This choice is shared with Āyah by āyah and Full surah.","Going back a page is fixed: in One page the open page now lifts off the earlier one, instead of folding over with its own text on the back.","Swiping a page no longer jumps when the fold starts or when you let go."]},
  {v:"11.1.0",d:"2026-12-23",pr:37,t:"Delete your votes for one masjid",i:["Mosque Finder → Jamāʿat times: ✕ beside “✓ Your vote” removes your vote for that prayer.","“🗑 Delete my votes for this masjid” removes all of yours there. If nobody else gave that time, it disappears for everyone; a time that is already confirmed stays."]},
  {v:"11.0.1",d:"2026-12-23",pr:36,t:"Your own jamāʿat vote is clearer",i:["Mosque Finder: a time you added or voted for now just says “✓ Your vote”, with no button. It always counted as one vote; tapping again never added another.","Votes end after 60 days. In the last two weeks “↻ Still right? Renew” appears, so you can keep yours."]},
@@ -115,26 +116,24 @@ const RELEASES=[
 const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
-function relOpen(){let sh=$("relSheet");if(sh)sh.remove();const seen=store.get("rel-seen");sh=document.createElement("div");sh.id="relSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="What’s new"><div class="hmhd"><b>📣 What’s new</b><button type="button" id="relDone">Done</button></div>
+/* a big sheet over the home screen (What's new, Customize home): title, Done button (#done), closes on Done, outside tap or Esc */
+function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
+function relOpen(){const seen=store.get("rel-seen");
+  hmSheet("relSheet","What’s new","📣 What’s new","relDone",`
    <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
-   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}</div>`;
-  document.body.appendChild(sh);store.set("rel-seen",APP_V);relChip();
-  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
-  sh.addEventListener("click",e=>{if(e.target===sh||e.target.id==="relDone")close()})}
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}`);
+  store.set("rel-seen",APP_V);relChip()}
 function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
 /* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
 function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.webdriver)return;   /* not in automated test browsers (t109 turns webdriver off) */
-  if(!seen){let old=false;try{old=Object.keys(localStorage).some(k=>!HM_FRESH.includes(k))}catch(e){}if(!old){store.set("rel-seen",APP_V);relChip();return}}
+  if(!seen&&!hmOld()){store.set("rel-seen",APP_V);relChip();return}
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
-$("hmVer").addEventListener("click",relOpen);relChip();
+$("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
-function hmOpen(){let sh=$("hmSheet");if(sh)sh.remove();sh=document.createElement("div");sh.id="hmSheet";sh.className="hmsheet";
-  sh.innerHTML=`<div class="hmbox" role="dialog" aria-label="Customize home"><div class="hmhd"><b>Customize home</b><button type="button" id="hmDone">Done</button></div><div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button></div>`;
-  document.body.appendChild(sh);hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
-  const close=()=>{sh.remove();removeEventListener("keydown",esc)},esc=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc);
-  sh.addEventListener("click",e=>{const t=e.target;if(t===sh||t.id==="hmDone"){close();return}
-    if(t.id==="hmLoc"){$("hmLocMsg").textContent="Finding your location…";homeLocate();return}
+function hmOpen(){const sh=hmSheet("hmSheet","Customize home","Customize home","hmDone",`<div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button>`);
+  hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
+  sh.addEventListener("click",e=>{const t=e.target;
+    if(t.id==="hmLoc"){homeLocate();return}
     if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}

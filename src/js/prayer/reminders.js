@@ -99,8 +99,9 @@ async function ntSndBlob(){try{const c=await caches.open("adhan-v1"),r=await c.m
 async function ntSndSave(blob,meta){const c=await caches.open("adhan-v1");await c.put(NT_SND_KEY,new Response(blob,{headers:{"Content-Type":blob.type||"audio/mpeg"}}));store.set("nt-snd",meta)}
 function ntSndLast(){const m=store.get("nt-snd-last"),id=m&&/^w:/.test(m)?m.slice(2):"";return NT_SND.find(x=>x[0]===id)||null}   /* the online sound Storage deleted (Download brings it back) */
 async function ntSndDrop(){try{await caches.delete("adhan-v1")}catch(e){}const M=ntSndMeta();store.set("nt-snd-last",M&&M.id||null);store.set("nt-snd",null);ntSndStop();const C=ntCfg();if(C.snd){C.snd="";store.set("nt-cfg",C)}}   /* no sound kept = “Off — notification only” */
-async function ntSndGet(x){const r=await fetch(x[2]);if(!r.ok)throw new Error("HTTP "+r.status);
-  const b=await r.blob();if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
+let ntSndAc=null;DL.stop["adhan sound"]=()=>{if(ntSndAc)ntSndAc.abort()};
+async function ntSndGet(x){ntSndAc=new AbortController();const r=await fetch(x[2],{signal:ntSndAc.signal});if(!r.ok)throw new Error("HTTP "+r.status);
+  let b;try{b=await dlRead("adhan sound",r,x[4]*1048576)}finally{dlHide()}if(!b.size)throw new Error("empty");await ntSndSave(b,{id:"w:"+x[0],name:x[1],size:b.size,cr:x[5]+", "+x[6],at:Date.now()});return b}
 function ntSndStop(){if(NT.au){try{NT.au.pause()}catch(e){}if(NT.auU)URL.revokeObjectURL(NT.auU);NT.au=null;NT.auU=null}const b=$("ntPlayBar");if(b)b.remove();const p=$("ntSndPv");if(p)p.textContent="▶ Play"}
 async function ntSndPlay(label){ntSndStop();const b=await ntSndBlob();if(!b)return false;
   const u=URL.createObjectURL(b),a=new Audio(u);NT.au=a;NT.auU=u;a.onended=ntSndStop;a.onerror=ntSndStop;
@@ -113,7 +114,7 @@ function ntMaybeSound(it){const C=ntCfg();if(!C.snd||C.lead||!/^(fajr|dhuhr|asr|
 function ntSndSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
 async function ntSndPaint(msg){const st=$("ntSndSt");if(!st)return;const C=ntCfg();let m=ntSndMeta();
   if(m&&!(await ntSndBlob())){store.set("nt-snd",null);m=null}
-  st.textContent=msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved.");
+  ldSay(st,msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved."));
   const pv=$("ntSndPv"),rm=$("ntSndRm");if(pv)pv.hidden=!m;if(rm)rm.hidden=!m}
 function ntSndHTML(C,dis){const m=ntSndMeta(),sel=C.snd||"";
   return `<div class="nth">Adhan sound</div>
@@ -129,7 +130,7 @@ function ntSndBind(card,redraw){const S=$("ntSnd"),F=$("ntSndF");if(!S)return;nt
     if(v==="c"){const m=ntSndMeta();if(!(m&&m.id==="c")){setC(ntCfg().snd);$("ntSndPick").hidden=false;ntSndPaint("Choose an audio file from your phone (up to 15 MB).");F.click();return}setC("c");redraw();return}
     const x=NT_SND.find(y=>"w:"+y[0]===v),m=ntSndMeta();if(m&&m.id===v){setC(v);redraw();return}
     S.disabled=true;ntSndPaint("Downloading "+x[1]+" (~"+x[4]+" MB)…");
-    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint("Could not download — check your internet and try again.")}};
+    try{await ntSndGet(x);setC(v);redraw()}catch(e){S.disabled=false;S.value=ntCfg().snd||"";ntSndPaint(dlGone(e)?"Download stopped.":"Could not download — check your internet and try again.")}};
   const pick=$("ntSndPick");if(pick)pick.onclick=()=>F.click();
   F.onchange=async()=>{const f=F.files&&F.files[0];if(!f)return;
     if(!(f.type.startsWith("audio/")||/\.(mp3|m4a|aac|ogg|opus|wav|flac)$/i.test(f.name))){ntSndPaint("That is not an audio file.");return}

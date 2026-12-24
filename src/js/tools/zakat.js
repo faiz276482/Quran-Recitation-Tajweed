@@ -26,7 +26,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
-    v.querySelectorAll("[data-zt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.zt===S.tab));
+    pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
     body.innerHTML=body.innerHTML.replace(/IslamQA ((?:\d{3,6})(?:, \d{3,6})*)/g,(m,ns)=>"IslamQA "+ns.split(", ").map(x=>`<a href="https://islamqa.info/en/answers/${x}" target="_blank" rel="noopener">${x}</a>`).join(", "));
@@ -134,18 +134,22 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   /* ---------- calculations ---------- */
   const karat=r=>r.k==="other"?Math.min(24,n(r.ko)):+r.k,purity=r=>r.p==="other"?Math.min(1000,n(r.po)):+r.p;
   const sum=keys=>keys.reduce((a,k)=>a+n(S[k]),0);
+  /* one animal for every a head and one for every b head: the mix that covers the most of the herd (a first when equal) */
+  function herd(c,a,an,b,bn){let best=[0,0,-1];for(let i=0;i*a<=c;i++){const k=Math.floor((c-i*a)/b),cov=i*a+k*b;if(cov>best[2]||(cov===best[2]&&i>best[0]))best=[i,k,cov]}
+    return [best[1]?best[1]+" "+bn:"",best[0]?best[0]+" "+an:""].filter(Boolean).join(" + ")}
   function camels(c){if(c<5)return "nothing";if(c<25){const s=Math.floor(c/5);return s+" sheep"+(s>1?"":"")}
     if(c<=35)return "1 bint makhāḍ";if(c<=45)return "1 bint labūn";if(c<=60)return "1 ḥiqqah";if(c<=75)return "1 jadhaʿah";if(c<=90)return "2 bint labūn";if(c<=120)return "2 ḥiqqah";
-    let best=[0,0,-1];for(let h=0;h*50<=c;h++){const b=Math.floor((c-h*50)/40),cov=h*50+b*40;if(cov>best[2]||(cov===best[2]&&h>best[0]))best=[h,b,cov]}
-    return [best[1]?best[1]+" bint labūn":"",best[0]?best[0]+" ḥiqqah":""].filter(Boolean).join(" + ")}
-  function cattle(c){if(c<30)return "nothing";let best=[0,0,-1];for(let m=0;m*40<=c;m++){const t=Math.floor((c-m*40)/30),cov=m*40+t*30;if(cov>best[2]||(cov===best[2]&&m>best[0]))best=[m,t,cov]}
-    return [best[1]?best[1]+" tabīʿ (or tabīʿah)":"",best[0]?best[0]+" musinnah":""].filter(Boolean).join(" + ")}
+    return herd(c,50,"ḥiqqah",40,"bint labūn")}
+  function cattle(c){if(c<30)return "nothing";return herd(c,40,"musinnah",30,"tabīʿ (or tabīʿah)")}
   function sheep(c){if(c<40)return "nothing";if(c<=120)return "1 sheep or goat";if(c<=200)return "2";if(c<=300)return "3";return Math.floor(c/100)+""}
+  /* the gold / silver rows: add one, delete row del, draw them again */
+  const METAL={gold:["zkGold",goldRow,()=>({g:"",k:"22"})],silver:["zkSilv",silvRow,()=>({g:"",p:"925"})]};
+  function metal(k,add,del){const [box,row,blank]=METAL[k];if(del!=null)S[k].splice(del,1);if(add||!S[k].length)S[k].push(blank());$(box).innerHTML=S[k].map(row).join("");calc()}
   function calc(){save();
     if(S.tab==="wealth"){
       const gp=n(S.gp),sp=n(S.sp);
-      let g24=0;S.gold.forEach((r,i)=>{const p=n(r.g)*karat(r)/24;g24+=p;const el=v.querySelector(`[data-gp="${i}"]`);if(el)el.textContent=n(r.g)&&karat(r)?`= ${(Math.round(p*1000)/1000)} g of 24K`:""});
-      let s999=0;S.silver.forEach((r,i)=>{const p=n(r.g)*purity(r)/1000;s999+=p;const el=v.querySelector(`[data-sp="${i}"]`);if(el)el.textContent=n(r.g)&&purity(r)?`= ${(Math.round(p*1000)/1000)} g pure`:""});
+      const pureOf=(L,part,at,unit)=>L.reduce((a,r,i)=>{const p=n(r.g)*part(r),el=v.querySelector(`[data-${at}="${i}"]`);if(el)el.textContent=p?`= ${(Math.round(p*1000)/1000)} g ${unit}`:"";return a+p},0);
+      const g24=pureOf(S.gold,r=>karat(r)/24,"gp","of 24K"),s999=pureOf(S.silver,r=>purity(r)/1000,"sp","pure");
       $("zkGoldT").textContent=g24?`Total: ${Math.round(g24*1000)/1000} g of pure gold (niṣāb ${ZK_NB.gold} g)`+(gp?` — worth ${fmt(g24*gp)}`:""):"";
       $("zkSilvT").textContent=s999?`Total: ${Math.round(s999*1000)/1000} g of pure silver (niṣāb ${ZK_NB.silver} g)`+(sp?` — worth ${fmt(s999*sp)}`:""):"";
       const G=g24*gp,Sv=s999*sp,cash=sum(ZK_CASH.map(x=>x[0]))+sum(ZK_BIZ.map(x=>x[0])),debts=sum(ZK_DEBT.map(x=>x[0])),Ng=ZK_NB.gold*gp,Ns=ZK_NB.silver*sp;
@@ -185,15 +189,15 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
     if(t.type==="radio"){S[t.name]=t.value;if(t.name==="mix"){$("zkNbBox").hidden=t.value!=="join"}calc();return}
     if(t.dataset.c){S[t.dataset.c]=t.checked;calc();return}
     const gi=t.closest("[data-gi]"),si=t.closest("[data-si]");
-    if(gi&&t.dataset.gold==="k"){S.gold[+gi.dataset.gi].k=t.value;$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(si&&t.dataset.silv==="p"){S.silver[+si.dataset.si].p=t.value;$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}};
+    if(gi&&t.dataset.gold==="k"){S.gold[+gi.dataset.gi].k=t.value;metal("gold");return}
+    if(si&&t.dataset.silv==="p"){S.silver[+si.dataset.si].p=t.value;metal("silver");return}};
   v.onclick=e=>{const t=e.target.closest("button");if(!t)return;
     if(t.dataset.zt){S.tab=t.dataset.zt;draw();return}
-    if(t.hasAttribute("data-gadd")){S.gold.push({g:"",k:"22"});$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(t.hasAttribute("data-sadd")){S.silver.push({g:"",p:"925"});$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}
-    if(t.dataset.gdel!=null){S.gold.splice(+t.dataset.gdel,1);if(!S.gold.length)S.gold.push({g:"",k:"22"});$("zkGold").innerHTML=S.gold.map(goldRow).join("");calc();return}
-    if(t.dataset.sdel!=null){S.silver.splice(+t.dataset.sdel,1);if(!S.silver.length)S.silver.push({g:"",p:"925"});$("zkSilv").innerHTML=S.silver.map(silvRow).join("");calc();return}
-    if(t.dataset.nb){S.nb=t.dataset.nb;$("zkNb").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===t));calc();return}
+    if(t.hasAttribute("data-gadd")){metal("gold",1);return}
+    if(t.hasAttribute("data-sadd")){metal("silver",1);return}
+    if(t.dataset.gdel!=null){metal("gold",0,+t.dataset.gdel);return}
+    if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
+    if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
   draw();
 }

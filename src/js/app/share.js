@@ -1,7 +1,6 @@
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
-function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
-  const el=document.createElement("div");el.id="shSheet";el.setAttribute("role","dialog");el.setAttribute("aria-label","Share");
-  el.innerHTML=`<div class="sh"><b>Share ${escH(d.title)}</b><div class="shg">
+function shareSheet(d){const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
+  popUp("shSheet","Share",`<div class="sh"><b>Share ${escH(d.title)}</b><div class="shg">
    <a href="https://wa.me/?text=${E(full)}" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
    <a href="https://t.me/share/url?url=${E(d.url)}&text=${E(d.text)}" target="_blank" rel="noopener"><span>✈️</span>Telegram</a>
    <a href="https://www.facebook.com/sharer/sharer.php?u=${E(d.url)}" target="_blank" rel="noopener"><span>📘</span>Facebook</a>
@@ -9,10 +8,7 @@ function shareSheet(d){const old=$("shSheet");if(old)old.remove();const full=d.t
    <a href="mailto:?subject=${E(d.title)}&body=${E(full)}"><span>✉️</span>Email</a>
    <a href="sms:?&body=${E(full)}"><span>📱</span>SMS</a>
    <button data-shc="t"><span>📋</span>Copy text</button><button data-shc="l"><span>🔗</span>Copy link</button></div>
-   <pre>${escH(full)}</pre><p class="small" id="shMsg" style="margin:8px 0" aria-live="polite"></p><button data-shx style="width:100%">Close</button></div>`;
-  el.addEventListener("click",async e=>{if(e.target===el||e.target.closest("[data-shx]")){el.remove();return}
-    const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}});
-  document.body.appendChild(el)}
+   <pre>${escH(full)}</pre><p class="small" id="shMsg" style="margin:8px 0" aria-live="polite"></p><button data-shx style="width:100%">Close</button></div>`,{close:"[data-shx]"}).addEventListener("click",async e=>{const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}})}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
 async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");

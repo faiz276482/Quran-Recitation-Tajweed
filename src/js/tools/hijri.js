@@ -11,7 +11,7 @@ const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bm
 function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
-  $("namazView").innerHTML="";TL_VIEWS.forEach(i=>$(i).classList.add("hide"));scrollTo(0,0);
+  $("namazView").innerHTML="";onlyView("");scrollTo(0,0);
   if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
@@ -29,12 +29,13 @@ function hjCard(g){const H=hjOf(g);if(!H.y)return `<p class="small">This browser
    <div class="hjm arw" lang="ar">${escH(hjAr(x,{month:"long"}))}</div>
    <div class="hjd">${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
    <div class="small">${escH(g.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>`}
-function hjAdjHTML(id){const a=hjAdj();return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${[-2,-1,0,1,2].map(x=>`<option value="${x}"${a===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("")}</select></label>${hjGoogleHTML()}`}
+const hjOpts=()=>[-2,-1,0,1,2].map(x=>`<option value="${x}"${hjAdj()===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("");
+function hjAdjHTML(id){return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${hjOpts()}</select></label>${hjGoogleHTML()}`}
 /* "Check the local sighting": opens a Google search (city + the month that is starting) in a new tab; nothing is sent by the app. On coming back, the adjustment control is highlighted. */
 function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
   let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
   const mn=(HJ_MON[m-1]||"").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g,"");
-  return "https://www.google.com/search?q="+encodeURIComponent((city+" "+mn+" "+y+" moon sighting announcement").trim())}
+  return googleURL((city+" "+mn+" "+y+" moon sighting announcement").trim())}
 function hjGoogleHTML(){return `<a class="bm" data-hjg href="${hjSearchURL()}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;text-decoration:none">🔎 Search Google for the local moon-sighting news</a><p class="small" style="margin:4px 0 0">Opens Google in your browser with your city and the month; the app sends nothing. Then come back and set the adjustment above to match.</p>`}
 const HJG={back:false};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-hjg]"))HJG.back=true});
@@ -57,9 +58,9 @@ function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFu
     if(mode==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=`<div class="panel">${hjCard(new Date(y,m-1,d,12))}</div>`}
     else{const y=+$("hjHy").value,m=+$("hjHm").value,d=+$("hjHd").value,g=hjToG(y,m,d);
       R.innerHTML=g?`<div class="panel">${hjCard(g)}</div>`:`<p class="small">${y<1300||y>1600?"This calendar covers 1300–1600 AH.":"That date doesn’t exist — "+HJ_MON[m-1]+" "+y+" has fewer than "+d+" days."}</p>`}};
-  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;v.querySelectorAll("[data-hjm]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
+  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;pressed(v.querySelectorAll("[data-hjm]"),x=>x===b);$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
   $("hjGo").onclick=run;$("hjG").onchange=run;["hjHd","hjHm","hjHy"].forEach(i=>$(i).onchange=run);
-  $("hjAdj").onchange=e=>{const S=nzSet();S.hijri=+e.target.value;store.set("nz-set",S);renderHijri()};run()}
+  $("hjAdj").onchange=e=>{nzPut("hijri",+e.target.value);renderHijri()};run()}
 /* — days until Ramaḍān (or which day of it): Umm al-Qurā calendar + the Hijri adjustment, for the user's place — */
 function ramInfo(){if(!nzPlace())return null;   /* depends on the user's place (own location or a chosen city); with none set the plain design stays */
   const t0=nzDay(0);

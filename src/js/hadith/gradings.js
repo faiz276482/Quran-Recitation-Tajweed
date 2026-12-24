@@ -1,5 +1,5 @@
 /* darjah tag: one scholar's grade (al-Albānī by default) turned into a colour-coded label; every grading stays listed below it */
-let HGRADER=(()=>{try{return JSON.parse(localStorage.getItem("hadith-grader"))||"Al-Albani"}catch(e){return "Al-Albani"}})();
+let HGRADER=store.get("hadith-grader")||"Al-Albani";
 const HG_NAME={"Al-Albani":"al-Albānī","Zubair Ali Zai":"Zubair ʿAlī Zaʾī","Shuaib Al Arnaut":"Shuʿayb al-Arnaʾūṭ","Salim al-Hilali":"Salīm al-Hilālī","Ahmad Muhammad Shakir":"Aḥmad Shākir","Abu Ghuddah":"Abū Ghuddah","Bashar Awad Maarouf":"Bashshār ʿAwwād","Muhammad Fouad Abd al-Baqi":"M. Fuʾād ʿAbd al-Bāqī","Muhammad Muhyi Al-Din Abdul Hamid":"M. Muḥyī ad-Dīn"};
 function hCat(g){g=String(g||"").toLowerCase();
   const q=(/mauquf|muquf|mawquf/.test(g)?" · mawqūf":/maqtu/.test(g)?" · maqṭūʿ":/mursal/.test(g)?" · mursal":"")+(/li?ghairihi|lighayrihi/.test(g)?" · li-ghayrihi":"");
