@@ -1,10 +1,10 @@
-1439 2
+1450 2
 DIV.hdtop 68.796875 57
 P.dj 28.140625 48
 DIV.djx hide None 461
 DETAILS.hdgrd 20.140625 16
-DIV.hdplay 86 45
-P.hdar 461.875 505
+DIV.hdplay 86 56
+P.hdar 369.5 505
 DETAILS.hdapi hdaid 43.375 72
 DETAILS.hdapi 21.6875 27
 P.hdtr ur 413.90625 487

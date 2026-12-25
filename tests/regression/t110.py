@@ -6,7 +6,7 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 # 📖 Muṣḥaf view (Madani page breaks, Arabic only, qari playback with focus) and the text-size controls of every reader view.
 STUB="""(()=>{const P=HTMLMediaElement.prototype;window.__urls=[];window.__END=40;
 Object.defineProperty(P,'paused',{get(){return !this._pl}});
-P.play=function(){this._pl=true;window.__last=this;window.__urls.push(this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
+P.play=function(){this._pl=true;window.__last=this;if(this.id!=='kaQuiet')window.__urls.push((this.srcOf&&this.srcOf.src===this.getAttribute('src')&&this.srcOf.u)||this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
 P.pause=function(){this._pl=false;this.dispatchEvent(new Event('pause'))};
 Object.defineProperty(P,'src',{set(v){this.setAttribute('src',v)},get(){return this.getAttribute('src')||''}})})()"""
 with sync_playwright() as p:   # audio hosts never answer, so a blocked network raises no media error
