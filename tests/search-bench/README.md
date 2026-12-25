@@ -13,4 +13,7 @@ named in `src/workers/hadith-search-worker.js`) and `ed/<ara|eng|urd>-<book>.jso
     node gold.mjs <repo>                                        # everyday Roman Urdu words
     node quran.mjs <repo>                                       # the Roman Urdu searches of the Qurʾān search
 
+`reported.json` = searches the owner reported, with the hadith that was meant. Add every new report there; `sets.py` puts them in
+the same run as the 1,511, in their own row (“RU reported”), so the old numbers stay comparable.
+
 Run it on the version before and the version after, and compare.

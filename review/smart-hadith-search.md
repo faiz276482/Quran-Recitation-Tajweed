@@ -140,6 +140,7 @@ Measured with the app's own worker and page code (`tests/search-bench/`): first 
 | Set | Searches | Before | After |
 |---|---|---|---|
 | Tests 1–3 | 1,511 | 936 / 1,237 / 1,405 | 938 / 1,237 / 1,405 |
+| Reported by the owner (`reported.json`; silence hadith, nijaad / nijaat and 3 more wordings) | 5 | 3 / 4 / 5 | 4 / 5 / 5 |
 | Half-remembered wording: 5–8 (Urdu) or 7–10 (English) running words of a random hadith, one replaced | 304 | 101 / 151 / 184 | 127 / 166 / 184 |
 | Roman Urdu | 50 | 29 / 40 / 48 | 29 / 41 / 48 |
 | Roman Urdu with one slip or joined words | 88 | 46 / 65 / 80 | 48 / 70 / 82 |
