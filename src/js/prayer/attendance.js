@@ -18,7 +18,7 @@ function attCircles(){const day=nzDay(0),r=attRow(attKey(day)),t=attTimes(),now=
   return ATT_K.map((k,i)=>{const open=!t||now>=t[k],dn=r[i],st=dn===3?"exc":dn===2?"qada":dn?"done":open?"open":"lock",nm=attName(i,day),late=open&&attPassed(i);
     return `<button type="button" class="pwc ${st}${cur===k&&!dn?" cur":""}" data-att="${i}" aria-pressed="${!!dn}" aria-label="${escH(nm)}${t?" "+nzT(t[k]):""}: ${dn===3?"excused (period / after childbirth) — tap to remove":dn===2?"prayed late (qaḍāʾ) — tap to undo, double-tap for on time":dn?"prayed — tap to undo":late?"time has passed: tap for qaḍāʾ, double-tap for prayed on time":open?"tap to mark as prayed":"not yet time"}. Long-press for P (period / after childbirth)"><span class="pwr">${dn===3?"P":dn===2?"Q":dn?"✓":open?"":"🔒"}</span><b>${escH(nm)}</b><small>${t?nzT(t[k]):"&nbsp;"}</small></button>`}).join("")}
 function attMsg(btn,i){const t=attTimes(),m=btn.closest("[data-attbox]")&&btn.closest("[data-attbox]").querySelector(".pwm");if(m&&t)m.textContent=`${attName(i,nzDay(0))} time starts at ${nzT(t[ATT_K[i]])}.`}
-function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attBody"))attDraw()}
+function attRefresh(){if($("pwBox")&&$("pwBox").firstChild)drawPray();if($("attBody"))attDraw();dpDraw()}
 /* has this prayer's time ended? (Fajr→sunrise, Dhuhr→ʿAṣr, ʿAṣr→Maghrib, Maghrib→ʿIshāʾ, ʿIshāʾ→Islamic midnight, Muslim 612). Any earlier day counts as ended. */
 function attPassed(i,dayKey){if(dayKey)return true;const t=attTimes();if(!t)return false;let end;
   try{end=[t.sunrise,t.asr,t.maghrib,t.isha,nzNight(0).mid][i]}catch(e){return false}return !!end&&new Date()>=end}

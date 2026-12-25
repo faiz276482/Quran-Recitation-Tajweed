@@ -14,6 +14,7 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 - **Guides** — Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.
 - **Reminders** (opt-in, on your phone only — no server) — notifications for prayer times, sunrise, a random āyah of the day and a random duʿāʾ of the day, each chosen separately under Namaz → 🔔 Reminders. A web app can't wake itself at an exact time once closed, so they are most reliable while the app is open or recently used.
 - **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
+- **🗓️ Deen & Duniya planner** (`#planner`): plan the day around the five prayers, with your own tasks, repeats, one-tap fasts, a month with both calendars, reminders and Add to Google Calendar
 - **📖 Continue reading and khatm plan** (`#khatm`): home takes you back to where you stopped; finish the Quran by a date, by pages or juz a day, or in Ramaḍān, with “✓ Read up to here” in every reading view
 - **🧠 Hifz revision plan** (`#hifz-plan`): what to revise today from what you know by heart, fed by the recitation checker
 - **🔊 Audio with the screen off**, 🌙 sleep timer, ⤓ save your qari’s recitation by section or sūrah

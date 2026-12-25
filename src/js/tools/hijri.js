@@ -8,11 +8,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder"||h==="#khatm"||h==="#hifz-plan";$("toolView").classList.toggle("hide",!TV);
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder"||h==="#khatm"||h==="#hifz-plan"||h==="#planner";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";onlyView("");scrollTo(0,0);
-  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else if(h==="#khatm"){KHF=null;renderKhatm()}else if(h==="#hifz-plan")renderRev();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else if(h==="#khatm"){KHF=null;renderKhatm()}else if(h==="#hifz-plan")renderRev();else if(h==="#planner")renderPlanner();else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}

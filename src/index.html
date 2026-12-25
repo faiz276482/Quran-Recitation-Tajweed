@@ -56,6 +56,7 @@
 <style>
 {{include css/menu.css}}
 {{include css/khatm.css}}
+{{include css/planner.css}}
 {{include css/netlify-badge.css}}
 </style>
 <section id="menuView" class="hide">
@@ -71,6 +72,7 @@
     <a class="mt" href="#qibla"><span class="mi">🧭</span><b>Qibla</b><small>Compass to the Kaʿbah</small></a>
     <a class="mt" href="#mosque-finder"><span class="mi" data-em="📍"><svg class="mfi" viewBox="0 0 32 32" aria-hidden="true"><path fill="#17855c" d="M16 1C9.4 1 4 6.3 4 12.9 4 21.3 16 31 16 31s12-9.7 12-18.1C28 6.3 22.6 1 16 1z"/><circle cx="16" cy="12.8" r="9.3" fill="#fffdf6"/><path fill="#17855c" d="M8.6 9.2l1-1.7 1 1.7V18h-2zM21.4 9.2l1-1.7 1 1.7V18h-2zM11.6 18v-4.2h8.8V18h-3v-1.6a1.4 1.4 0 0 0-2.8 0V18zM12 13c-.5-3.200 2.700-3.700 4-6 1.300 2.300 4.500 2.800 4 6z"/><circle cx="16" cy="6" r=".9" fill="#d9a520"/></svg></span><b>Mosque Finder</b><small>Masjids near you</small></a>
     <a class="mt" href="#namaz"><span class="mi">🕌</span><b>Namaz</b><small id="mNz">Prayer times</small></a>
+    <a class="mt" href="#planner"><span class="mi">🗓️</span><b>Deen &amp; Duniya</b><small>Plan by namaz</small></a>
     <a class="mt" href="#zakat"><span class="mi">🪙</span><b>Zakat</b><small>Calculator</small></a>
     <a class="mt" href="#dua"><span class="mi">🤲</span><b>Duʿāʾ &amp; Dhikr</b><small>Morning, evening, salah…</small></a>
     <a class="mt" href="#tasbih"><span class="mi">📿</span><b>Tasbīḥ</b><small>Counter · dhikr</small></a>
@@ -164,6 +166,7 @@
    <li><b>Night times, sunset and Imsāk:</b> first third — at-Tirmidhī 149, Abū Dāwūd 393; midnight — Muslim 612; last third — al-Bukhārī 1145, Muslim 758; sunset and the fast — al-Bukhārī 1954; eating until Fajr — al-Baqarah 2:187, al-Bukhārī 1919; no “Imsāk” margin — IslamQA 12602 (quoting Ibn ʿUthaymīn); a missed farḍ prayer is prayed when remembered, even in the no-voluntary-prayer times — al-Bukhārī 597, Muslim 684, Abū Dāwūd 442. The night is counted from sunset to Fajr by default (scholars differ; sunrise can be chosen).</li>
    <li><b>Home date, weather &amp; prayer attendance:</b> shown only once a place is set. The weather (temperature and conditions) comes from the free <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo forecast API</a> (CC BY 4.0): your place’s coordinates, rounded to about 1 km, are sent to it and the answer is cached for 30 minutes; hide it under ⚙ on the home screen. Prayer times are worked out on your phone. Your attendance marks stay on your phone (they go into Backup, never to a server). Prayer at its fixed times: an-Nisāʾ 4:103.</li>
    <li><b>Khatm plan, hifz revision plan:</b> finishing the Quran in no less than three days (Abū Dāwūd 1394), and note for less than seven (al-Bukhārī 5054); looking after what you memorised (al-Bukhārī 5031, 5032, 5033); constant deeds (al-Bukhārī 6465); one degree for every āyah known (Ibn Mājah 3780). How a day’s part is worked out, and the days between two revisions, are this app’s own way to plan, not from a text.</li>
+   <li><b>Deen &amp; Duniya planner:</b> prayer has fixed times (an-Nisāʾ 4:103; al-Bukhārī 527); each one who has a right gets it (al-Bukhārī 1968); small and constant deeds (al-Bukhārī 6465); Monday and Thursday fasts (at-Tirmidhī 745, 747), white days (at-Tirmidhī 761; an-Nasāʾī 2420), no fast on the ʿĪds (al-Bukhārī 1990) and the days of tashrīq (Abū Dāwūd 2419). Your tasks stay on your phone; “Add to Google Calendar” opens Google with that one task filled in, only when you tap it.</li>
    <li><b>Prayers and fasts to make up:</b> prayers slept through or forgotten: al-Bukhārī 596, 597, Muslim 684; period: al-Bukhārī 321, Muslim 335; prayers left on purpose: an-Nisāʾ 4:103, <a href="https://islamqa.info/en/answers/111783" target="_blank" rel="noopener">IslamQA 111783</a>, voluntary prayers completing the obligatory ones: Abū Dāwūd 866, Ibn Mājah 1426, the twelve Sunnah rakʿahs: Muslim 728, at-Tirmidhī 415, Hūd 11:114; fasts: al-Baqarah 2:185, Muslim 335; the rulings are in the Ramaḍān guide (never fasted without an excuse: <a href="https://islamqa.info/en/answers/147624" target="_blank" rel="noopener">IslamQA 147624</a>, <a href="https://islamqa.info/en/answers/197247" target="_blank" rel="noopener">IslamQA 197247</a>; ill for years: <a href="https://islamqa.info/en/answers/37761" target="_blank" rel="noopener">IslamQA 37761</a>, <a href="https://islamqa.info/en/answers/106496" target="_blank" rel="noopener">IslamQA 106496</a>; delayed without an excuse: Shaykh Madanī, dars 4).</li>
    <li><b>🎓 What the scholars say:</b> opens a Google search kept to IslamQA.info, Shaykh Ibn Bāz (binbaz.org.sa), Shaykh Ibn ʿUthaymīn (binothaimeen.net), the Permanent Committee (alifta.gov.sa) and Muḥaddis Fatwā (urdufatwa.com). The app copies nothing from them.</li>
 <li><b>Hijri dates &amp; Ramaḍān calendar:</b> your browser’s built-in Umm al-Qurā calendar (calculated in advance, adjustable by ±2 days). Months really begin by sighting the crescent (al-Bukhārī 1909); Home greetings on ʿĪd and the first ten days of Dhū l-Ḥijjah: the Companions’ ʿĪd greeting “Taqabbala llāhu minnā wa minkum” (Companions’ practice; Ibn Ḥajar, <i>Fatḥ al-Bārī</i>, ḥasan chain; Ibn ʿUthaymīn: customary and permissible, replying is obligatory; IslamQA 49021), al-Bukhārī 969 (best deeds in the ten days), Muslim 1141 (days of tashrīq). Laylat al-Qadr in the odd nights of the last ten (al-Bukhārī 2017). Suḥūr ends at Fajr and iftār is at sunset, from the same prayer-time calculation.</li>
@@ -561,6 +564,8 @@
 {{include js/mosques/shared-times.js}}
 {{include js/tools/ramadan-calendar.js}}
 {{include js/tools/tasbih.js}}
+{{include js/planner/planner.js}}
+{{include js/planner/planner-page.js}}
 {{include js/app/routes.js}}
 {{include js/reader/full-surah.js}}
 {{include js/reader/mushaf.js}}

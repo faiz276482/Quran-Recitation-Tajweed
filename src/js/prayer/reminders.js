@@ -3,7 +3,7 @@
    (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
    lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
 const NT={t:[],pool:null,items:[]};
-const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",rvOn:0,rv:"20:00",snd:""};
+const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",rvOn:0,rv:"20:00",plOn:1,snd:""};
 const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
 const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
 function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
@@ -34,6 +34,7 @@ async function ntPlan(){const C=ntCfg(),out=[],now=Date.now();
       for(const [k,nm] of NT_PR){if(k==="sunrise"?!C.sr:!C.pr[k])continue;const at=+t[k]-C.lead*6e4,tm=nzT(t[k]);
         out.push({key:k+dn,at,late:12e5,title:(k==="sunrise"?"☀️ Sunrise":"🕌 "+nm)+(C.lead?" in "+C.lead+" min":k==="sunrise"?" now":" time"),body:(k==="sunrise"?"Sunrise":nm)+" at "+tm,url:"#namaz"})}}}catch(e){}}
   for(const off of [0,1]){const dn=ntDayNum(off);
+    if(C.plOn){try{out.push(...await dpNote(off))}catch(e){}}
     if(C.ayOn){try{out.push(Object.assign({key:"ay"+dn,at:ntAt(C.ay,off),late:216e5},await ntAyah(dn)))}catch(e){}}
     if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}
     if(C.rvOn){const d=rvNote(off);if(d)out.push(Object.assign({key:"rv"+dn,at:ntAt(C.rv,off),late:216e5},d))}
@@ -74,6 +75,7 @@ function ntCardHTML(){if(!ntSupported())return `<div class="panel small">🔔 Th
    <label class="ntr"><input type="checkbox" data-ntp="duOn"${ck(C.duOn)}${dis}> Duʿāʾ of the day <input type="time" id="ntDu" value="${C.du}"${dis}></label>
    <label class="ntr"><input type="checkbox" data-ntp="khOn"${ck(C.khOn)}${dis}> Khatm reading (<a href="#khatm">needs a plan</a>) <input type="time" id="ntKh" value="${C.kh}"${dis}></label>
    <label class="ntr"><input type="checkbox" data-ntp="rvOn"${ck(C.rvOn)}${dis}> Hifz revision (<a href="#hifz-plan">needs a plan</a>) <input type="time" id="ntRv" value="${C.rv}"${dis}></label>
+   <label class="ntr"><input type="checkbox" data-ntp="plOn"${ck(C.plOn)}${dis}> <span><a href="#planner">Deen &amp; Duniya planner</a>: the tasks you set a reminder for</span></label>
    <label class="ntr">Which āyah<select id="ntAyS"${dis}><option value="random"${C.ayS!=="famous"?" selected":""}>Random, from the whole Qurʾān</option><option value="famous"${C.ayS==="famous"?" selected":""}>A famous āyah</option></select></label>
    <p class="small">Picked at random once a day. The duʿāʾ is drawn from the app’s authentic morning, evening, istighfār, Qurʾānic and īmān duʿāʾ, with its reference; the Arabic of both is copied from the app’s data.</p>
    <button class="bm" id="ntTest"${dis}>Send a test notification</button>
