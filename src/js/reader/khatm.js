@@ -13,7 +13,7 @@ function lrNow(){const v=$("surahView");if(!v||v.classList.contains("hide")||!AY
 function lrSave(){clearTimeout(LR.tm);const p=lrNow();if(!p){LR.s=0;return}
   if(LR.s!==p.s){LR.s=p.s;LR.t=Date.now()}
   const w=5000-(Date.now()-LR.t);if(w>0){LR.tm=setTimeout(lrSave,w+20);return}
-  if(RB.length&&!RB[RB.length-1].mus)return;   /* an āyah opened from a reference link: the reader goes back to that page */
+  if(RB.length&&RB[RB.length-1].look)return;   /* an āyah opened from a reference link: the reader goes back to that page */
   const L=store.get("last-read");if(!L||L.s!==p.s||L.a!==p.a)store.set("last-read",{s:p.s,a:p.a,t:Date.now()})}
 function lrSoon(){clearTimeout(LR.tm);LR.tm=setTimeout(lrSave,700)}
 for(const e of ["scroll","click","hashchange"])addEventListener(e,lrSoon,{passive:true});

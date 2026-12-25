@@ -35,21 +35,32 @@ function quranLinks(root){if(!root)return;
       f.append(tx.slice(last,m.index));const el=document.createElement("a");el.className="reflink";el.href="#surah-"+sn+"-"+a;el.textContent=m[0];f.append(el);last=m.index+m[0].length;hit=true}
     if(hit){f.append(tx.slice(last));tn.replaceWith(f)}}}
 function refLinks(root){refLinksH(root);quranLinks(root)}
-/* "← Back to …": after tapping a Quran or hadith reference link, a pill (and the browser's Back button) returns to the exact page, scroll position and opened sections the link came from */
+/* "← Back to …" (owner's rule, 2026-12-25: every link goes back to where it came from). After ANY in-app link <a href="#…">, a pill (and the browser's Back button)
+   returns to the exact page, scroll position and opened sections. Left out: pages that are only lists and are the "←" of what they open (RB_LIST), tabs, "←" links,
+   and the next / previous sūrah or chapter. look = a reference to check, not reading (khatm.js); here = the link went to another place on the same page */
+const RB_LIST=["#home","#quran","#dua","#hadith"];
+/* the guide card that a link means, when that guide is the page on screen */
+function rbCard(to){const m=/^#dua-s-([^\/]+)\/([a-z0-9]+)$/.exec(to),d=m&&$("pil-"+m[2]);return d&&d.checkVisibility()&&(location.hash||"").startsWith("#dua-s-"+m[1])?d:null}
+function rbLink(a){if(a.matches(".reflink,.nzcl,.seclink"))return true;const to=a.getAttribute("href"),f=location.hash||"#home";
+  if(RB_LIST.includes(f)||RB_LIST.includes(to)||a.matches(".back,.mt,[role=tab],[data-norb]"))return false;
+  return !(/^#surah-/.test(f)&&/^#surah-/.test(to)||/^#hadith-(?!search)/.test(f)&&/^#hadith/.test(to))}
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
-function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
+function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0,ok=0;   /* the place must hold a moment: a page may still scroll to its own section, or grow */
+  const go=()=>{ok=Math.abs(scrollY-r.y)>6?0:ok+1;if(!ok){rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y)}if(++n<24&&ok<3)setTimeout(go,ok?80:60+20*n)};setTimeout(go,30)}
 function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
   if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
 function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
 function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
+  if(T.here){if(h===T.from)rbPill(T.label);else{RB.pop();rbUpdate()}return}
   if(h===T.from){RB.pop();rbRestore(T);rbUpdate();return}
-  if(rbRel(h,T.to)||T.mus&&/^#surah-/.test(h)){rbPill(T.label);return}RB.length=0;rbPill(null)}
+  if(rbRel(h,T.to)||T.mus&&/^#surah-/.test(h)){const b=[...document.querySelectorAll("a.back")].find(x=>x.checkVisibility());rbPill(b&&b.getAttribute("href")===T.from?null:T.label);return}RB.length=0;rbPill(null)}
 document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.closest("#rbPill");
   if(pill){const m=RB[RB.length-1];if(m&&m.mus&&location.hash!==m.from){location.hash=m.from;return}   /* rbUpdate brings the Muṣḥaf back once the page has changed */
-    const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
-  const a=e.target.closest&&e.target.closest("a.reflink,a.nzcl");if(!a||e.defaultPrevented||e.button)return;let to=a.getAttribute("href");if(!to||to[0]!=="#")return;if(/^#tasbih\//.test(to))to="#tasbih";
-  const from=location.hash||"#home";if(to===from)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
-  RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:lb||"where you were"});if(RB.length>20)RB.shift()},true);
+    const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);if(r&&r.here)rbUpdate();return}
+  const a=e.target.closest&&e.target.closest("a[href^='#']");if(!a||e.defaultPrevented||e.button||!rbLink(a))return;let to=a.getAttribute("href");if(!to||to[0]!=="#")return;if(/^#tasbih\//.test(to))to="#tasbih";
+  const from=location.hash||"#home";const card=rbCard(to);if(to===from&&!card)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
+  RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:card?"where you were":lb||"where you were",look:a.matches(".reflink"),here:!!card});if(RB.length>20)RB.shift();
+  if(card){e.preventDefault();card.open=true;card.scrollIntoView({block:"start"});flashAt(card);rbPill("where you were")}},true);
 addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}

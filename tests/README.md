@@ -33,6 +33,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t126`: Continue reading, the khatm plan (every plan type, missed days, finish date passed, undo, reminder text), ✓ Read up to here in all three views, Muṣḥaf → 📖 Meaning and back
 - `t127`: audio with the page hidden (a whole sūrah, a whole collection), lock screen, sleep timer, ⤓ Save audio and the other-qari question
 - `t128`: qaḍāʾ prayers, missed fasts, hifz revision plan (gaps, results from the checker, words to practise)
+- `t132`: every in-app link goes back to where it came from (place and opened sections)
 - `t130`: 🎓 scholars' search: only the allowed sites, by language; `t131`: room for the Netlify badge on every page and sheet
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
