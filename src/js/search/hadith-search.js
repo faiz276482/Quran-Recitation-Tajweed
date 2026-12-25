@@ -6,7 +6,7 @@ const HSS_V="20261221b",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
   p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json"],pack:F=>({chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
-  say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {ok:c.ok,html:c.html+hssAlso(r)}},
+  say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {...c,html:c.html+hssAlso(r)}},
   after(R,fail){if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=workerOf("js-hsearch");
@@ -77,7 +77,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
   try{if(!sec)throw 0;const [ar,en,ur]=await hSection(r.b,sec[0]),h=ar.hadiths.find(x=>+x.hadithnumber===+r.n);if(!h)throw 0;
     const t={en:en.hadiths.find(x=>+x.hadithnumber===+r.n),ur:ur&&ur.hadiths.find(x=>+x.hadithnumber===+r.n)};
     const lz=hssLafz(HSS.qq||HSS.text,[h.text,t.en&&t.en.text,t.ur&&t.ur.text]);
-    return {ok:1,html:`<p class="small hssk">${pre}${escH(HB_LABEL[r.b])} · ${escH(hLabel(r.b,r.n,h.arabicnumber))} · ${lk}${hssMatch(r,lz)}</p>`+hCard(r.b,h,t)}}
+    const mt=hssMatch(r,lz);return {ok:1,lz,p:r._p,html:`<p class="small hssk">${pre}${escH(HB_LABEL[r.b])} · ${escH(hLabel(r.b,r.n,h.arabicnumber))} · ${lk}${mt}</p>`+hCard(r.b,h,t)}}
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}${escH(hLabel(r.b,r.n))} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r)}</p>`}}}
 /* the same hadith found in other books / chains: listed, and each opens as its own full card with its own grading
    (a hadith can be graded differently in different books, so no copy is hidden or merged) */

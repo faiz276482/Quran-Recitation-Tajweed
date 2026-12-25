@@ -50,6 +50,21 @@ with sync_playwright() as p:
     r=run(pg,"dene wala haath lene wale haath se behtar hai")
     ok(has(r,5,["Nasāʾī 2533","Nasāʾī 2534","Nasāʾī 2543","Bukhari 1427","Bukhari 1428","Bukhari 1429","Muslim 1033","Muwaṭṭaʾ 1848","Muwatta 1848"]),"Roman Urdu: 'upper hand is better' hadith in the top 5 "+str([x[:30] for x in r[:3]]))
     ok("Searched in Urdu" in pg.inner_text("#hssSt"),"status says the Roman Urdu was searched in Urdu")
+    # owner's report 2026-12-25: this came 6th, under results of 28 %; "nijaad" was read as Najd and "wo" as "and"
+    r=run(pg,"Jo khamosh raha wo nijaad paya")
+    ok(has(r,1,["Tirmidhi 2501"]) and r[0].startswith("1."),"misspelt Roman Urdu still finds “whoever is silent is saved” first: "+r[0][:70])
+    hint=lambda:pg.evaluate("[...document.querySelectorAll('#hssRu .hssfix')].map(x=>x.innerText).join('|')")
+    ok("“nijaad” read as نجات" in hint() and "use نجد" in hint(),"a corrected word is said, with the other reading: "+hint())
+    pg.click("#hssRu [data-ruw]"); pg.wait_for_function("document.querySelector('#hssRu .hssru').textContent.includes('نجد')")
+    ok("read as نجد" in hint() and "use نجات" in hint(),"one tap uses the other reading")
+    pg.click("#hssRu [data-ruw]"); pg.wait_for_function("document.querySelector('#hssRu .hssru').textContent.includes('نجات')"); ok(True,"…and one tap goes back")
+    pg.fill("#hssQ","namaz se pehle wuzu karo"); pg.wait_for_function("document.querySelector('#hssRu .hssru')?.textContent.includes('نماز')"); ok(hint()=="","no hint when nothing was corrected")
+    J=[["maine usko uska haq diya","میں نے اس کو اس کا حق دیا"],["sood","سود"],["gussa","غصہ"],["wo gareeb hai","وہ غریب ہے"],["baad","بعد"],["us tarah","اس طرح"]]
+    got=pg.evaluate("async L=>{const u=performance.getEntriesByType('resource').map(e=>e.name).find(n=>/ur-words/.test(n)),x=ruIndex(await (await fetch(u)).text());return L.map(a=>ruConvert(a,x))}",[a for a,b in J])
+    bad=[[a,b,g] for (a,b),g in zip(J,got) if g!=b]
+    ok(not bad,"everyday Roman Urdu words are read right "+str(bad))
+    # the order rule itself: a word-for-word card passes only cards 25+ points lower, inside its own ten
+    ok(pg.evaluate("srLift([{p:59},{p:80},{p:28},{p:90,lz:3},{p:50}]).map(x=>x.p).join()")=="59,80,90,28,50" and pg.evaluate("srLift([...Array(10).fill({p:1}),{p:90,lz:3}])[10].lz")==3,"📜 passes only much weaker results of its own ten")
     pg.fill("#hssQ","Amal ka daro madar niyato par hai"); pg.wait_for_function("(document.querySelector('#hssRu .hssru')||{}).textContent?.startsWith('اعمال')",timeout=60000)
     ok(pg.inner_text("#hssRu .hssru")=="اعمال کا دارومدار نیتوں پر ہے","Roman Urdu: two typed words that are one Urdu word are joined, and an untyped final ں is found: "+pg.inner_text("#hssRu .hssru"))
     r=run(pg,"Amal ka daro madar niyato par hai")
