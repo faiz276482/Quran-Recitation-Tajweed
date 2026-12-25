@@ -6,9 +6,10 @@ U="http://localhost:8099/"
 # Collections: ordered items (whole surahs and single āyāt), times-to-play per item, drag to reorder,
 # play the whole collection through the floating player, add one āyah from the reader.
 # Audio is stubbed: every play() records its URL and fires "ended" after END ms.
+WAV=b"RIFF"+(36+800).to_bytes(4,"little")+b"WAVEfmt "+bytes([16,0,0,0,1,0,1,0,0x40,0x1f,0,0,0x40,0x1f,0,0,1,0,8,0])+b"data"+(800).to_bytes(4,"little")+b"\x80"*800   # 0.1 s of silence: a real file, so the player never sees a broken recording
 STUB="""(()=>{const P=HTMLMediaElement.prototype;window.__urls=[];window.__END=15;
 Object.defineProperty(P,'paused',{get(){return !this._pl}});
-P.play=function(){this._pl=true;window.__urls.push(this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));this.dispatchEvent(new Event('playing'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
+P.play=function(){this._pl=true;if(this.id!=='kaQuiet')window.__urls.push((this.srcOf&&this.srcOf.src===this.getAttribute('src')&&this.srcOf.u)||this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));this.dispatchEvent(new Event('playing'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
 P.pause=function(){this._pl=false;this.dispatchEvent(new Event('pause'))};
 Object.defineProperty(P,'src',{set(v){this.setAttribute('src',v)},get(){return this.getAttribute('src')||''}})})()"""
 def seq(pg): return pg.evaluate("window.__urls.filter(x=>x&&x.includes('everyayah')).map(x=>x.slice(-10,-4))")
@@ -18,7 +19,7 @@ def openc(pg,cid):   # the chosen collection filter is remembered across reloads
     pg.wait_for_timeout(500)
 def items(pg): return pg.evaluate("JSON.parse(localStorage.getItem('collections'))[0].items.map(x=>x.s+(x.a?':'+x.a:'')+'x'+x.r)")
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":1700}); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":1700}); ctx.route(lambda u:not u.startswith(U),lambda r:r.fulfill(status=200,body=WAV,content_type="audio/wav",headers={"access-control-allow-origin":"*"}) if "everyayah" in r.request.url else r.abort()); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.add_init_script(STUB)
     pg.goto(U+"#quran"); pg.wait_for_timeout(1500)
 

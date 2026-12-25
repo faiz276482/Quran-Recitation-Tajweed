@@ -51,14 +51,18 @@ const ST_DL=[
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
   dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
   stop:"adhan sound",dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
+ {id:"qari",em:"🎧",t:"Recitation audio",d:"Sūrahs or sections you saved with ⤓ Save audio. They play without internet.",
+  parts:[["qr","Recordings",c=>c==="qari-v1"]],ok:h=>h("qr"),all:0,rows:qdRows,
+  need:()=>(store.get("qari-gone")||[]).length>0,needNote:"Nothing saved yet. Open a sūrah and tap ⤓ Save audio.",dlTxt:()=>"Download again",
+  stop:"recitation",busy:()=>!!QD.on,dl:()=>qdAgain(),del:async()=>{await stDelete("qari");qdAllGone()}},
  {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
   need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
- ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
- ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
+ ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
+ ["kh","📖","Khatm plan",k=>k==="khatm"],["rv","🧠","Hifz revision plan",k=>k==="hifz-rev"],["owed","🕋","Prayers and fasts to make up",k=>k==="owed"],["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
  ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];await mfNear();   /* which masjid files belong to the user's place */
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
@@ -69,14 +73,14 @@ async function stScan(){const out=[];await mfNear();   /* which masjid files bel
   return out}
 function stSum(L,g,pk){let s=0,n=0;for(const e of L)if(e.g===g&&(!pk||e.pk===pk)){s+=e.s;n++}return{s,n}}
 function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.push(localStorage.key(i))}catch(e){}
-  const used=new Set(["jt-id"]),rows=[];   /* the voting ID is not offered for deleting */
+  const used=new Set(["jt-id","qari-saved","qari-gone"]),rows=[];   /* the voting ID is not offered for deleting */
   for(const [id,em,t,f] of ST_MINE){const ks=keys.filter(k=>!used.has(k)&&f(k));ks.forEach(k=>used.add(k));let n=0,b=0;
     for(const k of ks){const v=localStorage.getItem(k)||"";b+=(k.length+v.length)*2;
-      if(id==="prog"||id==="place"||id==="set")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
+      if(id==="prog"||id==="place"||id==="set"||id==="kh"||id==="rv"||id==="owed")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
     rows.push({id,em,t,ks,n,b})}
   return rows}
 function stMineHTML(){const R=stMine();
-  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
+  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"||r.id==="kh"||r.id==="rv"||r.id==="owed"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
@@ -90,7 +94,7 @@ const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stS
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
   return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
-   <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>
+   <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>${G.rows?G.rows():""}
    <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;

@@ -5,9 +5,10 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 U="http://localhost:8099/"
 # Collection groups: create a group, move items in / out, reorder groups and items, times per item and per group, play order.
 # Audio is stubbed: every play() records its URL and fires "ended" after END ms.
+WAV=b"RIFF"+(36+800).to_bytes(4,"little")+b"WAVEfmt "+bytes([16,0,0,0,1,0,1,0,0x40,0x1f,0,0,0x40,0x1f,0,0,1,0,8,0])+b"data"+(800).to_bytes(4,"little")+b"\x80"*800   # 0.1 s of silence: a real file, so the player never sees a broken recording
 STUB="""(()=>{const P=HTMLMediaElement.prototype;window.__urls=[];window.__END=15;
 Object.defineProperty(P,'paused',{get(){return !this._pl}});
-P.play=function(){this._pl=true;window.__urls.push(this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));this.dispatchEvent(new Event('playing'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
+P.play=function(){this._pl=true;if(this.id!=='kaQuiet')window.__urls.push((this.srcOf&&this.srcOf.src===this.getAttribute('src')&&this.srcOf.u)||this.getAttribute('src'));const me=this;this.dispatchEvent(new Event('play'));this.dispatchEvent(new Event('playing'));setTimeout(()=>{if(!me._pl)return;me._pl=false;me.dispatchEvent(new Event('ended'))},window.__END);return Promise.resolve()};
 P.pause=function(){this._pl=false;this.dispatchEvent(new Event('pause'))};
 Object.defineProperty(P,'src',{set(v){this.setAttribute('src',v)},get(){return this.getAttribute('src')||''}})})()"""
 def seq(pg): return pg.evaluate("window.__urls.filter(x=>x&&x.includes('everyayah')).map(x=>x.slice(-10,-4))")
@@ -18,7 +19,7 @@ def sheet(pg,label):
 BI=["001001"]
 def ay(s,n): return ["%03d%03d"%(s,i) for i in range(1,n+1)]
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":2400}); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
+    b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":2400}); ctx.route(lambda u:not u.startswith(U),lambda r:r.fulfill(status=200,body=WAV,content_type="audio/wav",headers={"access-control-allow-origin":"*"}) if "everyayah" in r.request.url else r.abort()); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.add_init_script(STUB)
     pg.goto(U+"#quran"); pg.wait_for_timeout(1500)
     pg.evaluate("""localStorage.setItem('collections',JSON.stringify([{id:'g1',name:'Groups',items:[{u:'a',s:114,r:1},{u:'b',s:112,r:2},{u:'c',s:1,r:1},{u:'d',s:108,r:1}]}]))""")

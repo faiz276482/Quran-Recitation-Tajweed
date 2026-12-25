@@ -34,7 +34,7 @@ function busyLabel(u){u=String(u||"");
   if(/hadith-api/.test(u))return "Loading hadith…";if(/tafsir_api/.test(u))return "Loading tafsīr…";if(/dorar/.test(u))return "Searching Dorar…";
   if(/alquran\.cloud|api\.alquran/.test(u))return "Loading translation…";if(/everyayah|islamic\.network/.test(u))return "Loading the qari’s recitation…";
   if(/data\/surahs/.test(u))return "Loading surah…";if(/^blob:|^data:/.test(u))return null;return "Loading…"}
-{const _f=window.fetch.bind(window);window.fetch=function(u,o){const lb=busyLabel(typeof u==="string"?u:u&&u.url);if(!lb)return _f(u,o);const done=busyStart(lb);
+{const _f=window.fetch.bind(window);window.fetch=function(u,o){if(o&&o.quiet)return _f(u,o);const lb=busyLabel(typeof u==="string"?u:u&&u.url);if(!lb)return _f(u,o);const done=busyStart(lb);
   return _f(u,o).then(r=>{const ct=r.headers.get("content-type")||"";if(!r.ok||!/json|text/.test(ct)){done();return r}
     const c=r.clone();c.text().then(done,done);return r},e=>{done();throw e})}}
 /* recitation and translation audio: show “loading” while the player is buffering */
@@ -50,10 +50,10 @@ function dlAsk(name){colAsk("Stop this download?",DL.keep[name]||`The ${escH(nam
 document.addEventListener("click",e=>{if(e.target.id==="dlX")dlAsk(DL.name)});
 /* download bar for any model (recitation checker, natural voice) */
 function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
-  document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:`Downloading the ${name} (one time)`;
-  document.getElementById("dlPc").textContent=ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
+  document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:m.n?`Saving the ${name}`:`Downloading the ${name} (one time)`;
+  document.getElementById("dlPc").textContent=m.n?`${m.n[0]} / ${m.n[1]} āyāt`:ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
   DL.name=name;DL.on=!m.cached&&!!DL.stop[name];$("dlX").classList.toggle("hide",!DL.on);
-  barSet(document.getElementById("dlFill").parentNode,m.got,ind?0:tot);el.classList.add("on")}
+  barSet(document.getElementById("dlFill").parentNode,m.n?m.n[0]:m.got,m.n?m.n[1]:ind?0:tot);el.classList.add("on")}
 /* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */
 async function dlRead(name,r,guess,G,key){G=G||{n:{},t:performance.now()};if(!r.body||!r.body.getReader)return r.blob();const rd=r.body.getReader(),parts=[];let got=0;
   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;G.n[key||""]=got;

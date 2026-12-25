@@ -50,11 +50,13 @@
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Quran Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
 <div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
-<div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><button id="fpSpdB" aria-label="Playback speed" aria-expanded="false">1×</button><div id="fpSeek"><div class="fpRow"><button id="fpBack" aria-label="Back 5 seconds">↺5</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5↻</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div></div>
+<div id="floatP" class="hide" role="group" aria-label="Playback"><div class="fpTop"><span id="fpLbl"></span><button id="fpStop" aria-label="Stop" title="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button></div><div id="fpSeek"><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span></div><div class="fpBtns"><button id="fpSpdB" aria-label="Playback speed" title="Playback speed" aria-expanded="false">1×</button><button id="fpBack" class="fpk" aria-label="Back 5 seconds" title="Back 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpPause"></button><button id="fpFwd" class="fpk" aria-label="Forward 5 seconds" title="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true" class="mir"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpSlpB" aria-label="Sleep timer" title="Sleep timer" aria-expanded="false" data-t="-"></button></div><div id="fpSlp" class="hide" role="group" aria-label="Stop playing after"><button data-m="0">Off</button><button data-m="-1">1 āyah</button><button data-m="10">10 min</button><button data-m="15">15</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div>
 <div class="wrap">
 
 <style>
 {{include css/menu.css}}
+{{include css/khatm.css}}
+{{include css/netlify-badge.css}}
 </style>
 <section id="menuView" class="hide">
   <div class="top"><div><h1>Quran Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><div class="hmtr"><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div></div>
@@ -62,6 +64,7 @@
   <div id="ramBanBox" data-hs="banner"></div>
   <div id="tdBox" data-hs="today"></div>
   <div id="pwBox" data-hs="prayers"></div>
+  <div id="khBox" data-hs="khatm"></div>
     <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
     <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>Books &amp; darjah</small></a>
     <a class="mt" href="#bookmarks"><span class="mi">★</span><b>Bookmarks</b><small id="mBmN">Quran &amp; hadith</small></a>
@@ -123,7 +126,7 @@
   <p class="disc"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a></p>
   <div class="vt" id="hm" role="group" aria-label="Browse by" style="margin:0 0 10px"><button data-h="surah" aria-pressed="true">Surahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
   <input class="search" id="q" type="search" placeholder="Search surah — name, meaning or number" aria-label="Search surahs" autocomplete="off">
-  <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li></ul>
+  <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li><li class="on"><a href="#hifz-plan"><span class="badge">🧠</span><span class="nm"><b>Hifz revision plan</b><span>What to revise today, and the words you got wrong</span></span></a></li></ul>
   <div class="chips" role="group" aria-label="Filter">
     <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">★ Starred</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">🕌 Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
   </div>
@@ -160,6 +163,9 @@
    <li><b>City search (Namaz → Other city):</b> the city name you type is looked up with the free <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo geocoding API</a> (place data from GeoNames, CC BY 4.0), which returns its coordinates and time zone. Nothing about your own location is sent by the search; the times are then calculated on your phone.</li>
    <li><b>Night times, sunset and Imsāk:</b> first third — at-Tirmidhī 149, Abū Dāwūd 393; midnight — Muslim 612; last third — al-Bukhārī 1145, Muslim 758; sunset and the fast — al-Bukhārī 1954; eating until Fajr — al-Baqarah 2:187, al-Bukhārī 1919; no “Imsāk” margin — IslamQA 12602 (quoting Ibn ʿUthaymīn); a missed farḍ prayer is prayed when remembered, even in the no-voluntary-prayer times — al-Bukhārī 597, Muslim 684, Abū Dāwūd 442. The night is counted from sunset to Fajr by default (scholars differ; sunrise can be chosen).</li>
    <li><b>Home date, weather &amp; prayer attendance:</b> shown only once a place is set. The weather (temperature and conditions) comes from the free <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo forecast API</a> (CC BY 4.0): your place’s coordinates, rounded to about 1 km, are sent to it and the answer is cached for 30 minutes; hide it under ⚙ on the home screen. Prayer times are worked out on your phone. Your attendance marks stay on your phone (they go into Backup, never to a server). Prayer at its fixed times: an-Nisāʾ 4:103.</li>
+   <li><b>Khatm plan, hifz revision plan:</b> finishing the Quran in no less than three days (Abū Dāwūd 1394), and note for less than seven (al-Bukhārī 5054); looking after what you memorised (al-Bukhārī 5031, 5032, 5033); constant deeds (al-Bukhārī 6465); one degree for every āyah known (Ibn Mājah 3780). How a day’s part is worked out, and the days between two revisions, are this app’s own way to plan, not from a text.</li>
+   <li><b>Prayers and fasts to make up:</b> prayers slept through or forgotten: al-Bukhārī 596, 597, Muslim 684; period: al-Bukhārī 321, Muslim 335; prayers left on purpose: an-Nisāʾ 4:103, <a href="https://islamqa.info/en/answers/111783" target="_blank" rel="noopener">IslamQA 111783</a>, voluntary prayers completing the obligatory ones: Abū Dāwūd 866, Ibn Mājah 1426, the twelve Sunnah rakʿahs: Muslim 728, at-Tirmidhī 415, Hūd 11:114; fasts: al-Baqarah 2:185, Muslim 335; the rulings are in the Ramaḍān guide (never fasted without an excuse: <a href="https://islamqa.info/en/answers/147624" target="_blank" rel="noopener">IslamQA 147624</a>, <a href="https://islamqa.info/en/answers/197247" target="_blank" rel="noopener">IslamQA 197247</a>; ill for years: <a href="https://islamqa.info/en/answers/37761" target="_blank" rel="noopener">IslamQA 37761</a>, <a href="https://islamqa.info/en/answers/106496" target="_blank" rel="noopener">IslamQA 106496</a>; delayed without an excuse: Shaykh Madanī, dars 4).</li>
+   <li><b>🎓 What the scholars say:</b> opens a Google search kept to IslamQA.info, Shaykh Ibn Bāz (binbaz.org.sa), Shaykh Ibn ʿUthaymīn (binothaimeen.net), the Permanent Committee (alifta.gov.sa) and Muḥaddis Fatwā (urdufatwa.com). The app copies nothing from them.</li>
 <li><b>Hijri dates &amp; Ramaḍān calendar:</b> your browser’s built-in Umm al-Qurā calendar (calculated in advance, adjustable by ±2 days). Months really begin by sighting the crescent (al-Bukhārī 1909); Home greetings on ʿĪd and the first ten days of Dhū l-Ḥijjah: the Companions’ ʿĪd greeting “Taqabbala llāhu minnā wa minkum” (Companions’ practice; Ibn Ḥajar, <i>Fatḥ al-Bārī</i>, ḥasan chain; Ibn ʿUthaymīn: customary and permissible, replying is obligatory; IslamQA 49021), al-Bukhārī 969 (best deeds in the ten days), Muslim 1141 (days of tashrīq). Laylat al-Qadr in the odd nights of the last ten (al-Bukhārī 2017). Suḥūr ends at Fajr and iftār is at sunset, from the same prayer-time calculation.</li>
    <li><b>Tasbīḥ counter:</b> a plain counter saved on your phone; the dhikr you can pick are the app’s own authentic lists (Dhikr for All Times, Praises of Allah, After Salah).</li>
    <li><b>How to pray &amp; adhkār after prayer:</b> the method of Shaykh al-Albānī’s <i>Ṣifat Ṣalāt an-Nabī</i>. Every Arabic dhikr is copied by program, unchanged, from the hadith that narrates it in the hadith-api dataset (al-Bukhārī, Muslim, Abū Dāwūd, at-Tirmidhī), with its grading from the same dataset; the hadith numbers cited were checked against the dataset’s text. The English and Urdu meanings are this app’s own translations. Morning &amp; evening adhkār: the wording of Ḥiṣn al-Muslim (Saʿīd al-Qaḥṭānī), copied by program, each checked against its narration in the hadith data with that narration’s grading shown; four weak or disputed ones are left out and listed on the page. Duʿāʾ audio is not bundled: the Arabic is read by the natural voice when available, otherwise by your phone’s default voice, and Quranic āyāt play the qari you choose. The colour-coded transliteration of the duʿāʾ is generated by this app’s own rules from the vowelled Arabic (madd, ghunnah, qalqalah, idghām, iqlāb, heavy letters) and was reviewed by hand; audio is the natural Arabic voice or your phone’s voices.</li>
@@ -168,6 +174,7 @@
    <li><b>Reading highlight:</b> while audio plays, the words being read are highlighted by your browser (CSS Custom Highlight API) without changing the text; for recordings the word timing is estimated from word length, so it can run slightly ahead or behind.</li>
    <li><b>Recitation:</b> <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah.com</a> — Mishary al-ʿAfāsī, ʿAbd ar-Raḥmān as-Sudais, Saʿūd ash-Shuraim, Māhir al-Muʿayqilī, ʿAlī al-Ḥudhayfī, Muḥammad Ayyūb, Maḥmūd Khalīl al-Ḥuṣarī (murattal and muʿallim), Muḥammad Ṣiddīq al-Minshāwī (murattal and mujawwad), ʿAbd al-Bāsiṭ ʿAbd aṣ-Ṣamad and Abū Bakr ash-Shāṭirī. Backup source: the <a href="https://alquran.cloud/" target="_blank" rel="noopener">Islamic Network / AlQuran Cloud</a> audio CDN.</li>
    <li><b>Translation audio:</b> English read by Ibrahim Walk; Urdu read by Shamshad Ali Khan (his recording reads Fateh Muhammad Jalandhry’s translation, so its wording differs from the Junagarhi text on screen; no recording of Junagarhi’s translation was found) — via EveryAyah.com and Islamic Network.</li>
+   <li><b>Saved audio and playing in the background:</b> ⤓ Save audio keeps the files of EveryAyah.com (or the Islamic Network) on your phone, unchanged, for your own listening; nothing is bundled with the app. A silent sound made on your phone keeps the page awake between two āyāt.</li>
   </ul>
   <h2>Recitation checker</h2><ul>
    <li><b>Speech model:</b> <a href="https://huggingface.co/HisnLabs/tajweed-v2" target="_blank" rel="noopener">HisnLabs tajweed-v2</a> and its correction logic from <a href="https://github.com/HisnLabs/tajweed" target="_blank" rel="noopener">HisnLabs/tajweed</a> (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) <a href="https://huggingface.co/obadx/muaalem-model-v3_2" target="_blank" rel="noopener">muaalem</a> model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.</li>
@@ -345,7 +352,7 @@
   <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
   <p class="myNote hide" id="noteShow"></p>
   <div class="row" style="margin:6px 0 2px">
-    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button>
+    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button><span id="khAy"></span>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
       <option value="Alafasy_128kbps">Mishary al-ʿAfāsī (default)</option>
       <optgroup label="Imams of Masjid al-Ḥarām, Makkah">
@@ -477,6 +484,7 @@
 {{include js/reader/ayah-marks.js}}
 {{include js/audio/qari-urls.js}}
 {{include js/audio/play-clip.js}}
+{{include js/audio/saved-audio.js}}
 {{include js/audio/play-buttons.js}}
 {{include data/quran-text.js}}
 {{include data/quran-tajweed-madani.js}}
@@ -512,6 +520,7 @@
 {{include js/search/roman-urdu.js}}
 {{include js/search/search-page.js}}
 {{include js/search/hadith-search.js}}
+{{include js/search/scholars.js}}
 {{include js/search/quran-search.js}}
 {{include js/reader/tafsir.js}}
 {{include js/reader/reading-highlight.js}}
@@ -543,6 +552,9 @@
 {{include js/home/releases.js}}
 {{include js/home/drag-items.js}}
 {{include js/prayer/attendance.js}}
+{{include js/reader/khatm.js}}
+{{include js/prayer/owed.js}}
+{{include js/checker/revision.js}}
 {{include js/home/widgets.js}}
 {{include js/mosques/mosque-list.js}}
 {{include js/mosques/finder-page.js}}
@@ -556,6 +568,7 @@
 {{include js/reader/mushaf-settings.js}}
 {{include js/reader/views-and-playback.js}}
 {{include js/audio/floating-player.js}}
+{{include js/audio/keep-playing.js}}
 {{include js/checker/hifz.js}}
 {{include js/checker/practise-sheet.js}}
 {{include js/reader/reader-settings.js}}

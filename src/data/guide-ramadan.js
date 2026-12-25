@@ -115,7 +115,7 @@ const RAMADAN={
         "DOES NOT BREAK: eating or drinking by forgetting — complete your fast (al-Bukhārī 1933); vomiting that overcomes you; waking up in janābah or a wet dream — bathe and fast (al-Bukhārī 1926); swallowing your own saliva.",
         "ALSO FINE: siwāk and brushing without swallowing; bath, wuḍūʾ and rinsing the mouth (without exaggerating); tasting food on the tip of the tongue without swallowing — when needed (Ibn ʿAbbās, in al-Bukhārī’s Book of Fasting, mu‘allaq; Standing Committee 10/332 — IslamQA 49658); blood tests; non-nutritional injections; eye or ear drops (Islamic Fiqh Council — IslamQA 2299) (scholars differ on nose drops — avoid swallowing).",
         "If you ate thinking it was still night or the sun had set, and then learnt otherwise — scholars differ; many say complete the fast and make it up to be safe.",
-        "Deliberate eating or drinking voids the fast: repent, keep abstaining until sunset and make up the day. The Shaykh says there is no kaffārah for it (some scholars differ — see the next section) (Shaykh Madanī, dars 4 (20:07)).",
+        "Deliberate eating or drinking voids the fast: repent, keep abstaining until sunset and make up the day. The Shaykh says there is no kaffārah for it (some scholars differ — [[see Qaḍāʾ, kaffārah and fidyah|ramguide/kaffarah]]) (Shaykh Madanī, dars 4 (20:07)).",
         "Does NOT break it: swallowing your own saliva, smelling perfume, an asthma inhaler, oxygen, eye and ear drops, surma, a blood test, pouring water on the head or bathing, spontaneous vomiting, a wet dream, madhy (it breaks wuḍūʾ only), and eating by forgetting (Shaykh Madanī, dars 4 (21:13, 23:06, 24:05, 26:27, 28:10, 33:04, 33:57)).",
         "BREAKS it: smoking; vomiting on purpose; deliberate discharge of semen; nose drops that reach the throat; breathing in steam on purpose; and an injection that nourishes (a purely medical one does not) (Shaykh Madanī, dars 4 (21:13, 24:05, 25:44, 26:27, 31:50, 33:57)).",
         "Food stuck between the teeth after suḥūr: spit out what you can remove; a trace that cannot be removed does not matter. Brushing is fine if nothing goes down the throat (Shaykh Madanī, dars 4 (21:13, 23:30)).",
@@ -140,12 +140,13 @@ const RAMADAN={
         "A person who died owing fasts — three cases: (1) the excuse had ended but he did not make up — his guardian fasts for him; (2) the excuse never ended — nothing is due; (3) fidyah was due and unpaid — the heirs pay it, they do not fast (Shaykh Madanī, dars 4 (15:45))."
       ],
       "steps": [
-        "Missed a fast for a valid reason (illness, travel, menses, pregnancy, nursing): qaḍāʾ only — make up one day for each day, any time before the next Ramaḍān (al-Baqarah 2:184; al-Bukhārī 1950).",
+        "Missed a fast for a valid reason (illness, travel, menses, pregnancy, nursing): qaḍāʾ only — make up one day for each day, any time before the next Ramaḍān (al-Baqarah 2:184; al-Bukhārī 1950). Ill for several years and then well: make up every Ramaḍān you missed, as you are able (IslamQA 37761).",
         "Broke the fast deliberately by eating or drinking without an excuse: a major sin — repent and make up the day. Kaffārah is reported only for intercourse; some scholars also require it for deliberate eating — scholars differ.",
+        "Never fasted, for a Ramaḍān or for years, without an excuse: a major sin — repent, keep every Ramaḍān from now on and fast many voluntary fasts. Making those days up later is not accepted (Ibn ʿUthaymīn, Majmūʿ al-Fatāwā 12/28 — IslamQA 147624, 197247; scholars’ ruling).",
         "Marital relations during a Ramaḍān day: make up the day and pay kaffārah, in this order (al-Bukhārī 1936): (1) free a slave; if not possible — and today it is not — (2) fast two consecutive months (60 days in a row; a break for menses, illness or travel does not cut the sequence, but missing a day without excuse restarts it); if you truly cannot, (3) feed sixty poor people. The wife owes the same if she agreed willingly; if forced, she owes nothing.",
-        "Fidyah — feeding instead of fasting: for the elderly who cannot fast and the chronically ill with no hope of cure — feed one poor person for each day missed, with no make-up (al-Bukhārī 4505). It can be given each day or all together at the end of the month (Ibn Bāz 15/203 — IslamQA 49944, 231840).",
+        "Fidyah — feeding instead of fasting: for the elderly who cannot fast and the chronically ill with no hope of cure — feed one poor person for each day missed, with no make-up (al-Bukhārī 4505). It can be given each day or all together at the end of the month (Ibn Bāz 15/203 — IslamQA 49944, 231840). If Allah heals you after you paid it, even years later, those days are not made up (Ibn Bāz — IslamQA 106496).",
         "How much fidyah: a meal for one poor person per day, or about half a ṣāʿ (roughly 1.25–1.5 kg) of the staple food — rice, wheat, dates. Scholars differ on paying cash; food follows the āyah (al-Baqarah 2:184) (Standing Committee 10/198 — IslamQA 93243, 66886).",
-        "Delayed your qaḍāʾ until the next Ramaḍān without an excuse: make it up; some Companions also required feeding a poor person per day — scholars differ.",
+        "Delayed your qaḍāʾ until the next Ramaḍān without an excuse: make it up and feed one poor person for each day (Abū Hurayrah’s ruling — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).",
         "A sick person who could have made up but died before doing so: the heir may fast on his behalf (al-Bukhārī 1952); feeding for each day instead is also accepted (IslamQA 81030, 130647)."
       ],
       "links": [],
@@ -250,7 +251,7 @@ const RAMADAN={
         "That hadith (narrated by Ibn Khuzaymah from Salmān) is graded weak / munkar by the scholars of hadith, including al-Albānī. It is not in the six books (al-Albānī, Silsilat al-Aḥādīth aḍ-Ḍaʿīfah — not in this app’s data).",
         "The whole month is mercy, forgiveness and release from the Fire — every night Allah frees people from the Fire (at-Tirmidhī 682; al-Bukhārī 1899).",
         "No special duʿāʾ is fixed for the first, second or third ten. Make any authentic duʿāʾ in any part of the month (IslamQA 220647).",
-        "What the Sunnah does single out is the last ten nights (next section) (Muslim 1175; al-Bukhārī 2024)."
+        "What the Sunnah does single out is the last ten nights ([[The last ten nights|ramguide/last10]]) (Muslim 1175; al-Bukhārī 2024)."
       ],
       "steps": [],
       "links": [],
@@ -394,7 +395,7 @@ const RAMADAN={
       "pts": [
         "“Allāhumma laka ṣumtu wa ʿalā rizqika afṭartu” at iftār (Abū Dāwūd 2358) — graded ḍaʿīf by al-Albānī, Shuʿayb al-Arnaʾūṭ and Zubair ʿAlī Zaʾī. Say “Dhahaba ẓ-ẓamaʾ…” (ḥasan) instead.",
         "Spoken intention “Wa bi ṣawmi ghadin nawaytu min shahri Ramaḍān” — no basis; the intention is in the heart (al-Bukhārī 1).",
-        "Fixed duʿāʾ for each ʿashrah — the three-ʿashrah hadith is weak (see above) (IslamQA 220647).",
+        "Fixed duʿāʾ for each ʿashrah — the three-ʿashrah hadith is weak ([[see The three ʿashrahs|ramguide/ashrah]]) (IslamQA 220647).",
         "Deciding that Laylat al-Qadr is surely the 27th and worshipping only that night, or special set prayers for it — seek it in all the odd nights (al-Bukhārī 2017).",
         "Special “Jumuʿat al-Widāʿ” (last Friday of Ramaḍān) prayers or rituals — no basis (IslamQA 157541).",
         "Waiting to begin the fast by calculation alone, or fasting the day of doubt as a precaution (al-Bukhārī 1913, 1914).",

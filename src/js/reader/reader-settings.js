@@ -34,7 +34,7 @@ tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow(
 tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  csBind(csOpen("Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
+  csBind(csOpen("Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+csRow("Audio without internet",qdBtn(SUR))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
     +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
     +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Show tajweed notes under each āyah"):"")
     +fsRow("tr","Transliteration &amp; translation size")),{card})}
@@ -42,7 +42,7 @@ $("setB").addEventListener("click",()=>qSettings($("card")));
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
 function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
-["rec","fullRec"].forEach(id=>$(id).addEventListener("change",qChipUpd));qChipUpd();
+["rec","fullRec"].forEach(id=>$(id).addEventListener("change",()=>{qChipUpd();qdPaint()}));qChipUpd();
 document.addEventListener("click",e=>{if(e.target.closest("[data-qchip]"))qSettings(view==="full"?null:$("card"))});
 /* long-press tooltip: touch screens have no hover, so an icon-only button's title / aria-label is shown after a 0.4 s hold */
 (()=>{let t=null,tip=null,sup=false,hd=null;

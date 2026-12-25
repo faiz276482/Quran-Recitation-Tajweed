@@ -152,7 +152,7 @@ async function hzRunJudge(run,recheck,nextMsg){
     hzState("Couldn't check this recording",recheck?"Tap ↻ Re-check last recording to try again.":"Tap 🎙 to try again from āyah "+(first+1)+".");return}
   jovHide();HZ.judgingAll=false;HZ.res=HZ.res||{};
   if(!res.some(r=>r.words&&r.words.length)){if(!recheck)HZ.next=first;hzState("Couldn’t hear a clear recitation","Nothing could be checked, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again from āyah "+(first+1)+"."+micWarn());return}
-  for(const r of res){const ay=r.ayah-1;HZ.res[ay]={pcm,r};hzMark(ay,r)}
+  for(const r of res){const ay=r.ayah-1;HZ.res[ay]={pcm,r};hzMark(ay,r);rvHear(run.surah,r.ayah,r.words,!!partial&&ay>last)}
   const sc=hzSc(res),was=HZ.lastSc;HZ.lastSc={s:sc,cfg:hzCfg()};
   if(recheck){document.querySelectorAll(".hzdet").forEach(x=>x.remove());hzScore();
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}

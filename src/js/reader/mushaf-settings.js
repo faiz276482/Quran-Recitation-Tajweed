@@ -1,4 +1,4 @@
-function musSettings(){const el=csOpen("Settings · Muṣḥaf",fsRow("mus","Arabic text size")+csScript()+csAudio()
+function musSettings(){const el=csOpen("Settings · Muṣḥaf",fsRow("mus","Arabic text size")+csScript()+csAudio()+csRow("Audio without internet",qdBtn(SUR))
    +csRow("Page turn",csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode()))
    +`<label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`
    +csChk("colT","Tajweed colours",COLOURS)

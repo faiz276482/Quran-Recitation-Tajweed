@@ -12,8 +12,9 @@ function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramI
     <div class="small">${dn>0?"Expected first day: ":"First day: "}${escH(first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>
    <div class="row" style="justify-content:flex-end;margin:6px 0"><button class="bm" id="rcAll" type="button">${all?"Fewer columns":"All prayer times"}</button></div>
    <table class="nzmon rcmon"><tr><th>Day</th><th>Date</th><th>Suḥūr ends (Fajr)</th><th>Iftār (sunset)</th>${all?"<th>Dhuhr</th><th>ʿAṣr</th><th>ʿIshāʾ</th>":""}</tr>${rows}</table>
+   <div data-owed="f"></div>
    <div class="panel" id="rcNotes"><p class="small" style="margin:0 0 8px">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time — see Namaz → Times.</p>
     <p class="small" style="margin:0 0 8px">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p>${HJ_NOTE}${hjAdjHTML("rcAdj")}</div>`;
-  nzPlaceBind(rcDraw);refLinks($("rcNotes"));
+  nzPlaceBind(rcDraw);refLinks($("rcNotes"));owFill(B);
   $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};
   $("rcAdj").onchange=e=>{nzPut("hijri",+e.target.value);rcDraw()}}

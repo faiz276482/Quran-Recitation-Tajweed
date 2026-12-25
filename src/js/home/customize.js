@@ -1,7 +1,7 @@
 /* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
    Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
    Anything the user has not seen yet (added by an update) goes LAST in their own arrangement; if they never rearranged anything, the markup order is used. — */
-const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
+const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",khatm:"Continue reading & khatm plan",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
 function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};

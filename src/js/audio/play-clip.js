@@ -8,11 +8,12 @@ function playClip(m,us,{load,started,done,fail}={}){let k=0,off=false,own=null;
   const free=()=>{off=true;if(own&&m.onerror===own)m.onerror=m.onended=m.onplaying=null},lost=e=>{free();fail&&fail(e)};
   const next=async()=>{if(off)return;if(k>=us.length)return lost();
     const my=++k;let u=us[my-1],told=false;
-    if(u.startsWith("api:")){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off||my!==k)return;if(!u)return next()}
+    if(u.startsWith("api:")&&!audReady(u)){try{const j=await (await fetch(u.slice(4))).json();u=j.data.audio||j.data.audioSecondary&&j.data.audioSecondary[0]}catch(e){u=""}if(off||my!==k)return;if(!u)return next()}
     const mine=()=>!off&&my===k&&m.onerror===again,go=()=>{if(told||!mine())return;told=true;started&&started(u,my-1)},
       again=e=>{if(!mine()||e&&e.name==="AbortError")return;if(e&&e.name==="NotAllowedError")lost(e);else next()};
-    own=m.onerror=again;m.onplaying=go;m.onended=()=>{if(mine()&&!(done&&done()))if(m.onerror===again)free()};
-    m.src=u;load&&load(u,my-1);m.play().then(go,again)};
+    own=m.onerror=again;m.onplaying=go;m.onended=()=>{if(mine()&&slpDue(m)){free();slpStop();return}if(mine()&&!(done&&done()))if(m.onerror===again)free()};
+    let src=audReady(us[my-1]);if(src&&src.then){load&&load(u,my-1);src=await src;if(off||my!==k)return}else load&&load(u,my-1);
+    m.src=src||u;m.srcOf={u,src:src||u};m.play().then(go,again)};
   next();return free}
 /* a short note at the bottom of the screen about the audio (it goes away by itself) */
 function audNote(t){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
