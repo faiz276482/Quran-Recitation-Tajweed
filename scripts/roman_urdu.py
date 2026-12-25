@@ -11,14 +11,15 @@ A word with no candidate stays as typed. Nothing is ever written into hadith tex
 """
 import json, re, collections, math, sys, os
 U2R={'ا':'a','آ':'a','ب':'b','پ':'p','ت':'t','ٹ':'t','ث':'s','ج':'j','چ':'ch','ح':'h','خ':'kh','د':'d','ڈ':'d','ذ':'z','ر':'r','ڑ':'r','ز':'z','ژ':'zh',
-     'س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'k','ک':'k','ك':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'w','ہ':'h','ه':'h','ھ':'h','ۂ':'h','ة':'h',
+     'س':'s','ش':'sh','ص':'s','ض':'z','ط':'t','ظ':'z','ع':'','غ':'gh','ف':'f','ق':'k','ک':'k','ك':'k','گ':'g','ل':'l','م':'m','ن':'n','ں':'n','و':'w','ہ':'h','ه':'h','ھ':'h','ۂ':'h','ة':'h','ۃ':'h',
      'ء':'','ئ':'','ی':'y','ي':'y','ى':'y','ے':'e','ۓ':'e','أ':'a','إ':'i','ؤ':'w'}
-FINAL_HE='ہهۂة'
+FINAL_HE='ہهۂةۃ'
 def ukeys(w):  # ڑ / ڈ may be typed d or r, and ھ is often not typed (acha = اچھا): index under each
   if ukey(w) is None:return []
   forms={w}
   if any(ch in 'ڑڈ' for ch in w):forms={w.replace('ڑ','د').replace('ڈ','د'),w.replace('ڑ','ر').replace('ڈ','ر')}
   if 'ھ' in w:forms|={f.replace('ھ','') for f in forms}
+  if w[-1:] in ('ة','ۃ'):forms|={f[:-1]+'ت' for f in forms}   # zakat = زکوۃ
   if w.endswith('ں') and len(w)>2:forms|={f[:-1] for f in forms}   # final ں is often not typed (niyato = نیتوں)
   return list({k for k in map(ukey,forms) if k is not None})   # '' = vowel-only words (آئے, اے)
 def ukey(w):
@@ -45,6 +46,7 @@ def variants(w):
     elif ch=='ع':ch_o=[('',0.1),('a',0.1),('i',0.1),('u',0.1)]
     elif ch in 'ڑڈ':ch_o=[('d',0),('r',0)]
     elif ch=='ں' and last and i>1:ch_o=[('n',0),('',0.1)]   # final ں is often not typed
+    elif ch in 'ةۃ' and last and i>0:ch_o=[('t',0.05),('a',0.05),('h',0.1)]
     elif ch in FINAL_HE and last and i>0:ch_o=[('a',0.05),('h',0.1),('',0.2)]
     else:ch_o=[(U2R.get(ch,''),0)]
     opts=[(o+x,p+q) for o,p in opts for x,q in ch_o][:48]
@@ -88,7 +90,9 @@ def score(word,cand):
   fr={'a':'a','e':'i','i':'i','y':'i','o':'u','u':'u'}.get(r[-1:],'c') if r else 'c'
   ends={fe(w[-1])}|({fe(w[-2])} if w[-1]=='ں' and len(w)>2 else set())   # niyato = نیتوں: the typed end may skip ں
   aa=-0.15 if re.sub(r'[^a-z]','',word.lower()).startswith('aa') and w[0]=='آ' else 0   # aaye = آئے, not اے
-  return d+aa+(0.3 if vi!=ui else 0)+(0.3 if fr not in ends else 0)-0.06*min(math.log(n),8)
+  # a long vowel typed double is a letter in Urdu: "sood" is سود, not سعد
+  t=word.lower();lv=sum(0.4 for v,u in (('aa','اآع'),('ee','یيىےۓئ'),('oo','وؤ')) if v in t and not any(c in u for c in w))
+  return d+aa+lv+(0.3 if vi!=ui else 0)+(0.3 if fr not in ends else 0)-0.06*min(math.log(n),8)
 def wlev(a,b):  # vowels cheap, w/y medium, consonants full
   # a = what was typed, b = a spelling of the Urdu word: a typed vowel Urdu does not write is cheap (0.15)
   def da(x):return 0.15 if x in VOW else (0.5 if x in 'wyh' else 1)
@@ -112,23 +116,54 @@ def load_words(path):
     return idx
 
 
-def best(w, idx):
+def best1(w, idx):
     C = idx.get(rkey(w), []) if re.search(r"[A-Za-z]", w) else []
     if not C: return None, 9.0
     c = min(C, key=lambda x: score(w, x))
     return c[0], score(w, c)
 
 
+# letters people mix up when typing (nijaad = نجات, gussa = غصہ, jhooth = جھوٹ, jannah = جنت): another spelling is taken only
+# when it fits clearly better than the word as typed
+MIX = [(r"d$", "t"), (r"t$", "d"), (r"g(?!h)", "gh"), (r"gh", "g"), (r"k(?!h)", "kh"), (r"kh", "k"), (r"th$", "t"), (r"ah$", "at")]
+
+
+def best(w, idx):
+    b, s = best1(w, idx); l = w.lower()
+    if s > 0 and len(l) > 3:
+        for a, z in MIX:
+            if re.search(a, l):
+                b2, s2 = best1(re.sub(a, z, l, count=1), idx)
+                if b2 and s2 + 0.35 < s: b, s = b2, s2 + 0.35
+    return b, s
+
+
+# everyday words too short to tell apart by their letters (us could be اوس, kab could be کعب)
+FIX = {"wo": "وہ", "woh": "وہ", "vo": "وہ", "voh": "وہ", "us": "اس", "is": "اس", "un": "ان", "in": "ان", "kis": "کس", "kab": "کب",
+       "maa": "ماں", "khuda": "خدا", "wudu": "وضو", "tarah": "طرح", "phir": "پھر"}
+# "usne", "iske", "maine" are two Urdu words (اس نے)
+PRO = re.compile(r"^(us|is|jis|kis|un|in|jin|h[au]m|tum|mai?n?|me|aap|unho|inho|jinho)n?(ne|ko|ka|ke|kay|ki|se|me|mein|par)$", re.I)
+
+
+def split_pro(w):
+    m = PRO.match(w)
+    if not m: return w
+    p, q = m[1].lower(), m[2]
+    if p[0] == "m": return "main ne" if q == "ne" and re.match(r"^m(ai|e|ain)n?ne$", w, re.I) else w
+    if p.endswith("ho"): return p + "n ne" if q == "ne" else w
+    return p + " " + q if len(w) == len(p) + len(q) else w
+
+
 def convert(text, idx):
     """word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better"""
-    ws, out, i = text.split(), [], 0
+    ws, out, i = " ".join(map(split_pro, text.split())).split(), [], 0
     while i < len(ws):
         if i + 1 < len(ws) and re.fullmatch(r"[A-Za-z]+", ws[i]) and re.fullmatch(r"[A-Za-z]+", ws[i + 1]):
             j, sj = best(ws[i] + ws[i + 1], idx)
             a, sa = best(ws[i], idx); b, sb = best(ws[i + 1], idx)
             if j and sj < 0.1 and len(rkey(ws[i] + ws[i + 1])) >= 4 and sj < (sa + sb) / 2 + 0.1:
                 out.append(j); i += 2; continue
-        w, _ = best(ws[i], idx); out.append(w or ws[i]); i += 1
+        w = FIX.get(ws[i].lower()) or best(ws[i], idx)[0]; out.append(w or ws[i]); i += 1
     return " ".join(out)
 
 
