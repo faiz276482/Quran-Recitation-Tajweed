@@ -3065,7 +3065,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days, charity and your zakat day.","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app)."]},
+ {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days, charity and your zakat day.","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app). The app cannot change your calendar, so when you delete or change a task that you sent there, it reminds you to do the same in the calendar."]},
  {v:"12.1.1",d:"2026-12-25",pr:48,t:"Another missing masjid added",i:["Mosque Finder: Masjid-e-Umar Farooq (1 Tanti Bagan Road, Kolkata) was missing from the list and is now in it."]},
  {v:"12.1.0",d:"2026-12-25",pr:46,t:"Any minutes for Maghrib, and a missing masjid added",i:["Mosque Finder → Jamāʿat times: for Maghrib you can now choose “Other minutes” and type how many minutes after sunset (0 to 30). It also shows what clock time that is today.","Mosque Finder: Bado Jame Masjid (Tanti Bagh, Kolkata) was missing from the list and is now in it. If yours is missing, tap “Suggest a missing masjid”."]},
  {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The app tells you when it corrected a word (“nijaad” read as نجات), and one tap switches to the other reading.","The Quran search reads Roman Urdu the same way."]},
@@ -4091,6 +4091,7 @@ function dpEv(a){const el=csOpen(a.n,dpEvHTML(a,1));el.classList.add("dpsh");el.
    localStorage "planner" = {n: next id, t: [task], d: {day: {task id: 1 done | 2 let go, f: 1 = the fast of that day}}, f: {mt, wd, yr, nt} (Monday + Thursday fasts, white days, ʿArafah + ʿĀshūrāʾ, reminder the evening before), sg: sunnah suggestions on (sunnah.js), no: {fast: day until which “Not now” holds},
      m: {id, n, la, lo} | null (whose jamāʿat times are used), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
    task = {i, n: name, k: "d" deen | "w" duniya, p: part of the day (DP_P), a, z: "HH:MM" or "" (a clock time beats p), r: once | week | month | year | hyear, w: weekdays, s: first day, e: last day or "",
+     c: "g" = Google Calendar was opened for it, a day = it was in the calendar file saved on that day, "" = neither (the app cannot see the calendar, it only reminds: dpCalTell); the planner's own c = {mt, wd, yr}: the same for the fasts,
      x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
 const DP_P=[["pre","Before Fajr"],["fajr","After Fajr"],["sunrise","After sunrise"],["dhuhr","After Dhuhr"],["asr","After ʿAṣr"],["maghrib","After Maghrib"],["isha","After ʿIshāʾ"]];
 const DP_WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
@@ -4100,8 +4101,8 @@ function dpAdd(ds,n){const d=dpD(ds);d.setDate(d.getDate()+n);return khDate(d)}
 /* only the expected shapes pass: the data can come from a backup file */
 function dpGet(){const x=store.get("planner")||{},T=Array.isArray(x.t)?x.t:[],D=v=>/^\d{4}-\d\d-\d\d$/.test(v),H=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:"",I=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,f=x.f||{},m=x.m;
   const t=T.filter(t=>t&&Number.isInteger(t.i)&&typeof t.n==="string"&&D(t.s)).map(t=>({i:t.i,n:t.n.slice(0,120),k:t.k==="d"?"d":"w",p:I(t.p,0,6,1),a:H(t.a),z:H(t.a)&&H(t.z)!==H(t.a)?H(t.z):"",r:["week","month","year","hyear"].includes(t.r)?t.r:"once",
-    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1),u:DP_SUN.some(a=>a.id===t.u)?t.u:""}));
-  return {n:Math.max(+x.n||1,...t.map(t=>t.i+1)),t,d:x.d&&typeof x.d==="object"?x.d:{},f:{mt:f.mt?1:0,wd:f.wd?1:0,yr:f.yr?1:0,nt:f.nt?1:0},sg:x.sg===0?0:1,no:Object.fromEntries(["mt","wd","yr"].filter(k=>x.no&&D(x.no[k])).map(k=>[k,x.no[k]])),m:m&&typeof m.id==="string"&&isFinite(m.la)&&isFinite(m.lo)?{id:m.id,n:String(m.n||"Masjid"),la:+m.la,lo:+m.lo}:null,kh:I(x.kh,-1,6,1),hz:I(x.hz,-1,6,6),ask:D(x.ask)?x.ask:""}}
+    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1),u:DP_SUN.some(a=>a.id===t.u)?t.u:"",c:t.c==="g"||D(t.c)?t.c:""}));
+  return {n:Math.max(+x.n||1,...t.map(t=>t.i+1)),t,d:x.d&&typeof x.d==="object"?x.d:{},f:{mt:f.mt?1:0,wd:f.wd?1:0,yr:f.yr?1:0,nt:f.nt?1:0},sg:x.sg===0?0:1,c:Object.fromEntries(["mt","wd","yr"].filter(k=>x.c&&(x.c[k]==="g"||D(x.c[k]))).map(k=>[k,x.c[k]])),no:Object.fromEntries(["mt","wd","yr"].filter(k=>x.no&&D(x.no[k])).map(k=>[k,x.no[k]])),m:m&&typeof m.id==="string"&&isFinite(m.la)&&isFinite(m.lo)?{id:m.id,n:String(m.n||"Masjid"),la:+m.la,lo:+m.lo}:null,kh:I(x.kh,-1,6,1),hz:I(x.hz,-1,6,6),ask:D(x.ask)?x.ask:""}}
 function dpSave(X){const old=dpAdd(dpToday(),-400);for(const d in X.d)if(d<old||!Object.keys(X.d[d]).length)delete X.d[d];store.set("planner",X);try{ntArm()}catch(e){}}
 function dpMark(X,ds,id,v){const o=X.d[ds]=X.d[ds]||{};if(v)o[id]=v;else delete o[id]}
 
@@ -4149,7 +4150,7 @@ function dpFree(D,p){let at=D.T.B[p],n=0;for(const x of D.L[p])if(x.hi>=0){n+=Ma
 function dpLeft(X){const td=dpToday(),o=[];for(const t of X.t){if(dpOn(t,td))continue;const v=ds=>(X.d[ds]||{})[t.i];
     if(t.r==="once"){if(t.s<td&&!v(t.s))o.push({t,ds:t.s});continue}
     for(let i=1;i<=7;i++){const ds=dpAdd(td,-i);if(dpOn(t,ds)){if(!v(ds))o.push({t,ds});break}}}return o}
-function dpMove(X,t,ds){const td=dpToday();if(t.r==="once"){t.s=td;return}dpMark(X,ds,t.i,2);X.t.push({...t,i:X.n++,r:"once",s:td,e:"",x:[],w:[]})}
+function dpMove(X,t,ds){const td=dpToday();if(t.r==="once"){t.s=td;return}dpMark(X,ds,t.i,2);X.t.push({...t,i:X.n++,r:"once",s:td,e:"",x:[],w:[],c:""})}
 
 /* — 🔔 reminders: the lines ntPlan asks for (reminders.js); off = 0 today, 1 tomorrow — */
 const dpKey=(t,ds)=>"pl"+t.i+"_"+ds;
@@ -4170,14 +4171,18 @@ function dpGoogle(o){const q=new URLSearchParams({action:"TEMPLATE",text:o.n,dat
 function dpGTask(X,t,ds){const T=dpTimes(X,ds),[a,z]=dpSpan(T,t);return dpGoogle({n:t.n,a:dpC(ds,a),z:dpC(ds,z),tz:nzPlace().tz||nzTZ(),rule:dpRule(t),d:(t.a?"":DP_P[t.p][1]+" on this day. ")+"Planned with Quran Tajweed Reader."})}
 function dpGFast(ds){return dpGoogle({n:"Fast (Monday and Thursday)",a:ds.replace(/-/g,""),z:dpAdd(ds,1).replace(/-/g,""),rule:"FREQ=WEEKLY;BYDAY=MO,TH",d:"Not on the ʿĪd days or the days of tashrīq. Planned with Quran Tajweed Reader."})}
 /* the calendar file: every single day of the next `days` days with its own time, so “after Maghrib” is right on each of them */
-function dpICS(X,days,only){const E=[],td=dpToday(),esc=s=>s.replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g,"\\n"),now=dpU(Date.now()),ev=(id,n,from,more="")=>E.push("BEGIN:VEVENT","UID:"+id+"@quran-tajweed-reader","DTSTAMP:"+now,...from,"SUMMARY:"+esc(n),...(more?[more]:[]),"END:VEVENT");
+function dpICS(X,days,only){const E=[],I=new Set(),td=dpToday(),esc=s=>s.replace(/[\\;,]/g,"\\$&").replace(/\r?\n/g,"\\n"),now=dpU(Date.now()),ev=(id,n,from,more="")=>E.push("BEGIN:VEVENT","UID:"+id+"@quran-tajweed-reader","DTSTAMP:"+now,...from,"SUMMARY:"+esc(n),...(more?[more]:[]),"END:VEVENT");
   for(let i=0;i<days;i++){const ds=dpAdd(td,i),d=dpD(ds),H=hjOf(d),T=dpTimes(X,ds);
-    for(const t of only&&only!=="f"?X.t.filter(t=>t.i===only):only?[]:X.t){if(!dpOn(t,ds,d,H)||(X.d[ds]||{})[t.i])continue;const [a,z]=dpSpan(T,t);
+    for(const t of only&&only!=="f"?X.t.filter(t=>t.i===only):only?[]:X.t){if(!dpOn(t,ds,d,H)||(X.d[ds]||{})[t.i])continue;const [a,z]=dpSpan(T,t);I.add(t.i);
       ev(t.i+"-"+ds,t.n,["DTSTART:"+dpU(T.abs(a)),"DTEND:"+dpU(T.abs(z))],t.r2>=0?`BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc(t.n)}\r\nTRIGGER:-PT${t.a?t.r2:0}M\r\nEND:VALARM`:"")}
     const f=only&&only!=="f"?"":dpFast(X,ds,d,H);if(f)ev("fast-"+ds,"Fast: "+f,["DTSTART;VALUE=DATE:"+ds.replace(/-/g,""),"DTEND;VALUE=DATE:"+dpAdd(ds,1).replace(/-/g,"")])}
   /* a line holds at most 75 bytes */
   const fold1=l=>{let o="",n=0;for(const c of l){const b=new Blob([c]).size;if(c==="\n")n=-1;else if(n+b>73){o+="\r\n ";n=1}o+=c;n+=b}return o};
-  return {n:E.filter(x=>x==="BEGIN:VEVENT").length,s:["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Quran Tajweed Reader//Planner//EN",...E.map(fold1),"END:VCALENDAR",""].join("\r\n")}}
+  return {i:[...I],n:E.filter(x=>x==="BEGIN:VEVENT").length,s:["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Quran Tajweed Reader//Planner//EN",...E.map(fold1),"END:VCALENDAR",""].join("\r\n")}}
+/* is a copy still in a calendar? 2 = perhaps in Google's, 1 = perhaps in a calendar file (it holds 30 days), 0 = no */
+function dpInCal(c){return c==="g"?2:c&&dpAdd(c,30)>dpToday()?1:0}
+/* the next day of a task from today on (its first day if there is none) */
+function dpNext(t){let ds=t.s;const td=dpToday();if(t.r==="once"||ds>=td)return ds;for(let i=0;i<800;i++){const d=dpAdd(td,i);if(dpOn(t,d))return d}return ds}
 /* 🗓️ Deen & Duniya planner, the screens (#planner): Day, Month, task form, leftovers, calendar, settings. The working part is planner.js. */
 const DP={day:"",tab:"day",mon:"",F:null};
 const dpTag=k=>`<span class="dpk${k==="d"?" dpkd":""}">${k==="d"?"Deen":"Duniya"}</span>`,dpSay=(ds,o)=>dpD(ds).toLocaleDateString([],o||{weekday:"long",day:"numeric",month:"long"}),dpDur=n=>n>=60?Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":""):n+" min";
@@ -4250,7 +4255,7 @@ function dpSugPick(F,id){if(id==="f"||F.sg===id){if(F.sg===id&&F.u){F.u="";F.n="
   const a=DP_SUN.find(a=>a.id===id),C=ntCfg();F.sg=F.u=id;F.n=a.n;F.k="d";F.r="week";F.w=a.wd?(a.p.includes(F.p)&&a.wd.includes(dpD(F.s).getDay())?a.wd:a.wd2).slice():[0,1,2,3,4,5,6];F.some=!!a.wd;F.r2=C.on&&ntOK()?0:-1}
 
 /* — the form: a new task, or t to change; only = the one day that is changed out of a repeating task — */
-function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",sg:"",...o};DP.F.w=DP.F.w.slice();
+function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",c:"",sg:"",...o};DP.F.w=DP.F.w.slice();
   const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");el.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))el.remove()});dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
 function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),F.s),a=mfHM(F.a),z=mfHM(F.z),p=a!=null?dpPart(T,a):F.p,H=hjOf(dpD(F.s)),nm=q=>q===3?attName(1,T.d):DP_P[q][1].replace("After ","");
   const sp=q=>q===0?"Until "+mfClock(T.S[1]):q===6?"From "+mfClock(T.B[6]):mfClock(T.B[q])+" to "+mfClock(T.end(q));
@@ -4270,15 +4275,16 @@ function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),
    ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also add the task to your calendar.</p>`:""}
    <p class="small khbad" id="dpFM" role="alert"></p>
    <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`;B.querySelectorAll(".dpev").forEach(refLinks)}
-function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
+function dpFSave(cal){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
   if(!F.n){say("Write what you want to do.");$("dpN").focus();return null}
   if(F.r==="week"&&!F.w.length){say("Choose at least one day.");return null}
   if(F.z===F.a)F.z="";
-  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u};
+  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u,c:F.only?"":F.c},was=X.t.find(q=>q.i===F.i);
   if(F.only){const o=X.t.find(q=>q.i===F.i);if(o)o.x.push(F.only);t.i=0;t.r="once";t.w=[];t.s=F.only;t.e="";t.x=[]}
   if(t.r==="week"){let g=0;while(!t.w.includes(dpD(t.s).getDay())&&g++<7)t.s=dpAdd(t.s,1)}   /* the first day is a real one */
   const at=X.t.findIndex(q=>q.i===t.i);if(t.i&&at>=0)X.t[at]=t;else{t.i=X.n++;X.t.push(t)}
-  dpSave(X);$("csSheet").remove();DP.F=null;if(t.r==="once")DP.day=t.s;dpDraw();return t}
+  dpSave(X);$("csSheet").remove();const only=F.only;DP.F=null;if(t.r==="once")DP.day=t.s;dpDraw();
+  if(was&&cal&&dpInCal(was.c))dpCalTell(was,only||dpNext(was),only?"only":"again");else if(was&&(only||["n","a","z","p","r","s"].some(k=>was[k]!==t[k])||was.w.join()!==t.w.join()))dpCalTell(was,only||dpNext(was),only?"only":"edit");return t}
 /* a reminder needs the phone's permission once */
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
@@ -4299,15 +4305,26 @@ function dpMenu(id,ds){const t=dpGet().t.find(t=>t.i===id);if(!t)return;const re
   const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const X=dpGet(),q=X.t.find(x=>x.i===id),m=b.dataset.m;el.remove();if(!q)return;
     if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
-    else if(m==="skip"||m==="tom"){if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".")}
-    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;if(rep&&ds>Y.t[i].s)Y.t[i].e=dpAdd(ds,-1);else Y.t.splice(i,1);dpSave(Y);dpDraw()})})}
+    else if(m==="skip"||m==="tom"){const was={...q};if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".");dpCalTell(was,ds,m)}
+    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;const was={...Y.t[i]};if(rep&&ds>was.s){Y.t[i].e=dpAdd(ds,-1);Y.t[i].c=""}else Y.t.splice(i,1);dpSave(Y);dpDraw();dpCalTell(was,ds,"del")})})}
+/* the app cannot see or change a calendar: after a change here, say what to do there. t = the task as it was (or {n, r, c, s} for a fast), ds = the day it is about, how = del | skip | only | tom | edit | again (changed and sent once more) */
+function dpCalTell(t,ds,how){const k=dpInCal(t.c);if(!k||ds<dpToday()&&t.r==="once")return;const g=k===2,rep=t.r!=="once"&&t.r!=="hyear",one=how==="skip"||how==="only",again=how==="again",del=how==="del"||one||again;
+  const pick=!rep||!g?"":one?", and choose “This event”":how==="del"&&ds>t.s?", and choose “This and following events”":", and choose “All events”";
+  const el=csOpen("Also in your calendar?",`<p style="margin:0 0 8px"><b>${escH(t.n)}</b> ${again?"goes to your calendar once more, so the old one may be there too.":`is ${how==="del"?"removed":how==="skip"?"skipped":"changed"} only in this app.`} ${again?"":g?"You opened Google Calendar for it: if you saved it there, it is still there as it was, and Google goes on reminding you.":"It was in the calendar file you saved: if you put that file in your calendar, it is still there as it was."}</p>
+   <p style="margin:0 0 10px">In your calendar, tap ${again?"the old one":"it"} and ${del?"delete":"change"} it${pick}.${how==="only"?" Then add the changed one: ⋯ → Add to calendar.":""}</p>
+   ${g?`<a class="khopen" href="https://calendar.google.com/calendar/r/day/${ds.split("-").map(Number).join("/")}" target="_blank" rel="noopener noreferrer">📅 Open Google Calendar on ${escH(dpSay(ds,{weekday:"short",day:"numeric",month:"short"}))}</a>`:""}
+   ${how!=="del"&&!again?`<button type="button" class="khline" data-nocal>It is not in my calendar</button>`:""}`);el.classList.add("ask","dpsh");
+  const b=el.querySelector("[data-nocal]");if(b)b.onclick=()=>{const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c="";dpSave(X)}el.remove()}}
 
 /* — 📅 — t = a task, "mt" / "wd" = the fasts, null = everything — */
-function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0;
+function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0,had=task?t.c:t?X.c[t]:"";
   const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t?DP_FAST[t].n:"Everything in the planner"}</b></p>
-   ${g?`<a class="khopen" href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
-   <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar.</p>`);
-  el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
+   ${dpInCal(had)===2?`<p class="small">You already opened Google Calendar for this. If you saved it there, adding it again makes a second one.</p>`:""}
+   ${g?`<a class="khopen" data-gc href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
+   <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar; the app reminds you to change it there too.</p>`);
+  const mark=fn=>{const Y=dpGet();fn(Y);dpSave(Y)},gc=el.querySelector("[data-gc]");if(gc)gc.addEventListener("click",()=>mark(Y=>{const q=task&&Y.t.find(q=>q.i===t.i);if(q)q.c="g";else if(!task)Y.c[t]="g"}));
+  el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");
+    mark(Y=>{const td=dpToday();for(const q of Y.t)if(r.i.includes(q.i)&&q.c!=="g")q.c=td;if(!task)for(const k in DP_FAST)if(Y.f[k]&&Y.c[k]!=="g")Y.c[k]=td});audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
 
 /* — ⚙ — */
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
@@ -4330,7 +4347,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
     if(D.fs)dpSugPick(F,D.fs);else if(D.ffast){const X=dpGet();X.f[D.ffast]=1;dpSave(X);F.sg="";dpDraw();audNote("✓ Added: "+DP_FAST[D.ffast].n+".")}else if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
     else if(D.fw){const w=+D.fw;F.w=F.w.includes(w)?F.w.filter(x=>x!==w):[...F.w,w];F.some=true}else if(D.f==="noclock")F.a=F.z="";
     else if(D.f==="after"){F.p=dpPrays(dpTimes(dpGet(),F.s),mfHM(F.a));F.a=F.z=""}
-    else{const t=dpFSave();if(!t)return;if(D.f==="gcal"){let ds=t.s;const td=dpToday();if(t.r!=="once"&&ds<td)for(let i=0;i<800&&!(ds>=td&&dpOn(t,ds));i++)ds=dpAdd(ds,1);window.open(dpGTask(dpGet(),t,ds),"_blank","noopener")}else audNote("✓ Saved.");return}
+    else{const t=dpFSave(D.f==="gcal");if(!t)return;if(D.f==="gcal"){const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c="g";dpSave(X)}window.open(dpGTask(X,t,dpNext(t)),"_blank","noopener")}else audNote("✓ Saved.");return}
     dpFDraw();return}
   if(b=q("[data-dphs]")){HSS.text=b.dataset.dphs;HSS.res=null;const s=$("csSheet"),to="#hadith-search";if(s)s.remove();RB.push({from:location.hash,to,y:scrollY,open:[],label:"Deen & Duniya"});location.hash=to;return}
   if(!$("dpBody")&&!q("[data-dp=calall]"))return;
@@ -4345,7 +4362,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
   if(b=q("[data-dpcal]")){dpCal(b.dataset.dpcal);return}
   if(b=q("[data-dpq]")){const k=b.dataset.dpq,X=dpGet();
     if(k==="give"||k==="zakat"){const s=DP.day<dpToday()?dpToday():DP.day;dpForm(k==="give"?{n:"Give charity",k:"d",r:"week",w:[5],s}:{n:"Zakat day",k:"d",r:"hyear",s});return}
-    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();return}
+    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();const c=Y.f[k]&&Y.c[k];Y.f[k]=Y.f[k]?0:1;if(c)delete Y.c[k];if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();if(c){let ds=dpToday();for(let i=0;i<400&&!dpFast({f:{[k]:1}},ds);i++)ds=dpAdd(ds,1);dpCalTell({n:DP_FAST[k].n,r:"week",s:ds,c},ds,"del")}return}
   if(!(b=q("[data-dp]")))return;const k=b.dataset.dp;
   if(k==="retry"){renderPlanner();return}if(k==="set"){dpSet();return}if(k==="left"){dpLeftOpen();return}if(k==="calall"){dpCal(null);return}
   if(k==="day"||k==="month"){DP.tab=k;DP.mon=""}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();

@@ -70,7 +70,7 @@ function dpSugPick(F,id){if(id==="f"||F.sg===id){if(F.sg===id&&F.u){F.u="";F.n="
   const a=DP_SUN.find(a=>a.id===id),C=ntCfg();F.sg=F.u=id;F.n=a.n;F.k="d";F.r="week";F.w=a.wd?(a.p.includes(F.p)&&a.wd.includes(dpD(F.s).getDay())?a.wd:a.wd2).slice():[0,1,2,3,4,5,6];F.some=!!a.wd;F.r2=C.on&&ntOK()?0:-1}
 
 /* — the form: a new task, or t to change; only = the one day that is changed out of a repeating task — */
-function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",sg:"",...o};DP.F.w=DP.F.w.slice();
+function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",c:"",sg:"",...o};DP.F.w=DP.F.w.slice();
   const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");el.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))el.remove()});dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
 function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),F.s),a=mfHM(F.a),z=mfHM(F.z),p=a!=null?dpPart(T,a):F.p,H=hjOf(dpD(F.s)),nm=q=>q===3?attName(1,T.d):DP_P[q][1].replace("After ","");
   const sp=q=>q===0?"Until "+mfClock(T.S[1]):q===6?"From "+mfClock(T.B[6]):mfClock(T.B[q])+" to "+mfClock(T.end(q));
@@ -90,15 +90,16 @@ function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),
    ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also add the task to your calendar.</p>`:""}
    <p class="small khbad" id="dpFM" role="alert"></p>
    <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`;B.querySelectorAll(".dpev").forEach(refLinks)}
-function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
+function dpFSave(cal){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
   if(!F.n){say("Write what you want to do.");$("dpN").focus();return null}
   if(F.r==="week"&&!F.w.length){say("Choose at least one day.");return null}
   if(F.z===F.a)F.z="";
-  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u};
+  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u,c:F.only?"":F.c},was=X.t.find(q=>q.i===F.i);
   if(F.only){const o=X.t.find(q=>q.i===F.i);if(o)o.x.push(F.only);t.i=0;t.r="once";t.w=[];t.s=F.only;t.e="";t.x=[]}
   if(t.r==="week"){let g=0;while(!t.w.includes(dpD(t.s).getDay())&&g++<7)t.s=dpAdd(t.s,1)}   /* the first day is a real one */
   const at=X.t.findIndex(q=>q.i===t.i);if(t.i&&at>=0)X.t[at]=t;else{t.i=X.n++;X.t.push(t)}
-  dpSave(X);$("csSheet").remove();DP.F=null;if(t.r==="once")DP.day=t.s;dpDraw();return t}
+  dpSave(X);$("csSheet").remove();const only=F.only;DP.F=null;if(t.r==="once")DP.day=t.s;dpDraw();
+  if(was&&cal&&dpInCal(was.c))dpCalTell(was,only||dpNext(was),only?"only":"again");else if(was&&(only||["n","a","z","p","r","s"].some(k=>was[k]!==t[k])||was.w.join()!==t.w.join()))dpCalTell(was,only||dpNext(was),only?"only":"edit");return t}
 /* a reminder needs the phone's permission once */
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
@@ -119,15 +120,26 @@ function dpMenu(id,ds){const t=dpGet().t.find(t=>t.i===id);if(!t)return;const re
   const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const X=dpGet(),q=X.t.find(x=>x.i===id),m=b.dataset.m;el.remove();if(!q)return;
     if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
-    else if(m==="skip"||m==="tom"){if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".")}
-    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;if(rep&&ds>Y.t[i].s)Y.t[i].e=dpAdd(ds,-1);else Y.t.splice(i,1);dpSave(Y);dpDraw()})})}
+    else if(m==="skip"||m==="tom"){const was={...q};if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".");dpCalTell(was,ds,m)}
+    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;const was={...Y.t[i]};if(rep&&ds>was.s){Y.t[i].e=dpAdd(ds,-1);Y.t[i].c=""}else Y.t.splice(i,1);dpSave(Y);dpDraw();dpCalTell(was,ds,"del")})})}
+/* the app cannot see or change a calendar: after a change here, say what to do there. t = the task as it was (or {n, r, c, s} for a fast), ds = the day it is about, how = del | skip | only | tom | edit | again (changed and sent once more) */
+function dpCalTell(t,ds,how){const k=dpInCal(t.c);if(!k||ds<dpToday()&&t.r==="once")return;const g=k===2,rep=t.r!=="once"&&t.r!=="hyear",one=how==="skip"||how==="only",again=how==="again",del=how==="del"||one||again;
+  const pick=!rep||!g?"":one?", and choose “This event”":how==="del"&&ds>t.s?", and choose “This and following events”":", and choose “All events”";
+  const el=csOpen("Also in your calendar?",`<p style="margin:0 0 8px"><b>${escH(t.n)}</b> ${again?"goes to your calendar once more, so the old one may be there too.":`is ${how==="del"?"removed":how==="skip"?"skipped":"changed"} only in this app.`} ${again?"":g?"You opened Google Calendar for it: if you saved it there, it is still there as it was, and Google goes on reminding you.":"It was in the calendar file you saved: if you put that file in your calendar, it is still there as it was."}</p>
+   <p style="margin:0 0 10px">In your calendar, tap ${again?"the old one":"it"} and ${del?"delete":"change"} it${pick}.${how==="only"?" Then add the changed one: ⋯ → Add to calendar.":""}</p>
+   ${g?`<a class="khopen" href="https://calendar.google.com/calendar/r/day/${ds.split("-").map(Number).join("/")}" target="_blank" rel="noopener noreferrer">📅 Open Google Calendar on ${escH(dpSay(ds,{weekday:"short",day:"numeric",month:"short"}))}</a>`:""}
+   ${how!=="del"&&!again?`<button type="button" class="khline" data-nocal>It is not in my calendar</button>`:""}`);el.classList.add("ask","dpsh");
+  const b=el.querySelector("[data-nocal]");if(b)b.onclick=()=>{const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c="";dpSave(X)}el.remove()}}
 
 /* — 📅 — t = a task, "mt" / "wd" = the fasts, null = everything — */
-function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0;
+function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0,had=task?t.c:t?X.c[t]:"";
   const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t?DP_FAST[t].n:"Everything in the planner"}</b></p>
-   ${g?`<a class="khopen" href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
-   <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar.</p>`);
-  el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
+   ${dpInCal(had)===2?`<p class="small">You already opened Google Calendar for this. If you saved it there, adding it again makes a second one.</p>`:""}
+   ${g?`<a class="khopen" data-gc href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
+   <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar; the app reminds you to change it there too.</p>`);
+  const mark=fn=>{const Y=dpGet();fn(Y);dpSave(Y)},gc=el.querySelector("[data-gc]");if(gc)gc.addEventListener("click",()=>mark(Y=>{const q=task&&Y.t.find(q=>q.i===t.i);if(q)q.c="g";else if(!task)Y.c[t]="g"}));
+  el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");
+    mark(Y=>{const td=dpToday();for(const q of Y.t)if(r.i.includes(q.i)&&q.c!=="g")q.c=td;if(!task)for(const k in DP_FAST)if(Y.f[k]&&Y.c[k]!=="g")Y.c[k]=td});audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
 
 /* — ⚙ — */
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
@@ -150,7 +162,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
     if(D.fs)dpSugPick(F,D.fs);else if(D.ffast){const X=dpGet();X.f[D.ffast]=1;dpSave(X);F.sg="";dpDraw();audNote("✓ Added: "+DP_FAST[D.ffast].n+".")}else if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
     else if(D.fw){const w=+D.fw;F.w=F.w.includes(w)?F.w.filter(x=>x!==w):[...F.w,w];F.some=true}else if(D.f==="noclock")F.a=F.z="";
     else if(D.f==="after"){F.p=dpPrays(dpTimes(dpGet(),F.s),mfHM(F.a));F.a=F.z=""}
-    else{const t=dpFSave();if(!t)return;if(D.f==="gcal"){let ds=t.s;const td=dpToday();if(t.r!=="once"&&ds<td)for(let i=0;i<800&&!(ds>=td&&dpOn(t,ds));i++)ds=dpAdd(ds,1);window.open(dpGTask(dpGet(),t,ds),"_blank","noopener")}else audNote("✓ Saved.");return}
+    else{const t=dpFSave(D.f==="gcal");if(!t)return;if(D.f==="gcal"){const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c="g";dpSave(X)}window.open(dpGTask(X,t,dpNext(t)),"_blank","noopener")}else audNote("✓ Saved.");return}
     dpFDraw();return}
   if(b=q("[data-dphs]")){HSS.text=b.dataset.dphs;HSS.res=null;const s=$("csSheet"),to="#hadith-search";if(s)s.remove();RB.push({from:location.hash,to,y:scrollY,open:[],label:"Deen & Duniya"});location.hash=to;return}
   if(!$("dpBody")&&!q("[data-dp=calall]"))return;
@@ -165,7 +177,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
   if(b=q("[data-dpcal]")){dpCal(b.dataset.dpcal);return}
   if(b=q("[data-dpq]")){const k=b.dataset.dpq,X=dpGet();
     if(k==="give"||k==="zakat"){const s=DP.day<dpToday()?dpToday():DP.day;dpForm(k==="give"?{n:"Give charity",k:"d",r:"week",w:[5],s}:{n:"Zakat day",k:"d",r:"hyear",s});return}
-    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();return}
+    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();const c=Y.f[k]&&Y.c[k];Y.f[k]=Y.f[k]?0:1;if(c)delete Y.c[k];if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();if(c){let ds=dpToday();for(let i=0;i<400&&!dpFast({f:{[k]:1}},ds);i++)ds=dpAdd(ds,1);dpCalTell({n:DP_FAST[k].n,r:"week",s:ds,c},ds,"del")}return}
   if(!(b=q("[data-dp]")))return;const k=b.dataset.dp;
   if(k==="retry"){renderPlanner();return}if(k==="set"){dpSet();return}if(k==="left"){dpLeftOpen();return}if(k==="calall"){dpCal(null);return}
   if(k==="day"||k==="month"){DP.tab=k;DP.mon=""}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();
