@@ -3065,7 +3065,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days, charity and your zakat day.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app)."]},
+ {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days, charity and your zakat day.","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app)."]},
  {v:"12.1.1",d:"2026-12-25",pr:48,t:"Another missing masjid added",i:["Mosque Finder: Masjid-e-Umar Farooq (1 Tanti Bagan Road, Kolkata) was missing from the list and is now in it."]},
  {v:"12.1.0",d:"2026-12-25",pr:46,t:"Any minutes for Maghrib, and a missing masjid added",i:["Mosque Finder → Jamāʿat times: for Maghrib you can now choose “Other minutes” and type how many minutes after sunset (0 to 30). It also shows what clock time that is today.","Mosque Finder: Bado Jame Masjid (Tanti Bagh, Kolkata) was missing from the list and is now in it. If yours is missing, tap “Suggest a missing masjid”."]},
  {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The app tells you when it corrected a word (“nijaad” read as نجات), and one tap switches to the other reading.","The Quran search reads Roman Urdu the same way."]},
@@ -4033,11 +4033,65 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
+/* 🌱 Sunnah suggestions of the planner (owner, 2026-12-25): while a task is added, the form offers the sunnah acts of that part of the day, once each, never pushed; the Day page mentions tomorrow's sunnah fast.
+   Owner's rules: Salafi rulings only, and every hadith is one of this app's own (checked against the data, with al-Albānī's and Zubair ʿAlī Zaʾī's gradings). Where the scholars differ, both are named.
+   An act: p = parts of the day (DP_P), wd = weekday(s) it belongs to (p2 / wd2: a second window), why = one line, ev = evidence, sch = the scholars, href = open it in the app, hs = words for the app's hadith search.
+   Add an act only with a ṣaḥīḥ / ḥasan hadith AND a Salafi scholar's answer that was opened and read. Acts without both are not offered (so no set fast or prayer for Rajab or mid-Shaʿbān, no Yā-Sīn or al-Wāqiʿah for a set benefit). */
+const DP_IQ=(n,t="")=>`<a href="https://islamqa.info/en/answers/${n}" target="_blank" rel="noopener">IslamQA ${n} ↗</a>${t}`;
+const DP_SUN=[
+ {id:"tahajjud",p:[0],n:"Pray tahajjud",why:"In the last third of the night Allah answers those who call on Him.",
+  ev:"In the last third of every night our Lord asks who is calling on Him, so that He may answer (al-Bukhārī 1145). The best prayer after the obligatory ones is prayer at night (Muslim 1163). Even a little, kept up (al-Bukhārī 6465).",
+  sch:()=>`The end of the night is the best time; pray two by two and end with witr (${DP_IQ(216236)}).`,href:"#dua-s-tahajjud",ht:"Tahajjud duʿāʾ",hs:"night prayer in the last third of the night"},
+ {id:"sitfajr",p:[1],n:"Dhikr until sunrise, then two rakʿahs",why:"The Prophet ﷺ used to sit in his place after Fajr until the sun had risen.",
+  ev:"He ﷺ sat where he had prayed until sunrise (an-Nasāʾī 1357: ṣaḥīḥ per al-Albānī and Zubair ʿAlī Zaʾī; Muslim 670). Pray the two rakʿahs about 15–20 minutes after sunrise.",
+  sch:()=>`<b>Scholars differ</b> on the reward “like Ḥajj and ʿUmrah” (at-Tirmidhī 586): ḥasan per al-Albānī, ḥasan through its other chains per Ibn Bāz (Fatāwā 25/171); ḍaʿīf per Zubair ʿAlī Zaʾī, and Ibn ʿUthaymīn said many scholars call it weak (${DP_IQ(95782)}).`,hs:"sitting after Fajr remembering Allah until sunrise"},
+ {id:"morning",p:[1],n:"Morning adhkār",why:"“And exalt Him morning and afternoon” (al-Aḥzāb 33:42).",
+  ev:"The command to remember Allah much, morning and afternoon: al-Aḥzāb 33:41–42. Each dhikr in the app’s Morning section has its own hadith and grading.",
+  sch:()=>`They have a set time: from Fajr; the scholars differ on its exact end, and later in the morning is accepted if missed (${DP_IQ(22765)}).`,href:"#dua-s-morning",ht:"Morning adhkār",hs:"what to say in the morning"},
+ {id:"duha",p:[2],n:"Pray Ḍuḥā",why:"Two rakʿahs count as charity for every joint of the body.",
+  ev:"A charity is due each morning for every joint, and two rakʿahs of Ḍuḥā are enough for it (Muslim 720). The Prophet ﷺ advised Abū Hurayrah to pray it (al-Bukhārī 1178).",
+  sch:()=>`A confirmed sunnah: Ibn Bāz (Majmūʿ al-Fatāwā 11/389; ${DP_IQ(145070)}). Its time is from about a quarter of an hour after sunrise until ten minutes before Dhuhr: Ibn ʿUthaymīn (ash-Sharḥ al-Mumtiʿ 4/122; ${DP_IQ(22389)}).`,hs:"Duha prayer two rakahs charity for every joint"},
+ {id:"kahf",p:[1,2,3,4],wd:[5],p2:[5,6],wd2:[4],n:"Read Sūrat al-Kahf",why:"Read on Friday or the night before it; scholars differ on the hadith.",
+  ev:"Its first ten āyāt, learnt by heart, protect from the Dajjāl (Muslim 809). The hadith of light “from one Friday to the next” is not in this app’s hadith data.",
+  sch:()=>`<b>Scholars differ:</b> al-Albānī graded the Friday hadith ṣaḥīḥ (Ṣaḥīḥ al-Jāmiʿ 6471), and IslamQA says its reports support one another; its time is from sunset on Thursday to sunset on Friday (${DP_IQ(10700)}, ${DP_IQ(127699)}). Shaykh ʿAbdullāh al-Fawzān: naming Friday is not established from the Prophet ﷺ, only from a Companion; reading it is good, but not a duty.`,href:"#surah-18",ht:"Al-Kahf",hs:"surah al-Kahf protection from Dajjal"},
+ {id:"rawatib",p:[3],n:"Sunnah of Dhuhr: 4 before, 2 after",why:"Part of the twelve rakʿahs a day for which a house is built in Paradise.",nwd:[5],
+  ev:"Twelve rakʿahs a day: four before Dhuhr and two after it, two after Maghrib, two after ʿIshāʾ, two before Fajr (at-Tirmidhī 415: ṣaḥīḥ per al-Albānī and Zubair ʿAlī Zaʾī; Muslim 728).",
+  sch:()=>`The regular sunnah prayers are twelve rakʿahs: Ibn Bāz (${DP_IQ(175137)}).`,hs:"twelve rakahs of sunnah a house in Paradise"},
+ {id:"evening",p:[4],n:"Evening adhkār",why:"“And exalt Him morning and afternoon” (al-Aḥzāb 33:42).",
+  ev:"The command to remember Allah much, morning and afternoon: al-Aḥzāb 33:41–42. Each dhikr in the app’s Evening section has its own hadith and grading.",
+  sch:()=>`Best between ʿAṣr and Maghrib; if missed, until a third of the night has passed (${DP_IQ(22765)}).`,href:"#dua-s-evening",ht:"Evening adhkār",hs:"what to say in the evening"},
+ {id:"baqarah",p:[5],n:"Read from Sūrat al-Baqarah at home",why:"Shayṭān runs away from a house in which it is recited.",
+  ev:"Do not make your houses graveyards: Shayṭān runs away from a house in which it is recited (Muslim 780). It and Āl ʿImrān come on the Day of Resurrection for those who recited them (Muslim 804). No hadith here ties it to Maghrib: read it whenever you are at home.",
+  sch:()=>`Read it yourself, aloud or quietly; a recording does not take the place of reading (${DP_IQ(69963)}, with Ibn ʿUthaymīn’s answer). “Three days” is only in a weak hadith (${DP_IQ(243279)}).`,href:"#surah-2",ht:"Al-Baqarah",hs:"surah al-Baqarah in the house Satan runs away"},
+ {id:"mulk",p:[6],n:"Read Sūrat al-Mulk",why:"Thirty āyāt that intercede for the one who reads them until he is forgiven.",
+  ev:"at-Tirmidhī 2891: ḥasan per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī. That the Prophet ﷺ did not sleep until he had read as-Sajdah and al-Mulk (at-Tirmidhī 3404): ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī, so <b>scholars differ</b>.",
+  sch:()=>`Its virtue is for reading it at any time, night or day; reading it at night is good but not a condition (${DP_IQ(191947)}).`,href:"#surah-67",ht:"Al-Mulk",hs:"a surah of thirty verses intercedes until he is forgiven"},
+ {id:"sleep",p:[6],n:"Before sleep: Āyat al-Kursī, end of al-Baqarah, three Quls",why:"A guardian from Allah stays with you until the morning.",
+  ev:"Āyat al-Kursī in bed: a guardian from Allah until morning (al-Bukhārī 2311). The last two āyāt of al-Baqarah at night are enough for you (al-Bukhārī 5009). al-Ikhlāṣ, al-Falaq and an-Nās, blown into the hands and wiped over the body, three times (al-Bukhārī 5017).",
+  sch:()=>`All of these are recommended before sleep (${DP_IQ(72591)}).`,href:"#dua-s-sleep",ht:"Before sleep",hs:"what to recite before sleeping"},
+ {id:"witr",p:[6],n:"Pray witr",why:"The last prayer of your night.",
+  ev:"“Make witr as your last prayer at night” (al-Bukhārī 998). Whoever fears he will not wake up prays it before sleeping; whoever is sure to wake up prays it at the end of the night (Muslim 755).",
+  sch:()=>`Witr is a sunnah and the end of the night prayer: Ibn Bāz (Fatāwā 11/309; ${DP_IQ(52875)}).`,hs:"witr before sleeping if you fear not waking up"}];
+/* the sunnah fasts that can be switched on: k = the flag in planner.f */
+const DP_FAST={
+ mt:{n:"Monday and Thursday fasts",why:"Deeds are presented on Monday and Thursday, and the Prophet ﷺ loved to be fasting then.",ev:"at-Tirmidhī 747: ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī; at-Tirmidhī 745: ṣaḥīḥ per al-Albānī, isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī.",hs:"fasting on Monday and Thursday"},
+ wd:{n:"White days fasts",why:"Three days of each month: the 13th, 14th and 15th.",ev:"at-Tirmidhī 761: ḥasan ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī; an-Nasāʾī 2420: ḥasan per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī. Three days of every month: al-Bukhārī 1178.",hs:"fasting the white days thirteenth fourteenth fifteenth"},
+ yr:{n:"Day of ʿArafah and ʿĀshūrāʾ",why:"ʿArafah: hoped to expiate the year before and the year after. ʿĀshūrāʾ: the year before.",ev:"Muslim 1162. The ninth of Muḥarram with the tenth: Muslim 1134. The Day of ʿArafah is for those who are not on Ḥajj.",hs:"fasting the day of Arafah and Ashura"}};
+const dpFSch=()=>`These fasts are recommended; the ʿĪds and the days of tashrīq are forbidden, and Friday is not to be singled out (${DP_IQ(21979)}).`;
+/* the acts for a part p of the day ds that are not in the plan yet */
+function dpSunFor(X,p,ds){if(!X.sg)return [];const w=dpD(ds).getDay(),td=dpToday(),has=new Set(X.t.filter(t=>t.u&&(!t.e||t.e>=td)&&(t.r!=="once"||t.s>=td)).map(t=>t.u));
+  return DP_SUN.filter(a=>!has.has(a.id)&&!(a.nwd&&a.nwd.includes(w))&&(a.p.includes(p)&&(!a.wd||a.wd.includes(w))||a.p2&&a.p2.includes(p)&&a.wd2.includes(w)))}
+/* a sunnah fast on ds that is not switched on: {k, n} or null; `quiet` also leaves out what the user put off (“Not now”) */
+function dpFastFor(X,ds,quiet){if(!X.sg||dpFast(X,ds))return null;for(const k of ["yr","wd","mt"]){if(quiet&&X.no[k]&&ds<=X.no[k])continue;const n=dpFast({f:{[k]:1}},ds);if(n)return {k,n}}return null}
+/* the last third of the night before Fajr of ds, in minutes */
+function dpThird(X,ds){const m=dpTimes(X,dpAdd(ds,-1)).m.maghrib,f=dpTimes(X,ds).m.fajr;return ((f-(1440-m+f)/3)%1440+1440)%1440}
+function dpEvHTML(a,links){return `<div class="dpsev dpev"><p><b>🌱 ${a.why}</b></p><p class="small"><b>Hadith:</b> ${a.ev}</p><p class="small"><b>Scholars:</b> ${(a.sch||dpFSch)()}</p>${links?`<div class="dpsv">${a.href?`<a class="khline" href="${a.href}" data-csx>Open: ${a.ht}</a>`:""}<button type="button" class="khline" data-dphs="${escH(a.hs)}">🔎 More hadith on this, in the app</button></div>`:""}</div>`}
+function dpEv(a){const el=csOpen(a.n,dpEvHTML(a,1));el.classList.add("dpsh");el.querySelectorAll(".dpev").forEach(refLinks)}
 /* 🗓️ Deen & Duniya planner, the working part (owner, 2026-12-25; screens: planner-page.js). Owner's rule: the day is planned around the five prayers, not the prayers around the day.
-   localStorage "planner" = {n: next id, t: [task], d: {day: {task id: 1 done | 2 let go, f: 1 = the fast of that day}}, f: {mt, wd, nt} (Monday + Thursday fasts, white days, reminder the evening before),
+   localStorage "planner" = {n: next id, t: [task], d: {day: {task id: 1 done | 2 let go, f: 1 = the fast of that day}}, f: {mt, wd, yr, nt} (Monday + Thursday fasts, white days, ʿArafah + ʿĀshūrāʾ, reminder the evening before), sg: sunnah suggestions on (sunnah.js), no: {fast: day until which “Not now” holds},
      m: {id, n, la, lo} | null (whose jamāʿat times are used), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
    task = {i, n: name, k: "d" deen | "w" duniya, p: part of the day (DP_P), a, z: "HH:MM" or "" (a clock time beats p), r: once | week | month | year | hyear, w: weekdays, s: first day, e: last day or "",
-     x: skipped days, r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
+     x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
 const DP_P=[["pre","Before Fajr"],["fajr","After Fajr"],["sunrise","After sunrise"],["dhuhr","After Dhuhr"],["asr","After ʿAṣr"],["maghrib","After Maghrib"],["isha","After ʿIshāʾ"]];
 const DP_WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const dpD=ds=>new Date(ds+"T12:00:00"),dpHM=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
@@ -4046,8 +4100,8 @@ function dpAdd(ds,n){const d=dpD(ds);d.setDate(d.getDate()+n);return khDate(d)}
 /* only the expected shapes pass: the data can come from a backup file */
 function dpGet(){const x=store.get("planner")||{},T=Array.isArray(x.t)?x.t:[],D=v=>/^\d{4}-\d\d-\d\d$/.test(v),H=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:"",I=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,f=x.f||{},m=x.m;
   const t=T.filter(t=>t&&Number.isInteger(t.i)&&typeof t.n==="string"&&D(t.s)).map(t=>({i:t.i,n:t.n.slice(0,120),k:t.k==="d"?"d":"w",p:I(t.p,0,6,1),a:H(t.a),z:H(t.a)&&H(t.z)!==H(t.a)?H(t.z):"",r:["week","month","year","hyear"].includes(t.r)?t.r:"once",
-    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1)}));
-  return {n:Math.max(+x.n||1,...t.map(t=>t.i+1)),t,d:x.d&&typeof x.d==="object"?x.d:{},f:{mt:f.mt?1:0,wd:f.wd?1:0,nt:f.nt?1:0},m:m&&typeof m.id==="string"&&isFinite(m.la)&&isFinite(m.lo)?{id:m.id,n:String(m.n||"Masjid"),la:+m.la,lo:+m.lo}:null,kh:I(x.kh,-1,6,1),hz:I(x.hz,-1,6,6),ask:D(x.ask)?x.ask:""}}
+    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1),u:DP_SUN.some(a=>a.id===t.u)?t.u:""}));
+  return {n:Math.max(+x.n||1,...t.map(t=>t.i+1)),t,d:x.d&&typeof x.d==="object"?x.d:{},f:{mt:f.mt?1:0,wd:f.wd?1:0,yr:f.yr?1:0,nt:f.nt?1:0},sg:x.sg===0?0:1,no:Object.fromEntries(["mt","wd","yr"].filter(k=>x.no&&D(x.no[k])).map(k=>[k,x.no[k]])),m:m&&typeof m.id==="string"&&isFinite(m.la)&&isFinite(m.lo)?{id:m.id,n:String(m.n||"Masjid"),la:+m.la,lo:+m.lo}:null,kh:I(x.kh,-1,6,1),hz:I(x.hz,-1,6,6),ask:D(x.ask)?x.ask:""}}
 function dpSave(X){const old=dpAdd(dpToday(),-400);for(const d in X.d)if(d<old||!Object.keys(X.d[d]).length)delete X.d[d];store.set("planner",X);try{ntArm()}catch(e){}}
 function dpMark(X,ds,id,v){const o=X.d[ds]=X.d[ds]||{};if(v)o[id]=v;else delete o[id]}
 
@@ -4059,6 +4113,7 @@ function dpOn(t,ds,d=dpD(ds),H){if(ds<t.s||t.e&&ds>t.e||t.x.includes(ds))return 
   const h=H||hjOf(d),q=hjOf(s);return !!h.y&&h.m===q.m&&(h.d===q.d||q.d===30&&h.d===29&&hjOf(dpD(dpAdd(ds,1))).d===1)}
 /* the chosen fasts on a day. Never on the two ʿĪds or the days of tashrīq (al-Bukhārī 1990; Abū Dāwūd 2419), and not in Ramaḍān, where the fast is the obligatory one */
 function dpFast(X,ds,d=dpD(ds),H=hjOf(d)){if(H.m===9||H.m===10&&H.d===1||H.m===12&&H.d>=10&&H.d<=13)return "";const w=d.getDay(),o=[];
+  if(X.f.yr){if(H.m===12&&H.d===9)o.push("Day of ʿArafah");if(H.m===1&&(H.d===9||H.d===10))o.push(H.d===9?"The day before ʿĀshūrāʾ":"ʿĀshūrāʾ")}
   if(X.f.mt&&(w===1||w===4))o.push(DP_WD[w]);if(X.f.wd&&H.d>=13&&H.d<=15)o.push("White day");return o.join(" · ")}
 
 /* — the times of a day, in minutes after midnight on the place's clock. S = where each part starts, B = where it is free (after the jamāʿat, if a masjid is chosen) — */
@@ -4072,8 +4127,8 @@ function dpTimes(X,ds){const d=dpD(ds),P=nzPlace(),t=nzTimes(d),J=dpMasjid(X)||{
 function dpPart(T,x){let p=6;while(p>0&&T.S[p]>x)p--;return p}
 /* the minutes in which one prays: from the adhan to 15 minutes after the jamāʿat (20 after the adhan when it is not known) */
 function dpPrays(T,x){return [1,3,4,5,6].find(p=>x>=T.S[p]&&x<(T.j[p]!=null?T.j[p]+15:T.S[p]+20))||0}
-/* when an untimed task begins: after the prayer */
-function dpBase(T,t){if(t.a)return mfHM(t.a);const p=t.p;return p===0?Math.max(0,T.S[1]-60):p===2?T.S[2]:Math.min(T.end(p)-1,T.j[p]!=null?T.j[p]+15:T.S[p]+30)}
+/* when an untimed task begins: after the prayer; after sunrise only 20 minutes later, because one does not pray while the sun is rising (al-Bukhārī 583) */
+function dpBase(T,t){if(t.a)return mfHM(t.a);const p=t.p;return p===0?Math.max(0,T.S[1]-60):p===2?Math.min(T.end(2)-1,T.S[2]+20):Math.min(T.end(p)-1,T.j[p]!=null?T.j[p]+15:T.S[p]+30)}
 
 /* — one day: L[part] = the lines of that part; a task longer than its part goes on after the next prayer — */
 function dpDay(X,ds){const T=dpTimes(X,ds),L=DP_P.map(()=>[]),H=hjOf(T.d),dn=X.d[ds]||{};
@@ -4157,6 +4212,7 @@ function dpDayHTML(){const X=dpGet(),ds=DP.day,td=dpToday(),D=dpDay(X,ds),T=D.T,
   return `<div class="dpnav"><button type="button" class="dpr" data-dp="prev" aria-label="Previous day">‹</button><div><b>${escH(dpSay(ds))}</b><small>${dpHj(D.H)}</small>${ds===td?"":`<button type="button" class="bm" data-dp="today">Go to today</button>`}</div><button type="button" class="dpr" data-dp="next" aria-label="Next day">›</button></div>
    <p class="dpay dpev">“…prayer has been decreed upon the believers a decree of specified times.” an-Nisāʾ 4:103</p>
    ${left?`<button type="button" class="dpnote" data-dp="left"><span><b>${left} task${left===1?"":"s"} left from before</b></span><span aria-hidden="true">Choose →</span></button>`:""}
+   ${(f=>f?`<div class="dpnote dpfa"><span class="dpn"><b>🌙 Sunnah fast tomorrow: ${f.n}</b><small>${DP_FAST[f.k].why} <button type="button" class="bm" data-dpfw="${f.k}">Hadith</button></small></span><span class="dpfb"><button type="button" class="dpb" data-dpfa="${f.k}">＋ Plan it</button><button type="button" class="bm" data-dpfn="${f.k}">Not now</button></span></div>`:"")(ds===td?dpFastFor(X,dpAdd(td,1),1):null)}
    ${D.fast?`<div class="dpnote"><button type="button" class="dpx" data-dpf="${ds}" aria-pressed="${D.fastOn}" aria-label="Fasted: ${escH(D.fast)}"${ds>td?" disabled":""}><i>${D.fastOn?"✓":""}</i></button><span class="dpn"><b>Fast: ${escH(D.fast)}</b><small>${nzT(T.t.fajr)} to ${nzT(T.t.maghrib)}</small></span></div>`:""}
    <div data-attbox="1"><p class="small pwm" aria-live="polite"></p>${pre?`<div class="dpl dppre">${group(0,"Before Fajr")}</div>`:""}${bars}</div>
    ${dpWhy()}`}
@@ -4176,20 +4232,31 @@ function dpMonthHTML(){const X=dpGet(),td=dpToday(),M=DP.mon=DP.mon||DP.day.slic
   return `<div class="dpnav"><button type="button" class="dpr" data-dp="mprev" aria-label="Previous month">‹</button><div><b>${escH(new Date(y,m-1,1).toLocaleDateString([],{month:"long",year:"numeric"}))}</b><small>${hs.map((h,i)=>HJ_MON[h.m-1]+(i===hs.length-1||hs[i+1].y!==h.y?" "+h.y:"")).join(" · ")} AH</small></div><button type="button" class="dpr" data-dp="mnext" aria-label="Next month">›</button></div>
    <div class="dpmo">${DP_WD.map(d=>`<span class="dpw">${d.slice(0,2)}</span>`).join("")}${c}</div>
    <p class="dpkey"><span><i class="dpde"></i>Deen</span><span><i class="dpdu"></i>Duniya</span><span><i class="dpwh"></i>White days, 13 to 15</span></p>
-   <h2>Add with one tap</h2><div class="dpqs">${Q("mt","Monday and Thursday fasts","Every week")}${Q("wd","White days fasts","13, 14 and 15 of each Hijri month")}${X.f.mt||X.f.wd?Q("nt","🔔 Remind me the evening before","After ʿIshāʾ"):""}${N("give","Charity","On the days you choose")}${N("zakat","Zakat day","Once a Hijri year")}</div>
+   <h2>Add with one tap</h2><div class="dpqs">${Q("mt","Monday and Thursday fasts","Every week")}${Q("wd","White days fasts","13, 14 and 15 of each Hijri month")}${Q("yr","ʿArafah and ʿĀshūrāʾ fasts","9 Dhū l-Ḥijjah · 9 and 10 Muḥarram")}${X.f.mt||X.f.wd||X.f.yr?Q("nt","🔔 Remind me the evening before","After ʿIshāʾ"):""}${N("give","Charity","On the days you choose")}${N("zakat","Zakat day","Once a Hijri year")}</div>
    <details class="panel dpev"><summary><b>These fasts:</b> the evidence</summary><ul class="small">
     <li><b>Monday and Thursday:</b> the Prophet ﷺ tried to fast them (at-Tirmidhī 745: ṣaḥīḥ per al-Albānī, isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī). Deeds are presented on them, and he loved to be fasting then (at-Tirmidhī 747: ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī).</li>
     <li><b>White days:</b> the 13th, 14th and 15th (at-Tirmidhī 761: ḥasan ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī; an-Nasāʾī 2420: ḥasan per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī).</li>
+    <li><b>ʿArafah and ʿĀshūrāʾ:</b> ʿArafah is hoped to expiate the year before and the year after, ʿĀshūrāʾ the year before (Muslim 1162); the ninth of Muḥarram with it (Muslim 1134). ʿArafah is for those who are not on Ḥajj.</li>
+    <li><b>Scholars:</b> ${dpFSch()}</li>
     <li><b>Left out by the app:</b> the two ʿĪds (al-Bukhārī 1990), the days of tashrīq, so also the 13th of Dhū l-Ḥijjah (Abū Dāwūd 2419: ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī), and Ramaḍān, whose fast is the obligatory one.</li></ul>
     <p class="small">Hijri dates are worked out in advance; match them to your local sighting in the <a class="seclink" href="#hijri">Hijri calendar</a>.</p></details>`}
 
+/* — 🌱 sunnah suggestions in the form: tapping one fills the task and shows its evidence; a fast is switched on by its own button — */
+function dpSugHTML(F,p){if(F.i||F.only)return "";const X=dpGet(),td=dpToday(),day=F.s>td?F.s:dpAdd(td,1),f=dpFastFor(X,day),L=dpSunFor(X,p,F.s);if(!f&&!L.length)return "";
+  const on=F.sg==="f"?f&&DP_FAST[f.k]:DP_SUN.find(a=>a.id===F.sg&&L.includes(a));
+  return `<div class="dpfl">🌱 Sunnah at this time <small>(tap to use)</small></div><div class="dpsg">${L.map(a=>`<button type="button" data-fs="${a.id}" aria-pressed="${on===a}">${a.n}</button>`).join("")}${f?`<button type="button" data-fs="f" aria-pressed="${F.sg==="f"}">🌙 Fast ${day===dpAdd(td,1)?"tomorrow":escH(dpSay(day,{weekday:"long"}))}: ${f.n}</button>`:""}</div>
+   ${on?dpEvHTML(on)+(F.sg==="f"?`<button type="button" class="khline" data-ffast="${f.k}">＋ Add: ${on.n}</button>`:F.u==="tahajjud"?`<p class="small">Tonight the last third starts at about ${mfClock(Math.round(dpThird(X,dpAdd(td,1))))}. To wake up, set your phone’s alarm: a web app cannot ring when it is closed.</p>`:""):""}`}
+function dpSugPick(F,id){if(id==="f"||F.sg===id){if(F.sg===id&&F.u){F.u="";F.n="";F.k="w";F.r="once";F.w=[];F.r2=-1}F.sg=F.sg===id?"":id;return}
+  const a=DP_SUN.find(a=>a.id===id),C=ntCfg();F.sg=F.u=id;F.n=a.n;F.k="d";F.r="week";F.w=a.wd?(a.p.includes(F.p)&&a.wd.includes(dpD(F.s).getDay())?a.wd:a.wd2).slice():[0,1,2,3,4,5,6];F.some=!!a.wd;F.r2=C.on&&ntOK()?0:-1}
+
 /* — the form: a new task, or t to change; only = the one day that is changed out of a repeating task — */
-function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",...o};DP.F.w=DP.F.w.slice();
-  const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
+function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",sg:"",...o};DP.F.w=DP.F.w.slice();
+  const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");el.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))el.remove()});dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
 function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),F.s),a=mfHM(F.a),z=mfHM(F.z),p=a!=null?dpPart(T,a):F.p,H=hjOf(dpD(F.s)),nm=q=>q===3?attName(1,T.d):DP_P[q][1].replace("After ","");
   const sp=q=>q===0?"Until "+mfClock(T.S[1]):q===6?"From "+mfClock(T.B[6]):mfClock(T.B[q])+" to "+mfClock(T.end(q));
   const e=z==null?null:z>a?z:1440,mid=a==null||z==null?[]:[1,3,4,5,6].filter(q=>T.S[q]>a&&T.S[q]<e).concat(z<a?[1].filter(q=>T.S[q]<z):[]),pr=a==null?0:dpPrays(T,a);
   B.innerHTML=`<label class="dpfl">What do you want to do?<input type="text" id="dpN" maxlength="120" value="${escH(F.n)}" placeholder="Go to office, read a book…" autocomplete="off" enterkeyhint="done"></label>
+   ${dpSugHTML(F,p)}
    <div class="dp2">${[["d","Deen"],["w","Duniya"]].map(([k,l])=>`<button type="button" data-fk="${k}" aria-pressed="${F.k===k}">${l}</button>`).join("")}</div>
    <div class="dpfl">Which part of the day?</div><div class="dp2 dpps">${DP_P.map(([,l],q)=>`<button type="button" data-fp="${q}" aria-pressed="${q===p}"><b>${q===3?"After "+escH(nm(3)):l}</b><small>${sp(q)}</small></button>`).join("")}</div>
    <div class="dpfl">Clock time <small>(only if you need one)</small></div><div class="dpft"><input type="time" id="dpA" value="${F.a}" aria-label="From"><span>to</span><input type="time" id="dpZ" value="${F.z}" aria-label="To"${F.a?"":" disabled"}>${F.a?`<button type="button" class="dpr" data-f="noclock" aria-label="Remove the clock time">✕</button>`:""}</div>
@@ -4199,15 +4266,15 @@ function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),
    ${F.r==="week"&&(F.w.length<7||F.some)?`<div class="dpwd">${DP_WD.map((d,q)=>`<button type="button" data-fw="${q}" aria-pressed="${F.w.includes(q)}" aria-label="${d}">${d.slice(0,2)}</button>`).join("")}</div>`:""}
    <label class="csr"><span>${F.r==="once"?"Day":"First day"}</span><input type="date" id="dpS" value="${F.s}"></label>
    ${F.r==="year"||F.r==="hyear"?`<label class="csr"><span>By the Hijri date: ${H.y?H.d+" "+HJ_MON[H.m-1]:""}</span><input type="checkbox" id="dpH"${F.r==="hyear"?" checked":""}></label>`:""}`}
-   <label class="csr"><span>🔔 Remind me</span><select id="dpR">${(F.a?[[-1,"No"],[0,"At the time"],[5,"5 min before"],[10,"10 min before"],[30,"30 min before"],[60,"1 hour before"]]:[[-1,"No"],[0,p===2?"At sunrise":p===0?"1 hour before Fajr":"After the prayer"]]).map(([v,l])=>`<option value="${v}"${v===(F.a||F.r2<0?F.r2:0)?" selected":""}>${l}</option>`).join("")}</select></label>
+   <label class="csr"><span>🔔 Remind me</span><select id="dpR">${(F.a?[[-1,"No"],[0,"At the time"],[5,"5 min before"],[10,"10 min before"],[30,"30 min before"],[60,"1 hour before"]]:[[-1,"No"],[0,p===2?"20 min after sunrise":p===0?"1 hour before Fajr":"After the prayer"]]).map(([v,l])=>`<option value="${v}"${v===(F.a||F.r2<0?F.r2:0)?" selected":""}>${l}</option>`).join("")}</select></label>
    ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also add the task to your calendar.</p>`:""}
    <p class="small khbad" id="dpFM" role="alert"></p>
-   <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`}
+   <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`;B.querySelectorAll(".dpev").forEach(refLinks)}
 function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
   if(!F.n){say("Write what you want to do.");$("dpN").focus();return null}
   if(F.r==="week"&&!F.w.length){say("Choose at least one day.");return null}
   if(F.z===F.a)F.z="";
-  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0)};
+  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u};
   if(F.only){const o=X.t.find(q=>q.i===F.i);if(o)o.x.push(F.only);t.i=0;t.r="once";t.w=[];t.s=F.only;t.e="";t.x=[]}
   if(t.r==="week"){let g=0;while(!t.w.includes(dpD(t.s).getDay())&&g++<7)t.s=dpAdd(t.s,1)}   /* the first day is a real one */
   const at=X.t.findIndex(q=>q.i===t.i);if(t.i&&at>=0)X.t[at]=t;else{t.i=X.n++;X.t.push(t)}
@@ -4216,6 +4283,7 @@ function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scroll
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
 document.addEventListener("change",async e=>{const F=DP.F,g=e.target,id=g.id;if(id==="dpMj"){const X=dpGet();X.m=(DP.ml||[]).find(m=>m.id===g.value)||null;dpSave(X);dpDraw();return}
+  if(id==="dpSg"){const X=dpGet();X.sg=g.checked?1:0;dpSave(X);dpDraw();return}
   if(id==="dpKh"||id==="dpHz"){const X=dpGet();X[id==="dpKh"?"kh":"hz"]=+g.value;dpSave(X);dpDraw();return}
   if(!F||!$("dpF"))return;
   if(id==="dpA"){F.a=g.value;if(!F.a)F.z=""}else if(id==="dpZ")F.z=g.value;else if(id==="dpS")F.s=g.value||F.s;else if(id==="dpH")F.r=g.checked?"hyear":"year";else if(id==="dpR"){F.r2=+g.value;if(F.r2>=0&&!await dpAllow())F.r2=-1}else return;if(DP.F)dpFDraw()});
@@ -4228,15 +4296,15 @@ function dpLeftOpen(){const X=dpGet(),L=dpLeft(X),v={};if(!L.length)return;const
 
 /* — ⋯ of a task — */
 function dpMenu(id,ds){const t=dpGet().t.find(t=>t.i===id);if(!t)return;const rep=t.r!=="once",B=(k,l)=>`<button type="button" data-m="${k}">${l}</button>`;
-  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
+  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const X=dpGet(),q=X.t.find(x=>x.i===id),m=b.dataset.m;el.remove();if(!q)return;
-    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);
+    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
     else if(m==="skip"||m==="tom"){if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".")}
     else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;if(rep&&ds>Y.t[i].s)Y.t[i].e=dpAdd(ds,-1);else Y.t.splice(i,1);dpSave(Y);dpDraw()})})}
 
 /* — 📅 — t = a task, "mt" / "wd" = the fasts, null = everything — */
 function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0;
-  const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t==="wd"?"White days fasts":"Everything in the planner"}</b></p>
+  const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t?DP_FAST[t].n:"Everything in the planner"}</b></p>
    ${g?`<a class="khopen" href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
    <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar.</p>`);
   el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
@@ -4245,6 +4313,7 @@ function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
   csOpen("Planner settings",`${csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`)}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
    ${csRow("Khatm reading",P("dpKh",X.kh))}${csRow("Hifz revision",P("dpHz",X.hz))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
+   <label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>
    <button type="button" class="khline" data-dp="calall">📅 Put everything in my calendar</button>
    <p class="small">🔔 Reminders on this phone: ${C.on&&ntOK()?"on":"off"}. Set one in each task; prayer reminders are under <a class="seclink" href="#namaz" data-csx>Namaz</a>. The planner stays on this phone and goes into your Backup.</p>`).classList.add("dpsh");dpMasjids()}
 /* the masjids within 10 km that have times: noted by the user or confirmed by worshippers */
@@ -4257,13 +4326,17 @@ async function dpMasjids(){const P=nzPlace(),X=dpGet(),J=mfJam(),say=t=>{const e
   say(L.length?"Your day then starts after the jamāʿat. Only confirmed times, or your own notes, are used.":"No masjid near you has confirmed times yet. Add them in Mosque Finder.")}
 
 document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
-  if(b=q("#dpF [data-f],#dpF [data-fk],#dpF [data-fp],#dpF [data-fr],#dpF [data-fw]")){const F=DP.F,D=b.dataset;if(!F)return;
-    if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
+  if(b=q("#dpF [data-f],#dpF [data-fk],#dpF [data-fp],#dpF [data-fr],#dpF [data-fw],#dpF [data-fs],#dpF [data-ffast]")){const F=DP.F,D=b.dataset;if(!F)return;
+    if(D.fs)dpSugPick(F,D.fs);else if(D.ffast){const X=dpGet();X.f[D.ffast]=1;dpSave(X);F.sg="";dpDraw();audNote("✓ Added: "+DP_FAST[D.ffast].n+".")}else if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
     else if(D.fw){const w=+D.fw;F.w=F.w.includes(w)?F.w.filter(x=>x!==w):[...F.w,w];F.some=true}else if(D.f==="noclock")F.a=F.z="";
     else if(D.f==="after"){F.p=dpPrays(dpTimes(dpGet(),F.s),mfHM(F.a));F.a=F.z=""}
     else{const t=dpFSave();if(!t)return;if(D.f==="gcal"){let ds=t.s;const td=dpToday();if(t.r!=="once"&&ds<td)for(let i=0;i<800&&!(ds>=td&&dpOn(t,ds));i++)ds=dpAdd(ds,1);window.open(dpGTask(dpGet(),t,ds),"_blank","noopener")}else audNote("✓ Saved.");return}
     dpFDraw();return}
+  if(b=q("[data-dphs]")){HSS.text=b.dataset.dphs;HSS.res=null;const s=$("csSheet"),to="#hadith-search";if(s)s.remove();RB.push({from:location.hash,to,y:scrollY,open:[],label:"Deen & Duniya"});location.hash=to;return}
   if(!$("dpBody")&&!q("[data-dp=calall]"))return;
+  if(b=q("[data-dpfa]")){const X=dpGet();X.f[b.dataset.dpfa]=1;dpSave(X);dpDraw();audNote("✓ Added: "+DP_FAST[b.dataset.dpfa].n+".");return}
+  if(b=q("[data-dpfn]")){const X=dpGet(),k=b.dataset.dpfn;X.no[k]=dpAdd(dpToday(),{mt:28,wd:20,yr:3}[k]);dpSave(X);dpDraw();return}
+  if(b=q("[data-dpfw]")){dpEv(DP_FAST[b.dataset.dpfw]);return}
   if(b=q("[data-dpt]")){const X=dpGet(),ds=b.dataset.dpd,i=+b.dataset.dpt,on=(X.d[ds]||{})[i]===1;dpMark(X,ds,i,on?0:1);dpSave(X);const t=X.t.find(t=>t.i===i);if(t&&!on)dpNoteOff(t,ds);dpDraw();return}
   if(b=q("[data-dpo]")){dpMenu(+b.dataset.dpo,b.dataset.dpd);return}
   if(b=q("[data-dpn]")){dpForm({p:+b.dataset.dpn});return}
@@ -4272,7 +4345,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
   if(b=q("[data-dpcal]")){dpCal(b.dataset.dpcal);return}
   if(b=q("[data-dpq]")){const k=b.dataset.dpq,X=dpGet();
     if(k==="give"||k==="zakat"){const s=DP.day<dpToday()?dpToday():DP.day;dpForm(k==="give"?{n:"Give charity",k:"d",r:"week",w:[5],s}:{n:"Zakat day",k:"d",r:"hyear",s});return}
-    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd)Y.f.nt=0;dpSave(Y);dpDraw();return}
+    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();return}
   if(!(b=q("[data-dp]")))return;const k=b.dataset.dp;
   if(k==="retry"){renderPlanner();return}if(k==="set"){dpSet();return}if(k==="left"){dpLeftOpen();return}if(k==="calall"){dpCal(null);return}
   if(k==="day"||k==="month"){DP.tab=k;DP.mon=""}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();

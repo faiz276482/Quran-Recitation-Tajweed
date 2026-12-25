@@ -32,6 +32,7 @@ function dpDayHTML(){const X=dpGet(),ds=DP.day,td=dpToday(),D=dpDay(X,ds),T=D.T,
   return `<div class="dpnav"><button type="button" class="dpr" data-dp="prev" aria-label="Previous day">‹</button><div><b>${escH(dpSay(ds))}</b><small>${dpHj(D.H)}</small>${ds===td?"":`<button type="button" class="bm" data-dp="today">Go to today</button>`}</div><button type="button" class="dpr" data-dp="next" aria-label="Next day">›</button></div>
    <p class="dpay dpev">“…prayer has been decreed upon the believers a decree of specified times.” an-Nisāʾ 4:103</p>
    ${left?`<button type="button" class="dpnote" data-dp="left"><span><b>${left} task${left===1?"":"s"} left from before</b></span><span aria-hidden="true">Choose →</span></button>`:""}
+   ${(f=>f?`<div class="dpnote dpfa"><span class="dpn"><b>🌙 Sunnah fast tomorrow: ${f.n}</b><small>${DP_FAST[f.k].why} <button type="button" class="bm" data-dpfw="${f.k}">Hadith</button></small></span><span class="dpfb"><button type="button" class="dpb" data-dpfa="${f.k}">＋ Plan it</button><button type="button" class="bm" data-dpfn="${f.k}">Not now</button></span></div>`:"")(ds===td?dpFastFor(X,dpAdd(td,1),1):null)}
    ${D.fast?`<div class="dpnote"><button type="button" class="dpx" data-dpf="${ds}" aria-pressed="${D.fastOn}" aria-label="Fasted: ${escH(D.fast)}"${ds>td?" disabled":""}><i>${D.fastOn?"✓":""}</i></button><span class="dpn"><b>Fast: ${escH(D.fast)}</b><small>${nzT(T.t.fajr)} to ${nzT(T.t.maghrib)}</small></span></div>`:""}
    <div data-attbox="1"><p class="small pwm" aria-live="polite"></p>${pre?`<div class="dpl dppre">${group(0,"Before Fajr")}</div>`:""}${bars}</div>
    ${dpWhy()}`}
@@ -51,20 +52,31 @@ function dpMonthHTML(){const X=dpGet(),td=dpToday(),M=DP.mon=DP.mon||DP.day.slic
   return `<div class="dpnav"><button type="button" class="dpr" data-dp="mprev" aria-label="Previous month">‹</button><div><b>${escH(new Date(y,m-1,1).toLocaleDateString([],{month:"long",year:"numeric"}))}</b><small>${hs.map((h,i)=>HJ_MON[h.m-1]+(i===hs.length-1||hs[i+1].y!==h.y?" "+h.y:"")).join(" · ")} AH</small></div><button type="button" class="dpr" data-dp="mnext" aria-label="Next month">›</button></div>
    <div class="dpmo">${DP_WD.map(d=>`<span class="dpw">${d.slice(0,2)}</span>`).join("")}${c}</div>
    <p class="dpkey"><span><i class="dpde"></i>Deen</span><span><i class="dpdu"></i>Duniya</span><span><i class="dpwh"></i>White days, 13 to 15</span></p>
-   <h2>Add with one tap</h2><div class="dpqs">${Q("mt","Monday and Thursday fasts","Every week")}${Q("wd","White days fasts","13, 14 and 15 of each Hijri month")}${X.f.mt||X.f.wd?Q("nt","🔔 Remind me the evening before","After ʿIshāʾ"):""}${N("give","Charity","On the days you choose")}${N("zakat","Zakat day","Once a Hijri year")}</div>
+   <h2>Add with one tap</h2><div class="dpqs">${Q("mt","Monday and Thursday fasts","Every week")}${Q("wd","White days fasts","13, 14 and 15 of each Hijri month")}${Q("yr","ʿArafah and ʿĀshūrāʾ fasts","9 Dhū l-Ḥijjah · 9 and 10 Muḥarram")}${X.f.mt||X.f.wd||X.f.yr?Q("nt","🔔 Remind me the evening before","After ʿIshāʾ"):""}${N("give","Charity","On the days you choose")}${N("zakat","Zakat day","Once a Hijri year")}</div>
    <details class="panel dpev"><summary><b>These fasts:</b> the evidence</summary><ul class="small">
     <li><b>Monday and Thursday:</b> the Prophet ﷺ tried to fast them (at-Tirmidhī 745: ṣaḥīḥ per al-Albānī, isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī). Deeds are presented on them, and he loved to be fasting then (at-Tirmidhī 747: ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī).</li>
     <li><b>White days:</b> the 13th, 14th and 15th (at-Tirmidhī 761: ḥasan ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī; an-Nasāʾī 2420: ḥasan per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī).</li>
+    <li><b>ʿArafah and ʿĀshūrāʾ:</b> ʿArafah is hoped to expiate the year before and the year after, ʿĀshūrāʾ the year before (Muslim 1162); the ninth of Muḥarram with it (Muslim 1134). ʿArafah is for those who are not on Ḥajj.</li>
+    <li><b>Scholars:</b> ${dpFSch()}</li>
     <li><b>Left out by the app:</b> the two ʿĪds (al-Bukhārī 1990), the days of tashrīq, so also the 13th of Dhū l-Ḥijjah (Abū Dāwūd 2419: ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī), and Ramaḍān, whose fast is the obligatory one.</li></ul>
     <p class="small">Hijri dates are worked out in advance; match them to your local sighting in the <a class="seclink" href="#hijri">Hijri calendar</a>.</p></details>`}
 
+/* — 🌱 sunnah suggestions in the form: tapping one fills the task and shows its evidence; a fast is switched on by its own button — */
+function dpSugHTML(F,p){if(F.i||F.only)return "";const X=dpGet(),td=dpToday(),day=F.s>td?F.s:dpAdd(td,1),f=dpFastFor(X,day),L=dpSunFor(X,p,F.s);if(!f&&!L.length)return "";
+  const on=F.sg==="f"?f&&DP_FAST[f.k]:DP_SUN.find(a=>a.id===F.sg&&L.includes(a));
+  return `<div class="dpfl">🌱 Sunnah at this time <small>(tap to use)</small></div><div class="dpsg">${L.map(a=>`<button type="button" data-fs="${a.id}" aria-pressed="${on===a}">${a.n}</button>`).join("")}${f?`<button type="button" data-fs="f" aria-pressed="${F.sg==="f"}">🌙 Fast ${day===dpAdd(td,1)?"tomorrow":escH(dpSay(day,{weekday:"long"}))}: ${f.n}</button>`:""}</div>
+   ${on?dpEvHTML(on)+(F.sg==="f"?`<button type="button" class="khline" data-ffast="${f.k}">＋ Add: ${on.n}</button>`:F.u==="tahajjud"?`<p class="small">Tonight the last third starts at about ${mfClock(Math.round(dpThird(X,dpAdd(td,1))))}. To wake up, set your phone’s alarm: a web app cannot ring when it is closed.</p>`:""):""}`}
+function dpSugPick(F,id){if(id==="f"||F.sg===id){if(F.sg===id&&F.u){F.u="";F.n="";F.k="w";F.r="once";F.w=[];F.r2=-1}F.sg=F.sg===id?"":id;return}
+  const a=DP_SUN.find(a=>a.id===id),C=ntCfg();F.sg=F.u=id;F.n=a.n;F.k="d";F.r="week";F.w=a.wd?(a.p.includes(F.p)&&a.wd.includes(dpD(F.s).getDay())?a.wd:a.wd2).slice():[0,1,2,3,4,5,6];F.some=!!a.wd;F.r2=C.on&&ntOK()?0:-1}
+
 /* — the form: a new task, or t to change; only = the one day that is changed out of a repeating task — */
-function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",...o};DP.F.w=DP.F.w.slice();
-  const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
+function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",sg:"",...o};DP.F.w=DP.F.w.slice();
+  const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");el.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))el.remove()});dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
 function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),F.s),a=mfHM(F.a),z=mfHM(F.z),p=a!=null?dpPart(T,a):F.p,H=hjOf(dpD(F.s)),nm=q=>q===3?attName(1,T.d):DP_P[q][1].replace("After ","");
   const sp=q=>q===0?"Until "+mfClock(T.S[1]):q===6?"From "+mfClock(T.B[6]):mfClock(T.B[q])+" to "+mfClock(T.end(q));
   const e=z==null?null:z>a?z:1440,mid=a==null||z==null?[]:[1,3,4,5,6].filter(q=>T.S[q]>a&&T.S[q]<e).concat(z<a?[1].filter(q=>T.S[q]<z):[]),pr=a==null?0:dpPrays(T,a);
   B.innerHTML=`<label class="dpfl">What do you want to do?<input type="text" id="dpN" maxlength="120" value="${escH(F.n)}" placeholder="Go to office, read a book…" autocomplete="off" enterkeyhint="done"></label>
+   ${dpSugHTML(F,p)}
    <div class="dp2">${[["d","Deen"],["w","Duniya"]].map(([k,l])=>`<button type="button" data-fk="${k}" aria-pressed="${F.k===k}">${l}</button>`).join("")}</div>
    <div class="dpfl">Which part of the day?</div><div class="dp2 dpps">${DP_P.map(([,l],q)=>`<button type="button" data-fp="${q}" aria-pressed="${q===p}"><b>${q===3?"After "+escH(nm(3)):l}</b><small>${sp(q)}</small></button>`).join("")}</div>
    <div class="dpfl">Clock time <small>(only if you need one)</small></div><div class="dpft"><input type="time" id="dpA" value="${F.a}" aria-label="From"><span>to</span><input type="time" id="dpZ" value="${F.z}" aria-label="To"${F.a?"":" disabled"}>${F.a?`<button type="button" class="dpr" data-f="noclock" aria-label="Remove the clock time">✕</button>`:""}</div>
@@ -74,15 +86,15 @@ function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),
    ${F.r==="week"&&(F.w.length<7||F.some)?`<div class="dpwd">${DP_WD.map((d,q)=>`<button type="button" data-fw="${q}" aria-pressed="${F.w.includes(q)}" aria-label="${d}">${d.slice(0,2)}</button>`).join("")}</div>`:""}
    <label class="csr"><span>${F.r==="once"?"Day":"First day"}</span><input type="date" id="dpS" value="${F.s}"></label>
    ${F.r==="year"||F.r==="hyear"?`<label class="csr"><span>By the Hijri date: ${H.y?H.d+" "+HJ_MON[H.m-1]:""}</span><input type="checkbox" id="dpH"${F.r==="hyear"?" checked":""}></label>`:""}`}
-   <label class="csr"><span>🔔 Remind me</span><select id="dpR">${(F.a?[[-1,"No"],[0,"At the time"],[5,"5 min before"],[10,"10 min before"],[30,"30 min before"],[60,"1 hour before"]]:[[-1,"No"],[0,p===2?"At sunrise":p===0?"1 hour before Fajr":"After the prayer"]]).map(([v,l])=>`<option value="${v}"${v===(F.a||F.r2<0?F.r2:0)?" selected":""}>${l}</option>`).join("")}</select></label>
+   <label class="csr"><span>🔔 Remind me</span><select id="dpR">${(F.a?[[-1,"No"],[0,"At the time"],[5,"5 min before"],[10,"10 min before"],[30,"30 min before"],[60,"1 hour before"]]:[[-1,"No"],[0,p===2?"20 min after sunrise":p===0?"1 hour before Fajr":"After the prayer"]]).map(([v,l])=>`<option value="${v}"${v===(F.a||F.r2<0?F.r2:0)?" selected":""}>${l}</option>`).join("")}</select></label>
    ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also add the task to your calendar.</p>`:""}
    <p class="small khbad" id="dpFM" role="alert"></p>
-   <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`}
+   <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`;B.querySelectorAll(".dpev").forEach(refLinks)}
 function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
   if(!F.n){say("Write what you want to do.");$("dpN").focus();return null}
   if(F.r==="week"&&!F.w.length){say("Choose at least one day.");return null}
   if(F.z===F.a)F.z="";
-  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0)};
+  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u};
   if(F.only){const o=X.t.find(q=>q.i===F.i);if(o)o.x.push(F.only);t.i=0;t.r="once";t.w=[];t.s=F.only;t.e="";t.x=[]}
   if(t.r==="week"){let g=0;while(!t.w.includes(dpD(t.s).getDay())&&g++<7)t.s=dpAdd(t.s,1)}   /* the first day is a real one */
   const at=X.t.findIndex(q=>q.i===t.i);if(t.i&&at>=0)X.t[at]=t;else{t.i=X.n++;X.t.push(t)}
@@ -91,6 +103,7 @@ function dpFSave(){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scroll
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
 document.addEventListener("change",async e=>{const F=DP.F,g=e.target,id=g.id;if(id==="dpMj"){const X=dpGet();X.m=(DP.ml||[]).find(m=>m.id===g.value)||null;dpSave(X);dpDraw();return}
+  if(id==="dpSg"){const X=dpGet();X.sg=g.checked?1:0;dpSave(X);dpDraw();return}
   if(id==="dpKh"||id==="dpHz"){const X=dpGet();X[id==="dpKh"?"kh":"hz"]=+g.value;dpSave(X);dpDraw();return}
   if(!F||!$("dpF"))return;
   if(id==="dpA"){F.a=g.value;if(!F.a)F.z=""}else if(id==="dpZ")F.z=g.value;else if(id==="dpS")F.s=g.value||F.s;else if(id==="dpH")F.r=g.checked?"hyear":"year";else if(id==="dpR"){F.r2=+g.value;if(F.r2>=0&&!await dpAllow())F.r2=-1}else return;if(DP.F)dpFDraw()});
@@ -103,15 +116,15 @@ function dpLeftOpen(){const X=dpGet(),L=dpLeft(X),v={};if(!L.length)return;const
 
 /* — ⋯ of a task — */
 function dpMenu(id,ds){const t=dpGet().t.find(t=>t.i===id);if(!t)return;const rep=t.r!=="once",B=(k,l)=>`<button type="button" data-m="${k}">${l}</button>`;
-  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
+  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const X=dpGet(),q=X.t.find(x=>x.i===id),m=b.dataset.m;el.remove();if(!q)return;
-    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);
+    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
     else if(m==="skip"||m==="tom"){if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".")}
     else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;if(rep&&ds>Y.t[i].s)Y.t[i].e=dpAdd(ds,-1);else Y.t.splice(i,1);dpSave(Y);dpDraw()})})}
 
 /* — 📅 — t = a task, "mt" / "wd" = the fasts, null = everything — */
 function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0;
-  const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t==="wd"?"White days fasts":"Everything in the planner"}</b></p>
+  const el=csOpen("Add to calendar",`<p style="margin:0 0 10px"><b>${task?escH(t.n):t==="mt"?"Monday and Thursday fasts":t?DP_FAST[t].n:"Everything in the planner"}</b></p>
    ${g?`<a class="khopen" href="${escH(g)}" target="_blank" rel="noopener noreferrer">📅 Google Calendar</a><p class="small">Opens Google Calendar with it filled in; check it there and tap Save. Google then sees this ${task?"task":"entry"}, and reminds you as your calendar is set.${moves?" Google keeps one clock time on every day, but the prayer moves through the year: for the right time on each day use the file.":task&&t.r==="hyear"?" It is added once: calendars do not repeat by the Hijri date.":t==="mt"?" It does not know the ʿĪds and the days of tashrīq: do not fast on them.":""}</p>`:""}
    <button type="button" class="khline" data-ics>⤓ Calendar file, next 30 days</button><p class="small">For any calendar app, each day with its own prayer-based time. iPhone: open the file. Google: open calendar.google.com on a computer → Settings → Import. Nothing is sent by this app. Later changes here do not change your calendar.</p>`);
   el.querySelector("[data-ics]").onclick=()=>{const r=dpICS(dpGet(),30,only);if(!r.n){audNote("Nothing is planned in the next 30 days.");return}saveFile(new Blob([r.s],{type:"text/calendar"}),"deen-duniya.ics");audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
@@ -120,6 +133,7 @@ function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
   csOpen("Planner settings",`${csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`)}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
    ${csRow("Khatm reading",P("dpKh",X.kh))}${csRow("Hifz revision",P("dpHz",X.hz))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
+   <label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>
    <button type="button" class="khline" data-dp="calall">📅 Put everything in my calendar</button>
    <p class="small">🔔 Reminders on this phone: ${C.on&&ntOK()?"on":"off"}. Set one in each task; prayer reminders are under <a class="seclink" href="#namaz" data-csx>Namaz</a>. The planner stays on this phone and goes into your Backup.</p>`).classList.add("dpsh");dpMasjids()}
 /* the masjids within 10 km that have times: noted by the user or confirmed by worshippers */
@@ -132,13 +146,17 @@ async function dpMasjids(){const P=nzPlace(),X=dpGet(),J=mfJam(),say=t=>{const e
   say(L.length?"Your day then starts after the jamāʿat. Only confirmed times, or your own notes, are used.":"No masjid near you has confirmed times yet. Add them in Mosque Finder.")}
 
 document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
-  if(b=q("#dpF [data-f],#dpF [data-fk],#dpF [data-fp],#dpF [data-fr],#dpF [data-fw]")){const F=DP.F,D=b.dataset;if(!F)return;
-    if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
+  if(b=q("#dpF [data-f],#dpF [data-fk],#dpF [data-fp],#dpF [data-fr],#dpF [data-fw],#dpF [data-fs],#dpF [data-ffast]")){const F=DP.F,D=b.dataset;if(!F)return;
+    if(D.fs)dpSugPick(F,D.fs);else if(D.ffast){const X=dpGet();X.f[D.ffast]=1;dpSave(X);F.sg="";dpDraw();audNote("✓ Added: "+DP_FAST[D.ffast].n+".")}else if(D.fk)F.k=D.fk;else if(D.fp){F.p=+D.fp;F.a=F.z=""}else if(D.fr){F.some=D.fr==="week";if(D.fr==="day"){F.r="week";F.w=[0,1,2,3,4,5,6]}else{if(D.fr==="week"&&(F.r!=="week"||F.w.length===7))F.w=[dpD(F.s).getDay()];F.r=D.fr}}
     else if(D.fw){const w=+D.fw;F.w=F.w.includes(w)?F.w.filter(x=>x!==w):[...F.w,w];F.some=true}else if(D.f==="noclock")F.a=F.z="";
     else if(D.f==="after"){F.p=dpPrays(dpTimes(dpGet(),F.s),mfHM(F.a));F.a=F.z=""}
     else{const t=dpFSave();if(!t)return;if(D.f==="gcal"){let ds=t.s;const td=dpToday();if(t.r!=="once"&&ds<td)for(let i=0;i<800&&!(ds>=td&&dpOn(t,ds));i++)ds=dpAdd(ds,1);window.open(dpGTask(dpGet(),t,ds),"_blank","noopener")}else audNote("✓ Saved.");return}
     dpFDraw();return}
+  if(b=q("[data-dphs]")){HSS.text=b.dataset.dphs;HSS.res=null;const s=$("csSheet"),to="#hadith-search";if(s)s.remove();RB.push({from:location.hash,to,y:scrollY,open:[],label:"Deen & Duniya"});location.hash=to;return}
   if(!$("dpBody")&&!q("[data-dp=calall]"))return;
+  if(b=q("[data-dpfa]")){const X=dpGet();X.f[b.dataset.dpfa]=1;dpSave(X);dpDraw();audNote("✓ Added: "+DP_FAST[b.dataset.dpfa].n+".");return}
+  if(b=q("[data-dpfn]")){const X=dpGet(),k=b.dataset.dpfn;X.no[k]=dpAdd(dpToday(),{mt:28,wd:20,yr:3}[k]);dpSave(X);dpDraw();return}
+  if(b=q("[data-dpfw]")){dpEv(DP_FAST[b.dataset.dpfw]);return}
   if(b=q("[data-dpt]")){const X=dpGet(),ds=b.dataset.dpd,i=+b.dataset.dpt,on=(X.d[ds]||{})[i]===1;dpMark(X,ds,i,on?0:1);dpSave(X);const t=X.t.find(t=>t.i===i);if(t&&!on)dpNoteOff(t,ds);dpDraw();return}
   if(b=q("[data-dpo]")){dpMenu(+b.dataset.dpo,b.dataset.dpd);return}
   if(b=q("[data-dpn]")){dpForm({p:+b.dataset.dpn});return}
@@ -147,7 +165,7 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
   if(b=q("[data-dpcal]")){dpCal(b.dataset.dpcal);return}
   if(b=q("[data-dpq]")){const k=b.dataset.dpq,X=dpGet();
     if(k==="give"||k==="zakat"){const s=DP.day<dpToday()?dpToday():DP.day;dpForm(k==="give"?{n:"Give charity",k:"d",r:"week",w:[5],s}:{n:"Zakat day",k:"d",r:"hyear",s});return}
-    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd)Y.f.nt=0;dpSave(Y);dpDraw();return}
+    if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();Y.f[k]=Y.f[k]?0:1;if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();return}
   if(!(b=q("[data-dp]")))return;const k=b.dataset.dp;
   if(k==="retry"){renderPlanner();return}if(k==="set"){dpSet();return}if(k==="left"){dpLeftOpen();return}if(k==="calall"){dpCal(null);return}
   if(k==="day"||k==="month"){DP.tab=k;DP.mon=""}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();
