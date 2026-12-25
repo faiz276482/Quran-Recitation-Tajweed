@@ -4,12 +4,15 @@
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function srRu(S){if(!S.ru)S.ru=fetch(S.dir+"ur-words.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{S.ru=null;return null});return S.ru}
 /* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
-async function srQuery(S,q){if(S.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await srRu(S);if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
+async function srQuery(S,q){if(S.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await srRu(S);if(!idx)return {q,ur:null};const fix=[],u=ruConvert(q,idx,S.ruNo,fix);return u===q?{q,ur:null,fix}:{q:u,ur:u,fix}}
 async function srRuShow(S){const e=$(S.p+"Ru"),q=($(S.p+"Q")||{value:""}).value.trim();if(!e)return;
   if(!q||!ruIsRoman(q)){e.innerHTML="";return}
   if(S.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="${S.p}RuOn">turn Roman Urdu into Urdu</a>`;return}
-  const t=++S.ruT,{ur}=await srQuery(S,q);if(t!==S.ruT)return;
-  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:""}
+  const t=++S.ruT,{ur,fix}=await srQuery(S,q);if(t!==S.ruT)return;
+  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:"";
+  /* a corrected spelling is said, with one tap to the other reading ("nijaad" read as نجات · use نجد) */
+  const bd=x=>`<bdi lang="ur">${escH(x)}</bdi>`;
+  if(fix)e.innerHTML+=fix.map(([w,a,b])=>`<span class="hssfix">✎ “${escH(w)}” ${a?"read as "+bd(a):"kept as typed"} · <a href="#" data-ruw="${escH(w)}">${b?"use "+bd(b):"keep as typed"}</a></span>`).join("")}
 /* the index files, all from ONE versioned folder, so a phone never mixes two builds */
 function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker that held this index was stopped
   if(!S.idx){S.wk=null;S.idx=(async()=>{const ac=S.ac=new AbortController(),G={n:{},t:performance.now()},F={};
@@ -47,7 +50,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
     if(e.target.id===S.p+"HC")colAsk("Clear search history?","All "+srHist(S).length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set(S.hist,[]);srHistDraw(S)})});
   q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.run()}});
   let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(ru,250)});
-  $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();S.ruOff=a.id===S.p+"RuOff";ru()});
+  $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const w=a.dataset.ruw;if(w){const N=S.ruNo||(S.ruNo=new Set());if(!N.delete(w))N.add(w);ru();return}S.ruOff=a.id===S.p+"RuOff";ru()});
   ru();if(S.res){const n=S.shown;S.shown=0;return srMore(S,n||10)}}
 /* one search: ask(Q) sends it and returns the worker's answer; tell(m, Q, words) = the line above the results */
 async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;

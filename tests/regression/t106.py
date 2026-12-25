@@ -53,6 +53,12 @@ with sync_playwright() as p:
     # owner's report 2026-12-25: this came 6th, under results of 28 %; "nijaad" was read as Najd and "wo" as "and"
     r=run(pg,"Jo khamosh raha wo nijaad paya")
     ok(has(r,1,["Tirmidhi 2501"]) and r[0].startswith("1."),"misspelt Roman Urdu still finds “whoever is silent is saved” first: "+r[0][:70])
+    hint=lambda:pg.evaluate("[...document.querySelectorAll('#hssRu .hssfix')].map(x=>x.innerText).join('|')")
+    ok("“nijaad” read as نجات" in hint() and "use نجد" in hint(),"a corrected word is said, with the other reading: "+hint())
+    pg.click("#hssRu [data-ruw]"); pg.wait_for_function("document.querySelector('#hssRu .hssru').textContent.includes('نجد')")
+    ok("read as نجد" in hint() and "use نجات" in hint(),"one tap uses the other reading")
+    pg.click("#hssRu [data-ruw]"); pg.wait_for_function("document.querySelector('#hssRu .hssru').textContent.includes('نجات')"); ok(True,"…and one tap goes back")
+    pg.fill("#hssQ","namaz se pehle wuzu karo"); pg.wait_for_function("document.querySelector('#hssRu .hssru')?.textContent.includes('نماز')"); ok(hint()=="","no hint when nothing was corrected")
     J=[["maine usko uska haq diya","میں نے اس کو اس کا حق دیا"],["sood","سود"],["gussa","غصہ"],["wo gareeb hai","وہ غریب ہے"],["baad","بعد"],["us tarah","اس طرح"]]
     got=pg.evaluate("async L=>{const u=performance.getEntriesByType('resource').map(e=>e.name).find(n=>/ur-words/.test(n)),x=ruIndex(await (await fetch(u)).text());return L.map(a=>ruConvert(a,x))}",[a for a,b in J])
     bad=[[a,b,g] for (a,b),g in zip(J,got) if g!=b]

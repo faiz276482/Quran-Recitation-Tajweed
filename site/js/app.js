@@ -1239,11 +1239,16 @@ function ruSplit(w){const m=w.match(RU_PRO);if(!m)return w;const p=m[1].toLowerC
   if(/ho$/.test(p))return q==="ne"?p+"n ne":w;
   return w.length===p.length+q.length?p+" "+q:w}
 /* word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better */
-function ruConvert(text,idx){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
+/* no = words the user wants read exactly as typed; fix, if given, gets [typed, read as, the other reading or null] for each
+   word whose spelling was corrected (the "read as" hint under the search box) */
+function ruConvert(text,idx,no,fix){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
   while(i<ws.length){
     if(i+1<ws.length&&L.test(ws[i])&&L.test(ws[i+1])){const [j,sj]=ruBest(ws[i]+ws[i+1],idx),[,sa]=ruBest(ws[i],idx),[,sb]=ruBest(ws[i+1],idx);
       if(j&&sj<0.1&&ruRkey(ws[i]+ws[i+1]).length>=4&&sj<(sa+sb)/2+0.1){out.push(j);i+=2;continue}}
-    const w=RU_FIX[ws[i].toLowerCase()]||ruBest(ws[i],idx)[0];out.push(w||ws[i]);i++}
+    const l=ws[i].toLowerCase();let w=RU_FIX[l];
+    if(!w){const a=ruBest(ws[i],idx)[0],b=ruBest1(ws[i],idx)[0],asTyped=no&&no.has(l);w=asTyped?b:a;
+      if(fix&&a!==b&&!fix.some(x=>x[0]===l))fix.push(asTyped?[l,b,a]:[l,a,b])}
+    out.push(w||ws[i]);i++}
   return out.join(" ")}
 /* Roman Urdu is told from English by its everyday words (only words that are not also common English) */
 const RU_MARK=new Set("hai hain ka ki ke se mein mai ko aur nahi nahin wala wale wali kar karo karna kiya kya tha thi ho hon ek ye yeh woh wo apne apni apna jab jis jo liye par na bhi sab kisi hota hoti hum tum mujhe uska uski unka unki dena dene lena lene gaya gayi diya liya raha rahi baad pehle saath sath kyun kyunke agar toh phir lekin magar koi kuch bohat bahut zyada ziada".split(" "));
@@ -1255,12 +1260,15 @@ function ruIsRoman(t){if(/[\u0600-\u06FF]/.test(t))return false;const w=(t.toLow
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function srRu(S){if(!S.ru)S.ru=fetch(S.dir+"ur-words.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{S.ru=null;return null});return S.ru}
 /* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
-async function srQuery(S,q){if(S.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await srRu(S);if(!idx)return {q,ur:null};const u=ruConvert(q,idx);return u===q?{q,ur:null}:{q:u,ur:u}}
+async function srQuery(S,q){if(S.ruOff||!ruIsRoman(q))return {q,ur:null};const idx=await srRu(S);if(!idx)return {q,ur:null};const fix=[],u=ruConvert(q,idx,S.ruNo,fix);return u===q?{q,ur:null,fix}:{q:u,ur:u,fix}}
 async function srRuShow(S){const e=$(S.p+"Ru"),q=($(S.p+"Q")||{value:""}).value.trim();if(!e)return;
   if(!q||!ruIsRoman(q)){e.innerHTML="";return}
   if(S.ruOff){e.innerHTML=`🔤 Searching your words as typed · <a href="#" id="${S.p}RuOn">turn Roman Urdu into Urdu</a>`;return}
-  const t=++S.ruT,{ur}=await srQuery(S,q);if(t!==S.ruT)return;
-  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:""}
+  const t=++S.ruT,{ur,fix}=await srQuery(S,q);if(t!==S.ruT)return;
+  e.innerHTML=ur?`🔤 Searching in Urdu:<span dir="rtl" lang="ur" class="hssru">${escH(ur)}</span><a href="#" id="${S.p}RuOff">search my words as typed</a>`:"";
+  /* a corrected spelling is said, with one tap to the other reading ("nijaad" read as نجات · use نجد) */
+  const bd=x=>`<bdi lang="ur">${escH(x)}</bdi>`;
+  if(fix)e.innerHTML+=fix.map(([w,a,b])=>`<span class="hssfix">✎ “${escH(w)}” ${a?"read as "+bd(a):"kept as typed"} · <a href="#" data-ruw="${escH(w)}">${b?"use "+bd(b):"keep as typed"}</a></span>`).join("")}
 /* the index files, all from ONE versioned folder, so a phone never mixes two builds */
 function srIndex(S){if(S.idx&&S.wk&&S.wk!==HSS.w)S.idx=null;   // the worker that held this index was stopped
   if(!S.idx){S.wk=null;S.idx=(async()=>{const ac=S.ac=new AbortController(),G={n:{},t:performance.now()},F={};
@@ -1298,7 +1306,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
     if(e.target.id===S.p+"HC")colAsk("Clear search history?","All "+srHist(S).length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set(S.hist,[]);srHistDraw(S)})});
   q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.run()}});
   let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(ru,250)});
-  $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();S.ruOff=a.id===S.p+"RuOff";ru()});
+  $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const w=a.dataset.ruw;if(w){const N=S.ruNo||(S.ruNo=new Set());if(!N.delete(w))N.add(w);ru();return}S.ruOff=a.id===S.p+"RuOff";ru()});
   ru();if(S.res){const n=S.shown;S.shown=0;return srMore(S,n||10)}}
 /* one search: ask(Q) sends it and returns the worker's answer; tell(m, Q, words) = the line above the results */
 async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;
@@ -3055,7 +3063,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The Urdu line under the search box still shows how your words were read.","The Quran search reads Roman Urdu the same way."]},
+ {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The app tells you when it corrected a word (“nijaad” read as نجات), and one tap switches to the other reading.","The Quran search reads Roman Urdu the same way."]},
  {v:"12.0.0",d:"2026-12-25",pr:44,t:"📖 Khatm and hifz plans, audio with the screen off, a new player",i:["Continue reading: a new card on the home screen takes you back to the sūrah and āyah where you stopped.","Khatm plan: finish the whole Quran by a date, by pages or juz a day, or in Ramaḍān. It shows today’s part, and if you miss a day it shares the rest over the days left. You can split each day over the five prayers.","“✓ Read up to here” saves your place at the end of a page, at the end of a section or on any āyah, in all three reading views. Turning pages never counts by itself. You can also type the page you reached in a printed Madani muṣḥaf.","Optional daily reminder, off until you turn it on.","Muṣḥaf: tap an āyah, then 📖 Meaning, to see its translation, notes and tafsīr. “← Back to Muṣḥaf” brings you back to that āyah.","🔊 Recitation goes on when you leave the app or turn the screen off: the next āyah, the whole sūrah and whole collections. Your phone’s lock screen shows the āyah with Pause and Next.","A tidier player at the bottom: a big Pause button, the seek bar, 5 seconds back and forward, speed, and a 🌙 sleep timer (after 1 āyah or 10–60 minutes; it always finishes the āyah first).","⤓ Save audio: keep your qari’s recitation of a section or a whole sūrah on your phone and play it without internet. Delete it on the sūrah page or in Storage. If another qari’s audio is saved, the app asks whether to keep both.","🧠 Hifz revision plan (Quran page): add what you know by heart (a whole sūrah, up to where you stopped, or one āyah such as Āyat al-Kursī), see what to revise today and which āyāt to learn next, before and after it, and practise the words the recitation checker found wrong. What you know well comes back later, what is weak comes back sooner.","🕋 Qaḍāʾ prayers counter (Namaz → Attendance) and 🌙 missed fasts counter (Ramaḍān guide and calendar), with the evidence. Prayers left on purpose are not counted: the page shows what the Sunnah gives instead, repentance and voluntary prayers.","🎓 Scholars: on every hadith and in both meaning searches, a Google search kept to Salafi / Ahl-e-Hadith scholars’ sites.","Every link inside the app now has a way back: “← Back to …” returns you to the exact place you came from.","Buttons now look the same across the reader, and nothing sits under the Netlify badge any more."]},
  {v:"11.4.1",d:"2026-12-25",pr:43,t:"The Quran font is now inside the app",i:["Fixed: if the Quran font could not load (weak or no internet), some letters could be missing on screen in the coloured text. The font now comes with the app, so every letter shows. The Quran text itself was always complete."]},
  {v:"11.4.0",d:"2026-12-24",pr:42,t:"Pinch to resize the Muṣḥaf text",i:["Muṣḥaf: pinch out with two fingers for bigger Arabic, pinch in for smaller (70–200 %). The size is remembered.","The Muṣḥaf now has its own text size: changing it does not change Āyah by āyah or Full surah.","Fixed: making the text bigger in Muṣḥaf → ⚙ cut off the bottom of the page. Now the page grows with it.","Arabic text size is now the first choice in ⚙ (Āyah by āyah, Full surah and Muṣḥaf)."]},

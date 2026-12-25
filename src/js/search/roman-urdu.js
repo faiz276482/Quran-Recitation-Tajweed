@@ -79,11 +79,16 @@ function ruSplit(w){const m=w.match(RU_PRO);if(!m)return w;const p=m[1].toLowerC
   if(/ho$/.test(p))return q==="ne"?p+"n ne":w;
   return w.length===p.length+q.length?p+" "+q:w}
 /* word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better */
-function ruConvert(text,idx){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
+/* no = words the user wants read exactly as typed; fix, if given, gets [typed, read as, the other reading or null] for each
+   word whose spelling was corrected (the "read as" hint under the search box) */
+function ruConvert(text,idx,no,fix){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
   while(i<ws.length){
     if(i+1<ws.length&&L.test(ws[i])&&L.test(ws[i+1])){const [j,sj]=ruBest(ws[i]+ws[i+1],idx),[,sa]=ruBest(ws[i],idx),[,sb]=ruBest(ws[i+1],idx);
       if(j&&sj<0.1&&ruRkey(ws[i]+ws[i+1]).length>=4&&sj<(sa+sb)/2+0.1){out.push(j);i+=2;continue}}
-    const w=RU_FIX[ws[i].toLowerCase()]||ruBest(ws[i],idx)[0];out.push(w||ws[i]);i++}
+    const l=ws[i].toLowerCase();let w=RU_FIX[l];
+    if(!w){const a=ruBest(ws[i],idx)[0],b=ruBest1(ws[i],idx)[0],asTyped=no&&no.has(l);w=asTyped?b:a;
+      if(fix&&a!==b&&!fix.some(x=>x[0]===l))fix.push(asTyped?[l,b,a]:[l,a,b])}
+    out.push(w||ws[i]);i++}
   return out.join(" ")}
 /* Roman Urdu is told from English by its everyday words (only words that are not also common English) */
 const RU_MARK=new Set("hai hain ka ki ke se mein mai ko aur nahi nahin wala wale wali kar karo karna kiya kya tha thi ho hon ek ye yeh woh wo apne apni apna jab jis jo liye par na bhi sab kisi hota hoti hum tum mujhe uska uski unka unki dena dene lena lene gaya gayi diya liya raha rahi baad pehle saath sath kyun kyunke agar toh phir lekin magar koi kuch bohat bahut zyada ziada".split(" "));
