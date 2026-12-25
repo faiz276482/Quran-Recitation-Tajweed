@@ -5,4 +5,4 @@ Form reports are identified by the sheet's Timestamp column; GitHub ones by issu
 
 | Report | Masjid / subject | Decision | Date |
 |---|---|---|---|
-| (none yet) | | | |
+| Form, 12/25/2026 12:19:47 | Bado Jame Masjid, Kolkata: missing | Added at the reported pin (confirmed by the owner; the name on its times board is only the donor), v12.1.0 | 2026-12-25 |

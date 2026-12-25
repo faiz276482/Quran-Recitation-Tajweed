@@ -2,7 +2,7 @@
    filtered by scripts/make_mosques.py into small area files /data/mosques/<MF_V>/<south>_<west>_<size>.json = [[id, name, second name, lat, lon, address, flags: 1 ʿīdgāh + 2 low score = “Location not confirmed”]].
    Only the files around the place are fetched (from this site) and the service worker keeps them; distances are worked out on the phone. Jamāʿat times have no open
    source, so the user notes them (localStorage "mf-jam"); a time is never guessed: a masjid without noted times shows none. ===== */
-const MF_V="20261222b",MF_FILES=413,MF_KM=[1,3,5,10],MF_PAGE=25;   /* MF_FILES = files in the folder (t115 checks it) */
+const MF_V="20261225a",MF_FILES=413,MF_KM=[1,3,5,10],MF_PAGE=25;   /* MF_FILES = files in the folder (t115 checks it) */
 const MF={tok:0,L:null,n:MF_PAGE,tm:0,ix:null,T:{}};
 const MF_P=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"],["jumuah","Jumuʿah"],["jumuah2","2nd Jumuʿah"]],MF_J=k=>k==="jumuah"||k==="jumuah2";   /* jumuah2 = second Jumuʿah jamāʿat, only at masjids that have one (owner, 2026-12-23) */
 function mfOn(){return location.hash==="#mosque-finder"}

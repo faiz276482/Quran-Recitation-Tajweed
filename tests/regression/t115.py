@@ -63,6 +63,10 @@ with sync_playwright() as p:
     # jamāʿat times
     pg.click("[data-mfe='n1']"); pg.wait_for_selector("#csSheet"); pg.wait_for_function("window.adhan")
     def put(k,v): pg.fill(f"[data-mft='{k}']",v); pg.dispatch_event(f"[data-mft='{k}']","change")
+    mw=lambda:pg.evaluate("(Object.values(JSON.parse(localStorage['mf-jam']||'{}'))[0]||{t:{}}).t.maghrib")
+    pg.select_option("[data-mft=maghrib]","5"); ok(not pg.is_visible("[data-mgn]"),"Maghrib: no number box for the usual choices"); pg.select_option("[data-mft=maghrib]",label="Other minutes…"); ok(pg.is_visible("[data-mgn]") and mw()==5,"Other minutes: a number box, the old time stays until a number is typed")
+    pg.fill("[data-mgn]","45"); ok(mw()==5 and "0 to 30" in pg.inner_text("[data-mgt]"),"45 minutes: not taken, says why"); pg.fill("[data-mgn]","8"); ok(mw()==8 and "today" in pg.inner_text("[data-mgt]"),"8 minutes is saved and shown as a clock time: "+pg.inner_text("[data-mgt]"))
+    pg.click("#csSheet .csdone"); pg.click("[data-mfe='n1']"); ok(pg.input_value("[data-mgn]")=="8" and pg.is_visible("[data-mgn]"),"opened again: still 8"); pg.select_option("[data-mft=maghrib]",""); ok(mw() is None and not pg.is_visible("[data-mgn]"),"Not noted removes it")
     put("asr","04:15"); ok("ʿAṣr 4:15 AM" in pg.inner_text("#mfW"),"4:15 AM for ʿAṣr is questioned"); put("asr","16:15"); ok(not pg.inner_text("#mfW"),"…and 4:15 PM is fine")
     put("fajr","06:15"); put("dhuhr","13:45"); put("isha","20:00"); put("jumuah","13:20"); ok(not pg.is_visible("[data-mft='jumuah2']"),"no second Jumuʿah field until it is asked for"); pg.click("[data-mfj2]"); put("jumuah2","13:10"); ok("2nd Jumuʿah 1:10 PM" in pg.inner_text("#mfW"),"a second Jumuʿah before the first is questioned"); put("jumuah2","14:15"); ok(not pg.inner_text("#mfW"),"…and a later one is fine"); pg.select_option("[data-mft='maghrib']","5"); 
     if SHOT: pg.screenshot(path=SHOT+"-sheet.png")

@@ -6,6 +6,7 @@ Apache-2.0; no OpenStreetMap data in it), read from one Parquet file, e.g. the c
   https://huggingface.co/datasets/do-me/overture-places  (places_04_2026.pyramid.parquet, 12 GB)
 
 Usage: python3 scripts/make_mosques.py <places.parquet> <new version folder, e.g. 20261222a>     (needs: pip install duckdb)
+Only the corrections changed (no 12 GB source needed): python3 scripts/make_mosques.py --fixes <old version> <new version>
 A new build goes in a NEW folder name (the service worker caches by path): change MF_V + MF_FILES in src/js/mosques/mosque-list.js and delete the old folder.
 
 Kept: a place whose NAME says it is a masjid (any common spelling or script), or an ʿīdgāh / Islamic centre that the source files
@@ -16,6 +17,29 @@ Never fill or check this list from Google Maps data: Google's terms do not allow
 Phones, e-mails and websites are not copied (many are private people's). Duplicates: same name within 200 m, or any two within 35 m.
 """
 import sys, re, json, math, os, shutil, unicodedata, collections
+if sys.argv[1] == "--fixes":   # apply mosque_fixes.json to the list already in the app
+    import hashlib
+    here = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(os.path.dirname(here), "static/data/mosques")
+    FIX = json.load(open(os.path.join(here, "mosque_fixes.json"), encoding="utf8")); A, B = (os.path.join(D, v) for v in sys.argv[2:4])
+    name = lambda t: "_".join(str(int(x)) if x == int(x) else repr(x) for x in t[:3])
+    ix = json.load(open(A + "/index.json")); F = {tuple(t[:3]): json.load(open(f"{A}/{name(t)}.json", encoding="utf8")) for t in ix["t"]}
+    seen = {m[0] for S in F.values() for m in S}; log = []
+    assert all(i in seen for i in FIX["rename"]), "a renamed id is not in the list"
+    for k, S in F.items():
+        S[:] = [m for m in S if m[0] not in FIX["remove"] or log.append(("removed", m))]
+        for m in S:
+            if m[0] in FIX["rename"] and m[1] != FIX["rename"][m[0]]: m[1], m[2] = FIX["rename"][m[0]], ""; del m[6:]; log.append(("renamed", m))
+    for n, la, lo, a in FIX["add"]:
+        i = ("u" + hashlib.sha1(f"{n}{la}{lo}".encode()).hexdigest()[:12])[:10]
+        if i in seen: continue
+        k = [k for k in F if k[0] <= la < k[0] + k[2] and k[1] <= lo < k[1] + k[2]]; assert len(k) == 1, "no area file there: do a full build"
+        near = [m for m in F[k[0]] if math.hypot(m[3] - la, (m[4] - lo) * math.cos(math.radians(la))) * 111195 < 35]; assert not near, f"already in the list: {near}"
+        F[k[0]].append(m := [i, n, "", la, lo, a]); F[k[0]].sort(key=lambda m: (m[3], m[4])); log.append(("added", m)); assert len(F[k[0]]) <= 1500, "area file full: do a full build"
+    os.rename(A, B)
+    for t in ix["t"]:
+        S = F[tuple(t[:3])]; assert S, "empty area file: do a full build"; t[3] = len(S)
+        json.dump(S, open(f"{B}/{name(t)}.json", "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+    ix["n"] = sum(t[3] for t in ix["t"]); json.dump(ix, open(B + "/index.json", "w"), separators=(",", ":")); print(*log, ix["n"], sep="\n"); sys.exit()
 import duckdb
 SRC, VER = sys.argv[1], sys.argv[2]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static/data/mosques", VER)
