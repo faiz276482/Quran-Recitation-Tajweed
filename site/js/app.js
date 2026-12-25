@@ -3446,11 +3446,15 @@ function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0
     ${sum&&R&&R.dn>0?`<p class="owdue${sum>R.dn-30?" khbad":""}">${sum} fast${sum===1?"":"s"} left · ${R.dn} day${R.dn===1?"":"s"} until Ramaḍān.</p>`:""}
     <ul class="owl">${Y.map(y=>owRow("f"+y,"Ramaḍān "+y+" AH",o.f[y]||0)).join("")}</ul><div class="owa"><button type="button" data-owy>＋ An earlier Ramaḍān</button></div>${foot}
     ${late?`<p class="small">You have fasts from before the last Ramaḍān: see “Delayed past the next Ramaḍān” below.</p>`:""}
+    <div class="owwhy owyrs"><b>Ill for years and could not fast?</b><ul class="small">
+     <li><b>An illness that can heal:</b> no sin for the delay. When you are well, make up the days of every Ramaḍān you missed, on any days, as you are able (al-Baqarah 2:185; IslamQA 37761). Count them here.</li>
+     <li><b>No hope of healing,</b> as trustworthy doctors say: do not count them. Feed one poor person for each day instead, as Ibn ʿAbbās said about the old who cannot fast (al-Baqarah 2:184; al-Bukhārī 4505; IslamQA 37761).</li>
+     <li><b>You fed the poor, and then Allah healed you,</b> even after five years: nothing to make up; fast from now on. This is the ruling of Ibn Bāz (IslamQA 106496) and Ibn ʿUthaymīn (IslamQA 84203; scholars’ ruling).</li></ul></div>
     <details class="owwhy"><summary>Until when, and other questions</summary><ul class="small">
      <li><b>Before the next Ramaḍān:</b> ʿĀʾishah made hers up in Shaʿbān at the latest (al-Bukhārī 1950; Muslim 1146).</li>
      <li><b>Delayed past the next Ramaḍān</b> with an excuse such as illness: only make them up. Without an excuse it is a sin: repent and make them up. Feeding a poor person for each day is not obligatory, because the āyah (2:185) mentions only the days: this is the view of Ibn ʿUthaymīn (ash-Sharḥ al-Mumtiʿ 6/451). Mālik, ash-Shāfiʿī and Aḥmad require it, so it is good to do it to be safe (IslamQA 26865; scholars’ ruling).</li>
      <li><b>Fasts left on purpose, with no excuse:</b> do not count them here. Repent, and fast many voluntary fasts: Ibn ʿUthaymīn says making them up later is not accepted (Majmūʿ al-Fatāwā 12/28, in IslamQA 147624; IslamQA 197247; scholars’ ruling).</li>
-     <li><b>Someone who died with fasts to make up:</b> the heir fasts for him (al-Bukhārī 1952).</li></ul></details></details>`}
+     <li><b>Someone who died with fasts to make up:</b> the heir fasts for him (al-Bukhārī 1952). If he stayed ill and was never able to make them up, nothing is due (IslamQA 81030).</li></ul></details></details>`}
 /* every <div data-owed="p|f"> on the page */
 function owFill(root){(root||document).querySelectorAll("[data-owed]").forEach(b=>{b.innerHTML=owHTML(b.dataset.owed);refLinks(b)})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ow],[data-owd],[data-owu],[data-owy]");if(!b)return;const o=owGet();ATT.owOpen=1;
