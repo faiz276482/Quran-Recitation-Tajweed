@@ -62,10 +62,14 @@ async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(
     await srMore(S,10)}
   catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}
   finally{if(tok===S.tok)srDone(S)}}
+/* a hadith with the typed words standing together (📜) may pass the results of its ten whose 🎯 is at least 25 points lower: the
+   worker orders by meaning before the texts are read, so it cannot see this. Letting it pass every result was tested and is worse
+   (first place 965 → 957 of 1,561); with the 25 points 967, and half-remembered wording 101 → 127 of 304. */
+function srLift(c){for(let a=0;a<c.length;a+=10){const o=[];for(const x of c.slice(a,a+10)){let k=o.length;if(x.lz)while(k>0&&!o[k-1].lz&&o[k-1].p<=x.p-25)k--;o.splice(k,0,x)}c.splice(a,o.length,...o)}return c}
 /* the next k result cards */
 async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;const tok=S.tok,from=S.shown,part=S.res.slice(from,from+k);S.shown=from+part.length;
   const mb=$(S.p+"More");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>{const c=await S.card(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html}));
+  const cs=await Promise.all(part.map(async r=>{const c=await S.card(r,"<b>#</b> ");if(!c.ok)fail++;return c})),html=srLift(cs).map((c,i)=>c.html.replace("<b>#</b> ",`<b>${from+i+1}.</b> `));
   if(tok!==S.tok||!R.isConnected)return;
   R.insertAdjacentHTML("beforeend",(from?"":`<p class="schp"><button type="button" class="bm" data-sch="${escH(S.qq||S.text)}">🎓 What the scholars say about this</button></p>`)+html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
   if(S.after)S.after(R,fail)}
