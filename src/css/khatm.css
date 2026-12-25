@@ -12,3 +12,5 @@
 .musfabs{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:max-content;max-width:calc(100vw - 20px)}
 .musfabs button{min-height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--acc);background:var(--card);color:var(--acc);font-weight:700;font-size:15px;box-shadow:0 6px 20px #0005}.musfabs #musFab{background:var(--acc);color:var(--accInk)}
 .khform label{white-space:nowrap}.khform label:has(input[type=checkbox]){white-space:normal}body:has(.musfabs) #audNote{bottom:calc(var(--fpH,0px) + 136px)}
+.csr small{display:block;font-weight:400;color:var(--mute)}.qdb{display:flex;gap:6px;flex:none}.qdb button,.csr>button{min-height:40px;border-radius:999px;padding:0 14px;font-weight:600;font-size:14px}.qdb .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.qdask{display:grid;gap:8px;margin-top:10px}.qdask button{min-height:46px;border-radius:14px;padding:6px 12px;font-weight:600}.qdask .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}.stparts small{color:var(--mute)}

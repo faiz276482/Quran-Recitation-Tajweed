@@ -22,7 +22,7 @@ function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,
 /* loudness of a recording every 10 ms (kept per URL; the audio itself is dropped) — used to time the highlight to THIS reciter */
 const RD_ENV=new Map();
 function rdEnv(url){if(RD_ENV.has(url))return RD_ENV.get(url);
-  const p=(async()=>{const r=await fetch(url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
+  const p=(async()=>{const r=await fetch(await audReady(url)||url);if(!r.ok)throw 0;const buf=await ac().decodeAudioData(await r.arrayBuffer());
     const x=buf.getChannelData(0),F=Math.max(1,Math.round(buf.sampleRate*0.01)),e=rmsOf(x,F);
     return {e,dt:F/buf.sampleRate}})();
   RD_ENV.set(url,p);p.catch(()=>RD_ENV.delete(url));return p}

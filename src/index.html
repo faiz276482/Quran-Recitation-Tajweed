@@ -50,7 +50,7 @@
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Quran Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
 <div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
-<div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><button id="fpSpdB" aria-label="Playback speed" aria-expanded="false">1×</button><div id="fpSeek"><div class="fpRow"><button id="fpBack" aria-label="Back 5 seconds">↺5</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5↻</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div></div>
+<div id="floatP" class="hide" role="group" aria-label="Playback"><span id="fpLbl"></span><button id="fpPause">❚❚ Pause</button><button id="fpStop" aria-label="Stop">■ Stop</button><button id="fpSpdB" aria-label="Playback speed" aria-expanded="false">1×</button><button id="fpSlpB" aria-label="Sleep timer" title="Sleep timer" aria-expanded="false">🌙</button><div id="fpSeek"><div class="fpRow"><button id="fpBack" aria-label="Back 5 seconds">↺5</button><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span><button id="fpFwd" aria-label="Forward 5 seconds">5↻</button></div><div id="fpSlp" class="hide" role="group" aria-label="Stop playing after"><button data-m="0">Off</button><button data-m="-1">1 āyah</button><button data-m="10">10 min</button><button data-m="15">15</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div></div>
 <div class="wrap">
 
 <style>
@@ -479,6 +479,7 @@
 {{include js/reader/ayah-marks.js}}
 {{include js/audio/qari-urls.js}}
 {{include js/audio/play-clip.js}}
+{{include js/audio/saved-audio.js}}
 {{include js/audio/play-buttons.js}}
 {{include data/quran-text.js}}
 {{include data/quran-tajweed-madani.js}}
@@ -559,6 +560,7 @@
 {{include js/reader/mushaf-settings.js}}
 {{include js/reader/views-and-playback.js}}
 {{include js/audio/floating-player.js}}
+{{include js/audio/keep-playing.js}}
 {{include js/checker/hifz.js}}
 {{include js/checker/practise-sheet.js}}
 {{include js/reader/reader-settings.js}}

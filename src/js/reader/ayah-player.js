@@ -12,7 +12,7 @@ const ALT={Husary_128kbps:"ar.husary",Husary_Muallim_128kbps:"ar.husarymujawwad"
 /* the āyah on the card: the qari, then (Listen plays: both) the translation, then repeat / the next āyah / stop */
 let ayUrl="";   /* the address ▶ Listen last played: tapping it again after a pause carries on there */
 function ayPlay(){const M=$("audioMsg");ldSay(M,"Loading recitation…");
-  playClip(au,cpUrls(SUR,cur+1),{load:(u,k)=>{ayUrl=u;if(k===2)M.textContent=AUD_OTHER},started:(u,k)=>{if(k!==2)M.textContent=""},
+  playClip(au,cpUrls(SUR,cur+1),{load:(u,k)=>{ayUrl=u;if(k===2)M.textContent=AUD_OTHER},started:(u,k)=>{if(k!==2)M.textContent="";if(LMODE==="both")audAhead([[SUR,cur+1]],"tr");if($("contPlay").checked)audAhead([[SUR,cur+2],[SUR,cur+3]])},
     fail:e=>{M.textContent=audFail(e);setPlay(false)},
     done:()=>{rdClear();const then=()=>{if($("loop").checked){au.currentTime=0;au.play().catch(()=>{})}else if(!nextAuto())setPlay(false)};
       if(LMODE==="both"){setPlay(true);playTranslation(cur,then)}else then();return true}})}
@@ -24,7 +24,7 @@ $("playB").addEventListener("click",()=>{
     playTranslation(cur,()=>{const ok=trPlayed();setPlay(false);if(ok){if($("loop").checked)$("playB").click();else nextAuto()}});return}
   if(BQ.on){bismCancel();return}
   if(!au.paused){au.pause();return}
-  if(au.getAttribute("src")&&ayUrl===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play().catch(()=>{});return}
+  if(au.getAttribute("src")&&au.srcOf&&au.srcOf.u===ayUrl&&au.srcOf.src===au.getAttribute("src")&&au.currentTime>0&&!au.ended){au.play().catch(()=>{});return}
   if(cur===0&&LMODE!=="tr"&&bismNeeded(SUR)&&!$("loop").checked&&!BQ.skip){setPlay(true);$("audioMsg").textContent="";bismPlay(()=>{BQ.skip=true;$("playB").click();BQ.skip=false});return}
   ayPlay();
 });

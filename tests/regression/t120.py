@@ -26,7 +26,7 @@ with sync_playwright() as p:
             r.fulfill(status=200,body=body,content_type="audio/wav",headers={"access-control-allow-origin":"*","accept-ranges":"none"})
         c.route("**/*",h); g.add_init_script(VOICE)
         g.goto(U+"#home"); g.evaluate("o=>{for(const k in o)localStorage.setItem(k,JSON.stringify(o[k]))}",ls or {}); g.reload(); g.wait_for_timeout(300)
-        g.evaluate("""()=>{window.__ev=[];const P=HTMLMediaElement.prototype;['playing','pause','ended'].forEach(e=>addEventListener(e,x=>__ev.push([e,(x.target.src||'').split('/').slice(-2).join('/')]),true));const pl=P.play;P.play=function(){const me=this;if(!me.__l){me.__l=1;['playing','pause','ended'].forEach(e=>me.addEventListener(e,()=>{if(!me.isConnected)__ev.push([e,(me.src||'').split('/').slice(-2).join('/')])}))}return pl.call(me)}}""")
+        g.evaluate("""()=>{window.__ev=[];const P=HTMLMediaElement.prototype;['playing','pause','ended'].forEach(e=>addEventListener(e,x=>x.target.id==='kaQuiet'||__ev.push([e,((x.target.srcOf||{}).u||x.target.src||'').split('/').slice(-2).join('/')]),true));const pl=P.play;P.play=function(){const me=this;if(!me.__l){me.__l=1;['playing','pause','ended'].forEach(e=>me.addEventListener(e,()=>{if(!me.isConnected&&me.id!=='kaQuiet')__ev.push([e,((me.srcOf||{}).u||me.src||'').split('/').slice(-2).join('/')])}))}return pl.call(me)}}""")
         return g
     go=lambda g,h,v="ayah":(g.goto(U+h),g.wait_for_timeout(500),g.click(f'#vt button[data-v="{v}"]'),g.wait_for_timeout(300))
     ev=lambda g,k="playing":[x[1] for x in g.evaluate("__ev") if x[0]==k]; T=lambda g,s:g.text_content(s).strip(); fp=lambda g:g.evaluate("!document.getElementById('floatP').classList.contains('hide')")

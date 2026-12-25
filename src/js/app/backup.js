@@ -1,5 +1,5 @@
 /* backup: export / import everything this app keeps in the browser */
-const BK_SKIP=["urj-","wx-"],bkSkip=k=>k==="jt"||BK_SKIP.some(p=>k.startsWith(p));   /* jt: shared jamāʿat times are fetched again. jt-id (the random voting ID) IS in the file: owner, 2026-12-23 */
+const BK_SKIP=["urj-","wx-","qari-"],bkSkip=k=>k==="jt"||BK_SKIP.some(p=>k.startsWith(p));   /* jt: shared jamāʿat times are fetched again. jt-id (the random voting ID) IS in the file: owner, 2026-12-23 */
 function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!bkSkip(key))d[key]=localStorage.getItem(key)}}catch(e){}return d}
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};

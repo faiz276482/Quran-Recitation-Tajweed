@@ -125,7 +125,7 @@ function cpStart(col,fromU){const plan=colPlan(col);if(!col||!plan.length)return
 function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   if(CP.nb){CP.nb=false;if(bismNeeded(it.s)){const t=++CP.tok;cpMark();bismPlay(()=>{if(t===CP.tok&&CP.on)cpPlay()});return}}
   const tok=++CP.tok;cpMark();
-  playClip(cpa,cpUrls(it.s,CP.a),{load:audOther,fail:e=>{cpStop();cpMsg(audFail(e))},done:()=>{if(tok!==CP.tok)return;
+  playClip(cpa,cpUrls(it.s,CP.a),{load:audOther,started:()=>{const n=CP.items[CP.i+1];audAhead(CP.a<colEnd(it)?[[it.s,CP.a+1],[it.s,Math.min(colEnd(it),CP.a+2)]]:CP.r<it.r?[[it.s,colStart(it)]]:n?[[1,1],[n.s,colStart(n)]]:[],"qari")},fail:e=>{cpStop();cpMsg(audFail(e))},done:()=>{if(tok!==CP.tok)return;
     if(CP.a<colEnd(it)){CP.a++}
     else if(CP.r<it.r){CP.r++;CP.a=colStart(it)}
     else{CP.i++;CP.r=1;CP.nb=true;const n=CP.items[CP.i];if(!n){cpStop();cpMsg("Finished the collection.");return}CP.a=colStart(n)}

@@ -165,7 +165,7 @@ async function musGo(d){if(MT.back&&MT.end)MT.end();const P=musPages(),N=P.lengt
   musLibTurn(pf=>d>0?pf.flipPrev("bottom"):pf.flipNext("bottom"))}
 function musMark(i){const v=$("musView");if(!v)return;
   if(i>=0){const P=musPages(),k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0&&k!==MUS.pg&&k!==musLastVis()){   /* turn to the page of the āyah being recited */
-    if(!MPF){MUS.pg=k;renderMus()}else if(k===MUS.pg+1)musGo(1);
+    if(!MPF){MUS.pg=k;renderMus()}else if(k===MUS.pg+1&&!document.hidden)musGo(1);   /* hidden: no page animation runs, so turn at once */
     else{MPF.pf.turnToPage(musLi(k,P.length));MUS.pg=k;if(MPF.two){MZ.s=1;MZ.side=musSide(k);MZ.tx=musTx(1,MZ.side);musApplyZ()}musChrome()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
   const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
