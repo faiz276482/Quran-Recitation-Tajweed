@@ -26,6 +26,7 @@ python3 tests/run_all.py t38 t100   # chosen scripts
 - `t121`: ■ Stop on every download (asks first), ▶ Your recording and what the checker heard
 - `t123`: 🎯 Practise this word in Full surah and the duʿāʾ sheet: words stay, old result goes, joining tip
 - `t124`: two-finger pinch in the Muṣḥaf (both page-turn modes, real touch points), its own size, place kept, nothing cut, Arabic text size first in every ⚙
+- `t125`: the Quran font is inside the app: every other site blocked, every Arabic letter on all three screens is still drawn with it
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
 

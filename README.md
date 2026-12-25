@@ -201,7 +201,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 ### Fonts
 
-- [Amiri Quran](https://fonts.google.com/specimen/Amiri+Quran) and [Amiri](https://fonts.google.com/specimen/Amiri) by Khaled Hosny, [Noto Nastaliq Urdu](https://fonts.google.com/noto/specimen/Noto+Nastaliq+Urdu), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) — all SIL Open Font License, via Google Fonts. Indo-Pak font from QuranWBW.
+- [Amiri Quran](https://fonts.google.com/specimen/Amiri+Quran) and [Amiri](https://fonts.google.com/specimen/Amiri) by Khaled Hosny, [Noto Nastaliq Urdu](https://fonts.google.com/noto/specimen/Noto+Nastaliq+Urdu), [Source Sans 3](https://fonts.google.com/specimen/Source+Sans+3) — all SIL Open Font License, via Google Fonts, except Amiri Quran, which is inside the app (licence: `licenses/AmiriQuran-OFL-1.1.txt`). Indo-Pak font from QuranWBW.
 
 - **Opening screen Bismillah:** the Unicode Bismillah character (U+FDFD) as drawn by [Scheherazade New](https://software.sil.org/scheherazade/) (SIL International, SIL Open Font License), turned into an image so it shows instantly; screen readers read the Bismillah text from the Quran data.
 
