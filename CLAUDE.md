@@ -99,6 +99,8 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 
 Tests: `t119` (every loading sign, with requests that never answer), `t120` (all players with real sound: slow and failing servers, pause, order, repeat, phone voice with seek bar and speed), `t121` (■ Stop on every download; hear your recording and what the checker heard), `t122` (word judging, the checker's Python run directly: needs `pip install quran-transcript==0.7.1`), `t123` (🎯 Practise this word in Full surah and the duʿāʾ sheet), `t124` (pinch in the Muṣḥaf, Arabic text size first in ⚙), `t118` (the panel is identical on every screen, and these pieces exist once in the source).
 
+**Quran fonts are inside the app** (owner, 2026-12-25): `src/css/font-quran.css` (Amiri Quran, Madani script; unchanged file from npm `@fontsource/amiri-quran`) and `font-indopak.css`. Never load them from another site: a phone's own font can drop letters where the tajweed colour changes inside a word. Arabic drawn with plain Amiri names "Amiri Quran" next. Test: `t125`.
+
 ## Code map (find a name with `grep -rn name src/js src/data src/workers`)
 
 - **Reader:** `SUR`, `AY` (=`TEXTS[SUR]`), `cur`, `show(i)`, `setView('ayah'|'full')`, `trText(i)`, `toAr(n)`,

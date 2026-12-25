@@ -40,7 +40,8 @@ Notably:
     multilingual-e5-small by Liang Wang et al. / Microsoft (MIT; ONNX export by
     Xenova) - smart hadith search model,
     ONNX Runtime Web (MIT), faster-whisper (MIT), Amiri / Noto / Scheherazade
-    fonts (SIL OFL)
+    fonts (SIL OFL; the Amiri Quran font is bundled, Copyright 2010-2022 The Amiri
+    Project Authors, licence text: licenses/AmiriQuran-OFL-1.1.txt)
 
 Lessons cited (linked on YouTube, not copied or bundled): "Ramadan ke Ahkaam o
 Masail" by Shaikh Abdullah Abdur Rasheed Madani, and "Zakat ke Masail" by
