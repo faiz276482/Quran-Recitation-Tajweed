@@ -65,12 +65,12 @@ function dpMonthHTML(){const X=dpGet(),td=dpToday(),M=DP.mon=DP.mon||DP.day.slic
 function dpSugHTML(F,p){if(F.i||F.only)return "";const X=dpGet(),td=dpToday(),day=F.s>td?F.s:dpAdd(td,1),f=dpFastFor(X,day),L=dpSunFor(X,p,F.s);if(!f&&!L.length)return "";
   const on=F.sg==="f"?f&&DP_FAST[f.k]:DP_SUN.find(a=>a.id===F.sg&&L.includes(a));
   return `<div class="dpfl">🌱 Sunnah at this time <small>(tap to use)</small></div><div class="dpsg">${L.map(a=>`<button type="button" data-fs="${a.id}" aria-pressed="${on===a}">${a.n}</button>`).join("")}${f?`<button type="button" data-fs="f" aria-pressed="${F.sg==="f"}">🌙 Fast ${day===dpAdd(td,1)?"tomorrow":escH(dpSay(day,{weekday:"long"}))}: ${f.n}</button>`:""}</div>
-   ${on?dpEvHTML(on)+(F.sg==="f"?`<button type="button" class="khline" data-ffast="${f.k}">＋ Add: ${on.n}</button>`:F.u==="tahajjud"?`<p class="small">Tonight the last third starts at about ${mfClock(Math.round(dpThird(X,dpAdd(td,1))))}. To wake up, set an alarm: save it, then ⋯ → ⏰ Set alarm. A web app cannot ring when it is closed.</p>`:""):""}`}
+   ${on?dpEvHTML(on)+(F.sg==="f"?`<button type="button" class="khline" data-ffast="${f.k}">＋ Add: ${on.n}</button>`:F.u==="tahajjud"?`<p class="small">Tonight the last third starts at about ${mfClock(Math.round(dpThird(X,dpAdd(td,1))))}. To wake up, set your phone’s alarm: a web app cannot ring when it is closed.</p>`:""):""}`}
 function dpSugPick(F,id){if(id==="f"||F.sg===id){if(F.sg===id&&F.u){F.u="";F.n="";F.k="w";F.r="once";F.w=[];F.r2=-1}F.sg=F.sg===id?"":id;return}
   const a=DP_SUN.find(a=>a.id===id),C=ntCfg();F.sg=F.u=id;F.n=a.n;F.k="d";F.r="week";F.w=a.wd?(a.p.includes(F.p)&&a.wd.includes(dpD(F.s).getDay())?a.wd:a.wd2).slice():[0,1,2,3,4,5,6];F.some=!!a.wd;F.r2=C.on&&ntOK()?0:-1}
 
 /* — the form: a new task, or t to change; only = the one day that is changed out of a repeating task — */
-function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",c:"",al:"",sg:"",...o};DP.F.w=DP.F.w.slice();
+function dpForm(o={}){DP.F={i:0,n:"",k:"w",p:1,a:"",z:"",r:"once",w:[],s:DP.day,e:"",x:[],r2:-1,only:"",u:"",c:"",sg:"",...o};DP.F.w=DP.F.w.slice();
   const el=csOpen(DP.F.i?"Change task":"New task",`<div id="dpF"></div>`);el.classList.add("ask","dpsh");el.addEventListener("click",e=>{if(e.target.closest("a[href^='#']"))el.remove()});dpFDraw();if(!DP.F.n)setTimeout(()=>{const n=$("dpN");if(n)n.focus()},60)}
 function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),F.s),a=mfHM(F.a),z=mfHM(F.z),p=a!=null?dpPart(T,a):F.p,H=hjOf(dpD(F.s)),nm=q=>q===3?attName(1,T.d):DP_P[q][1].replace("After ","");
   const sp=q=>q===0?"Until "+mfClock(T.S[1]):q===6?"From "+mfClock(T.B[6]):mfClock(T.B[q])+" to "+mfClock(T.end(q));
@@ -87,20 +87,19 @@ function dpFDraw(){const F=DP.F,B=$("dpF");if(!B)return;const T=dpTimes(dpGet(),
    <label class="csr"><span>${F.r==="once"?"Day":"First day"}</span><input type="date" id="dpS" value="${F.s}"></label>
    ${F.r==="year"||F.r==="hyear"?`<label class="csr"><span>By the Hijri date: ${H.y?H.d+" "+HJ_MON[H.m-1]:""}</span><input type="checkbox" id="dpH"${F.r==="hyear"?" checked":""}></label>`:""}`}
    <label class="csr"><span>🔔 Remind me</span><select id="dpR">${(F.a?[[-1,"No"],[0,"At the time"],[5,"5 min before"],[10,"10 min before"],[30,"30 min before"],[60,"1 hour before"]]:[[-1,"No"],[0,p===2?"20 min after sunrise":p===0?"1 hour before Fajr":"After the prayer"]]).map(([v,l])=>`<option value="${v}"${v===(F.a||F.r2<0?F.r2:0)?" selected":""}>${l}</option>`).join("")}</select></label>
-   ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also set an alarm: save it, then ⋯ → ⏰ Set alarm.</p>`:""}
+   ${F.r2>=0?`<p class="small" style="margin:0 0 6px">A web app cannot wake itself at an exact time once it is closed, so it may come late. For one that is always on time, also add the task to your calendar.</p>`:""}
    <p class="small khbad" id="dpFM" role="alert"></p>
    <div class="dpsv"><button type="button" class="play" data-f="save">Save task</button><button type="button" data-f="gcal">Save + 📅 Google Calendar</button></div>`;B.querySelectorAll(".dpev").forEach(refLinks)}
 function dpFSave(cal){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scrollIntoView({block:"nearest"})};F.n=F.n.trim();
   if(!F.n){say("Write what you want to do.");$("dpN").focus();return null}
   if(F.r==="week"&&!F.w.length){say("Choose at least one day.");return null}
   if(F.z===F.a)F.z="";
-  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u,c:F.only?"":F.c,al:F.only?"":F.al},was=X.t.find(q=>q.i===F.i);
+  const X=dpGet(),t={i:F.i,n:F.n,k:F.k,p:F.a?dpPart(dpTimes(X,F.s),mfHM(F.a)):F.p,a:F.a,z:F.z,r:F.r,w:F.r==="week"?F.w:[],s:F.s,e:F.e,x:F.x,r2:F.a?F.r2:Math.min(F.r2,0),u:F.u,c:F.only?"":F.c},was=X.t.find(q=>q.i===F.i);
   if(F.only){const o=X.t.find(q=>q.i===F.i);if(o)o.x.push(F.only);t.i=0;t.r="once";t.w=[];t.s=F.only;t.e="";t.x=[]}
   if(t.r==="week"){let g=0;while(!t.w.includes(dpD(t.s).getDay())&&g++<7)t.s=dpAdd(t.s,1)}   /* the first day is a real one */
   const at=X.t.findIndex(q=>q.i===t.i);if(t.i&&at>=0)X.t[at]=t;else{t.i=X.n++;X.t.push(t)}
   dpSave(X);$("csSheet").remove();const only=F.only;DP.F=null;if(t.r==="once")DP.day=t.s;dpDraw();
-  const chg=was&&(only||["n","a","z","p","r","s"].some(k=>was[k]!==t[k])||was.w.join()!==t.w.join());
-  if(was&&cal&&dpInCal(was.c))dpCalTell(chg?was:{...was,al:""},only||dpNext(was),only?"only":"again");else if(chg)dpCalTell(was,only||dpNext(was),only?"only":"edit");return t}
+  if(was&&cal&&dpInCal(was.c))dpCalTell(was,only||dpNext(was),only?"only":"again");else if(was&&(only||["n","a","z","p","r","s"].some(k=>was[k]!==t[k])||was.w.join()!==t.w.join()))dpCalTell(was,only||dpNext(was),only?"only":"edit");return t}
 /* a reminder needs the phone's permission once */
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
@@ -118,20 +117,19 @@ function dpLeftOpen(){const X=dpGet(),L=dpLeft(X),v={};if(!L.length)return;const
 
 /* — ⋯ of a task — */
 function dpMenu(id,ds){const t=dpGet().t.find(t=>t.i===id);if(!t)return;const rep=t.r!=="once",B=(k,l)=>`<button type="button" data-m="${k}">${l}</button>`;
-  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("al","⏰ Set alarm")}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
+  const el=csOpen(t.n,`<p class="small" style="margin:0 0 8px">${escH(dpSay(ds))}${rep?" · "+dpRep(t):""}</p><div class="mvl">${rep?B("edit","✎ Change on all days")+B("only","✎ Change only this day")+B("skip","⤼ Skip this day"):B("edit","✎ Change")+B("tom","→ Move to the next day")}${t.u?B("ev","🌱 Hadith and scholars"):""}${B("cal","📅 Add to calendar")}${B("del","🗑 Delete")}</div>`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;const X=dpGet(),q=X.t.find(x=>x.i===id),m=b.dataset.m;el.remove();if(!q)return;
-    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="al")dpAlarm(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
+    if(m==="edit")dpForm(q);else if(m==="only")dpForm({...q,s:ds,only:ds});else if(m==="cal")dpCal(q,ds);else if(m==="ev")dpEv(DP_SUN.find(a=>a.id===q.u));
     else if(m==="skip"||m==="tom"){const was={...q};if(m==="skip")q.x.push(ds);else{dpMark(X,ds,id,0);q.s=dpAdd(ds,1)}dpSave(X);dpDraw();audNote(m==="skip"?"Skipped on this day.":"Moved to "+dpSay(q.s)+".");dpCalTell(was,ds,m)}
-    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;const was={...Y.t[i]};if(rep&&ds>was.s){Y.t[i].e=dpAdd(ds,-1);Y.t[i].c=Y.t[i].al=""}else Y.t.splice(i,1);dpSave(Y);dpDraw();dpCalTell(was,ds,"del")})})}
+    else colAsk("Delete the task?",rep?`<b>${escH(q.n)}</b> is removed from ${escH(dpSay(ds))} on. Earlier days stay as they are.`:`<b>${escH(q.n)}</b> is removed.`,"Delete",()=>{const Y=dpGet(),i=Y.t.findIndex(x=>x.i===id);if(i<0)return;const was={...Y.t[i]};if(rep&&ds>was.s){Y.t[i].e=dpAdd(ds,-1);Y.t[i].c=""}else Y.t.splice(i,1);dpSave(Y);dpDraw();dpCalTell(was,ds,"del")})})}
 /* the app cannot see or change a calendar: after a change here, say what to do there. t = the task as it was (or {n, r, c, s} for a fast), ds = the day it is about, how = del | skip | only | tom | edit | again (changed and sent once more) */
-function dpCalTell(t,ds,how){const k=dpInCal(t.c),al=dpHasAl(t.al)&&(t.al==="r"||t.al===ds||how==="edit"||how==="again");if(!k&&!al||ds<dpToday()&&t.r==="once")return;const g=k===2,rep=t.r!=="once"&&t.r!=="hyear",one=how==="skip"||how==="only",again=how==="again",del=how==="del"||one||again;
+function dpCalTell(t,ds,how){const k=dpInCal(t.c);if(!k||ds<dpToday()&&t.r==="once")return;const g=k===2,rep=t.r!=="once"&&t.r!=="hyear",one=how==="skip"||how==="only",again=how==="again",del=how==="del"||one||again;
   const pick=!rep||!g?"":one?", and choose “This event”":how==="del"&&ds>t.s?", and choose “This and following events”":", and choose “All events”";
-  const el=csOpen(k?al?"Also in your calendar and alarms?":"Also in your calendar?":"Also in your alarms?",`${k?`<p style="margin:0 0 8px"><b>${escH(t.n)}</b> ${again?"goes to your calendar once more, so the old one may be there too.":`is ${how==="del"?"removed":how==="skip"?"skipped":"changed"} only in this app.`} ${again?"":g?"You opened Google Calendar for it: if you saved it there, it is still there as it was, and Google goes on reminding you.":"It was in the calendar file you saved: if you put that file in your calendar, it is still there as it was."}</p>
-   <p style="margin:0 0 10px">In your calendar, tap ${again?"the old one":"it"} and ${del?"delete":"change"} it${pick}.${how==="only"?" Then add the changed one: ⋯ → Add to calendar.":""}</p>`:""}
-   ${al?`<p style="margin:0 0 10px">⏰ ${k?"Its alarm":`<b>${escH(t.n)}</b>: its alarm`} may still ring. In your clock app, ${one&&t.al==="r"?"switch it off for this day":"delete it"}.${how==="del"||how==="skip"?"":" Then set the new one: ⋯ → Set alarm."}</p>`:""}
+  const el=csOpen("Also in your calendar?",`<p style="margin:0 0 8px"><b>${escH(t.n)}</b> ${again?"goes to your calendar once more, so the old one may be there too.":`is ${how==="del"?"removed":how==="skip"?"skipped":"changed"} only in this app.`} ${again?"":g?"You opened Google Calendar for it: if you saved it there, it is still there as it was, and Google goes on reminding you.":"It was in the calendar file you saved: if you put that file in your calendar, it is still there as it was."}</p>
+   <p style="margin:0 0 10px">In your calendar, tap ${again?"the old one":"it"} and ${del?"delete":"change"} it${pick}.${how==="only"?" Then add the changed one: ⋯ → Add to calendar.":""}</p>
    ${g?`<a class="khopen" href="https://calendar.google.com/calendar/r/day/${ds.split("-").map(Number).join("/")}" target="_blank" rel="noopener noreferrer">📅 Open Google Calendar on ${escH(dpSay(ds,{weekday:"short",day:"numeric",month:"short"}))}</a>`:""}
-   ${how!=="del"&&!again?`<button type="button" class="khline" data-nocal>${k?al?"It is in neither":"It is not in my calendar":"I have no alarm for it"}</button>`:""}`);el.classList.add("ask","dpsh");const n=$("audNote");if(n)n.remove();   /* a note would lie over this text */
-  const b=el.querySelector("[data-nocal]");if(b)b.onclick=()=>{const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c=q.al="";dpSave(X)}el.remove()}}
+   ${how!=="del"&&!again?`<button type="button" class="khline" data-nocal>It is not in my calendar</button>`:""}`);el.classList.add("ask","dpsh");const n=$("audNote");if(n)n.remove();   /* a note would lie over this text */
+  const b=el.querySelector("[data-nocal]");if(b)b.onclick=()=>{const X=dpGet(),q=X.t.find(q=>q.i===t.i);if(q){q.c="";dpSave(X)}el.remove()}}
 
 /* — 📅 — t = a task, "mt" / "wd" = the fasts, null = everything — */
 function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.a&&t.r!=="once",g=task?dpGTask(X,t,ds):t==="mt"?(d=>{while(![1,4].includes(dpD(d).getDay()))d=dpAdd(d,1);return dpGFast(d)})(dpToday()):"",only=task?t.i:t?"f":0,had=task?t.c:t?X.c[t]:"";
