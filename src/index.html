@@ -55,6 +55,7 @@
 
 <style>
 {{include css/menu.css}}
+{{include css/khatm.css}}
 </style>
 <section id="menuView" class="hide">
   <div class="top"><div><h1>Quran Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><div class="hmtr"><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div></div>
@@ -62,6 +63,7 @@
   <div id="ramBanBox" data-hs="banner"></div>
   <div id="tdBox" data-hs="today"></div>
   <div id="pwBox" data-hs="prayers"></div>
+  <div id="khBox" data-hs="khatm"></div>
     <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
     <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>Books &amp; darjah</small></a>
     <a class="mt" href="#bookmarks"><span class="mi">★</span><b>Bookmarks</b><small id="mBmN">Quran &amp; hadith</small></a>
@@ -345,7 +347,7 @@
   <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
   <p class="myNote hide" id="noteShow"></p>
   <div class="row" style="margin:6px 0 2px">
-    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button>
+    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button><span id="khAy"></span>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
       <option value="Alafasy_128kbps">Mishary al-ʿAfāsī (default)</option>
       <optgroup label="Imams of Masjid al-Ḥarām, Makkah">
@@ -543,6 +545,7 @@
 {{include js/home/releases.js}}
 {{include js/home/drag-items.js}}
 {{include js/prayer/attendance.js}}
+{{include js/reader/khatm.js}}
 {{include js/home/widgets.js}}
 {{include js/mosques/mosque-list.js}}
 {{include js/mosques/finder-page.js}}

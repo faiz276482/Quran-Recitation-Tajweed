@@ -3,7 +3,7 @@
    (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
    lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
 const NT={t:[],pool:null,items:[]};
-const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",snd:""};
+const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",snd:""};
 const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
 const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
 function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
@@ -35,7 +35,8 @@ async function ntPlan(){const C=ntCfg(),out=[],now=Date.now();
         out.push({key:k+dn,at,late:12e5,title:(k==="sunrise"?"☀️ Sunrise":"🕌 "+nm)+(C.lead?" in "+C.lead+" min":k==="sunrise"?" now":" time"),body:(k==="sunrise"?"Sunrise":nm)+" at "+tm,url:"#namaz"})}}}catch(e){}}
   for(const off of [0,1]){const dn=ntDayNum(off);
     if(C.ayOn){try{out.push(Object.assign({key:"ay"+dn,at:ntAt(C.ay,off),late:216e5},await ntAyah(dn)))}catch(e){}}
-    if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}}
+    if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}
+    if(C.khOn){const d=khNote(off);if(d)out.push(Object.assign({key:"kh"+dn,at:ntAt(C.kh,off),late:216e5},d))}}
   return out.filter(x=>x.at>now-x.late).sort((a,b)=>a.at-b.at)}
 function ntShown(){return store.get("nt-shown")||{}}
 function ntMark(key){const S=ntShown(),n=Date.now();S[key]=n;for(const k in S)if(n-S[k]>3*864e5)delete S[k];store.set("nt-shown",S)}
@@ -70,6 +71,7 @@ function ntCardHTML(){if(!ntSupported())return `<div class="panel small">🔔 Th
    <div class="nth">Every day</div>
    <label class="ntr"><input type="checkbox" data-ntp="ayOn"${ck(C.ayOn)}${dis}> Āyah of the day <input type="time" id="ntAy" value="${C.ay}"${dis}></label>
    <label class="ntr"><input type="checkbox" data-ntp="duOn"${ck(C.duOn)}${dis}> Duʿāʾ of the day <input type="time" id="ntDu" value="${C.du}"${dis}></label>
+   <label class="ntr"><input type="checkbox" data-ntp="khOn"${ck(C.khOn)}${dis}> Khatm reading (<a href="#khatm">needs a plan</a>) <input type="time" id="ntKh" value="${C.kh}"${dis}></label>
    <label class="ntr">Which āyah<select id="ntAyS"${dis}><option value="random"${C.ayS!=="famous"?" selected":""}>Random, from the whole Qurʾān</option><option value="famous"${C.ayS==="famous"?" selected":""}>A famous āyah</option></select></label>
    <p class="small">Picked at random once a day. The duʿāʾ is drawn from the app’s authentic morning, evening, istighfār, Qurʾānic and īmān duʿāʾ, with its reference; the Arabic of both is copied from the app’s data.</p>
    <button class="bm" id="ntTest"${dis}>Send a test notification</button>
@@ -81,7 +83,7 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   ntSndBind(card,redraw);
   const AS=$("ntAyS");if(AS)AS.onchange=()=>{const C=ntCfg();C.ayS=AS.value;store.set("nt-cfg",C);ntArm()};
   const L=$("ntLead");if(L)L.onchange=()=>{const C=ntCfg();C.lead=+L.value;store.set("nt-cfg",C);ntArm()};
-  for(const [id,k] of [["ntAy","ay"],["ntDu","du"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
+  for(const [id,k] of [["ntAy","ay"],["ntDu","du"],["ntKh","kh"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
   const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
 function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;

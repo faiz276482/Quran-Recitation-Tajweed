@@ -14,6 +14,7 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="musacts"><button class="bm" id="musBm" aria-pressed="false">🔖 Bookmark page</button><button class="bm" id="musSh">📤 Share page</button></div>
    ${COLOURS?musLegend():""}
    <div class="musbook" id="musBook"></div>
+   <div id="musKh"></div>
    <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
@@ -25,6 +26,7 @@ function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
   const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
   const bm=$("musBm"),on=musBmHas(no);if(bm){bm.textContent=(on?"★ Page "+no+" saved":"🔖 Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");
   const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
 /* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in
    Home → Bookmarks; a link #page-P opens the Muṣḥaf view on that page (also used for 📤 Share page) */
@@ -148,7 +150,7 @@ function musAnchor(x,y){const v=$("musView");if(x==null&&v.getBoundingClientRect
 function musHold(a){const e=a&&$(a.id),q=e&&e.getBoundingClientRect();if(q&&q.height)scrollBy({top:q.top+a.fr*q.height-a.yy,behavior:"instant"})}
 /* a new text size: measure and build the pages again (the box keeps its height meanwhile, so nothing jumps) */
 async function musResize(a){const bk=$("musBook");if(!bk)return;bk.style.minHeight=bk.offsetHeight+"px";await musBuild();
-  for(let i=0;a&&i<20&&!($(a.id)||{}).offsetHeight;i++)await new Promise(requestAnimationFrame);   /* Two pages: the library lays the page out a frame later */
+  if(a)await musShown(a.id);   /* Two pages: the library lays the page out a frame later */
   bk.style.minHeight="";musHold(a)}
 /* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
 function musSurahGo(d){if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
@@ -172,12 +174,21 @@ $("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");
   if(e.target.closest("#musPlay,#musFab")){if(fullOn){stopFull();return}const P=musPages(),last=P[musLastVis()]||P[MUS.pg];const i=MUS.sel>=0&&MUS.sel<=last[2]&&MUS.sel>=P[MUS.pg][1]?MUS.sel:P[MUS.pg][1];
     MUS.sel=-1;document.querySelectorAll("#musView .ma.sel").forEach(x=>x.classList.remove("sel"));musFab();
     fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
+  if(e.target.closest("#musMean")){musMean(MUS.sel);return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1);musFab()}});
 /* floating ▶ while an āyah is selected, so it can be played from deep in a long page without scrolling up */
-function musFab(){let f=$("musFab");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
+function musFab(){let f=$("musFabs");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   if(!on){if(f)f.remove();return}
-  if(!f){f=document.createElement("button");f.id="musFab";f.className="musfab";$("musView").append(f)}
-  f.textContent="▶ Play from āyah "+(MUS.sel+1)}
+  if(!f){f=document.createElement("div");f.id="musFabs";f.className="musfabs";$("musView").append(f)}
+  f.innerHTML=`<button id="musFab">▶ Play from āyah ${MUS.sel+1}</button><button id="musMean">📖 Meaning</button>${khBtn(gid(SUR,MUS.sel+1),"✓ Read up to here")}`}
+/* 📖 Meaning (owner, 2026-12-25): the tapped āyah in Āyah by āyah (translation, notes, tafsīr); the “← Back to Muṣḥaf” pill or the phone's Back
+   returns to that very āyah. The saved view stays Muṣḥaf. */
+function musMean(i){const s=SUR,to="#surah-"+s+"-"+(i+1);let from=location.hash;if(from===to){from="#surah-"+s;history.replaceState(null,"",from)}
+  RB.push({from,to,y:0,open:[],label:"Muṣḥaf · āyah "+(i+1),mus:{s,i}});setView("ayah");store.set("view","mus");location.hash=to}
+async function musReturn({s,i}){for(let n=0;SUR!==s&&n<100;n++)await new Promise(z=>setTimeout(z,50));if(SUR!==s)return;
+  cur=i;setView("mus");MUS.sel=i;musFab();await musShown("ma"+i);const e=$("ma"+i);if(e)e.scrollIntoView({block:"center",behavior:"instant"})}
+/* wait until the library has laid out the page that holds this element */
+async function musShown(id){for(let n=0;n<240&&!($(id)||{}).offsetHeight;n++)await new Promise(requestAnimationFrame)}
 /* gestures (both modes; the library's own touch handling is off). A turn starts only on a clearly sideways drag (more than twice as wide as
    it is tall), so scrolling never turns a page. The fold always starts at the page edge that belongs to the direction — swipe right (next)
    lifts the LEFT edge, swipe left (previous) the RIGHT edge — and then follows the finger. Two pages: the other page of the spread slides in.

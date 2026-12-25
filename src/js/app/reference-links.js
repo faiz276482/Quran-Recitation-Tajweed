@@ -38,15 +38,16 @@ function refLinks(root){refLinksH(root);quranLinks(root)}
 /* "← Back to …": after tapping a Quran or hadith reference link, a pill (and the browser's Back button) returns to the exact page, scroll position and opened sections the link came from */
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
-function rbRestore(r){let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
+function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
 function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
   if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
 function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
 function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
   if(h===T.from){RB.pop();rbRestore(T);rbUpdate();return}
-  if(rbRel(h,T.to)){rbPill(T.label);return}RB.length=0;rbPill(null)}
+  if(rbRel(h,T.to)||T.mus&&/^#surah-/.test(h)){rbPill(T.label);return}RB.length=0;rbPill(null)}
 document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.closest("#rbPill");
-  if(pill){const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
+  if(pill){const m=RB[RB.length-1];if(m&&m.mus&&location.hash!==m.from){location.hash=m.from;return}   /* rbUpdate brings the Muṣḥaf back once the page has changed */
+    const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
   const a=e.target.closest&&e.target.closest("a.reflink,a.nzcl");if(!a||e.defaultPrevented||e.button)return;let to=a.getAttribute("href");if(!to||to[0]!=="#")return;if(/^#tasbih\//.test(to))to="#tasbih";
   const from=location.hash||"#home";if(to===from)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
   RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:lb||"where you were"});if(RB.length>20)RB.shift()},true);

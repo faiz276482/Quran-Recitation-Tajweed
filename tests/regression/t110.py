@@ -89,7 +89,7 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     pg.goto(U+"#surah-2"); pg.wait_for_timeout(3000)
     # playback with focus
     pg.click("#ma2"); pg.wait_for_timeout(200); ok("āyah 3" in pg.inner_text("#musPlay"),"tapping an āyah sets where ▶ starts")
-    ok(pg.is_visible("#musFab") and pg.inner_text("#musFab")=="▶ Play from āyah 3" and pg.evaluate("getComputedStyle(document.getElementById('musFab')).position")=="fixed","a floating ▶ Play from āyah 3 appears (no need to scroll up)")
+    ok(pg.is_visible("#musFab") and pg.inner_text("#musFab")=="▶ Play from āyah 3" and pg.evaluate("getComputedStyle(document.getElementById('musFabs')).position")=="fixed","a floating ▶ Play from āyah 3 appears (no need to scroll up)")
     pg.evaluate("window.__END=60000;window.__urls.length=0"); pg.click("#musPlay"); pg.wait_for_timeout(400)
     ok(pg.inner_text("#musPlay").startswith("■") and pg.evaluate("document.getElementById('ma2').classList.contains('now')"),"▶ plays from the chosen āyah and marks it")
     ok(pg.locator("#musView .ma.sel").count()==0 and pg.locator("#musFab").count()==0,"once playing, the selection border and the floating button go; only the green highlight stays")

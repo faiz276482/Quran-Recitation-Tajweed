@@ -283,7 +283,7 @@ function show(i){
   $("notes").innerHTML=noteHTML(i);
   $("res").style.display="none";nav();
   auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
-  store.set(curKey(),i);
+  store.set(curKey(),i);$("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
   try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
   try{updPN()}catch(e){}
@@ -1761,7 +1761,7 @@ function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
    (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
    lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
 const NT={t:[],pool:null,items:[]};
-const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",snd:""};
+const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",snd:""};
 const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
 const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
 function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
@@ -1793,7 +1793,8 @@ async function ntPlan(){const C=ntCfg(),out=[],now=Date.now();
         out.push({key:k+dn,at,late:12e5,title:(k==="sunrise"?"☀️ Sunrise":"🕌 "+nm)+(C.lead?" in "+C.lead+" min":k==="sunrise"?" now":" time"),body:(k==="sunrise"?"Sunrise":nm)+" at "+tm,url:"#namaz"})}}}catch(e){}}
   for(const off of [0,1]){const dn=ntDayNum(off);
     if(C.ayOn){try{out.push(Object.assign({key:"ay"+dn,at:ntAt(C.ay,off),late:216e5},await ntAyah(dn)))}catch(e){}}
-    if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}}
+    if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}
+    if(C.khOn){const d=khNote(off);if(d)out.push(Object.assign({key:"kh"+dn,at:ntAt(C.kh,off),late:216e5},d))}}
   return out.filter(x=>x.at>now-x.late).sort((a,b)=>a.at-b.at)}
 function ntShown(){return store.get("nt-shown")||{}}
 function ntMark(key){const S=ntShown(),n=Date.now();S[key]=n;for(const k in S)if(n-S[k]>3*864e5)delete S[k];store.set("nt-shown",S)}
@@ -1828,6 +1829,7 @@ function ntCardHTML(){if(!ntSupported())return `<div class="panel small">🔔 Th
    <div class="nth">Every day</div>
    <label class="ntr"><input type="checkbox" data-ntp="ayOn"${ck(C.ayOn)}${dis}> Āyah of the day <input type="time" id="ntAy" value="${C.ay}"${dis}></label>
    <label class="ntr"><input type="checkbox" data-ntp="duOn"${ck(C.duOn)}${dis}> Duʿāʾ of the day <input type="time" id="ntDu" value="${C.du}"${dis}></label>
+   <label class="ntr"><input type="checkbox" data-ntp="khOn"${ck(C.khOn)}${dis}> Khatm reading (<a href="#khatm">needs a plan</a>) <input type="time" id="ntKh" value="${C.kh}"${dis}></label>
    <label class="ntr">Which āyah<select id="ntAyS"${dis}><option value="random"${C.ayS!=="famous"?" selected":""}>Random, from the whole Qurʾān</option><option value="famous"${C.ayS==="famous"?" selected":""}>A famous āyah</option></select></label>
    <p class="small">Picked at random once a day. The duʿāʾ is drawn from the app’s authentic morning, evening, istighfār, Qurʾānic and īmān duʿāʾ, with its reference; the Arabic of both is copied from the app’s data.</p>
    <button class="bm" id="ntTest"${dis}>Send a test notification</button>
@@ -1839,7 +1841,7 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   ntSndBind(card,redraw);
   const AS=$("ntAyS");if(AS)AS.onchange=()=>{const C=ntCfg();C.ayS=AS.value;store.set("nt-cfg",C);ntArm()};
   const L=$("ntLead");if(L)L.onchange=()=>{const C=ntCfg();C.lead=+L.value;store.set("nt-cfg",C);ntArm()};
-  for(const [id,k] of [["ntAy","ay"],["ntDu","du"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
+  for(const [id,k] of [["ntAy","ay"],["ntDu","du"],["ntKh","kh"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
   const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
 function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
@@ -2526,15 +2528,16 @@ function refLinks(root){refLinksH(root);quranLinks(root)}
 /* "← Back to …": after tapping a Quran or hadith reference link, a pill (and the browser's Back button) returns to the exact page, scroll position and opened sections the link came from */
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
-function rbRestore(r){let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
+function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0;const go=()=>{rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y);if(++n<8&&Math.abs(scrollY-r.y)>6)setTimeout(go,120*n)};setTimeout(go,30)}
 function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
   if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
 function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
 function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
   if(h===T.from){RB.pop();rbRestore(T);rbUpdate();return}
-  if(rbRel(h,T.to)){rbPill(T.label);return}RB.length=0;rbPill(null)}
+  if(rbRel(h,T.to)||T.mus&&/^#surah-/.test(h)){rbPill(T.label);return}RB.length=0;rbPill(null)}
 document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.closest("#rbPill");
-  if(pill){const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
+  if(pill){const m=RB[RB.length-1];if(m&&m.mus&&location.hash!==m.from){location.hash=m.from;return}   /* rbUpdate brings the Muṣḥaf back once the page has changed */
+    const r=RB.pop();if(r){location.hash=r.from;setTimeout(()=>rbRestore(r),0)}rbPill(null);return}
   const a=e.target.closest&&e.target.closest("a.reflink,a.nzcl");if(!a||e.defaultPrevented||e.button)return;let to=a.getAttribute("href");if(!to||to[0]!=="#")return;if(/^#tasbih\//.test(to))to="#tasbih";
   const from=location.hash||"#home";if(to===from)return;const hd=[...document.querySelectorAll("h1")].find(x=>x.offsetParent!==null),lb=hd?hd.textContent.replace(/\s+/g," ").trim().slice(0,32):"";
   RB.push({from,to,y:scrollY,open:rbVis().map((d,i)=>d.open?i:-1).filter(i=>i>=0),label:lb||"where you were"});if(RB.length>20)RB.shift()},true);
@@ -2792,11 +2795,11 @@ function renderSoon(k){const x=SOON[k];if(!x){location.hash="#home";return}
   $("soonView").innerHTML=`<a class="back" href="#home">← Home</a><div class="panel" style="margin-top:8px;text-align:center"><div style="font-size:44px">${x[0]}</div><h1 style="margin:4px 0">${escH(x[1])}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small" style="margin:0 0 6px">Planned for this section:</p><ul class="small" style="text-align:left;margin:0 auto;max-width:420px">${x[2].map(t=>`<li>${escH(t)}</li>`).join("")}</ul><p class="small">Like the rest of the app, it will only use authentic sources, listed on the Sources page.</p></div>`}
 /* ===== Tools: Tasbīḥ counter, Hijri calendar, Ramaḍān calendar (views live in #toolView) ===== */
 const TL_VIEWS=["home","surahView","learn","hadithView","sources","menuView","bmView","soonView","qiblaView","namazView","duaView","zakatView"];
-function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder";$("toolView").classList.toggle("hide",!TV);
+function toolRoute(h){const TV=/^#tasbih(\/|$)/.test(h)||h==="#hijri"||h==="#ramadan-calendar"||h==="#storage"||h==="#quran-search"||h==="#mosque-finder"||h==="#khatm";$("toolView").classList.toggle("hide",!TV);
   if(!/^#tasbih(\/|$)/.test(h))document.body.classList.remove("tsbfull");
   if(!TV){$("toolView").innerHTML="";return false}   /* ids such as nzMine are shared with the Namaz page, so only one of the two keeps its content */
   $("namazView").innerHTML="";onlyView("");scrollTo(0,0);
-  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else renderRamCal();return true}
+  if(/^#tasbih(\/|$)/.test(h))renderTasbih(h);else if(h==="#hijri")renderHijri();else if(h==="#storage")renderStorage();else if(h==="#quran-search")renderQss();else if(h==="#mosque-finder")renderMosques();else if(h==="#khatm"){KHF=null;renderKhatm()}else renderRamCal();return true}
 /* — Hijri dates: the browser's built-in Umm al-Qurā calendar (calculated), shifted by the user's ±2-day adjustment — */
 const HJ_MON=["Muḥarram","Ṣafar","Rabīʿ al-Awwal","Rabīʿ ath-Thānī","Jumādā al-Ūlā","Jumādā al-Ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū l-Qaʿdah","Dhū l-Ḥijjah"];
 let HJ_F=null;try{HJ_F=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"numeric",year:"numeric"})}catch(e){}
@@ -2870,7 +2873,7 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
 /* — Customize home: ONE flat list mixes the menu tiles with full-width blocks (greeting banner, widgets, cards), so a banner can sit between any two tiles.
    Saved in localStorage "home-cfg" = {o:[keys in order], h:[hidden keys]}; keys are "t:<href>" (tile) and "s:<section>" (block); "weather" hides the weather in the date card.
    Anything the user has not seen yet (added by an update) goes LAST in their own arrangement; if they never rearranged anything, the markup order is used. — */
-const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
+const HM_SEC={today:"Date, Hijri date & weather",prayers:"Today’s prayers",khatm:"Continue reading & khatm plan",banner:"Ramaḍān / ʿĪd banner",offline:"Use offline",install:"Install the app",share:"Share this app",report:"Report an issue",coffee:"Buy me a coffee",backup:"Backup & move to another device",storage:"Storage & data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
 function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
 function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};
@@ -2913,6 +2916,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"12.0.0",d:"2026-12-25",pr:44,t:"📖 Khatm plan and Continue reading",i:["Continue reading: a new card on the home screen takes you back to the sūrah and āyah where you stopped.","Khatm plan: finish the whole Quran by a date, by pages or juz a day, or in Ramaḍān. It shows today’s part, and if you miss a day it shares the rest over the days left. You can split each day over the five prayers.","“✓ Read up to here” saves your place at the end of a page, at the end of a section or on any āyah, in all three reading views. Turning pages never counts by itself. You can also type the page you reached in a printed Madani muṣḥaf.","Optional daily reminder, off until you turn it on.","Muṣḥaf: tap an āyah, then 📖 Meaning, to see its translation, notes and tafsīr. “← Back to Muṣḥaf” brings you back to that āyah."]},
  {v:"11.4.1",d:"2026-12-25",pr:43,t:"The Quran font is now inside the app",i:["Fixed: if the Quran font could not load (weak or no internet), some letters could be missing on screen in the coloured text. The font now comes with the app, so every letter shows. The Quran text itself was always complete."]},
  {v:"11.4.0",d:"2026-12-24",pr:42,t:"Pinch to resize the Muṣḥaf text",i:["Muṣḥaf: pinch out with two fingers for bigger Arabic, pinch in for smaller (70–200 %). The size is remembered.","The Muṣḥaf now has its own text size: changing it does not change Āyah by āyah or Full surah.","Fixed: making the text bigger in Muṣḥaf → ⚙ cut off the bottom of the page. Now the page grows with it.","Arabic text size is now the first choice in ⚙ (Āyah by āyah, Full surah and Muṣḥaf)."]},
  {v:"11.3.0",d:"2026-12-24",pr:41,t:"Better Pause and Resume, one loading sign everywhere",i:["The bottom player now works with your phone’s Urdu voice: Pause, Resume (it carries on from the same place), Stop, the seek bar and speed.","Pausing while an āyah is still loading now really pauses it.","If your qari’s recording can’t load, al-ʿAfāsī plays and the app tells you. If nothing can load, it says why instead of stopping silently.","Every page and download now shows the same loading sign. The checking card has a progress bar for long recordings.","✨ Find an āyah by its meaning: ▶ Listen highlights the words as they are read.","🎯 Practise this word: ▶ Your recording plays what the microphone captured, and the app shows the sounds the checker heard. The words to say stay on the screen, each new try replaces the old result, and a word that joins to the one before it may be said joined or on its own. The practice sheet for duʿāʾ and hadith has both for the whole recording.","Any download can be stopped midway: tap ■ Stop on the download bar or in Storage. It asks first. Storage cards are also tidier. A stopped High checker goes back to Standard, a stopped Arabic voice to your phone’s voice.","Opening a sūrah or the Zakat calculator from a link for the first time no longer shows this What’s new board.","Many copies in the app’s code were joined into one, so all screens behave the same."]},
@@ -3166,6 +3170,148 @@ function attDraw(){const B=$("attBody");if(!B||NZ.tab!=="att")return;const day=n
   <h2 class="hjh">Previous days</h2>${rows}${N<360?`<button type="button" class="bm" id="attMore" style="margin-top:6px">Show 30 more days</button>`:""}
   <div class="panel small" style="margin-top:12px"><p style="margin:0">Prayer is prescribed for the believers at fixed times (an-Nisāʾ 4:103). This is only a private reminder for you — the marks stay on this phone (and in Backup), and are never sent anywhere.</p><button type="button" class="bm" id="attClr" style="margin-top:8px">Clear my attendance history</button></div>`;
   refLinks(B);const m=$("attMore");if(m)m.onclick=()=>{ATT.days+=30;attDraw()};const c=$("attClr");if(c)c.onclick=()=>{colAsk("Clear all attendance marks?","Every prayer you marked on this phone is deleted. It cannot be undone.","Clear all",()=>{store.set("nz-att",null);attDraw()})}}
+/* 📖 Continue reading + khatm plan (owner, 2026-12-25). Functions only, so any part can call them at start-up.
+   last-read = {s, a, t}: the last place in the reader, saved after 5 seconds on that surah (a quick look never replaces it).
+   khatm = {k: "date" | "ram" | "pages" | "juz", end: "YYYY-MM-DD" (date, ram), per: n (pages, juz), five: 0/1, st: first day, g0: where it began,
+     g: last āyah read (1–6236 = its number in the whole Quran, 0 = none), log: {day: g at the end of that day}, u: undo, fin: 1, done: [{st, end}]}.
+   Only “✓ Read up to here” moves g: turning pages never does. Pages = the 604-page Madani muṣḥaf (QM.page). A missed day is shared over the days left. */
+
+/* — the last place — */
+var LR={s:0,t:0,tm:0};
+function lrNow(){const v=$("surahView");if(!v||v.classList.contains("hide")||!AY||!/^#surah-/.test(location.hash))return null;let i=cur;
+  if(view==="mus"){const P=musPages()[MUS.pg];if(!P)return null;i=fullOn&&fullIdx>=0?fullIdx:P[1]}
+  else if(view==="full"){const e=fullOn&&fullIdx>=0?null:[...document.querySelectorAll("#fullList .fa")].find(x=>x.getBoundingClientRect().bottom>120);i=e?+e.id.slice(2):fullIdx>=0?fullIdx:cur}
+  return {s:SUR,a:Math.min(AY.length,i+1)}}
+function lrSave(){clearTimeout(LR.tm);const p=lrNow();if(!p){LR.s=0;return}
+  if(LR.s!==p.s){LR.s=p.s;LR.t=Date.now()}
+  const w=5000-(Date.now()-LR.t);if(w>0){LR.tm=setTimeout(lrSave,w+20);return}
+  if(RB.length&&!RB[RB.length-1].mus)return;   /* an āyah opened from a reference link: the reader goes back to that page */
+  const L=store.get("last-read");if(!L||L.s!==p.s||L.a!==p.a)store.set("last-read",{s:p.s,a:p.a,t:Date.now()})}
+function lrSoon(){clearTimeout(LR.tm);LR.tm=setTimeout(lrSave,700)}
+for(const e of ["scroll","click","hashchange"])addEventListener(e,lrSoon,{passive:true});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lrSave()});
+
+/* — counting — */
+function khGet(){const K=store.get("khatm");return K&&typeof K==="object"&&K.k?K:null}
+function khOn(){const K=khGet();return K&&!K.fin?K:null}
+function khDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const khDay=(off=0)=>{const d=new Date();return khDate(new Date(d.getFullYear(),d.getMonth(),d.getDate()+off,12))};
+const khNum=s=>Math.round(Date.parse(s+"T12:00:00Z")/864e5),khSay=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString([],o||{day:"numeric",month:"short",year:"numeric"});
+function khEnd(p){return p<1?0:p>=604?6236:QM.page[p]-1}   /* the last āyah of page p */
+/* pages read when g is the last āyah read; a page in progress counts by its āyāt */
+function khPg(g){if(g<=0)return 0;let p=1;while(p<604&&khEnd(p)<g)p++;const a=khEnd(p-1);return p-1+(g-a)/(khEnd(p)-a)}
+function khAt(x){const p=Math.floor(x+1e-9);if(p>=604)return 6236;const a=khEnd(p);return a+Math.floor((x-p)*(khEnd(p+1)-a)+1e-6)}
+function khPage(g){let p=1;while(p<604&&khEnd(p)<g)p++;return p}
+const khF=x=>String(x>=10?Math.round(x):Math.round(x*10)/10);
+function khJuzEnd(j){return j>=30?6236:QM.juz[j]-1}
+function khName(g){const [s,a]=sa(g);return SURAHS[s-1][1]+" "+s+":"+a}
+const khLink=g=>{const [s,a]=sa(g);return "#surah-"+s+"-"+a};
+/* the plan on day d (today): base = āyah reached before that day, tg = āyah to reach on it, wait = days until it starts, over = the finish date has passed */
+function khPlan(K,d=khDay()){const days=Object.keys(K.log||{}).filter(x=>x<d).sort(),base=days.length?K.log[days[days.length-1]]:K.g0,B=khPg(base),r={base,B,g:K.g,wait:Math.max(0,khNum(K.st)-khNum(d)),over:0,left:0,end:K.end};
+  const from=r.wait?K.st:d;let T;
+  if(K.end){r.left=khNum(K.end)-khNum(from)+1;if(r.left<1){r.over=1;r.left=1}
+    T=Math.min(604,Math.ceil(B+(604-B)/r.left-1e-6));r.tg=khEnd(T);
+    const all=khNum(K.end)-khNum(K.st)+1,B0=khPg(K.g0);r.off=r.wait?0:B-(B0+(604-B0)*Math.min(all,khNum(d)-khNum(K.st))/all)}
+  else if(K.k==="juz"){let j=1;while(j<30&&khJuzEnd(j)<=base)j++;r.juz=[j,Math.min(30,j+K.per-1)];r.tg=khJuzEnd(r.juz[1]);r.left=Math.ceil((31-j)/K.per)}
+  else{r.tg=khEnd(Math.min(604,Math.ceil(B+K.per-1e-6)));r.left=Math.ceil((604-B)/K.per-1e-6)}
+  if(!K.end){const e=new Date(from+"T12:00:00");e.setDate(e.getDate()+r.left-1);r.end=khDate(e)}
+  r.goal=khPg(r.tg)-B;r.read=Math.max(0,khPg(K.g)-B);r.ok=K.g>=r.tg;return r}
+/* today's part divided over the five prayers: whole pages, or āyāt when it is less than five pages */
+function khFive(r){const n=["Fajr","Dhuhr","ʿAṣr","Maghrib","ʿIshāʾ"];let last=r.base;
+  return n.map((t,k)=>{const x=r.B+r.goal*(k+1)/5,g=k===4?r.tg:Math.max(last,r.goal>=5?khEnd(Math.min(604,Math.round(x))):khAt(x)),o={t,from:last+1,to:g,none:g<=last};last=g;return o})}
+const khRange=(a,b)=>{const p=khPage(a),q=khPage(b);return p===q?"page "+p:"pages "+p+"–"+q};
+
+/* — “✓ Read up to here” — */
+function khBtn(g,label,cls="",title=""){const K=khOn();return K?`<button type="button" class="khb ${cls}" data-khg="${g}" aria-pressed="${g<=K.g}"${title?` title="${title}" aria-label="${title}"`:""}>${label}</button>`:""}
+function khSave(K){store.set("khatm",K);khPaint();try{ntArm()}catch(e){}}
+function khPaint(){const K=khOn();document.querySelectorAll("[data-khg]").forEach(b=>K?b.setAttribute("aria-pressed",String(+b.dataset.khg<=K.g)):b.remove());khHome();if(location.hash==="#khatm")renderKhatm()}
+function khMark(g){const K=khOn();if(!K||g===K.g)return;const n=khPg(g)-khPg(K.g),r=khPlan(K);
+  const go=()=>{const d=khDay();K.u={g:K.g,d,l:K.log[d]??null};K.g=g;K.log[d]=g;
+    if(g>=6236){K.fin=1;K.done=(K.done||[]).concat({st:K.st,end:d})}khSave(K);const q=khPlan(K);
+    if(q.ok)khNoteOff();
+    audNote(K.fin?"✓ Khatm complete, alḥamdu lillāh.":`✓ Saved: read up to ${khName(g)}. ${q.wait?"":q.ok?"Today’s part is done.":`Today: ${khF(q.read)} of ${khF(q.goal)} pages.`}`)};
+  if(n<0)colAsk("Go back?",`Your khatm is marked up to <b>${escH(khName(K.g))}</b>. Set it back to <b>${escH(khName(g))}</b>?`,"Set it back",go);
+  else if(n>(r.over?20:Math.max(20,2*r.goal)))colAsk("Count all of it as read?",`This marks everything from <b>${escH(khName(K.g+1))}</b> to <b>${escH(khName(g))}</b> as read: about ${Math.round(n)} pages.`,"Yes, I read it",go);
+  else go()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-khg]");if(b)khMark(+b.dataset.khg)});
+function khUndo(){const K=khGet();if(!K||!K.u)return;if(K.fin){delete K.fin;K.done.pop()}K.g=K.u.g;if(K.u.l==null)delete K.log[K.u.d];else K.log[K.u.d]=K.u.l;delete K.u;khSave(K)}
+/* today's reminder is not needed once today's part is read */
+function khNoteOff(){if(!ntOK())return;const t="kh"+ntDayNum(0);ntMark(t);navigator.serviceWorker.ready.then(r=>r.getNotifications({tag:t,includeTriggered:true})).then(l=>l.forEach(n=>n.close())).catch(()=>{})}
+/* reminder text for day off (0 today, 1 tomorrow); nothing without a plan, before it starts or when that day's part is read */
+function khNote(off){const K=khOn();if(!K)return null;const r=khPlan(K,khDay(off));if(r.wait||r.ok)return null;
+  return {title:"📖 Khatm — today’s reading",body:r.over?"The finish date has passed. Open the app to choose a new one.":`Read ${khRange(K.g+1,r.tg)}, up to ${khName(r.tg)}.`,url:"#khatm"}}
+
+/* — home card — */
+const khBar=x=>`<div class="pwbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(x*100)}"><i style="width:${(Math.min(1,x)*100).toFixed(1)}%"></i></div>`;
+function khHome(){const box=$("khBox");if(!box)return;const L=store.get("last-read"),K=khGet();let h="";
+  if(L&&SURAHS[L.s-1]&&L.a<=SURAHS[L.s-1][4]){const g=gid(L.s,L.a);h+=`<a class="khgo" href="#surah-${L.s}-${L.a}"><span><b>▶ Continue reading</b><small>${escH(SURAHS[L.s-1][1])} ${L.s}:${L.a} · page ${khPage(g)}</small></span><span aria-hidden="true">→</span></a>`}
+  if(K&&!K.fin){const r=khPlan(K);
+    h+=`<a class="khgo" href="${khLink(Math.min(6236,K.g+1))}"><span><b>📖 Khatm: from ${escH(khName(Math.min(6236,K.g+1)))}</b><small>${r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${escH(khName(r.tg))}`}</small></span><span aria-hidden="true">→</span></a>
+     ${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
+  else h+=`<a class="khgo" href="#khatm"><span><b>📖 ${K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan"}</b><small>${K?"Start the next one":"Finish the whole Quran by a date you choose"}</small></span><span aria-hidden="true">→</span></a>`;
+  box.innerHTML=`<div class="pwcard khcard">${h}</div>`}
+
+/* — the plan page (#khatm) — */
+const KH_MAX=604/3;   /* pages a day: the whole Quran in no less than three days (Abū Dāwūd 1394) */
+function khNeed(left){return Math.ceil(left/KH_MAX-1e-9)}
+function khWhy(){return `<details class="panel khwhy"><summary><b>In how many days?</b> The evidence</summary><ul class="small">
+  <li><b>One month</b>, then <b>seven days</b> “and do not finish it in less”: what the Prophet ﷺ told ʿAbdullāh ibn ʿAmr (al-Bukhārī 5054).</li>
+  <li><b>Three days</b> is allowed in another narration (Abū Dāwūd 1391: al-Albānī ḥasan ṣaḥīḥ, Zubair ʿAlī Zaʾī ṣaḥīḥ).</li>
+  <li><b>Not in less than three days:</b> whoever does so does not understand it (Abū Dāwūd 1394: al-Albānī ṣaḥīḥ, Zubair ʿAlī Zaʾī isnād ṣaḥīḥ). So this page does not offer less.</li>
+  <li><b>Ramaḍān:</b> Jibrīl went over the Quran with the Prophet ﷺ every night of Ramaḍān (al-Bukhārī 3220).</li>
+  <li><b>A little every day:</b> the deeds most loved by Allah are the most constant, even if few (al-Bukhārī 6465).</li></ul></details>`}
+let KHF=null;   /* the form while it is open: {k, end, per:{pages, juz}, five, pg, edit} */
+function renderKhatm(){const v=$("toolView"),K=khGet();
+  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">📖 Khatm plan</h1><p class="small" style="margin:0 0 8px">Finish the whole Quran, a part each day. Pages are those of the 604-page Madani muṣḥaf.</p><div id="khBody"></div>${khWhy()}`;
+  if(!K||K.fin||KHF)khForm(K);else khShow(K);refLinks(v.querySelector(".khwhy"))}
+function khForm(K){const on=K&&!K.fin,B=$("khBody"),F=KHF=KHF||{k:on?K.k:"date",end:on&&K.end&&K.end>khDay()?K.end:khDay(29),per:{pages:on&&K.k==="pages"?K.per:4,juz:on&&K.k==="juz"?K.per:1},five:on?K.five:0,pg:0};
+  const g0=on?K.g:khEnd(Math.min(603,F.pg||0)),left=604-khPg(g0),min=khNeed(left);
+  if(F.k==="ram"&&!nzPlace()){nzNeedPlace(B,()=>{if(location.hash==="#khatm")renderKhatm()});B.insertAdjacentHTML("afterbegin",`<p class="small">The Ramaḍān dates depend on your place. <button type="button" class="bm" id="khNoRam">Choose another plan</button></p>`);$("khNoRam").onclick=()=>{F.k="date";renderKhatm()};return}
+  const R=F.k==="ram"?khRam():null;let st=khDay(),end=F.k==="date"?F.end:R?R.end:"",per=F.per[F.k]||0,bad="",sum="";
+  if(R)st=R.st;
+  if(F.k==="ram"&&!R)bad="Couldn’t work out the Ramaḍān dates in this browser. Pick a finish date instead.";
+  else if(end){const n=khNum(end)-khNum(st)+1;if(!(n>=min))bad=n<1?"Choose a day from today on.":`That is less than ${min} day${min===1?"":"s"} for what is left. Choose a later day (see the evidence below).`;else{const x=left/n;sum=`${n} day${n===1?"":"s"}, about <b>${khF(x)} pages a day</b>.`+(x>604/7+.01?" This is faster than seven days for the whole Quran: read the evidence below.":"")}}
+  else{const mx=F.k==="juz"?10:201;if(!(per>=1&&per<=mx))bad=`Choose from 1 to ${mx}.`;else{const T=khPlan({k:F.k,per,st,g0,g:g0,log:{}});sum=`You finish on <b>${khSay(T.end)}</b> (${T.left} day${T.left===1?"":"s"}).`+(per>(F.k==="juz"?4:86)?" This is faster than seven days for the whole Quran: read the evidence below.":"")}}
+  if(R&&!bad)sum=`${khSay(st)} to ${khSay(end)}: `+sum+" It ends on the 29th, because the month may have 29 days. If the moon is seen on another day where you live, change the plan.";
+  B.innerHTML=`<div class="panel khform"><b>${on?"Change the plan":"New plan"}</b>
+   <div class="khk" role="group" aria-label="Kind of plan">${[["date","📅 Finish by a date"],["pages","📄 Pages a day"],["juz","🔖 Juz a day"],["ram","🌙 Ramaḍān"]].map(([k,l])=>`<button type="button" data-khk="${k}" aria-pressed="${F.k===k}">${l}</button>`).join("")}</div>
+   ${F.k==="date"?`<label>Finish on <input type="date" id="khDate" value="${escH(F.end)}" min="${khDay(min-1)}"></label>`:F.k==="ram"?"":`<label>${F.k==="juz"?"Juz":"Pages"} a day <input type="number" id="khPer" inputmode="numeric" min="1" max="${F.k==="juz"?10:201}" value="${per||""}"></label>`}
+   ${on?`<p class="small">You keep your place: ${K.g?"read up to "+escH(khName(K.g)):"nothing read yet"}.</p>`:`<label>Already read up to page <input type="number" id="khFrom" inputmode="numeric" min="0" max="603" value="${F.pg||0}"></label>`}
+   <label><input type="checkbox" id="khFive"${F.five?" checked":""}> Split each day over the five prayers</label><p class="small" style="margin:0 0 6px">Only a way to divide the day. The app does not say it is a sunnah.</p>
+   <p id="khSum" class="${bad?"khbad":""}" aria-live="polite">${bad||sum}</p>
+   <div class="row2"><button type="button" class="play" id="khStart"${bad?" disabled":""}>${on?"Save":"Start"}</button>${on?`<button type="button" id="khCancel">Cancel</button>`:""}</div></div>`;
+  B.querySelectorAll("[data-khk]").forEach(b=>b.onclick=()=>{F.k=b.dataset.khk;renderKhatm()});
+  const inp=(id,f)=>{const e=$(id);if(e)e.onchange=()=>{f(e);renderKhatm()}};
+  inp("khDate",e=>F.end=e.value||khDay(29));inp("khPer",e=>F.per[F.k]=Math.floor(+e.value)||0);inp("khFrom",e=>F.pg=Math.max(0,Math.min(603,Math.floor(+e.value)||0)));inp("khFive",e=>F.five=e.checked?1:0);
+  if(on)$("khCancel").onclick=()=>{KHF=null;renderKhatm()};
+  $("khStart").onclick=()=>{const N={k:F.k,five:F.five,st,g0,g:g0,log:on?K.log:{},done:K&&K.done||[]};if(end)N.end=end;else N.per=per;KHF=null;khSave(N);scrollTo(0,0)}}
+/* this Ramaḍān from today, or the next one when fewer days are left than the Quran needs */
+function khRam(){const R=ramInfo();if(!R)return null;const d=R.days.map(khDate),t=khDay(),e=d[28]||d[d.length-1],K=khOn();let st=d[0]>t?d[0]:t;
+  if(khNum(e)-khNum(st)+1>=khNeed(604-khPg(K?K.g:0)))return {st,end:e};
+  const n=hjToG(R.y+1,9,1);if(!n)return null;st=khDate(n);const z=new Date(n);z.setDate(z.getDate()+28);return {st,end:khDate(z)}}
+function khShow(K){const r=khPlan(K),next=Math.min(6236,K.g+1),C=ntCfg(),n1=x=>khF(Math.abs(x))+" page"+(khF(Math.abs(x))==="1"?"":"s");
+  const day=`<div class="small">${K.end||!r.wait?`Finish: ${khSay(r.end)}`:""}${r.wait||r.over?"":` · ${r.left} day${r.left===1?"":"s"} left`}</div>`;
+  const hist=Object.keys(K.log).sort().slice(-7).reverse().map(d=>{const q=khPlan({...K,g:K.log[d]},d);return `<li><span>${khSay(d,{weekday:"short",day:"numeric",month:"short"})}</span><span>${khF(q.read)} pages · to ${escH(khName(K.log[d]||1))}</span></li>`}).join("");
+  $("khBody").innerHTML=`<div class="panel khnow"><div class="khbig">${khF(khPg(K.g))} <small>of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</small></div>${khBar(khPg(K.g)/604)}${day}
+    ${K.end&&!r.wait&&!r.over&&Math.abs(r.off)>=1?`<p class="small" style="margin:6px 0 0">${r.off<0?`You are ${n1(r.off)} behind the first plan. They are shared over the days left.`:`You are ${n1(r.off)} ahead of the first plan.`}</p>`:""}</div>
+   <div class="panel" id="khToday"><b>${r.wait?`Starts ${khSay(K.st)}, in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed":r.ok?"✓ Today’s part is done":"Today"}</b>
+    ${r.over?`<p style="margin:6px 0">${khF(604-khPg(K.g))} pages are left. Choose a new date and carry on from your place.</p><button type="button" class="play" data-khe>Choose a new date</button>`
+     :`<p style="margin:6px 0">${r.wait?`About ${khF(r.goal)} pages a day. You can also begin now.`:r.ok?`You reached ${escH(khName(K.g))}. You can read on; it counts for tomorrow.`:`${r.juz?`Juz ${r.juz[0]===r.juz[1]?r.juz[0]:r.juz.join("–")}, `:""}${(t=>r.juz?t:t[0].toUpperCase()+t.slice(1))(khRange(K.g+1,r.tg))}, up to <b>${escH(khName(r.tg))}</b> · ${khF(r.read)} of ${khF(r.goal)} pages read`}</p>
+      ${K.five&&!r.wait?`<ul class="khfive">${khFive(r).map(x=>x.none?"":`<li class="${K.g>=x.to?"ok":""}"><span>${K.g>=x.to?"✓":"○"} ${x.t}</span><a href="${khLink(x.from)}">${escH(khName(x.from))} → ${escH(khName(x.to))}</a></li>`).join("")}</ul>`:""}
+      <a class="khopen" href="${khLink(next)}">▶ Read from ${escH(khName(next))}</a>`}</div>
+   <div class="panel"><b>✓ Mark what you read</b><p class="small" style="margin:4px 0 8px">In the reader tap “✓ Read up to here”: at the end of a page or a section, or on any āyah (in the Muṣḥaf, tap the āyah first). If you read from a printed Madani muṣḥaf, write the last full page here:</p>
+    <div class="row2"><input type="number" id="khTo" inputmode="numeric" min="1" max="604" placeholder="Page 1–604" aria-label="Last full page read"><button type="button" id="khToB">Save</button></div>${K.u?`<button type="button" class="bm" id="khUn" style="margin-top:6px">↶ Undo the last mark</button>`:""}</div>
+   ${ntSupported()?`<div class="panel"><label><input type="checkbox" id="khNt"${C.on&&ntOK()&&C.khOn?" checked":""}> 🔔 Remind me every day at <input type="time" id="khNtT" value="${C.kh}"></label><p class="small" style="margin:4px 0 0" id="khNtM">A web app cannot wake itself at an exact time once it is closed: it may come later, or when you open the app.</p></div>`:""}
+   ${hist?`<div class="panel"><b>Last days</b><ul class="khhist">${hist}</ul></div>`:""}
+   ${K.done&&K.done.length?`<p class="small">Completed with this app: ${K.done.length}</p>`:""}
+   <div class="row2 khend"><button type="button" data-khe>✎ Change the plan</button><button type="button" id="khDel">Stop the plan</button></div>`;
+  $("khBody").querySelectorAll("[data-khe]").forEach(b=>b.onclick=()=>{KHF=null;khForm(K);scrollTo(0,0)});
+  $("khToB").onclick=()=>{const p=Math.floor(+$("khTo").value);if(p>=1&&p<=604)khMark(khEnd(p));else audNote("Write a page from 1 to 604.")};
+  if($("khUn"))$("khUn").onclick=khUndo;
+  $("khDel").onclick=()=>colAsk("Stop the plan?","Your place in this khatm and its days are deleted. Bookmarks stay.","Stop the plan",()=>{store.set("khatm",null);khPaint()});
+  if($("khNt")){$("khNt").onchange=async e=>{const on=e.target.checked;if(on&&!(ntCfg().on&&ntOK())&&!await ntEnable()){e.target.checked=false;$("khNtM").textContent="Notifications are blocked: allow them for this app in your browser or phone settings.";return}
+      const c=ntCfg();c.khOn=on?1:0;store.set("nt-cfg",c);ntArm()};
+    $("khNtT").onchange=e=>{const c=ntCfg();c.kh=e.target.value||c.kh;store.set("nt-cfg",c);ntArm()}}}
 /* weather: Open-Meteo forecast (current conditions), the place's coordinates rounded to 2 decimals; cached 30 min */
 const WX={0:["Clear sky","☀️"],1:["Mainly clear","🌤️"],2:["Partly cloudy","⛅"],3:["Overcast","☁️"],45:["Fog","🌫️"],48:["Freezing fog","🌫️"],51:["Light drizzle","🌦️"],53:["Drizzle","🌦️"],55:["Heavy drizzle","🌦️"],56:["Freezing drizzle","🌧️"],57:["Freezing drizzle","🌧️"],61:["Light rain","🌧️"],63:["Rain","🌧️"],65:["Heavy rain","🌧️"],66:["Freezing rain","🌧️"],67:["Freezing rain","🌧️"],71:["Light snow","🌨️"],73:["Snow","🌨️"],75:["Heavy snow","❄️"],77:["Snow grains","🌨️"],80:["Rain showers","🌦️"],81:["Rain showers","🌦️"],82:["Violent rain showers","⛈️"],85:["Snow showers","🌨️"],86:["Snow showers","🌨️"],95:["Thunderstorm","⛈️"],96:["Thunderstorm, hail","⛈️"],99:["Thunderstorm, hail","⛈️"]};
 async function wxGet(P){const key=P.lat.toFixed(2)+","+P.lon.toFixed(2),c=store.get("wx-cache");if(c&&c.k===key&&Date.now()-c.t<18e5)return c;
@@ -3185,7 +3331,7 @@ async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){ldSay(m,t);se
   store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
 /* both widgets stay hidden until a place is set (own location or a chosen city) */
-function homeWidgets(){if(!$("tdBox"))return;drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
+function homeWidgets(){if(!$("tdBox"))return;khHome();drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
 setInterval(()=>{const mv=$("menuView");if(mv&&!mv.classList.contains("hide")&&$("pwBox")&&$("pwBox").firstChild&&!document.hidden)drawPray()},3e4);
 document.addEventListener("visibilitychange",()=>{const mv=$("menuView");if(!document.hidden&&mv&&!mv.classList.contains("hide"))try{homeWidgets()}catch(e){}});
 /* ===== 🕌 Mosque Finder (#mosque-finder): masjids around the user's place, nearest first. The list is the app's own (no map server): Overture Maps' open places data,
@@ -3645,8 +3791,8 @@ function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   $("fullList").innerHTML=secNavHTML(R,SS)+AY.map((a,i)=>i<R[0]||i>R[1]?"":`${SS.length>1&&SS.some(([x])=>x===i+1)?`<h3 class="sech" id="sec-${SS.findIndex(([x])=>x===i+1)}">Section ${SS.findIndex(([x])=>x===i+1)+1} · āyāt ${SS.find(([x])=>x===i+1).join("–")}</h3>`:""}<article class="fa${i===fullIdx?" now":""}" id="fa${i}">
     <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">${i+1}</span>${HZ.on?`<button class="bm" data-fa="hzfrom" data-i="${i}">🎙 Start from here</button>`:""}${best[i]!=null?`<span class="small">Best: ${best[i]}%</span>`:""}</div>
     ${(m=>m.top.length?`<p class="mk">${m.top.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${HZ.on?`<p class="ar hzar" dir="rtl">${hzHTML(i)}</p>${hzAyBar(i)}`:`<p class="ar${SCRIPT==="ipk"?" ipk":""}">${arHTML(i)}</p>`}${(m=>m.end.length?`<p class="mk">${m.end.map(t=>`<span>${t}</span>`).join("")}</p>`:"")(ayahMarks(SUR,i+1,""))}${tr?`<p class="tr">${fmt(a.tr)}</p>`:""}${TZON&&TZ[SUR]&&TZ[SUR][i]?`<p class="tz"><b>Tanzil</b>${escH(TZ[SUR][i])}</p>`:""}${(t=>`<p class="en${LANG==="ur"?" ur":""}">${escH(t[0])}</p>`)(trText(i))}${HZ.on?"":tfHTML(i)}
-    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="col" data-i="${i}" title="Add to a collection" aria-label="Add to a collection">📁</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button></span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
-    ${notes?`<ul class="notes">${noteHTML(i)}</ul>`:""}</article>`).join("")+secNavHTML(R,SS);
+    <div class="acts"><button class="pri" data-fa="play" data-i="${i}">▶ Listen</button><button class="pri" data-fa="go" data-i="${i}">🎙 Practise</button><span class="acts2"><button data-fa="one" data-i="${i}" title="Single āyah" aria-label="Single āyah">🔎</button><button data-fa="bm" data-i="${i}" aria-pressed="${isBM(SUR,i+1)}" title="${isBM(SUR,i+1)?"Bookmarked":"Bookmark"}" aria-label="Bookmark">${isBM(SUR,i+1)?"★":"☆"}</button><button data-fa="note" data-i="${i}" title="${getNote(SUR,i+1)?"Edit note":"Note"}" aria-label="Note">📝</button><button data-fa="col" data-i="${i}" title="Add to a collection" aria-label="Add to a collection">📁</button><button data-fa="share" data-i="${i}" title="Share" aria-label="Share">📤</button><button data-fa="set" data-i="${i}" title="Settings" aria-label="Settings">⚙</button>${khBtn(gid(SUR,i+1),"✓","","Khatm: read up to here")}</span></div>${getNote(SUR,i+1)?`<p class="myNote">📝 ${escH(getNote(SUR,i+1))}</p>`:""}
+    ${notes?`<ul class="notes">${noteHTML(i)}</ul>`:""}</article>`).join("")+khBtn(gid(SUR,R[1]+1),`✓ Read up to here · ${SS.length>1?"end of section "+(R[2]+1):"end of the surah"} (āyah ${R[1]+1})`,"khline")+secNavHTML(R,SS);
 }
 /* full-surah view shows one section (rukūʿ) at a time; FULLSEC=-1 means “the section of the current āyah” */
 function fullRange(){const ss=sectionsOf(SUR);if(ss.length<2)return [0,AY.length-1,0];const k=FULLSEC>=0&&FULLSEC<ss.length?FULLSEC:secOf(fullIdx>=0?fullIdx:cur);return [ss[k][0]-1,ss[k][1]-1,k]}
@@ -3669,6 +3815,7 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="musacts"><button class="bm" id="musBm" aria-pressed="false">🔖 Bookmark page</button><button class="bm" id="musSh">📤 Share page</button></div>
    ${COLOURS?musLegend():""}
    <div class="musbook" id="musBook"></div>
+   <div id="musKh"></div>
    <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
@@ -3680,6 +3827,7 @@ function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
   const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
   const bm=$("musBm"),on=musBmHas(no);if(bm){bm.textContent=(on?"★ Page "+no+" saved":"🔖 Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");
   const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
 /* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in
    Home → Bookmarks; a link #page-P opens the Muṣḥaf view on that page (also used for 📤 Share page) */
@@ -3803,7 +3951,7 @@ function musAnchor(x,y){const v=$("musView");if(x==null&&v.getBoundingClientRect
 function musHold(a){const e=a&&$(a.id),q=e&&e.getBoundingClientRect();if(q&&q.height)scrollBy({top:q.top+a.fr*q.height-a.yy,behavior:"instant"})}
 /* a new text size: measure and build the pages again (the box keeps its height meanwhile, so nothing jumps) */
 async function musResize(a){const bk=$("musBook");if(!bk)return;bk.style.minHeight=bk.offsetHeight+"px";await musBuild();
-  for(let i=0;a&&i<20&&!($(a.id)||{}).offsetHeight;i++)await new Promise(requestAnimationFrame);   /* Two pages: the library lays the page out a frame later */
+  if(a)await musShown(a.id);   /* Two pages: the library lays the page out a frame later */
   bk.style.minHeight="";musHold(a)}
 /* the next surah opens at its first page; going back from a first page opens the previous surah at its last page */
 function musSurahGo(d){if(live||HZ.rec)return;const n=nextSurah(d);if(!n)return;stopFull();MUS.sel=-1;store.set(n===1?"fatiha-cur":"cur-"+n,d>0?0:SURAHS[n-1][4]-1);location.hash="surah-"+n;scrollTo(0,0)}
@@ -3827,12 +3975,21 @@ $("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");
   if(e.target.closest("#musPlay,#musFab")){if(fullOn){stopFull();return}const P=musPages(),last=P[musLastVis()]||P[MUS.pg];const i=MUS.sel>=0&&MUS.sel<=last[2]&&MUS.sel>=P[MUS.pg][1]?MUS.sel:P[MUS.pg][1];
     MUS.sel=-1;document.querySelectorAll("#musView .ma.sel").forEach(x=>x.classList.remove("sel"));musFab();
     fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
+  if(e.target.closest("#musMean")){musMean(MUS.sel);return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1);musFab()}});
 /* floating ▶ while an āyah is selected, so it can be played from deep in a long page without scrolling up */
-function musFab(){let f=$("musFab");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
+function musFab(){let f=$("musFabs");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   if(!on){if(f)f.remove();return}
-  if(!f){f=document.createElement("button");f.id="musFab";f.className="musfab";$("musView").append(f)}
-  f.textContent="▶ Play from āyah "+(MUS.sel+1)}
+  if(!f){f=document.createElement("div");f.id="musFabs";f.className="musfabs";$("musView").append(f)}
+  f.innerHTML=`<button id="musFab">▶ Play from āyah ${MUS.sel+1}</button><button id="musMean">📖 Meaning</button>${khBtn(gid(SUR,MUS.sel+1),"✓ Read up to here")}`}
+/* 📖 Meaning (owner, 2026-12-25): the tapped āyah in Āyah by āyah (translation, notes, tafsīr); the “← Back to Muṣḥaf” pill or the phone's Back
+   returns to that very āyah. The saved view stays Muṣḥaf. */
+function musMean(i){const s=SUR,to="#surah-"+s+"-"+(i+1);let from=location.hash;if(from===to){from="#surah-"+s;history.replaceState(null,"",from)}
+  RB.push({from,to,y:0,open:[],label:"Muṣḥaf · āyah "+(i+1),mus:{s,i}});setView("ayah");store.set("view","mus");location.hash=to}
+async function musReturn({s,i}){for(let n=0;SUR!==s&&n<100;n++)await new Promise(z=>setTimeout(z,50));if(SUR!==s)return;
+  cur=i;setView("mus");MUS.sel=i;musFab();await musShown("ma"+i);const e=$("ma"+i);if(e)e.scrollIntoView({block:"center",behavior:"instant"})}
+/* wait until the library has laid out the page that holds this element */
+async function musShown(id){for(let n=0;n<240&&!($(id)||{}).offsetHeight;n++)await new Promise(requestAnimationFrame)}
 /* gestures (both modes; the library's own touch handling is off). A turn starts only on a clearly sideways drag (more than twice as wide as
    it is tall), so scrolling never turns a page. The fold always starts at the page edge that belongs to the direction — swipe right (next)
    lifts the LEFT edge, swipe left (previous) the RIGHT edge — and then follows the finger. Two pages: the other page of the spread slides in.
@@ -3896,7 +4053,7 @@ function musSettings(){const el=csOpen("Settings · Muṣḥaf",fsRow("mus","Ara
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");
-  stopFull();if(v==="full")renderFull();if(v==="mus"){MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
+  stopFull();if(v==="full")renderFull();if(v==="mus"){try{if(RB.length&&RB[RB.length-1].mus){RB.pop();rbPill(null)}}catch(e){}MUS.sel=-1;renderMus(cur)}try{musFab()}catch(e){}}
 function mark(i){if(view==="mus")musMark(i);fullEnsure(i);fullIdx=i;document.querySelectorAll(".fa").forEach(e=>e.classList.toggle("now",e.id==="fa"+i));const el=$("fa"+i);if(el&&i>=0)el.scrollIntoView({behavior:"smooth",block:"center"})}
 function stopFull(){bismCancel();fullOn=false;rdClear();auStop();try{stopTr()}catch(e){}mark(-1);setPlay(false);$("fullPlay").textContent="▶ Play whole surah";try{fpHeld=null;fpUpdate()}catch(e){}}
 /* one āyah in Full surah / Muṣḥaf (cont = go on to the end of the surah) */
@@ -4665,8 +4822,8 @@ const ST_DL=[
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
- ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||/^(best|cur)-\d+$/.test(k)],
- ["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
+ ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
+ ["kh","📖","Khatm plan",k=>k==="khatm"],["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
  ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];await mfNear();   /* which masjid files belong to the user's place */
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
@@ -4680,11 +4837,11 @@ function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.p
   const used=new Set(["jt-id"]),rows=[];   /* the voting ID is not offered for deleting */
   for(const [id,em,t,f] of ST_MINE){const ks=keys.filter(k=>!used.has(k)&&f(k));ks.forEach(k=>used.add(k));let n=0,b=0;
     for(const k of ks){const v=localStorage.getItem(k)||"";b+=(k.length+v.length)*2;
-      if(id==="prog"||id==="place"||id==="set")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
+      if(id==="prog"||id==="place"||id==="set"||id==="kh")n++;else{try{const j=JSON.parse(v);n+=Array.isArray(j)?j.length:j&&typeof j==="object"?Object.keys(j).length:1}catch(e){n++}}}
     rows.push({id,em,t,ks,n,b})}
   return rows}
 function stMineHTML(){const R=stMine();
-  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
+  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"||r.id==="kh"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
