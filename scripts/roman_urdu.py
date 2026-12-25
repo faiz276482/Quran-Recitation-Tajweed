@@ -125,7 +125,7 @@ def best1(w, idx):
 
 # letters people mix up when typing (nijaad = نجات, gussa = غصہ, jhooth = جھوٹ, jannah = جنت): another spelling is taken only
 # when it fits clearly better than the word as typed
-MIX = [(r"d$", "t"), (r"t$", "d"), (r"g(?!h)", "gh"), (r"gh", "g"), (r"k(?!h)", "kh"), (r"kh", "k"), (r"th$", "t"), (r"ah$", "at")]
+MIX = [(r"d$", "t"), (r"t$", "d"), (r"g(?!h)", "gh"), (r"k(?!h)", "kh"), (r"th$", "t"), (r"ah$", "at")]
 
 
 def best(w, idx):
@@ -171,5 +171,5 @@ if __name__ == "__main__" and "--test" in sys.argv:
     idx = load_words(os.path.join(sys.argv[-1], "ur-words.txt"))
     T = ["dene wala haath lene wale haath se behtar hai", "DENA WALA HAATH", "muskurana sadqa hai", "haya imaan ka hissa hai",
          "billi ki wajah se aurat jahannum mein gayi", "namaz se pehle wuzu karo", "kuttay ko pani pilaya to bakhsh diya",
-         "jo shakhs Allah aur akhirat par imaan rakhta hai", "padosi ko takleef na do", "bada gunah", "Allah raat ke aakhri hisse mein aasman duniya par utarta hai"]
+         "jo shakhs Allah aur akhirat par imaan rakhta hai", "padosi ko takleef na do", "bada gunah", "jo khamosh raha usne nijaad paya", "sood aur zakat", "gussa na karo", "maine usko uska haq diya", "Allah raat ke aakhri hisse mein aasman duniya par utarta hai"]
     for t in T: print(t, "→", convert(t, idx))

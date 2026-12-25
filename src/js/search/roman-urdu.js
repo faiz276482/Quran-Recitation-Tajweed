@@ -66,7 +66,7 @@ function ruBest1(w,idx){const C=/[A-Za-z]/.test(w)?idx.get(ruRkey(w)):null;if(!C
   let best=null,bs=Infinity;for(const c of C){if(!c[2])c[2]=ruVariants(c[0]);const s=ruScore(w,c);if(s<bs){bs=s;best=c[0]}}return [best,bs]}
 /* letters people mix up when typing (nijaad = نجات, gussa = غصہ, jhooth = جھوٹ, jannah = جنت): another spelling is taken only
    when it fits clearly better than the word as typed */
-const RU_MIX=[[/d$/,"t"],[/t$/,"d"],[/g(?!h)/,"gh"],[/gh/,"g"],[/k(?!h)/,"kh"],[/kh/,"k"],[/th$/,"t"],[/ah$/,"at"]];
+const RU_MIX=[[/d$/,"t"],[/t$/,"d"],[/g(?!h)/,"gh"],[/k(?!h)/,"kh"],[/th$/,"t"],[/ah$/,"at"]];
 function ruBest(w,idx){let [b,s]=ruBest1(w,idx);const l=w.toLowerCase();
   if(s>0&&l.length>3)for(const [a,z] of RU_MIX)if(a.test(l)){const [b2,s2]=ruBest1(l.replace(a,z),idx);if(b2&&s2+0.35<s){b=b2;s=s2+0.35}}
   return [b,s]}

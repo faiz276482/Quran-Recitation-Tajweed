@@ -126,6 +126,31 @@ group's place in the list does not change (still its closest copy), so the test 
 “Isnaad Sahih”, and sunnah.com's (if any) “Sahih”: Abū Dāwūd 2,403, at-Tirmidhī 1,912. The intentions search now opens on
 Bukhari 6953 with Bukhari 1 first in “also in”, then the other Bukhārī copies, Muslim 1907, Abū Dāwūd 2201, the rest.
 
+## Word-for-word order and Roman Urdu (2026-12-25)
+
+Owner's report: “Jo khamosh raha wo nijaad paya” showed at-Tirmidhī 2501 6th at 🎯 90 %, under results of 59, 50, 52, 48 and 28 %.
+Causes: the 📜 lift to 90 % is known only after the texts are read, so the order did not use it; “nijaad” was read as نجد, “wo” as و.
+
+- **Order (`srLift`):** in each ten, a 📜 card passes the cards whose 🎯 is at least 25 points lower. Passing every card is worse.
+- **Roman Urdu:** pronoun + ne / ko / ka … are two words, a double vowel must be a letter in the Urdu word, letters that are often
+  mixed up (final d/t, g/gh, k/kh, th/t, -ah/-at) are tried when the word fits badly, final ۃ may be read t, and a few very short words are fixed.
+
+Measured with the app's own worker and page code (`tests/search-bench/`): first / top 3 / top 10
+
+| Set | Searches | Before | After |
+|---|---|---|---|
+| Tests 1–3 | 1,511 | 936 / 1,237 / 1,405 | 938 / 1,237 / 1,405 |
+| Half-remembered wording: 5–8 (Urdu) or 7–10 (English) running words of a random hadith, one replaced | 304 | 101 / 151 / 184 | 127 / 166 / 184 |
+| Roman Urdu | 50 | 29 / 40 / 48 | 29 / 41 / 48 |
+| Roman Urdu with one slip or joined words | 88 | 46 / 65 / 80 | 48 / 70 / 82 |
+| Everyday Roman Urdu words read right | 104 | 53 | 97 |
+| Qurʾān search, Roman Urdu | 15 | 11 / 14 / 14 | 11 / 14 / 14 |
+
+The everyday-word list and the rules were written together, so 97 of 104 shows what was repaired, not how other words do.
+
+**Dropped:** calling a result “Shares some words” when the typed words are scattered in it. It marked 26–38 % of the other results but
+also 12–25 % of the meant hadith.
+
 ## Ideas tried and dropped
 
 - Grouping repeats by meaning only — about half the pairs were different hadith; now meaning AND wording.

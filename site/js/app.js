@@ -1163,9 +1163,9 @@ function hCard(b,h,t){const n=h.hadithnumber,bm=hbGet(b,n),eg=(t&&t.en&&t.en.gra
    the Urdu words of the app's own hadith Urdu (ur-words.txt in the index folder); a word with no candidate stays as typed.
    It only rewrites the user's query, never any hadith text. */
 const RU_U2R={"ا":"a","آ":"a","ب":"b","پ":"p","ت":"t","ٹ":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ڈ":"d","ذ":"z","ر":"r","ڑ":"r","ز":"z","ژ":"zh",
-  "س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"","غ":"gh","ف":"f","ق":"k","ک":"k","ك":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n","و":"w","ہ":"h","ه":"h","ھ":"h","ۂ":"h","ة":"h",
+  "س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"","غ":"gh","ف":"f","ق":"k","ک":"k","ك":"k","گ":"g","ل":"l","م":"m","ن":"n","ں":"n","و":"w","ہ":"h","ه":"h","ھ":"h","ۂ":"h","ة":"h","ۃ":"h",
   "ء":"","ئ":"","ی":"y","ي":"y","ى":"y","ے":"e","ۓ":"e","أ":"a","إ":"i","ؤ":"w"};
-const RU_FHE="ہهۂة",RU_VOW="aeiou";
+const RU_FHE="ہهۂةۃ",RU_VOW="aeiou";
 function ruUkey(w){const c=[...w],k=[];
   for(let i=0;i<c.length;i++){const ch=c[i];if(!(ch in RU_U2R))return null;
     if("اآعءئأإےۓ".includes(ch))continue;if("وؤ".includes(ch)&&i>0)continue;if("یيى".includes(ch)&&i>0)continue;
@@ -1175,6 +1175,7 @@ function ruUkey(w){const c=[...w],k=[];
 function ruUkeys(w){if(ruUkey(w)===null)return [];let f=new Set([w]);
   if(/[ڑڈ]/.test(w))f=new Set([w.replace(/ڑ/g,"د").replace(/ڈ/g,"د"),w.replace(/ڑ/g,"ر").replace(/ڈ/g,"ر")]);
   if(w.includes("ھ"))for(const x of [...f])f.add(x.replace(/ھ/g,""));
+  if(/[ةۃ]$/.test(w))for(const x of [...f])f.add(x.slice(0,-1)+"ت"); // zakat = زکوۃ
   if(w.endsWith("ں")&&[...w].length>2)for(const x of [...f])f.add(x.slice(0,-1));
   return [...new Set([...f].map(ruUkey).filter(k=>k!==null))]}
 function ruVariants(w){const c=[...w];let opts=[["",0]];
@@ -1186,6 +1187,7 @@ function ruVariants(w){const c=[...w];let opts=[["",0]];
     else if(ch==="ع")o=[["",0.1],["a",0.1],["i",0.1],["u",0.1]];
     else if("ڑڈ".includes(ch))o=[["d",0],["r",0]];
     else if(ch==="ں"&&last&&i>1)o=[["n",0],["",0.1]];
+    else if("ةۃ".includes(ch)&&last&&i>0)o=[["t",0.05],["a",0.05],["h",0.1]];
     else if(RU_FHE.includes(ch)&&last&&i>0)o=[["a",0.05],["h",0.1],["",0.2]];
     else o=[[RU_U2R[ch]||"",0]];
     const n=[];for(const [s,p] of opts)for(const [x,q] of o)n.push([s+x,p+q]);opts=n.slice(0,48)}
@@ -1213,19 +1215,35 @@ function ruScore(word,[w,n,vs]){let d=Infinity;for(const a of ruRvars(word))for(
     fr=r?({a:"a",e:"i",i:"i",y:"i",o:"u",u:"u"}[r.slice(-1)]||"c"):"c";
   const wc=[...w],ends=[fe(wc[wc.length-1])];if(wc[wc.length-1]==="ں"&&wc.length>2)ends.push(fe(wc[wc.length-2]));
   const aa=word.toLowerCase().replace(/[^a-z]/g,"").startsWith("aa")&&wc[0]==="آ"?-0.15:0;
-  return d+aa+(vi!==ui?0.3:0)+(ends.includes(fr)?0:0.3)-0.06*Math.min(Math.log(n),8)}
+  /* a long vowel typed double is a letter in Urdu: "sood" is سود, not سعد */
+  const t=word.toLowerCase(),lv=(/aa/.test(t)&&!/[اآع]/.test(w)?0.4:0)+(/ee/.test(t)&&!/[یيىےۓئ]/.test(w)?0.4:0)+(/oo/.test(t)&&!/[وؤ]/.test(w)?0.4:0);
+  return d+aa+lv+(vi!==ui?0.3:0)+(ends.includes(fr)?0:0.3)-0.06*Math.min(Math.log(n),8)}
 function ruIndex(txt){const idx=new Map();
   for(const line of txt.split("\n")){if(!line)continue;const [w,n]=line.split("\t");
     for(const k of ruUkeys(w)){if(!idx.has(k))idx.set(k,[]);idx.get(k).push([w,+n,null])}}
   return idx}
-function ruBest(w,idx){const C=/[A-Za-z]/.test(w)?idx.get(ruRkey(w)):null;if(!C||!C.length)return [null,9];
+function ruBest1(w,idx){const C=/[A-Za-z]/.test(w)?idx.get(ruRkey(w)):null;if(!C||!C.length)return [null,9];
   let best=null,bs=Infinity;for(const c of C){if(!c[2])c[2]=ruVariants(c[0]);const s=ruScore(w,c);if(s<bs){bs=s;best=c[0]}}return [best,bs]}
+/* letters people mix up when typing (nijaad = نجات, gussa = غصہ, jhooth = جھوٹ, jannah = جنت): another spelling is taken only
+   when it fits clearly better than the word as typed */
+const RU_MIX=[[/d$/,"t"],[/t$/,"d"],[/g(?!h)/,"gh"],[/k(?!h)/,"kh"],[/th$/,"t"],[/ah$/,"at"]];
+function ruBest(w,idx){let [b,s]=ruBest1(w,idx);const l=w.toLowerCase();
+  if(s>0&&l.length>3)for(const [a,z] of RU_MIX)if(a.test(l)){const [b2,s2]=ruBest1(l.replace(a,z),idx);if(b2&&s2+0.35<s){b=b2;s=s2+0.35}}
+  return [b,s]}
+/* everyday words too short to tell apart by their letters (us could be اوس, kab could be کعب) */
+const RU_FIX={wo:"وہ",woh:"وہ",vo:"وہ",voh:"وہ",us:"اس",is:"اس",un:"ان",in:"ان",kis:"کس",kab:"کب",maa:"ماں",khuda:"خدا",wudu:"وضو",tarah:"طرح",phir:"پھر"};
+/* "usne", "iske", "maine" are two Urdu words (اس نے) */
+const RU_PRO=/^(us|is|jis|kis|un|in|jin|h[au]m|tum|mai?n?|me|aap|unho|inho|jinho)n?(ne|ko|ka|ke|kay|ki|se|me|mein|par)$/i;
+function ruSplit(w){const m=w.match(RU_PRO);if(!m)return w;const p=m[1].toLowerCase(),q=m[2];
+  if(/^m/.test(p))return q==="ne"&&/^m(ai|e|ain)n?ne$/i.test(w)?"main ne":w;
+  if(/ho$/.test(p))return q==="ne"?p+"n ne":w;
+  return w.length===p.length+q.length?p+" "+q:w}
 /* word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better */
-function ruConvert(text,idx){const ws=text.split(/\s+/).filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
+function ruConvert(text,idx){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
   while(i<ws.length){
     if(i+1<ws.length&&L.test(ws[i])&&L.test(ws[i+1])){const [j,sj]=ruBest(ws[i]+ws[i+1],idx),[,sa]=ruBest(ws[i],idx),[,sb]=ruBest(ws[i+1],idx);
       if(j&&sj<0.1&&ruRkey(ws[i]+ws[i+1]).length>=4&&sj<(sa+sb)/2+0.1){out.push(j);i+=2;continue}}
-    const [w]=ruBest(ws[i],idx);out.push(w||ws[i]);i++}
+    const w=RU_FIX[ws[i].toLowerCase()]||ruBest(ws[i],idx)[0];out.push(w||ws[i]);i++}
   return out.join(" ")}
 /* Roman Urdu is told from English by its everyday words (only words that are not also common English) */
 const RU_MARK=new Set("hai hain ka ki ke se mein mai ko aur nahi nahin wala wale wali kar karo karna kiya kya tha thi ho hon ek ye yeh woh wo apne apni apna jab jis jo liye par na bhi sab kisi hota hoti hum tum mujhe uska uski unka unki dena dene lena lene gaya gayi diya liya raha rahi baad pehle saath sath kyun kyunke agar toh phir lekin magar koi kuch bohat bahut zyada ziada".split(" "));
@@ -1295,10 +1313,14 @@ async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(
     await srMore(S,10)}
   catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}
   finally{if(tok===S.tok)srDone(S)}}
+/* a hadith with the typed words standing together (📜) may pass the results of its ten whose 🎯 is at least 25 points lower: the
+   worker orders by meaning before the texts are read, so it cannot see this. Letting it pass every result was tested and is worse
+   (first place 965 → 957 of 1,561); with the 25 points 967, and half-remembered wording 101 → 127 of 304. */
+function srLift(c){for(let a=0;a<c.length;a+=10){const o=[];for(const x of c.slice(a,a+10)){let k=o.length;if(x.lz)while(k>0&&!o[k-1].lz&&o[k-1].p<=x.p-25)k--;o.splice(k,0,x)}c.splice(a,o.length,...o)}return c}
 /* the next k result cards */
 async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;const tok=S.tok,from=S.shown,part=S.res.slice(from,from+k);S.shown=from+part.length;
   const mb=$(S.p+"More");if(mb)mb.remove();
-  const html=await Promise.all(part.map(async(r,i)=>{const c=await S.card(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html}));
+  const cs=await Promise.all(part.map(async r=>{const c=await S.card(r,"<b>#</b> ");if(!c.ok)fail++;return c})),html=srLift(cs).map((c,i)=>c.html.replace("<b>#</b> ",`<b>${from+i+1}.</b> `));
   if(tok!==S.tok||!R.isConnected)return;
   R.insertAdjacentHTML("beforeend",(from?"":`<p class="schp"><button type="button" class="bm" data-sch="${escH(S.qq||S.text)}">🎓 What the scholars say about this</button></p>`)+html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
   if(S.after)S.after(R,fail)}
@@ -1310,7 +1332,7 @@ const HSS_V="20261221b",HSS_IXMB=49,HSS_MODMB=135,HSS_KWMMB=7;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
   p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json"],pack:F=>({chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
-  say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {ok:c.ok,html:c.html+hssAlso(r)}},
+  say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {...c,html:c.html+hssAlso(r)}},
   after(R,fail){if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=workerOf("js-hsearch");
@@ -1381,7 +1403,7 @@ async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r
   try{if(!sec)throw 0;const [ar,en,ur]=await hSection(r.b,sec[0]),h=ar.hadiths.find(x=>+x.hadithnumber===+r.n);if(!h)throw 0;
     const t={en:en.hadiths.find(x=>+x.hadithnumber===+r.n),ur:ur&&ur.hadiths.find(x=>+x.hadithnumber===+r.n)};
     const lz=hssLafz(HSS.qq||HSS.text,[h.text,t.en&&t.en.text,t.ur&&t.ur.text]);
-    return {ok:1,html:`<p class="small hssk">${pre}${escH(HB_LABEL[r.b])} · ${escH(hLabel(r.b,r.n,h.arabicnumber))} · ${lk}${hssMatch(r,lz)}</p>`+hCard(r.b,h,t)}}
+    const mt=hssMatch(r,lz);return {ok:1,lz,p:r._p,html:`<p class="small hssk">${pre}${escH(HB_LABEL[r.b])} · ${escH(hLabel(r.b,r.n,h.arabicnumber))} · ${lk}${mt}</p>`+hCard(r.b,h,t)}}
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}${escH(hLabel(r.b,r.n))} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r)}</p>`}}}
 /* the same hadith found in other books / chains: listed, and each opens as its own full card with its own grading
    (a hadith can be graded differently in different books, so no copy is hidden or merged) */
@@ -3033,6 +3055,7 @@ function hmLocText(){const P=nzPlace();return P?"📍 "+(P.city?P.name:(tzCity(P
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The Urdu line under the search box still shows how your words were read.","The Quran search reads Roman Urdu the same way."]},
  {v:"12.0.0",d:"2026-12-25",pr:44,t:"📖 Khatm and hifz plans, audio with the screen off, a new player",i:["Continue reading: a new card on the home screen takes you back to the sūrah and āyah where you stopped.","Khatm plan: finish the whole Quran by a date, by pages or juz a day, or in Ramaḍān. It shows today’s part, and if you miss a day it shares the rest over the days left. You can split each day over the five prayers.","“✓ Read up to here” saves your place at the end of a page, at the end of a section or on any āyah, in all three reading views. Turning pages never counts by itself. You can also type the page you reached in a printed Madani muṣḥaf.","Optional daily reminder, off until you turn it on.","Muṣḥaf: tap an āyah, then 📖 Meaning, to see its translation, notes and tafsīr. “← Back to Muṣḥaf” brings you back to that āyah.","🔊 Recitation goes on when you leave the app or turn the screen off: the next āyah, the whole sūrah and whole collections. Your phone’s lock screen shows the āyah with Pause and Next.","A tidier player at the bottom: a big Pause button, the seek bar, 5 seconds back and forward, speed, and a 🌙 sleep timer (after 1 āyah or 10–60 minutes; it always finishes the āyah first).","⤓ Save audio: keep your qari’s recitation of a section or a whole sūrah on your phone and play it without internet. Delete it on the sūrah page or in Storage. If another qari’s audio is saved, the app asks whether to keep both.","🧠 Hifz revision plan (Quran page): add what you know by heart (a whole sūrah, up to where you stopped, or one āyah such as Āyat al-Kursī), see what to revise today and which āyāt to learn next, before and after it, and practise the words the recitation checker found wrong. What you know well comes back later, what is weak comes back sooner.","🕋 Qaḍāʾ prayers counter (Namaz → Attendance) and 🌙 missed fasts counter (Ramaḍān guide and calendar), with the evidence. Prayers left on purpose are not counted: the page shows what the Sunnah gives instead, repentance and voluntary prayers.","🎓 Scholars: on every hadith and in both meaning searches, a Google search kept to Salafi / Ahl-e-Hadith scholars’ sites.","Every link inside the app now has a way back: “← Back to …” returns you to the exact place you came from.","Buttons now look the same across the reader, and nothing sits under the Netlify badge any more."]},
  {v:"11.4.1",d:"2026-12-25",pr:43,t:"The Quran font is now inside the app",i:["Fixed: if the Quran font could not load (weak or no internet), some letters could be missing on screen in the coloured text. The font now comes with the app, so every letter shows. The Quran text itself was always complete."]},
  {v:"11.4.0",d:"2026-12-24",pr:42,t:"Pinch to resize the Muṣḥaf text",i:["Muṣḥaf: pinch out with two fingers for bigger Arabic, pinch in for smaller (70–200 %). The size is remembered.","The Muṣḥaf now has its own text size: changing it does not change Āyah by āyah or Full surah.","Fixed: making the text bigger in Muṣḥaf → ⚙ cut off the bottom of the page. Now the page grows with it.","Arabic text size is now the first choice in ⚙ (Āyah by āyah, Full surah and Muṣḥaf)."]},
