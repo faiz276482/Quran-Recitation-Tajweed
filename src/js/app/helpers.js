@@ -1,4 +1,7 @@
 /* small things used on many screens (functions only: they can be called from any part, also at start-up) */
+/* Netlify puts its badge over the bottom right corner on its own addresses only: css/netlify-badge.css makes room for it */
+function nlBadge(host){return /\.netlify\.app$/i.test(host)}
+if(nlBadge(location.hostname))document.documentElement.classList.add("nl");
 /* a row of buttons where the chosen ones are pressed: pressed(buttons, b => is it chosen) */
 function pressed(els,on){els.forEach(b=>b.setAttribute("aria-pressed",String(!!on(b))))}
 /* a button that removes something with a note asks once: the first tap shows msg and returns false, the second returns true */

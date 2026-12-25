@@ -10,6 +10,9 @@ cd site && python3 -m http.server 8099 &             # tests expect http://local
 pip install playwright && playwright install chromium
 python3 tests/run_all.py            # everything (about 25 min)
 python3 tests/run_all.py t38 t100   # chosen scripts
+python3 tests/run_all.py --touched  # only the tests of what changed since main (--list: show, don't run)
+python3 tests/run_all.py --page dua # only the tests of one page; pages, graph and tables: MAP.md
+python3 tests/run_all.py --map      # everything, and measure the map again (cover.py, test_map.py)
 ```
 
 `CHROME_EXE=/path/to/chrome-headless-shell` uses a specific browser. Viewport is 390×844 (phone). Screenshots go to the OS temp folder.
@@ -28,6 +31,9 @@ python3 tests/run_all.py t38 t100   # chosen scripts
 - `t124`: two-finger pinch in the Muṣḥaf (both page-turn modes, real touch points), its own size, place kept, nothing cut, Arabic text size first in every ⚙
 - `t125`: the Quran font is inside the app: every other site blocked, every Arabic letter on all three screens is still drawn with it
 - `t126`: Continue reading, the khatm plan (every plan type, missed days, finish date passed, undo, reminder text), ✓ Read up to here in all three views, Muṣḥaf → 📖 Meaning and back
+- `t127`: audio with the page hidden (a whole sūrah, a whole collection), lock screen, sleep timer, ⤓ Save audio and the other-qari question
+- `t128`: qaḍāʾ prayers, missed fasts, hifz revision plan (gaps, results from the checker, words to practise)
+- `t130`: 🎓 scholars' search: only the allowed sites, by language; `t131`: room for the Netlify badge on every page and sheet
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
 

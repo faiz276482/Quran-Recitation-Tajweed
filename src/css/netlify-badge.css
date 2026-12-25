@@ -1,0 +1,10 @@
+/* Room for the “Powered by Netlify” badge that Netlify adds at the bottom right of *.netlify.app pages (owner, 2026-12-25): 37 px high, 18 px from the edge.
+   html.nl is set by nlBadge() (helpers.js) from the address, so on the app's own domain nothing here applies; this file can then be deleted. */
+html.nl{--nl:62px}
+html.nl .wrap{padding-bottom:calc(60px + var(--nl))}
+html.nl :is(.pop,.ptsheet)>*,html.nl :is(.tsbsh,.tsbfs,.dbar){padding-bottom:calc(var(--nl) + env(safe-area-inset-bottom))!important}
+html.nl .tsbsh>button[data-tsb="close"]:last-child{bottom:0}
+html.nl :is(.musfabs,.dfbar,#upd,.ntask,#devp){bottom:calc(var(--nl) + 4px + env(safe-area-inset-bottom))!important}
+html.nl #totop{bottom:calc(136px + env(safe-area-inset-bottom))}html.nl #tobot{bottom:calc(190px + env(safe-area-inset-bottom))}html.nl #sk{bottom:252px}
+/* the “← Back to …” pills stay on the left, beside the badge */
+html.nl :is(.rbpill,.dret){max-width:calc(100vw - 206px);white-space:normal;font-size:13px;line-height:1.2;padding:7px 14px;text-align:left}

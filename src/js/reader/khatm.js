@@ -77,6 +77,7 @@ function khHome(){const box=$("khBox");if(!box)return;const L=store.get("last-re
     h+=`<a class="khgo" href="${khLink(Math.min(6236,K.g+1))}"><span><b>📖 Khatm: from ${escH(khName(Math.min(6236,K.g+1)))}</b><small>${r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${escH(khName(r.tg))}`}</small></span><span aria-hidden="true">→</span></a>
      ${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
   else h+=`<a class="khgo" href="#khatm"><span><b>📖 ${K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan"}</b><small>${K?"Start the next one":"Finish the whole Quran by a date you choose"}</small></span><span aria-hidden="true">→</span></a>`;
+  const V=rvGet(),t=Object.keys(V.p).length?rvToday(V).now.length:-1;if(t>=0)h+=`<a class="khgo" href="#hifz-plan"><span><b>🧠 Hifz: ${t?`revise ${t} part${t===1?"":"s"} today`:"✓ nothing more today"}</b></span><span aria-hidden="true">→</span></a>`;
   box.innerHTML=`<div class="pwcard khcard">${h}</div>`}
 
 /* — the plan page (#khatm) — */

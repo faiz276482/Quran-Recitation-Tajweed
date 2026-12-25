@@ -18,9 +18,9 @@ function audLoad(us){const key=us[0];if(AUP.has(key))return AUP.get(key).p;const
     it.url=URL.createObjectURL(b);
     for(const [k,x] of AUP){if(AUP.size<=6)break;if(x===it||!x.url||[au,ta,cpa].some(m=>m.getAttribute("src")===x.url))continue;URL.revokeObjectURL(x.url);AUP.delete(k)}
     return it.url})();return it.p}
-/* what playClip should play for this address: "" = nothing here, use the address itself. Waits at most 2.5 s for one that is still coming */
+/* what playClip should play for this address: "" = nothing here, use the address itself. One that is still coming: wait 0.8 s, or 2.5 s when the app is in the background */
 function audReady(u){const x=AUP.get(u);if(x&&x.url)return x.url;if(!x&&!qdSaved(u))return "";
-  return Promise.race([x?x.p:audLoad([u]),new Promise(z=>setTimeout(z,2500,""))])}
+  return Promise.race([x?x.p:audLoad([u]),new Promise(z=>setTimeout(z,document.hidden?2500:800,""))])}
 /* āyāt that come next: [[sūrah, āyah], …] with what Listen plays */
 function audAhead(L,mode=LMODE){for(const [s,a] of L){if(!SURAHS[s-1]||a<1||a>SURAHS[s-1][4])continue;if(mode!=="tr")audLoad(cpUrls(s,a));if(mode!=="qari"&&!urVoice())audLoad(trAudioUrls(a,s))}}
 

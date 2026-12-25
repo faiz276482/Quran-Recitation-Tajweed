@@ -136,7 +136,7 @@ function render(j){
   $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
   $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
-  $("res").style.display="block";blind(false);
+  $("res").style.display="block";blind(false);rvHear(SUR,cur+1,W);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
   $("res").scrollIntoView({behavior:"smooth",block:"start"});
 }

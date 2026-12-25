@@ -67,5 +67,5 @@ async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;co
   const mb=$(S.p+"More");if(mb)mb.remove();
   const html=await Promise.all(part.map(async(r,i)=>{const c=await S.card(r,`<b>${from+i+1}.</b> `);if(!c.ok)fail++;return c.html}));
   if(tok!==S.tok||!R.isConnected)return;
-  R.insertAdjacentHTML("beforeend",html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
+  R.insertAdjacentHTML("beforeend",(from?"":`<p class="schp"><button type="button" class="bm" data-sch="${escH(S.qq||S.text)}">🎓 What the scholars say about this</button></p>`)+html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
   if(S.after)S.after(R,fail)}

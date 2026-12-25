@@ -4,22 +4,40 @@
 Serve the built site first:   cd site && python3 -m http.server 8099
 Then:                         python3 tests/run_all.py [t38 t100 ...]   (no names = all)
 
+Only a part:   --touched [--base <commit>]   the tests that use the functions changed since main (committed or not)
+               --page mushaf                 the tests that open a page (names: tests/MAP.md)
+               --list                        with either: print them, run nothing
+--map runs everything and measures again which test uses which function (tests/map.json, tests/MAP.md): do it at each full regression.
+
 Env: CHROME_EXE = path to a Chromium / chrome-headless-shell (default: Playwright's own).
 An older script that only prints what it sees has its right output saved in regression/expected/<name>.txt; any other output = FAIL.
 After a change made on purpose, read the difference, then save the new output:  python3 tests/run_all.py --save t73
 A script passes when it prints no line starting with FAIL and exits 0; `errors [...]` lines list page errors.
 """
-import difflib, subprocess, glob, re, time, sys, os
+import difflib, subprocess, glob, json, re, tempfile, time, sys, os
 here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "regression")
-SAVE = "--save" in sys.argv
-want = {a if a.endswith(".py") else a + ".py" for a in sys.argv[1:] if a != "--save"}
+sys.path.insert(0, os.path.dirname(here)); import test_map
+A = sys.argv[1:]; opt = lambda n: A.pop(A.index(n) + 1) if n in A and A.index(n) + 1 < len(A) else None
+SAVE, DOMAP, base, pg = "--save" in A, "--map" in A, opt("--base"), opt("--page")
+if "--touched" in A or pg:
+    why = test_map.touched(base) if "--touched" in A else {t: "page " + pg for t in test_map.page(pg)}
+    for t, w in why.items(): print(f"{t}  ← {w}")
+    print(len(why), "of", len(test_map.scripts()), "tests", flush=True)
+    if "--list" in A or not why: sys.exit(0)
+    A += list(why)
+want = {a if a.endswith(".py") else a + ".py" for a in A if not a.startswith("--")}
 files = sorted(glob.glob(os.path.join(here, "t[0-9]*.py")), key=lambda f: int(re.match(r"t(\d+)", os.path.basename(f)).group(1)))
 files = [f for f in files if not want or os.path.basename(f) in want]
-res = []
+res, cov, tmp = [], {}, tempfile.mkdtemp()
+def run(f, tmo=420):
+    o = os.path.join(tmp, "c.json"); cmd = [sys.executable, os.path.join(os.path.dirname(here), "cover.py"), f, o] if DOMAP else [sys.executable, f]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=tmo, cwd=here)
+    if DOMAP and os.path.exists(o): cov[os.path.basename(f)[:-3]] = json.load(open(o, encoding="utf8")); os.remove(o)
+    return r
 for f in files:
     t0 = time.time()
     try:
-        r = subprocess.run([sys.executable, f], capture_output=True, text=True, timeout=420, cwd=here)
+        r = run(f)
         out, rc = r.stdout + r.stderr, r.returncode
         exp = os.path.join(here, "expected", os.path.basename(f)[:-3] + ".txt")
         if SAVE and rc == 0 and not re.search(r"^(PASS|FAIL)", out, re.M):
@@ -37,6 +55,9 @@ for f in files:
     for l in out.splitlines():
         if l.startswith("FAIL") or "Traceback" in l or "Error" in l[:40]: print("   ", l[:230], flush=True)
     res.append((f, rc, p, fl))
+if DOMAP and not want:
+    s = os.path.join(tmp, "start.py"); open(s, "w").write("from playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n    b=p.chromium.launch(executable_path=os.environ.get('CHROME_EXE') or None)\n    for h in ('#home','#home'):\n        g=b.new_page(); g.goto('http://localhost:8099/'+h); g.wait_for_timeout(3000)\n    b.close()\n")
+    run(s); test_map.write({t: c for t, c in cov.items() if t != "start"}, set(cov.get("start", [])))
 bad = [os.path.basename(r[0]) for r in res if r[1] != 0 or r[3]]
 print("TOTAL files", len(res), "pass", sum(r[2] for r in res), "fail", sum(r[3] for r in res), "problem files", bad, flush=True)
 sys.exit(1 if bad else 0)

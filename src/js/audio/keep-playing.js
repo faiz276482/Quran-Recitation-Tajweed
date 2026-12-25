@@ -25,7 +25,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&fullOn&&f
 
 /* 🌙 sleep timer: at the time it ends, the āyah being read is finished, then playback stops (never in the middle of an āyah) */
 function slpSet(min){SLP.one=min<0;SLP.at=min>0?Date.now()+min*6e4:0;slpDraw()}
-function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;b.textContent=SLP.one?"🌙 1 āyah":SLP.at?"🌙 "+left+" min":"🌙";b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?"after this āyah":left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
+function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;const t=SLP.one?"1 āyah":SLP.at?left+" min":"";if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t?`<small>${t}</small>`:""}`};b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?"after this āyah":left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
 /* asked when a recording of the player m has ended (null = the phone's voice): is it time to stop? */
 function slpDue(m){if(m&&m!==au&&m!==ta&&m!==cpa||BQ.on)return false;if(SLP.one)return !(m===au&&LMODE==="both");return SLP.at>0&&Date.now()>=SLP.at}
 function slpStop(){slpSet(0);$("fpStop").click();audNote("🌙 Sleep timer: playback stopped.")}
