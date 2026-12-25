@@ -20,9 +20,10 @@ sys.path.insert(0, os.path.dirname(here)); import test_map
 A = sys.argv[1:]; opt = lambda n: A.pop(A.index(n) + 1) if n in A and A.index(n) + 1 < len(A) else None
 SAVE, DOMAP, base, pg = "--save" in A, "--map" in A, opt("--base"), opt("--page")
 if "--touched" in A or pg:
-    why = test_map.touched(base) if "--touched" in A else {t: "page " + pg for t in test_map.page(pg)}
+    core = []; why = test_map.touched(base, core) if "--touched" in A else {t: "page " + pg for t in test_map.page(pg)}
     for t, w in why.items(): print(f"{t}  ← {w}")
     print(len(why), "of", len(test_map.scripts()), "tests", flush=True)
+    if core: print("⚠ These changed functions run on every page. If you changed what they do, run everything:\n   " + "\n   ".join(core), flush=True)
     if "--list" in A or not why: sys.exit(0)
     A += list(why)
 want = {a if a.endswith(".py") else a + ".py" for a in A if not a.startswith("--")}

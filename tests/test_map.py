@@ -27,8 +27,8 @@ def changed(base):
         if m and f: a, n = int(m[1]), int(m[2] or 1); out[f] += range(a, a + max(1, n))
     for f in g("ls-files", "-o", "--exclude-standard", "src", "static", "tests").splitlines(): out[f] = [1]
     return out
-def touched(base=None):
-    """{test: why}"""
+def touched(base=None, warn=None):
+    """{test: why}; warn (a list) gets the changed functions that every page runs at start-up"""
     M = json.load(open(MAP, encoding="utf8")); why = {}
     add = lambda ts, w: [why.setdefault(t if isinstance(t, str) else f"t{t}", w) for t in ts]
     for f, lines in changed(base).items():
@@ -41,10 +41,13 @@ def touched(base=None):
                 if re.search(r, f): add(page(ts) if isinstance(ts, str) else ts, f)
             continue
         src = open(os.path.join(ROOT, f), encoding="utf8").read().splitlines(); hit = set(); names = [n for n in fns if n]
+        st = {x.split("|")[1] for x in M.get("startup", []) if x.startswith(f[4:] + "|")} - {""}; core = set()
         for n in lines:
             for k in range(min(n, len(src)) - 1, -1, -1):          # the function written on this line, or the nearest one above it
+                has = lambda x: re.search(r"(?<![\w$.])" + re.escape(x) + r"\s*(=(?!=)|\([^()]*\)\s*\{)", src[k]); core |= {x for x in st if has(x)} if k == n - 1 else set()
                 h = {x for x in names if re.search(r"(?<![\w$.])" + re.escape(x) + r"\s*(=|\(|:)", src[k])}
                 if h: hit |= {(x) for x in h}; break
+        if core and warn is not None: warn.append(f"{f[4:]}: " + ", ".join(sorted(core)[:6]))
         for x in sorted(hit) or list(fns): add(fns[x], f"{f[4:]}" + (f" · {x}()" if x and hit else ""))
     return dict(sorted(((t, w) for t, w in why.items() if t in scripts()), key=lambda x: num(x[0])))
 def write(cov, startup):
@@ -56,7 +59,7 @@ def write(cov, startup):
             f, n = x.split("|"); F.setdefault(f, {}).setdefault(n, []).append(num(t))
     for f in F: F[f] = {n: sorted(set(v)) for n, v in sorted(F[f].items())}
     with open(MAP, "w", encoding="utf8") as o:
-        o.write('{"files":{\n' + ",\n".join(json.dumps(f) + ":" + json.dumps(F[f], ensure_ascii=False, separators=(",", ":")) for f in sorted(F)) + "\n}}\n")
+        o.write('{"files":{\n' + ",\n".join(json.dumps(f) + ":" + json.dumps(F[f], ensure_ascii=False, separators=(",", ":")) for f in sorted(F)) + "\n},\n\"startup\":" + json.dumps(sorted(startup), ensure_ascii=False, separators=(",", ":")) + "}\n")
     draw(F)
 def draw(F):
     P = {p: page(p) for p in PAGES}; few = lambda L: " ".join(L)
