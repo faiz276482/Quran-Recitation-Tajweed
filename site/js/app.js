@@ -2731,9 +2731,8 @@ function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children]
   const gone=()=>setTimeout(()=>{if(ol.isConnected&&ol.offsetParent)return;removeEventListener("hashchange",gone);ol.remove();N&&N.remove()},0);addEventListener("hashchange",gone);
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
 function duCards(ol,s,open){duLoad();railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
-   /* a duʿāʾ that is counted has its counter at the bottom, always in reach; the others Before / Next */
-   bar:i=>{const k=s.items[i],n=duMax(k,s);return n>1||DU_DAY.includes(s.id)?`<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`:railNav(i,s.items.length,"See the list")},
-   pick:()=>{location.hash="#dua-s-"+s.id}});
+   /* every duʿāʾ has its counter at the bottom, also one said once (owner, 2026-12-26: 0 / N, never the card's number, which stands on the card) */
+   bar:i=>{const k=s.items[i],n=duMax(k,s);return `<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nzc]"))setTimeout(duSave,0)});
 /* hadith references → open the hadith in this app's library (Muslim is cited by ʿAbd al-Bāqī's numbers, mapped to the library's numbering) */
@@ -2789,7 +2788,7 @@ function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.of
 function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0,ok=0;   /* the place must hold a moment: a page may still scroll to its own section, or grow */
   const go=()=>{ok=Math.abs(scrollY-r.y)>6?0:ok+1;if(!ok){rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y)}if(++n<24&&ok<3)setTimeout(go,ok?80:60+20*n)};setTimeout(go,30)}
 function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
-  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.innerHTML=`<span><small>Back to</small><b>${escH(label)}</b></span>`}
+  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.setAttribute("aria-label","Back to "+label);p.innerHTML=`<span><small>Back to</small><b>${escH(label)}</b></span>`}
 function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
 function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
   if(T.here){if(h===T.from)rbPill(T.label);else{RB.pop();rbUpdate()}return}
@@ -3187,7 +3186,7 @@ const RELEASES=[
   "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
   "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
   "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next.",
-  "Duʿāʾ: swipe from one duʿāʾ to the next, with the counter always at the bottom. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Duʿāʾ: swipe from one duʿāʾ to the next, with a counter at the bottom of every one. Morning and evening adhkār remember what you have said, and start again for the next time.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",

@@ -35,8 +35,7 @@ function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children]
   const gone=()=>setTimeout(()=>{if(ol.isConnected&&ol.offsetParent)return;removeEventListener("hashchange",gone);ol.remove();N&&N.remove()},0);addEventListener("hashchange",gone);
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
 function duCards(ol,s,open){duLoad();railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
-   /* a duʿāʾ that is counted has its counter at the bottom, always in reach; the others Before / Next */
-   bar:i=>{const k=s.items[i],n=duMax(k,s);return n>1||DU_DAY.includes(s.id)?`<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`:railNav(i,s.items.length,"See the list")},
-   pick:()=>{location.hash="#dua-s-"+s.id}});
+   /* every duʿāʾ has its counter at the bottom, also one said once (owner, 2026-12-26: 0 / N, never the card's number, which stands on the card) */
+   bar:i=>{const k=s.items[i],n=duMax(k,s);return `<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nzc]"))setTimeout(duSave,0)});
