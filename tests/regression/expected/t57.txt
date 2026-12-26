@@ -1,3 +1,3 @@
-105 ['Bukhari 5678\nBook 76, hadith 1', 'Bukhari 5679\nBook 76, hadith 2', 'Bukhari 5680\nBook 76, hadith 3', 'Bukhari 5681\nBook 76, hadith 4', 'Bukhari 5682\nBook 76, hadith 5', 'Bukhari 5683\nBook 76, hadith 6']
-['Bukhari 5780', 'Bukhari 5781\nBook 76, hadith 9', 'Bukhari 5782\nBook 76, hadith 9']
+3 ['Bukhari 5709', 'Bukhari 5710', 'Bukhari 5711']
+['Bukhari 5709', 'Bukhari 5710', 'Bukhari 5711']
 1 Bukhari 5710 |  | Ṣaḥīḥ · صحيح | in Ṣaḥīḥ al-Bukhārī — accepted by the scholars of hadith (except its unconnected muʿallaq reports) | ⓘ |  | Note | Dorar | Scholars | Share |  | This entry has no text in the source dataset (hadith-api). |  | Bukhari 5710 |  | 🌐 Search Google: this hadith ↗ · English translation ↗ · اردو ترجمہ ↗ · on sunnah.com ↗

@@ -13,7 +13,7 @@ function qDialSVG(){let t="";for(let d=0;d<360;d+=10){const L=d%90===0?14:d%30==
 function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.built=1;
   v.innerHTML=`${lkHead("Qibla",{s:"Direction of the Kaʿbah from where you are"})}
   <div class="qwrap"><div class="qptr" aria-hidden="true">▲</div><div class="qdial" id="qDial">${qDialSVG()}</div></div>
-  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p>
+  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla”, then turn until the 🕋 is at the top.</p>
   <button type="button" class="lkgo lkfull" id="qStart">Find Qibla</button>
   <div class="lkset qmore">${lkRow({e:"📍",t:"Update my location",at:'id="qLoc"',cls:"lkbox"})}${lkFold({e:"ℹ️",t:"How to use, and how exact it is",s:"Keep it flat, away from metal"},`<ul>
    <li>Hold the phone flat, screen up, top pointing away from you. Turn until the 🕋 sits under the ▲ — it turns green.</li>
@@ -21,10 +21,10 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
    <li>Check against a mosque nearby when you can. The scholars explain that someone far from the Kaʿbah must face its direction as best they can, so a small error after doing your best does not harm the prayer.</li>
    <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul>`)}</div>`;
   $("qStart").onclick=()=>qStart(false);$("qLoc").onclick=()=>qLocate(true)}
-  const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else $("qInfo").textContent="";
+  const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else{const P=nzPlace();if(P)qSetLoc(P.lat,P.lon,0,P.name.split(",")[0]);else $("qInfo").textContent=""}
   if(QB.on)qStart(true)}
-function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
-  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
+function qSetLoc(la,lo,t,from){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
+  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:from?" · from "+escH(from):""}`;qDraw()}
 async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;

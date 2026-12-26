@@ -1,11 +1,5 @@
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */
 const hLoading=msg=>ldPage(msg,"Fetching the hadith from the library — this can take a few seconds on a slow connection.")+`<div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
-function hAnchor(el,tok){let on=true;const evs=["touchstart","wheel","keydown","pointerdown"],off=()=>{on=false;evs.forEach(v=>removeEventListener(v,off))};
-  evs.forEach(v=>addEventListener(v,off,{passive:true}));
-  const go=()=>{if(on&&tok===hTok&&el.isConnected&&Math.abs(el.getBoundingClientRect().top)>1)el.scrollIntoView({block:"start"})};
-  go();let ro;try{ro=new ResizeObserver(go);ro.observe($("hdBody"))}catch(e){}
-  try{document.fonts.ready.then(go)}catch(e){}
-  setTimeout(()=>{off();ro&&ro.disconnect()},3500)}
 let H_KEEP=0;
 const hId=n=>"hd-"+String(n).replace(/\./g,"_");
 document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.closest("a[href^='#hadith-']");if(!a)return;

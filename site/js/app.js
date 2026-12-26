@@ -239,7 +239,7 @@ function flashAt(el,cls="duhl",block="start"){el.scrollIntoView({block});el.clas
 const ICN={
  gear:'<path d="M10.13 5.26L10.38 2.54L13.62 2.54L13.87 5.26L15.45 5.91L17.55 4.17L19.83 6.45L18.09 8.55L18.74 10.13L21.46 10.38L21.46 13.62L18.74 13.87L18.09 15.45L19.83 17.55L17.55 19.83L15.45 18.09L13.87 18.74L13.62 21.46L10.38 21.46L10.13 18.74L8.55 18.09L6.45 19.83L4.17 17.55L5.91 15.45L5.26 13.87L2.54 13.62L2.54 10.38L5.26 10.13L5.91 8.55L4.17 6.45L6.45 4.17L8.55 5.91z"/><circle cx="12" cy="12" r="3"/>',
  pin:'<path d="M12 21s-7-6-7-11.2a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/>',
- nav:'<path d="M20 4L3.500 11l7 2.500L13 20.500z"/>',up:'<path d="M6 14.500l6-6 6 6"/>',down:'<path d="M6 9.500l6 6 6-6"/>',
+ nav:'<path d="M20 4L3.500 11l7 2.500L13 20.500z"/>',up:'<path d="M6 14.500l6-6 6 6"/>',down:'<path d="M6 9.500l6 6 6-6"/>',left:'<path d="M14.500 6l-6 6 6 6"/>',right:'<path d="M9.500 6l6 6-6 6"/>',
  pen:'<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/>',undo:'<path d="M9 5L4.500 9.500 9 14M4.500 9.500H14a5 5 0 0 1 0 10H9"/>',redo:'<path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4 9.200M4 4v5.200h5.200"/>',
  play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',share:'<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V20h14v-7.500"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.2"/>',dl:'<path d="M12 4v11M7.500 11L12 15.500 16.500 11M5 20h14"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',book:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
  eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M4 4l16 16M9.500 5.800A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6.300 7.500A16 16 0 0 0 2.500 12S6 18.500 12 18.500a9 9 0 0 0 4.700-1.300M10 10a3 3 0 0 0 4 4"/>',
@@ -920,8 +920,8 @@ function renderFamous(){
     return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span></span></a><p class="famd">${escH(d)}</p></li>`};
   const P=FAMOUS.filter(x=>x[5]==="p"&&hit(x)),O=FAMOUS.filter(x=>x[5]!=="p"&&hit(x));
   $("cnt").textContent="";$("qSub").textContent=`${P.length+O.length} places people ask for`;
-  $("list").innerHTML=(P.length?`<li class="famh"><b>After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
-    +(O.length?`<li class="famh"><b>Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
+  $("list").innerHTML=(P.length?`<li class="famh"><b class="lklab">After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
+    +(O.length?`<li class="famh"><b class="lklab">Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
   $("list").querySelectorAll(".famd").forEach(refLinks);
 }
 function renderList(){
@@ -1051,12 +1051,6 @@ function hSection(b,sec){const ur=hUrdu(b),k=b+"/"+sec+"/"+(ur?"u":"e");if(!HCAC
 const hSecOf=(b,n)=>{const s=HBOOKS[b].secs,c=s.filter(x=>n>=x[2]&&n<=x[3]);if(c.length)return c.reduce((p,x)=>x[2]>p[2]?x:p);return (n>=s[0][2]&&n<=s[s.length-1][3]?[...s].reverse().find(x=>x[2]<=n):null)};
 /* loading panel + slow-network help for hadith jumps; the page is re-aligned on the hadith while fonts / text settle */
 const hLoading=msg=>ldPage(msg,"Fetching the hadith from the library — this can take a few seconds on a slow connection.")+`<div class="hdskel" aria-hidden="true"><i></i><i></i><i></i></div>`;
-function hAnchor(el,tok){let on=true;const evs=["touchstart","wheel","keydown","pointerdown"],off=()=>{on=false;evs.forEach(v=>removeEventListener(v,off))};
-  evs.forEach(v=>addEventListener(v,off,{passive:true}));
-  const go=()=>{if(on&&tok===hTok&&el.isConnected&&Math.abs(el.getBoundingClientRect().top)>1)el.scrollIntoView({block:"start"})};
-  go();let ro;try{ro=new ResizeObserver(go);ro.observe($("hdBody"))}catch(e){}
-  try{document.fonts.ready.then(go)}catch(e){}
-  setTimeout(()=>{off();ro&&ro.disconnect()},3500)}
 let H_KEEP=0;
 const hId=n=>"hd-"+String(n).replace(/\./g,"_");
 document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.closest("a[href^='#hadith-']");if(!a)return;
@@ -1586,14 +1580,22 @@ async function renderHadith(){arPrewarm();
   if(!sec){B.innerHTML=`${lkHead(HB_LABEL[b],{b:"#hadith-"+b,bt:HB_LABEL[b]})}<p>Hadith ${escH(m[3])} isn’t in this book’s numbering (1–${b==="muslim"?MUSLIM_MAP.length-1:bk.secs[bk.secs.length-1][3]}).</p>`;return}
   const k=bk.secs.indexOf(sec),pv=bk.secs[k-1],nx=bk.secs[k+1];
   const head=`${lkHead(sec[1]||"Introduction",{b:"#hadith-"+b,bt:HB_LABEL[b],s:`${HB_LABEL[b]} · book ${sec[0]} · ${hRng(b,sec[2],sec[3]).toLowerCase()}`,x:GR})}`;
+  const old=H_KEEP&&B.querySelector(".hdrail"),oldY=old?old.children[+old.dataset.at].firstElementChild.scrollTop:0;   /* a bookmark or language change draws the page again: same card, same place in it */
   const pn=`<div class="hdpn">${pv?`<a href="#hadith-${b}-s${pv[0]}">‹ ${escH(pv[1]||"Introduction")}</a>`:"<span></span>"}${nx?`<a href="#hadith-${b}-s${nx[0]}">${escH(nx[1])} ›</a>`:""}</div>`;
   B.innerHTML=head+hLoading(target?`Opening ${hLabel(b,target)}…`:`Opening ${sec[1]||"Introduction"}…`);
   try{const [ar,en,ur]=await hSection(b,sec[0]);if(tok!==hTok)return;
     const E={},U={},T={};en.hadiths.forEach(h=>E[h.hadithnumber]=h);if(ur)ur.hadiths.forEach(h=>U[h.hadithnumber]=h);ar.hadiths.forEach(h=>T[h.hadithnumber]={en:E[h.hadithnumber],ur:U[h.hadithnumber]});
-    B.innerHTML=head+ar.hadiths.map(h=>hCard(b,h,T[h.hadithnumber])).join("")+pn+H_CREDIT;B.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);
-    if(target&&!H_KEEP){let el=$(hId(target)),near=0;
-      if(!el){let bd=1e9,bh=null;ar.hadiths.forEach(h=>{const d=Math.abs(+h.hadithnumber-target);if(d<bd){bd=d;bh=h}});if(bh){el=$(hId(bh.hadithnumber));near=bh.hadithnumber}}
-      if(el){el.classList.add("now");if(near)el.insertAdjacentHTML("beforebegin",`<p class="small hdmiss">Hadith ${escH(target)} isn’t in this dataset (it skips some numbers) — showing the nearest one, ${escH(near)}.</p>`);hAnchor(el,tok)}}
+    /* one hadith on a card, swiped left and right; the last card ends the chapter */
+    const A=ar.hadiths,n=A.length;let at=0,near=0;
+    if(target){let bd=1e9;A.forEach((h,i)=>{const d=Math.abs(+h.hadithnumber-target);if(d<bd){bd=d;at=i}});if(bd)near=A[at].hadithnumber}
+    B.innerHTML=head+`<ol class="rail hdrail" tabindex="0" aria-label="Hadith cards, swipe left or right">${A.map(()=>`<li><div class="dbody"></div></li>`).join("")}<li><div class="dbody"></div></li></ol>`;
+    const T0=at,go=(d,ask)=>{const s=d<0?pv:nx;if(ask)return !!s;if(s)location.hash=d<0?`#hadith-${b}-${s[3]}`:`#hadith-${b}-s${s[0]}`};
+    railCards(B.querySelector(".hdrail"),{at,hash:i=>i<n?`#hadith-${b}-${A[i].hadithnumber}`:`#hadith-${b}-s${sec[0]}`,out:go,
+      fill:i=>i<n?(near&&i===T0?`<p class="small hdmiss">Hadith ${escH(target)} isn’t in this dataset (it skips some numbers) — showing the nearest one, ${escH(near)}.</p>`:"")+hCard(b,A[i],T[A[i].hadithnumber])
+        :`<div class="hdend"><b>End of this book</b><p>${escH(sec[1]||"Introduction")}</p>${pn}${H_CREDIT}</div>`,
+      done:(e,i)=>{e.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);if(i===T0){if(target&&!H_KEEP){const c=e.querySelector(".hd");c&&c.classList.add("now")}if(old)requestAnimationFrame(()=>{e.scrollTop=oldY})}},
+      bar:i=>railNav(i,n,"Go to a number",i<n?"":"End"),
+      pick:()=>{csOpen("Go to a number",`<div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number in this book"}" aria-label="Hadith number"><button type="button" id="hdGo" class="lkgo">Open</button></div><div class="lkbox" style="margin-top:12px">${lkRow({h:`#hadith-${b}-s${sec[0]}`,e:"📖",t:"First hadith of this book",s:n+" hadith",at:"data-csx"})}${nx?lkRow({h:`#hadith-${b}-s${nx[0]}`,e:"➡️",t:"Next book",s:nx[1],at:"data-csx"}):""}${lkRow({h:"#hadith-"+b,e:"📁",t:"All books",at:"data-csx"})}</div>`);$("hdN").focus()}});
   }catch(e){if(tok!==hTok)return;B.innerHTML=head+`<p>Couldn’t load this chapter — check your connection. <button id="hdRetry">Retry</button></p>`}
 }
 /* “History & scholars’ notes” under each āyah: occasion of revelation (al-Wāḥidī) and tafsīr (Ibn Kathīr, al-Mukhtaṣar / as-Saʿdī),
@@ -1829,7 +1831,6 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   if(t.id==="hdRetry"){renderHadith();return}
   if(t.id==="hssGo"){hssRun();return}
   if(t.id==="hssMore"){srMore(HSS,10);return}
-  if(t.id==="hdGo"){const v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}location.hash=h;return}location.hash=`#hadith-${b}-${v}`;return}
   const hb=t.closest("[data-hbm]");if(hb){const [b,ns]=hb.dataset.hbm.split("|"),n=+ns,x=hbGet(b,n);
     if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
@@ -1844,7 +1845,11 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
   if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
 $("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}});
-$("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}if(e.target.id==="hdN"&&e.key==="Enter")$("hdGo").click()});
+$("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}});
+/* “Hadith number → Open”: on a book's page and in the “Go to a number” sheet of the cards */
+function hdOpen(){const shut=()=>{const c=document.querySelector("#csSheet [data-csx]");c&&c.click()},v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}shut();location.hash=h;return}shut();location.hash=`#hadith-${b}-${v}`}
+document.addEventListener("click",e=>{if(e.target.id==="hdGo")hdOpen()});
+document.addEventListener("keydown",e=>{if(e.target.id==="hdN"&&e.key==="Enter")hdOpen()});
 /* Qibla: great-circle direction from your location to the Kaʿbah, shown on a live compass */
 const KAABA=[21.422487,39.826206];
 const QB={on:false,h:null,sm:null,brg:null,last:0,got:false,al:false,ev:null,tmo:0};
@@ -1860,7 +1865,7 @@ function qDialSVG(){let t="";for(let d=0;d<360;d+=10){const L=d%90===0?14:d%30==
 function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.built=1;
   v.innerHTML=`${lkHead("Qibla",{s:"Direction of the Kaʿbah from where you are"})}
   <div class="qwrap"><div class="qptr" aria-hidden="true">▲</div><div class="qdial" id="qDial">${qDialSVG()}</div></div>
-  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p>
+  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla”, then turn until the 🕋 is at the top.</p>
   <button type="button" class="lkgo lkfull" id="qStart">Find Qibla</button>
   <div class="lkset qmore">${lkRow({e:"📍",t:"Update my location",at:'id="qLoc"',cls:"lkbox"})}${lkFold({e:"ℹ️",t:"How to use, and how exact it is",s:"Keep it flat, away from metal"},`<ul>
    <li>Hold the phone flat, screen up, top pointing away from you. Turn until the 🕋 sits under the ▲ — it turns green.</li>
@@ -1868,10 +1873,10 @@ function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.bui
    <li>Check against a mosque nearby when you can. The scholars explain that someone far from the Kaʿbah must face its direction as best they can, so a small error after doing your best does not harm the prayer.</li>
    <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul>`)}</div>`;
   $("qStart").onclick=()=>qStart(false);$("qLoc").onclick=()=>qLocate(true)}
-  const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else $("qInfo").textContent="";
+  const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else{const P=nzPlace();if(P)qSetLoc(P.lat,P.lon,0,P.name.split(",")[0]);else $("qInfo").textContent=""}
   if(QB.on)qStart(true)}
-function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
-  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
+function qSetLoc(la,lo,t,from){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
+  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:from?" · from "+escH(from):""}`;qDraw()}
 async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
@@ -2214,7 +2219,7 @@ function nzRefHTML(k,ref){ref=String(ref||"");const x=nzd()[k]||{};
 /* one count per duʿāʾ, shared by every card's “Tap to count” and the Tasbīḥ counter (opened from a card it starts at the card's count; coming back, the card shows the Tasbīḥ count). Kept for this visit; the morning and evening ones until the next half of the day (dua/dua-cards.js). */
 const NZC={};
 function nzcGet(k,n){return Math.max(0,Math.min(n||Infinity,+NZC[k]||0))}
-function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max=+b.dataset.max,v=nzcGet(b.dataset.nzc,max);b.dataset.c=v;const x=b.querySelector("b");if(x)x.textContent=v;b.classList.toggle("done",v>=max)})}
+function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max=+b.dataset.max,v=nzcGet(b.dataset.nzc,max);b.dataset.c=v;const x=b.querySelector("b");if(x)x.textContent=v;b.classList.toggle("done",v>=max);if(b.style.getPropertyValue("--v"))b.style.setProperty("--v",v/max)})}
 addEventListener("hashchange",()=>setTimeout(nzcSync,0));
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><div class="acacts">${`<button data-ptpractice>${icn("mic")}Practise</button><button data-dshare="${k}">${icn("share")}Share</button>`}</div><div class="hdplay">${sayBtn("ar")}${x.ur?sayBtn("ur"):""}${sayBtn("en")}</div><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
@@ -2296,7 +2301,8 @@ function nzPrayHTML(){return `<a class="qcont" href="#namaz-pray/1"><span><b>The
 /* the swipe cards of the prayer; n = the step to start at */
 function nzSteps(n){const B=$("nzBody");
   B.innerHTML=`<ol class="dlist rail" tabindex="0" aria-label="The steps of the prayer, swipe left or right">${NZ_STEPS.map(([t],i)=>`<li><details><summary><span><span class="duat">Step ${i+1} of ${NZ_STEPS.length}</span><b>${t.replace(/^\d+\. /,"")}</b></span></summary><div class="dbody"></div></details></li>`).join("")}</ol>`;
-  railCards(B.firstElementChild,{at:Math.max(0,Math.min(NZ_STEPS.length,parseInt(n)||1)-1),hash:i=>"#namaz-pray/"+(i+1),
+  railCards(B.firstElementChild,{at:Math.max(0,Math.min(NZ_STEPS.length,parseInt(n)||1)-1),bar:i=>railNav(i,NZ_STEPS.length,"Choose a step"),
+   pick:()=>csOpen("Choose a step",`<div class="lkbox">${NZ_STEPS.map(([t],i)=>lkRow({h:"#namaz-pray/"+(i+1),e:i+1,t:t.replace(/^\d+\. /,""),at:"data-csx"})).join("")}</div>`),hash:i=>"#namaz-pray/"+(i+1),
    fill:i=>{const [,d,ks,x]=NZ_STEPS[i];return `<div class="nzstep"><p>${d.replace(/step (\d+)/g,(m,k)=>`<a class="reflink" href="#namaz-pray/${k}">${m}</a>`)}</p>${x&&x.fig?NZ_FIG[x.fig]:""}${ks.map(k=>nzDhikr(k)).join("")}${(x&&x.html)||""}${x&&x.more?nzMore(x.more):""}${ks.some(k=>/^tash/.test(k))?`<p class="small">In the tashahhud, Ibn Masʿūd ؓ said that after the Prophet ﷺ passed away they said “as-salāmu ʿala n-nabiyy” (al-Bukhārī 6265); al-Albānī preferred that wording.</p>`:""}</div>`}})}
 /* what the Sunnah is for each of them, shown on its card in “After Salah” (dCard) */
 const AF_NOTE={af_tahlil10:"Sunnah: ten times after Fajr, before speaking and while still sitting as in the prayer — ten good deeds are written, ten sins wiped out, ten degrees raised, and he is kept safe that day from every disliked thing and from Shayṭān (at-Tirmidhī 3474); and ten times after Maghrib — Allah sends guards to protect him from Shayṭān until morning, writes ten good deeds, wipes out ten sins, and it equals freeing ten believing slaves (at-Tirmidhī 3534)",
@@ -2314,7 +2320,7 @@ function nzAfterHTML(){const s=DSEC.find(x=>x.id==="after"),row=L=>`<ol class="l
  ${lkRow({h:"#tasbih",e:"📿",t:"Count in the Tasbīḥ counter",cls:"lkc"})}
  ${lkFold({e:"ℹ️",t:"What the Prophet ﷺ said about them"},`<h3>Tasbīḥ: 33 + 33 + 33, then one to make 100</h3><p>Whoever says these after every prayer, his sins are forgiven even if they are like the foam of the sea (Muslim 597; the wording: Muslim 2137).</p><h3>Āyat al-Kursī</h3><p>Whoever recites it after every obligatory prayer, nothing but death stands between him and Paradise — an-Nasāʾī (as-Sunan al-Kubrā), ṣaḥīḥ per al-Albānī (<a href="${dorarURL("من قرأ آية الكرسي دبر كل صلاة مكتوبة")}" target="_blank" rel="noopener">verify on Dorar ↗</a>). ${nzQ(2,255,"Read Āyat al-Kursī")}</p><h3>al-Muʿawwidhāt</h3><p>The Prophet ﷺ told ʿUqbah ibn ʿĀmir ؓ to recite them after every prayer (Abū Dāwūd 1523${nzGrade("muawwidhat")}). ${nzQ(112,0,"al-Ikhlāṣ")} · ${nzQ(113,0,"al-Falaq")} · ${nzQ(114,0,"an-Nās")}</p><h3>Innā lillāhi wa innā ilayhi rājiʿūn</h3><p>Meaning: we belong to Allah — ourselves and everything we have — and to Him we return (al-Baqarah 2:156). It is what the patient say when a calamity strikes, and Allah praises them (al-Baqarah 2:155–157); the full duʿāʾ the Prophet ﷺ taught is in Muslim 918 <a class="nzq" href="#dua-dif_musibah">🤲 When struck by a calamity</a>. Saying it after the prayer, as in the last sitting, is a suggestion of this app, not a reported Sunnah. ${nzQ(2,155,"al-Baqarah 2:155–157")}</p><h3>Pray for the believers too</h3><p>When a Muslim prays for his brother in his absence, the angel says “Āmīn, and for you the same” (Muslim 2732). So when you ask forgiveness for the believers, it is asked for you as well. <a class="nzq" href="#dua-s-ummah">🌍 More duʿāʾ for the Ummah</a></p>`)}`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nzc]");if(!b)return;const max=+b.dataset.max,c=Math.min(max,(+b.dataset.c||0)+1);b.dataset.c=c===max&&b.classList.contains("done")?0:c;
-  const v=+b.dataset.c;NZC[b.dataset.nzc]=v;b.querySelector("b").textContent=v;b.classList.toggle("done",v>=max);if(v>=max){try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}}});
+  const v=+b.dataset.c;NZC[b.dataset.nzc]=v;b.querySelector("b").textContent=v;b.classList.toggle("done",v>=max);nzcSync();if(v>=max){try{navigator.vibrate&&navigator.vibrate(80)}catch(_){}}});
 /* Duas page and the extra duʿāʾ inside the prayer steps. Arabic from #nz-adhkar (copied from the hadith by the build). */
 Object.assign(NZ_EN,{
  open3:"I have turned my face towards the One who created the heavens and the earth, as a pure monotheist, and I am not of those who associate partners with Him. My prayer, my sacrifice, my living and my dying are for Allah, Lord of the worlds; He has no partner. With this I have been commanded and I am of the Muslims. O Allah, You are the King; none has the right to be worshipped but You. You are my Lord and I am Your slave. I have wronged myself and I admit my sin, so forgive me all my sins, for none forgives sins but You. Guide me to the best of character, for none guides to the best of it but You, and turn its bad away from me, for none turns its bad away but You. Here I am at Your service; all good is in Your hands and evil is not to be ascribed to You. I am by You and to You. Blessed and Exalted are You; I ask Your forgiveness and I repent to You.",
@@ -2704,19 +2710,30 @@ function duDone(s){duLoad();return s.items.filter(k=>nzcGet(k)>=duMax(k,s)).leng
 function duNow(){const h=new Date().getHours(),id=h>=4&&h<14?"morning":h>=14&&h<20?"evening":"sleep",s=DSEC.find(x=>x.id===id);if(!s)return "";const day=DU_DAY.includes(id),n=day?duDone(s):0;
   return `<a class="qcont dunow" href="#dua-s-${id}"><span><small>Now</small><b>${escH(s.t)}</b>${day?`<span class="pwbar" aria-hidden="true"><i style="width:${100*n/s.items.length}%"></i></span>`:""}<small>${day?`${n} of ${s.items.length} done`:`${s.items.length} duʿāʾ`}</small></span><i>Go on</i></a>`}
 /* the count button at the foot of a card in the morning and evening adhkār, also when it is said once */
+const duCntB=(k,n)=>{const v=nzcGet(k,n);return `<button type="button" class="rlmid rlcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}" style="--v:${v/n}"><i></i><span class="rlb"><b>${v}</b> / ${n}</span><small>${n>1?"Tap to count":"Tap when said"}</small></button>`};
 function duCnt(k,n){const v=nzcGet(k,n);return `<div class="nzcw"><button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button><button type="button" class="lkic" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}</button></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nzr]");if(b){delete NZC[b.dataset.nzr];nzcSync();duSave()}});
 function duTick(s){duLoad();document.querySelectorAll(".dsec:not(.cards)>li").forEach((li,i)=>{const k=s.items[i],n=duMax(k,s),v=nzcGet(k);li.classList.toggle("ok",v>=n);const x=li.querySelector(".dx");if(x)x.textContent=v?`${Math.min(v,n)} / ${n}`:n>1?"×"+n:""})}
-/* swipe cards, shared by the duʿāʾ sections and “The prayer, step by step”: ol.rail > li > details > .dbody. fill(i) = the html of card i, asked for when
-   it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card */
-function railCards(ol,{at,fill,hash}){const L=[...ol.children],near=()=>{for(let i=at-1;i<=at+1;i++){const b=L[i]&&L[i].querySelector(".dbody");if(b&&!b.innerHTML){b.innerHTML=fill(i);refLinks(b)}}};
-  L.forEach(l=>l.firstElementChild.open=true);near();
+/* swipe cards, shared by the duʿāʾ sections, “The prayer, step by step” and the hadith of a chapter: ol.rail > li > (details >) .dbody. fill(i) = the html of card i, asked for when
+   it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card ·
+   bar(i) = the bottom bar for card i (railNav, or a counter) · pick() = its middle button · out(d) = Before on the first / Next on the last card · done(el, i) = after a card is filled */
+const railNav=(i,n,note,t)=>`<button type="button" data-rl="-1">${icn("left")}Before</button><button type="button" class="rlmid" data-rl="pick"><i style="width:${100*Math.min(i+1,n)/n}%"></i><b>${t||`${i+1} / ${n}`}</b><small>${note}</small></button><button type="button" data-rl="1">${icn("right")}Next</button>`;
+function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children],near=()=>{for(let i=at-1;i<=at+1;i++){const b=L[i]&&L[i].querySelector(".dbody");if(b&&!b.innerHTML){b.innerHTML=fill(i);done?done(b,i):refLinks(b)}}};
+  const N=bar&&document.createElement("nav"),draw=()=>{ol.dataset.at=at;if(!N)return;N.innerHTML=bar(at);for(const [d,k] of [[-1,-1],[1,L.length]]){const b=N.querySelector(`[data-rl="${d}"]`);if(b)b.disabled=at+d===k&&!(out&&out(d,1))}};
+  if(N){N.className="rlbar";N.setAttribute("aria-label","Cards");ol.after(N);N.onclick=e=>{const b=e.target.closest("[data-rl]");if(!b)return;const d=+b.dataset.rl;if(!d)return pick();if(L[at+d])go(at+d,1);else if(out)out(d)}}
+  ol.style.setProperty("--rt",Math.round(ol.getBoundingClientRect().top+scrollY)+"px");
+  L.forEach(l=>{if(l.querySelector("details"))l.firstElementChild.open=true});near();draw();
   const go=(i,sm)=>{const li=L[i];if(li)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.clientWidth)/2,behavior:sm?"smooth":"instant"})};
   requestAnimationFrame(()=>go(at));setTimeout(()=>{if(ol.isConnected&&!ol.dataset.moved)go(at)},120);let t=0;
   ol.addEventListener("scroll",()=>{ol.dataset.moved=1;clearTimeout(t);t=setTimeout(()=>{const m=ol.scrollLeft+ol.clientWidth/2;let b=0,bd=1e9;L.forEach((li,i)=>{const x=Math.abs(li.offsetLeft-ol.offsetLeft+li.clientWidth/2-m);if(x<bd){bd=x;b=i}});
-    if(b!==at){at=b;near();history.replaceState(null,"",hash(at))}},90)},{passive:true});
+    if(b!==at){at=b;near();draw();history.replaceState(null,"",hash(at))}},90)},{passive:true});
+  /* another page opened: take the cards away, or their layout (no footer, no scroll buttons) would stay on every page; coming back draws them again */
+  const gone=()=>setTimeout(()=>{if(ol.isConnected&&ol.offsetParent)return;removeEventListener("hashchange",gone);ol.remove();N&&N.remove()},0);addEventListener("hashchange",gone);
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
-function duCards(ol,s,open){railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`});
+function duCards(ol,s,open){duLoad();railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
+   /* a duʿāʾ that is counted has its counter at the bottom, always in reach; the others Before / Next */
+   bar:i=>{const k=s.items[i],n=duMax(k,s);return n>1||DU_DAY.includes(s.id)?`<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`:railNav(i,s.items.length,"See the list")},
+   pick:()=>{location.hash="#dua-s-"+s.id}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nzc]"))setTimeout(duSave,0)});
 /* hadith references → open the hadith in this app's library (Muslim is cited by ʿAbd al-Bāqī's numbers, mapped to the library's numbering) */
@@ -3150,6 +3167,8 @@ function hmSeenInit(all){let S=store.get("home-seen");
 function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.remove("hmnw");if(S&&Array.isArray(S.n)&&S.n.includes(k)){S.n=S.n.filter(x=>x!==k);store.set("home-seen",S)}}
 function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
   hmOrder(C.o,ord).forEach(k=>M[k].els.forEach(e=>{g.appendChild(e);e.classList.toggle("hmx",C.h.includes(k));e.classList.toggle("hmnw",S.n.includes(k))}));
+  let run=[];const wide=()=>{run.forEach((e,i)=>e.classList.toggle("mtw",i===run.length-1&&run.length%2===1));run=[]};
+  [...g.children].forEach(e=>{if(e.classList.contains("hmx"))return;if(e.classList.contains("mt"))run.push(e);else if(e.childElementCount&&!e.classList.contains("hide"))wide()});wide();
   document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.h.includes("weather")))}
 function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}>${sub?"":`<span class="hmh" aria-hidden="true">${icn("grip",20,3)}</span>`}<label><span>${escH(it[1])}</span><input type="checkbox" class="lksw"${hidden.includes(k)?"":" checked"}></label>${sub?"":`<button type="button" class="hmu" aria-label="Move up">${icn("up",18)}</button><button type="button" class="hmd" aria-label="Move down">${icn("down",18)}</button>`}</li>`}).join("")}
 function hmSave(){const L=[...document.querySelectorAll("#hmL li")],W=[...document.querySelectorAll("#hmW li")],off=l=>!l.querySelector("input").checked;
@@ -3166,8 +3185,9 @@ const RELEASES=[
   "☀️🌙 Light or dark: a sun and moon switch in the Home ⚙ changes the whole app. Until you touch it, the app follows your phone.",
   "Quran: the main buttons are now at the bottom of the reader. ⋯ beside a sūrah plays it, saves it or adds it to a collection.",
   "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
-  "Duʿāʾ: swipe from one duʿāʾ to the next. Morning and evening adhkār remember what you have said, and start again for the next time.",
-  "Namaz: learn the prayer in 20 cards, one step at a time.",
+  "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
+  "Duʿāʾ: swipe from one duʿāʾ to the next, with the counter always at the bottom. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
   "Mosque Finder: the reward for adding a missing masjid or a correct jamāʿat time, with the hadith.",

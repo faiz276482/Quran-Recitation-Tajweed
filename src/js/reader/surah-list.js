@@ -33,8 +33,8 @@ function renderFamous(){
     return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span></span></a><p class="famd">${escH(d)}</p></li>`};
   const P=FAMOUS.filter(x=>x[5]==="p"&&hit(x)),O=FAMOUS.filter(x=>x[5]!=="p"&&hit(x));
   $("cnt").textContent="";$("qSub").textContent=`${P.length+O.length} places people ask for`;
-  $("list").innerHTML=(P.length?`<li class="famh"><b>After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
-    +(O.length?`<li class="famh"><b>Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
+  $("list").innerHTML=(P.length?`<li class="famh"><b class="lklab">After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
+    +(O.length?`<li class="famh"><b class="lklab">Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
   $("list").querySelectorAll(".famd").forEach(refLinks);
 }
 function renderList(){

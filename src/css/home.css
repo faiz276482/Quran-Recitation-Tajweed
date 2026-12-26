@@ -60,3 +60,4 @@
 #menuView.hmedit .mgrid>.hmx{display:block!important;opacity:.5}#menuView.hmedit .mgrid>a.mt.hmx{display:grid!important}#menuView.hmedit .mgrid>.hmdrag{opacity:.95;z-index:5;box-shadow:var(--shade);will-change:transform}#menuView.hmedit .mgrid>.settle{z-index:5}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:22px;background:var(--card);border:1.5px dashed var(--acc);display:flex;align-items:center;gap:10px;padding:0 50px 0 14px;font-weight:600;cursor:grab;color:var(--ink)}
 .hmtg{z-index:6;position:absolute;top:calc(50% - 17px);right:6px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--tint);color:var(--acc);font-size:16px;line-height:1;display:grid;place-items:center}
+@media(max-width:599px){#menuView:not(.hmedit) .mgrid>a.mt.mtw{grid-column:1/-1}}

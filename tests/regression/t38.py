@@ -20,7 +20,7 @@ with sync_playwright() as p:
     ar=pg.evaluate("(()=>{const e=[...document.querySelectorAll('.nzdh,.ar,[lang=ar],.nzar')].map(x=>x.textContent);return e.find(x=>x.includes('أَجِرْنِي'))||''})()")
     print("arabic on page:",ar[:60])
     # ---- 2. tasbih link -> back pill, scroll to chosen ----
-    link=pg.locator("a.nzcl[href^='#tasbih/af_ajirni']"); ok(link.count()==1,"Count-it link for the new dua")
+    link=pg.locator(".rlbar a.nzcl[href^='#tasbih/af_ajirni']"); ok(link.count()==1,"Count-it link for the new dua")
     link.scroll_into_view_if_needed(); y0=pg.evaluate("scrollY"); link.click(); pg.wait_for_timeout(1200)
     ok(pg.evaluate("location.hash")=="#tasbih","opened tasbih"); pill=pg.locator("#rbPill"); ok(pill.count()==1,"Back pill shown on tasbih: "+(pill.inner_text() if pill.count() else ""))
     pg.click("[data-tsb=list]"); pg.wait_for_timeout(500)

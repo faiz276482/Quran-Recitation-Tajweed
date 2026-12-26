@@ -15,3 +15,5 @@
 /* both meaning searches: words and buttons in one card, “Try one” under it */
 .hss textarea#hssQ,.hss textarea#qssQ{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 10px;margin:0 0 12px;background:none}.hss .row2 .lkgo{display:inline-flex;align-items:center;gap:6px}
 .srtry{margin:0 0 12px}.srtry .lksec{margin:0 6px 8px 0;font-size:15px;min-height:42px}.hjh{font-family:inherit;font-size:15px;color:var(--mute);margin:16px 4px 6px}
+/* Learn with a teacher */
+.acad{background:var(--card)!important;border-radius:22px!important;padding:14px 16px!important}.acad h2{font-family:inherit;font-size:18px;margin:4px 0 6px}.acad ul{list-style:none;padding:0!important;margin:8px 0 12px}.acad li{margin:0 0 6px;line-height:1.4}.acad p{line-height:1.45;margin:0 0 8px}
