@@ -3,7 +3,7 @@
      m: {id, n, la, lo} | null (whose jamāʿat times are used), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
    task = {i, n: name, k: "d" deen | "w" duniya, p: part of the day (DP_P), a, z: "HH:MM" or "" (a clock time beats p), r: once | week | month | year | hyear, w: weekdays, s: first day, e: last day or "",
      c: "g" = Google Calendar was opened for it, a day = it was in the calendar file saved on that day, "" = neither (the app cannot see the calendar, it only reminds: dpCalTell); the planner's own c = {mt, wd, yr}: the same for the fasts,
-     x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
+     zk, zi: a zakat date (zakat-dates.js), x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
 const DP_P=[["pre","Before Fajr"],["fajr","After Fajr"],["sunrise","After sunrise"],["dhuhr","After Dhuhr"],["asr","After ʿAṣr"],["maghrib","After Maghrib"],["isha","After ʿIshāʾ"]];
 const DP_WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const dpD=ds=>new Date(ds+"T12:00:00"),dpHM=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
@@ -12,7 +12,7 @@ function dpAdd(ds,n){const d=dpD(ds);d.setDate(d.getDate()+n);return khDate(d)}
 /* only the expected shapes pass: the data can come from a backup file */
 function dpGet(){const x=store.get("planner")||{},T=Array.isArray(x.t)?x.t:[],D=v=>/^\d{4}-\d\d-\d\d$/.test(v),H=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v)?v:"",I=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,f=x.f||{},m=x.m;
   const t=T.filter(t=>t&&Number.isInteger(t.i)&&typeof t.n==="string"&&D(t.s)).map(t=>({i:t.i,n:t.n.slice(0,120),k:t.k==="d"?"d":"w",p:I(t.p,0,6,1),a:H(t.a),z:H(t.a)&&H(t.z)!==H(t.a)?H(t.z):"",r:["week","month","year","hyear"].includes(t.r)?t.r:"once",
-    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1),u:DP_SUN.some(a=>a.id===t.u)?t.u:"",c:t.c==="g"||D(t.c)?t.c:""}));
+    w:Array.isArray(t.w)?t.w.filter(v=>I(v,0,6,-1)>=0):[],s:t.s,e:D(t.e)?t.e:"",x:Array.isArray(t.x)?t.x.filter(D):[],r2:I(t.r2,0,1440,-1),u:DP_SUN.some(a=>a.id===t.u)?t.u:"",c:t.c==="g"||D(t.c)?t.c:"",...(["sav","new","gold","trade","live","crop"].includes(t.zk)?{zk:t.zk,zi:(Array.isArray(t.zi)?t.zi:[]).filter(z=>typeof z==="string"&&z).slice(0,20).map(z=>z.slice(0,120))}:{})}));
   return {n:Math.max(+x.n||1,...t.map(t=>t.i+1)),t,d:x.d&&typeof x.d==="object"?x.d:{},f:{mt:f.mt?1:0,wd:f.wd?1:0,yr:f.yr?1:0,nt:f.nt?1:0},sg:x.sg===0?0:1,c:Object.fromEntries(["mt","wd","yr"].filter(k=>x.c&&(x.c[k]==="g"||D(x.c[k]))).map(k=>[k,x.c[k]])),no:Object.fromEntries(["mt","wd","yr"].filter(k=>x.no&&D(x.no[k])).map(k=>[k,x.no[k]])),m:m&&typeof m.id==="string"&&isFinite(m.la)&&isFinite(m.lo)?{id:m.id,n:String(m.n||"Masjid"),la:+m.la,lo:+m.lo}:null,kh:I(x.kh,-1,6,1),hz:I(x.hz,-1,6,6),ask:D(x.ask)?x.ask:""}}
 function dpSave(X){const old=dpAdd(dpToday(),-400);for(const d in X.d)if(d<old||!Object.keys(X.d[d]).length)delete X.d[d];store.set("planner",X);try{ntArm()}catch(e){}}
 function dpMark(X,ds,id,v){const o=X.d[ds]=X.d[ds]||{};if(v)o[id]=v;else delete o[id]}
@@ -61,7 +61,7 @@ function dpFree(D,p){let at=D.T.B[p],n=0;for(const x of D.L[p])if(x.hi>=0){n+=Ma
 function dpLeft(X){const td=dpToday(),o=[];for(const t of X.t){if(dpOn(t,td))continue;const v=ds=>(X.d[ds]||{})[t.i];
     if(t.r==="once"){if(t.s<td&&!v(t.s))o.push({t,ds:t.s});continue}
     for(let i=1;i<=7;i++){const ds=dpAdd(td,-i);if(dpOn(t,ds)){if(!v(ds))o.push({t,ds});break}}}return o}
-function dpMove(X,t,ds){const td=dpToday();if(t.r==="once"){t.s=td;return}dpMark(X,ds,t.i,2);X.t.push({...t,i:X.n++,r:"once",s:td,e:"",x:[],w:[],c:""})}
+function dpMove(X,t,ds){const td=dpToday();if(t.r==="once"){t.s=td;return}dpMark(X,ds,t.i,2);X.t.push({...t,i:X.n++,r:"once",s:td,e:"",x:[],w:[],c:"",zk:"",zi:[]})}
 
 /* — 🔔 reminders: the lines ntPlan asks for (reminders.js); off = 0 today, 1 tomorrow — */
 const dpKey=(t,ds)=>"pl"+t.i+"_"+ds;
@@ -93,4 +93,4 @@ function dpICS(X,days,only){const E=[],I=new Set(),td=dpToday(),esc=s=>s.replace
 /* is a copy still in a calendar? 2 = perhaps in Google's, 1 = perhaps in a calendar file (it holds 30 days), 0 = no */
 function dpInCal(c){return c==="g"?2:c&&dpAdd(c,30)>dpToday()?1:0}
 /* the next day of a task from today on (its first day if there is none) */
-function dpNext(t){let ds=t.s;const td=dpToday();if(t.r==="once"||ds>=td)return ds;for(let i=0;i<800;i++){const d=dpAdd(td,i);if(dpOn(t,d))return d}return ds}
+function dpNext(t){let td=dpToday();const ds=t.s;if(t.r==="once"||ds>=td&&dpOn(t,ds))return ds;if(ds>td)td=ds;for(let i=0;i<800;i++){const d=dpAdd(td,i);if(dpOn(t,d))return d}return ds}

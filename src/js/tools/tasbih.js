@@ -81,8 +81,16 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      ${dAudioHtml().replace('<details class="panel small dAud">','<details class="panel small dAud" open>')}
      <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);dAudioBind($("tsbSh"));return}
   if(a==="list"){setTimeout(()=>{const on=document.querySelector("#tsbSh .tsbit.on");if(on)on.scrollIntoView({block:"center"})},40);tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
+     <input class="search" id="tsbQ" type="search" placeholder="Search: English, Urdu, Arabic or subhanallah" aria-label="Search the dhikr" autocomplete="off" enterkeyhint="search"><p class="small hide" id="tsbNo" role="status">Nothing found. Try fewer letters.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
      ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><span class="tsbih"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</span><span class="tsbar" lang="ar" dir="rtl">${escH(nzd()[x.k].ar)}</span><span class="tsben">${escH(NZ_EN[x.k]||nzd()[x.k].en||"")}</span></button>`).join("")}`).join("")}
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
+/* the search box of the dhikr list: every typed word, or all of it written together (“subhanallah”), in the title, Arabic, transliteration, English or Urdu */
+const tsbKey=s=>fold(String(s||"").replace(/\{[^:{}]*:([^{}]*)\}/g,"$1")).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[^\p{L}\p{N}]/gu,"");let TSB_T={};
+function tsbFind(q){const W=q.trim().split(/\s+/).map(tsbKey).filter(Boolean),all=W.join("");let n=0;
+  document.querySelectorAll("#tsbSh .tsbit").forEach(b=>{const k=b.dataset.k,x=k&&nzd()[k];if(x&&!TSB_T[k])TSB_T[k]=[dTitle(k),x.ar,x.tr,NZ_EN[k]||x.en,x.ur].map(tsbKey);
+    const T=k&&TSB_T[k],hit=!all||!!T&&(T.some(t=>t.includes(all))||W.every(w=>T.some(t=>t.includes(w))));b.classList.toggle("hide",!hit);if(hit)n++});
+  document.querySelectorAll("#tsbSh .tsbgh").forEach(h=>{let e=h.nextElementSibling,on=false;while(e&&e.matches(".tsbit")){on=on||!e.classList.contains("hide");e=e.nextElementSibling}h.classList.toggle("hide",!on)});$("tsbNo").classList.toggle("hide",n>0)}
+$("toolView").addEventListener("input",e=>{if(e.target.id==="tsbQ")tsbFind(e.target.value)});
