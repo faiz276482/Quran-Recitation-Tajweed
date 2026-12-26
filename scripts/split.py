@@ -41,7 +41,7 @@ fam = re.search(r'const FAMOUS=\[(.*?)\];\n', js, re.S).group(1)
 FAMAR = {}
 for s_, a, b in re.findall(r'\["[^"]*",(\d+),(\d+),(\d+),', fam):
     s_, a, b = int(s_), int(a), int(b); hi = b if b-a+1 <= 6 else a
-    for x in range(a, hi+1): FAMAR[f"{s_}:{x}"] = D['TEXTS'][str(s_)][x-1]['ar']
+    for x in range(a, hi+1): FAMAR[f"{s_}:{x}"] = D['SEGS'][str(s_)][x-1]
 # rebuild JS: data objects hold only Al-Fātiḥah; the rest loads on demand
 out = js
 for n in reversed(NAMES):
@@ -71,9 +71,9 @@ document.addEventListener("click",e=>{if(e.target.id==="loadRetry")route()});
 assert out.count('function route(){') == 1
 out = out.replace('function route(){', LOADER + 'function route0(){')
 # famous list reads FAMAR (no need to download those surahs)
-a = 'const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>escH(x.ar)+" ﴿"+toAr(a+j)+"﴾").join(" ");'
+a = 'const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>ayCol(s,a+j)+" ﴿"+toAr(a+j)+"﴾").join(" ");'
 assert out.count(a) == 1
-out = out.replace(a, 'const k=b-a+1,ar=[...Array(k<=6?k:1)].map((_,j)=>escH(FAMAR[s+":"+(a+j)]||"")+" ﴿"+toAr(a+j)+"﴾").join(" ");')
+out = out.replace(a, 'const k=b-a+1,ar=[...Array(k<=6?k:1)].map((_,j)=>segHTML(enrichSegs(FAMAR[s+":"+(a+j)]||[]))+" ﴿"+toAr(a+j)+"﴾").join(" ");')
 out = out.replace('function renderFamous(){', 'const FAMAR='+json.dumps(FAMAR, ensure_ascii=False)+';\nfunction renderFamous(){', 1)
 # bookmarks: fetch the surahs they point to, then redraw
 a = 'function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");'

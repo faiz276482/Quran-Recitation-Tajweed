@@ -37,7 +37,7 @@ async function qssUr(s,a){if(UR_TR==="jl"){await jlGet(s);
     if(URJL[s])return [URJL[s][a-1]||"","Fateh Muhammad Jalandhry"]}
   return [TR.ur[s]?TR.ur[s][a-1]:"","Muhammad Junagarhi"]}
 async function qssAyah(s,a){await loadSurah(s);const t=TEXTS[s]&&TEXTS[s][a-1];if(!t)throw 0;const [ur,urN]=await qssUr(s,a);return {ar:t.ar,en:TR.en[s]?TR.en[s][a-1]:"",ur,urN}}
-const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${escH(x.ar)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen"><span>${escH(x.en)}</span> <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
+const qssAyHTML=(s,a,x)=>`<p class="hdar qsar">${ayCol(s,a)} <span class="qsn">﴿${toAr(a)}﴾</span></p><p class="qsen"><span>${escH(x.en)}</span> <span class="small">(${s}:${a}, Saheeh International)</span></p>${x.ur?`<p class="qsur" dir="rtl" lang="ur">${escH(x.ur)}</p><p class="small qsurn">(${s}:${a}, Urdu: ${escH(x.urN)})</p>`:""}`;
 /* āyāt with (almost) the same Arabic (same.bin, e.g. 26:127 = 26:145 = 26:164) come as ONE card: the closest is shown, the
    others are listed here as links */
 function qssAlso(r){const A=(r.also||[]).filter(x=>!x.ch);if(!A.length)return "";

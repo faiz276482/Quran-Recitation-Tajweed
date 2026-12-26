@@ -103,7 +103,8 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | Search links | `dorarURL(words)`, `googleURL(words)` | `src/js/app/helpers.js` |
 | Small things | `flashAt(el)`, `pressed(buttons, isOn)`, `sureTap(btn, msg)`, `tickBox`, `saveFile`, `nzPut(key, value)`; saved settings only through `store.get` / `store.set` | `src/js/app/helpers.js` |
 | Show one page and hide the others | `onlyView(id)`, list `TL_VIEWS` | `app/routes.js`, `tools/hijri.js` |
-| An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)` | `reader/full-surah.js` |
+| An āyah's coloured pieces, Arabic line, notes | `segsOf(i)`, `arHTML(i)`, `noteHTML(i)`; an āyah anywhere else in the app: `ayCol(s, a)`. Tajweed colours are for the Qurʾān only, never hadith or duʿāʾ text | `reader/full-surah.js`; `reader/script-and-text.js` |
+| Bookmark sign (never a star; owner, 2026-12-26) | `bmk(on, text)` | `src/js/app/look.js` |
 | Keep saved files; redraw the reader | `keepData()`; `rdRedraw()` | `loading.js`; `reader/translation-audio.js` |
 
 Tests: `t119` (every loading sign, with requests that never answer), `t120` (all players with real sound: slow and failing servers, pause, order, repeat, phone voice with seek bar and speed), `t121` (■ Stop on every download; hear your recording and what the checker heard), `t122` (word judging, the checker's Python run directly: needs `pip install quran-transcript==0.7.1`), `t123` (🎯 Practise this word in Full surah and the duʿāʾ sheet), `t124` (pinch in the Muṣḥaf, Arabic text size first in ⚙), `t118` (the panel is identical on every screen, and these pieces exist once in the source).

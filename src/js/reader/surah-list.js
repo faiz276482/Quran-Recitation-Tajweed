@@ -29,7 +29,7 @@ const FAMOUS=[
 const FAM_NOTE="The popular list “Yā-Sīn after Fajr, al-Fatḥ after Ẓuhr, an-Nabaʾ after ʿAṣr, al-Wāqiʿah after Maghrib, al-Mulk after ʿIshāʾ” is not found in any hadith collection, so it is not included.";
 function renderFamous(){
   const q=fold($("q").value.trim()),hit=([t,s,a,b,d])=>!q||fold(t+" "+d+" "+SURAHS[s-1][1]).includes(q)||`${s}:${a}`===q;
-  const row=([t,s,a,b,d])=>{const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>escH(x.ar)+" ﴿"+toAr(a+j)+"﴾").join(" ");
+  const row=([t,s,a,b,d])=>{const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>ayCol(s,a+j)+" ﴿"+toAr(a+j)+"﴾").join(" ");
     return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span></span></a><p class="famd">${escH(d)}</p></li>`};
   const P=FAMOUS.filter(x=>x[5]==="p"&&hit(x)),O=FAMOUS.filter(x=>x[5]!=="p"&&hit(x));
   $("cnt").textContent="";$("qSub").textContent=`${P.length+O.length} places people ask for`;

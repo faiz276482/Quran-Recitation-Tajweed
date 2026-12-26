@@ -20,4 +20,6 @@ const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
 let TZON=store.get("tanzil")===true;
 let COLOURS=store.get("colours")!==false;
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
+/* any āyah with its tajweed colours, outside the reader (Madani script; the sūrah must be loaded). Only the Qurʾān is coloured, never a hadith or a duʿāʾ from the hadith (owner, 2026-12-26; IslamQA 148358) */
+const ayCol=(s,a)=>SEGS[s]&&SEGS[s][a-1]?segHTML(SEGS[s][a-1]):escH(TEXTS[s][a-1].ar);
 function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
