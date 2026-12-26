@@ -11,11 +11,10 @@ const pilCards=(L,open)=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"${
 /* evidence is filled in when a card is opened; open = a card id or a piece of evidence to go to */
 function pilBind(v,L,id,open){const fill=d=>{const e=d.querySelector("[data-ev]");if(e&&!e.innerHTML){e.innerHTML=e.dataset.ev.split(",").map(k=>dCard(k,id)).join("");refLinks(e)}};
   v.querySelectorAll("details.pil").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open)fill(d)});if(d.open)fill(d)});
-  dAudioBind(v);refLinks(v);if(id==="ramadan")darsLinks(v);
+  refLinks(v);if(id==="ramadan")darsLinks(v);
   const p=open&&L.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
 function renderPillars(open){const v=$("duaView");
-  v.innerHTML=`${lkHead("Pillars of Islam",{s:"al-Bukhārī 8 · Muslim 16"})}<div class="dhead"><p>Islam is built on five pillars (al-Bukhārī 8, Muslim 16). Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.</p></div>
-   ${dAudioHtml()}
+  v.innerHTML=`${lkHead("Pillars of Islam",{s:"al-Bukhārī 8 · Muslim 16",x:duBtns("pillars")})}<div class="dhead"><p>Islam is built on five pillars. Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.</p></div>
    <div class="pilev">${dCard("pe_jibril","pillars")}</div>
    ${pilCards(PIL)}
    ${GIVEBN}<p class="small">Arabic of every hadith is copied by program from the hadith data, with its grading; āyāt play your chosen qari. The explanations are a summary — ask a scholar for detailed rulings.</p>`;

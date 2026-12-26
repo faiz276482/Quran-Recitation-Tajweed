@@ -167,19 +167,20 @@ function dFav(){return new Set(store.get("dua-fav")||[])}
 function dFavList(){return [...dFav()].filter(k=>dTitle(k)).sort((a,b)=>b.startsWith("s:")-a.startsWith("s:"))}
 function dSub(k){return k.startsWith("s:")?"Whole section":((dSecOf(k)||{}).t||"")}
 function dIco(k,d){if(!k.startsWith("s:"))return d;const s=DSEC.find(x=>x.id===k.slice(2));return s?emH(s.em):d}
-function dSecFavBtn(id){const on=dFav().has("s:"+id);return `<button class="dsfav${on?" on":""}" data-dfav="s:${id}" data-lbl="1" aria-pressed="${on}">${bmk(on,on?"Bookmarked":"Bookmark this section")}</button>`}
+function dSecFavBtn(id){const on=dFav().has("s:"+id);return `<button type="button" class="lkic dsfav${on?" on":""}" data-dfav="s:${id}" aria-pressed="${on}" aria-label="Bookmark this section">${bmk(on)}</button>`}
+/* the buttons at the top right of a duʿāʾ page: bookmark (id = the section) and settings */
+const duBtns=id=>(id?dSecFavBtn(id):"")+`<button type="button" class="lkic" data-dset aria-label="Settings: voices and qari">${icn("gear")}</button>`;
 function dTitle(k){if(k.startsWith("s:")){const s=DSEC.find(x=>x.id===k.slice(2));return s?s.t:""}if(k.startsWith("q:"))return DQ[k.slice(2)].title;const x=nzd()[k]||{};return x.title||DTITLE[k]||(NZ_EN[k]||x.en||"").slice(0,48)}
 function dSecOf(k){return DSEC.find(s=>s.items&&s.items.includes(k))}
-function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
-  <div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button><button class="bm" data-dshare="q:${id}">📤 Share</button><button class="bm" data-dset>⚙ Settings</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>
+function dQuranCard(id){const q=DQ[id];return `<div class="nzdk" data-dq="${id}"><p><b>${escH(q.t)}</b>${q.n?` <b class="nzx">×${q.n}</b>`:""}</p><div class="acacts"><button data-dshare="q:${id}">${icn("share")}Share</button></div><div class="hdplay"><button class="bm" data-dqplay="${id}">🎙️ Qari recitation</button>${q.q.map(([s,a])=>`<a class="nzq" href="#surah-${s}${a?"-"+a:""}">Read ${escH(SURAHS[s-1][1])}${a?" "+a:""} →</a>`).join(" ")}</div>${q.note?`<p class="small">${q.note}</p>`:""}${q.show?dQText(q):""}
   <p class="small nzref">${escH(q.ref)}${id==="basmalah"?"":` · <a href="${dorarURL(id==="kursi"?"آية الكرسي حين يصبح":"قل هو الله أحد والمعوذتين حين تمسي وحين تصبح")}" target="_blank" rel="noopener">verify on Dorar ↗</a>`}</p></div>`}
 function dQText(q){const need=[...new Set(q.q.map(x=>x[0]))].filter(s=>!TEXTS[s]);
   if(need.length&&typeof loadSurah==="function"){const id="dqt"+Math.random().toString(36).slice(2);
     Promise.all(need.map(loadSurah)).then(()=>{const el=document.getElementById(id);if(el)el.outerHTML=dQText(q)}).catch(()=>{const el=document.getElementById(id);if(el)el.textContent="Could not load the āyah text — check your connection."});
     return `<p class="small" id="${id}" role="status">${SPIN}Loading the āyah text…</p>`}
   let o="";for(const [s,a,b] of q.q)for(let i=a;i<=b;i++){const t=TEXTS[s][i-1];o+=`<p class="nzar" dir="rtl" lang="ar">${ayCol(s,i)} <span class="small">﴿${i}﴾</span></p><p class="nztl">${nzFmt(t.tr||"")}</p><p class="small">${escH((TR.en[s]||[])[i-1]||t.en||"")}</p><p class="small nzur" dir="rtl" lang="ur">${escH((TR.ur[s]||[])[i-1]||"")}</p>`}return o}
-function dCard(k,sec){if(k.startsWith("q:"))return dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
-  let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);
+function dCard(k,sec){if(k.startsWith("q:"))return DU_DAY.includes(sec)?dQuranCard(k.slice(2)).replace(/<\/div>$/,duCnt(k,DQ[k.slice(2)].n||1)+"</div>"):dQuranCard(k.slice(2));const x=nzd()[k];if(!x)return "";const sc=(DSEC.find(s=>s.id===sec)||{}).cnt||{},n=sc[k]||x.n||DCOUNT[k]||0;
+  let h=nzDhikr(k,{n,note:DUA_NOTE&&DUA_NOTE[k],nolink:1});if(n<2&&DU_DAY.includes(sec))h=h.replace(/<\/div>$/,duCnt(k,1)+"</div>");if(sec==="evening"&&x.enote)h=h.replace('<p class="nzen">',`<p class="small nzenote">🌇 ${x.enote}</p><p class="nzen">`);
   if(x.src==="hisn")h=h.replace('<p class="small nzref">','<p class="small nzref">Wording as in Ḥiṣn al-Muslim · ');
   if(!x.grades||!x.grades.length){if(/al-Albānī \(|per al-Albānī/.test(x.ref)&&!/Muslim|al-Bukhārī/.test(x.ref))h=h.replace('</p><div','</p><div').replace(/(<p class="small nzref">[^]*?)(<\/p>)/,`$1 · <a href="${dorarURL(x.ar.split(" ").slice(0,6).join(" "))}" target="_blank" rel="noopener">verify on Dorar ↗</a>$2`)}
   return h}
@@ -189,19 +190,18 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
   if((m=h.match(/^#dua-s-([a-z]+)\/(.+)$/)))return dSection(m[1],decodeURIComponent(m[2]));
   if((m=h.match(/^#dua-(.+)$/))){const k=m[1],s=dSecOf(k)||DSEC.find(s=>s.id===k);if(s)return dSection(s.id,k)}
   const tab=store.get("dua-tab")||0,fav=dFav(),favL=dFavList();
-  v.innerHTML=`${lkHead("Duʿāʾ & Dhikr")}
-  <div class="vt" role="group" style="margin:6px 0 10px"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}">${bmk(0,"Saved")} (${favL.length})</button></div>
-  ${dAudioHtml()}
-  <input class="search" id="dQ" type="search" placeholder="Search all duʿāʾ — English, Urdu or Arabic" autocomplete="off">
+  v.innerHTML=`${lkHead("Duʿāʾ & Dhikr",{x:duBtns()})}
+  <div class="lkhx"><input class="search" id="dQ" type="search" placeholder="Search all duʿāʾ" aria-label="Search all duʿāʾ: English, Urdu or Arabic" autocomplete="off">
+  <div class="vt" role="group" aria-label="Which duʿāʾ"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}" aria-label="Bookmarked duʿāʾ">${bmk(tab==2)} ${favL.length||""}</button></div></div>
   <div id="dBody"></div>`;
   v.querySelectorAll("[data-dtab]").forEach(b=>b.onclick=()=>{store.set("dua-tab",+b.dataset.dtab);renderDua()});
   const body=()=>{const q=$("dQ").value.trim().toLowerCase();
     if(q){const hits=[];for(const s of DSEC)for(const k of s.items||[]){if(k.startsWith("q:")||hits.some(x=>x[0]===k))continue;const x=nzd()[k]||{};if([dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))hits.push([k,s])}
       $("dBody").innerHTML=hits.length?`<ol class="dlist">${hits.map(([k,s])=>`<li><a href="#dua-${k}"><span class="dn">${emH(s.em)}</span><span><b>${escH(dTitle(k))}</b><small>${escH(s.t)}</small></span></a></li>`).join("")}</ol>`:`<p class="small">No duʿāʾ found.</p>`;return}
     if(tab==2){const ks=favL;$("dBody").innerHTML=ks.length?`<ol class="dlist">${ks.map(k=>`<li><a href="${dHref(k)}"><span class="dn">${dIco(k,"🔖")}</span><span><b>${escH(dTitle(k))}</b><small>${escH(dSub(k))}</small></span></a></li>`).join("")}</ol><p class="small">Your duʿāʾ and section bookmarks also appear in Home → Bookmarks, together with āyāt and hadith.</p>`:`<p class="small">Tap ${bmk(0)} on any duʿāʾ, or “Bookmark this section” at the top of a section, to bookmark it.</p>`;return}
-    $("dBody").innerHTML=`<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard${s.id==="morning"||s.id==="evening"?" wide":""}" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" role="img" aria-label="Bookmarked">${bmk(1)}</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
+    $("dBody").innerHTML=`${tab==0?duNow():""}<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" role="img" aria-label="Bookmarked">${bmk(1)}</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
-  $("dQ").oninput=body;dAudioBind(v);body();scrollTo(0,0)}
+  $("dQ").oninput=body;body();scrollTo(0,0)}
 /* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
 function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
    <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>

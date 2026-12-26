@@ -1,9 +1,7 @@
 /* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
-function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
-  const el=csOpen(q?"Settings · qari":"Settings · audio",q?csQari()+`<p class="small">Qari recitations come from EveryAyah / Islamic Network.</p>`
-    :csVoice(["ar"].concat(card.querySelector(".nzur")?["ur"]:[],["en"]))+(card.dataset.au?`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`:""));
+function dSettings(){const el=csOpen("Settings",`<p class="lklab">Duʿāʾ are read by</p>${csVoice(["ar","ur","en"])}<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label><p class="lklab">Āyāt are read by</p>${csQari()}`);
   csBindAudio(el)}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings(b)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings()}});
 function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk),card={id:""};   /* the gear of every hadith page */
   const el=csOpen("Hadith settings",
    `<p class="lklab">Show</p><label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small" style="margin:-4px 0 8px">This book has no Urdu.</p>`}

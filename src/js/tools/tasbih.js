@@ -1,7 +1,7 @@
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
 function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
-function tsbSave(){store.set("tsb",TSB);if(TSB&&TSB.dhikr)NZC[TSB.dhikr]=TSB.count}
+function tsbSave(){store.set("tsb",TSB);if(TSB&&TSB.dhikr){NZC[TSB.dhikr]=TSB.count;duSave()}}
 function tsbList(){const seen=new Set(),out=[];for(const id of TSB_SECS){const s=DSEC.find(x=>x.id===id);if(!s)continue;const L=[];
   for(const k of s.items){if(k.startsWith("q:")||seen.has(k)||!nzd()[k])continue;seen.add(k);L.push({k,n:(s.cnt||{})[k]||nzd()[k].n||DCOUNT[k]||0})}out.push({s,L})}return out}
 function tsbCount(k){for(const g of tsbList()){const x=g.L.find(y=>y.k===k);if(x)return x.n}return 0}
