@@ -67,6 +67,10 @@
   <url><loc>https://quran-recitation-tajweed.netlify.app/ramadan-eid/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/bidah/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/shirk/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/inheritance/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/janazah/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/nikah/</loc><priority>0.8</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/new-baby/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/give/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/namaz/</loc><priority>0.8</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/namaz/how-to-pray/</loc><priority>0.6</priority></url>

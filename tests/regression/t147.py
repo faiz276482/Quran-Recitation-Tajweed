@@ -1,0 +1,105 @@
+"""Inheritance: every family of a large set is worked out twice, by the app (node) and by the rules written a second time here; known cases of the scholars; money adds up.
+And the four new guides: titles match points, every cited hadith exists in the hadith data and has the grading that is named, every pointer leads somewhere. No browser."""
+import json,re,subprocess,itertools,os,sys,urllib.request
+from fractions import Fraction as F
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..",".."))
+ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
+src=open("src/js/guides/inheritance.js",encoding="utf8").read();eng=src[:src.index("const ihLoad=")]
+def app(L,extra=""):
+    js=eng+"\nconst L=JSON.parse(require('fs').readFileSync(0,'utf8'));console.log(JSON.stringify(L.map(H=>{const R=ihShare(H);return {stop:R.stop||0,none:R.none||0,left:R.left?[R.left.n,R.left.d]:0,awl:!!R.awl,radd:!!R.radd,r:R.rows.map(x=>[x.k,x.c,x.f.n,x.f.d]),m:[100,1234567.89,1].map(n=>ihMoney(n,R.rows).flat().reduce((a,b)=>a+b,0))}})))"
+    return json.loads(subprocess.run(["node","-e",js],input=json.dumps(L),capture_output=True,text=True,check=True).stdout)
+def mine(H):   # person by person: name -> share of all of that kind
+    g=lambda k:H.get(k,0);S,D,M,Fa,B,Z,U=g("s"),g("d"),g("m"),g("f"),g("br"),g("si"),g("mb");kids=S+D;sib=B+Z+U;o={}
+    if H["x"]=="f" and g("h"):o["sp"]=F(1,4) if kids else F(1,2)
+    if H["x"]=="m" and g("w"):o["sp"]=F(1,8) if kids else F(1,4)
+    if M:o["mo"]=F(1,6) if kids or sib>=2 else (1-o["sp"])/3 if Fa and "sp" in o else F(1,3)
+    if Fa and kids:o["fa"]=F(1,6)
+    if D and not S:o["da"]=F(1,2) if D==1 else F(2,3)
+    kalalah=not kids and not Fa
+    if U and kalalah:o["ut"]=F(1,6) if U==1 else F(1,3)
+    if Z and not B and kalalah:o["si"]=F(1,2) if Z==1 else F(2,3)
+    t=sum(o.values(),F(0));tail=None
+    if S:tail=[("so",2*S),("da",D)]
+    elif Fa:tail=[("fa",1)]
+    elif B or (Z and D):tail=[("br",2*B),("si",Z)]
+    if not o and not tail:return "none"
+    if tail and t>=1 and B and U>=2 and "sp" in o and H["x"]=="f":return "stop"
+    if t>1:o={k:v/t for k,v in o.items()}
+    elif tail:
+        n=sum(b for _,b in tail)
+        for k,b in tail:
+            if b and t<1:o[k]=o.get(k,F(0))+(1-t)*F(b,n)
+    elif t<1:
+        if "near" not in H:o["left"]=1-t
+        elif H["near"]:o["near"]=1-t
+        else:
+            q={k:v for k,v in o.items() if k!="sp"}
+            if not q:return "stop"
+            z=sum(q.values());o.update({k:v+(1-t)*v/z for k,v in q.items()})
+    return o
+K={"Husband":"sp","Wife":"sp","Wives":"sp","Mother":"mo","Father":"fa","Son":"so","Sons":"so","Daughter":"da","Daughters":"da","Brother":"br","Brothers":"br","Sister":"si","Sisters":"si","Brothers and sisters by the mother":"ut","Brother or sister by the mother":"ut","His nearest male relative":"near","Her nearest male relative":"near"}
+L=[]
+for x,sp,s,d,m,f,br,si,mb,near in itertools.product("mf",(0,1,3),(0,1,2),(0,1,3),(0,1),(0,1),(0,1,2),(0,1,2),(0,1,2),(None,True,False)):
+    H=dict(x=x,s=s,d=d,m=m,f=f,br=br,si=si,mb=mb,o=[])
+    if x=="m":H["w"]=sp
+    elif sp<3:H["h"]=sp
+    else:continue
+    if near is not None:H["near"]=near
+    L.append(H)
+A=app(L);bad=[];ns=0
+for H,R in zip(L,A):
+    w=mine(H);got="none" if R["none"] else "stop" if R["stop"] else {}
+    if got=={}:
+        for k,c,n,q in R["r"]:got[K[k]]=got.get(K[k],F(0))+F(n,q)
+        if R["left"]:got["left"]=F(*R["left"])
+        got={k:v for k,v in got.items() if v};w=w if isinstance(w,str) else {k:v for k,v in w.items() if v}
+        if sum(got.values())!=1:bad.append(("sum",H,got))
+        if not R["left"] and any(abs(a-b)>.004 for a,b in zip(R["m"],(100,1234567.89,1))):bad.append(("money",H,R["m"]))
+    if got!=w:bad.append((H,got,w))
+ok(not bad,f"{len(L)} families: the app and the second calculation agree, and every one adds up to the whole {bad[:2]}")
+def case(n,want,**H):
+    H={"x":"m","o":[],**H};R=app([H])[0];got={k:str(F(a,b)) for k,c,a,b in R["r"]};ok(got==want,n+" "+str(got))
+case("wife, mother, 2 sons, 1 daughter",{"Wife":"1/8","Mother":"1/6","Sons":"17/30","Daughter":"17/120"},w=1,m=1,s=2,d=1)
+case("husband, mother, two sisters: 3, 1, 4 of 8 (IslamQA 109214)",{"Husband":"3/8","Mother":"1/8","Sisters":"1/2"},x="f",h=1,m=1,si=2)
+case("wife, both parents, three daughters: 27 parts (IslamQA 131556)",{"Wife":"1/9","Mother":"4/27","Father":"4/27","Daughters":"16/27"},w=1,m=1,f=1,d=3)
+case("husband and both parents (IslamQA 169748)",{"Husband":"1/2","Mother":"1/6","Father":"1/3"},x="f",h=1,m=1,f=1)
+case("wife and both parents (IslamQA 169748)",{"Wife":"1/4","Mother":"1/4","Father":"1/2"},w=1,m=1,f=1)
+case("a daughter and a sister (al-Bukhārī 6734)",{"Daughter":"1/2","Sister":"1/2"},d=1,si=1)
+case("two daughters, a wife and his brother, as with Saʿd’s daughters (at-Tirmidhī 2092)",{"Wife":"1/8","Daughters":"2/3","Brother":"5/24"},w=1,d=2,br=1)
+case("mother and daughter, nobody else: it comes back 1 to 3",{"Mother":"1/4","Daughter":"3/4"},m=1,d=1,near=False)
+S=app([dict(x="m",s=1,o=[k]) for k in("gp","ub","ms","dd","dv")]+[dict(x="m",s=1,o=["sc"]),dict(x="m",d=1,o=["sc"]),dict(x="m",m=1,f=1,o=["gp"]),dict(x="m",f=1,o=["ps"]),dict(x="m",si=1,o=["ps"])])
+ok([bool(r["stop"]) for r in S]==[True]*5+[False,True,False,False,True],"it stops for the hard families, and only when that person matters")
+# ---- the texts
+j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open(p,encoding="utf8").read()))[0]
+FAM=j("src/data/guide-family.js","const FAMILY=");secs=[(g["id"],x) for g in FAM for x in g["secs"]]
+ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
+allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
+P=[m for _,x in secs for t in x["pts"] for m in re.findall(r"\[\[[^|\]]+\|([a-z0-9]+)/([a-z0-9]+)\]\]",t)]
+ok(P and all(any(s["id"]==b for s in allg[a]["secs"]) for a,b in P),f"{len(P)} pointers lead to a chapter")
+DQs=open("src/js/guides/guide-family.js",encoding="utf8").read();ok(all(f"{e[2:]}:[" in DQs for g in FAM for e in g["top"]+[e for x in g["secs"] for e in x["ev"]]),"every āyah card exists")
+D=os.environ.get("HADITH_DIR","/tmp/hd");os.makedirs(D,exist_ok=True);B={"al-Bukhārī":"bukhari","Muslim":"muslim","Abū Dāwūd":"abudawud","at-Tirmidhī":"tirmidhi","an-Nasāʾī":"nasai","Ibn Mājah":"ibnmajah"};T={}
+try:
+    for b in B.values():
+        f=f"{D}/eng-{b}.json"
+        if not os.path.exists(f):urllib.request.urlretrieve(f"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-{b}.json",f)
+        T[b]={str(x.get("arabicnumber") if b=="muslim" else x["hadithnumber"]).split(".")[0]:x for x in reversed(json.load(open(f))["hadiths"])}
+except Exception as e:print("not checked, no hadith data here:",e);T={}
+if T:
+    miss=[];wrong=[];n=0;ng=0
+    G=lambda b,k,w:next((y["grade"] for y in T[b][k].get("grades",[]) if w in y["name"]),"")
+    norm=lambda g:"daif" if "daif" in g.lower() else "sahih" if "sahih" in g.lower() and "hasan" not in g.lower() else "hasan"
+    word=lambda w:"daif" if "ḍaʿīf" in w else "hasan" if "ḥasan" in w else "sahih"
+    for gid,x in secs:
+        for t in x["pts"]:
+            for bk,nums in re.findall(r"(al-Bukhārī|Muslim|Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+(?:, \d+)*)",t):
+                for k in nums.split(", "):
+                    n+=1
+                    if k not in T[B[bk]]:miss.append((gid,bk,k))
+            for bk,k,g in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)(?: — |\)\. Scholars differ[^:]*: )([^).;]*)",t):
+                b=B[bk];a,z=G(b,k,"Albani"),G(b,k,"Zubair");ng+=1
+                if "per" in g:
+                    ga=re.search(r"([^,;]*?) per al-Albānī",g);gz=re.search(r"([^,;]*?) per Zubair",t[t.index(k):]);
+                    good=(not ga or word(ga[1])==norm(a)) and (not gz or word(gz[1].split("and")[-1])==norm(z))
+                else:good=word(g)==norm(a) and word(g)==norm(z)
+                if not good:wrong.append((bk,k,g,a,z))
+    ok(not miss,f"{n} cited hadith numbers exist in the data {miss[:4]}");ok(not wrong,f"{ng} named gradings are those of the data {wrong[:6]}")

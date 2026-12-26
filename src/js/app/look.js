@@ -12,6 +12,7 @@ const ICN={
  mark:'<path d="M6 3.500h12v17l-6-4.500-6 4.500z"/>',
  more:'<path d="M5.500 12v.01M12 12v.01M18.500 12v.01" stroke-width="3"/>',
  grip:'<path d="M9 5v.01M9 12v.01M9 19v.01M15 5v.01M15 12v.01M15 19v.01"/>'};
+ICN.grid='<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>';ICN.list=ICN.list||'<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>';
 const icn=(n,z=20,w=2)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICN[n]}</svg>`;
 /* a card that opens: the row on top, the rest (html) inside */
 const lkFold=({e,t,s="",cls="",at=""},body)=>`<details class="lkbox lkf ${cls}" ${at}><summary class="lkr"><span class="lki" aria-hidden="true">${e}</span><span><b>${escH(t)}</b>${s?`<small>${escH(s)}</small>`:""}</span></summary><div class="lkfb">${body}</div></details>`;

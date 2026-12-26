@@ -7,10 +7,12 @@ const pilCards=L=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"><summary
      ${p.pts&&p.pts.length?`<h3>Key points</h3><ul>${p.pts.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ul>`:""}
      ${p.ev.length?`<h3>Evidence</h3><div class="pilev" data-ev="${p.ev.join(",")}"></div>`:""}
      ${p.links.length?`<div class="dlinks">${p.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}</div></details>`).join("");
+/* “IslamQA 1234, 5678” in an element = links to those answers */
+function iqLinks(el){el.innerHTML=el.innerHTML.replace(/IslamQA ((?:\d{3,6})(?:, \d{3,6})*)/g,(m,ns)=>"IslamQA "+ns.split(", ").map(x=>`<a href="https://islamqa.info/en/answers/${x}" target="_blank" rel="noopener">${x}</a>`).join(", "))}
 /* evidence is filled in when a card is opened; open = a card id or a piece of evidence to go to */
 function pilBind(v,L,id,open){const fill=d=>{const e=d.querySelector("[data-ev]");if(e&&!e.innerHTML){e.innerHTML=e.dataset.ev.split(",").map(k=>dCard(k,id)).join("");refLinks(e)}};
   v.querySelectorAll("details.pil").forEach(d=>{d.addEventListener("toggle",()=>{if(d.open)fill(d)});if(d.open)fill(d)});
   refLinks(v);if(id==="ramadan")darsLinks(v);
   const p=open&&L.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
-const renderPillars=open=>renderGuide({id:"pillars",t:"Pillars of Islam",top:["pe_jibril"],secs:PIL,intro:"Islam is built on five pillars. Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.",
-  foot:"Arabic of every hadith is copied by program from the hadith data, with its grading; āyāt play your chosen qari. The explanations are a summary — ask a scholar for detailed rulings."},open);
+const GD_PIL={id:"pillars",t:"Pillars of Islam",top:["pe_jibril"],secs:PIL,intro:"Islam is built on five pillars. Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.",
+  foot:"Arabic of every hadith is copied by program from the hadith data, with its grading; āyāt play your chosen qari. The explanations are a summary — ask a scholar for detailed rulings."};

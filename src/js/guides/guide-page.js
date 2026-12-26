@@ -12,15 +12,16 @@ const GD_UI={pillars:{s:"al-Bukhārī 8 · Muslim 16",ev:["The hadith of the pil
  shirk:{t:"Bidʿah & Shirk",s:"The one sin not forgiven",ev:["The evidence","an-Nisāʾ 4:48, al-Bukhārī 4477"],top:1},
  prayers:{s:"Sunnah and special prayers",top:1},give:{t:"Instead of a coffee, give",s:"For the needy, not for me"}};
 /* every guide has the same parts: header (+ tabs) · its own rows · the opening evidence, folded · the chapters in one box */
-function renderGuide(G,open){const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
+function renderGuide(G,open){const c=open&&open.split("/")[0],id0=GD_ID[G.id]||G.id;if(id0!=="give"&&gdCards()){if(open&&!G.top.includes(open)&&gdChapter(G,id0,open))return}else open=c;if(id0==="virasat"&&(c==="calc"||c==="result"))return renderIh(c);   /* a card's address opens its chapter in the list */
+  const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
   v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:{}),x:duBtns(id)})}
-   ${G.tabs?`<div class="lkhx"><div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div></div>`:""}
-   ${U.top?about:""}
+   ${id==="give"?"":`<div class="lkhx">${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div>`:""}${gdSwitch()}</div>`}
+   ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}
    ${id==="give"?giveHTML(G,evs):`${id==="ramguide"?`${ramBanHTML()}<div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🗓️",t:"Suḥūr and iftār times",s:"For your place, day by day"})}<div data-owed="f"></div>${lkFold({e:"▶️",t:"Learn from a scholar",s:"4 lessons by Shaikh Abdullah Abdur Rasheed Madani"},RMDM)}</div>`:""}
    ${U.ev?`<div id="gdEv">${lkFold({e:"📖",t:U.ev[0],s:U.ev[1]+" · read or listen"},(U.top?"":about)+evs)}</div><h2 class="lklab">${U.n||G.secs.filter(x=>+x.n).length+" chapters"}</h2>`:""}
-   <div class="lkset">${pilCards(G.secs)}</div>${GIVEBN}`}
+   ${gdCards()?gdTiles(id,G.secs):`<div class="lkset">${pilCards(G.secs)}</div>`}${lkRow({h:"#dua-s-guides",e:"📚",t:"All guides",s:"Every topic on one page",cls:"lkc gdall"})}${GIVEBN}`}
    <p class="small gdfoot">${escH(G.foot)}</p>`;
-  pilBind(v,G.secs,G.id,open);if(open&&G.top.includes(open)&&$("gdEv"))$("gdEv").firstElementChild.open=true;owFill(v)}
+  if(id!=="give"&&gdCards()){refLinks(v);scrollTo(0,0)}else{v.querySelectorAll(".pilbody li").forEach(iqLinks);pilBind(v,G.secs,G.id,open)}if(open&&G.top.includes(open)&&$("gdEv"))$("gdEv").firstElementChild.open=true;owFill(v)}
 /* “Instead of a coffee, give”: nothing folded */
 function giveHTML(G,evs){const [O,T]=G.secs;
   return `<div class="lkbox gvin"><p>${escH(G.intro)}</p></div>
@@ -29,8 +30,8 @@ function giveHTML(G,evs){const [O,T]=G.secs;
    <h2 class="lklab" id="pil-${T.id}">${escH(T.t)}</h2><div class="dhead"><p>${escH(T.what)}</p></div><ul class="lkset gvtips">${T.pts.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ul>
    <div class="dlinks">${T.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div><h2 class="lklab">Why give</h2>${evs}`}
 const GIVEBN=lkRow({h:"#dua-s-give",e:"💚",t:"Buy me a coffee?",s:"Instead, give your ṣadaqah & zakāh to the needy — for your ākhirah and mine.",cls:"lkc"});
-function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
-  if(GD[id])return GD[id]();const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}const DB={b:"#dua",bt:"Duʿāʾ & Dhikr"};
+function dSection(id,open){const GD={guides:()=>renderGuides(),pillars:()=>renderGuide(GD_PIL,open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
+  if(GD[id])return GD[id]();if(GD_ALL[id])return renderGuide(GD_ALL[id](),open);const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}const DB={b:"#dua",bt:"Duʿāʾ & Dhikr"};
   if(s.soon){v.innerHTML=`${lkHead(s.t,DB)}<div class="panel" style="text-align:center"><div style="font-size:44px">${emH(s.em)}</div><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
   const fav=dFav();
   const cards=!!open&&s.items.includes(open),day=DU_DAY.includes(id);
