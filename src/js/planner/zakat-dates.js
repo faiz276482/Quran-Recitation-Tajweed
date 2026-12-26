@@ -19,6 +19,7 @@ const DP_ZE=()=>`<details class="panel dpev"><summary><b>Why more than one date:
   <li><b>Inheritance, gifts:</b> a year of their own; or all together on one date, which is easier and avoids mistakes (${DP_IQ(93414)}, ${DP_IQ(26716)}).</li>
   <li><b>Salary you save:</b> everything on one date, together with your other money (Shaykh Dil Muhammad Salafi, Zakāt ke Masāʾil part 3 (24:11–24:38); the Standing Committee 9/280, in ${DP_IQ(26113)}). Whoever wants can also count a year for each month’s savings.</li>
   <li><b>Your needs:</b> what you have spent before the date is not counted. What is still there after the year is counted, even if you keep it for a house or a wedding (Ibn ʿUthaymīn and the Standing Committee 9/269, in ${DP_IQ(41805)}).</li>
+  <li><b>If it falls below the niṣāb during the year:</b> no zakāh is due for that year, and a new year begins on the day it reaches the niṣāb again (an-Nawawī and al-Buhūtī, in ${DP_IQ(99381)}; ${DP_IQ(88168)}).</li>
   <li><b>Profit</b> from your old money has no year of its own: it is paid together with that money (${DP_IQ(93414)}).</li></ul></details>`;
 function dpZkList(){const X=dpGet(),td=dpToday(),L=dpZkAll(X).map(t=>({t,d:dpZkDue(t)})).filter(o=>o.d).sort((a,b)=>a.d.next<b.d.next?-1:1);
   const el=csOpen("Zakat dates",`<p style="margin:0 0 10px">Each kind of wealth can have its own date.</p>
@@ -41,6 +42,7 @@ function dpZkForm(o){const X=dpGet(),td=dpToday(),F={i:0,zk:X.t.some(t=>t.zk==="
      ${can?`<div class="dpfl">When do you want to pay it?</div><div class="dp2 dpze"><button type="button" data-ear="" aria-pressed="${!F.early}"><b>Its own date</b><small>${d?dpZkSay(d.first):""}</small></button><button type="button" data-ear="1" aria-pressed="${F.early}"><b>Early, with “${escH(main.t.n)}”</b><small>${dpZkSay(main.d.next)}</small></button></div>`:""}
      <div class="dpnote"><span>${bad?"Choose a day that is not in the future.":!d?"This browser cannot work out Hijri dates.":F.early?`Paid with “${escH(main.t.n)}” on <b>${dpZkSay(main.d.next)}</b>, and from then on it is one date.`:crop?`Due on <b>${dpZkSay(d.first)}</b>. Add each harvest on its own.`:d.first<td?`It was due on <b>${dpZkSay(d.first)}</b>. If you have not paid it, it is still owed, for every missed year (Shaykh Dil Muhammad Salafi, Zakāt ke Masāʾil part 1 (14:32)). The next one: <b>${dpZkSay(d.next)}</b>.`:`Due on <b>${dpZkSay(d.first)}</b>, then every Hijri year.`}</span></div>
      ${F.early?"":`<label class="csr"><span>🔔 Remind me on that day</span><input type="checkbox" id="zkR"${F.r2>=0?" checked":""}></label>`}
+     ${crop?"":`<p class="small">Did it fall below the niṣāb during the year? Then the year begins again: put the day it reached the niṣāb again (${DP_IQ(99381)}).</p>`}
      <p class="small">Hijri dates are worked out in advance: match them to your local sighting.</p>
      <p class="small khbad" id="zkM" role="alert"></p><div class="dpsv"><button type="button" class="play" data-zsave${bad||!d?" disabled":""}>Save</button></div>`;refLinks($("zkF"))};
   el.addEventListener("input",e=>{if(e.target.id==="zkN")F.n=e.target.value});
