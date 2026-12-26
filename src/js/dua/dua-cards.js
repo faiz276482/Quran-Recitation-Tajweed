@@ -22,7 +22,9 @@ function duTick(s){duLoad();document.querySelectorAll(".dsec:not(.cards)>li").fo
    it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card ·
    bar(i) = the bottom bar for card i (railNav, or a counter) · pick() = its middle button · out(d) = Before on the first / Next on the last card · done(el, i) = after a card is filled */
 const railNav=(i,n,note,t)=>`<button type="button" data-rl="-1">${icn("left")}Before</button><button type="button" class="rlmid" data-rl="pick"><i style="width:${100*Math.min(i+1,n)/n}%"></i><b>${t||`${i+1} / ${n}`}</b><small>${note}</small></button><button type="button" data-rl="1">${icn("right")}Next</button>`;
-function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children],near=()=>{for(let i=at-1;i<=at+1;i++){const b=L[i]&&L[i].querySelector(".dbody");if(b&&!b.innerHTML){b.innerHTML=fill(i);done?done(b,i):refLinks(b)}}};
+function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children],one=i=>{const b=L[i]&&L[i].querySelector(".dbody");if(!b||b.innerHTML)return false;b.innerHTML=fill(i);done?done(b,i):refLinks(b);return true},
+  /* the two beside it now, the next ones while the phone is idle, so that fast swiping never meets an empty card */
+  near=()=>{for(const d of[0,1,-1])one(at+d);const on=()=>whenIdle(()=>{if(ol.isConnected&&[2,-2,3,-3].some(d=>one(at+d)))on()});on()};
   const N=bar&&document.createElement("nav"),draw=()=>{ol.dataset.at=at;L.forEach((l,i)=>l.classList.toggle("on",i===at));if(!N)return;N.innerHTML=bar(at);for(const [d,k] of [[-1,-1],[1,L.length]]){const b=N.querySelector(`[data-rl="${d}"]`);if(b)b.disabled=at+d===k&&!(out&&out(d,1))}};
   if(N){N.className="rlbar";N.setAttribute("aria-label","Cards");ol.after(N);N.onclick=e=>{const b=e.target.closest("[data-rl]");if(!b)return;const d=+b.dataset.rl;if(!d)return pick();if(L[at+d])go(at+d,1);else if(out)out(d)}}
   ol.style.setProperty("--rt",Math.round(ol.getBoundingClientRect().top+scrollY)+"px");

@@ -19,6 +19,8 @@ function popUp(id,label,html,{cls="",close}={}){const old=$(id);if(old)old.remov
   el.addEventListener("click",e=>{if(e.target===el||close&&e.target.closest(close))el.remove()});
   const esc=e=>{if(!el.isConnected)removeEventListener("keydown",esc);else if(e.key==="Escape"&&[...document.querySelectorAll(".pop")].pop()===el){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);return el}
 /* search pages opened in a new tab: the words must be Arabic for Dorar */
+/* small work for a moment when the phone has nothing else to do */
+function whenIdle(f){return window.requestIdleCallback?requestIdleCallback(f,{timeout:300}):setTimeout(f,30)}
 function dorarURL(q){return "https://dorar.net/hadith/search?q="+encodeURIComponent(q)}
 function googleURL(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
 /* bring something into view and tint it for a moment */

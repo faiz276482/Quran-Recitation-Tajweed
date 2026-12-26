@@ -12,7 +12,7 @@ with sync_playwright() as p:
     k5=pg.evaluate("document.querySelector('.dsec>li:nth-child(5) details').dataset.dk")
     c=lambda: pg.evaluate("(()=>{const o=document.querySelector('.dsec.rail'),m=o.scrollLeft+o.clientWidth/2;return [...o.children].findIndex(l=>l.offsetLeft-o.offsetLeft<=m&&l.offsetLeft-o.offsetLeft+l.clientWidth>=m)+1})()")
     ok(c()==5 and k5 in pg.evaluate("location.hash"),"the tapped duʿāʾ is the card on the screen")
-    ok(pg.evaluate("[...document.querySelectorAll('.dsec.rail .dbody')].filter(x=>x.innerHTML).length")==3,"only this card and its neighbours are filled in")
+    ok(pg.evaluate("[...document.querySelectorAll('.dsec.rail .dbody')].filter(x=>x.innerHTML).length") in(4,5,6,7),"this card and up to three on each side are filled in, not all")
     pg.evaluate("(()=>{const o=document.querySelector('.dsec.rail'),l=o.children[5];o.scrollTo(l.offsetLeft-o.offsetLeft-24,0)})()"); pg.wait_for_timeout(700)
     ok(c()==6 and k5 not in pg.evaluate("location.hash"),"swiping moves to the next card and the address follows")
     ok(pg.evaluate("document.querySelectorAll('.dsec.rail>li')[6].querySelector('.dbody').innerHTML.length")>200,"the next neighbour is filled in")
