@@ -8,7 +8,7 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","src","js")
 src={os.path.relpath(os.path.join(d,f),SRC):open(os.path.join(d,f),encoding="utf8").read() for d,_,fs in os.walk(SRC) for f in fs}
 where=lambda t:sorted(p for p,s in src.items() for _ in range(s.count(t)))
-for t,p in (("quran/audio/128/${ALT","audio/qari-urls.js"),('csGrp("ua"',"app/settings-sheet.js"),('csGrp("lm"',"app/settings-sheet.js"),("Phone: best available","app/settings-sheet.js"),("▶ Qari, then you","audio/play-buttons.js")):
+for t,p in (("quran/audio/128/${ALT","audio/qari-urls.js"),('csGrp("ua"',"app/settings-sheet.js"),('csGrp("lm"',"app/settings-sheet.js"),("Phone: best available","app/settings-sheet.js"),("▶ Both","audio/play-buttons.js")):
     ok([x.replace(os.sep,"/") for x in where(t)]==[p],f"written once, in {p}: {t}")
 ok(sorted(set(x.replace(os.sep,"/") for x in where("new SpeechSynthesisUtterance")))==["audio/translation-voice.js","audio/voices.js"],"phone voices are used in two places only: translations and cards")
 WK=open(os.path.join(SRC,"..","workers","downloads.js"),encoding="utf8").read(); wk={f:open(os.path.join(SRC,"..","workers",f),encoding="utf8").read() for f in ("checker-worker.js","voice-worker.js","hadith-search-worker.js")}

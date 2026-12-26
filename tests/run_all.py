@@ -9,6 +9,7 @@ Only a part:   --touched [--base <commit>]   the tests that use the functions ch
                --list                        with either: print them, run nothing
 --jobs 2       two tests at once (a test that fails is run again alone, so a busy phone or computer does not count as a bug)
 --map runs everything and measures again which test uses which function (tests/map.json, tests/MAP.md): do it at each full regression.
+--map t142     only adds (or measures again) these tests: do it for every new test.
 
 Env: CHROME_EXE = path to a Chromium / chrome-headless-shell (default: Playwright's own).
 An older script that only prints what it sees has its right output saved in regression/expected/<name>.txt; any other output = FAIL.
@@ -63,9 +64,9 @@ def one(f, last=True):
     res.append((f, rc, p, fl))
 with ThreadPoolExecutor(JOBS) as X: list(X.map(lambda f: one(f, JOBS == 1), files))
 for f in again: one(f)
-if DOMAP and not want:
+if DOMAP:
     s = os.path.join(tmp, "start.py"); open(s, "w").write("from playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n    b=p.chromium.launch(executable_path=os.environ.get('CHROME_EXE') or None)\n    for h in ('#home','#home'):\n        g=b.new_page(); g.goto('http://localhost:8099/'+h); g.wait_for_timeout(3000)\n    b.close()\n")
-    run(s); test_map.write({t: c for t, c in cov.items() if t != "start"}, set(cov.get("start", [])))
+    run(s); (test_map.merge if want else test_map.write)({t: c for t, c in cov.items() if t != "start"}, set(cov.get("start", [])))
 bad = [os.path.basename(r[0]) for r in res if r[1] != 0 or r[3]]
 print("TOTAL files", len(res), "pass", sum(r[2] for r in res), "fail", sum(r[3] for r in res), "problem files", bad, flush=True)
 sys.exit(1 if bad else 0)

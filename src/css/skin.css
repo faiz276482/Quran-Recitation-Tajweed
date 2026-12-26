@@ -21,8 +21,11 @@ details.panel>summary{list-style:none;display:flex;align-items:center;gap:8px;mi
 .qcont>svg{flex:none}.lkbox+.lkbox{margin-top:12px}.lklab+.list{margin-top:0}
 a:where(:not([class])){color:var(--acc)}
 /* a sheet over the page (owner, 2026-12-26: it looked the same as the page and its cards at night): its own lighter ground, an edge, a handle, and a darker page behind it */
-.pop,.ptsheet,.tsbsh{--bg:light-dark(#fffdf7,#232926);--card:light-dark(#f4efe3,#2e3531);--line:light-dark(#e2dccd,#414a44);--edge:light-dark(#cfc7b4,#5c665f);--mute:light-dark(#6b685e,#b3b0a6)}
+.pop,.tsbsh{--bg:light-dark(#fffdf7,#232926);--card:light-dark(#f4efe3,#2e3531);--line:light-dark(#e2dccd,#414a44);--edge:light-dark(#cfc7b4,#5c665f);--mute:light-dark(#6b685e,#b3b0a6)}
 .pop{background:light-dark(rgba(20,18,10,.5),rgba(0,0,0,.72))}
 .pop>:is(.cs,.hmbox){border:solid var(--edge);border-width:1px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.35)}:is(#csSheet,#qdSheet)>.cs::before{content:"";flex:none;width:42px;height:5px;border-radius:9px;background:var(--edge);margin:-6px auto 8px}
 .csb>.lklab{margin-left:0}:is(#csSheet,#qdSheet) .csr:has(>select){flex-wrap:nowrap}#csSheet .csr>select{flex:0 1 58%;min-width:0;text-overflow:ellipsis}
 .rail .dbody{scrollbar-width:none}.rail .dbody::-webkit-scrollbar{display:none}
+
+/* a tap: no square box from the browser, the button itself answers (owner, 2026-12-26) */
+html{-webkit-tap-highlight-color:transparent}button,summary,.lkr,.mt{user-select:none;-webkit-user-select:none}button:active:not(:disabled),a.lkr:active,a.mt:active,summary:active{filter:brightness(.92)}

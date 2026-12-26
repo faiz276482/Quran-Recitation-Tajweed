@@ -10,10 +10,10 @@ function rdUpd(){let v;try{v=view+HZ.on}catch(e){return}   /* called once before
   const B=$("rdBar");B.dataset.v=view;$("surahView").dataset.v=view;const bl=$("blindT").checked;
   $("blindL").innerHTML=icn(bl?"eye":"eyeoff")+`<b>${bl?"Show text":"Hide text"}</b>`;
   $("hifzB").innerHTML=icn(HZ.on?"eye":"eyeoff")+`<b>${HZ.on?"Show text":"Hide text"}</b>`;
-  $("rdRec").innerHTML=(HZ.rec?"■":icn("mic"))+`<b>${HZ.rec?"Stop":"Recite"}</b>`;$("rdRec").classList.toggle("live",!!HZ.rec)}
+  $("rdRec").classList.toggle("live",!!HZ.rec);rcUpd()}
 $("blindT").addEventListener("change",rdUpd);
 $("rdRec").addEventListener("click",()=>{if(!HZ.on){hzVis(false);hzEnter()}$("hzMic").click()});
-$("mic").addEventListener("click",()=>{if(!live)document.querySelector(".recite").scrollIntoView({behavior:"smooth",block:"center"})},true);
+$("mic").addEventListener("click",()=>{if(!live)$("card").scrollIntoView({behavior:"smooth",block:"start"})},true);
 /* sections as buttons (Full sūrah) */
 function secChips(){const ss=sectionsOf(SUR),on=view==="full"?fullRange()[2]:secOf(cur),C=$("secChips");
   C.innerHTML=ss.length<2?"":ss.map(([a,b],k)=>`<button type="button" data-k="${k}" aria-pressed="${k===on}">${k+1} · āyāt ${a}–${b}</button>`).join("");

@@ -4,7 +4,7 @@
   if(!MINE||location.protocol==="file:")return;
   let hiddenAt=0,shown=false,checking=false;
   const busy=()=>{const st=(document.getElementById("micState")||{}).textContent||"";
-    return /Recording|Preparing|Waiting|Checking/.test(st)||[...document.querySelectorAll("audio")].some(a=>!a.paused)};
+    return /Listening|Preparing|Waiting|Checking/.test(st)||[...document.querySelectorAll("audio")].some(a=>!a.paused)};
   function banner(){if(shown)return;shown=true;const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");
     d.innerHTML='<span>✨ A new version is available</span><span><button id="updGo">Reload</button><button class="x" id="updX" aria-label="Later">✕</button></span>';
     document.body.appendChild(d);d.querySelector("#updGo").onclick=()=>location.reload();d.querySelector("#updX").onclick=()=>d.remove()}

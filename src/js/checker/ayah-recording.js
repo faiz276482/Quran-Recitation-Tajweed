@@ -8,12 +8,11 @@ async function startRec(){
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());lastBlob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
     $("mine").src=URL.createObjectURL(lastBlob);$("mine").style.display="block";send(lastBlob)};
-  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah. "+micInfo()+micWarn());
-  const t0=Date.now(),mmss=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
-  clearInterval(window._tick);window._tick=setInterval(()=>{if(!live)return clearInterval(window._tick);const e=(Date.now()-t0)/1000;state(`Recording… ${mmss(e)} / 5:00`+(e>270?" — stopping soon":""))},500);
+  mr.start();live=true;ui();state("Listening…","Recite this āyah, then tap Stop. Nothing leaves your phone."+micWarn());
+  RC.t0=performance.now();clearTimeout(window._tick);window._tick=setTimeout(()=>{if(live)state("Listening…","Almost 5 minutes: it stops by itself soon.")},270000);
   clearTimeout(window._lim);window._lim=setTimeout(()=>{if(live)stopRec()},300000);
 }
-function stopRec(){live=false;ui();clearInterval(window._tick);clearTimeout(window._lim);try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
+function stopRec(){live=false;ui();clearTimeout(window._tick);clearTimeout(window._lim);try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
 let recWait=false;   /* tapped the mic while the checker is still loading: recording starts only once it is ready */
 $("mic").addEventListener("click",async()=>{if(live)return stopRec();
   if(recWait){recWait=false;state("Cancelled","Tap the mic when you are ready.");return}

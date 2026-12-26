@@ -124,7 +124,7 @@ async function send(blob){
     state("Checking your recitation…","Runs on your phone — nothing is uploaded.");
     const j=await runCheck(pcm.slice(),ay+1);lastPCM=pcm;
     if(ay===cur)render(j);
-    state("Done",`Checked in ${(j.ms/1000).toFixed(1)} s. Tap any word for its tajweed feedback.`);
+    state("Done",`Checked in ${(j.ms/1000).toFixed(1)} s.`);
   }catch(e){jovHide();if(CHKRUN.stopped)state("Check stopped","Your recording is kept. Change the Checker if you like and tap ↻ Re-check last recording, or tap 🎙 to record again.");else state("Couldn't check",String(e.message||e))}
   finally{jovHide();$("mic").disabled=false}
 }
@@ -132,13 +132,14 @@ async function send(blob){
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
-  $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
+  $("sumTxt").textContent=ok===W.length?"Every word right — mā shāʾ Allāh":`${ok} of ${W.length} words right`;
   $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
+  chkTip("ay",W.length-ok,W.length);
   $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);rvHear(SUR,cur+1,W);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
-  $("res").scrollIntoView({behavior:"smooth",block:"start"});
+  $("card").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
@@ -146,8 +147,7 @@ function detail(i){
   const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
   const cmp=sndCmp(w);
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}</div>`;
+  $("fb").innerHTML=rcDetail(w,{notes:notes+madd,cmp,btns:cmpBtns("play",`data-w="${i}"`,w.t)+(w.ok?"":`<button class="lkgo" data-drl="${i}">Practise word</button>`)})+`<div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
@@ -193,7 +193,7 @@ $("fb").addEventListener("click",e=>{const dr=e.target.closest("[data-drl]");if(
 
 blind(false);   /* always start with the text visible */
 /* ONE template for the checker controls — Checker (accuracy), Passes (algorithm) and ↻ Re-check last recording — used by Āyah by āyah, Full surah (hifz) and the Practise sheet */
-function chkCtlHTML(kind){return `<div class="hzsel"><label class="small"><span>Checker</span><select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High (slower)</option></select></label><label class="small"><span>Passes</span><select class="chkP" aria-label="How many passes the final check makes"><option value="2">Double run</option><option value="1">One go</option></select></label></div><div class="hzre"><button type="button" data-chkre="${kind}" title="Runs the last recording again over its whole length with the Checker and Passes chosen here">↻ Re-check last recording</button></div>`}
+function chkCtlHTML(kind){return `<div class="hzsel"><label class="small"><span>Checker</span><select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High (slower)</option></select></label><label class="small"><span>Passes</span><select class="chkP" aria-label="How many passes the final check makes"><option value="2">Double run</option><option value="1">One go</option></select></label></div><div class="hzre"${kind?"":" hidden"}><button type="button" data-chkre="${kind}" title="Runs the last recording again over its whole length with the Checker and Passes chosen here">↻ Check my last recording again</button></div>`}
 function chkCtlFill(root){(root||document).querySelectorAll(".chkctl[data-kind]:empty").forEach(d=>d.innerHTML=chkCtlHTML(d.dataset.kind))}
 const CHKRE={};   /* kind → function that runs that mode's saved recording again; filled in where each mode lives */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chkre]");if(!b||CHKRUN.on)return;const f=CHKRE[b.dataset.chkre];f&&f()});

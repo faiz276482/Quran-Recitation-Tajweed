@@ -11,6 +11,8 @@ const RELEASES=[
   "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
   "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next. On all swipe cards the open one stands out, the others are smaller and faded.",
   "Duʿāʾ: swipe from one duʿāʾ to the next, with a counter at the bottom of every one. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Reciting from memory has new screens: a wave while it listens, words in green, yellow and red, and what to do next at the bottom. If many words come out wrong, the app offers a surer check of the same recording.",
+  "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",

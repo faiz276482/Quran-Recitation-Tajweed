@@ -50,7 +50,7 @@
 <script>{{include js/app/splash.js}}</script>
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Quran Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
-<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
+<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><div class="wave auto"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
 <div id="floatP" class="hide" role="group" aria-label="Playback"><div class="fpTop"><span id="fpLbl"></span><button id="fpStop" aria-label="Stop" title="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button></div><div id="fpSeek"><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span></div><div class="fpBtns"><button id="fpSpdB" aria-label="Playback speed" title="Playback speed" aria-expanded="false">1×</button><button id="fpBack" class="fpk" aria-label="Back 5 seconds" title="Back 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpPause"></button><button id="fpFwd" class="fpk" aria-label="Forward 5 seconds" title="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true" class="mir"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpSlpB" aria-label="Sleep timer" title="Sleep timer" aria-expanded="false" data-t="-"></button></div><div id="fpSlp" class="hide" role="group" aria-label="Stop playing after"><button data-m="0">Off</button><button data-m="-1">1 āyah</button><button data-m="10">10 min</button><button data-m="15">15</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div>
 <div class="wrap">
 
@@ -338,11 +338,12 @@
 </style>
 <section id="musView" aria-label="Muṣḥaf pages"></section>
 <section id="full">
-  <div class="hzbar hide" id="hzBar"><div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="false" title="Checked after each āyah">✅ Each āyah</button><button data-hm="live" aria-pressed="true" title="Live, word by word">⚡ Live</button><button data-hm="read" aria-pressed="false" title="Read along, text visible">📖 Read along</button></div><div class="hzrow"><button class="mic" id="hzMic" aria-label="Start reciting">🎙</button>
-    <div style="flex:1;min-width:0"><button id="hzMin" aria-expanded="true" style="float:right">▴ Less</button><b id="hzState">Hifz practice</b><span class="hzdots" aria-hidden="true"> following…</span><div class="hzlvl"><i id="hzLvl"></i></div><div class="small" id="hzDiag" style="opacity:.65"></div><div class="small" id="hzHint">Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" value="1" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.</div></div></div>
-    <div class="hzrow hzact"><button id="hzHintB">💡 Hint</button><button id="hzReset" title="Hide all again" aria-label="Hide all again">↺ Hide all</button><button id="hzExit" title="Exit hifz" aria-label="Exit hifz">✕ Exit</button><button class="hzexpT" id="hzExpT" aria-expanded="false" aria-controls="hzExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button><span class="small" id="hzScore"></span></div>
-    <p class="hzexp hide" id="hzExp">Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), plus the engine that runs it (55 MB, once), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>🧠 Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ You</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop checking</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>↻ Re-check last recording</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>🎯 Practise this word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop checking</b>, <b>↻ Re-check last recording</b> (with the Checker chosen) and <b>🎯 Practise this word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
-    </details></div>
+  <div class="hzbar hide" id="hzBar"><button class="mic" id="hzMic" aria-label="Start reciting" hidden></button>
+    <div class="hzsum"><span><b id="hzSumT"></b><small id="hzScore"></small></span><button type="button" id="hzFix">Practise it</button></div><div data-chktip="hz"></div>
+    <div class="wave"><i id="hzLvl"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="hzState">Hifz practice</b><span class="hzdots" aria-hidden="true"> following…</span><div class="small" id="hzHint">Tap Recite and say it from āyah <input type="number" id="hzFrom" min="1" value="1" aria-label="Start from āyah"> or tap Start here on any āyah.</div>
+    <details class="lkbox rcset"><summary><b>Recite settings</b><small>Live, each āyah, or read along</small></summary><div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="false" title="Checked after each āyah">✅ Each āyah</button><button data-hm="live" aria-pressed="true" title="Live, word by word">⚡ Live</button><button data-hm="read" aria-pressed="false" title="Read along, text visible">📖 Read along</button></div><div class="hzrow hzact"><button id="hzHintB">💡 Hint</button><button id="hzReset" title="Hide all again" aria-label="Hide all again">↺ Hide all</button><button id="hzExit" title="Exit hifz" aria-label="Exit hifz">✕ Exit</button></div>
+    <p class="hzexp" id="hzExp" hidden>Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), plus the engine that runs it (55 MB, once), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ Me</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>Check again</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>Practise word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop</b>, <b>Check again</b> (with the Checker chosen) and <b>Practise word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+    </details><div class="small" id="hzDiag" style="opacity:.65"></div></details><div data-chktag="hz"></div></div>
   <div class="fbar"><label class="small" style="display:flex;align-items:center;gap:6px">from āyah <input type="number" id="fullFrom" min="1" value="1" inputmode="numeric" aria-label="Start playing from āyah" style="width:64px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 8px"></label>
     <label class="fhide qari"><span>🎙 Qari <em>· tap to change</em></span><select id="fullRec" aria-label="Choose qari for the whole surah"></select></label><button class="qchip" data-qchip type="button"></button>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullCont" style="width:18px;height:18px;accent-color:var(--acc)"> Tap Listen on an āyah → keep playing to the end</label>
@@ -350,7 +351,7 @@
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullNotes" style="width:18px;height:18px;accent-color:var(--acc)"> Show tajweed notes</label>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullTr" checked style="width:18px;height:18px;accent-color:var(--acc)"> Transliteration</label></div>
   <p class="bism" id="fullBism"></p>
-  <div id="fullList"></div>
+  <div id="fullList"></div><div class="key hzkey"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div>
   <div class="pn" id="fullPN"><button id="fullPrevS"></button><button class="nx" id="fullNextS"></button></div>
 </section>
 
@@ -399,13 +400,18 @@
   <p class="tr" id="tr"></p>
   <p class="tz" id="tz"></p>
   <p class="trsrc" id="trCredit">Transliteration generated from the Arabic by the quran-transcript tajweed engine</p>
-  <p class="peek">Tap the blurred text to peek</p>
+  <p class="peek">Tap the hidden text to peek</p>
   <p class="en" id="en"></p>
   <p class="trsrc" id="trSrc"></p>
   <div id="tfsCard"></div>
   <p class="mk" id="mkEnd" style="margin:-6px 0 14px"></p>
   <details class="acn" id="acn"><summary>Tajweed in this āyah</summary><div class="legend" id="legend" title="Colours apply to both the Arabic and the transliteration"></div>
   <ul class="notes" id="notes"></ul></details>
+  <div class="rcbox" id="rcBox" aria-live="polite" hidden><div class="wave auto"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="micState">Ready</div><div class="small" id="micHint"></div></div>
+  <section class="res" id="res" aria-live="polite"><div class="score"><h2 id="sumTxt"></h2><strong id="pct" class="lktag">0%</strong></div>
+   <div class="words" id="words"></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><div data-chktip="ay"></div><div class="fb" id="fb"></div>
+   <div class="rcall"><b>Hear the whole āyah</b><button type="button" data-rcall="q">▶ Qari</button><button type="button" data-rcall="m">▶ Me</button></div>
+   <button type="button" class="lksec lkfull" data-chkre="ay">↻ Check my recording again</button><div id="ayMe"></div></section>
 </article></div></div>
 
 <style>
@@ -415,41 +421,32 @@
 <style>
 {{include css/recite.css}}
 </style>
-<section class="recite">
-  <h2>Recite from memory</h2>
+<section class="recite"><details class="lkbox rcset" id="rcSet"><summary><b>Recite settings</b><small>Each āyah, live, or read along</small></summary>
   <div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="true">✅ Each āyah</button><button data-hm="live" aria-pressed="false">⚡ Live</button><button data-hm="read" aria-pressed="false">📖 Read along</button></div>
-  <div id="micState" style="font-weight:600">Ready</div><div class="small" id="micHint"></div>
-  <details class="acn rcset"><summary>Checker settings</summary><div class="chkctl" data-kind="ay"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+  <div><div class="chkctl" data-kind="ay"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
     <label class="small" style="display:flex;align-items:center;gap:8px;flex:1 1 100%"><input type="checkbox" id="strict" checked style="width:20px;height:20px;accent-color:var(--acc)"> <span><b>Strict</b> — flag every mistake the model hears, even when it's not fully sure (catches more, with more false flags)</span></label>
-<p class="small">Tap the mic, recite this āyah, tap again to stop. A Quran recitation model checks every word and madd on your phone — it writes what you actually said, so mistakes aren't auto-corrected. The first use downloads it once (<span class="chkMB">about 78 MB</span>).</p></details>
+<p class="small">Tap the mic, recite this āyah, tap again to stop. A Quran recitation model checks every word and madd on your phone — it writes what you actually said, so mistakes aren't auto-corrected. The first use downloads it once (<span class="chkMB">about 78 MB</span>).</p></div><p class="small">Recite in a quiet room for best results.</p></details>
   <div id="eng" style="display:none;margin-top:12px"><div class="small" id="engTxt">Downloading the recitation checker…</div>
     <div class="dlbar ind" id="engBar" style="margin-top:6px"><i></i></div></div>
   <div class="row" style="margin-top:10px">
     <audio id="mine" controls style="display:none;height:40px;flex:1 1 220px"></audio>
   </div>
-</section>
+<div data-chktag="ay"></div></section>
 
 <style>
 {{include css/result.css}}
 </style>
-<section class="res" id="res" aria-live="polite">
-  <div class="score"><strong id="pct">0%</strong><span id="sumTxt"></span></div>
-  <div id="ayMe"></div>
-  <div class="words" id="words"></div>
-  <div class="key"><span><i style="border-color:var(--ok)"></i>Correct</span><span><i style="border-color:var(--warn)"></i>Unsure</span><span><i style="border-color:var(--bad)"></i>Needs work — tap for details</span></div>
-  <div class="fb" id="fb"></div>
-{{include html/teacher-notice.html}}
-  <p class="small">Recite in a quiet room for best results.</p>
-</section>
+<div class="rcnote">{{include html/teacher-notice.html}}</div>
 <style>
 {{include css/prev-next.css}}
+{{include css/practise.css}}
 </style>
 <div class="pn" id="pn"><button id="prevA">← Previous āyah</button><button class="nx" id="nextA">Next āyah →</button></div>
 
 </div>
 </section>
-<div class="rdbar" id="rdBar" hidden><div class="rdA"><label class="rdc"><input type="checkbox" id="blindT"><span id="blindL"></span></label><button class="play" id="playB">▶ Listen</button><button class="mic rdc" id="mic" aria-label="Start recording">🎙</button></div>
-<div class="rdF"><button class="rdc" id="hifzB"></button><button class="play" id="fullPlay">▶ Play whole surah</button><button class="rdc" id="rdRec"></button></div></div>
+<div class="rdbar" id="rdBar" hidden><div class="rdA"><label class="rdc"><input type="checkbox" id="blindT"><span id="blindL"></span></label><button class="play" id="playB">▶ Listen</button><button class="mic rdc" id="mic" aria-label="Start recording"></button><button class="rdc" id="rcCancel"></button><button class="rdc" id="rcHint"></button><button class="rdc" id="rcPrev"></button><button class="rdc" id="rcNext"></button></div>
+<div class="rdF"><button class="rdc" id="hifzB"></button><button class="play" id="fullPlay">▶ Play whole surah</button><button class="rdc" id="rdRec"></button><button class="rdc" id="hcCancel"></button><button class="rdc" id="hcHint"></button><button class="rdc" id="hcHide"></button><button class="rdc" id="hcRe" data-chkre="hz"></button></div></div>
 <p class="small pagefoot" style="margin-top:34px;border-top:1px solid var(--line);padding-top:12px;text-align:center"><a href="#sources" style="color:var(--acc);font-weight:600">Sources &amp; credits</a></p>
 </div>
 
@@ -592,6 +589,8 @@
 {{include js/reader/reader-settings.js}}
 {{include js/reader/reader-bar.js}}
 {{include js/reader/ayah-cards.js}}
+{{include js/checker/checker-help.js}}
+{{include js/checker/recite-look.js}}
 {{include js/collections/bookmarks.js}}
 {{include js/collections/collection-page.js}}
 {{include js/reader/surah-tools.js}}

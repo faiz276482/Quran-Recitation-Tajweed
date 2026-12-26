@@ -1,6 +1,6 @@
 /* blind mode */
 const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v);rdUpd()};
-$("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked){const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),50)}});
+$("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked)setTimeout(()=>$("card").scrollIntoView({behavior:"smooth",block:"start"}),50)});
 $("card").addEventListener("click",e=>{if(!$("card").classList.contains("blind"))return;if(e.target.closest(".ar,.tr")){$("card").classList.remove("blind");setTimeout(()=>{if($("blindT").checked)$("card").classList.add("blind")},2500)}});
 
 /* audio */
@@ -42,5 +42,5 @@ let mr=null,chunks=[],stream=null,lastBlob=null,live=false,result=null,lastPCM=n
 const canRec=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 $("micHint").textContent=canRec?"Recite one āyah per recording (up to 5 minutes). Checking runs on your phone.":"Recording needs Chrome on an https:// link.";
 if(!canRec){$("mic").disabled=true;$("mic").style.opacity=.4}
-function ui(){$("mic").classList.toggle("live",live);$("mic").textContent=live?"■":"🎙";$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
-const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+function ui(){$("mic").classList.toggle("live",live);rcUpd();$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
+const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h);$("rcBox").hidden=/^(Ready|Done)$/.test(t)};

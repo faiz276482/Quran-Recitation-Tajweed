@@ -136,7 +136,7 @@ const SAY_LBL={ar:"Arabic",ur:"اردو",en:"English"};
 /* 🔊 read this card aloud (hadith, duʿāʾ): handled by hSay */
 const sayBtn=l=>`<button class="bm" data-hsay="${l}">🔊 ${SAY_LBL[l]}</button>`;
 /* ▶ compare one word: the qari, then you / the qari / you. key = the data attribute the screen listens to, extra = its other attributes */
-const cmpBtns=(key,extra,mine)=>[["b","▶ Qari, then you",' class="play" style="min-width:0"'],["q","▶ Qari",""],["m","▶ You",mine?"":" disabled"]].map(([k,l,x])=>`<button data-${key}="${k}" ${extra}${x}>${l}</button>`).join("");
+const cmpBtns=(key,extra,mine)=>[["q","▶ Qari",""],["m","▶ Me",mine?"":" disabled"],["b","▶ Both",mine?"":" disabled"]].map(([k,l,x])=>`<button data-${key}="${k}" ${extra}${x}>${l}</button>`).join("");
 const TEXTS={"1":[{"ar":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"Bismil-l{m:ā}hi{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"In the name of Allah, the Most Gracious, the Most Merciful.","n":["<b>Lām of Allāh is light</b> here (tarqīq) because it follows a kasra (bismi-).","<b>Lām shamsiyyah</b>: the l of al- is silent before r — say <i>ar-Raḥmān</i>, not <i>al-Raḥmān</i>; the r is doubled.","<b>Rā with fatḥa is heavy</b> (tafkhīm) in Raḥmān and Raḥīm.","<b>Madd ʿāriḍ lis-sukūn</b>: stopping on Raḥīm lets the ī stretch 2, 4 or 6 counts — keep it consistent."]},{"ar":"ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ","tr":"A{z:l}-ḥamdu lil-l{m:ā}hi {h:R}a{d:bb}i{z:l}-ʿ{m:ā}lam{a:ī}n","en":"All praise belongs to Allah, Lord of all the worlds.","n":["<b>Lām qamariyyah</b>: the l of al- is pronounced clearly before ḥ and ʿ.","<b>Ḥ (ح)</b> is a smooth breath from the middle of the throat — not a h (ه) and not a kh.","<b>Rabbi</b>: hold the doubled b; the r is heavy.","Say the <b>ʿayn</b> of ʿālamīn from the throat; stop on -mīn with madd ʿāriḍ (2/4/6)."]},{"ar":"ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","tr":"A{d:r}-{h:R}aḥm{m:ā}ni{d:r}-{h:R}aḥ{a:ī}m","en":"The Most Gracious, the Most Merciful.","n":["Same rules as the Basmalah: silent lām, doubled heavy r.","Keep the ḥ soft; don't let Raḥmān become Rahmān.","Madd ʿāriḍ on Raḥīm when you stop — match the length you used in āyah 1."]},{"ar":"مَـٰلِكِ يَوْمِ ٱلدِّينِ","tr":"M{m:ā}liki yawmi{d:d}-d{a:ī}n","en":"Master of the Day of Judgement.","n":["<b>Madd ṭabīʿī</b> on Mā- — exactly 2 counts (the reading Māliki; Maliki is also a valid qirāʾah).","<b>Yawm</b>: w sākin after fatḥa is a <b>līn</b> letter — glide, don't stretch it here.","<b>Lām shamsiyyah</b> before d: say <i>yawmid-dīn</i>.","Madd ʿāriḍ on -dīn at the stop."]},{"ar":"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ","tr":"I{d:yy}{m:ā}ka naʿbudu wa i{d:yy}{m:ā}ka nastaʿ{a:ī}n","en":"You alone we worship, and You alone we ask for help.","n":["<b>Shadda on yā</b> in iyyāka is essential — dropping it changes the meaning. Hold the y.","Madd ṭabīʿī on -yā- (2 counts).","Clear <b>ʿayn</b> sākin in naʿbudu and nastaʿīn — a light catch in the throat.","Madd ʿāriḍ on -ʿīn at the stop."]},{"ar":"ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ","tr":"Ihdina{d:ṣ}-{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{z:l}-musta{h:q}{a:ī}m","en":"Guide us along the straight path.","n":["<b>Ihdinā</b>: the h sākin must be heard; the final ā drops when joined to aṣ-ṣirāṭ.","<b>Lām shamsiyyah</b> before ṣ: <i>ihdinaṣ-ṣirāṭ</i>.","<b>Ṣ, ṭ, q are heavy</b> letters — full mouth; don't turn ṣ into s or ṭ into t.","Lām qamariyyah in al-mustaqīm; madd ʿāriḍ on -qīm at the stop."]},{"ar":"صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ","tr":"{h:Ṣ}i{h:r}{m:ā}{h:ṭ}a{d:l}-ladh{m:ī}na an{z:n}ʿamta ʿalayhi{z:m} {h:gh}ayri{z:l}-ma{h:gh}{h:ḍ}{m:ū}bi ʿalayhi{z:m} wa la{d:ḍ}-{h:ḍ}{L:ā}{d:ll}{a:ī}n","en":"The path of those You have blessed — not of those who earned Your anger, nor of those who went astray.","n":["<b>Iẓhār ḥalqī</b>: n sākin before ʿayn in anʿamta — pronounce the n clearly, no ghunnah.","<b>Iẓhār shafawī</b>: m sākin in ʿalayhim before gh and before w — close the lips cleanly, no nasal blending.","<b>Ḍ (ض)</b> in maghḍūb and ḍāllīn is heavy and distinct from d and ẓ.","<b>Madd lāzim kalimī muthaqqal</b> in aḍ-ḍāāāllīn — a full <b>6 counts</b>, the longest madd in the sūrah.","End with madd ʿāriḍ on -līn, then say Āmīn separately (not part of the sūrah)."]}]};
 const SEGS={"1":[[["بِسْمِ ",""],["ٱ","x"],["للَّهِ ",""],["ٱل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["ٱلْحَمْدُ لِلَّهِ رَبِّ ",""],["ٱ","x"],["لْعَ",""],["ـٰ","m"],["لَم",""],["ِي","a"],["نَ",""]],[["ٱ",""],["ل","x"],["رَّحْمَ",""],["ـٰ","m"],["نِ ",""],["ٱل","x"],["رَّح",""],["ِي","a"],["مِ",""]],[["مَ",""],["ـٰ","m"],["لِكِ يَوْمِ ",""],["ٱل","x"],["دّ",""],["ِي","a"],["نِ",""]],[["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَع",""],["ِي","a"],["نُ",""]],[["ٱهْدِنَا ",""],["ٱل","x"],["صِّر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لْمُسْتَق",""],["ِي","a"],["مَ",""]],[["صِر",""],["َٰ","m"],["طَ ",""],["ٱ","x"],["لَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ",""],["ٱ","x"],["لْمَغْضُوبِ عَلَيْهِمْ وَلَا ",""],["ٱل","x"],["ضّ",""],["َا","L"],["ٓلّ",""],["ِي","a"],["نَ",""]]]};
 const IPK={"1":[[["بِسْمِ ",""],["ا","x"],["للّٰهِ ",""],["ال","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟",""]],[["اَلْحَمْدُ لِلّٰهِ رَبِّ ",""],["ا","x"],["لْ",""],["عٰ","m"],["لَ",""],["مِیْ","a"],["نَ ۟ۙ",""]],[["ا",""],["ل","x"],["رَّحْ",""],["مٰ","m"],["نِ ",""],["ال","x"],["رَّ",""],["حِیْ","a"],["مِ ۟ۙ",""]],[["مٰ","m"],["لِكِ یَوْمِ ",""],["ال","x"],["دِّیْ","a"],["نِ ۟ؕ",""]],[["اِیَّاكَ نَعْبُدُ وَاِیَّاكَ نَسْتَ",""],["عِیْ","a"],["نُ ۟ؕ",""]],[["اِهْدِنَا ",""],["ال","x"],["صِّ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لْمُسْتَ",""],["قِیْ","a"],["مَ ۟ۙ",""]],[["صِ",""],["رَ","m"],["اطَ ",""],["ا","x"],["لَّذِیْنَ اَنْعَمْتَ عَلَیْهِمْ ۙ۬— غَیْرِ ",""],["ا","x"],["لْمَغْضُوْبِ عَلَیْهِمْ وَلَا ",""],["ال","x"],["ضَّآ","L"],["لِّیْ","a"],["نَ ۟۠",""]]]};
@@ -455,7 +455,7 @@ async function recOpen(push){
 /* keep a piece and move the level bar (#bar); returns how loud the piece is */
 function recAdd(X,d,bar){X.chunks.push(d);X.len+=d.length;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];
   const rms=Math.sqrt(s/(d.length/4));X.lvl=Math.max((X.lvl||0)*0.6,Math.min(1,rms*6));
-  if(!X.raf)X.raf=requestAnimationFrame(()=>{X.raf=0;const b=$(bar);if(b)b.style.width=Math.round(X.lvl*100)+"%"});return rms}
+  if(!X.raf)X.raf=requestAnimationFrame(()=>{X.raf=0;const b=$(bar);if(b)b.parentNode.style.setProperty("--lv",X.lvl.toFixed(2))});return rms}
 /* the samples a … b (to the end when b is left out) */
 function recPart(X,a,b){if(b==null)b=X.len;const out=new Float32Array(Math.max(0,b-a));let o=0,p=0;
   for(const c of X.chunks){const e=p+c.length;if(e>a&&p<b){const s=Math.max(0,a-p),z=Math.min(c.length,b-p);out.set(c.subarray(s,z),o);o+=z-s}p=e}return out}
@@ -486,7 +486,7 @@ function recNext(W,take,fin,r,lastEnd,dur){if(fin)return Math.min(dur,lastEnd+0.
   const nx=take<W.length&&W[take].t?W[take].t[0]:r.next?r.next[0]:null;return nx!=null&&nx>lastEnd?(lastEnd+nx)/2:Math.max(0,lastEnd-0.05)}
 /* blind mode */
 const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v);rdUpd()};
-$("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked){const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),50)}});
+$("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked)setTimeout(()=>$("card").scrollIntoView({behavior:"smooth",block:"start"}),50)});
 $("card").addEventListener("click",e=>{if(!$("card").classList.contains("blind"))return;if(e.target.closest(".ar,.tr")){$("card").classList.remove("blind");setTimeout(()=>{if($("blindT").checked)$("card").classList.add("blind")},2500)}});
 
 /* audio */
@@ -528,8 +528,8 @@ let mr=null,chunks=[],stream=null,lastBlob=null,live=false,result=null,lastPCM=n
 const canRec=!!(window.isSecureContext&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 $("micHint").textContent=canRec?"Recite one āyah per recording (up to 5 minutes). Checking runs on your phone.":"Recording needs Chrome on an https:// link.";
 if(!canRec){$("mic").disabled=true;$("mic").style.opacity=.4}
-function ui(){$("mic").classList.toggle("live",live);$("mic").textContent=live?"■":"🎙";$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
-const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h)};
+function ui(){$("mic").classList.toggle("live",live);rcUpd();$("mic").setAttribute("aria-label",live?"Stop recording":"Start recording")}
+const state=(t,h)=>{ldSay($("micState"),t);if(h!=null)$("micHint").textContent=h;jovText(t,h);$("rcBox").hidden=/^(Ready|Done)$/.test(t)};
 /* ===== the ONE loading look (owner, 2026-12-24): every place that loads or works uses one of these, never its own =====
    ldSay(el, text)   a status line: text with “…” gets the turning ring, any other text is plain (so the same call also ends it)
    ldLine(html)      the same as HTML, for a box that is being filled          ldPage(text, sub)  the big one, for a whole page or list
@@ -618,12 +618,11 @@ async function startRec(){
   mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());lastBlob=new Blob(chunks,{type:mr.mimeType||"audio/webm"});
     $("mine").src=URL.createObjectURL(lastBlob);$("mine").style.display="block";send(lastBlob)};
-  mr.start();live=true;ui();state("Recording… 0:00 / 5:00","Tap ■ when you finish the āyah. "+micInfo()+micWarn());
-  const t0=Date.now(),mmss=x=>Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0");
-  clearInterval(window._tick);window._tick=setInterval(()=>{if(!live)return clearInterval(window._tick);const e=(Date.now()-t0)/1000;state(`Recording… ${mmss(e)} / 5:00`+(e>270?" — stopping soon":""))},500);
+  mr.start();live=true;ui();state("Listening…","Recite this āyah, then tap Stop. Nothing leaves your phone."+micWarn());
+  RC.t0=performance.now();clearTimeout(window._tick);window._tick=setTimeout(()=>{if(live)state("Listening…","Almost 5 minutes: it stops by itself soon.")},270000);
   clearTimeout(window._lim);window._lim=setTimeout(()=>{if(live)stopRec()},300000);
 }
-function stopRec(){live=false;ui();clearInterval(window._tick);clearTimeout(window._lim);try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
+function stopRec(){live=false;ui();clearTimeout(window._tick);clearTimeout(window._lim);try{mr&&mr.state!=="inactive"&&mr.stop()}catch(e){}}
 let recWait=false;   /* tapped the mic while the checker is still loading: recording starts only once it is ready */
 $("mic").addEventListener("click",async()=>{if(live)return stopRec();
   if(recWait){recWait=false;state("Cancelled","Tap the mic when you are ready.");return}
@@ -760,7 +759,7 @@ async function send(blob){
     state("Checking your recitation…","Runs on your phone — nothing is uploaded.");
     const j=await runCheck(pcm.slice(),ay+1);lastPCM=pcm;
     if(ay===cur)render(j);
-    state("Done",`Checked in ${(j.ms/1000).toFixed(1)} s. Tap any word for its tajweed feedback.`);
+    state("Done",`Checked in ${(j.ms/1000).toFixed(1)} s.`);
   }catch(e){jovHide();if(CHKRUN.stopped)state("Check stopped","Your recording is kept. Change the Checker if you like and tap ↻ Re-check last recording, or tap 🎙 to record again.");else state("Couldn't check",String(e.message||e))}
   finally{jovHide();$("mic").disabled=false}
 }
@@ -768,13 +767,14 @@ async function send(blob){
 function render(j){
   result=j;const W=j.words||[],ok=W.filter(w=>w.ok).length;
   $("pct").textContent=j.score+"%";
-  $("sumTxt").textContent=ok===W.length?"Every word correct — mā shāʾ Allāh.":`${ok} of ${W.length} words correct. Tap a red word to see why.`;
+  $("sumTxt").textContent=ok===W.length?"Every word right — mā shāʾ Allāh":`${ok} of ${W.length} words right`;
   $("ayMe").replaceChildren();if(j.all)meRow($("ayMe"),null,j.all);
+  chkTip("ay",W.length-ok,W.length);
   $("words").innerHTML=W.map((w,i)=>`<button class="w ${w.ok?"ok":"bad"}" data-i="${i}"><span class="a">${escH(w.word)}</span><span class="h">${w.ok?"✓":(n=>n?n+(n>1?" notes":" note"):"✗")(w.notes.length)}</span></button>`).join("");
   const first=W.findIndex(w=>!w.ok);detail(first<0?0:first);
   $("res").style.display="block";blind(false);rvHear(SUR,cur+1,W);
   if(best[cur]==null||j.score>best[cur]){best[cur]=j.score;store.set(bestKey(),best);nav()}
-  $("res").scrollIntoView({behavior:"smooth",block:"start"});
+  $("card").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function detail(i){
   const w=result&&result.words[i];if(!w)return;drillCancel();
@@ -782,8 +782,7 @@ function detail(i){
   const madd=w.madd.map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}${m.expected!=null?` (expected ${escH(m.expected)})`:""}</li>`).join("");
   const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
   const cmp=sndCmp(w);
-  const btns=`<div class="row" style="margin:4px 0 10px;gap:8px">${cmpBtns("play",`data-w="${i}"`,w.t)}${w.ok?"":`<button data-drl="${i}">🎯 Practise this word</button>`}</div><div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
-  $("fb").innerHTML=`<h3>${escH(w.word)}</h3>${btns}<div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>This word didn't match what was expected.</li>")}${madd}</ul>${cmp}</div>`;
+  $("fb").innerHTML=rcDetail(w,{notes:notes+madd,cmp,btns:cmpBtns("play",`data-w="${i}"`,w.t)+(w.ok?"":`<button class="lkgo" data-drl="${i}">Practise word</button>`)})+`<div class="small" id="pq"></div><div class="small" id="drl" aria-live="polite"></div>`;
 }
 $("words").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)detail(+b.dataset.i)});
 /* word-by-word compare: qari vs you */
@@ -829,7 +828,7 @@ $("fb").addEventListener("click",e=>{const dr=e.target.closest("[data-drl]");if(
 
 blind(false);   /* always start with the text visible */
 /* ONE template for the checker controls — Checker (accuracy), Passes (algorithm) and ↻ Re-check last recording — used by Āyah by āyah, Full surah (hifz) and the Practise sheet */
-function chkCtlHTML(kind){return `<div class="hzsel"><label class="small"><span>Checker</span><select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High (slower)</option></select></label><label class="small"><span>Passes</span><select class="chkP" aria-label="How many passes the final check makes"><option value="2">Double run</option><option value="1">One go</option></select></label></div><div class="hzre"><button type="button" data-chkre="${kind}" title="Runs the last recording again over its whole length with the Checker and Passes chosen here">↻ Re-check last recording</button></div>`}
+function chkCtlHTML(kind){return `<div class="hzsel"><label class="small"><span>Checker</span><select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High (slower)</option></select></label><label class="small"><span>Passes</span><select class="chkP" aria-label="How many passes the final check makes"><option value="2">Double run</option><option value="1">One go</option></select></label></div><div class="hzre"${kind?"":" hidden"}><button type="button" data-chkre="${kind}" title="Runs the last recording again over its whole length with the Checker and Passes chosen here">↻ Check my last recording again</button></div>`}
 function chkCtlFill(root){(root||document).querySelectorAll(".chkctl[data-kind]:empty").forEach(d=>d.innerHTML=chkCtlHTML(d.dataset.kind))}
 const CHKRE={};   /* kind → function that runs that mode's saved recording again; filled in where each mode lives */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chkre]");if(!b||CHKRUN.on)return;const f=CHKRE[b.dataset.chkre];f&&f()});
@@ -3191,6 +3190,8 @@ const RELEASES=[
   "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
   "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next. On all swipe cards the open one stands out, the others are smaller and faded.",
   "Duʿāʾ: swipe from one duʿāʾ to the next, with a counter at the bottom of every one. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Reciting from memory has new screens: a wave while it listens, words in green, yellow and red, and what to do next at the bottom. If many words come out wrong, the app offers a surer check of the same recording.",
+  "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
@@ -5026,11 +5027,7 @@ $("fpSpdB").addEventListener("click",()=>slpOpen(false));setInterval(()=>{if(SLP
 document.addEventListener("click",e=>{const b=e.target.closest(".mswitch [data-hm]");if(!b||b.getAttribute("aria-pressed")==="true")return;
   if(b.dataset.hm==="live"||b.dataset.hm==="read"){const n=cur+1;hzVis(b.dataset.hm==="read");setView("full");hzEnter();$("hzFrom").value=n;hzState(b.dataset.hm==="read"?"Read along · live":"Hifz practice · live",null)}
   else{const n=Math.max(1,parseInt(($("hzFrom")||{}).value,10)||(HZ.ay||0)+1);hzExit();setView("ayah");show(Math.min(AY.length,n)-1);blind(true);
-    const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),60)}});
-/* collapse / expand the hifz bar (remembered); it always shrinks while recording */
-function hzMinSet(m){$("hzBar").classList.toggle("min",m);$("hzMin").textContent=m?"▾ More":"▴ Less";$("hzMin").setAttribute("aria-expanded",String(!m));store.set("hz-min",m)}
-document.addEventListener("click",e=>{if(e.target.closest("#hzMin"))hzMinSet(!$("hzBar").classList.contains("min"))});
-setTimeout(()=>{try{hzMinSet(store.get("hz-min")===true)}catch(e){}},0);
+    setTimeout(()=>$("card").scrollIntoView({behavior:"smooth",block:"start"}),60)}});
 /* Hifz practice (full-surah view): every word is hidden and revealed as the reciter says it.
    Audio is checked every ~2 s from the last revealed word; a word is only revealed once the next one has begun. */
 const hzWords=i=>AY[i].ar.split(" ");
@@ -5039,8 +5036,8 @@ function hzHTML(i){const st=HZ.st[i]||[];return hzWords(i).map((w,k)=>{const x=s
 function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.querySelector(`#fa${i} .hw[data-w="${k}"]`);
   if(el){el.className="hw rev "+c;el.title=n||""}hzScore()}
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
-  $("hzScore").textContent=ok+bad+mb?`${ok} correct · ${bad} mistake${bad===1?"":"s"}${mb?` · ${mb} unsure`:""}`:""}
-function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
+  $("hzSumT").textContent=`${ok} of ${ok+bad+mb} right`;$("hzScore").textContent=bad+mb?[bad?bad+(bad===1?" needs work":" need work"):"",mb?mb+" unsure":""].filter(Boolean).join(" · "):ok?"Mā shāʾ Allāh":"";$("hzFix").hidden=!(bad+mb);chkTip("hz",bad+mb,ok+bad+mb)}
+function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null);rcUpd()}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hzFrom").max=AY.length;
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});rdUpd()}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
@@ -5058,7 +5055,7 @@ function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.r
 setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");renderFull();rdUpd()}
-function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
+function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap Recite and say it from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> or tap Start here on any āyah.`)}
 async function hzStart(){
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
   const push=d=>{if(!HZ.rec)return;const rms=recAdd(HZ,d,"hzLvl");
@@ -5070,8 +5067,8 @@ async function hzStart(){
   if(HZ.st[HZ.ay]&&HZ.st[HZ.ay].some(x=>x&&x.c==="pend")){HZ.st[HZ.ay]=[];renderFull()}
   // one recording holds up to 10 āyāt or about 60 words (at least one āyah)
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
-  HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");rdUpd();$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
-  hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
+  HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");rdUpd();$("hzMic").setAttribute("aria-label","Stop");
+  hzState(`Following you · āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap Stop when you finish."+micWarn());
   hzFocus();recLoop(HZ,hzTick,250);
 }
 function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -5103,8 +5100,8 @@ async function hzTick(final){recDiag(HZ,$("hzDiag"));
     HZ.ay++;HZ.w=0;
     if(HZ.ay>=AY.length){hzEnding("Surah complete — checking your recitation…");return}
     if(HZ.ay>HZ.limitAy){HZ.hitLimit=true;hzEnding(`That’s ${HZ.ay-HZ.sessFrom} āyāt for one recording — checking them now.`);return}
-    hzState(`Listening — āyah ${HZ.ay+1}`,"Keep going — don’t repeat words that haven’t appeared yet. Your recitation is checked when you tap ■.");hzFocus()}
-  else if(take===0&&dur>22){HZ.cut=Math.max(HZ.cut,HZ.len-16000*6);hzState(`Listening — āyah ${HZ.ay+1}`,"Couldn’t match the last part to the next word. Continue from the next hidden word, or tap 💡 Hint.")}
+    hzState(`Following you · āyah ${HZ.ay+1}`,"Keep going — don’t repeat words that haven’t appeared yet. Your recitation is checked when you tap Stop.");hzFocus()}
+  else if(take===0&&dur>22){HZ.cut=Math.max(HZ.cut,HZ.len-16000*6);hzState(`Following you · āyah ${HZ.ay+1}`,"Couldn’t match the last part to the next word. Continue from the next hidden word, or tap 💡 Hint.")}
 }
 /* was something recited since sample a (≥0.35 s of voice), followed by a pause (≥0.4 s quiet)? On Stop the pause isn't needed. */
 function hzSaidThenPaused(a,final){const F=320,n=Math.floor((HZ.len-a)/F);if(n<25)return false;const e=rmsOf(hzSegRange(a,a+n*F),F,2);
@@ -5121,7 +5118,7 @@ function hzAySpan(ay){const res=HZ.res&&HZ.res[ay];if(!res)return null;const r=r
   if(r.span&&r.span[1]>r.span[0])return [Math.max(0,r.span[0]-0.15),Math.min(d,r.span[1]+0.25)];
   const t=(r.words||[]).filter(w=>w.t).map(w=>w.t);return t.length?[Math.max(0,Math.min(...t.map(x=>x[0]))-0.15),Math.min(d,Math.max(...t.map(x=>x[1]))+0.25)]:null}
 function hzAyBar(ay){if(!(HZ.res&&HZ.res[ay]))return "";
-  return `<div class="hzay row"><button data-hzay="q" data-a="${ay}">▶ Qari — whole āyah</button><button data-hzay="m" data-a="${ay}"${hzAySpan(ay)?"":" disabled"}>▶ You — whole āyah</button><span class="small hzays"></span></div>`}
+  return `<div class="hzay row"><button data-hzay="q" data-a="${ay}">▶ Qari</button><button data-hzay="m" data-a="${ay}"${hzAySpan(ay)?"":" disabled"}>▶ Me</button><span class="small hzays"></span></div>`}
 function hzAyDraw(ay){const el=$("fa"+ay);if(!el)return;const old=el.querySelector(".hzay");if(old)old.remove();const p=el.querySelector(".hzar");p&&p.insertAdjacentHTML("afterend",hzAyBar(ay))}
 let hzAyOn=null;
 function hzAyStop(){if(hzAyOn){hzAyOn.classList.remove("on");ldOff(hzAyOn);hzAyOn.textContent=hzAyOn.dataset.lbl;hzAyOn=null}}
@@ -5141,7 +5138,7 @@ function hzMark(ay,r){hzAyDraw(ay);const n=r&&r.words&&r.words.length?r.words.le
   if(r&&r.words){const el=$("fa"+ay);if(el)el.dataset.score=r.score}
 }
 function hzSegRange(a,b){return recPart(HZ,a,b)}
-function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");rdUpd();$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
+function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");rdUpd();$("hzMic").setAttribute("aria-label","Start reciting");
   if(was&&!silent){hzState("Finishing…");const fin=()=>HZ.busy?setTimeout(fin,250):hzTick(true).then(()=>hzJudgeAll());fin()}}
 function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
@@ -5157,10 +5154,10 @@ function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);i
 /* after Stop: the whole recording is checked in one pass (see judge_many) */
 async function hzJudgeAll(){
   const first=HZ.sessFrom,full=HZ.ay-1,partial=HZ.ay<AY.length?HZ.w:0,last=full;
-  const nextMsg=()=>{if(HZ.ay<AY.length){HZ.next=HZ.ay;hzState(`Checked — continue from āyah ${HZ.ay+1}`,`Tap 🎙 to recite the next part${HZ.w?" (start this āyah again from its beginning)":""}.`);$("hzFrom")&&($("hzFrom").value=HZ.ay+1);if(HZ.hitLimit){HZ.hitLimit=false;hzAskContinue(first)}}
+  const nextMsg=()=>{if(HZ.ay<AY.length){HZ.next=HZ.ay;hzState(`Checked — continue from āyah ${HZ.ay+1}`,`Tap Recite to recite the next part${HZ.w?" (start this āyah again from its beginning)":""}.`);$("hzFrom")&&($("hzFrom").value=HZ.ay+1);if(HZ.hitLimit){HZ.hitLimit=false;hzAskContinue(first)}}
     else hzState("Surah complete — mā shāʾ Allāh!","Tap a word to hear the qari and yourself. Tap ↺ to practise again.")};
-  if(last<first&&!partial){HZ.finMsg=null;if(HZ.ay===first&&!HZ.w){hzState("Nothing was heard","No words were recognised, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again."+micWarn());return}nextMsg();return}
-  const pcm=hzSegRange(0,HZ.len);if(DEVM&&pcm.length>=16000*0.6)devSess(pcm,first,last,partial);if(pcm.length<16000*0.6){hzState("Recording too short","Nothing to check — tap 🎙 and recite again."+micWarn());return}
+  if(last<first&&!partial){HZ.finMsg=null;if(HZ.ay===first&&!HZ.w){hzState("Nothing was heard","No words were recognised, so there are no results. Hold the phone closer, recite a little louder, and tap Recite to try again."+micWarn());return}nextMsg();return}
+  const pcm=hzSegRange(0,HZ.len);if(DEVM&&pcm.length>=16000*0.6)devSess(pcm,first,last,partial);if(pcm.length<16000*0.6){hzState("Recording too short","Nothing to check — tap Recite and recite again."+micWarn());return}
   HZ.lastRun={pcm,first,last,partial,surah:SUR};
   await hzRunJudge(HZ.lastRun,false,nextMsg)}
 /* run the final check on a saved recording. A re-check runs it again over the whole recording with the Checker / Passes now chosen. */
@@ -5172,14 +5169,14 @@ async function hzRunJudge(run,recheck,nextMsg){
   hzState(lbl,"This takes a few seconds.");HZ.finMsg=null;HZ.judgingAll=true;
   let res;try{if(!window.__hzJudgeMany)await engineReady();res=window.__hzJudgeMany?await window.__hzJudgeMany(run.surah,first+1,last+1,partial):await ask({type:"judgeMany",surah:run.surah,first:first+1,last:last+1,partial,audio:pcm.slice(),strict:$("strict").checked,passes})}
   catch(e){jovHide();HZ.judgingAll=false;
-    if(CHKRUN.stopped){hzState("Check stopped","Your recording is kept. Change Checker or Passes above and tap ↻ Re-check last recording, or tap 🎙 to record again.");return}
-    hzState("Couldn't check this recording",recheck?"Tap ↻ Re-check last recording to try again.":"Tap 🎙 to try again from āyah "+(first+1)+".");return}
+    if(CHKRUN.stopped){hzState("Check stopped","Your recording is kept. Change the checker in Recite settings and tap Check again, or tap Recite to record again.");return}
+    hzState("Couldn't check this recording",recheck?"Tap Check again to try again.":"Tap Recite to try again from āyah "+(first+1)+".");return}
   jovHide();HZ.judgingAll=false;HZ.res=HZ.res||{};
-  if(!res.some(r=>r.words&&r.words.length)){if(!recheck)HZ.next=first;hzState("Couldn’t hear a clear recitation","Nothing could be checked, so there are no results. Hold the phone closer, recite a little louder, and tap 🎙 to try again from āyah "+(first+1)+"."+micWarn());return}
+  if(!res.some(r=>r.words&&r.words.length)){if(!recheck)HZ.next=first;hzState("Couldn’t hear a clear recitation","Nothing could be checked, so there are no results. Hold the phone closer, recite a little louder, and tap Recite to try again from āyah "+(first+1)+"."+micWarn());return}
   for(const r of res){const ay=r.ayah-1;HZ.res[ay]={pcm,r};hzMark(ay,r);rvHear(run.surah,r.ayah,r.words,!!partial&&ay>last)}
   const sc=hzSc(res),was=HZ.lastSc;HZ.lastSc={s:sc,cfg:hzCfg()};
   if(recheck){document.querySelectorAll(".hzdet").forEach(x=>x.remove());hzScore();
-    hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change Checker or Passes above and tap ↻ to compare again.":"Change Checker or Passes above and tap ↻ to compare again.");return}
+    hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change the checker in Recite settings and tap ↻ to compare again.":"Change the checker in Recite settings and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
   if(DEVM)devSnap();nextMsg()}
 $("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
@@ -5203,9 +5200,7 @@ function hzDetail(ay,k){drillCancel();const res=HZ.res&&HZ.res[ay],w=res&&res.r&
   if(!w){box.innerHTML=`<b>${escH(hzWords(ay)[k])}</b><p class="small">Not checked yet — this āyah is checked as a whole when you finish it.</p>`;return}
   const notes=(w.notes||[]).map(n=>`<li>${escH(n)}</li>`).join(""),madd=(w.madd||[]).map(m=>`<li><b>${escH(m.name)}</b>: held ${escH(m.heard)} count${m.heard==1?"":"s"}</li>`).join("");
   const cmp=sndCmp(w);
-  box.innerHTML=`<div class="hzdh"><b dir="rtl">${escH(w.word)}</b> <span class="small hzst">${w.ok?"✓ correct":"needs attention"}</span><button class="x" data-hzx aria-label="Close">✕</button></div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin:6px 0">${cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)}${w.ok?"":`<button data-hzd="1" data-a="${ay}" data-w="${k}">🎯 Practise this word</button>`}</div>
-    <div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div><div class="hzold">${notes||madd?`<ul class="small" style="margin:6px 0 0;padding-left:18px">${notes}${madd}</ul>`:""}${cmp}</div>`}
+  box.innerHTML=rcDetail(w,{x:1,notes:notes+madd,cmp,btns:cmpBtns("hzp",`data-a="${ay}" data-w="${k}"`,w.t)+(w.ok?"":`<button class="lkgo" data-hzd="1" data-a="${ay}" data-w="${k}">Practise word</button>`)})+`<div class="small hzpq"></div><div class="small hzdrill" aria-live="polite"></div>`}
 /* ===== practise one failed word: tap 🎯, say it together with the word before and after, tap ■ — it is judged on its own short stretch ===== */
 async function clipRec(){const X={chunks:[],len:0},mic=await recOpen(d=>{X.chunks.push(d);X.len+=d.length});return {stop(){mic.close();return recPart(X,0)}}}
 let DRILL=null;
@@ -5256,38 +5251,47 @@ $("fullList").addEventListener("click",e=>{
 const PT={on:false,rec:false,busy:false,toks:[],A:0,w:0,n:0,st:{},res:null,chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,gap:1500,mode:store.get("pt-mode")||"read",card:null,lvl:0,rate:16000};
 const PT_RE=/[ء-يٱ]/,PT_MAX=60;
 function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
-  s.innerHTML=`<div class="ptbox"><div class="pthead"><b id="ptTitle">Practise</b><button id="ptClose" aria-label="Close">✕</button></div>
-  <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
-  <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
-  <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
-  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div><div id="ptMe"></div>
-  <div class="chkctl">${chkCtlHTML("pt")}</div>
-  <div id="ptDet"></div>
-  <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
+  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button></header>
+  <div class="vt" role="group" aria-label="Practice mode"><button data-pm="read" aria-pressed="true">Read along</button><button data-pm="mem" aria-pressed="false">From memory</button></div>
+  <div class="lkbox ptcard"><div class="pthead"><b id="ptScore"></b><span class="small" id="ptTip"></span></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
+   <div class="wave"><i id="ptLvl"></i>${"<i></i>".repeat(10)}</div><b id="ptState" aria-live="polite">Ready</b><div class="small" id="ptHint"></div></div>
+  <div data-chktip="pt"></div><div id="ptDet"></div>
+  <div class="ptpass"><b>How to check</b><div><button type="button" data-ptp="1">Once, fast</button><button type="button" data-ptp="2">Twice, surer</button></div></div>
+  <div class="ptbtns"><button type="button" class="lksec" id="ptListen">${icn("play")} Listen first</button><button type="button" class="lksec" id="ptPeek">Hint</button><button type="button" class="lksec" id="ptRe" data-chkre="pt">Check again</button><button type="button" class="lkgo" id="ptMic" aria-label="Start reciting"></button></div>
+  <button type="button" class="bm" id="ptAgain">↺ From the first word</button>
+  ${chkTag("pt")}
+  <p class="small ptnote">The words turn green as you say them. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
+  <div class="ptaid">${(document.querySelector("details[data-tn]")||{outerHTML:""}).outerHTML}</div><div id="ptMe"></div></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};
-function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
+function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h;ptLook()}
+/* what stands on the page follows what is going on: "" ready, rec = listening, res = the result (owner's drawing, 2026-12-26) */
+function ptLook(){const s=$("ptSheet");if(!s)return;const st=PT.rec?"rec":PT.res?"res":"",mem=PT.mode==="mem";s.dataset.st=st;
+  $("ptScore").textContent=st==="res"?PT.score||"":mem?"Say it from memory":"Read it aloud";$("ptTip").textContent=st==="res"?"Tap a word":st?"":mem?"Hint shows a word":"Tap a word to start there";
+  $("ptMic").innerHTML=st==="rec"?icn("stop")+" Stop":icn("mic")+(st==="res"?" Again":" Recite");$("ptAgain").hidden=!(PT.A||PT.res)||PT.rec;
+  pressed(s.querySelectorAll("[data-ptp]"),b=>+b.dataset.ptp===chkPasses())}
+function ptGear(){chkSheet("pt")}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
   pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
-function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";$("ptMe").replaceChildren();ptRender();
-  ptState("Ready",`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"}${PT.A?` from word ${PT.A+1}`:""} — words are marked as you say them.`)}
+function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;PT.score="";$("ptDet").innerHTML="";document.querySelector('[data-chktip="pt"]').innerHTML="";$("ptMe").replaceChildren();ptRender();
+  ptState(PT.A?`From word ${PT.A+1}`:"Ready","")}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
-  const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
-function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
+  const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
+function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton")}
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
-  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
-  ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
+  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").setAttribute("aria-label","Stop");
+  ptState(`Listening… 0 of ${PT.n} words`,"Go on without repeating a word."+micWarn());ptCursor();
   recLoop(PT,ptTick,1500)}
 async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
@@ -5300,17 +5304,17 @@ async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
   for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("practise",(performance.now()-PT.t0)/1000-(PT.cut/16000+w.t[1]))}ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
   if(take>0&&lastEnd!=null)PT.cut+=Math.round(recNext(W,take,start+take>=PT.n,r,lastEnd,dur)*16000);
-  if(take>0)PT.w+=take;ptCursor();
+  if(take>0){PT.w+=take;$("ptState").textContent=`Listening… ${PT.w} of ${PT.n} words`}ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
-  else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
+  else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap Hint.")}}
 function ptRelease(){recStop(PT);
-  const m=$("ptMic");if(m){m.classList.remove("live");m.textContent="🎙";m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
+  const m=$("ptMic");if(m){m.classList.remove("live");m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
 async function ptStop(silent){
   if(!PT.rec){if(silent){PT.busy=false}return}
   ptRelease();if(silent){PT.chunks=[];PT.len=0;return}
   ptState("Finishing…","");const t0=performance.now();while(PT.busy&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,100));
   await ptTick(true);while(PT.busy&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,100));
-  const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap 🎙 and try again.");ptRender();return}
+  const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap Recite and try again.");ptRender();return}
   const audio=trim(recPart(PT,0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
   if(audio.length<4800){ptState("Couldn't check","No recitation heard. Hold the phone closer and try again.");return}
   await ptRun(text,audio,PT.A,n,false)}
@@ -5324,11 +5328,11 @@ async function ptRun(text,keep,A,n,re){
     r.words.forEach((w,k)=>ptSet(PT.A+k,w.ok===null?"skip":w.ok?"ok":"bad"));
     const j=r.words.filter(w=>w.ok!==null),ok=j.filter(w=>w.ok).length,cfg=(chkQ()==="high"?"High":"Standard"),was=PT.lastSc;PT.lastSc={ok,n:j.length,cfg};
     $("ptMe").replaceChildren();meRow($("ptMe"),keep,r.all);
-    $("ptScore").textContent=`${ok} of ${j.length} words right`;
+    PT.score=`${ok} of ${j.length} words right`;chkTip("pt",j.length-ok,j.length);ptLook();
     ptState(re?`Re-checked · ${cfg}: ${ok} of ${j.length} words right`:(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`),
-      re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change Checker or Passes and tap ↻ to compare.`:"Change Checker or Passes and tap ↻ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
+      re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change the checker in ⚙ to compare.`:"Change the checker in ⚙ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
     const bad=r.words.findIndex(w=>w.ok===false);if(bad>=0)ptDetail(PT.A+bad)}
-  catch(e){if(CHKRUN.stopped)ptState("Check stopped","Your recording is kept. Change Checker or Passes and tap ↻ Re-check last recording, or tap 🎙 to record again.");else ptState("Couldn't check",String(e.message||e))}
+  catch(e){if(CHKRUN.stopped)ptState("Check stopped","Your recording is kept. Change the checker in ⚙ and tap Check again, or tap Again to record again.");else ptState("Couldn't check",String(e.message||e))}
   finally{jovHide()}}
 /* read just one word aloud with the same voice the cards use (natural voice if chosen, else the phone's) */
 function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
@@ -5343,23 +5347,24 @@ function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.tok
     drillNote(st,mid,sub,i,i0,i1);return drillHeard(mid,r.all)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
-  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=sndCmp(w);
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><div class="hzold"><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}</div><div class="small" id="ptPq"></div></div>`}
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  $("ptDet").innerHTML=`<div class="ptdet">${rcDetail(w,{notes,cmp:sndCmp(w),btns:`<button data-ptsay="${i}">🔊 Hear it</button><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ Me</button>${w.ok?"":`<button class="lkgo" data-ptd="${i}">Practise word</button>`}`})}<div class="small" id="ptDr" aria-live="polite"></div><div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
-  if(e.target===s){if(!PT.rec)ptClose();return}
+  if(e.target.closest("#ptGear")){if(!PT.rec)ptGear();return}
+  const pp=e.target.closest("[data-ptp]");if(pp){store.set("chk-passes",pp.dataset.ptp);document.querySelectorAll(".chkP").forEach(x=>x.value=pp.dataset.ptp);ptLook();return}
   if(e.target.closest("#ptClose")){ptClose();return}
 
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
-  if(e.target.closest("#ptAgain")){ptReset(PT.A);return}
+  if(e.target.closest("#ptAgain")){ptReset(0);return}
   if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
   const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
   if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
-  const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("Start from word "+(i+1),`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"} from here.`)}});
+  const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("From word "+(i+1),"")}});
 addEventListener("hashchange",()=>{if(PT.on)ptClose()});
 /* previous / next āyah under the recitation section */
 function nextSurah(d){const a=[...AVAIL].sort((x,y)=>x-y),k=a.indexOf(SUR)+d;return a[k]}
@@ -5397,10 +5402,10 @@ tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow(
 tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){const all=card==="all";if(all)card=null;else if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  csBind(csOpen(all?"Reader settings":"Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+(all?"":csRow("Audio without internet",qdBtn(SUR)))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
+  const el=csOpen(all?"Reader settings":"Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+(all?"":csRow("Audio without internet",qdBtn(SUR)))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
     +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
     +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Keep “Tajweed in this āyah” open under each āyah"):"")
-    +fsRow("tr","Transliteration &amp; translation size")),{card})}
+    +fsRow("tr","Transliteration &amp; translation size")+`<p class="lklab">When you recite</p>${chkCtlHTML("")}${chkTag(fv?"hz":"ay")}`);csBind(el,{card});chkVals(el)}
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
 function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
@@ -5448,10 +5453,10 @@ function rdUpd(){let v;try{v=view+HZ.on}catch(e){return}   /* called once before
   const B=$("rdBar");B.dataset.v=view;$("surahView").dataset.v=view;const bl=$("blindT").checked;
   $("blindL").innerHTML=icn(bl?"eye":"eyeoff")+`<b>${bl?"Show text":"Hide text"}</b>`;
   $("hifzB").innerHTML=icn(HZ.on?"eye":"eyeoff")+`<b>${HZ.on?"Show text":"Hide text"}</b>`;
-  $("rdRec").innerHTML=(HZ.rec?"■":icn("mic"))+`<b>${HZ.rec?"Stop":"Recite"}</b>`;$("rdRec").classList.toggle("live",!!HZ.rec)}
+  $("rdRec").classList.toggle("live",!!HZ.rec);rcUpd()}
 $("blindT").addEventListener("change",rdUpd);
 $("rdRec").addEventListener("click",()=>{if(!HZ.on){hzVis(false);hzEnter()}$("hzMic").click()});
-$("mic").addEventListener("click",()=>{if(!live)document.querySelector(".recite").scrollIntoView({behavior:"smooth",block:"center"})},true);
+$("mic").addEventListener("click",()=>{if(!live)$("card").scrollIntoView({behavior:"smooth",block:"start"})},true);
 /* sections as buttons (Full sūrah) */
 function secChips(){const ss=sectionsOf(SUR),on=view==="full"?fullRange()[2]:secOf(cur),C=$("secChips");
   C.innerHTML=ss.length<2?"":ss.map(([a,b],k)=>`<button type="button" data-k="${k}" aria-pressed="${k===on}">${k+1} · āyāt ${a}–${b}</button>`).join("");
@@ -5490,7 +5495,7 @@ function ayPic(i){const c=$("card").cloneNode(true),q=id=>c.querySelector("#"+id
   q("num").textContent=i+1;q("numBest").textContent=best[i]!=null?`· best ${best[i]}%`:"";q("acT").textContent=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;q("bmB").innerHTML=bmk(isBM(SUR,i+1));
   q("ar").innerHTML=arHTML(i);q("mkTop").innerHTML=mk(MK.top);q("mkEnd").innerHTML=mk(MK.end);q("tr").innerHTML=fmt(a.tr);q("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";
   q("en").textContent=t;q("trSrc").textContent=src;q("bism").textContent=i===0&&SUR!==1&&SUR!==9?(SCRIPT==="ipk"?IPK_BISM:BISM):"";q("tfsCard").innerHTML=tfHTML(i);q("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
-  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("notePanel").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
+  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("notePanel").remove();q("rcBox").remove();q("res").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
   c.querySelectorAll("audio,select,textarea,.acn>:not(summary)").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>x.open=false);c.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));c.querySelectorAll("[id]").forEach(x=>{x.classList.add("i-"+x.id);x.removeAttribute("id")});return c.innerHTML}
 const ayMid=()=>{AYR.scrollLeft=AYW.offsetLeft-AYR.offsetLeft-(AYR.clientWidth-AYW.offsetWidth)/2};
 const ayKey=i=>[SUR,SCRIPT,COLOURS,LANG,TZON,$("rec").value,best[i],isBM(SUR,i+1),getNote(SUR,i+1),khBtn(gid(SUR,i+1),""),trText(i).join()].join("|");
@@ -5522,6 +5527,53 @@ function ayNear(){if(view!=="ayah"||!AY)return;const k=SUR+":"+cur,moved=k!==AYR
  /* a button outside the cards is pressed before the card has settled: settle first, so it acts on the āyah that is seen */
  document.addEventListener("pointerdown",e=>{if(AYR_mv&&!AYR.contains(e.target)){held=false;settle()}},true);
  let w=0;new ResizeObserver(()=>{if(AYR.clientWidth!==w){w=AYR.clientWidth;if(w){AYR.style.setProperty("--rt",Math.round(AYR.getBoundingClientRect().top+scrollY)+"px");ayNear();ayMid()}}}).observe(AYR)}
+/* the checker's own settings and hints, ONE copy for Āyah by āyah ("ay"), Full sūrah ("hz") and the duʿāʾ sheet ("pt") (owner, 2026-12-26) */
+/* the tag that stands beside every recite button and opens the sheet */
+const chkTag=k=>`<button type="button" class="chktag" data-chkx="${k}">🧪 Experimental <span aria-hidden="true">ⓘ</span></button>`;
+/* checker (model), passes and what "experimental" means; el = also right for a sheet that only shows the two choices */
+function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}
+function chkSheet(k){const el=csOpen("Recitation checker",`<div class="chkctl">${chkCtlHTML(k)}</div><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
+  chkVals(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
+/* many words marked wrong: more often the checker's hearing than the reciter, so offer the surer ways it has not used yet */
+function chkTip(k,bad,n){const one=chkPasses()===1,std=chkQ()==="std",box=document.querySelector(`[data-chktip="${k}"]`);if(!box)return;
+  box.innerHTML=bad>1&&bad/n>=.3&&(one||std)?`<div class="chktip"><b>Many words marked wrong?</b><p>The checker may have misheard you. Check the same recording in a surer way:</p><div>${one?`<button type="button" data-chkgo="2" data-k="${k}">Check twice</button>`:""}${std?`<button type="button" data-chkgo="high" data-k="${k}">High accuracy<small>slower · 83 MB, once</small></button>`:""}</div></div>`:""}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-chkx]");if(t){if(!PT.rec&&!HZ.rec&&!live)chkSheet(t.dataset.chkx);return}
+  const g=e.target.closest("[data-chkgo]");if(!g||CHKRUN.on)return;
+  if(g.dataset.chkgo==="2"){store.set("chk-passes","2")}else chkSet("high");chkVals(document);ptLook();const f=CHKRE[g.dataset.k];f&&f()});
+document.querySelectorAll("[data-chktag]").forEach(d=>d.innerHTML=chkTag(d.dataset.chktag));
+/* WHAT STANDS ON THE SCREEN WHILE ONE RECITES (owner's drawing, 2026-12-26; look: css/practise.css), the same way in Āyah by āyah and Full sūrah.
+   rcUpd() writes the state on #surahView[data-rc]: "" = reading · hide = text hidden, ready to recite · rec = listening · res = the result.
+   The bottom row follows it; every button there is the real one or a second button for something that exists. The duʿāʾ sheet has its own ptLook(). */
+const RC={t0:0,tm:0};
+function rcState(){if(view==="full")return !HZ.on?"":HZ.rec?"rec":Object.keys(HZ.res||{}).length?"res":"hide";if(view!=="ayah")return "";
+  return live?"rec":$("res").style.display==="block"?"res":$("blindT").checked?"hide":""}
+function rcUpd(){let s;try{RC.tm;s=rcState()}catch(e){return}   /* asked once before everything exists, while the app starts */
+  $("surahView").dataset.rc=s;const T=t=>`<small class="rct">${t}</small>`,full=view==="full";
+  const big=(n,t,sub)=>`<span>${icn(n)}${t}</span>${T(sub)}`,plain=icn("mic")+"<b>Recite</b>",time=rcTime();
+  const m=s==="rec"?big("stop","Stop",time):s==="res"?big("mic","Again",full?`from āyah ${Math.min(AY.length,(HZ.next||0)+1)}`:"this āyah"):s==="hide"?big("mic","Recite",full?(HZ.on&&$("hzShow").checked?"read from the text":"checks word by word"):"checks after you stop"):plain;
+  $(full?"rdRec":"mic").innerHTML=m;$(full?"mic":"rdRec").innerHTML=plain;
+  clearInterval(RC.tm);if(s==="rec")RC.tm=setInterval(()=>{const e=$(full?"rdRec":"mic").querySelector(".rct");if(e)e.textContent=rcTime()},500)}
+function rcTime(){const t=view==="full"?HZ.t0:RC.t0,x=Math.max(0,(performance.now()-(t||performance.now()))/1000);return Math.floor(x/60)+":"+String(Math.floor(x%60)).padStart(2,"0")}
+/* one checked word: what is wrong with it, and what one can do. x = with a close button; .hzold is taken away after “Practise word” */
+function rcDetail(w,{x,notes,cmp,btns}){const c=w.ok?"ok":w.maybe?"maybe":"bad";
+  return `<div class="rcdh"><span class="rcw" lang="ar" dir="rtl">${escH(w.word)}</span><div><b class="hzst ${c}">${w.ok?"✓ Right":w.maybe?"Unsure":"Needs work"}</b><div class="hzold"><ul>${notes||(w.ok?"<li>No mistake found.</li>":"<li>It did not match what was expected. Say it again, slowly.</li>")}</ul>${cmp}</div></div>${x?`<button class="x" data-hzx aria-label="Close">✕</button>`:""}</div><div class="rcdb">${btns}</div>`}
+{const b=(id,n,t,f)=>{$(id).innerHTML=icn(n)+`<b>${t}</b>`;if(f)$(id).addEventListener("click",f)};
+ b("rcCancel","redo","Cancel",()=>{if(!live)return;mr.onstop=()=>stream.getTracks().forEach(t=>t.stop());stopRec();state("Ready","")});
+ b("rcHint","eye","Hint",()=>$("ar").click());
+ /* on to the next āyah: hidden again, ready to recite */
+ for(const [id,n,t,d] of[["rcPrev","left","Before",-1],["rcNext","right","Next",1]])b(id,n,t,()=>{const s=SUR;goAyah(d);if(SUR===s)blind(true)});
+ b("hcHint","eye","Hint",()=>$("hzHintB").click());b("hcHide","eyeoff","Hide again",()=>$("hzReset").click());b("hcRe","redo","Check again");
+ b("hcCancel","redo","Cancel",()=>{if(!HZ.rec)return;const a=HZ.sessFrom,z=HZ.ay;hzStop(true);for(let i=a;i<=z;i++)if((HZ.st[i]||[]).some(x=>x&&x.c==="pend"))HZ.st[i]=[];HZ.next=a;renderFull();hzScore();hzState("Hifz practice")});
+ $("rcCancel").firstElementChild.outerHTML=$("hcCancel").firstElementChild.outerHTML="<span aria-hidden='true'>✕</span>";
+ /* Practise it: the first word that needs work, open */
+ $("hzFix").addEventListener("click",()=>{const w=document.querySelector("#fullList .hw.bad,#fullList .hw.maybe");if(w){hzDetail(+w.dataset.a,+w.dataset.w);w.scrollIntoView({behavior:"smooth",block:"center"})}});
+ /* the whole āyah: the qari, or one's own recording */
+ $("res").addEventListener("click",async e=>{const k=e.target.closest("[data-rcall]");if(!k)return;
+   if(k.dataset.rcall==="m"){if(lastPCM){stopAll();await playBuf(pcmBuf(lastPCM),0,lastPCM.length/16000)}return}
+   stopAll();ldOn(k);playClip(au,cpUrls(SUR,cur+1),{started:()=>ldOff(k),done:()=>{},fail:x=>{ldOff(k);audNote(audFail(x))}})});
+ /* the small Listen button says Stop while something plays (its words are set in several places) */
+ for(const id of["playB","fullPlay"]){const f=()=>$(id).toggleAttribute("data-on",/■|⏹|⏸|Stop|Pause/.test($(id).textContent));new MutationObserver(f).observe($(id),{childList:true,characterData:true,subtree:true});f()}
+ new MutationObserver(rcUpd).observe($("res"),{attributes:true,attributeFilter:["style"]});rcUpd()}
 /* bookmarks, collections, sections */
 function renderChips(){
   $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Āyāt &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;

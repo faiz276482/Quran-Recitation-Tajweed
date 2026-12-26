@@ -4,7 +4,7 @@ T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(T); MAP =
 # --page <name>: every script that opens that page
 PAGES = {
  "home": r"#home|hmCfg|homeWidgets", "quran-list": r"#quran\b(?!-)|renderList|rchip", "ayah": r"#surah-|#playB", "full-surah": r"data-v=.?.?full|setView\(.full|#fullPlay|\"full\"", "mushaf": r"mus(View|Book|Play|page|Mark)|\"mus\"|#page-",
- "tajweed-checker": r"engineReady|#mic\b|hzMic|ptStart|ptcheck|winCheck|drill", "hadith": r"#hadith(?!-search)", "hadith-search": r"#hadith-search|hss", "quran-search": r"#quran-search|qss",
+ "tajweed-checker": r"engineReady|#mic\b|#rdRec|#ptMic|ptStart|ptcheck|winCheck|drill|chkTip", "swipe-cards": r"\.rail|ayRail", "theme": r"thSwitch|data-th|prefers-color|color_scheme", "hadith": r"#hadith(?!-search)", "hadith-search": r"#hadith-search|hss", "quran-search": r"#quran-search|qss",
  "dua": r"#dua", "namaz": r"#namaz", "attendance": r"namaz-att|nz-att|pwBox", "mosque-finder": r"mosque-finder|mf-", "jamaat-times": r"__JT|jtSheet", "collections": r"collections|cpStart", "bookmarks": r"#bookmarks|dua-fav|mus-bm",
  "tasbih": r"#tasbih", "calendars": r"#hijri|ramadan-calendar|ramguide", "zakat": r"#zakat|zk2", "qibla": r"#qibla", "storage": r"#storage", "khatm": r"#khatm|khBox|khMark", "hifz-plan": r"hifz-plan|hifz-rev",
  "audio": r"playClip|floatP|#playB|__urls|qari", "settings": r"csSheet|csAudio", "offline-backup": r"offHadith|offQuran|backup|bkinfo", "reminders": r"nt-cfg|ntPlan|ntCard", "routes": r"rbPill|reflink|toolView"}
@@ -61,10 +61,19 @@ def write(cov, startup):
     with open(MAP, "w", encoding="utf8") as o:
         o.write('{"files":{\n' + ",\n".join(json.dumps(f) + ":" + json.dumps(F[f], ensure_ascii=False, separators=(",", ":")) for f in sorted(F)) + "\n},\n\"startup\":" + json.dumps(sorted(startup), ensure_ascii=False, separators=(",", ":")) + "}\n")
     draw(F)
+def merge(cov, startup):
+    """measure some tests again and leave the others as they were"""
+    M = json.load(open(MAP, encoding="utf8")); mine = {num(t) for t in cov}; old = {}
+    for f, d in M["files"].items():
+        if f.startswith("js/") and not os.path.exists(os.path.join(ROOT, "src", f)): continue
+        for n, L in d.items():
+            for t in L:
+                if t not in mine: old.setdefault(f"t{t}", []).append(f + "|" + n)
+    write({**old, **cov}, startup | set(M.get("startup", [])))
 def draw(F):
     P = {p: page(p) for p in PAGES}; few = lambda L: " ".join(L)
     s = "# Test map\n\nMade by `python3 tests/run_all.py --map`; do not edit.\n\n- Only what a change touched: `python3 tests/run_all.py --touched` (add `--list` to see it without running).\n- One page: `python3 tests/run_all.py --page mushaf`.\n\n## Pages → tests\n\n```mermaid\nmindmap\n  root((Quran Tajweed Reader))\n"
-    G = {"Quran": ["quran-list", "ayah", "full-surah", "mushaf", "quran-search", "khatm", "hifz-plan", "tajweed-checker", "collections", "audio"], "Hadith and duas": ["hadith", "hadith-search", "dua", "bookmarks"], "Prayer": ["namaz", "attendance", "reminders", "mosque-finder", "jamaat-times", "qibla", "tasbih"], "Year": ["calendars", "zakat"], "App": ["home", "settings", "storage", "offline-backup", "routes"]}
+    G = {"Quran": ["quran-list", "ayah", "full-surah", "mushaf", "quran-search", "khatm", "hifz-plan", "tajweed-checker", "swipe-cards", "collections", "audio"], "Hadith and duas": ["hadith", "hadith-search", "dua", "bookmarks"], "Prayer": ["namaz", "attendance", "reminders", "mosque-finder", "jamaat-times", "qibla", "tasbih"], "Year": ["calendars", "zakat"], "App": ["home", "settings", "theme", "storage", "offline-backup", "routes"]}
     for a, L in G.items():
         s += f"    {a}\n" + "".join(f"      {p}\n        {len(P[p])} tests\n" for p in L)
     s += "```\n\n| Page (`--page`) | Tests |\n|---|---|\n" + "".join(f"| {p} | {few(P[p])} |\n" for p in PAGES)

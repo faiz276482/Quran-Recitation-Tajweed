@@ -9,7 +9,7 @@ function ayPic(i){const c=$("card").cloneNode(true),q=id=>c.querySelector("#"+id
   q("num").textContent=i+1;q("numBest").textContent=best[i]!=null?`· best ${best[i]}%`:"";q("acT").textContent=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;q("bmB").innerHTML=bmk(isBM(SUR,i+1));
   q("ar").innerHTML=arHTML(i);q("mkTop").innerHTML=mk(MK.top);q("mkEnd").innerHTML=mk(MK.end);q("tr").innerHTML=fmt(a.tr);q("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";
   q("en").textContent=t;q("trSrc").textContent=src;q("bism").textContent=i===0&&SUR!==1&&SUR!==9?(SCRIPT==="ipk"?IPK_BISM:BISM):"";q("tfsCard").innerHTML=tfHTML(i);q("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
-  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("notePanel").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
+  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("notePanel").remove();q("rcBox").remove();q("res").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
   c.querySelectorAll("audio,select,textarea,.acn>:not(summary)").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>x.open=false);c.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));c.querySelectorAll("[id]").forEach(x=>{x.classList.add("i-"+x.id);x.removeAttribute("id")});return c.innerHTML}
 const ayMid=()=>{AYR.scrollLeft=AYW.offsetLeft-AYR.offsetLeft-(AYR.clientWidth-AYW.offsetWidth)/2};
 const ayKey=i=>[SUR,SCRIPT,COLOURS,LANG,TZON,$("rec").value,best[i],isBM(SUR,i+1),getNote(SUR,i+1),khBtn(gid(SUR,i+1),""),trText(i).join()].join("|");
