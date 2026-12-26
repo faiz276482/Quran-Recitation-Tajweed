@@ -24,7 +24,7 @@ with sync_playwright() as p:
     ok(pg.locator(".atst b").nth(2).inner_text()=="100%","P prayers are left out of the %")
     pg.locator('#attBody .pwc[data-att="2"]').click(); pg.wait_for_timeout(300)
     ok(pg.locator("#attBody .pwr").nth(2).inner_text()!="P","a tap removes the P")
-    pg.goto(U+"#namaz-after"); pg.wait_for_timeout(2000)
+    pg.goto(U+"#dua-s-after/af_tahlil10"); pg.wait_for_timeout(2000)
     ok(pg.locator('[data-nzc="af_tahlil10"][data-max="10"]').count()==1 and pg.locator('a[href="#tasbih/af_tahlil10/10"]').count()==1,"after-prayer tahlīl has the ×10 counter and the Tasbīḥ link")
     c=pg.locator('[data-nzc="af_tahlil10"]')
     for _ in range(4): c.click(); pg.wait_for_timeout(50)

@@ -16,14 +16,15 @@ function duNow(){const h=new Date().getHours(),id=h>=4&&h<14?"morning":h>=14&&h<
 /* the count button at the foot of a card in the morning and evening adhkār, also when it is said once */
 function duCnt(k,n){const v=nzcGet(k,n);return `<button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button>`}
 function duTick(s){duLoad();document.querySelectorAll(".dsec:not(.cards)>li").forEach((li,i)=>{const k=s.items[i],n=duMax(k,s),v=nzcGet(k);li.classList.toggle("ok",v>=n);const x=li.querySelector(".dx");if(x)x.textContent=v?`${Math.min(v,n)} / ${n}`:n>1?"×"+n:""})}
-/* the cards: every card open, its text filled in when it is next to the one on the screen; the address follows the card */
-function duCards(ol,s,open){const fill=d=>{const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(d.dataset.dk,s.id);refLinks(b)}};
-  const D=[...ol.querySelectorAll("details[data-dk]")];D.forEach(d=>d.open=true);
-  let at=Math.max(0,s.items.indexOf(open));const near=()=>{for(let i=at-1;i<=at+1;i++)if(D[i])fill(D[i])};near();
-  const go=(i,sm)=>{const li=ol.children[i];if(li)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.clientWidth)/2,behavior:sm?"smooth":"instant"})};
-  if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}
+/* swipe cards, shared by the duʿāʾ sections and “The prayer, step by step”: ol.rail > li > details > .dbody. fill(i) = the html of card i, asked for when
+   it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card */
+function railCards(ol,{at,fill,hash}){const L=[...ol.children],near=()=>{for(let i=at-1;i<=at+1;i++){const b=L[i]&&L[i].querySelector(".dbody");if(b&&!b.innerHTML){b.innerHTML=fill(i);refLinks(b)}}};
+  L.forEach(l=>l.firstElementChild.open=true);near();
+  const go=(i,sm)=>{const li=L[i];if(li)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.clientWidth)/2,behavior:sm?"smooth":"instant"})};
   requestAnimationFrame(()=>go(at));setTimeout(()=>{if(ol.isConnected&&!ol.dataset.moved)go(at)},120);let t=0;
-  ol.addEventListener("scroll",()=>{ol.dataset.moved=1;clearTimeout(t);t=setTimeout(()=>{const m=ol.scrollLeft+ol.clientWidth/2;let b=0,bd=1e9;[...ol.children].forEach((li,i)=>{const x=Math.abs(li.offsetLeft-ol.offsetLeft+li.clientWidth/2-m);if(x<bd){bd=x;b=i}});
-    if(b!==at){at=b;near();history.replaceState(null,"",`#dua-s-${s.id}/${encodeURIComponent(s.items[at])}`)}},90)},{passive:true});
+  ol.addEventListener("scroll",()=>{ol.dataset.moved=1;clearTimeout(t);t=setTimeout(()=>{const m=ol.scrollLeft+ol.clientWidth/2;let b=0,bd=1e9;L.forEach((li,i)=>{const x=Math.abs(li.offsetLeft-ol.offsetLeft+li.clientWidth/2-m);if(x<bd){bd=x;b=i}});
+    if(b!==at){at=b;near();history.replaceState(null,"",hash(at))}},90)},{passive:true});
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
+function duCards(ol,s,open){railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`});
+  if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
 document.addEventListener("click",e=>{if(e.target.closest("[data-nzc]"))setTimeout(duSave,0)});

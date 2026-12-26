@@ -1,5 +1,0 @@
-af_ajirni counter max: 7 | link: #tasbih/af_ajirni/7
-af_jannah3 counter max: 3 | link: #tasbih/af_jannah3/3
- | O Allah, I ask You for Paradise. |  | 📤 Share | 🔊 Arabic | 🧠 Practise | 🔊 اردو | 🔊 English | ⚙ Settings |  | ×3 · at-Tirmidhī 2572, Ibn Mājah 4340 · Sahih (Al-Albani); Sahih (Zubair Ali Zai) · ⚠ grades from hadith-api can be wrong (known mistakes) — check: Google ↗ · 🔎 Dorar ↗ · Any time, not fixed to a prayer (at-Tirmidhī 2572: whoever asks Allah for Paradise three times, Paradise says “O Allah, admit him”) — shown here beside the Fajr and Maghrib duʿāʾ. The words are a Companion’s that the Prophet ﷺ approved (Abū Dāwūd 792: ṣaḥīḥ per al-Al
-in After Salah section: True / True
-errors: []

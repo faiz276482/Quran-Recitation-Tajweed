@@ -27,13 +27,14 @@ function nzLoc(){const L=store.get("qibla-loc");return L?[L[0],L[1]]:null}
 const NZ_NAMES=[["fajr","Fajr","الفجر"],["sunrise","Sunrise","الشروق"],["dhuhr","Dhuhr","الظهر"],["asr","ʿAṣr","العصر"],["maghrib","Maghrib","المغرب"],["isha","ʿIshāʾ","العشاء"]];
 function nzHijri(d){const S=nzSet(),x=new Date(d.getTime()+(+S.hijri||0)*864e5);
   try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(x).replace(/ AH$/,"")+" AH"}catch(e){return ""}}
-function renderNamaz(){const v=$("namazView");clearInterval(NZ.timer);
-  v.innerHTML=`${lkHead("Namaz")}
-  <div class="vt" role="group" aria-label="Namaz" style="margin:6px 0 10px"><button data-nztab="times" aria-pressed="true">🕐 Times</button><button data-nztab="pray" aria-pressed="false"><span class="ico-in"><svg class="ico-sujud" viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 37.5h58" stroke-width="2" opacity=".4"/><path d="M17 27 L37 13" stroke-width="8"/><path d="M37 13 L44 32" stroke-width="7.5"/><path d="M44 32 H59" stroke-width="6"/><path d="M19 27 L25 33.5 L14 34" stroke-width="4.5"/></g><circle cx="10.5" cy="30.5" r="5.5" fill="currentColor"/></svg></span> How to pray</button><button data-nztab="after" aria-pressed="false">📿 After prayer</button><button data-nztab="att" aria-pressed="false">✅ Attendance</button></div>
-  ${lkRow({h:"#dua-s-prayers",e:"🕌",t:"More prayers",s:"12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah…",cls:"lkc"})}
-  ${ntCardHTML()}
-  <div id="nzBody">${ldPage("Loading prayer times…")}</div>`;
-  ntBind();
-  v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>nzTab(b.dataset.nztab));
-  nzTab(NZ.tab||"times")}
-
+const NZ_TABS=[["times","Times"],["pray","How to pray"],["after","After"],["att","Attendance"]];
+/* NZ.tab = the tab, or pray/<step> = the swipe cards of the prayer at that step */
+function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsWith("pray/"),P=nzPlace();clearInterval(NZ.timer);
+  v.innerHTML=st?`${lkHead("The prayer, step by step",{b:"#namaz-pray",bt:"How to pray"})}<div id="nzBody"></div>`
+   :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",x:`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
+  <div class="lkhx"><div class="vt" role="group" aria-label="Namaz">${NZ_TABS.map(([k,l])=>`<button data-nztab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div></div>
+  <div id="nzBody"></div>`;
+  if(st){nzSteps(tab.slice(5));return}
+  $("nzSetB").onclick=()=>nzLoad().then(a=>{NZ.a=a;nzSettings()}).catch(()=>audNote("Couldn’t load the prayer-time calculator. Check your internet."));
+  v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>{NZ.tab=b.dataset.nztab;history.replaceState(null,"",NZ.tab==="times"?"#namaz":"#namaz-"+NZ.tab);renderNamaz()});
+  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{$("nzBody").innerHTML=tab==="pray"?nzPrayHTML():nzAfterHTML();refLinks($("nzBody"))}}

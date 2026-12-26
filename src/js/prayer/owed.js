@@ -17,7 +17,7 @@ function owPick(){const o=owGet(),last=owLast();if(!last)return;
 function owYears(o){const last=owLast();return [...new Set([last,...Object.keys(o.f).map(Number)])].filter(Boolean).sort((a,b)=>a-b)}
 function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0]===day&&x[1][0]===t).length,done=o.log.filter(x=>x[1][0]===t).length,sum=t==="p"?o.p.reduce((a,b)=>a+b,0):Object.values(o.f).reduce((a,b)=>a+b,0),
     foot=`<div class="owf"><span>${sum?`${sum} left`:done?"Nothing left, alḥamdu lillāh":"Nothing noted"}${done?` · ${done} made up${n0?` (${n0} today)`:""}`:""}</span>${done?`<button type="button" class="bm" data-owu="${t}">↶ Undo</button>`:""}</div>`;
-  if(t==="p")return `<details class="panel ow"${ATT.owOpen||sum?" open":""}><summary><b>🕋 Qaḍāʾ prayers to make up</b>${sum?` <span class="small">(${sum})</span>`:""}</summary>
+  if(t==="p")return lkFold({e:"🔁",t:"Qaḍāʾ prayers to make up",s:sum?sum+" left":"Count them down",cls:"ow",at:ATT.owOpen||sum?"open":""},`
     <p class="small">For prayers you <b>slept through or forgot</b>: pray them as soon as you remember (al-Bukhārī 597; Muslim 684), in their order: at the Trench the Prophet ﷺ prayed ʿAṣr after sunset, then Maghrib (al-Bukhārī 596).</p>
     <ul class="owl">${ATT_K.map((_,i)=>owRow("p"+i,NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1],o.p[i])).join("")}</ul>
     ${foot}
@@ -26,11 +26,11 @@ function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0
      <li><b>Repent</b> sincerely, and keep to every prayer from today.</li>
      <li><b>Pray many voluntary prayers.</b> Prayer is the first deed to be reckoned. If the obligatory prayers fall short, Allah tells the angels to look for the servant’s voluntary prayers and to complete them from these (Abū Dāwūd 866; Ibn Mājah 1426: both ṣaḥīḥ). Good deeds wipe out bad deeds (Hūd 11:114).</li>
      <li><b>Start with</b> the twelve rakʿahs of Sunnah a day: a house in Paradise is built for whoever prays them (Muslim 728): 4 before Dhuhr and 2 after, 2 after Maghrib, 2 after ʿIshāʾ, 2 before Fajr (at-Tirmidhī 415). <a class="seclink" href="#dua-s-prayers/sunnah12">All Sunnah prayers →</a></li></ul></div>
-    <p class="small">Prayers of a woman’s period or bleeding after childbirth are <b>not</b> made up (al-Bukhārī 321; Muslim 335).</p></details>`;
+    <p class="small">Prayers of a woman’s period or bleeding after childbirth are <b>not</b> made up (al-Bukhārī 321; Muslim 335).</p>`);
   /* the rulings live in the Ramaḍān guide only (owner, 2026-12-25: no second copy); here are links to its sections */
   const L=(id,t)=>`<a class="seclink" href="#dua-s-ramguide/${id}">${t} →</a>`;
   const Y=owYears(o),R=ramInfo(),late=Y.filter((y,i)=>i<Y.length-1&&o.f[y]>0).length;
-  return `<details class="panel ow"${sum||ATT.owOpen?" open":""}><summary><b>🌙 Missed fasts to make up</b>${sum?` <span class="small">(${sum})</span>`:""}</summary>
+  return lkFold({e:"🌙",t:"Missed fasts to make up",s:sum?sum+" left":"Count them down",cls:"ow",at:sum||ATT.owOpen?"open":""},`
     <p class="small">Fasts missed for a valid reason are made up, day for day, also from past years (al-Baqarah 2:185; Muslim 335).</p>
     ${sum&&R&&R.dn>0?`<p class="owdue${sum>R.dn-30?" khbad":""}">${sum} fast${sum===1?"":"s"} left · ${R.dn} day${R.dn===1?"":"s"} until Ramaḍān.</p>`:""}
     <ul class="owl">${Y.map(y=>owRow("f"+y,owName(y),o.f[y]||0)).join("")}</ul><div class="owa"><button type="button" data-owy>＋ An earlier Ramaḍān</button></div>${foot}
@@ -38,7 +38,7 @@ function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0
     <div class="owwhy owyrs"><b>Which case is yours?</b><ul class="small">
      <li>Illness (also for years), travel, pregnancy, nursing, old age: ${L("excused","Illness, pregnancy, nursing, travel and old age")}</li>
      <li>Period or bleeding after childbirth: ${L("menses","Menstruation and post-natal bleeding")}</li>
-     <li>Never fasted without an excuse, delayed, feeding the poor, or someone who died with fasts left: ${L("kaffarah","Qaḍāʾ, kaffārah and fidyah")}</li></ul></div></details>`}
+     <li>Never fasted without an excuse, delayed, feeding the poor, or someone who died with fasts left: ${L("kaffarah","Qaḍāʾ, kaffārah and fidyah")}</li></ul></div>`)}
 /* every <div data-owed="p|f"> on the page */
 function owFill(root){(root||document).querySelectorAll("[data-owed]").forEach(b=>{b.innerHTML=owHTML(b.dataset.owed);refLinks(b)})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ow],[data-owd],[data-owu],[data-owy]");if(!b)return;const o=owGet();ATT.owOpen=1;

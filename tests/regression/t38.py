@@ -11,8 +11,8 @@ with sync_playwright() as p:
     c=b.new_context(viewport={"width":390,"height":844},locale="en-GB",timezone_id="Asia/Kolkata"); c.add_init_script(FAKE)
     pg=c.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     # ---- 1. the Fajr / Maghrib dua ----
-    pg.goto(U+"#namaz-after"); pg.wait_for_timeout(2500)
-    t=pg.inner_text("#nzBody") if pg.locator("#nzBody").count() else pg.inner_text("body")
+    pg.goto(U+"#dua-s-after/af_ajirni"); pg.wait_for_timeout(2500)
+    t=pg.inner_text("body")
     ok("After Fajr and Maghrib" in t or "after Fajr and after Maghrib" in t,"dua card on After prayer page")
     ok("Abū Dāwūd 5079" in t,"cites Abū Dāwūd 5079"); ok("Zubair" in t and "Albani" in t,"both gradings shown (Albani Daif / Zubair Hasan)")
     ok("Scholars differ" in t,"⚖ Scholars differ note")
@@ -27,7 +27,7 @@ with sync_playwright() as p:
     inview=pg.evaluate("""(()=>{const on=document.querySelector('#tsbSh .tsbit.on'),sh=document.querySelector('#tsbSh .tsbsh');if(!on||!sh)return 'none';const a=on.getBoundingClientRect(),r=sh.getBoundingClientRect();return a.top>=r.top-2&&a.bottom<=r.bottom+2})()""")
     ok(inview is True,"picker list scrolled to the chosen dhikr: "+str(inview)); pg.click("#tsbSh button[data-tsb=close]")
     pg.click("#rbPill"); pg.wait_for_timeout(1200)
-    ok(pg.evaluate("location.hash")=="#namaz-after","Back returns to the dua page"); ok(abs(pg.evaluate("scrollY")-y0)<80,f"scroll restored ({y0} -> {pg.evaluate('scrollY')})")
+    ok(pg.evaluate("location.hash")=="#dua-s-after/af_ajirni","Back returns to the dua page"); ok(abs(pg.evaluate("scrollY")-y0)<80,f"scroll restored ({y0} -> {pg.evaluate('scrollY')})")
     # ---- 3. qada ----
     pg.evaluate("localStorage.setItem('qibla-loc',JSON.stringify([22.57,88.36,1]));localStorage.removeItem('nz-att')")
     pg.goto(U+"#home"); pg.reload(); pg.wait_for_selector("#pwBox .pwc",timeout=15000); pg.wait_for_timeout(1500)
