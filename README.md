@@ -100,7 +100,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Tajweed colours:** tajweed-marked text from the [@kmaslesa/tajweed](https://www.npmjs.com/package/@kmaslesa/tajweed) package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.
 
-- **Meanings of the stop signs in the IndoPak script:** the list from al-Sajāwandī’s system printed in [The Glorious Qurʾān, Darul Ihsan (Durban)](https://www.darulihsan.com/masjidposters/ram/THE%20GLORIOUS%20QURAN15.pdf), in our own words.
+- **Meanings of the stop signs in the IndoPak script:** the list from al-Sajāwandī’s system printed in [The Glorious Qurʾān, Darul Ihsan (Durban)](https://www.darulihsan.com/masjidposters/ram/THE%20GLORIOUS%20QURAN15.pdf), in our own words; the ۵ sign from the list of signs on [Mohaddis Forum](https://forum.mohaddis.com/threads/12999/); the margin sign, small sīn, imālah, ishmām and tas-hīl from [learnquran.uk](https://learnquran.uk/blog/quran-symbols/) (which uses the notes at the end of the Madinah muṣḥaf).
 - **Surah names, juz, ḥizb, rukūʿ and sajdah positions, and the page breaks of the 604-page Madani muṣḥaf (📖 Muṣḥaf view):** [Tanzil Quran metadata](https://tanzil.net/docs/quran_metadata).
 
 ### Transliteration

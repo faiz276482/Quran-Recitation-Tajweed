@@ -7,6 +7,9 @@ const STARTS=(()=>{const a=[0];for(let k=0;k<114;k++)a.push(a[k]+SURAHS[k][4]);r
 const gid=(s,a)=>STARTS[s-1]+a;
 const juzOf=g=>QM.juz.filter(x=>x<=g).length;
 const WAQF={"ۘ":["Lāzim","you must stop here"],"ۗ":["Qilā","stopping is better"],"ۖ":["Ṣilā","continuing is better"],"ۚ":["Jāʾiz","you may stop or continue"],"ۛ":["Muʿānaqah","stop at one of the two marks, not both"],"ۙ":["Lā","do not stop here"],"ۜ":["Sakt","pause briefly without taking a breath"]};
+/* single words with a sign of their own, in both scripts (see Sources) */
+const WORD_NOTE={"2:245":"<b>Small sīn above the ṣād</b>: this word is read with sīn.","7:69":"<b>Small sīn above the ṣād</b>: this word is read with sīn.","52:37":"<b>Small sīn at the ṣād</b>: both ways are known; ṣād is better known.","88:22":"<b>Ṣād</b>: some prints write a small sīn here; the Madani muṣḥaf has a plain ṣād.",
+ "11:41":"<b>Imālah</b> in “majrēhā”: the ā leans towards an “ē”. Learn it from a teacher.","12:11":"<b>Ishmām</b> in “taʾmannā”: round the lips silently, as for “u”, while holding the n. Learn it from a teacher.","41:44":"<b>Tas-hīl</b> in the first word after the question: the second hamza is softened, between a hamza and an alif. Learn it from a teacher."};
 function ayahMarks(s,a,text){
   const g=gid(s,a),ri=QM.rub.indexOf(g),j=juzOf(g),nextJ=QM.juz[j]||6237;
   const top=[];if(QM.juz.includes(g))top.push(`Juz ${j} begins`);
@@ -14,7 +17,7 @@ function ayahMarks(s,a,text){
   const end=[];if(g===nextJ-1)end.push(g===6236?"End of Juz 30 — and of the Quran":`End of Juz ${j}`);
   const notes=[];const seen=new Set();
   /* a small sīn is a pause only between two words (ZWNJ before it); above a ṣād it is about that letter */
-  if(/ص\u06DC/.test(text))notes.push(`<b>Small sīn <span class="arw">${"\u25CC\u06DC"}</span> above a ṣād</b>: this word is known with ṣād and with sīn. Ask your teacher how to read it.`);
+  if(WORD_NOTE[s+":"+a])notes.push(WORD_NOTE[s+":"+a]);
   for(const ch of text.replace(/ص\u06DC/g,"ص"))if(WAQF[ch]&&!seen.has(ch)){seen.add(ch);notes.push(`<b>Pause mark <span class="arw">${ch}</span> (${WAQF[ch][0]})</b>: ${WAQF[ch][1]}.`)}
   if(QM.sajda.includes(g))notes.unshift(`<b>Sajdah <span class="arw">۩</span></b>: it is sunnah to prostrate after reciting this āyah.`);
   if(ri>=0)notes.push(`<b><span class="arw">۞</span> Rubʿ al-ḥizb</b>: marks the start of a quarter-ḥizb (a common place to begin a reading).`);
@@ -205,14 +208,23 @@ function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY
 let FULLSEC=-1;
 let SCRIPT=store.get("script")||"madani";
 /* the stop signs of the South Asian muṣḥaf. ص ق م قف were drawn but never explained before 2026-12-26 (owner: no tajweed text may be missing); meanings: sign list by al-Sajāwandī as printed by Darul Ihsan (see Sources) */
-const IPK_MARKS={"\u06D8":["م","Lāzim","stop here; running on can change the meaning"],"\u06EB":["قف","Qif","stop here, though you may think it is wrong to stop"],"\u06EA":["ص","Murakhkhaṣ","the sentence is long: if you need a breath, take it here"],"\u06D7":["ق","Qīla ʿalayhi l-waqf","some scholars stop here, others do not"],"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
+const IPK_MARKS={"\u06D8":["م","Lāzim","stop here; running on can change the meaning"],"\u06EB":["قف","Qif","stop here, though you may think it is wrong to stop"],"\u06EA":["ص","Murakhkhaṣ","the sentence is long: if you need a breath, take it here"],"\u06D7":["ق","Qīla ʿalayhi l-waqf","some scholars stop here, others do not"],"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],
+ "\u065A":["","Saktah","stop the voice for a moment without taking a breath, then go on"],"\u06E5":["","Waqfah","like a saktah but a little longer; do not take a breath"],
+ "\u06EC":["","Āyah end in another count","some other ways of counting end an āyah here, the Kufan count (used here) does not. You may stop, and you need not repeat"],
+ "\u0614":["","Margin sign","in the printed muṣḥaf a note stands beside this in the margin, often the name of a stop such as “waqf an-Nabī” or “waqf Jibrīl”. We found no authentic report behind those names; ask your teacher"],
+ "\uF61F":["","Small nūn","the tanwīn before it meets a silent alif: when you read on, say its n with an i (“-ni”)"],
+ "\u06E0":["","ʿAyn","a rukūʿ (section) ends here"],"\uF64C":["","¼","a quarter of the juzʾ ends here"],"\uF64D":["","½","half of the juzʾ ends here"],"\uF64E":["","¾","three quarters of the juzʾ end here"],"\uF650":["","End of the juzʾ","the next āyah begins a new one"]};
+/* signs that the font draws as one: what they are made of. The long dash in this text is only the place a sign stands on, never a sign (until 2026-12-26 it was explained as a saktah in 3,000 āyāt) */
+const IPK_PAIR={"\uF68F":"\u06D9\u06EA","\uF697":"\u06D9\u06EA","\uF64F":"\u06EC\uF64E","\uF63E":"\u06DB\u06EB\u06DA\u06EC","\uF654":"\u06DB\u06D6\u06DA\u06EC","\uF698":"\u06EA\u06D9\u06EC","\uF659":"\u0614","\u06E3":"\u0614",
+ "\uF670":"\u06D6\u06D9\u06DA","\uF63C":"\u06E0\u06DB\u06DA","\uF634":"\u06DB\u06D9\u06DA","\uF635":"\u0614","\uF63B":"\u06DB\u06D9\u06DA\u06D6","\uF68E":"\u06E0\uF64E","\uF65C":"\u0614","\uF67A":"\uF64C","\uF688":"\u06E0","\uF671":"\u06D6\u06D9\u06DA","\uF672":"\u06D6\u06D9\u06DA","\uF679":"\u06E0","\uF658":"\u0614","\uF638":"\u06DB\u06D9\u06DA","\uF68A":"\u06E0","\uF63D":"\u06D6\u06D7\u06DB","\uF68B":"\u06DA","\uF633":"\u0614","\uF673":"\u06D6\u06D7\u06D9","\uF676":"\uF64C","\uF677":"\uF64E","\uF631":"\u06D8\u0614","\uF636":"\u06D6\u06DB\u06DA","\uF68C":"\u06E0","\uF678":"\u06DA\u06E0\uF64E","\uF674":"\u06D6\u06D7\u06D9","\uF675":"\u06D6\u06D7\u06D9","\uF632":"\u06D9\u06EA","\uF684":"\u0615","\uF683":"\u06E0"};
 const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
 let TZON=store.get("tanzil")===true;
 let COLOURS=store.get("colours")!==false;
 const segHTML=sg=>sg.map(([t,c])=>c&&COLOURS?`<span class="t-${c}">${escH(t)}</span>`:escH(t)).join("");
 /* any āyah with its tajweed colours, outside the reader (Madani script; the sūrah must be loaded). Only the Qurʾān is coloured, never a hadith or a duʿāʾ from the hadith (owner, 2026-12-26; IslamQA 148358) */
 const ayCol=(s,a)=>SEGS[s]&&SEGS[s][a-1]?segHTML(SEGS[s][a-1]):escH(TEXTS[s][a-1].ar);
-function ipkNotes(t){const out=[],seen=new Set();for(const ch of t)if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];out.push(`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`)}return out}
+function ipkNotes(t){const out=[],seen=new Set();for(const ch of [...t].map(c=>IPK_PAIR[c]||c).join(""))if(IPK_MARKS[ch]&&!seen.has(ch)){seen.add(ch);const m=IPK_MARKS[ch];
+  out.push(m[0]?`<b>Pause mark <span class="arw">${m[0]}</span> (${m[1]})</b>: ${m[2]}.`:`<b>${ch>="\uF64C"&&ch<="\uF650"?"":`<span class="arw arip">\u00A0${ch}\u2014</span> `}${m[1]}</b>: ${m[2]}.`)}return out}
 /* small things used on many screens (functions only: they can be called from any part, also at start-up) */
 /* Netlify puts its badge over the bottom right corner on its own addresses only: css/netlify-badge.css makes room for it */
 function nlBadge(host){return /\.netlify\.app$/i.test(host)}
@@ -3223,7 +3235,8 @@ const RELEASES=[
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
-  "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. The IndoPak signs ص ق م قف now have their meanings.",
+  "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. Every sign of the IndoPak script now has its meaning.",
+  "Fixed: in the IndoPak script about 3,000 āyāt had a wrong note “Saktah: pause on this word”. Now only the eight places that have the sign show it.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
   "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
