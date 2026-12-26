@@ -16,8 +16,9 @@ function playClip(m,us,{load,started,done,fail}={}){let k=0,off=false,own=null;
     m.src=src||u;m.srcOf={u,src:src||u};m.play().then(go,again)};
   next();return free}
 /* a short note at the bottom of the screen about the audio (it goes away by itself) */
-function audNote(t){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
-  e.textContent=t;clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
+/* act = [label, function]: a button in the message, such as Undo */
+function audNote(t,act){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
+  e.textContent=t;if(act){const b=document.createElement("button");b.type="button";b.textContent=act[0];b.onclick=()=>{e.remove();act[1]()};e.append(b)}clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
 /* why no address could be played */
 const audFail=e=>e&&e.name==="NotAllowedError"?"Your browser blocked the sound. Tap play again.":navigator.onLine===false?"You are offline. Recitation audio needs the internet.":"The audio couldn’t load. Check your internet and try again.";
 /* cpUrls: number 2 is al-ʿAfāsī, played when the chosen qari can't be loaded; always say so */

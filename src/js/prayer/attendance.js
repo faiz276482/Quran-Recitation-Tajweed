@@ -39,12 +39,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const ATT_LP={t:0,tm:0,x:0,y:0};
 function attPSheet(b){ATT_LP.t=Date.now();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
   const i=+b.dataset.att,dk=b.dataset.attd,key=dk||attKey(nzDay(0)),day=dk?new Date(dk+"T12:00:00"):nzDay(0),nm=attName(i,day),r=attRow(key),rest=ATT_K.map((_,j)=>j).filter(j=>j>=i),hasP=r.includes(3);
-  const el=csOpen("P · period / after childbirth",`<p class="small" style="margin:0 0 8px">A woman does not pray during her period or the bleeding after childbirth, and those prayers are not made up later (al-Bukhārī 306, 304, 321; after childbirth: Abū Dāwūd 311). A <b>P</b> prayer is left out of your % and never breaks your streak.</p><div class="mvl">
-   <button data-attp="one">P · ${escH(nm)} only</button>${i<4?`<button data-attp="rest">P · ${escH(nm)} and the rest of the day</button>`:""}<button data-attp="day">P · the whole day</button>${hasP?`<button data-attp="clr">✕ Remove the P marks of this day</button>`:""}</div>`);
-  el.addEventListener("click",e=>{const o=e.target.closest("[data-attp]");if(!o)return;const v=o.dataset.attp;
-    if(v==="clr")attSetMany(key,ATT_K.map((_,j)=>j).filter(j=>attRow(key)[j]===3),0);
+  const late=attPassed(i,dk),open=late||attStarted(i),R=(v,e,t)=>lkRow({e,t,at:`data-attp="${v}"`}),el=csOpen(`${nm}, ${day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}`,
+   `${open?`<div class="lkbox">${R("on","✅","Prayed on time")}${late?R("q","🔁","Made up later (Q)"):""}${R("no","⭕","Not prayed yet")}</div>`:""}<p class="lklab">Excused: period or bleeding after birth (P)</p>
+   <div class="lkbox">${R("one","🌸","This prayer")}${i<4?R("rest","🌸","This and the rest of the day"):""}${R("day","🌸","The whole day")}${hasP?R("clr","✕","Remove the P marks of this day"):""}</div>
+   <p class="small">A woman does not pray then, and those prayers are not made up later (al-Bukhārī 306, 304, 321; after childbirth: Abū Dāwūd 311). These days do not break your streak and are left out of the percent.</p>`);
+  el.addEventListener("click",e=>{const o=e.target.closest("[data-attp]");if(!o)return;const v=o.dataset.attp,one={on:1,q:2,no:0}[v];
+    if(one!==undefined)attSetMany(key,[i],one);
+    else if(v==="clr")attSetMany(key,ATT_K.map((_,j)=>j).filter(j=>attRow(key)[j]===3),0);
     else attSetMany(key,v==="one"?[i]:v==="rest"?rest:[0,1,2,3,4],3);
-    el.remove();attRefresh();attSay(b,v==="clr"?"P marks removed.":"Marked P (excused).")})}
+    el.remove();attRefresh();attSay(b,v==="on"?nm+" marked as prayed on time.":v==="q"?nm+" marked as qaḍāʾ (prayed late).":v==="no"?nm+" mark removed.":v==="clr"?"P marks removed.":"Marked P (excused).")})}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-att]");clearTimeout(ATT_LP.tm);if(!b)return;ATT_LP.x=e.clientX;ATT_LP.y=e.clientY;ATT_LP.tm=setTimeout(()=>attPSheet(b),550)});
 document.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-ATT_LP.x)+Math.abs(e.clientY-ATT_LP.y)>10)clearTimeout(ATT_LP.tm)});
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>clearTimeout(ATT_LP.tm)));

@@ -30,10 +30,10 @@ const tsbDragEnd=e=>{if(TSB_DRAG&&e.pointerId===TSB_DRAG.id){TSB_DRAG=null;tsbSa
 $("toolView").addEventListener("pointerup",tsbDragEnd);$("toolView").addEventListener("pointercancel",tsbDragEnd);
 function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style",tsbVars());document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
-    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
+    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button type="button" class="lkic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>All together: <b data-tsbv="total"></b></span><button type="button" class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button></div>
      ${tsbDhikr()}
-     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
-     <div class="tsbfsb tsbfsr"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset" aria-label="Reset this round to 0">↻ Reset</button><button data-tsb="rtotal" aria-label="Reset the total count">⟲ Reset total</button></div></div>`}
+     <button type="button" class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span><b>of <span data-tsbv="target"></span> <span class="tsbmsg" data-tsbv="msg"></span></b><small>Tap anywhere</small></button>
+     <div class="tsbrow"><button type="button" class="lksec" data-tsb="undo">${icn("undo",18)} Undo</button><button type="button" class="lksec" data-tsb="edit">${icn("pen",18)} Target</button><button type="button" class="lksec" data-tsb="reset" aria-label="Reset this round to 0">${icn("redo",18)} Reset</button></div></div>`}
   else{
     r.innerHTML=`${lkHead("Tasbīḥ",{s:"All together: ",x:`<button class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button>`}).replace("All together: ",`All together: <span data-tsbv="total"></span>`)}
      ${tsbDhikr()}
@@ -66,9 +66,9 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
   if(a==="vtest"){const m=$("tsbVM");if(!navigator.vibrate){m.textContent="This browser can’t vibrate (iPhone and some browsers don’t allow it).";return}
     let ok=false;try{ok=navigator.vibrate([80,60,80])}catch(e){}m.textContent=ok?"Sent. If you felt nothing, turn on touch vibration in your phone’s sound settings and turn off battery saver.":"The browser refused to vibrate.";return}
-  if(a==="edit"){tsbSheet(`<h2>Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
+  if(a==="edit"){tsbSheet(`<h2>How many times?</h2>
      <div class="tsbpre">${[3,10,33,34,99,100,500,1000].map(n=>`<button data-tsb="tgt" data-n="${n}"${n===S.target?' aria-pressed="true"':""}>${n}</button>`).join("")}</div>
-     <label class="small" style="display:block;margin-top:10px">Or type your own<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
+     <label class="lkfld" style="margin-top:14px">Or another number<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
      <div class="lkpair" style="margin-top:12px"><button class="lkgo" data-tsb="tgtok">Save</button><button class="lksec" data-tsb="close">Cancel</button></div>`);return}
   if(a==="tgt"||a==="tgtok"){const n=a==="tgt"?+b.dataset.n:Math.round(+$("tsbN").value);if(!(n>=1&&n<=100000))return;S.target=n;tsbSave();$("tsbSh").innerHTML="";tsbUpd();return}
   if(a==="set"){const M=(m,e,t,s)=>`<button type="button" class="lkr lkn" data-tsb="mode" data-m="${m}" aria-pressed="${S.mode===m}"><span class="lki" aria-hidden="true">${e}</span><span><b>${t}</b><small>${s}</small></span>${S.mode===m?`<span class="lktag">Chosen</span>`:""}</button>`;

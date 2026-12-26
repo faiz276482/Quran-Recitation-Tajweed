@@ -84,7 +84,7 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     ok(pg.evaluate("location.hash")=="#surah-3-1" and info()[1]==[50],"a #page-50 link opens the Muṣḥaf on page 50 "+str(info()))
     pg.goto(U+"#bookmarks"); pg.wait_for_timeout(800); pg.click('#bmList a[href="#page-2-2"]'); pg.wait_for_timeout(3000)
     ok(info()[1]==[2],"tapping the bookmark opens page 2 "+str(info()))
-    pg.goto(U+"#bookmarks"); pg.wait_for_timeout(800); pg.click('#bmList [data-unmbm="2:2"]'); pg.wait_for_timeout(300)
+    pg.goto(U+"#bookmarks"); pg.wait_for_timeout(800); pg.click('#bmList [data-bmo="m"][data-k="2:2"]'); pg.click('#csSheet [data-bma=del]'); pg.wait_for_timeout(300)
     ok(pg.evaluate("localStorage.getItem('mus-bm')")=="[]","✕ removes it")
     pg.goto(U+"#surah-2"); pg.wait_for_timeout(3000)
     # playback with focus

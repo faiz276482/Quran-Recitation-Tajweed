@@ -95,7 +95,7 @@ with sync_playwright() as p:
     ok("Mine" in pg.inner_text("#csSheet") and "2:1" in pg.inner_text("#csSheet"),"📁 opens the sheet listing the collections for this āyah")
     pg.click('#csSheet [data-cc="c3"]'); pg.wait_for_timeout(200)
     ok(items(pg)==["2:1x1"],"ticking adds āyah 2:1 (%s)"%items(pg))
-    pg.fill("#ccNew","Fresh"); pg.click("#ccNewB"); pg.wait_for_timeout(300)
+    pg.click("#ccNewB"); pg.fill("#colRen","Fresh"); pg.press("#colRen","Enter"); pg.wait_for_timeout(300)
     ok(pg.evaluate("JSON.parse(localStorage.getItem('collections')).map(c=>c.name+':'+c.items.length).join()")=="Mine:1,Fresh:1","Create & add makes a new collection holding the āyah")
     pg.click('#csSheet [data-cc="c3"]'); pg.wait_for_timeout(200)
     ok(pg.evaluate("JSON.parse(localStorage.getItem('collections'))[0].items.length")==0,"unticking removes it")

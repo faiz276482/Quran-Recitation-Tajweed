@@ -22,7 +22,7 @@ with sync_playwright() as p:
     g.fill("#q","mulk"); ok(g.locator("#list>li").count()==1 and not g.is_visible("#qTop"),"a search shows only the results"); g.fill("#q","")
     m=lambda k:(g.locator("#list .lkdots").first.click(),g.click(f"#csSheet [data-smk={k}]"),g.wait_for_timeout(200))
     m("star"); ok(g.evaluate("localStorage.getItem('stars')")=="[1]" and g.locator("#list .str").count()==1,"⋯ → Bookmark it"); g.click("[data-f=star]"); ok(g.locator("#list>li").count()==1,"the Bookmarked filter"); m("star"); ok(g.locator("#list>li a").count()==0 and "Bookmark it" in g.inner_text("#list"),"taken off again"); g.click("[data-f=all]")
-    m("col"); g.fill("#ccNew","Night"); g.click("#ccNewB"); ok('"s":1' in g.evaluate("localStorage.getItem('collections')"),"⋯ → Add to a collection puts the whole sūrah in"); g.locator("#csSheet [data-csx]").first.click()
+    m("col"); g.click("#ccNewB"); g.fill("#colRen","Night"); g.press("#colRen","Enter"); ok('"s":1' in g.evaluate("localStorage.getItem('collections')"),"⋯ → Add to a collection puts the whole sūrah in"); g.locator("#csSheet [data-csx]").first.click()
     m("hifz"); ok("1:1-7" in g.evaluate("localStorage.getItem('hifz-rev')"),"⋯ → Add to my hifz"); m("hifz"); g.wait_for_timeout(400); ok(g.evaluate("location.hash")=="#hifz-plan","then the row opens the plan"); g.click("#toolView a.back"); g.wait_for_timeout(300); ok(g.evaluate("location.hash")=="#quran","the round back button")
     m("save"); ok(g.is_visible("#qdSheet"),"⋯ → Save audio"); g.locator("#qdSheet [data-csx]").first.click()
     g.click("#qSet"); ok("Reader settings" in g.inner_text("#csSheet"),"the gear opens the reader settings"); g.locator("#csSheet [data-csx]").first.click()

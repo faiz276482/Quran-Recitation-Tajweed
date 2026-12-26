@@ -42,8 +42,9 @@ function playClip(m,us,{load,started,done,fail}={}){let k=0,off=false,own=null;
     m.src=src||u;m.srcOf={u,src:src||u};m.play().then(go,again)};
   next();return free}
 /* a short note at the bottom of the screen about the audio (it goes away by itself) */
-function audNote(t){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
-  e.textContent=t;clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
+/* act = [label, function]: a button in the message, such as Undo */
+function audNote(t,act){let e=$("audNote");if(!e){e=document.createElement("div");e.id="audNote";e.setAttribute("role","status");document.body.append(e)}
+  e.textContent=t;if(act){const b=document.createElement("button");b.type="button";b.textContent=act[0];b.onclick=()=>{e.remove();act[1]()};e.append(b)}clearTimeout(audNote.t);audNote.t=setTimeout(()=>e.remove(),6000)}
 /* why no address could be played */
 const audFail=e=>e&&e.name==="NotAllowedError"?"Your browser blocked the sound. Tap play again.":navigator.onLine===false?"You are offline. Recitation audio needs the internet.":"The audio couldn’t load. Check your internet and try again.";
 /* cpUrls: number 2 is al-ʿAfāsī, played when the chosen qari can't be loaded; always say so */
@@ -3442,12 +3443,15 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const ATT_LP={t:0,tm:0,x:0,y:0};
 function attPSheet(b){ATT_LP.t=Date.now();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}
   const i=+b.dataset.att,dk=b.dataset.attd,key=dk||attKey(nzDay(0)),day=dk?new Date(dk+"T12:00:00"):nzDay(0),nm=attName(i,day),r=attRow(key),rest=ATT_K.map((_,j)=>j).filter(j=>j>=i),hasP=r.includes(3);
-  const el=csOpen("P · period / after childbirth",`<p class="small" style="margin:0 0 8px">A woman does not pray during her period or the bleeding after childbirth, and those prayers are not made up later (al-Bukhārī 306, 304, 321; after childbirth: Abū Dāwūd 311). A <b>P</b> prayer is left out of your % and never breaks your streak.</p><div class="mvl">
-   <button data-attp="one">P · ${escH(nm)} only</button>${i<4?`<button data-attp="rest">P · ${escH(nm)} and the rest of the day</button>`:""}<button data-attp="day">P · the whole day</button>${hasP?`<button data-attp="clr">✕ Remove the P marks of this day</button>`:""}</div>`);
-  el.addEventListener("click",e=>{const o=e.target.closest("[data-attp]");if(!o)return;const v=o.dataset.attp;
-    if(v==="clr")attSetMany(key,ATT_K.map((_,j)=>j).filter(j=>attRow(key)[j]===3),0);
+  const late=attPassed(i,dk),open=late||attStarted(i),R=(v,e,t)=>lkRow({e,t,at:`data-attp="${v}"`}),el=csOpen(`${nm}, ${day.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}`,
+   `${open?`<div class="lkbox">${R("on","✅","Prayed on time")}${late?R("q","🔁","Made up later (Q)"):""}${R("no","⭕","Not prayed yet")}</div>`:""}<p class="lklab">Excused: period or bleeding after birth (P)</p>
+   <div class="lkbox">${R("one","🌸","This prayer")}${i<4?R("rest","🌸","This and the rest of the day"):""}${R("day","🌸","The whole day")}${hasP?R("clr","✕","Remove the P marks of this day"):""}</div>
+   <p class="small">A woman does not pray then, and those prayers are not made up later (al-Bukhārī 306, 304, 321; after childbirth: Abū Dāwūd 311). These days do not break your streak and are left out of the percent.</p>`);
+  el.addEventListener("click",e=>{const o=e.target.closest("[data-attp]");if(!o)return;const v=o.dataset.attp,one={on:1,q:2,no:0}[v];
+    if(one!==undefined)attSetMany(key,[i],one);
+    else if(v==="clr")attSetMany(key,ATT_K.map((_,j)=>j).filter(j=>attRow(key)[j]===3),0);
     else attSetMany(key,v==="one"?[i]:v==="rest"?rest:[0,1,2,3,4],3);
-    el.remove();attRefresh();attSay(b,v==="clr"?"P marks removed.":"Marked P (excused).")})}
+    el.remove();attRefresh();attSay(b,v==="on"?nm+" marked as prayed on time.":v==="q"?nm+" marked as qaḍāʾ (prayed late).":v==="no"?nm+" mark removed.":v==="clr"?"P marks removed.":"Marked P (excused).")})}
 document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest("[data-att]");clearTimeout(ATT_LP.tm);if(!b)return;ATT_LP.x=e.clientX;ATT_LP.y=e.clientY;ATT_LP.tm=setTimeout(()=>attPSheet(b),550)});
 document.addEventListener("pointermove",e=>{if(Math.abs(e.clientX-ATT_LP.x)+Math.abs(e.clientY-ATT_LP.y)>10)clearTimeout(ATT_LP.tm)});
 ["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>clearTimeout(ATT_LP.tm)));
@@ -3745,13 +3749,13 @@ function rvGrowHTML(X){const G=rvGrow(X);if(!G.length)return "";
 function rvAdded(X,s,a,b){const n=SURAHS[s-1][1],q=rvSec(s,b),all=rvKnown(X,s)===SURAHS[s-1][4];
   audNote(all?`🧠 Māshāʾ Allāh, you know all of ${n}. Keep it with revision.`:X.p[`${s}:${q[0]}-${q[1]}`]&&q[1]>q[0]?`🧠 Māshāʾ Allāh, a whole section of ${n} (${rvAy(...q)}).`:`🧠 ${n}, ${rvAy(a,b)} added. It comes up for revision today.`)}
 /* choose what is known by heart: a sūrah, its sections, or any āyāt of it */
-function rvPick(open=0){const el=csOpen("What do you know by heart?",`<input type="text" id="rvQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><div class="owa rvq"><button type="button" data-rj="30">＋ Juz 30</button><button type="button" data-rj="29">＋ Juz 29</button><button type="button" data-rq="2:255-255">＋ Āyat al-Kursī</button></div><div id="rvL"></div>`),nz=t=>fold(String(t));let cur1=open;
+function rvPick(open=0){const el=csOpen("What do you know by heart?",`<input type="search" class="search" id="rvQ" placeholder="Sūrah name, meaning or number" autocomplete="off" aria-label="Search a sūrah"><div class="owa rvq"><button type="button" data-rj="30">＋ Juz 30</button><button type="button" data-rj="29">＋ Juz 29</button><button type="button" data-rq="2:255-255">＋ Āyat al-Kursī</button></div><div id="rvL"></div>`),nz=t=>fold(String(t));let cur1=open;
   const put=(s,a,b,say)=>{const Y=rvGet();rvPut(Y,s,a,b);rvSave(Y);if(say)rvAdded(Y,s,a,b);draw()},take=(s,a,b)=>{const Y=rvGet();rvTake(Y,s,a,b);rvSave(Y);draw()};
-  const one=(x,X)=>{const [s,,,,n]=x,S=sectionsOf(s),P=rvParts(X,s);return `<div class="rvrg"><b>Which āyāt?</b><div class="owa"><label>From <input type="number" id="rvA" inputmode="numeric" min="1" max="${n}" value="1"></label><label>to <input type="number" id="rvB" inputmode="numeric" min="1" max="${n}" placeholder="${n}"></label><button type="button" class="pri" data-rr>＋ Add</button></div><p class="small" id="rvM">Stopped in the middle? Write 1 and the āyah where you stopped. Only one āyah? Write it in both.</p>
+  const one=(x,X)=>{const [s,,,,n]=x,S=sectionsOf(s),P=rvParts(X,s);return `<div class="lkbox sacard"><b>Any āyāt of it</b><div class="lkpair"><label class="lkfld">From āyah<input type="number" id="rvA" inputmode="numeric" min="1" max="${n}" value="1"></label><label class="lkfld">To āyah<input type="number" id="rvB" inputmode="numeric" min="1" max="${n}" placeholder="${n}"></label></div><p class="small" id="rvM">Stopped in the middle? Write 1 and the āyah where you stopped. Only one āyah? Write it in both.</p><button type="button" class="lkgo lkfull" data-rr>＋ Add</button>
      ${P.length?`<div class="rvch">${P.map(([,a,b])=>`<button type="button" data-rt="${a}-${b}" aria-label="Remove ${rvAy(a,b)}">${rvAy(a,b)} ✕</button>`).join("")}</div>`:""}</div>`
-     +(S.length>1?S.map(([a,b],c)=>`<label class="csr"><span>Section ${c+1}<small>āyāt ${a}–${b}</small></span><input type="checkbox" data-rc="${a}-${b}"${X.p[`${s}:${a}-${b}`]?" checked":""}></label>`).join(""):"")};
-  const draw=()=>{const q=nz(el.querySelector("#rvQ").value),X=rvGet();el.querySelector("#rvL").innerHTML=SURAHS.filter(x=>cur1?x[0]===cur1:!q||nz(x[1]+" "+x[3]).includes(q)||String(x[0])===q).map(x=>{const n=rvKnown(X,x[0]),all=n===x[4];
-      return `<div class="csr"><span>${x[0]}. ${escH(x[1])}<small>${n&&!all?`${n} of ${x[4]} āyāt`:x[4]+" āyāt"}</small></span><span class="qdb"><button type="button" data-rs="${x[0]}">${cur1===x[0]?"← All sūrahs":"Part"}</button><button type="button" class="${all?"":"pri"}" data-ra="${x[0]}" aria-pressed="${all}">${all?"✓ Added":"＋ All"}</button></span></div>`+(cur1===x[0]?one(x,X):"")}).join("")||`<p class="small">No surah matches.</p>`};
+     +(S.length>1?`<p class="lklab">Its sections</p><div class="lkbox cset">${S.map(([a,b],c)=>`<label class="csr"><span>Āyāt ${a} to ${b}<small>Section ${c+1}</small></span><input type="checkbox" class="lksw" data-rc="${a}-${b}"${X.p[`${s}:${a}-${b}`]?" checked":""}></label>`).join("")}</div>`:"")};
+  const draw=()=>{const q=nz(el.querySelector("#rvQ").value),X=rvGet(),L=el.querySelector("#rvL"),h=SURAHS.filter(x=>cur1?x[0]===cur1:!q||nz(x[1]+" "+x[3]).includes(q)||String(x[0])===q).map(x=>{const n=rvKnown(X,x[0]),all=n===x[4];
+      const row=`<div class="rvpr"><button type="button" class="lkr" data-rs="${x[0]}"><span class="lki">${cur1?"‹":x[0]}</span><span><b>${escH(x[1])}</b><small>${n&&!all?`${n} of ${x[4]} āyāt`:x[4]+" āyāt"}${cur1?" · tap for all sūrahs":""}</small></span></button><button type="button" class="${all?"lksec":"lkgo"}" data-ra="${x[0]}" aria-pressed="${all}">${all?"✓ Added":"＋ All"}</button></div>`;return cur1?`<div class="lkbox">${row}</div>`+one(x,X):row}).join("");L.innerHTML=h?cur1?h:`<div class="lkbox">${h}</div>`:`<p class="small">No sūrah matches.</p>`};
   el.querySelector("#rvQ").addEventListener("input",()=>{cur1=0;draw()});draw();
   el.addEventListener("change",e=>{if(!e.target.dataset.rc)return;const [a,b]=e.target.dataset.rc.split("-").map(Number);(e.target.checked?put:take)(cur1,a,b)});
   el.addEventListener("click",e=>{const b=e.target.closest("[data-rs],[data-ra],[data-rj],[data-rq],[data-rr],[data-rt]");if(!b)return;
@@ -4131,10 +4135,10 @@ const tsbDragEnd=e=>{if(TSB_DRAG&&e.pointerId===TSB_DRAG.id){TSB_DRAG=null;tsbSa
 $("toolView").addEventListener("pointerup",tsbDragEnd);$("toolView").addEventListener("pointercancel",tsbDragEnd);
 function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style",tsbVars());document.body.classList.toggle("tsbfull",S.mode==="full");
   if(S.mode==="full"){
-    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button class="tsbic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>Target <b data-tsbv="target"></b> · Total <b data-tsbv="total"></b></span><button class="tsbic" data-tsb="set" aria-label="Settings">⚙</button></div>
+    r.innerHTML=`<div class="tsbfs"><div class="tsbfsb"><button type="button" class="lkic" data-tsb="exit" aria-label="Leave full screen">✕</button><span>All together: <b data-tsbv="total"></b></span><button type="button" class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button></div>
      ${tsbDhikr()}
-     <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
-     <div class="tsbfsb tsbfsr"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset" aria-label="Reset this round to 0">↻ Reset</button><button data-tsb="rtotal" aria-label="Reset the total count">⟲ Reset total</button></div></div>`}
+     <button type="button" class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span><b>of <span data-tsbv="target"></span> <span class="tsbmsg" data-tsbv="msg"></span></b><small>Tap anywhere</small></button>
+     <div class="tsbrow"><button type="button" class="lksec" data-tsb="undo">${icn("undo",18)} Undo</button><button type="button" class="lksec" data-tsb="edit">${icn("pen",18)} Target</button><button type="button" class="lksec" data-tsb="reset" aria-label="Reset this round to 0">${icn("redo",18)} Reset</button></div></div>`}
   else{
     r.innerHTML=`${lkHead("Tasbīḥ",{s:"All together: ",x:`<button class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button>`}).replace("All together: ",`All together: <span data-tsbv="total"></span>`)}
      ${tsbDhikr()}
@@ -4167,9 +4171,9 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
   if(a==="vtest"){const m=$("tsbVM");if(!navigator.vibrate){m.textContent="This browser can’t vibrate (iPhone and some browsers don’t allow it).";return}
     let ok=false;try{ok=navigator.vibrate([80,60,80])}catch(e){}m.textContent=ok?"Sent. If you felt nothing, turn on touch vibration in your phone’s sound settings and turn off battery saver.":"The browser refused to vibrate.";return}
-  if(a==="edit"){tsbSheet(`<h2>Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
+  if(a==="edit"){tsbSheet(`<h2>How many times?</h2>
      <div class="tsbpre">${[3,10,33,34,99,100,500,1000].map(n=>`<button data-tsb="tgt" data-n="${n}"${n===S.target?' aria-pressed="true"':""}>${n}</button>`).join("")}</div>
-     <label class="small" style="display:block;margin-top:10px">Or type your own<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
+     <label class="lkfld" style="margin-top:14px">Or another number<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
      <div class="lkpair" style="margin-top:12px"><button class="lkgo" data-tsb="tgtok">Save</button><button class="lksec" data-tsb="close">Cancel</button></div>`);return}
   if(a==="tgt"||a==="tgtok"){const n=a==="tgt"?+b.dataset.n:Math.round(+$("tsbN").value);if(!(n>=1&&n<=100000))return;S.target=n;tsbSave();$("tsbSh").innerHTML="";tsbUpd();return}
   if(a==="set"){const M=(m,e,t,s)=>`<button type="button" class="lkr lkn" data-tsb="mode" data-m="${m}" aria-pressed="${S.mode===m}"><span class="lki" aria-hidden="true">${e}</span><span><b>${t}</b><small>${s}</small></span>${S.mode===m?`<span class="lktag">Chosen</span>`:""}</button>`;
@@ -5595,19 +5599,16 @@ function renderBookmarks(mode,L,C,qv,kind=""){mode=mode||"quran";L=L||$("list");
   const hl=kd("h",mode==="quran"?[]:[...HBM],x=>x.note).sort((x,y)=>y.t-x.t).filter(x=>!q||fold(hLabel(x.b,x.n)+" "+x.n+" "+(x.note||"")+" "+(x.s||"")).includes(q));
   const dl=mode==="all"?kd("d",dFavList()).filter(k=>!q||fold(dTitle(k)+" "+dSub(k)).includes(q)):[];
   const ml=mode==="hadith"?[]:kd("m",musBms().slice()).sort((x,y)=>x.p-y.p||x.s-y.s).filter(x=>!q||fold("page "+x.p+" "+SURAHS[x.s-1][1]).includes(q)||String(x.p)===q);
-  const mRows=ml.map(x=>`<li class="bmrow on"><a href="#page-${x.p}-${x.s}"><span class="badge">📖 ${x.p}</span><span class="nm"><b>Muṣḥaf page ${x.p}</b><span class="small hsnip">${escH(SURAHS[x.s-1][1])} · from āyah ${x.a}</span></span></a><button class="x" data-unmbm="${x.p}:${x.s}" aria-label="Remove bookmark">✕</button></li>`).join("");
-  const dRows=dl.map(k=>`<li class="bmrow on"><a href="${dHref(k)}"><span class="badge">${dIco(k,"🤲")}</span><span class="nm"><b>${escH(dTitle(k))}</b><span class="small hsnip">${escH(dSub(k))}</span></span></a><button class="x" data-undua="${escH(k)}" aria-label="Remove bookmark">✕</button></li>`).join("");
+  const mRows=ml.map(x=>`<li class="bmrow on"><a href="#page-${x.p}-${x.s}"><span class="badge">📖 ${x.p}</span><span class="nm"><b>Muṣḥaf page ${x.p}</b><span class="small hsnip">${escH(SURAHS[x.s-1][1])} · from āyah ${x.a}</span></span></a><button type="button" class="lkic lkdots" data-bmo="m" data-k="${x.p}:${x.s}" aria-label="More">${icn("more")}</button></li>`).join("");
+  const dRows=dl.map(k=>`<li class="bmrow on"><a href="${dHref(k)}"><span class="badge">${dIco(k,"🤲")}</span><span class="nm"><b>${escH(dTitle(k))}</b><span class="small hsnip">${escH(dSub(k))}</span></span></a><button type="button" class="lkic lkdots" data-bmo="d" data-k="${escH(k)}" aria-label="More">${icn("more")}</button></li>`).join("");
   C.textContent=`${list.length+hl.length+dl.length+ml.length} bookmark${list.length+hl.length+dl.length+ml.length===1?"":"s"}`+((k=>k?` · ${k} with notes`:"")(list.filter(b=>b.n).length+hl.filter(x=>x.note).length));
-  const hRows=hl.map(x=>`<li class="bmrow on"><a href="#hadith-${x.b}-${x.n}"><span class="badge">📜</span><span class="nm"><b>${escH(hLabel(x.b,x.n))}</b>${x.s?`<span class="small hsnip">${escH(x.s)}…</span>`:""}${x.note?`<span class="bmnote">📝 ${escH(x.note)}</span>`:""}</span></a><button class="x" data-unhbm="${x.b}|${x.n}" aria-label="Remove bookmark">✕</button></li>`).join("");
+  const hRows=hl.map(x=>`<li class="bmrow on"><a href="#hadith-${x.b}-${x.n}"><span class="badge">📜</span><span class="nm"><b>${escH(hLabel(x.b,x.n))}</b>${x.s?`<span class="small hsnip">${escH(x.s)}…</span>`:""}${x.note?`<span class="bmnote">📝 ${escH(x.note)}</span>`:""}</span></a><button type="button" class="lkic lkdots" data-bmo="h" data-k="${x.b}|${x.n}" aria-label="More">${icn("more")}</button></li>`).join("");
   L.innerHTML=(hl.length&&list.length?`<li class="famh"><b>Āyāt</b></li>`:"")+(list.length?list.map(b=>{const sr=SURAHS[b.s-1],tx=TEXTS[b.s]&&TEXTS[b.s][b.a-1];
-    return `<li class="bmrow on"><a href="#surah-${b.s}-${b.a}"><span class="badge">${b.s}:${b.a}</span><span class="nm"><b>${escH(sr[1])} · āyah ${b.a}</b>${tx?`<span class="snip">${ayCol(b.s,b.a)}</span>`:""}${b.n?`<span class="bmnote">📝 ${escH(b.n)}</span>`:""}</span></a><button class="x" data-unbm="${b.s}:${b.a}" aria-label="Remove bookmark">✕</button></li>`}).join(""):"")+(hl.length?(list.length?`<li class="famh"><b>Hadith</b></li>`:"")+hRows:"")+(ml.length?(list.length||hl.length||dl.length?`<li class="famh"><b>Muṣḥaf pages</b></li>`:"")+mRows:"")+(dl.length?(list.length||hl.length||ml.length?`<li class="famh"><b>Duʿāʾ</b></li>`:"")+dRows:"")
+    return `<li class="bmrow on"><a href="#surah-${b.s}-${b.a}"><span class="badge">${b.s}:${b.a}</span><span class="nm"><b>${escH(sr[1])} · āyah ${b.a}</b>${tx?`<span class="snip">${ayCol(b.s,b.a)}</span>`:""}${b.n?`<span class="bmnote">📝 ${escH(b.n)}</span>`:""}</span></a><button type="button" class="lkic lkdots" data-bmo="q" data-k="${b.s}:${b.a}" aria-label="More">${icn("more")}</button></li>`}).join(""):"")+(hl.length?(list.length?`<li class="famh"><b>Hadith</b></li>`:"")+hRows:"")+(ml.length?(list.length||hl.length||dl.length?`<li class="famh"><b>Muṣḥaf pages</b></li>`:"")+mRows:"")+(dl.length?(list.length||hl.length||ml.length?`<li class="famh"><b>Duʿāʾ</b></li>`:"")+dRows:"")
     +(list.length||hl.length||dl.length||ml.length?"":`<li class="bmnone"><span aria-hidden="true">🔖</span><b>${kind?"Nothing here yet":"Save what you want to find again"}</b><p>Tap ${bmk(0)} on ${mode==="quran"?"an āyah or a page of the Muṣḥaf":mode==="hadith"?"a hadith":"an āyah, a hadith, a duʿāʾ, a whole section or a page of the Muṣḥaf"}. Your notes come here too.</p></li>`);
 }
-$("home").querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("[data-act=newcol]");if(!b)return;$("colForm").classList.remove("hide");$("colName").focus()},true);
-$("colCancel").addEventListener("click",()=>$("colForm").classList.add("hide"));
+$("home").querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("[data-act=newcol]");if(!b)return;colNameSheet("Name of the collection","",v=>{const c=createCol(v);if(!c)return;F=new Set(["c:"+c.id]);saveF();renderList()})},true);
 function createCol(name,withSurah){name=name.trim();if(!name)return null;const c={id:Date.now().toString(36),name,items:withSurah?[{u:colUid(),s:withSurah,r:1}]:[]};colSync(c);COLS.push(c);saveCols();return c}
-$("colCreate").addEventListener("click",()=>{const c=createCol($("colName").value);if(!c)return;$("colName").value="";$("colForm").classList.add("hide");F=new Set(["c:"+c.id]);saveF();renderList()});
-$("colName").addEventListener("keydown",e=>{if(e.key==="Enter")$("colCreate").click()});
 /* ---- collection page: ordered items, repeat counts, play, drag to reorder ---- */
 function colCur(){const cs=[...F].filter(f=>f.startsWith("c:"));return F.size===1&&cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null}
 function colCount(it){return it.e?it.e-it.a+1:it.a?1:SURAHS[it.s-1][4]}
@@ -5649,44 +5650,39 @@ function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,
 function colRefresh(c){if(!colCur())return;renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
 function colMoveSheet(c,u){const f=colFind(c,u);if(!f)return;const groups=c.items.filter(x=>x.g&&x!==f.g);
-  const el=csOpen(`Move · ${colName(f.it)}`,`<div class="lkbox">${f.g?lkRow({e:"⬆️",t:"Out of the group",at:'data-mv="-"'}):""}${groups.map(g=>lkRow({e:"📂",t:g.name,at:`data-mv="${g.u}"`})).join("")}</div>
-   <div class="row2"><input type="text" id="mvNew" placeholder="New group name" maxlength="40" aria-label="New group name"><button id="mvNewB">Create group &amp; move</button></div>`);
-  const done=()=>{el.remove();saveCols();colRefresh(c)};
-  el.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]"),nb=e.target.closest("#mvNewB");if(!mv&&!nb)return;
-    const cur=colFind(c,u);if(!cur)return;cur.arr.splice(cur.i,1);
-    if(nb){const g={u:colUid(),g:1,name:(el.querySelector("#mvNew").value.trim()||"Group "+(c.items.filter(x=>x.g).length+1)).slice(0,40),r:1,items:[cur.it]};
-      const at=cur.g?c.items.indexOf(cur.g)+1:Math.min(cur.i,c.items.length);c.items.splice(at,0,g)}
-    else if(mv.dataset.mv==="-"){c.items.splice(c.items.indexOf(cur.g)+1,0,cur.it)}
-    else{const g=c.items.find(x=>x.u===mv.dataset.mv);if(g)g.items.push(cur.it);else cur.arr.splice(cur.i,0,cur.it)}
-    done()})}
-/* ＋ Add a surah: search by name, meaning or number, tap to add (the sheet stays open to add several) */
-function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");let pick=0,mode="all",msg="";
-  const el=csOpen("Add a surah",`<div id="saBody"></div>`),body=el.querySelector("#saBody"),Q=()=>body.querySelector("#saQ");
-  const list=()=>{const q=nz(Q()?Q().value:"");const rows=SURAHS.filter(s=>!q||nz(s[0]+" "+s[1]+" "+s[3]).includes(q)||String(s[0])===q);
-    body.querySelector("#saList").innerHTML=rows.length?rows.map(s=>`<button class="sarow" data-sa="${s[0]}"><span><b>${s[0]}. ${escH(s[1])}</b> <span lang="ar" class="sa-ar">${escH(s[2])}</span><br><small>${escH(s[3])} · ${s[4]} āyāt</small></span><span>${colHasSurah(c,s[0])?"✓ Added":"＋ Add"}</span></button>`).join(""):`<p class="small">No surah matches “${escH(Q().value)}”.</p>`};
-  const draw=()=>{el.classList.toggle("ask",!!pick);if(!pick){const v=Q()?Q().value:"";body.innerHTML=`<input type="text" id="saQ" placeholder="Search a surah — name, meaning or number" autocomplete="off" aria-label="Search a surah"><p class="small" id="saMsg">${escH(msg)}</p><div id="saList" class="mvl"></div>`;Q().value=v;list();return}
-    const s=SURAHS[pick-1],n=s[4];
-    body.innerHTML=`<p style="margin:0 0 8px"><b>${s[0]}. ${escH(s[1])}</b> <span class="small">· ${n} āyāt</span></p>
-     <div class="vt" role="group" aria-label="What to add">${[["all","Entire surah"],["range","Āyah range"],["one","One āyah"]].map(([m,l])=>`<button data-sm="${m}" aria-pressed="${m===mode}">${l}</button>`).join("")}</div>
-     <div class="saIn"${mode==="range"?"":" hidden"} data-m="range"><label>From āyah <input type="number" id="saFrom" min="1" max="${n}" inputmode="numeric" placeholder="1"></label><label>to <input type="number" id="saTo" min="1" max="${n}" inputmode="numeric" placeholder="${n}"></label></div>
-     <div class="saIn"${mode==="one"?"":" hidden"} data-m="one"><label>Āyah number <input type="number" id="saOne" min="1" max="${n}" inputmode="numeric" placeholder="1–${n}"></label></div>
-     <p class="small saErr" id="saErr" role="alert"></p><div class="row2"><button id="saGo">Add</button><button id="saBack">Back</button></div>`};
-  const add=()=>{const s=SURAHS[pick-1],n=s[4],err=t=>{body.querySelector("#saErr").textContent=t},num=id=>{const v=body.querySelector(id).value.trim();return /^\d+$/.test(v)?+v:NaN};let it,what;
-    if(mode==="all"){if(colHasSurah(c,pick)){err("The whole surah is already in this collection.");return}it={u:colUid(),s:pick,r:1};what=s[1]}
+  const el=csOpen(`Move · ${colName(f.it)}`,`${f.g||groups.length?`<div class="lkbox">${f.g?lkRow({e:"⬆️",t:"Out of the group",at:'data-mv="-"'}):""}${groups.map(g=>lkRow({e:"📂",t:g.name,at:`data-mv="${g.u}"`})).join("")}</div>`:""}<button type="button" class="lkgo lkfull" id="mvNewB">＋ New group</button>`);
+  const go=(k,name)=>{const cur=colFind(c,u);if(!cur)return;cur.arr.splice(cur.i,1);
+    if(k==="+"){const g={u:colUid(),g:1,name:name.slice(0,40),r:1,items:[cur.it]};c.items.splice(cur.g?c.items.indexOf(cur.g)+1:Math.min(cur.i,c.items.length),0,g)}
+    else if(k==="-"){c.items.splice(c.items.indexOf(cur.g)+1,0,cur.it)}
+    else{const g=c.items.find(x=>x.u===k);if(g)g.items.push(cur.it);else cur.arr.splice(cur.i,0,cur.it)}
+    el.remove();saveCols();colRefresh(c)};
+  el.addEventListener("click",e=>{const mv=e.target.closest("[data-mv]");if(mv)go(mv.dataset.mv);else if(e.target.closest("#mvNewB"))colNameSheet("Name of the group","Group "+(c.items.filter(x=>x.g).length+1),v=>go("+",v))})}
+/* ＋ Add: search a sūrah, tap it, then the whole of it, a part or one āyah (owner's drawing, 2026-12-26). The sheet stays open to add several */
+function colAddSheet(c){const nz=s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");let pick=0,msg="",q="";
+  const el=csOpen(`Add to “${c.name}”`,`<div id="saBody"></div>`),body=el.querySelector("#saBody"),T=el.querySelector("h3"),$b=x=>body.querySelector(x);
+  const list=()=>{const k=nz(q),rows=SURAHS.filter(s=>!k||nz(s[0]+" "+s[1]+" "+s[3]).includes(k)||String(s[0])===k);
+    $b("#saList").innerHTML=rows.length?`<div class="lkbox">${rows.map(s=>`<button type="button" class="lkr lkn" data-sa="${s[0]}"><span class="lki">${s[0]}</span><span><b>${escH(s[1])}</b><small>${escH(s[3])} · ${s[4]} āyāt</small></span>${colHasSurah(c,s[0])?`<span class="lktag">✓ Added</span>`:`<span lang="ar" class="sa-ar">${escH(s[2])}</span>`}</button>`).join("")}</div>`:`<p class="small">No sūrah matches “${escH(q)}”.</p>`};
+  const num=(id,l,n,ph)=>`<label class="lkfld">${l}<input type="number" id="${id}" min="1" max="${n}" inputmode="numeric" placeholder="${ph}"></label>`;
+  const draw=()=>{if(!pick){T.textContent=`Add to “${c.name}”`;body.innerHTML=`<input type="search" class="search" id="saQ" placeholder="Sūrah name, meaning or number" autocomplete="off" aria-label="Search a sūrah" value="${escH(q)}">${msg?`<p class="small" id="saMsg" role="status">${escH(msg)}</p>`:""}<div id="saList"></div>`;list();return}
+    const s=SURAHS[pick-1],n=s[4];T.textContent=s[1];
+    body.innerHTML=`<div class="lkbox">${lkRow({e:"📖",t:"The whole sūrah",s:n+" āyāt",at:'data-sg="all"'})}</div>
+     <div class="lkbox sacard"><b>A part of it</b><div class="lkpair">${num("saFrom","From āyah",n,1)}${num("saTo","To āyah",n,n)}</div><button type="button" class="lkgo lkfull" data-sg="range">Add this part</button></div>
+     <div class="lkbox sacard"><b>One āyah</b><div class="lkpair">${num("saOne","Āyah",n,"1 to "+n)}<button type="button" class="lksec" data-sg="one">Add it</button></div></div>
+     <p class="small saErr" id="saErr" role="alert"></p><button type="button" class="bm" id="saBack">‹ Another sūrah</button>`};
+  const add=mode=>{const s=SURAHS[pick-1],n=s[4],err=t=>{const E=$b("#saErr");E.textContent=t;E.scrollIntoView({block:"nearest"})},num=id=>{const v=$b(id).value.trim();return /^\d+$/.test(v)?+v:NaN};let it,what;
+    if(mode==="all"){if(colHasSurah(c,pick)){err("The whole sūrah is already in this collection.");return}it={u:colUid(),s:pick,r:1};what=s[1]}
     else if(mode==="one"){const a=num("#saOne");if(!(a>=1&&a<=n)){err(`Enter an āyah number from 1 to ${n}.`);return}
       if(colHasAyah(c,pick,a)){err(`${s[1]} ${a} is already in this collection.`);return}it={u:colUid(),s:pick,a,r:1};what=`${s[1]} ${a}`}
     else{const a=num("#saFrom"),e=num("#saTo");if(!(a>=1&&a<=n&&e>=1&&e<=n)){err(`Enter both numbers, from 1 to ${n}.`);return}
       if(e<a){err("The last āyah must not be before the first.");return}
       it=e===a?{u:colUid(),s:pick,a,r:1}:{u:colUid(),s:pick,a,e,r:1};what=e===a?`${s[1]} ${a}`:`${s[1]} ${a}–${e}`}
-    c.items.push(it);saveCols();colRefresh(c);msg=`✓ Added ${what}`;pick=0;mode="all";draw()};
-  el.addEventListener("input",e=>{if(e.target.id==="saQ")list()});
-  el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),m=e.target.closest("[data-sm]");
-    if(r){pick=+r.dataset.sa;mode="all";msg="";draw();return}
-    if(m){mode=m.dataset.sm;pressed(body.querySelectorAll("[data-sm]"),x=>x===m);body.querySelectorAll(".saIn").forEach(x=>{x.hidden=x.dataset.m!==mode});body.querySelector("#saErr").textContent="";const f=body.querySelector(mode==="range"?"#saFrom":mode==="one"?"#saOne":null);f&&f.focus();return}
-    if(e.target.closest("#saBack")){pick=0;draw();return}
-    if(e.target.closest("#saGo"))add()});
-  el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add()});
-  draw();Q().focus()}
+    c.items.push(it);saveCols();colRefresh(c);msg=`✓ Added ${what}`;pick=0;draw()};
+  el.addEventListener("input",e=>{if(e.target.id==="saQ"){q=e.target.value;list()}});
+  el.addEventListener("click",e=>{const r=e.target.closest("[data-sa]"),g=e.target.closest("[data-sg]");
+    if(r){pick=+r.dataset.sa;msg="";draw();return}if(g){add(g.dataset.sg);return}
+    if(e.target.closest("#saBack")){pick=0;draw()}});
+  el.addEventListener("keydown",e=>{if(e.key==="Enter"&&pick&&e.target.matches("input"))add(e.target.id==="saOne"?"one":"range")});
+  draw()}
 document.addEventListener("click",e=>{if(!e.target.closest("#csAddB"))return;const c=colCur();if(c)colAddSheet(c)});
 document.addEventListener("click",e=>{if(!e.target.closest("#cgNew"))return;const c=colCur();if(!c)return;
   const g={u:colUid(),g:1,name:"Group "+(c.items.filter(x=>x.g).length+1),r:1,items:[]};c.items.push(g);saveCols();colRefresh(c);
@@ -5745,23 +5741,30 @@ document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b
 /* another qari while the collection plays: go on with the new voice */
 $("rec").addEventListener("change",()=>{if(CP.on)cpPlay()});
 /* add one āyah (📁 on the āyah) or, without a, the whole sūrah to a collection */
-function colAyahSheet(s,a){const has=c=>a?colHasAyah(c,s,a):colHasSurah(c,s),add=c=>{a?colAddAyah(c,s,a):colAddSurah(c,s)},del=c=>{a?colDelAyah(c,s,a):colDelSurah(c,s)},done=()=>{saveCols();const b=$("colB");if(b&&!a)b.textContent=colBText(s);if(location.hash==="#quran")renderList()};
-  const list=()=>COLS.length?COLS.map(c=>`<label class="csr"><span>${escH(c.name)}</span><input type="checkbox" data-cc="${c.id}"${has(c)?" checked":""}></label>`).join(""):`<p class="small">No collections yet — create one below.</p>`;
-  const el=csOpen(`Add to collection · ${SURAHS[s-1][1]}${a?` ${s}:${a}`:""}`,`<div id="ccList">${list()}</div><div class="row2"><input type="text" id="ccNew" placeholder="New collection name" maxlength="40" aria-label="New collection name"><button id="ccNewB">Create &amp; add</button></div>`);
+function colAyahSheet(s,a){const has=c=>a?colHasAyah(c,s,a):colHasSurah(c,s),add=c=>{a?colAddAyah(c,s,a):colAddSurah(c,s)},del=c=>{a?colDelAyah(c,s,a):colDelSurah(c,s)},done=()=>{saveCols();const b=$("colB");if(b&&!a)b.innerHTML=colBText(s);if(location.hash==="#quran")renderList()};
+  const el=csOpen(`Add ${SURAHS[s-1][1]}${a?` ${s}:${a}`:""}`,(COLS.length?csBox("",...COLS.map(c=>`<label class="csr"><span class="lki" aria-hidden="true">📁</span><span>${escH(c.name)}<small>${(n=>n+(n===1?" item":" items"))(colLeaves(c).length)}</small></span><input type="checkbox" class="lksw" data-cc="${c.id}"${has(c)?" checked":""}></label>`)):`<p class="small">No collection yet. A collection keeps sūrahs and āyāt you want to hear together.</p>`)+`<button type="button" class="${COLS.length?"lksec":"lkgo"} lkfull" id="ccNewB">＋ New collection</button>`);
   el.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.cc;if(!id)return;const c=COLS.find(x=>x.id===id);if(!c)return;if(e.target.checked)add(c);else del(c);done()});
-  el.addEventListener("click",e=>{if(!e.target.closest("#ccNewB"))return;const c=createCol(el.querySelector("#ccNew").value);if(!c)return;add(c);done();el.querySelector("#ccNew").value="";el.querySelector("#ccList").innerHTML=list();renderChips()})}
+  el.querySelector("#ccNewB").onclick=()=>colNameSheet("Name of the collection","",v=>{const c=createCol(v);if(!c)return;add(c);done();renderChips();colAyahSheet(s,a)})}
 $("colAyB").addEventListener("click",()=>colAyahSheet(SUR,cur+1));
 $("colFoot").addEventListener("click",e=>{const col=colCur(),b=e.target.closest("button");if(!col||!b)return;
   if(b.id==="cpQari"){const el=csOpen("Qari",csQari());csBindAudio(el);el.addEventListener("change",()=>{$("colFoot").innerHTML=colFootHTML()})}
   if(b.id==="colRenB")colNameSheet("Name of the collection",col.name,v=>{col.name=v;saveCols();renderList()});
   if(b.id==="colShB")shareIt({title:col.name,text:col.name+"\n"+col.items.map(x=>x.g?`${x.name}${x.r>1?` ×${x.r}`:""}: `+x.items.map(y=>colName(y)+(y.r>1?` ×${y.r}`:"")).join(", "):colName(x)+(x.r>1?` ×${x.r}`:"")).join("\n"),url:location.origin});
   if(b.id==="colDel")colAsk("Delete this collection?",`Delete the collection <b>${escH(col.name)}</b> (${colLeaves(col).length} item${colLeaves(col).length===1?"":"s"})? The surahs themselves are not touched.`,"Delete",()=>{if(CP.on&&CP.col===col.id)cpStop();COLS=COLS.filter(c=>c!==col);saveCols();F.delete("c:"+col.id);if(!F.size)F.add("all");saveF();renderList()})});
-document.addEventListener("click",e=>{const y=e.target.closest("[data-unhbm]");if(!y||!y.closest("#list,.bmlist"))return;e.preventDefault();const [b,ns]=y.dataset.unhbm.split("|"),h=hbGet(b,+ns);
-  if(h&&h.note&&!sureTap(y,"Remove + note?"))return;HBM=HBM.filter(z=>z!==h);saveHBM();bmRefresh()});
-document.addEventListener("click",e=>{const x=e.target.closest("[data-unbm]");if(!x||!x.closest("#list,.bmlist"))return;e.preventDefault();const [s,a]=x.dataset.unbm.split(":").map(Number);if(getNote(s,a)&&!sureTap(x,"Remove + note?"))return;toggleBM(s,a);bmRefresh()});
 function bmRefresh(){const h=location.hash;if(h==="#bookmarks")renderBmPage();else if(h==="#hadith-bookmarks")renderHadith();else renderList()}
-$("bmList").addEventListener("click",e=>{const y=e.target.closest("[data-unmbm]");if(y){e.preventDefault();const [p,s2]=y.dataset.unmbm.split(":").map(Number);store.set("mus-bm",musBms().filter(z=>!(z.p===p&&z.s===s2)));renderBmPage();return}});
-$("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]");if(!x)return;e.preventDefault();const s=dFav();s.delete(x.dataset.undua);store.set("dua-fav",[...s]);renderBmPage()});
+/* ⋯ on a bookmark: open, note, share, remove (owner's drawing, 2026-12-26); what is removed can be brought back for a few seconds.
+   kind q = āyah "s:a", h = hadith "book|n", m = Muṣḥaf page "p:s", d = duʿāʾ key or section */
+function bmSheet(b){const kind=b.dataset.bmo,k=b.dataset.k,li=b.closest("li"),t=li.querySelector(".nm b").textContent,href=li.querySelector("a").getAttribute("href"),R=(at,e,t,s)=>lkRow({e,t,s,at:`data-bma="${at}"`}),[x,y]=k.split(/[:|]/),n=+y,
+   note=kind==="q"?getNote(+x,n):kind==="h"?(hbGet(x,n)||{}).note||"":"";
+  const el=csOpen(t,`<div class="lkbox">${R("open","📖","Open it")}${kind==="q"||kind==="h"?R("note","📝","My note",note?"Read or change it":"Write one"):""}${R("share","📤","Share")}${R("del","🗑️","Remove the bookmark",note?"The note goes too":"")}</div>`);
+  el.addEventListener("click",e=>{const o=e.target.closest("[data-bma]");if(!o)return;el.remove();const a=o.dataset.bma;
+    if(a==="open")location.hash=href;
+    else if(a==="share")shareIt({title:t,text:[t,...[...li.querySelectorAll(".snip,.hsnip")].map(z=>z.textContent.trim())].join("\n"),url:shUrl(href)});
+    else if(a==="note")noteSheet(t,note,v=>{if(kind==="q")setNote(+x,n,v);else{const h=hbGet(x,n);if(h){if(v)h.note=v;else delete h.note;saveHBM()}}bmRefresh()},kind==="q"?"āyah":"hadith");
+    else{const keep=[BMS.slice(),HBM.slice(),musBms().slice(),[...dFav()]],put=([q,h,m,d])=>{BMS=q;saveBM();HBM=h;saveHBM();store.set("mus-bm",m);store.set("dua-fav",d);bmRefresh()};
+      put([kind==="q"?BMS.filter(z=>!(z.s===+x&&z.a===n)):keep[0],kind==="h"?HBM.filter(z=>!(z.b===x&&z.n===n)):keep[1],kind==="m"?keep[2].filter(z=>!(z.p===+x&&z.s===n)):keep[2],kind==="d"?keep[3].filter(z=>z!==k):keep[3]]);
+      audNote("Bookmark removed.",["Undo",()=>put(keep)])}})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bmo]");if(b){e.preventDefault();bmSheet(b)}});
 /* the bookmarks page: everything, or one kind */
 var BM_K;   /* var: the page can open here before this line has run */
 function renderBmPage(){BM_K=BM_K||"";$("bmChips").innerHTML=[["","All"],["q","Quran"],["h","Hadith"],["d","Duʿāʾ"],["m","Muṣḥaf pages"],["n","Notes"]].map(([k,l])=>`<button type="button" data-bmk="${k}" aria-pressed="${k===BM_K}">${l}</button>`).join("");renderBookmarks("all",$("bmList"),$("bmCnt"),$("bmQ").value,BM_K)}

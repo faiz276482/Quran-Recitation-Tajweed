@@ -24,7 +24,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("location.hash")=="#dua-s-salah" and pg.locator("#duaView .lkhd .dsfav.on").count()==1,"tapping it opens the Salah section")
     pg.goto(U+"#bookmarks"); pg.wait_for_timeout(800)
     t=pg.inner_text("#bmList"); ok("Whole section" in t and pg.locator('#bmList a[href="#dua-s-morning"]').count()==1,"Home → Bookmarks lists the sections")
-    pg.click('#bmList [data-undua="s:morning"]'); pg.wait_for_timeout(300)
+    pg.click('#bmList [data-bmo="d"][data-k="s:morning"]'); pg.click('#csSheet [data-bma=del]'); pg.wait_for_timeout(300)
     ok(pg.locator('#bmList a[href="#dua-s-morning"]').count()==0 and not pg.evaluate("JSON.parse(localStorage.getItem('dua-fav')).includes('s:morning')"),"✕ in Bookmarks removes it")
     pg.goto(U+"#dua-s-salah"); pg.wait_for_selector(".dsfav"); pg.click("#duaView .lkhd .dsfav"); pg.wait_for_timeout(200)
     ok(pg.locator("#duaView .lkhd .dsfav").get_attribute("aria-pressed")=="false" and not pg.evaluate("JSON.parse(localStorage.getItem('dua-fav')).includes('s:salah')"),"tap again un-bookmarks")
