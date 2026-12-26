@@ -87,7 +87,7 @@
     <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting, qurbānī</small></a>
     <a class="mt" href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
   <a class="lkr lkc" data-hs="storage" href="#storage"><span class="lki" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">What the app keeps on this phone</small></span></a>
-  <details class="hmfold lkbox hide" id="offl" data-hs="offline"><summary class="lkr"><span class="lki" aria-hidden="true">📥</span><span><b>Use offline</b><small>Quran and duʿāʾ are saved; hadith if you want</small></span></summary><div>
+  <details class="hmfold lkbox shd hide" id="offl" data-hs="offline"><summary class="lkr"><span class="lki" aria-hidden="true">📥</span><span><b>Use offline</b><small>Quran and duʿāʾ are saved; hadith if you want</small></span></summary><div class="lkfb"><div class="cshd"><h3>Use offline</h3><button type="button" data-shx class="csx" aria-label="Close">✕</button></div><div class="shb">
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit (about 20 MB, once) and updated when you are online.</p>
     <p class="small" id="offS"><span class="spin" aria-hidden="true"></span><span class="ldt">Checking what is saved on this phone…</span></p>
     <div class="dlbar hide" id="offBar"><i></i></div>
@@ -96,18 +96,16 @@
       <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="offUr"> Also save the Urdu translation (about 40 MB more)</label>
       <div class="row" style="gap:8px;margin-top:6px"><button id="offH" type="button">Save hadith for offline</button><button id="offRS" type="button" class="hide">↻ Resync hadith</button><button id="offStop" type="button" class="hide">■ Stop</button><button id="offX" type="button" class="hide">Remove saved hadith</button></div>
     </details>
-    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker (about 78 MB), the natural voice (about 112 MB) and the meaning search (about 225 MB for hadith and Quran).</p></div></details>
+    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker (about 78 MB), the natural voice (about 112 MB) and the meaning search (about 225 MB for hadith and Quran).</p></div><button type="button" data-shx class="csdone">Done</button></div></details>
   <div id="hmInstall" data-hs="install"><button class="lkr lkc" type="button" id="installBtn" hidden onclick="installApp()"><span class="lki" aria-hidden="true">📲</span><span><b>Install the app</b><small>Full screen, and works offline</small></span></button>
   <p id="iosInstall" class="small" hidden style="text-align:center">📲 To install on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p></div>
   <button class="lkr lkc" type="button" id="shareApp" data-hs="share"><span class="lki" aria-hidden="true">📤</span><span><b>Share this app</b><small>Every share of good is ṣadaqah</small></span></button>
-  <a class="lkr lkc" data-hs="report" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="lki" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Tell us of a mistake or a bug, on GitHub</small></span></a>
+  <a class="lkr lkc" data-hs="report" id="hmRep" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="lki" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Tell us of a mistake or a bug</small></span></a>
   <a class="lkr lkc" data-hs="coffee" href="#dua-s-give"><span class="lki" aria-hidden="true">💚</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span></a>
-  <details class="hmfold lkbox" id="backup" data-hs="backup"><summary class="lkr"><span class="lki" aria-hidden="true">💾</span><span><b>Backup</b><small>Save your data, or move to another phone</small></span></summary><div>
-    <p class="small bkinfo" style="margin:4px 0 10px" id="bkInfo"></p>
-    <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" data-bk="export" style="min-width:0">⤓ Export my data</button><button id="bkImport" data-bk="import">⤒ Import from file</button><button id="bkCopy" data-bk="copy">Copy as text</button></div>
-    <input type="file" id="bkFile" accept="application/json,.json" hidden>
-    <p class="small bkmsg" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p>
-  </div></details>
+  <details class="hmfold lkbox shd" id="backup" data-hs="backup" data-bkp><summary class="lkr"><span class="lki" aria-hidden="true">💾</span><span><b>Backup</b><small>Save your data, or move to another phone</small></span></summary><div class="lkfb"><div class="cshd"><h3>Backup</h3><button type="button" data-shx class="csx" aria-label="Close">✕</button></div><div class="shb">
+    <div class="lkbox"><button type="button" class="lkr" id="bkExport" data-bk="export"><span class="lki" aria-hidden="true">💾</span><span><b>Save a backup file</b><small>Bookmarks, plans, prayers, settings</small></span></button><button type="button" class="lkr" id="bkImport" data-bk="import"><span class="lki" aria-hidden="true">📂</span><span><b>Bring back a backup</b><small>From this or another phone</small></span></button><button type="button" class="lkr" id="bkCopy" data-bk="copy"><span class="lki" aria-hidden="true">📋</span><span><b>Copy it as text</b><small>To paste into a note or a message</small></span></button></div>
+    <p class="small bkmsg" id="bkMsg" aria-live="polite"></p><p class="small bkinfo" id="bkInfo"></p>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden></div><button type="button" data-shx class="csdone">Done</button></div></details>
 </div>
   <p class="small homeabout">Quran Tajweed Reader is a free app to read the whole Quran with colour-coded tajweed, transliteration and English &amp; Urdu meaning, with qari audio and a recite-from-memory check — plus authentic hadith with gradings, duʿāʾ &amp; dhikr, the Namaz method and prayer times, Qibla, a Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah. Works offline, no ads, no account.</p>
   <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a></footer>
@@ -157,6 +155,7 @@
    <li><b>Madani (Uthmani) Arabic text:</b> <a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil Project</a>, used unchanged (the copy bundled with quran-transcript).</li>
    <li><b>Indo-Pak text and font:</b> <a href="https://quranwbw.com/" target="_blank" rel="noopener">QuranWBW</a> by Ayman Siddiqui &amp; R. Siddiqua (Madinah version 9.6.1, checked against the King Fahd Complex Nastaleeq muṣḥaf).</li>
    <li><b>Tajweed colours:</b> tajweed-marked text from the <a href="https://www.npmjs.com/package/@kmaslesa/tajweed" target="_blank" rel="noopener">@kmaslesa/tajweed</a> package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.</li>
+   <li><b>Meanings of the stop signs in the IndoPak script</b> (ط ج ز ص ق م لا قف صلے): the list from al-Sajāwandī’s system printed in <a href="https://www.darulihsan.com/masjidposters/ram/THE%20GLORIOUS%20QURAN15.pdf" target="_blank" rel="noopener">The Glorious Qurʾān, Darul Ihsan (Durban)</a>, in our own words.</li>
    <li><b>Surah names, juz, ḥizb, rukūʿ and sajdah positions, and the page breaks of the 604-page Madani muṣḥaf (📖 Muṣḥaf view):</b> <a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noopener">Tanzil Quran metadata</a>.</li>
   </ul>
   <h2>Transliteration</h2><ul>
@@ -306,7 +305,7 @@
   <header class="lkhd"><button type="button" class="back lkic" id="backB" aria-label="All sūrahs"></button><div><h1><button type="button" id="surT" aria-expanded="false"></button></h1><p class="sub" id="surS"></p></div><button type="button" class="lkic" id="readSet" aria-label="Reader settings: script, language, qari, colours, text size" title="Settings"></button></header>
   <div class="lkhx" id="surTabs"><div class="vt" id="vt" role="group" aria-label="View"><button data-v="ayah" aria-pressed="true">Āyah</button><button data-v="full" aria-pressed="false">Full sūrah</button><button data-v="mus" aria-pressed="false">Muṣḥaf</button></div>
   <div class="secbar" id="secbar"><div class="chips" id="secChips" role="group" aria-label="Sections"></div><nav class="chips nav" id="nav" aria-label="Choose ayah"></nav><input id="goN" type="number" min="1" inputmode="numeric" placeholder="Āyah" aria-label="Go to āyah number"><button id="goB" class="lksec">Go</button></div></div>
-  <details class="lkbox intro" id="intro"></details>
+  <details class="lkbox lkf shd intro" id="intro"></details>
   <div id="soonBox" class="disc" style="font-size:16px">Recitation practice for this surah is <b>coming soon</b>. Available now: al-Fātiḥah and every surah of 10 āyāt or fewer.</div>
 <div id="reader">
 
@@ -502,6 +501,7 @@
 {{include js/app/helpers.js}}
 {{include js/app/nice-select.js}}
 {{include js/app/note-sheet.js}}
+{{include js/app/sheet-fold.js}}
 {{include js/app/look.js}}
 {{include data/translations.js}}
 {{include js/audio/translation-voice.js}}
@@ -561,6 +561,7 @@
 {{include js/tools/hijri.js}}
 {{include js/home/customize.js}}
 {{include js/home/releases.js}}
+{{include js/app/report-form.js}}
 {{include js/home/drag-items.js}}
 {{include js/prayer/attendance.js}}
 {{include js/reader/khatm.js}}

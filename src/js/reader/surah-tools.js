@@ -1,6 +1,6 @@
 /* surah page: add to collection */
 /* a function, not a const: a sūrah link draws the page before this line has run */
-function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ Add to collection"+(k?` (in ${k})`:"")}
+function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "📁 Collection"+(k?` (${k})`:"")}
 $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d+)/)||[])[1];if(n&&e.target.closest("#colB"))colAyahSheet(n)});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});

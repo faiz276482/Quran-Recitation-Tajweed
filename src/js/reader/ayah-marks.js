@@ -8,7 +8,9 @@ function ayahMarks(s,a,text){
   if(ri>=0){const h=Math.ceil((ri+1)/4),q=ri%4;top.push(q===0?`۞ Ḥizb ${h} begins`:`۞ Ḥizb ${h}, ${["","¼","½","¾"][q]}`)}
   const end=[];if(g===nextJ-1)end.push(g===6236?"End of Juz 30 — and of the Quran":`End of Juz ${j}`);
   const notes=[];const seen=new Set();
-  for(const ch of text)if(WAQF[ch]&&!seen.has(ch)){seen.add(ch);notes.push(`<b>Pause mark <span class="arw">${ch}</span> (${WAQF[ch][0]})</b>: ${WAQF[ch][1]}.`)}
+  /* a small sīn is a pause only between two words (ZWNJ before it); above a ṣād it is about that letter */
+  if(/ص\u06DC/.test(text))notes.push(`<b>Small sīn <span class="arw">${"\u25CC\u06DC"}</span> above a ṣād</b>: this word is known with ṣād and with sīn. Ask your teacher how to read it.`);
+  for(const ch of text.replace(/ص\u06DC/g,"ص"))if(WAQF[ch]&&!seen.has(ch)){seen.add(ch);notes.push(`<b>Pause mark <span class="arw">${ch}</span> (${WAQF[ch][0]})</b>: ${WAQF[ch][1]}.`)}
   if(QM.sajda.includes(g))notes.unshift(`<b>Sajdah <span class="arw">۩</span></b>: it is sunnah to prostrate after reciting this āyah.`);
   if(ri>=0)notes.push(`<b><span class="arw">۞</span> Rubʿ al-ḥizb</b>: marks the start of a quarter-ḥizb (a common place to begin a reading).`);
   const ruku=QM.rukuEnd.includes(g);

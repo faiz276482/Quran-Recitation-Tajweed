@@ -13,7 +13,9 @@ function ayahMarks(s,a,text){
   if(ri>=0){const h=Math.ceil((ri+1)/4),q=ri%4;top.push(q===0?`۞ Ḥizb ${h} begins`:`۞ Ḥizb ${h}, ${["","¼","½","¾"][q]}`)}
   const end=[];if(g===nextJ-1)end.push(g===6236?"End of Juz 30 — and of the Quran":`End of Juz ${j}`);
   const notes=[];const seen=new Set();
-  for(const ch of text)if(WAQF[ch]&&!seen.has(ch)){seen.add(ch);notes.push(`<b>Pause mark <span class="arw">${ch}</span> (${WAQF[ch][0]})</b>: ${WAQF[ch][1]}.`)}
+  /* a small sīn is a pause only between two words (ZWNJ before it); above a ṣād it is about that letter */
+  if(/ص\u06DC/.test(text))notes.push(`<b>Small sīn <span class="arw">${"\u25CC\u06DC"}</span> above a ṣād</b>: this word is known with ṣād and with sīn. Ask your teacher how to read it.`);
+  for(const ch of text.replace(/ص\u06DC/g,"ص"))if(WAQF[ch]&&!seen.has(ch)){seen.add(ch);notes.push(`<b>Pause mark <span class="arw">${ch}</span> (${WAQF[ch][0]})</b>: ${WAQF[ch][1]}.`)}
   if(QM.sajda.includes(g))notes.unshift(`<b>Sajdah <span class="arw">۩</span></b>: it is sunnah to prostrate after reciting this āyah.`);
   if(ri>=0)notes.push(`<b><span class="arw">۞</span> Rubʿ al-ḥizb</b>: marks the start of a quarter-ḥizb (a common place to begin a reading).`);
   const ruku=QM.rukuEnd.includes(g);
@@ -85,7 +87,7 @@ function qdPut(s,rec,k,b){const I=qdIx(),q=qdKey(s,rec);I[q]=I[q]||{};if(b==null
 function qdLabel(s,rec=$("rec").value){const x=qdIx()[qdKey(s,rec)],n=sectionsOf(s).length,k=x?Object.keys(x).length:0;
   return QD.on===qdKey(s,rec)?`⤓ Saving audio… ${QD.done} / ${QD.n}`:k>=n?`✓ Audio saved (${stMB(qdBytes(x))})`:k?`✓ Audio: ${k} of ${n} sections`:"⤓ Save audio"}
 const qdBtn=s=>`<button type="button" class="bm" data-qd="${s}">${qdLabel(s)}</button>`;
-function qdPaint(){document.querySelectorAll("[data-qd]").forEach(b=>{const t=qdLabel(+b.dataset.qd,b.dataset.rec);if(b.textContent!==t)b.textContent=t});const q=$("qdSheet");if(q&&q.dataset.k)qdFill(q)}
+function qdPaint(){document.querySelectorAll("[data-qd]:not([data-ico])").forEach(b=>{const t=qdLabel(+b.dataset.qd,b.dataset.rec);if(b.textContent!==t)b.textContent=t});const q=$("qdSheet");if(q&&q.dataset.k)qdFill(q)}
 function qdFill(el){const [rec,s0]=el.dataset.k.split("|"),s=+s0,S=sectionsOf(s),x=qdIx()[el.dataset.k]||{},run=!!QD.on,all=S.every((_,k)=>x[k]!=null),any=Object.keys(x).length>0,off=navigator.onLine?"":" disabled";
   el.querySelector("#qdO").innerHTML=qdOthersHTML(rec);
   el.querySelector("#qdL").innerHTML=(run?`<div class="csr"><span>Saving… ${QD.done} of ${QD.n} āyāt</span><button data-qs="stop">■ Stop</button></div>`:"")
@@ -202,7 +204,8 @@ const fmt=s=>s.replace(/\{(\w):([^}]+)\}/g,(_,c,t)=>COLOURS?`<b class="t-${c}">$
 function nav(){const ss=sectionsOf(SUR),[sa,sb]=ss.length>1?ss[secOf(cur)]:[1,AY.length];$("nav").innerHTML=AY.map((a,i)=>i+1<sa||i+1>sb?'':`<button class="${i===cur?'on':''}" data-i="${i}" aria-label="Ayah ${i+1}">${i+1}${best[i]!=null?`<span class="best">${best[i]}%</span>`:''}</button>`).join('')}
 let FULLSEC=-1;
 let SCRIPT=store.get("script")||"madani";
-const IPK_MARKS={"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
+/* the stop signs of the South Asian muṣḥaf. ص ق م قف were drawn but never explained before 2026-12-26 (owner: no tajweed text may be missing); meanings: sign list by al-Sajāwandī as printed by Darul Ihsan (see Sources) */
+const IPK_MARKS={"\u06D8":["م","Lāzim","stop here; running on can change the meaning"],"\u06EB":["قف","Qif","stop here, though you may think it is wrong to stop"],"\u06EA":["ص","Murakhkhaṣ","the sentence is long: if you need a breath, take it here"],"\u06D7":["ق","Qīla ʿalayhi l-waqf","some scholars stop here, others do not"],"\u0615":["ط","Muṭlaq","stop here"],"\u06DA":["ج","Jāʾiz","you may stop"],"\u0617":["ز","Mujawwaz","stopping is allowed, continuing is better"],"\u06D9":["لا","Lā","do not stop here (at an āyah end you may stop, but don't restart from the next word)"],"\u06D6":["صلے","Ṣilā","continuing is better"],"\u06DB":["∴","Muʿānaqah","stop at one of the two places, not both"],"\u2014":["سکتہ","Saktah","pause briefly on this word without taking a breath, then continue"]};
 const ipkText=(n,i)=>IPK[n][i].map(x=>x[0]).join("");
 let TZON=store.get("tanzil")===true;
 let COLOURS=store.get("colours")!==false;
@@ -263,6 +266,15 @@ function noteSheet(title,val,save,what="āyah"){const el=csOpen("Note on "+title
    <button type="button" class="lkgo lkfull" data-ns="1">Save note</button>${val?`<button type="button" class="lksec lkfull" data-ns="0">Delete note</button>`:""}<p class="small">Only on this phone. Saving a note also bookmarks this ${what}: you find both in Bookmarks &amp; notes.</p>`);
   el.classList.add("ask");const t=el.querySelector("textarea");t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-ns]");if(!b)return;el.remove();save(b.dataset.ns==="1"?t.value.trim():"")})}
+/* A ROW THAT OPENS AS A SHEET but stays where it is in the page (owner's drawing, 2026-12-26): a <details class="shd">, so everything inside keeps working
+   (listeners of the page, live results). shdIn(title, html, button) = its inside; lkShd = the whole thing, as lkFold. Closed by ✕, the button, a tap beside it,
+   a link inside it or another page. Never write "open" into it when it is drawn: it would jump up by itself. */
+const shdIn=(t,html,ok="Done")=>`<div class="lkfb"><div class="cshd"><h3>${t}</h3><button type="button" data-shx class="csx" aria-label="Close">✕</button></div><div class="shb">${html}</div>${ok?`<button type="button" data-shx class="csdone">${ok}</button>`:""}</div>`;
+const lkShd=({e,t,s="",cls="",at="",ok},html)=>`<details class="lkbox lkf shd ${cls}" ${at}><summary class="lkr"><span class="lki" aria-hidden="true">${e}</span><span><b>${escH(t)}</b>${s?`<small>${escH(s)}</small>`:""}</span></summary>${shdIn(escH(t),html,ok)}</details>`;
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;const d=t.closest(".shd[open]");if(d&&(t.closest("[data-shx]")||t.closest(".lkfb a[href^='#']")))setTimeout(()=>{d.open=false},0)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!document.querySelector(".pop")){const L=document.querySelectorAll(".shd[open]");if(L.length)L[L.length-1].open=false}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("shd"))document.documentElement.classList.toggle("shdon",!!document.querySelector(".shd[open]"))},true);
+addEventListener("hashchange",()=>{document.querySelectorAll(".shd[open]").forEach(d=>d.open=false);document.documentElement.classList.remove("shdon")});
 /* THE SHARED LOOK, helpers (styles: css/look.css). Every page builds its rows and icons with these.
    icn(name) = a line icon for a button inside a card; sections, lists and tiles use the colour emoji (owner, 2026-12-26). */
 const ICN={
@@ -2048,10 +2060,8 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   for(const [id,k] of [["ntAy","ay"],["ntDu","du"],["ntKh","kh"],["ntRv","rv"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
   const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
-function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
-  store.set("nt-ask",1);const d=document.createElement("div");d.className="ntask";
-  d.innerHTML=`<b>🔔 Reminders?</b><span class="small">Prayer times, sunrise, an āyah and a duʿāʾ of the day — only the ones you choose. They stay on your phone; no account.</span><div><button class="bm" id="ntAskY">Choose…</button><button class="bm" id="ntAskN">Not now</button></div>`;
-  document.body.appendChild(d);$("ntAskN").onclick=()=>d.remove();
+function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".pop,.shd[open]"))return;
+  store.set("nt-ask",1);const d=csOpen("Shall I remind you?",`<div class="lkbox sacard">Prayer times, sunrise, an āyah and a duʿāʾ of the day, your khatm. Only the ones you choose. Your phone shows them by itself; nothing is sent to a server.</div><div class="lkpair"><button type="button" class="lksec" id="ntAskN" data-csx>No, thank you</button><button type="button" class="lkgo" id="ntAskY">Yes, choose</button></div><p class="small">You are asked only this once. You find it later in Namaz, Reminders.</p>`);d.classList.add("ask");
   $("ntAskY").onclick=async()=>{d.remove();if(await ntEnable())ntSheet()}}catch(e){}}
 /* — Adhan sound (opt-in). One sound is kept on the phone (Cache `adhan-v1`): picked from the online list (downloaded when chosen) or the
    user's own audio file. It plays through the page only while the app is open when a prayer reminder is due — a web notification cannot carry a sound. — */
@@ -2887,7 +2897,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const n=x=>{const y=parseFloat(x);return isFinite(y)&&y>0?y:0};
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
-  function draw(){v.querySelectorAll("[data-zs]").forEach(d=>OP[d.dataset.zs]=d.open);
+  function draw(){
     pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
@@ -2906,10 +2916,9 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
       ${other?`<input type="number" inputmode="decimal" min="1" max="1000" step="any" data-silv="po" value="${escH(r.po||"")}" placeholder="‰" aria-label="Purity per thousand" style="width:4.6em">`:""}
       <button data-sdel="${i}" aria-label="Remove">✕</button><span class="small zkpure" data-sp="${i}"></span></div>`}
   /* a kind of wealth: a row that opens; the amount typed so far is at its right (calc) */
-  const OP={},zs=(k,e,l,s,html)=>lkFold({e,t:l,s,at:`data-zs="${k}"${OP[k]?" open":""}`},html);
+  const OP={},zs=(k,e,l,s,html)=>lkShd({e,t:l,s,ok:"Save",at:`data-zs="${k}"${OP[k]?" open":""}`},html);
   function wealthHTML(){return `
-  <p class="lklab">1. Today’s prices</p><div class="lkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`<label class="zkrow"><span>Currency symbol</span><input data-k="cur" value="${escH(S.cur)}" maxlength="4"></label>
-   ${fld("gp","Gold, 24K (pure) — price per gram")}${fld("sp","Silver, fine (999) — price per gram")}`)}</div>
+  <p class="lklab">1. Today’s prices</p><div class="lkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`${fld("gp","Gold, 24 karat, 1 gram")}${fld("sp","Silver, 999, 1 gram")}<div class="zkrow"><span>Currency</span><div class="zkcur">${["₹","$","£","€"].map(c=>`<button type="button" data-zcur="${c}" aria-pressed="${c===S.cur}">${c}</button>`).join("")}<input type="text" data-k="cur" value="${"₹$£€".includes(S.cur)?"":escH(S.cur)}" maxlength="4" placeholder="Other" aria-label="Another currency symbol"></div></div><p class="small">You type the prices, so it works without internet. Ask a jeweller or look them up today.</p>`)}</div>
   <p class="lklab">2. What do you own?</p><div class="lkset">
   ${zs("gold","🪙","Gold","Jewellery, coins, bars",`<div id="zkGold">${S.gold.map(goldRow).join("")}</div><button class="lksec lkfull" data-gadd>＋ Another piece</button>
    <p class="small" id="zkGoldT"></p><p class="small">Only gold you own: jewellery you’ve given your wife is hers and counted separately; worn or not, it is included; count the pure gold only, not the alloy or stones (Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>, part 3 (29:34, 34:23–35:16); Ibn ʿUthaymīn — IslamQA 42238)</p>`)}
@@ -3041,7 +3050,7 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
   }
   /* ---------- events ---------- */
   v.oninput=e=>{const t=e.target;
-    if(t.dataset.k){S[t.dataset.k]=t.value;if(t.dataset.k==="cur")S.cur=t.value||"₹";calc();return}
+    if(t.dataset.k){S[t.dataset.k]=t.value;if(t.dataset.k==="cur"){S.cur=t.value||"₹";pressed(v.querySelectorAll("[data-zcur]"),x=>x.dataset.zcur===S.cur)}calc();return}
     const gi=t.closest("[data-gi]"),si=t.closest("[data-si]");
     if(gi&&t.dataset.gold){S.gold[+gi.dataset.gi][t.dataset.gold]=t.value;calc();return}
     if(si&&t.dataset.silv){S.silver[+si.dataset.si][t.dataset.silv]=t.value;calc();return}};
@@ -3054,6 +3063,7 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
   v.onclick=e=>{const t=e.target.closest("button,[data-zkd]");if(!t)return;
     if(t.hasAttribute("data-zkd")){DP.tab="month";return}
     if(t.dataset.zan){const k=t.dataset.a;S[k]=Math.max(0,Math.floor(n(S[k]))+ +t.dataset.zan)||"";v.querySelector(`[data-k="${k}"]`).value=S[k];calc();return}
+    if(t.dataset.zcur){S.cur=t.dataset.zcur;v.querySelector("[data-k=cur]").value="";pressed(v.querySelectorAll("[data-zcur]"),x=>x===t);calc();return}
     if(t.dataset.zt){S.tab=t.dataset.zt;draw();return}
     if(t.hasAttribute("data-gadd")){metal("gold",1);return}
     if(t.hasAttribute("data-sadd")){metal("silver",1);return}
@@ -3061,7 +3071,7 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
     if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
     if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
-  draw();
+  selWatch(body);draw();
 }
 /* placeholder pages for the sections still being built */
 const SOON={  dhikr:["📿","Dhikr",["Morning and evening adhkār with their repeat counts","A tasbīḥ counter"]],
@@ -3211,6 +3221,9 @@ const RELEASES=[
   "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
+  "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. The IndoPak signs ص ق م قف now have their meanings.",
+  "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
+  "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
   "Mosque Finder: the reward for adding a missing masjid or a correct jamāʿat time, with the hadith.",
   "“A learning aid, not a teacher” is folded; open it and the app remembers that.",
@@ -3367,6 +3380,10 @@ function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone
     const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
   const end=()=>{if(!drag)return;dragOn(false);drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
+/* “Report an issue”: write it here, then the report opens on GitHub, filled in (owner's drawing, 2026-12-26). GitHub is public, so nothing about the person goes in */
+$("hmRep").addEventListener("click",e=>{e.preventDefault();const base=e.currentTarget.href,el=csOpen("Tell us of a mistake",`<textarea class="ntx" rows="6" maxlength="1500" placeholder="Which page, and what you saw" aria-label="What is wrong?"></textarea>
+   <a class="lkgo lkfull" target="_blank" rel="noopener" id="repGo">Send it on GitHub ↗</a><p class="small">GitHub opens with your text and the app’s version (${APP_V}) filled in. It is public and needs a free account there, so write no private details. A masjid that is missing or wrong: use Mosque Finder → ⋯ → Report a mistake, no account needed.</p>`),t=el.querySelector("textarea"),a=el.querySelector("#repGo"),up=()=>{a.href=base+"/new?"+new URLSearchParams({title:t.value.trim().split("\n")[0].slice(0,80)||"A mistake in the app",body:t.value.trim()+"\n\n— Quran Tajweed Reader "+APP_V})};
+  el.classList.add("ask");t.oninput=up;up();a.addEventListener("click",()=>setTimeout(()=>el.remove(),0));t.focus({preventScroll:true})});
 /* drag tiles AND blocks straight on the home screen (opened from the Customize sheet) */
 const HMED={on:false,drag:null};
 function hmGridSave(){const g=$("hmGrid"),C=hmCfg(),ks=[],hs=[];[...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;if(!ks.includes(k))ks.push(k);if(e.classList.contains("hmx")&&!hs.includes(k))hs.push(k)});
@@ -3643,10 +3660,11 @@ function owPick(){const o=owGet(),last=owLast();if(!last)return;
   csOpen("Which Ramaḍān did you miss?",`<p class="small">Write how many days you missed, up to 30.</p>${Array.from({length:60},(_,i)=>last-1-i).map(y=>`<label class="csr"><span>${owName(y)}</span><span class="owc"><input type="number" inputmode="numeric" min="0" max="30" value="${o.f[y]||""}" placeholder="days" data-own="f${y}" aria-label="Days missed in ${owName(y)}"></span></label>`).join("")}`)}
 function owYears(o){const last=owLast();return [...new Set([last,...Object.keys(o.f).map(Number)])].filter(Boolean).sort((a,b)=>a-b)}
 function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0]===day&&x[1][0]===t).length,done=o.log.filter(x=>x[1][0]===t).length,sum=t==="p"?o.p.reduce((a,b)=>a+b,0):Object.values(o.f).reduce((a,b)=>a+b,0),
+    head=`<div class="lkbox owtop"><b>${sum}</b><span>${t==="p"?"prayers":"fasts"} left${done?` · ${done} made up`:""}</span><div class="pwbar"><i style="width:${sum+done?Math.round(100*done/(sum+done)):0}%"></i></div></div>`,
     foot=`<div class="owf"><span>${sum?`${sum} left`:done?"Nothing left, alḥamdu lillāh":"Nothing noted"}${done?` · ${done} made up${n0?` (${n0} today)`:""}`:""}</span>${done?`<button type="button" class="bm" data-owu="${t}">↶ Undo</button>`:""}</div>`;
-  if(t==="p")return lkFold({e:"🔁",t:"Qaḍāʾ prayers to make up",s:sum?sum+" left":"Count them down",cls:"ow",at:ATT.owOpen||sum?"open":""},`
+  if(t==="p")return lkShd({e:"🔁",t:"Prayers to make up",s:sum?sum+" left":"Qaḍāʾ: count them down",cls:"ow",at:ATT.owOpen==="p"?"open":""},`${head}
     <p class="small">For prayers you <b>slept through or forgot</b>: pray them as soon as you remember (al-Bukhārī 597; Muslim 684), in their order: at the Trench the Prophet ﷺ prayed ʿAṣr after sunset, then Maghrib (al-Bukhārī 596).</p>
-    <ul class="owl">${ATT_K.map((_,i)=>owRow("p"+i,NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1],o.p[i])).join("")}</ul>
+    <ul class="lkbox owl">${ATT_K.map((_,i)=>owRow("p"+i,NZ_NAMES.filter(x=>x[0]!=="sunrise")[i][1],o.p[i])).join("")}</ul>
     ${foot}
     <div class="owwhy owyrs"><b>Left prayers on purpose, even for years?</b><ul class="small">
      <li><b>Do not count them here.</b> Prayer has fixed times (an-Nisāʾ 4:103), and the order to make it up is for the one who slept or forgot. So they are not made up later: the view of Ibn Taymiyyah, al-Albānī, Ibn Bāz and Ibn ʿUthaymīn (IslamQA 111783; scholars’ ruling).</li>
@@ -3657,10 +3675,10 @@ function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0
   /* the rulings live in the Ramaḍān guide only (owner, 2026-12-25: no second copy); here are links to its sections */
   const L=(id,t)=>`<a class="seclink" href="#dua-s-ramguide/${id}">${t} →</a>`;
   const Y=owYears(o),R=ramInfo(),late=Y.filter((y,i)=>i<Y.length-1&&o.f[y]>0).length;
-  return lkFold({e:"🌙",t:"Missed fasts to make up",s:sum?sum+" left":"Count them down",cls:"ow",at:sum||ATT.owOpen?"open":""},`
+  return lkShd({e:"🌙",t:"Fasts to make up",s:sum?sum+" left":"Count them down",cls:"ow",at:ATT.owOpen==="f"?"open":""},`${head}
     <p class="small">Fasts missed for a valid reason are made up, day for day, also from past years (al-Baqarah 2:185; Muslim 335).</p>
     ${sum&&R&&R.dn>0?`<p class="owdue${sum>R.dn-30?" khbad":""}">${sum} fast${sum===1?"":"s"} left · ${R.dn} day${R.dn===1?"":"s"} until Ramaḍān.</p>`:""}
-    <ul class="owl">${Y.map(y=>owRow("f"+y,owName(y),o.f[y]||0)).join("")}</ul><div class="owa"><button type="button" data-owy>＋ An earlier Ramaḍān</button></div>${foot}
+    <ul class="lkbox owl">${Y.map(y=>owRow("f"+y,owName(y),o.f[y]||0)).join("")}</ul><div class="owa"><button type="button" data-owy>＋ An earlier Ramaḍān</button></div>${foot}
     ${late?`<p class="small">You have fasts from before the last Ramaḍān: ${L("kaffarah","if you delayed them, see Qaḍāʾ, kaffārah and fidyah")}</p>`:""}
     <div class="owwhy owyrs"><b>Which case is yours?</b><ul class="small">
      <li>Illness (also for years), travel, pregnancy, nursing, old age: ${L("excused","Illness, pregnancy, nursing, travel and old age")}</li>
@@ -3668,15 +3686,16 @@ function owHTML(t){const o=owGet(),day=attKey(new Date()),n0=o.log.filter(x=>x[0
      <li>Never fasted without an excuse, delayed, feeding the poor, or someone who died with fasts left: ${L("kaffarah","Qaḍāʾ, kaffārah and fidyah")}</li></ul></div>`)}
 /* every <div data-owed="p|f"> on the page */
 function owFill(root){(root||document).querySelectorAll("[data-owed]").forEach(b=>{b.innerHTML=owHTML(b.dataset.owed);refLinks(b)})}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ow],[data-owd],[data-owu],[data-owy]");if(!b)return;const o=owGet();ATT.owOpen=1;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-ow],[data-owd],[data-owu],[data-owy]");if(!b)return;const o=owGet(),D=b.closest("[data-owed]");if(D)ATT.owOpen=D.dataset.owed;
   if(b.dataset.ow){owSet(o,b.dataset.k,owN(o,b.dataset.k)+ +b.dataset.ow);owSave(o);return}
   if(b.dataset.owd){const k=b.dataset.owd;if(!owN(o,k))return;owSet(o,k,owN(o,k)-1);o.log.push([attKey(new Date()),k]);try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}owSave(o);audNote("✓ Marked as made up. May Allah accept it.");return}
   if(b.dataset.owu){for(let i=o.log.length-1;i>=0;i--)if(o.log[i][1][0]===b.dataset.owu){const k=o.log[i][1];o.log.splice(i,1);owSet(o,k,owN(o,k)+1);break}owSave(o);return}
   owPick()});
 /* typing: saved at once, drawn again a little later, so the tap that ends the typing still reaches its button */
-document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.own;if(!k)return;const o=owGet();ATT.owOpen=1;owSet(o,k,+e.target.value);store.set("owed",o);
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.own;if(!k)return;const o=owGet(),D=e.target.closest("[data-owed]");if(D)ATT.owOpen=D.dataset.owed;owSet(o,k,+e.target.value);store.set("owed",o);
   const n=owN(o,k);e.target.closest(".owc").querySelectorAll("[data-ow='-1'],[data-owd]").forEach(b=>b.disabled=!n)});
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.own)setTimeout(()=>{if(!(document.activeElement&&document.activeElement.dataset.own))owFill(document)},300)});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.ow")&&d.isConnected)ATT.owOpen=d.open?d.closest("[data-owed]").dataset.owed:""},true);
 /* 🧠 Hifz revision plan (#hifz-plan; owner, 2026-12-25). A part = any āyāt the user knows by heart: a single āyah, up to where he
    stopped, or a whole section (rukūʿ); never more than one section, so a part stays short (owner, 2026-12-25).
    hifz-rev = {p: {"<sūrah>:<first āyah>-<last>": {i: days until the next time, l: last day revised, b: i before today's result}}, max: parts a day,
@@ -4016,10 +4035,11 @@ async function jtVote(m,t){if(!isPWA())return {e:"app"};if(jtId().tell){const r=
     if(r.ok){const y=I.my[m.id]||(I.my[m.id]={}),w=I.at[m.id]||(I.at[m.id]={});(Array.isArray(r.ok)?r.ok:[]).forEach(k=>{if(k in t){y[k]=t[k];w[k]=Date.now()}});store.set("jt-id",I)}return r}return {e:"down"}}
 /* delete this phone's votes for one masjid, or only one prayer there (k); the confirmed time stays, like in jtForget */
 async function jtUnvote(m,k){const r=await jtCall("/unvote",k?{k:jtId().k,m:m.id,p:k}:{k:jtId().k,m:m.id});if(!r.ok&&r.e!=="join")return r;if(r.r)jtKeep(r.r);const I=jtId();for(const o of [I.my,I.at])if(k){if(o[m.id])delete o[m.id][k]}else delete o[m.id];store.set("jt-id",I);return {ok:1}}
-async function jtForget(b){if(!confirm("Delete all your votes from the service? Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote."))return;const say=t=>{ldSay($("jtF"),t)};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
+function jtForget(b){colAsk("Delete all your votes?","They go from our service. Times that are already confirmed stay, without any link to you. The random ID stays on this phone, so that it still has one vote.","Delete",()=>jtForgetGo(b),{id:"jtAsk"})}
+async function jtForgetGo(b){const say=t=>{ldSay($("jtF"),t)};say("Deleting…");const r=await jtCall("/forget",{k:jtId().k});
   if(r.ok||r.e==="join"){const I=jtId();I.my={};I.at={};store.set("jt-id",I);b.remove();say("✓ Deleted. Your votes are gone from the service.");for(const k in jtAll().c)jtAll().c[k].at=0;jtSync(true)}else say(r.e==="blocked"?"This phone is banned, and its votes are already deleted.":JT_E[r.e]||JT_E.down)}
 /* asked once, before this phone's first vote */
-function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. To stop spam, our service keeps a random ID (not your phone number) that is not deleted, and your votes and a scrambled network code for 60 days. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="mfb"><button type="button" data-jty="1">I agree, share it</button><button type="button" data-jty="">Not now</button></div></div>`;B.scrollIntoView({block:"nearest"});
+function jtAgree(el){return new Promise(z=>{if(jtId().ok)return z(true);const B=$("jtT");B.innerHTML=`<div class="panel small jtag"><b>Before your first vote</b><p>The masjid and the time become public, without your name. To stop spam, our service keeps a random ID (not your phone number) that is not deleted, and your votes and a scrambled network code for 60 days. Your location is not sent.</p><details><summary>All the details</summary>${jtPolicy()}</details><div class="lkpair"><button type="button" class="lksec" data-jty="">Not now</button><button type="button" class="lkgo" data-jty="1">I agree, share it</button></div></div>`;B.scrollIntoView({block:"nearest"});
     B.onclick=e=>{const b=e.target.closest("[data-jty]");if(!b)return;B.onclick=null;B.innerHTML="";if(b.dataset.jty){const I=jtId();I.ok=1;store.set("jt-id",I)}z(!!b.dataset.jty)}})}
 /* Maghrib = minutes after sunset: the usual ones, or “Other minutes” with a number box (0–30, what the service takes; owner, 2026-12-25).
    The <select> always holds the value, so everything else reads it as before. sun = today's sunset there, to show the clock time. */
@@ -4062,8 +4082,8 @@ function jtSheet(id,msg){const m=mfFind(id);if(!m)return;const R=jtRec(m),ID=jtI
       else again("Jazāk Allāhu khayran. Your vote is saved."+(r.bad.length?` Not saved: ${nm(r.bad)} (outside the time of that prayer; check AM / PM${r.bad.includes("jumuah2")?"; a second Jumuʿah is later than the first":""}).`:""))};
   el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
     if(b.dataset.jtv){const [k,v]=b.dataset.jtv.split(":");if(pick[k]===+v)delete pick[k];else{pick[k]=+v;const i=el.querySelector(`[data-jti="${k}"]`);if(i){if(k==="maghrib")mgSet(i,"");else i.value=""}}draw()}
-    else if("jtdel" in b.dataset){const k=b.dataset.jtdel,L=k&&MF_P.find(p=>p[0]===k)[1];if(el.dataset.busy||!confirm(`Delete ${k?`your vote for ${L}`:"all your votes"} at this masjid? A time that is already confirmed stays, without any link to you.`))return;el.dataset.busy=1;say("Deleting…");
-      jtUnvote(m,k).then(r=>{delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;if(r.ok)again(k?`✓ Your vote for ${L} is deleted.`:"✓ Your votes for this masjid are deleted.");else if(r.e==="blocked")say("This phone is banned, and its votes are already deleted.");else say(JT_E[r.e]||JT_E.down)})}
+    else if("jtdel" in b.dataset){const k=b.dataset.jtdel,L=k&&MF_P.find(p=>p[0]===k)[1];if(el.dataset.busy)return;colAsk(k?`Delete your vote for ${L}?`:"Delete your votes here?","A time that is already confirmed stays, without any link to you.","Delete",()=>{el.dataset.busy=1;say("Deleting…");
+      jtUnvote(m,k).then(r=>{delete el.dataset.busy;if(mfOn())mfDraw();if(!el.isConnected)return;if(r.ok)again(k?`✓ Your vote for ${L} is deleted.`:"✓ Your votes for this masjid are deleted.");else if(r.e==="blocked")say("This phone is banned, and its votes are already deleted.");else say(JT_E[r.e]||JT_E.down)})},{id:"jtAsk"})}
     else if("jtall" in b.dataset){open.forEach(([k,v])=>{const i=el.querySelector(`[data-jti="${k}"]`);if(i&&i.value==="")pick[k]=v});draw()}
     else if("jtj2" in b.dataset){j2();const i=el.querySelector('[data-jti="jumuah2"]');if(i)i.focus()}
     else if("jtmine" in b.dataset){el.remove();mfEdit(id)}
@@ -4626,7 +4646,7 @@ function route0(){
     else if(V==="soonView")renderSoon(h.slice(6));
     return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
-  surHead(num);$("surTabs").classList.toggle("hide",!ok);$("intro").open=false;$("intro").innerHTML=`<summary class="lkr"><span class="lki" aria-hidden="true">ℹ️</span><span><b>About ${escH(t)}</b><small>History, virtues, Sunnah time, save audio</small></span></summary><div class="intb"><div class="inth"><p class="meta">${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><span class="arn">${escH(ar)}</span></div><div class="lkpair"><button class="bm" id="colB">${colBText(num)}</button>${ok?qdBtn(num):""}</div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<p class="lklab">Sunnah times for this sūrah</p><div class="sunp"><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></div>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"")+"</div>";
+  surHead(num);$("surTabs").classList.toggle("hide",!ok);$("intro").open=false;$("intro").innerHTML=aboutSurah(s,ok);
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];
@@ -4635,6 +4655,17 @@ function route0(){
   try{if(ok&&view==="mus"){MUS.sel=-1;renderMus(goA?goA-1:cur)}musFab()}catch(e){}
   if(ok&&goA){show(Math.min(AY.length,goA)-1);setTimeout(()=>{let f=false;try{f=view==="full"}catch(e){}const el=f?$("fa"+(goA-1)):$("card");el&&el.scrollIntoView({block:"start"})},60)}else scrollTo(0,0);
 }
+/* “About this sūrah”, a sheet: facts, Play / Save / Collection / Share, sections, history and virtues, Sunnah times (owner's drawing, 2026-12-26). A tap on the sūrah's name opens it in every view */
+function aboutSurah([num,t,ar,mn,c,pl,about],ok){return `<summary class="lkr"><span class="lki" aria-hidden="true">ℹ️</span><span><b>About ${escH(t)}</b><small>History, virtues, Sunnah time, save audio</small></span></summary>${shdIn(escH(t),`<div class="intb"><div class="lkbox sacard"><div class="inth"><div><b>${c} āyāt · ${escH(pl)} · ${surahJuz(num)}</b><p class="small">${escH(mn)}</p></div><span class="arn">${escH(ar)}</span></div></div>
+   ${ok?`<div class="intbt"><button type="button" class="lksec" data-ab="play">${icn("play",17)} Play it all</button>${qdBtn(num).replace('class="bm"','class="lksec"')}<button type="button" class="lksec" id="colB">${colBText(num)}</button><button type="button" class="lksec" data-ab="share">${icn("share",17)} Share</button></div><div data-absec></div>`:""}
+   <p class="lklab">History and virtues</p><div class="lkbox sacard">${INTRO[num]||`<p>${escH(about)}</p>`}${!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta">Scholars differ on whether this surah is Makki or Madani.</p>`:""}</div>
+   ${SUNNAH[num]?`<p class="lklab">Sunnah times for this sūrah</p><div class="lkbox sacard sunp"><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></div>`:""}</div>`)}`}
+$("intro").addEventListener("toggle",()=>{const b=$("intro").open&&$("intro").querySelector("[data-absec]");if(!b||b.firstChild)return;const S=sectionsOf(SUR);
+  $("intro").querySelectorAll(".sacard details").forEach(d=>d.open=true);
+  b.innerHTML=S.length<2?"":`<p class="lklab">Sections</p>${S.length>8?`<div class="lkbox">${lkRow({e:"📖",t:S.length+" sections",s:"Choose one, or go to an āyah",at:'data-ab="secs"'})}</div>`:`<div class="lkbox">${S.map(([a,z],i)=>`<div class="absr">${lkRow({h:`#surah-${SUR}-${a}`,e:i+1,t:"Section "+(i+1),s:`Āyāt ${a} to ${z}`})}<button type="button" data-ab="sec" data-a="${a}" data-z="${z}" aria-label="Play section ${i+1}">${icn("play",18)}</button><button type="button" data-qd="${SUR}" data-ico aria-label="Save audio of section ${i+1}">${icn("dl",18)}</button></div>`).join("")}</div>`}`});
+$("intro").addEventListener("click",e=>{const b=e.target.closest("[data-ab]");if(!b)return;const k=b.dataset.ab,t=SURAHS[SUR-1][1];
+  if(k==="share"){shareIt({title:"Sūrah "+t,text:`Sūrah ${t} (${SUR}), ${SURAHS[SUR-1][3]}: ${SURAHS[SUR-1][4]} āyāt`,url:shUrl("#surah-"+SUR)});return}
+  $("intro").open=false;if(k==="sec")cpStart({id:"",name:`${t} ${b.dataset.a}–${b.dataset.z}`,items:[{u:"1",s:SUR,a:+b.dataset.a,e:+b.dataset.z,r:1}]},0);else if(k==="play")cpStart({id:"",name:t,items:[{u:"1",s:SUR,r:1}]},0);else goSheet()});
 /* #page-P (or #page-P-S for a page that holds more than one surah): the muṣḥaf page P in the Muṣḥaf view */
 function pageRoute(){const m=location.hash.match(/^#page-(\d{1,3})(?:-(\d{1,3}))?$/);if(!m)return false;const no=Math.min(604,Math.max(1,+m[1]));
   let s=m[2]?+m[2]:musPageSurah(no);if(s<1||s>114)s=musPageSurah(no);const a=musPageAyah(no,s);
@@ -4652,7 +4683,12 @@ let view=store.get("view")||"ayah",fullIdx=-1,fullOn=false;
 const HZ={on:false,rec:false,busy:false,ay:0,w:0,st:{},chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,ok:0,bad:0,miss:0,rate:16000};
 /* the coloured pieces of āyah i in the script in use; its marks (sajda, rubʿ…) need the Madani text; its notes */
 function segsOf(i){return (SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]}
-function noteHTML(i){return AY[i].n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}
+/* the signs in āyah i that are not a colour: stop signs, small sīn, sajdah, quarter */
+function signNotes(i){const p=SCRIPT==="ipk"&&IPK[SUR];return ayahMarks(SUR,i+1,p?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes.concat(p?ipkNotes(ipkText(SUR,i)):[])}
+function liHTML(L){return L.map(x=>`<li>${x}</li>`).join("")}
+function noteHTML(i){return liHTML(AY[i].n.concat(signNotes(i)))}
+/* the same as a sheet, from ⋯ More in every view (in the Muṣḥaf there is no card to hold it) */
+function tjSheet(i){const k=tjKey(tjUsed(i)),n=noteHTML(i);csOpen(`Tajweed in ${SUR}:${i+1}`,(k?`<p class="lklab">Colours</p><div class="lkbox muslgk">${k}</div>`:"")+(n?`<p class="lklab">Letters and stop signs</p><div class="lkbox tjn"><ul class="notes">${n}</ul></div>`:"")||`<p>Nothing special in this āyah.</p>`)}
 function arHTML(i){if(SCRIPT==="ipk"&&IPK[SUR])return segHTML(IPK[SUR][i]);const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):AY[i].ar);return (MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(AY[i].ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"")}
 function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   const notes=$("fullNotes").checked,tr=$("fullTr").checked;
@@ -4680,24 +4716,25 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
   if(i!=null&&i>=0){const k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0)MUS.pg=k}
   if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"",ns=nextSurah(1),ps=nextSurah(-1);
   const st=MUS.sel>=a&&MUS.sel<=b?MUS.sel:a;
-  v.innerHTML=`<div class="musbar"><button class="pri" id="musPlay">${fullOn?"■ Stop":"▶ Play from āyah "+(st+1)}</button><button class="bm" data-qchip></button></div>
-   <div class="musacts"><button class="bm" id="musBm" aria-pressed="false">🔖 Bookmark page</button><button class="bm" id="musSh">📤 Share page</button></div>
-   ${COLOURS?musLegend():""}
+  v.innerHTML=`<div class="musacts"><button type="button" id="musBm" aria-pressed="false"></button><button type="button" id="musSh">${icn("share",18)} Share page</button><button type="button" id="musCol">🎨 ${COLOURS?"Colours":"Signs"}</button></div>
+   <div class="musbar"><button type="button" id="musAb">${icn("info")}<b>About</b></button><button type="button" class="pri" id="musPlay">${musPlayT(st)}</button><button type="button" id="musRe">${icn("mic")}<b>Recite</b></button></div>
    <div class="musbook" id="musBook"></div>
    <div id="musKh"></div>
    <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
-/* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&x[1]!=="w"&&used.add(x[1])));
-  const k=tjKey(used);return k?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${k}</div></details>`:""}
+/* the big button: Play, and under it from where and by whom; ■ Stop while it plays (owner's drawing, 2026-12-26) */
+function musPlayT(i){return fullOn?`<span>${icn("stop")} Stop</span>`:`<span>${icn("play")} Play</span><small>from āyah ${i+1} · ${escH(musQari())}</small>`}
+function musQari(){const o=$("rec").selectedOptions[0];return o?o.textContent.replace(/\s*\(.*\)/,"").replace(/^Mishary /,""):""}
+/* the colours, stop signs and other marks used in the open sūrah */
+function musLegend(){const used=new Set(),N=new Set();AY.forEach((a,i)=>{segsOf(i).forEach(x=>x[1]&&x[1]!=="w"&&used.add(x[1]));signNotes(i).forEach(x=>N.add(x))});
+  csOpen("Tajweed colours and signs",(COLOURS?`<p class="lklab">Colours</p><div class="lkbox muslgk">${tjKey(used)}</div>`:"")+(N.size?`<p class="lklab">Stop signs and marks</p><div class="lkbox tjn"><ul class="notes">${liHTML([...N])}</ul></div>`:"")+`<p class="small">What this sūrah uses. The letter rules of one āyah: tap the āyah → More → Tajweed.</p>`)}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
-  const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
-  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.innerHTML=bmk(on,on?"Page "+no+" saved":"Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
-  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");
-  const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
+  const pb=$("musPlay");if(pb&&!fullOn)pb.innerHTML=musPlayT(MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a);
+  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.innerHTML=bmk(on,"Page "+no);bm.setAttribute("aria-label",on?"Page "+no+" is bookmarked, tap to remove":"Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");}
 /* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in
    Home → Bookmarks; a link #page-P opens the Muṣḥaf view on that page (also used for 📤 Share page) */
 function musBms(){const v=store.get("mus-bm");return Array.isArray(v)?v:[]}
@@ -4838,19 +4875,21 @@ function musMark(i){const v=$("musView");if(!v)return;
     if(!MPF){MUS.pg=k;renderMus()}else if(k===MUS.pg+1&&!document.hidden)musGo(1);   /* hidden: no page animation runs, so turn at once */
     else{MPF.pf.turnToPage(musLi(k,P.length));MUS.pg=k;if(MPF.two){MZ.s=1;MZ.side=musSide(k);MZ.tx=musTx(1,MZ.side);musApplyZ()}musChrome()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
-  const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
+  const b=$("musPlay");if(b)b.innerHTML=musPlayT(MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1]);
   const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
-$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
+$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}if(e.target.closest("#musCol")){musLegend();return}if(e.target.closest("#musAb")){$("intro").open=true;return}
+  if(e.target.closest("#musRe")){const P=musPages()[MUS.pg];if(fullOn)stopFull();cur=MUS.sel>=0?MUS.sel:P?P[1]:cur;fullIdx=-1;setView("full");hzVis(false);hzEnter();return}
+  if(e.target.closest("#musX")){MUS.sel=-1;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));musMark(-1);musFab();return}if(e.target.closest("#musMo")){ayMore(MUS.sel);return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
   if(e.target.closest("#musPlay,#musFab")){if(fullOn){stopFull();return}const P=musPages(),last=P[musLastVis()]||P[MUS.pg];const i=MUS.sel>=0&&MUS.sel<=last[2]&&MUS.sel>=P[MUS.pg][1]?MUS.sel:P[MUS.pg][1];
     MUS.sel=-1;document.querySelectorAll("#musView .ma.sel").forEach(x=>x.classList.remove("sel"));musFab();
-    fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
+    fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").innerHTML=musPlayT(i);return}
   if(e.target.closest("#musMean")){musMean(MUS.sel);return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1);musFab()}});
 /* floating ▶ while an āyah is selected, so it can be played from deep in a long page without scrolling up */
 function musFab(){let f=$("musFabs");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   if(!on){if(f)f.remove();return}
   if(!f){f=document.createElement("div");f.id="musFabs";f.className="musfabs";$("musView").append(f)}
-  f.innerHTML=`<button id="musFab">▶ Play from āyah ${MUS.sel+1}</button><button id="musMean">📖 Meaning</button>${khBtn(gid(SUR,MUS.sel+1),"✓ Read up to here")}`}
+  f.innerHTML=`<div class="musft"><b>${escH(SURAHS[SUR-1][1])} ${SUR}:${MUS.sel+1}</b><button type="button" id="musX" aria-label="Close">✕</button></div><div class="acacts"><button type="button" id="musFab">${icn("play")}Play from here</button><button type="button" id="musMean">${icn("book")}Meaning</button>${khBtn(gid(SUR,MUS.sel+1),icn("check")+"Read up to here")}<button type="button" id="musMo">${icn("more")}More</button></div>`}
 /* 📖 Meaning (owner, 2026-12-25): the tapped āyah in Āyah by āyah (translation, notes, tafsīr); the “← Back to Muṣḥaf” pill or the phone's Back
    returns to that very āyah. The saved view stays Muṣḥaf. */
 function musMean(i){const s=SUR,to="#surah-"+s+"-"+(i+1);let from=location.hash;if(from===to){from="#surah-"+s;history.replaceState(null,"",from)}
@@ -5155,9 +5194,8 @@ function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
 /* after a recording stopped at its 10-āyah limit: offer to carry on with the next āyāt */
 function hzAskContinue(first){const done=HZ.ay-first,left=AY.length-HZ.ay;
-  const el=popUp("hzCont","Continue reciting?",`<div class="hzc"><b>✅ ${done} āyāt checked</b><p class="small" style="margin:6px 0 12px">${left} more āyāt in this sūrah. Continue reciting from āyah ${HZ.ay+1}?</p>
-   <button class="hzcgo">🎙 Continue from āyah ${HZ.ay+1}</button><button class="hzcno">Review first</button></div>`,{close:".hzcno,.hzcgo"});
-  el.querySelector(".hzcgo").addEventListener("click",()=>{HZ.next=HZ.ay;hzStart()});el.querySelector(".hzcgo").focus()}
+  const el=csOpen("Go on from here?",`<p style="margin:0"><b>✅ ${done} āyāt checked.</b> ${left} more āyāt in this sūrah. Long recordings are cut into parts, so nothing is lost.</p><div class="row2"><button class="hzcno" data-csx>Review first</button><button class="hzcgo" data-ok>Go on from āyah ${HZ.ay+1}</button></div>`,"hzCont");el.classList.add("ask","askq");
+  el.querySelector(".hzcgo").addEventListener("click",()=>{el.remove();HZ.next=HZ.ay;hzStart()});el.querySelector(".hzcgo").focus()}
 function hzEnding(msg){HZ.ending={msg,t:performance.now()};HZ.gap=300;hzState("Finish the word — stopping when you pause…","")}
 function hzQuietTail(sec){const F=320,n=Math.floor(Math.min(HZ.len,16000*3)/F);if(n<Math.ceil(sec*50)+10)return false;
   const e=rmsOf(hzSegRange(HZ.len-n*F,HZ.len),F,2);
@@ -5456,7 +5494,7 @@ show(cur);
    The buttons at the bottom are the real ones (#playB, #mic, #fullPlay, #hifzB …), not copies: each view shows its own three. */
 function surHead(n){const [,t,ar,mn,c,,]=SURAHS[n-1];$("surT").textContent=t;$("surS").textContent=`${n} · ${mn} · ${c} āyāt`}
 /* the history of the sūrah opens under the header, from its name or its own row */
-$("surT").addEventListener("click",()=>{if(view==="mus")setView("full");const d=$("intro");d.open=!d.open;$("surT").setAttribute("aria-expanded",d.open);if(d.open)scrollTo({top:0,behavior:"smooth"})});
+$("surT").addEventListener("click",()=>{const d=$("intro");d.open=!d.open});
 $("intro").addEventListener("toggle",()=>$("surT").setAttribute("aria-expanded",$("intro").open));
 $("readSet").innerHTML=icn("gear");
 /* the words on the buttons follow what is going on */
@@ -5482,10 +5520,11 @@ function goSheet(){const ss=sectionsOf(SUR),el=csOpen("Go to",`<label class="gol
 $("goB2").addEventListener("click",goSheet);
 /* ⋯ More for āyah i: from the card and from Full sūrah */
 function ayMore(i){const a=i+1,X=rvGet(),in_=rvParts(X,SUR).some(p=>p[1]<=a&&p[2]>=a),r=(k,e,t,s)=>lkRow({e,t,s,at:`data-am="${k}"`}),full=view==="full";
-  const el=csOpen(`${SURAHS[SUR-1][1]} ${SUR}:${a}`,`<div class="lkbox">${r("tr","🔊","Listen to the meaning",LANG==="ur"?"In Urdu":"In English")}${r("loop","🔁",$("loop").checked?"Stop repeating":"Repeat this āyah","Until you stop it")}${r("on","⏭️","Play on to the end of the sūrah")}</div>
+  const el=csOpen(`${SURAHS[SUR-1][1]} ${SUR}:${a}`,`<div class="lkbox">${r("tr","🔊","Listen to the meaning",LANG==="ur"?"In Urdu":"In English")}${r("loop","🔁",$("loop").checked?"Stop repeating":"Repeat this āyah","Until you stop it")}${r("tj","🎨","Tajweed in this āyah","Colours, letters, stop signs")}${r("on","⏭️","Play on to the end of the sūrah")}</div>
    <div class="lkbox">${r("hifz","🧠",in_?"In my hifz ✓":"Add to my hifz",in_?"Open the revision plan":"This āyah")}${khBtn(gid(SUR,a),"x")?r("kh","✅","Read up to here","For your khatm plan"):""}${r(full?"one":"full",full?"🔎":"📃",full?"See it alone":"See it in the full sūrah")}${r("mus","📖","See it in the Muṣḥaf")}</div>${r("set","⚙️","Settings","Qari, script, meaning, colours").replace('class="lkr ','class="lkr lkc ')}`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-am]");if(!b)return;const k=b.dataset.am;el.remove();const see=()=>{if(HZ.on)hzExit();show(i)};
     if(k==="tr"){au.pause();playTranslation(i,()=>{})}
+    else if(k==="tj")tjSheet(i);
     else if(k==="loop"){const l=$("loop"),on=!l.checked;if(full){see();setView("ayah")}l.checked=on;l.dispatchEvent(new Event("change"));if(on&&au.paused)$("playB").click()}
     else if(k==="on"){fullOn=true;if(!full){see();setView("full");fullOn=true}$("fullFrom").value=a;$("fullPlay").textContent="■ Stop";playAyah(i,true,true)}
     else if(k==="hifz"){if(in_)location.hash="#hifz-plan";else{const Y=rvGet();rvPut(Y,SUR,a,a);rvSave(Y);rvAdded(Y,SUR,a,a)}}
@@ -5772,7 +5811,7 @@ $("bmChips").addEventListener("click",e=>{const b=e.target.closest("[data-bmk]")
 $("bmQ").addEventListener("input",renderBmPage);
 /* surah page: add to collection */
 /* a function, not a const: a sūrah link draws the page before this line has run */
-function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ Add to collection"+(k?` (in ${k})`:"")}
+function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "📁 Collection"+(k?` (${k})`:"")}
 $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d+)/)||[])[1];if(n&&e.target.closest("#colB"))colAyahSheet(n)});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
@@ -5881,7 +5920,7 @@ function stMine(){const keys=[];try{for(let i=0;i<localStorage.length;i++)keys.p
     rows.push({id,em,t,ks,n,b})}
   return rows}
 function stMineHTML(){const R=stMine();
-  return `<ul class="stparts">${R.map(r=>`<li${r.ks.length?"":` class="stno"`}><span>${r.em} ${escH(r.t)}</span><span>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"||r.id==="kh"||r.id==="rv"||r.id==="pl"||r.id==="owed"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"none"}</span>${r.ks.length?`<button data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">✕</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
+  return `<ul class="lkbox stmine">${R.map(r=>`<li class="${r.ks.length?"":"stno"}"><span class="lki" aria-hidden="true">${r.em}</span><span><b>${escH(r.t)}</b><small>${r.ks.length?(r.id==="set"||r.id==="place"||r.id==="prog"||r.id==="kh"||r.id==="rv"||r.id==="pl"||r.id==="owed"?"":r.n+(r.n===1?" item · ":" items · "))+stMB(r.b):"Nothing saved"}</small></span>${r.ks.length?`<button type="button" class="lksec" data-stmx="${r.id}" aria-label="Delete ${escH(r.t)}">Delete</button>`:""}</li>`).join("")}</ul>${(store.get("jt-id")||{}).k?`<p class="small">Your random ID for jamāʿat time votes stays on this phone, so that one phone has one vote. It is not your phone number. Only clearing the browser’s storage for this site removes it.</p>`:""}`}
 /* browser tab: what only the installed app saves, and how to install it (the browser's own prompt if it offered one, else the steps) */
 function stInstHTML(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
   return typeof _bip!=="undefined"&&_bip?`<button class="play" data-stinst>📲 Install the app</button>`:`<span class="small">📲 To install: ${ios?"tap <b>Share</b> → <b>Add to Home Screen</b>":"open the browser menu (⋮) → <b>Install app</b> or <b>Add to Home screen</b>"}.</span>`}
@@ -5911,12 +5950,10 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
    <div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="lkgo lkfull" id="stAllB">${icn("dl",18)} Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><p class="lklab">Downloads</p><div id="stDl" class="lkset">${ldPage("Measuring the saved files…")}</div>
-   <p class="lklab">Your data</p><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
-   <p class="lklab">Backup &amp; move to another device</p><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
-    <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
-    <p class="small bkmsg" style="margin:8px 0 0" aria-live="polite"></p></div>
-   <p class="lklab">Reset the app</p><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
-    <button class="stdanger" id="stReset">⟲ Reset the whole app</button><p class="small" id="stRsMsg" style="margin:6px 0 0" aria-live="polite"></p></div>`;
+   <p class="lklab">Your data</p><div data-bkp id="stBk"><div class="lkset">${lkRow({e:"💾",t:"Save a backup file",s:"Bookmarks, plans, prayers, settings",at:'data-bk="export"'})}${lkRow({e:"📂",t:"Bring back a backup",s:"From this or another phone",at:'data-bk="import"'})}${lkRow({e:"📋",t:"Copy the backup as text",at:'data-bk="copy"'})}
+    ${lkShd({e:"🗑️",t:"Delete one kind of data",s:"Bookmarks, history, scores",at:'id="stKind"'},`<p class="small">Only on this phone. It cannot be brought back, so save a backup first.</p><div id="stMine"></div>`)}</div>
+    <p class="small bkmsg" aria-live="polite"></p><p class="small bkinfo"></p></div>
+   <button type="button" class="lksec lkfull stdanger" id="stReset">Reset the whole app</button><p class="small">Deletes everything this app keeps on this phone, also every download, and opens it as on the first visit. Needs internet.</p><p class="small" id="stRsMsg" aria-live="polite"></p>`;
   $("stDl").addEventListener("toggle",e=>{if(e.target.dataset.stg)(ST.op=ST.op||{})[e.target.dataset.stg]=e.target.open},true);
   bkInfo();stUsage(null);stDraw()}
 /* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
@@ -5998,12 +6035,16 @@ async function bkExport(){
   saveFile(blob,name);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest("[data-bkp]");const k=b.dataset.bk;
   if(k==="export")bkExport();else if(k==="copy")bkCopy();else if(k==="import")$("bkFile").click()});
 $("bkFile").addEventListener("change",async()=>{
   const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
   let obj;try{obj=JSON.parse(await f.text())}catch(e){bkMsg("That file isn't a valid backup.");return}
   if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){bkMsg("That file isn't a Quran Tajweed Reader backup.");return}
+  const D=obj.data,J1=k=>{try{return JSON.parse(D[k])}catch(e){return null}},N=(l,n)=>n?`<div class="csr"><span>${l}</span><b>${n}</b></div>`:"",cnt=v=>Array.isArray(v)?v.length:v&&typeof v==="object"?Object.keys(v).length:0;
+  const el=csOpen("Found in this file",csBox("",N("Āyah bookmarks",cnt(J1("bookmarks"))),N("Hadith bookmarks",cnt(J1("hadith-bookmarks"))),N("Duʿāʾ bookmarks",cnt(J1("dua-fav"))),N("Collections",cnt(J1("collections"))),N("Days of prayer attendance",cnt(J1("nz-att"))),N("Khatm and hifz plans",(D.khatm&&J1("khatm")?1:0)+(D["hifz-rev"]?1:0)),N("Planner tasks",cnt((J1("planner")||{}).t)),N("Everything else, such as settings",Object.keys(D).length))+`<p class="lknote">Āyah bookmarks, collections and scores are added to yours. The rest is replaced by what is in the file.${D["jt-id"]&&jtU()?" Voting on jamāʿat times pauses for 24 hours.":""}</p><div class="lkpair"><button type="button" class="lksec" data-csx>Cancel</button><button type="button" class="lkgo" id="bkGo">Bring it back</button></div>`);
+  el.classList.add("ask");$("bkGo").onclick=()=>{el.remove();bkPut(obj)}});
+function bkPut(obj){
   let held=0;const inc=obj.data,J=(v,def)=>{try{return JSON.parse(v)}catch(e){return def}},cur=k=>J(localStorage.getItem(k),null);
   try{
     for(const [k,v] of Object.entries(inc)){
@@ -6021,7 +6062,7 @@ $("bkFile").addEventListener("change",async()=>{
     }
   }catch(e){bkMsg("Import failed: "+e.message);return}
   bkMsg("Imported: "+bkSummary(inc)+"."+(held&&jtU()?" Voting for jamāʿat times is paused for 24 hours, for this phone’s ID and the one in the backup.":"")+" Reloading…");setTimeout(()=>location.reload(),held&&jtU()?3500:900);
-});
+}
 bkInfo();
 
 }

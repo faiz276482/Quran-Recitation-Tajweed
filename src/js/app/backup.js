@@ -17,12 +17,16 @@ async function bkExport(){
   saveFile(blob,name);
   bkMsg(`Saved ${name} to your downloads.`)}
 async function bkCopy(){try{await navigator.clipboard.writeText(bkPayload());bkMsg("Copied. Paste it into a note or message and save it as a .json file.")}catch(e){bkMsg("Couldn't copy — use Export instead.")}}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest(".panel");const k=b.dataset.bk;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bk]");if(!b)return;BK_AT=b.closest("[data-bkp]");const k=b.dataset.bk;
   if(k==="export")bkExport();else if(k==="copy")bkCopy();else if(k==="import")$("bkFile").click()});
 $("bkFile").addEventListener("change",async()=>{
   const f=$("bkFile").files[0];$("bkFile").value="";if(!f)return;
   let obj;try{obj=JSON.parse(await f.text())}catch(e){bkMsg("That file isn't a valid backup.");return}
   if(!obj||obj.app!=="tajweed-reader"||typeof obj.data!=="object"){bkMsg("That file isn't a Quran Tajweed Reader backup.");return}
+  const D=obj.data,J1=k=>{try{return JSON.parse(D[k])}catch(e){return null}},N=(l,n)=>n?`<div class="csr"><span>${l}</span><b>${n}</b></div>`:"",cnt=v=>Array.isArray(v)?v.length:v&&typeof v==="object"?Object.keys(v).length:0;
+  const el=csOpen("Found in this file",csBox("",N("Āyah bookmarks",cnt(J1("bookmarks"))),N("Hadith bookmarks",cnt(J1("hadith-bookmarks"))),N("Duʿāʾ bookmarks",cnt(J1("dua-fav"))),N("Collections",cnt(J1("collections"))),N("Days of prayer attendance",cnt(J1("nz-att"))),N("Khatm and hifz plans",(D.khatm&&J1("khatm")?1:0)+(D["hifz-rev"]?1:0)),N("Planner tasks",cnt((J1("planner")||{}).t)),N("Everything else, such as settings",Object.keys(D).length))+`<p class="lknote">Āyah bookmarks, collections and scores are added to yours. The rest is replaced by what is in the file.${D["jt-id"]&&jtU()?" Voting on jamāʿat times pauses for 24 hours.":""}</p><div class="lkpair"><button type="button" class="lksec" data-csx>Cancel</button><button type="button" class="lkgo" id="bkGo">Bring it back</button></div>`);
+  el.classList.add("ask");$("bkGo").onclick=()=>{el.remove();bkPut(obj)}});
+function bkPut(obj){
   let held=0;const inc=obj.data,J=(v,def)=>{try{return JSON.parse(v)}catch(e){return def}},cur=k=>J(localStorage.getItem(k),null);
   try{
     for(const [k,v] of Object.entries(inc)){
@@ -40,6 +44,6 @@ $("bkFile").addEventListener("change",async()=>{
     }
   }catch(e){bkMsg("Import failed: "+e.message);return}
   bkMsg("Imported: "+bkSummary(inc)+"."+(held&&jtU()?" Voting for jamāʿat times is paused for 24 hours, for this phone’s ID and the one in the backup.":"")+" Reloading…");setTimeout(()=>location.reload(),held&&jtU()?3500:900);
-});
+}
 bkInfo();
 

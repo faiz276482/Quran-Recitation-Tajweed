@@ -11,5 +11,5 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8099/#hadith-nasai-99');pg.wait_for_timeout(4500)
     pg.evaluate("document.getElementById('hd-99').querySelector('p.hdsn').scrollIntoView()")
     pg.click('#hd-99 .hdsn + p button[data-hdr]');pg.wait_for_timeout(800)
-    print('dorar box opened:',pg.evaluate("!!document.getElementById('hd-99').querySelector('.drbox')"))
+    print('dorar box opened:',pg.evaluate("!!document.querySelector('#csSheet .drbox')"))
     print(errs);b.close()

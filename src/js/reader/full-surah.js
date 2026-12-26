@@ -7,7 +7,12 @@ let view=store.get("view")||"ayah",fullIdx=-1,fullOn=false;
 const HZ={on:false,rec:false,busy:false,ay:0,w:0,st:{},chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,ok:0,bad:0,miss:0,rate:16000};
 /* the coloured pieces of āyah i in the script in use; its marks (sajda, rubʿ…) need the Madani text; its notes */
 function segsOf(i){return (SCRIPT==="ipk"&&IPK[SUR]?IPK[SUR][i]:SEGS[SUR]&&SEGS[SUR][i])||[]}
-function noteHTML(i){return AY[i].n.concat(ayahMarks(SUR,i+1,SCRIPT==="ipk"?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes,SCRIPT==="ipk"&&IPK[SUR]?ipkNotes(ipkText(SUR,i)):[]).map(x=>`<li>${x}</li>`).join("")}
+/* the signs in āyah i that are not a colour: stop signs, small sīn, sajdah, quarter */
+function signNotes(i){const p=SCRIPT==="ipk"&&IPK[SUR];return ayahMarks(SUR,i+1,p?"":(SEGS[SUR]&&SEGS[SUR][i]||[]).map(x=>x[0]).join("")).notes.concat(p?ipkNotes(ipkText(SUR,i)):[])}
+function liHTML(L){return L.map(x=>`<li>${x}</li>`).join("")}
+function noteHTML(i){return liHTML(AY[i].n.concat(signNotes(i)))}
+/* the same as a sheet, from ⋯ More in every view (in the Muṣḥaf there is no card to hold it) */
+function tjSheet(i){const k=tjKey(tjUsed(i)),n=noteHTML(i);csOpen(`Tajweed in ${SUR}:${i+1}`,(k?`<p class="lklab">Colours</p><div class="lkbox muslgk">${k}</div>`:"")+(n?`<p class="lklab">Letters and stop signs</p><div class="lkbox tjn"><ul class="notes">${n}</ul></div>`:"")||`<p>Nothing special in this āyah.</p>`)}
 function arHTML(i){if(SCRIPT==="ipk"&&IPK[SUR])return segHTML(IPK[SUR][i]);const sg=SEGS[SUR]&&SEGS[SUR][i],MK=ayahMarks(SUR,i+1,sg?sg.map(x=>x[0]).join(""):AY[i].ar);return (MK.rub?"۞ ":"")+(sg?segHTML(sg):escH(AY[i].ar))+(MK.sajda?" ۩":"")+" ﴿"+toAr(i+1)+"﴾"+(MK.ruku?`<span class="ruku" title="End of a rukūʿ">ع</span>`:"")}
 function renderFull(){$("fullList").classList.toggle("hifz",HZ.on);
   const notes=$("fullNotes").checked,tr=$("fullTr").checked;

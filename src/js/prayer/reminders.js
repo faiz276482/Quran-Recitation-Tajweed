@@ -87,10 +87,8 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   for(const [id,k] of [["ntAy","ay"],["ntDu","du"],["ntKh","kh"],["ntRv","rv"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
   const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
-function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
-  store.set("nt-ask",1);const d=document.createElement("div");d.className="ntask";
-  d.innerHTML=`<b>🔔 Reminders?</b><span class="small">Prayer times, sunrise, an āyah and a duʿāʾ of the day — only the ones you choose. They stay on your phone; no account.</span><div><button class="bm" id="ntAskY">Choose…</button><button class="bm" id="ntAskN">Not now</button></div>`;
-  document.body.appendChild(d);$("ntAskN").onclick=()=>d.remove();
+function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".pop,.shd[open]"))return;
+  store.set("nt-ask",1);const d=csOpen("Shall I remind you?",`<div class="lkbox sacard">Prayer times, sunrise, an āyah and a duʿāʾ of the day, your khatm. Only the ones you choose. Your phone shows them by itself; nothing is sent to a server.</div><div class="lkpair"><button type="button" class="lksec" id="ntAskN" data-csx>No, thank you</button><button type="button" class="lkgo" id="ntAskY">Yes, choose</button></div><p class="small">You are asked only this once. You find it later in Namaz, Reminders.</p>`);d.classList.add("ask");
   $("ntAskY").onclick=async()=>{d.remove();if(await ntEnable())ntSheet()}}catch(e){}}
 /* — Adhan sound (opt-in). One sound is kept on the phone (Cache `adhan-v1`): picked from the online list (downloaded when chosen) or the
    user's own audio file. It plays through the page only while the app is open when a prayer reminder is due — a web notification cannot carry a sound. — */

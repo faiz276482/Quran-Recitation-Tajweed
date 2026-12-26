@@ -23,7 +23,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const n=x=>{const y=parseFloat(x);return isFinite(y)&&y>0?y:0};
   const fld=(id,lab,ph)=>`<label class="zkrow"><span>${lab}</span><input type="number" inputmode="decimal" min="0" step="any" data-k="${id}" value="${escH(S[id]||"")}" placeholder="${ph||"0"}"></label>`;
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
-  function draw(){v.querySelectorAll("[data-zs]").forEach(d=>OP[d.dataset.zs]=d.open);
+  function draw(){
     pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else body.innerHTML=refHTML();
     body.innerHTML=body.innerHTML.replace(/part ([1-4]) \(([^)]*)\)/g,(m,p,inner)=>"part "+p+" ("+inner.replace(/(\d{1,2}):(\d{2})/g,(t,mm,ss)=>`<a href="https://youtu.be/${ZK_DMV[p-1]}?t=${(+mm)*60+(+ss)}" target="_blank" rel="noopener">${t}</a>`)+")");
@@ -42,10 +42,9 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
       ${other?`<input type="number" inputmode="decimal" min="1" max="1000" step="any" data-silv="po" value="${escH(r.po||"")}" placeholder="‰" aria-label="Purity per thousand" style="width:4.6em">`:""}
       <button data-sdel="${i}" aria-label="Remove">✕</button><span class="small zkpure" data-sp="${i}"></span></div>`}
   /* a kind of wealth: a row that opens; the amount typed so far is at its right (calc) */
-  const OP={},zs=(k,e,l,s,html)=>lkFold({e,t:l,s,at:`data-zs="${k}"${OP[k]?" open":""}`},html);
+  const OP={},zs=(k,e,l,s,html)=>lkShd({e,t:l,s,ok:"Save",at:`data-zs="${k}"${OP[k]?" open":""}`},html);
   function wealthHTML(){return `
-  <p class="lklab">1. Today’s prices</p><div class="lkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`<label class="zkrow"><span>Currency symbol</span><input data-k="cur" value="${escH(S.cur)}" maxlength="4"></label>
-   ${fld("gp","Gold, 24K (pure) — price per gram")}${fld("sp","Silver, fine (999) — price per gram")}`)}</div>
+  <p class="lklab">1. Today’s prices</p><div class="lkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`${fld("gp","Gold, 24 karat, 1 gram")}${fld("sp","Silver, 999, 1 gram")}<div class="zkrow"><span>Currency</span><div class="zkcur">${["₹","$","£","€"].map(c=>`<button type="button" data-zcur="${c}" aria-pressed="${c===S.cur}">${c}</button>`).join("")}<input type="text" data-k="cur" value="${"₹$£€".includes(S.cur)?"":escH(S.cur)}" maxlength="4" placeholder="Other" aria-label="Another currency symbol"></div></div><p class="small">You type the prices, so it works without internet. Ask a jeweller or look them up today.</p>`)}</div>
   <p class="lklab">2. What do you own?</p><div class="lkset">
   ${zs("gold","🪙","Gold","Jewellery, coins, bars",`<div id="zkGold">${S.gold.map(goldRow).join("")}</div><button class="lksec lkfull" data-gadd>＋ Another piece</button>
    <p class="small" id="zkGoldT"></p><p class="small">Only gold you own: jewellery you’ve given your wife is hers and counted separately; worn or not, it is included; count the pure gold only, not the alloy or stones (Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>, part 3 (29:34, 34:23–35:16); Ibn ʿUthaymīn — IslamQA 42238)</p>`)}
@@ -177,7 +176,7 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
   }
   /* ---------- events ---------- */
   v.oninput=e=>{const t=e.target;
-    if(t.dataset.k){S[t.dataset.k]=t.value;if(t.dataset.k==="cur")S.cur=t.value||"₹";calc();return}
+    if(t.dataset.k){S[t.dataset.k]=t.value;if(t.dataset.k==="cur"){S.cur=t.value||"₹";pressed(v.querySelectorAll("[data-zcur]"),x=>x.dataset.zcur===S.cur)}calc();return}
     const gi=t.closest("[data-gi]"),si=t.closest("[data-si]");
     if(gi&&t.dataset.gold){S.gold[+gi.dataset.gi][t.dataset.gold]=t.value;calc();return}
     if(si&&t.dataset.silv){S.silver[+si.dataset.si][t.dataset.silv]=t.value;calc();return}};
@@ -190,6 +189,7 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
   v.onclick=e=>{const t=e.target.closest("button,[data-zkd]");if(!t)return;
     if(t.hasAttribute("data-zkd")){DP.tab="month";return}
     if(t.dataset.zan){const k=t.dataset.a;S[k]=Math.max(0,Math.floor(n(S[k]))+ +t.dataset.zan)||"";v.querySelector(`[data-k="${k}"]`).value=S[k];calc();return}
+    if(t.dataset.zcur){S.cur=t.dataset.zcur;v.querySelector("[data-k=cur]").value="";pressed(v.querySelectorAll("[data-zcur]"),x=>x===t);calc();return}
     if(t.dataset.zt){S.tab=t.dataset.zt;draw();return}
     if(t.hasAttribute("data-gadd")){metal("gold",1);return}
     if(t.hasAttribute("data-sadd")){metal("silver",1);return}
@@ -197,5 +197,5 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
     if(t.dataset.sdel!=null){metal("silver",0,+t.dataset.sdel);return}
     if(t.dataset.nb){S.nb=t.dataset.nb;pressed($("zkNb").querySelectorAll("button"),x=>x===t);calc();return}
     if(t.hasAttribute("data-zclr")){[...ZK_CASH,...ZK_BIZ,...ZK_DEBT].forEach(([k])=>S[k]="");S.gold=[{g:"",k:"22"}];S.silver=[{g:"",p:"925"}];draw();return}};
-  draw();
+  selWatch(body);draw();
 }

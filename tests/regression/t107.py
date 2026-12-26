@@ -38,7 +38,7 @@ with sync_playwright() as p:
     ok("✓ Saved on this phone" in pg.inner_text("[data-stg='chk']"),"checker shows ✓ saved (standard model + engine)")
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
-    ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
+    pg.evaluate("document.getElementById('stKind').open=true"); ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
     mq=pg.inner_text("[data-stg='mosque']"); ok("Choose your place" in mq and pg.query_selector("[data-stg='mosque'] [data-stdl]") is None,"masjid list: no place chosen → a note, nothing to download")
     # rules every download group must follow — present AND future groups (owner's rule 2026-12-21, see the comment above ST_DL)
     for G in pg.evaluate("stTest.groups()"):
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='chk'] .stmsg\").textContent.includes('Deleted')")
     ok(sz("chk")=="3.0 MB" and pg.evaluate("caches.open('tajweed-v1').then(c=>c.match('https://local/wheel:xmltodict@1.0.6')).then(r=>!r)"),"✕ deleted only the Python engine")
     ok(pg.query_selector("[data-stg='chk'] [data-stdl]") is not None,"…and the checker now offers ⤓ Download again")
-    ok("Hadith search history" in pg.inner_text("#stMine") and "Qurʾān search history" in pg.inner_text("#stMine"),"your data: hadith and Qurʾān search history listed apart")
+    pg.evaluate("document.getElementById('stKind').open=true"); ok("Hadith search history" in pg.inner_text("#stMine") and "Qurʾān search history" in pg.inner_text("#stMine"),"your data: hadith and Qurʾān search history listed apart")
     pg.click("[data-stx='hss:qix']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stmsg\").textContent.includes('Deleted')")
     ok(sz("hss")=="5.0 MB" and pg.query_selector("[data-stg='hss'] [data-stdl]") is not None,"✕ Qurʾān search index deleted alone → smart search offers ⤓ Download again")
     # delete a whole group
@@ -90,7 +90,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("JSON.parse(localStorage.getItem('nt-cfg')).snd")=="" and pg.evaluate("localStorage.getItem('nt-snd')")=="null","adhan deleted → reminder sound back to “Off — notification only”")
     ok(pg.query_selector("[data-stg='app'] [data-stdel]") is None,"the app itself has no delete button")
     # your data: delete one kind (reloads)
-    pg.click("[data-stmx='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_selector("#toolView [role=status]")
+    pg.evaluate("document.getElementById('stKind').open=true"); pg.click("[data-stmx='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_selector("#toolView [role=status]")
     ok("Deleted: Hadith search history" in pg.inner_text("#toolView") and pg.evaluate("localStorage.getItem('hss-hist')") is None and pg.evaluate("localStorage.getItem('qss-hist')") is not None and pg.evaluate("localStorage.getItem('bookmarks')") is not None,"deleting search history keeps the bookmarks")
     # backup on the storage page
     ok("2 āyah bookmarks" in pg.inner_text("#stBk .bkinfo"),"storage page backup panel shows what is saved")
@@ -102,7 +102,7 @@ with sync_playwright() as p:
     bk={"app":"tajweed-reader","version":1,"data":{"collections":json.dumps(col),"bookmarks":json.dumps([{"s":3,"a":7}])}}
     open("/tmp/bk107.json","w").write(json.dumps(bk))
     pg.click("#stBk [data-bk=import]") if False else None
-    pg.set_input_files("#bkFile","/tmp/bk107.json"); pg.wait_for_timeout(2500); pg.wait_for_selector("#stDl .stg")
+    pg.set_input_files("#bkFile","/tmp/bk107.json"); pg.click("#bkGo"); pg.wait_for_timeout(2500); pg.wait_for_selector("#stDl .stg")
     cols=pg.evaluate("JSON.parse(localStorage.getItem('collections'))")
     ok(cols and cols[0]["name"]=="Night" and len(cols[0].get("items",[]))==2 and cols[0]["items"][1].get("g")==1,"import keeps a collection's items and groups")
     ok(len(pg.evaluate("JSON.parse(localStorage.getItem('bookmarks'))"))==3,"import merges bookmarks")

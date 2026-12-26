@@ -2,7 +2,7 @@
    The buttons at the bottom are the real ones (#playB, #mic, #fullPlay, #hifzB …), not copies: each view shows its own three. */
 function surHead(n){const [,t,ar,mn,c,,]=SURAHS[n-1];$("surT").textContent=t;$("surS").textContent=`${n} · ${mn} · ${c} āyāt`}
 /* the history of the sūrah opens under the header, from its name or its own row */
-$("surT").addEventListener("click",()=>{if(view==="mus")setView("full");const d=$("intro");d.open=!d.open;$("surT").setAttribute("aria-expanded",d.open);if(d.open)scrollTo({top:0,behavior:"smooth"})});
+$("surT").addEventListener("click",()=>{const d=$("intro");d.open=!d.open});
 $("intro").addEventListener("toggle",()=>$("surT").setAttribute("aria-expanded",$("intro").open));
 $("readSet").innerHTML=icn("gear");
 /* the words on the buttons follow what is going on */
@@ -28,10 +28,11 @@ function goSheet(){const ss=sectionsOf(SUR),el=csOpen("Go to",`<label class="gol
 $("goB2").addEventListener("click",goSheet);
 /* ⋯ More for āyah i: from the card and from Full sūrah */
 function ayMore(i){const a=i+1,X=rvGet(),in_=rvParts(X,SUR).some(p=>p[1]<=a&&p[2]>=a),r=(k,e,t,s)=>lkRow({e,t,s,at:`data-am="${k}"`}),full=view==="full";
-  const el=csOpen(`${SURAHS[SUR-1][1]} ${SUR}:${a}`,`<div class="lkbox">${r("tr","🔊","Listen to the meaning",LANG==="ur"?"In Urdu":"In English")}${r("loop","🔁",$("loop").checked?"Stop repeating":"Repeat this āyah","Until you stop it")}${r("on","⏭️","Play on to the end of the sūrah")}</div>
+  const el=csOpen(`${SURAHS[SUR-1][1]} ${SUR}:${a}`,`<div class="lkbox">${r("tr","🔊","Listen to the meaning",LANG==="ur"?"In Urdu":"In English")}${r("loop","🔁",$("loop").checked?"Stop repeating":"Repeat this āyah","Until you stop it")}${r("tj","🎨","Tajweed in this āyah","Colours, letters, stop signs")}${r("on","⏭️","Play on to the end of the sūrah")}</div>
    <div class="lkbox">${r("hifz","🧠",in_?"In my hifz ✓":"Add to my hifz",in_?"Open the revision plan":"This āyah")}${khBtn(gid(SUR,a),"x")?r("kh","✅","Read up to here","For your khatm plan"):""}${r(full?"one":"full",full?"🔎":"📃",full?"See it alone":"See it in the full sūrah")}${r("mus","📖","See it in the Muṣḥaf")}</div>${r("set","⚙️","Settings","Qari, script, meaning, colours").replace('class="lkr ','class="lkr lkc ')}`);
   el.addEventListener("click",e=>{const b=e.target.closest("[data-am]");if(!b)return;const k=b.dataset.am;el.remove();const see=()=>{if(HZ.on)hzExit();show(i)};
     if(k==="tr"){au.pause();playTranslation(i,()=>{})}
+    else if(k==="tj")tjSheet(i);
     else if(k==="loop"){const l=$("loop"),on=!l.checked;if(full){see();setView("ayah")}l.checked=on;l.dispatchEvent(new Event("change"));if(on&&au.paused)$("playB").click()}
     else if(k==="on"){fullOn=true;if(!full){see();setView("full");fullOn=true}$("fullFrom").value=a;$("fullPlay").textContent="■ Stop";playAyah(i,true,true)}
     else if(k==="hifz"){if(in_)location.hash="#hifz-plan";else{const Y=rvGet();rvPut(Y,SUR,a,a);rvSave(Y);rvAdded(Y,SUR,a,a)}}
