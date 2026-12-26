@@ -9,6 +9,7 @@ const RELEASES=[
   "Quran: the main buttons are now at the bottom of the reader. ⋯ beside a sūrah plays it, saves it or adds it to a collection.",
   "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
   "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
+  "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next.",
   "Duʿāʾ: swipe from one duʿāʾ to the next, with the counter always at the bottom. Morning and evening adhkār remember what you have said, and start again for the next time.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",

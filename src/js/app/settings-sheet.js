@@ -4,7 +4,7 @@ function csOpen(title,rows,id="csSheet"){return popUp(id,title,`<div class="cs">
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
 function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
-  if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice — on this phone (about 112 MB once)</option>`+h;
+  if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice (112 MB, once)</option>`+h;
   for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h}
 const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small" style="margin:0 0 6px">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;

@@ -16,7 +16,7 @@
 .t-w{color:var(--wq)}.ar .t-w{color:var(--wq)}.ruku{font-size:.55em;vertical-align:super;color:var(--mute);margin-inline:.15em}
 .ar.ipk{font-family:"IndoPakWBW","Amiri Quran",serif;line-height:2.3;word-spacing:.08em}.bism.ipk{font-family:"IndoPakWBW","Amiri Quran",serif}
 .en.ur,.fa .en.ur{direction:rtl;font:19px/2.3 "Noto Nastaliq Urdu",serif;font-style:normal;text-align:center}
-.trsrc{text-align:center;font-size:12px;color:var(--mute);margin:-10px 0 12px}.trsrc:empty{display:none}.tz{text-align:center;font-size:14px;color:var(--mute);margin:-6px 0 14px}.tz:empty{display:none}.tz b{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}#trCredit{margin:-8px 0 10px;font-size:11px}
+.trsrc{text-align:center;font-size:12px;color:var(--mute);margin:-10px 0 12px}.trsrc:empty{display:none}.tz{text-align:center;font-size:14px;color:var(--mute);margin:-6px 0 14px}.tz:empty{display:none}.tz b{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}:is(#trCredit,.i-trCredit){margin:-8px 0 10px;font-size:11px}
 .bism{font:clamp(20px,5vw,26px)/1.8 "Amiri Quran",Amiri,serif;direction:rtl;text-align:center;margin:6px 0 0;color:var(--mute)}.bism:empty{display:none}
 .notes{margin:0;padding:14px 16px 14px 34px;border-radius:14px;background:light-dark(#f3efe3,#202421);font-size:15px}
 .notes li+li{margin-top:6px}

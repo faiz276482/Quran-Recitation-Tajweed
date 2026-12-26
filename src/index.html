@@ -357,6 +357,7 @@
 <style>
 {{include css/ayah-card.css}}
 </style>
+<div class="ayrail" id="ayRail"><div class="card ayp" id="ayPrev" aria-hidden="true" inert hidden><div></div></div>
 <article class="card" id="card">
   <div class="achd"><div><button type="button" id="goB2" aria-label="Go to another āyah"><span id="num">1</span> of <span id="numN"></span> ▾ <span id="numBest"></span></button><h2 id="acT"></h2></div><button class="bm" id="bmB" aria-pressed="false" aria-label="Bookmark"></button></div>
   <div class="acacts"><button id="trB">▶ Translation</button><button id="noteB">Note</button><button id="colAyB" type="button" title="Add this āyah to a collection">Collection</button><button id="shareB">Share</button><button id="moreB" type="button">More</button></div>
@@ -407,6 +408,7 @@
   <details class="acn" id="acn"><summary>Tajweed in this āyah</summary><div class="legend" id="legend" title="Colours apply to both the Arabic and the transliteration"></div>
   <ul class="notes" id="notes"></ul></details>
 </article>
+<div class="card ayp" id="ayNext" aria-hidden="true" inert hidden><div></div></div></div>
 
 <style>
 {{include css/ayah-buttons.css}}
@@ -590,6 +592,7 @@
 {{include js/checker/practise-sheet.js}}
 {{include js/reader/reader-settings.js}}
 {{include js/reader/reader-bar.js}}
+{{include js/reader/ayah-cards.js}}
 {{include js/collections/bookmarks.js}}
 {{include js/collections/collection-page.js}}
 {{include js/reader/surah-tools.js}}
