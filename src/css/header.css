@@ -1,4 +1,4 @@
-header{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header:not(.lkhd){display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 h1{font:700 clamp(28px,6vw,40px)/1.05 Amiri,serif;margin:0}
 .sub{color:var(--mute);margin:4px 0 0}
 .nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}

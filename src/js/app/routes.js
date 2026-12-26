@@ -1,5 +1,5 @@
 /* show one view and hide all the others (TL_VIEWS); "" = hide them all */
-function onlyView(id){TL_VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==id))}
+function onlyView(id){$("rdBar").hidden=id!=="surahView";TL_VIEWS.forEach(i=>$(i).classList.toggle("hide",i!==id))}
 function route(){
   const m=location.hash.match(/^#surah-(\d+)(?:-(\d+))?$/),n=m?+m[1]:0,s=SURAHS[n-1],goA=m&&m[2]?+m[2]:0;
   try{stopAll()}catch(e){}
@@ -21,7 +21,7 @@ function route(){
     else if(V==="soonView")renderSoon(h.slice(6));
     return}
   const [num,t,ar,mn,c,pl,about]=s,ok=AVAIL.has(num);
-  $("intro").innerHTML=`<div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><div><h1>${escH(t)}</h1><p class="meta">${num}. ${escH(mn)} · ${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><button class="bm" id="colB" style="padding:0">${colBText(num)}</button> ${ok?qdBtn(num):""}</div><span class="arn" style="font-size:34px">${escH(ar)}</span></div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<details class="panel sunp"><summary style="cursor:pointer;min-height:36px;display:flex;align-items:center"><b>🕌 Sunnah times for this surah</b></summary><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></details>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"");
+  surHead(num);$("surTabs").classList.toggle("hide",!ok);$("intro").open=false;$("intro").innerHTML=`<summary class="lkr"><span class="lki" aria-hidden="true">ℹ️</span><span><b>About ${escH(t)}</b><small>History, virtues, Sunnah time, save audio</small></span></summary><div class="intb"><div class="inth"><p class="meta">${c} āyāt · revealed in ${pl} · ${surahJuz(num)}</p><span class="arn">${escH(ar)}</span></div><div class="lkpair"><button class="bm" id="colB">${colBText(num)}</button>${ok?qdBtn(num):""}</div>`+(INTRO[num]||`<p>${escH(about)}</p>`)+(SUNNAH[num]?`<p class="lklab">Sunnah times for this sūrah</p><div class="sunp"><ul>${SUNNAH[num].map(([t,d])=>`<li><b>${escH(t)}:</b> ${escH(d)}</li>`).join("")}</ul></div>`:"")+(!INTRO[num]&&(num===13||num===55||num===76||num===98||num===99)?`<p class="meta" style="margin-top:8px">Scholars differ on whether this surah is Makki or Madani.</p>`:"")+"</div>";
   try{refLinks($("intro"))}catch(e){}
   $("soonBox").classList.toggle("hide",ok);
   if(!ok){const av=[...AVAIL].sort((x,y)=>x-y),nx=av.find(x=>x>num)||av[av.length-1];

@@ -1,5 +1,5 @@
 /* blind mode */
-const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v)};
+const blind=v=>{$("blindT").checked=v;$("card").classList.toggle("blind",v);store.set("fatiha-blind",v);rdUpd()};
 $("blindT").addEventListener("change",e=>{blind(e.target.checked);if(e.target.checked){const r=document.querySelector(".recite");if(r)setTimeout(()=>r.scrollIntoView({behavior:"smooth",block:"start"}),50)}});
 $("card").addEventListener("click",e=>{if(!$("card").classList.contains("blind"))return;if(e.target.closest(".ar,.tr")){$("card").classList.remove("blind");setTimeout(()=>{if($("blindT").checked)$("card").classList.add("blind")},2500)}});
 

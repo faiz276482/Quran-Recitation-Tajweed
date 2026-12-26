@@ -10,8 +10,6 @@ $("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value)
 $("noteDel").addEventListener("click",()=>{setNote(SUR,cur+1,"");show(cur)});
 $("noteCancel").addEventListener("click",()=>$("notePanel").classList.add("hide"));
 /* sections + go to */
-$("secSel").addEventListener("change",()=>{const k=+$("secSel").value,[a]=sectionsOf(SUR)[k];
-  if(view==="full"){fullGo(k)}else{show(a-1);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
 function goTo(){const v=parseInt($("goN").value,10);if(!v)return;const i=Math.min(AY.length,Math.max(1,v))-1;
   if(view==="full"){fullEnsure(i);const el=$("fa"+i);el&&el.scrollIntoView({behavior:"smooth",block:"center"})}else{show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}}
 $("goB").addEventListener("click",goTo);$("goN").addEventListener("keydown",e=>{if(e.key==="Enter")goTo()});

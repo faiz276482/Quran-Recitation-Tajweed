@@ -1,0 +1,49 @@
+/* THE SŪRAH PAGE (owner's redesign, 2026-12-26): header and tabs, the āyah card, the Full sūrah cards, the round buttons at the bottom.
+   The Muṣḥaf page itself (paper, turning) is reader-toolbar.css and is not touched here; only the buttons around it. */
+#surT{border:0;background:none;padding:0;min-height:0;font:inherit;color:inherit;text-align:left}
+#surTabs .chips{margin:0;padding:0;flex:1;min-width:0}#surTabs .chips:empty{display:none}.secbar{display:flex;gap:8px;align-items:center}
+.secbar input{flex:none;width:78px;height:42px;border-radius:999px;border:1px solid var(--edge);background:var(--card);padding:0 12px;font:inherit;color:var(--ink);text-align:center}.secbar #goB{flex:none;min-height:42px;padding:0 14px}
+#surahView[data-v=full] #nav,#surahView[data-v=ayah] #secChips,#surahView[data-v=mus] .secbar{display:none}
+#nav button{width:44px;min-height:42px;padding:0;border-radius:999px}#nav button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+#surahView:not([data-v=full]) #intro:not([open]){display:none}
+.intro{padding:0;margin:0 0 12px}.intb{padding:0 16px 16px}.inth{display:flex;justify-content:space-between;align-items:center;gap:12px}.inth .arn{font-size:30px;color:var(--acc)}.intro .meta{font-size:15px;margin:0}.intb .lkpair{margin:6px 0 12px}
+.intb .lkpair .bm{min-height:44px;border:1px solid var(--edge);border-radius:999px;background:var(--card);font-size:14.5px;line-height:1.2;padding:4px 10px}.sunp{border:1px solid var(--line);border-radius:18px;padding:10px 14px}.sunp ul{margin:0}
+#surT::after{content:"";display:inline-block;width:7px;height:7px;margin:0 4px 5px 10px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* the āyah card */
+#card{border-radius:24px;padding:14px 18px 16px;box-shadow:var(--shade)}#surahView[data-v=ayah]{padding-bottom:96px}#surahView[data-v=full]{padding-bottom:96px}
+.achd{display:flex;gap:6px;align-items:flex-start}.achd>div{flex:1;min-width:0}.achd h2{font:700 18px/1.3 "Source Sans 3",system-ui,sans-serif;margin:0}#goB2{border:0;background:none;padding:0;min-height:26px;font-size:14px;color:var(--mute)}#goB2 .num{all:unset}
+.achd #bmB{flex:none;width:44px;height:44px;padding:0;margin:-2px -8px 0 0;display:grid;place-items:center}.achd #bmB svg{width:23px;height:23px}
+.acacts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:6px -10px 4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.acacts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:2px 0;border:0;background:none;border-radius:12px!important;color:var(--acc);font-size:13px;font-weight:600;line-height:1.2}
+.acrow{margin:8px 0 0!important;gap:6px 8px;justify-content:space-between}.acrow .qchip{border:0;padding:0;color:var(--mute);font-weight:600;font-size:14px}.acrow:not(:has(#khAy>*)) .qchip{margin:auto}#khAy button{min-height:36px}
+#card .ar{margin-top:4px}#card .en,.fa .en{font-style:normal;color:var(--ink)}#card .tr,.fa .tr{font-weight:600}
+.acn>summary,#card .tfs>summary,.fa .tfs>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;cursor:pointer;color:var(--ink)}:is(.acn,.tfs)>summary::-webkit-details-marker{display:none}:is(.acn,#card .tfs,.fa .tfs)>summary::after{content:"";width:8px;height:8px;margin:0 6px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}:is(.acn,.tfs)[open]>summary::after{transform:rotate(-135deg)!important}
+.acn,#card .tfs,.fa .tfs{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:0!important;margin:0!important}.acn .notes{background:none;padding:0 0 8px 20px}.acn .legend{justify-content:flex-start}.hidelg .acn{display:none}
+#card .trsrc{margin:0 0 10px}
+/* recite */
+.rcset>label{margin:8px 0!important}
+.recite{margin-top:14px;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:16px}#micState{font-weight:700;font-size:17px}.res .words{border-radius:22px}
+.w.ok,.w.bad,.w.un{border-color:transparent}.w.ok{background:light-dark(#bfe6c6,#1f5a35)}.w.bad{background:light-dark(#ffb9b2,#7a2b28)}
+.pn button{border-radius:999px;border-color:var(--edge);min-height:50px;font-size:15px;color:var(--acc);background:var(--card)}.pn .nx{background:var(--card);border-color:var(--edge);color:var(--acc)}
+/* Full sūrah */
+.fbar{justify-content:space-between}.fbar .qchip{border:0;padding:0;font-size:14px;margin:0}.fbar #fullFrom{border-radius:999px!important;text-align:center}
+.fa{border-radius:22px;padding:12px 16px 0}.fa.now{box-shadow:0 0 0 1.5px var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.fa .num{border:0;background:var(--tint);width:32px;height:32px}
+.fa .acts{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap;margin:8px -16px 0;padding:2px 8px;border-top:1px solid var(--line)}.fa .acts button{display:grid;place-items:center;flex:1 1 0;min-width:0;width:auto;min-height:46px;height:46px;padding:0;border:0;background:none;color:var(--acc);border-radius:999px;font-weight:700}.fa .acts .warn{font-size:12px}
+.fa .myNote{margin:0 0 12px}.sech{border:0;color:var(--mute);margin:16px 4px 8px;padding:0}.lgd{margin:12px 0}.lgd .legend{padding:0 16px 14px;justify-content:flex-start}.lgd summary.lkr{font-size:inherit;font-weight:400;color:var(--ink);min-height:60px}
+.secnav{margin:12px 0}.secnav button{border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px;background:var(--card);width:100%}.secnav span:empty{display:none}
+/* the round buttons at the bottom */
+.rdbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;width:min(420px,100vw - 28px)}.rdbar[data-v=mus]{display:none}.rdbar:not([data-v=full]) .rdF,.rdbar[data-v=full] .rdA{display:none}
+.rdA,.rdF{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:10px;align-items:center}
+.rdbar .rdc{position:relative;width:70px;height:70px;min-height:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--acc);box-shadow:var(--shade);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;font-size:20px;line-height:1.2}
+.rdbar .rdc b,.rdbar .mic::after{font:700 12.5px/1.15 "Source Sans 3",system-ui,sans-serif;text-align:center}.rdbar .mic::after{content:"Recite"}.rdbar .mic.live::after{content:"Stop"}.rdbar .live{background:var(--bad);color:#fff}
+.rdc #blindL{display:contents}.rdc input{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;opacity:0;cursor:pointer}.rdc:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.rdbar .play{height:70px;font-size:20px;box-shadow:var(--shade);min-width:0;padding:0 10px;white-space:nowrap}#fullPlay{font-size:17px!important}
+body:has(#rdBar:not([hidden]):not([data-v=mus])) #floatP{bottom:calc(94px + env(safe-area-inset-bottom))}body:has(#rdBar:not([hidden]):not([data-v=mus])) .rbpill{bottom:calc(94px + env(safe-area-inset-bottom))}
+body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(96px + env(safe-area-inset-bottom))}body:has(#rdBar:not([hidden]):not([data-v=mus])) #tobot{bottom:calc(150px + env(safe-area-inset-bottom))}
+/* hifz: the words get a full background in the colour of the result */
+.hzbar{border-radius:22px;padding:12px 14px}.hzbar button:not(.mic){border-radius:999px}
+.hifz .fa{padding-bottom:10px}.hifz .hw.rev.ok{color:inherit;background:light-dark(#bfe6c6,#1f5a35)}.hifz .hw.rev.maybe{color:inherit;font-weight:inherit;text-decoration:none;background:light-dark(#ffe08a,#6b5313)}.hifz .hw.rev.bad{color:inherit;text-decoration:none;background:light-dark(#ffb9b2,#7a2b28)}.hifz .hw.rev{padding:0 3px}
+/* the buttons around the Muṣḥaf page */
+.musbar{flex-wrap:nowrap}.musbar #musPlay{flex:1;min-height:52px;font-size:18px;background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;border-radius:999px}.musbar .bm{flex:0 1 auto;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.musacts .bm{border-radius:999px!important;border-color:var(--edge);min-height:42px}.muslg{border-radius:22px;padding:0 16px}.muslg>summary{min-height:48px;font-size:16px}.musnav button{border-radius:999px;border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px}
+.gol{display:block;margin:4px 0 10px}.gol input{display:block;width:100%;height:50px;margin-top:6px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:inherit}#goSB{width:100%;border:0}

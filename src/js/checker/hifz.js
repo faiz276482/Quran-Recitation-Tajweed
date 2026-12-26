@@ -17,8 +17,8 @@ function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.query
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
   $("hzScore").textContent=ok+bad+mb?`${ok} correct · ${bad} mistake${bad===1?"":"s"}${mb?` · ${mb} unsure`:""}`:""}
 function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null)}
-function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hifzB").classList.add("hide");$("hzFrom").max=AY.length;
-  $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
+function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hzFrom").max=AY.length;
+  $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});rdUpd()}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
   pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
@@ -33,7 +33,7 @@ function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.r
   const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);el&&el.classList.add("nx")}
 setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
-function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");$("hifzB").classList.remove("hide");renderFull()}
+function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");renderFull();rdUpd()}
 function hzReset(){hzStop(true);HZ.st={};HZ.res={};HZ.jq=null;HZ.judging=0;HZ.ending=null;HZ.next=0;hzScore();renderFull();hzState("Hifz practice",`Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" max="${AY.length}" value="${Math.max(1,cur+1)}" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.`)}
 async function hzStart(){
   const from=$("hzFrom")?Math.min(AY.length,Math.max(1,parseInt($("hzFrom").value,10)||1))-1:Math.min(AY.length-1,HZ.next||0); /* after a check the box is gone: carry on where the last recording stopped */
@@ -46,7 +46,7 @@ async function hzStart(){
   if(HZ.st[HZ.ay]&&HZ.st[HZ.ay].some(x=>x&&x.c==="pend")){HZ.st[HZ.ay]=[];renderFull()}
   // one recording holds up to 10 āyāt or about 60 words (at least one āyah)
   HZ.sessFrom=HZ.ay;{let n=0,k=HZ.ay;for(;k<AY.length&&k<HZ.ay+10;k++){n+=hzWords(k).length;if(n>60&&k>HZ.ay)break}HZ.limitAy=Math.max(HZ.ay,k-1)}
-  HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
+  HZ.rec=true;HZ.t0=performance.now();$("hzBar").classList.add("rec");$("hzMic").classList.add("live");rdUpd();$("hzMic").textContent="■";$("hzMic").setAttribute("aria-label","Stop");
   hzState(`Listening — āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap ■ when you finish."+micWarn());
   hzFocus();recLoop(HZ,hzTick,250);
 }
@@ -117,7 +117,7 @@ function hzMark(ay,r){hzAyDraw(ay);const n=r&&r.words&&r.words.length?r.words.le
   if(r&&r.words){const el=$("fa"+ay);if(el)el.dataset.score=r.score}
 }
 function hzSegRange(a,b){return recPart(HZ,a,b)}
-function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
+function hzStop(silent){const was=HZ.rec;recStop(HZ);$("hzBar").classList.remove("rec");if(HZ.ending){HZ.finMsg=HZ.finMsg||HZ.ending.msg;HZ.ending=null}{const b=$("hzLvl");if(b)b.style.width="0"}$("hzBar").classList.remove("busy");$("hzMic").classList.remove("live");rdUpd();$("hzMic").textContent="🎙";$("hzMic").setAttribute("aria-label","Start reciting");
   if(was&&!silent){hzState("Finishing…");const fin=()=>HZ.busy?setTimeout(fin,250):hzTick(true).then(()=>hzJudgeAll());fin()}}
 function hzFinish(msg){HZ.finMsg=msg;hzStop(false)}
 /* the last word of the session was recognised: keep listening until the reciter pauses (max 5 s), so the word isn't cut off */
@@ -163,7 +163,7 @@ CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
   hzRunJudge(r,true)};
 CHKRE.ay=()=>{if(live)return;if(!lastBlob){state("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}send(lastBlob)};
-$("hifzB").addEventListener("click",()=>{hzVis(false);hzEnter()});
+$("hifzB").addEventListener("click",()=>{if(HZ.on){hzExit();return}hzVis(false);hzEnter()});
 /* 🧪 Experimental tag: ONE component (button.hzexpT with aria-controls + p.hzexp), used by hifz (#hzExpT) and smart hadith search (#hssExpT) */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.hzexpT[aria-controls]");if(!b)return;const x=$(b.getAttribute("aria-controls"));if(!x)return;const o=x.classList.toggle("hide");b.setAttribute("aria-expanded",String(!o))});
 $("hzExit").addEventListener("click",hzExit);

@@ -11,5 +11,4 @@ const hId=n=>"hd-"+String(n).replace(/\./g,"_");
 document.addEventListener("pointerdown",e=>{const a=e.target.closest&&e.target.closest("a[href^='#hadith-']");if(!a)return;
   const m=a.getAttribute("href").match(/^#hadith-([a-z]+)-(s?)([\d.]+)$/);if(!m||!HBOOKS[m[1]])return;
   const s=m[2]?HBOOKS[m[1]].secs.find(x=>x[0]===+m[3]):hSecOf(m[1],+m[3]);if(s)hSection(m[1],s[0]).catch(()=>{})},{passive:true});
-function hLangBar(){return `<div class="vt" id="hdLang" role="group" aria-label="Translations shown" style="margin:6px 0 4px"><button data-htt="en" aria-pressed="${HTR.en}">English</button><button data-htt="ur" aria-pressed="${HTR.ur}" lang="ur">اردو</button></div><p class="small" style="margin:0 0 10px">Tap to show or hide a translation (Urdu where the book has one).</p>`}
 const H_CREDIT=`<p class="small hdsrc">Hadith text and grades: open hadith-api dataset (public domain). Book and hadith numbers follow that dataset; a few may differ from printed editions. Ṣaḥīḥ Muslim is shown with ʿAbd al-Bāqī’s numbers (the ones scholars cite, e.g. Muslim 2137); the library’s own number is shown small beside it.</p>`;

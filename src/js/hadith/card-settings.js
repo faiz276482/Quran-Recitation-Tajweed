@@ -4,10 +4,10 @@ function dSettings(btn){const card=btn.closest(".nzdk"),q=card.dataset.dq;
     :csVoice(["ar"].concat(card.querySelector(".nzur")?["ur"]:[],["en"]))+(card.dataset.au?`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`:""));
   csBindAudio(el)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings(b)}});
-function hSettings(btn){const card=btn.closest(".hd"),bk=(card.querySelector("[data-hbm]")||{dataset:{hbm:"|"}}).dataset.hbm.split("|")[0],ur=HB_URDU.has(bk);
-  const el=csOpen("Settings · "+(card.querySelector(".hdref")?card.querySelector(".hdref").firstChild.textContent.trim():"hadith"),
-   `<label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small" style="margin:-4px 0 8px">This book has no Urdu.</p>`}
-    <div class="csr"><span>Darjah tag follows</span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>
+function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk),card={id:""};   /* the gear of every hadith page */
+  const el=csOpen("Hadith settings",
+   `<p class="lklab">Show</p><label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small" style="margin:-4px 0 8px">This book has no Urdu.</p>`}
+    <p class="lklab">Grades</p><div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div><p class="lklab">Listening</p>
     ${csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))}`);
   csBindAudio(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
@@ -18,15 +18,14 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
   if(t.closest("[data-hdr]")){const btn=t.closest("[data-hdr]"),card=t.closest(".hd");let bx=card.querySelector(".drbox");
-    if(bx){bx.remove();btn.textContent="🔎 Dorar";btn.setAttribute("aria-expanded","false");return}
+    if(bx){bx.remove();btn.setAttribute("aria-expanded","false");return}
     const arEl=card.querySelector(".hdar"),q0=arEl?dorarQuery(arEl.textContent):"";
     card.querySelector(".hdtop").insertAdjacentHTML("afterend",dorarBox(q0,!q0));
-    bx=card.querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("beforebegin",hGoogleLink(card,!q0));btn.textContent="🔎 Dorar ▴";btn.setAttribute("aria-expanded","true");
+    bx=card.querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("beforebegin",hGoogleLink(card,!q0));btn.setAttribute("aria-expanded","true");
     bx.scrollIntoView({behavior:"smooth",block:"nearest"});dorarRun(bx,bx.querySelector(".drQ").value);return}
   if(t.closest(".drGo")||t.closest(".drRetry")){const bx=t.closest(".drbox"),q=bx.querySelector(".drQ").value.trim();if(q)dorarRun(bx,q);return}
   const ib=t.closest(".djI");if(ib){const x=ib.closest(".dj").nextElementSibling,op=x.classList.toggle("hide");ib.setAttribute("aria-expanded",String(!op));return}
   const go=t.closest("[data-hgo]");if(go){location.hash=go.dataset.hgo;return}
-  const lg=t.closest("[data-htt]");if(lg){hTrSet(lg.dataset.htt,!HTR[lg.dataset.htt]);hRefresh();try{offRefresh()}catch(e){}return}
   if(t.id==="hdRetry"){renderHadith();return}
   if(t.id==="hssGo"){hssRun();return}
   if(t.id==="hssMore"){srMore(HSS,10);return}
@@ -44,5 +43,5 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
     if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
   if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}if(e.target.id==="hdGr"){HGRADER=e.target.value;store.set("hadith-grader",HGRADER)}});
+$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}});
 $("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}if(e.target.id==="hdN"&&e.key==="Enter")$("hdGo").click()});

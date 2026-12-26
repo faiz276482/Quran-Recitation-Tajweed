@@ -1,0 +1,21 @@
+/* THE SKIN: what every page gets without asking (cards, buttons, fields, switches, folded cards). After the older styles, so that it wins. Named pieces: look.css */
+button{border-radius:999px;border-color:var(--edge)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin:12px 0}.panel :is(.panel,.nzdk){border-radius:16px}
+:is(.panel,.lkbox) label:has(>input[type=checkbox]){display:flex;align-items:center;gap:12px;min-height:48px;cursor:pointer}:is(.panel,.lkbox) label>input[type=checkbox]{order:9;margin-left:auto}
+:is(.panel,.lkbox,.row2,.cs) :is(input[type=text],input[type=search],input[type=number],input[type=date],input[type=time],select){border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--ink);min-height:46px;padding:0 16px;font:inherit}
+:is(.panel,.lkbox) textarea{border-radius:16px;border:1px solid var(--edge);background:var(--card);padding:12px 14px;font:inherit;color:var(--ink)}
+details.panel>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}details.panel>summary::-webkit-details-marker{display:none}details.panel>summary::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 0 auto;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}details.panel[open]>summary::after{transform:rotate(-135deg)}
+.lkf{margin:12px 0}.lkbox>.lkf{margin:0;border:0;border-top:1px solid var(--line);border-radius:0}.lkfb{padding:0 16px 14px}.lkfb>:first-child{margin-top:0}.lkfb ul{padding-left:18px;margin:4px 0}
+.lkfld{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:6px 16px;font-weight:600}.lkbox>.lkfld+.lkfld{border-top:1px solid var(--line)}.lkfld small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--mute)}.lkfld>span:first-child{flex:1}
+.lksum{border-radius:22px;background:var(--tint);padding:14px 16px;text-align:center;margin:12px 0}.lksum b{color:var(--acc)}.lkfull{width:100%}
+.lktag.so{background:light-dark(#f7d98a,#5a4714);color:light-dark(#4a3500,#ffe08a)}.lktag.bad{background:light-dark(#b3261e,#8c2b25);color:#fff}
+.lknone{text-align:center;padding:26px 12px}.lknone>span{display:block;font-size:56px;line-height:1.3}.lknone h2{font:700 23px/1.3 Amiri,serif;margin:6px 0 2px}.lknone p{margin:0;color:var(--mute)}
+.hss textarea{width:100%;padding:12px 14px;border-radius:16px;margin:0 0 10px;font-size:17px;border-color:var(--edge)}.hsshist{margin:12px 0}.hsshist .hsshl,.hsshist>:not(summary){margin:0 16px 10px}
+/* hadith */
+.hd{border-radius:24px;padding:14px 18px 16px;box-shadow:var(--shade)}.hd.now{box-shadow:0 0 0 2px var(--acc)}
+.hdtop{flex-wrap:nowrap;align-items:flex-start}.hdref{flex:1;font-size:18px;line-height:1.35}.hdref .small{display:block;font-weight:400;font-size:14px}.hdtop [data-hbm]{flex:none;width:44px;height:44px;padding:0;margin:-4px -8px 0 0;display:grid;place-items:center}.hdtop [data-hbm][data-sure]{width:auto;font-size:13px}
+.hdacts{margin:4px -10px 8px}.hdacts [aria-expanded=true]{background:var(--tint)}.hd .hdplay{margin:0 0 8px;gap:8px}.hd .hdplay .bm{border:1px solid var(--edge);border-radius:999px;background:var(--card);padding:0 14px;font-size:14.5px}
+.hdgo{margin:0}.lkhx .row2{display:flex;gap:8px}.lkhx .row2 input{flex:1;min-width:0;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font:inherit}
+.hdpn a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:4px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--card);text-decoration:none;font-size:15px;line-height:1.25}.hdpn span{flex:1}
+.hdgrd{border-top:1px solid var(--line);margin-top:8px}.hdgrd>summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.hdwarn{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:16px;padding:10px 14px!important}
+.qcont>svg{flex:none}.lkbox+.lkbox{margin-top:12px}.lklab+.list{margin-top:0}

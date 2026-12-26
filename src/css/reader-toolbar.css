@@ -2,10 +2,10 @@
 .vt button{border:0;border-radius:999px;min-height:42px;padding:0 16px;font-weight:600;background:none}
 .vt button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 #full{display:none}
-#reader.full>*:not(header):not(#vt):not(#full):not(#envWarn):not(style):not(.vrow):not(#secbar){display:none!important}
+#reader.full>*:not(header):not(#full):not(#envWarn):not(style){display:none!important}
 #reader.full #full{display:block}
 #musView{display:none}#reader.mus #musView{display:block}
-#reader.mus>*:not(#envWarn):not(style):not(.vrow):not(#musView){display:none!important}
+#reader.mus>*:not(#envWarn):not(style):not(#musView){display:none!important}
 #surahView.musOn #intro,#surahView.musOn #soonBox{display:none}
 .musbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}.musbar .pri{min-height:42px}
 .muspct{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:60;padding:10px 20px;border-radius:999px;background:#111d;color:#fff;font-weight:700;font-size:22px;pointer-events:none}

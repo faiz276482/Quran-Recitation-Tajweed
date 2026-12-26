@@ -38,7 +38,6 @@ function qSettings(card){const all=card==="all";if(all)card=null;else if(view===
     +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
     +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Show tajweed notes under each āyah"):"")
     +fsRow("tr","Transliteration &amp; translation size")),{card})}
-$("setB").addEventListener("click",()=>qSettings($("card")));
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
 function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
@@ -68,8 +67,9 @@ function setLang(v){LANG=v;store.set("lang",v)
   stopTr();rdRedraw();}
 $("tl").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLang(b.dataset.t)});
 pressed(document.querySelectorAll("#tl button"),b=>b.dataset.t===LANG);
-$("trB").addEventListener("click",()=>{if(trOn()){stopTr();$("trB").textContent="▶ Translation";return}
-  au.pause();$("trB").textContent="■ Stop";playTranslation(cur,()=>{$("trB").textContent="▶ Translation"})});
+function trBtn(on){$("trB").innerHTML=icn(on?"stop":"say")+(on?"Stop":"Meaning")}trBtn();$("colAyB").innerHTML=icn("folder")+"Collection";$("shareB").innerHTML=icn("share")+"Share";$("moreB").innerHTML=icn("more")+"More";
+$("trB").addEventListener("click",()=>{if(trOn()){stopTr();trBtn();return}
+  au.pause();trBtn(1);playTranslation(cur,()=>trBtn())});
 try{$("fullRec").value=$("rec").value}catch(e){}
 show(cur);
 
