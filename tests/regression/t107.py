@@ -24,11 +24,11 @@ SEED="""async()=>{const put=async(c,u,n)=>{const x=await caches.open(c);await x.
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block",accept_downloads=True)
     pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
-    pg.goto(U+"#home"); pg.wait_for_selector("a.stbn[href='#storage']")
-    ok(pg.is_visible("a.stbn") and "Storage & data" in pg.inner_text("a.stbn"),"home shows the 🗄️ Storage & data banner")
+    pg.goto(U+"#home"); pg.wait_for_selector("a[data-hs=storage]")
+    ok(pg.is_visible("a[data-hs=storage]") and "Storage & data" in pg.inner_text("a[data-hs=storage]"),"home shows the 🗄️ Storage & data banner")
     pg.evaluate("localStorage.setItem('bookmarks',JSON.stringify([{s:1,a:1},{s:2,a:255}]));localStorage.setItem('hss-hist',JSON.stringify(['x','y','z']));localStorage.setItem('qss-hist',JSON.stringify(['q']));localStorage.setItem('chk-q','\"std\"')")
     pg.evaluate(SEED)
-    pg.click("a.stbn"); pg.wait_for_selector("[data-stg='chk'] .stsz")
+    pg.click("a[data-hs=storage]"); pg.wait_for_selector("[data-stg='chk'] .stsz")
     ok(pg.evaluate("location.hash")=="#storage" and "Storage & data" in pg.inner_text("#toolView h1"),"banner opens the Storage & data page")
     sz=lambda g:pg.inner_text(f"[data-stg='{g}'] .stsz")
     ok(sz("chk")=="5.0 MB","checker: model + engine measured ("+sz("chk")+")")
@@ -113,7 +113,7 @@ with sync_playwright() as p:
     # reset
     pg.goto(U+"#storage"); pg.wait_for_selector("#stReset"); pg.click("#stReset"); pg.wait_for_selector("#csSheet.ask")
     ok("everything" in pg.inner_text("#csSheet"),"reset asks first")
-    pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(2500); pg.wait_for_selector("a.stbn")
+    pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(2500); pg.wait_for_selector("a[data-hs=storage]")
     left=pg.evaluate("caches.keys()"); ls=pg.evaluate("Object.keys(localStorage)")
     ok(pg.evaluate("location.hash")=="#home" and not [k for k in left if k!="nt-v1"] and "bookmarks" not in ls and "collections" not in ls,"reset cleared data and downloads and opened home ("+str(left)+" "+str(ls)[:80]+")")
     ok(not errs,"no page errors "+str(errs[:3]))

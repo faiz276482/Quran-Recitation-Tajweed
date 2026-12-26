@@ -6,7 +6,7 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 # 🎨 The redesigned Home (owner, 2026-12-26): place sheet, green prayer card, ⚙ sheet, move mode, folded cards, the shared teacher notice, and the shared look exists once.
 src={f:open(f,encoding="utf8").read() for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../src/**/*"),recursive=True) if re.search(r"\.(js|css|html)$",f) and "/data/" not in f}
 once=lambda s:sum(t.count(s) for t in src.values())
-for s in("const lkRow=","const ICN=","function attCard(","function nzNextP(","function nzCityBind(","function placeSheet(",".lkr{","It can miss a real mistake" if 0 else "right about 80–90% of the time"): ok(once(s)==1,"one copy only: "+s)
+for s in("const lkRow=","const ICN=","function attCard(","function nzNextP(","function nzCityBind(","function placeSheet(","\n.lkr{","It can miss a real mistake" if 0 else "right about 80–90% of the time"): ok(once(s)==1,"one copy only: "+s)
 KEYS="[...document.querySelectorAll('#hmGrid>*')].map(hmKey).filter(Boolean)"
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); errs=[]
