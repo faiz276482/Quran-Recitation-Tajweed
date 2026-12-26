@@ -111,7 +111,7 @@ with sync_playwright() as p:
         ok(len(pg.query_selector_all("#hssR > details.hssalso .hssalsoB .hd"))>=1 and re.search("Ṣaḥīḥ|Ḍaʿīf|Ḥasan|ṣaḥīḥ|ḍaʿīf|ḥasan",pg.inner_text("#hssR > details.hssalso .hssalsoB .hd")) is not None,"📚 also in opens each copy as its own full card with its grading")
     # 🕘 history
     n=pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')||'[]').length")
-    ok(n>=5 and "Search history ("+str(n)+")" in pg.inner_text("#hssH summary"),"🕘 searches are saved in the history ("+str(n)+")")
+    ok(n>=5 and str(n)+" saved" in pg.inner_text("#hssH summary"),"🕘 searches are saved in the history ("+str(n)+")")
     pg.click("#hssH summary"); first=pg.inner_text("#hssH [data-hh='0']")
     pg.click("#hssH [data-hhx='0']"); pg.wait_for_timeout(200)
     ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==n-1 and pg.query_selector("#hssH[open]") is not None,"✕ deletes one search (history stays open)")
@@ -121,7 +121,7 @@ with sync_playwright() as p:
     pg.fill("#hssQ",""); e0=pg.inner_text("#hssH [data-hh='0']"); nres=len(pg.query_selector_all("#hssR > .hssk")); pg.click("#hssH [data-hhe='0']"); pg.wait_for_timeout(300)
     ok(pg.input_value("#hssQ")==e0 and pg.evaluate("document.activeElement.id")=="hssQ" and "Edit your words" in pg.inner_text("#hssSt"),"✎ copies a history entry into the box to edit, without searching")
     pg.click("#hssHC"); pg.click("[data-ok]"); pg.wait_for_timeout(200)
-    ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==0 and "(0)" in pg.inner_text("#hssH summary"),"🗑 Clear history (after asking) deletes all")
+    ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==0 and "None yet" in pg.inner_text("#hssH summary"),"🗑 Clear history (after asking) deletes all")
     # Ignore narrator names
     pg.check("#hssStrict"); r=run(pg,"Abu Huraira reported the strong man is not the good wrestler")
     ok(pg.evaluate("localStorage.getItem('hss-strict')")=="true" and "Ignoring narrator names" in pg.inner_text("#hssSt") and has(r,3,["Bukhari 6114","Muslim 6643","Muslim 2609"]),"🔍 Ignore narrator names: on, saved, strong-man hadith in the top 3 "+str([x[:40] for x in r[:3]]))

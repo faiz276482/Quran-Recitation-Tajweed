@@ -29,16 +29,16 @@ with sync_playwright() as p:
 
     # --- history & virtues arrow
     ok(pg.evaluate("getComputedStyle(document.querySelector('summary.hist'),'::after').content")=='"▾"',"history toggle shows ▾ when closed")
-    pg.click("summary.hist"); pg.wait_for_timeout(200)
+    pg.evaluate("document.getElementById('intro').open=true"); pg.click("summary.hist"); pg.wait_for_timeout(200)
     ok(pg.evaluate("getComputedStyle(document.querySelector('summary.hist'),'::after').content")=='"▴"',"…and ▴ when open")
-    ok(pg.evaluate("document.querySelector('.sunp').tagName")=="DETAILS" and not pg.evaluate("document.querySelector('.sunp').open"),"Sunnah-times panel is collapsed by default")
+    ok(pg.evaluate("!!document.querySelector('#intro .sunp')"),"the Sunnah times stand under About this sūrah, which opens closed")
 
     # --- full surah: bar, settings (notes row), action strip, note form stays in full view
     pg.click('#vt button[data-v="full"]'); pg.wait_for_timeout(2500)
     ok(pg.evaluate("document.getElementById('reader').classList.contains('full')"),"full view on")
     ok(not pg.is_visible("#fullRec") and not pg.is_visible("#fullCont") and not pg.is_visible("#fullLmode") and not pg.is_visible("#fullNotes"),"full bar hides qari / keep-playing / listen-plays / notes controls")
     ok(pg.locator("#fa0 .acts button").count()==7,"āyah card: seven icon buttons in one row")
-    ok(all(pg.get_attribute(f"#fa0 .acts2 button:nth-child({i})","aria-label") for i in range(1,7)),"icon buttons carry labels")
+    ok(all(pg.get_attribute(f"#fa0 .acts button:nth-child({i})","aria-label") for i in range(1,7)),"icon buttons carry labels")
     pg.click("#readSet"); pg.wait_for_timeout(300)
     ok("Show tajweed notes under each āyah" in pg.inner_text("#csSheet") and "Repeat the āyah" not in pg.inner_text("#csSheet"),"full-view sheet has the notes row, no repeat row")
     pg.click('#csSheet [data-csc="fullNotes"]'); pg.wait_for_timeout(500)

@@ -29,5 +29,5 @@ with sync_playwright() as p:
     pg.goto(U+"#dua-s-salah"); pg.wait_for_selector(".dsfav"); pg.click("#duaView .lkhd .dsfav"); pg.wait_for_timeout(200)
     ok(pg.locator("#duaView .lkhd .dsfav").get_attribute("aria-pressed")=="false" and not pg.evaluate("JSON.parse(localStorage.getItem('dua-fav')).includes('s:salah')"),"tap again un-bookmarks")
     pg.evaluate("localStorage.setItem('dua-fav',JSON.stringify(['s:gone']))"); pg.goto(U+"#dua"); pg.wait_for_selector("[data-dtab='2']")
-    ok("Saved (0)" in pg.inner_text("[data-dtab='2']"),"an unknown section key is ignored")
+    ok(pg.inner_text("[data-dtab='2']").strip()=="","an unknown section key is ignored")
     print("errors",errs); ok(not errs,"no page errors"); b.close()

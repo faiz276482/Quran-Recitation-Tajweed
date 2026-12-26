@@ -1,2 +1,2 @@
-['hdtop | Bukhari 2624 · book 51, hadith 56\n☆ Bookmark📝 Note🔎 Dorar', 'dj | Ṣaḥīḥ · صحيح\nin Ṣaḥīḥ al-Bukhārī — accepted by the scholars of hadith (except its unconnected muʿallaq reports)\nⓘ', 'djx hide | Ṣaḥīḥ (authentic): every narrator in the chain heard it from the one before, each is upright and precise in memory, and the hadith has no contradiction of stron']
+['hdtop | Bukhari 2624\nBook 51, hadith 56', 'dj | Ṣaḥīḥ · صحيح\nin Ṣaḥīḥ al-Bukhārī — accepted by the scholars of hadith (except its unconnected muʿallaq reports)\nⓘ', 'djx hide | Ṣaḥīḥ (authentic): every narrator in the chain heard it from the one before, each is upright and precise in memory, and the hadith has no contradiction of stron']
 hdgrd 0

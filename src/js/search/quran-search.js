@@ -23,7 +23,7 @@ function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();cons
 function qssHTML(){return `<div class="panel hss" id="qssD">  <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
   <div class="small" id="qssRu" aria-live="polite"></div>
   <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo" class="lkgo">Search</button></div>
-  <p class="small" id="qssLs">${escH(qssLsTxt())}</p></div><p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p>${srHistHTML(QSS)}<div id="qssR"></div>`}
+  <p class="small" id="qssLs">${escH(qssLsTxt())}</p></div><p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p><div id="qssHB">${srHistHTML(QSS)}</div><div id="qssR"></div>`}
 function renderQss(){const V=$("toolView");V.innerHTML=`${lkHead("Find an āyah by its meaning",{b:"#quran",bt:"Quran",x:`<button type="button" class="lkic" id="qssSet" aria-label="Settings: listen and translation">${icn("gear")}</button>`})}${qssHTML()}`;
   $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;srMount(QSS)}
 function qssRun(){return srRun(QSS,{aria:"Searching the Qurʾān",empty:"Type a few words you remember of the āyah first.",sub:"Comparing with every āyah of the Qurʾān.",fail:"Qurʾān search failed: ",

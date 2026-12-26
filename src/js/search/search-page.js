@@ -41,7 +41,7 @@ function srHistHTML(S){const h=srHist(S);
   return `<details class="hsshist lkbox" id="${S.p}H"${S.histOpen?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">🕘</span><span><b>Search history</b><small>${h.length?h.length+" saved on this phone":"None yet"}</small></span></summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(S.bk(x.b))+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="${S.p}HC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
 function srHistDraw(S){const e=$(S.p+"H");if(!e)return;S.histOpen=e.open;e.outerHTML=srHistHTML(S)}
 /* the box, the Roman Urdu line and the history; brings back the last results */
-function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"D"),ru=()=>srRuShow(S);
+function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"HB"),ru=()=>srRuShow(S);
   D.addEventListener("toggle",e=>{if(e.target.id===S.p+"H")S.histOpen=e.target.open},true);
   D.addEventListener("click",e=>{const at=k=>{const b=e.target.closest(`[data-${k}]`);return b?+b.dataset[k]:null},put=i=>{const it=srHist(S)[i];if(!it)return false;q.value=it.q;const b=$(S.p+"B");if(b)b.value=it.b||"";ru();q.scrollIntoView({block:"center"});return true};
     if(at("hhe")!=null){if(put(at("hhe"))){q.focus();try{q.setSelectionRange(q.value.length,q.value.length)}catch(_){}S.say("Edit your words, then tap Search.")}return}
