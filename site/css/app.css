@@ -607,7 +607,11 @@ body:has(.rlbar) #floatP{bottom:calc(var(--rb) + 2px)}body:has(.rlbar) .rbpill{b
 .gdt b{font-weight:600;font-size:17px;overflow-wrap:break-word}.gdt small{font-size:14px;color:var(--mute)}.gdtt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
 .vt.gdvt{display:grid;grid-template-columns:1fr 1fr}.vt.gdvt button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;min-height:40px}
 .gdon{margin:0 0 12px}.gdtx p{margin:0 0 12px;font-size:17px;line-height:1.5}#duaView .lkhd+.dhead{margin-top:0}.gdrail .pilev{margin:0}.gdrail .dlinks{margin:14px 0 0}
-#duaView>.dhead+.lkgo{margin:0 0 14px}
+.dlist:not(.rail) .dbody:not(:empty){padding:4px 16px 16px;box-sizing:border-box}.dlist:not(.rail) .dbody>.nzdk{border:0;padding:0;margin:0;background:none}.dlist:not(.rail) .nzstep svg{max-height:220px}
+.lkgo.bkgo{margin:0 0 14px}
+.gdrail .nzdk+*,.gdrail .dbody>p+.nzdk{margin-top:10px}.gdrail .gdtx{font-size:17px;line-height:1.5}.gdrail .zkref>div{border:0;padding:0}.nzrk{max-width:100%}
+/* hadith as a list */
+.hdlist{list-style:none;margin:0;padding:0}.hdlist>li.wait{min-height:460px}.hdlist .hdend{padding:20px 0}
 .ihl{list-style:none;padding:0;margin:0 0 12px}.ihl li{display:flex;align-items:center;gap:12px;padding:11px 16px}.ihl li+li{border-top:1px solid var(--line)}.ihl li>i{flex:none;width:12px;height:12px;border-radius:50%}.ihl li>span{flex:1;min-width:0;line-height:1.35}.ihl small{display:block;font-size:14px;color:var(--mute)}
 .ihl li>.ihv{flex:none;max-width:45%;text-align:right}.ihv b{font-size:18px;color:var(--acc)}.ihv small{color:var(--ink);font-weight:600}.ihbar{display:flex;gap:3px;height:16px;border-radius:99px;overflow:hidden;margin:12px 0}
 .ihnote{border-left:5px solid #C98A1B}.ihb{font-size:18px;display:block}.ihsum{margin:0 0 12px;text-align:center}.ihsum>span{flex:1}.ihsum b{font-size:30px;line-height:1.25}.ihp .lkfull,.ihf .lkfull{margin:0 0 10px}.ihp .row2{margin:12px 0}.ihf .cset{margin:0 0 12px}.ihf .zkrow small{display:block;font-weight:400;margin-top:4px}
@@ -901,7 +905,7 @@ body:has(#surahView[data-rc=rec]) :is(#totop,#tobot,#sk){display:none!important}
 .drbox{margin:0;padding:0;border:0;background:none}.drbox>.lkbox{margin:0 0 12px}.drr{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px 14px;margin:0 0 10px}.drbox .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.drbox .row2>*{min-height:48px;margin:0}.drsearch .cset>.csr{display:flex;align-items:center;gap:12px;padding:9px 14px}.drsearch .csr>span{flex:1;font-weight:600}.csr span>small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--mute)}
 button.tfs{display:flex!important;width:100%;gap:10px;align-items:center;text-align:start;min-height:48px;padding:0!important;font:inherit;font-weight:600;color:var(--ink)!important;cursor:pointer}button.tfs>span:last-child{flex:1}button.tfs::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .tfp .vt{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0;border:0;background:none;margin:0 0 10px!important}.csb .tfo{padding:14px 16px;font-size:17px}.tft{font-size:18px}.tfo>.small{margin:2px 0 8px}
-.shw{padding:12px 16px}.shw pre{max-height:96px;overflow:auto;margin:6px 0 0;padding:0;border:0;background:none;white-space:pre-wrap;font:14px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--mute);user-select:text}#shMsg:empty{display:none}
+.shw{padding:12px 16px}.shw pre{unicode-bidi:plaintext;text-align:start;max-height:96px;overflow:auto;margin:6px 0 0;padding:0;border:0;background:none;white-space:pre-wrap;font:14px/1.45 "Source Sans 3",system-ui,sans-serif;color:var(--mute);user-select:text}#shMsg:empty{display:none}
 .pop :is(textarea,input):focus-visible{outline-offset:-2px}
 /* add to a collection, hifz picker, target, my own jamāʿat times */
 .csb .search,.tsbsh .search{width:100%;box-sizing:border-box;margin:0 0 12px}.sacard{padding:14px 16px 16px!important}.sacard>b{font-size:17px}.sacard .lkpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end;margin:10px 0 12px}.sacard .lkfld,.sacard .lkfull{margin:0}.sacard .lkpair>.lksec{min-height:50px}.sacard input{width:100%;box-sizing:border-box}#saErr:empty{display:none}.sa-ar{font:20px/1.4 "Amiri Quran",Amiri,serif;color:var(--arink)}.cset .csr>.lki{flex:none}.cset>.csr>.lki+span{flex:1;min-width:0;font-weight:600;line-height:1.3}
@@ -950,5 +954,8 @@ body:has(.rbpill) .musbar{padding-left:calc(var(--bw) + 8px);box-sizing:border-b
 #surahView[data-rc=rec] .hztop .mswitch{display:none}#surahView[data-rc=rec] .hzrecT{display:block}#surahView[data-rc=rec] .hifz .fa{opacity:.4;transition:opacity .25s}#surahView[data-rc=rec] .hifz .fa.hznow{opacity:1;box-shadow:0 0 0 2px var(--acc)}
 @media(max-width:350px){.owc{gap:4px!important}.owc>button:not(.pri){width:36px!important;min-width:36px!important}.owc input{width:38px!important}.owc .pri{padding:0 9px!important;font-size:12.5px!important}.musacts{gap:5px}.musacts button{font-size:13.5px;gap:4px;padding:0 3px}.musacts svg{flex:none}}
 .arw.arip{display:inline-block;font:2.3em/1.1 IndoPakWBW,"Amiri Quran",serif;vertical-align:-.55em;min-width:.7em;height:.8em;text-align:center}
+
+/* the picture in the Share sheet (js/app/share-picture.js) */
+.shpic{display:grid;place-items:center;min-height:180px;margin:0 0 12px}#csSheet .shpic~.lkgo{margin:0 0 14px}.shpic img{display:block;max-width:100%;max-height:42vh;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
 
 #loadMsg{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;box-shadow:0 6px 20px #0002}#loadMsg button{margin-left:8px}

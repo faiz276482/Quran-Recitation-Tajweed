@@ -43,7 +43,7 @@ const RB_LIST=["#home","#quran","#dua","#hadith","#dua-s-guides"];
 function rbCard(to){const m=/^#dua-s-([^\/]+)\/([a-z0-9]+)$/.exec(to),d=m&&$("pil-"+m[2]);return d&&d.checkVisibility()&&(location.hash||"").startsWith("#dua-s-"+m[1])?d:null}
 function rbLink(a){if(a.matches(".reflink,.nzcl,.seclink"))return true;const to=a.getAttribute("href"),f=location.hash||"#home";
   if(RB_LIST.includes(f)||RB_LIST.includes(to)||a.matches(".back,.mt,[role=tab],[data-norb]"))return false;
-  const gd=h=>(/^#dua-s-([a-z]+)/.exec(h)||[])[1];if(GD_ALL[gd(f)]&&gd(f)===gd(to))return false;   /* guide → its chapter → its card: the ← of each page goes back there */
+  const gd=h=>(/^#dua-s-([a-z]+)/.exec(h)||[])[1];if(GD_ALL[gd(f)]&&gd(f)===gd(to)||["#namaz-pray","#zakat"].some(x=>f.startsWith(x)&&to.startsWith(x)))return false;   /* guide → its chapter → its card: the ← of each page goes back there */
   return !(/^#surah-/.test(f)&&/^#surah-/.test(to)||/^#hadith-(?!search)/.test(f)&&/^#hadith/.test(to))}
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}

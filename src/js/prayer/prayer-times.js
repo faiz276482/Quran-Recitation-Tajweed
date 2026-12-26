@@ -30,6 +30,7 @@ function nzHijri(d){const S=nzSet(),x=new Date(d.getTime()+(+S.hijri||0)*864e5);
 const NZ_TABS=[["times","Times"],["pray","How to pray"],["after","After"],["att","Attendance"]];
 /* NZ.tab = the tab, or pray/<step> = the swipe cards of the prayer at that step */
 function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsWith("pray/"),P=nzPlace();clearInterval(NZ.timer);
+  if(st&&!/^pray\/\d/.test(tab)){const S=secsOf(nzPrayHTML()),o=tab.slice(5);if(gdCards()&&bkChapter(nzBook(S),o))return;NZ.tab="pray";renderNamaz();const d=v.querySelector(`[data-sec="${o.split("/")[0].replace(/\W/g,"")}"]`);if(d){d.open=true;setTimeout(()=>scrollTo(0,d.getBoundingClientRect().top+scrollY-12),60)}return}
   v.innerHTML=st?`${lkHead("The prayer, step by step",{b:"#namaz-pray",bt:"How to pray"})}<div id="nzBody"></div>`
    :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",x:`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
   <div class="lkhx"><div class="vt" role="group" aria-label="Namaz">${NZ_TABS.map(([k,l])=>`<button data-nztab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div></div>
@@ -37,4 +38,4 @@ function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsW
   if(st){nzSteps(tab.slice(5));return}
   $("nzSetB").onclick=()=>nzLoad().then(a=>{NZ.a=a;nzSettings()}).catch(()=>audNote("Couldn’t load the prayer-time calculator. Check your internet."));
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>{NZ.tab=b.dataset.nztab;history.replaceState(null,"",NZ.tab==="times"?"#namaz":"#namaz-"+NZ.tab);renderNamaz()});
-  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{$("nzBody").innerHTML=tab==="pray"?nzPrayHTML():nzAfterHTML();refLinks($("nzBody"))}}
+  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{const H=tab==="pray"&&nzPrayHTML(),S=H&&gdCards()&&secsOf(H);$("nzBody").innerHTML=H?`<div class="lkhx">${gdSwitch()}</div>`+(S?secTiles(nzBook(S),S):H):nzAfterHTML();refLinks($("nzBody"))}}

@@ -4,7 +4,11 @@
 .gdt b{font-weight:600;font-size:17px;overflow-wrap:break-word}.gdt small{font-size:14px;color:var(--mute)}.gdtt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
 .vt.gdvt{display:grid;grid-template-columns:1fr 1fr}.vt.gdvt button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;min-height:40px}
 .gdon{margin:0 0 12px}.gdtx p{margin:0 0 12px;font-size:17px;line-height:1.5}#duaView .lkhd+.dhead{margin-top:0}.gdrail .pilev{margin:0}.gdrail .dlinks{margin:14px 0 0}
-#duaView>.dhead+.lkgo{margin:0 0 14px}
+.dlist:not(.rail) .dbody:not(:empty){padding:4px 16px 16px;box-sizing:border-box}.dlist:not(.rail) .dbody>.nzdk{border:0;padding:0;margin:0;background:none}.dlist:not(.rail) .nzstep svg{max-height:220px}
+.lkgo.bkgo{margin:0 0 14px}
+.gdrail .nzdk+*,.gdrail .dbody>p+.nzdk{margin-top:10px}.gdrail .gdtx{font-size:17px;line-height:1.5}.gdrail .zkref>div{border:0;padding:0}.nzrk{max-width:100%}
+/* hadith as a list */
+.hdlist{list-style:none;margin:0;padding:0}.hdlist>li.wait{min-height:460px}.hdlist .hdend{padding:20px 0}
 .ihl{list-style:none;padding:0;margin:0 0 12px}.ihl li{display:flex;align-items:center;gap:12px;padding:11px 16px}.ihl li+li{border-top:1px solid var(--line)}.ihl li>i{flex:none;width:12px;height:12px;border-radius:50%}.ihl li>span{flex:1;min-width:0;line-height:1.35}.ihl small{display:block;font-size:14px;color:var(--mute)}
 .ihl li>.ihv{flex:none;max-width:45%;text-align:right}.ihv b{font-size:18px;color:var(--acc)}.ihv small{color:var(--ink);font-weight:600}.ihbar{display:flex;gap:3px;height:16px;border-radius:99px;overflow:hidden;margin:12px 0}
 .ihnote{border-left:5px solid #C98A1B}.ihb{font-size:18px;display:block}.ihsum{margin:0 0 12px;text-align:center}.ihsum>span{flex:1}.ihsum b{font-size:30px;line-height:1.25}.ihp .lkfull,.ihf .lkfull{margin:0 0 10px}.ihp .row2{margin:12px 0}.ihf .cset{margin:0 0 12px}.ihf .zkrow small{display:block;font-weight:400;margin-top:4px}

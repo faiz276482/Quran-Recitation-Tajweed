@@ -18,7 +18,7 @@ with sync_playwright() as p:
     if pg.locator("#ntOn").count(): pg.click("#ntOn"); pg.wait_for_timeout(500); pg.check("[data-ntp=fajr]"); ok(pg.evaluate("JSON.parse(localStorage['nt-cfg']).pr.fajr")==1,"a reminder can be switched on")
     pg.click("#csSheet .csdone"); ok("On" in pg.inner_text("[data-ntopen]"),"the row says On")
     # how to pray
-    pg.click("[data-nztab=pray]"); ok(pg.evaluate("location.hash")=="#namaz-pray" and pg.locator("details.nzsec").count()==7,"How to pray: seven parts"); pg.click("#nzBody .qcont"); pg.wait_for_selector(".rail")
+    pg.click("[data-nztab=pray]"); ok(pg.evaluate("location.hash")=="#namaz-pray" and pg.locator("#nzBody .gdt").count()==7,"How to pray: seven parts"); pg.click("[data-gdv=list]"); ok(pg.locator("details.nzsec").count()==7,"How to pray: seven parts in the list too"); pg.click("[data-gdv=cards]"); pg.click("#nzBody .qcont"); pg.wait_for_selector(".rail")
     ok(pg.locator(".rail>li").count()==20 and "Step 1 of 20" in pg.inner_text(".rail>li"),"twenty steps as cards")
     pg.goto(U+"#namaz-pray/19"); pg.wait_for_timeout(700); L=pg.locator(".rail>li").nth(18); L.locator("details.nzmore").evaluate_all("x=>x.forEach(d=>d.open=true)"); t=L.inner_text()
     ok(pg.evaluate("(()=>{const o=document.querySelector('.rail'),l=o.children[18];return Math.abs(l.getBoundingClientRect().left+l.offsetWidth/2-innerWidth/2)<12})()"),"a link to a step opens that card")

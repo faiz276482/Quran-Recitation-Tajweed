@@ -40,4 +40,4 @@ function duCards(ol,s,open){duLoad();railCards(ol,{at:Math.max(0,s.items.indexOf
    /* every duʿāʾ has its counter at the bottom, also one said once (owner, 2026-12-26: 0 / N, never the card's number, which stands on the card) */
    bar:i=>{const k=s.items[i],n=duMax(k,s);return `<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
-document.addEventListener("click",e=>{if(e.target.closest("[data-nzc]"))setTimeout(duSave,0)});
+document.addEventListener("click",e=>{if(!e.target.closest("[data-nzc],[data-nzr]"))return;setTimeout(()=>{duSave();const m=/^#dua-s-(morning|evening)/.exec(location.hash);if(m&&!document.querySelector(".dsec.rail"))duTick(DSEC.find(x=>x.id===m[1]))},0)});
