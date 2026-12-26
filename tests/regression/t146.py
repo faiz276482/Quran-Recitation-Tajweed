@@ -11,6 +11,10 @@ with sync_playwright() as p:
     def go(h,ms=350): g.evaluate("h=>{location.hash=h}",h); g.wait_for_timeout(ms)
     g.goto(U+"#dua-s-guides"); g.wait_for_timeout(1500)
     ok(g.evaluate("[...document.querySelectorAll('#duaView .lkset a')].map(a=>a.getAttribute('href').slice(7))")==["pillars","ramguide","hajjguide","prayers","bidah","shirk","virasat","janazah","nikah","newborn"],"all ten guides on one page")
+    # Home: one wide tile in place of the single guide tiles
+    go("#home",900); ok(g.evaluate("[...document.querySelectorAll('#hmGrid a.mt')].map(a=>a.getAttribute('href')).filter(h=>h.startsWith('#dua-s-'))")==["#dua-s-guides"],"Home has one guide tile"); q=g.locator("a.mtf"); t=q.inner_text(); bx=q.bounding_box()
+    ok(all(w in t for w in("All Islamic guides","Pillars","Ramaḍān","Hajj","Shirk","Nikāḥ","baby","Inheritance","Janāzah")) and bx["width"]>340,"…All Islamic guides, full width, says what is in it"); q.scroll_into_view_if_needed(); g.screenshot(path="/tmp/hg.png")
+    q.click(); g.wait_for_timeout(500); g.click("a[href='#dua-s-nikah']"); g.wait_for_timeout(500); ok(H()=="#dua-s-nikah" and g.locator(".gdall").count()==0 and not g.locator("#rbPill").is_visible(),"a guide opens, without an “All guides” row and without a second back button"); g.click(".gdt >> nth=0"); g.wait_for_timeout(400); ok(not g.locator("#rbPill").is_visible(),"also in a chapter"); g.click("#duaView .back"); g.wait_for_timeout(300); g.click("#duaView .back"); g.wait_for_timeout(300); ok(H()=="#dua-s-guides","← goes back to All Islamic guides"); g.click("#duaView .back"); g.wait_for_timeout(300); ok(H()=="#home","…and Home")
     # the old list as the measure: every chapter with its texts
     g.evaluate("localStorage.setItem('gd-view','\"list\"')"); T={}
     for x in G:

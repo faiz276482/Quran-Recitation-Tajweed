@@ -7,7 +7,7 @@ const RELEASES=[
   "The app remembers where you stopped, and marks what you have read.",
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
   "💍 New: Nikāḥ. 🤍 New: Janāzah. 🍼 New: A new baby. Each line with its āyah or hadith.",
-  "📚 All guides on one page: the button is at the end of every guide."]},
+  "📚 Home has a new place for them: All Islamic guides. Pillars, Hajj & Umrah, Ramaḍān & ʿĪd and Bidʿah & Shirk moved in there too."]},
  {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look for the whole app",i:[
   "Every page has a clean new look, in light and dark: bigger text, colour icons, simple rows, and the settings behind one ⚙ at the top.",
   "Home: a green prayer card tells you the next prayer. 📍 Set your place from Home. Switch things on or off, or move them.",

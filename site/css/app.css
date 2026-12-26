@@ -209,6 +209,8 @@ body.tsbfull{overflow:hidden}
 .hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:22px;background:var(--card);border:1.5px dashed var(--acc);display:flex;align-items:center;gap:10px;padding:0 50px 0 14px;font-weight:600;cursor:grab;color:var(--ink)}
 .hmtg{z-index:6;position:absolute;top:calc(50% - 17px);right:6px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--tint);color:var(--acc);font-size:16px;line-height:1;display:grid;place-items:center}
 @media(max-width:599px){#menuView:not(.hmedit) .mgrid>a.mt.mtw{grid-column:1/-1}}
+/* a tile with a long line of text is always as wide as the page */
+#menuView:not(.hmedit) .mgrid>a.mt.mtf{grid-column:1/-1}#menuView.hmedit .mgrid>a.mtf small{display:none}
 /* the light / dark switch in the Home ⚙ (js/app/theme.js) */
 .thbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 16px;text-align:center}
 .thsw{position:relative;display:block;width:168px;height:68px;border-radius:34px;cursor:pointer;box-shadow:0 0 0 1px var(--line)}

@@ -38,11 +38,12 @@ function refLinks(root){refLinksH(root);quranLinks(root)}
 /* "← Back to …" (owner's rule, 2026-12-25: every link goes back to where it came from). After ANY in-app link <a href="#…">, a pill (and the browser's Back button)
    returns to the exact page, scroll position and opened sections. Left out: pages that are only lists and are the "←" of what they open (RB_LIST), tabs, "←" links,
    and the next / previous sūrah or chapter. look = a reference to check, not reading (khatm.js); here = the link went to another place on the same page */
-const RB_LIST=["#home","#quran","#dua","#hadith"];
+const RB_LIST=["#home","#quran","#dua","#hadith","#dua-s-guides"];
 /* the guide card that a link means, when that guide is the page on screen */
 function rbCard(to){const m=/^#dua-s-([^\/]+)\/([a-z0-9]+)$/.exec(to),d=m&&$("pil-"+m[2]);return d&&d.checkVisibility()&&(location.hash||"").startsWith("#dua-s-"+m[1])?d:null}
 function rbLink(a){if(a.matches(".reflink,.nzcl,.seclink"))return true;const to=a.getAttribute("href"),f=location.hash||"#home";
   if(RB_LIST.includes(f)||RB_LIST.includes(to)||a.matches(".back,.mt,[role=tab],[data-norb]"))return false;
+  const gd=h=>(/^#dua-s-([a-z]+)/.exec(h)||[])[1];if(GD_ALL[gd(f)]&&gd(f)===gd(to))return false;   /* guide → its chapter → its card: the ← of each page goes back there */
   return !(/^#surah-/.test(f)&&/^#surah-/.test(to)||/^#hadith-(?!search)/.test(f)&&/^#hadith/.test(to))}
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}

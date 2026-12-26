@@ -35,7 +35,7 @@ function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.
 function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
   hmOrder(C.o,ord).forEach(k=>M[k].els.forEach(e=>{g.appendChild(e);e.classList.toggle("hmx",C.h.includes(k));e.classList.toggle("hmnw",S.n.includes(k))}));
   let run=[];const wide=()=>{run.forEach((e,i)=>e.classList.toggle("mtw",i===run.length-1&&run.length%2===1));run=[]};
-  [...g.children].forEach(e=>{if(e.classList.contains("hmx"))return;if(e.classList.contains("mt"))run.push(e);else if(e.childElementCount&&!e.classList.contains("hide"))wide()});wide();
+  [...g.children].forEach(e=>{if(e.classList.contains("hmx"))return;if(e.classList.contains("mtf"))wide();else if(e.classList.contains("mt"))run.push(e);else if(e.childElementCount&&!e.classList.contains("hide"))wide()});wide();
   document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.h.includes("weather")))}
 function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}>${sub?"":`<span class="hmh" aria-hidden="true">${icn("grip",20,3)}</span>`}<label><span>${escH(it[1])}</span><input type="checkbox" class="lksw"${hidden.includes(k)?"":" checked"}></label>${sub?"":`<button type="button" class="hmu" aria-label="Move up">${icn("up",18)}</button><button type="button" class="hmd" aria-label="Move down">${icn("down",18)}</button>`}</li>`}).join("")}
 function hmSave(){const L=[...document.querySelectorAll("#hmL li")],W=[...document.querySelectorAll("#hmW li")],off=l=>!l.querySelector("input").checked;
