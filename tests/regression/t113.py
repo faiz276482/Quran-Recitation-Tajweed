@@ -31,7 +31,7 @@ with sync_playwright() as p:
     ok(len(r)==10,"10 āyah cards shown")
     d=json.load(urllib.request.urlopen(U+"data/surahs/2.json"))
     c=pg.query_selector("#qssR .qsc")
-    ok(d["texts"][285]["ar"] in c.inner_text() and d["en"][285][:40] in c.inner_text() and d["ur"][285][:20] in c.inner_text(),"card: Arabic, English and Urdu from the app's own Qurʾān data")
+    ok(d["texts"][285]["ar"] in re.sub("\u200c[\u06d6-\u06dc]","",c.inner_text()) and len(c.query_selector_all(".qsar [class^=t-]"))>5 and d["en"][285][:40] in c.inner_text() and d["ur"][285][:20] in c.inner_text(),"card: Arabic (with tajweed colours), English and Urdu from the app's own Qurʾān data")
     m=pg.inner_text("#qssR .hssk .hssm"); ok(re.match(r"🎯 \d{1,2}% · ",m) is not None and "āyah" in pg.get_attribute("#qssR .hssk .hssm","title"),"🎯 score with the āyah wording ("+m+")")
     ok(pg.get_attribute("#qssR .hssk a","href")=="#surah-2-286","Open in reader → #surah-2-286")
     pg.click("#qssR .qsc [data-qplay]"); ok(pg.inner_text("#qssR .qsc [data-qplay]")=="■ Stop","▶ Listen plays (button turns into ■ Stop)")

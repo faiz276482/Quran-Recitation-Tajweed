@@ -30,4 +30,12 @@ with sync_playwright() as p:
     ok(g.locator("#list .famd a.reflink").count()>=12,"famous āyāt: the hadith numbers are links"); g.click("#list .famd a[href='#hadith-tirmidhi-3505']"); g.wait_for_timeout(500); ok(g.evaluate("location.hash")=="#hadith-tirmidhi-3505","and open the hadith")
     g.goto(U+"#surah-67"); g.wait_for_timeout(700); L=g.evaluate("[...document.querySelectorAll('#intro a.reflink')].map(a=>a.getAttribute('href'))"); ok({"#hadith-tirmidhi-2891","#hadith-abudawud-1400","#hadith-tirmidhi-3404"}<=set(L),f"al-Mulk: its hadith are links {L[:4]}")
     g.goto(U+"#bookmarks"); g.wait_for_timeout(500); ok(g.locator(".bmnone .ibm").count()==1,"empty bookmarks: the bookmark icon, no star")
+    W=[]
+    for v in("ayah","full","mus"):   # the app opened straight on a link (shared link, reload), in each reader view: nothing may be used before it exists
+        for h in("surah-1-1","surah-2-255","page-3","home","quran","bookmarks","hadith","hadith-search","quran-search","dua","dua-s-morning","dua-s-ramguide","dua-s-pillars","namaz","namaz-att","namaz-pray","planner","khatm","hifz-plan","zakat","qibla","tasbih","hijri","ramadan-calendar","mosque-finder","storage","sources","learn")[:3 if v!="ayah" else None]:
+            c2=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c2.route(lambda u:not u.startswith(U),lambda r:r.abort()); q=c2.new_page(); E=[]; q.on("pageerror",lambda e:E.append(str(e))); q.add_init_script(f"localStorage.setItem('view','\"{v}\"');localStorage.setItem('rel-seen','\"99\"')")
+            q.goto(U+"#"+h); q.wait_for_timeout(700)
+            if E: W.append((v,h,E[0][:80]))
+            c2.close()
+    ok(not W,f"every page opened directly by its link starts without an error {W[:3]}")
     ok(not errs,f"no page errors {errs[:2]}"); b.close()

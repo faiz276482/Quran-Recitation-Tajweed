@@ -73,9 +73,9 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     pg.evaluate("localStorage.setItem('cur-2','0')"); pg.goto(U+"#surah-2"); pg.wait_for_timeout(3000)
     ok(info()[1]==[2],"back on al-Baqarah page 2 "+str(info()))
     # 🔖 bookmark a page, 📤 share its link, #page-P opens it
-    ok(pg.inner_text("#musBm")=="🔖 Bookmark page 2" and pg.inner_text("#musSh")=="📤 Share page 2","Bookmark page / Share page buttons name the page")
+    ok(pg.inner_text("#musBm")=="Bookmark page 2" and pg.inner_text("#musSh")=="📤 Share page 2","Bookmark page / Share page buttons name the page")
     pg.click("#musBm"); pg.wait_for_timeout(200)
-    ok(pg.inner_text("#musBm")=="★ Page 2 saved" and '"p":2' in pg.evaluate("localStorage.getItem('mus-bm')"),"🔖 saves muṣḥaf page 2")
+    ok(pg.inner_text("#musBm")=="Page 2 saved" and '"p":2' in pg.evaluate("localStorage.getItem('mus-bm')"),"🔖 saves muṣḥaf page 2")
     pg.evaluate("navigator.share=async d=>{window.__sh=d}"); pg.click("#musSh"); pg.wait_for_timeout(200)
     ok(pg.evaluate("window.__sh&&window.__sh.url").endswith("/#page-2") and "page 2" in pg.evaluate("window.__sh.text"),"📤 shares a link to #page-2 "+str(pg.evaluate("window.__sh&&window.__sh.url")))
     pg.goto(U+"#bookmarks"); pg.wait_for_timeout(1000)

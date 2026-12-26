@@ -5527,7 +5527,8 @@ $("bmList").addEventListener("click",e=>{const x=e.target.closest("[data-undua]"
 function renderBmPage(){renderBookmarks("all",$("bmList"),$("bmCnt"),$("bmQ").value)}
 $("bmQ").addEventListener("input",renderBmPage);
 /* surah page: add to collection */
-const colBText=n=>{const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ Add to collection"+(k?` (in ${k})`:"")};
+/* a function, not a const: a sūrah link draws the page before this line has run */
+function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ Add to collection"+(k?` (in ${k})`:"")}
 $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d+)/)||[])[1];if(n&&e.target.closest("#colB"))colAyahSheet(n)});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});

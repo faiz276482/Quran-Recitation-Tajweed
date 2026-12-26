@@ -6,7 +6,7 @@
 .mgrid>a.mt b{align-self:end;font-size:16px;line-height:1.2}.mgrid>a.mt small{font-size:14px;line-height:1.25;color:var(--mute)}
 #hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmInstall:not(:has(>:not([hidden]))){display:none}.hmx{display:none!important}
 .hmver{min-height:44px;height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--acc);font-size:14px;font-weight:700;white-space:nowrap}.hmver.new{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
-#hmGrid :is(.ramban,.pwcard){margin:0}#menuView .lkhd h1{font-size:clamp(14px,5.3vw,24px);white-space:nowrap}
+#hmGrid :is(.ramban,.pwcard){margin:0}#menuView .lkhd h1{font-size:clamp(14px,calc(9vw - 14.4px),24px);white-space:nowrap}
 .homefoot{margin:16px 0 8px;text-align:center;font-size:15px;color:var(--mute)}.homefoot a{color:var(--acc);font-weight:600}
 /* folded cards: Use offline, Backup */
 .hmfold>div{padding:4px 16px 14px;border-top:1px solid var(--line)}.hmfold.offnew>summary small::after{content:" · update available";color:#d97706;font-weight:700}
