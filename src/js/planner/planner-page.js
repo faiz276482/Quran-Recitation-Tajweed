@@ -143,9 +143,9 @@ function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.
 
 /* — ⚙ — */
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
-  csOpen("Planner settings",`${csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`)}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
-   ${csRow("Khatm reading",P("dpKh",X.kh))}${csRow("Hifz revision",P("dpHz",X.hz))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
-   <label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>
+  csOpen("Planner settings",`${csBox("",csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`))}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
+   ${csBox("",csRow("Khatm reading",P("dpKh",X.kh)),csRow("Hifz revision",P("dpHz",X.hz)))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
+   ${csBox("",`<label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>`)}
    ${lkRow({e:"🗓️",t:"Put everything in my calendar",cls:"lkc",at:'data-dp="calall"'})}${lkRow({e:"🔔",t:"Reminders",s:"On this phone: "+(C.on&&ntOK()?"on":"off"),cls:"lkc",at:"data-ntopen"})}
    <p class="small">Set a reminder in each task. The planner stays on this phone and goes into your Backup.</p>`).classList.add("dpsh");dpMasjids()}
 /* the masjids within 10 km that have times: noted by the user or confirmed by worshippers */

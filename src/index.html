@@ -361,7 +361,6 @@
 <div class="ayrail" id="ayRail"><div><article class="card" id="card">
   <div class="achd"><div><button type="button" id="goB2" aria-label="Go to another āyah"><span id="num">1</span> of <span id="numN"></span> ▾ <span id="numBest"></span></button><h2 id="acT"></h2></div><button class="bm" id="bmB" aria-pressed="false" aria-label="Bookmark"></button></div>
   <div class="acacts"><button id="trB">▶ Translation</button><button id="noteB">Note</button><button id="colAyB" type="button" title="Add this āyah to a collection">Collection</button><button id="shareB">Share</button><button id="moreB" type="button">More</button></div>
-  <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
   <p class="myNote hide" id="noteShow"></p>
   <div class="row acrow"><button class="qchip" data-qchip type="button"></button><span id="khAy"></span>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
@@ -440,6 +439,7 @@
 <style>
 {{include css/prev-next.css}}
 {{include css/practise.css}}
+{{include css/sheets.css}}
 </style>
 <div class="pn" id="pn"><button id="prevA">← Previous āyah</button><button class="nx" id="nextA">Next āyah →</button></div>
 
@@ -501,6 +501,8 @@
 {{include data/transliteration-tanzil.js}}
 {{include js/reader/script-and-text.js}}
 {{include js/app/helpers.js}}
+{{include js/app/nice-select.js}}
+{{include js/app/note-sheet.js}}
 {{include js/app/look.js}}
 {{include data/translations.js}}
 {{include js/audio/translation-voice.js}}

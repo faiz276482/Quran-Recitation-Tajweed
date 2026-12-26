@@ -4,11 +4,8 @@ function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ 
 $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d+)/)||[])[1];if(n&&e.target.closest("#colB"))colAyahSheet(n)});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
-function openNote(){$("noteTx").value=getNote(SUR,cur+1);$("notePanel").classList.remove("hide");$("noteDel").style.display=getNote(SUR,cur+1)?"":"none";$("noteTx").focus()}
-$("noteB").addEventListener("click",()=>{$("notePanel").classList.contains("hide")?openNote():$("notePanel").classList.add("hide")});
-$("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value);show(cur)});
-$("noteDel").addEventListener("click",()=>{setNote(SUR,cur+1,"");show(cur)});
-$("noteCancel").addEventListener("click",()=>$("notePanel").classList.add("hide"));
+function openNote(){const a=cur+1;noteSheet(SURAHS[SUR-1][1]+" "+SUR+":"+a,getNote(SUR,a),t=>{setNote(SUR,a,t);show(cur)})}
+$("noteB").addEventListener("click",openNote);
 /* sections + go to */
 function goTo(){const v=parseInt($("goN").value,10);if(!v)return;const i=Math.min(AY.length,Math.max(1,v))-1;
   if(view==="full"){fullEnsure(i);const el=$("fa"+i);el&&el.scrollIntoView({behavior:"smooth",block:"center"})}else{show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}}

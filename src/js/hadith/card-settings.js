@@ -1,13 +1,11 @@
 /* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
-function dSettings(){const el=csOpen("Settings",`<p class="lklab">Duʿāʾ are read by</p>${csVoice(["ar","ur","en"])}<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label><p class="lklab">Āyāt are read by</p>${csQari()}`);
+function dSettings(){const el=csOpen("Settings",csBox("Duʿāʾ are read by",csVoice(["ar","ur","en"]),`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`)+csBox("Āyāt are read by",csQari()));
   csBindAudio(el)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings()}});
 function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk),card={id:""};   /* the gear of every hadith page */
   const el=csOpen("Hadith settings",
-   `<p class="lklab">Show</p><label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small" style="margin:-4px 0 8px">This book has no Urdu.</p>`}
-    <p class="lklab">Grades</p><div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div><p class="lklab">Listening</p>
-    ${csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))}`);
-  csBindAudio(el);
+   csBox("Text size",fsRow("ha","Arabic"),fsRow("ht","English and Urdu"))+csBox("Show",`<label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small">This book has no Urdu.</p>`}`)+csBox("Grades",`<div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>`)+csBox("Listening",csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))));
+  csBindAudio(el);fsBind(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
     if(b){el.remove();setLang(b.dataset.v);hRefresh(card.id);return}
     });
@@ -15,13 +13,8 @@ function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[
 $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
-  if(t.closest("[data-hdr]")){const btn=t.closest("[data-hdr]"),card=t.closest(".hd");let bx=card.querySelector(".drbox");
-    if(bx){bx.remove();btn.setAttribute("aria-expanded","false");return}
-    const arEl=card.querySelector(".hdar"),q0=arEl?dorarQuery(arEl.textContent):"";
-    card.querySelector(".hdtop").insertAdjacentHTML("afterend",dorarBox(q0,!q0));
-    bx=card.querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("beforebegin",hGoogleLink(card,!q0));btn.setAttribute("aria-expanded","true");
-    bx.scrollIntoView({behavior:"smooth",block:"nearest"});dorarRun(bx,bx.querySelector(".drQ").value);return}
-  if(t.closest(".drGo")||t.closest(".drRetry")){const bx=t.closest(".drbox"),q=bx.querySelector(".drQ").value.trim();if(q)dorarRun(bx,q);return}
+  if(t.closest("[data-hdr]")){const card=t.closest(".hd"),arEl=card.querySelector(".hdar"),q0=arEl?dorarQuery(arEl.textContent):"";
+    const bx=csOpen("Check on Dorar",dorarBox(q0,!q0)).querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("afterend",hGoogleLink(card,!q0));if(q0)dorarRun(bx,q0);return}
   const ib=t.closest(".djI");if(ib){const x=ib.closest(".dj").nextElementSibling,op=x.classList.toggle("hide");ib.setAttribute("aria-expanded",String(!op));return}
   const go=t.closest("[data-hgo]");if(go){location.hash=go.dataset.hgo;return}
   if(t.id==="hdRetry"){renderHadith();return}
@@ -31,17 +24,14 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
     saveHBM();hRefresh(hb.closest(".hd")&&hb.closest(".hd").id);return}
-  const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd");let ed=card.querySelector(".hdnote");if(ed){ed.remove();return}
-    const [b,ns]=hn.dataset.hnote.split("|"),x=hbGet(b,+ns);
-    card.querySelector(".hdtop").insertAdjacentHTML("afterend",`<div class="panel hdnote"><textarea rows="3" maxlength="2000" placeholder="Your note on this hadith…" aria-label="Note">${escH(x&&x.note||"")}</textarea><div class="row2"><button data-hsave="${b}|${ns}">Save note</button>${x&&x.note?`<button data-hdel="${b}|${ns}">Delete note</button>`:""}<button data-hcancel>Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this hadith. Notes stay on this device.</p></div>`);
-    card.querySelector(".hdnote textarea").focus({preventScroll:true});card.querySelector(".hdnote").scrollIntoView({behavior:"smooth",block:"nearest"});return}
-  const hs=t.closest("[data-hsave],[data-hdel]");if(hs){const [b,ns]=(hs.dataset.hsave||hs.dataset.hdel).split("|"),n=+ns,card=hs.closest(".hd");
-    const txt=hs.dataset.hsave?card.querySelector(".hdnote textarea").value.trim():"";let x=hbGet(b,n);
-    if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
-    if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
-  if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}});
-$("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}});
+  const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd"),[b,ns]=hn.dataset.hnote.split("|"),n=+ns,x=hbGet(b,n);
+    noteSheet(hLabel(b,n,card.dataset.an),x&&x.note||"",txt=>{let y=hbGet(b,n);
+      if(!y&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");y={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(y)}
+      if(y){if(txt)y.note=txt;else delete y.note}saveHBM();hRefresh(card.id)},"hadith");return}});
+/* Dorar works in its sheet and in the fold on the first hadith page */
+document.addEventListener("click",e=>{const t=e.target;if(t.closest&&(t.closest(".drGo")||t.closest(".drRetry"))){const bx=t.closest(".drbox"),q=bx.querySelector(".drQ").value.trim();if(q)dorarRun(bx,q)}});
+document.addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked)}});
+document.addEventListener("keydown",e=>{if(e.target.classList&&e.target.classList.contains("drQ")&&e.key==="Enter"){e.preventDefault();e.target.closest(".drbox").querySelector(".drGo").click()}});
 /* “Hadith number → Open”: on a book's page and in the “Go to a number” sheet of the cards */
 function hdOpen(){const shut=()=>{const c=document.querySelector("#csSheet [data-csx]");c&&c.click()},v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}shut();location.hash=h;return}shut();location.hash=`#hadith-${b}-${v}`}
 document.addEventListener("click",e=>{if(e.target.id==="hdGo")hdOpen()});

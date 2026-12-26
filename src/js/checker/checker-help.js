@@ -2,8 +2,10 @@
 /* the tag that stands beside every recite button and opens the sheet */
 const chkTag=k=>`<button type="button" class="chktag" data-chkx="${k}">🧪 Experimental <span aria-hidden="true">ⓘ</span></button>`;
 /* checker (model), passes and what "experimental" means; el = also right for a sheet that only shows the two choices */
-function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}
-function chkSheet(k){const el=csOpen("Recitation checker",`<div class="chkctl">${chkCtlHTML(k)}</div><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
+function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()));document.querySelectorAll(".pop").forEach(selPaint)}
+/* the two choices as rows of a settings card */
+const chkRows=()=>csRow("Checker",`<select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High accuracy</option></select>`,"High is slower: 83 MB, once")+csRow("How to check",`<select class="chkP" aria-label="How many passes the final check makes"><option value="1">Once, fast</option><option value="2">Twice, surer</option></select>`);
+function chkSheet(k){const el=csOpen("Recitation checker",csBox("",chkRows())+`<button type="button" class="lksec lkfull" data-chkre="${k}">↻ Check my last recording again</button><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
   chkVals(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
 /* many words marked wrong: more often the checker's hearing than the reciter, so offer the surer ways it has not used yet */
 function chkTip(k,bad,n){const one=chkPasses()===1,std=chkQ()==="std",box=document.querySelector(`[data-chktip="${k}"]`);if(!box)return;

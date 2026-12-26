@@ -15,10 +15,10 @@ with sync_playwright() as p:
     # share note on a flagged hadith card
     pg.goto("http://localhost:8099/#hadith-nasai-36"); pg.wait_for_timeout(4000)
     c=pg.locator("article.hd:has([data-hbm='nasai|36'])").first
-    c.locator("[data-hshare]").click(); pg.wait_for_timeout(800)
+    c.locator("[data-hshare]").click();pg.locator("#csSheet [data-shgo]").click(); pg.wait_for_timeout(800)
     sh=pg.evaluate("window.__sh"); print("share text has warning:", bool(sh and "Check this grade" in sh["text"]))
     pg.goto("http://localhost:8099/#hadith-tirmidhi-391"); pg.wait_for_timeout(4000)
     c=pg.locator("article.hd:has([data-hbm='tirmidhi|391'])").first
-    c.locator("[data-hshare]").click(); pg.wait_for_timeout(800)
+    c.locator("[data-hshare]").click();pg.locator("#csSheet [data-shgo]").click(); pg.wait_for_timeout(800)
     sh=pg.evaluate("window.__sh"); print("share text has ⓘ added-Arabic note:", bool(sh and "no Arabic for this entry" in sh["text"]))
     print("errors",errs)

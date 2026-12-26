@@ -28,5 +28,5 @@ with sync_playwright() as p:
     # share text has both
     pg.goto("http://localhost:8099/#hadith-bukhari-s1"); pg.wait_for_selector(".hd",timeout=60000); pg.wait_for_timeout(600)
     pg.evaluate("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()}")
-    pg.locator(".hd").first.locator("[data-hshare]").click(); pg.wait_for_timeout(800); sh=pg.evaluate("window.__sh"); print("share text len:",len(sh["text"]) if sh else None); ok(bool(sh) and sh["text"].count("\n\n")>=3,"share includes both translations")
+    pg.locator(".hd").first.locator("[data-hshare]").click();pg.locator("#csSheet [data-shgo]").click(); pg.wait_for_timeout(800); sh=pg.evaluate("window.__sh"); print("share text len:",len(sh["text"]) if sh else None); ok(bool(sh) and sh["text"].count("\n\n")>=3,"share includes both translations")
     print("errors:",errs); b.close()

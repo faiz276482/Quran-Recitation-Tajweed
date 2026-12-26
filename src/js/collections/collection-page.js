@@ -34,8 +34,8 @@ $("home").querySelector(".lkhd .back").addEventListener("click",e=>{if(!$("home"
 function renderColItems(col){colPage(col);
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty. Tap “＋ Add”, or 📁 on an āyah.</li>`}
 /* confirm before anything is removed from a collection */
-function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>${no}</button></div>`,id);
-  el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
+function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0">${msg}</p><div class="row2"><button data-csx>${no}</button><button data-ok class="danger">${okLabel}</button></div>`,id);
+  el.classList.add("ask","askq");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){if(!colCur())return;renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
 function colMoveSheet(c,u){const f=colFind(c,u);if(!f)return;const groups=c.items.filter(x=>x.g&&x!==f.g);

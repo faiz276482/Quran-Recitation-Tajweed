@@ -15,14 +15,7 @@ function playAyah(i,cont,pre){const go=()=>{if(cont&&fullOn&&i+1<AY.length)playA
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
 /* note form inside the full-surah āyah card (stays in full view); tap the 📝 again to close it */
-function fullNote(i){const card=$("fa"+i);if(!card)return;const old=card.querySelector(".fnote");if(old){old.remove();return}
-  const f=document.createElement("div");f.className="panel fnote";const has=!!getNote(SUR,i+1);
-  f.innerHTML=`<textarea rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note on āyah ${i+1}"></textarea><div class="row2"><button data-n="save">Save note</button>${has?`<button data-n="del">Delete note</button>`:""}<button data-n="x">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p>`;
-  const tx=f.querySelector("textarea");tx.value=getNote(SUR,i+1);
-  f.addEventListener("click",e=>{const n=e.target.closest("[data-n]");if(!n)return;e.stopPropagation();
-    if(n.dataset.n==="x"){f.remove();return}
-    csKeep(card,()=>{setNote(SUR,i+1,n.dataset.n==="del"?"":tx.value);renderFull()})});
-  card.querySelector(".acts").after(f);tx.focus();f.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function fullNote(i){const a=i+1;noteSheet(SURAHS[SUR-1][1]+" "+SUR+":"+a,getNote(SUR,a),t=>csKeep($("fa"+i),()=>{setNote(SUR,a,t);renderFull()}))}
 /* full-surah qari + translation toggle, kept in sync with the āyah view */
 $("fullRec").innerHTML=$("rec").innerHTML;$("fullRec").value=$("rec").value;
 $("rec").addEventListener("change",()=>{$("fullRec").value=$("rec").value});

@@ -226,7 +226,7 @@ function nzPut(k,v){const S=nzSet();S[k]=v;store.set("nz-set",S)}
 /* the ONE pop-up over the page (settings sheet, Share, What's new, Customize home, “Continue reciting?”). close = what closes it, besides a tap
    outside and Esc (Esc closes only the top one). Its box gets its look from #id / cls in the styles; a new one with the same id replaces the old. */
 function popUp(id,label,html,{cls="",close}={}){const old=$(id);if(old)old.remove();const el=document.createElement("div");el.id=id;el.className=("pop "+cls).trim();
-  el.setAttribute("role","dialog");el.setAttribute("aria-label",label);el.innerHTML=html;document.body.appendChild(el);
+  el.setAttribute("role","dialog");el.setAttribute("aria-label",label);el.innerHTML=html;document.body.appendChild(el);if(id!=="pickSheet")selWatch(el);
   el.addEventListener("click",e=>{if(e.target===el||close&&e.target.closest(close))el.remove()});
   const esc=e=>{if(!el.isConnected)removeEventListener("keydown",esc);else if(e.key==="Escape"&&[...document.querySelectorAll(".pop")].pop()===el){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);return el}
 /* search pages opened in a new tab: the words must be Arabic for Dorar */
@@ -236,6 +236,32 @@ function dorarURL(q){return "https://dorar.net/hadith/search?q="+encodeURICompon
 function googleURL(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
 /* bring something into view and tint it for a moment */
 function flashAt(el,cls="duhl",block="start"){el.scrollIntoView({block});el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),2500)}
+/* A PHONE'S OWN DROPDOWN NEVER SHOWS IN A SHEET (owner's drawing, 2026-12-26). Nothing to call: popUp() watches every sheet (selWatch).
+   A <select> stays in the page as it was (its value, its change event, its code), only hidden; in front of it stand
+   pills when there are 2–4 short choices, else a button with the chosen name that opens the list (pickSheet).
+   Code that sets a value without a change event calls selPaint(el) afterwards. data-plain on a select leaves it alone. */
+function selNice(s){const O=[...s.options],pl=O.length>1&&O.length<5&&O.every(o=>o.textContent.trim().length<(O.length<4?20:17));let b=s.nextElementSibling;
+  if(!b||!b.classList.contains("pk")){b=document.createElement("span");b.className="pk";s.after(b);s.classList.add("lkhid");s.tabIndex=-1}
+  b.classList.toggle("pkp",pl);const cur=s.selectedOptions[0],lab=escH(s.getAttribute("aria-label")||"");
+  const h=pl?O.map((o,i)=>`<button type="button" data-pki="${i}" aria-pressed="${o===cur}"${s.disabled?" disabled":""}>${escH(o.textContent.trim())}</button>`).join("")
+    :`<button type="button" data-pkl aria-haspopup="dialog"${lab?` aria-label="${lab}: ${escH(cur?cur.textContent.trim():"")}"`:""}${s.disabled?" disabled":""}><span>${escH(cur?cur.textContent.trim():"")}</span></button>`;
+  if(b._h!==h){b._h=h;b.innerHTML=h}}
+function selPaint(root){root.querySelectorAll("select:not([data-plain])").forEach(selNice)}
+function selWatch(el){selPaint(el);const m=new MutationObserver(L=>{if(L.some(r=>!(r.target.closest&&r.target.closest(".pk"))&&![...r.addedNodes].every(n=>n.classList&&n.classList.contains("pk"))))selPaint(el)});m.observe(el,{childList:true,subtree:true})}
+function selPut(s,i){if(s.selectedIndex===i)return;s.selectedIndex=i;s.dispatchEvent(new Event("change",{bubbles:true}));if(s.isConnected)selNice(s)}
+/* the list of choices, over the sheet it was opened from */
+function pickSheet(s){const t=s.getAttribute("aria-label")||(s.closest(".csr,label")||{innerText:""}).innerText.split("\n")[0]||"Choose",O=[...s.options];
+  const el=popUp("pickSheet",t,`<div class="cs"><div class="cshd"><h3>${escH(t)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${O.length>12?`<input type="search" class="pkq" placeholder="Search" aria-label="Search">`:""}${O.map((o,i)=>{const g=o.parentNode.label||"",n=!i||g!==(O[i-1].parentNode.label||"");return (n?(i?"</div>":"")+(g?`<p class="lklab">${escH(g)}</p>`:"")+`<div class="lkbox">`:"")+`<button type="button" class="lkr pko" data-i="${i}" aria-pressed="${i===s.selectedIndex}"><span><b>${escH(o.textContent.trim())}</b></span></button>`}).join("")}</div></div></div>`,{close:"[data-csx]"});
+  const q=el.querySelector(".pkq");if(q)q.oninput=()=>el.querySelectorAll(".pko").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q.value.trim().toLowerCase()));
+  const on=el.querySelector("[aria-pressed=true]");if(on)on.scrollIntoView({block:"center"});
+  el.addEventListener("click",e=>{const b=e.target.closest(".pko");if(b){el.remove();selPut(s,+b.dataset.i)}})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pk button");if(!b)return;e.preventDefault();const s=b.closest(".pk").previousElementSibling;b.dataset.pki!==undefined?selPut(s,+b.dataset.pki):pickSheet(s)});
+document.addEventListener("change",e=>{if(e.target.matches&&e.target.matches("select.lkhid"))selNice(e.target)});
+/* 📝 a note, one sheet for an āyah (Āyah by āyah, Full sūrah) and a hadith (owner's drawing, 2026-12-26). save(text): "" = the note is deleted */
+function noteSheet(title,val,save,what="āyah"){const el=csOpen("Note on "+title,`<textarea class="ntx" rows="7" maxlength="2000" placeholder="Write what you learnt" aria-label="Note">${escH(val)}</textarea>
+   <button type="button" class="lkgo lkfull" data-ns="1">Save note</button>${val?`<button type="button" class="lksec lkfull" data-ns="0">Delete note</button>`:""}<p class="small">Only on this phone. Saving a note also bookmarks this ${what}: you find both in Bookmarks &amp; notes.</p>`);
+  el.classList.add("ask");const t=el.querySelector("textarea");t.focus({preventScroll:true});t.setSelectionRange(t.value.length,t.value.length);
+  el.addEventListener("click",e=>{const b=e.target.closest("[data-ns]");if(!b)return;el.remove();save(b.dataset.ns==="1"?t.value.trim():"")})}
 /* THE SHARED LOOK, helpers (styles: css/look.css). Every page builds its rows and icons with these.
    icn(name) = a line icon for a button inside a card; sections, lists and tiles use the colour emoji (owner, 2026-12-26). */
 const ICN={
@@ -1160,11 +1186,10 @@ async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
   out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
-  catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). <button class="drRetry">Retry</button></p><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
-function dorarBox(q,editable){return `<div class="panel drbox"><b>Dorar — al-Durar as-Saniyyah</b>
-  <p class="small" style="margin:4px 0 6px">The verdicts (ḥukm) of the hadith scholars on narrations matching these words, from dorar.net. Results are matched by wording, so check the text is the same hadith.</p>
-  <div class="row2"><input class="drQ" dir="rtl" lang="ar" value="${escH(q)}" aria-label="Arabic words to search"${editable?' placeholder="اكتب كلمات من الحديث"':""}><button class="drGo">Search</button></div>
-  <label class="small drlab"><input type="checkbox" class="drOnly"> Only al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</label>
+  catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). </p><div class="row2"><button type="button" class="lkgo drRetry">Try again</button><a class="lksec" href="${dorarURL(q)}" target="_blank" rel="noopener">Open dorar.net ↗</a></div><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
+function dorarBox(q,editable){return `<div class="drbox"><p class="small">Searches dorar.net with Arabic words and shows what the scholars said. Results are matched by wording, so check that it is the same hadith.</p>
+  <textarea class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to search"${editable?' placeholder="اكتب كلمات من الحديث"':""}>${escH(q)}</textarea><button type="button" class="lkgo lkfull drGo">${icn("search",18)} Search Dorar</button>
+  <div class="lkbox cset"><label class="csr"><span>Only the scholars we follow<small>al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir, and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</small></span><input type="checkbox" class="lksw drOnly"></label></div>
   <div class="drOut"></div></div>`}
 /* Muwaṭṭaʾ entries whose English in hadith-api belongs to a different passage (usually Imām Mālik's comment sitting under a narration): found by matching each Arabic text to its Sunnah.com entry and comparing the English; the wrong English is hidden, not replaced */
 const HB_ENBAD={malik:new Set([58, 237, 238, 239, 292, 441, 444, 458, 524, 580, 586, 587, 593, 599, 601, 602, 604, 610, 611, 625, 629, 630, 661, 681, 686, 690, 696, 697, 740, 743, 745, 758, 788, 790, 798, 859, 872, 875, 880, 905, 908, 938, 944, 957, 968, 975, 1007, 1015, 1067, 1074, 1083, 1115, 1131, 1148, 1179, 1183, 1227, 1232, 1316, 1345, 1356, 1358, 1359, 1364, 1371, 1376, 1388, 1405, 1409, 1415, 1416, 1425, 1437, 1439, 1442, 1443, 1449, 1459, 1461, 1463, 1465, 1483, 1493, 1494, 1497, 1499, 1500, 1516, 1520, 1558, 1571, 1589, 1595, 1706, 1729, 1743]),bukhari:new Set([2624])};
@@ -1603,7 +1628,7 @@ async function renderHadith(){arPrewarm();
    loaded only when opened, from the spa5k/tafsir_api dataset (texts as published on quran.com) */
 const TF_BASES=["https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/","https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"];
 const TF_CACHE=new Map();
-function tfSources(){const ur=LANG==="ur";return [
+function tfSources(ur=LANG==="ur"){return [
   {k:"short",title:ur?"Tafsīr as-Saʿdī":"Al-Mukhtaṣar — short explanation",by:ur?"ʿAbd ar-Raḥmān as-Saʿdī (d. 1376 AH), Urdu translation":"Tafsir Center for Quranic Studies (Riyadh)",slug:ur?"ur-tafsir-as-saadi-urdu":"en-tafsir-al-mukhtasar",l:ur?"ur":"en"},
   {k:"ik",title:"Tafsīr Ibn Kathīr",by:ur?"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), Urdu translation":"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), abridged English",slug:ur?"ur-tafseer-ibn-e-kaseer":"en-tafisr-ibn-kathir",l:ur?"ur":"en"},
   {k:"nuzul",title:"Occasion of revelation (Asbāb an-Nuzūl)",by:"al-Wāḥidī (d. 468 AH), English",slug:"en-asbab-al-nuzul-by-al-wahidi",l:"en",
@@ -1615,17 +1640,21 @@ async function tfGet(slug,s,a){const key=slug+"/"+s+"/"+a;if(TF_CACHE.has(key))r
       const j=await r.json();return (j&&j.text||"").trim()}catch(e){}}
     if(missing)return "";throw new Error("offline")})();
   TF_CACHE.set(key,p);p.catch(()=>TF_CACHE.delete(key));return p}
-function tfHTML(i){return `<details class="tfs" data-tfi="${i}"><summary>📜 History &amp; scholars’ notes</summary><div class="tfsb">
-  <p class="small" style="margin:6px 0">Explanations by scholars — not part of the Quran. Tap a section to load it.</p>
-  ${tfSources().map(x=>`<details class="tfsec" data-tfk="${x.k}"><summary><b>${x.title}</b> <span class="small">· ${x.by}</span></summary><div class="tfo"></div></details>`).join("")}</div></details>`}
+function tfHTML(i){return `<button type="button" class="tfs" data-tfi="${i}"><span aria-hidden="true">📜</span><span>History &amp; scholars’ notes</span></button>`}
 function tfFmt(t,l){const rtl=l!=="en";return t.split(/\n{1,}/).map(p=>p.trim()).filter(Boolean).slice(0,400).map(p=>`<p${rtl?` dir="rtl" lang="${l}" class="${l==="ur"?"tfur":"tfar"}"`:""}>${escH(p)}</p>`).join("")}
-async function tfOpen(sec){const o=sec.querySelector(".tfo");if(o.dataset.done)return;const i=+sec.closest(".tfs").dataset.tfi,x=tfSources().find(z=>z.k===sec.dataset.tfk);if(!x)return;
-  o.innerHTML=ldLine("Loading the tafsīr…");
-  try{const t=await tfGet(x.slug,SUR,i+1);o.dataset.done="1";
-    o.innerHTML=(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
-  catch(e){o.innerHTML=`<p class="small">Couldn’t load — check your connection. <button class="bm tfretry">Retry</button></p>`}}
-document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("tfsec")&&d.open)tfOpen(d)},true);
-document.addEventListener("click",e=>{const b=e.target.closest(".tfretry");if(b){const sec=b.closest(".tfsec");delete sec.querySelector(".tfo").dataset.done;tfOpen(sec)}});
+/* the sheet: which book, which language, the scholar's words (owner's drawing, 2026-12-26). It opens on the book read last; nothing loads before */
+const TF={k:"short"};
+function tfSheet(i){const s=SUR,a=i+1,el=csOpen(SURAHS[s-1][1]+" "+s+":"+a,`<p class="small">Explanations by scholars, not part of the Quran.</p><div class="cset tfp"></div><div class="lkbox tfo"></div>`);let ur=LANG==="ur",run=0;
+  const draw=async()=>{const L=tfSources(ur),x=L.find(z=>z.k===TF.k)||L[0],me=++run,o=el.querySelector(".tfo");
+    el.querySelector(".tfp").innerHTML=csGrp("tfk",[["short",ur?"as-Saʿdī":"Mukhtaṣar"],["ik","Ibn Kathīr"],["nuzul","Why revealed"]],x.k)+(x.k==="nuzul"?"":csGrp("tfl",[["en","English"],["ur","اردو","ur"]],ur?"ur":"en"));
+    const head=`<b class="tft">${x.title}</b><p class="small">${x.by}</p>`;o.innerHTML=head+ldLine("Loading the tafsīr…");
+    try{const t=await tfGet(x.slug,s,a);if(me!==run||!o.isConnected)return;
+      o.innerHTML=head+(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
+    catch(e){if(me===run&&o.isConnected)o.innerHTML=head+`<p class="small">Couldn’t load — check your connection.</p><button type="button" class="lksec tfretry">Try again</button>`}};
+  el.addEventListener("click",e=>{const g=e.target.closest("[data-csg] button");if(g){const w=g.parentNode.dataset.csg;if(w==="tfk")TF.k=g.dataset.v;else ur=g.dataset.v==="ur";draw();return}
+    if(e.target.closest(".tfretry"))draw();else if(e.target.closest(".tfo a[href^='#']"))el.remove()});
+  draw()}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.tfs");if(b)tfSheet(+b.dataset.tfi)});
 /* reading highlight: marks the text being read (Quran, its translation, hadith, hadith translation) without touching the text itself —
    it uses the browser's CSS Custom Highlight API, which paints over ranges of the existing text */
 const RD={raf:0,ok:typeof CSS!=="undefined"&&!!CSS.highlights&&typeof Highlight!=="undefined"};
@@ -1780,23 +1809,23 @@ const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.m
 function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
   if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice (112 MB, once)</option>`+h;
   for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h}
-const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small" style="margin:0 0 6px">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
+const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
   if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
   else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
 const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
 const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${qariOpts()}</select></div>`;
-const csRow=(label,ctl)=>`<div class="csr"><span>${label}</span>${ctl}</div>`;
+const csRow=(label,ctl,s="")=>`<div class="csr"><span>${label}${s?`<small>${s}</small>`:""}</span>${ctl}</div>`;
+/* rows in one white card under a small heading: every settings sheet is made of these (owner's drawing, 2026-12-26) */
+const csBox=(t,...rows)=>(t?`<p class="lklab">${t}</p>`:"")+`<div class="lkbox cset">${rows.join("")}</div>`;
 /* a tick box that mirrors a hidden one of the page (id = csc) */
 const csChk=(csc,label,on)=>`<label class="csr"><span>${label}</span><input type="checkbox" data-csc="${csc}"${(on===undefined?$(csc).checked:on)?" checked":""}></label>`;
 const csScript=()=>csRow("Script",csGrp("s",[["madani","Madani"],["ipk","Indo-Pak"]],SCRIPT));
 /* 🔊 the audio panel: the same everywhere an āyah can be played (āyah by āyah, full surah, Muṣḥaf, āyah search); one set of choices */
-const csAudio=()=>csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE))+csQari()
-  +csRow("Translation",csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG))
-  +csRow("Urdu translation",csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR))
-  +csRow("Urdu translation audio",csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU))
-  +`<p class="small" style="margin:-2px 0 8px">Junagarhi is the translation the Ahl-e-Hadith use. The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu translation chosen here. If this phone has no Urdu voice, the recording plays. These choices are the same in the reader, the Muṣḥaf and the āyah search.</p>`;
+const csAudio=()=>csBox("Meaning",csRow("Translation",csGrp("t",[["en","English"],["ur","اردو","ur"]],LANG)),csRow("Urdu translation",csGrp("ut",[["jg","Junagarhi"],["jl","Jalandhry"]],UR_TR),"Junagarhi is the one the Ahl-e-Hadith use"))
+  +csBox("Sound",csRow("Listen plays",csGrp("lm",[["qari","Qari"],["tr","Translation"],["both","Qari + translation"]],LMODE)),csQari(),csRow("Urdu translation audio",csGrp("ua",[["rec","Recording"],["tts","Phone voice"]],UR_AU),"The recording reads Jalandhry’s wording"))
+  +`<p class="small">The Urdu recording (Shamshad Ali Khan) reads Jalandhry’s translation; the phone voice reads the Urdu translation chosen here. If this phone has no Urdu voice, the recording plays. These choices are the same in the reader, the Muṣḥaf and the āyah search.</p>`;
 /* card = keep this card in place on the screen while the page is redrawn; own = {group: fn} for the screen's own buttons; after(group) */
 function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmode,t:setLang,ut:setUrTr,ua:setUrAu,...own};csBindAudio(el);fsBind(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button"),g=b&&b.parentNode.dataset.csg;if(!set[g])return;
@@ -1804,15 +1833,13 @@ function csBind(el,{card=null,own={},after}={}){const set={s:setScript,lm:setLmo
     csKeep(card,()=>set[g](b.dataset.v));pressed(b.parentNode.querySelectorAll("button"),x=>x===b);after&&after(g)});
   el.addEventListener("change",e=>{const c=e.target.dataset.csc;if(c)csKeep(card,()=>{const x=$(c);x.checked=e.target.checked;x.dispatchEvent(new Event("change"))});after&&after("")})}
 /* ⚙ on a duʿāʾ or hadith card: the same controls as the page top, reachable from the card itself */
-function dSettings(){const el=csOpen("Settings",`<p class="lklab">Duʿāʾ are read by</p>${csVoice(["ar","ur","en"])}<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label><p class="lklab">Āyāt are read by</p>${csQari()}`);
+function dSettings(){const el=csOpen("Settings",csBox("Duʿāʾ are read by",csVoice(["ar","ur","en"]),`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`)+csBox("Āyāt are read by",csQari()));
   csBindAudio(el)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings()}});
 function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk),card={id:""};   /* the gear of every hadith page */
   const el=csOpen("Hadith settings",
-   `<p class="lklab">Show</p><label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small" style="margin:-4px 0 8px">This book has no Urdu.</p>`}
-    <p class="lklab">Grades</p><div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div><p class="lklab">Listening</p>
-    ${csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))}`);
-  csBindAudio(el);
+   csBox("Text size",fsRow("ha","Arabic"),fsRow("ht","English and Urdu"))+csBox("Show",`<label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small">This book has no Urdu.</p>`}`)+csBox("Grades",`<div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>`)+csBox("Listening",csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))));
+  csBindAudio(el);fsBind(el);
   el.addEventListener("click",e=>{const b=e.target.closest(".vt button");
     if(b){el.remove();setLang(b.dataset.v);hRefresh(card.id);return}
     });
@@ -1820,13 +1847,8 @@ function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[
 $("hdBody").addEventListener("click",e=>{const t=e.target;
   const sy=t.closest("[data-hsay]");if(sy){hSay(sy);return}
   const hv=t.closest("[data-hset]");if(hv){hSettings(hv);return}
-  if(t.closest("[data-hdr]")){const btn=t.closest("[data-hdr]"),card=t.closest(".hd");let bx=card.querySelector(".drbox");
-    if(bx){bx.remove();btn.setAttribute("aria-expanded","false");return}
-    const arEl=card.querySelector(".hdar"),q0=arEl?dorarQuery(arEl.textContent):"";
-    card.querySelector(".hdtop").insertAdjacentHTML("afterend",dorarBox(q0,!q0));
-    bx=card.querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("beforebegin",hGoogleLink(card,!q0));btn.setAttribute("aria-expanded","true");
-    bx.scrollIntoView({behavior:"smooth",block:"nearest"});dorarRun(bx,bx.querySelector(".drQ").value);return}
-  if(t.closest(".drGo")||t.closest(".drRetry")){const bx=t.closest(".drbox"),q=bx.querySelector(".drQ").value.trim();if(q)dorarRun(bx,q);return}
+  if(t.closest("[data-hdr]")){const card=t.closest(".hd"),arEl=card.querySelector(".hdar"),q0=arEl?dorarQuery(arEl.textContent):"";
+    const bx=csOpen("Check on Dorar",dorarBox(q0,!q0)).querySelector(".drbox");bx.querySelector(".drOut").insertAdjacentHTML("afterend",hGoogleLink(card,!q0));if(q0)dorarRun(bx,q0);return}
   const ib=t.closest(".djI");if(ib){const x=ib.closest(".dj").nextElementSibling,op=x.classList.toggle("hide");ib.setAttribute("aria-expanded",String(!op));return}
   const go=t.closest("[data-hgo]");if(go){location.hash=go.dataset.hgo;return}
   if(t.id==="hdRetry"){renderHadith();return}
@@ -1836,17 +1858,14 @@ $("hdBody").addEventListener("click",e=>{const t=e.target;
     if(x){if(x.note&&!sureTap(hb,"Tap again — removes the note too"))return;HBM=HBM.filter(y=>y!==x)}
     else{const card=hb.closest(".hd"),tr=card.querySelector(".hdtr:not([data-ai])");HBM.push({b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)})}
     saveHBM();hRefresh(hb.closest(".hd")&&hb.closest(".hd").id);return}
-  const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd");let ed=card.querySelector(".hdnote");if(ed){ed.remove();return}
-    const [b,ns]=hn.dataset.hnote.split("|"),x=hbGet(b,+ns);
-    card.querySelector(".hdtop").insertAdjacentHTML("afterend",`<div class="panel hdnote"><textarea rows="3" maxlength="2000" placeholder="Your note on this hadith…" aria-label="Note">${escH(x&&x.note||"")}</textarea><div class="row2"><button data-hsave="${b}|${ns}">Save note</button>${x&&x.note?`<button data-hdel="${b}|${ns}">Delete note</button>`:""}<button data-hcancel>Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this hadith. Notes stay on this device.</p></div>`);
-    card.querySelector(".hdnote textarea").focus({preventScroll:true});card.querySelector(".hdnote").scrollIntoView({behavior:"smooth",block:"nearest"});return}
-  const hs=t.closest("[data-hsave],[data-hdel]");if(hs){const [b,ns]=(hs.dataset.hsave||hs.dataset.hdel).split("|"),n=+ns,card=hs.closest(".hd");
-    const txt=hs.dataset.hsave?card.querySelector(".hdnote textarea").value.trim():"";let x=hbGet(b,n);
-    if(!x&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");x={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(x)}
-    if(x){if(txt)x.note=txt;else delete x.note}saveHBM();hRefresh(card.id);return}
-  if(t.closest("[data-hcancel]")){t.closest(".hdnote").remove()}});
-$("hdBody").addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked);return}});
-$("hdBody").addEventListener("keydown",e=>{if(e.target.classList.contains("drQ")&&e.key==="Enter"){e.target.closest(".drbox").querySelector(".drGo").click();return}});
+  const hn=t.closest("[data-hnote]");if(hn){const card=hn.closest(".hd"),[b,ns]=hn.dataset.hnote.split("|"),n=+ns,x=hbGet(b,n);
+    noteSheet(hLabel(b,n,card.dataset.an),x&&x.note||"",txt=>{let y=hbGet(b,n);
+      if(!y&&txt){const tr=card.querySelector(".hdtr:not([data-ai])");y={b,n,t:Date.now(),s:(tr||card.querySelector(".hdar")||{textContent:""}).textContent.slice(0,140)};HBM.push(y)}
+      if(y){if(txt)y.note=txt;else delete y.note}saveHBM();hRefresh(card.id)},"hadith");return}});
+/* Dorar works in its sheet and in the fold on the first hadith page */
+document.addEventListener("click",e=>{const t=e.target;if(t.closest&&(t.closest(".drGo")||t.closest(".drRetry"))){const bx=t.closest(".drbox"),q=bx.querySelector(".drQ").value.trim();if(q)dorarRun(bx,q)}});
+document.addEventListener("change",e=>{if(e.target.classList.contains("drOnly")){const bx=e.target.closest(".drbox");if(bx._dr)bx.querySelector(".drOut").innerHTML=dorarRender(bx._dr,e.target.checked)}});
+document.addEventListener("keydown",e=>{if(e.target.classList&&e.target.classList.contains("drQ")&&e.key==="Enter"){e.preventDefault();e.target.closest(".drbox").querySelector(".drGo").click()}});
 /* “Hadith number → Open”: on a book's page and in the “Go to a number” sheet of the cards */
 function hdOpen(){const shut=()=>{const c=document.querySelector("#csSheet [data-csx]");c&&c.click()},v=parseFloat($("hdN").value),b=location.hash.split("-")[1];if(!v)return;if(b==="muslim"){const h=refHref("muslim",Math.floor(v));if(!h){$("hdN").value="";$("hdN").placeholder="Not in this library — try another";return}shut();location.hash=h;return}shut();location.hash=`#hadith-${b}-${v}`}
 document.addEventListener("click",e=>{if(e.target.id==="hdGo")hdOpen()});
@@ -2147,9 +2166,9 @@ function nzDraw(){const day=nzDay(0),now=new Date(),t=nzTimes(day),S=nzSet();NZ.
 /* ⚙ of the Namaz page: how the times are worked out */
 function nzSettings(){const P=nzPlace(),S=nzSet(),tz=P?P.tz:nzTZ(),auto=!S.method||S.method==="auto",
   el=csOpen("Prayer time settings",`<div class="lkbox">${lkRow({e:"📍",t:"Place",s:P?P.name+" · "+(tz||"device time"):"Not set yet",at:"data-nzpl"})}</div>
-   <p class="lklab">How the times are worked out</p><label class="lkfld">Calculation method<select id="nzMeth"><option value="auto"${auto?" selected":""}>Auto — follow the time zone (${escH(NZ_METHODS[nzAutoMethod(tz)]||nzAutoMethod(tz))})</option>${Object.entries(NZ_METHODS).map(([k,v])=>`<option value="${k}"${!auto&&S.method===k?" selected":""}>${escH(v)}</option>`).join("")}</select></label>
+   <p class="lklab">How the times are worked out</p>${csBox("",`<div class="csr"><span>Calculation method</span><select id="nzMeth" aria-label="Calculation method"><option value="auto"${auto?" selected":""}>Auto — follow the time zone (${escH(NZ_METHODS[nzAutoMethod(tz)]||nzAutoMethod(tz))})</option>${Object.entries(NZ_METHODS).map(([k,v])=>`<option value="${k}"${!auto&&S.method===k?" selected":""}>${escH(v)}</option>`).join("")}</select></div>`)}
    <p class="small">“Auto” is the method the Muslims and the Ahl-e-Hadees masājid of your time zone normally use. It changes by itself when you travel or pick another city.</p>
-   ${csRow("The night ends at",csGrp("nzn",[["fajr","Fajr"],["sunrise","Sunrise"]],S.night==="sunrise"?"sunrise":"fajr"))}<p class="small">Used for midnight and the thirds of the night.</p>
+   ${csBox("",csRow("The night ends at",csGrp("nzn",[["fajr","Fajr"],["sunrise","Sunrise"]],S.night==="sunrise"?"sunrise":"fajr"),"For midnight and the thirds of the night"))}
    <p class="lklab">Match your masjid</p><ul class="lkbox nzadj">${NZ_NAMES.map(([k,en])=>`<li><span><b>${en}</b><small>Minutes earlier or later</small></span><span class="owc"><button type="button" data-nza="-1" data-k="${k}" aria-label="${en}: one minute earlier">−</button><input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}" aria-label="${en}: minutes"><button type="button" data-nza="1" data-k="${k}" aria-label="${en}: one minute later">＋</button></span></li>`).join("")}</ul>
    <p class="lklab">Hijri date</p>${hjAdjHTML("nzHj")}`);
   const redo=()=>{if($("nzBody"))renderNamaz()},put=(k,v)=>{nzPut("adj",{...nzSet().adj,[k]:Math.max(-30,Math.min(30,+v||0))});redo()};
@@ -2807,16 +2826,13 @@ document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.clos
 addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
-function shareSheet(d){const full=d.text+"\n\n"+d.url,E=encodeURIComponent;
-  popUp("shSheet","Share",`<div class="sh"><b>Share ${escH(d.title)}</b><div class="shg">
-   <a href="https://wa.me/?text=${E(full)}" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
-   <a href="https://t.me/share/url?url=${E(d.url)}&text=${E(d.text)}" target="_blank" rel="noopener"><span>✈️</span>Telegram</a>
-   <a href="https://www.facebook.com/sharer/sharer.php?u=${E(d.url)}" target="_blank" rel="noopener"><span>📘</span>Facebook</a>
-   <a href="https://twitter.com/intent/tweet?text=${E(d.title)}&url=${E(d.url)}" target="_blank" rel="noopener"><span>𝕏</span>X</a>
-   <a href="mailto:?subject=${E(d.title)}&body=${E(full)}"><span>✉️</span>Email</a>
-   <a href="sms:?&body=${E(full)}"><span>📱</span>SMS</a>
-   <button data-shc="t"><span>📋</span>Copy text</button><button data-shc="l"><span>🔗</span>Copy link</button></div>
-   <pre>${escH(full)}</pre><p class="small" id="shMsg" style="margin:8px 0" aria-live="polite"></p><button data-shx style="width:100%">Close</button></div>`,{close:"[data-shx]"}).addEventListener("click",async e=>{const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}})}
+function shareSheet(d){const full=d.text+"\n\n"+d.url,E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" ');
+  csOpen("Share",`<div class="lkbox shw"><b>${escH(d.title)}</b><pre>${escH(full)}</pre></div><div class="lkbox">${A("https://wa.me/?text="+E(full),"💬","WhatsApp")}${A("https://t.me/share/url?url="+E(d.url)+"&text="+E(d.text),"✈️","Telegram")}${A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url),"📘","Facebook")}${A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url),"𝕏","X")}${lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full),e:"✉️",t:"Email"})}${lkRow({h:"sms:?&body="+E(full),e:"📱",t:"SMS"})}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`).addEventListener("click",async e=>{const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}})}
+/* a hadith: first what goes into the message. A weak grade, a doubt and the AI warning always stay in it (owner's drawing, 2026-12-26) */
+function shareHadith(t,go){const art=t.closest("article"),has=q=>!!(art&&art.querySelector(q)),sw=(k,l,s)=>`<label class="csr"><span>${l}${s?`<small>${s}</small>`:""}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`,shutAi=x=>x.closest("details.hdaid:not([open])"),
+    tr=l=>art&&[...art.querySelectorAll(`.hdtr[data-tl="${l}"]`)].some(x=>!shutAi(x));
+  const el=csOpen("Share "+hLabel(...t.dataset.hshare.split("|"),art&&art.dataset.an),csBox("",has(".hdar")?sw("ar","Arabic"):"",tr("en")?sw("en","English"):"",tr("ur")?sw("ur","Urdu"):"",sw("gr","The gradings","As fetched: please check them"))+`<p class="small">A weak grade, a doubt or an AI translation is always written in the shared text.</p><button type="button" class="lkgo lkfull" data-shgo>${icn("share",18)} Share</button>`);
+  el.classList.add("ask");el.querySelector("[data-shgo]").onclick=()=>{const no=new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk));el.remove();go(no)}}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
 async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");
@@ -2835,15 +2851,15 @@ document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#share
         shareIt({title:q.t||"Duʿāʾ",text:`${q.t||""}\n\n${parts.join("\n\n")}\n\n${q.ref||""}`,url:shUrl("#dua-"+k)})})();return}
     const x=nzd()[k]||{};let ti="";try{ti=dTitle(k)}catch(_){}
     return shareIt({title:ti||"Duʿāʾ",text:`${ti}\n\n${x.ar||""}\n\n${(typeof NZ_EN!=="undefined"&&NZ_EN[k])||x.en||""}\n— ${x.ref||""}`,url:shUrl("#dua-"+k)})}
-  if(t.dataset.hshare){const [b,n]=t.dataset.hshare.split("|"),art=t.closest("article"),ar=art&&art.querySelector(".hdar"),shut=x=>!!x.closest("details.hdaid:not([open])")   /* AI translations are shared only if the reader opened them */,
-      L=x=>x.dataset.tl==="ur"?"Urdu":"English",all=art?[...art.querySelectorAll(".hdtr")].filter(x=>!shut(x)):[],aiL=all.filter(x=>x.dataset.ai).map(L),apiN=all.filter(x=>!x.dataset.ai).length,
+  if(t.dataset.hshare)shareHadith(t,no=>{const [b,n]=t.dataset.hshare.split("|"),art=t.closest("article"),ar=!no.has("ar")&&art&&art.querySelector(".hdar"),shut=x=>!!x.closest("details.hdaid:not([open])")   /* AI translations are shared only if the reader opened them */,
+      L=x=>x.dataset.tl==="ur"?"Urdu":"English",all=art?[...art.querySelectorAll(".hdtr")].filter(x=>!shut(x)&&!no.has(x.dataset.tl)):[],aiL=all.filter(x=>x.dataset.ai).map(L),apiN=all.filter(x=>!x.dataset.ai).length,
       wAi=aiL.length>1?"🤖 Warning: both translations below (marked 🤖) were written by AI from the Arabic only; no scholar has checked them. Please verify them before relying on them.":"🤖 Warning: the "+aiL[0]+" translation below (marked 🤖) was written by AI from the Arabic only; no scholar has checked it. Please verify it before relying on it.",
       wApi="The translation"+(apiN>1?"s":"")+" below "+(apiN>1?"are":"is")+" as fetched from hadith-api (Fawaz Ahmed's open dataset); please verify the meaning.",seen={},   /* the warning goes ABOVE the first translation of its kind, not at the end */
       trs=all.map(x=>{const k=x.dataset.ai?"ai":"api",h=seen[k]?"":(seen[k]=1,(k==="ai"?wAi:wApi)+"\n");return h+(k==="ai"?"🤖 ":"")+x.textContent}).join("\n\n"),
       aiShut=art?[...art.querySelectorAll("details.hdaid:not([open])")].map(d=>d.dataset.ail==="ur"?"Urdu":"English"):[],shutNote=aiShut.length?"(An AI-written "+aiShut.join(" and ")+" translation is available for this hadith in Quran Tajweed Reader but is not included in this message.)":"",
       nts=art?[...art.querySelectorAll(".hdwarn,.hdai")].filter(x=>!shut(x)&&x!==art.querySelector("p.hdsn"))   /* the first p.hdsn is already in grNote (snw) */.map(x=>x.textContent.trim()).filter(x=>x&&!x.startsWith("🤖")).join("\n"):"",
-      grs=art?[...art.querySelectorAll(".hdgr span")].map(x=>x.textContent.trim()).filter(Boolean):[],snw=art&&art.querySelector("p.hdsn")?art.querySelector("p.hdsn").textContent.trim():"",grNote=grs.length?"🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: "+grs.join(" · ")+(snw?"\n"+snw:""):snw?"🏷️ "+snw:(b==="bukhari"||(b==="muslim"&&+n>92))?"🏷️ Ṣaḥīḥ — in "+HB_LABEL[b]+", accepted by the scholars of hadith (scholars' ruling"+(b==="bukhari"?", except its unconnected muʿallaq reports, which are judged one by one":"")+"). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.":(art&&art.querySelector(".djt.dj-no")&&/Not graded/.test(art.querySelector(".djt.dj-no").textContent))?"🏷️ Not graded in hadith-api.":"",ref=hLabel(b,n,art&&art.dataset.an);
-    return shareIt({title:ref,text:`${ar?ar.textContent:""}\n\n${trs}${shutNote?"\n\n"+shutNote:""}${grNote?"\n\n"+grNote:""}${nts?"\n\n"+nts:""}\n— ${ref}`,url:shUrl("#hadith-"+b+"-"+n)})}
+      grs=art?[...art.querySelectorAll(".hdgr span")].map(x=>x.textContent.trim()).filter(Boolean):[],snw=art&&art.querySelector("p.hdsn")?art.querySelector("p.hdsn").textContent.trim():"",grNote=grs.length?"🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: "+grs.join(" · ")+(snw?"\n"+snw:""):snw?"🏷️ "+snw:(b==="bukhari"||(b==="muslim"&&+n>92))?"🏷️ Ṣaḥīḥ — in "+HB_LABEL[b]+", accepted by the scholars of hadith (scholars' ruling"+(b==="bukhari"?", except its unconnected muʿallaq reports, which are judged one by one":"")+"). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.":(art&&art.querySelector(".djt.dj-no")&&/Not graded/.test(art.querySelector(".djt.dj-no").textContent))?"🏷️ Not graded in hadith-api.":"",ref=hLabel(b,n,art&&art.dataset.an),keepG=!no.has("gr")||!!snw||!!nts||/da.?if|weak|munkar|mawdu|shadh|shaz|not graded|differ/i.test(grNote);
+    return shareIt({title:ref,text:`${ar?ar.textContent:""}\n\n${trs}${shutNote?"\n\n"+shutNote:""}${grNote&&keepG?"\n\n"+grNote:""}${nts?"\n\n"+nts:""}\n— ${ref}`,url:shUrl("#hadith-"+b+"-"+n)})})
 },true);
 /* Zakat calculator — wealth (gold by karat, silver by purity, cash, debts owed to you, investments, business), livestock, crops & honey, and a reference list.
    Prices are typed in by the user (the app works offline). Every rule shown carries its evidence or is labelled as a scholars' ruling. */
@@ -4525,9 +4541,9 @@ function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.
 
 /* — ⚙ — */
 function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
-  csOpen("Planner settings",`${csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`)}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
-   ${csRow("Khatm reading",P("dpKh",X.kh))}${csRow("Hifz revision",P("dpHz",X.hz))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
-   <label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>
+  csOpen("Planner settings",`${csBox("",csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`))}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
+   ${csBox("",csRow("Khatm reading",P("dpKh",X.kh)),csRow("Hifz revision",P("dpHz",X.hz)))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
+   ${csBox("",`<label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>`)}
    ${lkRow({e:"🗓️",t:"Put everything in my calendar",cls:"lkc",at:'data-dp="calall"'})}${lkRow({e:"🔔",t:"Reminders",s:"On this phone: "+(C.on&&ntOK()?"on":"off"),cls:"lkc",at:"data-ntopen"})}
    <p class="small">Set a reminder in each task. The planner stays on this phone and goes into your Backup.</p>`).classList.add("dpsh");dpMasjids()}
 /* the masjids within 10 km that have times: noted by the user or confirmed by worshippers */
@@ -4882,21 +4898,19 @@ async function musShown(id){for(let n=0;n<240&&!($(id)||{}).offsetHeight;n++)awa
     if(S.mode==="pan"){if(Math.abs(dx)>MPF.w*.25||quick){MUS.pg+=S.d;musChrome()}musZoomTo(1,musSide(MUS.pg),220).then(musLand);return}
     if(S.mode==="fold")unfold(S,{x:S.sx+(t.clientX-S.fx)/MZ.s,y:S.sy+(t.clientY-S.fy)/MZ.s},quick||Math.abs(dx)>MPF.w*.33)};   /* past a third of the page (or a flick) finishes the turn */
   V.addEventListener("touchend",end,{passive:true});V.addEventListener("touchcancel",()=>{if(P)unpinch();else drop()},{passive:true})})();
-/* text size, 70–200 %: ar = Arabic and tr = translation in the reader views, mus = the Muṣḥaf's own Arabic size (owner, 2026-12-24:
+/* text size, 70–200 %: ar = Arabic and tr = translation in the reader views, ha / ht = Arabic / translation of a hadith, mus = the Muṣḥaf's own Arabic size (owner, 2026-12-24:
    pinching there changes only the Muṣḥaf); until it is set it follows ar */
 const FS_STEPS=[0.7,0.8,0.9,1,1.1,1.2,1.35,1.5,1.7,2];
 function fsGet(k){const v=+(store.get("fs-"+k)??(k==="mus"?store.get("fs-ar"):0));return FS_STEPS.includes(v)?v:1}
-function fsApply(){$("reader").style.setProperty("--arfs",fsGet("ar"));$("reader").style.setProperty("--trfs",fsGet("tr"));$("surahView").style.setProperty("--arfs",fsGet("ar"));$("musView").style.setProperty("--arfs",fsGet("mus"))}
+function fsApply(){$("reader").style.setProperty("--arfs",fsGet("ar"));$("reader").style.setProperty("--trfs",fsGet("tr"));$("surahView").style.setProperty("--arfs",fsGet("ar"));$("musView").style.setProperty("--arfs",fsGet("mus"));$("hadithView").style.setProperty("--hafs",fsGet("ha"));$("hadithView").style.setProperty("--htfs",fsGet("ht"))}
 function fsSet(k,n,a){const m=k==="mus"&&view==="mus";if(m&&!a)a=musAnchor();store.set("fs-"+k,n);fsApply();if(m)musResize(a)}   /* a = the place to keep (musAnchor) */
 function fsRow(k,l){return `<div class="csr"><span>${l}</span><span class="csfs"><button type="button" data-fs="${k}" data-d="-1" aria-label="Smaller">−</button><output data-fso="${k}">${Math.round(fsGet(k)*100)}%</output><button type="button" data-fs="${k}" data-d="1" aria-label="Bigger">＋</button></span></div>`}
 function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;const k=b.dataset.fs,i=FS_STEPS.indexOf(fsGet(k)),n=FS_STEPS[Math.max(0,Math.min(FS_STEPS.length-1,i+ +b.dataset.d))];
   fsSet(k,n);el.querySelector(`[data-fso="${k}"]`).textContent=Math.round(n*100)+"%"})}
 fsApply();
-function musSettings(){const el=csOpen("Settings · Muṣḥaf",fsRow("mus","Arabic text size")+csScript()+csAudio()+csRow("Audio without internet",qdBtn(SUR))
-   +csRow("Page turn",csGrp("mt",[["one","One page"],["spread","Two pages"]],musTurnMode()))
-   +`<label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`
-   +csChk("colT","Tajweed colours",COLOURS)
-   +`<p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one. Pinch out with two fingers for bigger text, pinch in for smaller.</p>`);
+function musSettings(){const el=csOpen("Settings · Muṣḥaf",csBox("Text",fsRow("mus","Arabic text size"),csScript(),csChk("colT","Tajweed colours",COLOURS))+csBox("The page",csRow("Page turn",csGrp("mt",[["one","One page"],["spread","Two pages"]],musTurnMode())),`<label class="csr"><span>Focus while playing<small>Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`)
+   +csAudio()+csBox("",csRow("Audio without internet",qdBtn(SUR)))
+   +`<p class="small">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one. Pinch out with two fingers for bigger text, pinch in for smaller.</p>`);
   csBind(el,{own:{mt:v=>{store.set("mus-turn",v);renderMus()}}});
   el.addEventListener("change",e=>{const t=e.target;if(!t.hasAttribute("data-musf"))return;store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}})}
 /* THE MUṢḤAF LOADS AHEAD (owner, 2026-12-26). All pages of the open sūrah stand in the book at once; what one had to wait for was the page-turning
@@ -4923,14 +4937,7 @@ function playAyah(i,cont,pre){const go=()=>{if(cont&&fullOn&&i+1<AY.length)playA
 $("vt").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setView(b.dataset.v)});
 $("fullNotes").addEventListener("change",renderFull);
 /* note form inside the full-surah āyah card (stays in full view); tap the 📝 again to close it */
-function fullNote(i){const card=$("fa"+i);if(!card)return;const old=card.querySelector(".fnote");if(old){old.remove();return}
-  const f=document.createElement("div");f.className="panel fnote";const has=!!getNote(SUR,i+1);
-  f.innerHTML=`<textarea rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note on āyah ${i+1}"></textarea><div class="row2"><button data-n="save">Save note</button>${has?`<button data-n="del">Delete note</button>`:""}<button data-n="x">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p>`;
-  const tx=f.querySelector("textarea");tx.value=getNote(SUR,i+1);
-  f.addEventListener("click",e=>{const n=e.target.closest("[data-n]");if(!n)return;e.stopPropagation();
-    if(n.dataset.n==="x"){f.remove();return}
-    csKeep(card,()=>{setNote(SUR,i+1,n.dataset.n==="del"?"":tx.value);renderFull()})});
-  card.querySelector(".acts").after(f);tx.focus();f.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function fullNote(i){const a=i+1;noteSheet(SURAHS[SUR-1][1]+" "+SUR+":"+a,getNote(SUR,a),t=>csKeep($("fa"+i),()=>{setNote(SUR,a,t);renderFull()}))}
 /* full-surah qari + translation toggle, kept in sync with the āyah view */
 $("fullRec").innerHTML=$("rec").innerHTML;$("fullRec").value=$("rec").value;
 $("rec").addEventListener("change",()=>{$("fullRec").value=$("rec").value});
@@ -5402,10 +5409,10 @@ tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow(
 tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
 function qSettings(card){const all=card==="all";if(all)card=null;else if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  const el=csOpen(all?"Reader settings":"Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+(all?"":csRow("Audio without internet",qdBtn(SUR)))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
-    +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
-    +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Keep “Tajweed in this āyah” open under each āyah"):"")
-    +fsRow("tr","Transliteration &amp; translation size")+`<p class="lklab">When you recite</p>${chkCtlHTML("")}${chkTag(fv?"hz":"ay")}`);csBind(el,{card});chkVals(el)}
+  const el=csOpen(all?"Reader settings":"Settings · "+sec,csBox("Text",fsRow("ar","Arabic text size"),fsRow("tr","Transliteration &amp; translation size"),csScript())
+    +csBox("Show",csChk("colT","Tajweed colours",COLOURS),csChk("trShowT","Show transliteration",SHTR),csChk("enShowT","Show translation",SHEN),csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG),fv?csChk("fullNotes","Keep “Tajweed in this āyah” open under each āyah"):"",csChk("tzT","Tanzil transliteration",TZON))
+    +csAudio()+csBox("While listening",fv?"":csChk("loop","Repeat the āyah"),csChk("contPlay","Keep playing to the end of the surah"),all?"":csRow("Audio without internet",qdBtn(SUR)))
+    +csBox("When you recite",chkRows())+chkTag(fv?"hz":"ay"));csBind(el,{card});chkVals(el)}
 $("readSet").addEventListener("click",()=>qSettings(view==="full"?null:$("card")));
 /* qari chip: shows the chosen qari, opens the settings sheet */
 function qChipUpd(){const o=$("rec").selectedOptions[0],t="🎙 "+(o?o.textContent.replace(/\s*\(default\)/,""):"Qari")+" ▾";document.querySelectorAll("[data-qchip]").forEach(b=>b.textContent=t)}
@@ -5495,7 +5502,7 @@ function ayPic(i){const c=$("card").cloneNode(true),q=id=>c.querySelector("#"+id
   q("num").textContent=i+1;q("numBest").textContent=best[i]!=null?`· best ${best[i]}%`:"";q("acT").textContent=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;q("bmB").innerHTML=bmk(isBM(SUR,i+1));
   q("ar").innerHTML=arHTML(i);q("mkTop").innerHTML=mk(MK.top);q("mkEnd").innerHTML=mk(MK.end);q("tr").innerHTML=fmt(a.tr);q("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";
   q("en").textContent=t;q("trSrc").textContent=src;q("bism").textContent=i===0&&SUR!==1&&SUR!==9?(SCRIPT==="ipk"?IPK_BISM:BISM):"";q("tfsCard").innerHTML=tfHTML(i);q("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
-  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("notePanel").remove();q("rcBox").remove();q("res").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
+  const n=getNote(SUR,i+1);q("noteShow").textContent=n?"📝 "+n:"";q("noteShow").classList.toggle("hide",!n);q("rcBox").remove();q("res").remove();q("audioMsg").textContent="";q("acn").classList.toggle("hide",!noteHTML(i)&&!tjUsed(i).size);
   c.querySelectorAll("audio,select,textarea,.acn>:not(summary)").forEach(x=>x.remove());c.querySelectorAll("details").forEach(x=>x.open=false);c.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));c.querySelectorAll("[id]").forEach(x=>{x.classList.add("i-"+x.id);x.removeAttribute("id")});return c.innerHTML}
 const ayMid=()=>{AYR.scrollLeft=AYW.offsetLeft-AYR.offsetLeft-(AYR.clientWidth-AYW.offsetWidth)/2};
 const ayKey=i=>[SUR,SCRIPT,COLOURS,LANG,TZON,$("rec").value,best[i],isBM(SUR,i+1),getNote(SUR,i+1),khBtn(gid(SUR,i+1),""),trText(i).join()].join("|");
@@ -5531,8 +5538,10 @@ function ayNear(){if(view!=="ayah"||!AY)return;const k=SUR+":"+cur,moved=k!==AYR
 /* the tag that stands beside every recite button and opens the sheet */
 const chkTag=k=>`<button type="button" class="chktag" data-chkx="${k}">🧪 Experimental <span aria-hidden="true">ⓘ</span></button>`;
 /* checker (model), passes and what "experimental" means; el = also right for a sheet that only shows the two choices */
-function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}
-function chkSheet(k){const el=csOpen("Recitation checker",`<div class="chkctl">${chkCtlHTML(k)}</div><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
+function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()));document.querySelectorAll(".pop").forEach(selPaint)}
+/* the two choices as rows of a settings card */
+const chkRows=()=>csRow("Checker",`<select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High accuracy</option></select>`,"High is slower: 83 MB, once")+csRow("How to check",`<select class="chkP" aria-label="How many passes the final check makes"><option value="1">Once, fast</option><option value="2">Twice, surer</option></select>`);
+function chkSheet(k){const el=csOpen("Recitation checker",csBox("",chkRows())+`<button type="button" class="lksec lkfull" data-chkre="${k}">↻ Check my last recording again</button><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
   chkVals(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
 /* many words marked wrong: more often the checker's hearing than the reciter, so offer the surer ways it has not used yet */
 function chkTip(k,bad,n){const one=chkPasses()===1,std=chkQ()==="std",box=document.querySelector(`[data-chktip="${k}"]`);if(!box)return;
@@ -5635,8 +5644,8 @@ $("home").querySelector(".lkhd .back").addEventListener("click",e=>{if(!$("home"
 function renderColItems(col){colPage(col);
   $("list").innerHTML=col.items.length?col.items.map(it=>it.g?colGroupHTML(col,it):colRowHTML(col,it)).join(""):`<li class="empty">This collection is empty. Tap “＋ Add”, or 📁 on an āyah.</li>`}
 /* confirm before anything is removed from a collection */
-function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0 0 12px">${msg}</p><div class="row2"><button data-ok class="danger">${okLabel}</button><button data-csx>${no}</button></div>`,id);
-  el.classList.add("ask");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
+function colAsk(title,msg,okLabel,fn,{id,no="Cancel"}={}){const el=csOpen(title,`<p style="margin:0">${msg}</p><div class="row2"><button data-csx>${no}</button><button data-ok class="danger">${okLabel}</button></div>`,id);
+  el.classList.add("ask","askq");el.querySelector("[data-ok]").addEventListener("click",()=>{el.remove();fn()})}
 function colRefresh(c){if(!colCur())return;renderColItems(c);$("colHead").innerHTML=colHeadHTML(c)}
 /* ⇄ Group: move an item into a group, out of it, or into a new group */
 function colMoveSheet(c,u){const f=colFind(c,u);if(!f)return;const groups=c.items.filter(x=>x.g&&x!==f.g);
@@ -5764,11 +5773,8 @@ function colBText(n){const k=COLS.filter(x=>x.s.includes(n)).length;return "＋ 
 $("intro").addEventListener("click",e=>{const n=+(location.hash.match(/surah-(\d+)/)||[])[1];if(n&&e.target.closest("#colB"))colAyahSheet(n)});
 /* ayah bookmark */
 $("bmB").addEventListener("click",()=>{const b=$("bmB");if(isBM(SUR,cur+1)&&getNote(SUR,cur+1)&&!sureTap(b,"Tap again — removes the note too"))return;toggleBM(SUR,cur+1);show(cur)});
-function openNote(){$("noteTx").value=getNote(SUR,cur+1);$("notePanel").classList.remove("hide");$("noteDel").style.display=getNote(SUR,cur+1)?"":"none";$("noteTx").focus()}
-$("noteB").addEventListener("click",()=>{$("notePanel").classList.contains("hide")?openNote():$("notePanel").classList.add("hide")});
-$("noteSave").addEventListener("click",()=>{setNote(SUR,cur+1,$("noteTx").value);show(cur)});
-$("noteDel").addEventListener("click",()=>{setNote(SUR,cur+1,"");show(cur)});
-$("noteCancel").addEventListener("click",()=>$("notePanel").classList.add("hide"));
+function openNote(){const a=cur+1;noteSheet(SURAHS[SUR-1][1]+" "+SUR+":"+a,getNote(SUR,a),t=>{setNote(SUR,a,t);show(cur)})}
+$("noteB").addEventListener("click",openNote);
 /* sections + go to */
 function goTo(){const v=parseInt($("goN").value,10);if(!v)return;const i=Math.min(AY.length,Math.max(1,v))-1;
   if(view==="full"){fullEnsure(i);const el=$("fa"+i);el&&el.scrollIntoView({behavior:"smooth",block:"center"})}else{show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}}
