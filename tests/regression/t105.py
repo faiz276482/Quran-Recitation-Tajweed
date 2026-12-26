@@ -41,7 +41,7 @@ with sync_playwright() as p:
     pg.fill("#saQ","103"); pg.wait_for_timeout(200)
     ok(pg.locator("#saList [data-sa='103']").count()>=1,"search by number")
     pg.fill("#saQ","zzzz"); pg.wait_for_timeout(200)
-    ok("No surah matches" in pg.inner_text("#saList"),"no match message")
+    ok("No sūrah matches" in pg.inner_text("#saList"),"no match message")
     pg.fill("#saQ","103"); pg.wait_for_timeout(200)
     # tapping a surah asks what to add: entire surah / āyah range / one āyah
     pg.click("#saList [data-sa='103']"); pg.wait_for_timeout(300)

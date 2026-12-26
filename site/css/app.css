@@ -925,5 +925,6 @@ body:has(.rbpill) .musbar{padding-left:calc(var(--bw) + 8px);box-sizing:border-b
 .muslgk{grid-template-columns:1fr 1fr;gap:0 10px}.muslgk span{padding:7px 2px;font-size:15px;line-height:1.25}
 .musfabs .acacts{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 .shd[open]>summary,.shd[open]>summary:active{transform:none!important;filter:none!important}   /* a pressed row is scaled, and a scaled box would hold the fixed backdrop */
+.csdone[hidden]{display:none!important}
 
 #loadMsg{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:600;box-shadow:0 6px 20px #0002}#loadMsg button{margin-left:8px}

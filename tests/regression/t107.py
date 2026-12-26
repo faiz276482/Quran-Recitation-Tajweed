@@ -38,7 +38,7 @@ with sync_playwright() as p:
     ok("✓ Saved on this phone" in pg.inner_text("[data-stg='chk']"),"checker shows ✓ saved (standard model + engine)")
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
-    pg.evaluate("document.getElementById('stKind').open=true"); ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts")
+    pg.evaluate("document.getElementById('stKind').open=true"); ok("2 items" in pg.inner_text("#stMine") and "3 items" in pg.inner_text("#stMine"),"your data: bookmark and history counts"); pg.evaluate("document.getElementById('stKind').open=false")
     mq=pg.inner_text("[data-stg='mosque']"); ok("Choose your place" in mq and pg.query_selector("[data-stg='mosque'] [data-stdl]") is None,"masjid list: no place chosen → a note, nothing to download")
     # rules every download group must follow — present AND future groups (owner's rule 2026-12-21, see the comment above ST_DL)
     for G in pg.evaluate("stTest.groups()"):
@@ -58,7 +58,7 @@ with sync_playwright() as p:
     pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='chk'] .stmsg\").textContent.includes('Deleted')")
     ok(sz("chk")=="3.0 MB" and pg.evaluate("caches.open('tajweed-v1').then(c=>c.match('https://local/wheel:xmltodict@1.0.6')).then(r=>!r)"),"✕ deleted only the Python engine")
     ok(pg.query_selector("[data-stg='chk'] [data-stdl]") is not None,"…and the checker now offers ⤓ Download again")
-    pg.evaluate("document.getElementById('stKind').open=true"); ok("Hadith search history" in pg.inner_text("#stMine") and "Qurʾān search history" in pg.inner_text("#stMine"),"your data: hadith and Qurʾān search history listed apart")
+    pg.evaluate("document.getElementById('stKind').open=true"); ok("Hadith search history" in pg.inner_text("#stMine") and "Qurʾān search history" in pg.inner_text("#stMine"),"your data: hadith and Qurʾān search history listed apart"); pg.evaluate("document.getElementById('stKind').open=false")
     pg.click("[data-stx='hss:qix']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stmsg\").textContent.includes('Deleted')")
     ok(sz("hss")=="5.0 MB" and pg.query_selector("[data-stg='hss'] [data-stdl]") is not None,"✕ Qurʾān search index deleted alone → smart search offers ⤓ Download again")
     # delete a whole group

@@ -29,9 +29,9 @@ with sync_playwright() as p:
 
     # --- history & virtues arrow
     ok(pg.evaluate("getComputedStyle(document.querySelector('summary.hist'),'::after').content")=='"▾"',"history toggle shows ▾ when closed")
-    pg.evaluate("document.getElementById('intro').open=true"); pg.click("summary.hist"); pg.wait_for_timeout(200)
+    pg.evaluate("document.getElementById('intro').open=true"); pg.wait_for_timeout(300)
     ok(pg.evaluate("getComputedStyle(document.querySelector('summary.hist'),'::after').content")=='"▴"',"…and ▴ when open")
-    ok(pg.evaluate("!!document.querySelector('#intro .sunp')"),"the Sunnah times stand under About this sūrah, which opens closed")
+    ok(pg.evaluate("!!document.querySelector('#intro .sunp')"),"the Sunnah times stand under About this sūrah, which opens closed"); pg.click("#intro .csx"); pg.wait_for_timeout(150)
 
     # --- full surah: bar, settings (notes row), action strip, note form stays in full view
     pg.click('#vt button[data-v="full"]'); pg.wait_for_timeout(2500)

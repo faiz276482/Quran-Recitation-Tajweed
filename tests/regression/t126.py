@@ -50,7 +50,7 @@ with sync_playwright() as p:
     ok(ls(g,"view")=="mus","the Muṣḥaf stays the chosen view")
     g.click("#musMean"); g.wait_for_timeout(1000); g.click("#vt [data-v=mus]"); g.wait_for_timeout(1500); ok(not g.query_selector("#rbPill"),"choosing the Muṣḥaf tab removes the pill")
     # big jump
-    g.evaluate("location.hash='#surah-36-1'"); g.wait_for_timeout(2500); g.click("#musKh button"); g.wait_for_timeout(200); ok("Count all of it" in g.inner_text("#csSheet"),"a big jump asks first"); g.click("#csSheet .csx"); ok(ls(g,"khatm")["g"]==27,"…and changes nothing when closed")
+    g.evaluate("location.hash='#surah-36-1'"); g.wait_for_timeout(2500); g.click("#musKh button"); g.wait_for_timeout(200); ok("Count all of it" in g.inner_text("#csSheet"),"a big jump asks first"); g.click("#csSheet .row2 [data-csx]"); ok(ls(g,"khatm")["g"]==27,"…and changes nothing when closed")
     # missed days are shared; date passed
     day(g,"2027-01-14"); t=g.inner_text("#khBody"); ok("behind the first plan" in t and "20 days left" in t,"10 days later: behind, 20 days left"); L=g.inner_text("#khToday p"); ok("of 30" in L or "of 31" in L,"bigger part: "+L)
     g.evaluate("location.hash='#home'"); g.wait_for_timeout(300); g.screenshot(path="/tmp/kh-home.png"); day(g,"2027-01-14"); g.screenshot(path="/tmp/kh-page.png",full_page=True)
