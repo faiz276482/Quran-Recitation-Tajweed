@@ -3419,7 +3419,12 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
    Anything the user has not seen yet (added by an update) goes LAST in their own arrangement; if they never rearranged anything, the markup order is used. — */
 const HM_SEC={today:"☀️ Date, Hijri date and weather",prayers:"🕌 Today’s prayers",khatm:"▶️ Continue reading and khatm",banner:"🌙 Ramaḍān and ʿĪd banner",offline:"📥 Use offline",install:"📲 Install the app",share:"📤 Share this app",report:"🐞 Report an issue",coffee:"💚 Buy me a coffee",backup:"💾 Backup",storage:"🗄️ Storage and data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
-function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
+/* The four guide tiles became one (15.0.0): in a layout saved before that (also in an old backup) it takes the place of the first of them, and is hidden if they all were. */
+const HM_GD=["t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah"],HM_GDN="t:#dua-s-guides";
+function hmGuides(C){const old=k=>HM_GD.includes(k);if(!C.o.some(old)&&!C.h.some(old))return C;
+  const at=C.o.includes(HM_GDN)?-1:C.o.findIndex(old),off=C.h.some(old)&&HM_GD.every(k=>C.h.includes(k)||(C.o.length&&!C.o.includes(k)));
+  return {o:C.o.map((k,i)=>i===at?HM_GDN:k).filter(k=>!old(k)),h:C.h.filter(k=>!old(k)).concat(off&&!C.h.includes(HM_GDN)?[HM_GDN]:[])}}
+function hmCfg(){const c=store.get("home-cfg")||{};return hmGuides({o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]})}
 function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};
   /* keys the user has not placed yet: a new TILE goes right after their last tile, a new block goes right below the tiles (after the last tile) */
   miss.filter(k=>k[0]==="t").forEach(k=>{const at=last();o.splice(at>=0?at+1:o.length,0,k)});
@@ -3443,7 +3448,7 @@ function hmSeenInit(all){let S=store.get("home-seen");
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
-    if(later.length){const C=hmCfg(),was=all.filter(k=>!later.includes(k)),o=C.o.filter(k=>was.includes(k));
+    if(later.length){const C=hmCfg(),o=C.o.filter(k=>all.includes(k)),was=all.filter(k=>!later.includes(k)||o.includes(k));
       /* never rearranged (no saved order, or one equal to the built-in order, and nothing hidden): new items take their built-in place; otherwise they go after the user's last tile */
       if(!C.h.length&&(!o.length||o.join()===was.join()))store.set("home-cfg",null);else store.set("home-cfg",{o:hmOrder(o.length?o:was,all),h:C.h})}}
   store.set("home-seen",S);return S}
