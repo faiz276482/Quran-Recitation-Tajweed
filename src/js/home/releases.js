@@ -2,7 +2,7 @@
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"15.0.0",d:"2026-12-27",pr:51,t:"📚 Guides as cards, and four new guides",i:[
+ {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",i:[
   "Every guide now opens as cards: chapter, then its topics, then one swipe card for each. Prefer the old list? Tap List at the top. The app remembers your choice.",
   "The app remembers where you stopped, and marks what you have read.",
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
