@@ -1,0 +1,59 @@
+/* HOME: grid of tiles (.mt) and full-width blocks (data-hs), its widgets, ⚙ sheet, drag mode and What's new. Shared pieces: look.css */
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:600px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mgrid>a.mt{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-content:center;min-height:66px;padding:9px 10px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.mgrid>a.mt:active{transform:scale(.97)}.mgrid>a.mt .mi{grid-row:1/3;align-self:center;width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:22px;line-height:1}
+.mgrid>a.mt b{align-self:end;font-size:16px;line-height:1.2}.mgrid>a.mt small{font-size:14px;line-height:1.25;color:var(--mute)}
+#hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmInstall:not(:has(>:not([hidden]))){display:none}.hmx{display:none!important}
+.hmver{min-height:44px;height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--acc);font-size:14px;font-weight:700;white-space:nowrap}.hmver.new{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+#hmGrid :is(.ramban,.pwcard){margin:0}#menuView .lkhd h1{font-size:clamp(17px,5.3vw,24px);white-space:nowrap}
+.homefoot{margin:16px 0 8px;text-align:center;font-size:15px;color:var(--mute)}.homefoot a{color:var(--acc);font-weight:600}
+/* folded cards: Use offline, Backup */
+.hmfold>div{padding:4px 16px 14px;border-top:1px solid var(--line)}.hmfold.offnew>summary small::after{content:" · update available";color:#d97706;font-weight:700}
+/* Ramaḍān / ʿĪd banner */
+.ramban{display:flex;align-items:center;gap:14px;margin:12px 0;padding:12px 16px 12px 14px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(100deg,var(--tint),var(--card));text-decoration:none;color:var(--ink)}
+.ramban::after{content:"";flex:none;width:9px;height:9px;border:solid;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.ramban .rbn{flex:none;min-width:56px;height:56px;padding:0 6px;border-radius:28px;display:grid;place-items:center;background:var(--acc);color:var(--accInk);font-size:26px;font-weight:700}
+.ramban>span:nth-child(2){flex:1}.ramban b{display:block;font-size:17px;line-height:1.25}.ramban small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+/* date, Hijri date, weather */
+.tdcard{display:flex;align-items:center;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card)}.tdl{flex:1;min-width:0}
+.tdn{display:flex;align-items:center;gap:4px;margin:-6px 0 -2px;font-size:19px}.tdloc{width:44px;height:40px;min-height:0;border:0;background:none;color:var(--acc);display:grid;place-items:center;padding:0}
+.tdlink{display:block;color:inherit;text-decoration:none}.tdd{font-weight:600;line-height:1.35}.tdh{font-size:15px;color:var(--mute)}.tdh [lang=ar]{display:block;text-align:left;font:19px/1.8 Amiri,"Amiri Quran",serif}
+.tdw{flex:none;text-align:center;color:var(--mute);font-size:15px;max-width:38%}.tdw i{display:block;font-style:normal;font-size:27px;line-height:1.2}.tdt{display:block;font-size:25px;line-height:1.15;color:var(--ink)}
+.tdask{display:grid;gap:12px;padding:14px 16px}.tdask>div:first-child{display:flex;align-items:center;gap:12px;line-height:1.35}.tdask b{display:block;font-size:18px}
+/* today's prayers: card, circles (Home .pwg = green, Attendance = plain); .pwbar and .pwf are used by other plans too */
+.pwcard{padding:12px 14px;border:1px solid var(--line);border-radius:22px;background:var(--card);margin:8px 0}.pwcard>.pwh{padding:0 4px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pwsr{font-size:14px;color:var(--mute)}
+.pwrow{display:flex;justify-content:space-between;gap:4px}
+.pwc{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:0;background:none;border:0;color:var(--ink);padding:2px 0;font:inherit;touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pwr{width:40px;height:40px;border-radius:50%;border:2px solid var(--edge);display:grid;place-items:center;font-size:17px;line-height:1}.pwc b{font-size:14px;font-weight:600;line-height:1.2}.pwc small{font-size:13px;line-height:1.1;white-space:nowrap}
+.pwc.open .pwr{border-color:var(--acc)}.pwc.lock .pwr{border-style:dashed;opacity:.6}.pwc.done .pwr{background:var(--acc);border-color:var(--acc);color:var(--accInk);font-weight:700}
+.pwc.qada .pwr{background:#d99a2b;border-color:#d99a2b;color:#2a1c00;font-weight:700}.pwc.exc .pwr{background:#b0628d;border-color:#b0628d;color:#fff;font-weight:700}.pwc.cur .pwr{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent)}
+.pwbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:9px 4px 6px}.pwbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.pwf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px;font-size:14px}.pwhist{color:var(--acc);font-weight:700;min-height:40px;display:flex;align-items:center}.pwm{margin:4px 4px 0;font-size:13px}.pwm:empty{display:none}
+.pwg{background:var(--acc);border-color:var(--acc);border-radius:24px;color:var(--accInk);padding:14px 14px 10px;--ink:var(--accInk)}.pwg>.pwh{align-items:flex-end}.pwg .pwh small{display:block;font-size:15px}.pwg .pwh span b{font-size:24px;line-height:1.15}
+.pwg .pwr{border-color:currentColor!important}.pwg .pwc.done .pwr{background:var(--accInk);color:var(--acc)}.pwg .pwbar{background:color-mix(in srgb,var(--accInk) 25%,transparent)}.pwg .pwbar i{background:var(--accInk)}.pwg .pwhist,.pwg .pwsr{color:inherit}
+/* continue reading, khatm, hifz */
+.khcard .pwbar{margin:2px 14px 0}.khcard .pwf{padding:0 14px 4px}
+/* ⚙ Home screen sheet */
+.hmsheet .hmbox,.hmbox{width:100%;max-width:560px;max-height:90vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:28px 28px 0 0;padding:0 16px max(18px,env(safe-area-inset-bottom))}
+.hmhd{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 0 10px}.hmhd b{font:700 23px/1.25 Amiri,serif}
+.hmloc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:22px;background:var(--card)}.hmloc span:not(.lki){flex:1;min-width:0;line-height:1.3}
+#hmTiles{width:100%;margin:12px 0 0}.hmbox .hmn{margin:8px 4px;color:var(--mute);font-size:15px;line-height:1.4}.hmbox .hmn:empty{display:none}
+.hmlist{list-style:none;margin:0 0 10px;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
+.hmlist li{display:flex;align-items:center;gap:4px;min-height:54px;padding:4px 12px 4px 6px;background:var(--card)}.hmlist li+li{border-top:1px solid var(--line)}.hmlist li.hmdrag{box-shadow:var(--shade);position:relative;z-index:1}
+.hmlist .hmh{flex:none;touch-action:none;cursor:grab;color:var(--mute);width:34px;height:44px;display:grid;place-items:center;user-select:none}
+.hmlist label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;line-height:1.25;min-height:44px;cursor:pointer}.hmlist label span{flex:1}.hmlist li.hmoff label span{opacity:.5}.hmlist label input{order:3}
+.hmlist .hmu,.hmlist .hmd{flex:none;width:34px;height:44px;min-height:0;border:0;background:none;color:var(--mute);padding:0;display:grid;place-items:center}.hmlist li>label{order:1}.hmlist li>.hmu{order:2}.hmlist li>.hmd{order:3}
+#hmReset{display:block;margin:4px auto 0;border:0;background:none;color:var(--mute);text-decoration:underline;font-size:15px}
+/* 📣 What's new */
+.rlhow{color:var(--mute);margin:0 4px 10px;font-size:15px}.rlv{border:1px solid var(--line);border-radius:22px;margin:0 0 10px;background:var(--card);padding:0 16px}.rlv.new{border:2px solid var(--acc)}
+.rlv summary{cursor:pointer;padding:12px 0}.rlv h3{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:16px;vertical-align:top;width:calc(100% - 24px)}.rlv h3 small{font-weight:400;color:var(--mute)}.rlv summary p{margin:2px 0 0;font-weight:600;line-height:1.35}
+.rlv ul{margin:0;padding:0 0 12px 18px}.rlv li{margin:0 0 7px;line-height:1.45}
+/* NEW tags; drag mode: blocks shrink to a row so that everything is easy to move */
+#hmGrid>.hmnw{position:relative;overflow:visible}#hmGrid>.hmnw::before{content:"NEW";position:absolute;top:-8px;right:10px;z-index:3;pointer-events:none;font-size:12px;font-weight:700;line-height:1;padding:4px 8px;border-radius:999px;background:var(--acc);color:var(--accInk);box-shadow:0 0 0 2px var(--bg)}
+.hmbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -16px 12px;padding:12px 16px;background:var(--acc);color:var(--accInk);line-height:1.35}.hmbar button{flex:none;border:0;border-radius:999px;background:var(--bg);color:var(--acc);font-weight:700}.hmbar small{display:block;font-size:14px}
+#menuView.hmedit .lkhd{display:none}#menuView.hmedit .mgrid>*,#menuView.hmedit .mgrid>* *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#menuView.hmedit .mgrid>*{position:relative}
+#menuView.hmedit .mgrid>a.mt{touch-action:none;outline:1.5px dashed var(--acc);outline-offset:-1px;padding-right:44px;grid-template-columns:32px minmax(0,1fr);column-gap:8px}#menuView.hmedit .mgrid>a.mt .mi{width:32px;height:32px;font-size:18px}#menuView.hmedit .mgrid>a.mt b{font-size:15px}#menuView.hmedit .mgrid>a.mt small{display:none}#menuView.hmedit .mgrid>a.mt b{align-self:center;grid-row:1/3}
+#menuView.hmedit .mgrid>:not(.mt){height:54px;min-height:0;overflow:hidden;border-radius:22px;padding:0;border:0}
+#menuView.hmedit .mgrid>.hmx{display:block!important;opacity:.5}#menuView.hmedit .mgrid>a.mt.hmx{display:grid!important}#menuView.hmedit .mgrid>.hmdrag{opacity:.95;z-index:5;box-shadow:var(--shade);will-change:transform}#menuView.hmedit .mgrid>.settle{z-index:5}
+.hmov{position:absolute;inset:0;z-index:5;touch-action:none;border-radius:22px;background:var(--card);border:1.5px dashed var(--acc);display:flex;align-items:center;gap:10px;padding:0 50px 0 14px;font-weight:600;cursor:grab;color:var(--ink)}
+.hmtg{z-index:6;position:absolute;top:calc(50% - 17px);right:6px;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:0;background:var(--tint);color:var(--acc);font-size:16px;line-height:1;display:grid;place-items:center}

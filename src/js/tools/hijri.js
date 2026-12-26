@@ -53,7 +53,7 @@ function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFu
     <label class="small">Year (AH)<input id="hjHy" type="number" inputmode="numeric" min="1300" max="1600" value="${H.y||1448}"></label></div></div>
    <button class="play" id="hjGo" style="margin-top:10px;width:100%">⇄ Convert</button><div id="hjRes" aria-live="polite" style="margin-top:10px"></div></div>
   <div class="panel">${HJ_NOTE}${hjAdjHTML("hjAdj")}</div>
-  <a class="givebn nzmore" href="#ramadan-calendar"><span class="gvcup" aria-hidden="true">🌙</span><span><b>Ramaḍān calendar</b><small>Suḥūr and iftār times for each day</small></span><span aria-hidden="true">→</span></a>`;
+  ${lkRow({h:"#ramadan-calendar",e:"🌙",t:"Ramaḍān calendar",s:"Suḥūr and iftār times for each day",cls:"lkc"})}`;
   let mode="g";const run=()=>{const R=$("hjRes");
     if(mode==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=`<div class="panel">${hjCard(new Date(y,m-1,d,12))}</div>`}
     else{const y=+$("hjHy").value,m=+$("hjHm").value,d=+$("hjHd").value,g=hjToG(y,m,d);
@@ -74,12 +74,12 @@ function occasion(){if(!nzPlace())return null;const p=hjOf(nzDay(0));
   if(p.m===12&&p.d>=10&&p.d<=13)return {k:"adha",d:p.d,y:p.y};
   return null}
 function ramBanHTML(){const O=occasion();
-  if(O){const bd=(n,h,sm,href)=>`<a class="ramban" href="${href}"><span class="rbn">${n}</span><span><b>${h}</b><small>${escH(sm)}</small></span><span aria-hidden="true">→</span></a>`;
+  if(O){const bd=(n,h,sm,href)=>`<a class="ramban" href="${href}"><span class="rbn">${n}</span><span><b>${h}</b><small>${escH(sm)}</small></span></a>`;
     if(O.k==="fitr")return bd("🌙","ʿĪd Mubārak — ʿĪd al-Fiṭr "+O.y+" AH","Companions’ greeting: Taqabbala llāhu minnā wa minkum (Companions’ practice; Ibn Ḥajar, Fatḥ al-Bārī, ḥasan chain). Tap for the ʿĪd guide.","#dua-s-ramguide");
     if(O.k==="adha")return bd("🐑",O.d===10?"ʿĪd al-Aḍḥā Mubārak (Bakrīd) "+O.y+" AH":"ʿĪd al-Aḍḥā Mubārak — day "+(O.d-10)+" of the days of tashrīq",O.d===10?"Companions’ greeting: Taqabbala llāhu minnā wa minkum (Companions’ practice). Tap for qurbānī and ʿĪd.":"“The days of Tashrīq are days of eating and drinking” (Muslim 1141). Tap for qurbānī and ʿĪd.","#dua-s-ramguide");
     return bd(O.d,O.d===9?"Day of ʿArafah — 9 Dhū l-Ḥijjah "+O.y+" AH":"First ten days of Dhū l-Ḥijjah — day "+O.d,"“No good deeds done on other days are superior to those done on these days” (al-Bukhārī 969). Tap for qurbānī and ʿĪd.","#dua-s-ramguide")}
   const R=ramInfo();if(!R)return "";const dn=R.dn,big=dn>0?dn:1-dn,
     head=dn>1?`days until Ramaḍān ${R.y} AH`:dn===1?`day until Ramaḍān ${R.y} AH — it starts tomorrow`:`Ramaḍān Mubārak — day ${1-dn} of ${R.len} · ${R.y} AH`,
-    sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · tap for suḥūr and iftār times`:"Tap for suḥūr and iftār times";
-  return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span><span aria-hidden="true">→</span></a>`}
+    sub=dn>0?`Expected ${R.first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long"})} · suḥūr and iftār times`:"Tap for suḥūr and iftār times";
+  return `<a class="ramban" href="#ramadan-calendar"><span class="rbn">${big}</span><span><b>${head}</b><small>${escH(sub)}</small></span></a>`}
 function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();homeApply();try{homeWidgets()}catch(e){}setTimeout(ntAsk,2500)}

@@ -174,6 +174,6 @@ document.addEventListener("click",async e=>{const t=e.target.closest&&e.target.c
 /* the “Don't keep downloads” switch was removed: clear what a phone that tried it still has */
 try{localStorage.removeItem("st-nocache");caches.delete("cfg-v1")}catch(e){}
 /* home banner: how much the app uses on this phone */
-async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navigator.storage.estimate();if(q&&q.usage)e.textContent=`${stMB(q.usage)} used on this phone · downloaded models, saved hadith, bookmarks, backup and reset.`}catch(x){}}
+async function stBanner(){const e=$("stBnS");if(!e)return;try{const q=await navigator.storage.estimate();if(q&&q.usage)e.textContent=`${stMB(q.usage)} used on this phone`}catch(x){}}
 addEventListener("hashchange",()=>{if(!location.hash||location.hash==="#home")stBanner()});stBanner();
 

@@ -90,4 +90,4 @@ document.addEventListener("toggle",async e=>{const d=e.target;if(!(d.classList&&
 function hssOffHTML(){const pwa=typeof isPWA==="function"&&isPWA();
   return `<p class="panel small hdwarn" id="hssOff">📶 You are offline, and some of these hadith aren’t saved on this phone. Connect to the internet to read them${pwa?`, or save the hadith for offline use once: <a class="reflink hssoffgo" href="#home">📥 Save hadith offline (home page)</a>`:" — saving hadith for offline use needs the installed app (Add to Home screen)."}</p>`}
 document.addEventListener("click",e=>{if(!(e.target.closest&&e.target.closest("a.hssoffgo")))return;
-  let n=0;const go=()=>{const c=$("offl"),d=$("offD");if(location.hash==="#home"&&c&&!c.classList.contains("hide")){if(d)d.open=true;c.scrollIntoView({block:"center"});return}if(++n<15)setTimeout(go,100)};setTimeout(go,60)});
+  let n=0;const go=()=>{const c=$("offl"),d=$("offD");if(location.hash==="#home"&&c&&!c.classList.contains("hide")){c.open=true;if(d)d.open=true;c.scrollIntoView({block:"center"});return}if(++n<15)setTimeout(go,100)};setTimeout(go,60)});

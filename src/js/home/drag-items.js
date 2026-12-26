@@ -5,12 +5,12 @@ function hmGridSave(){const g=$("hmGrid"),C=hmCfg(),ks=[],hs=[];[...g.children].
 function hmEdit(on){const mv=$("menuView"),g=$("hmGrid");if(!mv||!g)return;HMED.on=on;mv.classList.toggle("hmedit",on);
   const old=$("hmBar");if(old)old.remove();mv.querySelectorAll(".hmtg,.hmov").forEach(x=>x.remove());
   if(!on){document.removeEventListener("keydown",hmEsc);return}
-  const bar=document.createElement("div");bar.className="hmbar";bar.id="hmBar";bar.innerHTML=`<span>Drag any tile, banner or widget to move it · ✕ hides it, ＋ shows it again</span><button type="button" id="hmEdDone">Done</button>`;
+  const bar=document.createElement("div");bar.className="hmbar";bar.id="hmBar";bar.innerHTML=`<span><b>Hold and drag to move</b><small>✕ hides it, ＋ brings it back</small></span><button type="button" id="hmEdDone">Done</button>`;
   mv.insertBefore(bar,g);const {M}=hmItems();
   [...g.children].forEach(e=>{const k=hmKey(e);if(!k)return;
     const inert=e.matches(":empty,.hide,[hidden]")||(e.id==="hmInstall"&&![...e.children].some(c=>!c.hidden));if(inert)return;
-    if(!e.classList.contains("mt")){const o=document.createElement("span");o.className="hmov";o.textContent=M[k]?M[k].l:k;e.appendChild(o)}
-    const t=document.createElement("button");t.type="button";t.className="hmtg";t.setAttribute("aria-label","Hide or show this item");t.textContent=e.classList.contains("hmx")?"＋":"✕";e.appendChild(t)});
+    if(!e.classList.contains("mt")){const o=document.createElement("span");o.className="hmov";o.innerHTML=icn("grip",18,3)+`<span>${escH(M[k]?M[k].l:k)}</span>`;(e.querySelector(":scope>summary")||e).appendChild(o)}
+    const t=document.createElement("button");t.type="button";t.className="hmtg";t.setAttribute("aria-label","Hide or show this item");t.textContent=e.classList.contains("hmx")?"＋":"✕";(e.querySelector(":scope>summary")||e).appendChild(t)});
   document.addEventListener("keydown",hmEsc);bar.scrollIntoView({block:"start",behavior:"smooth"})}
 function hmEsc(e){if(e.key==="Escape")hmEdit(false)}
 document.addEventListener("click",e=>{const T=e.target&&e.target.closest?e.target:null;if(!T)return;
@@ -19,7 +19,7 @@ document.addEventListener("click",e=>{const T=e.target&&e.target.closest?e.targe
   if(T.closest("#hmTiles")){const sh=$("hmSheet");if(sh)sh.remove();hmEdit(true);return}
   if(!HMED.on){const it=T.closest("#hmGrid>.hmnw");if(it)hmMarkSeen(it);return}
   const tg=T.closest(".hmtg");
-  if(tg){e.preventDefault();e.stopPropagation();const a=tg.parentNode;a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmGridSave();return}
+  if(tg){e.preventDefault();e.stopPropagation();const a=tg.closest("#hmGrid>*");a.classList.toggle("hmx");tg.textContent=a.classList.contains("hmx")?"＋":"✕";hmGridSave();return}
   if(T.closest("#hmGrid>*")){e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener("pointerdown",e=>{if(!HMED.on||!e.target.closest||e.target.closest(".hmtg"))return;const it=e.target.closest("#hmGrid>*");if(!it)return;
   {const r0=it.getBoundingClientRect();HMED.g=[e.clientX-r0.left,e.clientY-r0.top]}HMED.drag=it;dragOn(true);it.classList.add("hmdrag");dragFollow(it,e,HMED.g,1.06);try{it.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});

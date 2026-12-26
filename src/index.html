@@ -54,35 +54,37 @@
 <div class="wrap">
 
 <style>
+{{include css/look.css}}
 {{include css/menu.css}}
+{{include css/home.css}}
 {{include css/khatm.css}}
 {{include css/planner.css}}
 {{include css/netlify-badge.css}}
 </style>
 <section id="menuView" class="hide">
-  <div class="top"><div><h1>Quran Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><div class="hmtr"><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div></div>
+  <div class="lkhd"><div><h1>Quran Tajweed Reader</h1><p class="sub">Read, listen and learn</p></div><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="lkic" id="hmCfg" aria-label="Home screen settings" title="Home screen settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M10.13 5.26L10.38 2.54L13.62 2.54L13.87 5.26L15.45 5.91L17.55 4.17L19.83 6.45L18.09 8.55L18.74 10.13L21.46 10.38L21.46 13.62L18.74 13.87L18.09 15.45L19.83 17.55L17.55 19.83L15.45 18.09L13.87 18.74L13.62 21.46L10.38 21.46L10.13 18.74L8.55 18.09L6.45 19.83L4.17 17.55L5.91 15.45L5.26 13.87L2.54 13.62L2.54 10.38L5.26 10.13L5.91 8.55L4.17 6.45L6.45 4.17L8.55 5.91z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="mgrid" id="hmGrid" role="navigation" aria-label="Main menu">
   <div id="ramBanBox" data-hs="banner"></div>
   <div id="tdBox" data-hs="today"></div>
   <div id="pwBox" data-hs="prayers"></div>
   <div id="khBox" data-hs="khatm"></div>
-    <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
-    <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>Books &amp; darjah</small></a>
-    <a class="mt" href="#bookmarks"><span class="mi">★</span><b>Bookmarks</b><small id="mBmN">Quran &amp; hadith</small></a>
-    <a class="mt" href="#qibla"><span class="mi">🧭</span><b>Qibla</b><small>Compass to the Kaʿbah</small></a>
+    <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen</small></a>
+    <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>With gradings</small></a>
+    <a class="mt" href="#bookmarks"><span class="mi">🔖</span><b>Bookmarks</b><small id="mBmN">What you saved</small></a>
+    <a class="mt" href="#qibla"><span class="mi">🧭</span><b>Qibla</b><small>Kaʿbah compass</small></a>
     <a class="mt" href="#mosque-finder"><span class="mi" data-em="📍"><svg class="mfi" viewBox="0 0 32 32" aria-hidden="true"><path fill="#17855c" d="M16 1C9.4 1 4 6.3 4 12.9 4 21.3 16 31 16 31s12-9.7 12-18.1C28 6.3 22.6 1 16 1z"/><circle cx="16" cy="12.8" r="9.3" fill="#fffdf6"/><path fill="#17855c" d="M8.6 9.2l1-1.7 1 1.7V18h-2zM21.4 9.2l1-1.7 1 1.7V18h-2zM11.6 18v-4.2h8.8V18h-3v-1.6a1.4 1.4 0 0 0-2.8 0V18zM12 13c-.5-3.200 2.700-3.700 4-6 1.300 2.300 4.500 2.800 4 6z"/><circle cx="16" cy="6" r=".9" fill="#d9a520"/></svg></span><b>Mosque Finder</b><small>Masjids near you</small></a>
     <a class="mt" href="#namaz"><span class="mi">🕌</span><b>Namaz</b><small id="mNz">Prayer times</small></a>
     <a class="mt" href="#planner"><span class="mi">🗓️</span><b>Deen &amp; Duniya</b><small>Plan by namaz</small></a>
     <a class="mt" href="#zakat"><span class="mi">🪙</span><b>Zakat</b><small>Calculator</small></a>
-    <a class="mt" href="#dua"><span class="mi">🤲</span><b>Duʿāʾ &amp; Dhikr</b><small>Morning, evening, salah…</small></a>
-    <a class="mt" href="#tasbih"><span class="mi">📿</span><b>Tasbīḥ</b><small>Counter · dhikr</small></a>
+    <a class="mt" href="#dua"><span class="mi">🤲</span><b>Duʿāʾ &amp; Dhikr</b><small>Day and night</small></a>
+    <a class="mt" href="#tasbih"><span class="mi">📿</span><b>Tasbīḥ</b><small>Counter</small></a>
     <a class="mt" href="#hijri"><span class="mi">📅</span><b>Hijri calendar</b><small>Convert dates</small></a>
-    <a class="mt" href="#dua-s-pillars"><span class="mi">🏛️</span><b>Pillars of Islam</b><small>Five pillars · evidence</small></a>
-    <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step-by-step guide</small></a>
-    <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
+    <a class="mt" href="#dua-s-pillars"><span class="mi">🏛️</span><b>Pillars of Islam</b><small>With evidence</small></a>
+    <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step by step</small></a>
+    <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting, qurbānī</small></a>
     <a class="mt" href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
-  <a class="givebn stbn" data-hs="storage" href="#storage"><span class="gvcup" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">Downloaded models, saved hadith, bookmarks, backup and reset — free up space on this phone.</small></span><span aria-hidden="true">→</span></a>
-  <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
+  <a class="lkr lkc" data-hs="storage" href="#storage"><span class="lki" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">What the app keeps on this phone</small></span></a>
+  <details class="hmfold lkbox hide" id="offl" data-hs="offline"><summary class="lkr"><span class="lki" aria-hidden="true">📥</span><span><b>Use offline</b><small>Quran and duʿāʾ are saved; hadith if you want</small></span></summary><div>
     <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
     <p class="small" id="offS"><span class="spin" aria-hidden="true"></span><span class="ldt">Checking what is saved on this phone…</span></p>
     <div class="dlbar hide" id="offBar"><i></i></div>
@@ -91,22 +93,21 @@
       <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="offUr"> Also save the Urdu translation (about 40 MB more)</label>
       <div class="row" style="gap:8px;margin-top:6px"><button id="offH" type="button">Save hadith for offline</button><button id="offRS" type="button" class="hide">↻ Resync hadith</button><button id="offStop" type="button" class="hide">■ Stop</button><button id="offX" type="button" class="hide">Remove saved hadith</button></div>
     </details>
-    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker.</p></div>
-  <div id="hmInstall" data-hs="install"><button id="installBtn" class="givebn nzmore" hidden onclick="installApp()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📲</span><span><b>Install the app</b><small>Add Quran Tajweed Reader to your home screen — opens full screen and works offline.</small></span><span aria-hidden="true">→</span></button>
+    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker.</p></div></details>
+  <div id="hmInstall" data-hs="install"><button class="lkr lkc" type="button" id="installBtn" hidden onclick="installApp()"><span class="lki" aria-hidden="true">📲</span><span><b>Install the app</b><small>Full screen, and works offline</small></span></button>
   <p id="iosInstall" class="small" hidden style="text-align:center">📲 To install on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p></div>
-  <button id="shareApp" data-hs="share" class="givebn nzmore" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📤</span><span><b>Share this app</b><small>Send Quran Tajweed Reader to family and friends — every share of good is ṣadaqah.</small></span><span aria-hidden="true">→</span></button>
-  <a class="givebn" data-hs="report" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="gvcup" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Found a mistake or a bug? Tell us on GitHub so it can be fixed.</small></span><span aria-hidden="true">→</span></a>
-  <a class="givebn" data-hs="coffee" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>
-  <div class="panel" id="backup" data-hs="backup">
-    <b>Backup &amp; move to another device</b>
+  <button class="lkr lkc" type="button" id="shareApp" data-hs="share"><span class="lki" aria-hidden="true">📤</span><span><b>Share this app</b><small>Every share of good is ṣadaqah</small></span></button>
+  <a class="lkr lkc" data-hs="report" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="lki" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Tell us of a mistake or a bug, on GitHub</small></span></a>
+  <a class="lkr lkc" data-hs="coffee" href="#dua-s-give"><span class="lki" aria-hidden="true">💚</span><span><b>Buy me a coffee?</b><small>Give your ṣadaqah and zakāh to the needy instead</small></span></a>
+  <details class="hmfold lkbox" id="backup" data-hs="backup"><summary class="lkr"><span class="lki" aria-hidden="true">💾</span><span><b>Backup</b><small>Save your data, or move to another phone</small></span></summary><div>
     <p class="small bkinfo" style="margin:4px 0 10px" id="bkInfo"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" data-bk="export" style="min-width:0">⤓ Export my data</button><button id="bkImport" data-bk="import">⤒ Import from file</button><button id="bkCopy" data-bk="copy">Copy as text</button></div>
     <input type="file" id="bkFile" accept="application/json,.json" hidden>
     <p class="small bkmsg" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p>
-  </div>
+  </div></details>
 </div>
   <p class="small homeabout">Quran Tajweed Reader is a free app to read the whole Quran with colour-coded tajweed, transliteration and English &amp; Urdu meaning, with qari audio and a recite-from-memory check — plus authentic hadith with gradings, duʿāʾ &amp; dhikr, the Namaz method and prayer times, Qibla, a Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah. Works offline, no ads, no account.</p>
-  <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a> · <a href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener">Report an issue</a></footer>
+  <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a></footer>
 </section>
 <section id="bmView" class="hide">
   <a class="back" href="#home">← Home</a>
@@ -125,7 +126,7 @@
 <section id="home">
   <a class="back" href="#home">← Home</a>
   <div class="top"><div><h1>Quran</h1><p class="sub">Read, listen and recite the Quran with tajweed feedback</p></div></div>
-  <p class="disc"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a></p>
+{{include html/teacher-notice.html}}
   <div class="vt" id="hm" role="group" aria-label="Browse by" style="margin:0 0 10px"><button data-h="surah" aria-pressed="true">Surahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
   <input class="search" id="q" type="search" placeholder="Search surah — name, meaning or number" aria-label="Search surahs" autocomplete="off">
   <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li><li class="on"><a href="#hifz-plan"><span class="badge">🧠</span><span class="nm"><b>Hifz revision plan</b><span>What to revise today, and the words you got wrong</span></span></a></li></ul>
@@ -197,7 +198,7 @@
    <li><b>Shamela grade checks:</b> <a href='https://shamela.ws/' target='_blank' rel='noopener'>al-Maktaba ash-Shamela</a> (shamela.ws; its robots.txt welcomes crawlers) hosts al-Albānī’s own grading books: Ṣaḥīḥ and Ḍaʿīf Sunan an-Nasāʾī, Ṣaḥīḥ and Ḍaʿīf Sunan Abī Dāwūd, Ḍaʿīf Sunan at-Tirmidhī. To settle disputed gradings the app’s maintainers searched them by program (by the hadith’s own wording, one request a second) and read each hit page; only the grade and the book name are kept — no text from those books is bundled. Used for an-Nasāʾī, Abū Dāwūd and at-Tirmidhī, and for Tamām al-Minnah (page 140) Ṣaḥīḥ at-Targhīb wa-t-Tarhīb (nos. 2285, 1580), al-Silsilah aṣ-Ṣaḥīḥah (3595), al-Silsilah aḍ-Ḍaʿīfah (vol. 13), Ṣaḥīḥ al-Jāmiʿ (5988), Irwāʾ al-Ghalīl (1389) and Tarājuʿāt al-Albānī, read for Ibn Mājah 694, 2430, 2611, 2698 and at-Tirmidhī 2860, 3601, 3679.</li>
    <li><b>Ibn Mājah grade checks:</b> an Arabic edition of Sunan Ibn Mājah that prints al-Albānī’s ruling before each hadith, on <a href='https://archive.org/details/sunan-ibn-majah_202202' target='_blank' rel='noopener'>archive.org (item sunan-ibn-majah_202202)</a>; the uploader’s licence is CC BY-NC-ND 4.0. Its pages were read as images (the scan’s text is too noisy) and each hadith was identified by its chain and wording against hadith-api before its printed ruling was used. Only the grade is kept — nothing from the book is bundled; used for 14 Ibn Mājah hadith (and to show al-Albānī’s grade on 2 more where hadith-api has none).</li>
    <li><b>an-Nasāʾī grade checks (second edition):</b> the same uploader’s Arabic edition of Sunan an-Nasāʾī that prints al-Albānī’s ruling before each hadith, on <a href='https://archive.org/details/sunan-nasai_202202' target='_blank' rel='noopener'>archive.org (item sunan-nasai_202202)</a>, licence CC BY-NC-ND 4.0. Read as page images, each hadith identified by its chain and wording; only the grade is kept, nothing is bundled (used for an-Nasāʾī 1801, 3858, 4018, 5644, and a “checked against al-Albānī” or “scholars differ” note on 278, 651, 2398, 3903, 3915; and, from Dorar, Ibn Mājah 694 and 2698).</li>
-   <li><b>“🌐 Google” links: open a Google search, with “English translation” or “اردو ترجمہ” added, for the hadith’s own Arabic words (the chain of narrators is left out); when the dataset has no Arabic for an entry, the translation’s first words and the reference are searched instead. The results are other websites, not checked by this app.</li>
+   <li><b>“🌐 Google” links:</b> open a Google search, with “English translation” or “اردو ترجمہ” added, for the hadith’s own Arabic words (the chain of narrators is left out); when the dataset has no Arabic for an entry, the translation’s first words and the reference are searched instead. The results are other websites, not checked by this app.</li>
   </ul>
   <h2>How the religious content was checked</h2><ul>
    <li><b>Surah histories, Sunnah times, Famous āyāt and after-prayer section:</b> written for this app. Every narration names its collection; gradings were checked in December 2026 against al-Albānī’s and Zubair ʿAlī Zaʾī’s rulings as shown on <a href="https://sunnah.com/" target="_blank" rel="noopener">sunnah.com</a>, <a href="https://en.tohed.com/" target="_blank" rel="noopener">tohed.com</a> and <a href="https://islamqa.info/" target="_blank" rel="noopener">IslamQA</a>. Where they differ, the app says “scholars differ”; narrations both consider weak are either removed or labelled weak.</li>
@@ -434,7 +435,8 @@
   <div class="words" id="words"></div>
   <div class="key"><span><i style="border-color:var(--ok)"></i>Correct</span><span><i style="border-color:var(--warn)"></i>Unsure</span><span><i style="border-color:var(--bad)"></i>Needs work — tap for details</span></div>
   <div class="fb" id="fb"></div>
-  <p class="disc" style="margin-top:14px"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a> Recite in a quiet room for best results.</p>
+{{include html/teacher-notice.html}}
+  <p class="small">Recite in a quiet room for best results.</p>
 </section>
 <style>
 {{include css/prev-next.css}}
@@ -497,6 +499,7 @@
 {{include data/transliteration-tanzil.js}}
 {{include js/reader/script-and-text.js}}
 {{include js/app/helpers.js}}
+{{include js/app/look.js}}
 {{include data/translations.js}}
 {{include js/audio/translation-voice.js}}
 {{include js/reader/translation-audio.js}}

@@ -2,6 +2,14 @@
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look, step 1: Home",i:[
+  "Home has a clean new look, in light and dark: bigger text, colour icons, two columns, and short rows below.",
+  "The prayer card is green and tells you the next prayer and how long until it. Tap a circle to mark a prayer, as before.",
+  "📍 Set your place from Home: your phone’s location, or search a city.",
+  "⚙ Home screen: switch things on or off, move them with the arrows or by dragging. “Move things on the Home screen” now shows short rows, so moving is easier.",
+  "Use offline and Backup open with one tap. What’s new shows the latest release open and the older ones folded.",
+  "The notice “A learning aid, not a teacher” now has a clear way to a teacher: Al-Bayaan Academy, recommended, and others.",
+  "Fixed: the text of “Learn with a teacher” was all bold."]},
  {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days and charity.","🪙 Zakat dates: each kind of wealth has its own date. If you paid zakat six months ago and then inherited money, the inheritance gets its own Hijri year from the day you received it, or you can choose to pay it early with the rest. Savings, gold, trade goods, animals and harvest too, each with the ruling and its source.","Tasbīḥ counter: a search box in the dhikr list (English, Urdu, Arabic, or typed like “subhanallah”).","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app). The app cannot change your calendar, so when you delete or change a task that you sent there, it reminds you to do the same in the calendar."]},
  {v:"12.1.1",d:"2026-12-25",pr:48,t:"Another missing masjid added",i:["Mosque Finder: Masjid-e-Umar Farooq (1 Tanti Bagan Road, Kolkata) was missing from the list and is now in it."]},
  {v:"12.1.0",d:"2026-12-25",pr:46,t:"Any minutes for Maghrib, and a missing masjid added",i:["Mosque Finder → Jamāʿat times: for Maghrib you can now choose “Other minutes” and type how many minutes after sunset (0 to 30). It also shows what clock time that is today.","Mosque Finder: Bado Jame Masjid (Tanti Bagh, Kolkata) was missing from the list and is now in it. If yours is missing, tap “Suggest a missing masjid”."]},
@@ -124,11 +132,11 @@ const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
 /* a big sheet over the home screen (What's new, Customize home): title, Done button (#done), closes on Done, outside tap or Esc */
-function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
+function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" class="lkgo" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
 function relOpen(){const seen=store.get("rel-seen");
   hmSheet("relSheet","What’s new","📣 What’s new","relDone",`
-   <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
-   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}`);
+   <p class="small rlhow">Version ${APP_V} · newest first. Tap a version to read it. X.Y.Z: X = a change in how the app looks or works, Y = small new features, Z = fixes.</p>
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<details class="rlv${nw||(!seen&&i===0)?" new":""}"${nw||i===0?" open":""}><summary><h3>v${r.v}${i===0?` <span class="lktag on">Latest</span>`:nw?` <span class="lktag on">New</span>`:""}${k?` <span class="lktag">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p></summary><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></details>`}).join("")}`);
   store.set("rel-seen",APP_V);relChip()}
 function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
 /* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
@@ -137,10 +145,9 @@ function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.w
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
 $("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
-function hmOpen(){const sh=hmSheet("hmSheet","Customize home","Customize home","hmDone",`<div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button>`);
-  hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
-  sh.addEventListener("click",e=>{const t=e.target;
-    if(t.id==="hmLoc"){homeLocate();return}
+function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone",`<div class="hmloc"><span class="lki">${icn("pin")}</span><span id="hmLocT"></span><button type="button" class="lksec" data-place>Change</button></div><button type="button" class="lkgo" id="hmTiles">${icn("grip",18,3)} Move things on the Home screen</button><p class="hmn">Or do it here: hold the dots and drag, or use the arrows. Switch off what you do not need.</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW"></ul><button type="button" id="hmReset">Back to the first layout</button>`);
+  hmFill(hmCfg());$("hmLocT").innerHTML=hmLocHTML();
+  sh.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;   /* an icon inside the button may be what was tapped */
     if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}

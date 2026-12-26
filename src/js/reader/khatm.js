@@ -72,13 +72,12 @@ function khNote(off){const K=khOn();if(!K)return null;const r=khPlan(K,khDay(off
 /* — home card — */
 const khBar=x=>`<div class="pwbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(x*100)}"><i style="width:${(Math.min(1,x)*100).toFixed(1)}%"></i></div>`;
 function khHome(){const box=$("khBox");if(!box)return;const L=store.get("last-read"),K=khGet();let h="";
-  if(L&&SURAHS[L.s-1]&&L.a<=SURAHS[L.s-1][4]){const g=gid(L.s,L.a);h+=`<a class="khgo" href="#surah-${L.s}-${L.a}"><span><b>▶ Continue reading</b><small>${escH(SURAHS[L.s-1][1])} ${L.s}:${L.a} · page ${khPage(g)}</small></span><span aria-hidden="true">→</span></a>`}
+  if(L&&SURAHS[L.s-1]&&L.a<=SURAHS[L.s-1][4]){const g=gid(L.s,L.a);h+=lkRow({h:`#surah-${L.s}-${L.a}`,e:"▶️",t:"Continue reading",s:`${SURAHS[L.s-1][1]} ${L.s}:${L.a} · page ${khPage(g)}`})}
   if(K&&!K.fin){const r=khPlan(K);
-    h+=`<a class="khgo" href="${khLink(Math.min(6236,K.g+1))}"><span><b>📖 Khatm: from ${escH(khName(Math.min(6236,K.g+1)))}</b><small>${r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${escH(khName(r.tg))}`}</small></span><span aria-hidden="true">→</span></a>
-     ${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
-  else h+=`<a class="khgo" href="#khatm"><span><b>📖 ${K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan"}</b><small>${K?"Start the next one":"Finish the whole Quran by a date you choose"}</small></span><span aria-hidden="true">→</span></a>`;
-  const V=rvGet(),t=Object.keys(V.p).length?rvToday(V).now.length:-1;if(t>=0)h+=`<a class="khgo" href="#hifz-plan"><span><b>🧠 Hifz: ${t?`revise ${t} part${t===1?"":"s"} today`:"✓ nothing more today"}</b></span><span aria-hidden="true">→</span></a>`;
-  box.innerHTML=`<div class="pwcard khcard">${h}</div>`}
+    h+=lkRow({h:khLink(Math.min(6236,K.g+1)),e:"📖",t:`Khatm: from ${khName(Math.min(6236,K.g+1))}`,s:r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${khName(r.tg)}`})+`${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
+  else h+=lkRow({h:"#khatm",e:"📖",t:K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan",s:K?"Start the next one":"Finish by a date you choose"});
+  const V=rvGet(),t=Object.keys(V.p).length?rvToday(V).now.length:-1;if(t>=0)h+=lkRow({h:"#hifz-plan",e:"🧠",t:t?`Hifz: revise ${t} part${t===1?"":"s"} today`:"Hifz: nothing more today",s:"What to say again, before you forget it"});
+  box.innerHTML=`<div class="lkbox khcard">${h}</div>`}
 
 /* — the plan page (#khatm) — */
 const KH_MAX=604/3;   /* pages a day: the whole Quran in no less than three days (Abū Dāwūd 1394) */

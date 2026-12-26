@@ -15,13 +15,13 @@ with sync_playwright() as p:
     ok("Start a khatm plan" in g.inner_text("#khBox") and "Continue" not in g.inner_text("#khBox"),"new visitor: only “Start a khatm plan”")
     # continue reading
     g.goto(U+"#surah-18-10"); g.wait_for_timeout(1500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(1500); ok(not ls(g,"last-read"),"a quick look is not saved")
-    g.evaluate("location.hash='#surah-36-3'"); g.wait_for_timeout(1500); g.click("#nextA"); g.wait_for_timeout(6500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(500); ok("36:4 · page 440" in g.inner_text("#khBox"),"after a while the place is on home: "+g.inner_text("#khBox .khgo").replace("\n"," "))
-    g.click("#khBox .khgo"); g.wait_for_timeout(900); ok(g.inner_text("#num")=="4" and "surah-36-4" in g.url,"tap goes back to 36:4")
+    g.evaluate("location.hash='#surah-36-3'"); g.wait_for_timeout(1500); g.click("#nextA"); g.wait_for_timeout(6500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(500); ok("36:4 · page 440" in g.inner_text("#khBox"),"after a while the place is on home: "+g.inner_text("#khBox .lkr").replace("\n"," "))
+    g.click("#khBox .lkr"); g.wait_for_timeout(900); ok(g.inner_text("#num")=="4" and "surah-36-4" in g.url,"tap goes back to 36:4")
     ok(g.locator("[data-khg]").count()==0,"no “Read up to here” without a plan")
     for v,i in (("mus","27"),("full","70")):
         g.click(f"#vt [data-v={v}]"); g.wait_for_timeout(1500)
         g.evaluate(f"location.hash='#surah-36-{i}'"); g.wait_for_timeout(6500); L=ls(g,"last-read"); ok(L["s"]==36 and (L["a"]==13 if v=="mus" else abs(L["a"]-70)<=1),f"{v}: place saved {L['s']}:{L['a']}")
-        g.evaluate("location.hash='#home'"); g.wait_for_timeout(400); g.click("#khBox .khgo"); g.wait_for_timeout(1500)
+        g.evaluate("location.hash='#home'"); g.wait_for_timeout(400); g.click("#khBox .lkr"); g.wait_for_timeout(1500)
         ok(g.evaluate("view")==v if v=="x" else g.is_visible("#musView" if v=="mus" else "#fa69"),f"{v}: opens again in the same view")
     # form
     g.click("#vt [data-v=ayah]"); g.evaluate("location.hash='#khatm'"); g.wait_for_timeout(400); t=g.inner_text("#khSum"); ok("30 days" in t and "20 pages" in t,"one month by default: "+t)

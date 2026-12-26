@@ -1,6 +1,6 @@
 function renderGuide(G,open){const v=$("duaView");
   v.innerHTML=`<div class="dhead"><a class="back" href="${(G.back||["#home"])[0]}">${escH((G.back||[0,"← Home"])[1])}</a><h1>${G.em} ${escH(G.t)}</h1><p>${escH(G.intro)}</p></div>
-   ${G.id==="ramadan"?(ramBanHTML()||`<a class="givebn nzmore" href="#ramadan-calendar"><span class="gvcup" aria-hidden="true">📅</span><span><b>Ramaḍān calendar</b><small>Suḥūr and iftār times for every day of Ramaḍān, for your place</small></span><span aria-hidden="true">→</span></a>`):""}
+   ${G.id==="ramadan"?(ramBanHTML()||lkRow({h:"#ramadan-calendar",e:"📅",t:"Ramaḍān calendar",s:"Suḥūr and iftār times for every day of Ramaḍān, for your place",cls:"lkc"})):""}
    ${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">🛡️ Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">⚠️ Shirk</a></div>`:""}
    ${G.id==="ramadan"?`<div data-owed="f"></div>`+RMDM:""}
    ${G.top.length||G.secs.some(x=>x.ev.length)?dAudioHtml():""}
@@ -9,7 +9,7 @@ function renderGuide(G,open){const v=$("duaView");
    ${G.id==="give"?`<h2 style="margin:18px 0 6px">Why give</h2><div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`:GIVEBN}
    <p class="small">${escH(G.foot)}</p>`;
   pilBind(v,G.secs,G.id,open);owFill(v)}
-const GIVEBN=`<a class="givebn" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>`;
+const GIVEBN=lkRow({h:"#dua-s-give",e:"💚",t:"Buy me a coffee?",s:"Instead, give your ṣadaqah & zakāh to the needy — for your ākhirah and mine.",cls:"lkc"});
 function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
   if(GD[id]){const r=GD[id](),h=$("duaView").querySelector(".dhead");if(h&&!h.querySelector(".dsfav"))h.insertAdjacentHTML("beforeend",dSecFavBtn(id));return r}const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}
   if(s.soon){v.innerHTML=`<a class="back" href="#dua">← Duʿāʾ &amp; Dhikr</a><div class="panel" style="text-align:center;margin-top:8px"><div style="font-size:44px">${emH(s.em)}</div><h1 style="margin:4px 0">${escH(s.t)}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}

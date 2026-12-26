@@ -107,7 +107,7 @@ with sync_playwright() as p:
     ok(cols and cols[0]["name"]=="Night" and len(cols[0].get("items",[]))==2 and cols[0]["items"][1].get("g")==1,"import keeps a collection's items and groups")
     ok(len(pg.evaluate("JSON.parse(localStorage.getItem('bookmarks'))"))==3,"import merges bookmarks")
     # home backup still works
-    pg.goto(U+"#home"); pg.wait_for_selector("#bkCopy")
+    pg.goto(U+"#home"); pg.click("#backup>summary"); pg.wait_for_selector("#bkCopy")
     ctx.grant_permissions(["clipboard-read","clipboard-write"]); pg.click("#bkCopy"); pg.wait_for_timeout(300)
     ok("Copied" in pg.inner_text("#bkMsg"),"home backup panel still works")
     # reset

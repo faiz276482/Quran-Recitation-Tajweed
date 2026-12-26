@@ -16,7 +16,7 @@ function route(){
   if(V!=="surahView"){scrollTo(0,0);
     if(V==="namazView"){if(h.startsWith("#namaz-"))NZ.tab=h.slice(7);renderNamaz()}
     else if(V==="qiblaView")renderQibla();
-    else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"Quran & hadith"}
+    else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"What you saved"}
     else if(V==="bmView"){$("bmQ").value="";renderBmPage()}
     else if(V==="soonView")renderSoon(h.slice(6));
     return}

@@ -12,18 +12,25 @@ function nzNight(off){const S=nzSet(),t=nzTimes(nzDay(off)),n=nzTimes(nzDay(off+
   return {start:t.maghrib,end,third1:new Date(+t.maghrib+len/3),mid:new Date(+t.maghrib+len/2),third3:new Date(+t.maghrib+len*2/3)}}
 function nzPlaceHTML(){const P=nzPlace();
   return `<div class="panel nzplace"><div class="nzpl"><span>📍 <b>${escH(P?P.name:"No place yet")}</b>${P&&P.city?` <span class="small">· ${escH(P.tz)}</span>`:""}</span><span class="nzplb"><button class="bm" id="nzCityB" type="button">🔎 Other city</button>${P&&P.city?`<button class="bm" id="nzMine" type="button">📍 My location</button>`:""}</span></div>
-   <div class="nzcs hide" id="nzCS"><form id="nzCF" class="row" style="gap:8px;margin-top:8px"><input id="nzCQ" type="search" placeholder="Type a city, e.g. Makkah" autocomplete="off" enterkeyhint="search" aria-label="City name"><button class="play" style="min-width:0" type="submit">Search</button></form><div id="nzCR" class="nzcr" aria-live="polite"></div>
-   <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is not sent for this search. The times are worked out on your phone. (The home-screen weather does send your place’s coordinates, rounded to about 1 km, to Open-Meteo — hide it under ⚙ on the home screen.)</p></div></div>`}
+   <div class="nzcs hide" id="nzCS">${nzCityHTML()}</div></div>`}
+/* search a city: the form, and what makes it work (root = the element that holds it, done = after a city is chosen) */
+function nzCityHTML(){return `<form id="nzCF" class="row" style="gap:8px;margin-top:8px"><input id="nzCQ" type="search" placeholder="Type a city, e.g. Makkah" autocomplete="off" enterkeyhint="search" aria-label="City name"><button class="play" style="min-width:0" type="submit">Search</button></form><div id="nzCR" class="nzcr" aria-live="polite"></div>
+   <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is not sent for this search. The times are worked out on your phone. (The home-screen weather does send your place’s coordinates, rounded to about 1 km, to Open-Meteo — hide it under ⚙ on the home screen.)</p>`}
 function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
   B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
   const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
-  $("nzCF").onsubmit=async e=>{e.preventDefault();const q=$("nzCQ").value.trim(),R=$("nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
+  nzCityBind($("nzCS"),redraw)}
+function nzCityBind(root,done){const f=s=>root.querySelector(s);
+  f("#nzCF").onsubmit=async e=>{e.preventDefault();const q=f("#nzCQ").value.trim(),R=f("#nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
     ldSay(R,"Searching…");
     try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name="+encodeURIComponent(q));if(!r.ok)throw 0;
       const L=((await r.json()).results||[]).filter(x=>x.timezone);if(!L.length){R.textContent="No city found — try another spelling.";return}
       R.innerHTML=L.map((x,i)=>`<button type="button" class="nzcb" data-i="${i}"><b>${escH(x.name)}</b> <span class="small">${escH([x.admin1,x.country].filter((v,k,a)=>v&&v!==x.name&&a.indexOf(v)===k).join(", "))}</span></button>`).join("");
-      R.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];store.set("nz-place",{name:[x.name,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude,tz:x.timezone});redraw()})}
+      R.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i];store.set("nz-place",{name:[x.name,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude,tz:x.timezone});done()})}
     catch(err){R.textContent=navigator.onLine===false?"You are offline. Turn on the internet to search for another city.":"Couldn’t search — check your internet connection and try again."}}}
+/* “Your place” from anywhere: the phone's location or a city (Home, ⚙ Home screen) */
+function placeSheet(done){const el=csOpen("Your place",`<button type="button" class="lkgo" data-plme style="width:100%">${icn("nav",18)} Use my location</button><p class="small" data-plm role="status"></p>${nzCityHTML()}`),ok=()=>{el.remove();done()};
+  nzCityBind(el,ok);el.querySelector("[data-plme]").onclick=async()=>{if(await askLocation({say:t=>ldSay(el.querySelector("[data-plm]"),t),here:true})){store.set("wx-cache",null);ok()}}}
 function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
   nzPlaceBind(redraw);
   $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
@@ -71,8 +78,10 @@ function nzDraw(){const a=NZ.a,P=nzPlace(),day=nzDay(0),now=new Date(),t=nzTimes
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
   for(let d=1;d<=n;d++){const dt=new Date(y,mo,d,12),t=nzTimes(dt);h+=`<tr${d===now.getDate()?' class="nzme"':""}><td>${d} ${dt.toLocaleDateString([], {weekday:"short"})}</td>${NZ_NAMES.map(x=>`<td>${nzT(t[x[0]]).replace(/\s?[AP]M$/i,"")}</td>`).join("")}</tr>`}
   $("nzMonth").innerHTML=h+"</table>"}
+/* the next prayer: {k: its key, at: its time} */
+function nzNextP(){const now=new Date(),t=nzTimes(nzDay(0)),k=ATT_K.find(k=>t[k]>now);return k?{k,at:t[k]}:{k:"fajr",at:nzTimes(nzDay(1)).fajr}}
 function nzTick(){if(!NZ.a||!$("nzNext"))return;const now=new Date();if(nzDay(0).toDateString()!==NZ.day){nzDraw();return}
-  const t=nzTimes(nzDay(0)),order=["fajr","dhuhr","asr","maghrib","isha"];let nk=order.find(k=>t[k]>now),nt=nk?t[nk]:nzTimes(nzDay(1)).fajr;nk=nk||"fajr";
+  const t=nzTimes(nzDay(0)),{k:nk,at:nt}=nzNextP();
   const cur=t.currentPrayer();document.querySelectorAll(".nztab tr").forEach(r=>{r.classList.toggle("nzcur",r.dataset.nzk===cur&&cur!=="sunrise");r.classList.toggle("nznx",r.dataset.nzk===nk)});
   const s=Math.max(0,Math.round((nt-now)/1000)),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;
   $("nzNext").innerHTML=`<span class="small">Next: <b>${NZ_NAMES.find(x=>x[0]===nk)[1]}</b> at ${nzT(nt)}</span><br><b class="nzcd">${hh?hh+"h ":""}${String(mm).padStart(hh?2:1,"0")}m ${String(ss).padStart(2,"0")}s</b>`}
