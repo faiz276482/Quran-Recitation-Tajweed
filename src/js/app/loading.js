@@ -25,6 +25,7 @@ function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$
 /* part i of n of a long recording: the bar on the card shows how far it is; no part = it just keeps moving */
 function jovPart(p){if(p&&p[1]>1)barSet($("jovBar"),p[0]-0.5,p[1]);else barSet($("jovBar"))}
 function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
+/* fetch(url,{quiet:1}) = no pill: for everything fetched ahead or in the background, where nobody waits */
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
 function busyStart(label){const id=++BUSY.id;BUSY.m.set(id,label);busyDraw();let done=false;return ()=>{if(done)return;done=true;BUSY.m.delete(id);busyDraw()}}

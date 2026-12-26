@@ -53,8 +53,8 @@ LOADER = r'''
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
 const DATAV=(document.querySelector('meta[name="app-version"]')||{}).content||"";
 const LOADING={};
-function loadSurah(n){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
-  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
+function loadSurah(n,o){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
+  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`,o&&o.quiet?{quiet:1}:undefined).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
     if(d.segs)SEGS[n]=d.segs.map(enrichSegs);if(d.ipk)IPK[n]=d.ipk.map(enrichSegs);if(d.tz)TZ[n]=d.tz;
     if(d.en)TR.en[n]=d.en;if(d.ur)TR.ur[n]=d.ur;
     if(d.engtr){ENGTR[n]=d.engtr;d.engtr.forEach((t,i)=>{if(d.texts[i])d.texts[i].tr=t})}

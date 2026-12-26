@@ -19,7 +19,7 @@ function ntPick(dn){const P=store.get("nt-pick")||{};
   return P[dn]}
 async function ntAyah(n){let t,s,a,b;
   if(ntCfg().ayS==="famous"){const F=FAMOUS[n%FAMOUS.length];t=F[0];s=F[1];a=F[2];b=F[3]}else{[s,a]=ntPick(n).ay;b=a;t=SURAHS[s-1][1]+" "+s+":"+a}
-  await loadSurah(s);const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
+  await loadSurah(s,{quiet:1});const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
   for(let i=a;i<=k;i++){ar+=T[i-1].ar+" ﴿"+toAr(i)+"﴾ ";en+=((TR.en[s]||[])[i-1]||T[i-1].en||"")+" "}
   return {title:"📖 Āyah of the day — "+t,body:ar.trim()+"\n"+en.trim().slice(0,220)+"\n— "+SURAHS[s-1][1]+" "+s+":"+a+(b>a?"–"+b:""),url:"#surah-"+s+"-"+a}}
 function ntDuaPool(){if(NT.pool)return NT.pool;const seen=new Set(),p=[];

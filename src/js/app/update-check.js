@@ -9,7 +9,7 @@
     d.innerHTML='<span>✨ A new version is available</span><span><button id="updGo">Reload</button><button class="x" id="updX" aria-label="Later">✕</button></span>';
     document.body.appendChild(d);d.querySelector("#updGo").onclick=()=>location.reload();d.querySelector("#updX").onclick=()=>d.remove()}
   async function check(auto){if(checking)return;checking=true;
-    try{const r=await fetch("/index.html?v="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-4095"}});if(!r.ok)return;
+    try{const r=await fetch("/index.html?v="+Date.now(),{quiet:1,cache:"no-store",headers:{Range:"bytes=0-4095"}});if(!r.ok)return;
       const m=(await r.text()).match(/<meta name="app-version" content="([^"]*)">/);
       if(m&&m[1]!==MINE){if(auto&&!busy())location.reload();else banner()}}catch(e){}finally{checking=false}}
   document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}

@@ -14,7 +14,7 @@ mindmap
       quran-list
         13 tests
       ayah
-        25 tests
+        26 tests
       full-surah
         16 tests
       mushaf
@@ -64,7 +64,7 @@ mindmap
         6 tests
     App
       home
-        35 tests
+        36 tests
       settings
         37 tests
       theme
@@ -72,16 +72,16 @@ mindmap
       storage
         11 tests
       offline-backup
-        6 tests
+        10 tests
       routes
         21 tests
 ```
 
 | Page (`--page`) | Tests |
 |---|---|
-| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 |
+| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 t145 |
 | quran-list | t102 t103 t104 t105 t109 t113 t120 t128 t131 t132 t134 t135 t139 |
-| ayah | t102 t103 t104 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t131 t132 t135 t137 t139 t140 t141 t142 t143 |
+| ayah | t102 t103 t104 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t131 t132 t135 t137 t139 t140 t141 t142 t143 t145 |
 | full-surah | t102 t103 t104 t110 t111 t114 t118 t120 t123 t124 t125 t126 t127 t135 t141 t142 |
 | mushaf | t109 t110 t118 t120 t124 t125 t126 t127 t135 |
 | tajweed-checker | t118 t121 t123 t128 t142 |
@@ -106,7 +106,7 @@ mindmap
 | hifz-plan | t128 t131 t133 t135 |
 | audio | t102 t103 t104 t105 t110 t111 t113 t114 t118 t119 t120 t127 t131 |
 | settings | t46 t50 t72 t81 t82 t83 t84 t85 t96 t101 t102 t103 t105 t107 t108 t110 t111 t112 t113 t115 t117 t118 t119 t121 t124 t126 t127 t128 t130 t133 t134 t135 t137 t140 t141 t142 t143 |
-| offline-backup | t69 t107 t117 t127 t134 t143 |
+| offline-backup | t47 t69 t90 t91 t107 t117 t127 t134 t143 t145 |
 | reminders | t107 t133 t137 |
 | routes | t38 t73 t76 t77 t78 t79 t87 t107 t113 t115 t117 t126 t128 t131 t132 t133 t135 t136 t137 t138 t140 |
 
@@ -118,33 +118,33 @@ Tests that use at least one function of the file beyond what every page runs at 
 |---|---|
 | `js/app/backup.js` | 2: t107 t143 |
 | `js/app/helpers.js` | 42: most of them; --touched picks by function |
-| `js/app/loading.js` | 73: most of them; --touched picks by function |
+| `js/app/loading.js` | 74: most of them; --touched picks by function |
 | `js/app/location.js` | 2: t115 t134 |
 | `js/app/look.js` | 74: most of them; --touched picks by function |
 | `js/app/nice-select.js` | 58: most of them; --touched picks by function |
 | `js/app/note-sheet.js` | 1: t102 |
-| `js/app/offline.js` | 5: t47 t69 t90 t91 t117 |
-| `js/app/reference-links.js` | 74: most of them; --touched picks by function |
+| `js/app/offline.js` | 6: t47 t69 t90 t91 t117 t145 |
+| `js/app/reference-links.js` | 75: most of them; --touched picks by function |
 | `js/app/report-form.js` | 1: t143 |
-| `js/app/routes.js` | 30: t73 t79 t102 t103 t104 t109 t110 t112 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t136 t137 t139 t140 t141 t142 t143 |
+| `js/app/routes.js` | 31: t73 t79 t102 t103 t104 t109 t110 t112 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t136 t137 t139 t140 t141 t142 t143 t145 |
 | `js/app/settings-sheet.js` | 39: t46 t50 t72 t81 t82 t83 t84 t85 t96 t101 t102 t103 t105 t106 t108 t110 t111 t112 t113 t114 t115 t117 t118 t119 t121 t124 t126 t127 t128 t130 t131 t133 t134 t135 t137 t140 t141 t142 t143 |
 | `js/app/share.js` | 58: most of them; --touched picks by function |
-| `js/app/sheet-fold.js` | 34: t38 t73 t79 t100 t102 t103 t104 t107 t109 t110 t112 t114 t115 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t133 t135 t137 t138 t139 t140 t141 t142 t143 |
-| `js/app/storage.js` | 85: most of them; --touched picks by function |
+| `js/app/sheet-fold.js` | 35: t38 t73 t79 t100 t102 t103 t104 t107 t109 t110 t112 t114 t115 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t133 t135 t137 t138 t139 t140 t141 t142 t143 t145 |
+| `js/app/storage.js` | 86: most of them; --touched picks by function |
 | `js/audio/floating-player.js` | 9: t102 t103 t104 t105 t110 t114 t119 t120 t127 |
-| `js/audio/keep-playing.js` | 53: most of them; --touched picks by function |
+| `js/audio/keep-playing.js` | 54: most of them; --touched picks by function |
 | `js/audio/play-buttons.js` | 3: t121 t123 t142 |
 | `js/audio/play-clip.js` | 15: t103 t104 t105 t108 t110 t113 t114 t119 t120 t126 t127 t128 t133 t135 t136 |
 | `js/audio/qari-urls.js` | 9: t103 t104 t105 t110 t113 t119 t120 t127 t136 |
-| `js/audio/saved-audio.js` | 58: most of them; --touched picks by function |
+| `js/audio/saved-audio.js` | 59: most of them; --touched picks by function |
 | `js/audio/translation-voice.js` | 4: t110 t113 t114 t120 |
-| `js/audio/voices.js` | 81: most of them; --touched picks by function |
+| `js/audio/voices.js` | 82: most of them; --touched picks by function |
 | `js/checker/ayah-recording.js` | 2: t121 t142 |
 | `js/checker/checker-help.js` | 11: t102 t110 t114 t118 t121 t123 t124 t135 t141 t142 t143 |
 | `js/checker/engine.js` | 8: t102 t104 t119 t120 t121 t123 t127 t142 |
 | `js/checker/hifz.js` | 4: t121 t123 t128 t142 |
 | `js/checker/microphone.js` | 3: t121 t123 t142 |
-| `js/checker/practise-sheet.js` | 82: most of them; --touched picks by function |
+| `js/checker/practise-sheet.js` | 83: most of them; --touched picks by function |
 | `js/checker/recite-look.js` | 5: t121 t123 t128 t141 t142 |
 | `js/checker/recorder.js` | 8: t102 t104 t120 t121 t123 t127 t128 t142 |
 | `js/checker/revision.js` | 58: most of them; --touched picks by function |
@@ -152,7 +152,7 @@ Tests that use at least one function of the file beyond what every page runs at 
 | `js/collections/collection-page.js` | 58: most of them; --touched picks by function |
 | `js/collections/collections-data.js` | 8: t102 t103 t104 t105 t107 t120 t127 t135 |
 | `js/dua/dua-cards.js` | 85: most of them; --touched picks by function |
-| `js/dua/dua-player.js` | 70: most of them; --touched picks by function |
+| `js/dua/dua-player.js` | 71: most of them; --touched picks by function |
 | `js/dua/dua-sections.js` | 18: t38 t72 t87 t88 t108 t110 t112 t120 t123 t128 t131 t132 t135 t136 t137 t139 t140 t142 |
 | `js/dua/dua-text.js` | 3: t87 t137 t140 |
 | `js/guides/guide-page.js` | 58: most of them; --touched picks by function |
@@ -167,7 +167,7 @@ Tests that use at least one function of the file beyond what every page runs at 
 | `js/home/customize.js` | 4: t115 t131 t134 t139 |
 | `js/home/drag-items.js` | 58: most of them; --touched picks by function |
 | `js/home/releases.js` | 4: t109 t131 t134 t139 |
-| `js/home/widgets.js` | 65: most of them; --touched picks by function |
+| `js/home/widgets.js` | 66: most of them; --touched picks by function |
 | `js/mosques/finder-page.js` | 6: t115 t117 t119 t131 t133 t135 |
 | `js/mosques/mosque-list.js` | 12: t107 t115 t117 t119 t121 t126 t127 t128 t131 t133 t135 t139 |
 | `js/mosques/shared-times.js` | 6: t115 t117 t119 t131 t133 t135 |
@@ -176,37 +176,37 @@ Tests that use at least one function of the file beyond what every page runs at 
 | `js/planner/sunnah.js` | 1: t133 |
 | `js/planner/zakat-dates.js` | 1: t133 |
 | `js/prayer/attendance.js` | 15: t38 t100 t112 t115 t117 t119 t126 t128 t131 t132 t133 t134 t135 t137 t139 |
-| `js/prayer/how-to-pray.js` | 67: most of them; --touched picks by function |
+| `js/prayer/how-to-pray.js` | 68: most of them; --touched picks by function |
 | `js/prayer/owed.js` | 10: t38 t100 t108 t112 t120 t128 t131 t132 t135 t137 |
 | `js/prayer/place-and-day.js` | 16: t38 t88 t100 t112 t115 t117 t119 t126 t128 t131 t132 t133 t134 t135 t137 t139 |
 | `js/prayer/prayer-times.js` | 18: t38 t87 t88 t100 t112 t115 t117 t119 t126 t128 t131 t132 t133 t134 t135 t137 t139 t140 |
-| `js/prayer/reminders.js` | 17: t47 t69 t90 t91 t107 t115 t117 t119 t121 t126 t127 t128 t131 t133 t135 t137 t139 |
-| `js/reader/ayah-cards.js` | 28: t73 t79 t102 t103 t104 t109 t110 t111 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t139 t140 t141 t142 t143 |
-| `js/reader/ayah-marks.js` | 29: t73 t79 t102 t103 t104 t105 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t134 t135 t139 t140 t141 t142 t143 |
+| `js/prayer/reminders.js` | 18: t47 t69 t90 t91 t107 t115 t117 t119 t121 t126 t127 t128 t131 t133 t135 t137 t139 t145 |
+| `js/reader/ayah-cards.js` | 29: t73 t79 t102 t103 t104 t109 t110 t111 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t139 t140 t141 t142 t143 t145 |
+| `js/reader/ayah-marks.js` | 30: t73 t79 t102 t103 t104 t105 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t134 t135 t139 t140 t141 t142 t143 t145 |
 | `js/reader/ayah-player.js` | 16: t102 t103 t104 t105 t110 t111 t114 t118 t119 t120 t121 t126 t127 t141 t142 t143 |
 | `js/reader/full-surah.js` | 17: t102 t103 t104 t110 t114 t118 t120 t123 t124 t125 t126 t127 t128 t135 t141 t142 t143 |
-| `js/reader/khatm.js` | 85: most of them; --touched picks by function |
+| `js/reader/khatm.js` | 86: most of them; --touched picks by function |
 | `js/reader/mushaf-settings.js` | 3: t110 t118 t124 |
 | `js/reader/mushaf.js` | 24: t73 t79 t102 t103 t104 t109 t110 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t135 t140 t141 t142 t143 |
-| `js/reader/reader-bar.js` | 26: t73 t79 t102 t103 t104 t109 t110 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t139 t140 t141 t142 t143 |
+| `js/reader/reader-bar.js` | 27: t73 t79 t102 t103 t104 t109 t110 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t139 t140 t141 t142 t143 t145 |
 | `js/reader/reader-settings.js` | 58: most of them; --touched picks by function |
 | `js/reader/reading-highlight.js` | 10: t102 t104 t110 t113 t114 t120 t123 t127 t136 t142 |
 | `js/reader/script-and-text.js` | 18: t103 t104 t105 t110 t112 t113 t118 t119 t120 t127 t128 t132 t135 t136 t137 t140 t141 t143 |
 | `js/reader/surah-filter.js` | 26: t102 t103 t104 t105 t108 t109 t110 t112 t113 t114 t118 t119 t120 t121 t124 t125 t127 t128 t131 t132 t134 t135 t139 t141 t142 t143 |
-| `js/reader/surah-list.js` | 72: most of them; --touched picks by function |
+| `js/reader/surah-list.js` | 73: most of them; --touched picks by function |
 | `js/reader/surah-menu.js` | 24: t102 t103 t104 t105 t109 t110 t113 t114 t118 t119 t120 t121 t124 t125 t127 t128 t131 t132 t134 t135 t139 t141 t142 t143 |
-| `js/reader/surah-tools.js` | 27: t73 t79 t102 t103 t104 t109 t110 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t133 t135 t139 t140 t141 t142 t143 |
+| `js/reader/surah-tools.js` | 28: t73 t79 t102 t103 t104 t109 t110 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t133 t135 t139 t140 t141 t142 t143 t145 |
 | `js/reader/tafsir.js` | 58: most of them; --touched picks by function |
 | `js/reader/text-size.js` | 12: t46 t102 t110 t113 t114 t118 t124 t135 t137 t141 t142 t143 |
 | `js/reader/translation-audio.js` | 13: t102 t103 t104 t105 t108 t110 t113 t114 t118 t119 t120 t127 t141 |
 | `js/reader/views-and-playback.js` | 6: t102 t104 t110 t114 t120 t127 |
 | `js/search/hadith-search.js` | 9: t106 t113 t118 t121 t130 t131 t133 t135 t139 |
-| `js/search/quran-search.js` | 86: most of them; --touched picks by function |
+| `js/search/quran-search.js` | 87: most of them; --touched picks by function |
 | `js/search/roman-urdu.js` | 4: t106 t113 t121 t133 |
 | `js/search/scholars.js` | 58: most of them; --touched picks by function |
 | `js/search/search-page.js` | 9: t106 t113 t118 t121 t130 t131 t133 t135 t139 |
 | `js/tools/hijri.js` | 63: most of them; --touched picks by function |
-| `js/tools/qibla.js` | 66: most of them; --touched picks by function |
+| `js/tools/qibla.js` | 67: most of them; --touched picks by function |
 | `js/tools/ramadan-calendar.js` | 3: t119 t128 t135 |
 | `js/tools/tasbih.js` | 16: t38 t111 t112 t113 t115 t117 t118 t119 t121 t126 t127 t128 t131 t133 t135 t140 |
 | `js/tools/zakat.js` | 7: t109 t131 t132 t133 t135 t138 t143 |

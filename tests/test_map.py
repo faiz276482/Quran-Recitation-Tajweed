@@ -7,7 +7,7 @@ PAGES = {
  "tajweed-checker": r"engineReady|#mic\b|#rdRec|#ptMic|ptStart|ptcheck|winCheck|drill|chkTip", "swipe-cards": r"\.rail|ayRail", "theme": r"thSwitch|data-th|prefers-color|color_scheme", "hadith": r"#hadith(?!-search)", "hadith-search": r"#hadith-search|hss", "quran-search": r"#quran-search|qss",
  "dua": r"#dua", "namaz": r"#namaz", "attendance": r"namaz-att|nz-att|pwBox", "mosque-finder": r"mosque-finder|mf-", "jamaat-times": r"__JT|jtSheet", "collections": r"collections|cpStart", "bookmarks": r"#bookmarks|dua-fav|mus-bm",
  "tasbih": r"#tasbih", "calendars": r"#hijri|ramadan-calendar|ramguide", "zakat": r"#zakat|zk2", "qibla": r"#qibla", "storage": r"#storage", "khatm": r"#khatm|khBox|khMark", "hifz-plan": r"hifz-plan|hifz-rev",
- "audio": r"playClip|floatP|#playB|__urls|qari", "settings": r"csSheet|csAudio", "offline-backup": r"offHadith|offQuran|backup|bkinfo", "reminders": r"nt-cfg|ntPlan|ntCard", "routes": r"rbPill|reflink|toolView"}
+ "audio": r"playClip|floatP|#playB|__urls|qari", "settings": r"csSheet|csAudio", "offline-backup": r"offHadith|offQuran|offS\b|backup|bkinfo", "reminders": r"nt-cfg|ntPlan|ntCard", "routes": r"rbPill|reflink|toolView"}
 # changes that no function counter can see
 LOOK = ["t102", "t118", "t119", "t124", "t131"]
 OTHER = [(r"src/css/|src/index\.html", LOOK), (r"src/workers/", ["t106", "t113", "t122", "t123"]), (r"src/data/(quran-|text|tajweed|segs|surah|ipk|trans|tr)|scripts/split", ["t110", "t114", "t125", "t143", "t144"]), (r"src/data/adhkar|src/data/.*(pray|hajj|ramadan|shirk|bidah|pil)", "dua"),

@@ -17,6 +17,7 @@ const RELEASES=[
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
   "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. Every sign of the IndoPak script now has its meaning.",
+  "Fixed: “Loading surah…” kept flickering when the installed app was opened for the first time. Saving for offline is now silent; “Use offline” on Home shows how far it is.",
   "Fixed: in the IndoPak script about 3,000 āyāt had a wrong note “Saktah: pause on this word”. Now only the eight places that have the sign show it.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
   "Tajweed notes: every āyah now names all its rules (before, at most five; about 1,360 āyāt have more now). Wrong notes and colours corrected in 3:13, 3:155, 3:166, 5:27, 8:41, 8:44, 34:16 and 75:27.",

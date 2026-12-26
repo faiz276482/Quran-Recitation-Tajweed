@@ -145,7 +145,7 @@ async function stDelete(g,pk){const L=ST.scan||await stScan(),G=ST_DL.find(x=>x.
 /* groups with refetch:1 (files kept while reading): Storage remembers what it deleted, so ⤓ Download can fetch the same files again */
 function stGone(g){const a=store.get("st-gone-"+g);return Array.isArray(a)?a:[]}
 async function stRefetch(g){const A=stGone(g),left=[];let n=0;
-  for(const [c,u] of A){try{let r=await fetch(u,{cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{mode:"no-cors"});
+  for(const [c,u] of A){try{let r=await fetch(u,{quiet:1,cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{quiet:1,mode:"no-cors"});
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */

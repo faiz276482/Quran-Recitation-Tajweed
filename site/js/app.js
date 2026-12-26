@@ -609,6 +609,7 @@ function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$
 /* part i of n of a long recording: the bar on the card shows how far it is; no part = it just keeps moving */
 function jovPart(p){if(p&&p[1]>1)barSet($("jovBar"),p[0]-0.5,p[1]);else barSet($("jovBar"))}
 function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
+/* fetch(url,{quiet:1}) = no pill: for everything fetched ahead or in the background, where nobody waits */
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
 function busyStart(label){const id=++BUSY.id;BUSY.m.set(id,label);busyDraw();let done=false;return ()=>{if(done)return;done=true;BUSY.m.delete(id);busyDraw()}}
@@ -1045,21 +1046,24 @@ async function offStat(){try{const [d,h]=await Promise.all([caches.open("data-v1
 async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classList.toggle("hide",!isPWA());if(!isPWA())return;const st=await offStat();
   if(!st||!navigator.serviceWorker){el.textContent="Offline saving isn’t available in this browser.";$("offH").classList.add("hide");return}
   const tot=st.urls.length+st.pt.length,have=st.had+st.ptHave,all=have>=tot;
-  el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+" · "+(all?"Hadith: all saved":`Hadith: ${have} of ${tot} files saved`)+(msg?" — "+msg:"");
+  el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+(OFF.h=" · "+(all?"Hadith: all saved":`Hadith: ${have} of ${tot} files saved`))+(msg?" — "+msg:"");
+  if(!OFF.q)$("offT").textContent=st.sur>=114?"Quran and duʿāʾ are saved; hadith if you want":`Quran: ${st.sur} of 114 surahs saved`;
   if($("offUr")){$("offUr").checked=!!OFFL.ur;$("offUr").disabled=OFF.busy}const rsv=all&&st.stale&&!OFF.busy;$("offl").classList.toggle("offnew",rsv);$("offBg").classList.toggle("hide",!rsv);$("offRS").classList.toggle("hide",!st.had||OFF.busy);if(rsv)el.textContent+=" · resync available: the saved hadith may be out of date";
   if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
   $("offH").textContent=all?"✓ Hadith saved":have?"Continue saving hadith":"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
+/* nobody waits for this one, so its 119 files make no “Loading…” pill (it flickered once per file on the first launch); the Offline card on Home says how far it is */
 async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
   try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
-    for(const p of list){if(!navigator.onLine)break;try{const r=await fetch(p);await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
+    let n=st.sur;
+    for(const p of list){if(!navigator.onLine)break;if(!OFF.busy&&/surahs/.test(p)){const t=`Saving the Quran for offline… ${n++} of 114 surahs`;ldSay($("offS"),t+(OFF.h||""));ldSay($("offT"),t)}try{const r=await fetch(p,{quiet:1});await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
 DL.stop.hadith=()=>{OFF.cancel=true};DL.keep.hadith="The hadith already saved stay on this phone. You can carry on from there later.";
 async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
   keepData();
-  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({cache:u.startsWith("/")?"reload":"no-cache"})):()=>undefined;let done=0,fail=0,bytes=0;offRefresh();
+  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({quiet:1,cache:u.startsWith("/")?"reload":"no-cache"})):()=>({quiet:1});let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
     OFF.done=done+fail;OFF.total=total;barSet($("offBar"),OFF.done,total);ldSay($("offS"),`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`)}};
@@ -2005,7 +2009,7 @@ function ntPick(dn){const P=store.get("nt-pick")||{};
   return P[dn]}
 async function ntAyah(n){let t,s,a,b;
   if(ntCfg().ayS==="famous"){const F=FAMOUS[n%FAMOUS.length];t=F[0];s=F[1];a=F[2];b=F[3]}else{[s,a]=ntPick(n).ay;b=a;t=SURAHS[s-1][1]+" "+s+":"+a}
-  await loadSurah(s);const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
+  await loadSurah(s,{quiet:1});const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
   for(let i=a;i<=k;i++){ar+=T[i-1].ar+" ﴿"+toAr(i)+"﴾ ";en+=((TR.en[s]||[])[i-1]||T[i-1].en||"")+" "}
   return {title:"📖 Āyah of the day — "+t,body:ar.trim()+"\n"+en.trim().slice(0,220)+"\n— "+SURAHS[s-1][1]+" "+s+":"+a+(b>a?"–"+b:""),url:"#surah-"+s+"-"+a}}
 function ntDuaPool(){if(NT.pool)return NT.pool;const seen=new Set(),p=[];
@@ -3236,6 +3240,7 @@ const RELEASES=[
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
   "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
   "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. Every sign of the IndoPak script now has its meaning.",
+  "Fixed: “Loading surah…” kept flickering when the installed app was opened for the first time. Saving for offline is now silent; “Use offline” on Home shows how far it is.",
   "Fixed: in the IndoPak script about 3,000 āyāt had a wrong note “Saktah: pause on this word”. Now only the eight places that have the sign show it.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
   "Tajweed notes: every āyah now names all its rules (before, at most five; about 1,360 āyāt have more now). Wrong notes and colours corrected in 3:13, 3:155, 3:166, 5:27, 8:41, 8:44, 34:16 and 75:27.",
@@ -4627,8 +4632,8 @@ function onlyView(id){$("rdBar").hidden=id!=="surahView";TL_VIEWS.forEach(i=>$(i
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
 const DATAV=(document.querySelector('meta[name="app-version"]')||{}).content||"";
 const LOADING={};
-function loadSurah(n){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
-  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
+function loadSurah(n,o){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
+  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`,o&&o.quiet?{quiet:1}:undefined).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
     if(d.segs)SEGS[n]=d.segs.map(enrichSegs);if(d.ipk)IPK[n]=d.ipk.map(enrichSegs);if(d.tz)TZ[n]=d.tz;
     if(d.en)TR.en[n]=d.en;if(d.ur)TR.ur[n]=d.ur;
     if(d.engtr){ENGTR[n]=d.engtr;d.engtr.forEach((t,i)=>{if(d.texts[i])d.texts[i].tr=t})}
@@ -4977,7 +4982,7 @@ function musSettings(){const el=csOpen("Settings · Muṣḥaf",csBox("Text",fsR
    Muṣḥaf is open, so turning past the last page goes on without a download. The page turn itself is not touched. Not with the phone's data saver on */
 let musAheadT=0;
 function musAhead(){clearTimeout(musAheadT);musAheadT=setTimeout(()=>whenIdle(async()=>{if(!/^#surah-/.test(location.hash)||(navigator.connection||{}).saveData)return;
-  const near=[1,-1].concat(view==="mus"?[2,-2]:[]).map(d=>nextSurah(d)).filter(Boolean);musLib().catch(()=>{});for(const n of near)try{await loadSurah(n)}catch(e){}}),1200)}
+  const near=[1,-1].concat(view==="mus"?[2,-2]:[]).map(d=>nextSurah(d)).filter(Boolean);musLib().catch(()=>{});for(const n of near)try{await loadSurah(n,{quiet:1})}catch(e){}}),1200)}
 addEventListener("hashchange",musAhead);$("vt").addEventListener("click",musAhead);musAhead();
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
@@ -6003,7 +6008,7 @@ async function stDelete(g,pk){const L=ST.scan||await stScan(),G=ST_DL.find(x=>x.
 /* groups with refetch:1 (files kept while reading): Storage remembers what it deleted, so ⤓ Download can fetch the same files again */
 function stGone(g){const a=store.get("st-gone-"+g);return Array.isArray(a)?a:[]}
 async function stRefetch(g){const A=stGone(g),left=[];let n=0;
-  for(const [c,u] of A){try{let r=await fetch(u,{cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{mode:"no-cors"});
+  for(const [c,u] of A){try{let r=await fetch(u,{quiet:1,cache:"reload"}).catch(()=>null);if(!r||!r.ok)r=await fetch(u,{quiet:1,mode:"no-cors"});
       if(r&&(r.ok||r.type==="opaque")){await (await caches.open(c)).put(u,r);n++}else left.push([c,u])}catch(e){left.push([c,u])}}
   store.set("st-gone-"+g,left);if(left.length)throw new Error(left.length+" of "+A.length+" files could not be fetched (offline?)");return n}
 /* the random voting ID survives every delete in the app (owner, 2026-12-23): only clearing the browser’s own storage removes it, so a reset gives nobody a second vote */
