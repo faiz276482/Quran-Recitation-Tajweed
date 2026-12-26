@@ -30,7 +30,9 @@
 .pwc.qada .pwr{background:#d99a2b;border-color:#d99a2b;color:#2a1c00;font-weight:700}.pwc.exc .pwr{background:#b0628d;border-color:#b0628d;color:#fff;font-weight:700}.pwc.cur .pwr{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent)}
 .pwbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:9px 4px 6px}.pwbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .pwf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 4px;font-size:14px}.pwhist{color:var(--acc);font-weight:700;min-height:40px;display:flex;align-items:center}.pwm{margin:4px 4px 0;font-size:13px}.pwm:empty{display:none}
-.pwg{background:var(--acc);border-color:var(--acc);border-radius:24px;color:var(--accInk);padding:14px 14px 10px;--ink:var(--accInk)}.pwg>.pwh{align-items:flex-end}.pwg .pwh small{display:block;font-size:15px}.pwg .pwh span b{font-size:24px;line-height:1.15}
+.pwg{background:var(--acc);border-color:var(--acc);border-radius:24px;color:var(--accInk);padding:10px 12px 8px;--ink:var(--accInk)}.pwg>.pwh{padding-bottom:7px;font-size:15px}.pwg .pwh small{font-size:14px}.pwg .pwh span b{font-size:18px;line-height:1.2}
+/* Home: a short card (owner, 2026-12-26) */
+.pwg .pwr{width:30px;height:30px;font-size:14px}.pwg .pwc{gap:1px;padding:0}.pwg .pwc small{font-size:12.5px}.pwg .pwbar{height:4px;margin:7px 4px 5px}.pwg .pwf{font-size:13px;line-height:1.3}.pwg .pwf .pwsr{font-size:inherit}.pwg .pwhist{min-height:0;padding:9px 4px 9px 10px;margin:-8px -4px -8px 0}
 .pwg .pwr{border-color:currentColor!important}.pwg .pwc.done .pwr{background:var(--accInk);color:var(--acc)}.pwg .pwbar{background:color-mix(in srgb,var(--accInk) 25%,transparent)}.pwg .pwbar i{background:var(--accInk)}.pwg .pwhist,.pwg .pwsr{color:inherit}
 /* continue reading, khatm, hifz */
 .khcard .pwbar{margin:2px 14px 0}.khcard .pwf{padding:0 14px 4px}
