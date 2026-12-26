@@ -5,7 +5,7 @@ DIV.djx hide None 461
 DETAILS.hdgrd 45 16
 DIV.acacts hdacts 57 34
 DIV.hdplay 40 15
-P.hdar 415.6875 505
+P.hdar 369.5 505
 DETAILS.hdapi hdaid 43.375 72
 DETAILS.hdapi 21.6875 27
 P.hdtr ur 455.296875 487

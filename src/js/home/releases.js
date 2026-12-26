@@ -19,6 +19,7 @@ const RELEASES=[
   "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. Every sign of the IndoPak script now has its meaning.",
   "Fixed: in the IndoPak script about 3,000 āyāt had a wrong note “Saktah: pause on this word”. Now only the eight places that have the sign show it.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
+  "Tajweed notes: every āyah now names all its rules (before, at most five; about 1,360 āyāt have more now). Wrong notes and colours corrected in 3:13, 3:155, 3:166, 5:27, 8:41, 8:44, 34:16 and 75:27.",
   "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",
   "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
   "Mosque Finder: the reward for adding a missing masjid or a correct jamāʿat time, with the hadith.",

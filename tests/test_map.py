@@ -10,7 +10,7 @@ PAGES = {
  "audio": r"playClip|floatP|#playB|__urls|qari", "settings": r"csSheet|csAudio", "offline-backup": r"offHadith|offQuran|backup|bkinfo", "reminders": r"nt-cfg|ntPlan|ntCard", "routes": r"rbPill|reflink|toolView"}
 # changes that no function counter can see
 LOOK = ["t102", "t118", "t119", "t124", "t131"]
-OTHER = [(r"src/css/|src/index\.html", LOOK), (r"src/workers/", ["t106", "t113", "t122", "t123"]), (r"src/data/(text|tajweed|segs|surah|ipk|trans|tr)|scripts/split", ["t110", "t114", "t125"]), (r"src/data/adhkar|src/data/.*(pray|hajj|ramadan|shirk|bidah|pil)", "dua"),
+OTHER = [(r"src/css/|src/index\.html", LOOK), (r"src/workers/", ["t106", "t113", "t122", "t123"]), (r"src/data/(quran-|text|tajweed|segs|surah|ipk|trans|tr)|scripts/split", ["t110", "t114", "t125", "t143", "t144"]), (r"src/data/adhkar|src/data/.*(pray|hajj|ramadan|shirk|bidah|pil)", "dua"),
  (r"hadith-emb", "hadith-search"), (r"quran-emb", "quran-search"), (r"static/data/hadith|src/data/.*hadith", "hadith"), (r"static/data/mosques|scripts/.*mosque", "mosque-finder"), (r"static/data/ur-", ["t114"]), (r"static/sw\.js", "offline-backup"), (r"^server/", "jamaat-times")]
 num = lambda t: int(re.sub(r"\D", "", t))
 def scripts(): return sorted((f[:-3] for f in os.listdir(REG) if re.match(r"t\d+\.py$", f)), key=num)
