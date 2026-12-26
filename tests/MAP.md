@@ -66,7 +66,7 @@ mindmap
         6 tests
     App
       home
-        36 tests
+        37 tests
       settings
         37 tests
       theme
@@ -81,7 +81,7 @@ mindmap
 
 | Page (`--page`) | Tests |
 |---|---|
-| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 t145 |
+| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 t145 t146 |
 | quran-list | t102 t103 t104 t105 t109 t113 t120 t128 t131 t132 t134 t135 t139 |
 | ayah | t102 t103 t104 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t131 t132 t135 t137 t139 t140 t141 t142 t143 t145 |
 | full-surah | t102 t103 t104 t110 t111 t114 t118 t120 t123 t124 t125 t126 t127 t135 t141 t142 |

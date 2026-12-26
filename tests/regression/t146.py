@@ -11,6 +11,10 @@ with sync_playwright() as p:
     def go(h,ms=350): g.evaluate("h=>{location.hash=h}",h); g.wait_for_timeout(ms)
     g.goto(U+"#dua-s-guides"); g.wait_for_timeout(1500)
     ok(g.evaluate("[...document.querySelectorAll('#duaView .lkset a')].map(a=>a.getAttribute('href').slice(7))")==["pillars","ramguide","hajjguide","prayers","bidah","shirk","virasat","janazah","nikah","newborn"],"all ten guides on one page")
+    # Home: one wide tile in place of the single guide tiles
+    go("#home",900); ok(g.evaluate("[...document.querySelectorAll('#hmGrid a.mt')].map(a=>a.getAttribute('href')).filter(h=>h.startsWith('#dua-s-'))")==["#dua-s-guides"],"Home has one guide tile"); q=g.locator("a.mtf"); t=q.inner_text(); bx=q.bounding_box()
+    ok(all(w in t for w in("All Islamic guides","Pillars","Ramaḍān","Hajj","Shirk","Nikāḥ","baby","Inheritance","Janāzah")) and bx["width"]>340,"…All Islamic guides, full width, says what is in it"); q.scroll_into_view_if_needed(); g.screenshot(path="/tmp/hg.png")
+    q.click(); g.wait_for_timeout(500); g.click("a[href='#dua-s-nikah']"); g.wait_for_timeout(500); ok(H()=="#dua-s-nikah" and g.locator(".gdall").count()==0 and not g.locator("#rbPill").is_visible(),"a guide opens, without an “All guides” row and without a second back button"); g.click(".gdt >> nth=0"); g.wait_for_timeout(400); ok(not g.locator("#rbPill").is_visible(),"also in a chapter"); g.click("#duaView .back"); g.wait_for_timeout(300); g.click("#duaView .back"); g.wait_for_timeout(300); ok(H()=="#dua-s-guides","← goes back to All Islamic guides"); g.click("#duaView .back"); g.wait_for_timeout(300); ok(H()=="#home","…and Home")
     # the old list as the measure: every chapter with its texts
     g.evaluate("localStorage.setItem('gd-view','\"list\"')"); T={}
     for x in G:
@@ -54,4 +58,15 @@ with sync_playwright() as p:
         g.evaluate("v=>localStorage.setItem('gd-view',JSON.stringify(v))",v)
         for h in("guides","virasat","virasat/shares","virasat/shares/7","virasat/calc","virasat/result","nikah"):
             go("#dua-s-"+h,300); s=g.evaluate("document.documentElement.scrollWidth"); s>320 and w.append((v,h,s))
+    # Home arranged before the four guide tiles became one: the new tile takes the first one's place, hidden if all four were
+    P,H,R,B=["t:#dua-s-"+x for x in("pillars","hajjguide","ramguide","bidah")]; N="t:#dua-s-guides"; Q=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla"]
+    for name,c,at,off in(("on top",{"o":[H,P,R,B]+Q,"h":[]},0,False),("between others",{"o":[Q[0],R]+Q[1:]+[P,H,B],"h":[]},1,False),("all four hidden",{"o":Q+[P,H,R,B],"h":[P,H,R,B,"weather"]},7,True),("three hidden",{"o":Q+[P,H,R,B],"h":[P,H,R]},7,False)):
+        x=b.new_context(viewport={"width":390,"height":844},service_workers="block"); q=x.new_page(); q.goto(U+"#home"); q.wait_for_timeout(700)
+        known=q.evaluate("JSON.parse(localStorage.getItem('home-seen')).k"); k=[z for z in known if z!=N]+[P,H,R,B]
+        for backup in(False,True):   # the update itself; then an old backup brought in later
+            q.evaluate("([c,k])=>{localStorage.setItem('stars','[1]');localStorage.setItem('home-cfg',JSON.stringify(c));if(k)localStorage.setItem('home-seen',JSON.stringify({k,n:[]}))}",[c,None if backup else k])
+            for again in(0,1):
+                q.reload(); q.wait_for_timeout(600); o=q.evaluate("[...document.querySelectorAll('#hmGrid>a.mt')].map(e=>['t:'+e.getAttribute('href'),e.classList.contains('hmx')])")
+                ks=[z[0] for z in o if z[0] in Q+[N]]; ok(ks.index(N)==at and [z for z in ks if z!=N]==Q and dict(map(tuple,o))[N]==off,f"guides {name}, backup {backup}, visit {again+1}: {ks.index(N)} hidden {dict(map(tuple,o))[N]}")
+        x.close()
     ok(not w,f"nothing sticks out on a 320 px phone {w}"); ok(not errs,"no page errors "+str(errs[:2])); b.close()

@@ -42,7 +42,7 @@ function gdChapter(G,id,open){const v=$("duaView"),[c,n]=open.split("/"),p=G.sec
     out:(d,ask)=>{const to=d<0?h:S[k+1]&&`#dua-s-${id}/${S[k+1].id}`;if(ask)return !!to;location.hash=to}});return true}
 /* all guides on one page */
 function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
-  v.innerHTML=`${lkHead("Guides",{s:"Every topic, with the evidence",x:duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
+  v.innerHTML=`${lkHead("All Islamic guides",{s:"Every topic, with the evidence",x:duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
    <p class="small gdfoot">Every guide opens as cards or as a list. You choose once, the app remembers.</p>`;scrollTo(0,0)}
 const GD_ALL={pillars:()=>GD_PIL,hajjguide:()=>HAJJ,ramguide:()=>RAMADAN,prayers:()=>PRAYERS,bidah:()=>BIDAH,shirk:()=>SHIRK};
 const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];

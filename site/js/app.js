@@ -2756,7 +2756,7 @@ function gdChapter(G,id,open){const v=$("duaView"),[c,n]=open.split("/"),p=G.sec
     out:(d,ask)=>{const to=d<0?h:S[k+1]&&`#dua-s-${id}/${S[k+1].id}`;if(ask)return !!to;location.hash=to}});return true}
 /* all guides on one page */
 function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
-  v.innerHTML=`${lkHead("Guides",{s:"Every topic, with the evidence",x:duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
+  v.innerHTML=`${lkHead("All Islamic guides",{s:"Every topic, with the evidence",x:duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
    <p class="small gdfoot">Every guide opens as cards or as a list. You choose once, the app remembers.</p>`;scrollTo(0,0)}
 const GD_ALL={pillars:()=>GD_PIL,hajjguide:()=>HAJJ,ramguide:()=>RAMADAN,prayers:()=>PRAYERS,bidah:()=>BIDAH,shirk:()=>SHIRK};
 const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];
@@ -2776,12 +2776,12 @@ const GD_UI={pillars:{s:"al-Bukhārī 8 · Muslim 16",ev:["The hadith of the pil
 /* every guide has the same parts: header (+ tabs) · its own rows · the opening evidence, folded · the chapters in one box */
 function renderGuide(G,open){const c=open&&open.split("/")[0],id0=GD_ID[G.id]||G.id;if(id0!=="give"&&gdCards()){if(open&&!G.top.includes(open)&&gdChapter(G,id0,open))return}else open=c;if(id0==="virasat"&&(c==="calc"||c==="result"))return renderIh(c);   /* a card's address opens its chapter in the list */
   const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
-  v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:{}),x:duBtns(id)})}
+  v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:id==="give"?{}:{b:"#dua-s-guides",bt:"All Islamic guides"}),x:duBtns(id)})}
    ${id==="give"?"":`<div class="lkhx">${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div>`:""}${gdSwitch()}</div>`}
    ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}
    ${id==="give"?giveHTML(G,evs):`${id==="ramguide"?`${ramBanHTML()}<div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🗓️",t:"Suḥūr and iftār times",s:"For your place, day by day"})}<div data-owed="f"></div>${lkFold({e:"▶️",t:"Learn from a scholar",s:"4 lessons by Shaikh Abdullah Abdur Rasheed Madani"},RMDM)}</div>`:""}
    ${U.ev?`<div id="gdEv">${lkFold({e:"📖",t:U.ev[0],s:U.ev[1]+" · read or listen"},(U.top?"":about)+evs)}</div><h2 class="lklab">${U.n||G.secs.filter(x=>+x.n).length+" chapters"}</h2>`:""}
-   ${gdCards()?gdTiles(id,G.secs):`<div class="lkset">${pilCards(G.secs)}</div>`}${lkRow({h:"#dua-s-guides",e:"📚",t:"All guides",s:"Every topic on one page",cls:"lkc gdall"})}${GIVEBN}`}
+   ${gdCards()?gdTiles(id,G.secs):`<div class="lkset">${pilCards(G.secs)}</div>`}${GIVEBN}`}
    <p class="small gdfoot">${escH(G.foot)}</p>`;
   if(id!=="give"&&gdCards()){refLinks(v);scrollTo(0,0)}else{v.querySelectorAll(".pilbody li").forEach(iqLinks);pilBind(v,G.secs,G.id,open)}if(open&&G.top.includes(open)&&$("gdEv"))$("gdEv").firstElementChild.open=true;owFill(v)}
 /* “Instead of a coffee, give”: nothing folded */
@@ -3063,11 +3063,12 @@ function refLinks(root){refLinksH(root);quranLinks(root)}
 /* "← Back to …" (owner's rule, 2026-12-25: every link goes back to where it came from). After ANY in-app link <a href="#…">, a pill (and the browser's Back button)
    returns to the exact page, scroll position and opened sections. Left out: pages that are only lists and are the "←" of what they open (RB_LIST), tabs, "←" links,
    and the next / previous sūrah or chapter. look = a reference to check, not reading (khatm.js); here = the link went to another place on the same page */
-const RB_LIST=["#home","#quran","#dua","#hadith"];
+const RB_LIST=["#home","#quran","#dua","#hadith","#dua-s-guides"];
 /* the guide card that a link means, when that guide is the page on screen */
 function rbCard(to){const m=/^#dua-s-([^\/]+)\/([a-z0-9]+)$/.exec(to),d=m&&$("pil-"+m[2]);return d&&d.checkVisibility()&&(location.hash||"").startsWith("#dua-s-"+m[1])?d:null}
 function rbLink(a){if(a.matches(".reflink,.nzcl,.seclink"))return true;const to=a.getAttribute("href"),f=location.hash||"#home";
   if(RB_LIST.includes(f)||RB_LIST.includes(to)||a.matches(".back,.mt,[role=tab],[data-norb]"))return false;
+  const gd=h=>(/^#dua-s-([a-z]+)/.exec(h)||[])[1];if(GD_ALL[gd(f)]&&gd(f)===gd(to))return false;   /* guide → its chapter → its card: the ← of each page goes back there */
   return !(/^#surah-/.test(f)&&/^#surah-/.test(to)||/^#hadith-(?!search)/.test(f)&&/^#hadith/.test(to))}
 const RB=[];
 function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.offsetParent!==null)}
@@ -3418,7 +3419,12 @@ function ramHome(){const box=$("ramBanBox");if(box)box.innerHTML=ramBanHTML();ho
    Anything the user has not seen yet (added by an update) goes LAST in their own arrangement; if they never rearranged anything, the markup order is used. — */
 const HM_SEC={today:"☀️ Date, Hijri date and weather",prayers:"🕌 Today’s prayers",khatm:"▶️ Continue reading and khatm",banner:"🌙 Ramaḍān and ʿĪd banner",offline:"📥 Use offline",install:"📲 Install the app",share:"📤 Share this app",report:"🐞 Report an issue",coffee:"💚 Buy me a coffee",backup:"💾 Backup",storage:"🗄️ Storage and data"};
 const HM_SUB=[["weather","Show the weather in the date card"]];
-function hmCfg(){const c=store.get("home-cfg")||{};return {o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]}}
+/* The four guide tiles became one (15.0.0): in a layout saved before that (also in an old backup) it takes the place of the first of them, and is hidden if they all were. */
+const HM_GD=["t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah"],HM_GDN="t:#dua-s-guides";
+function hmGuides(C){const old=k=>HM_GD.includes(k);if(!C.o.some(old)&&!C.h.some(old))return C;
+  const at=C.o.includes(HM_GDN)?-1:C.o.findIndex(old),off=C.h.some(old)&&HM_GD.every(k=>C.h.includes(k)||(C.o.length&&!C.o.includes(k)));
+  return {o:C.o.map((k,i)=>i===at?HM_GDN:k).filter(k=>!old(k)),h:C.h.filter(k=>!old(k)).concat(off&&!C.h.includes(HM_GDN)?[HM_GDN]:[])}}
+function hmCfg(){const c=store.get("home-cfg")||{};return hmGuides({o:Array.isArray(c.o)?c.o:[],h:Array.isArray(c.h)?c.h:[]})}
 function hmOrder(saved,all){if(!saved.length)return all.slice();const o=saved.filter(k=>all.includes(k)),miss=all.filter(k=>!o.includes(k)),last=()=>{let at=-1;o.forEach((x,i)=>{if(x[0]==="t")at=i});return at};
   /* keys the user has not placed yet: a new TILE goes right after their last tile, a new block goes right below the tiles (after the last tile) */
   miss.filter(k=>k[0]==="t").forEach(k=>{const at=last();o.splice(at>=0?at+1:o.length,0,k)});
@@ -3442,7 +3448,7 @@ function hmSeenInit(all){let S=store.get("home-seen");
   if(!Array.isArray(S.n))S.n=[];
   const fresh=all.filter(k=>!S.k.includes(k));
   if(fresh.length){S.k=S.k.concat(fresh);S.n=S.n.concat(fresh);const later=fresh.filter(k=>!HM_LAUNCH.includes(k));
-    if(later.length){const C=hmCfg(),was=all.filter(k=>!later.includes(k)),o=C.o.filter(k=>was.includes(k));
+    if(later.length){const C=hmCfg(),o=C.o.filter(k=>all.includes(k)),was=all.filter(k=>!later.includes(k)||o.includes(k));
       /* never rearranged (no saved order, or one equal to the built-in order, and nothing hidden): new items take their built-in place; otherwise they go after the user's last tile */
       if(!C.h.length&&(!o.length||o.join()===was.join()))store.set("home-cfg",null);else store.set("home-cfg",{o:hmOrder(o.length?o:was,all),h:C.h})}}
   store.set("home-seen",S);return S}
@@ -3450,7 +3456,7 @@ function hmMarkSeen(it){const k=hmKey(it),S=store.get("home-seen");it.classList.
 function homeApply(){const g=$("hmGrid");if(!g)return;const {M,ord}=hmItems(),S=hmSeenInit(ord),C=hmCfg();
   hmOrder(C.o,ord).forEach(k=>M[k].els.forEach(e=>{g.appendChild(e);e.classList.toggle("hmx",C.h.includes(k));e.classList.toggle("hmnw",S.n.includes(k))}));
   let run=[];const wide=()=>{run.forEach((e,i)=>e.classList.toggle("mtw",i===run.length-1&&run.length%2===1));run=[]};
-  [...g.children].forEach(e=>{if(e.classList.contains("hmx"))return;if(e.classList.contains("mt"))run.push(e);else if(e.childElementCount&&!e.classList.contains("hide"))wide()});wide();
+  [...g.children].forEach(e=>{if(e.classList.contains("hmx"))return;if(e.classList.contains("mtf"))wide();else if(e.classList.contains("mt"))run.push(e);else if(e.childElementCount&&!e.classList.contains("hide"))wide()});wide();
   document.querySelectorAll('[data-hs="weather"]').forEach(e=>e.classList.toggle("hmx",C.h.includes("weather")))}
 function hmRows(ul,items,order,hidden,sub){ul.innerHTML=hmOrder(order,items.map(x=>x[0])).map(k=>{const it=items.find(x=>x[0]===k);return `<li data-k="${escH(k)}"${hidden.includes(k)?" class='hmoff'":""}>${sub?"":`<span class="hmh" aria-hidden="true">${icn("grip",20,3)}</span>`}<label><span>${escH(it[1])}</span><input type="checkbox" class="lksw"${hidden.includes(k)?"":" checked"}></label>${sub?"":`<button type="button" class="hmu" aria-label="Move up">${icn("up",18)}</button><button type="button" class="hmd" aria-label="Move down">${icn("down",18)}</button>`}</li>`}).join("")}
 function hmSave(){const L=[...document.querySelectorAll("#hmL li")],W=[...document.querySelectorAll("#hmW li")],off=l=>!l.querySelector("input").checked;
@@ -3466,7 +3472,7 @@ const RELEASES=[
   "The app remembers where you stopped, and marks what you have read.",
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
   "💍 New: Nikāḥ. 🤍 New: Janāzah. 🍼 New: A new baby. Each line with its āyah or hadith.",
-  "📚 All guides on one page: the button is at the end of every guide."]},
+  "📚 Home has a new place for them: All Islamic guides. Pillars, Hajj & Umrah, Ramaḍān & ʿĪd and Bidʿah & Shirk moved in there too."]},
  {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look for the whole app",i:[
   "Every page has a clean new look, in light and dark: bigger text, colour icons, simple rows, and the settings behind one ⚙ at the top.",
   "Home: a green prayer card tells you the next prayer. 📍 Set your place from Home. Switch things on or off, or move them.",
