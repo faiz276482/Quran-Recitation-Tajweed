@@ -3133,14 +3133,16 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
- {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look, step 1: Home",i:[
-  "Home has a clean new look, in light and dark: bigger text, colour icons, two columns, and short rows below.",
-  "The prayer card is green and tells you the next prayer and how long until it. Tap a circle to mark a prayer, as before.",
-  "📍 Set your place from Home: your phone’s location, or search a city.",
-  "⚙ Home screen: switch things on or off, move them with the arrows or by dragging. “Move things on the Home screen” now shows short rows, so moving is easier.",
-  "Use offline and Backup open with one tap. What’s new shows the latest release open and the older ones folded.",
-  "The notice “A learning aid, not a teacher” now has a clear way to a teacher: Al-Bayaan Academy, recommended, and others.",
-  "Fixed: the text of “Learn with a teacher” was all bold."]},
+ {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look for the whole app",i:[
+  "Every page has a clean new look, in light and dark: bigger text, colour icons, simple rows, and the settings behind one ⚙ at the top.",
+  "Home: a green prayer card tells you the next prayer. 📍 Set your place from Home. Switch things on or off, or move them.",
+  "Quran: the main buttons are now at the bottom of the reader. ⋯ beside a sūrah plays it, saves it or adds it to a collection.",
+  "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
+  "Duʿāʾ: swipe from one duʿāʾ to the next. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Namaz: learn the prayer in 20 cards, one step at a time.",
+  "Tasbīḥ: a new “Big circle” counter in ⚙. Hifz, khatm, planner, Zakat, Mosque Finder, calendars and Storage are easier to read.",
+  "Bookmarks: one sign everywhere (it was a star in some places), and buttons to show only Quran, hadith, duʿāʾ, pages or notes.",
+  "“A learning aid, not a teacher” now shows a clear way to a teacher: Al-Bayaan Academy, recommended, and others."]},
  {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days and charity.","🪙 Zakat dates: each kind of wealth has its own date. If you paid zakat six months ago and then inherited money, the inheritance gets its own Hijri year from the day you received it, or you can choose to pay it early with the rest. Savings, gold, trade goods, animals and harvest too, each with the ruling and its source.","Tasbīḥ counter: a search box in the dhikr list (English, Urdu, Arabic, or typed like “subhanallah”).","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app). The app cannot change your calendar, so when you delete or change a task that you sent there, it reminds you to do the same in the calendar."]},
  {v:"12.1.1",d:"2026-12-25",pr:48,t:"Another missing masjid added",i:["Mosque Finder: Masjid-e-Umar Farooq (1 Tanti Bagan Road, Kolkata) was missing from the list and is now in it."]},
  {v:"12.1.0",d:"2026-12-25",pr:46,t:"Any minutes for Maghrib, and a missing masjid added",i:["Mosque Finder → Jamāʿat times: for Maghrib you can now choose “Other minutes” and type how many minutes after sunset (0 to 30). It also shows what clock time that is today.","Mosque Finder: Bado Jame Masjid (Tanti Bagh, Kolkata) was missing from the list and is now in it. If yours is missing, tap “Suggest a missing masjid”."]},

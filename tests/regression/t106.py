@@ -15,9 +15,9 @@ def run(pg,q):
 def has(lines,k,labels): return any(re.search(r"(^|[ .·])"+re.escape(x)+r"($|[ ·—])",l) for l in lines[:k] for x in labels)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block"); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
-    pg.goto(U+"#hadith"); pg.wait_for_selector(".hsslink a[href='#hadith-search']")
+    pg.goto(U+"#hadith"); pg.wait_for_selector("a.hsslink[href='#hadith-search']")
     ok(pg.query_selector("#hssQ") is None,"the library page only links to smart search (no search box there)")
-    pg.click(".hsslink a"); pg.wait_for_selector("#hssQ")
+    pg.click("a.hsslink"); pg.wait_for_selector("#hssQ")
     ok(pg.evaluate("location.hash")=="#hadith-search" and "Find a hadith by its meaning" in pg.inner_text("#hdBody h1"),"✨ smart search opens on its own page")
     pg.click("#hdBody .back"); pg.wait_for_selector(".hsslink"); ok(pg.evaluate("location.hash")=="#hadith","← Hadith library goes back")
     pg.goto(U+"#hadith-search"); pg.wait_for_selector("#hssQ")

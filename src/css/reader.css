@@ -47,3 +47,5 @@ body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(96px + env(s
 .musbar{flex-wrap:nowrap}.musbar #musPlay{flex:1;min-height:52px;font-size:18px;background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;border-radius:999px}.musbar .bm{flex:0 1 auto;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .musacts .bm{border-radius:999px!important;border-color:var(--edge);min-height:42px}.muslg{border-radius:22px;padding:0 16px}.muslg>summary{min-height:48px;font-size:16px}.musnav button{border-radius:999px;border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px}
 .gol{display:block;margin:4px 0 10px}.gol input{display:block;width:100%;height:50px;margin-top:6px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:inherit}#goSB{width:100%;border:0}
+/* the back pill and the player are both up: the player goes above it */
+body:has(#rdBar:not([hidden]):not([data-v=mus])):has(.rbpill) #floatP{bottom:calc(152px + env(safe-area-inset-bottom))}

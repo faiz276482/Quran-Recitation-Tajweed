@@ -22,7 +22,7 @@ with sync_playwright() as p:
     ok(not pg.is_visible("#legend") and not pg.is_visible("#notes") and pg.is_visible("#tr"),"legend off: legend + notes hidden, transliteration still shown")
     ok(pg.evaluate("localStorage.getItem('showLg')")=="false","legend choice saved (showLg)")
     pg.click('#csSheet [data-csc="lgShowT"]'); pg.click('#csSheet [data-csc="trShowT"]'); pg.wait_for_timeout(300)
-    pg.click("#acn>summary"); ok(not pg.is_visible("#tr") and pg.is_visible("#legend"),"transliteration off: line hidden, legend still shown")
+    pg.evaluate("document.querySelector('#acn').open=true"); ok(not pg.is_visible("#tr") and pg.is_visible("#legend"),"transliteration off: line hidden, legend still shown")
     pg.click('#csSheet [data-csc="trShowT"]'); pg.wait_for_timeout(200)
     pg.click("#csSheet .csdone"); ok(pg.locator("#csSheet").count()==0,"sheet closes with Done")
     pg.click("#card .qchip"); pg.wait_for_timeout(200); ok(pg.locator("#csSheet").count()==1,"qari chip opens the sheet"); pg.click("#csSheet .csdone")

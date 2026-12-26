@@ -8,7 +8,7 @@ with sync_playwright() as p:
     pg.add_init_script("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()};")
     for k,exp in (("taawwudh",True),("wudu_after",False),("sb_ilm",True)):
         pg.goto(f"http://localhost:8099/#dua-{k}"); pg.wait_for_timeout(2500)
-        n=pg.locator(".nzgq").count(); print(k,"caution rows",n)
+        n=pg.locator(f"#dli-{k} .nzgq").count(); print(k,"caution rows",n)
         ok((n>=1)==exp,f"{k}: caution {'shown' if exp else 'absent'}")
         if exp and n:
             a=[x.get_attribute("href") for x in pg.locator(".nzgq a").all()]; print("  ",[h[:60] for h in a])

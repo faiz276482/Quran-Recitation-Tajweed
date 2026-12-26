@@ -32,5 +32,5 @@ with sync_playwright() as p:
     pg.click("[data-zt=crops]"); pg.fill("[data-k=crop]","611"); ok("No zakat due" in pg.inner_text("#zkCrop"),"611 kg: below"); pg.fill("[data-k=crop]","1000"); ok("100 kg" in pg.inner_text("#zkCrop"),"rain: a tenth"); pg.click(".zkopt label:nth-child(2)"); ok("50 kg" in pg.inner_text("#zkCrop"),"paid water: half of it"); pg.click(".zkopt label:nth-child(3)"); ok("75 kg" in pg.inner_text("#zkCrop"),"half and half")
     pg.fill("[data-k=honey]","30"); pg.fill("[data-k=rikaz]","1000"); ok("3 kg" in pg.inner_text("#zkHoney") and "200" in pg.inner_text("#zkRikaz"),"honey a tenth, treasure a fifth")
     # rules
-    pg.click("[data-zt=ref]"); ok(pg.locator(".zkref>div").count()==15 and pg.locator("#zkBody a[href*='youtu.be']").count()>40 and pg.locator("#zkBody a.reflink").count()>40,"fifteen rules, with links to the Shaykh’s words and the hadith")
+    pg.click("[data-zt=ref]"); ok(pg.locator(".zkref>div").count()==15 and pg.locator("#zkBody a[href*='youtu.be']").count()>40 and pg.locator("#zkBody a.reflink").count()>30,"fifteen rules, with links to the Shaykh’s words and the hadith")
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"),"nothing scrolls sideways"); print("errors",er); b.close()

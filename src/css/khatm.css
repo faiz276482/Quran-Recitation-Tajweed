@@ -28,3 +28,4 @@ a.seclink{color:var(--acc);font-weight:600;text-underline-offset:3px}#csSheet .c
 .lkfld input:is([type=number],[type=date],[type=time]){flex:none;width:auto;max-width:170px;text-align:center}.lkfld input[type=number]{width:92px}
 .rvl .rvr{display:flex;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin:0 0 12px}.rvr .rvn b{font-size:18px}.rvr .rvn small{font-size:14.5px}.rvr>.pri{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px}
 .rvgrow{background:var(--tint)}.rvgrow .rvl .rvr{background:none;border:0;border-top:1px solid var(--edge);border-radius:0;padding:10px 0;margin:0}.khnow .khbig{font-size:22px}.pwbar{background:var(--off)}.lkfb .rvm{padding:0;margin:0}
+#toolView .lkfld input[type=number]{width:92px;padding:0 8px;box-sizing:border-box}

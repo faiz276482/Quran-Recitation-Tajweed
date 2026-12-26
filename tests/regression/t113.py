@@ -45,7 +45,7 @@ with sync_playwright() as p:
     r=run(pg," ".join(w[6:11])); ok(r[:1]==["13:28"],"Arabic words (cut from the app's data): 13:28 first "+str(r[:3]))
     r=run(pg,"patience",sur="2"); ok(r and all(x.startswith("2:") for x in r),"sūrah filter: only Sūrah al-Baqarah "+str(r[:3]))
     pg.click("#qssH summary"); h=pg.inner_text("#qssH")
-    ok("Search history (4)" in h and "patience" in h and "Baqarah" in h,"history keeps the searches (with the sūrah filter)")
+    ok("Search history" in h and "4 saved" in h and "patience" in h and "Baqarah" in h,"history keeps the searches (with the sūrah filter)")
     pg.click("[data-hh='1']"); pg.wait_for_timeout(300)
     pg.wait_for_function("document.getElementById('jov').classList.contains('hide') && document.querySelector('#qssR .qsc')",timeout=600000)
     ok(pg.input_value("#qssQ")==" ".join(w[6:11]) and pg.evaluate("document.querySelector('#qssR .qsc').dataset.s")=="13","history entry fills the box and searches again (13:28)")

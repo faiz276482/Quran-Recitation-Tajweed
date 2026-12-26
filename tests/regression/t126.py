@@ -64,7 +64,7 @@ with sync_playwright() as p:
     # Ramaḍān plan with a place
     g=ctx("2027-01-04"); g.evaluate("localStorage.setItem('nz-place',JSON.stringify({name:'Kolkata',lat:22.57,lon:88.36,tz:'Asia/Kolkata'}))"); g.reload(); g.wait_for_timeout(800); g.evaluate("location.hash='#khatm'"); g.wait_for_timeout(300); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); g.click("#khStart"); K=ls(g,"khatm"); ok("29 days" in t and K["st"][:7]=="2027-02" and "Starts" in g.inner_text("#khToday"),f"Ramaḍān: {K['st']} → {K['end']}")
     day(g,K["st"]); ok("ages 1–21" in g.inner_text("#khToday"),"it starts on 1 Ramaḍān")
-    day(g,"2027-03-07"); g.click(".khend [data-khe]"); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); ok("2028" in t,"too late this year → next Ramaḍān: "+t[:60])
+    day(g,"2027-03-07"); g.click("#khBody [data-khe]"); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); ok("2028" in t,"too late this year → next Ramaḍān: "+t[:60])
     # reminder text; storage; settings row
     n=g.evaluate("[khNote(0),khNote(1)]"); ok(n[0] and "page" in n[0]["body"] and n[0]["url"]=="#khatm","reminder names today’s part: "+n[0]["body"]); ok(g.evaluate("!ntCfg().khOn"),"reminder is off at first")
     g.evaluate("location.hash='#storage'"); g.wait_for_timeout(1500); ok("Khatm plan" in g.inner_text("#toolView"),"Storage lists it on its own")
