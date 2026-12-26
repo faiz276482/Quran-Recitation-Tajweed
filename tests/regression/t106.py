@@ -18,7 +18,7 @@ with sync_playwright() as p:
     pg.goto(U+"#hadith"); pg.wait_for_selector("a.hsslink[href='#hadith-search']")
     ok(pg.query_selector("#hssQ") is None,"the library page only links to smart search (no search box there)")
     pg.click("a.hsslink"); pg.wait_for_selector("#hssQ")
-    ok(pg.evaluate("location.hash")=="#hadith-search" and "Find a hadith by its meaning" in pg.inner_text("#hdBody h1"),"✨ smart search opens on its own page")
+    ok(pg.evaluate("location.hash")=="#hadith-search" and "Search hadith" in pg.inner_text("#hdBody h1"),"✨ smart search opens on its own page")
     pg.click("#hdBody .back"); pg.wait_for_selector(".hsslink"); ok(pg.evaluate("location.hash")=="#hadith","← Hadith library goes back")
     pg.goto(U+"#hadith-search"); pg.wait_for_selector("#hssQ")
     ok("note" and "Hugging Face" in pg.inner_text("#hssSt"),"first-use note names the download")

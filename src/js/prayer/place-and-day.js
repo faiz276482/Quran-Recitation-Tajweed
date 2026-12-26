@@ -32,7 +32,7 @@ function nzNeedPlace(box,redraw){box.innerHTML=`<div class="lkbox lknone"><span 
 function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
   nzLoad().then(a=>{if((NZ.tab||"times")!=="times")return;NZ.a=a;nzDraw();clearInterval(NZ.timer);NZ.timer=setInterval(()=>{if(location.hash!=="#namaz"||(NZ.tab||"times")!=="times"){clearInterval(NZ.timer);return}nzTick()},1000)})
-    .catch(e=>{$("nzBody").innerHTML=`<p>Couldn’t load prayer times — check your connection. <button id="nzRetry">Retry</button></p>`;$("nzRetry").onclick=renderNamazTimes})}
+    .catch(e=>{$("nzBody").innerHTML=`<p>Couldn’t load prayer times — check your connection. <button id="nzRetry">Retry</button></p><div class="lkbox">${nzMoreRow()}</div>`;$("nzRetry").onclick=renderNamazTimes})}
 function nzTimes(d){const a=NZ.a,{p}=nzParams(a),P=nzPlace();return new a.PrayerTimes(new a.Coordinates(P.lat,P.lon),d,p)}
 /* one prayer or one time of the night */
 const nzTr=(at,t,s,tm)=>`<li ${at}><span><b>${t}</b>${s?`<small>${s}</small>`:""}</span><b class="nzt">${tm}</b></li>`;
@@ -49,7 +49,7 @@ function nzDraw(){const day=nzDay(0),now=new Date(),t=nzTimes(day),S=nzSet();NZ.
   <div id="nzEv"><ul class="lkbox nztab nzev">${EV.map(([en,tm,note])=>nzTr("",en,note,nzT(tm))).join("")}</ul></div>
   <div class="lkbox nzmenu">${lkRow({e:"🔔",t:"Reminders",s:C?"On":"Off",at:'data-ntopen'})}
    ${lkRow({e:"📍",t:"Change place",s:nzPlace().name,at:'id="nzCityB"'})}
-   ${lkRow({h:"#dua-s-prayers",e:"🕌",t:"More prayers",s:"12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah"})}
+   ${nzMoreRow()}
    ${lkRow({e:"📅",t:"This month’s timetable",at:'id="nzMD"'})}</div>
   ${lkFold({e:"ℹ️",t:"Why these times",s:"Imsāk, when not to pray, how they are worked out",at:'id="nzWhy"'},`<h3>There is no “Imsāk” time</h3><p>Eating and drinking are allowed until Fajr (al-Baqarah 2:187; al-Bukhārī 1919). Stopping ten minutes before Fajr is not correct (IslamQA 12602), and Ibn ʿUthaymīn called a quarter-hour “imsāk” in timetables a kind of bidʿah with no basis in the Sunnah (scholars’ ruling, quoted there). So the app gives Fajr only.</p>
    <h3>Times when voluntary prayer is not allowed</h3><ul><li>After Fajr prayer until the sun has fully risen (about ${nzT(new Date(t.sunrise.getTime()+15*6e4))}); a few minutes before Dhuhr while the sun is at its height (around ${nzT(new Date(t.dhuhr.getTime()-10*6e4))}); and after ʿAṣr prayer until sunset ${nzT(t.maghrib)}.</li></ul><p><b>A missed obligatory prayer is different:</b> if you forgot a farḍ prayer or slept through it, pray it as soon as you remember — even in these times. The Prophet ﷺ said: “If anyone forgets a prayer, he should pray it when he remembers it; there is no expiation for it except that” (al-Bukhārī 597; Muslim 684; Abū Dāwūd 442 — ṣaḥīḥ per al-Albānī and Zubair ʿAlī Zaʾī). The hadith has no exception for these times (scholars’ ruling).</p>
@@ -81,3 +81,4 @@ function nzTick(){if(!NZ.a||!$("nzNext"))return;const now=new Date();if(nzDay(0)
   const cur=t.currentPrayer();document.querySelectorAll(".nztab [data-nzk]").forEach(r=>{r.classList.toggle("nzcur",r.dataset.nzk===cur&&cur!=="sunrise");r.classList.toggle("nznx",r.dataset.nzk===nk)});
   const s=Math.max(0,Math.round((nt-now)/1000)),hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60,nm=nk==="dhuhr"&&nzDay(0).getDay()===5?"Jumuʿah":NZ_NAMES.find(x=>x[0]===nk)[1];
   $("nzNext").innerHTML=`<span><small>Next prayer</small><b>${nm}</b><small>${nzT(nt)}</small></span><b class="nzcd">${hh?hh+"h ":""}${String(mm).padStart(hh?2:1,"0")}m ${String(ss).padStart(2,"0")}s</b>`}
+function nzMoreRow(){return lkRow({h:"#dua-s-prayers",e:"🕌",t:"More prayers",s:"12 daily Sunnah, Witr, Tahajjud, Tarāwīḥ, Ḍuḥā, Jumuʿah, ʿĪd, Janāzah, Eclipse, Rain, Istikhārah"})}
