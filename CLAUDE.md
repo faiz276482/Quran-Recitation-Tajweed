@@ -81,7 +81,7 @@ An approved masjid report goes into `scripts/mosque_fixes.json` (then rebuild as
 | Move the Hijri date | `hjAdjHTML(id)`, works by itself | `tools/hijri.js` |
 | A name to type (collection, group) | `colNameSheet(title, value, fn)` | `collections/collection-page.js` |
 | **The top of a page** (round back button, title, small line, buttons on the right) | `lkHead(title, {b, bt, s, x})`; tabs or a search box that belong to it go in `.lkhx` right after it. Pages written in `index.html` hold the same markup | `src/js/app/look.js` |
-| “A learning aid, not a teacher” + the recommended academy | `{{include html/teacher-notice.html}}` (files in `src/html/` may be included on several pages) | `src/html/` |
+| “A learning aid, not a teacher” (folded until the user opens it, then remembered; the academy is recommended only on the teachers page `#learn`: owner, 2026-12-26) | `{{include html/teacher-notice.html}}` (files in `src/html/` may be included on several pages) | `src/html/` |
 | The user's place from anywhere; a city search | a button with `data-place`, or `placeSheet(done)`; `nzCityHTML()` + `nzCityBind(root, done)` | `src/js/prayer/place-and-day.js` |
 | The next prayer; today's prayers card | `nzNextP()` → `{k, at}`; `attCard(home)` | same; `prayer/attendance.js` |
 | A ⚙ sheet | `csOpen(title, rows)` + `csBind(el, {card, own, after})` (`own` = the screen's own button groups) | `src/js/app/settings-sheet.js` |
