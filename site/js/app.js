@@ -244,7 +244,8 @@ function flashAt(el,cls="duhl",block="start"){el.scrollIntoView({block});el.clas
    A <select> stays in the page as it was (its value, its change event, its code), only hidden; in front of it stand
    pills when there are 2–4 short choices, else a button with the chosen name that opens the list (pickSheet).
    Code that sets a value without a change event calls selPaint(el) afterwards. data-plain on a select leaves it alone. */
-function selNice(s){const O=[...s.options],pl=O.length>1&&O.length<5&&O.every(o=>o.textContent.trim().length<(O.length<4?20:17));let b=s.nextElementSibling;
+function selNice(s){const O=[...s.options],pl=O.length>1&&O.length<5&&O.every(o=>o.textContent.trim().length<(O.length<4?20:17))&&!(s.closest(".ntr")&&O.map(o=>o.textContent.trim()).join("").length>16);   /* beside its label in one row there is no room for long pills */
+ let b=s.nextElementSibling;
   if(!b||!b.classList.contains("pk")){b=document.createElement("span");b.className="pk";s.after(b);s.classList.add("lkhid");s.tabIndex=-1}
   b.classList.toggle("pkp",pl);const cur=s.selectedOptions[0],lab=escH(s.getAttribute("aria-label")||"");
   const h=pl?O.map((o,i)=>`<button type="button" data-pki="${i}" aria-pressed="${o===cur}"${s.disabled?" disabled":""}>${escH(o.textContent.trim())}</button>`).join("")
@@ -3221,6 +3222,7 @@ const RELEASES=[
   "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
+  "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
   "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. The IndoPak signs ص ق م قف now have their meanings.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
   "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",
@@ -5092,7 +5094,7 @@ function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remo
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});rdUpd()}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
+  pressed(document.querySelectorAll("#hzTop [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
@@ -5101,7 +5103,7 @@ function hzPred(){const ws=hzWords(HZ.ay);if(!ws.length)return HZ.w;let rem=Math
   while(k<ws.length-1&&k<HZ.w+4){const c=Math.max(0.25,rdW({w:ws[k]},true)*spw);if(rem<c)break;rem-=c;k++}return k}
 function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.remove("nx"));if(!HZ.on||!HZ.rec)return;
   let pk=Math.max(HZ.w,hzPred());if(HZ.shownAy!==HZ.ay||pk>=HZ.shown)HZ.shown=pk;else HZ.shown=Math.max(pk,HZ.shown-1);HZ.shownAy=HZ.ay;HZ.shown=Math.max(HZ.shown,HZ.w);
-  const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);el&&el.classList.add("nx")}
+  const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);if(!el)return;el.classList.add("nx");const at=HZ.ay+":"+HZ.shown;if(HZ.seen!==at){HZ.seen=at;hzSee(el)}}
 setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");renderFull();rdUpd()}
@@ -5121,7 +5123,9 @@ async function hzStart(){
   hzState(`Following you · āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap Stop when you finish."+micWarn());
   hzFocus();recLoop(HZ,hzTick,250);
 }
-function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
+function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");hzSee(el.querySelector(".hw")||el,1)}}
+/* what is being said stays in sight: between the row at the top and the wave at the bottom. Moves only when the word or āyah changes, never against a scroll of the user */
+function hzSee(el,now){const r=el.getBoundingClientRect(),t=70,b=innerHeight-250;if(now||r.top<t||r.bottom>b)scrollBy({top:r.top-t-(b-t)*.22,behavior:"smooth"})}
 async function hzTick(final){recDiag(HZ,$("hzDiag"));
   if(HZ.ending&&!final){if(hzQuietTail(0.7)||performance.now()-HZ.ending.t>5000){const m=HZ.ending.msg;HZ.ending=null;hzFinish(m)}return}
   if(HZ.busy||HZ.ay>=AY.length)return;const avail=HZ.len-HZ.cut;

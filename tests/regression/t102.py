@@ -46,13 +46,13 @@ with sync_playwright() as p:
     pg.click("#csSheet .csdone")
     pg.evaluate("document.getElementById('fa1').scrollIntoView()"); pg.wait_for_timeout(300)
     pg.click('#fa1 [data-fa="note"]'); pg.wait_for_timeout(400)
-    ok(pg.evaluate("document.getElementById('reader').classList.contains('full')") and pg.locator("#fa1 .fnote").count()==1,"📝 opens the note form inside the card and stays in full view")
-    pg.fill("#fa1 .fnote textarea","regression note"); pg.click('#fa1 .fnote [data-n="save"]'); pg.wait_for_timeout(600)
+    ok(pg.evaluate("document.getElementById('reader').classList.contains('full')") and pg.locator("#csSheet .ntx").count()==1,"📝 opens the note form as a sheet and stays in full view")
+    pg.fill("#csSheet .ntx","regression note"); pg.click("#csSheet .lkgo"); pg.wait_for_timeout(600)
     ok("regression note" in (pg.text_content("#fa1 .myNote") or "") and pg.evaluate("document.getElementById('reader').classList.contains('full')"),"saving shows the note and stays in full view")
     pg.click('#fa1 [data-fa="note"]'); pg.wait_for_timeout(300)
-    ok(pg.input_value("#fa1 .fnote textarea")=="regression note","reopening pre-fills the note")
-    pg.click('#fa1 .fnote [data-n="del"]'); pg.wait_for_timeout(500)
-    ok(pg.locator("#fa1 .myNote").count()==0 and pg.locator("#fa1 .fnote").count()==0,"delete removes the note and the form")
+    ok(pg.input_value("#csSheet .ntx")=="regression note","reopening pre-fills the note")
+    pg.locator("#csSheet button",has_text="Delete").first.click(); pg.locator(".askq [data-ok]").count() and pg.click(".askq [data-ok]"); pg.wait_for_timeout(500)
+    ok(pg.locator("#fa1 .myNote").count()==0 and pg.locator("#csSheet").count()==0,"delete removes the note and the form")
 
     # --- the āyah-number jump row is shown for every surah, short ones too
     for n in (1,112,108):

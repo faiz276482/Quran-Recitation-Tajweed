@@ -2,7 +2,8 @@
    A <select> stays in the page as it was (its value, its change event, its code), only hidden; in front of it stand
    pills when there are 2–4 short choices, else a button with the chosen name that opens the list (pickSheet).
    Code that sets a value without a change event calls selPaint(el) afterwards. data-plain on a select leaves it alone. */
-function selNice(s){const O=[...s.options],pl=O.length>1&&O.length<5&&O.every(o=>o.textContent.trim().length<(O.length<4?20:17));let b=s.nextElementSibling;
+function selNice(s){const O=[...s.options],pl=O.length>1&&O.length<5&&O.every(o=>o.textContent.trim().length<(O.length<4?20:17))&&!(s.closest(".ntr")&&O.map(o=>o.textContent.trim()).join("").length>16);   /* beside its label in one row there is no room for long pills */
+ let b=s.nextElementSibling;
   if(!b||!b.classList.contains("pk")){b=document.createElement("span");b.className="pk";s.after(b);s.classList.add("lkhid");s.tabIndex=-1}
   b.classList.toggle("pkp",pl);const cur=s.selectedOptions[0],lab=escH(s.getAttribute("aria-label")||"");
   const h=pl?O.map((o,i)=>`<button type="button" data-pki="${i}" aria-pressed="${o===cur}"${s.disabled?" disabled":""}>${escH(o.textContent.trim())}</button>`).join("")

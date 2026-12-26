@@ -15,6 +15,7 @@ const RELEASES=[
   "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
+  "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
   "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. The IndoPak signs ص ق م قف now have their meanings.",
   "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
   "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",

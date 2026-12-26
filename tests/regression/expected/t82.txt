@@ -1,5 +1,5 @@
 A closed (api Urdu + AI En closed): "glish translation is available for this hadith in Quran Tajweed Reader but is not included in this message.)\n\n🏷️ Ṣaḥīḥ — in Ṣaḥīḥ al-Bukhārī, accepted by the scholars of hadith (scholars' ruling, except its unconnected muʿallaq reports, which are judged one by one). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.\n— Bukhari 2624"
 A open: "سلم نے صہیب رضی اللہ عنہ کو دو مکان اور ایک حجرہ دیا تھا۔ مروان نے آپ کی گواہی پر فیصلہ ان کے حق میں کر دیا۔\n\n🏷️ Ṣaḥīḥ — in Ṣaḥīḥ al-Bukhārī, accepted by the scholars of hadith (scholars' ruling, except its unconnected muʿallaq reports, which are judged one by one). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.\n— Bukhari 2624"
 B closed: "ed Reader but is not included in this message.)\n\n🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: Abū Ghuddah: Sahih Isnaad · al-Albānī: Sahih Isnaad · Zubair ʿAlī Zaʾī: Isnaad Hasan\n— Nasāʾī 4437"
-malik cards 31 two-ai card None
+malik cards 4 two-ai card None
 errors []

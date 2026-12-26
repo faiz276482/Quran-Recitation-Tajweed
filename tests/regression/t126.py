@@ -67,5 +67,5 @@ with sync_playwright() as p:
     day(g,"2027-03-07"); g.click("#khBody [data-khe]"); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); ok("2028" in t,"too late this year → next Ramaḍān: "+t[:60])
     # reminder text; storage; settings row
     n=g.evaluate("[khNote(0),khNote(1)]"); ok(n[0] and "page" in n[0]["body"] and n[0]["url"]=="#khatm","reminder names today’s part: "+n[0]["body"]); ok(g.evaluate("!ntCfg().khOn"),"reminder is off at first")
-    g.evaluate("location.hash='#storage'"); g.wait_for_timeout(1500); ok("Khatm plan" in g.inner_text("#toolView"),"Storage lists it on its own")
+    g.evaluate("location.hash='#storage'"); g.wait_for_timeout(1500); ok("Khatm plan" in g.text_content("#toolView"),"Storage lists it on its own")
     ok(not errs,f"no page errors {errs}")

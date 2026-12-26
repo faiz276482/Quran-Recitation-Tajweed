@@ -17,7 +17,7 @@ function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remo
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});rdUpd()}
 /* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  pressed(document.querySelectorAll("#hzBar .mswitch [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
+  pressed(document.querySelectorAll("#hzTop [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */
@@ -26,7 +26,7 @@ function hzPred(){const ws=hzWords(HZ.ay);if(!ws.length)return HZ.w;let rem=Math
   while(k<ws.length-1&&k<HZ.w+4){const c=Math.max(0.25,rdW({w:ws[k]},true)*spw);if(rem<c)break;rem-=c;k++}return k}
 function hzCursor(){document.querySelectorAll(".hw.nx").forEach(x=>x.classList.remove("nx"));if(!HZ.on||!HZ.rec)return;
   let pk=Math.max(HZ.w,hzPred());if(HZ.shownAy!==HZ.ay||pk>=HZ.shown)HZ.shown=pk;else HZ.shown=Math.max(pk,HZ.shown-1);HZ.shownAy=HZ.ay;HZ.shown=Math.max(HZ.shown,HZ.w);
-  const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);el&&el.classList.add("nx")}
+  const el=document.querySelector(`#fa${HZ.ay} .hw[data-w="${HZ.shown}"]`);if(!el)return;el.classList.add("nx");const at=HZ.ay+":"+HZ.shown;if(HZ.seen!==at){HZ.seen=at;hzSee(el)}}
 setInterval(()=>{if(HZ.on)hzCursor()},120);
 hzVis(false);
 function hzExit(){hzStop(true);HZ.on=false;$("hzBar").classList.add("hide");renderFull();rdUpd()}
@@ -46,7 +46,9 @@ async function hzStart(){
   hzState(`Following you · āyah ${HZ.ay+1}`,"Recite at your normal pace — words appear a moment after you say them. If a word hasn’t appeared yet, keep going; don’t repeat it. Tap Stop when you finish."+micWarn());
   hzFocus();recLoop(HZ,hzTick,250);
 }
-function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");el.scrollIntoView({behavior:"smooth",block:"center"})}}
+function hzFocus(){fullEnsure(HZ.ay);const el=$("fa"+HZ.ay);if(el){document.querySelectorAll(".fa.hznow").forEach(x=>x.classList.remove("hznow"));el.classList.add("hznow");hzSee(el.querySelector(".hw")||el,1)}}
+/* what is being said stays in sight: between the row at the top and the wave at the bottom. Moves only when the word or āyah changes, never against a scroll of the user */
+function hzSee(el,now){const r=el.getBoundingClientRect(),t=70,b=innerHeight-250;if(now||r.top<t||r.bottom>b)scrollBy({top:r.top-t-(b-t)*.22,behavior:"smooth"})}
 async function hzTick(final){recDiag(HZ,$("hzDiag"));
   if(HZ.ending&&!final){if(hzQuietTail(0.7)||performance.now()-HZ.ending.t>5000){const m=HZ.ending.msg;HZ.ending=null;hzFinish(m)}return}
   if(HZ.busy||HZ.ay>=AY.length)return;const avail=HZ.len-HZ.cut;
