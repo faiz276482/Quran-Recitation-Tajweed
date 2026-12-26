@@ -28,13 +28,13 @@ with sync_playwright() as p:
     ok(pg.is_visible("a[data-hs=storage]") and "Storage & data" in pg.inner_text("a[data-hs=storage]"),"home shows the 🗄️ Storage & data banner")
     pg.evaluate("localStorage.setItem('bookmarks',JSON.stringify([{s:1,a:1},{s:2,a:255}]));localStorage.setItem('hss-hist',JSON.stringify(['x','y','z']));localStorage.setItem('qss-hist',JSON.stringify(['q']));localStorage.setItem('chk-q','\"std\"')")
     pg.evaluate(SEED)
-    pg.click("a[data-hs=storage]"); pg.wait_for_selector("[data-stg='chk'] .stsz")
+    pg.click("a[data-hs=storage]"); pg.wait_for_selector("[data-stg='chk'] .stsz"); pg.evaluate("document.querySelectorAll('.stg').forEach(d=>d.open=true)"); pg.wait_for_timeout(100)   # the groups are cards that open; what was opened stays open
     ok(pg.evaluate("location.hash")=="#storage" and "Storage & data" in pg.inner_text("#toolView h1"),"banner opens the Storage & data page")
     sz=lambda g:pg.inner_text(f"[data-stg='{g}'] .stsz")
     ok(sz("chk")=="5.0 MB","checker: model + engine measured ("+sz("chk")+")")
     ok("not saved" in pg.inner_text("[data-stg='chk'] .stparts") and "3.0 MB" in pg.inner_text("[data-stg='chk'] .stparts"),"checker parts listed (standard saved, high-accuracy not saved)")
     ok(sz("voice")=="1.0 MB" and sz("ort")=="1.0 MB" and sz("hss")=="6.0 MB","voice, shared runtime and smart search measured")
-    ok(sz("adhan")=="293 KB" and sz("hadith")!="—" and sz("quran")!="—" and sz("other")!="—","adhan, hadith, Quran and other files measured")
+    ok(sz("adhan")=="293 KB" and sz("hadith")!="Not saved" and sz("quran")!="Not saved" and sz("other")!="Not saved","adhan, hadith, Quran and other files measured")
     ok("✓ Saved on this phone" in pg.inner_text("[data-stg='chk']"),"checker shows ✓ saved (standard model + engine)")
     ok(pg.query_selector("[data-stg='hss'] [data-stdl]") is None and "✓" in pg.inner_text("[data-stg='hss']"),"smart search shows ✓ saved")
     ok(pg.query_selector("[data-stg='voice'] [data-stdl]") is not None,"voice offers ⤓ Download (pronunciation files missing)")
@@ -62,8 +62,8 @@ with sync_playwright() as p:
     pg.click("[data-stx='hss:qix']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stmsg\").textContent.includes('Deleted')")
     ok(sz("hss")=="5.0 MB" and pg.query_selector("[data-stg='hss'] [data-stdl]") is not None,"✕ Qurʾān search index deleted alone → smart search offers ⤓ Download again")
     # delete a whole group
-    pg.click("[data-stdel='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stsz\").textContent==='—'")
-    ok(sz("hss")=="—" and pg.evaluate("caches.open('data-v1').then(c=>c.match('/data/hadith-emb/20261219k/ar.bin')).then(r=>!r)"),"🗑 Delete all removed the smart-search model and its index")
+    pg.click("[data-stdel='hss']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='hss'] .stsz\").textContent==='Not saved'")
+    ok(sz("hss")=="Not saved" and pg.evaluate("caches.open('data-v1').then(c=>c.match('/data/hadith-emb/20261219k/ar.bin')).then(r=>!r)"),"🗑 Delete all removed the smart-search model and its index")
     ok(sz("voice")=="1.0 MB" and sz("ort")=="1.0 MB","other downloads untouched")
     # hadith: Arabic / English / Urdu listed and deleted apart; Download everything saves all three
     for vw in (390,320):
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("localStorage.getItem('tts-voice-ar')")=='""',"deleting the natural voice sets the voice back to the phone's")
     pg.click("[data-stx='chk:std']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='chk'] .stmsg\").textContent.includes('Deleted')")
     ok(pg.evaluate("localStorage.getItem('chk-q')")=='"high"',"deleting the standard model leaves the high-accuracy choice")
-    pg.click("[data-stdel='adhan']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='adhan'] .stsz\").textContent==='—'")
+    pg.click("[data-stdel='adhan']"); pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='adhan'] .stsz\").textContent==='Not saved'")
     ok(pg.evaluate("JSON.parse(localStorage.getItem('nt-cfg')).snd")=="" and pg.evaluate("localStorage.getItem('nt-snd')")=="null","adhan deleted → reminder sound back to “Off — notification only”")
     ok(pg.query_selector("[data-stg='app'] [data-stdel]") is None,"the app itself has no delete button")
     # your data: delete one kind (reloads)

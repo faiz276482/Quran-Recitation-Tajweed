@@ -76,7 +76,7 @@ assert out.count(a) == 1
 out = out.replace(a, 'const k=b-a+1,ar=[...Array(k<=6?k:1)].map((_,j)=>segHTML(enrichSegs(FAMAR[s+":"+(a+j)]||[]))+" ﴿"+toAr(a+j)+"﴾").join(" ");')
 out = out.replace('function renderFamous(){', 'const FAMAR='+json.dumps(FAMAR, ensure_ascii=False)+';\nfunction renderFamous(){', 1)
 # bookmarks: fetch the surahs they point to, then redraw
-a = 'function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");'
+a = 'function renderBookmarks(mode,L,C,qv,kind=""){mode=mode||"quran";L=L||$("list");C=C||$("cnt");'
 assert out.count(a) == 1
 out = out.replace(a, a + '\n  if(mode!=="hadith"){const miss=[...new Set(BMS.map(b=>b.s))].filter(n=>!TEXTS[n]);if(miss.length)Promise.allSettled(miss.map(loadSurah)).then(()=>{if(location.hash==="#bookmarks")renderBmPage();else if(F.has("bm")&&HOME==="surah")renderBookmarks()})}')
 open(OUT+'/js/app.js','w').write(out)

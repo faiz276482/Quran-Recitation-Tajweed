@@ -112,7 +112,8 @@
 </section>
 <section id="bmView" class="hide">
   <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Bookmarks &amp; notes</h1><p class="sub">Āyāt, hadith, duʿāʾ and Muṣḥaf pages</p></div></header>
-  <input class="search" id="bmQ" type="search" placeholder="Search bookmarks and notes" aria-label="Search bookmarks" autocomplete="off">
+  <div class="lkhx"><input class="search" id="bmQ" type="search" placeholder="Search bookmarks and notes" aria-label="Search bookmarks" autocomplete="off"></div>
+  <div class="chips" id="bmChips" role="group" aria-label="Show only"></div>
   <p class="small" id="bmCnt" style="margin:6px 0 0"></p>
   <ul class="list bmlist" id="bmList"></ul>
 </section>
@@ -142,6 +143,7 @@
   <div class="panel hide" id="colForm"><b>New collection</b><div class="row2"><input type="text" id="colName" placeholder="e.g. Daily recitation" maxlength="40"><button class="play" id="colCreate" style="min-width:0">Create</button><button id="colCancel">Cancel</button></div></div>
   <div id="colHead"></div>
   <ul class="list" id="list"></ul>
+  <div id="colFoot"></div>
 </section>
 
 <section id="hadithView" class="hide"><div id="hdBody"></div></section>
@@ -329,6 +331,7 @@
 {{include css/namaz.css}}
 {{include css/zakat.css}}
 {{include css/tools.css}}
+{{include css/collections.css}}
 {{include css/reader.css}}
 </style>
 <section id="musView" aria-label="Muṣḥaf pages"></section>

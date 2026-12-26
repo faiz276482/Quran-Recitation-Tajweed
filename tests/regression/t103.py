@@ -18,6 +18,7 @@ def openc(pg,cid):   # the chosen collection filter is remembered across reloads
     if pg.get_attribute(sel,"aria-pressed")!="true": pg.click(sel)
     pg.wait_for_timeout(500)
 def items(pg): return pg.evaluate("JSON.parse(localStorage.getItem('collections'))[0].items.map(x=>x.s+(x.a?':'+x.a:'')+'x'+x.r)")
+def act(pg,row,k): pg.click(row+" >> [data-cmo] >> nth=0"); pg.wait_for_timeout(200); pg.click(f"#csSheet [data-ca={k}]")
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":1700}); ctx.route(lambda u:not u.startswith(U),lambda r:r.fulfill(status=200,body=WAV,content_type="audio/wav",headers={"access-control-allow-origin":"*"}) if "everyayah" in r.request.url else r.abort()); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.add_init_script(STUB)
@@ -27,12 +28,12 @@ with sync_playwright() as p:
     pg.evaluate("localStorage.setItem('collections',JSON.stringify([{id:'old1',name:'Old style',s:[1,112,114]}]))")
     pg.reload(); pg.wait_for_timeout(2000)
     openc(pg,"old1")
-    ok(pg.locator("li.colrow").count()==3 and pg.is_visible("#cpPlayB"),"old collection opens as 3 items with a Play collection button")
+    ok(pg.locator("li.colrow").count()==3 and pg.is_visible("#cpPlayB"),"old collection opens as 3 items with a Play button")
     ok(pg.evaluate("[...document.querySelectorAll('li.colrow [data-crin]')].map(x=>x.value).join()")=="1,1,1","each item defaults to 1 time")
 
     # --- times per item: +, −, typed, limits
     pg.click('li.colrow:nth-child(2) [data-cr="+"]'); pg.click('li.colrow:nth-child(2) [data-cr="+"]')
-    ok(pg.input_value('li.colrow:nth-child(2) [data-crin]')=="3" and "times" in pg.inner_text('li.colrow:nth-child(2) .cr2'),"+ twice = 3 times")
+    ok(pg.input_value('li.colrow:nth-child(2) [data-crin]')=="3","+ twice = 3 times")
     pg.click('li.colrow:nth-child(1) [data-cr="-"]'); ok(pg.input_value('li.colrow:nth-child(1) [data-crin]')=="1","− stops at 1")
     pg.fill('li.colrow:nth-child(3) [data-crin]',"500"); pg.press('li.colrow:nth-child(3) [data-crin]',"Tab"); pg.wait_for_timeout(200)
     ok(pg.input_value('li.colrow:nth-child(3) [data-crin]')=="99","typed value is limited to 99")
@@ -60,13 +61,13 @@ with sync_playwright() as p:
     pg.evaluate("window.__urls.length=0"); pg.click("#cpPlayB"); pg.wait_for_timeout(2500)
     s=seq(pg)
     ok(s==["001001"]+["112001","112002","112003","112004"]*3+["001001"]+["114001","114002","114003","114004","114005","114006"]+["001001","001002","001003","001004","001005","001006","001007"],"Bismillāh once before 112 (×3) and 114, none doubled before surah 1 (%d clips)"%len(s))
-    ok("Finished" in pg.inner_text("#cpMsg") and "Play collection" in pg.inner_text("#cpPlayB"),"says it finished and the button is back to Play")
+    ok("Finished" in pg.inner_text("#cpMsg") and "Play it all" in pg.inner_text("#cpPlayB"),"says it finished and the button is back to Play")
 
     # --- a single āyah item (×2), played from the middle with the row's ▶
     pg.evaluate("""localStorage.setItem('collections',JSON.stringify([{id:'c2',name:'Mixed',items:[{u:'a',s:112,r:1},{u:'b',s:2,a:255,r:2},{u:'c',s:108,r:1}]}]))""")
     pg.reload(); pg.wait_for_timeout(2000); openc(pg,"c2")
     ok("āyah 255" in pg.inner_text('li.colrow:nth-child(2) .cnm') and "single" in pg.inner_text('li.colrow:nth-child(2) .cnm'),"single āyah item shows its āyah number")
-    pg.evaluate("window.__urls.length=0"); pg.click('li.colrow:nth-child(2) [data-cplay]'); pg.wait_for_timeout(1500)
+    pg.evaluate("window.__urls.length=0"); act(pg,'li.colrow:nth-child(2)','play'); pg.wait_for_timeout(1500)
     ok(seq(pg)==["001001","002255","002255","001001","108001","108002","108003"],"▶ on the 2nd row: Bismillāh, 2:255 twice, Bismillāh, surah 108 (%s)"%seq(pg))
 
     # --- floating player: label, pause / resume, stop
@@ -84,7 +85,7 @@ with sync_playwright() as p:
     pg.evaluate("window.__END=15")
 
     # --- remove an item
-    pg.click('li.colrow:nth-child(1) [data-crm]'); pg.wait_for_timeout(300); pg.click('#csSheet [data-ok]'); pg.wait_for_timeout(300)
+    act(pg,'li.colrow:nth-child(1)','del'); pg.wait_for_timeout(300); pg.click('#csSheet [data-ok]'); pg.wait_for_timeout(300)
     ok(pg.locator("li.colrow").count()==2,"✕ removes an item")
 
     # --- add a single āyah from the reader (single and full view) with the 📁 button

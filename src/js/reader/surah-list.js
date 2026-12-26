@@ -39,9 +39,9 @@ function renderFamous(){
 }
 function renderList(){
   const q=fold($("q").value.trim());
-  renderChips();$("colHead").innerHTML="";
+  renderChips();$("colHead").innerHTML="";colPage(null);
   pressed(document.querySelectorAll("#hm button"),b=>b.dataset.h===HOME);
-  document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Juz number or name":HOME==="famous"?"Search famous āyāt":"Sūrah name, meaning or number";
+  $("home").querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Juz number or name":HOME==="famous"?"Search famous āyāt":"Sūrah name, meaning or number";
   $("list").classList.toggle("fams",HOME==="famous");$("qTop").classList.toggle("hide",HOME!=="surah"||!!q||!F.has("all"));$("qSub").textContent="114 sūrahs";quranTop();
   if(HOME==="juz"){renderJuz();return}
   if(HOME==="famous"){renderFamous();return}
@@ -58,7 +58,7 @@ function renderList(){
     :`<li class="empty">${F.size===1&&F.has("star")?"No bookmarked sūrahs yet. Tap ⋯ beside a sūrah, then “Bookmark it”.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);
-document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.f)return;const f=b.dataset.f;
+$("home").querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.f)return;const f=b.dataset.f;
   if(f==="all"||f==="bm")F=new Set([f]);
   else{F.delete("all");F.delete("bm");if(F.has(f))F.delete(f);else{F.add(f);if(f==="makki")F.delete("madani");if(f==="madani")F.delete("makki")}if(!F.size)F.add("all")}
   saveF();renderList()});
