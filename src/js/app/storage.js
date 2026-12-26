@@ -61,7 +61,7 @@ const ST_DL=[
  {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
- ["stars","⭐","Starred surahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
+ ["stars","🔖","Bookmarked sūrahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
  ["kh","📖","Khatm plan",k=>k==="khatm"],["rv","🧠","Hifz revision plan",k=>k==="hifz-rev"],["pl","🗓️","Deen & Duniya planner",k=>k==="planner"],["owed","🕋","Prayers and fasts to make up",k=>k==="owed"],["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
  ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];await mfNear();   /* which masjid files belong to the user's place */

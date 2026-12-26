@@ -25,7 +25,7 @@ function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
   const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
-  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.textContent=(on?"★ Page "+no+" saved":"🔖 Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.innerHTML=bmk(on,on?"Page "+no+" saved":"Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
   const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");
   const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
 /* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in

@@ -11,7 +11,7 @@ function hCnt(b){const n=HBOOKS[b].count;return b==="muslim"?"Numbered 1–"+(MU
 /* Muslim numbers like 580 cover several hadiths (580.01, 580.02 …). For a duʿāʾ card the link goes to the one that holds that duʿāʾ — picked by comparing its text with the hadith data at build time (numbers only) */
 const MUSLIM_PICK={sd_musarrif:{2654:6751},wudu_after:{234:554},finger_53:{580:1310},me_istighfar100:{2702:6859},rise5:{476:1069},ms_nur:{763:1799},dk_ighfirli:{2697:6850},dif_ahzab:{1742:4543},hj_safa:{1218:2951},hj_dhabh:{1966:5090},so_sabab:{2601:6623},na_rih:{899:2085},sd_kasal:{589:6871},pl_bunia:{16:113},pe_qada:{335:763},op_jumtah:{875:2024},op_sahw:{572:1287},rz_shaar:{1977:5119},bd_amal:{1718:4493}};
 /* outside the duʿāʾ cards: Muslim numbers whose first part is not the one the sentence is about (found by comparing the sentences with the hadith text) */
-const MUSLIM_PROSE={134:345,881:2037,1218:2951,1977:5119,1144:2684};
+const MUSLIM_PROSE={134:345,464:1039,763:1789,1618:4154,1797:4657,2658:6756,881:2037,1218:2951,1977:5119,1144:2684};
 function refHref(b,n,key){if(b==="muslim"){const pk=key&&MUSLIM_PICK[key]&&MUSLIM_PICK[key][n];n=pk||(!key&&MUSLIM_PROSE[n])||MUSLIM_MAP[n]||0;if(!n)return null}return "#hadith-"+b+"-"+n}
 function refLinksH(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentNode.closest("a,button,script,style,textarea,input,.nzar,.hdar,summary")?NodeFilter.FILTER_REJECT:REF_RE.test(t.nodeValue)?(REF_RE.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_SKIP});
   const ns=[];let t;while((t=w.nextNode()))ns.push(t);

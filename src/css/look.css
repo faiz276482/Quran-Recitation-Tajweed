@@ -13,6 +13,8 @@ summary.lkr{list-style:none}summary.lkr::-webkit-details-marker{display:none}sum
 .lkhd{display:flex;align-items:center;gap:8px;margin:-20px -16px 14px;padding:12px 14px;border-bottom:1px solid var(--line)}.lkhd>div:first-of-type{flex:1;min-width:0;padding-left:4px}.lkhd h1{font-size:23px;line-height:1.2}.lkhd .sub{font-size:14px;line-height:1.3;margin:0}
 .lkic{flex:none;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;text-decoration:none}
 .lkhd .back{margin:0;color:var(--ink);border:1px solid var(--line);background:var(--card)}.lkhd .back::before{content:"";width:9px;height:9px;margin-left:4px;border:solid;border-width:0 0 2.200px 2.200px;transform:rotate(45deg)}
+/* bookmark sign, bmk() */
+.ibm{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.ibm svg{flex:none}.ibm.on svg{fill:currentColor}
 /* what belongs to the header: tabs, a search box */
 .lkhx{display:flex;flex-direction:column;gap:10px;margin:-14px -16px 14px;padding:0 14px 14px;border-bottom:1px solid var(--line)}.lkhd:has(+.lkhx){border-bottom:0}.lkhx>.vt{display:flex;margin:0}.lkhx>.vt button{flex:1;padding:0 6px;white-space:nowrap}
 .lkgo,.lksec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
@@ -21,3 +23,4 @@ input.lksw[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;widt
 input.lksw::before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}input.lksw:checked{background:var(--acc)}input.lksw:checked::before{transform:translateX(22px)}input.lksw:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .lktag{display:inline-block;font-size:13px;font-weight:700;line-height:1.5;padding:1px 10px;border-radius:999px;background:var(--tint);color:light-dark(#0b5038,#8fdcbb);white-space:nowrap}.lktag.on{background:var(--acc);color:var(--accInk)}
 .lklab{font-size:15px;font-weight:700;color:var(--mute);margin:16px 4px 6px}
+.list li.bmnone{display:block;text-align:center;padding:26px 18px}.bmnone>span[aria-hidden]{font-size:52px;line-height:1.3}.bmnone>b{display:block;font:700 23px/1.3 Amiri,serif;padding-top:6px}.bmnone p{margin:4px 0 0;color:var(--mute)}

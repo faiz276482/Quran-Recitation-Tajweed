@@ -1,6 +1,6 @@
 /* bookmarks, collections, sections */
 function renderChips(){
-  $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Bookmarks &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;
+  $("chipsDyn").innerHTML=`<button data-f="bm" aria-pressed="${F.has("bm")}">Āyāt &amp; notes (${BMS.length})</button>`+COLS.map(c=>`<button data-f="c:${c.id}" aria-pressed="${F.has("c:"+c.id)}">${escH(c.name)}</button>`).join("")+`<button data-act="newcol" aria-pressed="false">＋ Collection</button>`;
   pressed(document.querySelectorAll(".chips button[data-f]"),b=>F.has(b.dataset.f));
 }
 function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");
@@ -14,7 +14,7 @@ function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("
   const hRows=hl.map(x=>`<li class="bmrow on"><a href="#hadith-${x.b}-${x.n}"><span class="badge">📜</span><span class="nm"><b>${escH(hLabel(x.b,x.n))}</b>${x.s?`<span class="small hsnip">${escH(x.s)}…</span>`:""}${x.note?`<span class="bmnote">📝 ${escH(x.note)}</span>`:""}</span></a><button class="x" data-unhbm="${x.b}|${x.n}" aria-label="Remove bookmark">✕</button></li>`).join("");
   L.innerHTML=(hl.length&&list.length?`<li class="famh"><b>Āyāt</b></li>`:"")+(list.length?list.map(b=>{const sr=SURAHS[b.s-1],tx=TEXTS[b.s]&&TEXTS[b.s][b.a-1];
     return `<li class="bmrow on"><a href="#surah-${b.s}-${b.a}"><span class="badge">${b.s}:${b.a}</span><span class="nm"><b>${escH(sr[1])} · āyah ${b.a}</b>${tx?`<span class="snip">${escH(tx.ar)}</span>`:""}${b.n?`<span class="bmnote">📝 ${escH(b.n)}</span>`:""}</span></a><button class="x" data-unbm="${b.s}:${b.a}" aria-label="Remove bookmark">✕</button></li>`}).join(""):"")+(hl.length?(list.length?`<li class="famh"><b>Hadith</b></li>`:"")+hRows:"")+(ml.length?(list.length||hl.length||dl.length?`<li class="famh"><b>Muṣḥaf pages</b></li>`:"")+mRows:"")+(dl.length?(list.length||hl.length||ml.length?`<li class="famh"><b>Duʿāʾ</b></li>`:"")+dRows:"")
-    +(list.length||hl.length||dl.length||ml.length?"":`<li class="empty">No bookmarks yet — open ${mode==="quran"?"an āyah":mode==="hadith"?"a hadith":"an āyah, a hadith or a duʿāʾ"} and tap “☆ Bookmark” or “📝 Note”.</li>`);
+    +(list.length||hl.length||dl.length||ml.length?"":`<li class="bmnone"><span aria-hidden="true">🔖</span><b>Save what you want to find again</b><p>Tap ${bmk(0)} on ${mode==="quran"?"an āyah or a page of the Muṣḥaf":mode==="hadith"?"a hadith":"an āyah, a hadith, a duʿāʾ, a whole section or a page of the Muṣḥaf"}. Your notes come here too.</p></li>`);
 }
 document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("[data-act=newcol]");if(!b)return;$("colForm").classList.remove("hide");$("colName").focus()},true);
 $("colCancel").addEventListener("click",()=>$("colForm").classList.add("hide"));

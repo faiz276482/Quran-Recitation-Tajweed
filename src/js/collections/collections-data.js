@@ -46,7 +46,7 @@ function show(i){
   $("res").style.display="none";nav();
   auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);$("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
-  try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
+  try{const on=isBM(SUR,i+1);$("bmB").innerHTML=bmk(on,on?"Bookmarked":"Bookmark");$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
   try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
   try{updPN()}catch(e){}
   try{const ff=$("fullFrom");if(ff){ff.max=AY.length;ff.value=i+1}}catch(e){}

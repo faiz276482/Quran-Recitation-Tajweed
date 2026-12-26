@@ -4,7 +4,7 @@ function bkData(){const d={};try{for(let k=0;k<localStorage.length;k++){const ke
 function bkPayload(){return JSON.stringify({app:"tajweed-reader",version:1,exported:new Date().toString(),data:bkData()},null,1)}
 function bkSummary(d){const J=k=>{try{return JSON.parse(d[k])}catch(e){return null}};
   const scores=Object.keys(d).filter(k=>k==="fatiha-best"||k.startsWith("best-")).length;
-  return `${(J("bookmarks")||[]).length} āyah bookmarks · ${(J("hadith-bookmarks")||[]).length} hadith bookmarks · ${(n=>n+(n===1?" collection":" collections"))((J("collections")||[]).length)} · ${(J("stars")||[]).length} starred · practice scores for ${scores} surah${scores===1?"":"s"} · your settings`}
+  return `${(J("bookmarks")||[]).length} āyah bookmarks · ${(J("hadith-bookmarks")||[]).length} hadith bookmarks · ${(n=>n+(n===1?" collection":" collections"))((J("collections")||[]).length)} · ${(J("stars")||[]).length} sūrahs bookmarked · practice scores for ${scores} surah${scores===1?"":"s"} · your settings`}
 function bkInfo(){document.querySelectorAll(".bkinfo").forEach(e=>e.textContent="Saved on this phone: "+bkSummary(bkData())+". Export a file, then import it on another device (or after clearing your browser).")}
 /* the same Backup panel is on the home screen and on the Storage & data page: the buttons carry data-bk, the message goes to the panel that was used */
 let BK_AT=null;

@@ -2,17 +2,17 @@ const SUNNAH_NOTE="Only practices with narrations graded authentic by al-Albān�
 function sunnahTags(n){return [...new Set((SUNNAH[n]||[]).map(x=>x[0]))]}
 /* famous āyāt — Arabic is read from the Quran text, never typed here */
 const FAMOUS=[
-["Āyat al-Kursī",2,255,255,"After every obligatory prayer: “nothing prevents him from entering Paradise except death” (Nasāʾī; graded ṣaḥīḥ by Ibn Ḥibbān).","p"],
-["Al-Falaq",113,1,5,"“The Prophet ﷺ commanded me to recite al-Muʿawwidhāt after every prayer” — ʿUqbah ibn ʿĀmir (Abu Dawud, Nasāʾī, Tirmidhi).","p"],
-["An-Nās",114,1,6,"Recited with al-Falaq after every prayer — the same narration of ʿUqbah ibn ʿĀmir (Abu Dawud, Nasāʾī, Tirmidhi).","p"],
-["Al-Ikhlāṣ",112,1,4,"Many scholars include it, because Abu Dawud and Nasāʾī word the command as “al-Muʿawwidhāt” (plural); Tirmidhi’s wording names only al-Falaq and an-Nās.","p"],
-["Āyat al-Kursī",2,255,255,"The greatest āyah in the Quran (Muslim). Recited before sleep for protection (Bukhari)."],
-["Last two āyāt of al-Baqarah",2,285,286,"Whoever recites them at night, they will suffice him (Bukhari, Muslim)."],
-["Al-Fātiḥah",1,1,7,"The greatest surah, the seven oft-repeated āyāt (Bukhari). Recited in every rakʿah."],
-["First ten āyāt of al-Kahf",18,1,10,"Whoever memorises them is protected from the Dajjāl (Muslim)."],
-["Last ten āyāt of Āl ʿImrān",3,190,200,"Recited by the Prophet ﷺ on waking for the night prayer (Bukhari, Muslim)."],
-["Rabbanā ātinā",2,201,201,"The duʿāʾ the Prophet ﷺ made most often (Bukhari, Muslim)."],
-["Duʿāʾ of Yūnus",21,87,87,"No Muslim calls on Allah with it for anything except that He answers him (Tirmidhi)."],
+["Āyat al-Kursī",2,255,255,"After every obligatory prayer: “nothing prevents him from entering Paradise except death” (an-Nasāʾī, as-Sunan al-Kubrā; graded ṣaḥīḥ by Ibn Ḥibbān; not in this app’s hadith data).","p"],
+["Al-Falaq",113,1,5,"“The Prophet ﷺ commanded me to recite al-Muʿawwidhāt after every prayer” — ʿUqbah ibn ʿĀmir (Abū Dāwūd 1523, an-Nasāʾī 1336, at-Tirmidhī 2903; ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī).","p"],
+["An-Nās",114,1,6,"Recited with al-Falaq after every prayer — the same narration of ʿUqbah ibn ʿĀmir (Abū Dāwūd 1523, an-Nasāʾī 1336, at-Tirmidhī 2903; ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī).","p"],
+["Al-Ikhlāṣ",112,1,4,"Many scholars include it, because Abū Dāwūd 1523 and an-Nasāʾī 1336 word the command as “al-Muʿawwidhāt” (plural); at-Tirmidhī 2903’s wording names only al-Falaq and an-Nās.","p"],
+["Āyat al-Kursī",2,255,255,"The greatest āyah in the Quran (Muslim 810). Recited before sleep for protection (al-Bukhārī 2311)."],
+["Last two āyāt of al-Baqarah",2,285,286,"Whoever recites them at night, they will suffice him (al-Bukhārī 5009, Muslim 807)."],
+["Al-Fātiḥah",1,1,7,"The greatest surah, the seven oft-repeated āyāt (al-Bukhārī 4474). Recited in every rakʿah."],
+["First ten āyāt of al-Kahf",18,1,10,"Whoever memorises them is protected from the Dajjāl (Muslim 809)."],
+["Last ten āyāt of Āl ʿImrān",3,190,200,"Recited by the Prophet ﷺ on waking for the night prayer (al-Bukhārī 4569, Muslim 763)."],
+["Rabbanā ātinā",2,201,201,"The duʿāʾ the Prophet ﷺ made most often (al-Bukhārī 6389, Muslim 2690)."],
+["Duʿāʾ of Yūnus",21,87,87,"No Muslim calls on Allah with it for anything except that He answers him (at-Tirmidhī 3505; ṣaḥīḥ per al-Albānī, isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī)."],
 ["Āyat an-Nūr",24,35,35,"“Allah is the Light of the heavens and the earth” — the famous parable of light."],
 ["Names of Allah, end of al-Ḥashr",59,22,24,"Three āyāt naming Allah with many of His most beautiful names."],
 ["Do not despair of Allah’s mercy",39,53,53,"Allah forgives all sins for those who turn back to Him."],
@@ -30,11 +30,12 @@ const FAM_NOTE="The popular list “Yā-Sīn after Fajr, al-Fatḥ after Ẓuhr,
 function renderFamous(){
   const q=fold($("q").value.trim()),hit=([t,s,a,b,d])=>!q||fold(t+" "+d+" "+SURAHS[s-1][1]).includes(q)||`${s}:${a}`===q;
   const row=([t,s,a,b,d])=>{const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>escH(x.ar)+" ﴿"+toAr(a+j)+"﴾").join(" ");
-    return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span><span class="famd">${escH(d)}</span></span></a></li>`};
+    return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span></span></a><p class="famd">${escH(d)}</p></li>`};
   const P=FAMOUS.filter(x=>x[5]==="p"&&hit(x)),O=FAMOUS.filter(x=>x[5]!=="p"&&hit(x));
   $("cnt").textContent="";$("qSub").textContent=`${P.length+O.length} places people ask for`;
   $("list").innerHTML=(P.length?`<li class="famh"><b>After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
     +(O.length?`<li class="famh"><b>Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
+  $("list").querySelectorAll(".famd").forEach(refLinks);
 }
 function renderList(){
   const q=fold($("q").value.trim());
@@ -53,8 +54,8 @@ function renderList(){
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
   $("cnt").textContent=(rows.length===114?"":`${rows.length} surah${rows.length===1?"":"s"}`)+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
   $("list").innerHTML=rows.length?rows.map(([n,t,ar,m,c,pl])=>{const ok=AVAIL.has(n);
-    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}${stars.has(n)?` <i class="str" title="Starred">★</i>`:""}</b><span>${escH(m)} · ${c} āyāt · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">Sunnah: ${escH(sunnahTags(n).join(" · "))}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button type="button" class="lkdots" data-s="${n}" aria-label="More for ${escH(t)}">${icn("more")}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
-    :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet. Tap ⋯ beside a sūrah, then “Star it”.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
+    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}${stars.has(n)?` <i class="str" title="Bookmarked">${bmk(1)}</i>`:""}</b><span>${escH(m)} · ${c} āyāt · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">Sunnah: ${escH(sunnahTags(n).join(" · "))}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button type="button" class="lkdots" data-s="${n}" aria-label="More for ${escH(t)}">${icn("more")}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
+    :`<li class="empty">${F.size===1&&F.has("star")?"No bookmarked sūrahs yet. Tap ⋯ beside a sūrah, then “Bookmark it”.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);
 document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.f)return;const f=b.dataset.f;

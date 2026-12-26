@@ -84,7 +84,7 @@ with sync_playwright() as p:
         pg.evaluate("""([s,h])=>new Promise(r=>{const b=document.querySelector(s),o={bubbles:true,pointerType:'touch'};b.dispatchEvent(new PointerEvent('pointerdown',o));setTimeout(()=>{b.dispatchEvent(new PointerEvent('pointerup',o));b.click();r()},h)})""",[sel,hold])
     pg.evaluate("document.getElementById('fa0').scrollIntoView()"); pg.wait_for_timeout(300)
     press('#fa0 [data-fa="bm"]',100); pg.wait_for_timeout(300)
-    ok(pg.locator(".lpt").count()==0 and pg.inner_text('#fa0 [data-fa="bm"]')=="★","short tap: no tooltip, bookmark toggled")
+    ok(pg.locator(".lpt").count()==0 and pg.locator('#fa0 [data-fa="bm"] .ibm.on').count()==1,"short tap: no tooltip, bookmark toggled")
     press('#fa0 [data-fa="bm"]',100); pg.wait_for_timeout(300)
     press('#fa0 [data-fa="share"]',700)
     ok(pg.text_content(".lpt")=="Share","long press shows the tooltip text")
