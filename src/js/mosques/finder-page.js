@@ -84,7 +84,7 @@ async function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textConte
   if(code!==2&&code!==3)why+=" You can also search for your city above.";
   say(quiet&&nzPlace()&&code?"Couldn’t update your location, so this uses your last known one.":why);if(quiet&&(nzPlace()||!code))mfLoad()}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">${(document.querySelector('a.mt[href="#mosque-finder"] .mfi')||{}).outerHTML||""} Mosque Finder</h1><p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
+  v.innerHTML=`${lkHead("Mosque Finder")}<p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
    ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
    ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
      :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}

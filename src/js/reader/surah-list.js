@@ -32,15 +32,16 @@ function renderFamous(){
   const row=([t,s,a,b,d])=>{const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>escH(x.ar)+" ﴿"+toAr(a+j)+"﴾").join(" ");
     return `<li class="fam on"><a href="#surah-${s}-${a}"><span class="nm"><b>${escH(t)}</b><span class="famref">${escH(SURAHS[s-1][1])} · ${s}:${a}${b>a?"–"+b:""}</span><span class="famar">${ar}${k>6?" …":""}</span><span class="famd">${escH(d)}</span></span></a></li>`};
   const P=FAMOUS.filter(x=>x[5]==="p"&&hit(x)),O=FAMOUS.filter(x=>x[5]!=="p"&&hit(x));
-  $("cnt").textContent=`${P.length+O.length} entries`;
-  $("list").innerHTML=(P.length?`<li class="famh"><b>🕌 After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
-    +(O.length?`<li class="famh"><b>⭐ Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
+  $("cnt").textContent="";$("qSub").textContent=`${P.length+O.length} places people ask for`;
+  $("list").innerHTML=(P.length?`<li class="famh"><b>After each obligatory prayer</b><span class="small">${escH(FAM_NOTE)}</span></li>`+P.map(row).join(""):"")
+    +(O.length?`<li class="famh"><b>Famous āyāt</b></li>`+O.map(row).join(""):"")||`<li class="empty">Nothing matches your search.</li>`;
 }
 function renderList(){
   const q=fold($("q").value.trim());
   renderChips();$("colHead").innerHTML="";
   pressed(document.querySelectorAll("#hm button"),b=>b.dataset.h===HOME);
-  document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Search juz — number or name":HOME==="famous"?"Search famous āyāt":"Search surah — name, meaning or number";
+  document.querySelector(".chips").style.display=HOME!=="surah"?"none":"";$("q").placeholder=HOME==="juz"?"Juz number or name":HOME==="famous"?"Search famous āyāt":"Sūrah name, meaning or number";
+  $("list").classList.toggle("fams",HOME==="famous");$("qTop").classList.toggle("hide",HOME!=="surah"||!!q||!F.has("all"));$("qSub").textContent="114 sūrahs";quranTop();
   if(HOME==="juz"){renderJuz();return}
   if(HOME==="famous"){renderFamous();return}
   if(F.has("bm")){renderBookmarks();return}
@@ -50,10 +51,10 @@ function renderList(){
   if(col&&F.size===1&&!q){renderColItems(col);return}
   const PASS={all:()=>true,sunnah:n=>!!SUNNAH[n],star:n=>stars.has(n),makki:n=>SURAHS[n-1][5]==="Makkah",madani:n=>SURAHS[n-1][5]==="Madinah"};
   const rows=SURAHS.filter(([n,t,ar,m])=>[...F].every(f=>f.startsWith("c:")?cols.find(c=>"c:"+c.id===f).s.includes(n):(PASS[f]||PASS.all)(n))&&(!q||String(n)===q||fold(t).includes(q)||fold(m).includes(q)||fold(ar).includes(q)));
-  $("cnt").textContent=`${rows.length} surah${rows.length===1?"":"s"}`+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
+  $("cnt").textContent=(rows.length===114?"":`${rows.length} surah${rows.length===1?"":"s"}`)+(F.size>1?" · matching all selected filters":"")+(F.has("makki")||F.has("madani")?" · classification follows the standard Tanzil list; scholars differ on a few":"")+(F.has("sunnah")?" · "+SUNNAH_NOTE:"");
   $("list").innerHTML=rows.length?rows.map(([n,t,ar,m,c,pl])=>{const ok=AVAIL.has(n);
-    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}</b><span>${escH(m)} · ${c} āyāt · ${pl} · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">${sunnahTags(n).map(x=>`<i>🕌 ${escH(x)}</i>`).join("")}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button class="star" data-s="${n}" aria-pressed="${stars.has(n)}" aria-label="Star ${escH(t)}">${stars.has(n)?"★":"☆"}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
-    :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet — tap ☆ on an available surah.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
+    return `<li class="${ok?"on":""}"><a href="#surah-${n}"><span class="badge">${n}</span><span class="nm"><b>${escH(t)}${stars.has(n)?` <i class="str" title="Starred">★</i>`:""}</b><span>${escH(m)} · ${c} āyāt · ${surahJuz(n)}</span>${SUNNAH[n]?`<span class="stags">Sunnah: ${escH(sunnahTags(n).join(" · "))}</span>`:""}</span><span class="arn">${escH(ar)}</span></a>${ok?`<button type="button" class="lkdots" data-s="${n}" aria-label="More for ${escH(t)}">${icn("more")}</button>`:`<span class="soon">Coming soon</span>`}</li>`}).join("")
+    :`<li class="empty">${F.size===1&&F.has("star")?"No starred surahs yet. Tap ⋯ beside a sūrah, then “Star it”.":col&&F.size===1?"This collection is empty — open a surah and tap “＋ Add to collection”.":(F.size>1?"No surah matches all the selected filters — tap one to unselect it, or tap “All 114”.":"No surah matches your search.")}</li>`;
 }
 $("q").addEventListener("input",renderList);
 document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.dataset.f)return;const f=b.dataset.f;
@@ -61,7 +62,8 @@ document.querySelector(".chips").addEventListener("click",e=>{const b=e.target.c
   else{F.delete("all");F.delete("bm");if(F.has(f))F.delete(f);else{F.add(f);if(f==="makki")F.delete("madani");if(f==="madani")F.delete("makki")}if(!F.size)F.add("all")}
   saveF();renderList()});
 function saveF(){store.set("menu-filter",[...F])}
-$("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const n=+b.dataset.s;stars.has(n)?stars.delete(n):stars.add(n);store.set("stars",[...stars]);renderList()});
+$("list").addEventListener("click",e=>{const b=e.target.closest(".lkdots");if(b)surahMenu(+b.dataset.s)});
+$("qSet").innerHTML=icn("gear");$("qSet").addEventListener("click",()=>qSettings("all"));
 $("backB").addEventListener("click",()=>{location.hash="quran"});
 let cameFrom=null;addEventListener("hashchange",e=>{if(location.hash==="#learn")cameFrom=e.oldURL.includes("#")?e.oldURL.split("#")[1]:"home"});
 $("learnBack").addEventListener("click",()=>{location.hash=cameFrom||"home"});

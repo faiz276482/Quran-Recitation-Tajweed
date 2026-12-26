@@ -11,7 +11,7 @@ function qDialSVG(){let t="";for(let d=0;d<360;d+=10){const L=d%90===0?14:d%30==
   QDIRS.forEach((n,k)=>{const a=qRad(k*45),r=k%2?86:92;t+=`<text x="${130+r*Math.sin(a)}" y="${130-r*Math.cos(a)+5}" text-anchor="middle" font-size="${k%2?11:16}" font-weight="700" fill="${n==="N"?"#d9534f":"currentColor"}">${n}</text>`});
   return `<svg viewBox="0 0 260 260" class="qsvg"><circle cx="130" cy="130" r="124" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>${t}<g id="qK"><line x1="130" y1="130" x2="130" y2="40" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><text x="130" y="34" text-anchor="middle" font-size="24">🕋</text></g><circle cx="130" cy="130" r="6" fill="var(--acc)"/></svg>`}
 function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.built=1;
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">Qibla</h1><p class="small" style="margin:0 0 10px">Direction of the Kaʿbah from where you are.</p>
+  v.innerHTML=`${lkHead("Qibla",{s:"Direction of the Kaʿbah from where you are"})}
   <div class="qwrap"><div class="qptr" aria-hidden="true">▲</div><div class="qdial" id="qDial">${qDialSVG()}</div></div>
   <p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p><p class="small qinfo" id="qInfo"></p>
   <div class="row2" style="justify-content:center;flex-wrap:wrap"><button class="play" id="qStart" style="min-width:0">🧭 Find Qibla</button><button id="qLoc">📍 Update my location</button></div>

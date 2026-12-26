@@ -2,6 +2,7 @@
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:600px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .mgrid>a.mt{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-content:center;min-height:66px;padding:9px 10px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
 .mgrid>a.mt:active{transform:scale(.97)}.mgrid>a.mt .mi{grid-row:1/3;align-self:center;width:42px;height:42px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:22px;line-height:1}
+@media(max-width:350px){.mgrid>a.mt{grid-template-columns:32px minmax(0,1fr);column-gap:7px;padding:8px}.mgrid>a.mt .mi{width:32px;height:32px;font-size:18px}.mgrid>a.mt b{letter-spacing:-.02em}}
 .mgrid>a.mt b{align-self:end;font-size:16px;line-height:1.2}.mgrid>a.mt small{font-size:14px;line-height:1.25;color:var(--mute)}
 #hmGrid>*:not(a.mt){grid-column:1/-1;margin:0!important}#hmGrid>div:empty{display:none!important}#hmInstall:not(:has(>:not([hidden]))){display:none}.hmx{display:none!important}
 .hmver{min-height:44px;height:44px;padding:0 13px;border-radius:999px;border:1px solid var(--edge);background:var(--card);color:var(--acc);font-size:14px;font-weight:700;white-space:nowrap}.hmver.new{background:var(--acc);color:var(--accInk);border-color:var(--acc)}

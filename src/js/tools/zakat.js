@@ -14,7 +14,7 @@ function zkLoad(){let S=store.get("zk2");if(!S){const o=store.get("zk")||{};S={c
 function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const save=()=>{try{store.set("zk2",S)}catch(e){}};
   const tabs=[["wealth","💰 Wealth & business"],["live","🐐 Livestock"],["crops","🌾 Crops & honey"],["ref","📖 What’s due on what"]];
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">🪙 Zakat calculator</h1>
+  v.innerHTML=`${lkHead("Zakat calculator")}
   <p class="small" style="margin:0 0 10px">Zakāh is a pillar of Islam: 2.5% of wealth that reaches the niṣāb and has been held for one lunar (hijrī) year, with its own rates for livestock and crops.</p>
   <a class="panel zkdm" href="https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA" target="_blank" rel="noopener"><span style="font-size:26px">▶️</span><span><b>Learn zakāh: “Zakāt ke Masāʾil”</b><br><span class="small">4 lessons (Hindi/Urdu) by Shaykh Dil Muhammad Salafi, Ustad at Jamia Salafiya Banaras — Masjid Ahle Hadees Tantibagh, on YouTube. This calculator follows these lessons.</span></span></a>
   <p class="small" style="margin:-4px 0 10px">Lessons: <a href="https://youtu.be/LX8OsVWCUFs" target="_blank" rel="noopener">Part 1</a> · <a href="https://youtu.be/lo_Mvp6vrJk" target="_blank" rel="noopener">Part 2</a> · <a href="https://youtu.be/54r4doF75DE" target="_blank" rel="noopener">Part 3</a> · <a href="https://youtu.be/9bsB6MzOVTU" target="_blank" rel="noopener">Part 4</a></p>

@@ -49,7 +49,7 @@ function rbVis(){return [...document.querySelectorAll("details")].filter(d=>d.of
 function rbRestore(r){if(r.mus){musReturn(r.mus);return}let n=0,ok=0;   /* the place must hold a moment: a page may still scroll to its own section, or grow */
   const go=()=>{ok=Math.abs(scrollY-r.y)>6?0:ok+1;if(!ok){rbVis().forEach((d,i)=>{if(r.open.includes(i))d.open=true});scrollTo(0,r.y)}if(++n<24&&ok<3)setTimeout(go,ok?80:60+20*n)};setTimeout(go,30)}
 function rbPill(label){let p=$("rbPill");if(label==null){if(p)p.remove();return}
-  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.textContent="← Back to "+label}
+  if(!p){p=document.createElement("button");p.id="rbPill";p.type="button";p.className="rbpill";document.body.appendChild(p)}p.innerHTML=`<span><small>Back to</small><b>${escH(label)}</b></span>`}
 function rbRel(h,t){const k=x=>x.split("-").slice(0,2).join("-");return h===t||(/^#surah-\d+/.test(t)&&k(h)===k(t))}
 function rbUpdate(){const T=RB[RB.length-1];if(!T){rbPill(null);return}const h=location.hash||"#home";
   if(T.here){if(h===T.from)rbPill(T.label);else{RB.pop();rbUpdate()}return}

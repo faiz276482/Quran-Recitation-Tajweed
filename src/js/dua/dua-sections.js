@@ -189,7 +189,7 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
   if((m=h.match(/^#dua-s-([a-z]+)\/(.+)$/)))return dSection(m[1],decodeURIComponent(m[2]));
   if((m=h.match(/^#dua-(.+)$/))){const k=m[1],s=dSecOf(k)||DSEC.find(s=>s.id===k);if(s)return dSection(s.id,k)}
   const tab=store.get("dua-tab")||0,fav=dFav(),favL=dFavList();
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 2px">Duʿāʾ &amp; Dhikr</h1>
+  v.innerHTML=`${lkHead("Duʿāʾ & Dhikr")}
   <div class="vt" role="group" style="margin:6px 0 10px"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}">★ Saved (${favL.length})</button></div>
   ${dAudioHtml()}
   <input class="search" id="dQ" type="search" placeholder="Search all duʿāʾ — English, Urdu or Arabic" autocomplete="off">

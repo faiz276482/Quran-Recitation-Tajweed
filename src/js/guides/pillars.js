@@ -14,7 +14,7 @@ function pilBind(v,L,id,open){const fill=d=>{const e=d.querySelector("[data-ev]"
   dAudioBind(v);refLinks(v);if(id==="ramadan")darsLinks(v);
   const p=open&&L.find(p=>p.id===open||p.ev.includes(open));if(p){const d=$("pil-"+p.id);d.open=true;fill(d);setTimeout(()=>d.scrollIntoView({block:"start"}),60)}else scrollTo(0,0)}
 function renderPillars(open){const v=$("duaView");
-  v.innerHTML=`<div class="dhead"><a class="back" href="#home">← Home</a><h1>🏛️ Pillars of Islam</h1><p>Islam is built on five pillars (al-Bukhārī 8, Muslim 16). Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.</p></div>
+  v.innerHTML=`${lkHead("Pillars of Islam",{s:"al-Bukhārī 8 · Muslim 16"})}<div class="dhead"><p>Islam is built on five pillars (al-Bukhārī 8, Muslim 16). Tap a pillar to read what it is, its key rulings and its evidence from the Qurʾān and authentic Sunnah.</p></div>
    ${dAudioHtml()}
    <div class="pilev">${dCard("pe_jibril","pillars")}</div>
    ${pilCards(PIL)}

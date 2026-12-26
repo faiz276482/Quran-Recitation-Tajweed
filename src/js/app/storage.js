@@ -106,7 +106,7 @@ async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
 async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await stScan()}catch(e){}ST.scan=L;if(!$("stDl"))return;
   box.innerHTML=ST_DL.map(G=>stCard(G,L)).join("");$("stMine").innerHTML=stMineHTML();stUsage(L)}
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">🗄️ Storage &amp; data</h1><p class="small" style="margin:0 0 10px">What this app keeps on this phone. Download what you use, delete what you don’t, back up your data or start fresh.</p>
+  v.innerHTML=`${lkHead("Storage & data",{s:"What this app keeps on this phone"})}<p class="small" style="margin:0 0 10px">Download what you use, delete what you don’t, back up your data or start fresh.</p>
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
    <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>

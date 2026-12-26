@@ -133,11 +133,12 @@ function cpPlay(){const it=CP.items[CP.i];if(!it){cpStop();return}CP.u=it.u;
   fpUpdate()}
 document.addEventListener("click",e=>{const b=e.target.closest("#cpPlayB");if(!b)return;const c=colCur();if(!c)return;if(CP.on&&CP.col===c.id)cpStop();else cpStart(c,0)});
 document.addEventListener("change",e=>{if(e.target.id!=="cpRec")return;$("rec").value=e.target.value;store.set("fatiha-rec",$("rec").value);$("rec").dispatchEvent(new Event("change"));if(CP.on)cpPlay()});
-/* add one āyah to a collection (📁 on the āyah) */
-function colAyahSheet(s,a){const list=()=>COLS.length?COLS.map(c=>`<label class="csr"><span>${escH(c.name)}</span><input type="checkbox" data-cc="${c.id}"${colHasAyah(c,s,a)?" checked":""}></label>`).join(""):`<p class="small">No collections yet — create one below.</p>`;
-  const el=csOpen(`Add to collection · ${SURAHS[s-1][1]} ${s}:${a}`,`<div id="ccList">${list()}</div><div class="row2"><input type="text" id="ccNew" placeholder="New collection name" maxlength="40" aria-label="New collection name"><button id="ccNewB">Create &amp; add</button></div>`);
-  el.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.cc;if(!id)return;const c=COLS.find(x=>x.id===id);if(!c)return;if(e.target.checked)colAddAyah(c,s,a);else colDelAyah(c,s,a);saveCols()});
-  el.addEventListener("click",e=>{if(!e.target.closest("#ccNewB"))return;const c=createCol(el.querySelector("#ccNew").value);if(!c)return;colAddAyah(c,s,a);saveCols();el.querySelector("#ccNew").value="";el.querySelector("#ccList").innerHTML=list();renderChips()})}
+/* add one āyah (📁 on the āyah) or, without a, the whole sūrah to a collection */
+function colAyahSheet(s,a){const has=c=>a?colHasAyah(c,s,a):colHasSurah(c,s),add=c=>{a?colAddAyah(c,s,a):colAddSurah(c,s)},del=c=>{a?colDelAyah(c,s,a):colDelSurah(c,s)},done=()=>{saveCols();const b=$("colB");if(b&&!a)b.textContent=colBText(s);if(location.hash==="#quran")renderList()};
+  const list=()=>COLS.length?COLS.map(c=>`<label class="csr"><span>${escH(c.name)}</span><input type="checkbox" data-cc="${c.id}"${has(c)?" checked":""}></label>`).join(""):`<p class="small">No collections yet — create one below.</p>`;
+  const el=csOpen(`Add to collection · ${SURAHS[s-1][1]}${a?` ${s}:${a}`:""}`,`<div id="ccList">${list()}</div><div class="row2"><input type="text" id="ccNew" placeholder="New collection name" maxlength="40" aria-label="New collection name"><button id="ccNewB">Create &amp; add</button></div>`);
+  el.addEventListener("change",e=>{const id=e.target.dataset&&e.target.dataset.cc;if(!id)return;const c=COLS.find(x=>x.id===id);if(!c)return;if(e.target.checked)add(c);else del(c);done()});
+  el.addEventListener("click",e=>{if(!e.target.closest("#ccNewB"))return;const c=createCol(el.querySelector("#ccNew").value);if(!c)return;add(c);done();el.querySelector("#ccNew").value="";el.querySelector("#ccList").innerHTML=list();renderChips()})}
 $("colAyB").addEventListener("click",()=>colAyahSheet(SUR,cur+1));
 $("colHead").addEventListener("click",e=>{const cs=[...F].filter(f=>f.startsWith("c:"));const col=cs.length===1?COLS.find(c=>"c:"+c.id===cs[0]):null;if(!col)return;
   if(e.target.id==="colRenB"){const v=$("colRen").value.trim();if(v){col.name=v;saveCols();renderList()}}

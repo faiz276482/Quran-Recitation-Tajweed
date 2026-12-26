@@ -33,8 +33,8 @@ tickBox("enShowT",SHEN,v=>{SHEN=v;store.set("showEn",v);applyShow()});
 tickBox("lgShowT",SHLG,v=>{SHLG=v;store.set("showLg",v);applyShow()});applyShow();
 tickBox("colT",COLOURS,v=>{COLOURS=v;store.set("colours",v);rdRedraw()});
 $("st").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setScript(b.dataset.s)});
-function qSettings(card){if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
-  csBind(csOpen("Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+csRow("Audio without internet",qdBtn(SUR))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
+function qSettings(card){const all=card==="all";if(all)card=null;else if(view==="mus")return musSettings();const sec=!card?(view==="full"?"full surah":"this āyah"):card.id==="card"?"this āyah":"āyah "+(+card.id.slice(2)+1),fv=view==="full";
+  csBind(csOpen(all?"Reader settings":"Settings · "+sec,fsRow("ar","Arabic text size")+csScript()+csAudio()+(all?"":csRow("Audio without internet",qdBtn(SUR)))+(fv?"":csChk("loop","Repeat the āyah"))+csChk("contPlay","Keep playing to the end of the surah")
     +csChk("trShowT","Show transliteration",SHTR)+csChk("enShowT","Show translation",SHEN)+csChk("lgShowT","Show colour legend &amp; tajweed notes",SHLG)
     +csChk("colT","Tajweed colours",COLOURS)+csChk("tzT","Tanzil transliteration",TZON)+(fv?csChk("fullNotes","Show tajweed notes under each āyah"):"")
     +fsRow("tr","Transliteration &amp; translation size")),{card})}

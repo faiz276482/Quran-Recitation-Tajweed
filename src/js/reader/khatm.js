@@ -90,7 +90,7 @@ function khWhy(){return `<details class="panel khwhy"><summary><b>In how many da
   <li><b>A little every day:</b> the deeds most loved by Allah are the most constant, even if few (al-Bukhārī 6465).</li></ul></details>`}
 let KHF=null;   /* the form while it is open: {k, end, per:{pages, juz}, five, pg, edit} */
 function renderKhatm(){const v=$("toolView"),K=khGet();
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">📖 Khatm plan</h1><p class="small" style="margin:0 0 8px">Finish the whole Quran, a part each day. Pages are those of the 604-page Madani muṣḥaf.</p><div id="khBody"></div>${khWhy()}`;
+  v.innerHTML=`${lkHead("Khatm plan",{s:"Finish the whole Quran, a part each day"})}<p class="small" style="margin:0 0 8px">Pages are those of the 604-page Madani muṣḥaf.</p><div id="khBody"></div>${khWhy()}`;
   if(!K||K.fin||KHF)khForm(K);else khShow(K);refLinks(v.querySelector(".khwhy"))}
 function khForm(K){const on=K&&!K.fin,B=$("khBody"),F=KHF=KHF||{k:on?K.k:"date",end:on&&K.end&&K.end>khDay()?K.end:khDay(29),per:{pages:on&&K.k==="pages"?K.per:4,juz:on&&K.k==="juz"?K.per:1},five:on?K.five:0,pg:0};
   const g0=on?K.g:khEnd(Math.min(603,F.pg||0)),left=604-khPg(g0),min=khNeed(left);

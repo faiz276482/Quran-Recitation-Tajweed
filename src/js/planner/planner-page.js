@@ -4,7 +4,7 @@ const dpTag=k=>`<span class="dpk${k==="d"?" dpkd":""}">${k==="d"?"Deen":"Duniya"
 const dpHj=H=>H.y?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:"";
 function dpRep(t){const s=dpD(t.s);return t.r==="once"?"":t.r==="week"?t.w.length===7?"every day":t.w.slice().sort().join()==="1,2,3,4,5"?"Mon to Fri":t.w.slice().sort().map(d=>DP_WD[d].slice(0,3)).join(", "):t.r==="month"?`day ${s.getDate()} of each month`:t.r==="year"?"every "+s.toLocaleDateString([],{day:"numeric",month:"long"}):(h=>`every ${h.d} ${HJ_MON[h.m-1]}`)(hjOf(s))}
 function renderPlanner(){const v=$("toolView");if(!DP.day||DP.day<dpToday()&&DP.seen!==dpToday())DP.day=nzPlace()?dpToday():khDay();DP.seen=nzPlace()?dpToday():"";
-  v.innerHTML=`<a class="back" href="#home">← Home</a><div class="dpt"><h1>Deen &amp; Duniya</h1>${nzPlace()?`<button type="button" class="dpr" data-dp="set" aria-label="Planner settings">⚙</button>`:""}</div><div id="dpBody"></div>`;
+  v.innerHTML=`${lkHead("Deen & Duniya",{x:nzPlace()?`<button type="button" class="lkic" data-dp="set" aria-label="Planner settings">${icn("gear")}</button>`:""})}<div id="dpBody"></div>`;
   if(!nzPlace()){const B=$("dpBody");nzNeedPlace(B,()=>{if(location.hash==="#planner")renderPlanner()});B.insertAdjacentHTML("afterbegin",`<p class="small" style="margin:0 0 8px">The planner puts your day around the five prayers, so it needs their times first.</p>`);return}
   $("dpBody").innerHTML=ldPage("Loading prayer times…");
   nzLoad().then(a=>{NZ.a=a;if(location.hash!=="#planner"||!$("dpBody"))return;dpDraw();const s=jtSync();if(s)s.then(()=>dpDraw()).catch(()=>{});

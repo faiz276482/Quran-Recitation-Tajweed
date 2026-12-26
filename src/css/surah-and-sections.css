@@ -152,7 +152,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .myNote{margin:8px 0;padding:10px 12px;border-left:4px solid var(--acc);border-radius:8px;background:light-dark(#f3efe3,#202421);font-size:15px;white-space:pre-wrap}
 #notePanel textarea{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;font:inherit;font-size:16px;resize:vertical}
 .bmnote{display:block;margin-top:4px;font-size:14px;color:var(--ink);white-space:pre-wrap}
-.stags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.stags i{font-style:normal;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:light-dark(#e6f0e9,#1f2c24);color:var(--acc)}
+.nm .stags{display:block;color:var(--acc);font-weight:600}
 .sunp ul{margin:6px 0 0;padding-left:20px}.sunp li+li{margin-top:4px}
 .fam a{display:block!important}.fam .nm{display:block}.fam .nm>span{display:block!important;width:100%}
 #list li.fam .famref{font-size:14px;color:var(--mute)}
@@ -164,7 +164,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .panel label{display:flex;align-items:center;gap:10px;min-height:40px}.panel input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 .panel .row2{display:flex;gap:8px;margin-top:8px}.panel input[type=text]{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
 .bmrow .snip{font:20px/1.8 "Amiri Quran",Amiri,serif;direction:rtl;display:block;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.jz summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 2px;cursor:pointer;min-height:44px}.jz summary::-webkit-details-marker{display:none}
-.jz{border-bottom:1px solid var(--line)}.jz ul{list-style:none;margin:0 0 10px 52px;padding:0}.jz li{padding:6px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
-.jz li a{color:inherit;font-weight:600}.jz .bar{height:4px;border-radius:4px;background:var(--line);margin-top:6px;overflow:hidden}.jz .bar i{display:block;height:100%;background:var(--acc)}
+.jz summary{list-style:none;display:flex;align-items:center;gap:12px;padding:4px 0;cursor:pointer;min-height:44px}.jz summary::-webkit-details-marker{display:none}
+.jz details{flex:1;min-width:0}.jz ul{list-style:none;margin:0 0 8px 50px;padding:0}.jz li{padding:6px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.jz li a{color:inherit;font-weight:600}
 .x{border:0;background:none;width:44px;min-height:44px;padding:0;color:var(--mute);font-size:20px}

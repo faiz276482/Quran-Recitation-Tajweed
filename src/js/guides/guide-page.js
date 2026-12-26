@@ -1,5 +1,5 @@
 function renderGuide(G,open){const v=$("duaView");
-  v.innerHTML=`<div class="dhead"><a class="back" href="${(G.back||["#home"])[0]}">${escH((G.back||[0,"← Home"])[1])}</a><h1>${G.em} ${escH(G.t)}</h1><p>${escH(G.intro)}</p></div>
+  v.innerHTML=`${lkHead(G.t,G.back?{b:G.back[0],bt:G.back[1]}:{})}<div class="dhead"><p>${escH(G.intro)}</p></div>
    ${G.id==="ramadan"?(ramBanHTML()||lkRow({h:"#ramadan-calendar",e:"📅",t:"Ramaḍān calendar",s:"Suḥūr and iftār times for every day of Ramaḍān, for your place",cls:"lkc"})):""}
    ${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">🛡️ Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">⚠️ Shirk</a></div>`:""}
    ${G.id==="ramadan"?`<div data-owed="f"></div>`+RMDM:""}
@@ -11,10 +11,10 @@ function renderGuide(G,open){const v=$("duaView");
   pilBind(v,G.secs,G.id,open);owFill(v)}
 const GIVEBN=lkRow({h:"#dua-s-give",e:"💚",t:"Buy me a coffee?",s:"Instead, give your ṣadaqah & zakāh to the needy — for your ākhirah and mine.",cls:"lkc"});
 function dSection(id,open){const GD={pillars:()=>renderPillars(open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
-  if(GD[id]){const r=GD[id](),h=$("duaView").querySelector(".dhead");if(h&&!h.querySelector(".dsfav"))h.insertAdjacentHTML("beforeend",dSecFavBtn(id));return r}const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}
-  if(s.soon){v.innerHTML=`<a class="back" href="#dua">← Duʿāʾ &amp; Dhikr</a><div class="panel" style="text-align:center;margin-top:8px"><div style="font-size:44px">${emH(s.em)}</div><h1 style="margin:4px 0">${escH(s.t)}</h1><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
+  if(GD[id]){const r=GD[id](),h=$("duaView").querySelector(".dhead");if(h&&!h.querySelector(".dsfav"))h.insertAdjacentHTML("beforeend",dSecFavBtn(id));return r}const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}const DB={b:"#dua",bt:"Duʿāʾ & Dhikr"};
+  if(s.soon){v.innerHTML=`${lkHead(s.t,DB)}<div class="panel" style="text-align:center"><div style="font-size:44px">${emH(s.em)}</div><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
   const fav=dFav();
-  v.innerHTML=`<div class="dhead" style="background:${s.bg}">${s.tab==9?`<a class="back" href="#home" >← Home</a>`:`<a class="back" href="#dua" >← Duʿāʾ &amp; Dhikr</a>`}<h1>${emH(s.em)} ${escH(s.t)}</h1>${s.about?`<p>${escH(s.about)}</p>`:""}${dSecFavBtn(id)}</div>
+  v.innerHTML=`${lkHead(s.t,s.tab==9?{}:DB)}<div class="dhead">${s.about?`<p>${escH(s.about)}</p>`:""}${dSecFavBtn(id)}</div>
    ${s.links?`<div class="dlinks">${s.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}
    ${dAudioHtml()}
    ${id==="morning"||id==="evening"?`<details class="panel small"><summary><b>ⓘ About these adhkār</b></summary><p>Collected from Ḥiṣn al-Muslim and checked against the hadith. Where al-Albānī and Zubair ʿAlī Zaʾī differ on a grading, the card says “scholars differ”. Left out because they are weak or disputed:</p><ul>${DLEFT().map(t=>`<li>${escH(t)}</li>`).join("")}</ul></details>`:""}

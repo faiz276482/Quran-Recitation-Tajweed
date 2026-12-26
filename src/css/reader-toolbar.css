@@ -1,5 +1,5 @@
 .vt{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin:0 0 12px;background:var(--card)}
-.vt button{border:0;border-radius:999px;min-height:38px;padding:0 16px;font-weight:600;background:none}
+.vt button{border:0;border-radius:999px;min-height:42px;padding:0 16px;font-weight:600;background:none}
 .vt button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 #full{display:none}
 #reader.full>*:not(header):not(#vt):not(#full):not(#envWarn):not(style):not(.vrow):not(#secbar){display:none!important}

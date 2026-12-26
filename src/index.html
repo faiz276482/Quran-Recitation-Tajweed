@@ -57,6 +57,7 @@
 {{include css/look.css}}
 {{include css/menu.css}}
 {{include css/home.css}}
+{{include css/quran-list.css}}
 {{include css/khatm.css}}
 {{include css/planner.css}}
 {{include css/netlify-badge.css}}
@@ -110,9 +111,7 @@
   <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a></footer>
 </section>
 <section id="bmView" class="hide">
-  <a class="back" href="#home">← Home</a>
-  <h1 style="margin:8px 0 4px">Bookmarks &amp; notes</h1>
-  <p class="small" style="margin:0 0 8px">Everything you bookmarked — āyāt, hadith and duʿāʾ.</p>
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Bookmarks &amp; notes</h1><p class="sub">Āyāt, hadith, duʿāʾ and Muṣḥaf pages</p></div></header>
   <input class="search" id="bmQ" type="search" placeholder="Search bookmarks and notes" aria-label="Search bookmarks" autocomplete="off">
   <p class="small" id="bmCnt" style="margin:6px 0 0"></p>
   <ul class="list bmlist" id="bmList"></ul>
@@ -124,14 +123,20 @@
 <section id="duaView" class="hide"></section>
 <section id="zakatView" class="hide"></section>
 <section id="home">
-  <a class="back" href="#home">← Home</a>
-  <div class="top"><div><h1>Quran</h1><p class="sub">Read, listen and recite the Quran with tajweed feedback</p></div></div>
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Quran</h1><p class="sub" id="qSub"></p></div><button type="button" class="lkic" id="qSet" aria-label="Reader settings"></button></header>
+  <div class="lkhx"><div class="vt" id="hm" role="group" aria-label="Browse by"><button data-h="surah" aria-pressed="true">Sūrahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
+  <input class="search" id="q" type="search" placeholder="Sūrah name, meaning or number" aria-label="Search surahs" autocomplete="off"></div>
+  <div id="qTop">
 {{include html/teacher-notice.html}}
-  <div class="vt" id="hm" role="group" aria-label="Browse by" style="margin:0 0 10px"><button data-h="surah" aria-pressed="true">Surahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
-  <input class="search" id="q" type="search" placeholder="Search surah — name, meaning or number" aria-label="Search surahs" autocomplete="off">
-  <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li><li class="on"><a href="#hifz-plan"><span class="badge">🧠</span><span class="nm"><b>Hifz revision plan</b><span>What to revise today, and the words you got wrong</span></span></a></li></ul>
+  <div id="qCont"></div>
+  <div class="mgrid qsslink">
+    <a class="mt" href="#quran-search"><span class="mi">✨</span><b>Find an āyah</b><small>By its meaning</small></a>
+    <a class="mt" href="#hifz-plan"><span class="mi">🧠</span><b>Hifz revision</b><small>What to revise</small></a>
+    <a class="mt" href="#khatm"><span class="mi">📖</span><b>Khatm plan</b><small>Finish by a date</small></a>
+    <a class="mt" href="#bookmarks"><span class="mi">🔖</span><b>Bookmarks</b><small>Āyāt and notes</small></a>
+  </div></div>
   <div class="chips" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">★ Starred</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">🕌 Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
+    <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">Starred</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
   </div>
   <p class="small" id="cnt" style="margin:6px 0 0"></p>
   <div class="panel hide" id="colForm"><b>New collection</b><div class="row2"><input type="text" id="colName" placeholder="e.g. Daily recitation" maxlength="40"><button class="play" id="colCreate" style="min-width:0">Create</button><button id="colCancel">Cancel</button></div></div>
@@ -142,8 +147,7 @@
 <section id="hadithView" class="hide"><div id="hdBody"></div></section>
 
 <section id="sources" class="hide">
-  <a class="back" href="#home">← Home</a>
-  <h1 style="margin:8px 0 4px">Sources &amp; credits</h1>
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Sources &amp; credits</h1><p class="sub">Where everything comes from</p></div></header>
   <p class="small" style="margin:0 0 14px">Everything this app shows or uses, and where it comes from. The Quran text is copied from its source by program and checked against it; nothing in it is typed by hand.</p>
   <article class="srcs">
   <h2>Quran text</h2><ul>
@@ -229,8 +233,7 @@
 </section>
 
 <section id="learn" class="hide">
-  <button class="back" id="learnBack">← Back</button>
-  <h1 style="margin:8px 0 4px">Learn tajweed with a teacher</h1>
+  <header class="lkhd"><button class="back lkic" id="learnBack" aria-label="Back"></button><div><h1>Learn with a teacher</h1><p class="sub">This app helps, a teacher corrects</p></div></header>
   <p class="small" style="margin:0 0 14px">This app helps you practise, but tajweed is learnt by reciting to a qualified teacher. These academies teach the Quran upon the Qur'ān and Sunnah as understood by the Salaf. Details were checked in December 2026 — please confirm timings, fees and admission directly with each academy.</p>
   <article class="acad top">
     <span class="tag">Recommended · Kolkata, India</span>
@@ -513,6 +516,7 @@
 {{include js/checker/engine.js}}
 {{include js/reader/surah-filter.js}}
 {{include data/surah-intros.js}}
+{{include js/reader/surah-menu.js}}
 {{include js/reader/surah-list.js}}
 {{include data/hadith-books.js}}
 {{include js/hadith/languages.js}}
