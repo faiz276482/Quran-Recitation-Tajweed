@@ -4697,11 +4697,11 @@ function musPageHTML(k){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCR
 /* page turns: StPageFlip (page-flip 2.0.7 by Nodlik, MIT; static/lib, loaded on first use, then kept offline by the service worker)
    draws a real page curl from the corner that follows the finger. It reads left-to-right, so the pages are given in REVERSE order:
    dragging from the left edge to the right (swipe right) turns to the NEXT muṣḥaf page, and an open spread shows the later page on the
-   LEFT, as in a printed muṣḥaf. Settings → Page turn: Two pages (an open spread, default) or One page. Without the library (first visit
+   LEFT, as in a printed muṣḥaf. Settings → Page turn: One page (default: owner, 2026-12-26) or Two pages (an open spread). Without the library (first visit
    offline) the page is shown plainly and the buttons still turn it. */
 const MUSLIB="/lib/page-flip-2.0.7.js";let musLibP=null,MPF=null;
 function musLib(){return musLibP||(musLibP=new Promise((res,rej)=>{if(window.St&&window.St.PageFlip)return res(window.St);const s=document.createElement("script");s.src=MUSLIB;s.onload=()=>window.St?res(window.St):rej();s.onerror=()=>{musLibP=null;rej()};document.head.append(s)}))}
-function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
+function musTurnMode(){return store.get("mus-turn")==="spread"?"spread":"one"}
 const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* TWO PAGES keeps ONE page in focus at full size; the other page of the open spread is out of view. Moving to the other page of the
    same spread slides across; going beyond it folds the leaf: the view zooms out to show both pages while the leaf turns (following the
@@ -4892,12 +4892,19 @@ function fsBind(el){el.addEventListener("click",e=>{const b=e.target.closest("[d
   fsSet(k,n);el.querySelector(`[data-fso="${k}"]`).textContent=Math.round(n*100)+"%"})}
 fsApply();
 function musSettings(){const el=csOpen("Settings · Muṣḥaf",fsRow("mus","Arabic text size")+csScript()+csAudio()+csRow("Audio without internet",qdBtn(SUR))
-   +csRow("Page turn",csGrp("mt",[["spread","Two pages"],["one","One page"]],musTurnMode()))
+   +csRow("Page turn",csGrp("mt",[["one","One page"],["spread","Two pages"]],musTurnMode()))
    +`<label class="csr"><span>Focus while playing<small style="display:block;font-weight:400;color:var(--mute)">Dims the other āyāt and follows each word</small></span><input type="checkbox" data-musf${musFocus()?" checked":""}></label>`
    +csChk("colT","Tajweed colours",COLOURS)
    +`<p class="small" style="margin:6px 0 0">Tap an āyah, then ▶ to play from it. Swipe right for the next page, left for the previous one. Pinch out with two fingers for bigger text, pinch in for smaller.</p>`);
   csBind(el,{own:{mt:v=>{store.set("mus-turn",v);renderMus()}}});
   el.addEventListener("change",e=>{const t=e.target;if(!t.hasAttribute("data-musf"))return;store.set("mus-focus",t.checked);if(fullOn){$("musView").classList.toggle("foc",t.checked);if(!t.checked)rdClear()}})}
+/* THE MUṢḤAF LOADS AHEAD (owner, 2026-12-26). All pages of the open sūrah stand in the book at once; what one had to wait for was the page-turning
+   library, and the sūrah before and after, whose edge pages belong to the book. They are fetched while the phone is idle, two sūrahs each way while the
+   Muṣḥaf is open, so turning past the last page goes on without a download. The page turn itself is not touched. Not with the phone's data saver on */
+let musAheadT=0;
+function musAhead(){clearTimeout(musAheadT);musAheadT=setTimeout(()=>whenIdle(async()=>{if(!/^#surah-/.test(location.hash)||(navigator.connection||{}).saveData)return;
+  const near=[1,-1].concat(view==="mus"?[2,-2]:[]).map(d=>nextSurah(d)).filter(Boolean);musLib().catch(()=>{});for(const n of near)try{await loadSurah(n)}catch(e){}}),1200)}
+addEventListener("hashchange",musAhead);$("vt").addEventListener("click",musAhead);musAhead();
 function setView(v){if(!["ayah","full","mus"].includes(v))v="ayah";view=v;store.set("view",v);if(v==="full")FULLSEC=-1;
   pressed(document.querySelectorAll("#vt button"),b=>b.dataset.v===v);
   $("reader").classList.toggle("full",v==="full");$("reader").classList.toggle("mus",v==="mus");$("surahView").classList.toggle("musOn",v==="mus");

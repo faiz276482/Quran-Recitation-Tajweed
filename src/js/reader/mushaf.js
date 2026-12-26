@@ -48,11 +48,11 @@ function musPageHTML(k){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCR
 /* page turns: StPageFlip (page-flip 2.0.7 by Nodlik, MIT; static/lib, loaded on first use, then kept offline by the service worker)
    draws a real page curl from the corner that follows the finger. It reads left-to-right, so the pages are given in REVERSE order:
    dragging from the left edge to the right (swipe right) turns to the NEXT muṣḥaf page, and an open spread shows the later page on the
-   LEFT, as in a printed muṣḥaf. Settings → Page turn: Two pages (an open spread, default) or One page. Without the library (first visit
+   LEFT, as in a printed muṣḥaf. Settings → Page turn: One page (default: owner, 2026-12-26) or Two pages (an open spread). Without the library (first visit
    offline) the page is shown plainly and the buttons still turn it. */
 const MUSLIB="/lib/page-flip-2.0.7.js";let musLibP=null,MPF=null;
 function musLib(){return musLibP||(musLibP=new Promise((res,rej)=>{if(window.St&&window.St.PageFlip)return res(window.St);const s=document.createElement("script");s.src=MUSLIB;s.onload=()=>window.St?res(window.St):rej();s.onerror=()=>{musLibP=null;rej()};document.head.append(s)}))}
-function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
+function musTurnMode(){return store.get("mus-turn")==="spread"?"spread":"one"}
 const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* TWO PAGES keeps ONE page in focus at full size; the other page of the open spread is out of view. Moving to the other page of the
    same spread slides across; going beyond it folds the leaf: the view zooms out to show both pages while the leaf turns (following the
