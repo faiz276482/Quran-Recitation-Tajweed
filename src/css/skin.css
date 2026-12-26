@@ -19,3 +19,4 @@ details.panel>summary{list-style:none;display:flex;align-items:center;gap:8px;mi
 .hdpn a{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:4px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--card);text-decoration:none;font-size:15px;line-height:1.25}.hdpn span{flex:1}
 .hdgrd{border-top:1px solid var(--line);margin-top:8px}.hdgrd>summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.hdwarn{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:16px;padding:10px 14px!important}
 .qcont>svg{flex:none}.lkbox+.lkbox{margin-top:12px}.lklab+.list{margin-top:0}
+a:where(:not([class])){color:var(--acc)}
