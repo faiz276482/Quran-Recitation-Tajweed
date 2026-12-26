@@ -599,6 +599,18 @@ body:has(.rlbar) #floatP{bottom:calc(var(--rb) + 2px)}body:has(.rlbar) .rbpill{b
 /* hadith on cards */
 .hdrail>li>.dbody{height:100%;box-sizing:border-box;padding:0;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow-y:auto}.hdrail .hd{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding-bottom:28px}.hdrail .hdtop{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:14px 18px 6px;margin-top:-14px}.hdrail .hdmiss{margin:14px 18px 0}
 .hdend{padding:40px 18px 18px;text-align:center}.hdend>b{font-size:20px}.hdend .hdpn{flex-direction:column}
+/* guides as cards: js/guides/guide-cards.js */
+.gdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}@media(min-width:600px){.gdg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.gdt{display:flex;flex-direction:column;gap:2px;min-height:124px;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;line-height:1.3}
+.gdt b{font-weight:600;font-size:17px;overflow-wrap:break-word}.gdt small{font-size:14px;color:var(--mute)}.gdtt{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.vt.gdvt{display:grid;grid-template-columns:1fr 1fr}.vt.gdvt button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;min-height:40px}
+.gdon{margin:0 0 12px}.gdtx p{margin:0 0 12px;font-size:17px;line-height:1.5}#duaView .lkhd+.dhead{margin-top:0}.gdrail .pilev{margin:0}.gdrail .dlinks{margin:14px 0 0}
+#duaView>.dhead+.lkgo{margin:0 0 14px}
+.ihl{list-style:none;padding:0;margin:0 0 12px}.ihl li{display:flex;align-items:center;gap:12px;padding:11px 16px}.ihl li+li{border-top:1px solid var(--line)}.ihl li>i{flex:none;width:12px;height:12px;border-radius:50%}.ihl li>span{flex:1;min-width:0;line-height:1.35}.ihl small{display:block;font-size:14px;color:var(--mute)}
+.ihl li>.ihv{flex:none;max-width:45%;text-align:right}.ihv b{font-size:18px;color:var(--acc)}.ihv small{color:var(--ink);font-weight:600}.ihbar{display:flex;gap:3px;height:16px;border-radius:99px;overflow:hidden;margin:12px 0}
+.ihnote{border-left:5px solid #C98A1B}.ihb{font-size:18px;display:block}.ihsum{margin:0 0 12px;text-align:center}.ihsum>span{flex:1}.ihsum b{font-size:30px;line-height:1.25}.ihp .lkfull,.ihf .lkfull{margin:0 0 10px}.ihp .row2{margin:12px 0}.ihf .cset{margin:0 0 12px}.ihf .zkrow small{display:block;font-weight:400;margin-top:4px}
+.ihf .csr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;min-height:44px;box-sizing:border-box}.ihf .csr+.csr{border-top:1px solid var(--line)}.ihf .csr>span{font-weight:600;line-height:1.3}.iho .lkfb{padding:0}
+.ihp .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ihp .row2>*{margin:0;box-sizing:border-box;width:100%}
 /* NAMAZ: times, the steps of the prayer, attendance, reminders, counters. Lists of rows sit in a .lkbox */
 .nznow{margin-top:0;align-items:flex-end}.nznow b{font-size:28px;font-weight:700}.nznow .nzcd{font-size:23px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nztab,.nzadj,.nzaft{list-style:none;margin:0 0 12px;padding:0}.nztab li,.nzadj li{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line)}:is(.nztab,.nzadj) li:last-child{border-bottom:0}:is(.nztab,.nzadj) li>span:first-child{flex:1;min-width:0}:is(.nztab,.nzadj) b{font-weight:600;font-size:17px}:is(.nztab,.nzadj) small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}

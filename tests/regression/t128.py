@@ -5,7 +5,7 @@ EXE=os.environ.get("CHROME_EXE") or None; U="http://localhost:8099/"
 def ok(c,t): print(("PASS " if c else "FAIL ")+t)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); errs=[]
-    c=b.new_context(viewport={"width":390,"height":844},service_workers="block",timezone_id="Asia/Kolkata"); c.route(lambda u:not u.startswith(U),lambda r:r.abort()); g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e)))
+    c=b.new_context(viewport={"width":390,"height":844},service_workers="block",timezone_id="Asia/Kolkata"); c.route(lambda u:not u.startswith(U),lambda r:r.abort()); c.add_init_script("try{localStorage.setItem('gd-view',JSON.stringify('list'))}catch(e){}"); g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e)))
     g.clock.install(time=D.datetime.fromisoformat("2026-12-25T10:00:00+05:30")); g.goto(U+"#home"); g.evaluate("localStorage.setItem('nz-place',JSON.stringify({name:'Kolkata',lat:22.57,lon:88.36,tz:'Asia/Kolkata'}))"); g.reload(); g.wait_for_timeout(500)
     ls=lambda k:g.evaluate("k=>JSON.parse(localStorage.getItem(k))",k); T=lambda s:g.inner_text(s); go=lambda h,w=700:(g.evaluate("h=>{location.hash=h}",h),g.wait_for_timeout(w)); day=lambda d:g.clock.set_system_time(D.datetime.fromisoformat(d+"T10:00:00+05:30"))
     # prayers

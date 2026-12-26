@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 EXE=os.environ.get("CHROME_EXE") or None; U="http://localhost:8099/"
 def ok(c,t): print(("PASS " if c else "FAIL ")+t)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE); errs=[]; c=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c.route(lambda u:not u.startswith(U),lambda r:r.abort()); g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e)))
+    b=p.chromium.launch(executable_path=EXE); errs=[]; c=b.new_context(viewport={"width":390,"height":844},service_workers="block"); c.route(lambda u:not u.startswith(U),lambda r:r.abort()); c.add_init_script("try{localStorage.setItem('gd-view',JSON.stringify('list'))}catch(e){}"); g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e)))
     g.goto(U+"#home"); g.evaluate("localStorage.setItem('nz-place',JSON.stringify({name:'Kolkata',lat:22.57,lon:88.36,tz:'Asia/Kolkata'}))"); g.reload(); g.wait_for_timeout(2500)
     go=lambda h,w=900:(g.evaluate("h=>{location.hash=h}",h),g.wait_for_timeout(w)); pill=lambda:g.inner_text("#rbPill") if g.query_selector("#rbPill") else ""; Y=lambda:g.evaluate("Math.round(scrollY)"); H=lambda:g.evaluate("location.hash")
     def trip(name,start,sel,first=None,wait=900):

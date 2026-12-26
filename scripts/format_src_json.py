@@ -8,7 +8,7 @@ from jsonfmt import pretty
 import source
 
 SRC = source.SRC
-CONSTS = ["PIL", "PRAYERS", "RAMADAN", "SHIRK", "BIDAH", "HAJJ", "HBOOKS", "MUSLIM_MAP", "QM", "HB_ENFIX"]
+CONSTS = ["PIL", "PRAYERS", "RAMADAN", "SHIRK", "BIDAH", "HAJJ", "FAMILY", "HBOOKS", "MUSLIM_MAP", "QM", "HB_ENFIX"]
 SCRIPTS = ["nz-adhkar", "surahs"]                      # their ids in the page (used by minify_json.py)
 JSON_FILES = ["data/adhkar.json", "data/surahs.json"]   # the same two in src/
 dec = json.JSONDecoder()
