@@ -19,7 +19,7 @@ function startEngine(){
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
-      if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
+      if(m.id==null){dlHide();document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.remove("ld"))}
       if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
@@ -33,7 +33,7 @@ DL.stop["recitation checker"]=()=>{if(CHKRUN.on)CHKRUN.stopped=true;const hi=chk
 const engFail=e=>dlGone(e)?["Download stopped",(e.message==="stopped-high"?"The Checker is back on Standard. ":"")+"Tap 🎙 when you want to download it."]:["The checker couldn't load","Check your connection and tap 🎙 again."];
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
 function showEngine(err){
-  document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
+  document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
   if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }

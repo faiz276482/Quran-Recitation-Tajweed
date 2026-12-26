@@ -435,7 +435,7 @@ const chkQ=()=>store.get("chk-q")==="high"?"high":"std";
 const chkMB=()=>chkQ()==="high"?"about 138 MB":"about 78 MB";
 function chkSync(){document.querySelectorAll(".chkQ").forEach(x=>x.value=chkQ());document.querySelectorAll(".chkMB").forEach(x=>x.textContent=chkMB())}
 function engStop(why){try{worker&&worker.terminate()}catch(e){}worker=null;engineState="idle";engineWaiters.splice(0).forEach(f=>f.rej(new Error(why)));
-  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
+  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.remove("ld"))}
 function chkSet(q,why){store.set("chk-q",q);chkSync();engStop(why||"Checker changed")}
 const chkPasses=()=>store.get("chk-passes")==="1"?1:2;
 /* the ONE recorder of the checker (Full surah, the Practise sheet, “Practise this word”). X = the mode's own state (HZ, PT):
@@ -654,7 +654,7 @@ function startEngine(){
     else if(m.type==="ready"){engineState="ready";DEV.engMs=performance.now()-DEV.eng0;dlHide();showEngine();engineWaiters.splice(0).forEach(f=>f.res())}
     else if(m.type==="result"){pending[m.id]&&pending[m.id].res(m.result);delete pending[m.id]}
     else if(m.type==="error"){
-      if(m.id==null){dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
+      if(m.id==null){dlHide();document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.remove("ld"))}
       if(m.id==null&&noHigh())return;
       if(m.id==null){engineState="failed";worker.terminate();worker=null;showEngine(m.message);engineWaiters.splice(0).forEach(f=>f.rej(new Error(m.message)))}
       else{pending[m.id]&&pending[m.id].rej(new Error(m.message));delete pending[m.id]}}
@@ -668,7 +668,7 @@ DL.stop["recitation checker"]=()=>{if(CHKRUN.on)CHKRUN.stopped=true;const hi=chk
 const engFail=e=>dlGone(e)?["Download stopped",(e.message==="stopped-high"?"The Checker is back on Standard. ":"")+"Tap 🎙 when you want to download it."]:["The checker couldn't load","Check your connection and tap 🎙 again."];
 function engineReady(){if(engineState==="ready")return Promise.resolve();startEngine();return new Promise((res,rej)=>engineWaiters.push({res,rej}))}
 function showEngine(err){
-  document.querySelectorAll("button.mic").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
+  document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.toggle("ld",engineState==="loading"));if(engineState!=="loading")dlHide();
   const box=$("eng");box.style.display=engineState==="ready"?"none":"block";
   if(err){$("engTxt").textContent="Checker couldn't load: "+err+". Tap the mic to retry; if it keeps failing, send a screenshot of this message.";barSet($("engBar"),0,1)}
 }
@@ -3190,7 +3190,7 @@ const RELEASES=[
   "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
   "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next. On all swipe cards the open one stands out, the others are smaller and faded.",
   "Duʿāʾ: swipe from one duʿāʾ to the next, with a counter at the bottom of every one. Morning and evening adhkār remember what you have said, and start again for the next time.",
-  "Reciting from memory has new screens: a wave while it listens, words in green, yellow and red, and what to do next at the bottom. If many words come out wrong, the app offers a surer check of the same recording.",
+  "Reciting from memory has new screens: a wave while it listens, each word appears when it was heard, and after the check it is green, yellow or red. You see what to do next at the bottom. If many words come out wrong, the app offers a surer check of the same recording.",
   "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
   "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
   "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
@@ -5178,7 +5178,7 @@ async function hzRunJudge(run,recheck,nextMsg){
   if(recheck){document.querySelectorAll(".hzdet").forEach(x=>x.remove());hzScore();
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change the checker in Recite settings and tap ↻ to compare again.":"Change the checker in Recite settings and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
-  if(DEVM)devSnap();nextMsg()}
+  if(DEVM)devSnap();nextMsg();$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 $("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
@@ -5260,7 +5260,7 @@ function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div")
   <div class="ptbtns"><button type="button" class="lksec" id="ptListen">${icn("play")} Listen first</button><button type="button" class="lksec" id="ptPeek">Hint</button><button type="button" class="lksec" id="ptRe" data-chkre="pt">Check again</button><button type="button" class="lkgo" id="ptMic" aria-label="Start reciting"></button></div>
   <button type="button" class="bm" id="ptAgain">↺ From the first word</button>
   ${chkTag("pt")}
-  <p class="small ptnote">The words turn green as you say them. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
+  <p class="small ptnote">A word appears when it was heard. Colours come after the check. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
   <div class="ptaid">${(document.querySelector("details[data-tn]")||{outerHTML:""}).outerHTML}</div><div id="ptMe"></div></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};

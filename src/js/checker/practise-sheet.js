@@ -12,7 +12,7 @@ function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div")
   <div class="ptbtns"><button type="button" class="lksec" id="ptListen">${icn("play")} Listen first</button><button type="button" class="lksec" id="ptPeek">Hint</button><button type="button" class="lksec" id="ptRe" data-chkre="pt">Check again</button><button type="button" class="lkgo" id="ptMic" aria-label="Start reciting"></button></div>
   <button type="button" class="bm" id="ptAgain">↺ From the first word</button>
   ${chkTag("pt")}
-  <p class="small ptnote">The words turn green as you say them. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
+  <p class="small ptnote">A word appears when it was heard. Colours come after the check. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
   <div class="ptaid">${(document.querySelector("details[data-tn]")||{outerHTML:""}).outerHTML}</div><div id="ptMe"></div></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};

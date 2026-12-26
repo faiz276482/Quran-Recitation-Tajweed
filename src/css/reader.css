@@ -39,7 +39,7 @@
 .rdc #blindL{display:contents}.rdc input{position:absolute;inset:0;width:100%!important;height:100%!important;margin:0;opacity:0;cursor:pointer}.rdc:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .rdbar .play{height:var(--bh);min-height:0;font-size:18px;box-shadow:var(--shade);min-width:0;padding:0 10px;white-space:nowrap}#fullPlay{font-size:17px!important}
 body:has(#rdBar:not([hidden]):not([data-v=mus])) #floatP{bottom:calc(var(--rdb) + var(--bh) + 8px)}body:has(#rdBar:not([hidden]):not([data-v=mus])) .rbpill{bottom:var(--rdb)}
-body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(96px + env(safe-area-inset-bottom))}body:has(#rdBar:not([hidden]):not([data-v=mus])) #tobot{bottom:calc(150px + env(safe-area-inset-bottom))}
+body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(var(--rdb) + var(--bh) + 12px)}body:has(#rdBar:not([hidden]):not([data-v=mus])) #tobot{bottom:calc(var(--rdb) + var(--bh) + 66px)}
 /* hifz: the words get a full background in the colour of the result */
 .hzbar{border-radius:22px;padding:12px 14px}.hzbar button:not(.mic){border-radius:999px}
 .hifz .fa{padding-bottom:10px}.hifz .hw.rev.ok{color:inherit;background:light-dark(#bfe6c6,#1f5a35)}.hifz .hw.rev.maybe{color:inherit;font-weight:inherit;text-decoration:none;background:light-dark(#ffe08a,#6b5313)}.hifz .hw.rev.bad{color:inherit;text-decoration:none;background:light-dark(#ffb9b2,#7a2b28)}.hifz .hw.rev{padding:0 3px}

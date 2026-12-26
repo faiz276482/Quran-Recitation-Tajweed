@@ -28,6 +28,6 @@ const chkQ=()=>store.get("chk-q")==="high"?"high":"std";
 const chkMB=()=>chkQ()==="high"?"about 138 MB":"about 78 MB";
 function chkSync(){document.querySelectorAll(".chkQ").forEach(x=>x.value=chkQ());document.querySelectorAll(".chkMB").forEach(x=>x.textContent=chkMB())}
 function engStop(why){try{worker&&worker.terminate()}catch(e){}worker=null;engineState="idle";engineWaiters.splice(0).forEach(f=>f.rej(new Error(why)));
-  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}
+  Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic,#rdRec").forEach(b=>b.classList.remove("ld"))}
 function chkSet(q,why){store.set("chk-q",q);chkSync();engStop(why||"Checker changed")}
 const chkPasses=()=>store.get("chk-passes")==="1"?1:2;

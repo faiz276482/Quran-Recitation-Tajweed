@@ -153,7 +153,7 @@ async function hzRunJudge(run,recheck,nextMsg){
   if(recheck){document.querySelectorAll(".hzdet").forEach(x=>x.remove());hzScore();
     hzState("Re-checked · "+hzCfg()+": "+sc[0]+" of "+sc[1]+" words right",was&&was.s[1]===sc[1]?"Before ("+was.cfg+"): "+was.s[0]+" of "+was.s[1]+". Change the checker in Recite settings and tap ↻ to compare again.":"Change the checker in Recite settings and tap ↻ to compare again.");return}
   if(partial){HZ.st[HZ.ay]=(HZ.st[HZ.ay]||[]).map((x,k)=>k<partial?x:null);HZ.w=0}
-  if(DEVM)devSnap();nextMsg()}
+  if(DEVM)devSnap();nextMsg();$("hzBar").scrollIntoView({behavior:"smooth",block:"start"})}
 $("jovStop").addEventListener("click",()=>{if(DL.on&&JOVDL&&JOVDL.test(DL.name))dlAsk(DL.name);else if(JOVSTOP)JOVSTOP()});
 CHKRE.hz=()=>{if(HZ.rec||HZ.judgingAll)return;const r=HZ.lastRun;
   if(!r||r.surah!==SUR||!r.pcm||!r.pcm.length){hzState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}
