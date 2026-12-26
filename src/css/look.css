@@ -16,7 +16,7 @@ summary.lkr{list-style:none}summary.lkr::-webkit-details-marker{display:none}sum
 /* bookmark sign, bmk() */
 .ibm{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.ibm svg{flex:none}.ibm.on svg{fill:currentColor}
 /* what belongs to the header: tabs, a search box */
-.lkhx{display:flex;flex-direction:column;gap:10px;margin:-14px -16px 14px;padding:0 14px 14px;border-bottom:1px solid var(--line)}.lkhd:has(+.lkhx){border-bottom:0}.lkhx>.vt{display:flex;margin:0}.lkhx>.vt button{flex:1;padding:0 6px;white-space:nowrap}
+.lkhx{display:flex;flex-direction:column;gap:10px;margin:-14px -16px 14px;padding:0 14px 14px;border-bottom:1px solid var(--line)}.lkhd:has(+.lkhx,+*>.lkhx:first-child){border-bottom:0}.lkhx>.vt{display:flex;margin:0}.lkhx>.vt button{flex:1;padding:0 6px;white-space:nowrap}
 .lkgo,.lksec{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap}
 .lkgo{background:var(--acc);border-color:var(--acc);color:var(--accInk)}.lksec{background:var(--card);border:1px solid var(--edge);color:var(--acc)}.lkpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 :is(input.lksw,.panel label>input[type=checkbox],.lkbox label>input[type=checkbox],.cs .csr>input[type=checkbox]){appearance:none;-webkit-appearance:none;flex:none;width:52px;height:30px;margin:0;border-radius:999px;background:var(--off);position:relative;cursor:pointer;transition:background .15s}
