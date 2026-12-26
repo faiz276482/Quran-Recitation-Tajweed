@@ -15,7 +15,7 @@ async function recOpen(push){
 /* keep a piece and move the level bar (#bar); returns how loud the piece is */
 function recAdd(X,d,bar){X.chunks.push(d);X.len+=d.length;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]*d[i];
   const rms=Math.sqrt(s/(d.length/4));X.lvl=Math.max((X.lvl||0)*0.6,Math.min(1,rms*6));
-  if(!X.raf)X.raf=requestAnimationFrame(()=>{X.raf=0;const b=$(bar);if(b)b.style.width=Math.round(X.lvl*100)+"%"});return rms}
+  if(!X.raf)X.raf=requestAnimationFrame(()=>{X.raf=0;const b=$(bar);if(b)b.parentNode.style.setProperty("--lv",X.lvl.toFixed(2))});return rms}
 /* the samples a … b (to the end when b is left out) */
 function recPart(X,a,b){if(b==null)b=X.len;const out=new Float32Array(Math.max(0,b-a));let o=0,p=0;
   for(const c of X.chunks){const e=p+c.length;if(e>a&&p<b){const s=Math.max(0,a-p),z=Math.min(c.length,b-p);out.set(c.subarray(s,z),o);o+=z-s}p=e}return out}

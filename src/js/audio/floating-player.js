@@ -33,19 +33,18 @@ $("fpPause").addEventListener("click",()=>{
   else if(fpHeld==="ta"){fpHeld=null;ta.play().catch(()=>{})}else if(fpHeld==="au"){fpHeld=null;au.play().catch(()=>{})}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
-$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{auStop();try{stopTr()}catch(e){}setPlay(false);$("trB").textContent="▶ Translation"}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
+$("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{auStop();try{stopTr()}catch(e){}setPlay(false);trBtn()}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
 $("fullPlay").addEventListener("click",()=>{if(fullOn)return stopFull();fullOn=true;$("fullPlay").textContent="■ Stop";playAyah(Math.min(AY.length,Math.max(1,parseInt($("fullFrom").value,10)||1))-1,true,true)});
 $("contPlay").checked=!!store.get("contPlay");$("fullCont").checked=$("contPlay").checked;
 [$("contPlay"),$("fullCont")].forEach(c=>c.addEventListener("change",()=>{store.set("contPlay",c.checked);$("contPlay").checked=$("fullCont").checked=c.checked}));
 $("fullList").addEventListener("click",e=>{const sb=e.target.closest("[data-sec]");if(sb){fullGo(+sb.dataset.sec);return}const b=e.target.closest("[data-fa]");if(!b)return;const i=+b.dataset.i;
-  if(b.dataset.fa==="set"){qSettings($("fa"+i));return}
+  if(b.dataset.fa==="more"){ayMore(i);return}
   if(b.dataset.fa==="share"){shareAyah(i);return}
   if(b.dataset.fa==="col"){colAyahSheet(SUR,i+1);return}
   if(b.dataset.fa==="bm"){if(getNote(SUR,i+1)&&!sureTap(b,"Tap again — removes the note too")){b.classList.add("warn");return}toggleBM(SUR,i+1);renderFull();return}
   if(b.dataset.fa==="note"){fullNote(i);return}
   if(b.dataset.fa==="play"){const c=$("fullCont").checked;fullOn=c;$("fullPlay").textContent=c?"■ Stop":"▶ Play whole surah";$("fullFrom").value=i+1;playAyah(i,c,true)}
-  if(b.dataset.fa==="go"||b.dataset.fa==="hzfrom"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}
-  if(b.dataset.fa==="one"){if(HZ.on)hzExit();setView("ayah");blind(false);show(i);$("card").scrollIntoView({behavior:"smooth",block:"start"})}});
+  if(b.dataset.fa==="go"||b.dataset.fa==="hzfrom"){if(HZ.rec)return;if(!HZ.on)hzEnter();HZ.next=i;delete (HZ.res||{})[i];HZ.st[i]=[];const f=$("hzFrom");if(f)f.value=i+1;renderFull();hzState("Ready — start from āyah "+(i+1));$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});return}});
 addEventListener("hashchange",()=>{if(HZ.on)hzExit();if(view==="full"&&$("surahView")&&!$("surahView").classList.contains("hide"))setView("full");else stopFull()});
 setView(view);
 

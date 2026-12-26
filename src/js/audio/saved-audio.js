@@ -32,7 +32,7 @@ function qdPut(s,rec,k,b){const I=qdIx(),q=qdKey(s,rec);I[q]=I[q]||{};if(b==null
 function qdLabel(s,rec=$("rec").value){const x=qdIx()[qdKey(s,rec)],n=sectionsOf(s).length,k=x?Object.keys(x).length:0;
   return QD.on===qdKey(s,rec)?`⤓ Saving audio… ${QD.done} / ${QD.n}`:k>=n?`✓ Audio saved (${stMB(qdBytes(x))})`:k?`✓ Audio: ${k} of ${n} sections`:"⤓ Save audio"}
 const qdBtn=s=>`<button type="button" class="bm" data-qd="${s}">${qdLabel(s)}</button>`;
-function qdPaint(){document.querySelectorAll("[data-qd]").forEach(b=>{const t=qdLabel(+b.dataset.qd,b.dataset.rec);if(b.textContent!==t)b.textContent=t});const q=$("qdSheet");if(q&&q.dataset.k)qdFill(q)}
+function qdPaint(){document.querySelectorAll("[data-qd]:not([data-ico])").forEach(b=>{const t=qdLabel(+b.dataset.qd,b.dataset.rec);if(b.textContent!==t)b.textContent=t});const q=$("qdSheet");if(q&&q.dataset.k)qdFill(q)}
 function qdFill(el){const [rec,s0]=el.dataset.k.split("|"),s=+s0,S=sectionsOf(s),x=qdIx()[el.dataset.k]||{},run=!!QD.on,all=S.every((_,k)=>x[k]!=null),any=Object.keys(x).length>0,off=navigator.onLine?"":" disabled";
   el.querySelector("#qdO").innerHTML=qdOthersHTML(rec);
   el.querySelector("#qdL").innerHTML=(run?`<div class="csr"><span>Saving… ${QD.done} of ${QD.n} āyāt</span><button data-qs="stop">■ Stop</button></div>`:"")

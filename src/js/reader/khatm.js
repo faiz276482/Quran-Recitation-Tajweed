@@ -72,26 +72,25 @@ function khNote(off){const K=khOn();if(!K)return null;const r=khPlan(K,khDay(off
 /* — home card — */
 const khBar=x=>`<div class="pwbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(x*100)}"><i style="width:${(Math.min(1,x)*100).toFixed(1)}%"></i></div>`;
 function khHome(){const box=$("khBox");if(!box)return;const L=store.get("last-read"),K=khGet();let h="";
-  if(L&&SURAHS[L.s-1]&&L.a<=SURAHS[L.s-1][4]){const g=gid(L.s,L.a);h+=`<a class="khgo" href="#surah-${L.s}-${L.a}"><span><b>▶ Continue reading</b><small>${escH(SURAHS[L.s-1][1])} ${L.s}:${L.a} · page ${khPage(g)}</small></span><span aria-hidden="true">→</span></a>`}
+  if(L&&SURAHS[L.s-1]&&L.a<=SURAHS[L.s-1][4]){const g=gid(L.s,L.a);h+=lkRow({h:`#surah-${L.s}-${L.a}`,e:"▶️",t:"Continue reading",s:`${SURAHS[L.s-1][1]} ${L.s}:${L.a} · page ${khPage(g)}`})}
   if(K&&!K.fin){const r=khPlan(K);
-    h+=`<a class="khgo" href="${khLink(Math.min(6236,K.g+1))}"><span><b>📖 Khatm: from ${escH(khName(Math.min(6236,K.g+1)))}</b><small>${r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${escH(khName(r.tg))}`}</small></span><span aria-hidden="true">→</span></a>
-     ${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
-  else h+=`<a class="khgo" href="#khatm"><span><b>📖 ${K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan"}</b><small>${K?"Start the next one":"Finish the whole Quran by a date you choose"}</small></span><span aria-hidden="true">→</span></a>`;
-  const V=rvGet(),t=Object.keys(V.p).length?rvToday(V).now.length:-1;if(t>=0)h+=`<a class="khgo" href="#hifz-plan"><span><b>🧠 Hifz: ${t?`revise ${t} part${t===1?"":"s"} today`:"✓ nothing more today"}</b></span><span aria-hidden="true">→</span></a>`;
-  box.innerHTML=`<div class="pwcard khcard">${h}</div>`}
+    h+=lkRow({h:khLink(Math.min(6236,K.g+1)),e:"📖",t:`Khatm: from ${khName(Math.min(6236,K.g+1))}`,s:r.wait?`Starts ${khSay(K.st)} · in ${r.wait} day${r.wait===1?"":"s"}`:r.over?"The finish date has passed: choose a new one":r.ok?"✓ Today’s part is done":`Today: ${khF(r.read)} of ${khF(r.goal)} pages · up to ${khName(r.tg)}`})+`${khBar(khPg(K.g)/604)}<div class="pwf"><span>${khF(khPg(K.g))} of 604 pages · ${Math.floor(khPg(K.g)/6.04)}%</span><a class="pwhist" href="#khatm">Plan</a></div>`}
+  else h+=lkRow({h:"#khatm",e:"📖",t:K?"Khatm complete, alḥamdu lillāh":"Start a khatm plan",s:K?"Start the next one":"Finish by a date you choose"});
+  const V=rvGet(),t=Object.keys(V.p).length?rvToday(V).now.length:-1;if(t>=0)h+=lkRow({h:"#hifz-plan",e:"🧠",t:t?`Hifz: revise ${t} part${t===1?"":"s"} today`:"Hifz: nothing more today",s:"What to say again, before you forget it"});
+  box.innerHTML=`<div class="lkbox khcard">${h}</div>`}
 
 /* — the plan page (#khatm) — */
 const KH_MAX=604/3;   /* pages a day: the whole Quran in no less than three days (Abū Dāwūd 1394) */
 function khNeed(left){return Math.ceil(left/KH_MAX-1e-9)}
-function khWhy(){return `<details class="panel khwhy"><summary><b>In how many days?</b> The evidence</summary><ul class="small">
+function khWhy(){return lkFold({e:"ℹ️",t:"In how many days?",s:"The evidence",cls:"khwhy"},`<ul class="small">
   <li><b>One month</b>, then <b>seven days</b> “and do not finish it in less”: what the Prophet ﷺ told ʿAbdullāh ibn ʿAmr (al-Bukhārī 5054).</li>
   <li><b>Three days</b> is allowed in another narration (Abū Dāwūd 1391: al-Albānī ḥasan ṣaḥīḥ, Zubair ʿAlī Zaʾī ṣaḥīḥ).</li>
   <li><b>Not in less than three days:</b> whoever does so does not understand it (Abū Dāwūd 1394: al-Albānī ṣaḥīḥ, Zubair ʿAlī Zaʾī isnād ṣaḥīḥ). So this page does not offer less.</li>
   <li><b>Ramaḍān:</b> Jibrīl went over the Quran with the Prophet ﷺ every night of Ramaḍān (al-Bukhārī 3220).</li>
-  <li><b>A little every day:</b> the deeds most loved by Allah are the most constant, even if few (al-Bukhārī 6465).</li></ul></details>`}
+  <li><b>A little every day:</b> the deeds most loved by Allah are the most constant, even if few (al-Bukhārī 6465).</li></ul>`)}
 let KHF=null;   /* the form while it is open: {k, end, per:{pages, juz}, five, pg, edit} */
 function renderKhatm(){const v=$("toolView"),K=khGet();
-  v.innerHTML=`<a class="back" href="#home">← Home</a><h1 style="margin:8px 0 4px">📖 Khatm plan</h1><p class="small" style="margin:0 0 8px">Finish the whole Quran, a part each day. Pages are those of the 604-page Madani muṣḥaf.</p><div id="khBody"></div>${khWhy()}`;
+  v.innerHTML=`${lkHead("Khatm plan",{s:"Finish the whole Quran, a part each day"})}<div id="khBody"></div>${khWhy()}`;
   if(!K||K.fin||KHF)khForm(K);else khShow(K);refLinks(v.querySelector(".khwhy"))}
 function khForm(K){const on=K&&!K.fin,B=$("khBody"),F=KHF=KHF||{k:on?K.k:"date",end:on&&K.end&&K.end>khDay()?K.end:khDay(29),per:{pages:on&&K.k==="pages"?K.per:4,juz:on&&K.k==="juz"?K.per:1},five:on?K.five:0,pg:0};
   const g0=on?K.g:khEnd(Math.min(603,F.pg||0)),left=604-khPg(g0),min=khNeed(left);
@@ -102,13 +101,13 @@ function khForm(K){const on=K&&!K.fin,B=$("khBody"),F=KHF=KHF||{k:on?K.k:"date",
   else if(end){const n=khNum(end)-khNum(st)+1;if(!(n>=min))bad=n<1?"Choose a day from today on.":`That is less than ${min} day${min===1?"":"s"} for what is left. Choose a later day (see the evidence below).`;else{const x=left/n;sum=`${n} day${n===1?"":"s"}, about <b>${khF(x)} pages a day</b>.`+(x>604/7+.01?" This is faster than seven days for the whole Quran: read the evidence below.":"")}}
   else{const mx=F.k==="juz"?10:201;if(!(per>=1&&per<=mx))bad=`Choose from 1 to ${mx}.`;else{const T=khPlan({k:F.k,per,st,g0,g:g0,log:{}});sum=`You finish on <b>${khSay(T.end)}</b> (${T.left} day${T.left===1?"":"s"}).`+(per>(F.k==="juz"?4:86)?" This is faster than seven days for the whole Quran: read the evidence below.":"")}}
   if(R&&!bad)sum=`${khSay(st)} to ${khSay(end)}: `+sum+" It ends on the 29th, because the month may have 29 days. If the moon is seen on another day where you live, change the plan.";
-  B.innerHTML=`<div class="panel khform"><b>${on?"Change the plan":"New plan"}</b>
-   <div class="khk" role="group" aria-label="Kind of plan">${[["date","📅 Finish by a date"],["pages","📄 Pages a day"],["juz","🔖 Juz a day"],["ram","🌙 Ramaḍān"]].map(([k,l])=>`<button type="button" data-khk="${k}" aria-pressed="${F.k===k}">${l}</button>`).join("")}</div>
-   ${F.k==="date"?`<label>Finish on <input type="date" id="khDate" value="${escH(F.end)}" min="${khDay(min-1)}"></label>`:F.k==="ram"?"":`<label>${F.k==="juz"?"Juz":"Pages"} a day <input type="number" id="khPer" inputmode="numeric" min="1" max="${F.k==="juz"?10:201}" value="${per||""}"></label>`}
-   ${on?`<p class="small">You keep your place: ${K.g?"read up to "+escH(khName(K.g)):"nothing read yet"}.</p>`:`<label>Already read up to page <input type="number" id="khFrom" inputmode="numeric" min="0" max="603" value="${F.pg||0}"></label>`}
-   <label><input type="checkbox" id="khFive"${F.five?" checked":""}> Split each day over the five prayers</label><p class="small" style="margin:0 0 6px">Only a way to divide the day. The app does not say it is a sunnah.</p>
-   <p id="khSum" class="${bad?"khbad":""}" aria-live="polite">${bad||sum}</p>
-   <div class="row2"><button type="button" class="play" id="khStart"${bad?" disabled":""}>${on?"Save":"Start"}</button>${on?`<button type="button" id="khCancel">Cancel</button>`:""}</div></div>`;
+  B.innerHTML=`<div class="khform"><p class="lklab">${on?"Change the plan":"How do you want to finish?"}</p>
+   <div class="khk" role="group" aria-label="Kind of plan">${[["date","By a date"],["pages","Pages a day"],["juz","Juz a day"],["ram","In Ramaḍān"]].map(([k,l])=>`<button type="button" data-khk="${k}" aria-pressed="${F.k===k}">${l}</button>`).join("")}</div>
+   <div class="lkbox">${F.k==="date"?`<label class="lkfld"><span>Finish on</span><input type="date" id="khDate" value="${escH(F.end)}" min="${khDay(min-1)}"></label>`:F.k==="ram"?"":`<label class="lkfld"><span>${F.k==="juz"?"Juz":"Pages"} a day</span><input type="number" id="khPer" inputmode="numeric" min="1" max="${F.k==="juz"?10:201}" value="${per||""}"></label>`}
+   ${on?`<p class="lkfld"><small>You keep your place: ${K.g?"read up to "+escH(khName(K.g)):"nothing read yet"}.</small></p>`:`<label class="lkfld"><span>Already read up to page<small>Of the 604-page Madani muṣḥaf</small></span><input type="number" id="khFrom" inputmode="numeric" min="0" max="603" value="${F.pg||0}"></label>`}
+   <label class="lkfld"><span>Split over the five prayers<small>Only a way to divide the day. The app does not say it is a sunnah.</small></span><input type="checkbox" id="khFive"${F.five?" checked":""}></label></div>
+   <p id="khSum" class="lksum ${bad?"khbad":""}" aria-live="polite">${bad||sum}</p>
+   <button type="button" class="lkgo lkfull" id="khStart"${bad?" disabled":""}>${on?"Save":"Start"}</button>${on?`<button type="button" class="lksec lkfull" id="khCancel" style="margin-top:10px">Cancel</button>`:""}</div>`;
   B.querySelectorAll("[data-khk]").forEach(b=>b.onclick=()=>{F.k=b.dataset.khk;renderKhatm()});
   const inp=(id,f)=>{const e=$(id);if(e)e.onchange=()=>{f(e);renderKhatm()}};
   inp("khDate",e=>F.end=e.value||khDay(29));inp("khPer",e=>F.per[F.k]=Math.floor(+e.value)||0);inp("khFrom",e=>F.pg=Math.max(0,Math.min(603,Math.floor(+e.value)||0)));inp("khFive",e=>F.five=e.checked?1:0);
@@ -127,13 +126,13 @@ function khShow(K){const r=khPlan(K),next=Math.min(6236,K.g+1),C=ntCfg(),n1=x=>k
     ${r.over?`<p style="margin:6px 0">${khF(604-khPg(K.g))} pages are left. Choose a new date and carry on from your place.</p><button type="button" class="play" data-khe>Choose a new date</button>`
      :`<p style="margin:6px 0">${r.wait?`About ${khF(r.goal)} pages a day. You can also begin now.`:r.ok?`You reached ${escH(khName(K.g))}. You can read on; it counts for tomorrow.`:`${r.juz?`Juz ${r.juz[0]===r.juz[1]?r.juz[0]:r.juz.join("–")}, `:""}${(t=>r.juz?t:t[0].toUpperCase()+t.slice(1))(khRange(K.g+1,r.tg))}, up to <b>${escH(khName(r.tg))}</b> · ${khF(r.read)} of ${khF(r.goal)} pages read`}</p>
       ${K.five&&!r.wait?`<ul class="khfive">${khFive(r).map(x=>x.none?"":`<li class="${K.g>=x.to?"ok":""}"><span>${K.g>=x.to?"✓":"○"} ${x.t}</span><a href="${khLink(x.from)}">${escH(khName(x.from))} → ${escH(khName(x.to))}</a></li>`).join("")}</ul>`:""}
-      <a class="khopen" href="${khLink(next)}">▶ Read from ${escH(khName(next))}</a>`}</div>
-   <div class="panel"><b>✓ Mark what you read</b><p class="small" style="margin:4px 0 8px">In the reader tap “✓ Read up to here”: at the end of a page or a section, or on any āyah (in the Muṣḥaf, tap the āyah first). If you read from a printed Madani muṣḥaf, write the last full page here:</p>
-    <div class="row2"><input type="number" id="khTo" inputmode="numeric" min="1" max="604" placeholder="Page 1–604" aria-label="Last full page read"><button type="button" id="khToB">Save</button></div>${K.u?`<button type="button" class="bm" id="khUn" style="margin-top:6px">↶ Undo the last mark</button>`:""}</div>
-   ${ntSupported()?`<div class="panel"><label><input type="checkbox" id="khNt"${C.on&&ntOK()&&C.khOn?" checked":""}> 🔔 Remind me every day at <input type="time" id="khNtT" value="${C.kh}"></label><p class="small" style="margin:4px 0 0" id="khNtM">A web app cannot wake itself at an exact time once it is closed: it may come later, or when you open the app.</p></div>`:""}
+      <a class="lkgo khopen" href="${khLink(next)}">Read on from ${escH(khName(next))}</a>`}</div>
+   <div class="panel"><b>I read up to…</b><p class="small" style="margin:4px 0 8px">In the reader tap “✓ Read up to here”: at the end of a page or a section, or on any āyah (in the Muṣḥaf, tap the āyah first). With a printed Madani muṣḥaf, write the last full page:</p>
+    <div class="row2"><input type="number" id="khTo" inputmode="numeric" min="1" max="604" placeholder="Page 1–604" aria-label="Last full page read"><button type="button" class="lkgo" id="khToB">Save</button></div>${K.u?`<button type="button" class="bm" id="khUn" style="margin-top:6px">↶ Undo the last mark</button>`:""}</div>
+   ${ntSupported()?`<div class="lkbox"><label class="lkfld"><span>🔔 Remind me every day<small id="khNtM">It can come late when the app is closed.</small></span><input type="checkbox" id="khNt"${C.on&&ntOK()&&C.khOn?" checked":""}></label><label class="lkfld"><span>At</span><input type="time" id="khNtT" value="${C.kh}"></label></div>`:""}
    ${hist?`<div class="panel"><b>Last days</b><ul class="khhist">${hist}</ul></div>`:""}
    ${K.done&&K.done.length?`<p class="small">Completed with this app: ${K.done.length}</p>`:""}
-   <div class="row2 khend"><button type="button" data-khe>✎ Change the plan</button><button type="button" id="khDel">Stop the plan</button></div>`;
+   <div class="lkbox">${lkRow({e:"🗓️",t:"Change the plan",at:"data-khe"})}${lkRow({e:"🗑️",t:"Stop the plan",at:'id="khDel"'})}</div>`;
   $("khBody").querySelectorAll("[data-khe]").forEach(b=>b.onclick=()=>{KHF=null;khForm(K);scrollTo(0,0)});
   $("khToB").onclick=()=>{const p=Math.floor(+$("khTo").value);if(p>=1&&p<=604)khMark(khEnd(p));else audNote("Write a page from 1 to 604.")};
   if($("khUn"))$("khUn").onclick=khUndo;

@@ -10,7 +10,7 @@ with sync_playwright() as p:
     ctx.add_init_script("const mm=window.matchMedia.bind(window);window.matchMedia=q=>q.includes('display-mode: standalone')?{matches:true,media:q,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}}:mm(q);")
     pg=ctx.new_page(); pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.goto("http://localhost:8099/#home"); pg.wait_for_selector("#offl:not(.hide)",timeout=60000); pg.wait_for_timeout(4000)
-    pg.evaluate("document.getElementById('offD').open=true")
+    pg.evaluate("document.getElementById('offl').open=document.getElementById('offD').open=true")
     ok(pg.is_checked("#offUr"),"Urdu box ticked by default (Urdu shown)")
     t1=pg.inner_text("#offS"); s1=pg.inner_text("#offHS"); print(t1,"|",s1)
     ok("115 MB" in s1 and "Urdu" in s1,"summary says 115 MB with Urdu")

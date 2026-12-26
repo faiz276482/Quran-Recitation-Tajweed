@@ -7,18 +7,22 @@ Then:                         python3 tests/run_all.py [t38 t100 ...]   (no name
 Only a part:   --touched [--base <commit>]   the tests that use the functions changed since main (committed or not)
                --page mushaf                 the tests that open a page (names: tests/MAP.md)
                --list                        with either: print them, run nothing
+--jobs 2       two tests at once (a test that fails is run again alone, so a busy phone or computer does not count as a bug)
 --map runs everything and measures again which test uses which function (tests/map.json, tests/MAP.md): do it at each full regression.
+--map t142     only adds (or measures again) these tests: do it for every new test.
 
 Env: CHROME_EXE = path to a Chromium / chrome-headless-shell (default: Playwright's own).
 An older script that only prints what it sees has its right output saved in regression/expected/<name>.txt; any other output = FAIL.
 After a change made on purpose, read the difference, then save the new output:  python3 tests/run_all.py --save t73
 A script passes when it prints no line starting with FAIL and exits 0; `errors [...]` lines list page errors.
 """
+from concurrent.futures import ThreadPoolExecutor
 import difflib, subprocess, glob, json, re, tempfile, time, sys, os
 here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "regression")
 sys.path.insert(0, os.path.dirname(here)); import test_map
 A = sys.argv[1:]; opt = lambda n: A.pop(A.index(n) + 1) if n in A and A.index(n) + 1 < len(A) else None
 SAVE, DOMAP, base, pg = "--save" in A, "--map" in A, opt("--base"), opt("--page")
+JOBS = int(opt("--jobs") or 1)
 if "--touched" in A or pg:
     core = []; why = test_map.touched(base, core) if "--touched" in A else {t: "page " + pg for t in test_map.page(pg)}
     for t, w in why.items(): print(f"{t}  ← {w}")
@@ -31,11 +35,12 @@ files = sorted(glob.glob(os.path.join(here, "t[0-9]*.py")), key=lambda f: int(re
 files = [f for f in files if not want or os.path.basename(f) in want]
 res, cov, tmp = [], {}, tempfile.mkdtemp()
 def run(f, tmo=420):
-    o = os.path.join(tmp, "c.json"); cmd = [sys.executable, os.path.join(os.path.dirname(here), "cover.py"), f, o] if DOMAP else [sys.executable, f]
+    o = os.path.join(tmp, os.path.basename(f) + ".json"); cmd = [sys.executable, os.path.join(os.path.dirname(here), "cover.py"), f, o] if DOMAP else [sys.executable, f]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=tmo, cwd=here)
     if DOMAP and os.path.exists(o): cov[os.path.basename(f)[:-3]] = json.load(open(o, encoding="utf8")); os.remove(o)
     return r
-for f in files:
+again = []
+def one(f, last=True):
     t0 = time.time()
     try:
         r = run(f)
@@ -52,13 +57,16 @@ for f in files:
     except subprocess.TimeoutExpired as e:
         out = (e.stdout.decode() if isinstance(e.stdout, bytes) else (e.stdout or "")); rc = "TIMEOUT"
     p = len(re.findall(r"^PASS", out, re.M)); fl = len(re.findall(r"^FAIL", out, re.M)); pe = re.findall(r"errors (\[.*\])", out)
+    if (rc != 0 or fl) and not last: return again.append(f)
     print(f"{os.path.basename(f)}: rc={rc} pass={p} fail={fl} pageerrors={pe[-1][:150] if pe else '-'} ({time.time()-t0:.0f}s)", flush=True)
     for l in out.splitlines():
         if l.startswith("FAIL") or "Traceback" in l or "Error" in l[:40]: print("   ", l[:230], flush=True)
     res.append((f, rc, p, fl))
-if DOMAP and not want:
+with ThreadPoolExecutor(JOBS) as X: list(X.map(lambda f: one(f, JOBS == 1), files))
+for f in again: one(f)
+if DOMAP:
     s = os.path.join(tmp, "start.py"); open(s, "w").write("from playwright.sync_api import sync_playwright\nimport os\nwith sync_playwright() as p:\n    b=p.chromium.launch(executable_path=os.environ.get('CHROME_EXE') or None)\n    for h in ('#home','#home'):\n        g=b.new_page(); g.goto('http://localhost:8099/'+h); g.wait_for_timeout(3000)\n    b.close()\n")
-    run(s); test_map.write({t: c for t, c in cov.items() if t != "start"}, set(cov.get("start", [])))
+    run(s); (test_map.merge if want else test_map.write)({t: c for t, c in cov.items() if t != "start"}, set(cov.get("start", [])))
 bad = [os.path.basename(r[0]) for r in res if r[1] != 0 or r[3]]
 print("TOTAL files", len(res), "pass", sum(r[2] for r in res), "fail", sum(r[3] for r in res), "problem files", bad, flush=True)
 sys.exit(1 if bad else 0)

@@ -3,38 +3,47 @@
 const PT={on:false,rec:false,busy:false,toks:[],A:0,w:0,n:0,st:{},res:null,chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,gap:1500,mode:store.get("pt-mode")||"read",card:null,lvl:0,rate:16000};
 const PT_RE=/[ء-يٱ]/,PT_MAX=60;
 function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
-  s.innerHTML=`<div class="ptbox"><div class="pthead"><b id="ptTitle">Practise</b><button id="ptClose" aria-label="Close">✕</button></div>
-  <div class="mswitch" role="group" aria-label="Practice mode"><span>Mode:</span><button data-pm="read" aria-pressed="true">📖 Read along · text visible</button><button data-pm="mem" aria-pressed="false">🧠 From memory · text hidden</button></div>
-  <div class="ptrow"><button class="mic" id="ptMic" aria-label="Start reciting">🎙</button><div style="flex:1;min-width:0"><b id="ptState">Ready</b><div class="ptlvl"><i id="ptLvl"></i></div><div class="small" id="ptHint"></div><div class="small" id="ptDiag" style="opacity:.65"></div></div></div>
-  <p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
-  <div class="ptrow2"><button id="ptListen">🔊 Listen first</button><button id="ptPeek">💡 Hint</button><button id="ptAgain">↺ Start again</button><span class="small" id="ptScore"></span></div><div id="ptMe"></div>
-  <div class="chkctl">${chkCtlHTML("pt")}</div>
-  <div id="ptDet"></div>
-  <p class="small ptnote">🧪 Experimental. The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher. Tap a word to start from there.</p></div>`;
+  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button></header>
+  <div class="vt" role="group" aria-label="Practice mode"><button data-pm="read" aria-pressed="true">Read along</button><button data-pm="mem" aria-pressed="false">From memory</button></div>
+  <div class="lkbox ptcard"><div class="pthead"><b id="ptScore"></b><span class="small" id="ptTip"></span></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
+   <div class="wave"><i id="ptLvl"></i>${"<i></i>".repeat(10)}</div><b id="ptState" aria-live="polite">Ready</b><div class="small" id="ptHint"></div></div>
+  <div data-chktip="pt"></div><div id="ptDet"></div>
+  <div class="ptpass"><b>How to check</b><div><button type="button" data-ptp="1">Once, fast</button><button type="button" data-ptp="2">Twice, surer</button></div></div>
+  <div class="ptbtns"><button type="button" class="lksec" id="ptListen">${icn("play")} Listen first</button><button type="button" class="lksec" id="ptPeek">Hint</button><button type="button" class="lksec" id="ptRe" data-chkre="pt">Check again</button><button type="button" class="lkgo" id="ptMic" aria-label="Start reciting"></button></div>
+  <button type="button" class="bm" id="ptAgain">↺ From the first word</button>
+  ${chkTag("pt")}
+  <p class="small ptnote">A word appears when it was heard. Colours come after the check. Nothing leaves your phone.</p><div class="small" id="ptDiag"></div>
+  <div class="ptaid">${(document.querySelector("details[data-tn]")||{outerHTML:""}).outerHTML}</div><div id="ptMe"></div></div>`;
   document.body.append(s);try{chkSync();s.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()))}catch(e){}return s}
 CHKRE.pt=()=>{if(PT.rec)return;if(!PT.last){ptState("Nothing to re-check yet","Record and finish a recitation first, then tap ↻ to run it again.");return}ptRun(PT.last.text,PT.last.pcm,PT.last.A,PT.last.n,true)};
-function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h}
+function ptState(t,h){const a=$("ptState");ldSay(a,t);const b=$("ptHint");if(b&&h!=null)b.textContent=h;ptLook()}
+/* what stands on the page follows what is going on: "" ready, rec = listening, res = the result (owner's drawing, 2026-12-26) */
+function ptLook(){const s=$("ptSheet");if(!s)return;const st=PT.rec?"rec":PT.res?"res":"",mem=PT.mode==="mem";s.dataset.st=st;
+  $("ptScore").textContent=st==="res"?PT.score||"":mem?"Say it from memory":"Read it aloud";$("ptTip").textContent=st==="res"?"Tap a word":st?"":mem?"Hint shows a word":"Tap a word to start there";
+  $("ptMic").innerHTML=st==="rec"?icn("stop")+" Stop":icn("mic")+(st==="res"?" Again":" Recite");$("ptAgain").hidden=!(PT.A||PT.res)||PT.rec;
+  pressed(s.querySelectorAll("[data-ptp]"),b=>+b.dataset.ptp===chkPasses())}
+function ptGear(){chkSheet("pt")}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
   pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
   $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
-function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;$("ptScore").textContent="";$("ptDet").innerHTML="";$("ptMe").replaceChildren();ptRender();
-  ptState("Ready",`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"}${PT.A?` from word ${PT.A+1}`:""} — words are marked as you say them.`)}
+function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;PT.score="";$("ptDet").innerHTML="";document.querySelector('[data-chktip="pt"]').innerHTML="";$("ptMe").replaceChildren();ptRender();
+  ptState(PT.A?`From word ${PT.A+1}`:"Ready","")}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
-  const s=ptEl();$("ptTitle").textContent="Practise · "+pfTitle(card).trim().slice(0,60);s.classList.remove("hide");PT.on=true;ptReset(0)}
-function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide")}
+  const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
+function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton")}
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
-  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").textContent="■";$("ptMic").setAttribute("aria-label","Stop");
-  ptState(PT.mode==="mem"?"Listening — recite from memory":"Listening — read aloud","Words are marked a moment after you say them. Don’t repeat a word that hasn’t been marked yet. Tap ■ when you finish."+micWarn());ptCursor();
+  PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").setAttribute("aria-label","Stop");
+  ptState(`Listening… 0 of ${PT.n} words`,"Go on without repeating a word."+micWarn());ptCursor();
   recLoop(PT,ptTick,1500)}
 async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(PT.busy||PT.w>=PT.n)return;const avail=PT.len-PT.cut;
@@ -47,17 +56,17 @@ async function ptTick(final){recDiag(PT,$("ptDiag"));
   if(done&&!final){const x=W[W.length-1]&&W[W.length-1].t;if(!x&&W[W.length-1]&&W[W.length-1].heard!==null)take=W.length-1}
   for(let k=0;k<take;k++){const w=W[k];if(w.t){lastEnd=w.t[1];if(DEVM)devLag("practise",(performance.now()-PT.t0)/1000-(PT.cut/16000+w.t[1]))}ptSet(PT.A+start+k,w.heard===null?"skip":"pend")}
   if(take>0&&lastEnd!=null)PT.cut+=Math.round(recNext(W,take,start+take>=PT.n,r,lastEnd,dur)*16000);
-  if(take>0)PT.w+=take;ptCursor();
+  if(take>0){PT.w+=take;$("ptState").textContent=`Listening… ${PT.w} of ${PT.n} words`}ptCursor();
   if(PT.w>=PT.n){PT.done=true;ptStop(false)}
-  else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap 💡 Hint.")}}
+  else if(take===0&&dur>22){PT.cut=Math.max(PT.cut,PT.len-16000*6);ptState("Couldn’t match the last part","Continue from the next unmarked word, or tap Hint.")}}
 function ptRelease(){recStop(PT);
-  const m=$("ptMic");if(m){m.classList.remove("live");m.textContent="🎙";m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
+  const m=$("ptMic");if(m){m.classList.remove("live");m.setAttribute("aria-label","Start reciting")}const l=$("ptLvl");if(l)l.style.width="0"}
 async function ptStop(silent){
   if(!PT.rec){if(silent){PT.busy=false}return}
   ptRelease();if(silent){PT.chunks=[];PT.len=0;return}
   ptState("Finishing…","");const t0=performance.now();while(PT.busy&&performance.now()-t0<15000)await new Promise(r=>setTimeout(r,100));
   await ptTick(true);while(PT.busy&&performance.now()-t0<30000)await new Promise(r=>setTimeout(r,100));
-  const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap 🎙 and try again.");ptRender();return}
+  const n=PT.w;if(n<1){ptState("Nothing heard","Hold the phone closer, tap Recite and try again.");ptRender();return}
   const audio=trim(recPart(PT,0)),text=PT.toks.slice(PT.A,PT.A+n).join(" ");
   if(audio.length<4800){ptState("Couldn't check","No recitation heard. Hold the phone closer and try again.");return}
   await ptRun(text,audio,PT.A,n,false)}
@@ -71,11 +80,11 @@ async function ptRun(text,keep,A,n,re){
     r.words.forEach((w,k)=>ptSet(PT.A+k,w.ok===null?"skip":w.ok?"ok":"bad"));
     const j=r.words.filter(w=>w.ok!==null),ok=j.filter(w=>w.ok).length,cfg=(chkQ()==="high"?"High":"Standard"),was=PT.lastSc;PT.lastSc={ok,n:j.length,cfg};
     $("ptMe").replaceChildren();meRow($("ptMe"),keep,r.all);
-    $("ptScore").textContent=`${ok} of ${j.length} words right`;
+    PT.score=`${ok} of ${j.length} words right`;chkTip("pt",j.length-ok,j.length);ptLook();
     ptState(re?`Re-checked · ${cfg}: ${ok} of ${j.length} words right`:(ok===j.length?"Every word right — mā shāʾ Allāh":`${j.length-ok} word${j.length-ok===1?"":"s"} to fix`),
-      re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change Checker or Passes and tap ↻ to compare.`:"Change Checker or Passes and tap ↻ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
+      re?(was&&was.n===j.length?`Before (${was.cfg}): ${was.ok} of ${was.n}. Change the checker in ⚙ to compare.`:"Change the checker in ⚙ to compare."):(PT.done&&PT.A+PT.n<PT.toks.length?"Tap the next word to carry on from there.":"Tap a red word to see why, and to hear yourself."));
     const bad=r.words.findIndex(w=>w.ok===false);if(bad>=0)ptDetail(PT.A+bad)}
-  catch(e){if(CHKRUN.stopped)ptState("Check stopped","Your recording is kept. Change Checker or Passes and tap ↻ Re-check last recording, or tap 🎙 to record again.");else ptState("Couldn't check",String(e.message||e))}
+  catch(e){if(CHKRUN.stopped)ptState("Check stopped","Your recording is kept. Change the checker in ⚙ and tap Check again, or tap Again to record again.");else ptState("Couldn't check",String(e.message||e))}
   finally{jovHide()}}
 /* read just one word aloud with the same voice the cards use (natural voice if chosen, else the phone's) */
 function ptSayWord(btn,i){const same=TTS.btn===btn;ttsStop();if(same)return;
@@ -90,21 +99,22 @@ function ptDrill(i,btn){const st=$("ptDr"),i0=Math.max(0,i-1),i1=Math.min(PT.tok
     drillNote(st,mid,sub,i,i0,i1);return drillHeard(mid,r.all)},drillPhrase(PT.toks,i,i0,i1))}
 function ptDetail(i){drillCancel();const w=PT.res&&PT.res.r.words[i-PT.A];if(!w||w.ok===null){$("ptDet").innerHTML=w&&w.ok===null?`<div class="ptdet small">This word's spelling can't be read by the checker, so it isn't judged.</div>`:"";return}
   document.querySelectorAll("#ptText .pw.sel").forEach(x=>x.classList.remove("sel"));const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);el&&el.classList.add("sel");
-  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join(""),cmp=sndCmp(w);
-  $("ptDet").innerHTML=`<div class="ptdet"><h3>${escH(w.word)}</h3><div class="row" style="margin:4px 0 8px"><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ You</button><button data-ptsay="${i}">🔊 Hear this word</button>${w.ok?"":`<button data-ptd="${i}">🎯 Practise this word</button>`}</div><div class="small" id="ptDr" aria-live="polite"></div><div class="hzold"><ul>${notes||(w.ok?"<li>No clear mistake found.</li>":"<li>This word didn't match what was expected.</li>")}</ul>${cmp}</div><div class="small" id="ptPq"></div></div>`}
+  const notes=w.notes.map(n=>`<li>${escH(n)}</li>`).join("");
+  $("ptDet").innerHTML=`<div class="ptdet">${rcDetail(w,{notes,cmp:sndCmp(w),btns:`<button data-ptsay="${i}">🔊 Hear it</button><button data-ptme="${i}" ${w.t?"":"disabled"}>▶ Me</button>${w.ok?"":`<button class="lkgo" data-ptd="${i}">Practise word</button>`}`})}<div class="small" id="ptDr" aria-live="polite"></div><div class="small" id="ptPq"></div></div>`}
 document.addEventListener("click",e=>{
   const pb=e.target.closest("[data-ptpractice]");if(pb){const c=pb.closest(".hd,.nzdk");if(c)ptOpen(c);return}
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
-  if(e.target===s){if(!PT.rec)ptClose();return}
+  if(e.target.closest("#ptGear")){if(!PT.rec)ptGear();return}
+  const pp=e.target.closest("[data-ptp]");if(pp){store.set("chk-passes",pp.dataset.ptp);document.querySelectorAll(".chkP").forEach(x=>x.value=pp.dataset.ptp);ptLook();return}
   if(e.target.closest("#ptClose")){ptClose();return}
 
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
-  if(e.target.closest("#ptAgain")){ptReset(PT.A);return}
+  if(e.target.closest("#ptAgain")){ptReset(0);return}
   if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
   const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
   if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
-  const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("Start from word "+(i+1),`Tap 🎙 and ${PT.mode==="mem"?"recite from memory":"read aloud"} from here.`)}});
+  const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("From word "+(i+1),"")}});
 addEventListener("hashchange",()=>{if(PT.on)ptClose()});

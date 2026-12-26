@@ -5,18 +5,17 @@ async function wxGet(P){const key=P.lat.toFixed(2)+","+P.lon.toFixed(2),c=store.
     const j=(await r.json()).current,n={k:key,t:Date.now(),T:j.temperature_2m,c:j.weather_code,d:j.is_day};store.set("wx-cache",n);return n}catch(e){return c&&c.k===key?Object.assign({},c,{old:1}):null}}
 async function drawWx(P){const c=await wxGet(P),w=$("tdW");if(!w)return;
   if(!c||typeof c.T!=="number"){w.innerHTML=`<span class="small">Weather unavailable</span>`;return}
-  const x=WX[c.c]||["",""],ic=!c.d&&(c.c===0||c.c===1)?"🌙":x[1];w.innerHTML=`<div class="tdt">${c.T.toFixed(1)}°C</div><div class="small">${ic} ${escH(x[0])}${c.old?" · offline":""}</div>`}
+  const x=WX[c.c]||["",""],ic=!c.d&&(c.c===0||c.c===1)?"🌙":x[1];w.innerHTML=`<i aria-hidden="true">${ic}</i><b class="tdt">${Math.round(c.T)}°C</b>${escH(x[0])}${c.old?" · offline":""}`}
 const TZ_FIX={Calcutta:"Kolkata",Katmandu:"Kathmandu",Rangoon:"Yangon",Saigon:"Ho Chi Minh City",Dacca:"Dhaka"};
 function tzCity(tz){tz=String(tz||"");if(!tz.includes("/"))return "";const c=tz.split("/").pop().replace(/_/g," ");return TZ_FIX[c]||c}
-function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(!P){box.innerHTML="";return}if(hmCfg().h.includes("s:today"))return;
+const homePlace=()=>{ramHome();const x=$("hmLocT");if(x)x.innerHTML=hmLocHTML()};
+function drawToday(){const box=$("tdBox"),P=nzPlace();if(!box)return;if(hmCfg().h.includes("s:today"))return;
+  if(!P){box.innerHTML=`<div class="lkbox tdask"><div><span class="lki">${icn("pin")}</span><span><b>Where are you?</b><span class="small">For prayer times, the Hijri date, weather and Ramaḍān</span></span></div><button type="button" class="lkgo" data-place>Set my place</button></div>`;return}
   const day=nzDay(0),H=hjOf(day),ar=hjAr(new Date(+day+(+nzSet().hijri||0)*864e5),{day:"numeric",month:"long",year:"numeric"}),name=P.city?P.name:(tzCity(P.tz)||"Your location"),off=hmCfg().h.includes("weather");
-  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" aria-label="Update my location" title="Update my location">📍</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"short",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` · <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a><div class="small" id="tdMsg" aria-live="polite"></div></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
+  box.innerHTML=`<div class="tdcard"><div class="tdl"><div class="tdn"><b>${escH(name)}</b><button type="button" class="tdloc" id="tdLoc" data-place aria-label="Change place" title="Change place">${icn("pin",20)}</button></div><a class="tdlink" href="#hijri" aria-label="Open the Hijri calendar"><div class="tdd">${escH(day.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div><div class="tdh">${H.d?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:""}${ar?` <span lang="ar" dir="rtl">${escH(ar)}</span>`:""}</div></a></div><div class="tdw${off?" hmx":""}" data-hs="weather" id="tdW"></div></div>`;
   if(!off){if(!(store.get("wx-cache")||{}).k)$("tdW").innerHTML=SPIN;drawWx(P)}}
-async function homeLocate(){const say=t=>{const m=$("tdMsg");if(m){ldSay(m,t);setTimeout(()=>{if($("tdMsg")===m&&m.textContent===t)m.textContent=""},5000)}const h=$("hmLocMsg");ldSay(h,t);const x=$("hmLocT");if(x)x.textContent=hmLocText()};
-  if(!await askLocation({say,here:true}))return;
-  store.set("wx-cache",null);homeWidgets();const P=nzPlace();say("Location updated: "+(tzCity(P&&P.tz)||"your location"))}
-document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#tdLoc"))homeLocate()});
-/* both widgets stay hidden until a place is set (own location or a chosen city) */
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-place]"))placeSheet(homePlace)});
+/* without a place the date card asks for one, and the prayers stay hidden */
 function homeWidgets(){if(!$("tdBox"))return;khHome();drawToday();if(!nzPlace()){drawPray();return}if(hmCfg().h.includes("s:prayers")){drawPray();return}attInit().then(()=>drawPray())}
 setInterval(()=>{const mv=$("menuView");if(mv&&!mv.classList.contains("hide")&&$("pwBox")&&$("pwBox").firstChild&&!document.hidden)drawPray()},3e4);
 document.addEventListener("visibilitychange",()=>{const mv=$("menuView");if(!document.hidden&&mv&&!mv.classList.contains("hide"))try{homeWidgets()}catch(e){}});

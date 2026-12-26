@@ -20,7 +20,7 @@ with sync_playwright() as p:
     # count network requests on resync, cancel after a few
     reqs=[]
     pg.on('request',lambda r:reqs.append((r.url[:90],)) if ('hadith' in r.url or '/data/' in r.url) else None)
-    pg.evaluate("document.getElementById('offD').open=true")
+    pg.evaluate("document.getElementById('offl').open=document.getElementById('offD').open=true")
     pg.click('#offRS');pg.wait_for_function("/resynced|could not|stopped/.test(document.getElementById('offS').textContent)",timeout=280000)
     pg.wait_for_timeout(1500)
     show('C after full resync');print('stored:',pg.evaluate("localStorage.getItem('hadith-off')"))

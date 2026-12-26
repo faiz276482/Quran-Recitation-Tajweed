@@ -25,6 +25,7 @@ function jovText(t,h){if(!jovOn)return;if(t)$("jovT").textContent=t;if(h!=null)$
 /* part i of n of a long recording: the bar on the card shows how far it is; no part = it just keeps moving */
 function jovPart(p){if(p&&p[1]>1)barSet($("jovBar"),p[0]-0.5,p[1]);else barSet($("jovBar"))}
 function jovHide(){CHKRUN.on=false;jovOn=false;JOVSTOP=null;$("jov").classList.add("hide");$("jovStop").classList.add("hide")}
+/* fetch(url,{quiet:1}) = no pill: for everything fetched ahead or in the background, where nobody waits */
 /* small “loading…” pill for anything fetched from the network: hadith, tafsir, Dorar, translations, surah data, recitation audio */
 const BUSY={m:new Map(),id:0,t:0};
 function busyStart(label){const id=++BUSY.id;BUSY.m.set(id,label);busyDraw();let done=false;return ()=>{if(done)return;done=true;BUSY.m.delete(id);busyDraw()}}
@@ -48,10 +49,13 @@ const workerOf=(...ids)=>new Worker(URL.createObjectURL(new Blob([["js-dl",...id
 const DL={name:"",on:false,stop:{},keep:{}},dlGone=e=>/^stopped|abort/i.test(e&&(e.name==="AbortError"?"abort":e.message)||e||"");
 function dlAsk(name){colAsk("Stop this download?",DL.keep[name]||`The ${escH(name)} has not finished downloading. If you stop now, <b>its progress is lost</b>: the next time it starts from the beginning.`,"■ Stop the download",()=>DL.stop[name](),{id:"dlAsk",no:"Keep downloading"})}
 document.addEventListener("click",e=>{if(e.target.id==="dlX")dlAsk(DL.name)});
+/* the one text for a model's download; after the last byte it says so, because starting the model still takes a moment */
+const dlMB=x=>(x/1e6).toFixed(x<1e7?1:0),dlDone=m=>!m.cached&&!m.n&&m.total>0&&m.got>=m.total;
+const dlText=(name,m)=>m.cached?`Loading the ${name} from this phone…`:dlDone(m)?`Download finished. Getting the ${name} ready…`:`Downloading the ${name} (one time): ${dlMB(m.got)} of ${dlMB(Math.max(m.total,m.got))} MB`;
 /* download bar for any model (recitation checker, natural voice) */
-function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const mb=x=>(x/1048576).toFixed(1),tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot;
-  document.getElementById("dlTx").textContent=m.cached?`Loading the ${name} from this phone…`:m.n?`Saving the ${name}`:`Downloading the ${name} (one time)`;
-  document.getElementById("dlPc").textContent=m.n?`${m.n[0]} / ${m.n[1]} āyāt`:ind?"":`${mb(m.got)} / ${mb(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
+function dlShow(name,m){const el=document.getElementById("dlToast");if(!el)return;const tot=Math.max(m.total||0,m.got||0),ind=!!m.cached||!tot||dlDone(m);
+  document.getElementById("dlTx").textContent=m.n?`Saving the ${name}`:dlText(name,m).split(":")[0];
+  document.getElementById("dlPc").textContent=m.n?`${m.n[0]} / ${m.n[1]} āyāt`:ind?"":`${dlMB(m.got)} / ${dlMB(tot)} MB · ${Math.min(100,Math.round(100*m.got/tot))}%`;
   DL.name=name;DL.on=!m.cached&&!!DL.stop[name];$("dlX").classList.toggle("hide",!DL.on);
   barSet(document.getElementById("dlFill").parentNode,m.n?m.n[0]:m.got,m.n?m.n[1]:ind?0:tot);el.classList.add("on")}
 /* read a fetched file; a slow one (= really downloading, over half a second) shows on the download bar. G = {n:{},t:start}: files that share one bar */

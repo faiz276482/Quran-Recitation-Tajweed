@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="NaFzPNnrtpqQb-Egiz9TtsTT8fXZD5fdVAxWFcZ9fXQ" />
-<meta name="app-version" content="20261225125638">
+<meta name="app-version" content="20261226162059">
 <title>Quran Tajweed Reader — Quran with Tajweed, Authentic Hadith, Duʿāʾ & Namaz Guide</title>
 <meta name="description" content="Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.">
 <meta name="keywords" content="Quran with tajweed, tajweed Quran online, Quran transliteration, Quran Urdu translation, Quran recitation check, hifz app, sahih hadith, Hisnul Muslim duas, morning evening adhkar, namaz method, prayer times, qibla, zakat calculator, Ramadan guide, Hajj Umrah guide, Ahl e Hadith">
@@ -36,8 +36,30 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Quran Tajweed Reader", "alternateName": ["Tajweed Reader", "Quran Tajweed Recitation", "Quran Recitation Tajweed", "Quran with tajweed app"], "url": "https://quran-recitation-tajweed.netlify.app/", "description": "Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser, installable PWA)", "inLanguage": ["en", "ar", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["All 114 sūrahs with colour-coded tajweed", "English tajweed transliteration", "English and Urdu translation", "Choice of qāri audio", "Recite-from-memory check in the browser", "Six hadith books with gradings (al-Albānī, Zubair ʿAlī Zaʾī)", "Authentic duʿāʾ & dhikr with references", "Prayer times and step-by-step Namaz", "Qibla compass", "Zakat calculator", "Ramaḍān, ʿĪd, Ḥajj & ʿUmrah guides", "Bidʿah & Shirk guide", "Works offline"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Quran Tajweed Reader free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, has no ads and needs no account. It can be installed on a phone as an app and works offline after the first visit."}}, {"@type": "Question", "name": "Where does the Quran text come from?", "acceptedAnswer": {"@type": "Answer", "text": "The Madani (Uthmani) text is from the Tanzil Project, used unchanged; the Indo-Pak text is from QuranWBW. The Arabic is never typed by hand."}}, {"@type": "Question", "name": "Are the hadith and duʿāʾ authentic?", "acceptedAnswer": {"@type": "Answer", "text": "Every hadith shows its reference and gradings (al-Albānī, Zubair ʿAlī Zaʾī and others) from the hadith-api dataset. Weak or invented practices are listed separately with their gradings. The approach follows the Ahl al-Ḥadīth."}}, {"@type": "Question", "name": "Can it check my recitation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The recite-from-memory mode listens to your recitation in the browser, transcribes it and highlights mistakes against the āyah. Recordings never leave your phone."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261225125638">
+<link rel="stylesheet" href="css/app.css?v=20261226162059">
 
+<script>
+/* Light or dark for the whole app (owner, 2026-12-26). Saved as "theme" = "light" / "dark"; nothing saved = the phone decides.
+   Every colour in css is light-dark(…), so the one color-scheme on <html> changes all of them. Runs in <head>, before anything is drawn.
+   The switch is in the ⚙ of the Home screen: thSwitch() + thBind(sheet). */
+const TH_DARK=matchMedia("(prefers-color-scheme: dark)"),TH_BAR=[...document.querySelectorAll("meta[name=theme-color]")].map(m=>[m,m.content]);
+function thSaved(){try{const t=JSON.parse(localStorage.getItem("theme"));return t==="light"||t==="dark"?t:""}catch(e){return ""}}
+function thIsDark(){const t=thSaved();return t?t==="dark":TH_DARK.matches}
+function thApply(){const t=thSaved();document.documentElement.style.colorScheme=t;TH_BAR.forEach(([m,c])=>m.content=t?TH_BAR[t==="dark"?TH_BAR.length-1:0][1]:c)}
+thApply();
+/* day: sun and white clouds on a blue-green sky; night: moon, stars and dim clouds */
+function thSwitch(){const cloud=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M6 20a6 6 0 0 1 0-12 9 9 0 0 1 17-3 7.500 7.500 0 0 1 9 7.500A3.800 3.800 0 0 1 32 20Z"/>`,
+    star=(x,y,r)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0-4 1-1 4 0 1 1 0 4-1 1-4 0-1-1Z"/>`;
+  return `<div class="thbox"><label class="thsw"><input type="checkbox" id="thIn" role="switch" aria-label="Dark mode"${thIsDark()?" checked":""}><svg viewBox="0 0 168 68" aria-hidden="true"><defs>
+   <linearGradient id="thD" x2="0" y2="1"><stop stop-color="#2f9fb8"/><stop offset="1" stop-color="#8fdcc6"/></linearGradient><linearGradient id="thN" x2="0" y2="1"><stop stop-color="#0a1130"/><stop offset="1" stop-color="#2b3a72"/></linearGradient>
+   <clipPath id="thC"><rect width="168" height="68" rx="34"/></clipPath><mask id="thM"><circle cx="34" cy="34" r="23" fill="#fff"/><circle cx="45" cy="26" r="19" fill="#000"/></mask></defs>
+   <g clip-path="url(#thC)"><rect width="168" height="68" fill="url(#thD)"/><rect class="thn" width="168" height="68" fill="url(#thN)"/>
+   <g class="thn" fill="#fff6d6">${star(24,18,1.3)}${star(48,38,.8)}${star(66,15,1)}${star(84,30,.6)}${star(94,12,.8)}${star(18,42,.6)}${star(104,42,.7)}</g>
+   <g class="thc" fill="#fff"><g opacity=".65">${cloud(74,8,.8)}</g>${cloud(112,20,1)}${cloud(76,40,1.150)}${cloud(116,48,1.200)}</g>
+   <g class="thk"><g class="ths"><circle cx="34" cy="34" r="31" fill="#fff" opacity=".18"/><circle cx="34" cy="34" r="27" fill="#fff" opacity=".22"/><circle cx="34" cy="34" r="22" fill="#ffd34d"/></g><g class="thn"><circle cx="34" cy="34" r="30" fill="#fff" opacity=".07"/><rect width="68" height="68" fill="#f6edcf" mask="url(#thM)"/></g></g></g></svg></label><b id="thT" aria-live="polite"></b><button type="button" id="thAuto">Same as the phone</button></div>`}
+function thBind(root){const say=()=>{const d=thIsDark(),own=!!thSaved();root.querySelector("#thIn").checked=d;root.querySelector("#thT").textContent=(d?"Dark mode":"Light mode")+(own?"":" · same as the phone");root.querySelector("#thAuto").hidden=!own};
+  const put=v=>{try{v?localStorage.setItem("theme",JSON.stringify(v)):localStorage.removeItem("theme")}catch(e){}thApply();say()};
+  root.querySelector("#thIn").addEventListener("change",e=>put(e.target.checked?"dark":"light"));root.querySelector("#thAuto").addEventListener("click",()=>put(""));say()}</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img class="sp-b" src="/bismillah.svg" alt="بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ" lang="ar"><div class="sp-brand"><img src="/icons/icon-192.png" alt="" width="34" height="34"><span>QURAN TAJWEED READER</span></div></div>
@@ -48,35 +70,36 @@ window.LS0=[];try{window.LS0=Object.keys(localStorage)}catch(e){}
 addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0))));setTimeout(go,4000)})()</script>
 <noscript><div style="max-width:640px;margin:24px auto;padding:16px;font-family:sans-serif"><h1>Quran Tajweed Reader — Quran, Hadith, Duʿāʾ &amp; Namaz</h1><p>Read the whole Quran with colour-coded tajweed, English transliteration, English and Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith from the six books with gradings, duʿāʾ &amp; dhikr with references, prayer times and step-by-step Namaz, Qibla, Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah, Bidʿah and Shirk. Please enable JavaScript to use the app.</p></div></noscript>
 <div id="busyPill" role="status" aria-live="polite"><span class="spin"></span><span id="busyTx">Loading…</span></div>
-<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
+<div id="jov" class="hide" role="alertdialog" aria-live="polite" aria-label="Checking"><div class="jovc"><div class="spin big"></div><div class="wave auto"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="jovT">Checking your recitation…</b><div class="dlbar ind" id="jovBar"><i></i></div><p class="small" id="jovS">Runs on your phone — nothing is uploaded.</p><button id="jovStop" class="hide">■ Stop checking</button></div></div>
 <div id="floatP" class="hide" role="group" aria-label="Playback"><div class="fpTop"><span id="fpLbl"></span><button id="fpStop" aria-label="Stop" title="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg></button></div><div id="fpSeek"><span id="fpT">0:00</span><input type="range" id="fpRange" min="0" max="1000" value="0" step="1" aria-label="Seek in the audio"><span id="fpD">0:00</span></div><div class="fpBtns"><button id="fpSpdB" aria-label="Playback speed" title="Playback speed" aria-expanded="false">1×</button><button id="fpBack" class="fpk" aria-label="Back 5 seconds" title="Back 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpPause"></button><button id="fpFwd" class="fpk" aria-label="Forward 5 seconds" title="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true" class="mir"><path d="M9.8 5H12a8 8 0 1 1-8 8M12.6 2.2 9.8 5l2.8 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>5</b></button><button id="fpSlpB" aria-label="Sleep timer" title="Sleep timer" aria-expanded="false" data-t="-"></button></div><div id="fpSlp" class="hide" role="group" aria-label="Stop playing after"><button data-m="0">Off</button><button data-m="-1">1 āyah</button><button data-m="10">10 min</button><button data-m="15">15</button><button data-m="30">30</button><button data-m="45">45</button><button data-m="60">60</button></div><div id="fpSpd" role="group" aria-label="Playback speed"><button data-r="0.5">0.5×</button><button data-r="0.75">0.75×</button><button data-r="1">1×</button><button data-r="1.25">1.25×</button><button data-r="1.5">1.5×</button><button data-r="2">2×</button></div></div>
 <div class="wrap">
 
 
 <section id="menuView" class="hide">
-  <div class="top"><div><h1>Quran Tajweed Reader</h1><p class="sub">Quran, hadith and daily worship — read, listen and learn</p></div><div class="hmtr"><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="hmgear" id="hmCfg" aria-label="Customize home" title="Customize home">⚙</button></div></div>
+  <div class="lkhd"><div><h1>Quran Tajweed Reader</h1><p class="sub">Read, listen and learn</p></div><button type="button" class="hmver" id="hmVer" aria-label="What’s new in this version" title="What’s new">v<span id="hmVerN"></span></button><button type="button" class="lkic" id="hmCfg" aria-label="Home screen settings" title="Home screen settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M10.13 5.26L10.38 2.54L13.62 2.54L13.87 5.26L15.45 5.91L17.55 4.17L19.83 6.45L18.09 8.55L18.74 10.13L21.46 10.38L21.46 13.62L18.74 13.87L18.09 15.45L19.83 17.55L17.55 19.83L15.45 18.09L13.87 18.74L13.62 21.46L10.38 21.46L10.13 18.74L8.55 18.09L6.45 19.83L4.17 17.55L5.91 15.45L5.26 13.87L2.54 13.62L2.54 10.38L5.26 10.13L5.91 8.55L4.17 6.45L6.45 4.17L8.55 5.91z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="mgrid" id="hmGrid" role="navigation" aria-label="Main menu">
   <div id="ramBanBox" data-hs="banner"></div>
   <div id="tdBox" data-hs="today"></div>
   <div id="pwBox" data-hs="prayers"></div>
   <div id="khBox" data-hs="khatm"></div>
-    <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen, recite</small></a>
-    <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>Books &amp; darjah</small></a>
-    <a class="mt" href="#bookmarks"><span class="mi">★</span><b>Bookmarks</b><small id="mBmN">Quran &amp; hadith</small></a>
-    <a class="mt" href="#qibla"><span class="mi">🧭</span><b>Qibla</b><small>Compass to the Kaʿbah</small></a>
+    <a class="mt" href="#quran"><span class="mi">📖</span><b>Quran</b><small>Read, listen</small></a>
+    <a class="mt" href="#hadith"><span class="mi">📜</span><b>Hadith</b><small>With gradings</small></a>
+    <a class="mt" href="#bookmarks"><span class="mi">🔖</span><b>Bookmarks</b><small id="mBmN">What you saved</small></a>
+    <a class="mt" href="#qibla"><span class="mi">🧭</span><b>Qibla</b><small>Kaʿbah compass</small></a>
     <a class="mt" href="#mosque-finder"><span class="mi" data-em="📍"><svg class="mfi" viewBox="0 0 32 32" aria-hidden="true"><path fill="#17855c" d="M16 1C9.4 1 4 6.3 4 12.9 4 21.3 16 31 16 31s12-9.7 12-18.1C28 6.3 22.6 1 16 1z"/><circle cx="16" cy="12.8" r="9.3" fill="#fffdf6"/><path fill="#17855c" d="M8.6 9.2l1-1.7 1 1.7V18h-2zM21.4 9.2l1-1.7 1 1.7V18h-2zM11.6 18v-4.2h8.8V18h-3v-1.6a1.4 1.4 0 0 0-2.8 0V18zM12 13c-.5-3.200 2.700-3.700 4-6 1.300 2.300 4.500 2.800 4 6z"/><circle cx="16" cy="6" r=".9" fill="#d9a520"/></svg></span><b>Mosque Finder</b><small>Masjids near you</small></a>
     <a class="mt" href="#namaz"><span class="mi">🕌</span><b>Namaz</b><small id="mNz">Prayer times</small></a>
+    <a class="mt" href="#planner"><span class="mi">🗓️</span><b>Deen &amp; Duniya</b><small>Plan by namaz</small></a>
     <a class="mt" href="#zakat"><span class="mi">🪙</span><b>Zakat</b><small>Calculator</small></a>
-    <a class="mt" href="#dua"><span class="mi">🤲</span><b>Duʿāʾ &amp; Dhikr</b><small>Morning, evening, salah…</small></a>
-    <a class="mt" href="#tasbih"><span class="mi">📿</span><b>Tasbīḥ</b><small>Counter · dhikr</small></a>
+    <a class="mt" href="#dua"><span class="mi">🤲</span><b>Duʿāʾ &amp; Dhikr</b><small>Day and night</small></a>
+    <a class="mt" href="#tasbih"><span class="mi">📿</span><b>Tasbīḥ</b><small>Counter</small></a>
     <a class="mt" href="#hijri"><span class="mi">📅</span><b>Hijri calendar</b><small>Convert dates</small></a>
-    <a class="mt" href="#dua-s-pillars"><span class="mi">🏛️</span><b>Pillars of Islam</b><small>Five pillars · evidence</small></a>
-    <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step-by-step guide</small></a>
-    <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting · ʿĪd · qurbānī</small></a>
+    <a class="mt" href="#dua-s-pillars"><span class="mi">🏛️</span><b>Pillars of Islam</b><small>With evidence</small></a>
+    <a class="mt" href="#dua-s-hajjguide"><span class="mi">🕋</span><b>Hajj &amp; Umrah</b><small>Step by step</small></a>
+    <a class="mt" href="#dua-s-ramguide"><span class="mi">🌙</span><b>Ramaḍān &amp; ʿĪd</b><small>Fasting, qurbānī</small></a>
     <a class="mt" href="#dua-s-bidah"><span class="mi">🛡️</span><b>Bidʿah &amp; Shirk</b><small>How to stay safe</small></a>
-  <a class="givebn stbn" data-hs="storage" href="#storage"><span class="gvcup" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">Downloaded models, saved hadith, bookmarks, backup and reset — free up space on this phone.</small></span><span aria-hidden="true">→</span></a>
-  <div class="offl hide" id="offl" data-hs="offline"><b>📥 Use offline</b>
-    <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit and updated when you are online.</p>
+  <a class="lkr lkc" data-hs="storage" href="#storage"><span class="lki" aria-hidden="true">🗄️</span><span><b>Storage &amp; data</b><small id="stBnS">What the app keeps on this phone</small></span></a>
+  <details class="hmfold lkbox shd hide" id="offl" data-hs="offline"><summary class="lkr"><span class="lki" aria-hidden="true">📥</span><span><b>Use offline</b><small id="offT">Quran and duʿāʾ are saved; hadith if you want</small></span></summary><div class="lkfb"><div class="cshd"><h3>Use offline</h3><button type="button" data-shx class="csx" aria-label="Close">✕</button></div><div class="shb">
+    <p class="small" id="offOK">✓ Quran text, duʿāʾ, the guides, Namaz, Zakāt and Qibla pages work without internet — saved automatically after your first visit (about 20 MB, once) and updated when you are online.</p>
     <p class="small" id="offS"><span class="spin" aria-hidden="true"></span><span class="ldt">Checking what is saved on this phone…</span></p>
     <div class="dlbar hide" id="offBar"><i></i></div>
     <details class="offh" id="offD"><summary><span id="offHS">📚 Hadith for offline · about 72 MB (about 115 MB with Urdu)</span><span class="offbadge hide" id="offBg">resync available</span></summary>
@@ -84,28 +107,24 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
       <label class="small" style="display:flex;gap:8px;align-items:center;margin:6px 0"><input type="checkbox" id="offUr"> Also save the Urdu translation (about 40 MB more)</label>
       <div class="row" style="gap:8px;margin-top:6px"><button id="offH" type="button">Save hadith for offline</button><button id="offRS" type="button" class="hide">↻ Resync hadith</button><button id="offStop" type="button" class="hide">■ Stop</button><button id="offX" type="button" class="hide">Remove saved hadith</button></div>
     </details>
-    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker.</p></div>
-  <div id="hmInstall" data-hs="install"><button id="installBtn" class="givebn nzmore" hidden onclick="installApp()" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📲</span><span><b>Install the app</b><small>Add Quran Tajweed Reader to your home screen — opens full screen and works offline.</small></span><span aria-hidden="true">→</span></button>
+    <p class="small" style="opacity:.75;margin:6px 0 0">Still needs internet: reciter audio, tafsīr, Dorar, the Urdu translation (until you have opened that sūrah once), hadith (until saved) and the first download of the recitation checker (about 78 MB), the natural voice (about 112 MB) and the meaning search (about 225 MB for hadith and Quran).</p></div><button type="button" data-shx class="csdone">Done</button></div></details>
+  <div id="hmInstall" data-hs="install"><button class="lkr lkc" type="button" id="installBtn" hidden onclick="installApp()"><span class="lki" aria-hidden="true">📲</span><span><b>Install the app</b><small>Full screen, and works offline</small></span></button>
   <p id="iosInstall" class="small" hidden style="text-align:center">📲 To install on iPhone: tap <b>Share</b> → <b>Add to Home Screen</b>.</p></div>
-  <button id="shareApp" data-hs="share" class="givebn nzmore" style="width:100%;text-align:left;font:inherit;cursor:pointer"><span class="gvcup" aria-hidden="true">📤</span><span><b>Share this app</b><small>Send Quran Tajweed Reader to family and friends — every share of good is ṣadaqah.</small></span><span aria-hidden="true">→</span></button>
-  <a class="givebn" data-hs="report" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="gvcup" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Found a mistake or a bug? Tell us on GitHub so it can be fixed.</small></span><span aria-hidden="true">→</span></a>
-  <a class="givebn" data-hs="coffee" href="#dua-s-give"><span class="gvcup" aria-hidden="true">☕</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span><span aria-hidden="true">→</span></a>
-  <div class="panel" id="backup" data-hs="backup">
-    <b>Backup &amp; move to another device</b>
-    <p class="small bkinfo" style="margin:4px 0 10px" id="bkInfo"></p>
-    <div class="row2" style="flex-wrap:wrap"><button class="play" id="bkExport" data-bk="export" style="min-width:0">⤓ Export my data</button><button id="bkImport" data-bk="import">⤒ Import from file</button><button id="bkCopy" data-bk="copy">Copy as text</button></div>
-    <input type="file" id="bkFile" accept="application/json,.json" hidden>
-    <p class="small bkmsg" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p>
-  </div>
+  <button class="lkr lkc" type="button" id="shareApp" data-hs="share"><span class="lki" aria-hidden="true">📤</span><span><b>Share this app</b><small>Every share of good is ṣadaqah</small></span></button>
+  <a class="lkr lkc" data-hs="report" id="hmRep" href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener"><span class="lki" aria-hidden="true">🐞</span><span><b>Report an issue</b><small>Tell us of a mistake or a bug</small></span></a>
+  <a class="lkr lkc" data-hs="coffee" href="#dua-s-give"><span class="lki" aria-hidden="true">💚</span><span><b>Buy me a coffee?</b><small>Instead, give your ṣadaqah &amp; zakāh to the needy — for your ākhirah and mine.</small></span></a>
+  <details class="hmfold lkbox shd" id="backup" data-hs="backup" data-bkp><summary class="lkr"><span class="lki" aria-hidden="true">💾</span><span><b>Backup</b><small>Save your data, or move to another phone</small></span></summary><div class="lkfb"><div class="cshd"><h3>Backup</h3><button type="button" data-shx class="csx" aria-label="Close">✕</button></div><div class="shb">
+    <div class="lkbox"><button type="button" class="lkr" id="bkExport" data-bk="export"><span class="lki" aria-hidden="true">💾</span><span><b>Save a backup file</b><small>Bookmarks, plans, prayers, settings</small></span></button><button type="button" class="lkr" id="bkImport" data-bk="import"><span class="lki" aria-hidden="true">📂</span><span><b>Bring back a backup</b><small>From this or another phone</small></span></button><button type="button" class="lkr" id="bkCopy" data-bk="copy"><span class="lki" aria-hidden="true">📋</span><span><b>Copy it as text</b><small>To paste into a note or a message</small></span></button></div>
+    <p class="small bkmsg" id="bkMsg" aria-live="polite"></p><p class="small bkinfo" id="bkInfo"></p>
+    <input type="file" id="bkFile" accept="application/json,.json" hidden></div><button type="button" data-shx class="csdone">Done</button></div></details>
 </div>
   <p class="small homeabout">Quran Tajweed Reader is a free app to read the whole Quran with colour-coded tajweed, transliteration and English &amp; Urdu meaning, with qari audio and a recite-from-memory check — plus authentic hadith with gradings, duʿāʾ &amp; dhikr, the Namaz method and prayer times, Qibla, a Zakat calculator, and guides to Ramaḍān, ʿĪd, Ḥajj &amp; ʿUmrah. Works offline, no ads, no account.</p>
-  <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a> · <a href="https://github.com/faiz276482/Quran-Recitation-Tajweed/issues" target="_blank" rel="noopener">Report an issue</a></footer>
+  <footer class="homefoot"><a href="#sources">Sources &amp; credits</a> · <a href="#learn">Learn with a teacher</a></footer>
 </section>
 <section id="bmView" class="hide">
-  <a class="back" href="#home">← Home</a>
-  <h1 style="margin:8px 0 4px">Bookmarks &amp; notes</h1>
-  <p class="small" style="margin:0 0 8px">Everything you bookmarked — āyāt, hadith and duʿāʾ.</p>
-  <input class="search" id="bmQ" type="search" placeholder="Search bookmarks and notes" aria-label="Search bookmarks" autocomplete="off">
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Bookmarks &amp; notes</h1><p class="sub">Āyāt, hadith, duʿāʾ and Muṣḥaf pages</p></div></header>
+  <div class="lkhx"><input class="search" id="bmQ" type="search" placeholder="Search bookmarks and notes" aria-label="Search bookmarks" autocomplete="off"></div>
+  <div class="chips" id="bmChips" role="group" aria-label="Show only"></div>
   <p class="small" id="bmCnt" style="margin:6px 0 0"></p>
   <ul class="list bmlist" id="bmList"></ul>
 </section>
@@ -116,32 +135,38 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 <section id="duaView" class="hide"></section>
 <section id="zakatView" class="hide"></section>
 <section id="home">
-  <a class="back" href="#home">← Home</a>
-  <div class="top"><div><h1>Quran</h1><p class="sub">Read, listen and recite the Quran with tajweed feedback</p></div></div>
-  <p class="disc"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a></p>
-  <div class="vt" id="hm" role="group" aria-label="Browse by" style="margin:0 0 10px"><button data-h="surah" aria-pressed="true">Surahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
-  <input class="search" id="q" type="search" placeholder="Search surah — name, meaning or number" aria-label="Search surahs" autocomplete="off">
-  <ul class="list qsslink"><li class="on"><a href="#quran-search"><span class="badge">✨</span><span class="nm"><b>Find an āyah by its meaning</b><span>Type what you remember, in English, Urdu, Roman Urdu or Arabic · 🧪 experimental</span></span></a></li><li class="on"><a href="#hifz-plan"><span class="badge">🧠</span><span class="nm"><b>Hifz revision plan</b><span>What to revise today, and the words you got wrong</span></span></a></li></ul>
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Quran</h1><p class="sub" id="qSub"></p></div><button type="button" class="lkic" id="qSet" aria-label="Reader settings"></button></header>
+  <div class="lkhx"><div class="vt" id="hm" role="group" aria-label="Browse by"><button data-h="surah" aria-pressed="true">Sūrahs</button><button data-h="juz" aria-pressed="false">Juz</button><button data-h="famous" aria-pressed="false">Famous āyāt</button></div>
+  <input class="search" id="q" type="search" placeholder="Sūrah name, meaning or number" aria-label="Search surahs" autocomplete="off"></div>
+  <div id="qTop">
+<details class="disc" data-tn><summary><b>A learning aid, not a teacher</b></summary><p>In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a class="seclink learnL" href="#learn">Find a teacher</a></p></details>
+  <div id="qCont"></div>
+  <div class="mgrid qsslink">
+    <a class="mt" href="#quran-search"><span class="mi">✨</span><b>Find an āyah</b><small>By its meaning</small></a>
+    <a class="mt" href="#hifz-plan"><span class="mi">🧠</span><b>Hifz revision</b><small>What to revise</small></a>
+    <a class="mt" href="#khatm"><span class="mi">📖</span><b>Khatm plan</b><small>Finish by a date</small></a>
+    <a class="mt" href="#bookmarks"><span class="mi">🔖</span><b>Bookmarks</b><small>Āyāt and notes</small></a>
+  </div></div>
   <div class="chips" role="group" aria-label="Filter">
-    <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">★ Starred</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">🕌 Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
+    <button data-f="all" aria-pressed="true">All 114</button><button data-f="star" aria-pressed="false">Bookmarked</button><button data-f="makki" aria-pressed="false">Makki</button><button data-f="madani" aria-pressed="false">Madani</button><button data-f="sunnah" aria-pressed="false">Sunnah times</button><span id="chipsDyn" style="display:contents"></span>
   </div>
   <p class="small" id="cnt" style="margin:6px 0 0"></p>
-  <div class="panel hide" id="colForm"><b>New collection</b><div class="row2"><input type="text" id="colName" placeholder="e.g. Daily recitation" maxlength="40"><button class="play" id="colCreate" style="min-width:0">Create</button><button id="colCancel">Cancel</button></div></div>
   <div id="colHead"></div>
   <ul class="list" id="list"></ul>
+  <div id="colFoot"></div>
 </section>
 
 <section id="hadithView" class="hide"><div id="hdBody"></div></section>
 
 <section id="sources" class="hide">
-  <a class="back" href="#home">← Home</a>
-  <h1 style="margin:8px 0 4px">Sources &amp; credits</h1>
+  <header class="lkhd"><a class="back lkic" href="#home" aria-label="Back to Home"></a><div><h1>Sources &amp; credits</h1><p class="sub">Where everything comes from</p></div></header>
   <p class="small" style="margin:0 0 14px">Everything this app shows or uses, and where it comes from. The Quran text is copied from its source by program and checked against it; nothing in it is typed by hand.</p>
   <article class="srcs">
   <h2>Quran text</h2><ul>
    <li><b>Madani (Uthmani) Arabic text:</b> <a href="https://tanzil.net/" target="_blank" rel="noopener">Tanzil Project</a>, used unchanged (the copy bundled with quran-transcript).</li>
    <li><b>Indo-Pak text and font:</b> <a href="https://quranwbw.com/" target="_blank" rel="noopener">QuranWBW</a> by Ayman Siddiqui &amp; R. Siddiqua (Madinah version 9.6.1, checked against the King Fahd Complex Nastaleeq muṣḥaf).</li>
    <li><b>Tajweed colours:</b> tajweed-marked text from the <a href="https://www.npmjs.com/package/@kmaslesa/tajweed" target="_blank" rel="noopener">@kmaslesa/tajweed</a> package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.</li>
+   <li><b>Meanings of the stop signs in the IndoPak script</b> (ط ج ز ص ق م لا قف صلے): the list from al-Sajāwandī’s system printed in <a href="https://www.darulihsan.com/masjidposters/ram/THE%20GLORIOUS%20QURAN15.pdf" target="_blank" rel="noopener">The Glorious Qurʾān, Darul Ihsan (Durban)</a>, in our own words; the ۵ sign from the list of signs on <a href="https://forum.mohaddis.com/threads/12999/" target="_blank" rel="noopener">Mohaddis Forum</a>; the margin sign, small sīn, imālah, ishmām and tas-hīl from <a href="https://learnquran.uk/blog/quran-symbols/" target="_blank" rel="noopener">learnquran.uk</a> (which uses the notes at the end of the Madinah muṣḥaf).</li>
    <li><b>Surah names, juz, ḥizb, rukūʿ and sajdah positions, and the page breaks of the 604-page Madani muṣḥaf (📖 Muṣḥaf view):</b> <a href="https://tanzil.net/docs/quran_metadata" target="_blank" rel="noopener">Tanzil Quran metadata</a>.</li>
   </ul>
   <h2>Transliteration</h2><ul>
@@ -159,6 +184,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
    <li><b>Night times, sunset and Imsāk:</b> first third — at-Tirmidhī 149, Abū Dāwūd 393; midnight — Muslim 612; last third — al-Bukhārī 1145, Muslim 758; sunset and the fast — al-Bukhārī 1954; eating until Fajr — al-Baqarah 2:187, al-Bukhārī 1919; no “Imsāk” margin — IslamQA 12602 (quoting Ibn ʿUthaymīn); a missed farḍ prayer is prayed when remembered, even in the no-voluntary-prayer times — al-Bukhārī 597, Muslim 684, Abū Dāwūd 442. The night is counted from sunset to Fajr by default (scholars differ; sunrise can be chosen).</li>
    <li><b>Home date, weather &amp; prayer attendance:</b> shown only once a place is set. The weather (temperature and conditions) comes from the free <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo forecast API</a> (CC BY 4.0): your place’s coordinates, rounded to about 1 km, are sent to it and the answer is cached for 30 minutes; hide it under ⚙ on the home screen. Prayer times are worked out on your phone. Your attendance marks stay on your phone (they go into Backup, never to a server). Prayer at its fixed times: an-Nisāʾ 4:103.</li>
    <li><b>Khatm plan, hifz revision plan:</b> finishing the Quran in no less than three days (Abū Dāwūd 1394), and note for less than seven (al-Bukhārī 5054); looking after what you memorised (al-Bukhārī 5031, 5032, 5033); constant deeds (al-Bukhārī 6465); one degree for every āyah known (Ibn Mājah 3780). How a day’s part is worked out, and the days between two revisions, are this app’s own way to plan, not from a text.</li>
+   <li><b>Deen &amp; Duniya planner:</b> prayer has fixed times (an-Nisāʾ 4:103; al-Bukhārī 527); each one who has a right gets it (al-Bukhārī 1968); small and constant deeds (al-Bukhārī 6465); Monday and Thursday fasts (at-Tirmidhī 745, 747), white days (at-Tirmidhī 761; an-Nasāʾī 2420), ʿArafah and ʿĀshūrāʾ (Muslim 1162, 1134), no fast on the ʿĪds (al-Bukhārī 1990) and the days of tashrīq (Abū Dāwūd 2419). The 🌱 sunnah suggestions show their own hadith from this app’s data and the answers of Salafi scholars (Ibn Bāz, Ibn ʿUthaymīn, al-Albānī, through <a href="https://islamqa.info/en" target="_blank" rel="noopener">IslamQA</a>; Shaykh ʿAbdullāh al-Fawzān on al-Kahf). Your tasks stay on your phone; “Add to Google Calendar” opens Google with that one task filled in, only when you tap it. Zakat dates: at-Tirmidhī 631, 632 and 678, Ibn Mājah 1792, Abū Dāwūd 1624, al-Anʿām 6:141, and IslamQA 26113, 26716, 32715, 41805, 88168, 93414 and 99381.</li>
    <li><b>Prayers and fasts to make up:</b> prayers slept through or forgotten: al-Bukhārī 596, 597, Muslim 684; period: al-Bukhārī 321, Muslim 335; prayers left on purpose: an-Nisāʾ 4:103, <a href="https://islamqa.info/en/answers/111783" target="_blank" rel="noopener">IslamQA 111783</a>, voluntary prayers completing the obligatory ones: Abū Dāwūd 866, Ibn Mājah 1426, the twelve Sunnah rakʿahs: Muslim 728, at-Tirmidhī 415, Hūd 11:114; fasts: al-Baqarah 2:185, Muslim 335; the rulings are in the Ramaḍān guide (never fasted without an excuse: <a href="https://islamqa.info/en/answers/147624" target="_blank" rel="noopener">IslamQA 147624</a>, <a href="https://islamqa.info/en/answers/197247" target="_blank" rel="noopener">IslamQA 197247</a>; ill for years: <a href="https://islamqa.info/en/answers/37761" target="_blank" rel="noopener">IslamQA 37761</a>, <a href="https://islamqa.info/en/answers/106496" target="_blank" rel="noopener">IslamQA 106496</a>; delayed without an excuse: Shaykh Madanī, dars 4).</li>
    <li><b>🎓 What the scholars say:</b> opens a Google search kept to IslamQA.info, Shaykh Ibn Bāz (binbaz.org.sa), Shaykh Ibn ʿUthaymīn (binothaimeen.net), the Permanent Committee (alifta.gov.sa) and Muḥaddis Fatwā (urdufatwa.com). The app copies nothing from them.</li>
 <li><b>Hijri dates &amp; Ramaḍān calendar:</b> your browser’s built-in Umm al-Qurā calendar (calculated in advance, adjustable by ±2 days). Months really begin by sighting the crescent (al-Bukhārī 1909); Home greetings on ʿĪd and the first ten days of Dhū l-Ḥijjah: the Companions’ ʿĪd greeting “Taqabbala llāhu minnā wa minkum” (Companions’ practice; Ibn Ḥajar, <i>Fatḥ al-Bārī</i>, ḥasan chain; Ibn ʿUthaymīn: customary and permissible, replying is obligatory; IslamQA 49021), al-Bukhārī 969 (best deeds in the ten days), Muslim 1141 (days of tashrīq). Laylat al-Qadr in the odd nights of the last ten (al-Bukhārī 2017). Suḥūr ends at Fajr and iftār is at sunset, from the same prayer-time calculation.</li>
@@ -173,7 +199,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
   </ul>
   <h2>Recitation checker</h2><ul>
    <li><b>Speech model:</b> <a href="https://huggingface.co/HisnLabs/tajweed-v2" target="_blank" rel="noopener">HisnLabs tajweed-v2</a> and its correction logic from <a href="https://github.com/HisnLabs/tajweed" target="_blank" rel="noopener">HisnLabs/tajweed</a> (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) <a href="https://huggingface.co/obadx/muaalem-model-v3_2" target="_blank" rel="noopener">muaalem</a> model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.</li>
-   <li><b>Checker quality</b> (choose under “Checker”): <b>Standard</b> — the model’s 8-bit (int8) file, 23 MB, faster; <b>High accuracy</b> — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. If the high-accuracy file can’t download or start, the app switches back to Standard and says so.</li>
+   <li><b>Checker quality</b> (choose under “Checker”): <b>Standard</b> — the model’s 8-bit (int8) file, 23 MB, faster; <b>High accuracy</b> — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. With the engine that runs it, the first download is about 78 MB (Standard) or 138 MB (High accuracy). If the high-accuracy file can’t download or start, the app switches back to Standard and says so.</li>
    <li><b>Two ways to check:</b> <b>After each āyah</b> — recite one āyah, then every word is marked with tajweed notes; <b>Live, word by word</b> (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.</li>
    <li><b>While and after checking:</b> <b>■ Stop checking</b> ends a check that is taking long and keeps your recording; <b>Passes</b> is <i>One go</i> (one pass, faster) or <i>Double run</i> (the default: a second listen to each āyah, then each wrong word is heard again with the word before and after it, and shown as “unsure” in gold if that listen sounds right); <b>↻ Re-check last recording</b> runs the saved recording again with the Checker and Passes now chosen, so Standard and High accuracy can be compared; <b>🎯 Practise this word</b> records you saying a wrong word (alone, or with its neighbours) and judges just that stretch. The same controls are in Āyah by āyah, Full surah and the Practise sheet for duʿāʾ and hadith.</li>
    <li><b>Microphone:</b> recorded raw — the phone’s call filters (noise suppression, echo cancellation, automatic volume) are off unless you tick “Noise filter”, because they can fade long madd, ghunnah and soft word endings. If a phone won’t record at 16 kHz, the app converts the audio with an anti-aliasing filter.</li>
@@ -189,7 +215,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
    <li><b>Shamela grade checks:</b> <a href='https://shamela.ws/' target='_blank' rel='noopener'>al-Maktaba ash-Shamela</a> (shamela.ws; its robots.txt welcomes crawlers) hosts al-Albānī’s own grading books: Ṣaḥīḥ and Ḍaʿīf Sunan an-Nasāʾī, Ṣaḥīḥ and Ḍaʿīf Sunan Abī Dāwūd, Ḍaʿīf Sunan at-Tirmidhī. To settle disputed gradings the app’s maintainers searched them by program (by the hadith’s own wording, one request a second) and read each hit page; only the grade and the book name are kept — no text from those books is bundled. Used for an-Nasāʾī, Abū Dāwūd and at-Tirmidhī, and for Tamām al-Minnah (page 140) Ṣaḥīḥ at-Targhīb wa-t-Tarhīb (nos. 2285, 1580), al-Silsilah aṣ-Ṣaḥīḥah (3595), al-Silsilah aḍ-Ḍaʿīfah (vol. 13), Ṣaḥīḥ al-Jāmiʿ (5988), Irwāʾ al-Ghalīl (1389) and Tarājuʿāt al-Albānī, read for Ibn Mājah 694, 2430, 2611, 2698 and at-Tirmidhī 2860, 3601, 3679.</li>
    <li><b>Ibn Mājah grade checks:</b> an Arabic edition of Sunan Ibn Mājah that prints al-Albānī’s ruling before each hadith, on <a href='https://archive.org/details/sunan-ibn-majah_202202' target='_blank' rel='noopener'>archive.org (item sunan-ibn-majah_202202)</a>; the uploader’s licence is CC BY-NC-ND 4.0. Its pages were read as images (the scan’s text is too noisy) and each hadith was identified by its chain and wording against hadith-api before its printed ruling was used. Only the grade is kept — nothing from the book is bundled; used for 14 Ibn Mājah hadith (and to show al-Albānī’s grade on 2 more where hadith-api has none).</li>
    <li><b>an-Nasāʾī grade checks (second edition):</b> the same uploader’s Arabic edition of Sunan an-Nasāʾī that prints al-Albānī’s ruling before each hadith, on <a href='https://archive.org/details/sunan-nasai_202202' target='_blank' rel='noopener'>archive.org (item sunan-nasai_202202)</a>, licence CC BY-NC-ND 4.0. Read as page images, each hadith identified by its chain and wording; only the grade is kept, nothing is bundled (used for an-Nasāʾī 1801, 3858, 4018, 5644, and a “checked against al-Albānī” or “scholars differ” note on 278, 651, 2398, 3903, 3915; and, from Dorar, Ibn Mājah 694 and 2698).</li>
-   <li><b>“🌐 Google” links: open a Google search, with “English translation” or “اردو ترجمہ” added, for the hadith’s own Arabic words (the chain of narrators is left out); when the dataset has no Arabic for an entry, the translation’s first words and the reference are searched instead. The results are other websites, not checked by this app.</li>
+   <li><b>“🌐 Google” links:</b> open a Google search, with “English translation” or “اردو ترجمہ” added, for the hadith’s own Arabic words (the chain of narrators is left out); when the dataset has no Arabic for an entry, the translation’s first words and the reference are searched instead. The results are other websites, not checked by this app.</li>
   </ul>
   <h2>How the religious content was checked</h2><ul>
    <li><b>Surah histories, Sunnah times, Famous āyāt and after-prayer section:</b> written for this app. Every narration names its collection; gradings were checked in December 2026 against al-Albānī’s and Zubair ʿAlī Zaʾī’s rulings as shown on <a href="https://sunnah.com/" target="_blank" rel="noopener">sunnah.com</a>, <a href="https://en.tohed.com/" target="_blank" rel="noopener">tohed.com</a> and <a href="https://islamqa.info/" target="_blank" rel="noopener">IslamQA</a>. Where they differ, the app says “scholars differ”; narrations both consider weak are either removed or labelled weak.</li>
@@ -220,8 +246,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 </section>
 
 <section id="learn" class="hide">
-  <button class="back" id="learnBack">← Back</button>
-  <h1 style="margin:8px 0 4px">Learn tajweed with a teacher</h1>
+  <header class="lkhd"><button class="back lkic" id="learnBack" aria-label="Back"></button><div><h1>Learn with a teacher</h1><p class="sub">This app helps, a teacher corrects</p></div></header>
   <p class="small" style="margin:0 0 14px">This app helps you practise, but tajweed is learnt by reciting to a qualified teacher. These academies teach the Quran upon the Qur'ān and Sunnah as understood by the Salaf. Details were checked in December 2026 — please confirm timings, fees and admission directly with each academy.</p>
   <article class="acad top">
     <span class="tag">Recommended · Kolkata, India</span>
@@ -288,8 +313,10 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 </section>
 
 <section id="surahView" class="hide">
-  <button class="back" id="backB">← All surahs</button>
-  <article class="intro" id="intro"></article>
+  <header class="lkhd"><button type="button" class="back lkic" id="backB" aria-label="All sūrahs"></button><div><h1><button type="button" id="surT" aria-expanded="false"></button></h1><p class="sub" id="surS"></p></div><button type="button" class="lkic" id="readSet" aria-label="Reader settings: script, language, qari, colours, text size" title="Settings"></button></header>
+  <div class="lkhx" id="surTabs"><div class="vt" id="vt" role="group" aria-label="View"><button data-v="ayah" aria-pressed="true">Āyah</button><button data-v="full" aria-pressed="false">Full sūrah</button><button data-v="mus" aria-pressed="false">Muṣḥaf</button></div>
+  <div class="secbar" id="secbar"><div class="chips" id="secChips" role="group" aria-label="Sections"></div><nav class="chips nav" id="nav" aria-label="Choose ayah"></nav><input id="goN" type="number" min="1" inputmode="numeric" placeholder="Āyah" aria-label="Go to āyah number"><button id="goB" class="lksec">Go</button></div></div>
+  <details class="lkbox lkf shd intro" id="intro"></details>
   <div id="soonBox" class="disc" style="font-size:16px">Recitation practice for this surah is <b>coming soon</b>. Available now: al-Fātiḥah and every surah of 10 āyāt or fewer.</div>
 <div id="reader">
 
@@ -297,7 +324,6 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 <div id="envWarn" style="display:none;background:#fff3c4;color:#4a3b00;border:1px solid #e8c74a;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px"></div>
 <!-- EXPERIMENTAL full-surah view -->
 
-<div class="vrow" id="vrow"><div class="vt" id="vt" role="group" aria-label="View"><button data-v="ayah" aria-pressed="true">Āyah by āyah</button><button data-v="full" aria-pressed="false">Full surah</button><button data-v="mus" aria-pressed="false">Muṣḥaf</button></div><button id="readSet" class="rset" aria-label="Reader settings: script, language, qari, colours, text size" title="Settings">⚙</button></div>
 <div id="dispState" hidden><div class="vt" id="st" role="group" aria-label="Script"><button data-s="madani" aria-pressed="true">Madani</button><button data-s="ipk" aria-pressed="false">Indo-Pak</button></div>
 <div class="vt" id="tl" role="group" aria-label="Translation"><button data-t="en" aria-pressed="true">English</button><button data-t="ur" aria-pressed="false" lang="ur">اردو</button></div>
 <label class="small" style="display:flex;align-items:center;gap:6px;margin-bottom:12px"><input type="checkbox" id="colT" style="width:18px;height:18px;accent-color:var(--acc)"> Tajweed colours</label>
@@ -306,40 +332,32 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 <label class="small" style="display:flex;align-items:center;gap:6px;margin:-4px 0 12px"><input type="checkbox" id="tzT" style="width:18px;height:18px;accent-color:var(--acc)"> Also show Tanzil transliteration (letter-by-letter, no tajweed)</label>
 </div>
 
-<div class="secbar" id="secbar"><select id="secSel" aria-label="Jump to section"></select><input id="goN" type="number" min="1" inputmode="numeric" placeholder="Āyah #" aria-label="Āyah number"><button id="goB">Go</button></div>
-<nav class="nav" id="nav" aria-label="Choose ayah"></nav>
 <section id="musView" aria-label="Muṣḥaf pages"></section>
 <section id="full">
-  <div class="hzbar hide" id="hzBar"><div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="false" title="Checked after each āyah">✅ Each āyah</button><button data-hm="live" aria-pressed="true" title="Live, word by word">⚡ Live</button><button data-hm="read" aria-pressed="false" title="Read along, text visible">📖 Read along</button></div><div class="hzrow"><button class="mic" id="hzMic" aria-label="Start reciting">🎙</button>
-    <div style="flex:1;min-width:0"><button id="hzMin" aria-expanded="true" style="float:right">▴ Less</button><b id="hzState">Hifz practice</b><span class="hzdots" aria-hidden="true"> following…</span><div class="hzlvl"><i id="hzLvl"></i></div><div class="small" id="hzDiag" style="opacity:.65"></div><div class="small" id="hzHint">Tap 🎙 and recite from āyah <input type="number" id="hzFrom" min="1" value="1" aria-label="Start from āyah"> (or tap “Start from here” on any āyah) — words appear as you recite them.</div></div></div>
-    <div class="hzrow hzact"><button id="hzHintB">💡 Hint</button><button id="hzReset" title="Hide all again" aria-label="Hide all again">↺ Hide all</button><button id="hzExit" title="Exit hifz" aria-label="Exit hifz">✕ Exit</button><button class="hzexpT" id="hzExpT" aria-expanded="false" aria-controls="hzExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button><span class="small" id="hzScore"></span></div>
-    <p class="hzexp hide" id="hzExp">Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>🧠 Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ You</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop checking</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>↻ Re-check last recording</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>🎯 Practise this word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop checking</b>, <b>↻ Re-check last recording</b> (with the Checker chosen) and <b>🎯 Practise this word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
-    </details></div>
-  <div class="fbar"><button class="play" id="fullPlay">▶ Play whole surah</button><label class="small" style="display:flex;align-items:center;gap:6px">from āyah <input type="number" id="fullFrom" min="1" value="1" inputmode="numeric" aria-label="Start playing from āyah" style="width:64px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 8px"></label><button class="play" id="hifzB">🧠 Practise / Hifz <small style="font-weight:600;opacity:.8">· experimental</small></button>
+  <div class="hztop" id="hzTop"><div class="mswitch" role="group" aria-label="Memory check mode"><button data-hm="end" aria-pressed="false" title="Checked after each āyah">Each āyah</button><button data-hm="live" aria-pressed="true" title="Live, word by word">Live</button><button data-hm="read" aria-pressed="false" title="Read along, text visible">Read along</button></div><b class="hzrecT">Reciting</b><button type="button" id="hzExit" aria-label="Exit recite mode">✕ Exit</button></div>
+  <div class="hzbar hide" id="hzBar"><button class="mic" id="hzMic" aria-label="Start reciting" hidden></button>
+    <div class="hzsum"><span><b id="hzSumT"></b><small id="hzScore"></small></span><button type="button" id="hzFix">Practise it</button></div><div data-chktip="hz"></div>
+    <div class="wave"><i id="hzLvl"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="hzState">Hifz practice</b><span class="hzdots" aria-hidden="true"> following…</span><div class="small" id="hzHint">Tap Recite and say it from āyah <input type="number" id="hzFrom" min="1" value="1" aria-label="Start from āyah"> or tap Start here on any āyah.</div>
+    <details class="lkbox rcset" open><summary><b>Recite settings</b><small>Hint, text, checker</small></summary><div class="hzrow hzact"><button id="hzHintB">💡 Hint</button><button id="hzReset" title="Hide all again" aria-label="Hide all again">↺ Hide all</button></div>
+    <p class="hzexp" id="hzExp" hidden>Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), plus the engine that runs it (55 MB, once), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ Me</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>Check again</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>Practise word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop</b>, <b>Check again</b> (with the Checker chosen) and <b>Practise word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+    </details><div class="small" id="hzDiag" style="opacity:.65"></div></details><div data-chktag="hz"></div></div>
+  <div class="fbar"><label class="small" style="display:flex;align-items:center;gap:6px">from āyah <input type="number" id="fullFrom" min="1" value="1" inputmode="numeric" aria-label="Start playing from āyah" style="width:64px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 8px"></label>
     <label class="fhide qari"><span>🎙 Qari <em>· tap to change</em></span><select id="fullRec" aria-label="Choose qari for the whole surah"></select></label><button class="qchip" data-qchip type="button"></button>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullCont" style="width:18px;height:18px;accent-color:var(--acc)"> Tap Listen on an āyah → keep playing to the end</label>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px">▶ Listen plays <select id="fullLmode" aria-label="What Listen plays"><option value="qari">Qari only</option><option value="tr">Translation only</option><option value="both">Qari, then translation</option></select></label>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullNotes" style="width:18px;height:18px;accent-color:var(--acc)"> Show tajweed notes</label>
     <label class="fhide small" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="fullTr" checked style="width:18px;height:18px;accent-color:var(--acc)"> Transliteration</label></div>
-  <details class="lgd"><summary>🎨 Colour key</summary><div class="legend" id="fullLegend" style="justify-content:flex-start"></div></details>
   <p class="bism" id="fullBism"></p>
-  <div id="fullList"></div>
+  <div id="fullList"></div><div class="key hzkey"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div>
   <div class="pn" id="fullPN"><button id="fullPrevS"></button><button class="nx" id="fullNextS"></button></div>
-  <p class="small">Experimental view. To practise reciting, tap “Practise” on an āyah.</p>
 </section>
 
 
-<article class="card" id="card">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap">
-    <span style="display:flex;align-items:center;gap:2px"><span class="num" id="num">1</span><button class="bm" id="bmB" aria-pressed="false">☆ Bookmark</button><button class="bm" id="noteB">📝 Note</button><button class="bm" id="shareB">📤 Share</button><button class="bm" id="setB">⚙ Settings</button></span>
-    <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer">
-      <input type="checkbox" id="blindT" style="width:20px;height:20px;accent-color:var(--acc)"> Practise without seeing
-    </label>
-  </div>
-  <div class="panel hide" id="notePanel"><textarea id="noteTx" rows="3" maxlength="2000" placeholder="Your note on this āyah…" aria-label="Note"></textarea><div class="row2"><button id="noteSave">Save note</button><button id="noteDel">Delete note</button><button id="noteCancel">Cancel</button></div><p class="small" style="margin:6px 0 0">Saving a note also bookmarks this āyah. Notes stay on this device.</p></div>
+<div class="ayrail" id="ayRail"><div><article class="card" id="card">
+  <div class="achd"><div><button type="button" id="goB2" aria-label="Go to another āyah"><span id="num">1</span> of <span id="numN"></span> ▾ <span id="numBest"></span></button><h2 id="acT"></h2></div><button class="bm" id="bmB" aria-pressed="false" aria-label="Bookmark"></button></div>
+  <div class="acacts"><button id="trB">▶ Translation</button><button id="noteB">Note</button><button id="colAyB" type="button" title="Add this āyah to a collection">Collection</button><button id="shareB">Share</button><button id="moreB" type="button">More</button></div>
   <p class="myNote hide" id="noteShow"></p>
-  <div class="row" style="margin:6px 0 2px">
-    <button class="play" id="playB">▶ Listen</button><button id="trB">▶ Translation</button><button class="qchip" data-qchip type="button"></button><button class="colchip" id="colAyB" type="button" title="Add this āyah to a collection">📁 Collection</button><span id="khAy"></span>
+  <div class="row acrow"><button class="qchip" data-qchip type="button"></button><span id="khAy"></span>
     <label class="qari"><span>🎙 Qari <em>· tap to change</em></span><select id="rec" aria-label="Choose qari (reciter)">
       <option value="Alafasy_128kbps">Mishary al-ʿAfāsī (default)</option>
       <optgroup label="Imams of Masjid al-Ḥarām, Makkah">
@@ -376,49 +394,44 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
   <p class="tr" id="tr"></p>
   <p class="tz" id="tz"></p>
   <p class="trsrc" id="trCredit">Transliteration generated from the Arabic by the quran-transcript tajweed engine</p>
-  <p class="peek">Tap the blurred text to peek</p>
+  <p class="peek">Tap the hidden text to peek</p>
   <p class="en" id="en"></p>
-  <div id="tfsCard"></div>
   <p class="trsrc" id="trSrc"></p>
+  <div id="tfsCard"></div>
   <p class="mk" id="mkEnd" style="margin:-6px 0 14px"></p>
-  <div class="legend" id="legend" title="Colours apply to both the Arabic and the transliteration"></div>
-  <ul class="notes" id="notes"></ul>
-</article>
+  <details class="acn" id="acn"><summary>Tajweed in this āyah</summary><div class="legend" id="legend" title="Colours apply to both the Arabic and the transliteration"></div>
+  <ul class="notes" id="notes"></ul></details>
+  <div class="rcbox" id="rcBox" aria-live="polite" hidden><div class="wave auto"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="micState">Ready</div><div class="small" id="micHint"></div></div>
+  <section class="res" id="res" aria-live="polite"><div class="score"><h2 id="sumTxt"></h2><strong id="pct" class="lktag">0%</strong></div>
+   <div class="words" id="words"></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><div data-chktip="ay"></div><div class="fb" id="fb"></div>
+   <div class="rcall"><b>Hear the whole āyah</b><button type="button" data-rcall="q">▶ Qari</button><button type="button" data-rcall="m">▶ Me</button></div>
+   <button type="button" class="lksec lkfull" data-chkre="ay">↻ Check my recording again</button><div id="ayMe"></div></section>
+</article></div></div>
 
 
 
 
-<section class="recite">
-  <h2>Recite from memory</h2>
-  <div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="true">✅ After each āyah</button><button data-hm="live" aria-pressed="false">⚡ Live, word by word</button><button data-hm="read" aria-pressed="false">📖 Read along · text visible</button></div>
-  <p class="small" style="margin:0 0 12px">Tap the mic, recite this āyah, tap again to stop. A Quran recitation model checks every word and madd on your phone — it writes what you actually said, so mistakes aren't auto-corrected. The first use downloads it once (<span class="chkMB">~45 MB</span>).</p>
-  <div style="display:flex;gap:14px;align-items:center">
-    <button class="mic" id="mic" aria-label="Start recording">🎙</button>
-    <div style="flex:1"><div id="micState" style="font-weight:600">Ready</div><div class="small" id="micHint"></div></div>
-  </div>
-  <div class="chkctl" data-kind="ay"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+<section class="recite"><details class="lkbox rcset" id="rcSet"><summary><b>Recite settings</b><small>Each āyah, live, or read along</small></summary>
+  <div class="mswitch" role="group" aria-label="Memory check mode"><span>Mode:</span><button data-hm="end" aria-pressed="true">✅ Each āyah</button><button data-hm="live" aria-pressed="false">⚡ Live</button><button data-hm="read" aria-pressed="false">📖 Read along</button></div>
+  <div><div class="chkctl" data-kind="ay"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+    <label class="small" style="display:flex;align-items:center;gap:8px;flex:1 1 100%"><input type="checkbox" id="strict" checked style="width:20px;height:20px;accent-color:var(--acc)"> <span><b>Strict</b> — flag every mistake the model hears, even when it's not fully sure (catches more, with more false flags)</span></label>
+<p class="small">Tap the mic, recite this āyah, tap again to stop. A Quran recitation model checks every word and madd on your phone — it writes what you actually said, so mistakes aren't auto-corrected. The first use downloads it once (<span class="chkMB">about 78 MB</span>).</p></div><p class="small">Recite in a quiet room for best results.</p></details>
   <div id="eng" style="display:none;margin-top:12px"><div class="small" id="engTxt">Downloading the recitation checker…</div>
     <div class="dlbar ind" id="engBar" style="margin-top:6px"><i></i></div></div>
   <div class="row" style="margin-top:10px">
-    <label class="small" style="display:flex;align-items:center;gap:8px;flex:1 1 100%"><input type="checkbox" id="strict" checked style="width:20px;height:20px;accent-color:var(--acc)"> <span><b>Strict</b> — flag every mistake the model hears, even when it's not fully sure (catches more, with more false flags)</span></label>
     <audio id="mine" controls style="display:none;height:40px;flex:1 1 220px"></audio>
   </div>
-</section>
+<div data-chktag="ay"></div></section>
 
 
-<section class="res" id="res" aria-live="polite">
-  <div class="score"><strong id="pct">0%</strong><span id="sumTxt"></span></div>
-  <div id="ayMe"></div>
-  <div class="words" id="words"></div>
-  <div class="key"><span><i style="border-color:var(--ok)"></i>Correct</span><span><i style="border-color:var(--warn)"></i>Unsure</span><span><i style="border-color:var(--bad)"></i>Needs work — tap for details</span></div>
-  <div class="fb" id="fb"></div>
-  <p class="disc" style="margin-top:14px"><strong>Disclaimer.</strong> This is a learning aid, not a teacher. In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a href="#learn" class="learnL">Where to learn tajweed with a teacher →</a> Recite in a quiet room for best results.</p>
-</section>
+<div class="rcnote"><details class="disc" data-tn><summary><b>A learning aid, not a teacher</b></summary><p>In practice its word-by-word judgements are right about 80–90% of the time: it can miss a real mistake or flag a correct word, and it does not yet judge every tajweed rule. Always confirm your recitation with a qualified teacher. <a class="seclink learnL" href="#learn">Find a teacher</a></p></details></div>
 
 <div class="pn" id="pn"><button id="prevA">← Previous āyah</button><button class="nx" id="nextA">Next āyah →</button></div>
 
 </div>
 </section>
+<div class="rdbar" id="rdBar" hidden><div class="rdA"><label class="rdc"><input type="checkbox" id="blindT"><span id="blindL"></span></label><button class="play" id="playB">▶ Listen</button><button class="mic rdc" id="mic" aria-label="Start recording"></button><button class="rdc" id="rcCancel"></button><button class="rdc" id="rcHint"></button><button class="rdc" id="rcPrev"></button><button class="rdc" id="rcNext"></button></div>
+<div class="rdF"><button class="rdc" id="hifzB"></button><button class="play" id="fullPlay">▶ Play whole surah</button><button class="rdc" id="rdRec"></button><button class="rdc" id="hcCancel"></button><button class="rdc" id="hcHint"></button><button class="rdc" id="hcHide"></button><button class="rdc" id="hcRe" data-chkre="hz"></button></div></div>
 <p class="small pagefoot" style="margin-top:34px;border-top:1px solid var(--line);padding-top:12px;text-align:center"><a href="#sources" style="color:var(--acc);font-weight:600">Sources &amp; credits</a></p>
 </div>
 
@@ -1397,16 +1410,18 @@ const post = m => postMessage(m);
 const errText = e => String(e && e.message || e);
 const _fetch = typeof self === "undefined" ? null : self.fetch.bind(self);
 /* files under these addresses (Python, ONNX Runtime…) come from the phone when saved there, else are fetched once and saved */
-function keepFiles(cacheName, KEEP) {
+function keepFiles(cacheName, KEEP) {   /* each new file is counted on the download bar under its address */
   self.fetch = async (input, init) => {
     const url = typeof input === "string" ? input : (input && input.url) || String(input);
     if (!KEEP.some(p => url.startsWith(p))) return _fetch(input, init);
     try {
       const c = await caches.open(cacheName), hit = await c.match(url);
       if (hit) return hit;
-      const r = await _fetch(input, init);
-      if (r.ok) { try { await c.put(url, r.clone()); } catch (e) {} }
-      return r;
+      const r = await _fetch(input, init); if (!r.ok || !r.body) return r;
+      fromNet = true;
+      const b = await readAll(r, url, prog[url] ? prog[url][1] : 0), again = () => new Response(b, { headers: { "content-type": r.headers.get("content-type") || "" } });
+      try { await c.put(url, again()); } catch (e) {}
+      return again();
     } catch (e) { return _fetch(input, init); }
   };
 }
@@ -1418,17 +1433,30 @@ function report(label, got, total) {
   let g = 0, t = 0; for (const k in prog) { g += prog[k][0]; t += Math.max(prog[k][0], prog[k][1] || 0); }
   post({ type: "progress", got: g, total: t, label, cached: !fromNet });
 }
+/* say at the start which files are still to come, [[address, label, size]…], so the bar shows the whole download from the first second */
+async function willNeed(cacheName, L) {
+  let c = null; try { c = await caches.open(cacheName); } catch (e) {}
+  for (const [url, label, size] of L) if (!(c && await c.match(url))) prog[label] = [0, size];
+}
+/* what ort.min.js runs (ONNX Runtime, for the checker, the voice and the searches), fetched with the rest instead of silently at the end */
+const RUNNER = ["https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort-wasm-simd-threaded.jsep.wasm", "model runner", 29520971];
+async function getRunner(cacheName) { ort.env.wasm.wasmBinary = await getBytes(cacheName, ...RUNNER); }
+async function readAll(r, label, guess) {
+  const total = Math.max(+r.headers.get("content-length") || 0, guess || 0),   /* a packed file says its smaller, packed size */
+    rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; report(label, got, total); }
+  const b = new Uint8Array(got); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; }
+  report(label, got, got); return b;
+}
 /* one big file as bytes; guess = its size when the server does not tell */
 async function getBytes(cacheName, url, label, guess) {
   let cache = null; try { cache = await caches.open(cacheName); } catch (e) {}
-  const hit = cache && await cache.match(url);
+  let hit = cache && await cache.match(url);
+  if (!hit) try { hit = await caches.match(url); if (hit && cache) await cache.put(url, hit.clone()); } catch (e) {}   /* another part of the app saved it already: no second download */
   if (hit) { const b = new Uint8Array(await hit.arrayBuffer()); report(label, b.length, b.length); return b; }
   fromNet = true; report(label, 0, guess);
   const r = await _fetch(url); if (!r.ok) throw new Error(label + " download failed (" + r.status + ")");
-  const total = +r.headers.get("content-length") || guess || 0, rd = r.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; report(label, got, total); }
-  const b = new Uint8Array(got); let o = 0; for (const p of parts) { b.set(p, o); o += p.length; }
-  report(label, got, got);
+  const b = await readAll(r, label, guess);
   if (cache) try { await cache.put(url, new Response(b)); } catch (e) {}
   return b;
 }
@@ -1548,11 +1576,14 @@ if (typeof module !== "undefined") module.exports = HEAR;
 /* Recitation checker, runs in a Web Worker: ONNX model (onnxruntime-web) + rule engine (Python in Pyodide). */
 const PYO = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const ORTD = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
-const MODELS = { std: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx", 24e6], high: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-fp32.onnx", 87e6] }; /* same model; "high" is the full-precision export (not compressed to 8-bit) */
+const MODELS = { std: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx", 23173931], high: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-fp32.onnx", 82523204] }; /* same model; "high" is the full-precision export (not compressed to 8-bit) */
 const WHEELS = [["quran-transcript", "0.7.1"], ["xmltodict", "1.0.6"]];
 importScripts(ORTD + "ort.min.js", PYO + "pyodide.js");
 /* keep every part of the checker (Python runtime, its packages, the model runner) on the phone, so a reload doesn't download them again */
 const KEPT = "tajweed-v1";
+/* the Python files loadPyodide and loadPackage fetch, with their sizes (for the bar only: a wrong name or size would show a wrong total, nothing else) */
+const PYFILES = [["pyodide.asm.wasm", 10105545], ["python_stdlib.zip", 2360737], ["pyodide-lock.json", 112205], ["numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 3061133], ["pydantic-2.10.5-py3-none-any.whl", 431426],
+  ["pydantic_core-2.27.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 1390305], ["typing_extensions-4.11.0-py3-none-any.whl", 34698], ["annotated_types-0.6.0-py3-none-any.whl", 10719]];
 keepFiles(KEPT, [PYO, ORTD]);
 let session = null, py = null, phonemes = null, check = null, readyP = null;
 /* ONE "listen again" routine for every checker: each word marked wrong is heard again together with the word before and the word after it — never alone,
@@ -1587,14 +1618,16 @@ async function wheelUrl(name, ver) {
 async function init(src) {
   phonemes = src.phonemes;
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [MODEL, MSIZE] = MODELS[src.quality] || MODELS.std; const modelP = getBytes(KEPT, MODEL, "model", MSIZE);
+  const [MODEL, MSIZE] = MODELS[src.quality] || MODELS.std; 
+  await willNeed(KEPT, [[MODEL, "model", MSIZE], RUNNER, ["https://local/wheel:quran-transcript@0.7.1", "quran-transcript", 6543898], ["https://local/wheel:xmltodict@1.0.6", "xmltodict", 15e3], ...PYFILES.map(([f, n]) => [PYO + f, PYO + f, n])]);
+  const modelP = getBytes(KEPT, MODEL, "model", MSIZE), runP = getRunner(KEPT); modelP.catch(() => {}); runP.catch(() => {});   /* awaited below */
   post({ type: "stage", text: "Starting the checker on this phone…" });
   py = await loadPyodide({ indexURL: PYO });
   post({ type: "stage", text: "Loading the tajweed rules…" });
   await py.loadPackage(["numpy", "pydantic"]);
   py.FS.mkdirTree("/app");
   for (const [n, v] of WHEELS) {
-    const b = await getBytes(KEPT, await wheelUrl(n, v), n, n === "xmltodict" ? 15e3 : 6.6e6);
+    const b = await getBytes(KEPT, await wheelUrl(n, v), n, n === "xmltodict" ? 15e3 : 6543898);
     py.FS.writeFile("/tmp/" + n + ".whl", b);
   }
   py.FS.writeFile("/app/Levenshtein.py", src.lev);
@@ -1610,7 +1643,7 @@ sys.path.insert(0, "/app")
   self.ptPrepPy = py.globals.get("pt_prep"); self.ptFollowPy = py.globals.get("pt_follow"); self.ptCheckPy = py.globals.get("pt_check");
   self.alignPy = py.globals.get("align"); self.followPy = py.globals.get("follow"); self.judgeManyPy = py.globals.get("judge_many"); self.expPy = py.globals.get("expected_ph"); self.winPy = py.globals.get("check_window"); self.fracPy = py.globals.get("fractions");
   post({ type: "stage", text: "Preparing the model…" });
-  session = await ort.InferenceSession.create(await modelP, { executionProviders: ["wasm"] });
+  await runP; session = await ort.InferenceSession.create(await modelP, { executionProviders: ["wasm"] });
 }
 /* “part i of n” of a long recording; flags = which screen shows it (none = āyah by āyah) */
 const parts = flags => (i, n) => post({ type: "stage", text: "", part: [i, n], ...flags });
@@ -1722,10 +1755,9 @@ let ph = null, sess = null, readyP = null, out = [], cur = 0, runQ = Promise.res
 const KEPT = "tajweed-v1";
 async function init() {
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [wasm, data, model] = await Promise.all([
-    getBytes(KEPT, PW + "piper_phonemize.wasm", "pw", 635212),
-    getBytes(KEPT, PW + "piper_phonemize.data", "pd", 18077249),
-    getBytes(KEPT, VOICE, "voice", 63.2e6)]);
+  const F = [[PW + "piper_phonemize.wasm", "pw", 635212], [PW + "piper_phonemize.data", "pd", 18077249], [VOICE, "voice", 63.2e6]];
+  await willNeed(KEPT, F.concat([RUNNER]));
+  const [wasm, data, model] = await Promise.all([...F.map(f => getBytes(KEPT, ...f)), getRunner(KEPT)]);
   post({ type: "stage", text: "Preparing the Arabic voice…" });
   ph = await createPiperPhonemize({ print: d => out.push(d), printErr: () => {}, wasmBinary: wasm,
     getPreloadedPackage: () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), locateFile: u => PW + u });
@@ -1912,7 +1944,8 @@ async function init() {
   try { const c = await caches.open(KEPT); for (const k of await c.keys()) if (!KEEP.some(p => k.url.startsWith(p))) await c.delete(k); } catch (e) {} // an older model
 
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [m, t] = await Promise.all([getBytes(KEPT, ...FILES.model), getBytes(KEPT, ...FILES.tok)]);
+  await willNeed(KEPT, [FILES.model, FILES.tok, RUNNER]);
+  const [m, t] = await Promise.all([getBytes(KEPT, ...FILES.model), getBytes(KEPT, ...FILES.tok), getRunner(KEPT)]);
   tokInit(JSON.parse(new TextDecoder().decode(t)));
   sess = await ort.InferenceSession.create(m, { executionProviders: ["wasm"] });
 }
@@ -2028,7 +2061,7 @@ self.onmessage = async ({ data: m }) => {
 if (typeof module !== "undefined") module.exports = { tokInit, encode, setIndex, search, kwTerms }; /* for tests in Node */
 </script>
 <script type="application/json" id="surahs">[[1,"Al-Fatihah","الفاتحة","The Opening",7,"Makkah","The opening of the Quran and of every unit of prayer: praise of Allah, His mercy and sovereignty, and a plea for guidance."],[2,"Al-Baqarah","البقرة","The Cow",286,"Madinah","The longest surah, named after the cow the Children of Israel were told to sacrifice; it covers faith, law, fasting, Hajj and contains Ayat al-Kursi."],[3,"Aal-i-Imran","آل عمران","The Family of Imran",200,"Madinah","Named after the family of Maryam; speaks of Isa (Jesus), the battles of Badr and Uhud, and steadfastness in faith."],[4,"An-Nisa","النساء","The Women",176,"Madinah","Sets out rights of women and orphans, inheritance, family law and justice in the young Muslim community of Madinah."],[5,"Al-Ma'idah","المائدة","The Table Spread",120,"Madinah","Named after the table of food the disciples of Isa asked for; covers covenants, lawful food, and the completion of the religion."],[6,"Al-An'am","الأنعام","The Cattle",165,"Makkah","A Makkan surah arguing for pure tawhid, refuting idol worship and pagan customs about livestock; tells of Ibrahim's search for the truth."],[7,"Al-A'raf","الأعراف","The Heights",206,"Makkah","Named after the heights between Paradise and Hell; recounts the stories of Adam, Nuh, Hud, Salih, Lut, Shu'ayb and Musa."],[8,"Al-Anfal","الأنفال","The Spoils of War",75,"Madinah","Revealed after the Battle of Badr; teaches about victory, the spoils of war, and reliance on Allah."],[9,"At-Tawbah","التوبة","The Repentance",129,"Madinah","The only surah without the Basmalah; deals with treaties with the idolaters, the Tabuk expedition and the hypocrites."],[10,"Yunus","يونس","Jonah",109,"Makkah","Named after the prophet Yunus, whose people believed and were spared; affirms revelation and the resurrection."],[11,"Hud","هود","Hud",123,"Makkah","Named after the prophet sent to 'Ad; tells of earlier prophets and the fate of those who rejected them."],[12,"Yusuf","يوسف","Joseph",111,"Makkah","The full story of the prophet Yusuf, called 'the best of stories', revealed to console the Prophet ﷺ in a time of grief."],[13,"Ar-Ra'd","الرعد","The Thunder",43,"Madinah","Named after the thunder that glorifies Allah; reflects on signs in creation and the truth of revelation."],[14,"Ibrahim","ابراهيم","Abraham",52,"Makkah","Includes Ibrahim's prayer for Makkah and his descendants, and the parable of the good word as a good tree."],[15,"Al-Hijr","الحجر","The Rocky Tract",99,"Makkah","Named after the home of the people of Thamud; Allah promises to preserve the Quran."],[16,"An-Nahl","النحل","The Bee",128,"Makkah","Named after the bee that Allah inspires; a surah of blessings in nature and the call to gratitude."],[17,"Al-Isra","الإسراء","The Night Journey",111,"Makkah","Opens with the Prophet's night journey from Makkah to Jerusalem; includes core moral commandments."],[18,"Al-Kahf","الكهف","The Cave",110,"Makkah","Tells of the youths of the cave, the owner of two gardens, Musa and al-Khidr, and Dhul-Qarnayn; commonly recited on Fridays."],[19,"Maryam","مريم","Mary",98,"Makkah","The only surah named after a woman; tells of Zakariyya, Yahya, Maryam and the birth of Isa."],[20,"Ta-Ha","طه","Ta-Ha",135,"Makkah","Named after its opening letters; tells the story of Musa at length. Its recitation is linked to Umar ibn al-Khattab's acceptance of Islam."],[21,"Al-Anbiya","الأنبياء","The Prophets",112,"Makkah","Mentions many prophets together to show they all brought the same message of tawhid."],[22,"Al-Hajj","الحج","The Pilgrimage",78,"Madinah","Speaks of the Hajj established by Ibrahim, the Day of Judgement, and permission to defend against oppression."],[23,"Al-Mu'minun","المؤمنون","The Believers",118,"Makkah","Opens with the qualities of successful believers, such as humility in prayer."],[24,"An-Nur","النور","The Light",64,"Madinah","Contains the Verse of Light and laws on modesty, family life and false accusation, revealed after the slander against Aishah."],[25,"Al-Furqan","الفرقان","The Criterion",77,"Makkah","Names the Quran as the criterion between truth and falsehood; ends with the qualities of the servants of the Most Merciful."],[26,"Ash-Shu'ara","الشعراء","The Poets",227,"Makkah","Tells of Musa, Ibrahim, Nuh and other prophets, and distinguishes revelation from poetry."],[27,"An-Naml","النمل","The Ant",93,"Makkah","Named after the ant that spoke in the story of Sulayman; also tells of the Queen of Sheba."],[28,"Al-Qasas","القصص","The Stories",88,"Makkah","Gives the life of Musa from infancy, and the story of the arrogant rich man Qarun."],[29,"Al-'Ankabut","العنكبوت","The Spider",69,"Makkah","Compares relying on other than Allah to the frail house of a spider; speaks of trials of faith."],[30,"Ar-Rum","الروم","The Romans",60,"Makkah","Foretold the Romans' victory over the Persians after their defeat, which came true within a few years."],[31,"Luqman","لقمان","Luqman",34,"Makkah","Contains the wise advice of Luqman to his son."],[32,"As-Sajdah","السجدة","The Prostration",30,"Makkah","Named after the prostration of the believers; the Prophet ﷺ often recited it in Friday's dawn prayer."],[33,"Al-Ahzab","الأحزاب","The Confederates",73,"Madinah","Revealed around the Battle of the Trench; addresses the Prophet's household and the believers' conduct."],[34,"Saba","سبإ","Sheba",54,"Makkah","Tells of Dawud, Sulayman and the people of Saba' who lost their gardens through ingratitude."],[35,"Fatir","فاطر","The Originator",45,"Makkah","Praises Allah as the Originator of the heavens and earth, who sends angels as messengers."],[36,"Ya-Sin","يس","Ya-Sin",83,"Makkah","Named after its opening letters; speaks of the messengers to a town, signs in creation and the resurrection."],[37,"As-Saffat","الصافات","Those Who Set the Ranks",182,"Makkah","Opens with the angels in ranks; includes Ibrahim's willingness to sacrifice his son."],[38,"Sad","ص","Sad",88,"Makkah","Named after its opening letter; tells of Dawud, Sulayman and Ayyub, and Iblis' refusal to bow to Adam."],[39,"Az-Zumar","الزمر","The Groups",75,"Makkah","Describes the groups led to Paradise and to Hell, and calls to sincere devotion."],[40,"Ghafir","غافر","The Forgiver",85,"Makkah","Named after Allah as Forgiver of sins; tells of a believer in Pharaoh's court who hid his faith."],[41,"Fussilat","فصلت","Explained in Detail",54,"Makkah","Describes the Quran as explained in detail; it was recited to the Quraysh leader Utbah, who was moved by it."],[42,"Ash-Shura","الشورى","The Consultation",53,"Makkah","Praises believers who settle their affairs by mutual consultation."],[43,"Az-Zukhruf","الزخرف","The Gold Ornaments",89,"Makkah","Warns against valuing wealth and ornaments over truth."],[44,"Ad-Dukhan","الدخان","The Smoke",59,"Makkah","Warns of a day when the sky brings visible smoke; mentions the blessed night of revelation."],[45,"Al-Jathiyah","الجاثية","The Kneeling",37,"Makkah","Describes every nation kneeling on the Day of Judgement."],[46,"Al-Ahqaf","الأحقاف","The Wind-Curved Sand Dunes",35,"Makkah","Named after the land of 'Ad; tells of a group of jinn who listened to the Quran and believed."],[47,"Muhammad","محمد","Muhammad",38,"Madinah","Named after the Prophet ﷺ; speaks of fighting oppression and the reward of believers."],[48,"Al-Fath","الفتح","The Victory",29,"Madinah","Revealed after the Treaty of Hudaybiyyah, which it calls a clear victory."],[49,"Al-Hujurat","الحجرات","The Private Rooms",18,"Madinah","Teaches manners: respect for the Prophet ﷺ, checking news, and avoiding mockery, suspicion and backbiting."],[50,"Qaf","ق","Qaf",45,"Makkah","Named after its opening letter; describes death, resurrection and Allah being nearer than one's jugular vein."],[51,"Adh-Dhariyat","الذاريات","The Winnowing Winds",60,"Makkah","Opens with oaths by the winds; states that jinn and humans were created to worship Allah."],[52,"At-Tur","الطور","The Mount",49,"Makkah","Opens with an oath by Mount Sinai; describes the Hereafter."],[53,"An-Najm","النجم","The Star",62,"Makkah","Describes the Prophet's vision of Jibril; at its end the Prophet ﷺ prostrated and those present prostrated with him."],[54,"Al-Qamar","القمر","The Moon",55,"Makkah","Mentions the splitting of the moon and repeats that the Quran is made easy to remember."],[55,"Ar-Rahman","الرحمن","The Most Merciful",78,"Madinah","Lists Allah's blessings with the refrain 'Which of the favours of your Lord will you deny?'."],[56,"Al-Waqi'ah","الواقعة","The Inevitable Event",96,"Makkah","Describes the Day of Judgement and the three groups people will be sorted into."],[57,"Al-Hadid","الحديد","The Iron",29,"Madinah","Named after iron, sent down with great strength; urges spending in Allah's cause."],[58,"Al-Mujadila","المجادلة","The Pleading Woman",22,"Madinah","Opens with Allah hearing the woman who pleaded with the Prophet ﷺ about her husband."],[59,"Al-Hashr","الحشر","The Gathering",24,"Madinah","Speaks of the exile of the Banu Nadir; ends with many of Allah's beautiful names."],[60,"Al-Mumtahanah","الممتحنة","The Woman Tested",13,"Madinah","About loyalties, and testing the faith of women who migrated to Madinah."],[61,"As-Saff","الصف","The Ranks",14,"Madinah","Praises those who strive in ranks like a solid structure; Isa's glad tidings of Ahmad."],[62,"Al-Jumu'ah","الجمعة","Friday",11,"Madinah","Commands the believers to hasten to the Friday prayer."],[63,"Al-Munafiqun","المنافقون","The Hypocrites",11,"Madinah","Exposes the hypocrites of Madinah and their claims."],[64,"At-Taghabun","التغابن","Mutual Loss and Gain",18,"Madinah","Describes the Day when people's gains and losses are revealed."],[65,"At-Talaq","الطلاق","The Divorce",12,"Madinah","Sets out the rules of divorce and promises a way out to those who fear Allah."],[66,"At-Tahrim","التحريم","The Prohibition",12,"Madinah","About an event in the Prophet's household; gives examples of righteous and unrighteous women."],[67,"Al-Mulk","الملك","The Sovereignty",30,"Makkah","Praises Allah's dominion; the Prophet ﷺ described it as a surah that intercedes for its reciter."],[68,"Al-Qalam","القلم","The Pen",52,"Makkah","Opens with an oath by the pen; praises the Prophet's great character and tells of the owners of the garden."],[69,"Al-Haqqah","الحاقة","The Inevitable Reality",52,"Makkah","Describes the Day of Judgement and the fate of past nations."],[70,"Al-Ma'arij","المعارج","The Ascending Stairways",44,"Makkah","Describes the angels ascending to Allah and the qualities of the patient worshipper."],[71,"Nuh","نوح","Noah",28,"Makkah","Nuh's long call to his people, by night and day, openly and in private."],[72,"Al-Jinn","الجن","The Jinn",28,"Makkah","Tells of a group of jinn who heard the Quran and believed."],[73,"Al-Muzzammil","المزمل","The Enwrapped One",20,"Makkah","An early surah calling the Prophet ﷺ to night prayer and slow, measured recitation (tartil)."],[74,"Al-Muddaththir","المدثر","The Cloaked One",56,"Makkah","Among the earliest revelations, commanding the Prophet ﷺ to rise and warn."],[75,"Al-Qiyamah","القيامة","The Resurrection",40,"Makkah","Affirms the resurrection; tells the Prophet ﷺ not to hurry his tongue with the revelation."],[76,"Al-Insan","الانسان","Man",31,"Madinah","Describes the creation of man and the rewards of the righteous who feed the needy."],[77,"Al-Mursalat","المرسلات","Those Sent Forth",50,"Makkah","Repeats 'Woe that Day to the deniers' while describing the Day of Judgement."],[78,"An-Naba","النبإ","The Great News",40,"Makkah","Opens Juz 'Amma; answers those who questioned the great news of the resurrection."],[79,"An-Nazi'at","النازعات","Those Who Pull Out",46,"Makkah","Opens with angels taking souls; tells of Musa and Pharaoh."],[80,"'Abasa","عبس","He Frowned",42,"Makkah","Revealed when the Prophet ﷺ turned from a blind man, Abdullah ibn Umm Maktum, to address Quraysh leaders."],[81,"At-Takwir","التكوير","The Folding Up",29,"Makkah","Describes the sun folded up and other events of the Last Day."],[82,"Al-Infitar","الإنفطار","The Cleaving",19,"Makkah","Describes the sky splitting apart and the angels who record deeds."],[83,"Al-Mutaffifin","المطففين","The Defrauders",36,"Makkah","Warns those who cheat in weights and measures."],[84,"Al-Inshiqaq","الإنشقاق","The Splitting Open",25,"Makkah","Describes the sky splitting and people receiving their records."],[85,"Al-Buruj","البروج","The Constellations",22,"Makkah","Tells of the People of the Ditch, who persecuted believers."],[86,"At-Tariq","الطارق","The Night-Comer",17,"Makkah","Opens with an oath by the piercing star; affirms that every soul has a guardian."],[87,"Al-A'la","الأعلى","The Most High",19,"Makkah","Glorifies the Most High; the Prophet ﷺ often recited it in the Friday and Eid prayers."],[88,"Al-Ghashiyah","الغاشية","The Overwhelming",26,"Makkah","Describes the Overwhelming Event and invites reflection on camels, sky and mountains."],[89,"Al-Fajr","الفجر","The Dawn",30,"Makkah","Opens with oaths by the dawn and ten nights; ends with the soul at peace."],[90,"Al-Balad","البلد","The City",20,"Makkah","Swears by Makkah; describes the steep path of freeing slaves and feeding the hungry."],[91,"Ash-Shams","الشمس","The Sun",15,"Makkah","Contains a series of oaths; success belongs to whoever purifies the soul. Tells of Thamud and the she-camel."],[92,"Al-Layl","الليل","The Night",21,"Makkah","Contrasts the generous, God-fearing person with the miser."],[93,"Ad-Duha","الضحى","The Morning Brightness",11,"Makkah","Revealed after a pause in revelation to reassure the Prophet ﷺ that his Lord had not forsaken him."],[94,"Ash-Sharh","الشرح","The Opening Up",8,"Makkah","Reassures the Prophet ﷺ: with hardship comes ease."],[95,"At-Tin","التين","The Fig",8,"Makkah","Swears by the fig, the olive and Makkah; man was created in the best form."],[96,"Al-'Alaq","العلق","The Clinging Clot",19,"Makkah","Its first five verses were the very first revelation, in the Cave of Hira: 'Read in the name of your Lord'."],[97,"Al-Qadr","القدر","The Power",5,"Makkah","About Laylat al-Qadr, the night the Quran was sent down, better than a thousand months."],[98,"Al-Bayyinah","البينة","The Clear Proof",8,"Madinah","Describes the clear proof brought by the Messenger and the best of creation."],[99,"Az-Zalzalah","الزلزلة","The Earthquake",8,"Madinah","The earth will report what was done on it; every atom's weight of good or evil will be seen."],[100,"Al-'Adiyat","العاديات","The Chargers",11,"Makkah","Swears by charging war-horses; man is ungrateful to his Lord."],[101,"Al-Qari'ah","القارعة","The Striking Calamity",11,"Makkah","Describes the Day when people are like scattered moths and deeds are weighed."],[102,"At-Takathur","التكاثر","The Rivalry in Increase",8,"Makkah","Warns that competing for more distracts people until they reach the graves."],[103,"Al-'Asr","العصر","The Time",3,"Makkah","In three verses: mankind is in loss, except those who believe, do good, and urge truth and patience."],[104,"Al-Humazah","الهمزة","The Slanderer",9,"Makkah","Warns the backbiter who hoards wealth."],[105,"Al-Fil","الفيل","The Elephant",5,"Makkah","Tells of Abrahah's army with elephants destroyed while marching on the Ka'bah, in the year the Prophet ﷺ was born."],[106,"Quraysh","قريش","Quraysh",4,"Makkah","Reminds Quraysh of their safe trade journeys and calls them to worship the Lord of the Ka'bah."],[107,"Al-Ma'un","الماعون","Small Kindnesses",7,"Makkah","Condemns those who neglect orphans, prayer and small acts of help."],[108,"Al-Kawthar","الكوثر","Abundance",3,"Makkah","The shortest surah, giving the Prophet ﷺ al-Kawthar, a river in Paradise."],[109,"Al-Kafirun","الكافرون","The Disbelievers",6,"Makkah","Declares 'To you your religion and to me mine' when Quraysh proposed a compromise in worship."],[110,"An-Nasr","النصر","The Help",3,"Madinah","Foretells the conquest of Makkah and people entering Islam in crowds; understood as a sign of the Prophet's approaching death."],[111,"Al-Masad","المسد","The Palm Fibre",5,"Makkah","About Abu Lahab, the Prophet's uncle and fierce opponent, and his wife."],[112,"Al-Ikhlas","الإخلاص","Sincerity",4,"Makkah","The pure statement of Allah's oneness; the Prophet ﷺ said it equals a third of the Quran."],[113,"Al-Falaq","الفلق","The Daybreak",5,"Makkah","Seeking refuge with the Lord of daybreak from external evils; one of the two surahs of protection."],[114,"An-Nas","الناس","Mankind",6,"Makkah","Seeking refuge with the Lord of mankind from the whispering of Satan; the last surah of the Quran."]]</script>
-<script src="js/app.js?v=20261225125638"></script>
+<script src="js/app.js?v=20261226162059"></script>
 <script>
 /* update check: compares this page's version with the live copy on the server */
 (function(){
@@ -2036,12 +2069,12 @@ if (typeof module !== "undefined") module.exports = { tokInit, encode, setIndex,
   if(!MINE||location.protocol==="file:")return;
   let hiddenAt=0,shown=false,checking=false;
   const busy=()=>{const st=(document.getElementById("micState")||{}).textContent||"";
-    return /Recording|Preparing|Waiting|Checking/.test(st)||[...document.querySelectorAll("audio")].some(a=>!a.paused)};
+    return /Listening|Preparing|Waiting|Checking/.test(st)||[...document.querySelectorAll("audio")].some(a=>!a.paused)};
   function banner(){if(shown)return;shown=true;const d=document.createElement("div");d.id="upd";d.setAttribute("role","status");
     d.innerHTML='<span>✨ A new version is available</span><span><button id="updGo">Reload</button><button class="x" id="updX" aria-label="Later">✕</button></span>';
     document.body.appendChild(d);d.querySelector("#updGo").onclick=()=>location.reload();d.querySelector("#updX").onclick=()=>d.remove()}
   async function check(auto){if(checking)return;checking=true;
-    try{const r=await fetch("/index.html?v="+Date.now(),{cache:"no-store",headers:{Range:"bytes=0-4095"}});if(!r.ok)return;
+    try{const r=await fetch("/index.html?v="+Date.now(),{quiet:1,cache:"no-store",headers:{Range:"bytes=0-4095"}});if(!r.ok)return;
       const m=(await r.text()).match(/<meta name="app-version" content="([^"]*)">/);
       if(m&&m[1]!==MINE){if(auto&&!busy())location.reload();else banner()}}catch(e){}finally{checking=false}}
   document.addEventListener("visibilitychange",()=>{if(document.hidden){hiddenAt=Date.now();return}

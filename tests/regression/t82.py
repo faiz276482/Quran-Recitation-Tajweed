@@ -3,7 +3,7 @@ import os,tempfile
 EXE=os.environ.get("CHROME_EXE") or None   # None = Playwright's own Chromium
 INIT="window.__sh=null;navigator.share=async d=>{window.__sh=d};"
 def tail(pg,art,n=480):
-    pg.evaluate('window.__sh=null');art.locator('[data-hshare]').click();pg.wait_for_timeout(400)
+    pg.evaluate('window.__sh=null');art.locator('[data-hshare]').click();pg.locator('#csSheet [data-shgo]').click();pg.wait_for_timeout(400)
     t=pg.evaluate('window.__sh&&window.__sh.text');return t[-n:].split('\n\n— via')[0]
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE);pg=b.new_page(viewport={'width':390,'height':844});errs=[]

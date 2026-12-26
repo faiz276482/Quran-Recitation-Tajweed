@@ -3,7 +3,7 @@ import os, re
 EXE=os.environ.get("CHROME_EXE") or None   # None = Playwright's own Chromium
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 U="http://localhost:8099/"
-# ✨ Smart hadith search (find a hadith by its meaning). Downloads the search model from Hugging Face (~135 MB) the first time,
+# ✨ Smart hadith search (find a hadith by its meaning). Downloads the search model from Hugging Face (~165 MB) the first time,
 # so it needs internet and takes a while. Checks: English / Urdu / Arabic queries find the expected hadith, results are normal
 # hadith cards, "Show 10 more", results survive a re-render (bookmark), and the offline note when a result's chapter isn't saved.
 def run(pg,q):
@@ -15,10 +15,10 @@ def run(pg,q):
 def has(lines,k,labels): return any(re.search(r"(^|[ .·])"+re.escape(x)+r"($|[ ·—])",l) for l in lines[:k] for x in labels)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":844},service_workers="block"); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
-    pg.goto(U+"#hadith"); pg.wait_for_selector(".hsslink a[href='#hadith-search']")
+    pg.goto(U+"#hadith"); pg.wait_for_selector("a.hsslink[href='#hadith-search']")
     ok(pg.query_selector("#hssQ") is None,"the library page only links to smart search (no search box there)")
-    pg.click(".hsslink a"); pg.wait_for_selector("#hssQ")
-    ok(pg.evaluate("location.hash")=="#hadith-search" and "Find a hadith by its meaning" in pg.inner_text("#hdBody h1"),"✨ smart search opens on its own page")
+    pg.click("a.hsslink"); pg.wait_for_selector("#hssQ")
+    ok(pg.evaluate("location.hash")=="#hadith-search" and "Search hadith" in pg.inner_text("#hdBody h1"),"✨ smart search opens on its own page")
     pg.click("#hdBody .back"); pg.wait_for_selector(".hsslink"); ok(pg.evaluate("location.hash")=="#hadith","← Hadith library goes back")
     pg.goto(U+"#hadith-search"); pg.wait_for_selector("#hssQ")
     ok("note" and "Hugging Face" in pg.inner_text("#hssSt"),"first-use note names the download")
@@ -111,7 +111,7 @@ with sync_playwright() as p:
         ok(len(pg.query_selector_all("#hssR > details.hssalso .hssalsoB .hd"))>=1 and re.search("Ṣaḥīḥ|Ḍaʿīf|Ḥasan|ṣaḥīḥ|ḍaʿīf|ḥasan",pg.inner_text("#hssR > details.hssalso .hssalsoB .hd")) is not None,"📚 also in opens each copy as its own full card with its grading")
     # 🕘 history
     n=pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')||'[]').length")
-    ok(n>=5 and "Search history ("+str(n)+")" in pg.inner_text("#hssH summary"),"🕘 searches are saved in the history ("+str(n)+")")
+    ok(n>=5 and str(n)+" saved" in pg.inner_text("#hssH summary"),"🕘 searches are saved in the history ("+str(n)+")")
     pg.click("#hssH summary"); first=pg.inner_text("#hssH [data-hh='0']")
     pg.click("#hssH [data-hhx='0']"); pg.wait_for_timeout(200)
     ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==n-1 and pg.query_selector("#hssH[open]") is not None,"✕ deletes one search (history stays open)")
@@ -121,7 +121,7 @@ with sync_playwright() as p:
     pg.fill("#hssQ",""); e0=pg.inner_text("#hssH [data-hh='0']"); nres=len(pg.query_selector_all("#hssR > .hssk")); pg.click("#hssH [data-hhe='0']"); pg.wait_for_timeout(300)
     ok(pg.input_value("#hssQ")==e0 and pg.evaluate("document.activeElement.id")=="hssQ" and "Edit your words" in pg.inner_text("#hssSt"),"✎ copies a history entry into the box to edit, without searching")
     pg.click("#hssHC"); pg.click("[data-ok]"); pg.wait_for_timeout(200)
-    ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==0 and "(0)" in pg.inner_text("#hssH summary"),"🗑 Clear history (after asking) deletes all")
+    ok(pg.evaluate("JSON.parse(localStorage.getItem('hss-hist')).length")==0 and "None yet" in pg.inner_text("#hssH summary"),"🗑 Clear history (after asking) deletes all")
     # Ignore narrator names
     pg.check("#hssStrict"); r=run(pg,"Abu Huraira reported the strong man is not the good wrestler")
     ok(pg.evaluate("localStorage.getItem('hss-strict')")=="true" and "Ignoring narrator names" in pg.inner_text("#hssSt") and has(r,3,["Bukhari 6114","Muslim 6643","Muslim 2609"]),"🔍 Ignore narrator names: on, saved, strong-man hadith in the top 3 "+str([x[:40] for x in r[:3]]))

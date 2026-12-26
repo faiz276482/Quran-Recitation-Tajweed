@@ -1,0 +1,44 @@
+/* DUʿĀʾ: home tiles, the list of a section, its swipe cards, one duʿāʾ (.nzdk), the guides */
+.dunow .pwbar{display:block;height:8px;margin:8px 0 4px;background:color-mix(in srgb,var(--accInk) 28%,transparent)}.dunow .pwbar i{display:block;height:100%;padding:0;background:var(--accInk)}
+.dgrid{gap:10px;margin-top:0}.dcard{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:10px;align-content:center;min-height:66px;padding:9px 10px;border-radius:22px;border-color:var(--line);}
+.dcard .dem{position:static;transform:none;grid-row:1/3;grid-column:1;align-self:center;width:42px;height:42px;font-size:22px;background:var(--tint)}.dcard b{grid-column:2;grid-row:1;align-self:end;max-width:none;font-size:16px;line-height:1.2}.dcard small{grid-column:2;grid-row:2;font-size:14px;font-weight:400;color:var(--mute)}.dstar{left:auto;right:8px;top:4px}.dstar svg{width:16px;height:16px}
+.dhead{padding:0 4px;margin:0 0 10px}.dhead p{margin:0;color:var(--mute);font-size:15px}
+.lkic.dsfav,.dfav{color:var(--acc)}
+.dlist{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:0 0 96px}.dlist>li{border-bottom:1px solid var(--line)}.dlist>li:last-child{border-bottom:0}.dlist>li>a,.dlist summary{min-height:60px;padding:8px 6px 8px 14px}.dlist b{font-weight:600;line-height:1.35}
+.dlist .dn,.pil .dn{width:38px;height:38px;background:var(--tint);color:var(--acc);font-size:15px}.dlist li.ok .dn{background:var(--acc);color:transparent;position:relative}.dlist li.ok .dn::after{content:"";position:absolute;width:15px;height:8px;margin-top:-5px;border:solid var(--accInk);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.dx{flex:none;font-size:14px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}.dfav{flex:none}
+/* cards */
+.rail{display:flex;gap:8px;margin:-14px -16px 0;padding:16px 18px 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 18px;background:light-dark(#d9d5c8,#0b0c0b);border:0;border-radius:0;height:calc(100dvh - var(--rt,136px) - var(--rb,0px));min-height:340px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail>li{flex:0 0 min(360px,100%);scroll-snap-align:center;border:0;min-width:0}.rail>li>details{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow:hidden}.rail>li>details::details-content{display:flex;flex-direction:column;flex:1;min-height:0}
+.rail>li>details>summary{flex:none;pointer-events:none;align-items:flex-start;padding:14px 10px 4px 18px;min-height:0}.rail>li>details>summary .dfav{pointer-events:auto;margin-top:-4px}.rail .dn,.rail .dx{display:none}.rail>li>details>summary b{display:block;font-size:18px;font-weight:700;line-height:1.3}
+.duat{display:none;font-size:14px;color:var(--mute)}.rail .duat{display:block}
+.rail .dbody{flex:1;min-height:0;overflow-y:auto;padding:0 18px 18px;overscroll-behavior-y:contain}.rail .dbody>.nzdk{border:0;padding:0;margin:0;background:none;display:flex;flex-direction:column;min-height:100%}.rail .dbody>.nzdk>.nzcw{margin-top:auto}
+.dsec.rail.focusing>li.now>details{box-shadow:0 0 0 2px var(--acc)}body:has(.rail) .pagefoot{display:none!important}body:has(.rail) .wrap{padding-bottom:0}body:has(.rail) :is(#totop,#tobot,#sk){display:none!important}
+/* one duʿāʾ */
+.nzdk{border-radius:22px}.nzdk .acacts{margin:0 -10px 8px}.nzdk .hdplay{gap:8px;margin:4px 0 8px}.nzdk .hdplay .bm{border:1px solid var(--edge);border-radius:999px;background:var(--card);padding:0 14px;min-height:42px;font-size:14.5px}.nzdk .hdplay .bm.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
+.nzen{border-top:1px solid var(--line);padding-top:10px}.nzcnt{display:block;text-align:center;box-sizing:border-box;line-height:24px;padding:16px 12px;width:100%;min-height:56px;margin:10px 0 0;border:0;border-radius:999px;background:var(--acc);color:var(--accInk);font-size:17px;font-weight:700;text-decoration:none}.nzcnt.done{background:var(--tint);color:var(--acc)}.nzcnt.nzcl{min-height:48px;padding:11px 12px;background:var(--card);border:1px solid var(--edge);color:var(--acc);font-size:15px}
+/* guides: rows and chapters joined in one box (.lkset) */
+.lkset>.panel.pil{margin:0;border:0;border-radius:0;background:none;box-shadow:none}.lkset>.pil+.pil,.lkset>[data-owed]>.lkbox,.lkset>[data-owed]+.lkbox{border-top:1px solid var(--line)}
+.lkset>[data-owed]{display:block}.lkset>[data-owed]>.lkbox{border-width:1px 0 0;border-radius:0;margin:0}#gdEv{margin:0 0 4px}#gdEv .pilev{margin:0}.gdfoot{margin:12px 4px}
+.gvin{padding:16px;margin:0 0 12px}.gvin p{margin:0}.gvin b{font-size:18px}.gvin b+p{color:var(--mute);margin:4px 0 12px}.gvin .lksec{display:inline-flex;align-items:center;text-decoration:none}.gvtips{list-style:none;padding:0;margin:0 0 12px}.gvtips li{padding:12px 14px}.gvtips li+li{border-top:1px solid var(--line)}
+
+.panel.pil{padding:0;margin:10px 0;overflow:hidden}.pil>summary{min-height:62px;padding:8px 14px}.pil>summary b{font-weight:600;font-size:17px;line-height:1.3}.pilbody{padding:0 16px 14px}.pilbody h3{text-transform:none;letter-spacing:0;font-size:15px;color:var(--mute)}.pilwhat{font-size:16px}
+.dlinks .bm,.pil .dlinks .bm{display:inline-flex;align-items:center;border:1px solid var(--edge);border-radius:999px;background:var(--card);min-height:44px;padding:4px 16px}.vt.gtabs{display:flex}.vt.gtabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}.vt.gtabs a[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.rail .nzdk .acacts{border-top:0}.duinfo{display:grid;gap:10px;margin-top:-84px;padding-bottom:20px}
+#sk{top:150px}.rail [data-dq]>p:first-child{display:none}
+.lkhd+div>.rail{margin-top:-14px}
+.nzcw{display:flex;align-items:center;gap:10px;margin-top:10px}.nzcw .nzcnt{margin:0;flex:1}.nzcw .lkic{width:50px;height:50px;color:var(--mute)}
+.nzcnt b{font-weight:inherit}
+h2.lklab{font-family:inherit}
+.duhelp{padding:14px 16px;border:2px solid var(--acc);margin:0 0 12px}.duhelp p{margin:0}.duhelp p+p{margin-top:8px}.ducall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.ducall a{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:4px 8px}.ducall a:first-child{grid-column:1/-1}
+/* the bottom bar of swipe cards: Before · where you are (or the counter) · Next */
+body:has(.rlbar){--rb:calc(var(--bh) + 14px + var(--nl,0px) + env(safe-area-inset-bottom))}
+.rlbar{display:flex;align-items:center;gap:8px;height:var(--rb);box-sizing:border-box;margin:0 -16px;padding:0 16px calc(14px + var(--nl,0px) + env(safe-area-inset-bottom));background:light-dark(#d9d5c8,#0b0c0b)}
+.rlbar>*{box-sizing:border-box;flex:none;width:var(--bw);height:var(--bh);min-height:0;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shade);color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:13px;font-weight:600;line-height:1.2;text-decoration:none}.rlbar>:disabled{opacity:.45}.rlbar svg{width:21px;height:21px}
+.rlbar>.rlmid{flex:1;width:auto;min-width:0;position:relative;overflow:hidden;border:2px solid var(--acc);border-radius:999px;color:var(--ink);gap:2px;touch-action:manipulation}.rlmid>i{position:absolute;left:0;top:0;bottom:0;background:var(--tint);transition:width .18s ease-out}.rlmid>:not(i){position:relative}.rlmid>b,.rlb{font-size:21px;white-space:nowrap;line-height:1;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}.rlmid small{font-size:13px;line-height:1.1;white-space:nowrap}
+.rlcnt>i{width:calc(var(--v)*100%)}.rlcnt .rlb{font-size:22px}.rlbar>.rlcnt.done{background:var(--tint)}.rail :is(.nzcw,.nzcl){display:none}
+body:has(.rlbar) #floatP{bottom:calc(var(--rb) + 2px)}body:has(.rlbar) .rbpill{bottom:calc(var(--rb) - var(--bh))}body:has(.rbpill) .rlbar{padding-left:calc(24px + var(--bw))}
+.rail{list-style:none}#duaView .ramban{background:var(--acc);border-color:var(--acc);color:var(--accInk)}#duaView .ramban small{color:inherit;opacity:.9}#duaView .ramban .rbn{background:none;color:inherit;font-size:38px}
+/* hadith on cards */
+.hdrail>li>.dbody{height:100%;box-sizing:border-box;padding:0;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow-y:auto}.hdrail .hd{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding-bottom:28px}.hdrail .hdtop{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:14px 18px 6px;margin-top:-14px}.hdrail .hdmiss{margin:14px 18px 0}
+.hdend{padding:40px 18px 18px;text-align:center}.hdend>b{font-size:20px}.hdend .hdpn{flex-direction:column}

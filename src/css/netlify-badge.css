@@ -7,4 +7,5 @@ html.nl .tsbsh>button[data-tsb="close"]:last-child{bottom:0}
 html.nl :is(.musfabs,.dfbar,#upd,.ntask,#devp){bottom:calc(var(--nl) + 4px + env(safe-area-inset-bottom))!important}
 html.nl #totop{bottom:calc(136px + env(safe-area-inset-bottom))}html.nl #tobot{bottom:calc(190px + env(safe-area-inset-bottom))}html.nl #sk{bottom:252px}
 /* the “← Back to …” pills stay on the left, beside the badge */
-html.nl :is(.rbpill,.dret){max-width:calc(100vw - 206px);white-space:normal;font-size:13px;line-height:1.2;padding:7px 14px;text-align:left}
+html.nl .rbpill{max-width:calc(100vw - 206px)}html.nl .dret{max-width:calc(100vw - 206px);white-space:normal;font-size:13px;line-height:1.2;padding:7px 14px;text-align:left}
+html.nl{--rdb:calc(var(--nl) + env(safe-area-inset-bottom))}

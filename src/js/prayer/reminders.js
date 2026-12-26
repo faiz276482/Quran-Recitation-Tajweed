@@ -3,7 +3,7 @@
    (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
    lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
 const NT={t:[],pool:null,items:[]};
-const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",rvOn:0,rv:"20:00",snd:""};
+const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",rvOn:0,rv:"20:00",plOn:1,snd:""};
 const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
 const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
 function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
@@ -19,7 +19,7 @@ function ntPick(dn){const P=store.get("nt-pick")||{};
   return P[dn]}
 async function ntAyah(n){let t,s,a,b;
   if(ntCfg().ayS==="famous"){const F=FAMOUS[n%FAMOUS.length];t=F[0];s=F[1];a=F[2];b=F[3]}else{[s,a]=ntPick(n).ay;b=a;t=SURAHS[s-1][1]+" "+s+":"+a}
-  await loadSurah(s);const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
+  await loadSurah(s,{quiet:1});const k=Math.min(b,a+2),T=TEXTS[s];let ar="",en="";
   for(let i=a;i<=k;i++){ar+=T[i-1].ar+" ﴿"+toAr(i)+"﴾ ";en+=((TR.en[s]||[])[i-1]||T[i-1].en||"")+" "}
   return {title:"📖 Āyah of the day — "+t,body:ar.trim()+"\n"+en.trim().slice(0,220)+"\n— "+SURAHS[s-1][1]+" "+s+":"+a+(b>a?"–"+b:""),url:"#surah-"+s+"-"+a}}
 function ntDuaPool(){if(NT.pool)return NT.pool;const seen=new Set(),p=[];
@@ -34,6 +34,7 @@ async function ntPlan(){const C=ntCfg(),out=[],now=Date.now();
       for(const [k,nm] of NT_PR){if(k==="sunrise"?!C.sr:!C.pr[k])continue;const at=+t[k]-C.lead*6e4,tm=nzT(t[k]);
         out.push({key:k+dn,at,late:12e5,title:(k==="sunrise"?"☀️ Sunrise":"🕌 "+nm)+(C.lead?" in "+C.lead+" min":k==="sunrise"?" now":" time"),body:(k==="sunrise"?"Sunrise":nm)+" at "+tm,url:"#namaz"})}}}catch(e){}}
   for(const off of [0,1]){const dn=ntDayNum(off);
+    if(C.plOn){try{out.push(...await dpNote(off))}catch(e){}}
     if(C.ayOn){try{out.push(Object.assign({key:"ay"+dn,at:ntAt(C.ay,off),late:216e5},await ntAyah(dn)))}catch(e){}}
     if(C.duOn){try{const d=ntDua(dn);if(d)out.push(Object.assign({key:"du"+dn,at:ntAt(C.du,off),late:216e5},d))}catch(e){}}
     if(C.rvOn){const d=rvNote(off);if(d)out.push(Object.assign({key:"rv"+dn,at:ntAt(C.rv,off),late:216e5},d))}
@@ -58,29 +59,27 @@ async function ntEnable(){if(!ntSupported())return false;let p=Notification.perm
   if(p!=="granted")return false;const C=ntCfg();C.on=true;store.set("nt-cfg",C);ntArm();return true}
 function ntDisable(){ntSndStop();const C=ntCfg();C.on=false;store.set("nt-cfg",C);NT.t.forEach(clearTimeout);NT.t=[];try{caches.delete("nt-v1")}catch(e){}
   navigator.serviceWorker.ready.then(r=>r.getNotifications({includeTriggered:true}).then(l=>l.forEach(n=>n.close()))).catch(()=>{})}
-function ntCardHTML(){if(!ntSupported())return `<div class="panel small">🔔 This browser can’t show notifications.</div>`;
-  const C=ntCfg(),perm=Notification.permission,on=C.on&&perm==="granted",ck=v=>v?" checked":"",dis=on?"":" disabled";
-  const st=perm==="denied"?"blocked — allow notifications for this app in your browser or phone settings":on?"on":"off";
-  return `<details class="panel ntc" id="ntCard"${NT.open?" open":""}><summary><b>🔔 Reminders</b> <span class="small">(${st})</span></summary>
-   <p class="small">Opt-in. Nothing is sent to a server — your phone shows the notifications itself. Choose only what you want.</p>
-   ${perm==="denied"?"":`<button class="bm" id="ntOn">${on?"Turn reminders off":"Turn on reminders (asks permission)"}</button>`}
-   <div class="nth">Prayer times${nzPlace()?"":" — set your place under Times first"}</div>
-   ${NT_PR.filter(x=>x[0]!=="sunrise").map(([k,nm])=>`<label class="ntr"><input type="checkbox" data-ntp="${k}"${ck(C.pr[k])}${dis}> ${nm}</label>`).join("")}
-   <label class="ntr"><input type="checkbox" data-ntp="sr"${ck(C.sr)}${dis}> Sunrise</label>
-   <label class="ntr">Remind me<select id="ntLead"${dis}>${[0,5,10,15].map(m=>`<option value="${m}"${C.lead===m?" selected":""}>${m?m+" min before":"at the time"}</option>`).join("")}</select></label>
+/* the reminders, a sheet (Namaz → Reminders) */
+function ntSheet(){csOpen("Reminders",`<div id="ntCard">${ntCardHTML()}</div>`);ntBind()}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-ntopen]"))ntSheet()});
+function ntCardHTML(){if(!ntSupported())return `<p>This browser can’t show notifications.</p>`;
+  const C=ntCfg(),perm=Notification.permission,on=C.on&&perm==="granted",ck=v=>v?" checked":"",dis=on?"":" disabled",
+    row=(k,t,s,v,time)=>`<label class="ntr"><span><b>${t}</b>${s?`<small>${s}</small>`:""}</span>${time||""}<input type="checkbox" data-ntp="${k}"${ck(v)}${dis}></label>`,at=(id,v)=>`<input type="time" id="${id}" value="${v}" aria-label="Time"${dis}>`;
+  return `<p class="small">Nothing is sent to a server: your phone shows them itself. Choose only what you want.</p>
+   ${perm==="denied"?`<p class="nzgq">Notifications are blocked. Allow them for this app in your browser or phone settings.</p>`:`<button type="button" class="${on?"lksec":"lkgo"} lkfull" id="ntOn">${on?"Turn reminders off":"Turn on reminders"}</button>`}
+   <p class="lklab">Prayer times${nzPlace()?"":" (set your place first)"}</p>
+   <div class="lkbox">${NT_PR.filter(x=>x[0]!=="sunrise").map(([k,nm])=>row(k,nm,"",C.pr[k])).join("")}${row("sr","Sunrise","",C.sr)}
+   <label class="ntr"><span><b>Remind me</b></span><select id="ntLead"${dis}>${[0,5,10,15].map(m=>`<option value="${m}"${C.lead===m?" selected":""}>${m?m+" min before":"at the time"}</option>`).join("")}</select></label></div>
    ${ntSndHTML(C,dis)}
-   <div class="nth">Every day</div>
-   <label class="ntr"><input type="checkbox" data-ntp="ayOn"${ck(C.ayOn)}${dis}> Āyah of the day <input type="time" id="ntAy" value="${C.ay}"${dis}></label>
-   <label class="ntr"><input type="checkbox" data-ntp="duOn"${ck(C.duOn)}${dis}> Duʿāʾ of the day <input type="time" id="ntDu" value="${C.du}"${dis}></label>
-   <label class="ntr"><input type="checkbox" data-ntp="khOn"${ck(C.khOn)}${dis}> Khatm reading (<a href="#khatm">needs a plan</a>) <input type="time" id="ntKh" value="${C.kh}"${dis}></label>
-   <label class="ntr"><input type="checkbox" data-ntp="rvOn"${ck(C.rvOn)}${dis}> Hifz revision (<a href="#hifz-plan">needs a plan</a>) <input type="time" id="ntRv" value="${C.rv}"${dis}></label>
-   <label class="ntr">Which āyah<select id="ntAyS"${dis}><option value="random"${C.ayS!=="famous"?" selected":""}>Random, from the whole Qurʾān</option><option value="famous"${C.ayS==="famous"?" selected":""}>A famous āyah</option></select></label>
+   <p class="lklab">Every day</p>
+   <div class="lkbox">${row("ayOn","Āyah of the day","",C.ayOn,at("ntAy",C.ay))}${row("duOn","Duʿāʾ of the day","",C.duOn,at("ntDu",C.du))}${row("khOn","Khatm reading",`<a href="#khatm">Needs a plan</a>`,C.khOn,at("ntKh",C.kh))}${row("rvOn","Hifz revision",`<a href="#hifz-plan">Needs a plan</a>`,C.rvOn,at("ntRv",C.rv))}${row("plOn","Planner tasks",`The ones you set a reminder for in the <a href="#planner">planner</a>`,C.plOn)}
+   <label class="ntr"><span><b>Which āyah?</b></span><select id="ntAyS"${dis}><option value="random"${C.ayS!=="famous"?" selected":""}>Any āyah</option><option value="famous"${C.ayS==="famous"?" selected":""}>A famous one</option></select></label></div>
    <p class="small">Picked at random once a day. The duʿāʾ is drawn from the app’s authentic morning, evening, istighfār, Qurʾānic and īmān duʿāʾ, with its reference; the Arabic of both is copied from the app’s data.</p>
-   <button class="bm" id="ntTest"${dis}>Send a test notification</button>
-   <p class="small"><b>Please note:</b> a web app cannot wake itself at an exact time once it is fully closed. Reminders are most reliable while the app is open or was used recently; on Android, installing the app lets Chrome check in the background every few hours, and anything due is shown when you open the app.</p></details>`}
+   <button type="button" class="lksec lkfull" id="ntTest"${dis}>Send a test</button>
+   <p class="nzgq small">A web app cannot wake itself at an exact time once it is fully closed. Reminders are surest while the app is open or was used a short time ago. On Android, installing the app lets Chrome check in the background every few hours, and anything due is shown when you open the app.</p>`}
 function ntBind(){const card=$("ntCard");if(!card)return;
-  const redraw=()=>{const o=card.open;NT.open=o;card.outerHTML=ntCardHTML();ntBind()};
-  const on=$("ntOn");if(on)on.onclick=async()=>{if(ntCfg().on&&ntOK()){ntDisable();redraw();return}NT.open=true;const ok=await ntEnable();redraw()};
+  const redraw=()=>{if(!card.isConnected)return;const s=card.closest(".cs"),y=s.scrollTop;card.innerHTML=ntCardHTML();ntBind();s.scrollTop=y;if(location.hash==="#namaz")renderNamaz()};
+  const on=$("ntOn");if(on)on.onclick=async()=>{if(ntCfg().on&&ntOK()){ntDisable();redraw();return}await ntEnable();redraw()};
   card.querySelectorAll("[data-ntp]").forEach(c=>c.onchange=()=>{const C=ntCfg(),k=c.dataset.ntp;if(k in C.pr)C.pr[k]=c.checked?1:0;else C[k]=c.checked?1:0;store.set("nt-cfg",C);ntArm()});
   ntSndBind(card,redraw);
   const AS=$("ntAyS");if(AS)AS.onchange=()=>{const C=ntCfg();C.ayS=AS.value;store.set("nt-cfg",C);ntArm()};
@@ -88,11 +87,9 @@ function ntBind(){const card=$("ntCard");if(!card)return;
   for(const [id,k] of [["ntAy","ay"],["ntDu","du"],["ntKh","kh"],["ntRv","rv"]]){const e=$(id);if(e)e.onchange=()=>{const C=ntCfg();C[k]=e.value||C[k];store.set("nt-cfg",C);ntArm()}}
   const T=$("ntTest");if(T)T.onclick=()=>ntShow({key:"nt-test",at:Date.now(),title:"🔔 Reminders are working",body:"This is a test notification from Quran Tajweed Reader.",url:"#namaz"}).catch(()=>{})}
 /* once, in the installed app, after a place is set: ask — then let the user pick what to receive */
-function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".ntask"))return;
-  store.set("nt-ask",1);const d=document.createElement("div");d.className="ntask";
-  d.innerHTML=`<b>🔔 Reminders?</b><span class="small">Prayer times, sunrise, an āyah and a duʿāʾ of the day — only the ones you choose. They stay on your phone; no account.</span><div><button class="bm" id="ntAskY">Choose…</button><button class="bm" id="ntAskN">Not now</button></div>`;
-  document.body.appendChild(d);$("ntAskN").onclick=()=>d.remove();
-  $("ntAskY").onclick=async()=>{d.remove();NT.open=true;if(await ntEnable()){location.hash="#namaz"}}}catch(e){}}
+function ntAsk(){try{if(!isPWA()||!ntSupported()||Notification.permission!=="default"||store.get("nt-ask")||!nzPlace()||document.querySelector(".pop,.shd[open]"))return;
+  store.set("nt-ask",1);const d=csOpen("Shall I remind you?",`<div class="lkbox sacard">Prayer times, sunrise, an āyah and a duʿāʾ of the day, your khatm. Only the ones you choose. Your phone shows them by itself; nothing is sent to a server.</div><div class="lkpair"><button type="button" class="lksec" id="ntAskN" data-csx>No, thank you</button><button type="button" class="lkgo" id="ntAskY">Yes, choose</button></div><p class="small">You are asked only this once. You find it later in Namaz, Reminders.</p>`);d.classList.add("ask");
+  $("ntAskY").onclick=async()=>{d.remove();if(await ntEnable())ntSheet()}}catch(e){}}
 /* — Adhan sound (opt-in). One sound is kept on the phone (Cache `adhan-v1`): picked from the online list (downloaded when chosen) or the
    user's own audio file. It plays through the page only while the app is open when a prayer reminder is due — a web notification cannot carry a sound. — */
 const NT_SND=[["aaqib","Call to prayer — Aaqib Azeez","https://upload.wikimedia.org/wikipedia/commons/7/7d/The_Adhan_-_Muslim_Call_to_Prayer_-_Aaqib_Azeez.mp3","audio/mpeg",1.4,"Atcovi","CC0"],["madinah","Prophet’s Mosque, Madīnah — ejaz215","https://upload.wikimedia.org/wikipedia/commons/7/7c/33937_ejaz215_call-to-prayer-from-the-prophet-s-mo.ogg","audio/ogg; codecs=vorbis",3,"ejaz215 (via Freesound)","CC BY 3.0"],["jarih","Adhan — Jarih","https://upload.wikimedia.org/wikipedia/commons/1/16/Adhan_wiki.oga","audio/ogg; codecs=vorbis",0.2,"Jarih","CC BY-SA 3.0"],["isaac","Call to prayer — Isaacayodele32","https://upload.wikimedia.org/wikipedia/commons/6/68/Call_to_prayer.ogg","audio/ogg; codecs=vorbis",0.6,"Isaacayodele32","CC BY-SA 4.0"]];   /* id, label, url, mime, MB, author, licence — all CC0 / CC BY / CC BY-SA files on Wikimedia Commons */
@@ -121,10 +118,10 @@ async function ntSndPaint(msg){const st=$("ntSndSt");if(!st)return;const C=ntCfg
   ldSay(st,msg||(m?"Saved on this phone: "+m.name+" ("+ntSndSize(m.size)+") — plays without internet."+(m.cr?" Credit: "+m.cr+" (Wikimedia Commons).":""):C.snd?"":"No sound saved."));
   const pv=$("ntSndPv"),rm=$("ntSndRm");if(pv)pv.hidden=!m;if(rm)rm.hidden=!m}
 function ntSndHTML(C,dis){const m=ntSndMeta(),sel=C.snd||"";
-  return `<div class="nth">Adhan sound</div>
-   <label class="ntr">Sound<select id="ntSnd"${dis}><option value=""${sel?"":" selected"}>Off — notification only</option>${ntSndList().map(x=>`<option value="w:${x[0]}"${sel==="w:"+x[0]?" selected":""}>${x[1]} (${x[4]} MB, ${x[6]})</option>`).join("")}<option value="c"${sel==="c"?" selected":""}>My own audio file…</option></select></label>
+  return `<p class="lklab">Adhan sound</p>
+   <div class="lkbox"><label class="ntr"><span><b>Sound</b></span><select id="ntSnd"${dis}><option value=""${sel?"":" selected"}>Off — notification only</option>${ntSndList().map(x=>`<option value="w:${x[0]}"${sel==="w:"+x[0]?" selected":""}>${x[1]} (${x[4]} MB, ${x[6]})</option>`).join("")}<option value="c"${sel==="c"?" selected":""}>My own audio file…</option></select></label></div>
    <input type="file" id="ntSndF" accept="audio/*" hidden>
-   <div class="ntr"><button class="bm" id="ntSndPv" hidden>▶ Play</button><button class="bm" id="ntSndRm" hidden>Remove from phone</button><button class="bm" id="ntSndPick" ${sel==="c"?"":"hidden"}>Choose a file…</button></div>
+   <div class="ntb"><button class="bm" id="ntSndPv" hidden>▶ Play</button><button class="bm" id="ntSndRm" hidden>Remove from phone</button><button class="bm" id="ntSndPick" ${sel==="c"?"":"hidden"}>Choose a file…</button></div>
    <div class="small" id="ntSndSt"></div>
    <p class="small">Choosing an adhan downloads it once and keeps it on your phone. It plays only when a prayer reminder (“at the time”) comes while the app is open — a web notification cannot carry its own sound, so when the app is closed the notification uses your phone’s normal sound. The online adhans are freely licensed recordings from Wikimedia Commons (CC0, CC BY or CC BY-SA; credits under Sources &amp; credits).</p>`}
 function ntSndBind(card,redraw){const S=$("ntSnd"),F=$("ntSndF");if(!S)return;ntSndPaint();

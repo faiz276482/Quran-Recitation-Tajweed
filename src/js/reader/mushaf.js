@@ -10,24 +10,25 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
   if(i!=null&&i>=0){const k=P.findIndex(x=>i>=x[1]&&i<=x[2]);if(k>=0)MUS.pg=k}
   if(MUS.pg<0||MUS.pg>=P.length)MUS.pg=0;const [no,a,b]=P[MUS.pg],S=SURAHS[SUR-1],ipk=SCRIPT==="ipk"&&IPK[SUR]?" ipk":"",ns=nextSurah(1),ps=nextSurah(-1);
   const st=MUS.sel>=a&&MUS.sel<=b?MUS.sel:a;
-  v.innerHTML=`<div class="musbar"><button class="pri" id="musPlay">${fullOn?"■ Stop":"▶ Play from āyah "+(st+1)}</button><button class="bm" data-qchip></button></div>
-   <div class="musacts"><button class="bm" id="musBm" aria-pressed="false">🔖 Bookmark page</button><button class="bm" id="musSh">📤 Share page</button></div>
-   ${COLOURS?musLegend():""}
+  v.innerHTML=`<div class="musacts"><button type="button" id="musBm" aria-pressed="false"></button><button type="button" id="musSh">${icn("share",18)} Share page</button><button type="button" id="musCol">🎨 ${COLOURS?"Colours":"Signs"}</button></div>
+   <div class="musbar"><button type="button" id="musAb">${icn("info")}<b>About</b></button><button type="button" class="pri" id="musPlay">${musPlayT(st)}</button><button type="button" id="musRe">${icn("mic")}<b>Recite</b></button></div>
    <div class="musbook" id="musBook"></div>
    <div id="musKh"></div>
    <div class="musnav"><button data-mp="1"${MUS.pg>=P.length-1&&!ns?" disabled":""}>${MUS.pg>=P.length-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1} / ${P.length}<br>āyāt ${a+1}–${b+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button></div>
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
-/* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&used.add(x[1])));
-  const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
+/* the big button: Play, and under it from where and by whom; ■ Stop while it plays (owner's drawing, 2026-12-26) */
+function musPlayT(i){return fullOn?`<span>${icn("stop")} Stop</span>`:`<span>${icn("play")} Play</span><small>from āyah ${i+1} · ${escH(musQari())}</small>`}
+function musQari(){const o=$("rec").selectedOptions[0];return o?o.textContent.replace(/\s*\(.*\)/,"").replace(/^Mishary /,""):""}
+/* the colours, stop signs and other marks used in the open sūrah */
+function musLegend(){const used=new Set(),N=new Set();AY.forEach((a,i)=>{segsOf(i).forEach(x=>x[1]&&x[1]!=="w"&&used.add(x[1]));signNotes(i).forEach(x=>N.add(x))});
+  csOpen("Tajweed colours and signs",(COLOURS?`<p class="lklab">Colours</p><div class="lkbox muslgk">${tjKey(used)}</div>`:"")+(N.size?`<p class="lklab">Stop signs and marks</p><div class="lkbox tjn"><ul class="notes">${liHTML([...N])}</ul></div>`:"")+`<p class="small">What this sūrah uses. The letter rules of one āyah: tap the āyah → More → Tajweed.</p>`)}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;
-  const pb=$("musPlay");if(pb&&!fullOn)pb.textContent="▶ Play from āyah "+((MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a)+1);
-  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.textContent=(on?"★ Page "+no+" saved":"🔖 Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
-  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");
-  const sh=$("musSh");if(sh)sh.textContent="📤 Share page "+no}
+  const pb=$("musPlay");if(pb&&!fullOn)pb.innerHTML=musPlayT(MUS.sel>=a&&MUS.sel<=P[last][2]?MUS.sel:a);
+  const bm=$("musBm"),on=musBmHas(no);if(bm){bm.innerHTML=bmk(on,"Page "+no);bm.setAttribute("aria-label",on?"Page "+no+" is bookmarked, tap to remove":"Bookmark page "+no);bm.setAttribute("aria-pressed",on);bm.classList.toggle("on",on)}
+  const kh=$("musKh");if(kh)kh.innerHTML=khBtn(gid(SUR,P[last][2]+1),`✓ Read up to here · end of page ${P[last][0]} (āyah ${P[last][2]+1})`,"khline");}
 /* 🔖 muṣḥaf page bookmarks: localStorage mus-bm = [{p: page of the muṣḥaf, s: surah, a: its first āyah on that page, t}] — listed in
    Home → Bookmarks; a link #page-P opens the Muṣḥaf view on that page (also used for 📤 Share page) */
 function musBms(){const v=store.get("mus-bm");return Array.isArray(v)?v:[]}
@@ -48,11 +49,11 @@ function musPageHTML(k){const P=musPages(),[no,a,b]=P[k],S=SURAHS[SUR-1],ipk=SCR
 /* page turns: StPageFlip (page-flip 2.0.7 by Nodlik, MIT; static/lib, loaded on first use, then kept offline by the service worker)
    draws a real page curl from the corner that follows the finger. It reads left-to-right, so the pages are given in REVERSE order:
    dragging from the left edge to the right (swipe right) turns to the NEXT muṣḥaf page, and an open spread shows the later page on the
-   LEFT, as in a printed muṣḥaf. Settings → Page turn: Two pages (an open spread, default) or One page. Without the library (first visit
+   LEFT, as in a printed muṣḥaf. Settings → Page turn: One page (default: owner, 2026-12-26) or Two pages (an open spread). Without the library (first visit
    offline) the page is shown plainly and the buttons still turn it. */
 const MUSLIB="/lib/page-flip-2.0.7.js";let musLibP=null,MPF=null;
 function musLib(){return musLibP||(musLibP=new Promise((res,rej)=>{if(window.St&&window.St.PageFlip)return res(window.St);const s=document.createElement("script");s.src=MUSLIB;s.onload=()=>window.St?res(window.St):rej();s.onerror=()=>{musLibP=null;rej()};document.head.append(s)}))}
-function musTurnMode(){return store.get("mus-turn")==="one"?"one":"spread"}
+function musTurnMode(){return store.get("mus-turn")==="spread"?"spread":"one"}
 const musReduce=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* TWO PAGES keeps ONE page in focus at full size; the other page of the open spread is out of view. Moving to the other page of the
    same spread slides across; going beyond it folds the leaf: the view zooms out to show both pages while the leaf turns (following the
@@ -168,19 +169,21 @@ function musMark(i){const v=$("musView");if(!v)return;
     if(!MPF){MUS.pg=k;renderMus()}else if(k===MUS.pg+1&&!document.hidden)musGo(1);   /* hidden: no page animation runs, so turn at once */
     else{MPF.pf.turnToPage(musLi(k,P.length));MUS.pg=k;if(MPF.two){MZ.s=1;MZ.side=musSide(k);MZ.tx=musTx(1,MZ.side);musApplyZ()}musChrome()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
-  const b=$("musPlay");if(b)b.textContent=fullOn&&i>=0?"■ Stop":"▶ Play from āyah "+((MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1])+1);
+  const b=$("musPlay");if(b)b.innerHTML=musPlayT(MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1]);
   const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
-$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
+$("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}if(e.target.closest("#musCol")){musLegend();return}if(e.target.closest("#musAb")){$("intro").open=true;return}
+  if(e.target.closest("#musRe")){const P=musPages()[MUS.pg];if(fullOn)stopFull();cur=MUS.sel>=0?MUS.sel:P?P[1]:cur;fullIdx=-1;setView("full");hzVis(false);hzEnter();return}
+  if(e.target.closest("#musX")){MUS.sel=-1;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));musMark(-1);musFab();return}if(e.target.closest("#musMo")){ayMore(MUS.sel);return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
   if(e.target.closest("#musPlay,#musFab")){if(fullOn){stopFull();return}const P=musPages(),last=P[musLastVis()]||P[MUS.pg];const i=MUS.sel>=0&&MUS.sel<=last[2]&&MUS.sel>=P[MUS.pg][1]?MUS.sel:P[MUS.pg][1];
     MUS.sel=-1;document.querySelectorAll("#musView .ma.sel").forEach(x=>x.classList.remove("sel"));musFab();
-    fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").textContent="■ Stop";return}
+    fullOn=true;$("musView").classList.toggle("foc",musFocus());playAyah(i,true,true);$("musPlay").innerHTML=musPlayT(i);return}
   if(e.target.closest("#musMean")){musMean(MUS.sel);return}
   const a=e.target.closest(".ma");if(a&&!fullOn){const i=+a.dataset.i;MUS.sel=MUS.sel===i?-1:i;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));if(MUS.sel>=0)a.classList.add("sel");musMark(-1);musFab()}});
 /* floating ▶ while an āyah is selected, so it can be played from deep in a long page without scrolling up */
 function musFab(){let f=$("musFabs");const on=view==="mus"&&MUS.sel>=0&&!fullOn;
   if(!on){if(f)f.remove();return}
   if(!f){f=document.createElement("div");f.id="musFabs";f.className="musfabs";$("musView").append(f)}
-  f.innerHTML=`<button id="musFab">▶ Play from āyah ${MUS.sel+1}</button><button id="musMean">📖 Meaning</button>${khBtn(gid(SUR,MUS.sel+1),"✓ Read up to here")}`}
+  f.innerHTML=`<div class="musft"><b>${escH(SURAHS[SUR-1][1])} ${SUR}:${MUS.sel+1}</b><button type="button" id="musX" aria-label="Close">✕</button></div><div class="acacts"><button type="button" id="musFab">${icn("play")}Play from here</button><button type="button" id="musMean">${icn("book")}Meaning</button>${khBtn(gid(SUR,MUS.sel+1),icn("check")+"Read up to here")}<button type="button" id="musMo">${icn("more")}More</button></div>`}
 /* 📖 Meaning (owner, 2026-12-25): the tapped āyah in Āyah by āyah (translation, notes, tafsīr); the “← Back to Muṣḥaf” pill or the phone's Back
    returns to that very āyah. The saved view stays Muṣḥaf. */
 function musMean(i){const s=SUR,to="#surah-"+s+"-"+(i+1);let from=location.hash;if(from===to){from="#surah-"+s;history.replaceState(null,"",from)}

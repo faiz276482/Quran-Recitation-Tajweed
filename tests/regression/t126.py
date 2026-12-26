@@ -15,13 +15,13 @@ with sync_playwright() as p:
     ok("Start a khatm plan" in g.inner_text("#khBox") and "Continue" not in g.inner_text("#khBox"),"new visitor: only “Start a khatm plan”")
     # continue reading
     g.goto(U+"#surah-18-10"); g.wait_for_timeout(1500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(1500); ok(not ls(g,"last-read"),"a quick look is not saved")
-    g.evaluate("location.hash='#surah-36-3'"); g.wait_for_timeout(1500); g.click("#nextA"); g.wait_for_timeout(6500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(500); ok("36:4 · page 440" in g.inner_text("#khBox"),"after a while the place is on home: "+g.inner_text("#khBox .khgo").replace("\n"," "))
-    g.click("#khBox .khgo"); g.wait_for_timeout(900); ok(g.inner_text("#num")=="4" and "surah-36-4" in g.url,"tap goes back to 36:4")
+    g.evaluate("location.hash='#surah-36-3'"); g.wait_for_timeout(1500); g.click("#nextA"); g.wait_for_timeout(6500); g.evaluate("location.hash='#home'"); g.wait_for_timeout(500); ok("36:4 · page 440" in g.inner_text("#khBox"),"after a while the place is on home: "+g.inner_text("#khBox .lkr").replace("\n"," "))
+    g.click("#khBox .lkr"); g.wait_for_timeout(900); ok(g.inner_text("#num")=="4" and "surah-36-4" in g.url,"tap goes back to 36:4")
     ok(g.locator("[data-khg]").count()==0,"no “Read up to here” without a plan")
     for v,i in (("mus","27"),("full","70")):
         g.click(f"#vt [data-v={v}]"); g.wait_for_timeout(1500)
         g.evaluate(f"location.hash='#surah-36-{i}'"); g.wait_for_timeout(6500); L=ls(g,"last-read"); ok(L["s"]==36 and (L["a"]==13 if v=="mus" else abs(L["a"]-70)<=1),f"{v}: place saved {L['s']}:{L['a']}")
-        g.evaluate("location.hash='#home'"); g.wait_for_timeout(400); g.click("#khBox .khgo"); g.wait_for_timeout(1500)
+        g.evaluate("location.hash='#home'"); g.wait_for_timeout(400); g.click("#khBox .lkr"); g.wait_for_timeout(1500)
         ok(g.evaluate("view")==v if v=="x" else g.is_visible("#musView" if v=="mus" else "#fa69"),f"{v}: opens again in the same view")
     # form
     g.click("#vt [data-v=ayah]"); g.evaluate("location.hash='#khatm'"); g.wait_for_timeout(400); t=g.inner_text("#khSum"); ok("30 days" in t and "20 pages" in t,"one month by default: "+t)
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     ok(ls(g,"view")=="mus","the Muṣḥaf stays the chosen view")
     g.click("#musMean"); g.wait_for_timeout(1000); g.click("#vt [data-v=mus]"); g.wait_for_timeout(1500); ok(not g.query_selector("#rbPill"),"choosing the Muṣḥaf tab removes the pill")
     # big jump
-    g.evaluate("location.hash='#surah-36-1'"); g.wait_for_timeout(2500); g.click("#musKh button"); g.wait_for_timeout(200); ok("Count all of it" in g.inner_text("#csSheet"),"a big jump asks first"); g.click("#csSheet .csx"); ok(ls(g,"khatm")["g"]==27,"…and changes nothing when closed")
+    g.evaluate("location.hash='#surah-36-1'"); g.wait_for_timeout(2500); g.click("#musKh button"); g.wait_for_timeout(200); ok("Count all of it" in g.inner_text("#csSheet"),"a big jump asks first"); g.click("#csSheet .row2 [data-csx]"); ok(ls(g,"khatm")["g"]==27,"…and changes nothing when closed")
     # missed days are shared; date passed
     day(g,"2027-01-14"); t=g.inner_text("#khBody"); ok("behind the first plan" in t and "20 days left" in t,"10 days later: behind, 20 days left"); L=g.inner_text("#khToday p"); ok("of 30" in L or "of 31" in L,"bigger part: "+L)
     g.evaluate("location.hash='#home'"); g.wait_for_timeout(300); g.screenshot(path="/tmp/kh-home.png"); day(g,"2027-01-14"); g.screenshot(path="/tmp/kh-page.png",full_page=True)
@@ -64,8 +64,8 @@ with sync_playwright() as p:
     # Ramaḍān plan with a place
     g=ctx("2027-01-04"); g.evaluate("localStorage.setItem('nz-place',JSON.stringify({name:'Kolkata',lat:22.57,lon:88.36,tz:'Asia/Kolkata'}))"); g.reload(); g.wait_for_timeout(800); g.evaluate("location.hash='#khatm'"); g.wait_for_timeout(300); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); g.click("#khStart"); K=ls(g,"khatm"); ok("29 days" in t and K["st"][:7]=="2027-02" and "Starts" in g.inner_text("#khToday"),f"Ramaḍān: {K['st']} → {K['end']}")
     day(g,K["st"]); ok("ages 1–21" in g.inner_text("#khToday"),"it starts on 1 Ramaḍān")
-    day(g,"2027-03-07"); g.click(".khend [data-khe]"); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); ok("2028" in t,"too late this year → next Ramaḍān: "+t[:60])
+    day(g,"2027-03-07"); g.click("#khBody [data-khe]"); g.click("[data-khk=ram]"); t=g.inner_text("#khSum"); ok("2028" in t,"too late this year → next Ramaḍān: "+t[:60])
     # reminder text; storage; settings row
     n=g.evaluate("[khNote(0),khNote(1)]"); ok(n[0] and "page" in n[0]["body"] and n[0]["url"]=="#khatm","reminder names today’s part: "+n[0]["body"]); ok(g.evaluate("!ntCfg().khOn"),"reminder is off at first")
-    g.evaluate("location.hash='#storage'"); g.wait_for_timeout(1500); ok("Khatm plan" in g.inner_text("#toolView"),"Storage lists it on its own")
+    g.evaluate("location.hash='#storage'"); g.wait_for_timeout(1500); ok("Khatm plan" in g.text_content("#toolView"),"Storage lists it on its own")
     ok(not errs,f"no page errors {errs}")

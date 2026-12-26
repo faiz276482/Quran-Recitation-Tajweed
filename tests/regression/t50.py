@@ -19,6 +19,6 @@ with sync_playwright() as p:
     c.screenshot(path=os.path.join(tempfile.gettempdir(),"fix1.png"))
     # share text carries AI marker
     pg.evaluate("() => { window.__sh=''; navigator.share = async d => { window.__sh = d.text||'' }; }")
-    c.locator("[data-hshare]").click(); pg.wait_for_timeout(600)
+    c.locator("[data-hshare]").click();pg.locator("#csSheet [data-shgo]").click(); pg.wait_for_timeout(600)
     sh=pg.evaluate("window.__sh") or ""; print(repr(sh[-700:])); ok("AI" in sh and ("🤖" in sh),"share text carries AI warning (AI block open)")
     print("errors",errs)

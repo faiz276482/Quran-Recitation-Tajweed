@@ -15,10 +15,12 @@ function nzPut(k,v){const S=nzSet();S[k]=v;store.set("nz-set",S)}
 /* the ONE pop-up over the page (settings sheet, Share, What's new, Customize home, “Continue reciting?”). close = what closes it, besides a tap
    outside and Esc (Esc closes only the top one). Its box gets its look from #id / cls in the styles; a new one with the same id replaces the old. */
 function popUp(id,label,html,{cls="",close}={}){const old=$(id);if(old)old.remove();const el=document.createElement("div");el.id=id;el.className=("pop "+cls).trim();
-  el.setAttribute("role","dialog");el.setAttribute("aria-label",label);el.innerHTML=html;document.body.appendChild(el);
+  el.setAttribute("role","dialog");el.setAttribute("aria-label",label);el.innerHTML=html;document.body.appendChild(el);if(id!=="pickSheet")selWatch(el);
   el.addEventListener("click",e=>{if(e.target===el||close&&e.target.closest(close))el.remove()});
   const esc=e=>{if(!el.isConnected)removeEventListener("keydown",esc);else if(e.key==="Escape"&&[...document.querySelectorAll(".pop")].pop()===el){el.remove();removeEventListener("keydown",esc)}};addEventListener("keydown",esc);return el}
 /* search pages opened in a new tab: the words must be Arabic for Dorar */
+/* small work for a moment when the phone has nothing else to do */
+function whenIdle(f){return window.requestIdleCallback?requestIdleCallback(f,{timeout:300}):setTimeout(f,30)}
 function dorarURL(q){return "https://dorar.net/hadith/search?q="+encodeURIComponent(q)}
 function googleURL(q){return "https://www.google.com/search?q="+encodeURIComponent(q)}
 /* bring something into view and tint it for a moment */

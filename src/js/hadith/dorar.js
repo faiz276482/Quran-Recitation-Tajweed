@@ -48,9 +48,8 @@ async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
   out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
-  catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). <button class="drRetry">Retry</button></p><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
-function dorarBox(q,editable){return `<div class="panel drbox"><b>Dorar — al-Durar as-Saniyyah</b>
-  <p class="small" style="margin:4px 0 6px">The verdicts (ḥukm) of the hadith scholars on narrations matching these words, from dorar.net. Results are matched by wording, so check the text is the same hadith.</p>
-  <div class="row2"><input class="drQ" dir="rtl" lang="ar" value="${escH(q)}" aria-label="Arabic words to search"${editable?' placeholder="اكتب كلمات من الحديث"':""}><button class="drGo">Search</button></div>
-  <label class="small drlab"><input type="checkbox" class="drOnly"> Only al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</label>
+  catch(e){out.innerHTML=`<p class="small">Couldn’t reach Dorar (it may be busy or blocking this connection). </p><div class="row2"><button type="button" class="lkgo drRetry">Try again</button><a class="lksec" href="${dorarURL(q)}" target="_blank" rel="noopener">Open dorar.net ↗</a></div><p class="small" style="opacity:.7">Details: ${escH(DORAR_LOG.join(" · "))}</p>`}}
+function dorarBox(q,editable){return `<div class="drbox"><p class="small">Searches dorar.net with Arabic words and shows what the scholars said. Results are matched by wording, so check that it is the same hadith.</p>
+  <textarea class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to search"${editable?' placeholder="اكتب كلمات من الحديث"':""}>${escH(q)}</textarea><button type="button" class="lkgo lkfull drGo">${icn("search",18)} Search Dorar</button>
+  <div class="lkbox cset"><label class="csr"><span>Only the scholars we follow<small>al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir, and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</small></span><input type="checkbox" class="lksw drOnly"></label></div>
   <div class="drOut"></div></div>`}

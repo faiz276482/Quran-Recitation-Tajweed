@@ -2,6 +2,33 @@
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
 const RELEASES=[
+ {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look for the whole app",i:[
+  "Every page has a clean new look, in light and dark: bigger text, colour icons, simple rows, and the settings behind one ⚙ at the top.",
+  "Home: a green prayer card tells you the next prayer. 📍 Set your place from Home. Switch things on or off, or move them.",
+  "☀️🌙 Light or dark: a sun and moon switch in the Home ⚙ changes the whole app. Until you touch it, the app follows your phone.",
+  "Quran: the main buttons are now at the bottom of the reader. ⋯ beside a sūrah plays it, saves it or adds it to a collection.",
+  "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
+  "Hadith: one hadith on a card. Swipe, or use Before and Next at the bottom; tap the middle to go to a number.",
+  "Quran: in Āyah by āyah, swipe left and right to go from one āyah to the next. On all swipe cards the open one stands out, the others are smaller and faded.",
+  "Duʿāʾ: swipe from one duʿāʾ to the next, with a counter at the bottom of every one. Morning and evening adhkār remember what you have said, and start again for the next time.",
+  "Reciting from memory has new screens: a wave while it listens, each word appears when it was heard, and after the check it is green, yellow or red. You see what to do next at the bottom. If many words come out wrong, the app offers a surer check of the same recording.",
+  "Muṣḥaf: one page at a time is now the default (two pages is in its ⚙), and pages open faster.",
+  "Namaz: learn the prayer in 20 cards, one step at a time, or choose a step.",
+  "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
+  "Reciting in Full sūrah: how it checks and ✕ Exit stay at the top of the screen. The āyah you are reading stays in sight and stands out; the others are faded.",
+  "Tajweed: stop signs and letter notes are easy to find. ⋯ More → “Tajweed in this āyah”, or “Colours” above a Muṣḥaf page. Every sign of the IndoPak script now has its meaning.",
+  "Fixed: “Loading surah…” kept flickering when the installed app was opened for the first time. Saving for offline is now silent; “Use offline” on Home shows how far it is.",
+  "Fixed: in the IndoPak script about 3,000 āyāt had a wrong note “Saktah: pause on this word”. Now only the eight places that have the sign show it.",
+  "Fixed: in al-Baqarah 2:245 and al-Aʿrāf 7:69 the coloured text showed one extra small sīn after a word and called it a pause. It is gone.",
+  "Tajweed notes: every āyah now names all its rules (before, at most five; about 1,360 āyāt have more now). Wrong notes and colours corrected in 3:13, 3:155, 3:166, 5:27, 8:41, 8:44, 34:16 and 75:27.",
+  "Settings, questions, notes, scholars’ notes, sharing, Zakat amounts, backup and more now open as clear sheets. Hadith has its own text size in ⚙.",
+  "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
+  "Mosque Finder: the reward for adding a missing masjid or a correct jamāʿat time, with the hadith.",
+  "“A learning aid, not a teacher” is folded; open it and the app remembers that.",
+  "Tasbīḥ: a new “Big circle” counter in ⚙. Hifz, khatm, planner, Zakat, Mosque Finder, calendars and Storage are easier to read.",
+  "Bookmarks: one sign everywhere (it was a star in some places), and buttons to show only Quran, hadith, duʿāʾ, pages or notes.",
+  "“A learning aid, not a teacher” links to the teachers page, with Al-Bayaan Academy recommended there."]},
+ {v:"13.0.0",d:"2026-12-25",pr:49,t:"🗓️ Deen & Duniya planner",i:["New on the home screen: Deen & Duniya. Plan your day around the five prayers: put any task, like “Go to office” or “Read a book”, after Fajr, after Dhuhr and so on. As the prayer times move through the year, the tasks move with them.","A long task, like office, stops for each prayer and goes on after it. If a clock time falls on a prayer, the app offers to put the task after it.","Repeat a task every day, on some days, monthly or yearly (also by the Hijri date). Change or skip a single day.","Choose your masjid in ⚙ and the day follows its jamāʿat times. Your khatm and hifz parts show by themselves.","Month: Hijri and English dates together, and one tap for the Monday and Thursday fasts, the white days and charity.","🪙 Zakat dates: each kind of wealth has its own date. If you paid zakat six months ago and then inherited money, the inheritance gets its own Hijri year from the day you received it, or you can choose to pay it early with the rest. Savings, gold, trade goods, animals and harvest too, each with the ruling and its source.","Tasbīḥ counter: a search box in the dhikr list (English, Urdu, Arabic, or typed like “subhanallah”).","🌱 While you add a task, the app suggests the sunnah of that time: tahajjud, Ḍuḥā, witr, morning and evening adhkār, al-Mulk before sleep, al-Kahf on Friday. It also tells you when tomorrow is a sunnah fast. Each one shows its hadith with the grading and what the Salafi scholars say; where they differ, it says so. You can switch the suggestions off in ⚙.","Not finished yesterday? The app asks: move to today, I did it, or let it go.","🔔 Reminders for any task, and 📅 Add to Google Calendar (or a calendar file for any other calendar app). The app cannot change your calendar, so when you delete or change a task that you sent there, it reminds you to do the same in the calendar."]},
  {v:"12.1.1",d:"2026-12-25",pr:48,t:"Another missing masjid added",i:["Mosque Finder: Masjid-e-Umar Farooq (1 Tanti Bagan Road, Kolkata) was missing from the list and is now in it."]},
  {v:"12.1.0",d:"2026-12-25",pr:46,t:"Any minutes for Maghrib, and a missing masjid added",i:["Mosque Finder → Jamāʿat times: for Maghrib you can now choose “Other minutes” and type how many minutes after sunset (0 to 30). It also shows what clock time that is today.","Mosque Finder: Bado Jame Masjid (Tanti Bagh, Kolkata) was missing from the list and is now in it. If yours is missing, tap “Suggest a missing masjid”."]},
  {v:"12.0.1",d:"2026-12-25",pr:45,t:"Hadith search: better order and better Roman Urdu",i:["Hadith search: when your words stand together in a hadith, word for word, it no longer stays below much weaker results.","Roman Urdu: everyday words are read correctly now: wo, usne, uske, usko, maine, zakat, sood, gussa, gareeb and more.","Roman Urdu: small spelling slips are understood, like “nijaad” for najaat or “jhooth” for jhoot. The app tells you when it corrected a word (“nijaad” read as نجات), and one tap switches to the other reading.","The Quran search reads Roman Urdu the same way."]},
@@ -123,11 +150,11 @@ const APP_V=RELEASES[0].v;
 function relCmp(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++)if(x[i]!==y[i])return x[i]-y[i];return 0}
 function relKind(r,i){const n=RELEASES[i+1];if(!n)return "";const a=r.v.split("."),b=n.v.split(".");return a[0]!==b[0]?"Major":a[1]!==b[1]?"Feature":"Fix"}
 /* a big sheet over the home screen (What's new, Customize home): title, Done button (#done), closes on Done, outside tap or Esc */
-function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
+function hmSheet(id,label,title,done,html){return popUp(id,label,`<div class="hmbox"><div class="hmhd"><b>${title}</b><button type="button" class="lkgo" id="${done}">Done</button></div>${html}</div>`,{cls:"hmsheet",close:"#"+done})}
 function relOpen(){const seen=store.get("rel-seen");
   hmSheet("relSheet","What’s new","📣 What’s new","relDone",`
-   <p class="small rlhow">Version ${APP_V} · newest first. Numbers go X.Y.Z: X = a new change in how the app looks or works, Y = smaller new features, Z = bug fixes.</p>
-   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<section class="rlv${nw||(!seen&&i===0)?" new":""}"><h3>v${r.v}${i===0?` <span class="rltg">Latest</span>`:nw?` <span class="rltg">New</span>`:""}${k?` <span class="rlk">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></section>`}).join("")}`);
+   <p class="small rlhow">Version ${APP_V} · newest first. Tap a version to read it. X.Y.Z: X = a change in how the app looks or works, Y = small new features, Z = fixes.</p>
+   ${RELEASES.map((r,i)=>{const nw=seen&&relCmp(r.v,seen)>0,k=relKind(r,i);return `<details class="rlv${nw||(!seen&&i===0)?" new":""}"${nw||i===0?" open":""}><summary><h3>v${r.v}${i===0?` <span class="lktag on">Latest</span>`:nw?` <span class="lktag on">New</span>`:""}${k?` <span class="lktag">${k}</span>`:""} <small>${new Date(r.d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</small></h3><p>${escH(r.t)}</p></summary><ul>${r.i.map(x=>`<li>${escH(x)}</li>`).join("")}</ul></details>`}).join("")}`);
   store.set("rel-seen",APP_V);relChip()}
 function relChip(){const b=$("hmVer");if(!b)return;$("hmVerN").textContent=APP_V;b.classList.toggle("new",store.get("rel-seen")!==APP_V)}
 /* first launch of a new release: open the board once. A brand-new visitor (only start-up keys) is not shown the history. */
@@ -136,10 +163,9 @@ function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.w
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
 $("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
-function hmOpen(){const sh=hmSheet("hmSheet","Customize home","Customize home","hmDone",`<div class="hmloc"><span id="hmLocT"></span><button type="button" id="hmLoc">📍 Fetch</button></div><p class="small hmn" id="hmLocMsg" aria-live="polite"></p><button type="button" class="hmtl" id="hmTiles">↕ Drag items on the home screen</button><p class="small hmn" style="margin:0 2px 6px">Drag ⠿ or use ▲▼ to reorder · untick to hide</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW" style="margin-top:4px"></ul><button type="button" id="hmReset">Reset to default</button>`);
-  hmFill(hmCfg());$("hmLocT").textContent=hmLocText();
-  sh.addEventListener("click",e=>{const t=e.target;
-    if(t.id==="hmLoc"){homeLocate();return}
+function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone",`${thSwitch()}<div class="hmloc"><span class="lki">${icn("pin")}</span><span id="hmLocT"></span><button type="button" class="lksec" data-place>Change</button></div><button type="button" class="lkgo" id="hmTiles">${icn("grip",18,3)} Move things on the Home screen</button><p class="hmn">Or do it here: hold the dots and drag, or use the arrows. Switch off what you do not need.</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW"></ul><button type="button" id="hmReset">Back to the first layout</button>`);
+  hmFill(hmCfg());thBind(sh);$("hmLocT").innerHTML=hmLocHTML();
+  sh.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;   /* an icon inside the button may be what was tapped */
     if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;
     if(t.classList.contains("hmu")&&li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);hmSave()}

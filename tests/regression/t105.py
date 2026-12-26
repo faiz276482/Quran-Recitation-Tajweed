@@ -18,6 +18,7 @@ def sheet(pg,label):
     pg.click("#csSheet [data-mv]:has-text('%s')"%label); pg.wait_for_timeout(300)
 BI=["001001"]
 def ay(s,n): return ["%03d%03d"%(s,i) for i in range(1,n+1)]
+def act(pg,row,k): pg.click(row+" >> [data-cmo] >> nth=0"); pg.wait_for_timeout(200); pg.click(f"#csSheet [data-ca={k}]")
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE); ctx=b.new_context(viewport={"width":390,"height":2400}); ctx.route(lambda u:not u.startswith(U),lambda r:r.fulfill(status=200,body=WAV,content_type="audio/wav",headers={"access-control-allow-origin":"*"}) if "everyayah" in r.request.url else r.abort()); pg=ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
     pg.add_init_script(STUB)
@@ -40,57 +41,57 @@ with sync_playwright() as p:
     pg.fill("#saQ","103"); pg.wait_for_timeout(200)
     ok(pg.locator("#saList [data-sa='103']").count()>=1,"search by number")
     pg.fill("#saQ","zzzz"); pg.wait_for_timeout(200)
-    ok("No surah matches" in pg.inner_text("#saList"),"no match message")
+    ok("No sūrah matches" in pg.inner_text("#saList"),"no match message")
     pg.fill("#saQ","103"); pg.wait_for_timeout(200)
     # tapping a surah asks what to add: entire surah / āyah range / one āyah
     pg.click("#saList [data-sa='103']"); pg.wait_for_timeout(300)
-    ok(pg.is_visible("#saGo") and [pg.inner_text("[data-sm='%s']"%m) for m in ("all","range","one")]==["Entire surah","Āyah range","One āyah"],"tapping a surah offers entire surah / āyah range / one āyah")
-    ok(not pg.is_visible("#saFrom") and not pg.is_visible("#saOne"),"entire surah is the default (no number fields)")
+    ok([pg.locator("#csSheet [data-sg='%s']"%m).count() for m in ("all","range","one")]==[1,1,1],"tapping a surah offers the whole sūrah / a part / one āyah")
+    ok(pg.is_visible("#saFrom") and pg.is_visible("#saOne"),"the number fields stand there at once")
     ok(not pg.is_visible("#csSheet .csdone"),"no extra Done button while choosing (Add / Back are enough)")
-    pg.click("#saGo"); pg.wait_for_timeout(300)
+    pg.click("#csSheet [data-sg='all']"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("| 103x1") and "Added" in pg.inner_text("#saMsg"),"Add (entire surah) adds it (%s)"%shape(pg))
-    pg.fill("#saQ","103"); pg.click("#saList [data-sa='103']"); pg.click("#saGo"); pg.wait_for_timeout(200)
+    pg.fill("#saQ","103"); pg.click("#saList [data-sa='103']"); pg.click("#csSheet [data-sg='all']"); pg.wait_for_timeout(200)
     ok("already" in pg.inner_text("#saErr") and shape(pg).count("103x1")==1,"the whole surah is not added twice")
     pg.click("#saBack"); pg.wait_for_timeout(200)
-    pg.fill("#saQ","baqarah"); pg.click("#saList [data-sa='2']"); pg.click("[data-sm='one']"); pg.wait_for_timeout(200)
-    pg.fill("#saOne","300"); pg.click("#saGo"); ok("1 to 286" in pg.inner_text("#saErr"),"an āyah number past the end is refused")
-    pg.fill("#saOne","255"); pg.click("#saGo"); pg.wait_for_timeout(300)
+    pg.fill("#saQ","baqarah"); pg.click("#saList [data-sa='2']"); 
+    pg.fill("#saOne","300"); pg.click("#csSheet [data-sg='one']"); ok("1 to 286" in pg.inner_text("#saErr"),"an āyah number past the end is refused")
+    pg.fill("#saOne","255"); pg.click("#csSheet [data-sg='one']"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("| 103x1 | 2:255x1"),"One āyah adds 2:255 (%s)"%shape(pg))
-    pg.fill("#saQ","36"); pg.click("#saList [data-sa='36']"); pg.click("[data-sm='range']"); pg.wait_for_timeout(200)
+    pg.fill("#saQ","36"); pg.click("#saList [data-sa='36']"); 
     ok(pg.is_visible("#saFrom") and pg.is_visible("#saTo"),"Āyah range shows From and to")
-    pg.fill("#saFrom","5"); pg.fill("#saTo","2"); pg.click("#saGo"); ok("before" in pg.inner_text("#saErr"),"a range that ends before it starts is refused")
-    pg.fill("#saFrom",""); pg.fill("#saTo","9"); pg.click("#saGo"); ok("both" in pg.inner_text("#saErr").lower(),"both numbers are needed")
-    pg.fill("#saFrom","1"); pg.fill("#saTo","5"); pg.click("#saGo"); pg.wait_for_timeout(300)
+    pg.fill("#saFrom","5"); pg.fill("#saTo","2"); pg.click("#csSheet [data-sg='range']"); ok("before" in pg.inner_text("#saErr"),"a range that ends before it starts is refused")
+    pg.fill("#saFrom",""); pg.fill("#saTo","9"); pg.click("#csSheet [data-sg='range']"); ok("both" in pg.inner_text("#saErr").lower(),"both numbers are needed")
+    pg.fill("#saFrom","1"); pg.fill("#saTo","5"); pg.click("#csSheet [data-sg='range']"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("| 2:255x1 | 36:1-5x1"),"Āyah range adds 36:1–5 (%s)"%shape(pg))
-    pg.fill("#saQ","36"); pg.click("#saList [data-sa='36']"); pg.click("[data-sm='range']"); pg.fill("#saFrom","7"); pg.fill("#saTo","7"); pg.click("#saGo"); pg.wait_for_timeout(300)
+    pg.fill("#saQ","36"); pg.click("#saList [data-sa='36']");  pg.fill("#saFrom","7"); pg.fill("#saTo","7"); pg.click("#csSheet [data-sg='range']"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("| 36:1-5x1 | 36:7x1"),"a range of one āyah is stored as a single āyah (%s)"%shape(pg))
     pg.click("#csSheet .csdone"); pg.wait_for_timeout(200)
     ok(pg.locator("li.colrow[data-u]").count()==8,"the new items show in the list")
     ok("āyāt 1–5" in pg.inner_text("li.colrow:nth-child(7) .cnm") and "5 āyāt (range)" in pg.inner_text("li.colrow:nth-child(7) .cnm"),"the range row reads Ya-Sin · āyāt 1–5 · 5 āyāt (range)")
     for k in range(3,0,-1):
-        pg.click("li.colrow:nth-child(%d) [data-crm]"%(5+k)); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
-    pg.click("li.colrow:nth-child(5) [data-crm]"); pg.wait_for_timeout(300)
+        act(pg,"li.colrow:nth-child(%d)"%(5+k),"del"); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
+    act(pg,"li.colrow:nth-child(5)","del"); pg.wait_for_timeout(300)
     ok(pg.is_visible("#csSheet") and "Remove" in pg.inner_text("#csSheet"),"✕ on an item asks first")
     pg.click("#csSheet [data-csx].csdone,#csSheet button:has-text('Cancel')"); pg.wait_for_timeout(200)
     ok(pg.locator("li.colrow[data-u]").count()==5,"Cancel keeps the item")
-    pg.click("li.colrow:nth-child(5) [data-crm]"); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
+    act(pg,"li.colrow:nth-child(5)","del"); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
     ok(shape(pg)=="114x1 | 112x2 | 1x1 | 108x1","removed again")
 
     # --- create a group, name it
-    pg.click("#cgNew"); pg.wait_for_timeout(300)
+    pg.click("#cgNew"); pg.wait_for_timeout(300); pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
     ok(pg.locator("li.cgroup").count()==1 and "Empty group" in pg.inner_text("li.cgroup"),"＋ New group adds an empty group")
-    pg.fill("li.cgroup [data-gname]","Short"); pg.keyboard.press("Tab"); pg.wait_for_timeout(200)
+    act(pg,"li.cgroup","name"); pg.fill("#colRen","Short"); pg.click("#csSheet [data-cok]"); pg.wait_for_timeout(200)
     ok(shape(pg).endswith("[Short x1: ]"),"group name saved (%s)"%shape(pg))
 
     # --- move items into the group with ⇄ Group
-    pg.click("li.colrow[data-u='a'] [data-cmv]"); pg.wait_for_timeout(300); sheet(pg,"Short")
-    pg.click("li.colrow[data-u='b'] [data-cmv]"); pg.wait_for_timeout(300); sheet(pg,"Short")
+    act(pg,"li.colrow[data-u='a']","move"); pg.wait_for_timeout(300); sheet(pg,"Short")
+    act(pg,"li.colrow[data-u='b']","move"); pg.wait_for_timeout(300); sheet(pg,"Short")
     ok(shape(pg)=="1x1 | 108x1 | [Short x1: 114x1 112x2]","An-Nas and Al-Ikhlas moved into the group (%s)"%shape(pg))
     ok(pg.locator("li.cgroup .cgul li.colrow").count()==2,"group shows its 2 items")
     ok(pg.evaluate("JSON.parse(localStorage.getItem('collections'))[0].s.join()")=="1,108,112,114","surah list (c.s) still holds the grouped surahs")
 
     # --- times for the whole group
-    pg.click("li.cgroup > .cr2 [data-cr='+']"); pg.wait_for_timeout(200)
+    pg.click("li.cgroup > .cr1 [data-cr='+']"); pg.wait_for_timeout(200)
     ok(shape(pg).endswith("[Short x2: 114x1 112x2]"),"group repeats 2 times (%s)"%shape(pg))
 
     # --- play: the group twice (each item with Bismillāh and its own times), then the rest
@@ -98,11 +99,11 @@ with sync_playwright() as p:
     one=BI+ay(114,6)+BI+ay(112,4)*2
     ok(seq(pg)==ay(1,7)+BI+ay(108,3)+one*2,"plays Fātiḥah, 108, then the group twice (%d clips)"%len(seq(pg)))
     # --- ▶ on one item inside the group: from there, rest of that pass, next pass in full
-    clear(pg); pg.click("li.cgroup .cgul li.colrow[data-u='b'] [data-cplay]"); pg.wait_for_timeout(3000)
+    clear(pg); act(pg,"li.cgroup .cgul li.colrow[data-u='b']","play"); pg.wait_for_timeout(3000)
     exp=BI+ay(112,4)*2+one
     ok(seq(pg)==exp,"▶ inside the group starts there (%d clips)"%len(seq(pg)))
     # --- ▶ on the group itself plays the whole group only from its start
-    clear(pg); pg.evaluate("window.__END=700"); pg.click("li.cgroup > .cr1 [data-cplay]"); pg.wait_for_timeout(1000)
+    clear(pg); pg.evaluate("window.__END=700"); act(pg,"li.cgroup","play"); pg.wait_for_timeout(1000)
     ok("Short 1/2" in pg.inner_text("#fpLbl"),"player names the group and its pass (%s)"%pg.inner_text("#fpLbl"))
     ok(pg.evaluate("document.querySelector('li.cgroup').classList.contains('now')"),"playing group is marked")
     pg.click("#fpStop"); pg.evaluate("window.__END=15"); pg.wait_for_timeout(200)
@@ -131,23 +132,23 @@ with sync_playwright() as p:
     pg.reload(); pg.wait_for_timeout(1500)
     ok("[Short x2: 112x2 114x1]" in shape(pg),"drag result survives a reload")
     # a group cannot be dragged into another group
-    pg.click("#cgNew"); pg.wait_for_timeout(300)
+    pg.click("#cgNew"); pg.wait_for_timeout(300); pg.keyboard.press("Escape"); pg.wait_for_timeout(150)
     g1=pg.locator("li.cgroup").nth(1).locator("> .cr1 .cgrip").bounding_box(); t=pg.locator("li.cgroup").nth(0).locator(".cgul").bounding_box()
     pg.mouse.move(g1["x"]+10,g1["y"]+10); pg.mouse.down(); pg.mouse.move(t["x"]+100,t["y"]+10,steps=12); pg.mouse.up(); pg.wait_for_timeout(400)
     ok(pg.locator("li.cgroup li.cgroup").count()==0 and pg.locator("li.cgroup").count()==2,"a group never nests inside another group")
-    pg.locator("li.cgroup:has([data-gname][value='Group 2'])").locator("> .cr1 [data-gdel]").click(); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
+    act(pg,"li.cgroup:has-text('Group 2')","del"); pg.wait_for_timeout(300); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
     pg.evaluate("""(()=>{const a=JSON.parse(localStorage.getItem('collections'));const it=a[0].items,g=it.find(x=>x.g&&x.name==='Short');const all=[...g.items,...it.filter(x=>!x.g)];
       const m={};all.forEach(x=>m[x.s]=x);a[0].items=[g].concat([m[1],m[108]].filter(Boolean));g.items=[m[112],m[114]];localStorage.setItem('collections',JSON.stringify(a))})()""")
     pg.reload(); pg.wait_for_timeout(1500)
     # --- move out of the group, into a new group
-    pg.click("li.cgroup .cgul li.colrow[data-u='a'] [data-cmv]"); pg.wait_for_timeout(300); sheet(pg,"Out of the group")
+    act(pg,"li.cgroup .cgul li.colrow[data-u='a']","move"); pg.wait_for_timeout(300); sheet(pg,"Out of the group")
     ok(shape(pg)=="[Short x2: 112x2] | 114x1 | 1x1 | 108x1","item moved out, just below its group (%s)"%shape(pg))
-    pg.click("li.colrow[data-u='d'] [data-cmv]"); pg.wait_for_timeout(300)
-    pg.fill("#mvNew","Solo"); pg.click("#mvNewB"); pg.wait_for_timeout(300)
+    act(pg,"li.colrow[data-u='d']","move"); pg.wait_for_timeout(300)
+    pg.click("#mvNewB"); pg.fill("#colRen","Solo"); pg.press("#colRen","Enter"); pg.wait_for_timeout(300)
     ok(shape(pg).endswith("[Solo x1: 108x1]"),"⇄ → new group created with the item (%s)"%shape(pg))
 
     # --- removing a group keeps its items
-    pg.click("li.cgroup:has([data-gname][value='Short']) > .cr1 [data-gdel]"); pg.wait_for_timeout(300)
+    act(pg,"li.cgroup:has-text('Short')","del"); pg.wait_for_timeout(300)
     ok("stay in the collection" in pg.inner_text("#csSheet"),"✕ on a group asks first and says its items stay"); pg.click("#csSheet [data-ok]"); pg.wait_for_timeout(300)
     ok(shape(pg)=="112x2 | 114x1 | 1x1 | [Solo x1: 108x1]","removing a group keeps its items in place (%s)"%shape(pg))
     # --- deleting the whole collection asks first

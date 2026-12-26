@@ -149,7 +149,8 @@ async function init() {
   try { const c = await caches.open(KEPT); for (const k of await c.keys()) if (!KEEP.some(p => k.url.startsWith(p))) await c.delete(k); } catch (e) {} // an older model
 
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [m, t] = await Promise.all([getBytes(KEPT, ...FILES.model), getBytes(KEPT, ...FILES.tok)]);
+  await willNeed(KEPT, [FILES.model, FILES.tok, RUNNER]);
+  const [m, t] = await Promise.all([getBytes(KEPT, ...FILES.model), getBytes(KEPT, ...FILES.tok), getRunner(KEPT)]);
   tokInit(JSON.parse(new TextDecoder().decode(t)));
   sess = await ort.InferenceSession.create(m, { executionProviders: ["wasm"] });
 }

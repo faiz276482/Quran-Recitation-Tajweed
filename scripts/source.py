@@ -20,7 +20,8 @@ def parts():
 def read():
     P = parts()
     have = {os.path.relpath(os.path.join(d, f), SRC).replace(os.sep, "/") for d, _, fs in os.walk(SRC) for f in fs if not f.startswith(".")} - {"index.html"}
-    assert len(P) == len(set(P)), "included twice: %s" % sorted({p for p in P if P.count(p) > 1})
+    twice = sorted({p for p in P if P.count(p) > 1 and not p.startswith("html/")})   # html/ = pieces of markup shared by several pages
+    assert not twice, "included twice: %s" % twice
     assert have == set(P), "in src/ but not included in index.html, or the reverse: %s" % sorted(have ^ set(P))
     def one(m):
         t = _file(m[1])

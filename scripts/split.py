@@ -41,7 +41,7 @@ fam = re.search(r'const FAMOUS=\[(.*?)\];\n', js, re.S).group(1)
 FAMAR = {}
 for s_, a, b in re.findall(r'\["[^"]*",(\d+),(\d+),(\d+),', fam):
     s_, a, b = int(s_), int(a), int(b); hi = b if b-a+1 <= 6 else a
-    for x in range(a, hi+1): FAMAR[f"{s_}:{x}"] = D['TEXTS'][str(s_)][x-1]['ar']
+    for x in range(a, hi+1): FAMAR[f"{s_}:{x}"] = D['SEGS'][str(s_)][x-1]
 # rebuild JS: data objects hold only Al-Fātiḥah; the rest loads on demand
 out = js
 for n in reversed(NAMES):
@@ -53,8 +53,8 @@ LOADER = r'''
 /* per-surah data files: data/surahs/N.json, loaded when a surah is opened */
 const DATAV=(document.querySelector('meta[name="app-version"]')||{}).content||"";
 const LOADING={};
-function loadSurah(n){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
-  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
+function loadSurah(n,o){n=+n;if(TEXTS[n])return Promise.resolve();if(LOADING[n])return LOADING[n];
+  return LOADING[n]=fetch(`data/surahs/${n}.json?v=${DATAV}`,o&&o.quiet?{quiet:1}:undefined).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{
     if(d.segs)SEGS[n]=d.segs.map(enrichSegs);if(d.ipk)IPK[n]=d.ipk.map(enrichSegs);if(d.tz)TZ[n]=d.tz;
     if(d.en)TR.en[n]=d.en;if(d.ur)TR.ur[n]=d.ur;
     if(d.engtr){ENGTR[n]=d.engtr;d.engtr.forEach((t,i)=>{if(d.texts[i])d.texts[i].tr=t})}
@@ -71,12 +71,12 @@ document.addEventListener("click",e=>{if(e.target.id==="loadRetry")route()});
 assert out.count('function route(){') == 1
 out = out.replace('function route(){', LOADER + 'function route0(){')
 # famous list reads FAMAR (no need to download those surahs)
-a = 'const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>escH(x.ar)+" ﴿"+toAr(a+j)+"﴾").join(" ");'
+a = 'const T=TEXTS[s]||[],k=b-a+1,ar=T.slice(a-1,k<=6?b:a).map((x,j)=>ayCol(s,a+j)+" ﴿"+toAr(a+j)+"﴾").join(" ");'
 assert out.count(a) == 1
-out = out.replace(a, 'const k=b-a+1,ar=[...Array(k<=6?k:1)].map((_,j)=>escH(FAMAR[s+":"+(a+j)]||"")+" ﴿"+toAr(a+j)+"﴾").join(" ");')
+out = out.replace(a, 'const k=b-a+1,ar=[...Array(k<=6?k:1)].map((_,j)=>segHTML(enrichSegs(FAMAR[s+":"+(a+j)]||[]))+" ﴿"+toAr(a+j)+"﴾").join(" ");')
 out = out.replace('function renderFamous(){', 'const FAMAR='+json.dumps(FAMAR, ensure_ascii=False)+';\nfunction renderFamous(){', 1)
 # bookmarks: fetch the surahs they point to, then redraw
-a = 'function renderBookmarks(mode,L,C,qv){mode=mode||"quran";L=L||$("list");C=C||$("cnt");'
+a = 'function renderBookmarks(mode,L,C,qv,kind=""){mode=mode||"quran";L=L||$("list");C=C||$("cnt");'
 assert out.count(a) == 1
 out = out.replace(a, a + '\n  if(mode!=="hadith"){const miss=[...new Set(BMS.map(b=>b.s))].filter(n=>!TEXTS[n]);if(miss.length)Promise.allSettled(miss.map(loadSurah)).then(()=>{if(location.hash==="#bookmarks")renderBmPage();else if(F.has("bm")&&HOME==="surah")renderBookmarks()})}')
 open(OUT+'/js/app.js','w').write(out)

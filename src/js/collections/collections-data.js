@@ -27,27 +27,23 @@ function setNote(s,a,txt){txt=String(txt||"").trim();let b=BMS.find(b=>b.s===s&&
 function toggleBM(s,a){if(isBM(s,a))BMS=BMS.filter(b=>!(b.s===s&&b.a===a));else BMS.push({s,a,t:Date.now()});saveBM()}
 function sectionsOf(n){const c=SURAHS[n-1][4],out=[];let st=1;for(let a=1;a<=c;a++){if(QM.rukuEnd.includes(gid(n,a))||a===c){out.push([st,a]);st=a+1}}return out}
 function secOf(i){const ss=sectionsOf(SUR);return Math.max(0,ss.findIndex(([a,b])=>i+1>=a&&i+1<=b))}
-function updSecbar(){const ss=sectionsOf(SUR);
-  $("secbar").classList.remove("hide2");$("secbar").classList.toggle("solo",ss.length<2);$("secSel").style.display=ss.length<2?"none":"";
-  $("secSel").innerHTML=ss.map(([a,b],k)=>`<option value="${k}">Section ${k+1} · āyāt ${a}–${b}${(t=>t?" · "+t:"")(sectionLabel(a))}</option>`).join("");
-  $("secSel").value=String(secOf(cur));$("goN").max=AY.length}
+function updSecbar(){$("goN").max=AY.length;secChips()}
 function sectionLabel(a){const g=gid(SUR,a);if(QM.juz.includes(g))return "Juz "+juzOf(g)+" starts";const ri=QM.rub.indexOf(g);return ri>=0?"۞ Ḥizb "+Math.ceil((ri+1)/4):""}
 function escH(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(i){
   bismCancel();cur=i;const a=AY[i];{const t=$("tfsCard");if(t)t.innerHTML=tfHTML(i)}
-  $("num").textContent=i+1;const MK=ayahMarks(SUR,i+1,"");
+  $("num").textContent=i+1;$("numN").textContent=AY.length;$("numBest").textContent=best[i]!=null?`· best ${best[i]}%`:"";$("acT").textContent=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;const MK=ayahMarks(SUR,i+1,"");
   $("ar").classList.toggle("ipk",SCRIPT==="ipk");$("bism").classList.toggle("ipk",SCRIPT==="ipk");
   $("ar").innerHTML=arHTML(i);
   $("mkTop").innerHTML=MK.top.map(t=>`<span>${t}</span>`).join("");$("mkEnd").innerHTML=MK.end.map(t=>`<span>${t}</span>`).join("");$("tr").innerHTML=fmt(a.tr);$("tz").innerHTML=TZON&&TZ[SUR]&&TZ[SUR][i]?`<b>Tanzil</b>${escH(TZ[SUR][i])}`:"";{const [t,src]=trText(i);$("en").textContent=t;$("en").classList.toggle("ur",LANG==="ur");$("trSrc").textContent=src}
   $("bism").textContent=(i===0&&SUR!==1&&SUR!==9)?(SCRIPT==="ipk"?IPK_BISM:BISM):"";
-  const LG={m:"Madd 2 counts",M:"Madd 4–5 (munfaṣil/muttaṣil)",a:"Madd at stop 2/4/6",L:"Madd lāzim 6",g:"Ghunnah / ikhfāʾ",q:"Qalqalah",d:"Idghām / merged",i:"Iqlāb",x:"Silent (not pronounced)",h:"Heavy (tafkhīm)",z:"Clear (iẓhār)",w:"Pause mark (see notes)"};
-  const used=new Set((COLOURS?[...a.tr.matchAll(/\{(\w):/g)].map(x=>x[1]):[]).concat(COLOURS?segsOf(i).map(x=>x[1]).filter(Boolean):[]));$("legend").innerHTML=Object.keys(LG).filter(k=>used.has(k)).map(k=>`<span class="t-${k}">${LG[k]}</span>`).join("");
-  $("notes").innerHTML=noteHTML(i);
+  $("legend").innerHTML=tjKey(tjUsed(i));
+  $("notes").innerHTML=noteHTML(i);$("acn").classList.toggle("hide",!$("notes").innerHTML&&!$("legend").innerHTML);
   $("res").style.display="none";nav();
   auStop();$("au").removeAttribute("src");setPlay(false);try{rdClear()}catch(e){}$("audioMsg").textContent="";try{stopTr()}catch(e){}
   store.set(curKey(),i);$("khAy").innerHTML=khBtn(gid(SUR,i+1),"✓ Read up to here","colchip");
-  try{const on=isBM(SUR,i+1);$("bmB").textContent=on?"★ Bookmarked":"☆ Bookmark";$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
-  try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").textContent=nt?"📝 Edit note":"📝 Note";$("notePanel").classList.add("hide")}catch(e){}
+  try{const on=isBM(SUR,i+1);$("bmB").innerHTML=bmk(on);$("bmB").setAttribute("aria-pressed",on);delete $("bmB").dataset.sure;updSecbar()}catch(e){}
+  try{const nt=getNote(SUR,i+1);$("noteShow").textContent=nt?"📝 "+nt:"";$("noteShow").classList.toggle("hide",!nt);$("noteB").innerHTML=icn("pen")+(nt?"Edit note":"Note");$("notePanel").classList.add("hide")}catch(e){}
   try{updPN()}catch(e){}
   try{const ff=$("fullFrom");if(ff){ff.max=AY.length;ff.value=i+1}}catch(e){}
 }

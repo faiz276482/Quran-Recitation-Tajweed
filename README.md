@@ -14,6 +14,7 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 - **Guides** — Pillars of Islam, Ḥajj & ʿUmrah, Ramaḍān & ʿĪd, Bidʿah & Shirk.
 - **Reminders** (opt-in, on your phone only — no server) — notifications for prayer times, sunrise, a random āyah of the day and a random duʿāʾ of the day, each chosen separately under Namaz → 🔔 Reminders. A web app can't wake itself at an exact time once closed, so they are most reliable while the app is open or recently used.
 - **Zakat calculator** — gold by karat, silver by purity, cash, business, debts, livestock, crops, honey and rikāz; follows Shaykh Dil Muhammad Salafi’s *Zakāt ke Masāʾil* lessons, with other scholars’ views as options.
+- **🗓️ Deen & Duniya planner** (`#planner`): plan the day around the five prayers, with your own tasks, repeats, one-tap fasts, sunnah suggestions with their hadith and scholars, a month with both calendars, reminders and Add to Google Calendar
 - **📖 Continue reading and khatm plan** (`#khatm`): home takes you back to where you stopped; finish the Quran by a date, by pages or juz a day, or in Ramaḍān, with “✓ Read up to here” in every reading view
 - **🧠 Hifz revision plan** (`#hifz-plan`): what to revise today from what you know by heart, fed by the recitation checker
 - **🔊 Audio with the screen off**, 🌙 sleep timer, ⤓ save your qari’s recitation by section or sūrah
@@ -99,6 +100,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Tajweed colours:** tajweed-marked text from the [@kmaslesa/tajweed](https://www.npmjs.com/package/@kmaslesa/tajweed) package (Kenan Maslesa), mapped onto the Tanzil text; rules it leaves uncoloured are filled in by this app's own rule code.
 
+- **Meanings of the stop signs in the IndoPak script:** the list from al-Sajāwandī’s system printed in [The Glorious Qurʾān, Darul Ihsan (Durban)](https://www.darulihsan.com/masjidposters/ram/THE%20GLORIOUS%20QURAN15.pdf), in our own words; the ۵ sign from the list of signs on [Mohaddis Forum](https://forum.mohaddis.com/threads/12999/); the margin sign, small sīn, imālah, ishmām and tas-hīl from [learnquran.uk](https://learnquran.uk/blog/quran-symbols/) (which uses the notes at the end of the Madinah muṣḥaf).
 - **Surah names, juz, ḥizb, rukūʿ and sajdah positions, and the page breaks of the 604-page Madani muṣḥaf (📖 Muṣḥaf view):** [Tanzil Quran metadata](https://tanzil.net/docs/quran_metadata).
 
 ### Transliteration
@@ -155,7 +157,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Speech model:** [HisnLabs tajweed-v2](https://huggingface.co/HisnLabs/tajweed-v2) and its correction logic from [HisnLabs/tajweed](https://github.com/HisnLabs/tajweed) (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) [muaalem](https://huggingface.co/obadx/muaalem-model-v3_2) model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.
 
-- **Checker quality** (choose under “Checker”): **Standard** — the model’s 8-bit (int8) file, 23 MB, faster; **High accuracy** — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. If the high-accuracy file can’t download or start, the app switches back to Standard and says so.
+- **Checker quality** (choose under “Checker”): **Standard** — the model’s 8-bit (int8) file, 23 MB, faster; **High accuracy** — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. With the engine that runs it, the first download is about 78 MB (Standard) or 138 MB (High accuracy). If the high-accuracy file can’t download or start, the app switches back to Standard and says so.
 
 - **Two ways to check:** **After each āyah** — recite one āyah, then every word is marked with tajweed notes; **Live, word by word** (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.
 
