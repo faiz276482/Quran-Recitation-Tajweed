@@ -19,6 +19,9 @@ const lkFold=({e,t,s="",cls="",at=""},body)=>`<details class="lkbox lkf ${cls}" 
 const bmk=(on,t="")=>`<span class="ibm${on?" on":""}">${icn("mark",19)}${t}</span>`;
 /* the header at the top of a page: a round back button, the title, a small line. t and s are plain text; b = where back goes, bt = that page's name,
    x = buttons on the right (class lkic). The arrow is drawn by css, so pages written in index.html hold the same markup */
+/* “A learning aid, not a teacher” (html/teacher-notice.html, on several pages): open the first time, then as the user left it ("tn-shut"), the same on every page */
+document.querySelectorAll("details[data-tn]").forEach(d=>{d.open=store.get("tn-shut")!==true;
+  d.addEventListener("toggle",()=>{if(d.open!==(store.get("tn-shut")===true))return;store.set("tn-shut",!d.open);document.querySelectorAll("details[data-tn]").forEach(x=>{x.open=d.open})})});
 const lkHead=(t,{b="#home",bt="Home",s="",x=""}={})=>`<header class="lkhd"><a class="back lkic" href="${b}" aria-label="Back to ${escH(bt)}"></a><div><h1>${escH(t)}</h1>${s?`<p class="sub">${escH(s)}</p>`:""}</div>${x}</header>`;
 /* one row. h = link, e = emoji, t = title, s = small text (both plain text), cls "lkc" = a card of its own, at = extra attributes (then it is a button if there is no link) */
 const lkRow=({h,e,t,s="",cls="",at=""})=>`<${h?`a href="${h}"`:`button type="button"`} class="lkr ${cls}" ${at}><span class="lki" aria-hidden="true">${e}</span><span><b>${escH(t)}</b>${s?`<small>${escH(s)}</small>`:""}</span></${h?"a":"button"}>`;

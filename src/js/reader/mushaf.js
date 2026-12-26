@@ -19,8 +19,8 @@ function renderMus(i){const v=$("musView");if(!v||!AY)return;const P=musPages();
    <div class="pn" id="musPN"><button class="nx" data-ms="1"${ns?"":" disabled"}>‹ Next surah${ns?`<small>${escH(SURAHS[ns-1][1])}</small>`:""}</button><button data-ms="-1"${ps?"":" disabled"}>Previous surah ›${ps?`<small>${escH(SURAHS[ps-1][1])}</small>`:""}</button></div>`;
   v.classList.toggle("foc",fullOn&&musFocus());try{qChipUpd()}catch(e){}musFab();musBuild()}
 /* tajweed colour key for the open surah, folded away above the pages */
-function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&used.add(x[1])));
-  const ks=Object.keys(FLG).filter(k=>used.has(k));return ks.length?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${ks.map(k=>`<span class="t-${k}">${FLG[k]}</span>`).join("")}</div></details>`:""}
+function musLegend(){const used=new Set();AY.forEach((a,i)=>segsOf(i).forEach(x=>x[1]&&x[1]!=="w"&&used.add(x[1])));
+  const k=tjKey(used);return k?`<details class="muslg"><summary>🎨 Tajweed colour key</summary><div class="muslgk">${k}</div></details>`:""}
 /* nav row and ▶ label after a page turn (the book itself is not rebuilt) */
 function musChrome(){const v=$("musView"),P=musPages();if(!v||!P[MUS.pg])return;const [no,a,b]=P[MUS.pg],ns=nextSurah(1),ps=nextSurah(-1),N=P.length,last=musLastVis();
   const nv=v.querySelector(".musnav");if(nv)nv.innerHTML=`<button data-mp="1"${last>=N-1&&!ns?" disabled":""}>${last>=N-1&&ns?"‹ Next surah":"‹ Next page"}</button><span>${MUS.pg+1}${last>MUS.pg?"–"+(last+1):""} / ${N}<br>āyāt ${a+1}–${P[last][2]+1}</span><button data-mp="-1"${MUS.pg<=0&&!ps?" disabled":""}>${MUS.pg<=0&&ps?"Previous surah ›":"Previous page ›"}</button>`;

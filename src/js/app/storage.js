@@ -14,22 +14,22 @@ const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/104857
    - stop       name of its download in DL.stop: the card then has ■ Stop while it downloads (it asks first)
    - pwa:1      only the installed app saves it (Download everything skips it in a browser tab and says so). */
 const ST_DL=[
- {id:"chk",em:"🎙️",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
+ {id:"chk",em:"🎙️",s:"Listens and marks mistakes",t:"Recitation checker",d:"Listens to your recitation and marks mistakes. Downloads the first time you tap the mic.",
   parts:[["std","Standard model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-int8/.test(u)],["high","High-accuracy model",(c,u)=>c==="tajweed-v1"&&/HisnLabs\/tajweed-v2\/.*model-fp32/.test(u)],
    ["py","Python engine and its packages",(c,u)=>c==="tajweed-v1"&&/pyodide|pypi\.org|pythonhosted|^https:\/\/local\//.test(u)]],
-  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,stop:"recitation checker",dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy":"standard")+")"},
- {id:"voice",em:"🗣️",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
+  ok:h=>h(chkQ())&&h("py"),opt:["std","high"],all:1,stop:"recitation checker",dl:()=>engineReady(),busy:()=>engineState==="loading",after:pk=>{if((!pk||pk==="high")&&chkQ()==="high"){store.set("chk-q","std");try{chkSync()}catch(e){}}},   /* high model gone → back to the default (Standard) */dlTxt:()=>"Download ("+(chkQ()==="high"?"high accuracy, ":"standard, ")+chkMB()+")"},
+ {id:"voice",em:"🗣️",s:"Reads duʿāʾ and hadith",t:"Natural Arabic voice",d:"Reads duʿāʾ and hadith aloud when “Natural voice” is chosen.",
   parts:[["voice","Voice model",(c,u)=>c==="tajweed-v1"&&u.includes("rhasspy/piper-voices")],["ph","Pronunciation files",(c,u)=>c==="tajweed-v1"&&u.includes("piper-wasm")]],
-  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),stop:"Arabic voice",dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
- {id:"ort",em:"⚙️",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
+  ok:h=>h("voice")&&h("ph"),all:()=>ttsUsePiper(),dlTxt:()=>"Download (about 112 MB)",stop:"Arabic voice",dl:()=>arReady(),busy:()=>arWState==="loading",after:()=>{if(store.get("tts-voice-ar")==="piper")store.set("tts-voice-ar","")}},   /* voice gone → back to the phone’s voice (default) */
+ {id:"ort",em:"⚙️",s:"Runs the checker and the voice",t:"Model runner",d:"Runs the checker and the natural voice on this phone. Shared by both: delete it only if you deleted them too.",
   parts:[["ort","ONNX Runtime",(c,u)=>c==="tajweed-v1"&&u.startsWith(ST_ORT)]],ok:h=>h("ort"),all:1,
   need:H=>H("chk")||H("voice"),needNote:"Not needed now: it downloads with the recitation checker or the natural voice.",
   stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
- {id:"hss",em:"✨",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
+ {id:"hss",em:"✨",s:"Hadith and Quran, by meaning",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dlTxt:()=>"Download (about 225 MB)",stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
- {id:"hadith",em:"📚",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
+ {id:"hadith",em:"📚",s:"For offline reading",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
    ["ur","Urdu (with the AI-written Urdu where the source has none)",(c,u,p)=>c==="hadith-v1"&&/\/urd-/.test(u)||c==="data-v1"&&p.startsWith("/data/hadith-ai-ur/")],
    ["fix","Fixes and extra data",(c,u,p)=>c==="hadith-v1"||c==="data-v1"&&ST_HADP.test(p)]],
@@ -40,25 +40,25 @@ const ST_DL=[
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
- {id:"quran",em:"📖",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
+ {id:"quran",em:"📖",s:"All sūrahs",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
   parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
   ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
- {id:"mosque",em:"📍",t:"Mosque Finder list",d:"The masjids within 10 km of your place, for offline use (usually well under 1 MB). To save another city too, open it in Mosque Finder.",
+ {id:"mosque",em:"📍",s:"Within 10 km of you",t:"Mosque Finder list",d:"The masjids within 10 km of your place, for offline use (usually well under 1 MB). To save another city too, open it in Mosque Finder.",
   parts:[["near","Around your place",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")&&(p.endsWith("/index.json")||!!MF.near&&MF.near.has(p))],["far","Other places you opened",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")]],
   ok:(h,n)=>h("near")&&!!MF.near&&n("near")>MF.near.size,opt:["far"],all:1,need:()=>!!nzPlace(),needNote:"Choose your place in Mosque Finder first; then its masjids can be saved.",dl:()=>mfSave(),after:()=>{MF.ix=null;MF.T={}}},
- {id:"adhan",em:"🔔",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
+ {id:"adhan",em:"🔔",s:"For reminders",t:"Adhan sound",d:"The adhan you chose for prayer reminders (Namaz → Reminders).",
   parts:[["snd","Adhan sound",c=>c==="adhan-v1"]],ok:h=>h("snd"),del:()=>ntSndDrop(),all:0,
   need:()=>!!ntSndMeta()||ntSndLast(),needNote:"No adhan sound chosen. Pick one in Namaz → Reminders.",
   dlTxt:()=>{const x=ntSndLast();return "Download again"+(x?" ("+x[1]+")":"")},
   stop:"adhan sound",dl:async()=>{const x=ntSndLast();if(!x)throw new Error("pick it again in Namaz → Reminders");await ntSndGet(x);const C=ntCfg();C.snd="w:"+x[0];store.set("nt-cfg",C);store.set("nt-snd-last",null)}},   /* the online sound deleted here (deleting turned the sound Off) */
- {id:"qari",em:"🎧",t:"Recitation audio",d:"Sūrahs or sections you saved with ⤓ Save audio. They play without internet.",
+ {id:"qari",em:"🎧",s:"Sūrahs you saved",t:"Recitation audio",d:"Sūrahs or sections you saved with ⤓ Save audio. They play without internet.",
   parts:[["qr","Recordings",c=>c==="qari-v1"]],ok:h=>h("qr"),all:0,rows:qdRows,
   need:()=>(store.get("qari-gone")||[]).length>0,needNote:"Nothing saved yet. Open a sūrah and tap ⤓ Save audio.",dlTxt:()=>"Download again",
   stop:"recitation",busy:()=>!!QD.on,dl:()=>qdAgain(),del:async()=>{await stDelete("qari");qdAllGone()}},
- {id:"other",em:"🗂️",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
+ {id:"other",em:"🗂️",s:"Kept while you read",t:"Other saved files",d:"Fonts, tafsīr, translations and other files kept while you read. They download again when needed.",
   parts:[["rt","Other files",c=>!/^shell-/.test(c)&&c!=="nt-v1"]],ok:h=>h("rt"),all:1,refetch:1,
   need:()=>stGone("other").length>0,needNote:"Kept while you read; they download again when needed.",dl:()=>stRefetch("other")},
- {id:"app",em:"📱",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
+ {id:"app",em:"📱",s:"Opens without internet",t:"The app itself",d:"Lets the app open without internet. It updates itself; it can only be removed with “Reset the whole app”.",
   parts:[["shell","App files",c=>/^shell-/.test(c)||c==="nt-v1"]],ok:h=>h("shell"),keep:1}];
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","🔖","Bookmarked sūrahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
@@ -93,14 +93,14 @@ function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
 const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stStopped=(G,e)=>dlGone(e)||G.id==="hadith"&&OFF.cancel&&navigator.onLine;
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
-  return `<details class="lkbox lkf stg" data-stg="${G.id}"${run||ST.op&&ST.op[G.id]?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d.split(/[.;,] /)[0].replace(/\.$/,""))}</small></span><b class="stsz">${any?stMB(tot):"Not saved"}</b></summary><div class="lkfb"><p class="small">${escH(G.d)}</p>
+  return `<details class="lkbox lkf stg" data-stg="${G.id}"${run||ST.op&&ST.op[G.id]?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.s)}</small></span><b class="stsz">${any?stMB(tot):"Not saved"}</b></summary><div class="lkfb"><p class="small">${escH(G.d)}</p>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>${G.rows?G.rows():""}
    <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>Delete${G.parts.length>1?" all":""}</button>`:""}</div>
    ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div></details>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
-  e.innerHTML=`<div class="stused"><b>${q?stMB(q.usage||0):"?"} used on this phone</b>${q&&q.quota?`<small>of ${stMB(q.quota)} allowed</small>`:""}</div>${q&&q.quota?`<div class="pwbar"><i style="width:${Math.min(100,100*(q.usage||0)/q.quota)}%"></i></div>`:""}
+  e.innerHTML=`<div class="stused"><b>${q?stMB(q.usage||0):"?"} used</b>${q&&q.quota?`<small>of ${stMB(q.quota)} allowed</small>`:""}</div>${q&&q.quota?`<div class="pwbar"><i style="width:${Math.min(100,100*(q.usage||0)/q.quota)}%"></i></div>`:""}
    <p class="small" style="margin:0 0 8px">Downloads ${L?stMB(dl):"measuring…"} · your data ${stMB(mine)}</p>
    ${per?`<p class="small" style="margin:0">🔒 Kept safe: the browser won’t clear the saved files when the phone runs low on space.</p>`:navigator.storage&&navigator.storage.persist?`<button id="stPer">🔒 Ask the browser to keep the saved files</button><p class="small" style="margin:6px 0 0">Otherwise it may clear them when the phone runs low on space.</p>`:""}`}
 async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await stScan()}catch(e){}ST.scan=L;if(!$("stDl"))return;
@@ -109,7 +109,7 @@ function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("s
   v.innerHTML=`${lkHead("Storage & data",{s:"What this app keeps on this phone"})}
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
-   <p class="lklab">Downloads</p><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="lkgo lkfull" id="stAllB">${icn("dl",18)} Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl" class="lkset">${ldPage("Measuring the saved files…")}</div>
+   <div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="lkgo lkfull" id="stAllB">${icn("dl",18)} Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><p class="lklab">Downloads</p><div id="stDl" class="lkset">${ldPage("Measuring the saved files…")}</div>
    <p class="lklab">Your data</p><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
    <p class="lklab">Backup &amp; move to another device</p><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>

@@ -156,7 +156,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Speech model:** [HisnLabs tajweed-v2](https://huggingface.co/HisnLabs/tajweed-v2) and its correction logic from [HisnLabs/tajweed](https://github.com/HisnLabs/tajweed) (Apache-2.0). A 20.6-million-parameter model trained from the larger (600-million-parameter) [muaalem](https://huggingface.co/obadx/muaalem-model-v3_2) model, downloaded from Hugging Face the first time you use it and then kept on your phone. Its makers note most of its training audio is adult male professional reciters, so other voices may be checked less accurately.
 
-- **Checker quality** (choose under “Checker”): **Standard** — the model’s 8-bit (int8) file, 23 MB, faster; **High accuracy** — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. If the high-accuracy file can’t download or start, the app switches back to Standard and says so.
+- **Checker quality** (choose under “Checker”): **Standard** — the model’s 8-bit (int8) file, 23 MB, faster; **High accuracy** — the same model’s full-precision (FP32) file, 83 MB, slower and needs more memory. With the engine that runs it, the first download is about 78 MB (Standard) or 138 MB (High accuracy). If the high-accuracy file can’t download or start, the app switches back to Standard and says so.
 
 - **Two ways to check:** **After each āyah** — recite one āyah, then every word is marked with tajweed notes; **Live, word by word** (Hifz practice) — words are revealed as you recite, checked every 1.5–2 seconds, up to 10 āyāt (about 60 words) per recording.
 

@@ -32,7 +32,7 @@ function hSay(btn){
   const same=TTS.btn===btn;ttsStop();if(same)return;
   const card=btn.closest(".hd,.nzdk"),l=btn.dataset.hsay,el=card.classList.contains("nzdk")?card.querySelector(l==="ar"?".nzar":l==="ur"?".nzur":".nzen"):card.querySelector(l==="ar"?".hdar":`.hdtr[data-tl="${l}"]`);if(!el)return;
   if(l==="ar"&&card.dataset.au&&store.get("tts-userec")!==false){recSay(btn,card,el,card.dataset.au);return}
-  if(l==="ar"&&store.get("tts-voice-ar")==null){ttsMsg(card,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 82 MB, and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);
+  if(l==="ar"&&store.get("tts-voice-ar")==null){ttsMsg(card,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);
     card.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(card,"");hSay(btn)});return}
   if(l==="ar"&&ttsUsePiper()){piperSay(btn,card,el);return}
   phoneSay(btn,card,l,el)}
@@ -71,10 +71,10 @@ DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catc
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
 async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,160,80),text=arSpeak(tx);TTS.sched=[];
-  ttsOn(btn);const tok=TTS.tok,id=++arWId,mb=x=>(x/1048576).toFixed(0);
+  ttsOn(btn);const tok=TTS.tok,id=++arWId;
   try{TTS.ctx=TTS.ctx||new (window.AudioContext||window.webkitAudioContext)();if(TTS.ctx.state==="suspended")TTS.ctx.resume()}catch(e){}
   arWOn.fn=m=>{if(tok!==TTS.tok)return;
-    if(m.type==="progress")ttsMsg(card,m.cached?"Loading the Arabic voice from this phone…":`Downloading the Arabic voice (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`);
+    if(m.type==="progress")ttsMsg(card,dlText("Arabic voice",m));
     else if(m.type==="stage")ttsMsg(card,m.text);
     else if(m.type==="pcm"&&m.id===id){ttsMsg(card,"");ldOff(btn);const c=TTS.ctx,b=c.createBuffer(1,m.pcm.length,m.sr);b.getChannelData(0).set(m.pcm);
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);

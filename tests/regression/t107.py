@@ -52,7 +52,7 @@ with sync_playwright() as p:
     ok("Everything a browser tab can save is saved" in m and "Not saved here: Hadith for offline (Arabic, English and Urdu)" in m and "Install the app" in m,"⤓ Download everything in a browser tab: says what it could NOT save and to install the app ("+m[:120]+")")
     ok("does not save the hadith" in n and "To install" in n,"browser tab: the panel says up front that hadith / Qurʾān text need the installed app, with how to install")
     ok("Only the installed app can save this" in pg.inner_text("[data-stg='hadith']") and "To install" in pg.inner_text("[data-stg='hadith']"),"hadith card in a browser tab: same note and how to install")
-    ok("Used" in pg.inner_text("#stUse") or "used on this phone" in pg.inner_text("#stUse"),"usage summary shown")
+    ok("Used" in pg.inner_text("#stUse") or " used" in pg.inner_text("#stUse"),"usage summary shown")
     # delete one part
     pg.click("[data-stx='chk:py']"); pg.wait_for_selector("#csSheet.ask"); ok("download again" in pg.inner_text("#csSheet"),"deleting a part asks first")
     pg.click("#csSheet [data-ok]"); pg.wait_for_function("document.querySelector(\"[data-stg='chk'] .stmsg\").textContent.includes('Deleted')")

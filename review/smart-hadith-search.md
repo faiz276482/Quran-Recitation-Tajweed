@@ -10,7 +10,7 @@ no text, and every result is the normal `hCard` with its chain, gradings and war
 
 | Part | Where | Notes |
 |---|---|---|
-| Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB, downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
+| Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB (~165 MB with the model runner), downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
 | Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
 | Index | `static/data/hadith-emb/<HSS_V>/` (now `20261221b`, ~56 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
 | Roman Urdu | `ru*` functions in `src/js/search/roman-urdu.js` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |

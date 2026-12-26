@@ -17,7 +17,7 @@
 .acacts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;padding:2px 0;border:0;background:none;border-radius:12px!important;color:var(--acc);font-size:13px;font-weight:600;line-height:1.2}
 .acrow{margin:8px 0 0!important;gap:6px 8px;justify-content:space-between}.acrow .qchip{border:0;padding:0;color:var(--mute);font-weight:600;font-size:14px}.acrow:not(:has(#khAy>*)) .qchip{margin:auto}#khAy button{min-height:36px}
 #card .ar{margin-top:4px}#card .en,.fa .en{font-style:normal;color:var(--ink)}#card .tr,.fa .tr{font-weight:600}
-.acn>summary,#card .tfs>summary,.fa .tfs>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;cursor:pointer;color:var(--ink)}:is(.acn,.tfs)>summary::-webkit-details-marker{display:none}:is(.acn,#card .tfs,.fa .tfs)>summary::after{content:"";width:8px;height:8px;margin:0 6px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}:is(.acn,.tfs)[open]>summary::after{transform:rotate(-135deg)!important}
+.acn>summary,#card .tfs>summary,.fa .tfs>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;font-weight:600;cursor:pointer;color:var(--ink)}:is(.acn,.tfs,.muslg)>summary::-webkit-details-marker{display:none}:is(.acn,#card .tfs,.fa .tfs,.muslg)>summary::after{content:"";width:8px;height:8px;margin:0 6px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}:is(.acn,.tfs,.muslg)[open]>summary::after{transform:rotate(-135deg)!important}
 .acn,#card .tfs,.fa .tfs{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:0!important;margin:0!important}.acn .notes{background:none;padding:0 0 8px 20px}.acn .legend{justify-content:flex-start}.hidelg .acn{display:none}
 #card .trsrc{margin:0 0 10px}
 /* recite */
@@ -29,7 +29,7 @@
 .fbar{justify-content:space-between}.fbar .qchip{border:0;padding:0;font-size:14px;margin:0}.fbar #fullFrom{border-radius:999px!important;text-align:center}
 .fa{border-radius:22px;padding:12px 16px 0}.fa.now{box-shadow:0 0 0 1.5px var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.fa .num{border:0;background:var(--tint);width:32px;height:32px}
 .fa .acts{display:flex;justify-content:space-between;gap:0;flex-wrap:nowrap;margin:8px -16px 0;padding:2px 8px;border-top:1px solid var(--line)}.fa .acts button{display:grid;place-items:center;flex:1 1 0;min-width:0;width:auto;min-height:46px;height:46px;padding:0;border:0;background:none;color:var(--acc);border-radius:999px;font-weight:700}.fa .acts .warn{font-size:12px}
-.fa .myNote{margin:0 0 12px}.sech{border:0;color:var(--mute);margin:16px 4px 8px;padding:0}.lgd{margin:12px 0}.lgd .legend{padding:0 16px 14px;justify-content:flex-start}.lgd summary.lkr{font-size:inherit;font-weight:400;color:var(--ink);min-height:60px}
+.fa .myNote{margin:0 0 12px}.sech{border:0;color:var(--mute);margin:16px 4px 8px;padding:0}
 .secnav{margin:12px 0}.secnav button{border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px;background:var(--card);width:100%}.secnav span:empty{display:none}
 /* the round buttons at the bottom */
 .rdbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:39;width:min(420px,100vw - 28px)}.rdbar[data-v=mus]{display:none}.rdbar:not([data-v=full]) .rdF,.rdbar[data-v=full] .rdA{display:none}
@@ -45,7 +45,7 @@ body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(96px + env(s
 .hifz .fa{padding-bottom:10px}.hifz .hw.rev.ok{color:inherit;background:light-dark(#bfe6c6,#1f5a35)}.hifz .hw.rev.maybe{color:inherit;font-weight:inherit;text-decoration:none;background:light-dark(#ffe08a,#6b5313)}.hifz .hw.rev.bad{color:inherit;text-decoration:none;background:light-dark(#ffb9b2,#7a2b28)}.hifz .hw.rev{padding:0 3px}
 /* the buttons around the Muṣḥaf page */
 .musbar{flex-wrap:nowrap}.musbar #musPlay{flex:1;min-height:52px;font-size:18px;background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;border-radius:999px}.musbar .bm{flex:0 1 auto;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.musacts .bm{border-radius:999px!important;border-color:var(--edge);min-height:42px}.muslg{border-radius:22px;padding:0 16px}.muslg>summary{min-height:48px;font-size:16px}.musnav button{border-radius:999px;border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px}
+.musacts .bm{border-radius:999px!important;border-color:var(--edge);min-height:42px}.muslg{border-radius:22px;padding:0 16px}.muslg>summary{min-height:48px;font-size:16px;list-style:none;justify-content:space-between}.musnav button{border-radius:999px;border-color:var(--edge);color:var(--acc);font-weight:700;min-height:48px}
 .gol{display:block;margin:4px 0 10px}.gol input{display:block;width:100%;height:50px;margin-top:6px;border:1px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);padding:0 14px;font:inherit}#goSB{width:100%;border:0}
 /* the back pill and the player are both up: the player goes above it */
 body:has(#rdBar:not([hidden]):not([data-v=mus])):has(.rbpill) #floatP{bottom:calc(152px + env(safe-area-inset-bottom))}

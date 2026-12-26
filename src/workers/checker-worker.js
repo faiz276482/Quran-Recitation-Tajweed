@@ -1,11 +1,14 @@
 /* Recitation checker, runs in a Web Worker: ONNX model (onnxruntime-web) + rule engine (Python in Pyodide). */
 const PYO = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
 const ORTD = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
-const MODELS = { std: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx", 24e6], high: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-fp32.onnx", 87e6] }; /* same model; "high" is the full-precision export (not compressed to 8-bit) */
+const MODELS = { std: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-int8.onnx", 23173931], high: ["https://huggingface.co/HisnLabs/tajweed-v2/resolve/main/onnx/model-fp32.onnx", 82523204] }; /* same model; "high" is the full-precision export (not compressed to 8-bit) */
 const WHEELS = [["quran-transcript", "0.7.1"], ["xmltodict", "1.0.6"]];
 importScripts(ORTD + "ort.min.js", PYO + "pyodide.js");
 /* keep every part of the checker (Python runtime, its packages, the model runner) on the phone, so a reload doesn't download them again */
 const KEPT = "tajweed-v1";
+/* the Python files loadPyodide and loadPackage fetch, with their sizes (for the bar only: a wrong name or size would show a wrong total, nothing else) */
+const PYFILES = [["pyodide.asm.wasm", 10105545], ["python_stdlib.zip", 2360737], ["pyodide-lock.json", 112205], ["numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 3061133], ["pydantic-2.10.5-py3-none-any.whl", 431426],
+  ["pydantic_core-2.27.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 1390305], ["typing_extensions-4.11.0-py3-none-any.whl", 34698], ["annotated_types-0.6.0-py3-none-any.whl", 10719]];
 keepFiles(KEPT, [PYO, ORTD]);
 let session = null, py = null, phonemes = null, check = null, readyP = null;
 /* ONE "listen again" routine for every checker: each word marked wrong is heard again together with the word before and the word after it — never alone,
@@ -40,14 +43,16 @@ async function wheelUrl(name, ver) {
 async function init(src) {
   phonemes = src.phonemes;
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [MODEL, MSIZE] = MODELS[src.quality] || MODELS.std; const modelP = getBytes(KEPT, MODEL, "model", MSIZE);
+  const [MODEL, MSIZE] = MODELS[src.quality] || MODELS.std; 
+  await willNeed(KEPT, [[MODEL, "model", MSIZE], RUNNER, ["https://local/wheel:quran-transcript@0.7.1", "quran-transcript", 6543898], ["https://local/wheel:xmltodict@1.0.6", "xmltodict", 15e3], ...PYFILES.map(([f, n]) => [PYO + f, PYO + f, n])]);
+  const modelP = getBytes(KEPT, MODEL, "model", MSIZE), runP = getRunner(KEPT); modelP.catch(() => {}); runP.catch(() => {});   /* awaited below */
   post({ type: "stage", text: "Starting the checker on this phone…" });
   py = await loadPyodide({ indexURL: PYO });
   post({ type: "stage", text: "Loading the tajweed rules…" });
   await py.loadPackage(["numpy", "pydantic"]);
   py.FS.mkdirTree("/app");
   for (const [n, v] of WHEELS) {
-    const b = await getBytes(KEPT, await wheelUrl(n, v), n, n === "xmltodict" ? 15e3 : 6.6e6);
+    const b = await getBytes(KEPT, await wheelUrl(n, v), n, n === "xmltodict" ? 15e3 : 6543898);
     py.FS.writeFile("/tmp/" + n + ".whl", b);
   }
   py.FS.writeFile("/app/Levenshtein.py", src.lev);
@@ -63,7 +68,7 @@ sys.path.insert(0, "/app")
   self.ptPrepPy = py.globals.get("pt_prep"); self.ptFollowPy = py.globals.get("pt_follow"); self.ptCheckPy = py.globals.get("pt_check");
   self.alignPy = py.globals.get("align"); self.followPy = py.globals.get("follow"); self.judgeManyPy = py.globals.get("judge_many"); self.expPy = py.globals.get("expected_ph"); self.winPy = py.globals.get("check_window"); self.fracPy = py.globals.get("fractions");
   post({ type: "stage", text: "Preparing the model…" });
-  session = await ort.InferenceSession.create(await modelP, { executionProviders: ["wasm"] });
+  await runP; session = await ort.InferenceSession.create(await modelP, { executionProviders: ["wasm"] });
 }
 /* “part i of n” of a long recording; flags = which screen shows it (none = āyah by āyah) */
 const parts = flags => (i, n) => post({ type: "stage", text: "", part: [i, n], ...flags });

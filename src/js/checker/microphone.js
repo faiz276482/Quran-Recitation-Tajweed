@@ -23,9 +23,9 @@ function mkResampler(rate){const R=rate/16000,N=64,fc=7600/rate,h=new Float32Arr
   return a=>{const x=new Float32Array(H+a.length);x.set(hist);x.set(a,H);const out=[];
     while(pos+1<a.length){const k=H+Math.floor(pos),fr=pos-Math.floor(pos),y0=f(x,k),y1=f(x,k+1);out.push(y0+(y1-y0)*fr);pos+=R}
     pos-=a.length;hist=x.slice(x.length-H);return Float32Array.from(out)}}
-/* checker quality: Standard = 8-bit model (23 MB), High = full-precision model (83 MB, slower, more memory) */
+/* checker quality: Standard = 8-bit model (23 MB), High = full-precision model (83 MB, slower, more memory); both also need the engine that runs them, 55 MB */
 const chkQ=()=>store.get("chk-q")==="high"?"high":"std";
-const chkMB=()=>chkQ()==="high"?"~105 MB":"~45 MB";
+const chkMB=()=>chkQ()==="high"?"about 138 MB":"about 78 MB";
 function chkSync(){document.querySelectorAll(".chkQ").forEach(x=>x.value=chkQ());document.querySelectorAll(".chkMB").forEach(x=>x.textContent=chkMB())}
 function engStop(why){try{worker&&worker.terminate()}catch(e){}worker=null;engineState="idle";engineWaiters.splice(0).forEach(f=>f.rej(new Error(why)));
   Object.keys(pending).forEach(k=>{pending[k].rej(new Error(why));delete pending[k]});$("eng").style.display="none";dlHide();document.querySelectorAll("button.mic").forEach(b=>b.classList.remove("ld"))}

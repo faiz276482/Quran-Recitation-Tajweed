@@ -3,7 +3,7 @@ import os, re
 EXE=os.environ.get("CHROME_EXE") or None   # None = Playwright's own Chromium
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 U="http://localhost:8099/"
-# ✨ Smart hadith search (find a hadith by its meaning). Downloads the search model from Hugging Face (~135 MB) the first time,
+# ✨ Smart hadith search (find a hadith by its meaning). Downloads the search model from Hugging Face (~165 MB) the first time,
 # so it needs internet and takes a while. Checks: English / Urdu / Arabic queries find the expected hadith, results are normal
 # hadith cards, "Show 10 more", results survive a re-render (bookmark), and the offline note when a result's chapter isn't saved.
 def run(pg,q):

@@ -17,7 +17,11 @@
 /* one duʿāʾ */
 .nzdk{border-radius:22px}.nzdk .acacts{margin:0 -10px 8px}.nzdk .hdplay{gap:8px;margin:4px 0 8px}.nzdk .hdplay .bm{border:1px solid var(--edge);border-radius:999px;background:var(--card);padding:0 14px;min-height:42px;font-size:14.5px}.nzdk .hdplay .bm.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
 .nzen{border-top:1px solid var(--line);padding-top:10px}.nzcnt{display:block;text-align:center;box-sizing:border-box;line-height:24px;padding:16px 12px;width:100%;min-height:56px;margin:10px 0 0;border:0;border-radius:999px;background:var(--acc);color:var(--accInk);font-size:17px;font-weight:700;text-decoration:none}.nzcnt.done{background:var(--tint);color:var(--acc)}.nzcnt.nzcl{min-height:48px;padding:11px 12px;background:var(--card);border:1px solid var(--edge);color:var(--acc);font-size:15px}
-/* guides */
+/* guides: rows and chapters joined in one box (.lkset) */
+.lkset>.panel.pil{margin:0;border:0;border-radius:0;background:none;box-shadow:none}.lkset>.pil+.pil,.lkset>[data-owed]>.lkbox,.lkset>[data-owed]+.lkbox{border-top:1px solid var(--line)}
+.lkset>[data-owed]{display:block}.lkset>[data-owed]>.lkbox{border-width:1px 0 0;border-radius:0;margin:0}#gdEv{margin:0 0 4px}#gdEv .pilev{margin:0}.gdfoot{margin:12px 4px}
+.gvin{padding:16px;margin:0 0 12px}.gvin p{margin:0}.gvin b{font-size:18px}.gvin b+p{color:var(--mute);margin:4px 0 12px}.gvin .lksec{display:inline-flex;align-items:center;text-decoration:none}.gvtips{list-style:none;padding:0;margin:0 0 12px}.gvtips li{padding:12px 14px}.gvtips li+li{border-top:1px solid var(--line)}
+
 .panel.pil{padding:0;margin:10px 0;overflow:hidden}.pil>summary{min-height:62px;padding:8px 14px}.pil>summary b{font-weight:600;font-size:17px;line-height:1.3}.pilbody{padding:0 16px 14px}.pilbody h3{text-transform:none;letter-spacing:0;font-size:15px;color:var(--mute)}.pilwhat{font-size:16px}
 .dlinks .bm,.pil .dlinks .bm{display:inline-flex;align-items:center;border:1px solid var(--edge);border-radius:999px;background:var(--card);min-height:44px;padding:4px 16px}.vt.gtabs{display:flex}.vt.gtabs a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600}.vt.gtabs a[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
 .rail .nzdk .acacts{border-top:0}.duinfo{display:grid;gap:10px;margin-top:-84px;padding-bottom:20px}
@@ -25,3 +29,5 @@
 .lkhd+div>.rail{margin-top:-14px;height:calc(100dvh - 69px)}
 .nzcw{display:flex;align-items:center;gap:10px;margin-top:10px}.nzcw .nzcnt{margin:0;flex:1}.nzcw .lkic{width:50px;height:50px;color:var(--mute)}
 .nzcnt b{font-weight:inherit}
+h2.lklab{font-family:inherit}
+.duhelp{padding:14px 16px;border:2px solid var(--acc);margin:0 0 12px}.duhelp p{margin:0}.duhelp p+p{margin-top:8px}.ducall{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.ducall a{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:4px 8px}.ducall a:first-child{grid-column:1/-1}

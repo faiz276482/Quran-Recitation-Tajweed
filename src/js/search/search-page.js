@@ -38,7 +38,7 @@ function srDone(S){srCard(S);S.busy=false;const g=$(S.p+"Go");if(g)g.disabled=fa
 function srHist(S){const h=store.get(S.hist);return Array.isArray(h)?h:[]}
 function srHistAdd(S,q,b){const h=srHist(S).filter(x=>!(x.q===q&&(x.b||"")===(b||"")));h.unshift({q,b:b||"",t:Date.now()});store.set(S.hist,h.slice(0,50))}
 function srHistHTML(S){const h=srHist(S);
-  return `<details class="hsshist lkbox" id="${S.p}H"${S.histOpen?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">🕘</span><span><b>Search history</b><small>${h.length?h.length+" saved on this phone":"None yet"}</small></span></summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(S.bk(x.b))+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="${S.p}HC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
+  return `<details class="hsshist lkbox" id="${S.p}H"${S.histOpen?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">🕘</span><span><b>Your searches</b><small>${h.length?h.length+" saved on this phone":"None yet"}</small></span></summary>${h.length?`<ul class="hsshl">${h.map((x,i)=>`<li><button class="hssho" data-hh="${i}" dir="auto">${escH(x.q)}</button><span class="small">${x.b?escH(S.bk(x.b))+" · ":""}${new Date(x.t).toLocaleDateString()}</span><button class="hsshx" data-hhe="${i}" aria-label="Edit this search: ${escH(x.q)}" title="Edit">✎</button><button class="hsshx" data-hhx="${i}" aria-label="Delete this search: ${escH(x.q)}" title="Delete">✕</button></li>`).join("")}</ul><button class="hsshc" id="${S.p}HC">🗑 Clear history</button>`:`<p class="small">Your searches will be listed here. Tap one to search it again.</p>`}</details>`}
 function srHistDraw(S){const e=$(S.p+"H");if(!e)return;S.histOpen=e.open;e.outerHTML=srHistHTML(S)}
 /* the box, the Roman Urdu line and the history; brings back the last results */
 function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"HB"),ru=()=>srRuShow(S);
@@ -49,6 +49,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"HB"),ru=()=>srRuShow(S);
     if(at("hhx")!=null){const h=srHist(S);h.splice(at("hhx"),1);store.set(S.hist,h);srHistDraw(S);return}
     if(e.target.id===S.p+"HC")colAsk("Clear search history?","All "+srHist(S).length+" saved searches will be deleted from this phone.","🗑 Clear history",()=>{store.set(S.hist,[]);srHistDraw(S)})});
   q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();S.run()}});
+  $(S.p+"Try").addEventListener("click",e=>{const b=e.target.closest("[data-srtry]");if(b){q.value=b.dataset.srtry;ru();$(S.p+"Go").focus()}});   /* fills the box; Search stays the user's own tap (the first one downloads) */
   let tm=0;q.addEventListener("input",()=>{clearTimeout(tm);tm=setTimeout(ru,250)});
   $(S.p+"Ru").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const w=a.dataset.ruw;if(w){const N=S.ruNo||(S.ruNo=new Set());if(!N.delete(w))N.add(w);ru();return}S.ruOff=a.id===S.p+"RuOff";ru()});
   ru();if(S.res){const n=S.shown;S.shown=0;return srMore(S,n||10)}}
@@ -56,7 +57,7 @@ function srMount(S){const q=$(S.p+"Q"),D=$(S.p+"HB"),ru=()=>srRuShow(S);
 async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(S.p+"B")||{value:""}).value;
   if(!q){S.say(o.empty);return}
   if(S.busy)return;S.busy=true;S.stopped=false;S.text=q;S.only=only;const tok=++S.tok,go=$(S.p+"Go");if(go)go.disabled=true;
-  S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S),/search/);
+  $(S.p+"Try").classList.add("hide");S.jov=true;jovShow("Searching…","Runs on your phone — nothing is uploaded.",o.aria);jovStopBtn("■ Stop searching",()=>srStop(S),/search/);
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);

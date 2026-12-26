@@ -11,7 +11,7 @@ function startEngine(){
   engineState="loading";DEV.eng0=performance.now();showEngine();
   worker.onmessage=({data:m})=>{
     if(m.type==="stage")jovPart(m.part);
-    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);const mb=x=>(x/1048576).toFixed(1);barSet($("engBar"),m.got,m.cached?0:m.total);$("engTxt").textContent=m.cached?"Loading the recitation checker from this phone (no download)…":`Downloading the recitation checker (one time): ${mb(m.got)} of ~${mb(Math.max(m.total,m.got))} MB`}
+    if(m.type==="progress"){DEV.engMB=Math.max(DEV.engMB,(m.got||0)/1048576);dlShow("recitation checker",m);barSet($("engBar"),m.got,m.cached||dlDone(m)?0:m.total);$("engTxt").textContent=dlText("recitation checker",m)}
     else if(m.type==="stage"){const say=m.pt?ptState:m.hz?hzState:state;   // which screen asked
       if(m.part){if(m.part[1]>1)say(`Checking your recitation… part ${m.part[0]} of ${m.part[1]}`)}
       else if(!(m.pt||m.hz||m.ay))$("engTxt").textContent=m.text;

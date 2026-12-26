@@ -112,4 +112,5 @@ with sync_playwright() as p:
     t,n=home(lambda k:{"o":[],"h":["s:coffee"]}); ok(t[-1]=="t:#mosque-finder","…the same when something was hidden")
     c2=b.new_context(viewport={"width":390,"height":844},service_workers="block"); p2=c2.new_page(); p2.on("pageerror",lambda e:errs.append(str(e)))
     p2.goto(U+"#mosque-finder"); p2.wait_for_selector("#mfLoc"); p2.click("#mfLoc"); p2.wait_for_function("document.getElementById('mfMsg').textContent.length>5",timeout=25000); ok("denied" in p2.inner_text("#mfMsg"),"location denied: says so")
+    q=b.new_page(viewport={"width":390,"height":844}); q.goto("http://localhost:8099/#mosque-finder"); q.wait_for_selector(".mfsj"); ok([a.get_attribute("href") for a in q.query_selector_all(".mfsj a")]==["#hadith-muslim-4223","#hadith-muslim-4899"],"the ṣadaqah jāriyah line at the top, with links to both hadith"); q.close()
     print("errors",errs); ok(not errs,"no page errors"); b.close()

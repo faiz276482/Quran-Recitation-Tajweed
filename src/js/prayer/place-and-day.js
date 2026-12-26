@@ -44,7 +44,7 @@ function nzDraw(){const day=nzDay(0),now=new Date(),t=nzTimes(day),S=nzSet();NZ.
    ["Last third of the night",ni.third3,"Allah descends to the lowest heaven and answers duʿāʾ — the best time for Tahajjud (al-Bukhārī 1145; Muslim 758)."]];
   $("nzBody").innerHTML=`<div class="qcont nznow" id="nzNext"></div>
   ${day.getDay()===5?`<p class="lkbox nzfri">🕌 Today is Jumuʿah: the Friday prayer replaces Dhuhr. Go early, do ghusl, and recite Sūrat al-Kahf (<a href="#surah-18">open</a>).</p>`:""}
-  <ul class="lkbox nztab">${NZ_NAMES.map(([k,en])=>nzTr(`data-nzk="${k}"`,k==="dhuhr"&&day.getDay()===5?"Jumuʿah":en,k==="sunrise"?"Fajr ends":"",nzT(t[k]))).join("")}</ul>
+  <ul class="lkbox nztab">${NZ_NAMES.map(([k,en,ar])=>nzTr(`data-nzk="${k}"`,k==="dhuhr"&&day.getDay()===5?"Jumuʿah":`${en} <span class="nzan" lang="ar">${ar}</span>`,k==="sunrise"?"Fajr ends":"",nzT(t[k]))).join("")}</ul>
   <p class="lklab">The night</p>
   <div id="nzEv"><ul class="lkbox nztab nzev">${EV.map(([en,tm,note])=>nzTr("",en,note,nzT(tm))).join("")}</ul></div>
   <div class="lkbox nzmenu">${lkRow({e:"🔔",t:"Reminders",s:C?"On":"Off",at:'data-ntopen'})}

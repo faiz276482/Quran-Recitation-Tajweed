@@ -12,7 +12,8 @@ const QSS={idx:null,res:null,shown:0,busy:false,tok:0,miss:[],qq:"",text:"",ru:n
   files:["ids.json","ar.bin","en.bin","ur.bin","tf.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","ar.txt"],pack:F=>({name:"q",artxt:new TextDecoder().decode(F.ar_txt),bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin,tf:F.tf_bin}}),
   say:(t,s)=>qssSt(t,s),run:()=>qssRun(),bk:b=>SURAHS[+b-1][1],card:(r,pre)=>qssCard(r,pre)};
 function qssSt(t,sub){ldSay($("qssSt"),t);if(QSS.jov)jovText(t,sub)}
-const qssNote=()=>`🧪 Experimental. Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
+const qssNote=()=>srNote(HSS_MODMB+QSS_IXMB);
+const qssAbout=()=>`Describe an āyah in your own words (English, Urdu, Roman Urdu or Arabic) and the app lists the āyāt whose meaning is closest. It compares your words with the Arabic, the English (Saheeh International) and Urdu (Muhammad Junagarhi) translations and the al-Mukhtaṣar tafsīr of every āyah. It runs on this phone: the first search downloads the search model (about ${HSS_MODMB} MB, from Hugging Face, shared with the hadith search) and the index (about ${QSS_IXMB} MB) once; after that it also works offline. It finds āyāt by meaning only, so it can miss one or rank it low: always read the āyah itself.`;
 /* ⚙ Listen & translation settings on the search page: the same choices as the reader's full-sūrah menu (shared: LMODE, LANG,
    UR_TR, UR_AU, the qari in #rec), so changing one place changes both */
 function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replace(/\s*\(default\)/,""):"Qari",tr=LANG==="en"?"English":"Urdu"+(UR_AU==="tts"?" (phone voice)":" (recording)");
@@ -20,11 +21,11 @@ function qssLsTxt(){const o=$("rec").selectedOptions[0],q=o?o.textContent.replac
 function qssSettings(){qssPlayStop();csBind(csOpen("Settings · āyah search",csAudio()),{after:g=>{if(g==="ut")qssRedraw();qssLsUpd()}})}
 function qssLsUpd(){const e=$("qssLs");if(e)e.textContent=qssLsTxt()}
 function qssRedraw(){const R=$("qssR");if(!R||!QSS.res)return;qssPlayStop();const n=QSS.shown;R.innerHTML="";QSS.shown=0;srMore(QSS,n||10)}
-function qssHTML(){return `<div class="panel hss" id="qssD">  <textarea id="qssQ" rows="2" placeholder="e.g. Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
+function qssHTML(){return `<div class="panel hss" id="qssD">  <textarea id="qssQ" rows="2" placeholder="Allah does not burden a soul beyond what it can bear" aria-label="What the āyah says">${escH(QSS.text)}</textarea>
   <div class="small" id="qssRu" aria-live="polite"></div>
-  <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo" class="lkgo">Search</button></div>
-  <p class="small" id="qssLs">${escH(qssLsTxt())}</p></div><p class="small" id="qssSt" aria-live="polite">${escH(qssNote())}</p><div id="qssHB">${srHistHTML(QSS)}</div><div id="qssR"></div>`}
-function renderQss(){const V=$("toolView");V.innerHTML=`${lkHead("Find an āyah by its meaning",{b:"#quran",bt:"Quran",x:`<button type="button" class="lkic" id="qssSet" aria-label="Settings: listen and translation">${icn("gear")}</button>`})}${qssHTML()}`;
+  <div class="row2"><select id="qssB" aria-label="Which sūrah"><option value="">All sūrahs</option>${SURAHS.map(x=>`<option value="${x[0]}"${String(x[0])===QSS.only?" selected":""}>${x[0]}. ${escH(x[1])}</option>`).join("")}</select><button id="qssGo" class="lkgo">${icn("search",18)} Search</button></div>
+  <p class="small" id="qssLs">${escH(qssLsTxt())}</p></div>${srTry(QSS,["With hardship comes ease","Hearts find rest in the remembrance of Allah"])}<div id="qssHB">${srHistHTML(QSS)}</div>${lkFold({e:"🧪",t:"How it works",s:"Experimental"},`<p>${escH(qssAbout())}</p>`)}<p class="small" id="qssSt" aria-live="polite">${qssNote()}</p><div id="qssR"></div>`}
+function renderQss(){const V=$("toolView");V.innerHTML=`${lkHead("Find an āyah",{s:"By its meaning, in the whole Quran",b:"#quran",bt:"Quran",x:`<button type="button" class="lkic" id="qssSet" aria-label="Settings: listen and translation">${icn("gear")}</button>`})}${qssHTML()}`;
   $("qssGo").onclick=qssRun;$("qssSet").onclick=qssSettings;srMount(QSS)}
 function qssRun(){return srRun(QSS,{aria:"Searching the Qurʾān",empty:"Type a few words you remember of the āyah first.",sub:"Comparing with every āyah of the Qurʾān.",fail:"Qurʾān search failed: ",
   ask:(q,only)=>hssAsk({type:"search",ix:"q",q,k:60,only,kww:QSS_KWW}),
@@ -71,7 +72,7 @@ async function renderHadith(){arPrewarm();
   const B=$("hdBody"),GR=`<button type="button" class="lkic" data-hset aria-label="Hadith settings: languages, whose grade, voice">${icn("gear")}</button>`,HH=lkHead("Hadith",{s:"Arabic, English and Urdu",x:GR}),HT=n=>`<div class="lkhx"><div class="vt" role="group" aria-label="Hadith"><button data-hgo="#hadith" aria-pressed="${n===0}">Library</button><button data-hgo="#hadith-bookmarks" aria-pressed="${n===1}">${bmk(0,"Bookmarks")} (${HBM.length})</button></div></div>`;
   if(location.hash==="#hadith-bookmarks"){if(!H_KEEP)scrollTo(0,0);B.innerHTML=`${HH}${HT(1)}<p class="small" id="hbCnt" style="margin:0"></p><ul class="list bmlist" id="hbList"></ul>`;renderBookmarks("hadith",$("hbList"),$("hbCnt"),"");return}
   if(location.hash==="#hadith-search"){if(!H_KEEP)scrollTo(0,0);++hTok;
-    B.innerHTML=`${lkHead("Find a hadith by its meaning",{b:"#hadith",bt:"the hadith library",x:GR})}${hssHTML()}`;
+    B.innerHTML=`${lkHead("Search hadith",{s:"By its meaning, in all books",b:"#hadith",bt:"the hadith library",x:GR})}${hssHTML()}`;
     return hssMount()}
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}

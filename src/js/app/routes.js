@@ -14,7 +14,7 @@ function route(){
   if(V==="hadithView"){renderHadith();return}
   if(V==="home"){renderList();return}
   if(V!=="surahView"){scrollTo(0,0);
-    if(V==="namazView"){if(h.startsWith("#namaz-"))NZ.tab=h.slice(7);renderNamaz()}
+    if(V==="namazView"){NZ.tab=h.slice(7)||"times";renderNamaz()}
     else if(V==="qiblaView")renderQibla();
     else if(V==="menuView"){try{bkInfo()}catch(e){}try{ramHome()}catch(e){}const n=BMS.length+HBM.length+musBms().length;$("mBmN").textContent=n?`${n} saved`:"What you saved"}
     else if(V==="bmView"){$("bmQ").value="";renderBmPage()}

@@ -5,10 +5,15 @@ const RELEASES=[
  {v:"14.0.0",d:"2026-12-26",pr:50,t:"🎨 A new look for the whole app",i:[
   "Every page has a clean new look, in light and dark: bigger text, colour icons, simple rows, and the settings behind one ⚙ at the top.",
   "Home: a green prayer card tells you the next prayer. 📍 Set your place from Home. Switch things on or off, or move them.",
+  "☀️🌙 Light or dark: a sun and moon switch in the Home ⚙ changes the whole app. Until you touch it, the app follows your phone.",
   "Quran: the main buttons are now at the bottom of the reader. ⋯ beside a sūrah plays it, saves it or adds it to a collection.",
   "Tajweed colours are now on all Quran text in the app. Hadith numbers in the sūrah notes are links to the hadith.",
   "Duʿāʾ: swipe from one duʿāʾ to the next. Morning and evening adhkār remember what you have said, and start again for the next time.",
   "Namaz: learn the prayer in 20 cards, one step at a time.",
+  "Full sūrah: “Tajweed in this āyah” (colours and notes) now opens under each āyah, like in the single āyah.",
+  "Downloads: the checker, the natural voice and the meaning search now show their full size from the start, and say when they are getting ready. The model runner is no longer downloaded twice.",
+  "Mosque Finder: the reward for adding a missing masjid or a correct jamāʿat time, with the hadith.",
+  "“A learning aid, not a teacher” can be folded away; the app remembers it.",
   "Tasbīḥ: a new “Big circle” counter in ⚙. Hifz, khatm, planner, Zakat, Mosque Finder, calendars and Storage are easier to read.",
   "Bookmarks: one sign everywhere (it was a star in some places), and buttons to show only Quran, hadith, duʿāʾ, pages or notes.",
   "“A learning aid, not a teacher” now shows a clear way to a teacher: Al-Bayaan Academy, recommended, and others."]},
@@ -147,8 +152,8 @@ function relAuto(){const seen=store.get("rel-seen");if(seen===APP_V||navigator.w
   if(document.querySelector(".hmsheet"))return setTimeout(relAuto,1500);relOpen()}
 $("hmVer").addEventListener("click",relOpen);relChip();if(!hmOld())relAuto();   /* new visitor: marked now, even if they leave at once */
 addEventListener("load",()=>setTimeout(relAuto,1800));
-function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone",`<div class="hmloc"><span class="lki">${icn("pin")}</span><span id="hmLocT"></span><button type="button" class="lksec" data-place>Change</button></div><button type="button" class="lkgo" id="hmTiles">${icn("grip",18,3)} Move things on the Home screen</button><p class="hmn">Or do it here: hold the dots and drag, or use the arrows. Switch off what you do not need.</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW"></ul><button type="button" id="hmReset">Back to the first layout</button>`);
-  hmFill(hmCfg());$("hmLocT").innerHTML=hmLocHTML();
+function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone",`${thSwitch()}<div class="hmloc"><span class="lki">${icn("pin")}</span><span id="hmLocT"></span><button type="button" class="lksec" data-place>Change</button></div><button type="button" class="lkgo" id="hmTiles">${icn("grip",18,3)} Move things on the Home screen</button><p class="hmn">Or do it here: hold the dots and drag, or use the arrows. Switch off what you do not need.</p><ul class="hmlist" id="hmL"></ul><ul class="hmlist" id="hmW"></ul><button type="button" id="hmReset">Back to the first layout</button>`);
+  hmFill(hmCfg());thBind(sh);$("hmLocT").innerHTML=hmLocHTML();
   sh.addEventListener("click",e=>{const t=e.target.closest("button")||e.target;   /* an icon inside the button may be what was tapped */
     if(t.id==="hmReset"){store.set("home-cfg",null);hmFill(hmCfg());homeApply();try{homeWidgets()}catch(e){}return}
     const li=t.closest&&t.closest("li");if(!li)return;

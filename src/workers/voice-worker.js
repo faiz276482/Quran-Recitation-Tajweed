@@ -7,10 +7,9 @@ let ph = null, sess = null, readyP = null, out = [], cur = 0, runQ = Promise.res
 const KEPT = "tajweed-v1";
 async function init() {
   ort.env.wasm.numThreads = 1; ort.env.wasm.wasmPaths = ORTD;
-  const [wasm, data, model] = await Promise.all([
-    getBytes(KEPT, PW + "piper_phonemize.wasm", "pw", 635212),
-    getBytes(KEPT, PW + "piper_phonemize.data", "pd", 18077249),
-    getBytes(KEPT, VOICE, "voice", 63.2e6)]);
+  const F = [[PW + "piper_phonemize.wasm", "pw", 635212], [PW + "piper_phonemize.data", "pd", 18077249], [VOICE, "voice", 63.2e6]];
+  await willNeed(KEPT, F.concat([RUNNER]));
+  const [wasm, data, model] = await Promise.all([...F.map(f => getBytes(KEPT, ...f)), getRunner(KEPT)]);
   post({ type: "stage", text: "Preparing the Arabic voice…" });
   ph = await createPiperPhonemize({ print: d => out.push(d), printErr: () => {}, wasmBinary: wasm,
     getPreloadedPackage: () => data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength), locateFile: u => PW + u });

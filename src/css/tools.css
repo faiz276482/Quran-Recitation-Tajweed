@@ -11,3 +11,7 @@
 .zkpad>.vt{display:flex}.zkpad>.vt button{flex:1}
 .tsbdh[style*="height:auto"]{padding-bottom:14px!important}#learn .panel{background:var(--card)}
 @media(max-width:359px){.mfb :is(a.play,button){font-size:13px}.mfb{gap:6px}}
+.mfsj{padding:12px 16px;margin:0 0 12px;border-color:var(--acc)}.mfsj p{margin:0;line-height:1.5}.mfsj p+p{margin-top:6px;font-size:15px;color:var(--mute)}
+/* both meaning searches: words and buttons in one card, “Try one” under it */
+.hss textarea#hssQ,.hss textarea#qssQ{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 10px;margin:0 0 12px;background:none}.hss .row2 .lkgo{display:inline-flex;align-items:center;gap:6px}
+.srtry{margin:0 0 12px}.srtry .lksec{margin:0 6px 8px 0;font-size:15px;min-height:42px}.hjh{font-family:inherit;font-size:15px;color:var(--mute);margin:16px 4px 6px}
