@@ -202,12 +202,3 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
     $("dBody").innerHTML=`${tab==0?duNow():""}<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" role="img" aria-label="Bookmarked">${bmk(1)}</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;body();scrollTo(0,0)}
-/* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
-function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
-   <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>
-   <label class="small">Urdu voice<select data-csv="ur">${ttsOpts("ur")}</select></label>
-   <label class="small">English voice<select data-csv="en">${ttsOpts("en")}</select></label>
-   <label class="small">Qari for Quranic duʿāʾ<select data-csq>${qariOpts()}</select></label>
-   <p class="small">The natural voice is optional (one-time download). If it isn’t chosen or can’t load, your phone’s own voice is used. Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural.</p></details>`}
-function dAudioBind(root){const d=root.querySelector(".dAud");if(!d)return;
-  d.addEventListener("toggle",()=>{if(!d.open)return;d.querySelector("[data-csq]").innerHTML=qariOpts();d.querySelectorAll("[data-csv]").forEach(s=>s.innerHTML=ttsOpts(s.dataset.csv))});csBindAudio(d)}

@@ -240,7 +240,7 @@ const ICN={
  gear:'<path d="M10.13 5.26L10.38 2.54L13.62 2.54L13.87 5.26L15.45 5.91L17.55 4.17L19.83 6.45L18.09 8.55L18.74 10.13L21.46 10.38L21.46 13.62L18.74 13.87L18.09 15.45L19.83 17.55L17.55 19.83L15.45 18.09L13.87 18.74L13.62 21.46L10.38 21.46L10.13 18.74L8.55 18.09L6.45 19.83L4.17 17.55L5.91 15.45L5.26 13.87L2.54 13.62L2.54 10.38L5.26 10.13L5.91 8.55L4.17 6.45L6.45 4.17L8.55 5.91z"/><circle cx="12" cy="12" r="3"/>',
  pin:'<path d="M12 21s-7-6-7-11.2a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/>',
  nav:'<path d="M20 4L3.500 11l7 2.500L13 20.500z"/>',up:'<path d="M6 14.500l6-6 6 6"/>',down:'<path d="M6 9.500l6 6 6-6"/>',
- pen:'<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/>',redo:'<path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4 9.200M4 4v5.200h5.200"/>',
+ pen:'<path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/>',undo:'<path d="M9 5L4.500 9.500 9 14M4.500 9.500H14a5 5 0 0 1 0 10H9"/>',redo:'<path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500L4 9.200M4 4v5.200h5.200"/>',
  play:'<path d="M8 5v14l11-7z" fill="currentColor"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',share:'<path d="M12 15V4M8 7.500L12 3.500l4 4M5 12.500V20h14v-7.500"/>',info:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 7.800v.2"/>',dl:'<path d="M12 4v11M7.500 11L12 15.500 16.500 11M5 20h14"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',book:'<path d="M12 6.500C10 5 7 4.500 3.500 5v13.500c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
  eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',eyeoff:'<path d="M4 4l16 16M9.500 5.800A9 9 0 0 1 12 5.500c6 0 9.500 6.500 9.500 6.500a17 17 0 0 1-3 3.700M6.300 7.500A16 16 0 0 0 2.500 12S6 18.500 12 18.500a9 9 0 0 0 4.700-1.300M10 10a3 3 0 0 0 4 4"/>',
  search:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>',scroll:'<path d="M7 4h11v13.500a2.500 2.500 0 0 1-2.500 2.500H6a2.500 2.500 0 0 1-2.500-2.500V16h9.500v1.500a2.500 2.500 0 0 0 2.500 2.500M7 4v12M10.500 8h4M10.500 11.500h4"/>',
@@ -1841,23 +1841,23 @@ function qDist(la,lo){const R=6371,a=Math.sin(qRad(KAABA[0]-la)/2)**2+Math.cos(q
 const QDIRS=["N","NE","E","SE","S","SW","W","NW"];
 function qDialSVG(){let t="";for(let d=0;d<360;d+=10){const L=d%90===0?14:d%30===0?9:5,r1=118,r2=r1-L,a=qRad(d);
     t+=`<line x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" stroke="currentColor" stroke-width="${d%90===0?3:1.5}" opacity="${d%30===0?.9:.5}"/>`}
-  QDIRS.forEach((n,k)=>{const a=qRad(k*45),r=k%2?86:92;t+=`<text x="${130+r*Math.sin(a)}" y="${130-r*Math.cos(a)+5}" text-anchor="middle" font-size="${k%2?11:16}" font-weight="700" fill="${n==="N"?"#d9534f":"currentColor"}">${n}</text>`});
+  QDIRS.forEach((n,k)=>{const a=qRad(k*45),r=k%2?86:92;t+=`<text x="${130+r*Math.sin(a)}" y="${130-r*Math.cos(a)+5}" text-anchor="middle" font-size="${k%2?11:16}" font-weight="700" fill="currentColor">${n}</text>`});
   return `<svg viewBox="0 0 260 260" class="qsvg"><circle cx="130" cy="130" r="124" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>${t}<g id="qK"><line x1="130" y1="130" x2="130" y2="40" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><text x="130" y="34" text-anchor="middle" font-size="24">🕋</text></g><circle cx="130" cy="130" r="6" fill="var(--acc)"/></svg>`}
 function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.built=1;
   v.innerHTML=`${lkHead("Qibla",{s:"Direction of the Kaʿbah from where you are"})}
   <div class="qwrap"><div class="qptr" aria-hidden="true">▲</div><div class="qdial" id="qDial">${qDialSVG()}</div></div>
-  <p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p><p class="small qinfo" id="qInfo"></p>
-  <div class="row2" style="justify-content:center;flex-wrap:wrap"><button class="play" id="qStart" style="min-width:0">🧭 Find Qibla</button><button id="qLoc">📍 Update my location</button></div>
-  <details class="small" style="margin-top:14px"><summary><b>How to use &amp; accuracy</b></summary><ul>
+  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p>
+  <button type="button" class="lkgo lkfull" id="qStart">Find Qibla</button>
+  <div class="lkset qmore">${lkRow({e:"📍",t:"Update my location",at:'id="qLoc"',cls:"lkbox"})}${lkFold({e:"ℹ️",t:"How to use, and how exact it is",s:"Keep it flat, away from metal"},`<ul>
    <li>Hold the phone flat, screen up, top pointing away from you. Turn until the 🕋 sits under the ▲ — it turns green.</li>
    <li>Phone compasses can be off by 5–15°, especially near metal, magnets, cars or electrical wiring. If the dial jumps around, move the phone in a figure-8 a few times to calibrate it.</li>
    <li>Check against a mosque nearby when you can. The scholars explain that someone far from the Kaʿbah must face its direction as best they can, so a small error after doing your best does not harm the prayer.</li>
-   <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul></details>`;
+   <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul>`)}</div>`;
   $("qStart").onclick=()=>qStart(false);$("qLoc").onclick=()=>qLocate(true)}
   const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else $("qInfo").textContent="";
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
-  $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
+  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
 async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
@@ -1875,10 +1875,10 @@ async function qStart(resume){
     try{QB.perm=await DeviceOrientationEvent.requestPermission()}catch(e){QB.perm="error"}}
   if(!store.get("qibla-loc"))await qLocate(false);else if(!resume)qLocate(false);
   qStop();QB.on=true;QB.got=false;QB.ev="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
-  addEventListener(QB.ev,qOnOri,true);$("qStart").textContent="🧭 Compass on";
+  addEventListener(QB.ev,qOnOri,true);$("qStart").textContent="Compass on";
   clearTimeout(QB.tmo);QB.tmo=setTimeout(()=>{if(QB.on&&!QB.got&&QB.brg!=null)$("qMsg").innerHTML=`${QB.perm==="denied"?"Motion &amp; orientation access was not allowed, so the compass can’t run.":"No compass found on this device."} Face <b>${Math.round(QB.brg)}°</b> from North using a compass, or check with a nearby mosque.`},3500)}
 function qStop(){if(QB.ev)removeEventListener(QB.ev,qOnOri,true);QB.ev=null;clearTimeout(QB.tmo)}
-addEventListener("hashchange",()=>{if(location.hash!=="#qibla"){qStop();QB.on=false;const b=$("qStart");if(b)b.textContent="🧭 Find Qibla"}});
+addEventListener("hashchange",()=>{if(location.hash!=="#qibla"){qStop();QB.on=false;const b=$("qStart");if(b)b.textContent="Find Qibla"}});
 /* Namaz: prayer times computed on the phone with adhan-js (MIT). The calculation method follows your time zone (changeable);
    ʿAṣr always uses the standard (Ahl al-Ḥadīth / Shāfiʿī / Ḥanbalī / Mālikī) time — shadow equal to the object. */
 const ADHAN_URLS=["https://cdn.jsdelivr.net/npm/adhan@4.4.6/lib/bundles/adhan.umd.min.js","https://unpkg.com/adhan@4.4.6/lib/bundles/adhan.umd.min.js"];
@@ -2077,16 +2077,12 @@ function nzT(d){const P=nzPlace();return d.toLocaleTimeString([], P&&P.city?{hou
 /* the night runs from sunset to Fajr (or, if chosen, to sunrise): thirds and midnight are measured over it */
 function nzNight(off){const S=nzSet(),t=nzTimes(nzDay(off)),n=nzTimes(nzDay(off+1)),end=S.night==="sunrise"?n.sunrise:n.fajr,len=end-t.maghrib;
   return {start:t.maghrib,end,third1:new Date(+t.maghrib+len/3),mid:new Date(+t.maghrib+len/2),third3:new Date(+t.maghrib+len*2/3)}}
-function nzPlaceHTML(){const P=nzPlace();
-  return `<div class="panel nzplace"><div class="nzpl"><span>📍 <b>${escH(P?P.name:"No place yet")}</b>${P&&P.city?` <span class="small">· ${escH(P.tz)}</span>`:""}</span><span class="nzplb"><button class="bm" id="nzCityB" type="button">🔎 Other city</button>${P&&P.city?`<button class="bm" id="nzMine" type="button">📍 My location</button>`:""}</span></div>
-   <div class="nzcs hide" id="nzCS">${nzCityHTML()}</div></div>`}
+/* the round 📍 button for a page header: another place, then done() draws the page again */
+const nzPinB=()=>`<button type="button" class="lkic" id="nzCityB" aria-label="Change place">${icn("pin")}</button>`;
+function nzPinBind(done){const b=$("nzCityB");if(b)b.onclick=()=>placeSheet(done)}
 /* search a city: the form, and what makes it work (root = the element that holds it, done = after a city is chosen) */
 function nzCityHTML(){return `<form id="nzCF" class="row" style="gap:8px;margin-top:8px"><input id="nzCQ" type="search" placeholder="Type a city, e.g. Makkah" autocomplete="off" enterkeyhint="search" aria-label="City name"><button class="play" style="min-width:0" type="submit">Search</button></form><div id="nzCR" class="nzcr" aria-live="polite"></div>
    <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is not sent for this search. The times are worked out on your phone. (The home-screen weather does send your place’s coordinates, rounded to about 1 km, to Open-Meteo — hide it under ⚙ on the home screen.)</p>`}
-function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
-  B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
-  const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
-  nzCityBind($("nzCS"),redraw)}
 function nzCityBind(root,done){const f=s=>root.querySelector(s);
   f("#nzCF").onsubmit=async e=>{e.preventDefault();const q=f("#nzCQ").value.trim(),R=f("#nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
     ldSay(R,"Searching…");
@@ -2098,8 +2094,7 @@ function nzCityBind(root,done){const f=s=>root.querySelector(s);
 /* “Your place” from anywhere: the phone's location or a city (Home, ⚙ Home screen) */
 function placeSheet(done){const el=csOpen("Your place",`<button type="button" class="lkgo" data-plme style="width:100%">${icn("nav",18)} Use my location</button><p class="small" data-plm role="status"></p>${nzCityHTML()}`),ok=()=>{el.remove();done()};
   nzCityBind(el,ok);el.querySelector("[data-plme]").onclick=async()=>{if(await askLocation({say:t=>ldSay(el.querySelector("[data-plm]"),t),here:true})){store.set("wx-cache",null);ok()}}}
-function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
-  nzPlaceBind(redraw);
+function nzNeedPlace(box,redraw){box.innerHTML=`<div class="lkbox lknone"><span aria-hidden="true">📍</span><b>Where are you?</b><p>These times need a place. They are worked out on your phone.</p><button type="button" class="lkgo lkfull" id="nzLocB">${icn("nav",18)} Use my location</button><p class="small" id="nzLocMsg" role="status"></p>${nzCityHTML()}</div>`;nzCityBind(box,redraw);
   $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
 function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
@@ -2136,11 +2131,11 @@ function nzSettings(){const P=nzPlace(),S=nzSet(),tz=P?P.tz:nzTZ(),auto=!S.metho
    <p class="small">“Auto” is the method the Muslims and the Ahl-e-Hadees masājid of your time zone normally use. It changes by itself when you travel or pick another city.</p>
    ${csRow("The night ends at",csGrp("nzn",[["fajr","Fajr"],["sunrise","Sunrise"]],S.night==="sunrise"?"sunrise":"fajr"))}<p class="small">Used for midnight and the thirds of the night.</p>
    <p class="lklab">Match your masjid</p><ul class="lkbox nzadj">${NZ_NAMES.map(([k,en])=>`<li><span><b>${en}</b><small>Minutes earlier or later</small></span><span class="owc"><button type="button" data-nza="-1" data-k="${k}" aria-label="${en}: one minute earlier">−</button><input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}" aria-label="${en}: minutes"><button type="button" data-nza="1" data-k="${k}" aria-label="${en}: one minute later">＋</button></span></li>`).join("")}</ul>
-   <label class="lkfld">Move the Hijri date<select id="nzHj">${hjOpts()}</select></label>${hjGoogleHTML()}`);
+   <p class="lklab">Hijri date</p>${hjAdjHTML("nzHj")}`);
   const redo=()=>{if($("nzBody"))renderNamaz()},put=(k,v)=>{nzPut("adj",{...nzSet().adj,[k]:Math.max(-30,Math.min(30,+v||0))});redo()};
   csBind(el,{own:{nzn:v=>{nzPut("night",v);redo()}}});
   el.querySelector("[data-nzpl]").onclick=()=>placeSheet(redo);
-  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);redo()};$("nzHj").onchange=e=>{nzPut("hijri",+e.target.value);redo()};
+  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);redo()};
   el.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>put(i.dataset.nzadj,i.value));
   el.querySelectorAll("[data-nza]").forEach(b=>b.onclick=()=>{const i=el.querySelector(`[data-nzadj="${b.dataset.k}"]`);i.value=Math.max(-30,Math.min(30,(+i.value||0)+ +b.dataset.nza));put(b.dataset.k,i.value)})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
@@ -2208,7 +2203,7 @@ function nzcSync(){document.querySelectorAll("[data-nzc]").forEach(b=>{const max
 addEventListener("hashchange",()=>setTimeout(nzcSync,0));
 function nzDhikr(k,opt){opt=opt||{};const x=nzd()[k];if(!x)return "";const n=opt.n||0;
   return `<div class="nzdk" data-nk="${k}"${x.au?` data-au="${x.au}"`:""}><div class="acacts">${`<button data-ptpractice>${icn("mic")}Practise</button><button data-dshare="${k}">${icn("share")}Share</button>`}</div><div class="hdplay">${sayBtn("ar")}${x.ur?sayBtn("ur"):""}${sayBtn("en")}</div><p class="nzar" lang="ar" dir="rtl">${escH(x.ar)}</p>${x.tr?`<p class="nztl">${nzFmt(x.tr)}</p>`:""}${x.ur?`<p class="nzur" lang="ur" dir="rtl">${escH(x.ur)}</p>`:""}<p class="nzen">${escH(NZ_EN[k]||x.en||"")}</p>
-   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`<button class="nzcnt${nzcGet(k,n)>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${nzcGet(k,n)}">Tap to count · <b>${nzcGet(k,n)}</b> / ${n}</button><a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
+   <p class="small nzref">${n>1?`<b>×${n}</b> · `:""}${nzRefHTML(k,opt.ref||x.ref)}${nzGrade(k)}${opt.note?` · ${opt.note}`:""}${opt.nolink||!dSecOf(k)?"":` · <a class="nzq" href="#dua-${k}">🤲 Duas</a>`}</p>${nzDiffHTML(k)}${n>1?`${duCnt(k,n)}<a class="nzcnt nzcl" href="#tasbih/${k}/${n}">📿 Count it in the Tasbīḥ counter</a>`:""}</div>`}
 /* transliteration markup {code:text} → coloured spans (same colours as the Quran pages) */
 function nzFmt(t){return escH(t).replace(/\{(\w):([^}]+)\}/g,(_,c,x)=>`<b class="t-${c}">${x}</b>`)}
 const NZ_LEG=[["m","Madd 2"],["M","Madd 4–5"],["g","Ghunnah / ikhfāʾ"],["q","Qalqalah"],["d","Merged (idghām)"],["i","Iqlāb"],["h","Heavy"]];
@@ -2545,15 +2540,6 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
     $("dBody").innerHTML=`${tab==0?duNow():""}<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" role="img" aria-label="Bookmarked">${bmk(1)}</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;body();scrollTo(0,0)}
-/* ⚙ Audio for duʿāʾ: Arabic / Urdu / English voice and the qari for Quranic duʿāʾ — the same settings as the hadith pages and the reader */
-function dAudioHtml(){return `<details class="panel small dAud"><summary><b>⚙ Audio — choose the voice and qari</b></summary>
-   <label class="small">Arabic duʿāʾ voice<select data-csv="ar">${ttsOpts("ar")}</select></label>
-   <label class="small">Urdu voice<select data-csv="ur">${ttsOpts("ur")}</select></label>
-   <label class="small">English voice<select data-csv="en">${ttsOpts("en")}</select></label>
-   <label class="small">Qari for Quranic duʿāʾ<select data-csq>${qariOpts()}</select></label>
-   <p class="small">The natural voice is optional (one-time download). If it isn’t chosen or can’t load, your phone’s own voice is used. Phone voices come from your phone’s text-to-speech settings; “online” ones usually sound most natural.</p></details>`}
-function dAudioBind(root){const d=root.querySelector(".dAud");if(!d)return;
-  d.addEventListener("toggle",()=>{if(!d.open)return;d.querySelector("[data-csq]").innerHTML=qariOpts();d.querySelectorAll("[data-csv]").forEach(s=>s.innerHTML=ttsOpts(s.dataset.csv))});csBindAudio(d)}
 /* Pillars of Islam: an explainer of the five pillars, each with its evidence from the Qurʾān and authentic Sunnah */
 const PIL=[{"id":"shahadah","n":"1","t":"Shahādah — the testimony of faith","ar":"الشهادة","what":"Lā ilāha illā Allāh, Muḥammadun rasūlu Allāh. It is the first pillar Islam is built on (al-Bukhārī 8); whoever dies knowing it enters Paradise (Muslim 26). It is said with the tongue, believed in the heart and lived by in action (consensus of Ahl as-Sunnah — IslamQA 358160).","pts":["Lā ilāha illā Allāh has two parts: a denial — no one has the right to be worshipped — and an affirmation — except Allah. Every act of worship (duʿāʾ, prayer, sacrifice, vows, reliance, fear and hope) is for Allah alone (al-Bayyinah 98:5).","Muḥammadun rasūlu Allāh means: believe what he ﷺ told, obey what he commanded, keep away from what he forbade, and worship Allah only in the way he taught (al-Ḥashr 59:7).","Scholars gather its conditions from the Qurʾān and Sunnah: knowledge, certainty, acceptance, submission, truthfulness, sincerity and love (IslamQA 9104, 12295).","Shirk — giving any worship to other than Allah — cancels it; Allah does not forgive shirk for one who dies upon it (an-Nisāʾ 4:48)."],"ev":["q:pq_shahadah","pl_shahadah"],"links":[["🧭 Names of Allah","#dua-s-names"]],"steps":[]},{"id":"salah","n":"2","t":"Ṣalāh — the five daily prayers","ar":"الصلاة","what":"The five prayers every day and night — the greatest pillar after the Shahādah and the dividing line between a person and disbelief (Muslim 82).","pts":["Obligatory on every Muslim who is sane and has reached puberty. Farḍ rakʿahs: Fajr 2, Ẓuhr 4, ʿAṣr 4, Maghrib 3, ʿIshāʾ 4. On a journey the four-rakʿah prayers are shortened to two (an-Nisāʾ 4:101).","Each prayer has its fixed time (an-Nisāʾ 4:103).","Conditions: purity with wuḍūʾ (al-Māʾidah 5:6), or tayammum when there is no water; a clean body, clothes and place; covering the ʿawrah; facing the qiblah; and the time having begun.","Pray as the Prophet ﷺ prayed (al-Bukhārī 631) — the “How to pray” page in this app follows al-Albānī’s Ṣifat Ṣalāt an-Nabī.","Men pray in congregation in the masjid; on Friday the Jumuʿah prayer replaces Ẓuhr (al-Jumuʿah 62:9)."],"ev":["q:pq_salah","pe_sallu","pl_salah"],"links":[["🕌 How to pray & prayer times","#namaz"],["🧭 Qibla","#qibla"]],"steps":[]},{"id":"zakah","n":"3","t":"Zakāh — the obligatory charity","ar":"الزكاة","what":"A fixed share of wealth given once a year to those Allah named. It purifies the wealth and the soul (at-Tawbah 9:103).","pts":["Due when your wealth reaches the niṣāb and a full lunar year passes over it. The niṣāb is the value of about 87.48 g of gold or 612.36 g of silver — the weights used in the calculator (Abū Dāwūd 1573 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).","Gold, silver, cash, savings and trade goods: 2.5% (one-fortieth). Crops: one-tenth if watered by rain or springs, one-twentieth if irrigated with effort (al-Bukhārī 1483). Livestock have their own fixed amounts.","Given to the eight named in at-Tawbah 9:60: the poor, the needy, those who collect it, those whose hearts are being drawn to Islam, freeing captives, those in debt, in the path of Allah, and the stranded traveller.","Withholding zakāh is a grave sin (at-Tawbah 9:34–35).","Zakāt al-Fiṭr is separate: one ṣāʿ of food for every Muslim, young and old, given before the ʿĪd prayer (al-Bukhārī 1503)."],"ev":["q:pq_zakah","pl_zakah","pe_ushr","q:pq_masarif"],"links":[["🪙 Zakat calculator","#zakat"]],"steps":[]},{"id":"sawm","n":"4","t":"Ṣawm — fasting Ramaḍān","ar":"الصوم","what":"Fasting every day of Ramaḍān from true dawn (Fajr) until sunset — leaving food, drink and marital relations for the sake of Allah, to attain taqwā (al-Baqarah 2:183).","pts":["Obligatory on every sane, adult Muslim who is resident and able. The sick and the traveller may break the fast and make up the days later (al-Baqarah 2:184–185). A woman in menses or post-natal bleeding does not fast and makes the days up — but not the prayers (Muslim 335).","The intention is made in the heart before Fajr for the obligatory fast (Abū Dāwūd 2454 — ṣaḥīḥ per al-Albānī; Zubair ʿAlī Zaʾī grades it ḍaʿīf). No spoken formula is reported.","Eat suḥūr — there is blessing in it — and break the fast as soon as the sun has set (al-Bukhārī 1923, 1957).","Fasting includes the tongue and limbs: leave lying, false speech and acting on it (al-Bukhārī 1903).","Whoever fasts Ramaḍān with faith, seeking reward, has his past sins forgiven (al-Bukhārī 38)."],"ev":["q:pq_sawm","pl_sawm","pe_suhur","pe_iftar","pe_zur","pe_qada","q:pq_rukhsah"],"links":[["🌙 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"steps":[]},{"id":"hajj","n":"5","t":"Ḥajj — pilgrimage to the House","ar":"الحج","what":"Pilgrimage to the Kaʿbah in Makkah in Dhul-Ḥijjah — obligatory once in a lifetime on whoever is able (Āl ʿImrān 3:97).","pts":["Obligatory once in a lifetime on every adult Muslim who is able: healthy, with provision beyond their needs and debts, and a safe route. More than once is voluntary (Muslim 1337).","A woman travels for Ḥajj with a maḥram (al-Bukhārī 1862).","Its pillars, as most scholars list them: iḥrām (entering the rites with intention); standing at ʿArafah on 9 Dhul-Ḥijjah — “Ḥajj is ʿArafah” (Abū Dāwūd 1949), whoever misses it misses the Ḥajj; ṭawāf al-ifāḍah; and saʿy between aṣ-Ṣafā and al-Marwah.","An accepted Ḥajj, free of obscenity and sin, returns a person like the day his mother bore him (al-Bukhārī 1521).","ʿUmrah — iḥrām, ṭawāf, saʿy and shaving or shortening the hair — can be done at any time of the year (al-Bukhārī 1775, 1782)."],"ev":["q:pq_hajj","pl_hajj","pe_arafah","pe_mahram","pl_hajj2"],"links":[["🕋 Ḥajj & ʿUmrah duʿāʾ","#dua-s-hajj"]],"steps":[]}];
 /* the numbered cards of every guide page (Pillars, Ḥajj, Ramaḍān, Prayers, Bidʿah, Shirk, Give). id = the DSEC section its evidence belongs to */
@@ -2691,7 +2677,8 @@ function duDone(s){duLoad();return s.items.filter(k=>nzcGet(k)>=duMax(k,s)).leng
 function duNow(){const h=new Date().getHours(),id=h>=4&&h<14?"morning":h>=14&&h<20?"evening":"sleep",s=DSEC.find(x=>x.id===id);if(!s)return "";const day=DU_DAY.includes(id),n=day?duDone(s):0;
   return `<a class="qcont dunow" href="#dua-s-${id}"><span><small>Now</small><b>${escH(s.t)}</b>${day?`<span class="pwbar" aria-hidden="true"><i style="width:${100*n/s.items.length}%"></i></span>`:""}<small>${day?`${n} of ${s.items.length} done`:`${s.items.length} duʿāʾ`}</small></span><i>Go on</i></a>`}
 /* the count button at the foot of a card in the morning and evening adhkār, also when it is said once */
-function duCnt(k,n){const v=nzcGet(k,n);return `<button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button>`}
+function duCnt(k,n){const v=nzcGet(k,n);return `<div class="nzcw"><button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button><button type="button" class="lkic" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nzr]");if(b){delete NZC[b.dataset.nzr];nzcSync();duSave()}});
 function duTick(s){duLoad();document.querySelectorAll(".dsec:not(.cards)>li").forEach((li,i)=>{const k=s.items[i],n=duMax(k,s),v=nzcGet(k);li.classList.toggle("ok",v>=n);const x=li.querySelector(".dx");if(x)x.textContent=v?`${Math.min(v,n)} / ${n}`:n>1?"×"+n:""})}
 /* swipe cards, shared by the duʿāʾ sections and “The prayer, step by step”: ol.rail > li > details > .dbody. fill(i) = the html of card i, asked for when
    it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card */
@@ -2858,9 +2845,9 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   /* a kind of wealth: a row that opens; the amount typed so far is at its right (calc) */
   const OP={},zs=(k,e,l,s,html)=>lkFold({e,t:l,s,at:`data-zs="${k}"${OP[k]?" open":""}`},html);
   function wealthHTML(){return `
-  <p class="lklab">1. Today’s prices</p><div class="zkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`<label class="zkrow"><span>Currency symbol</span><input data-k="cur" value="${escH(S.cur)}" maxlength="4"></label>
+  <p class="lklab">1. Today’s prices</p><div class="lkset">${zs("price","💰","Gold and silver, for one gram","You type them; the app does not fetch prices",`<label class="zkrow"><span>Currency symbol</span><input data-k="cur" value="${escH(S.cur)}" maxlength="4"></label>
    ${fld("gp","Gold, 24K (pure) — price per gram")}${fld("sp","Silver, fine (999) — price per gram")}`)}</div>
-  <p class="lklab">2. What do you own?</p><div class="zkset">
+  <p class="lklab">2. What do you own?</p><div class="lkset">
   ${zs("gold","🪙","Gold","Jewellery, coins, bars",`<div id="zkGold">${S.gold.map(goldRow).join("")}</div><button class="lksec lkfull" data-gadd>＋ Another piece</button>
    <p class="small" id="zkGoldT"></p><p class="small">Only gold you own: jewellery you’ve given your wife is hers and counted separately; worn or not, it is included; count the pure gold only, not the alloy or stones (Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>, part 3 (29:34, 34:23–35:16); Ibn ʿUthaymīn — IslamQA 42238)</p>`)}
   ${zs("silver","🥈","Silver","Jewellery, coins, utensils",`<div id="zkSilv">${S.silver.map(silvRow).join("")}</div><button class="lksec lkfull" data-sadd>＋ Another piece</button><p class="small" id="zkSilvT"></p>`)}
@@ -2868,7 +2855,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   ${zs("biz","🏪","Business","Shop, trading, manufacturing",`${ZK_BIZ.map(([k,l])=>fld(k,l)).join("")}<p class="small">Not counted: the shop or factory building, machines, vehicles, furniture and tools you use — only what you hold to sell (scholars’ ruling — IslamQA 69912, 106434).</p>`)}
   ${zs("debt","🧾","Debts you owe","Rent, fees, bills, instalments",`${ZK_DEBT.map(([k,l])=>fld(k,l)).join("")}<p class="small" style="margin:6px 0 4px"><b>Do debts reduce zakāh?</b> The scholars differ:</p>
    ${radio("debt",[["keep","Don’t deduct","Ibn Bāz (Majmūʿ Fatāwā 14/189) and Ibn ʿUthaymīn: debt does not cancel zakāh (IslamQA 120371, 22426); pay debts that are due before your zakāh date, and zakāh is then only on what remains (Ibn Bāz, in IslamQA 22426)."],["due","Deduct debts you owe","Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>: add money owed to you that you expect to get back, subtract what you owe others, then pay on the rest — part 3 (26:05–27:03) and part 4 (07:47–08:01). Also ʿUthmān’s saying, “whoever has a debt, let him pay it, then give zakāh on what remains” (Companions’ practice, in al-Muwaṭṭaʾ — not in this app’s hadith data); the view of Mālik and the Ḥanafīs (IslamQA 120371). Some contemporary scholars deduct only one year’s instalments."]])}`)}</div>
-  <p class="lklab">3. How to count it</p><div class="zkset">${zs("mix","⚖️","How gold, silver and cash are counted","Scholars differ, tap to change",`${radio("mix",[["own","Gold on its own; silver with cash","Gold is counted only if you own 87.48 g of pure gold — it is not added to silver or to cash. Silver, cash and trade goods are added together and checked against the silver niṣāb (612.36 g), because the niṣāb of cash and trade goods is the silver niṣāb. If gold and silver each reach their niṣāb, each is paid on its own. — Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>, part 4 (05:32–07:47) and part 3 (22:57–23:54); gold and silver not combined, as in an-Nawawī, al-Majmūʿ 5/504 (IslamQA 144734)."],["apart","Gold and silver apart; cash may complete a metal","Ibn ʿUthaymīn: gold is not added to silver (Majmūʿ al-Fatāwā 18/248, quoted in IslamQA 144734), but cash may be added to gold or to silver to complete that metal’s niṣāb (IslamQA 201807)."],["join","Add everything together","Ibn Bāz (binbaz.org.sa fatwa 1079), the Standing Committee (Fatāwā al-Lajnah 13/399, in IslamQA 201807) and most scholars (IslamQA 144734): gold, silver, cash and trade goods are added and compared with one niṣāb."]])}
+  <p class="lklab">3. How to count it</p><div class="lkset">${zs("mix","⚖️","How gold, silver and cash are counted","Scholars differ, tap to change",`${radio("mix",[["own","Gold on its own; silver with cash","Gold is counted only if you own 87.48 g of pure gold — it is not added to silver or to cash. Silver, cash and trade goods are added together and checked against the silver niṣāb (612.36 g), because the niṣāb of cash and trade goods is the silver niṣāb. If gold and silver each reach their niṣāb, each is paid on its own. — Shaykh Dil Muhammad Salafi, <a href='https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA' target='_blank' rel='noopener'>Zakāt ke Masāʾil</a>, part 4 (05:32–07:47) and part 3 (22:57–23:54); gold and silver not combined, as in an-Nawawī, al-Majmūʿ 5/504 (IslamQA 144734)."],["apart","Gold and silver apart; cash may complete a metal","Ibn ʿUthaymīn: gold is not added to silver (Majmūʿ al-Fatāwā 18/248, quoted in IslamQA 144734), but cash may be added to gold or to silver to complete that metal’s niṣāb (IslamQA 201807)."],["join","Add everything together","Ibn Bāz (binbaz.org.sa fatwa 1079), the Standing Committee (Fatāwā al-Lajnah 13/399, in IslamQA 201807) and most scholars (IslamQA 144734): gold, silver, cash and trade goods are added and compared with one niṣāb."]])}
    <div id="zkNbBox"${S.mix==="join"?"":" hidden"}><div class="vt" role="group" style="margin:8px 0 0" id="zkNb"><button data-nb="silver" aria-pressed="${S.nb==="silver"}">Niṣāb by silver</button><button data-nb="gold" aria-pressed="${S.nb==="gold"}">Niṣāb by gold</button></div>
    <p class="small" style="margin:6px 0 0">For cash the niṣāb is the lower of the two, usually silver — the Standing Committee and Ibn Bāz (dorar.net, fiqh encyclopedia, zakāh on money; IslamQA 201807).</p></div>`)}</div>
   <div id="zkRes" aria-live="polite"></div>
@@ -3044,38 +3031,40 @@ function hjCard(g){const H=hjOf(g);if(!H.y)return `<p class="small">This browser
    <div class="hjm arw" lang="ar">${escH(hjAr(x,{month:"long"}))}</div>
    <div class="hjd">${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
    <div class="small">${escH(g.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>`}
-const hjOpts=()=>[-2,-1,0,1,2].map(x=>`<option value="${x}"${hjAdj()===x?" selected":""}>${x>0?"+":""}${x} day${Math.abs(x)===1?"":"s"}${x===0?" (Umm al-Qurā)":""}</option>`).join("");
-function hjAdjHTML(id){return `<label class="small" style="display:block;margin-top:8px">Hijri date adjustment<select id="${id}">${hjOpts()}</select></label>${hjGoogleHTML()}`}
+/* move the Hijri date by up to two days: the same row on every page that has it. After a tap the page is drawn again */
+const hjAdjHTML=id=>`<div class="lkbox hjadj" id="${id}"><div class="ntr"><span><b>Move the date</b><small>If your moon was seen earlier or later</small></span><span class="owc"><button type="button" data-hja="-1" aria-label="One day less"${hjAdj()<=-2?" disabled":""}>−</button><b class="hjn">${hjAdj()>0?"+":""}${hjAdj()}</b><button type="button" data-hja="1" aria-label="One day more"${hjAdj()>=2?" disabled":""}>＋</button></span></div>${lkRow({h:hjSearchURL(),e:"🔎",t:"Look for local sighting news",s:"Opens Google with your city and the month; the app sends nothing",at:'data-hjg target="_blank" rel="noopener noreferrer"'})}</div>`;
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-hja]");if(!b)return;nzPut("hijri",Math.max(-2,Math.min(2,hjAdj()+ +b.dataset.hja)));const x=b.closest(".hjadj");x.outerHTML=hjAdjHTML(x.id);
+  if(location.hash==="#hijri")renderHijri(1);else if(location.hash==="#ramadan-calendar")rcDraw();else if($("nzBody"))renderNamaz()});
 /* "Check the local sighting": opens a Google search (city + the month that is starting) in a new tab; nothing is sent by the app. On coming back, the adjustment control is highlighted. */
 function hjSearchURL(){const P=nzPlace(),city=P?(P.city?P.name.split(",")[0]:(tzCity(P.tz)||"")):(tzCity(nzTZ())||""),n=new Date(),H=hjOf(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12));
   let m=H.m,y=H.y;if(H.d>=28){m=m%12+1;if(m===1)y++}
   const mn=(HJ_MON[m-1]||"").normalize("NFD").replace(/[\u0300-\u036f\u02bf\u02be]/g,"");
   return googleURL((city+" "+mn+" "+y+" moon sighting announcement").trim())}
-function hjGoogleHTML(){return `<a class="bm" data-hjg href="${hjSearchURL()}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:10px;text-decoration:none">🔎 Search Google for the local moon-sighting news</a><p class="small" style="margin:4px 0 0">Opens Google in your browser with your city and the month; the app sends nothing. Then come back and set the adjustment above to match.</p>`}
 const HJG={back:false};
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("[data-hjg]"))HJG.back=true});
-document.addEventListener("visibilitychange",()=>{if(document.hidden||!HJG.back)return;const el=$("hjAdj")||$("nzHj");if(!el)return;HJG.back=false;
+document.addEventListener("visibilitychange",()=>{if(document.hidden||!HJG.back)return;const el=document.querySelector(".hjadj");if(!el)return;HJG.back=false;
   try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(x){}el.classList.add("hjflash");setTimeout(()=>el.classList.remove("hjflash"),3000)});
-const HJ_NOTE=`<p class="small" style="margin:0">These dates come from the Umm al-Qurā calendar, worked out in advance. The months really begin by sighting the crescent: the Prophet ﷺ said to fast when you see it and break the fast when you see it, and to complete thirty days if the sky is cloudy (al-Bukhārī 1909). So a month can start a day earlier or later where you are — use the adjustment to match your local sighting.</p>`;
-function renderHijri(){const v=$("toolView"),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),H=hjOf(today),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  v.innerHTML=`${lkHead("Hijri calendar",{s:"Today, and any date turned into Hijri or back"})}
-  <h2 class="hjh">Today</h2><div class="panel">${hjCard(today)}</div>
-  <h2 class="hjh">Convert a date</h2><div class="panel">
-   <div class="vt" role="group" aria-label="Direction"><button data-hjm="g" aria-pressed="true">Gregorian → Hijri</button><button data-hjm="h" aria-pressed="false">Hijri → Gregorian</button></div>
-   <div id="hjFg"><label class="small">Date<input id="hjG" type="date" value="${iso(today)}"></label></div>
-   <div id="hjFh" class="hide"><div class="row" style="gap:8px;flex-wrap:wrap"><label class="small">Day<select id="hjHd">${Array.from({length:30},(_,i)=>`<option${i+1===H.d?" selected":""}>${i+1}</option>`).join("")}</select></label>
-    <label class="small">Month<select id="hjHm">${HJ_MON.map((m,i)=>`<option value="${i+1}"${i+1===H.m?" selected":""}>${m}</option>`).join("")}</select></label>
-    <label class="small">Year (AH)<input id="hjHy" type="number" inputmode="numeric" min="1300" max="1600" value="${H.y||1448}"></label></div></div>
-   <button class="play" id="hjGo" style="margin-top:10px;width:100%">⇄ Convert</button><div id="hjRes" aria-live="polite" style="margin-top:10px"></div></div>
-  <div class="panel">${HJ_NOTE}${hjAdjHTML("hjAdj")}</div>
-  ${lkRow({h:"#ramadan-calendar",e:"🌙",t:"Ramaḍān calendar",s:"Suḥūr and iftār times for each day",cls:"lkc"})}`;
-  let mode="g";const run=()=>{const R=$("hjRes");
-    if(mode==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=`<div class="panel">${hjCard(new Date(y,m-1,d,12))}</div>`}
+const HJ_NOTE=`<p>These dates come from the Umm al-Qurā calendar, worked out in advance. The months really begin by sighting the crescent: the Prophet ﷺ said to fast when you see it and break the fast when you see it, and to complete thirty days if the sky is cloudy (al-Bukhārī 1909). So a month can start a day earlier or later where you are — move the date to match your local sighting.</p>`;
+let HJ_M="g";
+function renderHijri(keep){const v=$("toolView"),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),H=hjOf(today),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,y0=scrollY;if(!keep)HJ_M="g";
+  v.innerHTML=`${lkHead("Hijri calendar",{s:"Umm al-Qurā, set to your moon"})}
+  <div class="lkbox hjtod"><small>Today</small>${hjCard(today)}</div>
+  <p class="lklab">Change a date</p><div class="lkbox zkpad">
+   <div class="vt" role="group" aria-label="Direction"><button data-hjm="g" aria-pressed="${HJ_M==="g"}">Gregorian → Hijri</button><button data-hjm="h" aria-pressed="${HJ_M==="h"}">Hijri → Gregorian</button></div>
+   <div id="hjFg"${HJ_M==="g"?"":' class="hide"'}><input id="hjG" type="date" value="${iso(today)}" aria-label="Gregorian date"></div>
+   <div id="hjFh"${HJ_M==="h"?"":' class="hide"'}><div class="hjf"><label>Day<select id="hjHd">${Array.from({length:30},(_,i)=>`<option${i+1===H.d?" selected":""}>${i+1}</option>`).join("")}</select></label>
+    <label>Month<select id="hjHm">${HJ_MON.map((m,i)=>`<option value="${i+1}"${i+1===H.m?" selected":""}>${m}</option>`).join("")}</select></label>
+    <label>Year (AH)<input id="hjHy" type="number" inputmode="numeric" min="1300" max="1600" value="${H.y||1448}"></label></div></div>
+   <div id="hjRes" aria-live="polite"></div></div>
+  <p class="lklab">Moon sighting where you are</p>${hjAdjHTML("hjAdj")}
+  <div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🌙",t:"Ramaḍān calendar",s:"Suḥūr and iftār times for each day",cls:"lkbox"})}${lkFold({e:"ℹ️",t:"Why the date can differ",s:"The month begins by sighting"},HJ_NOTE)}</div>`;
+  const run=()=>{const R=$("hjRes");
+    if(HJ_M==="g"){const s=$("hjG").value;if(!s){R.innerHTML=`<p class="small">Pick a date.</p>`;return}const [y,m,d]=s.split("-").map(Number);R.innerHTML=hjCard(new Date(y,m-1,d,12))}
     else{const y=+$("hjHy").value,m=+$("hjHm").value,d=+$("hjHd").value,g=hjToG(y,m,d);
-      R.innerHTML=g?`<div class="panel">${hjCard(g)}</div>`:`<p class="small">${y<1300||y>1600?"This calendar covers 1300–1600 AH.":"That date doesn’t exist — "+HJ_MON[m-1]+" "+y+" has fewer than "+d+" days."}</p>`}};
-  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{mode=b.dataset.hjm;pressed(v.querySelectorAll("[data-hjm]"),x=>x===b);$("hjFg").classList.toggle("hide",mode!=="g");$("hjFh").classList.toggle("hide",mode!=="h");run()});
-  $("hjGo").onclick=run;$("hjG").onchange=run;["hjHd","hjHm","hjHy"].forEach(i=>$(i).onchange=run);
-  $("hjAdj").onchange=e=>{nzPut("hijri",+e.target.value);renderHijri()};run()}
+      R.innerHTML=g?hjCard(g):`<p class="small">${y<1300||y>1600?"This calendar covers 1300–1600 AH.":"That date doesn’t exist — "+HJ_MON[m-1]+" "+y+" has fewer than "+d+" days."}</p>`}};
+  v.querySelectorAll("[data-hjm]").forEach(b=>b.onclick=()=>{HJ_M=b.dataset.hjm;pressed(v.querySelectorAll("[data-hjm]"),x=>x===b);$("hjFg").classList.toggle("hide",HJ_M!=="g");$("hjFh").classList.toggle("hide",HJ_M!=="h");run()});
+  $("hjG").onchange=run;["hjHd","hjHm","hjHy"].forEach(i=>$(i).onchange=run);
+  refLinks(v);run();if(keep)scrollTo(0,y0)}
 /* — days until Ramaḍān (or which day of it): Umm al-Qurā calendar + the Hijri adjustment, for the user's place — */
 function ramInfo(){if(!nzPlace())return null;   /* depends on the user's place (own location or a chosen city); with none set the plain design stays */
   const t0=nzDay(0);
@@ -3804,11 +3793,11 @@ function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDi
 function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
    <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
-   <div class="mfb"><a class="play" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">↗ Directions</a><button type="button" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"🕌 Jamāʿat times":"＋ Jamāʿat times":r?"✎ Edit times":"＋ Jamāʿat times"}</button><button type="button" class="mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">⋯</button></div></article>`}
+   <div class="mfb"><button type="button" class="lksec" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"Jamāʿat times":"＋ Jamāʿat times":r?"Edit times":"＋ Jamāʿat times"}</button><a class="play lkgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">${icn("nav",17)} Go there</a><button type="button" class="lkic mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">${icn("more")}</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
-  const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,ic,t,s)=>`<a class="mfso" href="${h}" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">${ic}</span><span><b>${t}</b><small>${s}</small></span></a>`;
-  csOpen(mfNm(m),`<div class="mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"⚑","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,e,t,s)=>lkRow({h,e,t,s,at:'target="_blank" rel="noopener noreferrer"'});
+  csOpen(mfNm(m),`<div class="lkbox mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"🐞","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
 function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
@@ -3819,8 +3808,8 @@ function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam
   B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>${all.length?jtLine():""}
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
-   <div class="panel small mfmi"><b>Is a masjid missing?</b><p style="margin:4px 0 10px">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Tell us and, once checked, it is added for everyone. No account is needed.</p><button type="button" class="mfsg" data-mfnew>＋ Suggest a missing masjid</button><div class="mfl2"><a href="${gm}" target="_blank" rel="noopener noreferrer">Search Google Maps</a></div></div>
-   <p class="small">Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Distances are in a straight line.</p>`;
+   <div class="lkbox mfmi">${lkRow({e:"➕",t:"A masjid is missing",s:"Tell us its name and place; no account is needed",at:"data-mfnew"})}${lkRow({h:gm,e:"🗺️",t:"Search Google Maps",at:'target="_blank" rel="noopener noreferrer"'})}</div>
+   <p class="small">The list comes from open map data, so some masjids are missing and a pin can be slightly off. Masjid data: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer">Overture Maps Foundation</a> (Meta, Microsoft, Foursquare and others). Distances are in a straight line.</p>`;
   /* cards are built only when they come near the screen; the button stays for keyboards and old browsers */
   if(MF.io){MF.io.disconnect();MF.io=null}const b=$("mfMore");if(!b)return;
   const more=()=>{b.insertAdjacentHTML("beforebegin",rest.slice(MF.n,MF.n+MF_PAGE).map(m=>mfCard(m,P)).join(""));MF.n+=MF_PAGE;const n=rest.length-MF.n;if(n>0){b.textContent=`Show ${Math.min(MF_PAGE,n)} more`;if(MF.io){MF.io.unobserve(b);MF.io.observe(b)}}else{b.remove();if(MF.io){MF.io.disconnect();MF.io=null}}};
@@ -3833,17 +3822,17 @@ async function mfLoad(){const P=nzPlace(),tok=++MF.tok,B=$("mfList");if(!P||!B)r
 addEventListener("online",()=>{if(mfOn()&&$("mfRetry"))mfLoad()});   /* back online: load the missing area without a tap */
 async function mfLocate(quiet){const say=t=>{const m=$("mfMsg");if(m)m.textContent=t};let why="",code;
   const L=await askLocation({say:(t,c)=>{if(c==null)return;why=t;code=c},age:6e4,fine:true,here:true});if(!mfOn())return;if(L){renderMosques(true);return}
-  if(code!==2&&code!==3)why+=" You can also search for your city above.";
+  if(code!==2&&code!==3)why+=" You can also search for your city.";
   say(quiet&&nzPlace()&&code?"Couldn’t update your location, so this uses your last known one.":why);if(quiet&&(nzPlace()||!code))mfLoad()}
 function renderMosques(fresh){const v=$("toolView"),P=nzPlace(),km=mfKm(),L=store.get("qibla-loc");
-  v.innerHTML=`${lkHead("Mosque Finder")}<p class="small" style="margin:0 0 10px">Masjids near you, nearest first, with ${jtU()?"jamāʿat times shared by worshippers":"the jamāʿat times you note for them"}.</p>
-   ${nzPlaceHTML()}<p class="small" id="mfMsg" role="status"></p>
-   ${P?`<div class="mfr"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div>${P.city?"":`<button type="button" class="bm" id="mfLoc">📍 Update</button>`}</div>`
-     :`<div class="panel"><p style="margin:0 0 8px">Use your location, or search for a city above.</p><button type="button" class="play" id="mfLoc">📍 Find masjids near me</button></div>`}
+  v.innerHTML=`${lkHead("Mosque Finder",{s:P?"Near "+P.name.split(",")[0].replace(/^Your/,"your"):"Masjids near you, nearest first",x:P?nzPinB():""})}
+   ${P?`<div class="lkhx"><div class="vt" role="group" aria-label="Distance">${MF_KM.map(x=>`<button type="button" data-mfkm="${x}" aria-pressed="${x===km}">${x} km</button>`).join("")}</div></div>`
+     :`<div class="lkbox lknone"><span aria-hidden="true">🕌</span><b>Masjids near you</b><p>Use your location, or search for a city.</p><button type="button" class="lkgo lkfull" id="mfLoc">${icn("nav",18)} Find masjids near me</button><button type="button" class="lksec lkfull" id="nzCityB">Search a city</button></div>`}
+   <p class="small" id="mfMsg" role="status"></p>
    <div id="mfMine"></div><div id="mfList"></div>
-   <details class="panel small"><summary><b>About jamāʿat times and your privacy</b></summary>${jtU()?`<p>Each masjid sets its own jamāʿat times. Worshippers add them here, and a time is confirmed when ${JT_NEED} people agree, from at least 2 networks and on at least 2 different days. Replacing a confirmed time takes at least ${JT_REPL} people. As soon as one person gives a different time, it is marked “Contested”. A second Jumuʿah is confirmed only when ${JT_REPL} people agree. One that is not there can be reported as false: ${JT_NEED} reports remove an unconfirmed one, ${JT_REPL} a confirmed one. The app never guesses a time. We cannot check every time ourselves, so mistakes are possible: go by the masjid’s board when it matters.</p>${jtPolicy()}<p><b>Seeing times.</b> The app asks the service for a square of about 25 km around the place you look at, at most once an hour by itself; ↻ Refresh works twice an hour. Notes “only for me” stay on this phone and go into your Backup.</p>${jtId().k?`<button type="button" class="bm" data-jtforget>🗑 Delete my votes from the service</button><p class="small" id="jtF" role="status"></p>`:""}`:`<p>Each masjid sets its own jamāʿat times, and this app has no list of them. It never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>`}
-   <p style="margin-bottom:0">Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Directions”, the Google links and the ⚑ report form open Google. Your location goes into a report only if you tick the box for it.</p></details>`;
-  nzPlaceBind(()=>{if(mfOn())renderMosques(true)});
+   ${lkFold({e:"ℹ️",t:"Jamāʿat times and your privacy",s:"How times are confirmed, and what is stored"},`${jtU()?`<p>Each masjid sets its own jamāʿat times. Worshippers add them here, and a time is confirmed when ${JT_NEED} people agree, from at least 2 networks and on at least 2 different days. Replacing a confirmed time takes at least ${JT_REPL} people. As soon as one person gives a different time, it is marked “Contested”. A second Jumuʿah is confirmed only when ${JT_REPL} people agree. One that is not there can be reported as false: ${JT_NEED} reports remove an unconfirmed one, ${JT_REPL} a confirmed one. The app never guesses a time. We cannot check every time ourselves, so mistakes are possible: go by the masjid’s board when it matters.</p>${jtPolicy()}<p><b>Seeing times.</b> The app asks the service for a square of about 25 km around the place you look at, at most once an hour by itself; ↻ Refresh works twice an hour. Notes “only for me” stay on this phone and go into your Backup.</p>${jtId().k?`<button type="button" class="bm" data-jtforget>🗑 Delete my votes from the service</button><p class="small" id="jtF" role="status"></p>`:""}`:`<p>Each masjid sets its own jamāʿat times, and this app has no list of them. It never guesses: it shows only the times you note from the masjid’s board. They stay on this phone and go into your Backup.</p>`}
+   <p>Your location is not sent to any map service. The app loads its own list for your area and works out the distances on your phone; the areas you open are kept for offline use. “Go there”, the Google links and the report form open Google. Your location goes into a report only if you tick the box for it.</p>`)}`;
+  nzPinBind(()=>{if(mfOn())renderMosques(true)});
   const b=$("mfLoc");if(b)b.onclick=()=>mfLocate(false);
   v.querySelectorAll("[data-mfkm]").forEach(x=>x.onclick=()=>{store.set("mf-km",+x.dataset.mfkm);pressed(v.querySelectorAll("[data-mfkm]"),y=>y===x);if(MF.L){MF.n=MF_PAGE;mfDraw()}else mfLoad()});
   if(!P){MF.tok++;MF.L=null;return}
@@ -4014,25 +4003,26 @@ function mfEdit(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;const old=mf
   $("mfDel").onclick=()=>{const J=mfJam();delete J[id];store.set("mf-jam",J);el.remove();mfDraw()};warn()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-mfe],[data-mfm],[data-mfnew],[data-jts],[data-jtsync],[data-jtforget]");if(b)"jtforget" in b.dataset?jtForget(b):b.dataset.jts?jtSheet(b.dataset.jts):"jtsync" in b.dataset?jtRefresh(b):b.dataset.mfe?mfEdit(b.dataset.mfe):b.dataset.mfm?mfMenu(b.dataset.mfm):mfNew()});
 /* — Ramaḍān calendar: suḥūr ends at Fajr, iftār at sunset (Maghrib), for the place chosen in Namaz — */
-function renderRamCal(){$("toolView").innerHTML=`${lkHead("Ramaḍān calendar",{b:"#dua-s-ramguide",bt:"Ramaḍān & ʿĪd"})}<div id="rcBody">${ldPage("Loading the calendar…")}</div>`;rcLoad()}
+function renderRamCal(){$("toolView").innerHTML=`<div id="rcHd"></div><div id="rcBody">${ldPage("Loading the calendar…")}</div>`;rcHead("");rcLoad()}
+function rcHead(s){$("rcHd").innerHTML=lkHead("Ramaḍān calendar",{b:"#dua-s-ramguide",bt:"Ramaḍān & ʿĪd",s,x:nzPlace()?nzPinB():""});nzPinBind(rcLoad)}
 function rcLoad(){const B=$("rcBody");if(!nzPlace()){nzNeedPlace(B,rcLoad);return}
   nzLoad().then(a=>{NZ.a=a;if(location.hash==="#ramadan-calendar")rcDraw()}).catch(()=>{B.innerHTML=`<p>Couldn’t load the prayer-time calculator — check your connection. <button id="rcRetry">Retry</button></p>`;$("rcRetry").onclick=rcLoad})}
 function rcDraw(){const B=$("rcBody"),P=nzPlace(),S=nzSet(),t0=nzDay(0),ram=ramInfo();
-  const H=hjOf(t0),head=`${nzPlaceHTML()}`;
-  if(!ram){B.innerHTML=head+`<p class="small">Couldn’t work out the Ramaḍān dates in this browser.</p>`;nzPlaceBind(rcDraw);return}
+  if(!ram){B.innerHTML=`<p>Couldn’t work out the Ramaḍān dates in this browser.</p>`;return}
   const first=ram.days[0],dn=Math.round((first-t0)/864e5),all=!!S.ramAll,cell=d=>nzT(d).replace(/\s?[AP]M$/i,"");
   const rows=ram.days.map((d,i)=>{const t=nzTimes(d);return `<tr${d.toDateString()===t0.toDateString()?' class="nzme"':""}><td>${i+1}</td><td>${escH(d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"}))}</td><td>${cell(t.fajr)}</td><td>${cell(t.maghrib)}</td>${all?`<td>${cell(t.dhuhr)}</td><td>${cell(t.asr)}</td><td>${cell(t.isha)}</td>`:""}</tr>`}).join("");
-  B.innerHTML=head+`<div class="panel hjnow"><div class="small">Today · ${H.d} ${HJ_MON[H.m-1]} ${H.y} AH</div>
-    <div class="rchd">${dn>0?`Ramaḍān ${ram.y} AH starts in <b>${dn} day${dn===1?"":"s"}</b>`:`Ramaḍān ${ram.y} AH — <b>day ${1-dn}</b> of ${ram.days.length}`}</div>
-    <div class="small">${dn>0?"Expected first day: ":"First day: "}${escH(first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</div></div>
-   <div class="row" style="justify-content:flex-end;margin:6px 0"><button class="bm" id="rcAll" type="button">${all?"Fewer columns":"All prayer times"}</button></div>
-   <table class="nzmon rcmon"><tr><th>Day</th><th>Date</th><th>Suḥūr ends (Fajr)</th><th>Iftār (sunset)</th>${all?"<th>Dhuhr</th><th>ʿAṣr</th><th>ʿIshāʾ</th>":""}</tr>${rows}</table>
-   <div data-owed="f"></div>
-   <div class="panel" id="rcNotes"><p class="small" style="margin:0 0 8px">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time — see Namaz → Times.</p>
-    <p class="small" style="margin:0 0 8px">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p>${HJ_NOTE}${hjAdjHTML("rcAdj")}</div>`;
-  nzPlaceBind(rcDraw);refLinks($("rcNotes"));owFill(B);
-  $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};
-  $("rcAdj").onchange=e=>{nzPut("hijri",+e.target.value);rcDraw()}}
+  const when=dn>0?`starts in ${dn} day${dn===1?"":"s"}`:`day ${1-dn} of ${ram.days.length}`;rcHead(`${P.name.split(",")[0]} · ${when}`);
+  B.innerHTML=`<p class="small">Ramaḍān ${ram.y} AH. ${dn>0?"Expected first day: ":"First day: "}${escH(first.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}. The moon decides, so it can shift by a day.</p>
+   <div class="lkbox rcbox"><table class="nzmon rcmon"><tr><th>Day</th><th>Date</th><th>Suḥūr ends</th><th>Iftār</th>${all?"<th>Dhuhr</th><th>ʿAṣr</th><th>ʿIshāʾ</th>":""}</tr>${rows}</table></div>
+   <div class="lkpair"><button type="button" class="lksec" id="rcAll">${all?"Fewer columns":"All prayer times"}</button><button type="button" class="lksec" id="rcSh">${icn("share",18)} Share</button></div>
+   <div id="rcNotes"><p class="small">Suḥūr ends when Fajr begins, and the fast is broken at sunset (al-Baqarah 2:187; al-Bukhārī 1954). There is no extra “Imsāk” time: see Namaz → Times.</p>
+    <p class="small">Seek Laylat al-Qadr in the odd nights of the last ten days of Ramaḍān (al-Bukhārī 2017).</p></div>
+   <p class="lklab">Moon sighting where you are</p>${hjAdjHTML("rcAdj")}
+   ${lkFold({e:"ℹ️",t:"Why the date can differ",s:"The month begins by sighting",at:'id="rcWhy"'},HJ_NOTE)}
+   <div data-owed="f"></div>`;
+  refLinks($("rcNotes"));refLinks($("rcWhy"));owFill(B);
+  $("rcSh").onclick=()=>shareIt({title:"Ramaḍān calendar",text:`Ramaḍān ${ram.y} AH, ${P.name}\n`+ram.days.map((d,i)=>{const t=nzTimes(d);return `${i+1}. ${d.toLocaleDateString([],{weekday:"short",day:"numeric",month:"short"})}: suḥūr ends ${cell(t.fajr)}, iftār ${cell(t.maghrib)}`}).join("\n"),url:location.origin+"/#ramadan-calendar"});
+  $("rcAll").onclick=()=>{nzPut("ramAll",!all);rcDraw()};}
 /* — Tasbīḥ counter — */
 const TSB_SECS=["dhikr","praises","after"];let TSB=null;
 function tsbLoad(){return Object.assign({target:33,count:0,total:0,rounds:0,mode:"digital",vib:true,dhikr:"",dh:250,hist:[]},store.get("tsb")||{})}
@@ -4051,12 +4041,10 @@ function tsbMaxH(){return Math.max(140,Math.round(innerHeight*.68))}
 function tsbVars(){const h=Math.min(tsbMaxH(),Math.max(90,Math.round(+TSB.dh||250)));if(!TSB.dhikr||!nzd()[TSB.dhikr])return `--tsbh:84px;--tsbmax:400px`;   /* no dhikr chosen: the box is small, so the counter gets the room */
   return `--tsbh:${h}px`}
 function tsbDhikr(){const S=TSB,k=S.dhikr,x=k&&nzd()[k];
-  if(!x)return `<div class="panel tsbdh" style="height:auto"><button class="play" data-tsb="list" style="width:100%">🤲 Choose a dhikr to say while you count</button></div>`;
+  if(!x)return `<div class="panel tsbdh" style="height:auto"><button class="lkgo lkfull" data-tsb="list">Choose a dhikr to say</button></div>`;
   let h=nzDhikr(k,{n:0,nolink:1});const m=h.match(/<div class="hdplay">[\s\S]*?<\/div>/);
-  if(m){/* share and play buttons go to the top of the dhikr, above the text */
-    const bar=m[0].replace(/<button class="bm" data-ptpractice>[^<]*<\/button>/,"").replace(/<button class="bm" data-dset>[^<]*<\/button>/,"");
-    h=h.replace(m[0],"").replace('<p class="nzar"',bar+'<p class="nzar"')}
-  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b><button class="bm" data-tsb="list">Change</button></div><div class="tsbdbody">${h}</div><div class="tsbgrip" role="separator" aria-label="Drag to make the dhikr box taller or shorter" title="Drag to resize"></div></div>`}
+  if(m)h=h.replace(m[0],"").replace(/<div class="acacts">[\s\S]*?<\/div>/,`<div class="acacts"><button type="button" data-tsb="list">${icn("search")}Change</button><button type="button" data-dshare="${k}">${icn("share")}Share</button></div>`+m[0]);
+  return `<div class="panel tsbdh"><div class="tsbdt"><b>${escH(dTitle(k))}</b></div><div class="tsbdbody">${h}</div><div class="tsbgrip" role="separator" aria-label="Drag to make the dhikr box taller or shorter" title="Drag to resize"></div></div>`}
 /* drag the grip under the dhikr box (like a text area): the box gets taller or shorter and the counter takes what is left */
 let TSB_DRAG=null;
 $("toolView").addEventListener("pointerdown",e=>{const g=e.target.closest(".tsbgrip");if(!g||!TSB)return;e.preventDefault();
@@ -4072,20 +4060,20 @@ function tsbDraw(){const S=TSB,r=$("tsbRoot");if(!r)return;r.setAttribute("style
      <button class="tsbtap" data-tsb="tap" aria-label="Count"><span data-tsbv="count"></span></button><p class="small tsbmsg" data-tsbv="msg" style="color:var(--acc);margin:0"></p>
      <div class="tsbfsb tsbfsr"><button data-tsb="undo">↶ Undo</button><button data-tsb="edit">✎ Target</button><button data-tsb="reset" aria-label="Reset this round to 0">↻ Reset</button><button data-tsb="rtotal" aria-label="Reset the total count">⟲ Reset total</button></div></div>`}
   else{
-    r.innerHTML=`${lkHead("Tasbīḥ",{x:`<button class="lkic" data-tsb="edit" aria-label="Set the target">${icn("pen")}</button><button class="lkic" data-tsb="rtotal" aria-label="Reset the total count">${icn("redo")}</button><button class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button>`})}
-     <div class="tsbinfo"><span>Target: <b data-tsbv="target"></b></span><span>Total count: <b data-tsbv="total"></b></span></div>
+    r.innerHTML=`${lkHead("Tasbīḥ",{s:"All together: ",x:`<button class="lkic" data-tsb="set" aria-label="Settings">${icn("gear")}</button>`}).replace("All together: ",`All together: <span data-tsbv="total"></span>`)}
      ${tsbDhikr()}
-     <div class="tsbdev"><svg class="tsbsvg" viewBox="0 0 285 347" aria-hidden="true"><defs><linearGradient id="tsbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8f70"/><stop offset=".55" stop-color="#1f6a50"/><stop offset="1" stop-color="#0f3d2d"/></linearGradient><linearGradient id="tsbH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+     ${S.mode==="ring"?`<button type="button" class="tsbring" data-tsb="tap" aria-label="Count"><span><b data-tsbv="count"></b><small>of <span data-tsbv="target"></span></small><small class="tsbmsg" data-tsbv="msg"></small></span></button>`:`<div class="tsbdev"><svg class="tsbsvg" viewBox="0 0 285 347" aria-hidden="true"><defs><linearGradient id="tsbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8f70"/><stop offset=".55" stop-color="#1f6a50"/><stop offset="1" stop-color="#0f3d2d"/></linearGradient><linearGradient id="tsbH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
       <path d="M142 0C205 0 256 30 275 82C290 122 288 152 279 192C271 226 262 252 250 282C236 319 205 347 142 347C80 347 49 319 35 282C23 252 14 226 6 192C-3 152 -5 122 10 82C29 30 80 0 142 0Z" fill="url(#tsbG)"/>
       <path d="M142 0C205 0 256 30 275 82C290 122 288 152 279 192C271 226 262 252 250 282C236 319 205 347 142 347C80 347 49 319 35 282C23 252 14 226 6 192C-3 152 -5 122 10 82C29 30 80 0 142 0Z" fill="url(#tsbH)"/>
       <path d="M142 6C200 6 249 34 268 84" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/></svg>
       <div class="tsblcd" data-tsbv="lcd" role="img"></div><div class="tsbprog"><i data-tsbv="bar"></i></div><p class="small tsbmsg" data-tsbv="msg"></p>
-      <button class="tsbic u" data-tsb="undo" aria-label="Undo the last count">↶</button><button class="tsbic r" data-tsb="reset" aria-label="Reset this round to 0">↻</button>
-      <button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>`}
+      <p class="tsbof">of <span data-tsbv="target"></span></p><button class="tsbbtn" data-tsb="tap" aria-label="Count">Tap</button></div>`}
+     <div class="tsbrow"><button type="button" class="lksec" data-tsb="undo">${icn("undo",18)} Undo</button><button type="button" class="lksec" data-tsb="edit">${icn("pen",18)} Target</button><button type="button" class="lksec" data-tsb="reset" aria-label="Reset this round to 0">${icn("redo",18)} Reset</button></div>`}
   refLinks(r);tsbUpd()}
 function tsbUpd(){const S=TSB,q=k=>document.querySelectorAll(`[data-tsbv=${k}]`);
   q("total").forEach(e=>e.textContent=S.total);q("target").forEach(e=>e.textContent=S.target);q("count").forEach(e=>e.textContent=S.count);
   const s=String(S.count);q("lcd").forEach(e=>{e.innerHTML=tsbSeg(S.count);e.setAttribute("aria-label",String(S.count))});
+  document.querySelectorAll(".tsbring").forEach(e=>e.style.setProperty("--p",Math.min(100,S.count/S.target*100)+"%"));
   q("bar").forEach(e=>e.style.width=Math.min(100,S.count/S.target*100)+"%");
   q("msg").forEach(e=>e.textContent=S.count>=S.target?"✓ Target reached":(S.rounds?`Round ${S.rounds+1}`:""))}
 function tsbPush(){TSB.hist.push([TSB.count,TSB.rounds,TSB.total]);if(TSB.hist.length>200)TSB.hist.shift()}
@@ -4096,26 +4084,24 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
   if(a==="tap")return tsbTap();
   if(a==="undo"){const h=S.hist.pop();if(h){[S.count,S.rounds,S.total]=h;tsbSave();tsbUpd()}return}
   if(a==="reset"){tsbPush();S.count=0;S.rounds=0;tsbSave();tsbUpd();return}
-  if(a==="rtotal"){colAsk("Reset the total?","The total count goes back to 0.","Reset",()=>{tsbPush();S.total=0;tsbSave();tsbUpd()});return}
+  if(a==="rtotal"){$("tsbSh").innerHTML="";colAsk("Reset the total?","The total count goes back to 0.","Reset",()=>{tsbPush();S.total=0;tsbSave();tsbUpd()});return}
   if(a==="close"){$("tsbSh").innerHTML="";return}
   if(a==="exit"){S.mode="digital";tsbSave();tsbDraw();return}
   if(a==="mode"){S.mode=b.dataset.m;tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}
   if(a==="vib"){S.vib=b.checked;tsbSave();return}
   if(a==="vtest"){const m=$("tsbVM");if(!navigator.vibrate){m.textContent="This browser can’t vibrate (iPhone and some browsers don’t allow it).";return}
     let ok=false;try{ok=navigator.vibrate([80,60,80])}catch(e){}m.textContent=ok?"Sent. If you felt nothing, turn on touch vibration in your phone’s sound settings and turn off battery saver.":"The browser refused to vibrate.";return}
-  if(a==="edit"){tsbSheet(`<h2 style="margin:0 0 4px">Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
+  if(a==="edit"){tsbSheet(`<h2>Target</h2><p class="small" style="margin:0 0 8px">How many times to say it in one round.</p>
      <div class="tsbpre">${[3,10,33,34,99,100,500,1000].map(n=>`<button data-tsb="tgt" data-n="${n}"${n===S.target?' aria-pressed="true"':""}>${n}</button>`).join("")}</div>
      <label class="small" style="display:block;margin-top:10px">Or type your own<input id="tsbN" type="number" inputmode="numeric" min="1" max="100000" value="${S.target}"></label>
-     <div class="row" style="gap:8px;margin-top:12px"><button class="play" data-tsb="tgtok">Save</button><button data-tsb="close">Cancel</button></div>`);return}
+     <div class="lkpair" style="margin-top:12px"><button class="lkgo" data-tsb="tgtok">Save</button><button class="lksec" data-tsb="close">Cancel</button></div>`);return}
   if(a==="tgt"||a==="tgtok"){const n=a==="tgt"?+b.dataset.n:Math.round(+$("tsbN").value);if(!(n>=1&&n<=100000))return;S.target=n;tsbSave();$("tsbSh").innerHTML="";tsbUpd();return}
-  if(a==="set"){tsbSheet(`<h2 style="margin:0 0 8px">Settings</h2><p class="small" style="margin:0 0 6px">Counter style</p>
-     <div class="vt"><button data-tsb="mode" data-m="digital" aria-pressed="${S.mode!=="full"}">Digital counter</button><button data-tsb="mode" data-m="full" aria-pressed="${S.mode==="full"}">Full screen</button></div>
-     <label class="small" style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" data-tsb="vib"${S.vib?" checked":""} style="width:22px;height:22px;accent-color:var(--acc)"> Vibrate when you tap (phones that support it)</label>
-     <div class="row" style="gap:8px;align-items:center;margin:0 0 8px"><button data-tsb="vtest">📳 Test vibration</button><span class="small" id="tsbVM"></span></div>
-     <div style="height:8px"></div>
-     ${dAudioHtml().replace('<details class="panel small dAud">','<details class="panel small dAud" open>')}
-     <p class="small" style="margin:0 0 10px">Your count is saved on this phone only.</p><button data-tsb="close" class="play">Done</button>`);dAudioBind($("tsbSh"));return}
-  if(a==="list"){setTimeout(()=>{const on=document.querySelector("#tsbSh .tsbit.on");if(on)on.scrollIntoView({block:"center"})},40);tsbSheet(`<h2 style="margin:0 0 4px">Choose a dhikr</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
+  if(a==="set"){const M=(m,e,t,s)=>`<button type="button" class="lkr lkn" data-tsb="mode" data-m="${m}" aria-pressed="${S.mode===m}"><span class="lki" aria-hidden="true">${e}</span><span><b>${t}</b><small>${s}</small></span>${S.mode===m?`<span class="lktag">Chosen</span>`:""}</button>`;
+    tsbSheet(`<h2>Tasbīḥ settings</h2><div class="lkbox">${M("digital","📟","Digital counter","A hand counter with a screen")}${M("ring","⭕","Big circle","The ring fills up to your target")}${M("full","📱","Full screen","Tap anywhere, without looking")}</div>
+     <div class="lkbox"><label class="ntr"><span><b>Shake at each tap</b><small>A longer one at the end of a round, on phones that can</small></span><input type="checkbox" data-tsb="vib"${S.vib?" checked":""}></label><button type="button" class="lkr" data-tsb="vtest"><span class="lki" aria-hidden="true">📳</span><span><b>Test it</b><small id="tsbVM"></small></span></button></div>
+     <div class="lkbox">${lkRow({e:"🔊",t:"Voice and qari",at:"data-dset"})}${lkRow({e:"🗑️",t:"Set “all together” back to 0",at:'data-tsb="rtotal"'})}</div>
+     <p class="small">Your count is saved on this phone only.</p><button data-tsb="close" class="lkgo lkfull">Done</button>`);return}
+  if(a==="list"){setTimeout(()=>{const on=document.querySelector("#tsbSh .tsbit.on");if(on)on.scrollIntoView({block:"center"})},40);tsbSheet(`<h2>What will you say?</h2><p class="small" style="margin:0 0 8px">From the Duʿāʾ &amp; Dhikr section. Picking one sets the target to its usual count.</p>
      <input class="search" id="tsbQ" type="search" placeholder="Search: English, Urdu, Arabic or subhanallah" aria-label="Search the dhikr" autocomplete="off" enterkeyhint="search"><p class="small hide" id="tsbNo" role="status">Nothing found. Try fewer letters.</p>
      <button class="tsbit" data-tsb="pick" data-k=""><b>No dhikr — just count</b></button>
      ${tsbList().map(g=>`<h3 class="tsbgh">${escH(g.s.t)}</h3>${g.L.map(x=>`<button class="tsbit${x.k===S.dhikr?" on":""}" data-tsb="pick" data-k="${x.k}"><span class="tsbih"><b>${escH(dTitle(x.k))}</b>${x.n?`<span class="small">×${x.n}</span>`:""}</span><span class="tsbar" lang="ar" dir="rtl">${escH(nzd()[x.k].ar)}</span><span class="tsben">${escH(NZ_EN[x.k]||nzd()[x.k].en||"")}</span></button>`).join("")}`).join("")}
@@ -5731,29 +5717,30 @@ function stNeed(G,L){return !G.need||!!G.need((g,k)=>stSum(L,g,k).n>0)}
 const stStopB=G=>G.stop?`<button data-ststop="${G.id}">■ Stop</button>`:"",stStopped=(G,e)=>dlGone(e)||G.id==="hadith"&&OFF.cancel&&navigator.onLine;
 function stCard(G,L){const tot=stSum(L,G.id).s,run=ST.dl[G.id]||(G.busy&&G.busy()),
     pwaOnly=G.pwa&&!isPWA(),need=stNeed(G,L),ok=G.ok?stOk(G,L)||!need:true,any=stSum(L,G.id).n>0;
-  return `<div class="panel stg" data-stg="${G.id}"><div class="stgh"><span class="stem" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d)}</small></span><b class="stsz">${any?stMB(tot):"—"}</b></div>
+  return `<details class="lkbox lkf stg" data-stg="${G.id}"${run||ST.op&&ST.op[G.id]?" open":""}><summary class="lkr"><span class="lki" aria-hidden="true">${G.em}</span><span><b>${escH(G.t)}</b><small>${escH(G.d.split(/[.;,] /)[0].replace(/\.$/,""))}</small></span><b class="stsz">${any?stMB(tot):"Not saved"}</b></summary><div class="lkfb"><p class="small">${escH(G.d)}</p>
    <ul class="stparts">${G.parts.map(([k,nm])=>{const x=stSum(L,G.id,k);return `<li${x.n?"":` class="stno"`}><span>${escH(nm)}</span><span>${x.n?stMB(x.s)+(x.n>1?" · "+x.n+" files":""):"not saved"}</span>${x.n&&!G.keep&&!run&&G.parts.length>1?`<button data-stx="${G.id}:${k}" aria-label="Delete ${escH(nm)}">✕</button>`:""}</li>`}).join("")}</ul>${G.rows?G.rows():""}
-   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>🗑 Delete${G.parts.length>1?" all":""}</button>`:""}</div>
-   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div>`}
+   <div class="row2">${!need&&G.needNote?`<span class="small">${escH(G.needNote)}</span>`:G.dl&&!ok?(pwaOnly?`<span class="small">${ST_TABNOTE}</span>${stInstHTML()}`:`<button class="play${run?" ld":""}" data-stdl="${G.id}"${run||!navigator.onLine?" disabled":""}>${run?"Downloading…":"⤓ "+escH(G.dlTxt?G.dlTxt():"Download")}</button>${run?stStopB(G):""}`):G.dl&&ok?`<span class="small">✓ Saved on this phone</span>`:""}${any&&!G.keep?`<button class="stdanger" data-stdel="${G.id}"${run?" disabled":""}>Delete${G.parts.length>1?" all":""}</button>`:""}</div>
+   ${run?`<div class="dlbar ind"><i></i></div>`:""}<p class="small stmsg" aria-live="polite">${run?"In use — wait until it finishes.":""}</p></div></details>`}
 async function stUsage(L){const e=$("stUse");if(!e)return;let q=null,per=false;
   try{q=await navigator.storage.estimate()}catch(x){}try{per=await navigator.storage.persisted()}catch(x){}
   const dl=L?L.reduce((a,x)=>a+x.s,0):0,mine=stMine().reduce((a,r)=>a+r.b,0);
-  e.innerHTML=`<p style="margin:0 0 6px"><b>${q?stMB(q.usage||0):"?"}</b> used on this phone${q&&q.quota?` · the browser allows up to ${stMB(q.quota)}`:""}</p>
+  e.innerHTML=`<div class="stused"><b>${q?stMB(q.usage||0):"?"} used on this phone</b>${q&&q.quota?`<small>of ${stMB(q.quota)} allowed</small>`:""}</div>${q&&q.quota?`<div class="pwbar"><i style="width:${Math.min(100,100*(q.usage||0)/q.quota)}%"></i></div>`:""}
    <p class="small" style="margin:0 0 8px">Downloads ${L?stMB(dl):"measuring…"} · your data ${stMB(mine)}</p>
    ${per?`<p class="small" style="margin:0">🔒 Kept safe: the browser won’t clear the saved files when the phone runs low on space.</p>`:navigator.storage&&navigator.storage.persist?`<button id="stPer">🔒 Ask the browser to keep the saved files</button><p class="small" style="margin:6px 0 0">Otherwise it may clear them when the phone runs low on space.</p>`:""}`}
 async function stDraw(){const box=$("stDl");if(!box)return;let L=[];try{L=await stScan()}catch(e){}ST.scan=L;if(!$("stDl"))return;
   box.innerHTML=ST_DL.map(G=>stCard(G,L)).join("");$("stMine").innerHTML=stMineHTML();stUsage(L)}
 function renderStorage(){const v=$("toolView");const m=sessionStorage.getItem("st-msg");sessionStorage.removeItem("st-msg");
-  v.innerHTML=`${lkHead("Storage & data",{s:"What this app keeps on this phone"})}<p class="small" style="margin:0 0 10px">Download what you use, delete what you don’t, back up your data or start fresh.</p>
+  v.innerHTML=`${lkHead("Storage & data",{s:"What this app keeps on this phone"})}
    ${m?`<p class="panel small" role="status">${escH(m)}</p>`:""}
    <div class="panel" id="stUse">${ldLine("Measuring…")}</div>
-   <h2 class="hjh">Downloads</h2><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="play" id="stAllB">⤓ Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl">${ldPage("Measuring the saved files…")}</div>
-   <h2 class="hjh">Your data</h2><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
-   <h2 class="hjh">Backup &amp; move to another device</h2><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
+   <p class="lklab">Downloads</p><div class="panel" id="stAll"><p class="small" style="margin:0 0 8px">Download everything the app needs to work without internet, in one go.</p><button class="lkgo lkfull" id="stAllB">${icn("dl",18)} Download everything</button><p class="small" id="stAllMsg" style="margin:6px 0 0" aria-live="polite"></p>${isPWA()?"":`<div class="small sttab" style="margin:8px 0 0;padding-top:8px;border-top:1px solid var(--line)"><p style="margin:0 0 6px">In a browser tab this does <b>not</b> save the hadith or the full Qurʾān text: only the installed app saves them (a browser tab may delete them when the phone runs low on space).</p>${stInstHTML()}</div>`}</div><div id="stDl" class="lkset">${ldPage("Measuring the saved files…")}</div>
+   <p class="lklab">Your data</p><div class="panel"><p class="small" style="margin:0">Kept only on this phone. Deleting cannot be undone, so export a backup first if you may want it back.</p><div id="stMine"></div></div>
+   <p class="lklab">Backup &amp; move to another device</p><div class="panel" id="stBk"><p class="small bkinfo" style="margin:0 0 10px"></p>
     <div class="row2" style="flex-wrap:wrap"><button class="play" data-bk="export" style="min-width:0">⤓ Export my data</button><button data-bk="import">⤒ Import from file</button><button data-bk="copy">Copy as text</button></div>
     <p class="small bkmsg" style="margin:8px 0 0" aria-live="polite"></p></div>
-   <h2 class="hjh">Reset the app</h2><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
+   <p class="lklab">Reset the app</p><div class="panel"><p class="small" style="margin:0 0 10px">Deletes everything this app keeps on this phone (your data, settings and every download) and opens it as on the first visit. Needs internet: the app downloads itself again.</p>
     <button class="stdanger" id="stReset">⟲ Reset the whole app</button><p class="small" id="stRsMsg" style="margin:6px 0 0" aria-live="polite"></p></div>`;
+  $("stDl").addEventListener("toggle",e=>{if(e.target.dataset.stg)(ST.op=ST.op||{})[e.target.dataset.stg]=e.target.open},true);
   bkInfo();stUsage(null);stDraw()}
 /* ⤓ Download everything: every group whose `all` says so and that is missing something (see the rules above ST_DL), one after
    another; the counterpart of “Reset the whole app”, which clears everything generically */

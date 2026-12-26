@@ -12,7 +12,7 @@
 .rail>li{flex:0 0 min(342px,100%);scroll-snap-align:center;border:0;min-width:0}.rail>li>details{display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow:hidden}.rail>li>details::details-content{display:flex;flex-direction:column;flex:1;min-height:0}
 .rail summary{flex:none;pointer-events:none;align-items:flex-start;padding:14px 10px 4px 18px;min-height:0}.rail summary .dfav{pointer-events:auto;margin-top:-4px}.rail .dn,.rail .dx{display:none}.rail summary b{display:block;font-size:18px;font-weight:700;line-height:1.3}
 .duat{display:none;font-size:14px;color:var(--mute)}.rail .duat{display:block}
-.rail .dbody{flex:1;min-height:0;overflow-y:auto;padding:0 18px 18px;overscroll-behavior-y:contain}.rail .dbody>.nzdk{border:0;padding:0;margin:0;background:none;display:flex;flex-direction:column;min-height:100%}.rail .dbody>.nzdk>.nzcnt{margin-top:auto}
+.rail .dbody{flex:1;min-height:0;overflow-y:auto;padding:0 18px 18px;overscroll-behavior-y:contain}.rail .dbody>.nzdk{border:0;padding:0;margin:0;background:none;display:flex;flex-direction:column;min-height:100%}.rail .dbody>.nzdk>.nzcw{margin-top:auto}
 .dsec.rail.focusing>li.now>details{box-shadow:0 0 0 2px var(--acc)}body:has(.rail) .pagefoot{display:none!important}body:has(.rail) .wrap{padding-bottom:0}body:has(.rail) :is(#totop,#tobot,#sk){display:none!important}
 /* one duʿāʾ */
 .nzdk{border-radius:22px}.nzdk .acacts{margin:0 -10px 8px}.nzdk .hdplay{gap:8px;margin:4px 0 8px}.nzdk .hdplay .bm{border:1px solid var(--edge);border-radius:999px;background:var(--card);padding:0 14px;min-height:42px;font-size:14.5px}.nzdk .hdplay .bm.on{background:var(--acc);border-color:var(--acc);color:var(--accInk)}
@@ -23,3 +23,5 @@
 .rail .nzdk .acacts{border-top:0}.duinfo{display:grid;gap:10px;margin-top:-84px;padding-bottom:20px}
 #sk{top:150px}.rail [data-dq]>p:first-child{display:none}
 .lkhd+div>.rail{margin-top:-14px;height:calc(100dvh - 69px)}
+.nzcw{display:flex;align-items:center;gap:10px;margin-top:10px}.nzcw .nzcnt{margin:0;flex:1}.nzcw .lkic{width:50px;height:50px;color:var(--mute)}
+.nzcnt b{font-weight:inherit}

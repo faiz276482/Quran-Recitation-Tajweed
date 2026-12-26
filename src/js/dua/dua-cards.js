@@ -14,7 +14,8 @@ function duDone(s){duLoad();return s.items.filter(k=>nzcGet(k)>=duMax(k,s)).leng
 function duNow(){const h=new Date().getHours(),id=h>=4&&h<14?"morning":h>=14&&h<20?"evening":"sleep",s=DSEC.find(x=>x.id===id);if(!s)return "";const day=DU_DAY.includes(id),n=day?duDone(s):0;
   return `<a class="qcont dunow" href="#dua-s-${id}"><span><small>Now</small><b>${escH(s.t)}</b>${day?`<span class="pwbar" aria-hidden="true"><i style="width:${100*n/s.items.length}%"></i></span>`:""}<small>${day?`${n} of ${s.items.length} done`:`${s.items.length} duʿāʾ`}</small></span><i>Go on</i></a>`}
 /* the count button at the foot of a card in the morning and evening adhkār, also when it is said once */
-function duCnt(k,n){const v=nzcGet(k,n);return `<button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button>`}
+function duCnt(k,n){const v=nzcGet(k,n);return `<div class="nzcw"><button type="button" class="nzcnt${v>=n?" done":""}" data-nzc="${k}" data-max="${n}" data-c="${v}">${n>1?"Tap to count":"Tap when said"} · <b>${v}</b> / ${n}</button><button type="button" class="lkic" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}</button></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-nzr]");if(b){delete NZC[b.dataset.nzr];nzcSync();duSave()}});
 function duTick(s){duLoad();document.querySelectorAll(".dsec:not(.cards)>li").forEach((li,i)=>{const k=s.items[i],n=duMax(k,s),v=nzcGet(k);li.classList.toggle("ok",v>=n);const x=li.querySelector(".dx");if(x)x.textContent=v?`${Math.min(v,n)} / ${n}`:n>1?"×"+n:""})}
 /* swipe cards, shared by the duʿāʾ sections and “The prayer, step by step”: ol.rail > li > details > .dbody. fill(i) = the html of card i, asked for when
    it is next to the one on the screen; at = the first card; hash(i) = its address, which follows the card */

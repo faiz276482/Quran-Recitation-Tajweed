@@ -8,23 +8,23 @@ function qDist(la,lo){const R=6371,a=Math.sin(qRad(KAABA[0]-la)/2)**2+Math.cos(q
 const QDIRS=["N","NE","E","SE","S","SW","W","NW"];
 function qDialSVG(){let t="";for(let d=0;d<360;d+=10){const L=d%90===0?14:d%30===0?9:5,r1=118,r2=r1-L,a=qRad(d);
     t+=`<line x1="${130+r1*Math.sin(a)}" y1="${130-r1*Math.cos(a)}" x2="${130+r2*Math.sin(a)}" y2="${130-r2*Math.cos(a)}" stroke="currentColor" stroke-width="${d%90===0?3:1.5}" opacity="${d%30===0?.9:.5}"/>`}
-  QDIRS.forEach((n,k)=>{const a=qRad(k*45),r=k%2?86:92;t+=`<text x="${130+r*Math.sin(a)}" y="${130-r*Math.cos(a)+5}" text-anchor="middle" font-size="${k%2?11:16}" font-weight="700" fill="${n==="N"?"#d9534f":"currentColor"}">${n}</text>`});
+  QDIRS.forEach((n,k)=>{const a=qRad(k*45),r=k%2?86:92;t+=`<text x="${130+r*Math.sin(a)}" y="${130-r*Math.cos(a)+5}" text-anchor="middle" font-size="${k%2?11:16}" font-weight="700" fill="currentColor">${n}</text>`});
   return `<svg viewBox="0 0 260 260" class="qsvg"><circle cx="130" cy="130" r="124" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/>${t}<g id="qK"><line x1="130" y1="130" x2="130" y2="40" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><text x="130" y="34" text-anchor="middle" font-size="24">🕋</text></g><circle cx="130" cy="130" r="6" fill="var(--acc)"/></svg>`}
 function renderQibla(){const v=$("qiblaView");if(!v.dataset.built){v.dataset.built=1;
   v.innerHTML=`${lkHead("Qibla",{s:"Direction of the Kaʿbah from where you are"})}
   <div class="qwrap"><div class="qptr" aria-hidden="true">▲</div><div class="qdial" id="qDial">${qDialSVG()}</div></div>
-  <p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p><p class="small qinfo" id="qInfo"></p>
-  <div class="row2" style="justify-content:center;flex-wrap:wrap"><button class="play" id="qStart" style="min-width:0">🧭 Find Qibla</button><button id="qLoc">📍 Update my location</button></div>
-  <details class="small" style="margin-top:14px"><summary><b>How to use &amp; accuracy</b></summary><ul>
+  <p class="qinfo" id="qInfo"></p><p class="qbig" id="qMsg" aria-live="polite">Tap “Find Qibla” to start.</p>
+  <button type="button" class="lkgo lkfull" id="qStart">Find Qibla</button>
+  <div class="lkset qmore">${lkRow({e:"📍",t:"Update my location",at:'id="qLoc"',cls:"lkbox"})}${lkFold({e:"ℹ️",t:"How to use, and how exact it is",s:"Keep it flat, away from metal"},`<ul>
    <li>Hold the phone flat, screen up, top pointing away from you. Turn until the 🕋 sits under the ▲ — it turns green.</li>
    <li>Phone compasses can be off by 5–15°, especially near metal, magnets, cars or electrical wiring. If the dial jumps around, move the phone in a figure-8 a few times to calibrate it.</li>
    <li>Check against a mosque nearby when you can. The scholars explain that someone far from the Kaʿbah must face its direction as best they can, so a small error after doing your best does not harm the prayer.</li>
-   <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul></details>`;
+   <li>The direction is the shortest path over the globe (great circle) to the Kaʿbah, at ${KAABA[0]}° N, ${KAABA[1]}° E. Your location stays on your phone.</li></ul>`)}</div>`;
   $("qStart").onclick=()=>qStart(false);$("qLoc").onclick=()=>qLocate(true)}
   const L=store.get("qibla-loc");if(L)qSetLoc(L[0],L[1],L[2]);else $("qInfo").textContent="";
   if(QB.on)qStart(true)}
 function qSetLoc(la,lo,t){QB.brg=qBearing(la,lo);$("qK").setAttribute("transform",`rotate(${QB.brg} 130 130)`);
-  $("qInfo").innerHTML=`Qibla is <b>${Math.round(QB.brg)}°</b> from North (${QDIRS[Math.round(QB.brg/45)%8]}) · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
+  $("qInfo").innerHTML=`<b>${Math.round(QB.brg)}° · ${QDIRS[Math.round(QB.brg/45)%8]}</b>from North · ${Math.round(qDist(la,lo)).toLocaleString()} km to Makkah${t?` · location from ${new Date(t).toLocaleDateString()}`:""}`;qDraw()}
 async function qLocate(force){const L=await askLocation({say:t=>ldSay($("qMsg"),t),age:force?0:6*3600e3});if(!L)return false;
   qSetLoc(L[0],L[1]);if(!QB.got)$("qMsg").textContent="Location found.";return true}
 function qOnOri(e){let h=null;
@@ -42,7 +42,7 @@ async function qStart(resume){
     try{QB.perm=await DeviceOrientationEvent.requestPermission()}catch(e){QB.perm="error"}}
   if(!store.get("qibla-loc"))await qLocate(false);else if(!resume)qLocate(false);
   qStop();QB.on=true;QB.got=false;QB.ev="ondeviceorientationabsolute" in window?"deviceorientationabsolute":"deviceorientation";
-  addEventListener(QB.ev,qOnOri,true);$("qStart").textContent="🧭 Compass on";
+  addEventListener(QB.ev,qOnOri,true);$("qStart").textContent="Compass on";
   clearTimeout(QB.tmo);QB.tmo=setTimeout(()=>{if(QB.on&&!QB.got&&QB.brg!=null)$("qMsg").innerHTML=`${QB.perm==="denied"?"Motion &amp; orientation access was not allowed, so the compass can’t run.":"No compass found on this device."} Face <b>${Math.round(QB.brg)}°</b> from North using a compass, or check with a nearby mosque.`},3500)}
 function qStop(){if(QB.ev)removeEventListener(QB.ev,qOnOri,true);QB.ev=null;clearTimeout(QB.tmo)}
-addEventListener("hashchange",()=>{if(location.hash!=="#qibla"){qStop();QB.on=false;const b=$("qStart");if(b)b.textContent="🧭 Find Qibla"}});
+addEventListener("hashchange",()=>{if(location.hash!=="#qibla"){qStop();QB.on=false;const b=$("qStart");if(b)b.textContent="Find Qibla"}});

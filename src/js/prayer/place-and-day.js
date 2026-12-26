@@ -10,16 +10,12 @@ function nzT(d){const P=nzPlace();return d.toLocaleTimeString([], P&&P.city?{hou
 /* the night runs from sunset to Fajr (or, if chosen, to sunrise): thirds and midnight are measured over it */
 function nzNight(off){const S=nzSet(),t=nzTimes(nzDay(off)),n=nzTimes(nzDay(off+1)),end=S.night==="sunrise"?n.sunrise:n.fajr,len=end-t.maghrib;
   return {start:t.maghrib,end,third1:new Date(+t.maghrib+len/3),mid:new Date(+t.maghrib+len/2),third3:new Date(+t.maghrib+len*2/3)}}
-function nzPlaceHTML(){const P=nzPlace();
-  return `<div class="panel nzplace"><div class="nzpl"><span>📍 <b>${escH(P?P.name:"No place yet")}</b>${P&&P.city?` <span class="small">· ${escH(P.tz)}</span>`:""}</span><span class="nzplb"><button class="bm" id="nzCityB" type="button">🔎 Other city</button>${P&&P.city?`<button class="bm" id="nzMine" type="button">📍 My location</button>`:""}</span></div>
-   <div class="nzcs hide" id="nzCS">${nzCityHTML()}</div></div>`}
+/* the round 📍 button for a page header: another place, then done() draws the page again */
+const nzPinB=()=>`<button type="button" class="lkic" id="nzCityB" aria-label="Change place">${icn("pin")}</button>`;
+function nzPinBind(done){const b=$("nzCityB");if(b)b.onclick=()=>placeSheet(done)}
 /* search a city: the form, and what makes it work (root = the element that holds it, done = after a city is chosen) */
 function nzCityHTML(){return `<form id="nzCF" class="row" style="gap:8px;margin-top:8px"><input id="nzCQ" type="search" placeholder="Type a city, e.g. Makkah" autocomplete="off" enterkeyhint="search" aria-label="City name"><button class="play" style="min-width:0" type="submit">Search</button></form><div id="nzCR" class="nzcr" aria-live="polite"></div>
    <p class="small" style="margin:6px 0 0">The city name you type is sent to the free Open-Meteo search to find its coordinates and time zone; your own location is not sent for this search. The times are worked out on your phone. (The home-screen weather does send your place’s coordinates, rounded to about 1 km, to Open-Meteo — hide it under ⚙ on the home screen.)</p>`}
-function nzPlaceBind(redraw){const B=$("nzCityB");if(!B)return;
-  B.onclick=()=>{const c=$("nzCS");c.classList.toggle("hide");if(!c.classList.contains("hide"))$("nzCQ").focus()};
-  const M=$("nzMine");if(M)M.onclick=()=>{store.set("nz-place",null);redraw()};
-  nzCityBind($("nzCS"),redraw)}
 function nzCityBind(root,done){const f=s=>root.querySelector(s);
   f("#nzCF").onsubmit=async e=>{e.preventDefault();const q=f("#nzCQ").value.trim(),R=f("#nzCR");if(q.length<2){R.textContent="Type at least two letters.";return}
     ldSay(R,"Searching…");
@@ -31,8 +27,7 @@ function nzCityBind(root,done){const f=s=>root.querySelector(s);
 /* “Your place” from anywhere: the phone's location or a city (Home, ⚙ Home screen) */
 function placeSheet(done){const el=csOpen("Your place",`<button type="button" class="lkgo" data-plme style="width:100%">${icn("nav",18)} Use my location</button><p class="small" data-plm role="status"></p>${nzCityHTML()}`),ok=()=>{el.remove();done()};
   nzCityBind(el,ok);el.querySelector("[data-plme]").onclick=async()=>{if(await askLocation({say:t=>ldSay(el.querySelector("[data-plm]"),t),here:true})){store.set("wx-cache",null);ok()}}}
-function nzNeedPlace(box,redraw){box.innerHTML=nzPlaceHTML()+`<div class="panel"><p style="margin:0 0 8px">Prayer times need a place: use your location (prayer times are worked out on your phone) or search for a city above.</p><button class="play" id="nzLocB" style="min-width:0">📍 Use my location</button><p class="small" id="nzLocMsg"></p></div>`;
-  nzPlaceBind(redraw);
+function nzNeedPlace(box,redraw){box.innerHTML=`<div class="lkbox lknone"><span aria-hidden="true">📍</span><b>Where are you?</b><p>These times need a place. They are worked out on your phone.</p><button type="button" class="lkgo lkfull" id="nzLocB">${icn("nav",18)} Use my location</button><p class="small" id="nzLocMsg" role="status"></p>${nzCityHTML()}</div>`;nzCityBind(box,redraw);
   $("nzLocB").onclick=async()=>{if(await askLocation({say:t=>{ldSay($("nzLocMsg"),t)},age:6*3600e3}))redraw()}}
 function renderNamazTimes(){$("nzBody").innerHTML=ldPage("Loading prayer times…");
   if(!nzPlace()){nzNeedPlace($("nzBody"),renderNamazTimes);return}
@@ -69,11 +64,11 @@ function nzSettings(){const P=nzPlace(),S=nzSet(),tz=P?P.tz:nzTZ(),auto=!S.metho
    <p class="small">“Auto” is the method the Muslims and the Ahl-e-Hadees masājid of your time zone normally use. It changes by itself when you travel or pick another city.</p>
    ${csRow("The night ends at",csGrp("nzn",[["fajr","Fajr"],["sunrise","Sunrise"]],S.night==="sunrise"?"sunrise":"fajr"))}<p class="small">Used for midnight and the thirds of the night.</p>
    <p class="lklab">Match your masjid</p><ul class="lkbox nzadj">${NZ_NAMES.map(([k,en])=>`<li><span><b>${en}</b><small>Minutes earlier or later</small></span><span class="owc"><button type="button" data-nza="-1" data-k="${k}" aria-label="${en}: one minute earlier">−</button><input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}" aria-label="${en}: minutes"><button type="button" data-nza="1" data-k="${k}" aria-label="${en}: one minute later">＋</button></span></li>`).join("")}</ul>
-   <label class="lkfld">Move the Hijri date<select id="nzHj">${hjOpts()}</select></label>${hjGoogleHTML()}`);
+   <p class="lklab">Hijri date</p>${hjAdjHTML("nzHj")}`);
   const redo=()=>{if($("nzBody"))renderNamaz()},put=(k,v)=>{nzPut("adj",{...nzSet().adj,[k]:Math.max(-30,Math.min(30,+v||0))});redo()};
   csBind(el,{own:{nzn:v=>{nzPut("night",v);redo()}}});
   el.querySelector("[data-nzpl]").onclick=()=>placeSheet(redo);
-  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);redo()};$("nzHj").onchange=e=>{nzPut("hijri",+e.target.value);redo()};
+  $("nzMeth").onchange=e=>{nzPut("method",e.target.value);redo()};
   el.querySelectorAll("[data-nzadj]").forEach(i=>i.onchange=()=>put(i.dataset.nzadj,i.value));
   el.querySelectorAll("[data-nza]").forEach(b=>b.onclick=()=>{const i=el.querySelector(`[data-nzadj="${b.dataset.k}"]`);i.value=Math.max(-30,Math.min(30,(+i.value||0)+ +b.dataset.nza));put(b.dataset.k,i.value)})}
 function nzMonth(){const now=nzDay(0),y=now.getFullYear(),mo=now.getMonth(),n=new Date(y,mo+1,0).getDate();let h=`<table class="nzmon"><tr><th>Day</th>${NZ_NAMES.map(x=>`<th>${x[1]}</th>`).join("")}</tr>`;
