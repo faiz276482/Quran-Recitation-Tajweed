@@ -10,7 +10,7 @@ with sync_playwright() as p:
     ls=lambda k:g.evaluate("k=>JSON.parse(localStorage.getItem(k))",k); H=lambda:g.evaluate("location.hash")
     def go(h,ms=350): g.evaluate("h=>{location.hash=h}",h); g.wait_for_timeout(ms)
     g.goto(U+"#dua-s-guides"); g.wait_for_timeout(1500)
-    ok(g.evaluate("[...document.querySelectorAll('#duaView .lkset a')].map(a=>a.getAttribute('href').slice(7))")==["pillars","ramguide","hajjguide","prayers","bidah","shirk","virasat","janazah","nikah","newborn"],"all thirteen guides on one page")
+    ok(g.evaluate("[...document.querySelectorAll('#duaView .lkset a')].map(a=>a.getAttribute('href').slice(7))")==["pillars","purify","ramguide","hajjguide","prayers","iman","bidah","shirk","tawbah","virasat","janazah","nikah","newborn"],"all thirteen guides on one page")
     # Home: one wide tile in place of the single guide tiles
     go("#home",900); ok(g.evaluate("[...document.querySelectorAll('#hmGrid a.mt')].map(a=>a.getAttribute('href')).filter(h=>h.startsWith('#dua-s-'))")==["#dua-s-guides"],"Home has one guide tile"); q=g.locator("a.mtf"); t=q.inner_text(); bx=q.bounding_box()
     ok(all(w in t for w in("All Islamic guides","Pillars","Ramaḍān","Hajj","Shirk","Nikāḥ","baby","Inheritance","Janāzah")) and bx["width"]>340,"…All Islamic guides, full width, says what is in it"); q.scroll_into_view_if_needed(); g.screenshot(path="/tmp/hg.png")
