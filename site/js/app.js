@@ -3617,7 +3617,7 @@ function hmItems(){const g=$("hmGrid"),M={},ord=[];if(!g)return {M,ord};
 const HM_BASE=["t:#quran","t:#hadith","t:#bookmarks","t:#namaz","t:#dua","t:#zakat","t:#qibla","t:#dua-s-pillars","t:#dua-s-hajjguide","t:#dua-s-ramguide","t:#dua-s-bidah","s:offline","s:install","s:share","s:report","s:coffee","s:backup"];
 /* items shipped together with the customize feature itself: they take their built-in place for everyone (weather, prayers, tiles, then banners). Anything added AFTER this is "later" and is placed by the remembering rule. */
 const HM_LAUNCH=["s:today","s:prayers","s:banner","t:#tasbih","t:#hijri"];
-const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","jt-id"];
+const HM_FRESH=["hz-min","lmode","fatiha-cur","fatiha-blind","view","home-seen","home-cfg","nt-ask","rel-seen","tag-seen","jt-id"];
 const hmOld=()=>LS0.some(k=>!HM_FRESH.includes(k));   /* this person used the app before today's visit */
 function hmSeenInit(all){let S=store.get("home-seen");
   if(!S||!Array.isArray(S.k)){S={k:hmOld()?HM_BASE.filter(k=>all.includes(k)):all.slice(),n:[]}}
@@ -3641,16 +3641,18 @@ function hmFill(C){const {M,ord}=hmItems();hmRows($("hmL"),ord.map(k=>[k,M[k].l]
 function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity(P.tz)||"Your location")):"No place yet"}</b><br><small class="small">For the date, weather and prayers</small>`}
 /* 📣 What's new: one entry per release merged into main, newest first. Version X.Y.Z (owner's rule):
    X = a new change in the app's UI or functionality, Y = minor features, Z = bug fixes only.
-   EVERY PR that reaches main adds its entry at the top and bumps the version by that rule. */
+   EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
+   up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",i:[
+ {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
   "🌟 Pillars of Īmān: Allah, the angels, the books, the messengers, the grave, the Last Day and the decree.",
   "🤲 Tawbah & major sins: how to repent, and what to stay away from.",
   "▶ While the Quran plays, only the player stays at the bottom, and the words being read always stay in sight. ■ brings the other buttons back.",
   "Fixed: the phone kept showing the player in its notifications after the recitation had ended. Its clock now runs, and you can drag its bar.",
+  "Tags: a section that got something says UPDATED, and the new thing inside it says NEW, until you open it.",
   "Every hadith in them is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Find them in All Islamic guides."]},
- {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",i:[
+ {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",up:{"#dua-s-guides":["#dua-s-virasat","#dua-s-janazah","#dua-s-nikah","#dua-s-newborn"]},i:[
   "Every guide now opens as cards: chapter, then its topics, then one swipe card for each. Prefer the old list? Tap List at the top. The app remembers your choice.",
   "The app remembers where you stopped, and marks what you have read.",
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
@@ -3838,6 +3840,18 @@ function hmOpen(){const sh=hmSheet("hmSheet","Home screen","Home screen","hmDone
     const bx=sh.firstElementChild,br=bx.getBoundingClientRect();if(e.clientY<br.top+50)bx.scrollTop-=14;else if(e.clientY>br.bottom-50)bx.scrollTop+=14});
   const end=()=>{if(!drag)return;dragOn(false);drag.classList.remove("hmdrag");drag=null;hmSave()};
   sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)}
+/* NEW and UPDATED (owner, 2026-12-27): when an older section gets something, its tile or row says UPDATED until it is opened; the new thing inside it says NEW until THAT is opened.
+   What to tag stands in the release (RELEASES, `up`): {"<address of the older section>": ["<address of a new page inside it>", …]}. Nothing else to call: every tile and row (a.mt, a.lkr, .gdg a) with such an address gets its tag.
+   "tag-seen" = {v: the release this person knew when tags began (all newer ones are news), g: {address: release in which it was opened}}. Somebody new knows everything: no tags. A Home tile that is itself new keeps its own NEW (home-seen, customize.js) */
+const NWT=(()=>{let S=store.get("tag-seen");if(!S||!S.v){S={v:hmOld()?store.get("rel-seen")||"0.0.0":APP_V,g:{}};store.set("tag-seen",S)}return S})();
+const nwNews=(a,r)=>relCmp(r.v,NWT.g[a]||"0.0.0")>0&&relCmp(r.v,NWT.v)>0;
+function nwTag(a){for(const r of RELEASES)if(r.up&&nwNews(a,r)){if(Object.values(r.up).some(l=>l.includes(a)))return "NEW";if(r.up[a])return "UPDATED"}return ""}
+function nwPaint(){document.querySelectorAll('a.mt[href^="#"],a.lkr[href^="#"],.gdg a[href^="#"]').forEach(e=>{const t=nwTag(e.getAttribute("href"));if(t)e.dataset.nw=t;else delete e.dataset.nw})}
+/* opened = the page itself or anything under it (#dua-s-purify/wudu/3); a sūrah is under #quran */
+function nwSeen(){const h=location.hash,A=new Set(RELEASES.flatMap(r=>r.up?[...Object.keys(r.up),...Object.values(r.up).flat()]:[]));let n=0;
+  for(const a of A)if((h===a||h.startsWith(a+"/")||a==="#quran"&&/^#(surah|page)-/.test(h))&&nwTag(a)){NWT.g[a]=APP_V;n++}if(n)store.set("tag-seen",NWT)}
+function nwGo(){nwSeen();setTimeout(nwPaint,0);setTimeout(nwPaint,500)}
+addEventListener("hashchange",nwGo);nwGo();
 /* “Report an issue”: write it here, then the report opens on GitHub, filled in (owner's drawing, 2026-12-26). GitHub is public, so nothing about the person goes in */
 $("hmRep").addEventListener("click",e=>{e.preventDefault();const base=e.currentTarget.href,el=csOpen("Tell us of a mistake",`<textarea class="ntx" rows="6" maxlength="1500" placeholder="Which page, and what you saw" aria-label="What is wrong?"></textarea>
    <a class="lkgo lkfull" target="_blank" rel="noopener" id="repGo">Send it on GitHub ↗</a><p class="small">GitHub opens with your text and the app’s version (${APP_V}) filled in. It is public and needs a free account there, so write no private details. A masjid that is missing or wrong: use Mosque Finder → ⋯ → Report a mistake, no account needed.</p>`),t=el.querySelector("textarea"),a=el.querySelector("#repGo"),up=()=>{a.href=base+"/new?"+new URLSearchParams({title:t.value.trim().split("\n")[0].slice(0,80)||"A mistake in the app",body:t.value.trim()+"\n\n— Quran Tajweed Reader "+APP_V})};

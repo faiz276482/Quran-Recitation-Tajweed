@@ -211,6 +211,11 @@ body.tsbfull{overflow:hidden}
 @media(max-width:599px){#menuView:not(.hmedit) .mgrid>a.mt.mtw{grid-column:1/-1}}
 /* a tile with a long line of text is always as wide as the page */
 #menuView:not(.hmedit) .mgrid>a.mt.mtf{grid-column:1/-1}#menuView.hmedit .mgrid>a.mtf small{display:none}
+/* NEW / UPDATED (js/home/new-tags.js): above a tile, after the title of a row */
+a.mt[data-nw]:not(.hmnw){position:relative;overflow:visible}a.mt[data-nw]:not(.hmnw)::before{position:absolute;top:-8px;right:10px;z-index:3;pointer-events:none;box-shadow:0 0 0 2px var(--bg)}
+a.mt[data-nw]:not(.hmnw)::before,a:is(.lkr,.gdg>*)[data-nw] b::after{content:"NEW";font:700 12px/1 "Source Sans 3",system-ui,sans-serif;padding:4px 8px;border-radius:999px;background:var(--acc);color:var(--accInk)}
+a:is(.lkr,.gdg>*)[data-nw] b::after{display:inline-block;margin-left:8px;vertical-align:2px}
+a.mt[data-nw=UPDATED]:not(.hmnw)::before,a:is(.lkr,.gdg>*)[data-nw=UPDATED] b::after{content:"UPDATED";background:light-dark(#f7d98a,#5a4714);color:light-dark(#4a3500,#ffe08a)}
 /* the light / dark switch in the Home ⚙ (js/app/theme.js) */
 .thbox{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 16px;text-align:center}
 .thsw{position:relative;display:block;width:168px;height:68px;border-radius:34px;cursor:pointer;box-shadow:0 0 0 1px var(--line)}

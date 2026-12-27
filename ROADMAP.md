@@ -14,6 +14,7 @@ A feature moves from **Ideas** to **Planned** when the owner says yes. What is f
 
 - [x] ~~**Planner, step 1:** day, month, tasks, reminders, calendar~~ (13.0.0)
 - [x] ~~**Guides as cards**, with Inheritance and its calculator, Janāzah, Nikāḥ, A new baby~~ (15.0.0)
+- [x] ~~**NEW and UPDATED tags** on sections and what is new inside them~~ (15.1.0)
 - [x] ~~**Share a picture with the text**, for everything~~ (15.0.0)
 - [x] ~~**Cards or List** for duʿāʾ, hadith, the Namaz guide and the Zakat rules~~ (15.0.0)
 

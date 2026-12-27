@@ -3,7 +3,7 @@ import json, os, re, subprocess
 T = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(T); MAP = os.path.join(T, "map.json"); REG = os.path.join(T, "regression")
 # --page <name>: every script that opens that page
 PAGES = {
- "home": r"#home|hmCfg|homeWidgets", "quran-list": r"#quran\b(?!-)|renderList|rchip", "ayah": r"#surah-|#playB", "full-surah": r"data-v=.?.?full|setView\(.full|#fullPlay|\"full\"", "mushaf": r"mus(View|Book|Play|page|Mark)|\"mus\"|#page-",
+ "home": r"tag-seen|#home|hmCfg|homeWidgets", "quran-list": r"#quran\b(?!-)|renderList|rchip", "ayah": r"#surah-|#playB", "full-surah": r"data-v=.?.?full|setView\(.full|#fullPlay|\"full\"", "mushaf": r"mus(View|Book|Play|page|Mark)|\"mus\"|#page-",
  "tajweed-checker": r"engineReady|#mic\b|#rdRec|#ptMic|ptStart|ptcheck|winCheck|drill|chkTip", "swipe-cards": r"\.rail|ayRail", "theme": r"thSwitch|data-th|prefers-color|color_scheme", "hadith": r"#hadith(?!-search)", "hadith-search": r"#hadith-search|hss", "quran-search": r"#quran-search|qss",
  "guides": r"dua-s-(pillars|hajjguide|ramguide|prayers|bidah|shirk|virasat|purify|iman|tawbah)|FAMILY|FAITH", "dua": r"#dua", "namaz": r"#namaz", "attendance": r"namaz-att|nz-att|pwBox", "mosque-finder": r"mosque-finder|mf-", "jamaat-times": r"__JT|jtSheet", "collections": r"collections|cpStart", "bookmarks": r"#bookmarks|dua-fav|mus-bm",
  "tasbih": r"#tasbih", "calendars": r"#hijri|ramadan-calendar|ramguide", "zakat": r"#zakat|zk2", "qibla": r"#qibla", "storage": r"#storage", "khatm": r"#khatm|khBox|khMark", "hifz-plan": r"hifz-plan|hifz-rev",
