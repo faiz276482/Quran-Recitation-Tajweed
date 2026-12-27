@@ -71,7 +71,7 @@ S=app([dict(x="m",s=1,o=[k]) for k in("gp","ub","ms","dd","dv")]+[dict(x="m",s=1
 ok([bool(r["stop"]) for r in S]==[True]*5+[False,True,False,False,True],"it stops for the hard families, and only when that person matters")
 # ---- the texts
 j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open(p,encoding="utf8").read()))[0]
-FAM=j("src/data/guide-family.js","const FAMILY=");secs=[(g["id"],x) for g in FAM for x in g["secs"]]
+FAITH=j("src/data/guide-faith.js","const FAITH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
 ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
 P=[m for _,x in secs for t in x["pts"] for m in re.findall(r"\[\[[^|\]]+\|([a-z0-9]+)/([a-z0-9]+)\]\]",t)]
@@ -102,4 +102,7 @@ if T:
                     good=(not ga or word(ga[1])==norm(a)) and (not gz or word(gz[1].split("and")[-1])==norm(z))
                 else:good=word(g)==norm(a) and word(g)==norm(z)
                 if not good:wrong.append((bk,k,g,a,z))
+    low=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"]+[x["what"],g["intro"]] for bk,k in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)",t) if norm(G(B[bk],k,"Albani") or "daif")=="daif"]
+    bare=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"] for bk,k,e in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)(?!\d)( — )?",t) if not e]
+    ok(not low and not bare,f"the guides of guide-faith.js use only hadith that al-Albānī graded ṣaḥīḥ or ḥasan, and each names its grading {low[:4]} {bare[:4]}")
     ok(not miss,f"{n} cited hadith numbers exist in the data {miss[:4]}");ok(not wrong,f"{ng} named gradings are those of the data {wrong[:6]}")
