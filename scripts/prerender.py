@@ -10,6 +10,7 @@ OUT=_os.path.join(ROOT,'site'); U='https://quran-recitation-tajweed.netlify.app'
 s=source.read(); base=open(OUT+'/index.html').read()
 esc=lambda t:html.escape(str(t),quote=True)
 def strip(t): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',str(t))).strip()
+BR=re.compile(r'\[\[([^|\]]+)\|[^\]]*\]\]')   # [[words|where]] in guide texts: the words alone
 def trplain(t): return re.sub(r'\{[a-z]+:([^}]*)\}',r'\1',t or '')
 D=json.loads(re.search(r'<script type="application/json" id="nz-adhkar">(.*?)</script>',s,re.S).group(1))
 subprocess.run([sys.executable,_os.path.join(ROOT,'scripts','extract.py')],check=True,capture_output=True)
@@ -18,7 +19,7 @@ dec=json.JSONDecoder()
 def jconst(key):
     a=s.index(key)+len(key);return dec.raw_decode(s,a)[0]
 G={'prayers':jconst('const PRAYERS='),'hajjguide':jconst('const HAJJ='),'ramguide':jconst('const RAMADAN='),'give':jconst(',GIVE='),'bidah':jconst('const BIDAH='),'shirk':jconst('const SHIRK=')}
-G.update({x['id']:x for x in jconst('const FAMILY=')})
+G.update({x['id']:x for n in ('FAMILY','FAITH') for x in jconst(f'const {n}=')})
 G['pillars']=dict(t="Pillars of Islam",intro="Islam is built on five pillars (al-Bukhārī 8, Muslim 16): the Shahādah, the prayer, zakāh, fasting Ramaḍān and Ḥajj — what each is, its key rulings and its evidence.",secs=jconst('const PIL='),top=["pe_jibril"])
 SURAHS=json.loads(re.search(r'<script type="application/json" id="surahs">(.*?)</script>',s,re.S).group(1))
 def card(k):
@@ -38,7 +39,7 @@ def guide_html(Gd):
         h+=f'<section><h2>{esc(x["t"])}</h2>'+(f'<p>{esc(x["what"])}</p>' if x.get('what') else '')
         if x.get('orgs'): h+='<ul>'+''.join(f'<li><a href="{esc(u)}">{esc(n)}</a> — {esc(d)}</li>' for n,d,u in x['orgs'])+'</ul>'
         if x.get('steps'): h+='<ol>'+''.join(f'<li>{esc(t)}</li>' for t in x['steps'])+'</ol>'
-        if x.get('pts'): h+='<ul>'+''.join(f'<li>{esc(t)}</li>' for t in x['pts'])+'</ul>'
+        if x.get('pts'): h+='<ul>'+''.join('<li>'+(f'<b>{esc(x["titles"][i])}</b> — ' if x.get('titles') else '')+f'{esc(BR.sub(r'\1',t))}</li>' for i,t in enumerate(x['pts']))+'</ul>'
         h+=''.join(card(k) for k in x.get('ev',[]))+'</section>'
     return h
 P=[]  # (path, hash, title, description, body_html, crumbs)
@@ -68,6 +69,9 @@ GP={'pillars':('/pillars-of-islam/',"Pillars of Islam — the five pillars expla
     'ramguide':('/ramadan-eid/',"Ramaḍān & ʿĪd guide — moon sighting, what breaks the fast, fidyah, Laylat al-Qadr, Zakāt al-Fiṭr, qurbānī"),
     'bidah':('/bidah/',"Bidʿah — what it is and how to stay safe, with evidence from the Qurʾān and Sunnah"),
     'shirk':('/shirk/',"Shirk — major and minor shirk, tawḥīd and how to repent, with evidence"),
+    'purify':('/purification/',"Purification — wuḍūʾ, ghusl, tayammum and menstruation step by step, with evidence"),
+    'iman':('/pillars-of-iman/',"Pillars of Īmān — Allah, angels, books, messengers, the Last Day and the decree, with evidence"),
+    'tawbah':('/tawbah/',"Tawbah and major sins — how to repent, and what to stay away from, with evidence"),
     'virasat':('/inheritance/',"Inheritance in Islam (mīrāth) — who gets how much, with a calculator and evidence"),
     'janazah':('/janazah/',"Janāzah — washing, shroud, prayer, burial and grief, with evidence"),
     'nikah':('/nikah/',"Nikāḥ — choosing, consent, guardian, mahr, walīmah and living together, with evidence"),

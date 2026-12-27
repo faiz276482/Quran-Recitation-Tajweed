@@ -2,6 +2,7 @@ from playwright.sync_api import sync_playwright
 import os, json, re, urllib.request
 EXE=os.environ.get("CHROME_EXE") or None
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
+press=lambda g,q:g.click(q if g.is_visible(q) else "#fpPause" if q=="#playB" else "#fpStop")   # while something plays only the player is on the screen (owner, 2026-12-27)
 U="http://localhost:8099/"
 # Urdu Qurʾān translation: Junagarhi by default, Jalandhry as an option (Settings → Urdu translation), and the Urdu translation
 # audio as the recording (default) or the phone's Urdu voice reading the text on screen (Settings → Urdu translation audio).
@@ -74,7 +75,7 @@ with sync_playwright() as p:
         ok(a0 and len({x[1] for x in off if x})>3 and all(x and x[2]<=1 for x in off),f"{v}{' (one event at the start only)' if one else ''}: no word events from the voice, the word still moves and stays within one word of it "+str([x and x[2] for x in off]))
         ok(p3.evaluate("[...document.querySelectorAll('.rdcOn')].filter(e=>e.offsetParent).length")==1,"…with the whole text tinted")
         if v=="ayah" and not one:
-            p3.click("#playB"); p3.wait_for_timeout(200); n=p3.evaluate("window.__parts.length"); p3.evaluate("window.__stop=0"); p3.wait_for_timeout(9000)
+            p3.click("#fpStop"); p3.wait_for_timeout(200); n=p3.evaluate("window.__parts.length"); p3.evaluate("window.__stop=0"); p3.wait_for_timeout(9000)
             ok(p3.evaluate("[CSS.highlights.has('rdw'),document.querySelectorAll('.rdcOn').length]")==[False,0] and p3.evaluate("window.__parts.length")==n,"stop: highlight goes and no further part is read")
         c3.close()
     ok(not errs,"no page errors "+str(errs[:2]))
