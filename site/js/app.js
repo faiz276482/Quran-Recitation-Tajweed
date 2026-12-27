@@ -2017,8 +2017,10 @@ function nzHijri(d){const S=nzSet(),x=new Date(d.getTime()+(+S.hijri||0)*864e5);
   try{return new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(x).replace(/ AH$/,"")+" AH"}catch(e){return ""}}
 const NZ_TABS=[["times","Times"],["pray","How to pray"],["after","After"],["att","Attendance"]];
 /* NZ.tab = the tab, or pray/<step> = the swipe cards of the prayer at that step */
-function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsWith("pray/"),P=nzPlace();clearInterval(NZ.timer);
+/* after/<key> = that duʿāʾ of the After list as a card, on this page (js/guides/guide-page.js) */
+function renderNamaz(){const v=$("namazView"),af=/^after\/(.+)$/.exec(NZ.tab||""),afK=af&&decodeURIComponent(af[1]),tab=af?"after":NZ.tab||"times",AF=DSEC.find(x=>x.id==="after"),st=tab.startsWith("pray/"),P=nzPlace();clearInterval(NZ.timer);
   if(st&&!/^pray\/\d/.test(tab)){const S=secsOf(nzPrayHTML()),o=tab.slice(5);if(gdCards()&&bkChapter(nzBook(S),o))return;NZ.tab="pray";renderNamaz();const d=v.querySelector(`[data-sec="${o.split("/")[0].replace(/\W/g,"")}"]`);if(d){d.open=true;setTimeout(()=>scrollTo(0,d.getBoundingClientRect().top+scrollY-12),60)}return}
+  if(afK&&vwCards("du-view")&&AF.items.includes(afK)){$("duaView").innerHTML="";v.innerHTML=lkHead("After the prayer",{b:"#namaz-after",bt:"After",x:duBtns("after")})+dSecHTML(AF,true);dSecWire(v,AF,afK,true);refLinks(v);scrollTo(0,0);return}
   v.innerHTML=st?`${lkHead("The prayer, step by step",{b:"#namaz-pray",bt:"How to pray"})}<div id="nzBody"></div>`
    :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",x:`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
   <div class="lkhx"><div class="vt" role="group" aria-label="Namaz">${NZ_TABS.map(([k,l])=>`<button data-nztab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div></div>
@@ -2026,7 +2028,7 @@ function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsW
   if(st){nzSteps(tab.slice(5));return}
   $("nzSetB").onclick=()=>nzLoad().then(a=>{NZ.a=a;nzSettings()}).catch(()=>audNote("Couldn’t load the prayer-time calculator. Check your internet."));
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>{NZ.tab=b.dataset.nztab;history.replaceState(null,"",NZ.tab==="times"?"#namaz":"#namaz-"+NZ.tab);renderNamaz()});
-  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{const H=tab==="pray"&&nzPrayHTML(),S=H&&gdCards()&&secsOf(H);$("nzBody").innerHTML=H?`<div class="lkhx">${gdSwitch()}</div>`+(S?secTiles(nzBook(S),S):H):"";if(!H){const s=DSEC.find(x=>x.id==="after");$("duaView").innerHTML="";$("nzBody").innerHTML=dSecHTML(s);dSecWire($("nzBody"),s)}refLinks($("nzBody"))}}
+  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{const H=tab==="pray"&&nzPrayHTML(),S=H&&gdCards()&&secsOf(H);$("nzBody").innerHTML=H?`<div class="lkhx">${gdSwitch()}</div>`+(S?secTiles(nzBook(S),S):H):"";if(!H){$("duaView").innerHTML="";$("nzBody").innerHTML=dSecHTML(AF);dSecWire($("nzBody"),AF,afK)}refLinks($("nzBody"))}}
 /* — Reminders: prayer times, sunrise, āyah of the day, duʿāʾ of the day. All opt-in (browser permission first, then each kind on its own), all local — no server.
    A browser cannot wake a closed web app at an exact time, so three layers are used: (1) scheduled notifications where the browser supports them (showTrigger),
    (2) timers while the app is open or recently used, (3) a catch-up when the app is opened and, where Chrome allows it, a periodic background sync that
@@ -2854,7 +2856,7 @@ const GIVEBN=lkRow({h:"#dua-s-give",e:"💚",t:"Buy me a coffee?",s:"Instead, gi
 function dSection(id,open){const GD={guides:()=>renderGuides(),pillars:()=>renderGuide(GD_PIL,open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
   if(GD[id])return GD[id]();if(GD_ALL[id])return renderGuide(GD_ALL[id](),open);const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}const DB={b:"#dua",bt:"Duʿāʾ & Dhikr"};
   if(s.soon){v.innerHTML=`${lkHead(s.t,DB)}<div class="panel" style="text-align:center"><div style="font-size:44px">${emH(s.em)}</div><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
-  const cards=vwCards("du-view")&&!!open&&s.items.includes(open),N=$("nzBody");if(N&&N.querySelector(".dsec"))N.innerHTML="";   /* the same list may stand on the Namaz page: only one at a time */
+  const cards=vwCards("du-view")&&!!open&&s.items.includes(open),N=$("namazView");if(N&&N.querySelector(".dsec"))N.innerHTML="";   /* the same list may stand on the Namaz page: only one at a time */
   v.innerHTML=lkHead(s.t,{...(cards?{b:"#dua-s-"+id,bt:s.t}:s.tab==9?{}:DB),x:duBtns(id)})+dSecHTML(s,cards);dSecWire(v,s,open,cards);refLinks(v);scrollTo(0,0)}
 /* THE LIST OF A SECTION, the same on the duʿāʾ page and on Namaz → After (owner, 2026-12-27): search, Play all, Cards or List, the duʿāʾ, what belongs under them. dSecWire(root, s, open, cards) makes it work */
 function dSecHTML(s,cards){const fav=dFav(),day=DU_DAY.includes(s.id),af=s.id==="after",when=k=>!af?"":AF_WHEN[k]||(AF_MAY.includes(k)?"You may add it: a suggestion of this app":"");
@@ -2867,8 +2869,9 @@ function dSecWire(v,s,open,cards){const id=s.id,inList=!vwCards("du-view"),ol=v.
   if(cards)duCards(ol,s,open);else if(inList)foldList(ol,{at:open?s.items.indexOf(open):-1,fill:i=>dCard(s.items[i],s.id)});
   if(!cards){if(!inList)ol.addEventListener("click",e=>{const d=e.target.closest("summary")&&!e.target.closest("[data-dfav]")&&e.target.closest("details[data-dk]");if(d){e.preventDefault();dSecGo(id,d.dataset.dk)}});
     $("dSQ").oninput=()=>{const q=$("dSQ").value.trim().toLowerCase();s.items.forEach((k,i)=>{const x=nzd()[k]||{};ol.children[i].classList.toggle("hide",!!q&&![(s.tt&&s.tt[k])||dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))})};if(DU_CNT.includes(id))duTick(s)}}
-/* a duʿāʾ of the list as a card; from the Namaz page the pill leads back there */
-function dSecGo(id,k){const to=`#dua-s-${id}/${encodeURIComponent(k)}`;if(location.hash.startsWith("#namaz"))RB.push({from:location.hash,to,y:scrollY,open:[],label:"Namaz"});location.hash=to}
+/* where the list stands: its cards open on the same page, #dua-s-<id>/<key> or, on the Namaz page, #namaz-after/<key> (owner, 2026-12-27: the same code, and one stays in Namaz) */
+const dBase=id=>location.hash.startsWith("#namaz")?"#namaz-after":"#dua-s-"+id;
+function dSecGo(id,k){location.hash=`${dBase(id)}/${encodeURIComponent(k)}`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.innerHTML=bmk(s.has(k));f.classList.toggle("on",s.has(k));f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});
 /* FOUR GUIDES (owner, 2026-12-26): Inheritance, Janāzah, Nikāḥ, A new baby. Plain JSON, like the other guides, with the card titles beside the points (titles[i] belongs to pts[i]) and an emoji for each chapter.
@@ -3082,7 +3085,7 @@ function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children]
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
 /* a section that is said again and again (after every prayer): when all of it was counted, it starts again at 0 */
 function duFresh(s){if(!DU_DAY.includes(s.id)&&s.items.every(k=>nzcGet(k)>=duMax(k,s)))for(const k of s.items)delete NZC[k]}
-function duCards(ol,s,open){duLoad();duFresh(s);railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
+function duCards(ol,s,open){duLoad();duFresh(s);railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`${dBase(s.id)}/${encodeURIComponent(s.items[i])}`,
    /* every duʿāʾ has its counter at the bottom, also one said once (owner, 2026-12-26: 0 / N, never the card's number, which stands on the card) */
    bar:i=>{const k=s.items[i],n=duMax(k,s);return `<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
@@ -3156,7 +3159,7 @@ document.addEventListener("click",e=>{const pill=e.target.closest&&e.target.clos
   if(card){e.preventDefault();card.open=true;card.scrollIntoView({block:"start"});flashAt(card);rbPill("where you were")}},true);
 addEventListener("hashchange",()=>setTimeout(rbUpdate,60));
 try{refLinks(document.getElementById("sources"))}catch(e){}
-/* The picture that goes with everything that is shared (owner, 2026-12-27): sharePic(p) → a PNG Blob, or an error (then only the text is shared).
+/* The picture that goes with everything that is shared (owner, 2026-12-27): sharePic(p) → a list of PNG Blobs, or an error (then only the text is shared).
    p = {k small line on top, t title, b:[[kind, html], …], h link}; kind: q Quran (coloured HTML of the reader), i the same in the Indo-Pak script, a other Arabic, s sūrah name, u Urdu, e English or any text, m a small grey line (who translated, the source), n a grade or warning.
    The Arabic comes from the app's data. A text is NEVER cut in the middle: a block that does not fit is left out whole and the picture says so; n and m always stay.
    How: the same HTML and fonts as on the screen, drawn by the browser itself (an SVG with the HTML in it), because letters that change colour inside a word must stay joined. */
@@ -3177,23 +3180,37 @@ const picCSS=()=>`.pic{all:initial;display:flex;flex-direction:column;box-sizing
 .pic .f{display:flex;align-items:center;gap:20px;padding:22px 16px 26px;color:#0e6146;font-size:26px;line-height:1.3}.pic .f b{display:block;font-size:32px}.pic .f svg{width:68px;height:68px;flex:none}
 .pic .ruku{font-size:.55em;vertical-align:super;color:#6b6a63}${[["m","m"],["a","a"],["L","L"],["d","d"],["h","h"],["z","z"],["M","M"],["g","g"],["q","q"],["x","sil"],["i","i"],["w","wq"]].map(([c,v])=>`.pic .t-${c}{color:${picCol("--"+v)}}`).join("")}`;
 const PIC_ICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e6146"/><path d="M256 150c-40-26-96-34-150-26v236c54-8 110 0 150 26z" fill="#f7f3ea"/><path d="M256 150c40-26 96-34 150-26v236c-54-8-110 0-150 26z" fill="#e9e1cf"/><path d="M256 150v236" stroke="#0e6146" stroke-width="8"/><path d="M286 92a38 38 0 1 0 30 60a30 30 0 1 1-30-60z" fill="#4fc59a"/></svg>';
+/* → the pictures, one or several: a long text goes on in the next picture (owner, 2026-12-27), parted only between two words, best at the end of a sentence. The Quran is never parted.
+   The grades and warnings stand on the first picture and the others point to it. A phone shares 10 files at most: beyond that whole texts are left out from the end (.whole = false) */
+const PIC_TALL=1920,PIC_N=10;
 async function sharePic(p){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await picUrdu():"",faces=(has("q")||has("a")||has("s")||has("i")?picFace("Amiri Quran"):"")+(has("i")?picFace("IndoPakWBW"):"")+ur;
   const box=document.createElement("div");box.style.cssText="position:fixed;left:-9999px;top:0;width:"+PIC_W+"px;visibility:hidden";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
-  try{const sh=box.attachShadow({mode:"open"}),css=picCSS();let blocks=p.b.filter(x=>x[1]),left=0,el;
+  try{const sh=box.attachShadow({mode:"open"}),css=picCSS(),all=p.b.filter(x=>x[1]);let el;
     if(ur){const f=new FontFace("Pic Urdu",ur.match(/url\([^)]+\)/)[0]);await f.load();document.fonts.add(f)}
     for(const k of["Amiri Quran","IndoPakWBW"])if(faces.includes(k))await document.fonts.load('40px "'+k+'"',"\u0627");
-    const put=(z,y)=>{sh.innerHTML=`<style>${css}</style><div class="pic" style="--z:${z};--y:${y}"><div class="in">${p.k?`<div class="k">${escH(p.k)}</div>`:""}${p.t?`<div class="t">${escH(p.t)}</div>`:""}${blocks.map(([k,h])=>`<div class="${k}"${k==="u"?' lang="ur"':/[qias]/.test(k)?' lang="ar"':""}>${h}</div>`).join("")}${left?`<div class="m">Too long for one picture. Read all of it in the app.</div>`:""}</div><div class="f">${PIC_ICON}<span><b>Quran Tajweed Reader</b>${escH((p.h||location.origin).replace(/^https?:\/\//,"").replace(/\/$/,""))}</span></div></div>`;el=sh.lastChild;return el.offsetHeight};
-    /* the biggest letters that fit; then a taller picture; then whole blocks left out from the end */
-    const S=[[84,42],[74,40],[66,38],[58,36],[52,34],[46,32]];let H=0,s;
-    for(s of S){H=put(...s);if(H<=PIC_H)break}
-    while(H>PIC_MAX){let i=blocks.length-1;while(i>=0&&/[nm]/.test(blocks[i][0]))i--;if(i<0)break;blocks=blocks.filter((_,j)=>j!==i);left++;for(s of S){H=put(...s);if(H<=PIC_H)break}}
-    const x=el.cloneNode(true);x.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
-    const st=document.createElement("style");st.textContent=faces+css;x.prepend(st);
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${PIC_W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"")}</foreignObject></svg>`;
-    const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();
-    const c=document.createElement("canvas");c.width=PIC_W;c.height=H;const g=c.getContext("2d");g.drawImage(img,0,0);
-    if(/AppleWebKit(?!.*Chrom)/.test(navigator.userAgent)){await new Promise(r=>setTimeout(r,250));g.drawImage(img,0,0)}   /* Safari has the fonts ready only at the second drawing */
-    const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)throw new Error("no picture");blob.whole=!left;blob.high=H;return blob}
+    const put=([z,y],blocks,no="")=>{sh.innerHTML=`<style>${css}</style><div class="pic" style="--z:${z};--y:${y}"><div class="in">${p.k?`<div class="k">${escH(p.k)}</div>`:""}${p.t?`<div class="t">${escH(p.t)}</div>`:""}${no?`<div class="m" style="margin:4px 0 0">Picture ${no}</div>`:""}${blocks.map(([k,h])=>`<div class="${k}"${k==="u"?' lang="ur"':/[qias]/.test(k)?' lang="ar"':""}>${h}</div>`).join("")}</div><div class="f">${PIC_ICON}<span><b>Quran Tajweed Reader</b>${escH((p.h||location.origin).replace(/^https?:\/\//,"").replace(/\/$/,""))}</span></div></div>`;el=sh.lastChild;return el.offsetHeight};
+    /* the biggest letters that fit on one picture; else a taller one; else several */
+    const S=[[84,42],[74,40],[66,38],[58,36],[52,34],[46,32]],Z=[46,31];let H=0,s,pages=null,left=0;for(s of S){H=put(s,all);if(H<=PIC_H)break}
+    if(H>(all.every(x=>/[qisnm]/.test(x[0]))?PIC_MAX:PIC_TALL)){const nm=all.filter(x=>/[nm]/.test(x[0])),see=nm.some(x=>x[0]==="n")?[["m","The gradings and notes are on picture 1."]]:[],on=["m","It goes on in the next picture."];let T=all.filter(x=>!/[nm]/.test(x[0]));
+      const cut=T=>{const Q=T.map(x=>[...x]),P=[];while(Q.length&&P.length<=PIC_N){const end=P.length?see:nm,pg=[],fits=b=>put(Z,[...pg,b,...end,on],"10 of 10")<=PIC_TALL;
+          while(Q.length){const [k,h]=Q[0];if(fits(Q[0])||!pg.length&&/[qis]/.test(k)){pg.push(Q.shift());continue}
+            if(/[qis]/.test(k)||/<\w/.test(h))break;
+            const w=h.split(/(?<=\s)/);let a=0,b=w.length;while(b-a>1){const m=a+b>>1;fits([k,w.slice(0,m).join("")])?a=m:b=m}
+            if(a<12&&pg.length)break;a=Math.max(1,a);for(let i=a;i>a*.75;i--)if(/[.!?؟۔،:][”"»)\]]*\s*$/.test(w[i-1])){a=i;break}
+            pg.push([k,w.slice(0,a).join("")]);Q[0]=[k,w.slice(a).join("")];break}
+          P.push([...pg,...end])}return P};
+      while((pages=cut(T)).length>PIC_N&&T.length>1){T=T.slice(0,-1);left++}
+      if(pages.length>PIC_N){pages=pages.slice(0,PIC_N);left++}
+      pages=pages.map((b,i)=>i<pages.length-1?[...b,on]:left?[...b,["m","The rest is in the app."]]:b)}
+    const out=[];for(let i=0;i<(pages?pages.length:1);i++){if(pages)H=put(Z,pages[i],`${i+1} of ${pages.length}`);
+      const x=el.cloneNode(true);x.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
+      const st=document.createElement("style");st.textContent=faces+css;x.prepend(st);
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${PIC_W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"")}</foreignObject></svg>`;
+      const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();
+      const c=document.createElement("canvas");c.width=PIC_W;c.height=H;const g=c.getContext("2d");g.drawImage(img,0,0);
+      if(/AppleWebKit(?!.*Chrom)/.test(navigator.userAgent)){await new Promise(r=>setTimeout(r,250));g.drawImage(img,0,0)}   /* Safari has the fonts ready only at the second drawing */
+      const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)throw new Error("no picture");out.push(blob)}
+    out.whole=!left;return out}
   finally{box.remove()}}
 /* any plain text → blocks, one for each paragraph, by its letters */
 const picText=t=>t.split(/\n\n+/).map(x=>x.trim()).filter(Boolean).map(x=>[/[ٹڈڑںےگپچھ]/.test(x)?"u":/^[^A-Za-z]*[\u0621-\u064a]/.test(x)?"a":"e",escH(x)]);
@@ -3207,26 +3224,27 @@ function shCap(d){const u=d.url?"\n\n"+d.url:"";if((d.text+u).length<=SH_CAP)ret
   for(const [k,h] of d.pic.b)if(k==="e"||k==="u"){const x="\n\n"+picPlain(h);if((t+x).length<=SH_CAP-60)t+=x}
   return t+"\n\n(The whole text is at the link.)"}
 function shareSheet(d){const E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" '),own=!!navigator.share,full=()=>d.text+(d.url?"\n\n"+d.url:""),
-    files=()=>pic?[new File([pic],"quran-tajweed-reader.png",{type:"image/png"})]:[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
-  let pic=null,run=0,addr="";
-  const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<button type="button" class="lkgo lkfull" data-shgo></button>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
-    <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?lkRow({e:"📝",t:"Share only the text",at:'data-shc="x"'}):`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
-  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();if(addr)URL.revokeObjectURL(addr)};
-  const btn=t=>{if(go)go.innerHTML=icn("share",18)+" "+t};
+    nm=i=>"quran-tajweed-reader"+(pic.length>1?"-"+(i+1):"")+".png",files=()=>pic?pic.map((b,i)=>new File([b],nm(i),{type:"image/png"})):[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
+  let pic=null,run=0,addr=[];
+  const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<div class="shgo"><button type="button" class="lkgo" data-shgo></button><button type="button" class="lksec" data-shc="x">Only the text</button></div>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
+    <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?"":`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
+  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();addr.forEach(a=>URL.revokeObjectURL(a))};
+  /* two buttons under the picture (owner, 2026-12-27); a phone that cannot send files has only the text to share, so one is enough */
+  const btn=t=>{if(go){go.innerHTML=icn("share",18)+" "+t;q('[data-shc="x"]').hidden=t==="Share the text"}};
   const draw=async()=>{const me=++run;pic=null;q(".shw b").textContent=d.title;q(".shw pre").textContent=full();q("[data-shc=p]").hidden=true;
     if(q("#shWeb"))q("#shWeb").innerHTML=A("https://wa.me/?text="+E(full()),"💬","WhatsApp")+A("https://t.me/share/url?url="+E(d.url||location.origin)+"&text="+E(d.text),"✈️","Telegram")+A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url||location.origin),"📘","Facebook")+A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url||location.origin),"𝕏","X")+lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full()),e:"✉️",t:"Email"})+lkRow({h:"sms:?&body="+E(full()),e:"📱",t:"SMS"});
-    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Share":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
+    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Picture and text":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
     let b=null;try{b=await sharePic(d.pic)}catch(e){console.warn("share picture",e)}
     if(me!==run||!el.isConnected)return;pic=b;ldOff(go);if(go)go.disabled=false;
     if(!b){$("shPic").innerHTML=`<p class="small">The picture could not be made on this phone. The text can still be shared.</p>`;btn("Share the text");return}
-    if(addr)URL.revokeObjectURL(addr);addr=URL.createObjectURL(b);$("shPic").innerHTML=`<img alt="The picture that will be shared: ${escH(d.title)}" src="${addr}">`;q("[data-shc=p]").hidden=false;
-    if(can()){btn("Share picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
+    addr.forEach(a=>URL.revokeObjectURL(a));addr=b.map(x=>URL.createObjectURL(x));const n=b.length;$("shPic").innerHTML=(n>1?`<div class="shmany" tabindex="0" aria-label="${n} pictures, swipe">`:"")+addr.map((a,i)=>`<img alt="${n>1?`Picture ${i+1} of ${n}`:"The picture"} that will be shared: ${escH(d.title)}" src="${a}">`).join("")+(n>1?`</div><p class="small">${n} pictures, because the text is long.${d.sw?" Switch a language off for fewer.":""}</p>`:"");q("[data-shc=p]").hidden=false;
+    if(can()){btn(n>1?"Pictures and text":"Picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
   const send=async o=>{try{await navigator.share(o);shut()}catch(e){if(!e||e.name!=="AbortError")say("Your phone did not open its share menu. Copy the text, or save the picture.")}};
   el.addEventListener("change",e=>{if(e.target.dataset.shk&&d.re){Object.assign(d,shReady(d.re(new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk)))));draw()}});
   el.addEventListener("click",async e=>{const c=e.target.closest("[data-shc],[data-shgo]");if(!c)return;const k=c.dataset.shc,T={title:d.title,text:d.text,...(d.url?{url:d.url}:{})};
     if(!k)return send(can()?{title:d.title,text:shCap(d),files:files()}:T);
     if(k==="x")return send(T);
-    if(k==="p"){saveFile(pic,"quran-tajweed-reader.png");say("Saved with your downloads.");return}
+    if(k==="p"){pic.forEach((b,i)=>setTimeout(()=>saveFile(b,nm(i)),i*300));say("Saved with your downloads.");return}
     try{await navigator.clipboard.writeText(k==="t"?full():d.url||location.origin);say("Copied.")}catch(_){say("Couldn’t copy. Select the text above.")}});
   draw();return el}
 /* a hadith: the switches say what goes into the message and the picture. A weak grade, a doubt and the AI warning always stay in both (owner's drawing, 2026-12-26) */
@@ -3617,7 +3635,7 @@ const RELEASES=[
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
   "💍 New: Nikāḥ. 🤍 New: Janāzah. 🍼 New: A new baby. Each line with its āyah or hadith.",
   "📚 Home has a new place for them: All Islamic guides. Pillars, Hajj & Umrah, Ramaḍān & ʿĪd and Bidʿah & Shirk moved in there too.",
-  "🖼️ Share now makes a picture too: an āyah with its tajweed colours, a page of the Muṣḥaf, a hadith, a duʿāʾ or anything else, with the text under it. You see the picture first. You can also save it, or share only the text.",
+  "🖼️ Share now makes a picture too: an āyah with its tajweed colours, a page of the Muṣḥaf, a hadith, a duʿāʾ or anything else, with the text under it. A long hadith becomes several pictures. You see them first. You can also save it, or share only the text.",
   "Cards or List is now your choice for duʿāʾ, hadith, the Namaz guide and the Zakat rules too. The app remembers it.",
   "Fixed: sharing a duʿāʾ from the Quran that has several āyāt sent only the first one.",
   "Counting duʿāʾ: a short buzz at each tap and a long one when the count is full. Then the next card comes by itself. You can switch that off in ⚙ of the duʿāʾ or Namaz page.",

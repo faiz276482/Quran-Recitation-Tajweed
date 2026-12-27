@@ -7,26 +7,27 @@ function shCap(d){const u=d.url?"\n\n"+d.url:"";if((d.text+u).length<=SH_CAP)ret
   for(const [k,h] of d.pic.b)if(k==="e"||k==="u"){const x="\n\n"+picPlain(h);if((t+x).length<=SH_CAP-60)t+=x}
   return t+"\n\n(The whole text is at the link.)"}
 function shareSheet(d){const E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" '),own=!!navigator.share,full=()=>d.text+(d.url?"\n\n"+d.url:""),
-    files=()=>pic?[new File([pic],"quran-tajweed-reader.png",{type:"image/png"})]:[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
-  let pic=null,run=0,addr="";
-  const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<button type="button" class="lkgo lkfull" data-shgo></button>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
-    <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?lkRow({e:"📝",t:"Share only the text",at:'data-shc="x"'}):`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
-  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();if(addr)URL.revokeObjectURL(addr)};
-  const btn=t=>{if(go)go.innerHTML=icn("share",18)+" "+t};
+    nm=i=>"quran-tajweed-reader"+(pic.length>1?"-"+(i+1):"")+".png",files=()=>pic?pic.map((b,i)=>new File([b],nm(i),{type:"image/png"})):[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
+  let pic=null,run=0,addr=[];
+  const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<div class="shgo"><button type="button" class="lkgo" data-shgo></button><button type="button" class="lksec" data-shc="x">Only the text</button></div>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
+    <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?"":`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
+  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();addr.forEach(a=>URL.revokeObjectURL(a))};
+  /* two buttons under the picture (owner, 2026-12-27); a phone that cannot send files has only the text to share, so one is enough */
+  const btn=t=>{if(go){go.innerHTML=icn("share",18)+" "+t;q('[data-shc="x"]').hidden=t==="Share the text"}};
   const draw=async()=>{const me=++run;pic=null;q(".shw b").textContent=d.title;q(".shw pre").textContent=full();q("[data-shc=p]").hidden=true;
     if(q("#shWeb"))q("#shWeb").innerHTML=A("https://wa.me/?text="+E(full()),"💬","WhatsApp")+A("https://t.me/share/url?url="+E(d.url||location.origin)+"&text="+E(d.text),"✈️","Telegram")+A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url||location.origin),"📘","Facebook")+A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url||location.origin),"𝕏","X")+lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full()),e:"✉️",t:"Email"})+lkRow({h:"sms:?&body="+E(full()),e:"📱",t:"SMS"});
-    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Share":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
+    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Picture and text":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
     let b=null;try{b=await sharePic(d.pic)}catch(e){console.warn("share picture",e)}
     if(me!==run||!el.isConnected)return;pic=b;ldOff(go);if(go)go.disabled=false;
     if(!b){$("shPic").innerHTML=`<p class="small">The picture could not be made on this phone. The text can still be shared.</p>`;btn("Share the text");return}
-    if(addr)URL.revokeObjectURL(addr);addr=URL.createObjectURL(b);$("shPic").innerHTML=`<img alt="The picture that will be shared: ${escH(d.title)}" src="${addr}">`;q("[data-shc=p]").hidden=false;
-    if(can()){btn("Share picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
+    addr.forEach(a=>URL.revokeObjectURL(a));addr=b.map(x=>URL.createObjectURL(x));const n=b.length;$("shPic").innerHTML=(n>1?`<div class="shmany" tabindex="0" aria-label="${n} pictures, swipe">`:"")+addr.map((a,i)=>`<img alt="${n>1?`Picture ${i+1} of ${n}`:"The picture"} that will be shared: ${escH(d.title)}" src="${a}">`).join("")+(n>1?`</div><p class="small">${n} pictures, because the text is long.${d.sw?" Switch a language off for fewer.":""}</p>`:"");q("[data-shc=p]").hidden=false;
+    if(can()){btn(n>1?"Pictures and text":"Picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
   const send=async o=>{try{await navigator.share(o);shut()}catch(e){if(!e||e.name!=="AbortError")say("Your phone did not open its share menu. Copy the text, or save the picture.")}};
   el.addEventListener("change",e=>{if(e.target.dataset.shk&&d.re){Object.assign(d,shReady(d.re(new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk)))));draw()}});
   el.addEventListener("click",async e=>{const c=e.target.closest("[data-shc],[data-shgo]");if(!c)return;const k=c.dataset.shc,T={title:d.title,text:d.text,...(d.url?{url:d.url}:{})};
     if(!k)return send(can()?{title:d.title,text:shCap(d),files:files()}:T);
     if(k==="x")return send(T);
-    if(k==="p"){saveFile(pic,"quran-tajweed-reader.png");say("Saved with your downloads.");return}
+    if(k==="p"){pic.forEach((b,i)=>setTimeout(()=>saveFile(b,nm(i)),i*300));say("Saved with your downloads.");return}
     try{await navigator.clipboard.writeText(k==="t"?full():d.url||location.origin);say("Copied.")}catch(_){say("Couldn’t copy. Select the text above.")}});
   draw();return el}
 /* a hadith: the switches say what goes into the message and the picture. A weak grade, a doubt and the AI warning always stay in both (owner's drawing, 2026-12-26) */

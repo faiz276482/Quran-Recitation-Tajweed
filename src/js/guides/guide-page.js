@@ -33,7 +33,7 @@ const GIVEBN=lkRow({h:"#dua-s-give",e:"💚",t:"Buy me a coffee?",s:"Instead, gi
 function dSection(id,open){const GD={guides:()=>renderGuides(),pillars:()=>renderGuide(GD_PIL,open),hajjguide:()=>renderGuide(HAJJ,open),give:()=>renderGuide(GIVE,open),prayers:()=>renderGuide(PRAYERS,open),ramguide:()=>renderGuide(RAMADAN,open),bidah:()=>renderGuide(BIDAH,open),shirk:()=>renderGuide(SHIRK,open)};
   if(GD[id])return GD[id]();if(GD_ALL[id])return renderGuide(GD_ALL[id](),open);const s=DSEC.find(x=>x.id===id),v=$("duaView");if(!s){location.hash="#dua";return}const DB={b:"#dua",bt:"Duʿāʾ & Dhikr"};
   if(s.soon){v.innerHTML=`${lkHead(s.t,DB)}<div class="panel" style="text-align:center"><div style="font-size:44px">${emH(s.em)}</div><p><b>Coming soon, in shāʾ Allāh.</b></p><p class="small">Being prepared with the same checks: Arabic copied from the hadith or Quran, references, gradings, translation and audio.</p></div>`;scrollTo(0,0);return}
-  const cards=vwCards("du-view")&&!!open&&s.items.includes(open),N=$("nzBody");if(N&&N.querySelector(".dsec"))N.innerHTML="";   /* the same list may stand on the Namaz page: only one at a time */
+  const cards=vwCards("du-view")&&!!open&&s.items.includes(open),N=$("namazView");if(N&&N.querySelector(".dsec"))N.innerHTML="";   /* the same list may stand on the Namaz page: only one at a time */
   v.innerHTML=lkHead(s.t,{...(cards?{b:"#dua-s-"+id,bt:s.t}:s.tab==9?{}:DB),x:duBtns(id)})+dSecHTML(s,cards);dSecWire(v,s,open,cards);refLinks(v);scrollTo(0,0)}
 /* THE LIST OF A SECTION, the same on the duʿāʾ page and on Namaz → After (owner, 2026-12-27): search, Play all, Cards or List, the duʿāʾ, what belongs under them. dSecWire(root, s, open, cards) makes it work */
 function dSecHTML(s,cards){const fav=dFav(),day=DU_DAY.includes(s.id),af=s.id==="after",when=k=>!af?"":AF_WHEN[k]||(AF_MAY.includes(k)?"You may add it: a suggestion of this app":"");
@@ -46,7 +46,8 @@ function dSecWire(v,s,open,cards){const id=s.id,inList=!vwCards("du-view"),ol=v.
   if(cards)duCards(ol,s,open);else if(inList)foldList(ol,{at:open?s.items.indexOf(open):-1,fill:i=>dCard(s.items[i],s.id)});
   if(!cards){if(!inList)ol.addEventListener("click",e=>{const d=e.target.closest("summary")&&!e.target.closest("[data-dfav]")&&e.target.closest("details[data-dk]");if(d){e.preventDefault();dSecGo(id,d.dataset.dk)}});
     $("dSQ").oninput=()=>{const q=$("dSQ").value.trim().toLowerCase();s.items.forEach((k,i)=>{const x=nzd()[k]||{};ol.children[i].classList.toggle("hide",!!q&&![(s.tt&&s.tt[k])||dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))})};if(DU_CNT.includes(id))duTick(s)}}
-/* a duʿāʾ of the list as a card; from the Namaz page the pill leads back there */
-function dSecGo(id,k){const to=`#dua-s-${id}/${encodeURIComponent(k)}`;if(location.hash.startsWith("#namaz"))RB.push({from:location.hash,to,y:scrollY,open:[],label:"Namaz"});location.hash=to}
+/* where the list stands: its cards open on the same page, #dua-s-<id>/<key> or, on the Namaz page, #namaz-after/<key> (owner, 2026-12-27: the same code, and one stays in Namaz) */
+const dBase=id=>location.hash.startsWith("#namaz")?"#namaz-after":"#dua-s-"+id;
+function dSecGo(id,k){location.hash=`${dBase(id)}/${encodeURIComponent(k)}`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.innerHTML=bmk(s.has(k));f.classList.toggle("on",s.has(k));f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});

@@ -8,7 +8,7 @@ const RELEASES=[
   "⚖️ New: Inheritance. Who gets how much and why, with a calculator. For hard families it gives no number and sends you to a scholar.",
   "💍 New: Nikāḥ. 🤍 New: Janāzah. 🍼 New: A new baby. Each line with its āyah or hadith.",
   "📚 Home has a new place for them: All Islamic guides. Pillars, Hajj & Umrah, Ramaḍān & ʿĪd and Bidʿah & Shirk moved in there too.",
-  "🖼️ Share now makes a picture too: an āyah with its tajweed colours, a page of the Muṣḥaf, a hadith, a duʿāʾ or anything else, with the text under it. You see the picture first. You can also save it, or share only the text.",
+  "🖼️ Share now makes a picture too: an āyah with its tajweed colours, a page of the Muṣḥaf, a hadith, a duʿāʾ or anything else, with the text under it. A long hadith becomes several pictures. You see them first. You can also save it, or share only the text.",
   "Cards or List is now your choice for duʿāʾ, hadith, the Namaz guide and the Zakat rules too. The app remembers it.",
   "Fixed: sharing a duʿāʾ from the Quran that has several āyāt sent only the first one.",
   "Counting duʿāʾ: a short buzz at each tap and a long one when the count is full. Then the next card comes by itself. You can switch that off in ⚙ of the duʿāʾ or Namaz page.",
