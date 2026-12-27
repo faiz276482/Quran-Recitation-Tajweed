@@ -4,7 +4,7 @@ const pilTx=x=>escH(x).replace(/\[\[([^|\]]+)\|([a-z0-9]+\/[a-z0-9]+)\]\]/g,(m,t
 const pilCards=L=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
      <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p>
      ${p.steps&&p.steps.length?`<h3>Step by step</h3><ol class="pilsteps">${p.steps.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ol>`:""}
-     ${p.pts&&p.pts.length?`<h3>Key points</h3><ul>${p.pts.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ul>`:""}
+     ${p.pts&&p.pts.length?`<h3>Key points</h3><ul>${p.pts.map((x,i)=>`<li>${p.titles?`<b class="ptt">${escH(p.titles[i])}</b>`:""}${pilTx(x)}</li>`).join("")}</ul>`:""}
      ${p.ev.length?`<h3>Evidence</h3><div class="pilev" data-ev="${p.ev.join(",")}"></div>`:""}
      ${p.links.length?`<div class="dlinks">${p.links.map(([t,h])=>`<a class="bm" href="${h}">${escH(t)}</a>`).join("")}</div>`:""}</div></details>`).join("");
 /* “IslamQA 1234, 5678” in an element = links to those answers */

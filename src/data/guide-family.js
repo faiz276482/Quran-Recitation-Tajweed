@@ -46,7 +46,7 @@ const FAMILY=[
           "1/2 if she left no child, 1/4 if she left a child (an-Nisāʾ 4:12).",
           "1/4 if he left no child, 1/8 if he left a child (an-Nisāʾ 4:12). If he had more than one wife, they share this one part equally (scholars’ ruling).",
           "A son gets twice the part of a daughter (an-Nisāʾ 4:11). Sons and daughters together take what is left after the husband or wife and the parents (al-Bukhārī 6732).",
-          "With a brother: half of his part. Without a brother: one daughter gets 1/2; two or more share 2/3 (an-Nisāʾ 4:11). That two daughters also get 2/3 is what he ﷺ gave the two daughters of Saʿd b. ar-Rabīʿ (at-Tirmidhī 2092 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
+          "With a brother: half of his part. Without a brother: one daughter gets 1/2; two or more share 2/3 (an-Nisāʾ 4:11). That two daughters also get 2/3 is what the Prophet ﷺ gave the two daughters of Saʿd b. ar-Rabīʿ (at-Tirmidhī 2092 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "1/6 if he left a child, or if he had two or more brothers or sisters; otherwise 1/3 (an-Nisāʾ 4:11).",
           "1/6 if he left a son. If he left only daughters: 1/6, and then what is left. If he left no child: all that is left (an-Nisāʾ 4:11; al-Bukhārī 6732; IslamQA 83065).",
           "From the same father and mother: they get nothing if there is a son or the father. Otherwise one sister gets 1/2, two or more share 2/3, and with a brother they take what is left, a brother twice a sister (an-Nisāʾ 4:176). A sister beside a daughter takes what is left (al-Bukhārī 6734, 6736).",
@@ -72,7 +72,7 @@ const FAMILY=[
           "It is better to leave your heirs with wealth than poor and begging from people (al-Bukhārī 2742).",
           "Allah has given each one his right, so there is no bequest for an heir (Abū Dāwūd 2870 — ḥasan ṣaḥīḥ per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī).",
           "A will or a debt must not be used to harm the heirs (an-Nisāʾ 4:12).",
-          "Be just between your children: he ﷺ did not accept a gift that was given to one son only, and the father took it back (al-Bukhārī 2587)."
+          "Be just between your children: the Prophet ﷺ did not accept a gift that was given to one son only, and the father took it back (al-Bukhārī 2587)."
         ],
         "ev": [],
         "links": [
@@ -224,9 +224,9 @@ const FAMILY=[
         "what": "Four takbīrs, standing. The full way is in “More prayers”.",
         "titles": ["Four takbīrs", "If you missed it", "Someone who died far away", "For a baby"],
         "pts": [
-          "He ﷺ lined them up and made four takbīrs (al-Bukhārī 1333). Step by step: [[The funeral prayer|prayers/janazah]].",
+          "The Prophet ﷺ lined them up and made four takbīrs (al-Bukhārī 1333). Step by step: [[The funeral prayer|prayers/janazah]].",
           "The Prophet ﷺ prayed at the grave of the one who used to sweep the masjid, when he learnt of the death later (Muslim 956).",
-          "He ﷺ prayed for the Negus, who had died in another land (Muslim 953). Scholars differ whether this is for everyone, or only for one over whom nobody prayed.",
+          "The Prophet ﷺ prayed for the Negus, who had died in another land (Muslim 953). Scholars differ whether this is for everyone, or only for one over whom nobody prayed.",
           "The miscarried child is prayed over, and forgiveness and mercy are asked for his parents (Abū Dāwūd 3180 — ṣaḥīḥ). From four months on (scholars’ ruling)."
         ],
         "ev": [],
@@ -262,11 +262,11 @@ const FAMILY=[
           "Ḥajj and fasts he owed", "Visit the graves"
         ],
         "pts": [
-          "After the burial he ﷺ stood there and said: “Ask forgiveness for your brother and ask that he be made firm, for now he is being questioned” (Abū Dāwūd 3221 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
+          "After the burial the Prophet ﷺ stood there and said: “Ask forgiveness for your brother and ask that he be made firm, for now he is being questioned” (Abū Dāwūd 3221 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
           "Lasting charity, knowledge that people use, and a righteous child who prays for him (Muslim 1631).",
-          "A man asked whether he may give charity for his mother who died suddenly. He ﷺ said yes (al-Bukhārī 2760).",
+          "A man asked whether he may give charity for his mother who died suddenly. The Prophet ﷺ said yes (al-Bukhārī 2760).",
           "His family may make the Ḥajj he had vowed (al-Bukhārī 1852). For fasts he owed see [[Qaḍāʾ, kaffārah and fidyah|ramguide/kaffarah]].",
-          "“I had forbidden you to visit graves; now visit them” (Muslim 977). He ﷺ taught what to say there (Muslim 975)."
+          "“I had forbidden you to visit graves; now visit them” (Muslim 977). The Prophet ﷺ taught what to say there (Muslim 975)."
         ],
         "ev": [],
         "links": [
@@ -284,7 +284,7 @@ const FAMILY=[
           "Cook for the family", "Speak well of the dead"
         ],
         "pts": [
-          "He ﷺ wept for his son Ibrāhīm: the eyes shed tears and the heart grieves, and we say only what pleases our Lord (al-Bukhārī 1303).",
+          "The Prophet ﷺ wept for his son Ibrāhīm: the eyes shed tears and the heart grieves, and we say only what pleases our Lord (al-Bukhārī 1303).",
           "Slapping the cheeks, tearing the clothes and the cries of the days of ignorance are not from us (al-Bukhārī 1294).",
           "Patience is at the first blow (Muslim 926).",
           "“We belong to Allah and to Him we return. O Allah, reward me in my affliction and give me something better in its place” (Muslim 918).",
@@ -325,7 +325,7 @@ const FAMILY=[
         "pts": [
           "Set gatherings and paid recitation for the dead have no basis. See [[Around graves and the dead|bidah/graves]].",
           "The Companions counted gathering at the family’s house and preparing food there as wailing (Ibn Mājah 1612 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). The Sunnah is the other way round: others cook for them.",
-          "He ﷺ forbade plastering graves, sitting on them and building over them (Muslim 970).",
+          "The Prophet ﷺ forbade plastering graves, sitting on them and building over them (Muslim 970).",
           "Do not sit on graves and do not pray towards them (Muslim 972)."
         ],
         "ev": [],
@@ -355,7 +355,7 @@ const FAMILY=[
         "pts": [
           "A woman is married for four things: wealth, family, beauty and religion. Choose the one with religion (al-Bukhārī 5090).",
           "When a man comes whose religion and character please you, marry her to him (at-Tirmidhī 1084 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
-          "He ﷺ asked a man who wanted to marry: “Did you look at her?” (Muslim 1424). See also Abū Dāwūd 2082 — ḥasan.",
+          "The Prophet ﷺ asked a man who wanted to marry: “Did you look at her?” (Muslim 1424). See also Abū Dāwūd 2082 — ḥasan.",
           "Do not ask for a woman to whom your brother has already proposed (al-Bukhārī 5142).",
           "The list stands in an-Nisāʾ 4:22–24. Also not a woman together with her aunt (al-Bukhārī 5109), and not one who worships others beside Allah (al-Baqarah 2:221).",
           "Two rakʿahs and its duʿāʾ: [[Ṣalāt al-Istikhārah|prayers/istikharah]]."
@@ -374,7 +374,7 @@ const FAMILY=[
         "pts": [
           "A woman who was married before is asked for her word, a virgin for her permission; her silence is permission (al-Bukhārī 5136).",
           "Khansāʾ’s father married her off and she disliked it. The Prophet ﷺ undid that marriage (al-Bukhārī 5138).",
-          "He ﷺ asked the man and the woman, each one, and married them when both said yes (Abū Dāwūd 2117 — ṣaḥīḥ)."
+          "The Prophet ﷺ asked the man and the woman, each one, and married them when both said yes (Abū Dāwūd 2117 — ṣaḥīḥ)."
         ],
         "ev": [],
         "links": [
@@ -389,7 +389,7 @@ const FAMILY=[
         "titles": ["No nikāḥ without him", "If she marries without him", "Who he is", "If she has none"],
         "pts": [
           "There is no marriage without a guardian (Abū Dāwūd 2085 — ṣaḥīḥ).",
-          "Her marriage is void: he ﷺ said it three times (Abū Dāwūd 2083 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
+          "Her marriage is void: the Prophet ﷺ said it three times (Abū Dāwūd 2083 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
           "Her father, then her father’s father, then the next nearest men of her father’s side (scholars’ ruling — IslamQA 151270).",
           "The ruler is the guardian of the one who has none (Ibn Mājah 1880 — ṣaḥīḥ). Where there is no Muslim ruler, ask a trusted scholar or imam."
         ],
@@ -427,12 +427,12 @@ const FAMILY=[
         "pts": [
           "The guardian says that he gives her in marriage, the man says that he accepts (IslamQA 2127).",
           "Two upright Muslim men witness it (scholars’ ruling — IslamQA 124678; the hadith “no marriage except with a guardian and two upright witnesses”, al-Bayhaqī, ṣaḥīḥ per al-Albānī, is not in this app’s hadith data).",
-          "The opening words he ﷺ taught for a need (Abū Dāwūd 2118 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). They are Sunnah, not a condition (scholars’ ruling).",
+          "The opening words the Prophet ﷺ taught for a need (Abū Dāwūd 2118 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). They are Sunnah, not a condition (scholars’ ruling).",
           "The difference between the lawful and the unlawful is the duff and the voice (at-Tirmidhī 1088 — ḥasan).",
           "The conditions with most right to be kept are those of the marriage (al-Bukhārī 5151).",
           "Marriage, divorce and taking back are serious, also when said as a joke (Abū Dāwūd 2194 — ḥasan).",
           "Temporary marriage (mutʿah) (Muslim 1407), and shighār: two men swapping daughters without mahr (al-Bukhārī 5112).",
-          "With the duʿāʾ he ﷺ said (Abū Dāwūd 2130 — ṣaḥīḥ). The link is on the last card."
+          "With the duʿāʾ the Prophet ﷺ said (Abū Dāwūd 2130 — ṣaḥīḥ). The link is on the last card."
         ],
         "ev": [],
         "links": [
@@ -541,7 +541,7 @@ const FAMILY=[
           "Allah blames those whose face darkens at the news of a girl (an-Naḥl 16:58–59).",
           "Abū Mūsā brought his newborn son: the Prophet ﷺ rubbed a chewed date in his mouth and asked blessing for him (al-Bukhārī 5467).",
           "Abū Rāfiʿ said that he saw the Prophet ﷺ say the adhān in the ear of al-Ḥasan (at-Tirmidhī 1514). Scholars differ: ḥasan per al-Albānī in this data, ḍaʿīf per Zubair ʿAlī Zaʾī. Some call it Sunnah (IslamQA 7889), others say no ṣaḥīḥ hadith proves it (IslamQA 162811).",
-          "He ﷺ asked Allah’s protection for al-Ḥasan and al-Ḥusayn with the words of Ibrāhīm (al-Bukhārī 3371)."
+          "The Prophet ﷺ asked Allah’s protection for al-Ḥasan and al-Ḥusayn with the words of Ibrāhīm (al-Bukhārī 3371)."
         ],
         "ev": ["q:nb_49"],
         "links": [
@@ -558,8 +558,8 @@ const FAMILY=[
         "pts": [
           "On the first day (al-Bukhārī 5467) or on the seventh (Abū Dāwūd 2838 — ṣaḥīḥ).",
           "ʿAbdullāh and ʿAbd ar-Raḥmān (Muslim 2132).",
-          "He ﷺ named the son of Abū Mūsā Ibrāhīm (al-Bukhārī 5467).",
-          "He ﷺ changed ʿĀṣiyah (disobedient) to Jamīlah (beautiful) (Muslim 2139)."
+          "The Prophet ﷺ named the son of Abū Mūsā Ibrāhīm (al-Bukhārī 5467).",
+          "The Prophet ﷺ changed ʿĀṣiyah (disobedient) to Jamīlah (beautiful) (Muslim 2139)."
         ],
         "ev": [],
         "links": [
@@ -578,7 +578,7 @@ const FAMILY=[
         "pts": [
           "A sacrifice for the newborn (al-Bukhārī 5472). It is a strong Sunnah, not an obligation (IslamQA 175537).",
           "For a boy two sheep, for a girl one; male or female animals are both fine (at-Tirmidhī 1516 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
-          "He ﷺ sacrificed one ram each for al-Ḥasan and al-Ḥusayn (Abū Dāwūd 2841 — ṣaḥīḥ); in another report two rams each (an-Nasāʾī 4219 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
+          "The Prophet ﷺ sacrificed one ram each for al-Ḥasan and al-Ḥusayn (Abū Dāwūd 2841 — ṣaḥīḥ); in another report two rams each (an-Nasāʾī 4219 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "On the seventh day (Abū Dāwūd 2838 — ṣaḥīḥ). The day of birth counts: born on Saturday, the seventh day is Friday (IslamQA 171377).",
           "Then on the fourteenth, or the twenty-first, or any day after that (scholars’ ruling — IslamQA 32554).",
           "Eat from it, give some away, or cook it and share it with family, neighbours and the poor (scholars’ ruling — IslamQA 32554)."
@@ -596,7 +596,7 @@ const FAMILY=[
         "titles": ["All three on one day", "Silver for his hair", "A girl’s head", "Circumcision"],
         "pts": [
           "The sacrifice is made, his head is shaved and he is named (Abū Dāwūd 2838 — ṣaḥīḥ).",
-          "He ﷺ told Fāṭimah to give the weight of the hair in silver as charity (at-Tirmidhī 1519). Scholars differ on the chain: ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī.",
+          "The Prophet ﷺ told Fāṭimah to give the weight of the hair in silver as charity (at-Tirmidhī 1519). Scholars differ on the chain: ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī.",
           "The hadith speaks of the boy; a girl’s head is not shaved (IslamQA 59869). Scholars differ.",
           "It is part of the fiṭrah (al-Bukhārī 5889). It has no fixed day: before the seventh or later, as is good for the child (IslamQA 1165)."
         ],
@@ -631,7 +631,7 @@ const FAMILY=[
         ],
         "pts": [
           "Every child is born upon the fiṭrah; the parents lead him (al-Bukhārī 1385).",
-          "A man said he had ten children and never kissed one. He ﷺ said: whoever shows no mercy is shown no mercy (al-Bukhārī 5997).",
+          "A man said he had ten children and never kissed one. The Prophet ﷺ said: whoever shows no mercy is shown no mercy (al-Bukhārī 5997).",
           "Whoever is given daughters and is good to them: they will be a shield for him from the Fire (al-Bukhārī 1418).",
           "“Boy, say Allah’s name, eat with your right hand, and eat what is near you” (al-Bukhārī 5376).",
           "Tell them to pray at seven years (Abū Dāwūd 495 — ḥasan ṣaḥīḥ per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī).",

@@ -18,7 +18,7 @@ $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari, the translation, or the phone’s Urdu voice: urSpeak’s result acts like an <audio>) */
 let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:TRT.say?TRT.ctl:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;rdSeeTime(m);
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;msPos(m);rdSeeTime(m);
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});

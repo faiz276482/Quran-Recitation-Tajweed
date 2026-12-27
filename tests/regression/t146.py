@@ -18,7 +18,7 @@ with sync_playwright() as p:
     # the old list as the measure: every chapter with its texts
     g.evaluate("localStorage.setItem('gd-view','\"list\"')"); T={}
     for x in G:
-        go("#dua-s-"+x); T[x]=g.evaluate("[...document.querySelectorAll('#duaView .pil')].map(d=>({id:d.id.slice(4),t:d.querySelector('summary b').textContent,w:d.querySelector('.pilwhat').textContent,p:[...d.querySelectorAll('.pilbody>ol>li,.pilbody>ul>li')].map(l=>l.textContent),ev:!!d.querySelector('[data-ev]'),ek:(d.querySelector('[data-ev]')||{dataset:{ev:''}}).dataset.ev,l:[...d.querySelectorAll('.pilbody>.dlinks a')].map(a=>a.getAttribute('href'))}))")
+        go("#dua-s-"+x); T[x]=g.evaluate("[...document.querySelectorAll('#duaView .pil')].map(d=>({id:d.id.slice(4),t:d.querySelector('summary b').textContent,w:d.querySelector('.pilwhat').textContent,p:[...d.querySelectorAll('.pilbody>ol>li,.pilbody>ul>li')].map(l=>{l=l.cloneNode(true);l.querySelectorAll('.ptt').forEach(e=>e.remove());return l.textContent}),ev:!!d.querySelector('[data-ev]'),ek:(d.querySelector('[data-ev]')||{dataset:{ev:''}}).dataset.ev,l:[...d.querySelectorAll('.pilbody>.dlinks a')].map(a=>a.getAttribute('href'))}))")
     ok(all(T.values()),"the list still shows every guide "+str({k:len(v) for k,v in T.items()}))
     go("#dua-s-hajjguide"); g.click("[data-gdv=cards]"); g.wait_for_timeout(300); ok(ls("gd-view")=="cards" and g.locator(".gdt").count()==11 and g.locator(".pil").count()==0,"the switch: cards"); n=0; bad=[]
     for x in G:

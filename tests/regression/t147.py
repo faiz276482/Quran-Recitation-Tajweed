@@ -73,6 +73,8 @@ ok([bool(r["stop"]) for r in S]==[True]*5+[False,True,False,False,True],"it stop
 j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open(p,encoding="utf8").read()))[0]
 FAITH=j("src/data/guide-faith.js","const FAITH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
 ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
+bare_he=[t[:60] for _,x in secs for t in x["pts"]+[x["what"]] if (m:=re.search(r"\b([Hh]e|him) ﷺ",t)) and "Prophet ﷺ" not in t[:m.start()]]; ok(not bare_he,f"every line names the Prophet ﷺ first, never only “he” {bare_he[:3]}")
+ok("p.titles[i]" in open("src/js/guides/pillars.js",encoding="utf8").read(),"List shows the title above each point")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
 P=[m for _,x in secs for t in x["pts"] for m in re.findall(r"\[\[[^|\]]+\|([a-z0-9]+)/([a-z0-9]+)\]\]",t)]
 ok(P and all(any(s["id"]==b for s in allg[a]["secs"]) for a,b in P),f"{len(P)} pointers lead to a chapter")
