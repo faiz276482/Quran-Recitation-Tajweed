@@ -1732,14 +1732,21 @@ function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
 function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
-function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect())}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
 /* in the Muṣḥaf the moving word is ALSO drawn as a box behind the text: the page-turn library's 3-D page layers can stop some phones painting ::highlight */
 function musWord(r){document.querySelectorAll(".musw").forEach(x=>x.remove());if(!r||view!=="mus")return;const pgEl=r.startContainer.parentElement&&r.startContainer.parentElement.closest(".muspage");if(!pgEl)return;
   const pr=pgEl.getBoundingClientRect(),sc=pr.width/(pgEl.offsetWidth||pr.width)||1;
   const q=r.getBoundingClientRect();if(!q.width)return;const d=document.createElement("div");d.className="musw";d.style.cssText=`left:${(q.left-pr.left)/sc-3}px;top:${(q.top-pr.top)/sc}px;width:${q.width/sc+6}px;height:${q.height/sc}px`;pgEl.append(d)}
 /* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
-function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el)el.classList.add("rdcOn")}
+function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect())}}
 function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+/* WHAT IS BEING READ STAYS IN SIGHT (owner, 2026-12-27), between the top and the player: called with the place of the word, the text or the line. Not for 4 s after the user's own finger moved the page */
+const rdBot=()=>{const f=$("floatP");return f.classList.contains("hide")?innerHeight-90:f.getBoundingClientRect().top-12};
+function rdSee(r){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;const t=64,h=rdBot()-t,H=r.bottom-r.top;
+  if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
+["touchmove","wheel"].forEach(ev=>addEventListener(ev,()=>{RD.tch=Date.now()},{passive:true}));
+/* a voice whose words are not the ones shown (nothing moves word by word): follow a long text by time */
+function rdSeeTime(m){const el=!RD.mw&&document.querySelector(".rdcOn"),d=m.duration;if(!el||!(d>0)||!isFinite(d))return;const r=el.getBoundingClientRect(),y=r.top+r.height*m.currentTime/d;rdSee({top:Math.max(r.top,y-30),bottom:Math.min(r.bottom,y+40)})}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
@@ -3640,6 +3647,8 @@ const RELEASES=[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
   "🌟 Pillars of Īmān: Allah, the angels, the books, the messengers, the grave, the Last Day and the decree.",
   "🤲 Tawbah & major sins: how to repent, and what to stay away from.",
+  "▶ While the Quran plays, only the player stays at the bottom, and the words being read always stay in sight. ■ brings the other buttons back.",
+  "Fixed: the phone kept showing the player in its notifications after the recitation had ended.",
   "Every hadith in them is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Find them in All Islamic guides."]},
  {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",i:[
   "Every guide now opens as cards: chapter, then its topics, then one swipe card for each. Prefer the old list? Tap List at the top. The app remembers your choice.",
@@ -5326,7 +5335,7 @@ function musMark(i){const v=$("musView");if(!v)return;
     else{MPF.pf.turnToPage(musLi(k,P.length));MUS.pg=k;if(MPF.two){MZ.s=1;MZ.side=musSide(k);MZ.tx=musTx(1,MZ.side);musApplyZ()}musChrome()}}}
   v.querySelectorAll(".ma.now").forEach(e=>e.classList.remove("now"));v.classList.toggle("foc",i>=0&&fullOn&&musFocus());
   const b=$("musPlay");if(b)b.innerHTML=musPlayT(MUS.sel>=0?MUS.sel:(musPages()[MUS.pg]||[0,0])[1]);
-  const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-90)el.scrollIntoView({behavior:"smooth",block:"center"})}}
+  const el=i>=0&&$("ma"+i);if(el){el.classList.add("now");const r=el.getBoundingClientRect();if(r.top<70||r.bottom>rdBot())el.scrollIntoView({behavior:"smooth",block:"center"})}}
 $("musView").addEventListener("click",e=>{const m=e.target.closest("[data-mp]");if(m){musGo(+m.dataset.mp);return}if(e.target.closest("#musBm")){musBmToggle();return}if(e.target.closest("#musSh")){musShare();return}if(e.target.closest("#musCol")){musLegend();return}if(e.target.closest("#musAb")){$("intro").open=true;return}
   if(e.target.closest("#musRe")){const P=musPages()[MUS.pg];if(fullOn)stopFull();cur=MUS.sel>=0?MUS.sel:P?P[1]:cur;fullIdx=-1;setView("full");hzVis(false);hzEnter();return}
   if(e.target.closest("#musX")){MUS.sel=-1;$("musView").querySelectorAll(".ma.sel").forEach(x=>x.classList.remove("sel"));musMark(-1);musFab();return}if(e.target.closest("#musMo")){ayMore(MUS.sel);return}const sg=e.target.closest("[data-ms]");if(sg){musSurahGo(+sg.dataset.ms);return}
@@ -5439,9 +5448,9 @@ setLmode(LMODE);["lmode","fullLmode"].forEach(id=>$(id).addEventListener("change
 /* floating pause / resume / stop */
 let fpHeld=null;
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
-function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(f.offsetHeight+86)+"px")}
+function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(innerHeight-f.getBoundingClientRect().top+10)+"px")}
 function fpUpdate(){const playing=!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
-  $("floatP").classList.toggle("hide",!show);if(!show){fpPad();return}
+  $("floatP").classList.toggle("hide",!show);kaCheck();if(!show){fpPad();return}
   const pb=$("fpPause"),st=playing?"Pause":"Resume";if(pb.title!==st){pb.title=st;pb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z":"M8 5v14l11-7z"}" fill="currentColor"/></svg><span class="vh">${st}</span>`}
   const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
 au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fpHeld=null});
@@ -5456,7 +5465,7 @@ $("fpSpdB").addEventListener("click",()=>fpSpdOpen($("fpSpd").classList.contains
 [au,ta,cpa].forEach(m=>["loadstart","play"].forEach(ev=>m.addEventListener(ev,fpApplyRate)));fpApplyRate();
 /* seeker: drag to jump, or ±5 s, in whichever clip is current (the qari, the translation, or the phone’s Urdu voice: urSpeak’s result acts like an <audio>) */
 let fpDrag=false;const fpMedia=()=>CP.on||BQ.on?cpa:TRT.say?TRT.ctl:(!ta.paused||fpHeld==="ta")?ta:au,fpFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;
+function fpSeekUpdate(){const m=fpMedia(),d=m.duration,ok=isFinite(d)&&d>0;$("fpSeek").classList.toggle("off",!ok);if(!ok)return;rdSeeTime(m);
   $("fpD").textContent=fpFmt(d);if(fpDrag)return;$("fpT").textContent=fpFmt(m.currentTime);$("fpRange").value=String(Math.round(m.currentTime/d*1000));fpFill()}
 function fpFill(){$("fpRange").style.setProperty("--p",($("fpRange").value/10)+"%")}
 ["timeupdate","durationchange","loadedmetadata","seeked"].forEach(ev=>{au.addEventListener(ev,fpSeekUpdate);ta.addEventListener(ev,fpSeekUpdate);cpa.addEventListener(ev,fpSeekUpdate)});
@@ -5468,7 +5477,7 @@ $("fpPause").addEventListener("click",()=>{
   if(CP.on||BQ.on){if(!cpa.paused){cpa.pause();fpHeld="cp"}else{fpHeld=null;cpa.play().catch(()=>{})}fpUpdate();return}
   if(TRT.say){TRT.held=!TRT.held;if(TRT.held)TRT.ctl.hold();else TRT.ctl.go();setPlay(!TRT.held);fpUpdate();return}   // the phone’s voice
   if(!ta.paused){ta.pause();fpHeld="ta";setPlay(false)}else if(!au.paused){au.pause();fpHeld="au"}
-  else if(fpHeld==="ta"){fpHeld=null;ta.play().catch(()=>{})}else if(fpHeld==="au"){fpHeld=null;au.play().catch(()=>{})}
+  else if(fpHeld==="ta"){fpHeld=null;ta.play().catch(()=>{})}else if(fpHeld==="au"){fpHeld=null;if(!au.currentTime&&!fullOn&&view==="ayah")$("playB").click();/* paused before it had loaded: ask again */else au.play().catch(()=>{})}
   else if(fullOn&&fullIdx>=0){playAyah(fullIdx,true)}
   fpUpdate()});
 $("fpStop").addEventListener("click",()=>{fpHeld=null;bismCancel();if(CP.on)cpStop();else if(fullOn)stopFull();else{auStop();try{stopTr()}catch(e){}setPlay(false);trBtn()}fpUpdate()});$("fullTr").addEventListener("change",renderFull);
@@ -5491,7 +5500,7 @@ setView(view);
 /* playback with the app in the background or the screen off (owner, 2026-12-25). Three parts:
    1. the next āyāt are already on the phone (audAhead, saved-audio.js), so nothing has to be fetched between two āyāt;
    2. a very quiet 12-second sound loops while a recitation runs (KA): short āyāt alone do not count as “playing media” for a phone, and it freezes
-      the page between them; the loop keeps the page awake. It stops 4 seconds after the recitation does;
+      the page between them; the loop keeps the page awake. It stops a moment after the recitation does (fpUpdate asks at every change, also when the phone's own voice ends: that one sends no event);
    3. the lock screen / notification shows the āyah, with pause, next, previous and stop (Media Session).
    Also here: 🌙 the sleep timer. */
 var KA={el:null,off:0},SLP={at:0,one:false};
@@ -5501,7 +5510,10 @@ function kaClip(){const r=8000,n=r*12,b=new DataView(new ArrayBuffer(44+n*2)),w=
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
 const kaBusy=()=>!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
-function kaCheck(){if(kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;if(KA.el)KA.el.pause();if(!fpHeld){slpSet(0)}},4000)}
+function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld){slpSet(0);msEnd()}},1500)}
+/* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
+function msEnd(){for(const m of [KA.el,au,ta,cpa])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
+  if("mediaSession" in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState="none"}}
 for(const m of [au,ta,cpa]){m.addEventListener("play",kaOn);m.addEventListener("pause",()=>setTimeout(kaCheck,0));m.addEventListener("ended",()=>setTimeout(kaCheck,0))}
 /* lock screen */
 function msDraw(){if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;const M=navigator.mediaSession,i=(fullOn||view!=="ayah")&&fullIdx>=0?fullIdx:cur,tr=trOn();

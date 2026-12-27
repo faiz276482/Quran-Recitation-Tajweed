@@ -2,7 +2,7 @@
 
 What we want to add to Quran Tajweed Reader, and what is still open. Released changes are in the app: Home → version number → What's new.
 
-A feature moves from **Ideas** to **Planned** when the owner says yes, and leaves this list when it is live. Every religious text needs its source first (Quran, a hadith with its grading, or a named scholar).
+A feature moves from **Ideas** to **Planned** when the owner says yes. What is finished or decided stays here, ticked and ~~struck through~~, with the version. Every religious text needs its source first (Quran, a hadith with its grading, or a named scholar).
 
 ## Planned
 
@@ -11,6 +11,11 @@ A feature moves from **Ideas** to **Planned** when the owner says yes, and leave
 - [ ] **Planner, step 2:** year view, a Hajj saving goal, a simple weekly balance. (Live since 13.0: day, month, tasks, reminders, calendar, zakat dates.)
 - [ ] **A small Android app around the web app**, so that alarms and reminders come on time while the app is closed. A web app cannot do this.
 - [ ] **A few ready looks to choose from**, for example Classic, Modern, Large and simple. Named by style, never by age. To be discussed first.
+
+- [x] ~~**Planner, step 1:** day, month, tasks, reminders, calendar~~ (13.0.0)
+- [x] ~~**Guides as cards**, with Inheritance and its calculator, Janāzah, Nikāḥ, A new baby~~ (15.0.0)
+- [x] ~~**Share a picture with the text**, for everything~~ (15.0.0)
+- [x] ~~**Cards or List** for duʿāʾ, hadith, the Namaz guide and the Zakat rules~~ (15.0.0)
 
 ## To be reviewed by people
 
@@ -22,6 +27,7 @@ A feature moves from **Ideas** to **Planned** when the owner says yes, and leave
 ## Recitation checker (experimental)
 
 - [ ] Better with ordinary voices and phones. Today it finds a missed or changed word well (85 of 88), but only 57 % of learners' real mistakes. Numbers and test: `tests/checker-accuracy/`.
+- [x] ~~Decide: “Strict” off by default?~~ (no, it stays on)
 
 ## Quality
 
@@ -42,3 +48,9 @@ The app has: Pillars of Islam, Purification, Pillars of Īmān, Tawbah & major s
 7. **The prophets in the Quran**
 8. **New to Islam:** the first steps, day by day
 9. **Travel:** shortening and joining prayers, fasting, duʿāʾ
+
+Done:
+
+- [x] ~~**Purification:** wuḍūʾ, ghusl, tayammum, wiping over socks, menstruation~~ (15.1.0)
+- [x] ~~**Pillars of Īmān**~~ (15.1.0)
+- [x] ~~**Tawbah and the major sins**~~ (15.1.0)

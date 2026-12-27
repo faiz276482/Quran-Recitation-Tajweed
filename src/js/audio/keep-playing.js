@@ -1,7 +1,7 @@
 /* playback with the app in the background or the screen off (owner, 2026-12-25). Three parts:
    1. the next āyāt are already on the phone (audAhead, saved-audio.js), so nothing has to be fetched between two āyāt;
    2. a very quiet 12-second sound loops while a recitation runs (KA): short āyāt alone do not count as “playing media” for a phone, and it freezes
-      the page between them; the loop keeps the page awake. It stops 4 seconds after the recitation does;
+      the page between them; the loop keeps the page awake. It stops a moment after the recitation does (fpUpdate asks at every change, also when the phone's own voice ends: that one sends no event);
    3. the lock screen / notification shows the āyah, with pause, next, previous and stop (Media Session).
    Also here: 🌙 the sleep timer. */
 var KA={el:null,off:0},SLP={at:0,one:false};
@@ -11,7 +11,10 @@ function kaClip(){const r=8000,n=r*12,b=new DataView(new ArrayBuffer(44+n*2)),w=
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
 const kaBusy=()=>!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
-function kaCheck(){if(kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;if(KA.el)KA.el.pause();if(!fpHeld){slpSet(0)}},4000)}
+function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld){slpSet(0);msEnd()}},1500)}
+/* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
+function msEnd(){for(const m of [KA.el,au,ta,cpa])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
+  if("mediaSession" in navigator){navigator.mediaSession.metadata=null;navigator.mediaSession.playbackState="none"}}
 for(const m of [au,ta,cpa]){m.addEventListener("play",kaOn);m.addEventListener("pause",()=>setTimeout(kaCheck,0));m.addEventListener("ended",()=>setTimeout(kaCheck,0))}
 /* lock screen */
 function msDraw(){if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;const M=navigator.mediaSession,i=(fullOn||view!=="ayah")&&fullIdx>=0?fullIdx:cur,tr=trOn();

@@ -6,6 +6,8 @@ const RELEASES=[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
   "🌟 Pillars of Īmān: Allah, the angels, the books, the messengers, the grave, the Last Day and the decree.",
   "🤲 Tawbah & major sins: how to repent, and what to stay away from.",
+  "▶ While the Quran plays, only the player stays at the bottom, and the words being read always stay in sight. ■ brings the other buttons back.",
+  "Fixed: the phone kept showing the player in its notifications after the recitation had ended.",
   "Every hadith in them is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Find them in All Islamic guides."]},
  {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",i:[
   "Every guide now opens as cards: chapter, then its topics, then one swipe card for each. Prefer the old list? Tap List at the top. The app remembers your choice.",

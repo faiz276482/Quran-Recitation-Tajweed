@@ -53,3 +53,7 @@ body:has(#rdBar:not([hidden]):not([data-v=mus])) #totop{bottom:calc(var(--rdb) +
 .ayrail{display:flex;gap:8px;margin:0 -16px 14px;padding:16px 18px 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;background:light-dark(#d9d5c8,#0b0c0b);overscroll-behavior-x:contain}.ayrail::-webkit-scrollbar{display:none}
 .ayrail>*{flex:0 0 100%;box-sizing:border-box;min-width:0;scroll-snap-align:center;scroll-snap-stop:always}.ayrail>div>#card{box-sizing:border-box;min-height:max(320px,calc(100dvh - var(--rt,190px) - 130px - var(--nl,0px)));scroll-margin-top:16px}
 .ayp{position:relative}.ayp>.card{position:absolute;inset:0;overflow:hidden}:is(#reader.full,#reader.mus) .ayrail{display:none}body:has(#mic.live) .ayrail{overflow-x:hidden}
+/* while something plays, the player stands alone at the bottom (owner, 2026-12-27): no other floating button, and room to scroll the last line above it. ■ brings the buttons back */
+body:has(#surahView:not(.hide)):has(#floatP:not(.hide)) :is(#rdBar,.musbar,.rbpill,#totop,#tobot,#sk){display:none!important}
+body:has(#surahView:not(.hide)) #floatP:not(.hide){bottom:var(--rdb)!important}
+body:has(#floatP:not(.hide)) #surahView{padding-bottom:calc(var(--fpH) + 16px)!important}

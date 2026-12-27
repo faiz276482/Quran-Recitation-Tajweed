@@ -3,6 +3,7 @@ import os
 EXE=os.environ.get("CHROME_EXE") or None
 U="http://localhost:8099/"
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
+press=lambda g,q:g.click(q if g.is_visible(q) else "#fpPause" if q=="#playB" else "#fpStop")   # while something plays only the player is on the screen (owner, 2026-12-27)
 # 📖 Muṣḥaf view (Madani page breaks, Arabic only, qari playback with focus) and the text-size controls of every reader view.
 STUB="""(()=>{const P=HTMLMediaElement.prototype;window.__urls=[];window.__END=40;
 Object.defineProperty(P,'paused',{get(){return !this._pl}});
@@ -97,7 +98,7 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     pg.evaluate("document.querySelectorAll('audio').forEach(a=>a.dispatchEvent(new Event('playing')))"); pg.wait_for_timeout(200)
     ok(pg.evaluate("document.getElementById('ma2').classList.contains('rdcOn')"),"word-follow stays on the muṣḥaf āyah when the audio starts (not the hidden āyah card)")
     ok(all("everyayah" in u or "islamic" in u for u in pg.evaluate("window.__urls")),"plays the qari only (no translation audio)")
-    pg.click("#musPlay"); pg.wait_for_timeout(300); ok("Play" in pg.inner_text("#musPlay") and not pg.evaluate("document.getElementById('musView').classList.contains('foc')"),"■ stops and lifts the focus")
+    press(pg,"#musPlay"); pg.wait_for_timeout(300); ok("Play" in pg.inner_text("#musPlay") and not pg.evaluate("document.getElementById('musView').classList.contains('foc')"),"■ stops and lifts the focus")
     # qari, then the translation: the āyah stays marked while its translation plays, then the next āyah starts
     pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="lm"] button[data-v="both"]'); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
     ended=lambda:(pg.evaluate("(()=>{const a=window.__last;a._pl=false;a.dispatchEvent(new Event('ended'))})()"),pg.wait_for_timeout(1500))
@@ -105,15 +106,15 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     pg.click("#ma2"); pg.click("#musFab"); pg.wait_for_timeout(400); a=st(); ended(); t=st()
     ok("en.walk" not in a[0] and ("en.walk" in t[0] or "Walk" in t[0]) and t[1:]==["ma2",True,0],"Qari + translation: āyah 3 stays marked (others dimmed) while its translation plays "+str(t))
     if os.environ.get("SHOT"): pg.screenshot(path=os.environ["SHOT"])
-    ended(); t=st(); ok("002004" in t[0] and t[1]=="ma3","…then the qari goes on with āyah 4 "+str(t)); pg.click("#musPlay")
+    ended(); t=st(); ok("002004" in t[0] and t[1]=="ma3","…then the qari goes on with āyah 4 "+str(t)); press(pg,"#musPlay")
     pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="lm"] button[data-v="tr"]'); pg.click("#csSheet .csdone"); pg.wait_for_timeout(300)
-    pg.click("#ma2"); pg.click("#musFab"); pg.wait_for_timeout(1500); t=st(); ok(("en.walk" in t[0] or "Walk" in t[0]) and t[1]=="ma2","Translation only: plays it with the āyah marked "+str(t)); pg.click("#musPlay")
+    pg.click("#ma2"); pg.click("#musFab"); pg.wait_for_timeout(1500); t=st(); ok(("en.walk" in t[0] or "Walk" in t[0]) and t[1]=="ma2","Translation only: plays it with the āyah marked "+str(t)); press(pg,"#musPlay")
     # Urdu in the phone's voice (stubbed): reads the Urdu text, the āyah stays marked
     pg.evaluate("""()=>{const v={lang:'ur-PK',name:'U',voiceURI:'u',localService:true};speechSynthesis.getVoices=()=>[v];Object.defineProperty(window,'SpeechSynthesisUtterance',{value:function(t){this.text=t},configurable:true});speechSynthesis.speak=u=>{window.__say=u.text};speechSynthesis.dispatchEvent(new Event('voiceschanged'))}""")
     pg.click("#readSet"); pg.wait_for_timeout(300); pg.click('#csSheet [data-csg="t"] button[data-v="ur"]'); pg.wait_for_timeout(2500); pg.click('#csSheet [data-csg="ua"] button[data-v="tts"]')
     if os.environ.get("SHOT2"): pg.screenshot(path=os.environ["SHOT2"])
     pg.click("#csSheet .csdone"); pg.wait_for_timeout(300); pg.click("#ma2"); pg.click("#musFab"); pg.wait_for_timeout(800)
-    ok(len(pg.evaluate("window.__say||''"))>10 and st()[1]=="ma2" and pg.evaluate("localStorage.getItem('ur-au')")=='"tts"',"Urdu translation audio → Phone voice: reads the Urdu text with the āyah marked"); pg.click("#musPlay")
+    ok(len(pg.evaluate("window.__say||''"))>10 and st()[1]=="ma2" and pg.evaluate("localStorage.getItem('ur-au')")=='"tts"',"Urdu translation audio → Phone voice: reads the Urdu text with the āyah marked"); press(pg,"#musPlay")
     pg.evaluate("localStorage.setItem('ur-au','\"rec\"');localStorage.setItem('lang','\"en\"')")
     pg.evaluate("localStorage.setItem('lmode','\"qari\"')"); pg.reload(); pg.wait_for_timeout(3000)
     # automatic page turn: play the last āyah of page 2 quickly
