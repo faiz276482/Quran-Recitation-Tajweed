@@ -4,13 +4,15 @@ const DF={k:null,t:0};
 function nowBar(html,stop,pf){let b=$("dFocusBar");if(!b){b=document.createElement("div");b.id="dFocusBar";b.className="dfbar";document.body.append(b)}
   if(pf)b.dataset.pf=1;b.innerHTML=`<span class="dfl">🔊 ${html}</span><button id="dfStop">⏹ Stop</button>`;$("dfStop").onclick=stop}
 function dPlaying(){return !!(TTS.btn||DQP.btn||($("dPlayAll")&&$("dPlayAll").dataset.on))}
-function dFocus(k){const v=$("duaView");v.querySelectorAll(".dsec li.now").forEach(x=>x.classList.remove("now"));const ol=v.querySelector(".dsec");
+/* the page the list stands on: duʿāʾ, or Namaz → After */
+const dView=()=>{const o=document.querySelector(".dsec");return o&&o.closest('[id$="View"]')||$("duaView")};
+function dFocus(k){const v=dView();v.querySelectorAll(".dsec li.now").forEach(x=>x.classList.remove("now"));const ol=v.querySelector(".dsec");
   if(!k){if(ol)ol.classList.remove("focusing");clearInterval(DF.t);DF.k=null;const b=$("dFocusBar");if(b)b.remove();return}
   const li=document.getElementById("dli-"+k);if(!li||!ol)return;DF.k=k;li.classList.add("now");ol.classList.add("focusing");
   const items=[...ol.children],i=items.indexOf(li);li.scrollIntoView({behavior:"smooth",block:"center"});
   nowBar(`<b>${i+1}/${items.length}</b> · ${escH(li.querySelector("summary b").textContent)}`,()=>{const p=$("dPlayAll");if(p&&p.dataset.on)p.click();else{ttsStop();dQuranStop()}dFocus(null)});
-  clearInterval(DF.t);DF.t=setInterval(()=>{if(!dPlaying()||!$("duaView")||$("duaView").classList.contains("hide"))dFocus(null)},500)}
-$("duaView").addEventListener("click",e=>{const b=e.target.closest("[data-hsay],[data-dqplay]"),d=b&&b.closest("details[data-dk]");if(d)setTimeout(()=>{if(dPlaying())dFocus(d.dataset.dk);else dFocus(null)},60)});
+  clearInterval(DF.t);DF.t=setInterval(()=>{if(!dPlaying()||dView().classList.contains("hide"))dFocus(null)},500)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-hsay],[data-dqplay]"),d=b&&b.closest(".dsec details[data-dk]");if(d)setTimeout(()=>{if(dPlaying())dFocus(d.dataset.dk);else dFocus(null)},60)});
 
 /* Focus for every other card that plays (duʿāʾ in Namaz pages, guides, search and Saved; hadith cards; Quran duʿāʾ): ring it, dim the other cards, keep it in view, show the stop bar */
 const PF={el:null,t:0};
@@ -50,7 +52,7 @@ function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
-  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";btn.textContent="▶ Play all";DPA.go=s.id;location.hash=`#dua-s-${s.id}/${encodeURIComponent(s.items[0])}`;return}   /* playing happens on the cards */
+  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";btn.textContent="▶ Play all";DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
   const step=()=>{if(tok!==DPA.tok)return;if(i>=s.items.length){btn.dataset.on="";btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}

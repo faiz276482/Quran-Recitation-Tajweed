@@ -38,4 +38,4 @@ function renderNamaz(){const v=$("namazView"),tab=NZ.tab||"times",st=tab.startsW
   if(st){nzSteps(tab.slice(5));return}
   $("nzSetB").onclick=()=>nzLoad().then(a=>{NZ.a=a;nzSettings()}).catch(()=>audNote("Couldn’t load the prayer-time calculator. Check your internet."));
   v.querySelectorAll("[data-nztab]").forEach(b=>b.onclick=()=>{NZ.tab=b.dataset.nztab;history.replaceState(null,"",NZ.tab==="times"?"#namaz":"#namaz-"+NZ.tab);renderNamaz()});
-  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{const H=tab==="pray"&&nzPrayHTML(),S=H&&gdCards()&&secsOf(H);$("nzBody").innerHTML=H?`<div class="lkhx">${gdSwitch()}</div>`+(S?secTiles(nzBook(S),S):H):nzAfterHTML();refLinks($("nzBody"))}}
+  if(tab==="times")renderNamazTimes();else if(tab==="att")renderAtt();else{const H=tab==="pray"&&nzPrayHTML(),S=H&&gdCards()&&secsOf(H);$("nzBody").innerHTML=H?`<div class="lkhx">${gdSwitch()}</div>`+(S?secTiles(nzBook(S),S):H):"";if(!H){const s=DSEC.find(x=>x.id==="after");$("duaView").innerHTML="";$("nzBody").innerHTML=dSecHTML(s);dSecWire($("nzBody"),s)}refLinks($("nzBody"))}}

@@ -1,7 +1,7 @@
 /* DUʿĀʾ SWIPE CARDS (owner's redesign, 2026-12-26): a section is a list; tapping a duʿāʾ (#dua-s-<section>/<key>) shows the same list as cards side
    by side, swiped left and right. Same markup, same players: css/dua.css lays it out. The texts are filled in when a card comes near.
    Today's counts of the morning and evening adhkār are kept (dua-cnt = {p: half of the day, c: {key: count}}) and start again at the next half. */
-const DU_DAY=["morning","evening"];
+const DU_DAY=["morning","evening"],DU_CNT=[...DU_DAY,"after"];   /* DU_CNT: said and counted one after the other, with ticks in the list */
 function duHalf(){const d=new Date();return khDate(d)+(d.getHours()<14?"a":"b")}
 function duLoad(){const x=store.get("dua-cnt"),p=duHalf();if(!x||x.p!==p){if(DU_P&&DU_P!==p)for(const s of DU_DAY)for(const k of DSEC.find(y=>y.id===s).items)delete NZC[k];DU_P=p;return}
   if(DU_P!==p){DU_P=p;for(const k in x.c)if(!NZC[k])NZC[k]=x.c[k]}}
@@ -29,15 +29,17 @@ function railCards(ol,{at,fill,hash,bar,pick,out,done}){const L=[...ol.children]
   if(N){N.className="rlbar";N.setAttribute("aria-label","Cards");ol.after(N);N.onclick=e=>{const b=e.target.closest("[data-rl]");if(!b)return;const d=+b.dataset.rl;if(!d)return pick();if(L[at+d])go(at+d,1);else if(out)out(d)}}
   ol.style.setProperty("--rt",Math.round(ol.getBoundingClientRect().top+scrollY)+"px");
   L.forEach(l=>{if(l.querySelector("details"))l.firstElementChild.open=true});near();draw();
-  const go=(i,sm)=>{const li=L[i];if(li)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.clientWidth)/2,behavior:sm?"smooth":"instant"})};
+  const go=(i,sm)=>{const li=L[i];if(li)ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-(ol.clientWidth-li.clientWidth)/2,behavior:sm?"smooth":"instant"})};ol.railGo=go;
   requestAnimationFrame(()=>go(at));setTimeout(()=>{if(ol.isConnected&&!ol.dataset.moved)go(at)},120);let t=0;
   ol.addEventListener("scroll",()=>{ol.dataset.moved=1;clearTimeout(t);t=setTimeout(()=>{const m=ol.scrollLeft+ol.clientWidth/2;let b=0,bd=1e9;L.forEach((li,i)=>{const x=Math.abs(li.offsetLeft-ol.offsetLeft+li.clientWidth/2-m);if(x<bd){bd=x;b=i}});
     if(b!==at){at=b;near();draw();history.replaceState(null,"",hash(at))}},90)},{passive:true});
   /* another page opened: take the cards away, or their layout (no footer, no scroll buttons) would stay on every page; coming back draws them again */
   const gone=()=>setTimeout(()=>{if(ol.isConnected&&ol.offsetParent)return;removeEventListener("hashchange",gone);ol.remove();N&&N.remove()},0);addEventListener("hashchange",gone);
   ol.addEventListener("keydown",e=>{if(e.target!==ol)return;if(e.key==="ArrowRight")go(at+1,1);if(e.key==="ArrowLeft")go(at-1,1)})}
-function duCards(ol,s,open){duLoad();railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
+/* a section that is said again and again (after every prayer): when all of it was counted, it starts again at 0 */
+function duFresh(s){if(!DU_DAY.includes(s.id)&&s.items.every(k=>nzcGet(k)>=duMax(k,s)))for(const k of s.items)delete NZC[k]}
+function duCards(ol,s,open){duLoad();duFresh(s);railCards(ol,{at:Math.max(0,s.items.indexOf(open)),fill:i=>dCard(s.items[i],s.id),hash:i=>`#dua-s-${s.id}/${encodeURIComponent(s.items[i])}`,
    /* every duʿāʾ has its counter at the bottom, also one said once (owner, 2026-12-26: 0 / N, never the card's number, which stands on the card) */
    bar:i=>{const k=s.items[i],n=duMax(k,s);return `<button type="button" data-nzr="${k}" aria-label="Start the count again">${icn("redo")}Reset</button>${duCntB(k,n)}${n>1&&!k.startsWith("q:")?`<a class="nzcl" href="#tasbih/${k}/${n}" aria-label="Count it in the Tasbīḥ counter"><span aria-hidden="true">📿</span>Tasbīḥ</a>`:`<button type="button" data-rl="1">${icn("right")}Next</button>`}`}});
   if(DPA.go===s.id){DPA.go="";setTimeout(()=>dPlayAll(s),300)}}
-document.addEventListener("click",e=>{if(!e.target.closest("[data-nzc],[data-nzr]"))return;setTimeout(()=>{duSave();const m=/^#dua-s-(morning|evening)/.exec(location.hash);if(m&&!document.querySelector(".dsec.rail"))duTick(DSEC.find(x=>x.id===m[1]))},0)});
+document.addEventListener("click",e=>{if(!e.target.closest("[data-nzc],[data-nzr]"))return;setTimeout(()=>{duSave();const m=/^#dua-s-(morning|evening|after)|^#namaz-(after)/.exec(location.hash);if(m&&!document.querySelector(".dsec.rail"))duTick(DSEC.find(x=>x.id===(m[1]||m[2])))},0)});
