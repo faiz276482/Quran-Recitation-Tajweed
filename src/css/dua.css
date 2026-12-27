@@ -42,3 +42,6 @@ body:has(.rlbar) #floatP{bottom:calc(var(--rb) + 2px)}body:has(.rlbar) .rbpill{b
 /* hadith on cards */
 .hdrail>li>.dbody{height:100%;box-sizing:border-box;padding:0;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shade);overflow-y:auto}.hdrail .hd{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding-bottom:28px}.hdrail .hdtop{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -18px;padding:14px 18px 6px;margin-top:-14px}.hdrail .hdmiss{margin:14px 18px 0}
 .hdend{padding:40px 18px 18px;text-align:center}.hdend>b{font-size:20px}.hdend .hdpn{flex-direction:column}
+/* whole sūrahs on a card, one after the other; and when a duʿāʾ after the prayer is said */
+.dqs{margin:22px 0 0;padding:14px 0 0;border-top:1px solid var(--line);text-align:center;font-size:18px;color:var(--acc)}.dqs small{display:block;font-weight:400;color:var(--mute)}.nzdk .bism{margin:8px 0 0}
+.dlist .dwhen{display:block;font-size:14px;opacity:1;color:var(--mute)}.rail .dwhen{display:none}

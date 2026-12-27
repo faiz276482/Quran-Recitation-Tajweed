@@ -25,6 +25,7 @@ SAVE, DOMAP, base, pg = "--save" in A, "--map" in A, opt("--base"), opt("--page"
 JOBS = int(opt("--jobs") or 1)
 if "--touched" in A or pg:
     core = []; why = test_map.touched(base, core) if "--touched" in A else {t: "page " + pg for t in test_map.page(pg)}
+    if "--touched" in A and any(f and re.match(r"src/workers/(checker|imam|mel|phonemes|levenshtein|fuzzysearch)|src/js/checker/(engine|microphone|recorder)", f) for f in test_map.changed(base)): print("🎙 The recitation checker changed: OFFER the owner the special test tests/checker-accuracy/ (never run it unasked)")
     for t, w in why.items(): print(f"{t}  ← {w}")
     print(len(why), "of", len(test_map.scripts()), "tests", flush=True)
     if core: print("⚠ These changed functions run on every page. If you changed what they do, run everything:\n   " + "\n   ".join(core), flush=True)

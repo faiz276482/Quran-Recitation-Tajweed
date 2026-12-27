@@ -85,15 +85,15 @@ async function renderHadith(){arPrewarm();
     <p class="small">Languages and whose grade to show are under the gear. Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī. Open “All gradings” on any hadith to compare.</p>${H_CREDIT}`;return}
   const bk=HBOOKS[b];
   if(!m[3]){B.innerHTML=`${lkHead(HB_LABEL[b],{b:"#hadith",bt:"the hadith library",s:`${bk.count.toLocaleString()} hadith · ${bk.secs.length} book${bk.secs.length>1?"s":""}`,x:GR})}
-    <div class="lkhx"><div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number"}" aria-label="Hadith number"><button id="hdGo" class="lkgo">Open</button></div></div>
+    <div class="lkhx"><div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number"}" aria-label="Hadith number"><button id="hdGo" class="lkgo">Open</button></div>${vwSwitch("hd-view")}</div>
     <p class="small" style="margin:0 0 8px">${hCnt(b)}.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>
     <ul class="list">${bk.secs.map(([sn,nm,a,z])=>`<li class="on"><a href="#hadith-${b}-s${sn}"><span class="badge">${sn}</span><span class="nm"><b>${escH(nm||"Introduction")}</b><span>${hRng(b,a,z)}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
   let sec,target=0;
   if(m[2])sec=bk.secs.find(x=>x[0]===+m[3]);else{target=+m[3];sec=hSecOf(b,target)}
   if(!sec){B.innerHTML=`${lkHead(HB_LABEL[b],{b:"#hadith-"+b,bt:HB_LABEL[b]})}<p>Hadith ${escH(m[3])} isn’t in this book’s numbering (1–${b==="muslim"?MUSLIM_MAP.length-1:bk.secs[bk.secs.length-1][3]}).</p>`;return}
   const k=bk.secs.indexOf(sec),pv=bk.secs[k-1],nx=bk.secs[k+1];
-  const head=`${lkHead(sec[1]||"Introduction",{b:"#hadith-"+b,bt:HB_LABEL[b],s:`${HB_LABEL[b]} · book ${sec[0]} · ${hRng(b,sec[2],sec[3]).toLowerCase()}`,x:GR})}`;
-  const old=H_KEEP&&B.querySelector(".hdrail"),oldY=old?old.children[+old.dataset.at].firstElementChild.scrollTop:0;   /* a bookmark or language change draws the page again: same card, same place in it */
+  const head=`${lkHead(sec[1]||"Introduction",{b:"#hadith-"+b,bt:HB_LABEL[b],s:`${HB_LABEL[b]} · book ${sec[0]} · ${hRng(b,sec[2],sec[3]).toLowerCase()}`,x:vwIcon("hd-view")+GR})}`,LS=!vwCards("hd-view");
+  const old=H_KEEP&&B.querySelector(".hdrail,.hdlist"),oldY=old&&old.matches(".hdrail")?old.children[+old.dataset.at].firstElementChild.scrollTop:0;   /* a bookmark or language change draws the page again: same card, same place in it */
   const pn=`<div class="hdpn">${pv?`<a href="#hadith-${b}-s${pv[0]}">‹ ${escH(pv[1]||"Introduction")}</a>`:"<span></span>"}${nx?`<a href="#hadith-${b}-s${nx[0]}">${escH(nx[1])} ›</a>`:""}</div>`;
   B.innerHTML=head+hLoading(target?`Opening ${hLabel(b,target)}…`:`Opening ${sec[1]||"Introduction"}…`);
   try{const [ar,en,ur]=await hSection(b,sec[0]);if(tok!==hTok)return;
@@ -101,13 +101,15 @@ async function renderHadith(){arPrewarm();
     /* one hadith on a card, swiped left and right; the last card ends the chapter */
     const A=ar.hadiths,n=A.length;let at=0,near=0;
     if(target){let bd=1e9;A.forEach((h,i)=>{const d=Math.abs(+h.hadithnumber-target);if(d<bd){bd=d;at=i}});if(bd)near=A[at].hadithnumber}
-    B.innerHTML=head+`<ol class="rail hdrail" tabindex="0" aria-label="Hadith cards, swipe left or right">${A.map(()=>`<li><div class="dbody"></div></li>`).join("")}<li><div class="dbody"></div></li></ol>`;
+    B.innerHTML=head+(LS?`<div class="lkhx"><button type="button" class="lksec lkfull" id="hdPick">${icn("search",18)} Go to a number</button></div>`:"")+`<ol class="${LS?"hdlist":"rail hdrail"}"${LS?"":` tabindex="0" aria-label="Hadith cards, swipe left or right"`}>${A.map(()=>`<li><div class="dbody"></div></li>`).join("")}<li><div class="dbody"></div></li></ol>`;
     const T0=at,go=(d,ask)=>{const s=d<0?pv:nx;if(ask)return !!s;if(s)location.hash=d<0?`#hadith-${b}-${s[3]}`:`#hadith-${b}-s${s[0]}`};
-    railCards(B.querySelector(".hdrail"),{at,hash:i=>i<n?`#hadith-${b}-${A[i].hadithnumber}`:`#hadith-${b}-s${sec[0]}`,out:go,
+    if(old&&LS)at=Math.min(+old.dataset.at||0,n);
+    const O={at,hash:i=>i<n?`#hadith-${b}-${A[i].hadithnumber}`:`#hadith-${b}-s${sec[0]}`,out:go,
       fill:i=>i<n?(near&&i===T0?`<p class="small hdmiss">Hadith ${escH(target)} isn’t in this dataset (it skips some numbers) — showing the nearest one, ${escH(near)}.</p>`:"")+hCard(b,A[i],T[A[i].hadithnumber])
         :`<div class="hdend"><b>End of this book</b><p>${escH(sec[1]||"Introduction")}</p>${pn}${H_CREDIT}</div>`,
-      done:(e,i)=>{e.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);if(i===T0){if(target&&!H_KEEP){const c=e.querySelector(".hd");c&&c.classList.add("now")}if(old)requestAnimationFrame(()=>{e.scrollTop=oldY})}},
+      done:(e,i)=>{e.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);if(i===T0){if(target&&!H_KEEP){const c=e.querySelector(".hd");c&&c.classList.add("now")}if(old&&!LS)requestAnimationFrame(()=>{e.scrollTop=oldY})}},
       bar:i=>railNav(i,n,"Go to a number",i<n?"":"End"),
-      pick:()=>{csOpen("Go to a number",`<div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number in this book"}" aria-label="Hadith number"><button type="button" id="hdGo" class="lkgo">Open</button></div><div class="lkbox" style="margin-top:12px">${lkRow({h:`#hadith-${b}-s${sec[0]}`,e:"📖",t:"First hadith of this book",s:n+" hadith",at:"data-csx"})}${nx?lkRow({h:`#hadith-${b}-s${nx[0]}`,e:"➡️",t:"Next book",s:nx[1],at:"data-csx"}):""}${lkRow({h:"#hadith-"+b,e:"📁",t:"All books",at:"data-csx"})}</div>`);$("hdN").focus()}});
+      pick:()=>{csOpen("Go to a number",`<div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number in this book"}" aria-label="Hadith number"><button type="button" id="hdGo" class="lkgo">Open</button></div><div class="lkbox" style="margin-top:12px">${lkRow({h:`#hadith-${b}-s${sec[0]}`,e:"📖",t:"First hadith of this book",s:n+" hadith",at:"data-csx"})}${nx?lkRow({h:`#hadith-${b}-s${nx[0]}`,e:"➡️",t:"Next book",s:nx[1],at:"data-csx"}):""}${lkRow({h:"#hadith-"+b,e:"📁",t:"All books",at:"data-csx"})}</div>`);$("hdN").focus()}};
+    if(LS){$("hdPick").onclick=O.pick;longList(B.querySelector(".hdlist"),{...O,jump:!H_KEEP&&at>0})}else railCards(B.querySelector(".hdrail"),O);
   }catch(e){if(tok!==hTok)return;B.innerHTML=head+`<p>Couldn’t load this chapter — check your connection. <button id="hdRetry">Retry</button></p>`}
 }

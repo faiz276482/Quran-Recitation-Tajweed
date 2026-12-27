@@ -36,7 +36,8 @@ function musBmHas(p){return musBms().some(x=>x.p===p&&x.s===SUR)}
 function musBmToggle(){const P=musPages()[MUS.pg];if(!P)return;const [no,a]=P;let L=musBms();
   if(L.some(x=>x.p===no&&x.s===SUR))L=L.filter(x=>!(x.p===no&&x.s===SUR));else L.push({p:no,s:SUR,a:a+1,t:Date.now()});store.set("mus-bm",L);musChrome()}
 function musShare(){const P=musPages()[MUS.pg];if(!P)return;const [no,a,b]=P;
-  shareIt({title:"Muṣḥaf page "+no,text:`Quran — muṣḥaf page ${no}: ${SURAHS[SUR-1][1]}, āyāt ${a+1}–${b+1}`,url:location.origin+"/#page-"+no+(SUR!==musPageSurah(no)?"-"+SUR:"")})}
+  const ip=SCRIPT==="ipk"&&IPK[SUR];
+  shareIt({title:"Muṣḥaf page "+no,pic:{k:"MUṢḤAF PAGE "+no,t:`${SURAHS[SUR-1][1]} ${a+1}–${b+1}`,b:[[ip?"i":"q",(a===0&&SUR!==1&&SUR!==9?`<div>${ip?IPK_BISM:BISM}</div>`:"")+AY.slice(a,b+1).map((_,i)=>arHTML(a+i)).join(" ")]]},text:`Quran — muṣḥaf page ${no}: ${SURAHS[SUR-1][1]}, āyāt ${a+1}–${b+1}`,url:location.origin+"/#page-"+no+(SUR!==musPageSurah(no)?"-"+SUR:"")})}
 /* the surah and āyah a muṣḥaf page starts with (or, given a surah on that page, that surah's first āyah on it) */
 function musPageSurah(no){const g=QM.page[no-1];let s=1;while(s<114&&STARTS[s]<g)s++;return s}
 function musPageAyah(no,s){const g=QM.page[no-1],a=STARTS[s-1]+1,b=STARTS[s],e=(no<604?QM.page[no]:STARTS[114]+1)-1;return Math.max(g,a)<=Math.min(e,b)?Math.max(g,a)-STARTS[s-1]:1}

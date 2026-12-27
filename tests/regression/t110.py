@@ -76,7 +76,7 @@ with sync_playwright() as p:   # audio hosts never answer, so a blocked network 
     ok(pg.inner_text("#musBm").strip()=="Page 2" and pg.get_attribute("#musBm","aria-pressed")=="false" and pg.inner_text("#musSh").strip()=="Share page","Bookmark page / Share page buttons name the page")
     pg.click("#musBm"); pg.wait_for_timeout(200)
     ok(pg.get_attribute("#musBm","aria-pressed")=="true" and '"p":2' in pg.evaluate("localStorage.getItem('mus-bm')"),"🔖 saves muṣḥaf page 2")
-    pg.evaluate("navigator.share=async d=>{window.__sh=d}"); pg.click("#musSh"); pg.wait_for_timeout(200)
+    pg.evaluate("navigator.share=async d=>{window.__sh=d}"); pg.click("#musSh"); pg.click("#csSheet [data-shgo]"); pg.wait_for_timeout(200)
     ok(pg.evaluate("window.__sh&&window.__sh.url").endswith("/#page-2") and "page 2" in pg.evaluate("window.__sh.text"),"📤 shares a link to #page-2 "+str(pg.evaluate("window.__sh&&window.__sh.url")))
     pg.goto(U+"#bookmarks"); pg.wait_for_timeout(1000)
     ok(pg.locator('#bmList a[href="#page-2-2"]').count()==1 and "Muṣḥaf page 2" in pg.inner_text("#bmList"),"Home → Bookmarks lists the page")

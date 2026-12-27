@@ -5,7 +5,7 @@ function route(){
   try{stopAll()}catch(e){}
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
-  const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=h==="#zakat"?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"
+  const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=at("#zakat")?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"
     :h==="#sources"?"sources":h.startsWith("#hadith")?"hadithView":h==="#learn"?"learn":s?"surahView":h==="#quran"||/^#surah-/.test(h)?"home":"";
   if(!V){location.replace("#home");return}
   onlyView(V);
@@ -39,7 +39,7 @@ $("intro").addEventListener("toggle",()=>{const b=$("intro").open&&$("intro").qu
   $("intro").querySelectorAll(".sacard details").forEach(d=>d.open=true);
   b.innerHTML=S.length<2?"":`<p class="lklab">Sections</p>${S.length>8?`<div class="lkbox">${lkRow({e:"📖",t:S.length+" sections",s:"Choose one, or go to an āyah",at:'data-ab="secs"'})}</div>`:`<div class="lkbox">${S.map(([a,z],i)=>`<div class="absr">${lkRow({h:`#surah-${SUR}-${a}`,e:i+1,t:"Section "+(i+1),s:`Āyāt ${a} to ${z}`})}<button type="button" data-ab="sec" data-a="${a}" data-z="${z}" aria-label="Play section ${i+1}">${icn("play",18)}</button><button type="button" data-qd="${SUR}" data-ico aria-label="Save audio of section ${i+1}">${icn("dl",18)}</button></div>`).join("")}</div>`}`});
 $("intro").addEventListener("click",e=>{const b=e.target.closest("[data-ab]");if(!b)return;const k=b.dataset.ab,t=SURAHS[SUR-1][1];
-  if(k==="share"){shareIt({title:"Sūrah "+t,text:`Sūrah ${t} (${SUR}), ${SURAHS[SUR-1][3]}: ${SURAHS[SUR-1][4]} āyāt`,url:shUrl("#surah-"+SUR)});return}
+  if(k==="share"){shareIt({title:"Sūrah "+t,pic:{k:"SŪRAH "+SUR,t,b:[["s",escH(SURAHS[SUR-1][2])],["e",escH(`${SURAHS[SUR-1][3]} · ${SURAHS[SUR-1][4]} āyāt`)]]},text:`Sūrah ${t} (${SUR}), ${SURAHS[SUR-1][3]}: ${SURAHS[SUR-1][4]} āyāt`,url:shUrl("#surah-"+SUR)});return}
   $("intro").open=false;if(k==="sec")cpStart({id:"",name:`${t} ${b.dataset.a}–${b.dataset.z}`,items:[{u:"1",s:SUR,a:+b.dataset.a,e:+b.dataset.z,r:1}]},0);else if(k==="play")cpStart({id:"",name:t,items:[{u:"1",s:SUR,r:1}]},0);else goSheet()});
 /* #page-P (or #page-P-S for a page that holds more than one surah): the muṣḥaf page P in the Muṣḥaf view */
 function pageRoute(){const m=location.hash.match(/^#page-(\d{1,3})(?:-(\d{1,3}))?$/);if(!m)return false;const no=Math.min(604,Math.max(1,+m[1]));

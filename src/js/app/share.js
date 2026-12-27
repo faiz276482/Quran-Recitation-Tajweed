@@ -1,29 +1,61 @@
 /* sharing: the phone's own share sheet (WhatsApp, Telegram…) where available, else a menu. Texts come from the app's data, never typed. */
-function shareSheet(d){const full=d.text+"\n\n"+d.url,E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" ');
-  csOpen("Share",`<div class="lkbox shw"><b>${escH(d.title)}</b><pre>${escH(full)}</pre></div><div class="lkbox">${A("https://wa.me/?text="+E(full),"💬","WhatsApp")}${A("https://t.me/share/url?url="+E(d.url)+"&text="+E(d.text),"✈️","Telegram")}${A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url),"📘","Facebook")}${A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url),"𝕏","X")}${lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full),e:"✉️",t:"Email"})}${lkRow({h:"sms:?&body="+E(full),e:"📱",t:"SMS"})}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`).addEventListener("click",async e=>{const c=e.target.closest("[data-shc]");if(c){try{await navigator.clipboard.writeText(c.dataset.shc==="t"?full:d.url);$("shMsg").textContent="Copied."}catch(_){$("shMsg").textContent="Couldn’t copy — select the text above."}}})}
-/* a hadith: first what goes into the message. A weak grade, a doubt and the AI warning always stay in it (owner's drawing, 2026-12-26) */
-function shareHadith(t,go){const art=t.closest("article"),has=q=>!!(art&&art.querySelector(q)),sw=(k,l,s)=>`<label class="csr"><span>${l}${s?`<small>${s}</small>`:""}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`,shutAi=x=>x.closest("details.hdaid:not([open])"),
+/* the ONE share sheet: the picture and, under it, what goes with it. d = {title, text, url, pic (see share-picture.js), sw: html of switches, re: no => a new d for what is switched off} */
+const SH_CAP=1000;   /* WhatsApp and Telegram cut the words under a picture at 1,024 letters */
+function shCap(d){const u=d.url?"\n\n"+d.url:"";if((d.text+u).length<=SH_CAP)return d.text+u;
+  /* too long for the words under a picture: every grade and warning, then the translations that fit whole; the rest stands on the picture */
+  let t=d.title+u;for(const [k,h] of d.pic.b)if(h&&(k==="n"||k==="m"))t+="\n\n"+(k==="m"?"— ":"")+picPlain(h);
+  for(const [k,h] of d.pic.b)if(k==="e"||k==="u"){const x="\n\n"+picPlain(h);if((t+x).length<=SH_CAP-60)t+=x}
+  return t+"\n\n(The whole text is at the link.)"}
+function shareSheet(d){const E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" '),own=!!navigator.share,full=()=>d.text+(d.url?"\n\n"+d.url:""),
+    nm=i=>"quran-tajweed-reader"+(pic.length>1?"-"+(i+1):"")+".png",files=()=>pic?pic.map((b,i)=>new File([b],nm(i),{type:"image/png"})):[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
+  let pic=null,run=0,addr=[];
+  const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<div class="shgo"><button type="button" class="lkgo" data-shgo></button><button type="button" class="lksec" data-shc="x">Only the text</button></div>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
+    <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?"":`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
+  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();addr.forEach(a=>URL.revokeObjectURL(a))};
+  /* two buttons under the picture (owner, 2026-12-27); a phone that cannot send files has only the text to share, so one is enough */
+  const btn=t=>{if(go){go.innerHTML=icn("share",18)+" "+t;q('[data-shc="x"]').hidden=t==="Share the text"}};
+  const draw=async()=>{const me=++run;pic=null;q(".shw b").textContent=d.title;q(".shw pre").textContent=full();q("[data-shc=p]").hidden=true;
+    if(q("#shWeb"))q("#shWeb").innerHTML=A("https://wa.me/?text="+E(full()),"💬","WhatsApp")+A("https://t.me/share/url?url="+E(d.url||location.origin)+"&text="+E(d.text),"✈️","Telegram")+A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url||location.origin),"📘","Facebook")+A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url||location.origin),"𝕏","X")+lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full()),e:"✉️",t:"Email"})+lkRow({h:"sms:?&body="+E(full()),e:"📱",t:"SMS"});
+    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Picture and text":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
+    let b=null;try{b=await sharePic(d.pic)}catch(e){console.warn("share picture",e)}
+    if(me!==run||!el.isConnected)return;pic=b;ldOff(go);if(go)go.disabled=false;
+    if(!b){$("shPic").innerHTML=`<p class="small">The picture could not be made on this phone. The text can still be shared.</p>`;btn("Share the text");return}
+    addr.forEach(a=>URL.revokeObjectURL(a));addr=b.map(x=>URL.createObjectURL(x));const n=b.length;$("shPic").innerHTML=(n>1?`<div class="shmany" tabindex="0" aria-label="${n} pictures, swipe">`:"")+addr.map((a,i)=>`<img alt="${n>1?`Picture ${i+1} of ${n}`:"The picture"} that will be shared: ${escH(d.title)}" src="${a}">`).join("")+(n>1?`</div><p class="small">${n} pictures, because the text is long.${d.sw?" Switch a language off for fewer.":""}</p>`:"");q("[data-shc=p]").hidden=false;
+    if(can()){btn(n>1?"Pictures and text":"Picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
+  const send=async o=>{try{await navigator.share(o);shut()}catch(e){if(!e||e.name!=="AbortError")say("Your phone did not open its share menu. Copy the text, or save the picture.")}};
+  el.addEventListener("change",e=>{if(e.target.dataset.shk&&d.re){Object.assign(d,shReady(d.re(new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk)))));draw()}});
+  el.addEventListener("click",async e=>{const c=e.target.closest("[data-shc],[data-shgo]");if(!c)return;const k=c.dataset.shc,T={title:d.title,text:d.text,...(d.url?{url:d.url}:{})};
+    if(!k)return send(can()?{title:d.title,text:shCap(d),files:files()}:T);
+    if(k==="x")return send(T);
+    if(k==="p"){pic.forEach((b,i)=>setTimeout(()=>saveFile(b,nm(i)),i*300));say("Saved with your downloads.");return}
+    try{await navigator.clipboard.writeText(k==="t"?full():d.url||location.origin);say("Copied.")}catch(_){say("Couldn’t copy. Select the text above.")}});
+  draw();return el}
+/* a hadith: the switches say what goes into the message and the picture. A weak grade, a doubt and the AI warning always stay in both (owner's drawing, 2026-12-26) */
+function shareHadith(t,mk){const art=t.closest("article"),has=q=>!!(art&&art.querySelector(q)),sw=(k,l,s)=>`<label class="csr"><span>${l}${s?`<small>${s}</small>`:""}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`,shutAi=x=>x.closest("details.hdaid:not([open])"),
     tr=l=>art&&[...art.querySelectorAll(`.hdtr[data-tl="${l}"]`)].some(x=>!shutAi(x));
-  const el=csOpen("Share "+hLabel(...t.dataset.hshare.split("|"),art&&art.dataset.an),csBox("",has(".hdar")?sw("ar","Arabic"):"",tr("en")?sw("en","English"):"",tr("ur")?sw("ur","Urdu"):"",sw("gr","The gradings","As fetched: please check them"))+`<p class="small">A weak grade, a doubt or an AI translation is always written in the shared text.</p><button type="button" class="lkgo lkfull" data-shgo>${icn("share",18)} Share</button>`);
-  el.classList.add("ask");el.querySelector("[data-shgo]").onclick=()=>{const no=new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk));el.remove();go(no)}}
+  shareIt({...mk(new Set()),re:mk,sw:csBox("",has(".hdar")?sw("ar","Arabic"):"",tr("en")?sw("en","English"):"",tr("ur")?sw("ur","Urdu"):"",sw("gr","The gradings","As fetched: please check them"))+`<p class="small">A weak grade, a doubt or an AI translation is always written, on the picture and in the text.</p>`})}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
-  return shareIt({title:"Quran "+ref,text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
-async function shareIt(d){d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");
-  if(navigator.share){try{await navigator.share({title:d.title,text:d.text,url:d.url});return}catch(e){if(e&&e.name==="AbortError")return}}
-  shareSheet(d)}
+  return shareIt({title:"Quran "+ref,pic:{k:"QURAN",t:ref,b:[[SCRIPT==="ipk"&&IPK[SUR]?"i":"q",arHTML(i)],[LANG==="ur"?"u":"e",escH(tr)],["m",escH(tr?trText(i)[1]||"":"")]]},text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
+/* everything that is shared comes through here; without pic the picture is made from the title and the text */
+function shReady(d){if(!d.pic)d.pic={t:d.title,b:picText(d.text.trim().startsWith(d.title)?d.text.trim().slice(d.title.length).replace(/^[\s—:,-]+/,""):d.text)};d.pic.h=d.url||location.origin;d.text=d.text.trim()+(d.app?"":"\n\n— via Quran Tajweed Reader");return d}
+function shareIt(d){shareSheet(shReady(d))}
 const shUrl=h=>location.origin+"/"+h;
 document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#shareB,[data-dshare],[data-hshare]");if(!t)return;e.preventDefault();e.stopPropagation();
   if(t.id==="shareApp")return shareIt({app:1,title:"Quran Tajweed Reader",text:"Quran Tajweed Reader — read the whole Quran with colour-coded tajweed and your favourite qari, check your recitation from memory, authentic hadith and duʿāʾ with references, prayer times, masjids near you, Ḥajj & Ramaḍān guides and a zakat calculator. Free, no ads, works offline.",url:location.origin+"/"});
   if(t.id==="shareB")return shareAyah(cur);
   if(t.dataset.dshare){const k=t.dataset.dshare;
     if(k.startsWith("q:")){const q=DQ[k.slice(2)]||{};
-      (async()=>{const parts=[];for(const [s,a] of (q.q||[])){let T=TEXTS[s];
-          if(!T){try{const r=await Promise.race([fetch("data/surahs/"+s+".json"),new Promise((_,j)=>setTimeout(j,3000))]);T=(await r.json()).texts}catch(_){}}
-          const nm="Quran, "+SURAHS[s-1][1]+(a?" "+s+":"+a:"");
-          if(T&&a&&T[a-1])parts.push(T[a-1].ar+" ﴿"+toAr(a)+"﴾\n— "+nm);else if(T&&!a&&T.length<=11)parts.push(T.map((x,i)=>x.ar+" ﴿"+toAr(i+1)+"﴾").join(" ")+"\n— "+nm);else parts.push(nm)}
-        shareIt({title:q.t||"Duʿāʾ",text:`${q.t||""}\n\n${parts.join("\n\n")}\n\n${q.ref||""}`,url:shUrl("#dua-"+k)})})();return}
+      /* every āyah of a range [sūrah, from, to]; no numbers = a whole short sūrah */
+      (async()=>{const parts=[],B=[];for(const [s,a,z] of (q.q||[])){let ok=!!TEXTS[s];
+          if(!ok)try{await Promise.race([loadSurah(s),new Promise((_,j)=>setTimeout(j,4000))]);ok=!!TEXTS[s]}catch(_){}
+          const from=a||1,to=ok?(a?z||a:TEXTS[s].length):0,nm="Quran, "+SURAHS[s-1][1]+(a?` ${s}:${a}${z>a?"–"+z:""}`:""),N=ok&&(a||to<=11)?Array.from({length:to-from+1},(_,i)=>from+i):[],end=i=>" ﴿"+toAr(i)+"﴾",en=N.map(i=>(TR.en[s]||[])[i-1]||TEXTS[s][i-1].en||"").join(" ").trim();
+          if(N.length){B.push(["q",N.map(i=>ayCol(s,i)+end(i)).join(" ")],["e",escH(en)]);parts.push(N.map(i=>TEXTS[s][i-1].ar+end(i)).join(" ")+(en?"\n\n"+en:"")+"\n— "+nm)}else parts.push(nm);
+          B.push(["m",escH(nm)])}
+        const ti=q.title||q.t||"Duʿāʾ",rf=/^Qurʾān [\d:–, ]+$/.test(q.ref||"")?"":q.ref||"";
+        shareIt({title:ti,pic:{k:"DUʿĀʾ FROM THE QURAN",t:ti,b:[...B,["m",escH(rf)]]},text:`${ti}\n\n${parts.join("\n\n")}\n\n${rf}`,url:shUrl("#dua-"+k)})})();return}
     const x=nzd()[k]||{};let ti="";try{ti=dTitle(k)}catch(_){}
-    return shareIt({title:ti||"Duʿāʾ",text:`${ti}\n\n${x.ar||""}\n\n${(typeof NZ_EN!=="undefined"&&NZ_EN[k])||x.en||""}\n— ${x.ref||""}`,url:shUrl("#dua-"+k)})}
+    const en=(typeof NZ_EN!=="undefined"&&NZ_EN[k])||x.en||"";
+    return shareIt({title:ti||"Duʿāʾ",pic:{k:"DUʿĀʾ",t:ti,b:[["a",escH(x.ar||"")],["e",escH(en)],["m",escH(x.ref||"")]]},text:`${ti}\n\n${x.ar||""}\n\n${en}\n— ${x.ref||""}`,url:shUrl("#dua-"+k)})}
   if(t.dataset.hshare)shareHadith(t,no=>{const [b,n]=t.dataset.hshare.split("|"),art=t.closest("article"),ar=!no.has("ar")&&art&&art.querySelector(".hdar"),shut=x=>!!x.closest("details.hdaid:not([open])")   /* AI translations are shared only if the reader opened them */,
       L=x=>x.dataset.tl==="ur"?"Urdu":"English",all=art?[...art.querySelectorAll(".hdtr")].filter(x=>!shut(x)&&!no.has(x.dataset.tl)):[],aiL=all.filter(x=>x.dataset.ai).map(L),apiN=all.filter(x=>!x.dataset.ai).length,
       wAi=aiL.length>1?"🤖 Warning: both translations below (marked 🤖) were written by AI from the Arabic only; no scholar has checked them. Please verify them before relying on them.":"🤖 Warning: the "+aiL[0]+" translation below (marked 🤖) was written by AI from the Arabic only; no scholar has checked it. Please verify it before relying on it.",
@@ -32,5 +64,5 @@ document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#share
       aiShut=art?[...art.querySelectorAll("details.hdaid:not([open])")].map(d=>d.dataset.ail==="ur"?"Urdu":"English"):[],shutNote=aiShut.length?"(An AI-written "+aiShut.join(" and ")+" translation is available for this hadith in Quran Tajweed Reader but is not included in this message.)":"",
       nts=art?[...art.querySelectorAll(".hdwarn,.hdai")].filter(x=>!shut(x)&&x!==art.querySelector("p.hdsn"))   /* the first p.hdsn is already in grNote (snw) */.map(x=>x.textContent.trim()).filter(x=>x&&!x.startsWith("🤖")).join("\n"):"",
       grs=art?[...art.querySelectorAll(".hdgr span")].map(x=>x.textContent.trim()).filter(Boolean):[],snw=art&&art.querySelector("p.hdsn")?art.querySelector("p.hdsn").textContent.trim():"",grNote=grs.length?"🏷️ Gradings as fetched from hadith-api (Fawaz Ahmed's open dataset) — please verify: "+grs.join(" · ")+(snw?"\n"+snw:""):snw?"🏷️ "+snw:(b==="bukhari"||(b==="muslim"&&+n>92))?"🏷️ Ṣaḥīḥ — in "+HB_LABEL[b]+", accepted by the scholars of hadith (scholars' ruling"+(b==="bukhari"?", except its unconnected muʿallaq reports, which are judged one by one":"")+"). Source: the app's note on this collection — there is no individual grade, and it is NOT a grade fetched from hadith-api. Please verify on Dorar or sunnah.com if in doubt.":(art&&art.querySelector(".djt.dj-no")&&/Not graded/.test(art.querySelector(".djt.dj-no").textContent))?"🏷️ Not graded in hadith-api.":"",ref=hLabel(b,n,art&&art.dataset.an),keepG=!no.has("gr")||!!snw||!!nts||/da.?if|weak|munkar|mawdu|shadh|shaz|not graded|differ/i.test(grNote);
-    return shareIt({title:ref,text:`${ar?ar.textContent:""}\n\n${trs}${shutNote?"\n\n"+shutNote:""}${grNote&&keepG?"\n\n"+grNote:""}${nts?"\n\n"+nts:""}\n— ${ref}`,url:shUrl("#hadith-"+b+"-"+n)})})
+    return {title:ref,pic:{k:"HADITH",t:ref,b:[["a",ar?escH(ar.textContent):""],...all.map(x=>[x.dataset.tl==="ur"?"u":"e",(x.dataset.ai?"🤖 ":"")+escH(x.textContent)]),["n",escH([aiL.length?wAi:"",apiN?wApi:"",grNote&&keepG?grNote:"",nts].filter(Boolean).join("\n").replace(/translation(s?) below/g,"translation$1"))]]},text:`${ar?ar.textContent:""}\n\n${trs}${shutNote?"\n\n"+shutNote:""}${grNote&&keepG?"\n\n"+grNote:""}${nts?"\n\n"+nts:""}\n— ${ref}`,url:shUrl("#hadith-"+b+"-"+n)}})
 },true);

@@ -64,7 +64,7 @@ function nzSettings(){const P=nzPlace(),S=nzSet(),tz=P?P.tz:nzTZ(),auto=!S.metho
    <p class="small">“Auto” is the method the Muslims and the Ahl-e-Hadees masājid of your time zone normally use. It changes by itself when you travel or pick another city.</p>
    ${csBox("",csRow("The night ends at",csGrp("nzn",[["fajr","Fajr"],["sunrise","Sunrise"]],S.night==="sunrise"?"sunrise":"fajr"),"For midnight and the thirds of the night"))}
    <p class="lklab">Match your masjid</p><ul class="lkbox nzadj">${NZ_NAMES.map(([k,en])=>`<li><span><b>${en}</b><small>Minutes earlier or later</small></span><span class="owc"><button type="button" data-nza="-1" data-k="${k}" aria-label="${en}: one minute earlier">−</button><input type="number" step="1" min="-30" max="30" data-nzadj="${k}" value="${+(S.adj||{})[k]||0}" aria-label="${en}: minutes"><button type="button" data-nza="1" data-k="${k}" aria-label="${en}: one minute later">＋</button></span></li>`).join("")}</ul>
-   <p class="lklab">Hijri date</p>${hjAdjHTML("nzHj")}`);
+   <p class="lklab">Hijri date</p>${hjAdjHTML("nzHj")}<p class="lklab">Counting</p>${cntRow()}`);
   const redo=()=>{if($("nzBody"))renderNamaz()},put=(k,v)=>{nzPut("adj",{...nzSet().adj,[k]:Math.max(-30,Math.min(30,+v||0))});redo()};
   csBind(el,{own:{nzn:v=>{nzPut("night",v);redo()}}});
   el.querySelector("[data-nzpl]").onclick=()=>placeSheet(redo);
