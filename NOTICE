@@ -54,3 +54,7 @@ sources' terms.
 
 Adhan recordings (optional reminder sound; fetched on the user's request from Wikimedia Commons,
 not bundled, shown unchanged): Call to prayer — Aaqib Azeez - Atcovi, CC0; Prophet’s Mosque, Madīnah — ejaz215 - ejaz215 (via Freesound), CC BY 3.0; Adhan — Jarih - Jarih, CC BY-SA 3.0; Call to prayer — Isaacayodele32 - Isaacayodele32, CC BY-SA 4.0.
+
+Test recordings (tests/checker-accuracy/clips, not part of the app): QDAT bench by obadx (Apache-2.0,
+https://huggingface.co/datasets/obadx/qdat_bench) and the Quranic Audio Dataset, (c) 2024 its authors
+(CC BY 4.0, https://huggingface.co/datasets/RetaSy/quranic_audio_dataset); packed as FLAC, otherwise unchanged.

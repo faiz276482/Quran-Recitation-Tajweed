@@ -28,6 +28,8 @@ A free, ad-free web app (PWA) for reading the whole Quran with colour-coded tajw
 
 The app follows the Ahl-e-Hadith (Salafi) approach: every statement cites an āyah, a hadith (with its gradings), or is labelled as a scholars’ ruling. Quran, hadith and duʿāʾ Arabic is copied by program from the source data — never typed by hand.
 
+What comes next: [ROADMAP.md](ROADMAP.md).
+
 ## Repository layout
 
 ```

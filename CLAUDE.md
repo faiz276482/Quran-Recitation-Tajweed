@@ -187,7 +187,7 @@ Tests: `t119` (every loading sign, with requests that never answer), `t120` (all
 - **🎓 What the scholars say** (`src/js/search/scholars.js`; owner, 2026-12-25): `data-sch="card"` or the typed words → `schOpen`; sites in `SCH`, **only Salafi / Ahl-e-Hadith scholars** (islamqa.org is Ḥanafī, islamqa.info is not). Test: `t130`. Tests of the two above: `t128`.
 - **Buttons, one look** (owner, 2026-12-25; end of `css/khatm.css`): action = pill, main action = green, icon = circle, text-only `.bm` = small extras.
 - **Netlify's badge** (owner, 2026-12-25): `css/netlify-badge.css` + `nlBadge()` make room for it only on `*.netlify.app` (`html.nl`, `--nl`). Anything new fixed to the bottom needs a line there. With an own domain it switches itself off. Test: `t131`.
-- **Later:** `review/later.md` holds what the owner asked for but postponed.
+- **Roadmap (owner, 2026-12-27):** `ROADMAP.md` (public) is the ONE list of what is planned, open or only an idea. Add what he postpones, take out what went live, move an idea to Planned only on his yes; no names or private details in it. Planner step 2 is its own PR.
 - **Recitation checker:** inline workers `js-worker` / `js-hear`; `MODELS` (std int8 / high fp32), `chkQ()`,
   `micOpts()` (raw mic by default), `mkResampler()`; hifz practice `HZ`, `hzStart/hzStop`, mode switch `.mswitch`; a recording stops at 10 āyāt / ~60 words, then
   `hzAskContinue` offers to carry on (`HZ.next` remembers the next āyah).

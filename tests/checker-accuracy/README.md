@@ -1,0 +1,38 @@
+# How good is the recitation checker? (special test)
+
+Real recordings through the app's own checker. **Never part of the regression suite and never run by itself** (owner, 2026-12-27): it needs internet, about 80 MB and about 10 minutes.
+When the checker itself is changed (`src/workers/`, its model, how a recording is prepared or sent), **offer** it to the owner and run it when he says yes.
+
+```sh
+sh scripts/build.sh && python3 tests/checker-accuracy/run.py     # compare with expected.json and print the accuracy
+```
+Other ways to run it (some sets, Strict off, High, an older commit, `--save`): the top of `run.py`. `--save` only after the owner has accepted the new results.
+
+## What is in it (`set.json`, 495 recordings)
+
+| Set | What | Where the sound is |
+|---|---|---|
+| `qari-alafasy`, `qari-husary`, `qari-qahtani` | the same 36 āyāt by three qaris; the model never heard al-Qaḥṭānī in training | EveryAyah.com, downloaded when the test runs and compared by fingerprint (sha256). Not kept here: nobody gave leave to publish them again |
+| `qdat` | 159 learners, the end of 5:109; people wrote down what each one said (`people`), `right` = the verdict on each word from that | `clips/` |
+| `readers-correct`, `readers-in_correct` | 70 + 70 ordinary readers whose recording people judged right / not right as a whole | `clips/` |
+| `drop`, `swap` | planted mistakes: in a qari's āyah one word is cut out, or replaced by another word of his | made from the qari files at the run (`cut`, `by_cut` = samples) |
+
+`expected.json` = for each word 1 right, 2 unsure, 0 wrong, and the sounds the checker heard (Strict, Standard, two passes; `qdat` is judged the way “Practise this word” does it, in one pass).
+
+## Results, 2026-12-27 (v15.0.0; the version before PR 49 gives the same, sound for sound)
+
+| | Strict | Strict off |
+|---|---|---|
+| al-ʿAfāsī / al-Ḥuṣarī / al-Qaḥṭānī: words right | 97.5 % / 98.0 % / 87.8 % (High: 89.0 % for al-Qaḥṭānī) | – |
+| Planted mistakes marked on the exact word | 85 of 88 (2 beside it, 1 missed) | – |
+| Learners: same verdict as people | 83 % | 86 % |
+| … their mistakes found / right words marked wrong | 57 % / 14 % | 51 % / 10 % |
+| Readers judged right: words marked wrong | 51 % | 37 % |
+
+People's whole-recording “right” lets small tajweed slips pass, so the last row is not all false alarms.
+
+## Credits
+
+`clips/` are unchanged copies (only packed as FLAC, new file names, no personal details) from:
+[QDAT bench](https://huggingface.co/datasets/obadx/qdat_bench) (obadx, Apache-2.0) and
+[Quranic Audio Dataset](https://huggingface.co/datasets/RetaSy/quranic_audio_dataset) (its authors, 2024, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

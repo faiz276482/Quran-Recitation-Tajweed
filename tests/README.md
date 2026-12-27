@@ -17,6 +17,8 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 
 `CHROME_EXE=/path/to/chrome-headless-shell` uses a specific browser. Viewport is 390×844 (phone). Screenshots go to the OS temp folder.
 
+`checker-accuracy/` is a special test with real recordings: **not run by any of these**; offer it when the checker changes (its README).
+
 ## Rules
 
 - Each script prints `PASS …` / `FAIL …` and an `errors [...]` line (page errors must be empty). `run_all.py` fails on any `FAIL`, non-zero exit or timeout.
