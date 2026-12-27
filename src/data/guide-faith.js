@@ -23,7 +23,7 @@ const FAITH=[
           "A dog licked the bowl", "A cat drank from it", "Dirt under your shoes", "Leather"
         ],
         "pts": [
-          "“Water is pure and nothing makes it impure” (Abū Dāwūd 67 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī). If an impurity changes its taste, colour or smell, it is not pure any more (scholars’ ruling).",
+          "“Water is pure and nothing makes it impure” (Abū Dāwūd 67 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī). If an impurity changes its taste, colour or smell, it is not pure any more: [[all scholars agree, says Ibn al-Mundhir|https://en.tohed.com/threads/6312/]].",
           "“Its water is pure, and what dies in it is lawful” (Abū Dāwūd 83 — ṣaḥīḥ).",
           "Do not urinate in still water and then wash in it (al-Bukhārī 239).",
           "Pour water over the spot. That is what the Prophet ﷺ told them to do when a man urinated in the masjid (al-Bukhārī 220).",
@@ -51,9 +51,9 @@ const FAITH=[
         "pts": [
           "Before you go into the toilet, say Bismillāh: it is a screen from the jinn (at-Tirmidhī 606 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). Then the duʿāʾ for entering (al-Bukhārī 142).",
           "When you come out, say “Ghufrānak”: I ask You for forgiveness (Abū Dāwūd 30 — ṣaḥīḥ).",
-          "When you relieve yourself in the open, do not face the qiblah and do not turn your back to it (al-Bukhārī 144). Ibn ʿUmar once saw the Prophet ﷺ facing Jerusalem on a house roof (al-Bukhārī 145); so many scholars allow it inside a building.",
+          "When you relieve yourself in the open, do not face the qiblah and do not turn your back to it (al-Bukhārī 144). Ibn ʿUmar once saw the Prophet ﷺ facing Jerusalem on a house roof (al-Bukhārī 145). So al-Bukhārī wrote over this chapter: except behind a building or a wall.",
           "Clean your private parts with the left hand. Do not touch or clean them with the right (al-Bukhārī 153).",
-          "Afterwards the Prophet ﷺ cleaned himself with water (al-Bukhārī 150). If you use stones: not fewer than three, and no dung or bone (Muslim 262). Toilet paper takes the place of stones (scholars’ ruling).",
+          "Afterwards the Prophet ﷺ cleaned himself with water (al-Bukhārī 150). If you use stones: not fewer than three, and no dung or bone (Muslim 262). Toilet paper alone: only when you need it ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/9649/]]).",
           "Keep urine off your body and clothes. Two people were being punished in their graves; one of them did not guard himself from it (al-Bukhārī 216).",
           "Do not relieve yourself where people walk, or in the shade where they rest: both make people curse (Muslim 269).",
           "Do not greet someone who is relieving himself, and do not answer a greeting there. A man greeted the Prophet ﷺ while he was urinating; he did not answer (Muslim 370)."
@@ -93,7 +93,7 @@ const FAITH=[
           "8. Feet, three times", "9. The duʿāʾ after it"
         ],
         "pts": [
-          "Deeds are by intentions (al-Bukhārī 1). The intention is in the heart; you say nothing for it (scholars’ ruling).",
+          "Deeds are by intentions (al-Bukhārī 1). The intention is in the heart. To say it aloud is a bidʿah ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/10881/]]).",
           "“There is no wuḍūʾ for the one who does not mention Allah’s name over it” (Abū Dāwūd 101 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
           "Wash both hands up to the wrists (al-Bukhārī 159). Go between the fingers (at-Tirmidhī 38 — ṣaḥīḥ).",
           "Rinse the mouth, draw water into the nose and blow it out (al-Bukhārī 164). Do it well, but not when you fast (Abū Dāwūd 142 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
@@ -119,12 +119,12 @@ const FAITH=[
         ],
         "pts": [
           "The Prophet ﷺ washed each part once (al-Bukhārī 157), twice (al-Bukhārī 158) and three times (al-Bukhārī 159). More than three is wrong (Abū Dāwūd 135 — ḥasan).",
-          "A man left a spot as big as a nail dry on his foot. The Prophet ﷺ said: go back and make your wuḍūʾ well (Muslim 243). So take off nail polish and anything that keeps water away (scholars’ ruling).",
+          "A man left a spot as big as a nail dry on his foot. The Prophet ﷺ said: go back and make your wuḍūʾ well (Muslim 243). So take off nail polish and anything that keeps water away ([[Shaykh Mubashir Aḥmad Rabbānī|https://en.tohed.com/wudu-with-nail-polish/]]).",
           "“Woe to the heels from the Fire”: wash them fully (al-Bukhārī 165).",
           "One mudd, about two full hands, was enough for his wuḍūʾ ﷺ (al-Bukhārī 201).",
           "The sins of eyes, hands and feet leave with the water (Muslim 244).",
           "Good wuḍūʾ when it is hard, many steps to the masjid and waiting for the next prayer raise your rank (Muslim 251).",
-          "Have wuḍūʾ to touch it. From memory you may recite without (scholars’ ruling — IslamQA 10672)."
+          "Have wuḍūʾ when you hold the Muṣḥaf. From memory you may recite without ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://islamicurdubooks.com/artical_detail.php?wzid=1276]]; Ibn Bāz — IslamQA 10672)."
         ],
         "ev": [],
         "links": []
@@ -145,10 +145,10 @@ const FAITH=[
           "“Whoever sleeps should make wuḍūʾ” (Abū Dāwūd 203 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). The Prophet ﷺ named sleep together with urine and stool (at-Tirmidhī 96 — ḥasan). Dozing while sitting did not break the Companions’ wuḍūʾ (Muslim 376).",
           "Who faints or loses his mind makes wuḍūʾ again, as after deep sleep (scholars’ ruling — IslamQA 14321).",
           "Make wuḍūʾ after eating camel meat; after mutton it is your choice (Muslim 360).",
-          "“Whoever touches his private part should make wuḍūʾ” (Abū Dāwūd 181 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī). Another hadith says: it is only a part of you (Abū Dāwūd 182 — ṣaḥīḥ). Scholars differ; wuḍūʾ is the safer way.",
-          "The Prophet ﷺ kissed one of his wives and prayed without a new wuḍūʾ (an-Nasāʾī 170 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). It breaks only if something comes out (scholars’ ruling — IslamQA 14321).",
+          "“Whoever touches his private part should make wuḍūʾ” (Abū Dāwūd 181 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī). That is when nothing is between ([[the view of the Ahl-e-Hadith|https://en.tohed.com/threads/4917/]]). Another hadith says: it is only a part of you (Abū Dāwūd 182 — ṣaḥīḥ).",
+          "The Prophet ﷺ kissed one of his wives and prayed without a new wuḍūʾ (an-Nasāʾī 170 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). It breaks only if something comes out ([[Shaykh Ibn ʿUthaymīn|https://en.tohed.com/threads/8304/]]).",
           "If you only think that wind came out, do not leave the prayer until you hear a sound or notice a smell (al-Bukhārī 137).",
-          "Drops or wind that do not stop: make wuḍūʾ after each prayer time begins and pray (scholars’ ruling — IslamQA 39494). The Prophet ﷺ told a woman with constant bleeding: wuḍūʾ for every prayer (al-Bukhārī 228)."
+          "Drops or wind that do not stop: make wuḍūʾ for each prayer and pray ([[Shaykh Mubashir Aḥmad Rabbānī|https://en.tohed.com/threads/571/]]). The Prophet ﷺ told a woman with constant bleeding: wuḍūʾ for every prayer (al-Bukhārī 228)."
         ],
         "ev": [],
         "links": []
@@ -165,12 +165,12 @@ const FAITH=[
         "pts": [
           "You may wipe only if you put the socks on after wuḍūʾ. When a Companion wanted to take them off for him, the Prophet ﷺ said: leave them, I put them on when my feet were clean (al-Bukhārī 206).",
           "You may wipe for one day and night at home, three days and nights on a journey (Muslim 276).",
-          "The time runs from the first time you wipe (scholars’ ruling — IslamQA 9640).",
+          "The time runs from the first time you wipe after wuḍūʾ was broken ([[Shaykh Ibn ʿUthaymīn|https://en.tohed.com/threads/6059/]]).",
           "Pass your wet hand over the top of the sock, not under it (Abū Dāwūd 162 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "The socks must come off when ghusl is due (at-Tirmidhī 96 — ḥasan).",
           "The Prophet ﷺ wiped over his stockings and shoes (Abū Dāwūd 159 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "The Prophet ﷺ also wiped over his turban (al-Bukhārī 205).",
-          "Wash what is healthy and wipe over the bandage (scholars’ ruling — IslamQA 69796)."
+          "Wash what is around it and wipe over the bandage: [[the words of Ibn ʿUmar, ṣaḥīḥ per al-Bayhaqī|https://en.tohed.com/threads/6062/]] (not in this app’s hadith data)."
         ],
         "ev": [],
         "links": []
@@ -187,7 +187,7 @@ const FAITH=[
         "pts": [
           "After intercourse ghusl is due (al-Bukhārī 291), even if nothing came out (Muslim 348).",
           "After a wet dream ghusl is due, for a man and for a woman, if there is fluid (al-Bukhārī 282). A dream without a trace needs none (same hadith).",
-          "When the bleeding has ended, she bathes and prays (al-Bukhārī 320). The same after childbirth bleeding (scholars’ ruling).",
+          "When the bleeding has ended, she bathes and prays (al-Bukhārī 320). The same after childbirth bleeding ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/2088/]]).",
           "The Prophet ﷺ told Qays to bathe with water and sidr (Abū Dāwūd 355 — ṣaḥīḥ).",
           "Whoever comes to Jumuʿah should bathe (al-Bukhārī 877). See [[Jumuʿah|prayers/jumuah]].",
           "The living wash him (al-Bukhārī 1253). See [[Washing the body|janazah/wash]]."
@@ -209,7 +209,7 @@ const FAITH=[
           "Wash both hands, then the private parts with the left hand (al-Bukhārī 257).",
           "Make the same wuḍūʾ as for the prayer (al-Bukhārī 248). You may leave the feet for the end (al-Bukhārī 249).",
           "Wet the roots of the hair with your fingers, then pour water over the head three times (al-Bukhārī 248).",
-          "Pour water over all of it (al-Bukhārī 248). No spot may stay dry (scholars’ ruling).",
+          "Pour water over the whole body, so that it reaches every part (al-Bukhārī 248).",
           "A woman with tight braids does not have to open them after intercourse: three handfuls on the head are enough (Muslim 330).",
           "After the bath she wipes the places of blood with something scented with musk (al-Bukhārī 314).",
           "One ṣāʿ up to five mudd, about four to five double handfuls, was enough for the Prophet ﷺ (al-Bukhārī 201)."
@@ -275,7 +275,7 @@ const FAITH=[
           "In her period everything is lawful for the couple except intercourse (Muslim 302; al-Baqarah 2:222). After the bleeding has ended and she has bathed, that is lawful again (al-Baqarah 2:222).",
           "If they had intercourse in her period, he repents and gives one dīnār or half a dīnār in charity (Abū Dāwūd 264 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "ʿĀʾishah combed his hair ﷺ in her period (al-Bukhārī 295), and he recited the Qurʾān leaning on her lap (al-Bukhārī 297).",
-          "Scholars differ. Many forbid it; Mālik and Ibn Taymiyyah allow it, and IslamQA 2564 finds their proof stronger. She does not touch the Muṣḥaf itself (scholars’ ruling — IslamQA 2564).",
+          "She may recite from memory: no ṣaḥīḥ hadith forbids it. She does not touch the Muṣḥaf itself ([[the ruling and its proof|https://en.tohed.com/threads/7272/]]; the same in IslamQA 2564).",
           "Yellow or brown fluid counts for nothing once she is clean (Abū Dāwūd 307 — ṣaḥīḥ)."
         ],
         "ev": ["q:pu_222"],
@@ -293,7 +293,7 @@ const FAITH=[
           "Wuḍūʾ for every prayer", "Joining prayers makes it easier", "She may still worship"
         ],
         "pts": [
-          "After childbirth women waited up to forty days without praying (Abū Dāwūd 311 — ḥasan). If it ends earlier, she bathes and prays (scholars’ ruling). Others said up to sixty days (Mālik, ash-Shāfiʿī — IslamQA 10488).",
+          "After childbirth women waited up to forty days without praying (Abū Dāwūd 311 — ḥasan). If it ends earlier, she bathes and prays. Bleeding after forty days no longer counts as this ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/2088/]]).",
           "Bleeding that does not stop is from a vein; it is not menstruation. She leaves the prayer only for the days of her period, then bathes and prays (al-Bukhārī 306).",
           "The blood of the period is dark and is recognised (Abū Dāwūd 286 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "The Prophet ﷺ told a woman whose bleeding did not stop to make wuḍūʾ for every prayer (al-Bukhārī 228).",
@@ -578,7 +578,7 @@ const FAITH=[
         "pts": [
           "If you wronged someone, settle it before a day when there is no money, only good deeds and bad deeds (al-Bukhārī 2449).",
           "The bankrupt one comes on that Day with prayer and fasting, but he insulted, stole and hit people; his good deeds are given to them (Muslim 2581).",
-          "Give what you took back to the owner, or to his heirs (scholars’ ruling).",
+          "Give what you took back to its owner; on that Day it is paid with your good deeds (al-Bukhārī 2449).",
           "If you cannot find the owner, ask a scholar what to do with it."
         ],
         "ev": [],

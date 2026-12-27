@@ -10,7 +10,8 @@ const RELEASES=[
   "▶ While the Quran plays, only the player stays at the bottom, and the words being read always stay in sight. ■ brings the other buttons back.",
   "Fixed: the phone kept showing the player in its notifications after the recitation had ended. Its clock now runs, and you can drag its bar.",
   "Tags: a section that got something says UPDATED, and the new thing inside it says NEW, until you open it.",
-  "Every hadith in them is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Find them in All Islamic guides."]},
+  "Every hadith in them is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Find them in All Islamic guides.",
+  "Rulings now name the scholar, Ahl-e-Hadith scholars first; tap a name to read his answer. Corrected in the older guides: a woman's shroud is three cloths, three ṭalāqs at once count as one, ʿaqīqah on the seventh day, a girl's head is shaved too, and the adhān in a baby's ear is not proven."]},
  {v:"15.0.0",d:"2026-12-26",pr:51,t:"📚 Guides as cards, and four new guides",up:{"#dua-s-guides":["#dua-s-virasat","#dua-s-janazah","#dua-s-nikah","#dua-s-newborn"]},i:[
   "Every guide now opens as cards: chapter, then its topics, then one swipe card for each. Prefer the old list? Tap List at the top. The app remembers your choice.",
   "The app remembers where you stopped, and marks what you have read.",

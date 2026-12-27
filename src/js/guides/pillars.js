@@ -1,6 +1,7 @@
 /* the numbered cards of every guide page (Pillars, Ḥajj, Ramaḍān, Prayers, Bidʿah, Shirk, Give). id = the DSEC section its evidence belongs to */
 /* [[words|guide/section]] in a guide's text = a link to that section */
-const pilTx=x=>escH(x).replace(/\[\[([^|\]]+)\|([a-z0-9]+\/[a-z0-9]+)\]\]/g,(m,t,h)=>`<a class="seclink" href="#dua-s-${h}">${t}</a>`);
+/* [[words|guide/section]] = a place in the guides, [[words|https://…]] = the page of the scholar whose ruling it is */
+const pilTx=x=>escH(x).replace(/\[\[([^|\]]+)\|(https:[^\]\s]+)\]\]/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).replace(/\[\[([^|\]]+)\|([a-z0-9]+\/[a-z0-9]+)\]\]/g,(m,t,h)=>`<a class="seclink" href="#dua-s-${h}">${t}</a>`);
 const pilCards=L=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
      <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p>
      ${p.steps&&p.steps.length?`<h3>Step by step</h3><ol class="pilsteps">${p.steps.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ol>`:""}

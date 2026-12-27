@@ -10,6 +10,7 @@ OUT=_os.path.join(ROOT,'site'); U='https://quran-recitation-tajweed.netlify.app'
 s=source.read(); base=open(OUT+'/index.html').read()
 esc=lambda t:html.escape(str(t),quote=True)
 def strip(t): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',str(t))).strip()
+BR=re.compile(r'\[\[([^|\]]+)\|[^\]]*\]\]')   # [[words|where]] in guide texts: the words alone
 def trplain(t): return re.sub(r'\{[a-z]+:([^}]*)\}',r'\1',t or '')
 D=json.loads(re.search(r'<script type="application/json" id="nz-adhkar">(.*?)</script>',s,re.S).group(1))
 subprocess.run([sys.executable,_os.path.join(ROOT,'scripts','extract.py')],check=True,capture_output=True)
@@ -38,7 +39,7 @@ def guide_html(Gd):
         h+=f'<section><h2>{esc(x["t"])}</h2>'+(f'<p>{esc(x["what"])}</p>' if x.get('what') else '')
         if x.get('orgs'): h+='<ul>'+''.join(f'<li><a href="{esc(u)}">{esc(n)}</a> — {esc(d)}</li>' for n,d,u in x['orgs'])+'</ul>'
         if x.get('steps'): h+='<ol>'+''.join(f'<li>{esc(t)}</li>' for t in x['steps'])+'</ol>'
-        if x.get('pts'): h+='<ul>'+''.join('<li>'+(f'<b>{esc(x["titles"][i])}</b> — ' if x.get('titles') else '')+f'{esc(t)}</li>' for i,t in enumerate(x['pts']))+'</ul>'
+        if x.get('pts'): h+='<ul>'+''.join('<li>'+(f'<b>{esc(x["titles"][i])}</b> — ' if x.get('titles') else '')+f'{esc(BR.sub(r'\1',t))}</li>' for i,t in enumerate(x['pts']))+'</ul>'
         h+=''.join(card(k) for k in x.get('ev',[]))+'</section>'
     return h
 P=[]  # (path, hash, title, description, body_html, crumbs)

@@ -208,7 +208,7 @@ const FAMILY=[
         "titles": ["For a man", "For a woman", "One cloth is enough", "Who pays"],
         "pts": [
           "The Prophet ﷺ was shrouded in three white cotton cloths, without a shirt or a turban (al-Bukhārī 1264).",
-          "Five cloths are recommended: a waist-wrapper, a shirt, a head-cover and two wrappers (scholars’ ruling — IslamQA 98189).",
+          "Three cloths, the same as for a man: the hadith of five cloths for a woman is weak (Abū Dāwūd 3157 — ḍaʿīf). [[Al-Albānī allowed no more than three|https://en.tohed.com/threads/5501/]].",
           "One cloth that covers the whole body is enough for a man or a woman (scholars’ ruling — IslamQA 98409).",
           "It comes from what he left, before his debts. If he left nothing, from the one who had to support him (scholars’ ruling — IslamQA 44039)."
         ],
@@ -226,8 +226,8 @@ const FAMILY=[
         "pts": [
           "The Prophet ﷺ lined them up and made four takbīrs (al-Bukhārī 1333). Step by step: [[The funeral prayer|prayers/janazah]].",
           "The Prophet ﷺ prayed at the grave of the one who used to sweep the masjid, when he learnt of the death later (Muslim 956).",
-          "The Prophet ﷺ prayed for the Negus, who had died in another land (Muslim 953). Scholars differ whether this is for everyone, or only for one over whom nobody prayed.",
-          "The miscarried child is prayed over, and forgiveness and mercy are asked for his parents (Abū Dāwūd 3180 — ṣaḥīḥ). From four months on (scholars’ ruling)."
+          "The Prophet ﷺ prayed for the Negus, who had died in another land (Muslim 953). So the prayer for someone who died far away is valid; some say only when nobody prayed over him there ([[Shaykh Mubashir Aḥmad Rabbānī|https://en.tohed.com/threads/3571/]]).",
+          "The miscarried child is prayed over, and forgiveness and mercy are asked for his parents (Abū Dāwūd 3180 — ṣaḥīḥ). From four months on, when the soul was breathed into him ([[al-Albānī, Aḥkām al-Janāʾiz p. 81|https://en.tohed.com/funeral-prayer-for-a-stillborn-child/]])."
         ],
         "ev": [],
         "links": [
@@ -485,15 +485,15 @@ const FAMILY=[
         "what": "Slowly, and with a scholar.",
         "titles": [
           "Two people to make peace", "Ask before you say it", "When ṭalāq is said",
-          "Twice he may take her back", "Three at once", "Khulʿ", "Not without a reason",
-          "Her waiting time"
+          "Twice he may take her back", "Three at once count as one", "Khulʿ",
+          "Not without a reason", "Her waiting time"
         ],
         "pts": [
           "One from his family and one from hers. If they want peace, Allah brings them together (an-Nisāʾ 4:35).",
           "Ṭalāq said in anger or as a joke can count (Abū Dāwūd 2194). Go to a scholar first.",
           "Once, when she is pure and he has not touched her since, not during her menses (aṭ-Ṭalāq 65:1; al-Bukhārī 5251).",
           "Ṭalāq with the right to return is twice; then keep her in kindness or let her go well (al-Baqarah 2:229).",
-          "In the time of the Prophet ﷺ, Abū Bakr and the first years of ʿUmar, three at once counted as one; then ʿUmar counted it as three (Muslim 1472). Scholars differ, so ask before you decide anything.",
+          "In the time of the Prophet ﷺ, Abū Bakr and the first years of ʿUmar, three at once counted as one; then ʿUmar counted it as three (Muslim 1472). So three at once count as one, and he may take her back in her waiting time ([[the view of the Ahl-e-Hadith|https://en.tohed.com/threads/11490/]]); the four schools of law count three. Go to a scholar before you decide anything.",
           "She may ask to leave and give back the mahr, as the wife of Thābit b. Qays did (al-Bukhārī 5273).",
           "A woman who asks for divorce without a strong reason: the scent of Paradise is forbidden to her (Abū Dāwūd 2226 — ṣaḥīḥ).",
           "Three cycles (al-Baqarah 2:228); if she is pregnant, until the birth (aṭ-Ṭalāq 65:4)."
@@ -511,7 +511,7 @@ const FAMILY=[
           "Telling her what she must accept"
         ],
         "pts": [
-          "Allah made the man give the mahr (an-Nisāʾ 4:4). Asking money or goods from the bride’s family turns this round, and wealth taken by pressure is not lawful (an-Nisāʾ 4:29; scholars’ ruling).",
+          "Allah made the man give the mahr (an-Nisāʾ 4:4). Asking money or goods from the bride’s family turns this round, and wealth taken by pressure is not lawful (an-Nisāʾ 4:29). It is [[not allowed in the sharīʿah|https://en.tohed.com/threads/969/]].",
           "Do not spend wastefully: those who waste are brothers of the devils (al-Isrāʾ 17:26–27).",
           "A secret marriage without her guardian is void (Abū Dāwūd 2083).",
           "Without her permission it is not done (al-Bukhārī 5136)."
@@ -540,7 +540,7 @@ const FAMILY=[
         "pts": [
           "Allah blames those whose face darkens at the news of a girl (an-Naḥl 16:58–59).",
           "Abū Mūsā brought his newborn son: the Prophet ﷺ rubbed a chewed date in his mouth and asked blessing for him (al-Bukhārī 5467).",
-          "Abū Rāfiʿ said that he saw the Prophet ﷺ say the adhān in the ear of al-Ḥasan (at-Tirmidhī 1514). Scholars differ: ḥasan per al-Albānī in this data, ḍaʿīf per Zubair ʿAlī Zaʾī. Some call it Sunnah (IslamQA 7889), others say no ṣaḥīḥ hadith proves it (IslamQA 162811).",
+          "It is not proven. Abū Rāfiʿ said that he saw the Prophet ﷺ say the adhān in the ear of al-Ḥasan (at-Tirmidhī 1514), but the chain is weak: ḍaʿīf per Zubair ʿAlī Zaʾī, and [[al-Albānī, who called it ḥasan in one book, called it weak in another|https://en.tohed.com/threads/13192/]]. The iqāmah in the other ear has no proof at all.",
           "The Prophet ﷺ asked Allah’s protection for al-Ḥasan and al-Ḥusayn with the words of Ibrāhīm (al-Bukhārī 3371)."
         ],
         "ev": ["q:nb_49"],
@@ -580,7 +580,7 @@ const FAMILY=[
           "For a boy two sheep, for a girl one; male or female animals are both fine (at-Tirmidhī 1516 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
           "The Prophet ﷺ sacrificed one ram each for al-Ḥasan and al-Ḥusayn (Abū Dāwūd 2841 — ṣaḥīḥ); in another report two rams each (an-Nasāʾī 4219 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "On the seventh day (Abū Dāwūd 2838 — ṣaḥīḥ). The day of birth counts: born on Saturday, the seventh day is Friday (IslamQA 171377).",
-          "Then on the fourteenth, or the twenty-first, or any day after that (scholars’ ruling — IslamQA 32554).",
+          "The hadith of the fourteenth and twenty-first day is weak. The Sunnah is the seventh day; done later it is a making up ([[Shaykh Fārūq Rafīʿ|https://en.tohed.com/threads/13744/]]). Others say: only the seventh ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/300/]]).",
           "Eat from it, give some away, or cook it and share it with family, neighbours and the poor (scholars’ ruling — IslamQA 32554)."
         ],
         "ev": [],
@@ -597,7 +597,7 @@ const FAMILY=[
         "pts": [
           "The sacrifice is made, his head is shaved and he is named (Abū Dāwūd 2838 — ṣaḥīḥ).",
           "The Prophet ﷺ told Fāṭimah to give the weight of the hair in silver as charity (at-Tirmidhī 1519). Scholars differ on the chain: ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī.",
-          "The hadith speaks of the boy; a girl’s head is not shaved (IslamQA 59869). Scholars differ.",
+          "A girl’s head is shaved on the seventh day too, like a boy’s ([[Shaykh Khiḍr Ḥayāt|https://en.tohed.com/threads/5506/]]). Others say: only a boy’s (IslamQA 59869).",
           "It is part of the fiṭrah (al-Bukhārī 5889). It has no fixed day: before the seventh or later, as is good for the child (IslamQA 1165)."
         ],
         "ev": [],

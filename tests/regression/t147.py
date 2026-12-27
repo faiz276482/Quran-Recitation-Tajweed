@@ -74,6 +74,7 @@ j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open
 FAITH=j("src/data/guide-faith.js","const FAITH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
 ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
 bare_he=[t[:60] for _,x in secs for t in x["pts"]+[x["what"]] if (m:=re.search(r"\b([Hh]e|him) ﷺ",t)) and "Prophet ﷺ" not in t[:m.start()]]; ok(not bare_he,f"every line names the Prophet ﷺ first, never only “he” {bare_he[:3]}")
+L=re.findall(r"\[\[[^|\]]+\|(https:[^\]]+)\]\]"," ".join(t for _,x in secs for t in x["pts"])); un=[t[:70] for g in FAITH for x in g["secs"] for t in x["pts"] if "(scholars’ ruling)" in t]; ok(len(L)>18 and not un,f"{len(L)} rulings link to the scholar's page; none in the faith guides without a source {un[:2]}")
 ok("p.titles[i]" in open("src/js/guides/pillars.js",encoding="utf8").read(),"List shows the title above each point")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
 P=[m for _,x in secs for t in x["pts"] for m in re.findall(r"\[\[[^|\]]+\|([a-z0-9]+)/([a-z0-9]+)\]\]",t)]
