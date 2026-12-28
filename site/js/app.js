@@ -1819,7 +1819,7 @@ function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=
   playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}),done:mine(ttsEnd),
     fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
-  const pa=TTS.pa;if(pa){pa.onended=pa.onpause=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
+  const pa=TTS.pa;if(pa){pa.onended=pa.onpause=pa.onplay=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";const at=card.querySelector(".hdplay");if(at)at.after(el);else card.append(el)}
   if(html)el.innerHTML=m;else ldSay(el,m);return el}
@@ -1892,7 +1892,7 @@ function piperCtl(parts,end){const a=TTS.pa||(TTS.pa=new Audio()),L=TTS.sched,of
   a.onended=()=>{if(k+1>=TTS.pn)end();else at(k+1)};
   /* a pause that is not ours (a call, another app took the sound): the player and the lock screen show it paused, one tap goes on */
   a.onpause=()=>{const mine=a._ours;a._ours=false;if(mine||a.ended||held||a.dataset.u!==(P.part()||{}).u)return;held=true;fpUpdate()};
-  a.onplay=()=>{a._ours=false};
+  a.onplay=()=>{a._ours=false;if(held&&!a.paused&&a.dataset.u===(P.part()||{}).u){held=false;fpUpdate()}};   /* the phone went on by itself after the call: shown playing again */
   const P={media:a,part:()=>L.find(y=>y.i===k),have(i){if(i===k&&(a.dataset.u!==(this.part()||{}).u||a.paused&&!held))at(k,want)},
     hold(){held=true;a._ours=true;a.pause()},go(){held=false;at(k,a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
     get paused(){return held},
@@ -3124,7 +3124,8 @@ function dQuranStop(){DQP.tok++;rdClear();fpFree(DQP.a);if(DQP.a){DQP.a.onended=
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
   if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
-  const step=()=>{if(tok!==DPA.tok)return;if(i>=s.items.length){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
+  const i0=i,step=()=>{if(tok!==DPA.tok)return;if(i>i0&&SLP.at>0&&Date.now()>=SLP.at){slpFpxStop();return}   /* the 🌙 time was up between two of them */
+    if(i>=s.items.length){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}
     const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb);
@@ -3722,6 +3723,7 @@ const RELEASES=[
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",
   "Practise: a clear ✕ Exit at the top, and your phone's Back button now closes practise. Both bring you back to the same duʿāʾ or hadith. Its ⚙ now also has the Arabic voice and the real recording for Listen first.",
   "Fixed: the natural Arabic voice could not be chosen when it was not downloaded yet; the voice list showed it as chosen already. Choosing it now downloads it, and if that fails the app says so.",
+  "Fixed: Practise, From memory, showed you the next word before you said it. It now stays hidden until it is heard, with only a dashed line under its place. Hint is there before you tap Recite too: it shows one word for a moment.",
   "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
   "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
@@ -5904,9 +5906,11 @@ function ptGear(){chkSheet("pt")}
 function ptWin(){return PT.toks.slice(PT.A,PT.A+PT.n).join(" ")}
 function ptRender(){const root=ptEl();root.classList.toggle("mem",PT.mode==="mem");root.classList.toggle("read",PT.mode!=="mem");
   pressed(root.querySelectorAll("[data-pm]"),b=>b.dataset.pm===PT.mode);
-  $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}">${escH(w)}</span>`}).join(" ");ptCursor()}
+  $("ptText").innerHTML=PT.toks.map((w,i)=>{const x=PT.st[i],inw=i>=PT.A&&i<PT.A+PT.n;return `<span class="pw${inw?"":" out"}${x?" rev "+x.c:""}" data-i="${i}"><span class="pwt">${escH(w)}</span></span>`}).join(" ");ptCursor()}
 function ptSet(i,c){PT.st[i]={c};const el=document.querySelector(`#ptText .pw[data-i="${i}"]`);if(el)el.className="pw rev "+c}
 function ptCursor(){document.querySelectorAll("#ptText .pw.nx").forEach(x=>x.classList.remove("nx"));if(PT.rec){const el=document.querySelector(`#ptText .pw[data-i="${PT.A+PT.w}"]`);el&&el.classList.add("nx")}}
+/* Hint: one word in sight for 2.5 s, counted again from each tap (a second tap must not be ended by the first one's time) */
+function ptHintOn(el){clearTimeout(PT.peek);document.querySelectorAll("#ptText .ptpeek").forEach(x=>x!==el&&x.classList.remove("ptpeek"));el.classList.add("ptpeek");PT.peek=setTimeout(()=>el.classList.remove("ptpeek"),2500)}
 function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0));PT.n=Math.min(PT_MAX,PT.toks.length-PT.A);PT.w=0;PT.st={};PT.res=null;PT.score="";$("ptDet").innerHTML="";document.querySelector('[data-chktip="pt"]').innerHTML="";$("ptMe").replaceChildren();ptRender();
   ptState(PT.A?`From word ${PT.A+1}`:"Ready","")}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
@@ -5996,7 +6000,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#ptAgain")){ptReset(0);return}
   if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)hSay(b,{el:$("ptText"),box:s.querySelector(".ptcard")});return}   /* the words on this sheet light up, and the bottom player stands over it */
   const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
-  if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
+  if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el)ptHintOn(el);return}
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
   const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("From word "+(i+1),"")}});

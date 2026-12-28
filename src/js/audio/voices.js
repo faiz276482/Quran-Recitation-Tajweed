@@ -28,7 +28,7 @@ function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=
   playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}),done:mine(ttsEnd),
     fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
-  const pa=TTS.pa;if(pa){pa.onended=pa.onpause=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
+  const pa=TTS.pa;if(pa){pa.onended=pa.onpause=pa.onplay=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";const at=card.querySelector(".hdplay");if(at)at.after(el);else card.append(el)}
   if(html)el.innerHTML=m;else ldSay(el,m);return el}
@@ -101,7 +101,7 @@ function piperCtl(parts,end){const a=TTS.pa||(TTS.pa=new Audio()),L=TTS.sched,of
   a.onended=()=>{if(k+1>=TTS.pn)end();else at(k+1)};
   /* a pause that is not ours (a call, another app took the sound): the player and the lock screen show it paused, one tap goes on */
   a.onpause=()=>{const mine=a._ours;a._ours=false;if(mine||a.ended||held||a.dataset.u!==(P.part()||{}).u)return;held=true;fpUpdate()};
-  a.onplay=()=>{a._ours=false};
+  a.onplay=()=>{a._ours=false;if(held&&!a.paused&&a.dataset.u===(P.part()||{}).u){held=false;fpUpdate()}};   /* the phone went on by itself after the call: shown playing again */
   const P={media:a,part:()=>L.find(y=>y.i===k),have(i){if(i===k&&(a.dataset.u!==(this.part()||{}).u||a.paused&&!held))at(k,want)},
     hold(){held=true;a._ours=true;a.pause()},go(){held=false;at(k,a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
     get paused(){return held},

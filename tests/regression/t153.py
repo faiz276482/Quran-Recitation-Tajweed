@@ -149,5 +149,10 @@ with sync_playwright() as p:
     g.evaluate("__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop().pause()");g.wait_for_timeout(600)
     ok(g.evaluate(FP)["btn"]=="Resume" and g.evaluate("navigator.mediaSession.playbackState")=="paused","the phone pauses the sound: player and lock screen show it paused")
     g.click("#fpPause");g.wait_for_timeout(600);ok(g.evaluate(FP)["btn"]=="Pause" and g.evaluate("!__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop().paused"),"…one tap goes on")
+    g.evaluate("(()=>{const a=__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop();a.pause();setTimeout(()=>a.play(),300)})()");g.wait_for_timeout(900);ok(g.evaluate(FP)["btn"]=="Pause","…and when the phone goes on by itself after a call, it shows playing again")
+    # 4. the time is up between two duʿāʾ of Play all: the next one does not start
+    go("#dua-s-emosick");g.click("#dPlayAll");g.wait_for_timeout(3500);g.click("#fpSlpB");g.click("#fpSlp [data-m='15']");g.evaluate("()=>{const r=document.getElementById('fpRange');r.value=r.max;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))}")
+    g.wait_for_function("!document.querySelector('.dsec [data-hsay=\"ar\"].on')",polling=50,timeout=30000);g.evaluate("SLP.at=Date.now()-1");g.wait_for_timeout(4500)
+    ok("Play all" in g.inner_text("#dPlayAll") and not g.evaluate(PL) and not g.evaluate(DK),"the sleep timer's time is up between two duʿāʾ: the next one does not start");g.evaluate("(()=>{const p=document.getElementById('dPlayAll');if(!p.dataset.on)p.click()})()");g.wait_for_timeout(3500)
     g.click("#fpStop");c2.close()
     ok(not errs,"no page errors "+str(errs[:2]))

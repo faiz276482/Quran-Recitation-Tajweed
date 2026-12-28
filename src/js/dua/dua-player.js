@@ -56,7 +56,8 @@ function dQuranStop(){DQP.tok++;rdClear();fpFree(DQP.a);if(DQP.a){DQP.a.onended=
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
   if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
-  const step=()=>{if(tok!==DPA.tok)return;if(i>=s.items.length){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
+  const i0=i,step=()=>{if(tok!==DPA.tok)return;if(i>i0&&SLP.at>0&&Date.now()>=SLP.at){slpFpxStop();return}   /* the 🌙 time was up between two of them */
+    if(i>=s.items.length){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}
     const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb);
