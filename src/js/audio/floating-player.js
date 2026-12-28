@@ -3,7 +3,8 @@ let fpHeld=null;
 /* a duʿāʾ, a hadith or a Quran duʿāʾ uses the same player (owner, 2026-12-28): o = {m, stop, lbl}. m = an <audio>, or anything that acts
    like one (duration, currentTime, paused, and hold() / go() for pause / resume: the phone's voice, the natural Arabic voice). The reader's
    own audio stops it, and it stops the reader's. FPX is declared in voices.js. */
-function fpOwn(o){if(FPX&&FPX.m===o.m){fpUpdate();return}FPX=o;fpHeld=null;[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()});
+function fpOwn(o){if(FPX&&FPX.m===o.m){Object.assign(FPX,o);fpUpdate();msDraw();return}   /* the same player, the next āyah: its own line and stop */
+  FPX=o;fpHeld=null;[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()});slpOpen(false);fpSpdOpen(false);kaOn();
   if(o.m instanceof HTMLMediaElement)fpApplyRate();
   clearInterval(fpOwn.t);fpOwn.t=setInterval(()=>{if(!FPX){clearInterval(fpOwn.t);return}const p=!!FPX.m.paused;if(p!==FPX.was){FPX.was=p;fpUpdate()}else fpSeekUpdate()},250);fpUpdate()}
 function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdate()}}
@@ -11,7 +12,7 @@ function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdat
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(innerHeight-f.getBoundingClientRect().top+10)+"px")}
 function fpUpdate(){const playing=FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=!!FPX||playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
-  document.documentElement.classList.toggle("fpx",!!FPX);
+  document.documentElement.classList.toggle("fpx",!!FPX);$("fpSlpB").classList.toggle("hide",!!FPX);$("fpSpdB").classList.toggle("hide",!!(FPX&&FPX.noRate));   /* the sleep timer is the Quran's; the natural voice has no speed */
   $("floatP").classList.toggle("hide",!show);kaCheck();if(!show){fpPad();return}
   const pb=$("fpPause"),st=playing?"Pause":"Resume";if(pb.title!==st){pb.title=st;pb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z":"M8 5v14l11-7z"}" fill="currentColor"/></svg><span class="vh">${st}</span>`}
   const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=FPX?FPX.lbl()||"Playing":BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}

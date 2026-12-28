@@ -1865,6 +1865,8 @@ function piperCtl(parts,end){const c=TTS.ctx,S=()=>TTS.sched,off=x=>S().filter(y
     get currentTime(){const t=c.currentTime,L=S().slice().sort((a,b)=>a.i-b.i);for(const x of L){if(t<x.at)return off(x);if(t<x.at+x.d)return off(x)+t-x.at}return L.reduce((a,x)=>a+x.d,0)},
     set currentTime(v){const L=S().slice().sort((a,b)=>a.i-b.i);if(!L.length)return;let k=L.findIndex(x=>v<off(x)+x.d);if(k<0)k=L.length-1;const x0=L[k],skip=Math.min(x0.d-0.05,Math.max(0,v-off(x0)));
       for(const s of TTS.srcs){s.onended=null;try{s.stop()}catch(e){}}TTS.srcs=[];let at=c.currentTime+0.05;
+      /* every part gets its place on ONE timeline from here: the parts before k end before the jump, so neither the clock nor the highlight matches them */
+      const base=at-skip-off(x0);L.slice(0,k).forEach(x=>{x.at=base+off(x)});
       L.slice(k).forEach((x,j)=>{const s=c.createBufferSource(),sk=j?0:skip;s.buffer=x.b;s.connect(c.destination);s.start(at,sk);x.at=at-sk;at+=x.d-sk;TTS.srcs.push(s);if(x.i===TTS.pn-1)s.onended=end});TTS.next=at}};
   return P}
 async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,160,80),text=arSpeak(tx);TTS.sched=[];TTS.pc=null;
@@ -1876,7 +1878,7 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
     else if(m.type==="pcm"&&m.id===id){ttsMsg(card,"");ldOff(btn);const c=TTS.ctx,b=c.createBuffer(1,m.pcm.length,m.sr);b.getChannelData(0).set(m.pcm);
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);TTS.pn=m.n;
       const P=parts[m.i];if(P)TTS.sched.push({i:m.i,b,at,d:b.duration,P,toks:rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e)});
-      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card)})}
+      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),noRate:1})}   /* its speed cannot change without changing its pitch: no speed button */
       if(!RD.raf){const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
         if(x){rdSet("rdc",el,x.P.s,x.P.e);if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
         RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
@@ -3683,7 +3685,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
-  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed.",
+  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed (not for the natural Arabic voice). Your phone's lock screen shows it too.",
   "Practise: “Listen first” now lights up each word on the practise screen while it is read, with the player on top. The same for hadith.",
   "Before Sleep: “The last two āyāt of al-Baqarah” now shows both āyāt, 285 and 286. Before, only the last one was shown.",
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",
@@ -5509,7 +5511,8 @@ let fpHeld=null;
 /* a duʿāʾ, a hadith or a Quran duʿāʾ uses the same player (owner, 2026-12-28): o = {m, stop, lbl}. m = an <audio>, or anything that acts
    like one (duration, currentTime, paused, and hold() / go() for pause / resume: the phone's voice, the natural Arabic voice). The reader's
    own audio stops it, and it stops the reader's. FPX is declared in voices.js. */
-function fpOwn(o){if(FPX&&FPX.m===o.m){fpUpdate();return}FPX=o;fpHeld=null;[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()});
+function fpOwn(o){if(FPX&&FPX.m===o.m){Object.assign(FPX,o);fpUpdate();msDraw();return}   /* the same player, the next āyah: its own line and stop */
+  FPX=o;fpHeld=null;[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()});slpOpen(false);fpSpdOpen(false);kaOn();
   if(o.m instanceof HTMLMediaElement)fpApplyRate();
   clearInterval(fpOwn.t);fpOwn.t=setInterval(()=>{if(!FPX){clearInterval(fpOwn.t);return}const p=!!FPX.m.paused;if(p!==FPX.was){FPX.was=p;fpUpdate()}else fpSeekUpdate()},250);fpUpdate()}
 function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdate()}}
@@ -5517,7 +5520,7 @@ function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdat
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(innerHeight-f.getBoundingClientRect().top+10)+"px")}
 function fpUpdate(){const playing=FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=!!FPX||playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
-  document.documentElement.classList.toggle("fpx",!!FPX);
+  document.documentElement.classList.toggle("fpx",!!FPX);$("fpSlpB").classList.toggle("hide",!!FPX);$("fpSpdB").classList.toggle("hide",!!(FPX&&FPX.noRate));   /* the sleep timer is the Quran's; the natural voice has no speed */
   $("floatP").classList.toggle("hide",!show);kaCheck();if(!show){fpPad();return}
   const pb=$("fpPause"),st=playing?"Pause":"Resume";if(pb.title!==st){pb.title=st;pb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z":"M8 5v14l11-7z"}" fill="currentColor"/></svg><span class="vh">${st}</span>`}
   const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=FPX?FPX.lbl()||"Playing":BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
@@ -5577,23 +5580,24 @@ function kaClip(){const r=8000,n=r*12,b=new DataView(new ArrayBuffer(44+n*2)),w=
   w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,r,true);b.setUint32(28,r*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
   for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.round(22*Math.sin(2*Math.PI*30*i/r)),true);   /* 30 Hz, about −63 dB: a phone's speaker cannot be heard playing it */
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
-const kaBusy=()=>!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);
+const kaBusy=()=>FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);   /* FPX: a duʿāʾ or hadith in the player (fpOwn) */
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
-function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld){slpSet(0);msEnd()}},1500)}
+function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld&&!FPX){slpSet(0);msEnd()}},1500)}
 /* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
-function msEnd(){for(const m of [KA.el,au,ta,cpa])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
+function msEnd(){for(const m of [KA.el,au,ta,cpa,TTS.au,DQP.a])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
   if("mediaSession" in navigator){navigator.mediaSession.metadata=null;msPos.k="";try{navigator.mediaSession.setPositionState()}catch(e){}navigator.mediaSession.playbackState="none"}}
 for(const m of [au,ta,cpa]){m.addEventListener("play",kaOn);m.addEventListener("pause",()=>setTimeout(kaCheck,0));m.addEventListener("ended",()=>setTimeout(kaCheck,0))}
 /* lock screen */
 function msDraw(){if(!("mediaSession" in navigator)||typeof MediaMetadata==="undefined")return;const M=navigator.mediaSession,i=(fullOn||view!=="ayah")&&fullIdx>=0?fullIdx:cur,tr=trOn();
-  const t=BQ.on?"Bismillāh":CP.on?cpLabel():SURAHS[SUR-1][1]+" "+SUR+":"+(i+1),by=tr?"Translation":qdRecName($("rec").value);
+  const t=FPX?FPX.lbl()||"Playing":BQ.on?"Bismillāh":CP.on?cpLabel():SURAHS[SUR-1][1]+" "+SUR+":"+(i+1),by=FPX?"":tr?"Translation":qdRecName($("rec").value);
   if(msDraw.k!==t+by){msDraw.k=t+by;M.metadata=new MediaMetadata({title:t,artist:by,album:"Quran Tajweed Reader",artwork:[{src:"/icons/icon-192.png",sizes:"192x192",type:"image/png"},{src:"/icons/icon-512.png",sizes:"512x512",type:"image/png"}]})}
-  M.playbackState=kaBusy()?"playing":fpHeld?"paused":"none"}
+  M.playbackState=kaBusy()?"playing":fpHeld||FPX?"paused":"none"}
 /* the clock and the bar of that card (owner, 2026-12-27): with two sounds at once (the recitation and the quiet one) the phone shows 00:00, so the app says where it is;
    the phone counts on by itself, so tell it only at a new recording, a pause, another speed or a jump */
 function msPos(m){if(!("mediaSession" in navigator)||!navigator.mediaSession.setPositionState)return;const d=m.duration,t=Math.min(d,Math.max(0,m.currentTime||0)),on=kaBusy(),k=[d,on,fpRate,m.srcOf&&m.srcOf.u].join(),P=msPos,now=performance.now();
   if(P.k===k&&Math.abs(P.t+(on?(now-P.at)/1000*fpRate:0)-t)<.8)return;P.k=k;P.t=t;P.at=now;try{navigator.mediaSession.setPositionState({duration:d,position:t,playbackRate:fpRate})}catch(e){}}
-function msStep(d){if(CP.on){if(d>0){if(cpa.onended)cpa.onended()}else cpa.currentTime=0}else if(fullOn&&fullIdx>=0){const n=fullIdx+d;if(n>=0&&n<AY.length)playAyah(n,true)}else if(cur+d>=0&&cur+d<AY.length){show(cur+d);$("playB").click()}}
+function msStep(d){if(FPX){const m=FPX.m;if(d<0)m.currentTime=0;else if(m instanceof HTMLMediaElement&&isFinite(m.duration))m.currentTime=m.duration-.05;return}   /* a duʿāʾ: back = from its start, next = the next āyah of a Quran duʿāʾ; never the reader's */
+  if(CP.on){if(d>0){if(cpa.onended)cpa.onended()}else cpa.currentTime=0}else if(fullOn&&fullIdx>=0){const n=fullIdx+d;if(n>=0&&n<AY.length)playAyah(n,true)}else if(cur+d>=0&&cur+d<AY.length){show(cur+d);$("playB").click()}}
 if("mediaSession" in navigator)for(const [k,f] of [["play",()=>{if(!kaBusy()||fpHeld)$("fpPause").click()}],["pause",()=>{if(kaBusy())$("fpPause").click()}],["stop",()=>$("fpStop").click()],["nexttrack",()=>msStep(1)],["previoustrack",()=>msStep(-1)],["seekto",e=>{const m=fpMedia();if(isFinite(m.duration)){m.currentTime=Math.min(m.duration-.05,Math.max(0,e.seekTime));fpSeekUpdate()}}]]){try{navigator.mediaSession.setActionHandler(k,f)}catch(e){}}
 /* back on the screen: the Muṣḥaf shows the page being recited */
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&fullOn&&fullIdx>=0&&view==="mus")musMark(fullIdx)});

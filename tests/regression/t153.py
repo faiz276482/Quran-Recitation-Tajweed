@@ -30,6 +30,8 @@ with sync_playwright() as p:
     # a Quran duʿāʾ in the player: seek bar, pause, resume, stop
     g.click('[data-dq="baqarah_end2"] [data-dqplay]');g.wait_for_timeout(2500);s=g.evaluate(FP)
     ok(s["show"] and s["seek"] and s["btn"]=="Pause" and "285" in s["lbl"] and not s["bar"],f"the qari: the bottom player with its seek bar and the āyah, no second bar {s}")
+    ok(not g.is_visible("#fpSlpB") and g.is_visible("#fpSpdB"),"the sleep timer (the Quran's) is hidden, the speed is there")
+    g.wait_for_timeout(5000);ok("286" in g.evaluate(FP)["lbl"],"the next āyah: the player says 286 "+g.evaluate(FP)["lbl"])
     g.click("#fpPause");g.wait_for_timeout(400);ok(g.evaluate(FP)["btn"]=="Resume","Pause");a=g.evaluate(FP)["t"];g.wait_for_timeout(1200);ok(g.evaluate(FP)["t"]==a,"…really paused")
     g.click("#fpPause");g.wait_for_timeout(1200);ok(g.evaluate(FP)["btn"]=="Pause","Resume")
     g.evaluate("()=>{const r=document.getElementById('fpRange');r.value=600;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))}");g.wait_for_timeout(300);ok(g.evaluate(FP)["t"] in("0:03","0:04"),"the seek bar jumps "+g.evaluate(FP)["t"])

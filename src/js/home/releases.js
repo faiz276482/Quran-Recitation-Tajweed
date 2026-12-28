@@ -4,7 +4,7 @@
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
-  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed.",
+  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed (not for the natural Arabic voice). Your phone's lock screen shows it too.",
   "Practise: “Listen first” now lights up each word on the practise screen while it is read, with the player on top. The same for hadith.",
   "Before Sleep: “The last two āyāt of al-Baqarah” now shows both āyāt, 285 and 286. Before, only the last one was shown.",
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",

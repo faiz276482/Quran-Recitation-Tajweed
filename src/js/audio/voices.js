@@ -80,6 +80,8 @@ function piperCtl(parts,end){const c=TTS.ctx,S=()=>TTS.sched,off=x=>S().filter(y
     get currentTime(){const t=c.currentTime,L=S().slice().sort((a,b)=>a.i-b.i);for(const x of L){if(t<x.at)return off(x);if(t<x.at+x.d)return off(x)+t-x.at}return L.reduce((a,x)=>a+x.d,0)},
     set currentTime(v){const L=S().slice().sort((a,b)=>a.i-b.i);if(!L.length)return;let k=L.findIndex(x=>v<off(x)+x.d);if(k<0)k=L.length-1;const x0=L[k],skip=Math.min(x0.d-0.05,Math.max(0,v-off(x0)));
       for(const s of TTS.srcs){s.onended=null;try{s.stop()}catch(e){}}TTS.srcs=[];let at=c.currentTime+0.05;
+      /* every part gets its place on ONE timeline from here: the parts before k end before the jump, so neither the clock nor the highlight matches them */
+      const base=at-skip-off(x0);L.slice(0,k).forEach(x=>{x.at=base+off(x)});
       L.slice(k).forEach((x,j)=>{const s=c.createBufferSource(),sk=j?0:skip;s.buffer=x.b;s.connect(c.destination);s.start(at,sk);x.at=at-sk;at+=x.d-sk;TTS.srcs.push(s);if(x.i===TTS.pn-1)s.onended=end});TTS.next=at}};
   return P}
 async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,160,80),text=arSpeak(tx);TTS.sched=[];TTS.pc=null;
@@ -91,7 +93,7 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
     else if(m.type==="pcm"&&m.id===id){ttsMsg(card,"");ldOff(btn);const c=TTS.ctx,b=c.createBuffer(1,m.pcm.length,m.sr);b.getChannelData(0).set(m.pcm);
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);TTS.pn=m.n;
       const P=parts[m.i];if(P)TTS.sched.push({i:m.i,b,at,d:b.duration,P,toks:rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e)});
-      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card)})}
+      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),noRate:1})}   /* its speed cannot change without changing its pitch: no speed button */
       if(!RD.raf){const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
         if(x){rdSet("rdc",el,x.P.s,x.P.e);if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
         RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
