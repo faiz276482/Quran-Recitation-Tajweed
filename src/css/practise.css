@@ -51,6 +51,8 @@
 /* the colour behind a word: a rounded block of its own, high enough for the marks above and below, and two lines never touch. While one recites a word only appears, that is: it was heard; no colour, or it looks as if it were marked right (owner, 2026-12-26). Green, yellow and red come with the check */
 .ptar,.hzar{isolation:isolate}.pw,.hifz .hw{position:relative}.pw.rev:is(.ok,.bad),.hifz .hw.rev:is(.ok,.bad,.maybe){--c:var(--hok);background:none}.pw.rev.bad,.hifz .hw.rev.bad{--c:var(--hbad)}.hifz .hw.rev.maybe{--c:var(--hwa)}
 .pw.rev:is(.ok,.bad)::before,.hifz .hw.rev:is(.ok,.bad,.maybe)::before{content:"";position:absolute;z-index:-1;inset:19% 0 1%;border-radius:9px;background:var(--c)}
+/* Read along: the letters keep their tajweed colours, so the result is a paler block with a full-colour bar under it */
+.hifz.hzvis .hw.rev:is(.ok,.bad,.maybe)::before{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 -4px 0 var(--c)}
 .w,.pw.sel,.hifz .hw.sel{border-radius:9px}
 /* the checker is loading: the whole button solid, one ring in the middle, nothing else (owner, 2026-12-26) */
 #surahView~.rdbar .rdc.ld,#ptMic.ld{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--accInk)!important;position:relative}#ptMic.ld{font-size:0}

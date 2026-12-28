@@ -503,7 +503,7 @@ button.mic.ld{font-size:0;position:relative}button.mic.ld::before{position:absol
 .hzrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hzrow+.hzrow{margin-top:8px}.hzbar .mic{width:56px;height:56px;font-size:22px}
 .hzbar input[type=number]{width:64px;min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 6px;font-size:16px}
 .hifz .hw{filter:blur(7px);transition:filter .35s,color .35s;border-radius:4px}.hifz .hw.rev,.hifz .hw.hzpeek{filter:none}
-.hifz.hzvis .hw{filter:none;opacity:.55}.hifz.hzvis .hw.rev{opacity:1}.hifz .hw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.hifz .hw.hzpeek{background:light-dark(#fff3c4,#3a3212)}.hifz .hw.rev.ok{color:light-dark(#11663a,#7fe0a3)}.hifz .hw.rev.pend{color:var(--ink);opacity:.85}.hifz .hw.rev.unk{color:var(--mute)}
+.hifz.hzvis .hw{filter:none;opacity:.7}.hifz.hzvis .hw:is(.rev,.nx){opacity:1}.hifz .hw.nx{box-shadow:0 3px 0 var(--acc);border-radius:2px}.hifz .hw.hzpeek{background:light-dark(#fff3c4,#3a3212)}.hifz .hw.rev.ok{color:light-dark(#11663a,#7fe0a3)}.hifz .hw.rev.pend{color:var(--ink);opacity:.85}.hifz .hw.rev.unk{color:var(--mute)}
 .hifz .hw.rev.bad{color:var(--bad);text-decoration:underline wavy;text-underline-offset:6px;cursor:pointer}.hifz .hw.rev.maybe{color:var(--warn);font-weight:600;text-decoration:underline dotted;text-underline-offset:6px;cursor:pointer}.hifz .hw.rev.miss{color:var(--warn);text-decoration:line-through}
 .hifz .hwe{filter:blur(5px)}.hifz .hwe.rev{filter:none}
 .hifz .fa .tr,.hifz .fa .en,.hifz .fa .tz,.hifz .fa .notes,.hifz .fa .mk,.hifz .fa .myNote,.hifz .fa .acts{display:none}
@@ -896,6 +896,8 @@ h2{font:700 26px/1.1 Amiri,serif;margin:0 0 4px}
 /* the colour behind a word: a rounded block of its own, high enough for the marks above and below, and two lines never touch. While one recites a word only appears, that is: it was heard; no colour, or it looks as if it were marked right (owner, 2026-12-26). Green, yellow and red come with the check */
 .ptar,.hzar{isolation:isolate}.pw,.hifz .hw{position:relative}.pw.rev:is(.ok,.bad),.hifz .hw.rev:is(.ok,.bad,.maybe){--c:var(--hok);background:none}.pw.rev.bad,.hifz .hw.rev.bad{--c:var(--hbad)}.hifz .hw.rev.maybe{--c:var(--hwa)}
 .pw.rev:is(.ok,.bad)::before,.hifz .hw.rev:is(.ok,.bad,.maybe)::before{content:"";position:absolute;z-index:-1;inset:19% 0 1%;border-radius:9px;background:var(--c)}
+/* Read along: the letters keep their tajweed colours, so the result is a paler block with a full-colour bar under it */
+.hifz.hzvis .hw.rev:is(.ok,.bad,.maybe)::before{background:color-mix(in srgb,var(--c) 45%,transparent);box-shadow:inset 0 -4px 0 var(--c)}
 .w,.pw.sel,.hifz .hw.sel{border-radius:9px}
 /* the checker is loading: the whole button solid, one ring in the middle, nothing else (owner, 2026-12-26) */
 #surahView~.rdbar .rdc.ld,#ptMic.ld{background:var(--acc)!important;border-color:var(--acc)!important;color:var(--accInk)!important;position:relative}#ptMic.ld{font-size:0}
