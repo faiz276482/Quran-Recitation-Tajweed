@@ -12,7 +12,7 @@ VOICE="""(()=>{window.SpeechSynthesisUtterance=function(t){this.text=t};const S=
  S.speak=u=>{q.push(u);run()};S.cancel=()=>{q.length=0;if(cur){clearTimeout(cur._t);const u=cur;cur=null;u.onerror&&u.onerror({error:'interrupted'})}};
  S.getVoices=()=>[{lang:'ar-SA',name:'A',voiceURI:'A',localService:true}]})()"""
 # where the word being read is, and the part of the screen where it can be seen (its scrolling box, above the player)
-SEEN="""()=>{const h=CSS.highlights.get('rdw');let r=null,n=null;if(h)for(const x of h){r=x.getBoundingClientRect();n=x.startContainer.parentElement}
+SEEN="""()=>{const h=CSS.highlights.get('rdw')||CSS.highlights.get('rdp');let r=null,n=null;if(h)for(const x of h){r=x.getBoundingClientRect();n=x.startContainer.parentElement}
  const box=document.querySelector('.rdcOn');if(!r&&box){r=box.getBoundingClientRect();n=box}if(!r)return null;
  let s=n;while(s&&s!==document.body){const o=getComputedStyle(s).overflowY;if((o==='auto'||o==='scroll')&&s.scrollHeight>s.clientHeight+2)break;s=s.parentElement}
  const b=s&&s!==document.body?s.getBoundingClientRect():{top:0,bottom:innerHeight},f=document.getElementById('floatP'),fp=f.classList.contains('hide')?innerHeight:f.getBoundingClientRect().top;
@@ -29,13 +29,18 @@ with sync_playwright() as p:
             return r.abort()
         c.route("**/*",h);c.add_init_script(VOICE);g.goto(U+"#home");g.evaluate("o=>{localStorage.clear();for(const k in o)localStorage.setItem(k,JSON.stringify(o[k]))}",{"tts-voice-ar":"","tts-userec":False,**ls});return g
     def go(g,h,w=1800):g.goto("about:blank");g.goto(U+h);g.wait_for_timeout(w)
+    # a new āyah or part that starts below is brought up by a smooth scroll, which takes a moment: one look out of sight is that moment,
+    # two in a row (0.4 s apart) is a fault
     def watch(g,name,n=10,every=700,need=None):
-        bad=[];seen=[];inner=False
+        bad=[];seen=[];inner=False;last=False
         for _ in range(n):
             g.wait_for_timeout(every);s=g.evaluate(SEEN)
             if not s:continue
             inner=inner or s["inner"];seen.append(s["txt"]+":"+str(s["w"][0]))
-            if s["w"][1]<s["top"]-2 or s["w"][0]>s["bot"]+2:bad.append(s)
+            out=lambda s:s["w"][1]<s["top"]-2 or s["w"][0]>s["bot"]+2
+            if out(s):
+                g.wait_for_timeout(400);s2=g.evaluate(SEEN)
+                if s2 and out(s2):bad.append([s,s2])
         ok(seen and not bad and (need is None or inner==need),f"{name}: the part being read stays in sight ({len(seen)} looks{', inside its card' if inner else ''}) {bad[:2]}")
     # cards: the last two āyāt of al-Baqarah, 285 then the long 286
     for view in("cards","list"):

@@ -101,8 +101,9 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);TTS.pn=m.n;
       const P=parts[m.i];if(P)TTS.sched.push({i:m.i,b,at,d:b.duration,P,toks:rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e)});
       if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),noRate:1})}   /* its speed cannot change without changing its pitch: no speed button */
-      if(!RD.raf){const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
-        if(x){rdSet("rdc",el,x.P.s,x.P.e);if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
+      /* one soft tint behind the whole text, like the other voices: a tint per part painted a block per word, with gaps and darker bands where lines met (owner's screenshot, 2026-12-28) */
+      if(!RD.raf){rdBox(el);const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
+        if(x){if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
         RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
       if(m.i===m.n-1)s.onended=()=>{if(tok===TTS.tok)ttsStop()}}
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};

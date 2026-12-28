@@ -1736,19 +1736,21 @@ function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
 function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
-function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect(),r.startContainer.parentElement)}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+/* on the practise page the word being read is drawn in its own way (rdp: green and underlined, no block that runs into the next line) */
+function rdSet(name,el,s,e){if(name==="rdw"&&RD.ok){const p=!!(el&&el.id==="ptText");CSS.highlights.delete(p?"rdw":"rdp");if(p)name="rdp"}const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"||name==="rdp"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect(),r.startContainer.parentElement)}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
 /* in the Muṣḥaf the moving word is ALSO drawn as a box behind the text: the page-turn library's 3-D page layers can stop some phones painting ::highlight */
 function musWord(r){document.querySelectorAll(".musw").forEach(x=>x.remove());if(!r||view!=="mus")return;const pgEl=r.startContainer.parentElement&&r.startContainer.parentElement.closest(".muspage");if(!pgEl)return;
   const pr=pgEl.getBoundingClientRect(),sc=pr.width/(pgEl.offsetWidth||pr.width)||1;
   const q=r.getBoundingClientRect();if(!q.width)return;const d=document.createElement("div");d.className="musw";d.style.cssText=`left:${(q.left-pr.left)/sc-3}px;top:${(q.top-pr.top)/sc}px;width:${q.width/sc+6}px;height:${q.height/sc}px`;pgEl.append(d)}
 /* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
 function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect(),el)}}
-function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
+function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdp");CSS.highlights.delete("rdc")}}
 /* WHAT IS BEING READ STAYS IN SIGHT (owner, 2026-12-27), between the top and the player: called with the place of the word, the text or the line. Not for 4 s after the user's own finger moved the page */
 const rdBot=()=>{const f=$("floatP");return f.classList.contains("hide")?innerHeight-90:f.getBoundingClientRect().top-12};
 function rdSee(r,n){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;
   /* n = what is read: a duʿāʾ or hadith card, or the practise page, scrolls inside itself (owner, 2026-12-28), never sideways */
-  const S=rdBox.sc(n),b=S&&S.getBoundingClientRect(),t=S?Math.max(b.top+8,0):64,h=(S?Math.min(b.bottom-8,rdBot()):rdBot())-t,H=r.bottom-r.top;if(h<40)return;
+  const S=rdBox.sc(n),b=S&&S.getBoundingClientRect(),hd=S&&[...S.querySelectorAll(".lkhd")].find(x=>getComputedStyle(x).position==="sticky"),   /* a header that stays at the top of the box covers its top */
+    t=S?Math.max(b.top+8,hd?hd.getBoundingClientRect().bottom+8:0,0):64,h=(S?Math.min(b.bottom-8,rdBot()):rdBot())-t,H=r.bottom-r.top;if(h<40)return;
   if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;(S||window).scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
 /* the nearest box that scrolls up and down around n (none = the page) */
 rdBox.sc=n=>{for(let e=n&&(n.nodeType===1?n:n.parentElement);e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight+2)return e}return null};
@@ -1890,8 +1892,9 @@ async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,1
       const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);TTS.pn=m.n;
       const P=parts[m.i];if(P)TTS.sched.push({i:m.i,b,at,d:b.duration,P,toks:rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e)});
       if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),noRate:1})}   /* its speed cannot change without changing its pitch: no speed button */
-      if(!RD.raf){const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
-        if(x){rdSet("rdc",el,x.P.s,x.P.e);if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
+      /* one soft tint behind the whole text, like the other voices: a tint per part painted a block per word, with gaps and darker bands where lines met (owner's screenshot, 2026-12-28) */
+      if(!RD.raf){rdBox(el);const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
+        if(x){if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
         RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
       if(m.i===m.n-1)s.onended=()=>{if(tok===TTS.tok)ttsStop()}}
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};
@@ -3698,7 +3701,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
 const RELEASES=[
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
   "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed (not for the natural Arabic voice). Your phone's lock screen shows it too.",
-  "Practise: “Listen first” now lights up each word on the practise screen while it is read, with the player on top. The same for hadith.",
+  "Practise: “Listen first” now marks each word on the practise screen in green while it is read, with the player on top. The same for hadith.",
   "Before Sleep: “The last two āyāt of al-Baqarah” now shows both āyāt, 285 and 286. Before, only the last one was shown.",
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",
   "Practise: a clear ✕ Exit at the top, and your phone's Back button now closes practise. Both bring you back to the same duʿāʾ or hadith. Its ⚙ now also has the Arabic voice and the real recording for Listen first.",
@@ -5535,7 +5538,7 @@ function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdat
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(innerHeight-f.getBoundingClientRect().top+10)+"px")}
 function fpUpdate(){const playing=FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=!!FPX||playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
-  document.documentElement.classList.toggle("fpx",!!FPX);$("fpSlpB").classList.toggle("hide",!!FPX);$("fpSpdB").classList.toggle("hide",!!(FPX&&FPX.noRate));   /* the sleep timer is the Quran's; the natural voice has no speed */
+  document.documentElement.classList.toggle("fpx",!!FPX);for(const [b,off] of [[$("fpSlpB"),!!FPX],[$("fpSpdB"),!!(FPX&&FPX.noRate)]]){b.classList.toggle("fpoff",off);b.inert=off}   /* the sleep timer is the Quran's; the natural voice has no speed */
   $("floatP").classList.toggle("hide",!show);kaCheck();if(!show){fpPad();return}
   const pb=$("fpPause"),st=playing?"Pause":"Resume";if(pb.title!==st){pb.title=st;pb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z":"M8 5v14l11-7z"}" fill="currentColor"/></svg><span class="vh">${st}</span>`}
   const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=FPX?FPX.lbl()||"Playing":BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}

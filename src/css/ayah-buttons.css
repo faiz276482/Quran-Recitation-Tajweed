@@ -40,3 +40,5 @@ li.colrow.drag{pointer-events:none}.cgul.dropt{outline:2px dashed var(--acc);out
 html.fpx #dFocusBar{display:none}.pton #floatP{z-index:75}.pton .ptbox{padding-bottom:calc(28px + var(--fpH,0px))}
 /* a card that scrolls inside itself has room to bring its last line above the player (2026-12-28) */
 html.fpx :is(.rail .dbody,.hdrail>li>.dbody){padding-bottom:calc(var(--fpH,0px) + 18px)}
+/* a button the player does not need now keeps its place, so Pause and ±5 stay in the middle (2026-12-28) */
+#floatP .fpoff{visibility:hidden}

@@ -8,6 +8,7 @@ ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 def tone(sec):
     f=io.BytesIO();w=wave.open(f,"wb");w.setnchannels(1);w.setsampwidth(2);w.setframerate(8000);w.writeframes(b"".join(struct.pack("<h",int(6000*math.sin(i*.35))) for i in range(int(8000*sec))));w.close();return f.getvalue()
 FP="()=>({show:!document.getElementById('floatP').classList.contains('hide'),lbl:document.getElementById('fpLbl').textContent,btn:document.getElementById('fpPause').title,seek:!document.getElementById('fpSeek').classList.contains('off'),t:document.getElementById('fpT').textContent,bar:!!document.getElementById('dFocusBar')&&getComputedStyle(document.getElementById('dFocusBar')).display!=='none',w:!!CSS.highlights.get('rdw'),z:+getComputedStyle(document.getElementById('floatP')).zIndex})"
+CEN="(()=>{const f=document.getElementById('floatP').getBoundingClientRect(),p=document.getElementById('fpPause').getBoundingClientRect(),v=id=>document.getElementById(id).checkVisibility({visibilityProperty:true});return [Math.round(f.left+f.width/2-(p.left+p.width/2)),v('fpSpdB'),v('fpSlpB')]})()"
 # the phone's voice: a fake that "speaks" 15 letters a second and says when it starts and ends
 VOICE="""(()=>{const S=window.speechSynthesis,q=[];let cur=null;window.__said=[];window.SpeechSynthesisUtterance=function(t){this.text=t};   // the fake voices are plain objects, which a real utterance refuses
  const run=()=>{if(cur||!q.length)return;cur=q.shift();window.__said.push(cur.text);const u=cur;u.onstart&&u.onstart({});u._t=setTimeout(()=>{cur=null;u.onend&&u.onend({});run()},Math.max(300,u.text.length/15*1000))};
@@ -32,6 +33,7 @@ with sync_playwright() as p:
     g.click('[data-dq="baqarah_end2"] [data-dqplay]');g.wait_for_timeout(2500);s=g.evaluate(FP)
     ok(s["show"] and s["seek"] and s["btn"]=="Pause" and "285" in s["lbl"] and not s["bar"],f"the qari: the bottom player with its seek bar and the āyah, no second bar {s}")
     ok(not g.is_visible("#fpSlpB") and g.is_visible("#fpSpdB"),"the sleep timer (the Quran's) is hidden, the speed is there")
+    k=g.evaluate(CEN);ok(abs(k[0])<=2 and k[1] and not k[2],f"…and Pause stays in the middle of the player {k}")
     g.wait_for_timeout(5000);ok("286" in g.evaluate(FP)["lbl"],"the next āyah: the player says 286 "+g.evaluate(FP)["lbl"])
     g.click("#fpPause");g.wait_for_timeout(400);ok(g.evaluate(FP)["btn"]=="Resume","Pause");a=g.evaluate(FP)["t"];g.wait_for_timeout(1200);ok(g.evaluate(FP)["t"]==a,"…really paused")
     g.click("#fpPause");g.wait_for_timeout(1200);ok(g.evaluate(FP)["btn"]=="Pause","Resume")
@@ -54,7 +56,7 @@ with sync_playwright() as p:
     ok(g.evaluate(FP)["show"] and not g.is_visible("#fpSpdB") and not g.is_visible("#fpSlpB"),"natural voice: no speed and no sleep timer");g.click("#fpPause");ok(g.evaluate("__m.paused"),"…its Pause");g.click("#fpStop");g.wait_for_timeout(300);ok(g.is_visible("#fpSpdB") or not g.evaluate(FP)["show"],"…and ■")
     # practise sheet: Listen first lights the words on the sheet, under the player
     g.click('.nzdk [data-ptpractice] >> nth=0');g.wait_for_timeout(600);g.click("#ptListen");g.wait_for_timeout(1000);s=g.evaluate(FP)
-    on=g.evaluate("(()=>{const h=CSS.highlights.get('rdw');if(!h)return false;for(const r of h)return document.getElementById('ptText').contains(r.startContainer);return false})()")
+    on=g.evaluate("(()=>{const h=CSS.highlights.get('rdp');if(!h)return false;for(const r of h)return document.getElementById('ptText').contains(r.startContainer);return false})()")
     ok(s["show"] and s["seek"] and s["z"]>70 and on,f"practise: Listen first lights the words on the sheet, the player stands over it {s}")
     g.click("#fpStop");g.click("#ptClose")
     # a hadith in the practise sheet
@@ -71,6 +73,31 @@ with sync_playwright() as p:
         g.click(f'[data-gdshare="{gd}"]');g.wait_for_timeout(2500);t=g.evaluate("(()=>{const s=document.querySelector('.shw pre');return [s&&s.textContent,!!document.querySelector('#shPic img')]})()")
         ok(t[0] and ("#dua-s-"+gd) in t[0] and t[1],f"{gd}: Share gives the page's link and its picture")
     g.screenshot(path="/tmp/t153.png")
+    # the natural Arabic voice, faked: a worker that answers with silent parts (owner's screenshot, 2026-12-28: patchy tint, player off centre), light and dark
+    WK="""window.Worker=class{postMessage(m){const me=this;if(m.type==='init')setTimeout(()=>me.onmessage&&me.onmessage({data:{type:'ready'}}),50);
+     if(m.type==='say'){const n=m.chunks.length;m.chunks.forEach((t,i)=>setTimeout(()=>{const sr=16000,pcm=new Float32Array(Math.round(sr*Math.max(1,t.length/12)));me.onmessage&&me.onmessage({data:{type:'pcm',id:m.id,i,n,pcm,sr}})},80*(i+1)))}}terminate(){}}"""
+    SHOT=os.environ.get("SHOT")
+    for scheme in("light","dark"):
+        c2=b.new_context(viewport={"width":390,"height":844},service_workers="block",color_scheme=scheme);g=c2.new_page();g.on("pageerror",lambda e:errs.append(str(e)))
+        c2.route("**/*",h);c2.add_init_script(WK);g.goto(U+"#home");g.evaluate("localStorage.setItem('tts-voice-ar','\"piper\"');localStorage.setItem('tts-userec','false')")
+        go("#hadith-bukhari-1",4000);g.wait_for_selector("article.hd.now",timeout=60000);g.wait_for_timeout(600)
+        g.click("article.hd.now [data-ptpractice]");g.wait_for_timeout(400);g.click("#ptListen");g.wait_for_timeout(2500)
+        R=g.evaluate("(()=>{const p=document.getElementById('ptText'),h=CSS.highlights.get('rdp');let on=false;if(h)for(const r of h)on=p.contains(r.startContainer);return {on,rdc:!!CSS.highlights.get('rdc'),rdw:!!CSS.highlights.get('rdw'),bg:getComputedStyle(p).backgroundColor}})()")
+        ok(R["on"] and not R["rdc"] and not R["rdw"] and R["bg"] in("rgba(0, 0, 0, 0)","transparent"),f"{scheme}, practise with the natural voice: no tint behind the words, only the word being read is marked {R}")
+        k=g.evaluate(CEN);ok(abs(k[0])<=2 and not k[1] and not k[2],f"{scheme}: speed and sleep timer hidden, Pause still in the middle {k}")
+        if SHOT:g.screenshot(path=SHOT+f"-practise-natural-{scheme}.png")
+        # a jump back after scrolling down: the word comes back below the page's own header
+        g.evaluate("(()=>{let e=document.getElementById('ptText');while(e&&!(getComputedStyle(e).overflowY.match(/auto|scroll/)&&e.scrollHeight>e.clientHeight))e=e.parentElement;window.__sc=e;if(e)e.scrollTop=e.scrollHeight})()")
+        g.evaluate("()=>{const r=document.getElementById('fpRange');r.value=0;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))}");g.wait_for_timeout(1500)
+        W=g.evaluate("(()=>{const h=CSS.highlights.get('rdp');let r=null;if(h)for(const x of h)r=x.getBoundingClientRect();const hd=document.querySelector('#ptSheet .lkhd').getBoundingClientRect();return r&&[Math.round(r.top),Math.round(hd.bottom)]})()")
+        ok(W and W[0]>=W[1],f"{scheme}: after a jump back the word is below the sticky header {W}")
+        g.click("#ptExit");g.wait_for_timeout(400)
+        # the same voice on the hadith card: one soft tint behind the whole text
+        g.click("article.hd.now [data-hsay=ar]");g.wait_for_timeout(2500)
+        R=g.evaluate("(()=>({box:!!document.querySelector('article.hd.now .hdar.rdcOn'),rdc:!!CSS.highlights.get('rdc'),rdw:!!CSS.highlights.get('rdw')}))()")
+        ok(R["box"] and not R["rdc"] and R["rdw"],f"{scheme}, hadith card with the natural voice: one tint behind the text, the moving word on it {R}")
+        if SHOT:g.screenshot(path=SHOT+f"-hadith-natural-{scheme}.png")
+        g.click("#fpStop");c2.close()
     ok(not errs,"no page errors "+str(errs[:2]))
 # the natural Arabic voice: its parts on one timeline (piperCtl, run by node with a fake sound card): a jump forward, back, inside a part, while paused
 import subprocess,json
