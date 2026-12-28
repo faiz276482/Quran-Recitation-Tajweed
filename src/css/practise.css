@@ -64,4 +64,6 @@ body:has(#surahView[data-rc=rec]) :is(#totop,#tobot,#sk){display:none!important}
 /* a way out that says so (owner, 2026-12-28), beside the round back arrow */
 .ptexit{min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}
 /* listening on the practise page (owner's screenshot, 2026-12-28): no tint behind the text, the word being read is green and underlined */
-#ptText.rdcOn{background:none}::highlight(rdp){color:var(--acc);text-decoration:underline 3px var(--acc)}
+::highlight(rdp){color:var(--acc);text-decoration:underline 3px var(--acc)}
+/* where the browser draws highlights, no tint behind the text (the word is marked instead); elsewhere the soft tint stays. While listening the read-along words are at full strength, so the marked one is not dimmed (review, 2026-12-28) */
+@supports selector(::highlight(rdp)){#ptText.rdcOn{background:none}}.ptsheet.read #ptText.rdcOn .pw:not(.out){opacity:1}

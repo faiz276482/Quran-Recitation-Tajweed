@@ -13,7 +13,7 @@ const kaBusy=()=>FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
 function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld&&!FPX){slpSet(0);msEnd()}},1500)}
 /* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
-function msEnd(){for(const m of [KA.el,au,ta,cpa,TTS.au,DQP.a])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
+function msEnd(){for(const m of [KA.el,au,ta,cpa,TTS.au,TTS.pa,DQP.a])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
   if("mediaSession" in navigator){navigator.mediaSession.metadata=null;msPos.k="";try{navigator.mediaSession.setPositionState()}catch(e){}navigator.mediaSession.playbackState="none"}}
 for(const m of [au,ta,cpa]){m.addEventListener("play",kaOn);m.addEventListener("pause",()=>setTimeout(kaCheck,0));m.addEventListener("ended",()=>setTimeout(kaCheck,0))}
 /* lock screen */
@@ -33,11 +33,15 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&fullOn&&f
 
 /* 🌙 sleep timer: at the time it ends, the āyah being read is finished, then playback stops (never in the middle of an āyah) */
 function slpSet(min){SLP.one=min<0;SLP.at=min>0?Date.now()+min*6e4:0;slpDraw()}
-function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;const t=SLP.one?"1 āyah":SLP.at?left+" min":"";if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t?`<small>${t}</small>`:""}`};b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?"after this āyah":left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
+function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;const o1=FPX&&FPX.slp1||"1 āyah",t=SLP.one?o1:SLP.at?left+" min":"";if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t?`<small>${t}</small>`:""}`};b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?(FPX&&FPX.slp1?"after this one":"after this āyah"):left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
 /* asked when a recording of the player m has ended (null = the phone's voice): is it time to stop? */
 function slpDue(m){if(m&&m!==au&&m!==ta&&m!==cpa||BQ.on)return false;if(SLP.one)return !(m===au&&LMODE==="both");return SLP.at>0&&Date.now()>=SLP.at}
+/* the same timer for a duʿāʾ, a hadith or a Quran duʿāʾ (owner, 2026-12-28), asked when one of them ends by itself: “This one” (“1 āyah” for a
+   Quran duʿāʾ) = stop there; minutes = stop at the end of the duʿāʾ, hadith or āyah being read once the time is up. Play all stops too */
+function slpFpx(){return SLP.one||SLP.at>0&&Date.now()>=SLP.at}
+function slpFpxStop(){slpSet(0);const p=$("dPlayAll");if(p&&p.dataset.on)p.click();try{ttsStop();dQuranStop()}catch(e){}fpUpdate();audNote("🌙 Sleep timer: playback stopped.")}
 function slpStop(){slpSet(0);$("fpStop").click();audNote("🌙 Sleep timer: playback stopped.")}
 function slpOpen(o){$("fpSlp").classList.toggle("hide",!o);$("fpSlpB").setAttribute("aria-expanded",String(o));if(o)fpSpdOpen(false);fpPad()}
 $("fpSlpB").addEventListener("click",()=>slpOpen($("fpSlp").classList.contains("hide")));
-$("fpSlp").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;slpSet(+b.dataset.m);slpOpen(false);audNote(SLP.one?"🌙 Stops after this āyah.":SLP.at?`🌙 Stops in ${b.dataset.m} minutes, at the end of the āyah.`:"🌙 Sleep timer off.")});
+$("fpSlp").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;slpSet(+b.dataset.m);slpOpen(false);const w=FPX&&FPX.slp1?"the one being read":"the āyah";audNote(SLP.one?`🌙 Stops after ${FPX&&FPX.slp1?"this one":"this āyah"}.`:SLP.at?`🌙 Stops in ${b.dataset.m} minutes, at the end of ${w}.`:"🌙 Sleep timer off.")});
 $("fpSpdB").addEventListener("click",()=>slpOpen(false));setInterval(()=>{if(SLP.at&&!document.hidden)slpDraw()},15000);slpOpen(false);slpDraw();

@@ -46,7 +46,7 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
     const at=(i-1)%list.length;
-    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();if(slpFpx()){dQuranStop();slpFpxStop();return}next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
       started:u=>{if(tok!==DQP.tok)return;const c=btn.closest(".nzdk"),els=c?dqAyEls(c):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u);
         fpOwn({m:a,stop:dQuranStop,lbl:()=>{const b=document.querySelector("#dFocusBar .dfl"),t=b?b.textContent.replace(/^🔊\s*/,"").trim():c?pfTitle(c).trim():"";return (t?t+" · ":"")+SURAHS[s-1][1]+" "+ay}})}})};next()}
 /* the āyāt on a Quran card, in order: one paragraph each, or the pieces of a whole sūrah written as one paragraph */

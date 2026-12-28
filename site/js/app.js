@@ -1798,7 +1798,9 @@ function rdChunks(tx,max,first){const re=/\S+/g,out=[];let m,s0=-1,e0=-1;
   if(s0>=0)out.push({s:s0,e:e0});return out}
 /* read a hadith aloud. Arabic: a natural voice model run on the phone (Piper "Kareem", one-time download) or the phone's own voice.
    Urdu/English: the phone's own voices, with a chooser so the most natural installed voice can be picked. */
-const TTS={btn:null,tok:0,ctx:null,srcs:[],next:0,left:0,say:null};
+const TTS={btn:null,tok:0,ctx:null,srcs:[],next:0,left:0,say:null,urls:[]};
+/* a duʿāʾ or hadith read to its end (not stopped): the 🌙 sleep timer is asked first (owner, 2026-12-28) */
+function ttsEnd(){const due=slpFpx();ttsStop();if(due)slpFpxStop()}
 /* what plays a duʿāʾ, a hadith or a Quran duʿāʾ in the bottom player (seek bar, pause, speed): fpOwn / fpFree in floating-player.js */
 let FPX=null;
 const TTS_NAMES={ar:"Arabic",ur:"Urdu",en:"English"},TTS_LANG={ar:"ar-SA",ur:"ur-PK",en:"en-US"};
@@ -1814,9 +1816,10 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
   .replace(/لَّهُمَّ/g,"لّٰهُمَّ").replace(/لَّه([ُِ]?)(?=[^ء-ْٰ]|$)/g,"لّٰه$1").replace(/(^|\s)ح(?=\s)/g,"$1")}
 /* a real recorded recitation of the duʿāʾ (when its wording matches the text shown exactly) */
 function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
-  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card)})}),done:mine(ttsStop),
+  playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}),done:mine(ttsEnd),
     fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
-function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}try{TTS.ctx&&TTS.ctx.state==="suspended"&&TTS.ctx.resume()}catch(e){}try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
+function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
+  const pa=TTS.pa;if(pa){pa.onended=null;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";const at=card.querySelector(".hdplay");if(at)at.after(el);else card.append(el)}
   if(html)el.innerHTML=m;else ldSay(el,m);return el}
@@ -1840,8 +1843,8 @@ function phoneSay(btn,card,l,el){
     ttsMsg(card,v?"":`No ${TTS_NAMES[l]} voice found on this phone — trying anyway. If you hear nothing, install the ${TTS_NAMES[l]} voice: phone Settings → Text-to-speech (Google “Speech Services”), or iPhone Settings → Accessibility → Spoken Content → Voices. Then pick it with ⚙ Voice.`);
     ttsOn(btn);const tok=TTS.tok,mine=f=>(...a)=>{if(tok===TTS.tok)f(...a)};
     let c=null;   /* a voice may say it started before urSpeak has returned: the player is told a moment later */
-    const own=mine(()=>{ldOff(btn);if(c)fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card)});else setTimeout(own,0)});
-    c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsStop),own,()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
+    const own=mine(()=>{ldOff(btn);if(c)fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"});else setTimeout(own,0)});
+    c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsEnd),own,()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
       err:mine(e=>{if(e!=="interrupted"&&e!=="canceled")ttsMsg(card,`The phone couldn’t read this (${e}). Check that a ${TTS_NAMES[l]} voice is installed.`)})});
     c.ontimeupdate=()=>{if(FPX&&FPX.m===c)fpSeekUpdate()}};
   if(speechSynthesis.getVoices().length)go();else{let done=false;const f=()=>{if(done)return;done=true;go()};speechSynthesis.onvoiceschanged=f;setTimeout(f,700)}}
@@ -1870,39 +1873,45 @@ function arChoose(){audNote("Downloading the natural Arabic voice… you can kee
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
-/* the natural voice's parts as one clip for the bottom player: pause stops the sound card, a jump plays the parts again from that second */
-function piperCtl(parts,end){const c=TTS.ctx,S=()=>TTS.sched,off=x=>S().filter(y=>y.i<x.i).reduce((a,y)=>a+y.d,0);let held=false;
-  const P={hold(){held=true;try{c.suspend()}catch(e){}},go(){held=false;try{c.resume()}catch(e){}},
+/* the natural voice's parts, played one after another by an <audio> (owner, 2026-12-28: speed for this voice too, its pitch kept by the
+   browser's preservesPitch; a sound card's buffer would change the pitch). Each part becomes a short WAV as it arrives, so a speed change or
+   a jump never waits for the text to be made again. As one clip for the bottom player: duration, currentTime (the parts before + this part),
+   paused, hold() / go(), and .media = the <audio> (its speed is set with the others: fpApplyRate). */
+function pcmWav(pcm,sr){const n=pcm.length,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(pcm[i]*32767))),true);return new Blob([b],{type:"audio/wav"})}
+function piperCtl(parts,end){const a=TTS.pa||(TTS.pa=new Audio()),L=TTS.sched,off=i=>L.filter(y=>y.i<i).reduce((s,y)=>s+y.d,0);let held=false,k=0,want=0;
+  a.preservesPitch=true;a.defaultPlaybackRate=fpRate;
+  /* play part i from second t; a part not made yet starts when it arrives (have) */
+  const at=(i,t=0)=>{k=i;want=t;const x=L.find(y=>y.i===i);if(!x){a.pause();return}if(a.dataset.u!==x.u){a.dataset.u=x.u;a.src=x.u;a.playbackRate=fpRate}
+    const go=()=>{try{a.currentTime=Math.min(Math.max(0,want),Math.max(0,x.d-0.05))}catch(e){}if(!held)a.play().catch(()=>{})};if(a.readyState>=1)go();else a.addEventListener("loadedmetadata",go,{once:true})};
+  a.onended=()=>{if(k+1>=TTS.pn)end();else at(k+1)};
+  const P={media:a,part:()=>L.find(y=>y.i===k),have(i){if(i===k&&(a.dataset.u!==(this.part()||{}).u||a.paused&&!held))at(k,want)},
+    hold(){held=true;a.pause()},go(){held=false;at(k,a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
     get paused(){return held},
-    get duration(){const L=S(),d=L.reduce((a,x)=>a+x.d,0),n=L.reduce((a,x)=>a+x.P.e-x.P.s,0),all=parts.reduce((a,p)=>a+p.e-p.s,0);return L.length&&n?d*all/n:NaN},   /* parts still being made: guessed from their length */
-    get currentTime(){const t=c.currentTime,L=S().slice().sort((a,b)=>a.i-b.i);for(const x of L){if(t<x.at)return off(x);if(t<x.at+x.d)return off(x)+t-x.at}return L.reduce((a,x)=>a+x.d,0)},
-    set currentTime(v){const L=S().slice().sort((a,b)=>a.i-b.i);if(!L.length)return;let k=L.findIndex(x=>v<off(x)+x.d);if(k<0)k=L.length-1;const x0=L[k],skip=Math.min(x0.d-0.05,Math.max(0,v-off(x0)));
-      for(const s of TTS.srcs){s.onended=null;try{s.stop()}catch(e){}}TTS.srcs=[];let at=c.currentTime+0.05;
-      /* every part gets its place on ONE timeline from here: the parts before k end before the jump, so neither the clock nor the highlight matches them */
-      const base=at-skip-off(x0);L.slice(0,k).forEach(x=>{x.at=base+off(x)});
-      L.slice(k).forEach((x,j)=>{const s=c.createBufferSource(),sk=j?0:skip;s.buffer=x.b;s.connect(c.destination);s.start(at,sk);x.at=at-sk;at+=x.d-sk;TTS.srcs.push(s);if(x.i===TTS.pn-1)s.onended=end});TTS.next=at}};
+    get duration(){const d=L.reduce((s,x)=>s+x.d,0),n=L.reduce((s,x)=>s+x.P.e-x.P.s,0),all=parts.reduce((s,p)=>s+p.e-p.s,0);return L.length&&n?d*all/n:NaN},   /* parts still being made: guessed from their length */
+    get currentTime(){return off(k)+(a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
+    set currentTime(v){const S=L.slice().sort((x,y)=>x.i-y.i);if(!S.length)return;let x=S.find(y=>v<off(y.i)+y.d)||S[S.length-1];at(x.i,v-off(x.i))}};
   return P}
 async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,160,80),text=arSpeak(tx);TTS.sched=[];TTS.pc=null;
   ttsOn(btn);const tok=TTS.tok,id=++arWId;
-  try{TTS.ctx=TTS.ctx||new (window.AudioContext||window.webkitAudioContext)();if(TTS.ctx.state==="suspended")TTS.ctx.resume()}catch(e){}
   arWOn.fn=m=>{if(tok!==TTS.tok)return;
     if(m.type==="progress")ttsMsg(card,dlText("Arabic voice",m));
     else if(m.type==="stage")ttsMsg(card,m.text);
-    else if(m.type==="pcm"&&m.id===id){ttsMsg(card,"");ldOff(btn);const c=TTS.ctx,b=c.createBuffer(1,m.pcm.length,m.sr);b.getChannelData(0).set(m.pcm);
-      const s=c.createBufferSource();s.buffer=b;s.connect(c.destination);const at=Math.max(c.currentTime+0.05,TTS.next);s.start(at);TTS.next=at+b.duration;TTS.srcs.push(s);TTS.pn=m.n;
-      const P=parts[m.i];if(P)TTS.sched.push({i:m.i,b,at,d:b.duration,P,toks:rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e)});
-      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsStop()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),noRate:1})}   /* its speed cannot change without changing its pitch: no speed button */
+    else if(m.type==="pcm"&&m.id===id){ttsMsg(card,"");ldOff(btn);TTS.pn=m.n;const u=URL.createObjectURL(pcmWav(m.pcm,m.sr));TTS.urls.push(u);
+      const P=parts[m.i];TTS.sched.push({i:m.i,u,d:m.pcm.length/m.sr,P:P||{s:0,e:0},toks:P?rdTokens(el,true).filter(t=>t.s>=P.s&&t.e<=P.e):[]});
+      if(!TTS.pc){TTS.pc=piperCtl(parts,()=>{if(tok===TTS.tok)ttsEnd()});fpOwn({m:TTS.pc,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}
+      TTS.pc.have(m.i);
       /* one soft tint behind the whole text, like the other voices: a tint per part painted a block per word, with gaps and darker bands where lines met (owner's screenshot, 2026-12-28) */
-      if(!RD.raf){rdBox(el);const f=()=>{if(tok!==TTS.tok)return;const t=c.currentTime,x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);
-        if(x){if(x.toks.length){const w=rdAt(x.toks,true,(t-x.at-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}}
-        RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}
-      if(m.i===m.n-1)s.onended=()=>{if(tok===TTS.tok)ttsStop()}}
+      if(!RD.raf){rdBox(el);const f=()=>{if(tok!==TTS.tok)return;const x=TTS.pc.part(),a=TTS.pa;
+        if(x&&x.toks.length&&a.dataset.u===x.u){const w=rdAt(x.toks,true,(a.currentTime-0.1)/Math.max(0.3,x.d-0.3));rdSet("rdw",el,w.s,w.e)}
+        RD.raf=requestAnimationFrame(f)};RD.raf=requestAnimationFrame(f)}}
     else if(m.type==="error"&&m.id===id){ttsMsg(card,"The Arabic voice failed ("+m.message+") — using the phone voice.");ttsStop();phoneSay(btn,card,"ar",el)}};
   let tick=null;if(arWState!=="ready"){const t0=performance.now();ttsMsg(card,arWStage||"Starting the Arabic voice…");
     tick=setInterval(()=>{if(tok!==TTS.tok||arWState==="ready"){clearInterval(tick);return}const el=card.querySelector(".hdsay"),sec=Math.round((performance.now()-t0)/1000);
       if(el&&!/MB/.test(el.textContent))ldSay(el,(arWStage||"Starting the Arabic voice…").replace(/…$/,"")+`… ${sec} s (the first time after opening the app can take up to a minute)`)},1000)}
   try{await arReady()}catch(e){clearInterval(tick);if(tok!==TTS.tok)return;ttsStop();ttsMsg(card,dlGone(e)?"Download stopped. The phone’s own voice is used now; you can choose the natural voice again under ⚙.":"Couldn’t load the natural Arabic voice ("+e.message+"). Check your connection, or choose the phone voice under ⚙ Voice.");return}
-  clearInterval(tick);if(tok!==TTS.tok)return;TTS.next=0;
+  clearInterval(tick);if(tok!==TTS.tok)return;
   arW.postMessage({type:"say",id,chunks:parts.map(P=>arSpeak(tx.slice(P.s,P.e)))})}
 try{speechSynthesis.getVoices();speechSynthesis.addEventListener&&speechSynthesis.addEventListener("voiceschanged",()=>{})}catch(e){}
 addEventListener("hashchange",ttsStop);
@@ -3098,7 +3107,7 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
     const at=(i-1)%list.length;
-    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();if(slpFpx()){dQuranStop();slpFpxStop();return}next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
       started:u=>{if(tok!==DQP.tok)return;const c=btn.closest(".nzdk"),els=c?dqAyEls(c):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u);
         fpOwn({m:a,stop:dQuranStop,lbl:()=>{const b=document.querySelector("#dFocusBar .dfl"),t=b?b.textContent.replace(/^🔊\s*/,"").trim():c?pfTitle(c).trim():"";return (t?t+" · ":"")+SURAHS[s-1][1]+" "+ay}})}})};next()}
 /* the āyāt on a Quran card, in order: one paragraph each, or the pieces of a whole sūrah written as one paragraph */
@@ -3700,7 +3709,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
-  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, and speed (not for the natural Arabic voice). Your phone's lock screen shows it too.",
+  "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, speed (the natural Arabic voice too, at the same pitch) and the 🌙 sleep timer, which stops at the end of the duʿāʾ, hadith or āyah being read. Your phone's lock screen shows it too.",
   "Practise: “Listen first” now marks each word on the practise screen in green while it is read, with the player on top. The same for hadith.",
   "Before Sleep: “The last two āyāt of al-Baqarah” now shows both āyāt, 285 and 286. Before, only the last one was shown.",
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",
@@ -5531,14 +5540,15 @@ let fpHeld=null;
    own audio stops it, and it stops the reader's. FPX is declared in voices.js. */
 function fpOwn(o){if(FPX&&FPX.m===o.m){Object.assign(FPX,o);fpUpdate();msDraw();return}   /* the same player, the next āyah: its own line and stop */
   FPX=o;fpHeld=null;[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()});slpOpen(false);fpSpdOpen(false);kaOn();
-  if(o.m instanceof HTMLMediaElement)fpApplyRate();
+  if(o.m instanceof HTMLMediaElement||o.m.media)fpApplyRate();
   clearInterval(fpOwn.t);fpOwn.t=setInterval(()=>{if(!FPX){clearInterval(fpOwn.t);return}const p=!!FPX.m.paused;if(p!==FPX.was){FPX.was=p;fpUpdate()}else fpSeekUpdate()},250);fpUpdate()}
 function fpFree(m){if(m&&FPX&&FPX.m===m){FPX=null;clearInterval(fpOwn.t);fpUpdate()}}
 [au,ta,cpa].forEach(m=>m.addEventListener("play",()=>{if(FPX){const f=FPX.stop;FPX=null;f()}}));
 /* keep the playing āyah clear of the player: scroll-padding-bottom = the player height */
 function fpPad(){const f=$("floatP");document.documentElement.style.setProperty("--fpH",f.classList.contains("hide")?"0px":(innerHeight-f.getBoundingClientRect().top+10)+"px")}
 function fpUpdate(){const playing=FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held,show=!!FPX||playing||TRT.say||fpHeld||fullOn||CP.on||BQ.on;
-  document.documentElement.classList.toggle("fpx",!!FPX);for(const [b,off] of [[$("fpSlpB"),!!FPX],[$("fpSpdB"),!!(FPX&&FPX.noRate)]]){b.classList.toggle("fpoff",off);b.inert=off}   /* the sleep timer is the Quran's; the natural voice has no speed */
+  document.documentElement.classList.toggle("fpx",!!FPX);for(const [b,off] of [[$("fpSpdB"),!!(FPX&&FPX.noRate)]]){b.classList.toggle("fpoff",off);b.inert=off}   /* a player that cannot change speed keeps the button's place */
+  const one=$("fpSlp").querySelector('[data-m="-1"]'),o1=FPX&&FPX.slp1||"1 āyah";if(one.textContent!==o1){one.textContent=o1;slpDraw()}   /* the sleep timer's “1 āyah” is “This one” for a duʿāʾ or hadith */   /* the sleep timer is the Quran's; the natural voice has no speed */
   $("floatP").classList.toggle("hide",!show);kaCheck();if(!show){fpPad();return}
   const pb=$("fpPause"),st=playing?"Pause":"Resume";if(pb.title!==st){pb.title=st;pb.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${playing?"M7 5h3.6v14H7zM13.4 5H17v14h-3.6z":"M8 5v14l11-7z"}" fill="currentColor"/></svg><span class="vh">${st}</span>`}
   const i=(fullOn||view==="full")&&fullIdx>=0?fullIdx:cur;$("fpLbl").textContent=FPX?FPX.lbl()||"Playing":BQ.on?"Bismillāh":CP.on?cpLabel():(trOn()||fpHeld==="ta"?"Translation · ":"")+"Āyah "+((i>=0?i:0)+1);fpSeekUpdate();fpPad()}
@@ -5546,7 +5556,7 @@ au.addEventListener("play",()=>{fpHeld=null});ta.addEventListener("play",()=>{fp
 ["play","playing","pause","ended"].forEach(ev=>{au.addEventListener(ev,()=>setTimeout(fpUpdate,0));ta.addEventListener(ev,()=>setTimeout(fpUpdate,0));cpa.addEventListener(ev,()=>setTimeout(fpUpdate,0))});
 /* speed: 0.5×–2×, kept for next time; setting src resets playbackRate to defaultPlaybackRate, so both are set */
 const FP_RATES=[0.5,0.75,1,1.25,1.5,2];let fpRate=+store.get("play-rate")||1;if(!FP_RATES.includes(fpRate))fpRate=1;
-function fpApplyRate(){[au,ta,cpa,FPX&&FPX.m instanceof HTMLMediaElement&&FPX.m].filter(Boolean).forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
+function fpApplyRate(){[au,ta,cpa,FPX&&(FPX.m instanceof HTMLMediaElement?FPX.m:FPX.m.media)].filter(Boolean).forEach(m=>{try{m.defaultPlaybackRate=fpRate;if(m.playbackRate!==fpRate)m.playbackRate=fpRate;m.preservesPitch=true}catch(e){}});
   document.querySelectorAll("#fpSpd button").forEach(b=>b.classList.toggle("on",+b.dataset.r===fpRate));$("fpSpdB").textContent=fpRate+"×"}
 $("fpSpd").addEventListener("click",e=>{const b=e.target.closest("button[data-r]");if(!b)return;fpRate=+b.dataset.r;store.set("play-rate",fpRate);fpApplyRate();fpSpdOpen(false);if(TRT.say&&!TRT.held){TRT.ctl.hold();TRT.ctl.go()}if(FPX&&FPX.m.go&&!FPX.m.paused&&FPX.m===TTS.say){FPX.m.hold();FPX.m.go()}});   // the phone’s voice takes a new speed only when it starts again
 function fpSpdOpen(o){$("fpSpd").classList.toggle("hide",!o);$("fpSpdB").setAttribute("aria-expanded",String(o));fpPad()}
@@ -5602,7 +5612,7 @@ const kaBusy=()=>FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
 function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld&&!FPX){slpSet(0);msEnd()}},1500)}
 /* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
-function msEnd(){for(const m of [KA.el,au,ta,cpa,TTS.au,DQP.a])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
+function msEnd(){for(const m of [KA.el,au,ta,cpa,TTS.au,TTS.pa,DQP.a])if(m&&m.paused&&m.getAttribute("src")){m.removeAttribute("src");m.load()}KA.el=null;msDraw.k="";
   if("mediaSession" in navigator){navigator.mediaSession.metadata=null;msPos.k="";try{navigator.mediaSession.setPositionState()}catch(e){}navigator.mediaSession.playbackState="none"}}
 for(const m of [au,ta,cpa]){m.addEventListener("play",kaOn);m.addEventListener("pause",()=>setTimeout(kaCheck,0));m.addEventListener("ended",()=>setTimeout(kaCheck,0))}
 /* lock screen */
@@ -5622,13 +5632,17 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&fullOn&&f
 
 /* 🌙 sleep timer: at the time it ends, the āyah being read is finished, then playback stops (never in the middle of an āyah) */
 function slpSet(min){SLP.one=min<0;SLP.at=min>0?Date.now()+min*6e4:0;slpDraw()}
-function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;const t=SLP.one?"1 āyah":SLP.at?left+" min":"";if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t?`<small>${t}</small>`:""}`};b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?"after this āyah":left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
+function slpDraw(){const b=$("fpSlpB"),on=SLP.one||SLP.at>0,left=Math.max(0,Math.ceil((SLP.at-Date.now())/6e4));if(!b)return;const o1=FPX&&FPX.slp1||"1 āyah",t=SLP.one?o1:SLP.at?left+" min":"";if(b.dataset.t!==t){b.dataset.t=t;b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${t?`<small>${t}</small>`:""}`};b.setAttribute("aria-label",on?"Sleep timer: "+(SLP.one?(FPX&&FPX.slp1?"after this one":"after this āyah"):left+" minutes left"):"Sleep timer");b.classList.toggle("on",on)}
 /* asked when a recording of the player m has ended (null = the phone's voice): is it time to stop? */
 function slpDue(m){if(m&&m!==au&&m!==ta&&m!==cpa||BQ.on)return false;if(SLP.one)return !(m===au&&LMODE==="both");return SLP.at>0&&Date.now()>=SLP.at}
+/* the same timer for a duʿāʾ, a hadith or a Quran duʿāʾ (owner, 2026-12-28), asked when one of them ends by itself: “This one” (“1 āyah” for a
+   Quran duʿāʾ) = stop there; minutes = stop at the end of the duʿāʾ, hadith or āyah being read once the time is up. Play all stops too */
+function slpFpx(){return SLP.one||SLP.at>0&&Date.now()>=SLP.at}
+function slpFpxStop(){slpSet(0);const p=$("dPlayAll");if(p&&p.dataset.on)p.click();try{ttsStop();dQuranStop()}catch(e){}fpUpdate();audNote("🌙 Sleep timer: playback stopped.")}
 function slpStop(){slpSet(0);$("fpStop").click();audNote("🌙 Sleep timer: playback stopped.")}
 function slpOpen(o){$("fpSlp").classList.toggle("hide",!o);$("fpSlpB").setAttribute("aria-expanded",String(o));if(o)fpSpdOpen(false);fpPad()}
 $("fpSlpB").addEventListener("click",()=>slpOpen($("fpSlp").classList.contains("hide")));
-$("fpSlp").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;slpSet(+b.dataset.m);slpOpen(false);audNote(SLP.one?"🌙 Stops after this āyah.":SLP.at?`🌙 Stops in ${b.dataset.m} minutes, at the end of the āyah.`:"🌙 Sleep timer off.")});
+$("fpSlp").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;slpSet(+b.dataset.m);slpOpen(false);const w=FPX&&FPX.slp1?"the one being read":"the āyah";audNote(SLP.one?`🌙 Stops after ${FPX&&FPX.slp1?"this one":"this āyah"}.`:SLP.at?`🌙 Stops in ${b.dataset.m} minutes, at the end of ${w}.`:"🌙 Sleep timer off.")});
 $("fpSpdB").addEventListener("click",()=>slpOpen(false));setInterval(()=>{if(SLP.at&&!document.hidden)slpDraw()},15000);slpOpen(false);slpDraw();
 /* switch between the two memory checks: check after the āyah (āyah view) or live word-by-word (hifz practice, full view) */
 document.addEventListener("click",e=>{const b=e.target.closest(".mswitch [data-hm]");if(!b||b.getAttribute("aria-pressed")==="true")return;
