@@ -31,7 +31,7 @@ const PRAYERS={
       "steps": [
         "Time: after ʿIshāʾ until Fajr. Best at the end of the night if you will wake; otherwise before sleeping (Muslim 755).",
         "Pray 1, 3, 5 or more (Abū Dāwūd 1422). Three can be prayed as 2 + 1 with a salām after two (al-Bukhārī 991), or three together with one sitting at the end (scholars’ ruling — the report of this in an-Nasāʾī 1698 is graded shādh/ḍaʿīf).",
-        "Qunūt (optional): in the last rakʿah, before the rukūʿ (an-Nasāʾī 1699; Ibn Mājah 1182) or after it (scholars allow both), say the duʿāʾ the Prophet ﷺ taught al-Ḥasan (Abū Dāwūd 1425, below). Raising the hands is from the practice of the Companions (Companions’ practice).",
+        "Qunūt (optional): in the last rakʿah, before the rukūʿ (an-Nasāʾī 1699; Ibn Mājah 1182) or after it (scholars allow both), say the duʿāʾ the Prophet ﷺ taught al-Ḥasan raḍiya llāhu ʿanhu (Abū Dāwūd 1425, below). Raising the hands is from the practice of the Companions (Companions’ practice).",
         "After the salām say “Subḥāna l-maliki l-quddūs” three times, the third aloud (Abū Dāwūd 1430; an-Nasāʾī 1732)."
       ],
       "links": [
@@ -66,7 +66,7 @@ const PRAYERS={
       "pts": [],
       "steps": [
         "After ʿIshāʾ and its two Sunnah, pray two by two (al-Bukhārī 990).",
-        "Eleven rakʿahs, as ʿĀʾishah described: 8 two by two, then 3 witr — the practice of the Ahl al-Ḥadīth following this hadith (al-Bukhārī 1147).",
+        "Eleven rakʿahs, as ʿĀʾishah raḍiya llāhu ʿanhā described: 8 two by two, then 3 witr — the practice of the Ahl al-Ḥadīth following this hadith (al-Bukhārī 1147).",
         "Praying with the imam until he finishes is written as a whole night’s prayer (at-Tirmidhī 806 — ṣaḥīḥ)."
       ],
       "links": [
@@ -173,7 +173,7 @@ const PRAYERS={
     {
       "pts": ["Follow the funeral until the burial for a second qīrāṭ (al-Bukhārī 1325)."],
       "steps": [
-        "1st takbīr: recite al-Fātiḥah (al-Bukhārī 1335; an-Nasāʾī 1989) and a short surah (an-Nasāʾī 1987 — ṣaḥīḥ). Raising the hands with the takbīrs is reported from Ibn ʿUmar (Companions’ practice).",
+        "1st takbīr: recite al-Fātiḥah (al-Bukhārī 1335; an-Nasāʾī 1989) and a short surah (an-Nasāʾī 1987 — ṣaḥīḥ). Raising the hands with the takbīrs is reported from Ibn ʿUmar raḍiya llāhu ʿanhumā (Companions’ practice).",
         "2nd takbīr: send ṣalāh on the Prophet ﷺ, as in the tashahhud (aṣ-Ṣalāt al-Ibrāhīmiyyah) (IslamQA 12363) — from the Sunnah described by the Companions.",
         "3rd takbīr: make duʿāʾ sincerely for the deceased — the duʿāʾ below (Abū Dāwūd 3199 — ḥasan; Muslim 963).",
         "4th takbīr: then the salām — “the Sunnah in the funeral prayer is to recite the Umm al-Qurʾān quietly after the first takbīr, then three takbīrs, and the salām at the end” (an-Nasāʾī 1989 — ṣaḥīḥ)."
@@ -227,7 +227,7 @@ const PRAYERS={
       "steps": [
         "Ẓuhr, ʿAṣr and ʿIshāʾ: 2 rakʿahs each. Fajr stays 2 and Maghrib 3 (Muslim 686) (an-Nawawī, al-Majmūʿ 4/322 — IslamQA 244044) for Fajr and Maghrib, which are never shortened.",
         "Combine Ẓuhr with ʿAṣr and Maghrib with ʿIshāʾ, at the time of either, while travelling (al-Bukhārī 1107).",
-        "Behind a resident imam, pray the full number with him (Muslim 688 — Ibn ʿAbbās: “That is the Sunnah of Abū l-Qāsim ﷺ”)."
+        "Behind a resident imam, pray the full number with him (Muslim 688 — Ibn ʿAbbās raḍiya llāhu ʿanhumā: “That is the Sunnah of Abū l-Qāsim ﷺ”)."
       ],
       "links": [
         ["✈️ Travel duʿāʾ", "#dua-s-travel"]

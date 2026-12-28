@@ -10,7 +10,7 @@ const BIDAH={
         "It concerns worship and belief — not worldly inventions. Cars, phones, loudspeakers, printed Qurʾāns and this app are not bidʿah in religion (IslamQA 864; Fatāwā ʿUlamāʾ-e-Ḥadīth, Kitāb aṣ-Ṣalāh vol. 1).",
         "An act can become bidʿah through any of six things not taught by the Prophet ﷺ: its reason, its kind, its amount, its manner, its time, or its place (Ibn ʿUthaymīn — IslamQA 21519) — e.g. singling out the night before Friday for night prayer (Muslim 1144).",
         "Every bidʿah is misguidance — the Prophet ﷺ said this in his khuṭbahs without exception (Muslim 867; Abū Dāwūd 4607 — ṣaḥīḥ).",
-        "“Bidʿah ḥasanah”? ʿUmar’s words “What a good new thing this is” were about gathering people behind one imam for Tarāwīḥ — something the Prophet ﷺ had already prayed in congregation (al-Bukhārī 2010, 2012). He used “bidʿah” in its linguistic sense; it is not proof for inventing new worship.",
+        "“Bidʿah ḥasanah”? The words of ʿUmar raḍiya llāhu ʿanhu “What a good new thing this is” were about gathering people behind one imam for Tarāwīḥ — something the Prophet ﷺ had already prayed in congregation (al-Bukhārī 2010, 2012). He used “bidʿah” in its linguistic sense; it is not proof for inventing new worship.",
         "“Whoever starts a good practice in Islam” (Muslim 1017) was said when a man led others in giving charity — reviving a Sunnah, not inventing one."
       ],
       "steps": [],

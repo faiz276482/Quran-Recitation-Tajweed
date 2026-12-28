@@ -230,7 +230,7 @@ const SEERAH=[
         "id": "trench",
         "em": "🌬️",
         "t": "The Trench",
-        "what": "Madīnah under siege, and the slander against ʿĀʾishah.",
+        "what": "Madīnah under siege, and the slander against ʿĀʾishah raḍiya llāhu ʿanhā.",
         "titles": ["Digging in cold and hunger", "The rock", "A thousand fed from one pot", "Their faith grew", "Ḥudhayfah in the night", "“Now we will go to them”", "ʿAṣr at Banū Qurayẓah", "Saʿd’s judgement", "The slander against ʿĀʾishah"],
         "pts": [
           "The Muslims dug a trench around Madīnah and carried the earth on their backs, with only a handful of barley to eat (al-Bukhārī 4100). The Prophet ﷺ carried earth with them until the dust covered his belly (al-Bukhārī 4104).",
@@ -331,7 +331,7 @@ const SEERAH=[
         "id": "passing",
         "em": "🤍",
         "t": "His illness and passing",
-        "what": "The last days in ʿĀʾishah’s room.",
+        "what": "The last days in the room of ʿĀʾishah raḍiya llāhu ʿanhā.",
         "titles": ["A servant given a choice", "In ʿĀʾishah’s room", "The pain of Khaybar", "Abū Bakr leads the prayer", "What he warned of", "What he told Fāṭimah", "His last smile", "The last moments", "“Allah is alive and never dies”", "His age and the day", "Washing, shroud and burial", "What he left"],
         "pts": [
           "The Prophet ﷺ said in a sermon that Allah had let a servant choose between this world and what is with Him, and that he chose what is with Allah. Abū Bakr raḍiya llāhu ʿanhu wept: he understood that the servant was the Prophet ﷺ himself (al-Bukhārī 466).",
