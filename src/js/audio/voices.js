@@ -28,7 +28,7 @@ function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=
   playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}),done:mine(ttsEnd),
     fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
 function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
-  const pa=TTS.pa;if(pa){pa.onended=null;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
+  const pa=TTS.pa;if(pa){pa.onended=pa.onpause=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";const at=card.querySelector(".hdplay");if(at)at.after(el);else card.append(el)}
   if(html)el.innerHTML=m;else ldSay(el,m);return el}
@@ -89,21 +89,28 @@ function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();ret
 function pcmWav(pcm,sr){const n=pcm.length,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
   w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,sr,true);b.setUint32(28,sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
   for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.max(-32768,Math.min(32767,Math.round(pcm[i]*32767))),true);return new Blob([b],{type:"audio/wav"})}
+/* the natural voice's <audio>, started inside the tap with a moment of silence: iPhones play sound later only on an element a tap started (review, 2026-12-28) */
+function piperUnlock(){const a=TTS.pa||(TTS.pa=new Audio());a.preservesPitch=true;piperUnlock.u=piperUnlock.u||URL.createObjectURL(pcmWav(new Float32Array(800),16000));
+  if(!a.dataset.u){a._ours=true;a.src=piperUnlock.u;a.play().catch(()=>{})}}
 function piperCtl(parts,end){const a=TTS.pa||(TTS.pa=new Audio()),L=TTS.sched,off=i=>L.filter(y=>y.i<i).reduce((s,y)=>s+y.d,0);let held=false,k=0,want=0;
   a.preservesPitch=true;a.defaultPlaybackRate=fpRate;
-  /* play part i from second t; a part not made yet starts when it arrives (have) */
-  const at=(i,t=0)=>{k=i;want=t;const x=L.find(y=>y.i===i);if(!x){a.pause();return}if(a.dataset.u!==x.u){a.dataset.u=x.u;a.src=x.u;a.playbackRate=fpRate}
-    const go=()=>{try{a.currentTime=Math.min(Math.max(0,want),Math.max(0,x.d-0.05))}catch(e){}if(!held)a.play().catch(()=>{})};if(a.readyState>=1)go();else a.addEventListener("loadedmetadata",go,{once:true})};
+  const play=()=>a.play().catch(e=>{if(e&&e.name==="NotAllowedError"){held=true;fpUpdate();audNote(audFail(e))}});   /* the phone refused: shown paused, one tap on ▶ plays */
+  /* play part i from second t; a part not made yet starts when it arrives (have). a._seq: a wait for a part's start that a newer jump or text replaced does nothing */
+  const at=(i,t=0)=>{k=i;want=t;const me=a._seq=(a._seq||0)+1,x=L.find(y=>y.i===i);if(!x){a._ours=true;a.pause();return}if(a.dataset.u!==x.u){a._ours=true;a.dataset.u=x.u;a.src=x.u;a.playbackRate=fpRate}
+    const go=()=>{if(a._seq!==me)return;try{a.currentTime=Math.min(Math.max(0,want),Math.max(0,x.d-0.05))}catch(e){}if(!held)play()};if(a.readyState>=1)go();else a.addEventListener("loadedmetadata",go,{once:true})};
   a.onended=()=>{if(k+1>=TTS.pn)end();else at(k+1)};
+  /* a pause that is not ours (a call, another app took the sound): the player and the lock screen show it paused, one tap goes on */
+  a.onpause=()=>{const mine=a._ours;a._ours=false;if(mine||a.ended||held||a.dataset.u!==(P.part()||{}).u)return;held=true;fpUpdate()};
+  a.onplay=()=>{a._ours=false};
   const P={media:a,part:()=>L.find(y=>y.i===k),have(i){if(i===k&&(a.dataset.u!==(this.part()||{}).u||a.paused&&!held))at(k,want)},
-    hold(){held=true;a.pause()},go(){held=false;at(k,a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
+    hold(){held=true;a._ours=true;a.pause()},go(){held=false;at(k,a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
     get paused(){return held},
     get duration(){const d=L.reduce((s,x)=>s+x.d,0),n=L.reduce((s,x)=>s+x.P.e-x.P.s,0),all=parts.reduce((s,p)=>s+p.e-p.s,0);return L.length&&n?d*all/n:NaN},   /* parts still being made: guessed from their length */
     get currentTime(){return off(k)+(a.dataset.u===(P.part()||{}).u?a.currentTime:want)},
     set currentTime(v){const S=L.slice().sort((x,y)=>x.i-y.i);if(!S.length)return;let x=S.find(y=>v<off(y.i)+y.d)||S[S.length-1];at(x.i,v-off(x.i))}};
   return P}
 async function piperSay(btn,card,el){const tx=el.textContent,parts=rdChunks(tx,160,80),text=arSpeak(tx);TTS.sched=[];TTS.pc=null;
-  ttsOn(btn);const tok=TTS.tok,id=++arWId;
+  ttsOn(btn);const tok=TTS.tok,id=++arWId;piperUnlock();
   arWOn.fn=m=>{if(tok!==TTS.tok)return;
     if(m.type==="progress")ttsMsg(card,dlText("Arabic voice",m));
     else if(m.type==="stage")ttsMsg(card,m.text);

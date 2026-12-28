@@ -102,7 +102,7 @@ with sync_playwright() as p:
         W=g.evaluate("(()=>{const h=CSS.highlights.get('rdp');let r=null;if(h)for(const x of h)r=x.getBoundingClientRect();const hd=document.querySelector('#ptSheet .lkhd').getBoundingClientRect();return r&&[Math.round(r.top),Math.round(hd.bottom)]})()")
         ok(W and W[0]>=W[1],f"{scheme}: after a jump back the word is below the sticky header {W}")
         # speed (owner, 2026-12-28): the same <audio> plays faster, its pitch kept, from where it was
-        V="(()=>{const a=__media.filter(m=>/^blob:/.test(m.src)).pop();return a&&[a.playbackRate,a.preservesPitch,+a.currentTime.toFixed(1),a.paused]})()"
+        V="(()=>{const a=__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop();return a&&[a.playbackRate,a.preservesPitch,+a.currentTime.toFixed(1),a.paused]})()"
         g.wait_for_timeout(1500);a0=g.evaluate(V);g.click("#fpSpdB");g.click("#fpSpd [data-r='1.5']");g.wait_for_timeout(300);a1=g.evaluate(V)
         ok(a0 and a0[0]==(1.25 if scheme=="dark" else 1),f"{scheme}: the saved speed from the start {a0}")
         ok(a1 and a1[0]==1.5 and a1[1] and a1[2]>=a0[2] and not a1[3],f"{scheme}: 1.5× mid-part, the pitch kept, going on from the same place {a0} → {a1}")
@@ -122,4 +122,32 @@ with sync_playwright() as p:
         ok(R["box"] and not R["rdc"] and R["rdw"],f"{scheme}, hadith card with the natural voice: one tint behind the text, the moving word on it {R}")
         if SHOT:g.screenshot(path=SHOT+f"-hadith-natural-{scheme}.png")
         g.click("#fpStop");c2.close()
+    # review of 6741ae2: a slow natural voice (its first part comes after 2.5 s)
+    WKD=WK.replace("80*(i+1)","2500+80*i")
+    MED="window.__media=[];window.__clickAt=0;addEventListener('click',()=>{__clickAt=performance.now()},true);const P0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){if(!__media.includes(this))__media.push(this);(this.__plays=this.__plays||[]).push(performance.now());if(window.__deny&&/^blob:/.test(this.src)&&this.src!==window.__silent)return Promise.reject(new DOMException('denied','NotAllowedError'));return P0.call(this)}"
+    c2=b.new_context(viewport={"width":390,"height":844},service_workers="block");g=c2.new_page();g.on("pageerror",lambda e:errs.append(str(e)))
+    c2.route("**/*",h);c2.add_init_script(WKD);c2.add_init_script(MED);g.goto(U+"#home");g.evaluate("localStorage.setItem('tts-voice-ar','\"piper\"');localStorage.setItem('tts-userec','false');localStorage.setItem('du-view','\"list\"')")
+    # 1. Play all: the sleep timer and the quiet loop live through the wait between two duʿāʾ
+    go("#dua-s-emosick");g.click("#dPlayAll");g.wait_for_timeout(3500);g.click("#fpSlpB");g.click("#fpSlp [data-m='15']")
+    DK="((document.querySelector('.dsec [data-hsay=\"ar\"].on')||{closest:()=>null}).closest('details')||{dataset:{}}).dataset.dk||null"
+    PL="!!__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet'&&m.src!==piperUnlock.u).some(m=>!m.paused)"
+    first=g.evaluate(DK);g.wait_for_timeout(3000);g.evaluate("()=>{const r=document.getElementById('fpRange');r.value=r.max;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))}")
+    smp=[];sw=None
+    for _ in range(80):
+        g.wait_for_timeout(250);k=g.evaluate(f"[{DK},SLP.at>0,!!KA.el&&!KA.el.paused,{PL}]");smp.append(k)
+        if k[0] and k[0]!=first and k[3]:sw=k;break
+    gapn=sum(1 for k in smp if not k[3])
+    ok(first and sw and gapn>=6 and all(k[1] and k[2] for k in smp),f"Play all with a slow voice: the 15-minute timer and the quiet loop live through the {gapn*0.25:.1f} s wait into the next duʿāʾ {first} → {sw} {[k for k in smp if not (k[1] and k[2])][:2]}")
+    g.evaluate("SLP.at=Date.now()-1");g.wait_for_timeout(16000);ok("Play all" in g.inner_text("#dPlayAll") and "Sleep timer" in g.inner_text("body"),"…and it still stops when its time is up")
+    # 2. the natural voice's <audio> is started inside the tap (iPhones), and a refused play is shown, not hidden
+    go("#dua-s-emosick");g.evaluate("window.__media=[]");g.click("#dPlayAll");g.wait_for_timeout(300)
+    t=g.evaluate("(()=>{const a=__media.find(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet');return a&&a.__plays[0]-__clickAt})()");ok(t is not None and t<150,f"the natural voice's sound is started in the tap itself, before its first part is made ({t} ms)")
+    g.click("#dPlayAll");g.wait_for_timeout(300);g.evaluate("window.__silent=piperUnlock.u;window.__deny=1");g.click("#dPlayAll");g.wait_for_timeout(4000)
+    ok(g.evaluate(FP)["btn"]=="Resume" and "Tap play again" in g.inner_text("body"),f"the phone refuses to play: the player shows paused and says so {g.evaluate(FP)}")
+    g.evaluate("window.__deny=0");g.click("#fpPause");g.wait_for_timeout(800);ok(g.evaluate(FP)["btn"]=="Pause" and g.evaluate("!__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop().paused"),"…one tap on ▶ plays")
+    # 3. a pause that is not ours (a call, another app): seen at once, and one tap goes on
+    g.evaluate("__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop().pause()");g.wait_for_timeout(600)
+    ok(g.evaluate(FP)["btn"]=="Resume" and g.evaluate("navigator.mediaSession.playbackState")=="paused","the phone pauses the sound: player and lock screen show it paused")
+    g.click("#fpPause");g.wait_for_timeout(600);ok(g.evaluate(FP)["btn"]=="Pause" and g.evaluate("!__media.filter(m=>/^blob:/.test(m.src)&&m.id!=='kaQuiet').pop().paused"),"…one tap goes on")
+    g.click("#fpStop");c2.close()
     ok(not errs,"no page errors "+str(errs[:2]))

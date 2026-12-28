@@ -9,7 +9,8 @@ function kaClip(){const r=8000,n=r*12,b=new DataView(new ArrayBuffer(44+n*2)),w=
   w(0,"RIFF");b.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,r,true);b.setUint32(28,r*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,"data");b.setUint32(40,n*2,true);
   for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.round(22*Math.sin(2*Math.PI*30*i/r)),true);   /* 30 Hz, about −63 dB: a phone's speaker cannot be heard playing it */
   return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
-const kaBusy=()=>FPX?!FPX.m.paused:!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);   /* FPX: a duʿāʾ or hadith in the player (fpOwn) */
+const dPlayOn=()=>{const p=document.getElementById("dPlayAll");return !!(p&&p.dataset.on)};   /* Play all between two duʿāʾ (review, 2026-12-28): still playing */
+const kaBusy=()=>FPX?!FPX.m.paused:dPlayOn()||!au.paused||!ta.paused||!cpa.paused||TRT.say&&!TRT.held||!fpHeld&&(fullOn||CP.on||BQ.on);   /* FPX: a duʿāʾ or hadith in the player (fpOwn) */
 function kaOn(){clearTimeout(KA.off);KA.off=0;if(!KA.el){KA.el=new Audio(kaClip());KA.el.loop=true;KA.el.id="kaQuiet"}if(KA.el.paused)KA.el.play().catch(()=>{});msDraw()}
 function kaCheck(){if(!KA||!KA.el||kaBusy())return;msDraw();if(!KA.off)KA.off=setTimeout(()=>{KA.off=0;if(kaBusy())return;KA.el.pause();if(!fpHeld&&!FPX){slpSet(0);msEnd()}},1500)}
 /* nothing plays and nothing is paused: let go of every player, or the phone keeps an empty card in its notifications (owner, 2026-12-27) */
