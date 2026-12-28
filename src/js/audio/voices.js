@@ -36,14 +36,14 @@ function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textCon
 /* the line on the bottom player while a duʿāʾ or hadith is read */
 function sayLbl(btn,card){const b=document.querySelector("#dFocusBar .dfl"),pt=$("ptSheet"),t=pt&&!pt.classList.contains("hide")?$("ptTitle").textContent:b?b.textContent.replace(/^🔊\s*/,"").trim():card.closest(".hd,.nzdk")?pfTitle(card).trim():"";
   return (TTS_NAMES[btn.dataset.hsay]||"")+(t?" · "+t:"")}
-/* o.el = read this text instead of the card's (the practise sheet), o.box = where the voice's messages go */
+/* o.el = read this text instead of the card's (the practise sheet), o.box = where the voice's messages go, o.all = Play all asks, not the user's finger */
 function hSay(btn,o={}){
-  const same=TTS.btn===btn;ttsStop();if(same)return;
+  if(!o.all)dByHand();const same=TTS.btn===btn;ttsStop();if(same)return;
   const card=btn.closest(".hd,.nzdk"),l=btn.dataset.hsay,el=o.el||(card.classList.contains("nzdk")?card.querySelector(l==="ar"?".nzar":l==="ur"?".nzur":".nzen"):card.querySelector(l==="ar"?".hdar":`.hdtr[data-tl="${l}"]`));if(!el)return;
   const box=o.box||card;
   if(l==="ar"&&card.dataset.au&&store.get("tts-userec")!==false){recSay(btn,box,el,card.dataset.au);return}
   if(l==="ar"&&store.get("tts-voice-ar")==null){ttsMsg(box,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);
-    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(box,"");hSay(btn,o)});return}
+    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(box,"");hSay(btn,{...o,all:false})});return}
   if(l==="ar"&&ttsUsePiper()){piperSay(btn,box,el);return}
   phoneSay(btn,box,l,el)}
 function phoneSay(btn,card,l,el){

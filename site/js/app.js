@@ -1827,14 +1827,14 @@ function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textCon
 /* the line on the bottom player while a duʿāʾ or hadith is read */
 function sayLbl(btn,card){const b=document.querySelector("#dFocusBar .dfl"),pt=$("ptSheet"),t=pt&&!pt.classList.contains("hide")?$("ptTitle").textContent:b?b.textContent.replace(/^🔊\s*/,"").trim():card.closest(".hd,.nzdk")?pfTitle(card).trim():"";
   return (TTS_NAMES[btn.dataset.hsay]||"")+(t?" · "+t:"")}
-/* o.el = read this text instead of the card's (the practise sheet), o.box = where the voice's messages go */
+/* o.el = read this text instead of the card's (the practise sheet), o.box = where the voice's messages go, o.all = Play all asks, not the user's finger */
 function hSay(btn,o={}){
-  const same=TTS.btn===btn;ttsStop();if(same)return;
+  if(!o.all)dByHand();const same=TTS.btn===btn;ttsStop();if(same)return;
   const card=btn.closest(".hd,.nzdk"),l=btn.dataset.hsay,el=o.el||(card.classList.contains("nzdk")?card.querySelector(l==="ar"?".nzar":l==="ur"?".nzur":".nzen"):card.querySelector(l==="ar"?".hdar":`.hdtr[data-tl="${l}"]`));if(!el)return;
   const box=o.box||card;
   if(l==="ar"&&card.dataset.au&&store.get("tts-userec")!==false){recSay(btn,box,el,card.dataset.au);return}
   if(l==="ar"&&store.get("tts-voice-ar")==null){ttsMsg(box,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);
-    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(box,"");hSay(btn,o)});return}
+    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(box,"");hSay(btn,{...o,all:false})});return}
   if(l==="ar"&&ttsUsePiper()){piperSay(btn,box,el);return}
   phoneSay(btn,box,l,el)}
 function phoneSay(btn,card,l,el){
@@ -1938,7 +1938,7 @@ const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span>
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
   if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();if(s.dataset.csv==="ar"&&s.value==="piper")arChoose()}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
-  else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
+  else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{if(DQP.btn)dByHand()}catch(_){}}})}
 const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
 const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${qariOpts()}</select></div>`;
 const csRow=(label,ctl,s="")=>`<div class="csr"><span>${label}${s?`<small>${s}</small>`:""}</span>${ctl}</div>`;
@@ -3108,7 +3108,7 @@ addEventListener("hashchange",()=>{const h=location.hash;if(!DRET.h)return;
   else{DRET.h=null;const b=$("dRetBtn");if(b)b.remove()}});
 /* Quran items: play the selected qari, āyah by āyah */
 const DQP={tok:0,a:null};
-function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===btn){dQuranStop();return}dQuranStop();ttsStop();
+function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(!done)dAllEnd();if(DQP.btn===btn){dQuranStop();return}dQuranStop();ttsStop();
   const list=[];for(const [s,a,b] of q.q){const n=a||1,m=b||(a?a:SURAHS[s-1][4]);for(let i=n;i<=m;i++)list.push([s,i])}
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
@@ -3121,14 +3121,18 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
 const dqAyEls=c=>c.querySelectorAll(".nzay").length?c.querySelectorAll(".nzay"):c.querySelectorAll(".nzar");
 function dQuranStop(){DQP.tok++;rdClear();fpFree(DQP.a);if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
-function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
+/* ONE SOUND AT A TIME (review, 2026-12-28): what the user starts by hand (🔊, ▶ on another card, Practise) ends Play all and the Quran duʿāʾ first;
+   only Play all's own calls (hSay's o.all, dQuranPlay's done) don't end it */
+function dAllEnd(){DPA.tok++;const b=$("dPlayAll");if(b&&b.dataset.on){b.dataset.on="";b.textContent="▶ Play all";setTimeout(kaCheck,0)}}
+function dByHand(){dAllEnd();dQuranStop()}
+function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){dByHand();ttsStop();return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
-  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
+  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){dAllEnd();DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
   const i0=i,step=()=>{if(tok!==DPA.tok)return;if(i>i0&&SLP.at>0&&Date.now()>=SLP.at){slpFpxStop();return}   /* the 🌙 time was up between two of them */
-    if(i>=s.items.length){btn.dataset.on="";setTimeout(kaCheck,0);btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
+    if(i>=s.items.length){btn.dataset.on="";btn.textContent="▶ Play all";setTimeout(kaCheck,0);return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}
-    const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb);
+    const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb,{all:true});
     const wait=setInterval(()=>{if(tok!==DPA.tok){clearInterval(wait);return}if(TTS.btn!==pb){clearInterval(wait);setTimeout(step,700)}},400)};step()}
 const DPA={tok:0};
 /* DUʿĀʾ SWIPE CARDS (owner's redesign, 2026-12-26): a section is a list; tapping a duʿāʾ (#dua-s-<section>/<key>) shows the same list as cards side
@@ -3724,6 +3728,7 @@ const RELEASES=[
   "Practise: a clear ✕ Exit at the top, and your phone's Back button now closes practise. Both bring you back to the same duʿāʾ or hadith. Its ⚙ now also has the Arabic voice and the real recording for Listen first.",
   "Fixed: the natural Arabic voice could not be chosen when it was not downloaded yet; the voice list showed it as chosen already. Choosing it now downloads it, and if that fails the app says so.",
   "Fixed: Practise, From memory, showed you the next word before you said it. It now stays hidden until it is heard, with only a dashed line under its place. Hint is there before you tap Recite too: it shows one word for a moment.",
+  "Fixed: two duʿāʾ could sound at once, and Play all could go on over the one you tapped or over the practise page. What you tap now always plays alone.",
   "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
   "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
@@ -5915,18 +5920,29 @@ function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0)
   ptState(PT.A?`From word ${PT.A+1}`:"Ready","")}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
-  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  ptHush();
   PT.ret={y:scrollY,card};if(!(history.state&&history.state.pt))history.pushState({...(history.state||{}),pt:1},"",location.href);   /* the phone's Back closes the sheet (owner, 2026-12-28) */
   const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
 /* back = the same duʿāʾ or hadith, where it stood on the screen (owner, 2026-12-28); back = true when the phone's Back already went back */
 function ptClose(back,nav){const on=PT.on;drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}try{pFocus(null)}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton");
   const R=PT.ret;PT.ret=null;if(on&&R&&!nav){scrollTo(0,R.y);const c=R.card;if(c&&c.isConnected){const r=c.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)c.scrollIntoView({block:"center"})}}
-  if(on&&!back&&history.state&&history.state.pt)history.back()}
-addEventListener("popstate",()=>{if(PT.on&&!(history.state&&history.state.pt))ptClose(true)});
+  if(on&&!back)ptBack()}
+/* silence before one practises: the voices, a Quran duʿāʾ, Play all, the reader and a collection (or the microphone hears them) */
+function ptHush(){try{dByHand();ttsStop()}catch(e){}[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()})}
+/* leave the history entries of the sheet (pt) and of its open settings (ptb) */
+function ptBack(){const s=history.state;if(s&&s.pt)history.go(s.ptb?-2:-1)}
+/* the settings over the sheet have an entry of their own, so the phone's Back closes them first and practise stays open (review, 2026-12-28).
+   Made at the tap that opens them, not inside popstate: Chrome's Back skips entries made without a tap. Closed another way = that entry is left too;
+   a link in them goes to another page by itself */
+function ptBox(el){let link=false;if(!(history.state&&history.state.ptb))history.pushState({...(history.state||{}),ptb:1},"",location.href);
+  el.addEventListener("click",e=>{if(e.target.closest("a"))link=true},true);
+  new MutationObserver((_,o)=>{if(el.isConnected)return;o.disconnect();if(!link&&PT.on&&history.state&&history.state.ptb)history.back()}).observe(document.body,{childList:true})}
+addEventListener("popstate",()=>{const s=history.state||{};if(!PT.on){ptBack();return}   /* back from a link followed here: straight to the duʿāʾ or hadith */
+  if(!s.ptb)document.querySelectorAll(".pop").forEach(x=>x.remove());if(!s.pt)ptClose(true)});
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
-  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  ptHush();
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").setAttribute("aria-label","Stop");
@@ -6175,7 +6191,7 @@ function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=S
 /* the two choices as rows of a settings card */
 const chkRows=()=>csRow("Checker",`<select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High accuracy</option></select>`,"High is slower: 83 MB, once")+csRow("How to check",`<select class="chkP" aria-label="How many passes the final check makes"><option value="1">Once, fast</option><option value="2">Twice, surer</option></select>`);
 function chkSheet(k){const el=csOpen(k==="pt"?"Practise settings":"Recitation checker",(k==="pt"?csBox("Listen first reads with",csVoice(["ar"]),`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`)+`<p class="lklab">Recitation checker</p>`:"")+csBox("",chkRows())+`<button type="button" class="lksec lkfull" data-chkre="${k}">↻ Check my last recording again</button><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
-  chkVals(el);if(k==="pt")csBindAudio(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
+  chkVals(el);if(k==="pt"){csBindAudio(el);ptBox(el)}el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
 /* many words marked wrong: more often the checker's hearing than the reciter, so offer the surer ways it has not used yet */
 function chkTip(k,bad,n){const one=chkPasses()===1,std=chkQ()==="std",box=document.querySelector(`[data-chktip="${k}"]`);if(!box)return;
   box.innerHTML=bad>1&&bad/n>=.3&&(one||std)?`<div class="chktip"><b>Many words marked wrong?</b><p>The checker may have misheard you. Check the same recording in a surer way:</p><div>${one?`<button type="button" data-chkgo="2" data-k="${k}">Check twice</button>`:""}${std?`<button type="button" data-chkgo="high" data-k="${k}">High accuracy<small>slower · 83 MB, once</small></button>`:""}</div></div>`:""}

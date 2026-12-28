@@ -35,18 +35,29 @@ function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0)
   ptState(PT.A?`From word ${PT.A+1}`:"Ready","")}
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
-  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  ptHush();
   PT.ret={y:scrollY,card};if(!(history.state&&history.state.pt))history.pushState({...(history.state||{}),pt:1},"",location.href);   /* the phone's Back closes the sheet (owner, 2026-12-28) */
   const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
 /* back = the same duʿāʾ or hadith, where it stood on the screen (owner, 2026-12-28); back = true when the phone's Back already went back */
 function ptClose(back,nav){const on=PT.on;drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}try{pFocus(null)}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton");
   const R=PT.ret;PT.ret=null;if(on&&R&&!nav){scrollTo(0,R.y);const c=R.card;if(c&&c.isConnected){const r=c.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)c.scrollIntoView({block:"center"})}}
-  if(on&&!back&&history.state&&history.state.pt)history.back()}
-addEventListener("popstate",()=>{if(PT.on&&!(history.state&&history.state.pt))ptClose(true)});
+  if(on&&!back)ptBack()}
+/* silence before one practises: the voices, a Quran duʿāʾ, Play all, the reader and a collection (or the microphone hears them) */
+function ptHush(){try{dByHand();ttsStop()}catch(e){}[au,ta,cpa].forEach(m=>{if(!m.paused)m.pause()})}
+/* leave the history entries of the sheet (pt) and of its open settings (ptb) */
+function ptBack(){const s=history.state;if(s&&s.pt)history.go(s.ptb?-2:-1)}
+/* the settings over the sheet have an entry of their own, so the phone's Back closes them first and practise stays open (review, 2026-12-28).
+   Made at the tap that opens them, not inside popstate: Chrome's Back skips entries made without a tap. Closed another way = that entry is left too;
+   a link in them goes to another page by itself */
+function ptBox(el){let link=false;if(!(history.state&&history.state.ptb))history.pushState({...(history.state||{}),ptb:1},"",location.href);
+  el.addEventListener("click",e=>{if(e.target.closest("a"))link=true},true);
+  new MutationObserver((_,o)=>{if(el.isConnected)return;o.disconnect();if(!link&&PT.on&&history.state&&history.state.ptb)history.back()}).observe(document.body,{childList:true})}
+addEventListener("popstate",()=>{const s=history.state||{};if(!PT.on){ptBack();return}   /* back from a link followed here: straight to the duʿāʾ or hadith */
+  if(!s.ptb)document.querySelectorAll(".pop").forEach(x=>x.remove());if(!s.pt)ptClose(true)});
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
-  try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  ptHush();
   PT.mic=mic;PT.rate=mic.rate;
   PT.chunks=[];PT.len=0;PT.cut=0;PT.lastSent=0;PT.w=0;PT.st={};PT.res=null;PT.lvl=0;ptRender();
   PT.rec=true;PT.done=false;PT.t0=performance.now();$("ptMic").classList.add("live");$("ptMic").setAttribute("aria-label","Stop");

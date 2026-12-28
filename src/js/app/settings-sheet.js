@@ -11,7 +11,7 @@ const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span>
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
   if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();if(s.dataset.csv==="ar"&&s.value==="piper")arChoose()}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
-  else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
+  else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{if(DQP.btn)dByHand()}catch(_){}}})}
 const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
 const csQari=()=>`<div class="csr"><span>🎙 Qari</span><select data-csq aria-label="Qari (reciter)">${qariOpts()}</select></div>`;
 const csRow=(label,ctl,s="")=>`<div class="csr"><span>${label}${s?`<small>${s}</small>`:""}</span>${ctl}</div>`;

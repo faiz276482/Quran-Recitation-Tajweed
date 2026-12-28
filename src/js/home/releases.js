@@ -11,6 +11,7 @@ const RELEASES=[
   "Practise: a clear ✕ Exit at the top, and your phone's Back button now closes practise. Both bring you back to the same duʿāʾ or hadith. Its ⚙ now also has the Arabic voice and the real recording for Listen first.",
   "Fixed: the natural Arabic voice could not be chosen when it was not downloaded yet; the voice list showed it as chosen already. Choosing it now downloads it, and if that fails the app says so.",
   "Fixed: Practise, From memory, showed you the next word before you said it. It now stays hidden until it is heard, with only a dashed line under its place. Hint is there before you tap Recite too: it shows one word for a moment.",
+  "Fixed: two duʿāʾ could sound at once, and Play all could go on over the one you tapped or over the practise page. What you tap now always plays alone.",
   "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
   "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
