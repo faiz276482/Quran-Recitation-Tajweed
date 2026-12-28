@@ -10,7 +10,7 @@ src={os.path.relpath(os.path.join(d,f),SRC):open(os.path.join(d,f),encoding="utf
 where=lambda t:sorted(p for p,s in src.items() for _ in range(s.count(t)))
 for t,p in (("quran/audio/128/${ALT","audio/qari-urls.js"),('csGrp("ua"',"app/settings-sheet.js"),('csGrp("lm"',"app/settings-sheet.js"),("Phone: best available","app/settings-sheet.js"),("▶ Both","audio/play-buttons.js")):
     ok([x.replace(os.sep,"/") for x in where(t)]==[p],f"written once, in {p}: {t}")
-ok(sorted(set(x.replace(os.sep,"/") for x in where("new SpeechSynthesisUtterance")))==["audio/translation-voice.js","audio/voices.js"],"phone voices are used in two places only: translations and cards")
+ok(sorted(set(x.replace(os.sep,"/") for x in where("new SpeechSynthesisUtterance")))==["audio/translation-voice.js"],"the phone's voice is used in one place only: urSpeak reads translations, duʿāʾ and hadith (2026-12-28)")
 WK=open(os.path.join(SRC,"..","workers","downloads.js"),encoding="utf8").read(); wk={f:open(os.path.join(SRC,"..","workers",f),encoding="utf8").read() for f in ("checker-worker.js","voice-worker.js","hadith-search-worker.js")}
 ok("getReader()" in WK and not any("getReader()" in s or "prog[" in s for s in wk.values()),"the model download is written once for all three workers")
 ok('"tajweed-v1"' in wk["checker-worker.js"] and '"tajweed-v1"' in wk["voice-worker.js"] and '"hsearch-v1"' in wk["hadith-search-worker.js"],"…with the same cache names as before (no phone downloads its models again)")

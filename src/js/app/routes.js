@@ -3,6 +3,7 @@ function onlyView(id){$("rdBar").hidden=id!=="surahView";TL_VIEWS.forEach(i=>$(i
 function route(){
   const m=location.hash.match(/^#surah-(\d+)(?:-(\d+))?$/),n=m?+m[1]:0,s=SURAHS[n-1],goA=m&&m[2]?+m[2]:0;
   try{stopAll()}catch(e){}
+  gdFrom(location.hash||"#home");
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
   const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=at("#zakat")?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"

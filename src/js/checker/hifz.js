@@ -6,8 +6,12 @@ document.addEventListener("click",e=>{const b=e.target.closest(".mswitch [data-h
 /* Hifz practice (full-surah view): every word is hidden and revealed as the reciter says it.
    Audio is checked every ~2 s from the last revealed word; a word is only revealed once the next one has begun. */
 const hzWords=i=>AY[i].ar.split(" ");
-function hzHTML(i){const st=HZ.st[i]||[];return hzWords(i).map((w,k)=>{const x=st[k];
-  return `<span class="hw${x?" rev "+x.c:""}" data-a="${i}" data-w="${k}"${x&&x.n?` title="${escH(x.n)}"`:""}>${escH(w)}</span>`}).join(" ")+` <span class="hwe${(st.length&&st.filter(Boolean).length===hzWords(i).length)?" rev":""}">﴿${toAr(i+1)}﴾</span>`}
+/* Read along shows the words in the reader's own text and tajweed colours (owner, 2026-12-28), cut at the spaces: a colour can run over two words.
+   Always the Madani text, which is the one shown and checked here in both scripts; null = plain words (the memory check, or a text that doesn't match) */
+function hzCol(i){if(!$("fullList").classList.contains("hzvis"))return null;const W=[[]];((SEGS[SUR]||[])[i]||[]).forEach(([t,c])=>t.split(" ").forEach((p,j)=>{if(j)W.push([]);if(p)W[W.length-1].push([p,c])}));
+  return W.length===hzWords(i).length?W.map(segHTML):null}
+function hzHTML(i){const st=HZ.st[i]||[],C=hzCol(i);return hzWords(i).map((w,k)=>{const x=st[k];
+  return `<span class="hw${x?" rev "+x.c:""}" data-a="${i}" data-w="${k}"${x&&x.n?` title="${escH(x.n)}"`:""}>${C?C[k]:escH(w)}</span>`}).join(" ")+` <span class="hwe${(st.length&&st.filter(Boolean).length===hzWords(i).length)?" rev":""}">﴿${toAr(i+1)}﴾</span>`}
 function hzSet(i,k,c,n){(HZ.st[i]=HZ.st[i]||[])[k]={c,n};const el=document.querySelector(`#fa${i} .hw[data-w="${k}"]`);
   if(el){el.className="hw rev "+c;el.title=n||""}hzScore()}
 function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st[i])if(x){if(x.c==="ok")ok++;else if(x.c==="bad")bad++;else if(x.c==="maybe")mb++}
@@ -15,9 +19,11 @@ function hzScore(){let ok=0,bad=0,mb=0;for(const i in HZ.st)for(const x of HZ.st
 function hzState(t,h){ldSay($("hzState"),t);if(h!=null)$("hzHint").innerHTML=h;jovText(t,h!=null?$("hzHint").textContent:null);rcUpd()}
 function hzEnter(){try{stopFull()}catch(e){}HZ.on=true;$("hzBar").classList.remove("hide");$("hzFrom").max=AY.length;
   $("hzFrom").value=Math.max(1,(fullIdx>=0?fullIdx:cur)+1);renderFull();hzState("Hifz practice");$("hzBar").scrollIntoView({behavior:"smooth",block:"start"});rdUpd()}
-/* text visible while reading: words are shown from the start and coloured as they are checked; the next word to say is underlined */
+/* text visible while reading: words are shown from the start, in their tajweed colours, and marked as they are checked; the next word to say is underlined.
+   The words on the page are written again for the mode, with the results they already have */
 function hzVis(v){const c=$("hzShow");if(c)c.checked=!!v;$("fullList").classList.toggle("hzvis",!!v);
-  pressed(document.querySelectorAll("#hzTop [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v)}
+  pressed(document.querySelectorAll("#hzTop [data-hm]"),x=>x.dataset.hm!=="end"&&(x.dataset.hm==="read")===!!v);
+  if(HZ.on)document.querySelectorAll("#fullList .hzar").forEach(p=>{p.innerHTML=hzHTML(+p.closest(".fa").id.slice(2))})}
 $("hzShow").addEventListener("change",()=>hzVis($("hzShow").checked));
 /* the underline keeps pace with your voice: from the last word the checker confirmed, it moves on by your own speed (seconds per letter,
    measured from the confirmed words) for as long as you are actually sounding, and snaps back to the truth with each check */

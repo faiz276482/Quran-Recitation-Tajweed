@@ -45,16 +45,17 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
     <p class="lklab">What is due on what</p><p class="small">Who receives zakāh: the eight categories in at-Tawbah 9:60. Zakāh al-Fiṭr, given before the ʿĪd prayer, is explained in the <a href="#dua-s-ramguide/fitr">Ramaḍān &amp; ʿĪd guide</a>.</p>
     <div class="lkbox zkref" data-sec="due" data-e="⚖️" data-t="What is due on what">${R.map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><span class="small">${c}</span></div>`).join("")}</div>
     <p class="small">This calculator is an aid. For your own situation, ask a scholar you trust.</p>`}
+/* the Rules tab always has its own address; #zakat (the Home tile) opens the calculator, at the tab last used there */
 /* the rules as cards (js/app/list-or-cards.js): #zakat-rules/<topic>[/<n>] */
 const zkBook=S=>({id:"zakat",base:"#zakat-rules",name:"Zakat rules",v:$("zakatView"),x:"",secs:S.secs,list:p=>p.cards,em:p=>p.e,fill:(p,x)=>x.h,done:b=>{zkLinks(b);refLinks(b)}});
-function renderZakat(){const m=/^#zakat-rules(?:\/(.+))?$/.exec(location.hash);if(m){const S=zkLoad();S.tab="ref";store.set("zk2",S)}if(m&&m[1]&&gdCards()&&bkChapter(zkBook(secsOf(zkRules())),m[1]))return;_renderZakat();$("zakatView").insertAdjacentHTML("beforeend",GIVEBN)}
+function renderZakat(){const m=/^#zakat-rules(?:\/(.+))?$/.exec(location.hash);{const S=zkLoad(),t=m?"ref":S.tab==="ref"?"wealth":S.tab;if(t!==S.tab){S.tab=t;store.set("zk2",S)}}if(m&&m[1]&&gdCards()&&bkChapter(zkBook(secsOf(zkRules())),m[1]))return;_renderZakat();$("zakatView").insertAdjacentHTML("beforeend",GIVEBN)}
 function zkLoad(){let S=store.get("zk2");if(!S){const o=store.get("zk")||{};S={cur:o.cur||"₹",gp:o.gp||"",sp:o.sp||"",nb:o.nb||"silver",
     gold:o.gold?[{g:o.gold,k:o.k||"24"}]:[{g:"",k:"22"}],silver:o.silver?[{g:o.silver,p:"999"}]:[{g:"",p:"925"}],cashHome:o.cash||"",stock:o.trade||"",owedGood:o.lent||"",tradeShares:o.inv||"",otherCash:o.other||"",dOther:o.debt||""}}
   return Object.assign({cur:"₹",gp:"",sp:"",nb:"silver",mix:"own",debt:"due",tab:"wealth",gold:[{g:"",k:"22"}],silver:[{g:"",p:"925"}],water:"rain",grazing:true},S)}
 function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const save=()=>{try{store.set("zk2",S)}catch(e){}};
   const tabs=[["wealth","Wealth"],["live","Livestock"],["crops","Crops"],["ref","Rules"]],PL="https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA";
-  v.innerHTML=`${lkHead("Zakat",{s:"2.5% of wealth kept for one Hijri year"})}
+  v.innerHTML=`${lkHead("Zakat",{s:"2.5% of wealth kept for one Hijri year",...gdBack("#zakat")})}
   <div class="lkhx"><div class="vt" role="tablist">${tabs.map(([k,t])=>`<button data-zt="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join("")}</div></div>
   <div id="zkBody"></div>
   ${lkFold({e:"▶️",t:"Learn: Zakāt ke Masāʾil",s:"4 lessons by Shaykh Dil Muhammad Salafi",cls:"zklearn"},`<p>Zakāh is a pillar of Islam: 2.5% of wealth that reaches the niṣāb and has been held for one lunar (hijrī) year, with its own rates for livestock and crops.</p><p>The lessons (Hindi/Urdu) are by Shaykh Dil Muhammad Salafi, Ustad at Jamia Salafiya Banaras — Masjid Ahle Hadees Tantibagh, on YouTube. This calculator follows them.</p><p>${ZK_DMV.map((x,i)=>`<a href="https://youtu.be/${x}" target="_blank" rel="noopener">Part ${i+1}</a>`).join(" · ")} · <a href="${PL}" target="_blank" rel="noopener">All</a></p>`)}`;
@@ -65,6 +66,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
     pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
+    const H0=v.querySelector(".lkhd"),sb=H0.querySelector("[data-gdshare]");if(S.tab!=="ref")sb&&sb.remove();else if(!sb)H0.insertAdjacentHTML("beforeend",gdShareB("zakat"));
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else{const H=zkRules(),K=gdCards()&&secsOf(H);body.innerHTML=`<div class="lkhx">${gdSwitch()}</div>`+(K?secTiles(zkBook(K),K):H)}
     zkLinks(body);
     calc();try{refLinks(body)}catch(e){}

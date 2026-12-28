@@ -14,7 +14,7 @@ const GD_UI={pillars:{s:"al-Bukhārī 8 · Muslim 16",ev:["The hadith of the pil
 /* every guide has the same parts: header (+ tabs) · its own rows · the opening evidence, folded · the chapters in one box */
 function renderGuide(G,open){const c=open&&open.split("/")[0],id0=GD_ID[G.id]||G.id;if(id0!=="give"&&gdCards()){if(open&&!G.top.includes(open)&&gdChapter(G,id0,open))return}else open=c;if(id0==="virasat"&&(c==="calc"||c==="result"))return renderIh(c);   /* a card's address opens its chapter in the list */
   const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
-  v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:id==="give"?{}:{b:"#dua-s-guides",bt:"All Islamic guides"}),x:duBtns(id)})}
+  v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:id==="give"?{}:{b:"#dua-s-guides",bt:"All Islamic guides"}),x:(id==="give"?"":gdShareB(id))+duBtns(id)})}
    ${id==="give"?"":`<div class="lkhx">${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div>`:""}${gdSwitch()}</div>`}
    ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}
    ${id==="give"?giveHTML(G,evs):`${id==="ramguide"?`${ramBanHTML()}<div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🗓️",t:"Suḥūr and iftār times",s:"For your place, day by day"})}<div data-owed="f"></div>${lkFold({e:"▶️",t:"Learn from a scholar",s:"4 lessons by Shaikh Abdullah Abdur Rasheed Madani"},RMDM)}</div>`:""}

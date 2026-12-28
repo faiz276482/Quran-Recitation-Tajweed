@@ -40,22 +40,30 @@ addEventListener("hashchange",()=>{const h=location.hash;if(!DRET.h)return;
   else{DRET.h=null;const b=$("dRetBtn");if(b)b.remove()}});
 /* Quran items: play the selected qari, āyah by āyah */
 const DQP={tok:0,a:null};
-function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===btn){dQuranStop();return}dQuranStop();ttsStop();
+function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(!done)dAllEnd();if(DQP.btn===btn){dQuranStop();return}dQuranStop();ttsStop();
   const list=[];for(const [s,a,b] of q.q){const n=a||1,m=b||(a?a:SURAHS[s-1][4]);for(let i=n;i<=m;i++)list.push([s,i])}
   const reps=q.n||1,seq=[];for(let r=0;r<reps;r++)for(const x of list)seq.push(x);
   const tok=++DQP.tok;DQP.btn=btn;btn.dataset.lbl=btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");const a=DQP.a||(DQP.a=new Audio(),busyMedia(DQP.a,"Loading the qari’s recitation…",()=>[DQP.btn]),DQP.a);let i=0;
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
     const at=(i-1)%list.length;
-    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
-      started:u=>{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(tok===DQP.tok&&els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u)}})};next()}
-function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+    playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();if(slpFpx()){dQuranStop();slpFpxStop();return}next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
+      started:u=>{if(tok!==DQP.tok)return;const c=btn.closest(".nzdk"),els=c?dqAyEls(c):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u);
+        fpOwn({m:a,stop:dQuranStop,lbl:()=>{const b=document.querySelector("#dFocusBar .dfl"),t=b?b.textContent.replace(/^🔊\s*/,"").trim():c?pfTitle(c).trim():"";return (t?t+" · ":"")+SURAHS[s-1][1]+" "+ay}})}})};next()}
+/* the āyāt on a Quran card, in order: one paragraph each, or the pieces of a whole sūrah written as one paragraph */
+const dqAyEls=c=>c.querySelectorAll(".nzay").length?c.querySelectorAll(".nzay"):c.querySelectorAll(".nzar");
+function dQuranStop(){DQP.tok++;rdClear();fpFree(DQP.a);if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
-function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
+/* ONE SOUND AT A TIME (review, 2026-12-28): what the user starts by hand (🔊, ▶ on another card, Practise) ends Play all and the Quran duʿāʾ first;
+   only Play all's own calls (hSay's o.all, dQuranPlay's done) don't end it */
+function dAllEnd(){DPA.tok++;const b=$("dPlayAll");if(b&&b.dataset.on){b.dataset.on="";b.textContent="▶ Play all";setTimeout(kaCheck,0)}}
+function dByHand(){dAllEnd();dQuranStop()}
+function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){dByHand();ttsStop();return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
-  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){btn.dataset.on="";btn.textContent="▶ Play all";DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
-  const step=()=>{if(tok!==DPA.tok)return;if(i>=s.items.length){btn.dataset.on="";btn.textContent="▶ Play all";return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
+  if(vwCards("du-view")&&!document.querySelector(".dsec.rail")){dAllEnd();DPA.go=s.id;dSecGo(s.id,s.items[0]);return}   /* playing happens on the cards */
+  const i0=i,step=()=>{if(tok!==DPA.tok)return;if(i>i0&&SLP.at>0&&Date.now()>=SLP.at){slpFpxStop();return}   /* the 🌙 time was up between two of them */
+    if(i>=s.items.length){btn.dataset.on="";btn.textContent="▶ Play all";setTimeout(kaCheck,0);return}const k=s.items[i++],d=document.querySelector(`details[data-dk="${k}"]`);if(!d){step();return}
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}
-    const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb);
-    const wait=setInterval(()=>{if(tok!==DPA.tok){clearInterval(wait);return}if(TTS.btn!==pb){clearInterval(wait);setTimeout(step,700)}},400)};step()}
+    const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb,{all:true});
+    const wait=setInterval(()=>{if(tok!==DPA.tok){clearInterval(wait);return}if(TTS.btn!==pb&&!(TTS.wait===pb&&pb.isConnected)){clearInterval(wait);setTimeout(step,700)}},400)};step()}
 const DPA={tok:0};
