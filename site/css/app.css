@@ -805,6 +805,8 @@ li.colrow.drag{pointer-events:none}.cgul.dropt{outline:2px dashed var(--acc);out
 .fa .acts{align-items:center;gap:8px}.fa .acts .pri{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700;padding:0 16px}
 .fa .acts2{display:flex;gap:4px;margin-left:auto}.fa .acts2 button{min-width:40px;padding:0 8px;border-radius:999px;font-size:16px}.fa .acts2 button.warn{font-size:12px;min-width:0;white-space:normal}
 :is(#card,.ayp) .row{gap:8px}
+/* a duʿāʾ or hadith that plays uses this player too (owner, 2026-12-28): its “now playing” bar steps aside, and the player stands over the practise sheet */
+html.fpx #dFocusBar{display:none}.pton #floatP{z-index:75}.pton .ptbox{padding-bottom:calc(28px + var(--fpH,0px))}
 
 
 .recite{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}

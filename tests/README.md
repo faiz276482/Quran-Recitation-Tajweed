@@ -38,6 +38,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t133`: 🗓️ Deen & Duniya planner: tasks around the prayers, repeats, leftovers, month, fasts, reminders, Google Calendar link and file
 - `t132`: every in-app link goes back to where it came from (place and opened sections)
 - `t130`: 🎓 scholars' search: only the allowed sites, by language; `t131`: room for the Netlify badge on every page and sheet
+- `t153`: a duʿāʾ, a hadith and a Quran duʿāʾ in the bottom player (seek bar, pause, stop, word highlight, also in the practise sheet); both last āyāt of al-Baqarah; the Quls and al-Kāfirūn as one block; share a guide
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
 

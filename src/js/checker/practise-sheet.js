@@ -111,7 +111,7 @@ document.addEventListener("click",e=>{
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
   if(e.target.closest("#ptAgain")){ptReset(0);return}
-  if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)b.click();return}
+  if(e.target.closest("#ptListen")){if(PT.rec)return;const b=PT.card&&PT.card.querySelector('[data-hsay="ar"]');if(b)hSay(b,{el:$("ptText"),box:s.querySelector(".ptcard")});return}   /* the words on this sheet light up, and the bottom player stands over it */
   const sy=e.target.closest("[data-ptsay]");if(sy){if(PT.rec)return;ptSayWord(sy,+sy.dataset.ptsay);return}
   if(e.target.closest("#ptPeek")){const el=document.querySelector(`#ptText .pw[data-i="${PT.rec?PT.A+PT.w:PT.A+((Object.keys(PT.st).length)||0)}"]`);if(el){el.classList.add("ptpeek");setTimeout(()=>el.classList.remove("ptpeek"),2500)}return}
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}

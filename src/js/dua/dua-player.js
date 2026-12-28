@@ -47,8 +47,11 @@ function dQuranPlay(btn,done){const id=btn.dataset.dqplay,q=DQ[id];if(DQP.btn===
   const next=()=>{if(tok!==DQP.tok)return;if(i>=seq.length){dQuranStop();done&&done();return}const [s,ay]=seq[i++];
     const at=(i-1)%list.length;
     playClip(a,cpUrls(s,ay),{load:audOther,done:()=>{rdClear();next()},fail:e=>{dQuranStop();audNote(audFail(e));done&&done()},
-      started:u=>{const c=btn.closest(".nzdk"),els=c?c.querySelectorAll(".nzar"):[];if(tok===DQP.tok&&els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u)}})};next()}
-function dQuranStop(){DQP.tok++;rdClear();if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
+      started:u=>{if(tok!==DQP.tok)return;const c=btn.closest(".nzdk"),els=c?dqAyEls(c):[];if(els.length===list.length)rdFollowMedia(a,els[at],true,0.25,0.35,u);
+        fpOwn({m:a,stop:dQuranStop,lbl:()=>{const b=document.querySelector("#dFocusBar .dfl"),t=b?b.textContent.replace(/^🔊\s*/,"").trim():c?pfTitle(c).trim():"";return (t?t+" · ":"")+SURAHS[s-1][1]+" "+ay}})}})};next()}
+/* the āyāt on a Quran card, in order: one paragraph each, or the pieces of a whole sūrah written as one paragraph */
+const dqAyEls=c=>c.querySelectorAll(".nzay").length?c.querySelectorAll(".nzay"):c.querySelectorAll(".nzar");
+function dQuranStop(){DQP.tok++;rdClear();fpFree(DQP.a);if(DQP.a){DQP.a.onended=DQP.a.onerror=null;DQP.a.pause()}if(DQP.btn){DQP.btn.textContent=DQP.btn.dataset.lbl;DQP.btn.classList.remove("on")}DQP.btn=null}
 /* Play all: open each item in turn and play its Arabic (recording, natural voice or qari) */
 function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){btn.dataset.on="";btn.textContent="▶ Play all";ttsStop();dQuranStop();DPA.tok++;return}
   btn.dataset.on="1";btn.textContent="⏹ Stop";const tok=++DPA.tok;let i=Math.max(0,s.items.indexOf(decodeURIComponent((location.hash.split("/")[1]||""))));
