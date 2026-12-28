@@ -78,6 +78,13 @@ L=re.findall(r"\[\[[^|\]]+\|(https:[^\]]+)\]\]"," ".join(t for _,x in secs for t
 SR=next(g for g in FAITH if g["id"]=="seerah"); ids=[x["id"] for x in SR["secs"]]
 ok(ids[:1]+ids[7:8]+ids[-3:]==["early","hijrah","passing","character","left"] and len(ids)==19 and "{{include data/guide-seerah.js}}" in open("src/index.html",encoding="utf8").read(),"the Sīrah has its 18 chapters in order, then the stories left out")
 unsourced=[t[:60] for x in SR["secs"] for t in x["pts"] if not re.search(r"\d+:\d+|(al-Bukhārī|Muslim|Dāwūd|Tirmidhī|Nasāʾī|Mājah) \d+|\]\]|hadith data|hadith 3620",t)]; ok(not unsourced,f"every line of the Sīrah has its source {unsourced[:3]}")
+SAH="Abū Ayyūb|Abū Bakr|Abū Dharr|Abū Mūsā|Abū Sufyān|[aA]l-(?:Barāʾ|Miqdād|ʿAbbās)|Anas|Asmāʾ|az-Zubayr|Bilāl|Fāṭimah|Hind|Ibn Masʿūd|Ibn ʿAbbās|Ibn Umm Maktūm|Jaʿfar|Jābir|Kaʿb|Khabbāb|Khadījah|Khubayb|Khālid|Muʿādh|Muṣʿab|Salmān|Saʿd|Sumayyah|Surāqah|Ṣuhayb|Thumāmah|Umm Salamah|Waḥshī|Zayd|ʿAbd ar-Raḥmān|ʿAbdullāh|ʿAlī|ʿAmmār|ʿAmr|ʿĀʾishah|ʿĀmir|ʿUmar|ʿUthmān|Ḥamzah|Ḥudhayfah|Ḥāṭib"; norad=[]
+for x in SR["secs"]:
+    for t in x["pts"]:
+        u=re.sub(r"“[^”]*”|\[\[.*?\]\]|\([^)]*\d[^)]*\)|Zubair ʿAlī Zaʾī|Banū ʿA[a-z]+ ibn ʿAwf"," ",t)
+        for nm in {m[0]:0 for m in re.finditer(rf"(?<![\wʿʾ-])(?<!ibn )(?:{SAH})(?![\wʿʾ])",u)}:
+            if not re.match(r"[^.;:]{0,110}?raḍiya llāhu ʿan",u[u.index(nm)+len(nm):]):norad.append((x["id"],nm))
+ok(not norad,f"the Sīrah says raḍiya llāhu ʿanhu after the Companions {norad[:5]}")
 ok("p.titles[i]" in open("src/js/guides/pillars.js",encoding="utf8").read(),"List shows the title above each point")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
 P=[m for _,x in secs for t in x["pts"] for m in re.findall(r"\[\[[^|\]]+\|([a-z0-9]+)/([a-z0-9]+)\]\]",t)]
