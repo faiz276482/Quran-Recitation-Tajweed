@@ -7,11 +7,11 @@ A feature moves from **Ideas** to **Planned** when the owner says yes. What is f
 ## Planned
 
 - [ ] **The whole app in Urdu:** buttons, settings, guides and notes, and a mixed mode with Urdu and English together.
-- [ ] **Sīrah of the Messenger of Allah ﷺ** as a guide: his life in order, from the Qurʾān and authentic hadith.
 - [ ] **Planner, step 2:** year view, a Hajj saving goal, a simple weekly balance. (Live since 13.0: day, month, tasks, reminders, calendar, zakat dates.)
 - [ ] **A small Android app around the web app**, so that alarms and reminders come on time while the app is closed. A web app cannot do this.
 - [ ] **A few ready looks to choose from**, for example Classic, Modern, Large and simple. Named by style, never by age. To be discussed first.
 
+- [x] ~~**Sīrah of the Messenger of Allah ﷺ** as a guide: his life in order, from the Qurʾān and authentic hadith~~ (15.3.0)
 - [x] ~~**Planner, step 1:** day, month, tasks, reminders, calendar~~ (13.0.0)
 - [x] ~~**Guides as cards**, with Inheritance and its calculator, Janāzah, Nikāḥ, A new baby~~ (15.0.0)
 - [x] ~~**NEW and UPDATED tags** on sections and what is new inside them~~ (15.1.0)
@@ -20,7 +20,7 @@ A feature moves from **Ideas** to **Planned** when the owner says yes. What is f
 
 ## To be reviewed by people
 
-- [ ] A scholar reads the new guides: Inheritance and ṭalāq first, then Purification, Pillars of Īmān, Tawbah, Janāzah, Nikāḥ, A new baby.
+- [ ] A scholar reads the new guides: Inheritance and ṭalāq first, then the Life of the Prophet ﷺ, Purification, Pillars of Īmān, Tawbah, Janāzah, Nikāḥ, A new baby.
 - [ ] A scholar reads the list of disputed hadith gradings (`review/hadith-gradings-for-scholar.md`).
 - [ ] A Quran teacher reviews the transliteration.
 - [ ] A Quran teacher looks at the tajweed notes of 3:13, 3:155, 3:166, 5:27, 8:41, 8:44, 34:16 and 75:27.

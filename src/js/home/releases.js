@@ -3,6 +3,10 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.3.0",d:"2026-12-28",pr:56,t:"🌙 The life of the Prophet ﷺ",up:{"#dua-s-guides":["#dua-s-seerah"]},i:[
+  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 18 chapters. As cards or as a list, like the other guides.",
+  "Every line has its āyah or hadith: al-Bukhārī, Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Tap the reference to read it.",
+  "The last chapter names well-known stories that are weak or false, and who says so."]},
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
   "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, speed (the natural Arabic voice too, at the same pitch) and the 🌙 sleep timer, which stops at the end of the duʿāʾ, hadith or āyah being read. Your phone's lock screen shows it too.",
   "Practise: “Listen first” now marks each word on the practise screen in green while it is read, with the player on top. The same for hadith.",

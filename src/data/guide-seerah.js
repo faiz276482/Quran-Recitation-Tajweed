@@ -80,7 +80,7 @@ const SEERAH=[
           "While the Prophet ﷺ was in sujūd at the Kaʿbah, a man of Quraysh put the insides of a slaughtered camel on his back while the others laughed. He stayed in sujūd until his daughter Fāṭimah came and took it off (al-Bukhārī 240).",
           "ʿUqbah ibn Abī Muʿayṭ twisted a cloth around the neck of the Prophet ﷺ while he prayed, and choked him hard. Abū Bakr pushed him away and said: would you kill a man because he says “My Lord is Allah”? (al-Bukhārī 3856)",
           "Abū Jahl swore to step on the neck of the Prophet ﷺ while he prayed. When he came near, he turned back in fear: he had seen a ditch of fire between them. The Prophet ﷺ said that the angels would have torn him to pieces if he had come closer (Muslim 2797).",
-          "Those with no clan to protect them were tortured in the burning sun, among them ʿAmmār, his mother Sumayyah, Ṣuhayb and Bilāl. Bilāl was dragged through the streets of Makkah and kept saying “Aḥad, Aḥad”: Allah is One (Ibn Mājah 150 — ḥasan).",
+          "Those with no clan to protect them were tortured in the burning sun, among them ʿAmmār, his mother Sumayyah, Ṣuhayb and Bilāl. Bilāl was handed to children who led him through the streets of Makkah, and he kept saying “Aḥad, Aḥad”: Allah is One (Ibn Mājah 150 — ḥasan).",
           "Khabbāb asked the Prophet ﷺ to pray for help. He said that believers before them had been sawn in two and did not leave their religion. Allah would complete this matter, until a rider could go from Ṣanʿāʾ to Ḥaḍramawt fearing only Allah: “but you are in a hurry” (al-Bukhārī 3612).",
           "The Prophet ﷺ asked Allah to strengthen Islam with the one He loved more of two men, Abū Jahl or ʿUmar, and it was ʿUmar (at-Tirmidhī 3681 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī). Ibn Masʿūd said: we have been strong since ʿUmar became Muslim (al-Bukhārī 3684)."
         ],
@@ -262,7 +262,7 @@ const SEERAH=[
           "Heraclius asked Abū Sufyān, still an enemy then, about the Prophet ﷺ. Abū Sufyān had to say that he never lied and never broke his word. Heraclius said that he would wash his feet if he were with him, but he kept his throne and did not follow him (al-Bukhārī 7).",
           "At Khaybar the Prophet ﷺ promised the flag to a man who loves Allah and His Messenger, and whom Allah and His Messenger love. He gave it to ʿAlī, whose sore eyes were healed at once, and told him to call the people to Islam first (al-Bukhārī 4210).",
           "A Jewish woman of Khaybar gave the Prophet ﷺ a poisoned sheep, and he ate from it. When he was asked whether she should be killed, he said no (al-Bukhārī 2617).",
-          "Jaʿfar and the Muslims of Abyssinia came to the Prophet ﷺ when Khaybar had just been taken. He told them that they had the reward of two Hijrahs (al-Bukhārī 4230).",
+          "Jaʿfar and the Muslims of Abyssinia came to the Prophet ﷺ when Khaybar had just been taken. He told them that they had the reward of two Hijrahs (al-Bukhārī 4230, 4231).",
           "A year after al-Ḥudaybiyah the Prophet ﷺ entered Makkah for ʿUmrah as agreed, stayed three days and left (al-Bukhārī 4252)."
         ],
         "ev": ["q:sr_tree"],

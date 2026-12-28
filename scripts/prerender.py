@@ -19,7 +19,7 @@ dec=json.JSONDecoder()
 def jconst(key):
     a=s.index(key)+len(key);return dec.raw_decode(s,a)[0]
 G={'prayers':jconst('const PRAYERS='),'hajjguide':jconst('const HAJJ='),'ramguide':jconst('const RAMADAN='),'give':jconst(',GIVE='),'bidah':jconst('const BIDAH='),'shirk':jconst('const SHIRK=')}
-G.update({x['id']:x for n in ('FAMILY','FAITH') for x in jconst(f'const {n}=')})
+G.update({x['id']:x for n in ('FAMILY','FAITH','SEERAH') for x in jconst(f'const {n}=')})
 G['pillars']=dict(t="Pillars of Islam",intro="Islam is built on five pillars (al-Bukhārī 8, Muslim 16): the Shahādah, the prayer, zakāh, fasting Ramaḍān and Ḥajj — what each is, its key rulings and its evidence.",secs=jconst('const PIL='),top=["pe_jibril"])
 SURAHS=json.loads(re.search(r'<script type="application/json" id="surahs">(.*?)</script>',s,re.S).group(1))
 def card(k):
@@ -72,6 +72,7 @@ GP={'pillars':('/pillars-of-islam/',"Pillars of Islam — the five pillars expla
     'purify':('/purification/',"Purification — wuḍūʾ, ghusl, tayammum and menstruation step by step, with evidence"),
     'iman':('/pillars-of-iman/',"Pillars of Īmān — Allah, angels, books, messengers, the Last Day and the decree, with evidence"),
     'tawbah':('/tawbah/',"Tawbah and major sins — how to repent, and what to stay away from, with evidence"),
+    'seerah':('/seerah/',"Life of the Prophet ﷺ — the Sīrah in order, from the Qurʾān and authentic hadith"),
     'virasat':('/inheritance/',"Inheritance in Islam (mīrāth) — who gets how much, with a calculator and evidence"),
     'janazah':('/janazah/',"Janāzah — washing, shroud, prayer, burial and grief, with evidence"),
     'nikah':('/nikah/',"Nikāḥ — choosing, consent, guardian, mahr, walīmah and living together, with evidence"),
