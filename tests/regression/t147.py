@@ -71,7 +71,7 @@ S=app([dict(x="m",s=1,o=[k]) for k in("gp","ub","ms","dd","dv")]+[dict(x="m",s=1
 ok([bool(r["stop"]) for r in S]==[True]*5+[False,True,False,False,True],"it stops for the hard families, and only when that person matters")
 # ---- the texts
 j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open(p,encoding="utf8").read()))[0]
-FAITH=j("src/data/guide-faith.js","const FAITH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
+FAITH=j("src/data/guide-faith.js","const FAITH=")+j("src/data/guide-seerah.js","const SEERAH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
 ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
 bare_he=[t[:60] for _,x in secs for t in x["pts"]+[x["what"]] if (m:=re.search(r"\b([Hh]e|him) ﷺ",t)) and "Prophet ﷺ" not in t[:m.start()]]; ok(not bare_he,f"every line names the Prophet ﷺ first, never only “he” {bare_he[:3]}")
 L=re.findall(r"\[\[[^|\]]+\|(https:[^\]]+)\]\]"," ".join(t for _,x in secs for t in x["pts"])); un=[t[:70] for g in FAITH for x in g["secs"] for t in x["pts"] if "(scholars’ ruling)" in t]; ok(len(L)>18 and not un,f"{len(L)} rulings link to the scholar's page; none in the faith guides without a source {un[:2]}")
