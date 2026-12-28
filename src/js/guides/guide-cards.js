@@ -43,9 +43,15 @@ function bkChapter(K,open){const {v,base,id,name:nm,secs:S}=K,[c,n]=open.split("
     bar:i=>{gdSeen(id,p.id,i);return railNav(i,L.length,"Choose a card")},pick:()=>{location.hash=h},
     /* Before on the first card = the chapter's page, Next on the last one = the next chapter */
     out:(d,ask)=>{const to=d<0?h:S[k+1]&&`${base}/${S[k+1].id}`;if(ask)return !!to;location.hash=to}});return true}
+/* two guides are pages of their own, a tab of Namaz and of Zakat (owner, 2026-12-28): listed with the others and opened directly, no copy. page = the tab's html, read by gdShare */
+const GD_OUT={namaz:{h:"#namaz-pray",page:()=>nzPrayHTML()},zakat:{h:"#zakat-rules",page:()=>zkRules()}};
+/* opened from All Islamic guides, the ← of Namaz / Zakat goes back there, on every tab and after its chapters; from Home (or another list) it goes Home. route() tells every address */
+let GD_LAST="",GD_BK="";
+function gdFrom(h){if(GD_LAST==="#dua-s-guides"&&Object.values(GD_OUT).some(x=>x.h===h))GD_BK=h.split("-")[0];else if(RB_LIST.includes(h))GD_BK="";GD_LAST=h}
+const gdBack=k=>GD_BK===k?{b:"#dua-s-guides",bt:"All Islamic guides"}:{};
 /* all guides on one page */
-function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
+function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:(GD_OUT[id]||{}).h||"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
   v.innerHTML=`${lkHead("All Islamic guides",{s:"Every topic, with the evidence",x:gdShareB("guides")+duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
    <p class="small gdfoot">Every guide opens as cards or as a list. You choose once, the app remembers.</p>`;scrollTo(0,0)}
 const GD_ALL={pillars:()=>GD_PIL,hajjguide:()=>HAJJ,ramguide:()=>RAMADAN,prayers:()=>PRAYERS,bidah:()=>BIDAH,shirk:()=>SHIRK};
-const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];
+const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["namaz","🕌","Namaz","How to pray, step by step"],["zakat","🪙","Zakat","The rules, and what is due on what"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];

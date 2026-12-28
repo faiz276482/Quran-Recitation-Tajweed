@@ -2080,7 +2080,7 @@ function renderNamaz(){const v=$("namazView"),af=/^after\/(.+)$/.exec(NZ.tab||""
   if(st&&!/^pray\/\d/.test(tab)){const S=secsOf(nzPrayHTML()),o=tab.slice(5);if(gdCards()&&bkChapter(nzBook(S),o))return;NZ.tab="pray";renderNamaz();const d=v.querySelector(`[data-sec="${o.split("/")[0].replace(/\W/g,"")}"]`);if(d){d.open=true;setTimeout(()=>scrollTo(0,d.getBoundingClientRect().top+scrollY-12),60)}return}
   if(afK&&vwCards("du-view")&&AF.items.includes(afK)){$("duaView").innerHTML="";v.innerHTML=lkHead("After the prayer",{b:"#namaz-after",bt:"After",x:duBtns("after")})+dSecHTML(AF,true);dSecWire(v,AF,afK,true);refLinks(v);scrollTo(0,0);return}
   v.innerHTML=st?`${lkHead("The prayer, step by step",{b:"#namaz-pray",bt:"How to pray"})}<div id="nzBody"></div>`
-   :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",x:`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
+   :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",...gdBack("#namaz"),x:(tab==="pray"?gdShareB("namaz"):"")+`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
   <div class="lkhx"><div class="vt" role="group" aria-label="Namaz">${NZ_TABS.map(([k,l])=>`<button data-nztab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div></div>
   <div id="nzBody"></div>`;
   if(st){nzSteps(tab.slice(5));return}
@@ -2880,12 +2880,18 @@ function bkChapter(K,open){const {v,base,id,name:nm,secs:S}=K,[c,n]=open.split("
     bar:i=>{gdSeen(id,p.id,i);return railNav(i,L.length,"Choose a card")},pick:()=>{location.hash=h},
     /* Before on the first card = the chapter's page, Next on the last one = the next chapter */
     out:(d,ask)=>{const to=d<0?h:S[k+1]&&`${base}/${S[k+1].id}`;if(ask)return !!to;location.hash=to}});return true}
+/* two guides are pages of their own, a tab of Namaz and of Zakat (owner, 2026-12-28): listed with the others and opened directly, no copy. page = the tab's html, read by gdShare */
+const GD_OUT={namaz:{h:"#namaz-pray",page:()=>nzPrayHTML()},zakat:{h:"#zakat-rules",page:()=>zkRules()}};
+/* opened from All Islamic guides, the ← of Namaz / Zakat goes back there, on every tab and after its chapters; from Home (or another list) it goes Home. route() tells every address */
+let GD_LAST="",GD_BK="";
+function gdFrom(h){if(GD_LAST==="#dua-s-guides"&&Object.values(GD_OUT).some(x=>x.h===h))GD_BK=h.split("-")[0];else if(RB_LIST.includes(h))GD_BK="";GD_LAST=h}
+const gdBack=k=>GD_BK===k?{b:"#dua-s-guides",bt:"All Islamic guides"}:{};
 /* all guides on one page */
-function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
+function renderGuides(){const v=$("duaView"),row=([id,e,t,s])=>lkRow({h:(GD_OUT[id]||{}).h||"#dua-s-"+id,e,t,s:s||`${GD_ALL[id]().secs.length} topics`});
   v.innerHTML=`${lkHead("All Islamic guides",{s:"Every topic, with the evidence",x:gdShareB("guides")+duBtns()})}${gdOn()}${GD_PAGE.map(([t,L])=>`<h2 class="lklab">${t}</h2><div class="lkset">${L.map(row).join("")}</div>`).join("")}
    <p class="small gdfoot">Every guide opens as cards or as a list. You choose once, the app remembers.</p>`;scrollTo(0,0)}
 const GD_ALL={pillars:()=>GD_PIL,hajjguide:()=>HAJJ,ramguide:()=>RAMADAN,prayers:()=>PRAYERS,bidah:()=>BIDAH,shirk:()=>SHIRK};
-const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];
+const GD_PAGE=[["Worship",[["pillars","🏛️","Pillars of Islam"],["namaz","🕌","Namaz","How to pray, step by step"],["zakat","🪙","Zakat","The rules, and what is due on what"],["ramguide","🌙","Ramaḍān & ʿĪd"],["hajjguide","🕋","Ḥajj & ʿUmrah"],["prayers","🧎","More prayers","Witr, Tahajjud, Jumuʿah, ʿĪd and others"]]],["Belief",[["bidah","🛡️","Bidʿah","What it is, and how to check"],["shirk","☝️","Shirk","The one sin not forgiven"]]]];
 /* a section for someone in deep distress: people to call come first (Tele-MANAS: India's national line, day and night; KIRAN was merged into it in 2024) */
 const duHelp=about=>`<div class="lkbox duhelp"><p>${escH(about)}</p><p><b>If you are thinking of ending your life, please talk to someone now.</b></p></div>
   <div class="ducall"><a class="lkgo" href="tel:14416">📞 Tele-MANAS 14416</a><a class="lksec" href="tel:18008914416">📞 1800-891-4416</a><a class="lksec" href="tel:112">📞 Emergency 112</a></div>
@@ -2939,16 +2945,17 @@ const dBase=id=>location.hash.startsWith("#namaz")?"#namaz-after":"#dua-s-"+id;
 function dSecGo(id,k){location.hash=`${dBase(id)}/${encodeURIComponent(k)}`}
 document.addEventListener("click",e=>{const f=e.target.closest("[data-dfav]");if(f){e.preventDefault();e.stopPropagation();const s=dFav(),k=f.dataset.dfav;s.has(k)?s.delete(k):s.add(k);store.set("dua-fav",[...s]);f.innerHTML=bmk(s.has(k));f.classList.toggle("on",s.has(k));f.setAttribute("aria-pressed",String(s.has(k)));return}
   const q=e.target.closest("[data-dqplay]");if(q){dQuranPlay(q)}});
-/* SHARE A GUIDE (owner, 2026-12-28): a share button at the top of every guide's main page and of “All Islamic guides”. It shares the page's
+/* SHARE A GUIDE (owner, 2026-12-28): a share button at the top of every guide's main page (also How to pray and the Zakat rules, GD_OUT) and of “All Islamic guides”. It shares the page's
    link and a picture of the page: its title, what it is about and its chapters, drawn by sharePic like everything else that is shared
    (a web page cannot photograph the screen itself). Nothing typed here: every word comes from the guide's own data. */
 const gdShareB=id=>`<button type="button" class="lkic" data-gdshare="${id}" aria-label="Share this guide">${icn("share")}</button>`;
 function gdShare(id){let t,s="",intro="",parts;
   if(id==="guides"){t="All Islamic guides";s="Every topic, with the evidence";parts=GD_PAGE.map(([h,L])=>h+"\n"+L.map(([,e,n])=>e+" "+n).join("\n"))}
+  else if(GD_OUT[id]){[,,t,s]=GD_PAGE.flatMap(x=>x[1]).find(x=>x[0]===id);const S=secsOf(GD_OUT[id].page()),q=S.T.content.querySelector(".qcont b");parts=[(q?["▶ "+q.textContent]:[]).concat(S.secs.map(p=>(p.e||"•")+" "+p.t)).join("\n")]}
   else{const G=GD_ALL[id]&&GD_ALL[id]();if(!G)return;const U=GD_UI[id]||{};t=U.t||G.t;s=U.s||"";intro=G.intro||"";
     parts=[G.secs.map(p=>{const e=gdEm(id,p);return (e&&!e.startsWith("<")&&!e.startsWith("svg:")?e:"•")+" "+p.t}).join("\n")]}
   const words=[intro,...parts].filter(Boolean);
-  shareIt({title:t,pic:{k:"ISLAMIC GUIDE",t,b:[...words.map(x=>["e",escH(x)]),["m",escH(s)]]},text:`${t}${s?"\n"+s:""}\n\n${words.join("\n\n")}`,url:shUrl("#dua-s-"+id)})}
+  shareIt({title:t,pic:{k:"ISLAMIC GUIDE",t,b:[...words.map(x=>["e",escH(x)]),["m",escH(s)]]},text:`${t}${s?"\n"+s:""}\n\n${words.join("\n\n")}`,url:shUrl(GD_OUT[id]?GD_OUT[id].h:"#dua-s-"+id)})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-gdshare]");if(!b)return;e.preventDefault();gdShare(b.dataset.gdshare)});
 /* THREE GUIDES (owner, 2026-12-27): Purification, Pillars of Īmān, Tawbah & major sins. Same format as guide-family.js; "at" = the heading of “All Islamic guides” it stands under.
    Owner's rule: only ṣaḥīḥ or ḥasan hadith, from al-Bukhārī, Muslim, or graded so by al-Albānī. If he says ṣaḥīḥ / ḥasan and another scholar says ḍaʿīf, his grading is followed and both are shown (test t147 checks every one). */
@@ -3421,16 +3428,17 @@ ${lkFold({e:"⚠️",t:"Why zakāh matters",s:"The warning for whoever holds it 
     <p class="lklab">What is due on what</p><p class="small">Who receives zakāh: the eight categories in at-Tawbah 9:60. Zakāh al-Fiṭr, given before the ʿĪd prayer, is explained in the <a href="#dua-s-ramguide/fitr">Ramaḍān &amp; ʿĪd guide</a>.</p>
     <div class="lkbox zkref" data-sec="due" data-e="⚖️" data-t="What is due on what">${R.map(([a,b,c])=>`<div><b>${a}</b><span>${b}</span><span class="small">${c}</span></div>`).join("")}</div>
     <p class="small">This calculator is an aid. For your own situation, ask a scholar you trust.</p>`}
+/* the Rules tab always has its own address; #zakat (the Home tile) opens the calculator, at the tab last used there */
 /* the rules as cards (js/app/list-or-cards.js): #zakat-rules/<topic>[/<n>] */
 const zkBook=S=>({id:"zakat",base:"#zakat-rules",name:"Zakat rules",v:$("zakatView"),x:"",secs:S.secs,list:p=>p.cards,em:p=>p.e,fill:(p,x)=>x.h,done:b=>{zkLinks(b);refLinks(b)}});
-function renderZakat(){const m=/^#zakat-rules(?:\/(.+))?$/.exec(location.hash);if(m){const S=zkLoad();S.tab="ref";store.set("zk2",S)}if(m&&m[1]&&gdCards()&&bkChapter(zkBook(secsOf(zkRules())),m[1]))return;_renderZakat();$("zakatView").insertAdjacentHTML("beforeend",GIVEBN)}
+function renderZakat(){const m=/^#zakat-rules(?:\/(.+))?$/.exec(location.hash);{const S=zkLoad(),t=m?"ref":S.tab==="ref"?"wealth":S.tab;if(t!==S.tab){S.tab=t;store.set("zk2",S)}}if(m&&m[1]&&gdCards()&&bkChapter(zkBook(secsOf(zkRules())),m[1]))return;_renderZakat();$("zakatView").insertAdjacentHTML("beforeend",GIVEBN)}
 function zkLoad(){let S=store.get("zk2");if(!S){const o=store.get("zk")||{};S={cur:o.cur||"₹",gp:o.gp||"",sp:o.sp||"",nb:o.nb||"silver",
     gold:o.gold?[{g:o.gold,k:o.k||"24"}]:[{g:"",k:"22"}],silver:o.silver?[{g:o.silver,p:"999"}]:[{g:"",p:"925"}],cashHome:o.cash||"",stock:o.trade||"",owedGood:o.lent||"",tradeShares:o.inv||"",otherCash:o.other||"",dOther:o.debt||""}}
   return Object.assign({cur:"₹",gp:"",sp:"",nb:"silver",mix:"own",debt:"due",tab:"wealth",gold:[{g:"",k:"22"}],silver:[{g:"",p:"925"}],water:"rain",grazing:true},S)}
 function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const save=()=>{try{store.set("zk2",S)}catch(e){}};
   const tabs=[["wealth","Wealth"],["live","Livestock"],["crops","Crops"],["ref","Rules"]],PL="https://www.youtube.com/playlist?list=PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA";
-  v.innerHTML=`${lkHead("Zakat",{s:"2.5% of wealth kept for one Hijri year"})}
+  v.innerHTML=`${lkHead("Zakat",{s:"2.5% of wealth kept for one Hijri year",...gdBack("#zakat")})}
   <div class="lkhx"><div class="vt" role="tablist">${tabs.map(([k,t])=>`<button data-zt="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join("")}</div></div>
   <div id="zkBody"></div>
   ${lkFold({e:"▶️",t:"Learn: Zakāt ke Masāʾil",s:"4 lessons by Shaykh Dil Muhammad Salafi",cls:"zklearn"},`<p>Zakāh is a pillar of Islam: 2.5% of wealth that reaches the niṣāb and has been held for one lunar (hijrī) year, with its own rates for livestock and crops.</p><p>The lessons (Hindi/Urdu) are by Shaykh Dil Muhammad Salafi, Ustad at Jamia Salafiya Banaras — Masjid Ahle Hadees Tantibagh, on YouTube. This calculator follows them.</p><p>${ZK_DMV.map((x,i)=>`<a href="https://youtu.be/${x}" target="_blank" rel="noopener">Part ${i+1}</a>`).join(" · ")} · <a href="${PL}" target="_blank" rel="noopener">All</a></p>`)}`;
@@ -3441,6 +3449,7 @@ function _renderZakat(){const v=$("zakatView"),S=zkLoad();
   const radio=(name,opts)=>`<div class="zkopt">${opts.map(([val,lab,note])=>`<label><input type="radio" name="${name}" value="${val}"${S[name]===val?" checked":""}><span><b>${lab}</b>${note?`<br><span class="small">${note}</span>`:""}</span></label>`).join("")}</div>`;
   function draw(){
     pressed(v.querySelectorAll("[data-zt]"),b=>b.dataset.zt===S.tab);
+    const H0=v.querySelector(".lkhd"),sb=H0.querySelector("[data-gdshare]");if(S.tab!=="ref")sb&&sb.remove();else if(!sb)H0.insertAdjacentHTML("beforeend",gdShareB("zakat"));
     if(S.tab==="wealth")body.innerHTML=wealthHTML();else if(S.tab==="live")body.innerHTML=liveHTML();else if(S.tab==="crops")body.innerHTML=cropsHTML();else{const H=zkRules(),K=gdCards()&&secsOf(H);body.innerHTML=`<div class="lkhx">${gdSwitch()}</div>`+(K?secTiles(zkBook(K),K):H)}
     zkLinks(body);
     calc();try{refLinks(body)}catch(e){}
@@ -3732,8 +3741,9 @@ const RELEASES=[
   "Fixed: two duʿāʾ could sound at once, and Play all could go on over the one you tapped or over the practise page. What you tap now always plays alone.",
   "Fixed: Play all skipped duʿāʾ one after another if you had never chosen an Arabic voice. It now waits for your choice, then plays.",
   "Read along in the Quran now shows the tajweed colours and the stop signs, like the reader. Right, unsure and wrong show as a bar under the word. Tajweed colours in the reader's ⚙ switches them off here too.",
+  "All Islamic guides now also lists Namaz and Zakat. A tap opens How to pray, or the Zakat rules, directly.",
   "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
-  "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
+  "Share a guide: a share button at the top of every guide, of How to pray and the Zakat rules, and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
   "🌟 Pillars of Īmān: Allah, the angels, the books, the messengers, the grave, the Last Day and the decree.",
@@ -5191,6 +5201,7 @@ document.addEventListener("click",e=>{if(e.target.id==="loadRetry")route()});
 function route0(){
   const m=location.hash.match(/^#surah-(\d+)(?:-(\d+))?$/),n=m?+m[1]:0,s=SURAHS[n-1],goA=m&&m[2]?+m[2]:0;
   try{stopAll()}catch(e){}
+  gdFrom(location.hash||"#home");
   if(toolRoute(location.hash||"#home")){document.querySelector(".pagefoot").style.display="";return}
   {const h=location.hash;document.querySelector(".pagefoot").style.display=(!h||h==="#home"||h==="#sources")?"none":""}
   const h=location.hash||"#home",at=p=>h===p||h.startsWith(p+"-"),V=at("#zakat")?"zakatView":at("#dua")?"duaView":at("#namaz")?"namazView":h==="#qibla"?"qiblaView":h==="#home"||h==="#"?"menuView":h==="#bookmarks"?"bmView":h.startsWith("#soon-")?"soonView"

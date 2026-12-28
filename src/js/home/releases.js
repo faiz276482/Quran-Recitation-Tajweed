@@ -14,8 +14,9 @@ const RELEASES=[
   "Fixed: two duʿāʾ could sound at once, and Play all could go on over the one you tapped or over the practise page. What you tap now always plays alone.",
   "Fixed: Play all skipped duʿāʾ one after another if you had never chosen an Arabic voice. It now waits for your choice, then plays.",
   "Read along in the Quran now shows the tajweed colours and the stop signs, like the reader. Right, unsure and wrong show as a bar under the word. Tajweed colours in the reader's ⚙ switches them off here too.",
+  "All Islamic guides now also lists Namaz and Zakat. A tap opens How to pray, or the Zakat rules, directly.",
   "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
-  "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
+  "Share a guide: a share button at the top of every guide, of How to pray and the Zakat rules, and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
   "🌟 Pillars of Īmān: Allah, the angels, the books, the messengers, the grave, the Last Day and the decree.",

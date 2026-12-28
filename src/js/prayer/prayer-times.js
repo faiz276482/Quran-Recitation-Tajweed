@@ -34,7 +34,7 @@ function renderNamaz(){const v=$("namazView"),af=/^after\/(.+)$/.exec(NZ.tab||""
   if(st&&!/^pray\/\d/.test(tab)){const S=secsOf(nzPrayHTML()),o=tab.slice(5);if(gdCards()&&bkChapter(nzBook(S),o))return;NZ.tab="pray";renderNamaz();const d=v.querySelector(`[data-sec="${o.split("/")[0].replace(/\W/g,"")}"]`);if(d){d.open=true;setTimeout(()=>scrollTo(0,d.getBoundingClientRect().top+scrollY-12),60)}return}
   if(afK&&vwCards("du-view")&&AF.items.includes(afK)){$("duaView").innerHTML="";v.innerHTML=lkHead("After the prayer",{b:"#namaz-after",bt:"After",x:duBtns("after")})+dSecHTML(AF,true);dSecWire(v,AF,afK,true);refLinks(v);scrollTo(0,0);return}
   v.innerHTML=st?`${lkHead("The prayer, step by step",{b:"#namaz-pray",bt:"How to pray"})}<div id="nzBody"></div>`
-   :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",x:`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
+   :`${lkHead("Namaz",{s:tab==="times"&&P?`${P.name.split(",")[0]} · ${nzHijri(nzDay(0))}`:"",...gdBack("#namaz"),x:(tab==="pray"?gdShareB("namaz"):"")+`<button type="button" class="lkic" id="nzSetB" aria-label="Prayer time settings">${icn("gear")}</button>`})}
   <div class="lkhx"><div class="vt" role="group" aria-label="Namaz">${NZ_TABS.map(([k,l])=>`<button data-nztab="${k}" aria-pressed="${k===tab}">${l}</button>`).join("")}</div></div>
   <div id="nzBody"></div>`;
   if(st){nzSteps(tab.slice(5));return}

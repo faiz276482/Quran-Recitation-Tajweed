@@ -42,6 +42,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t154`: the voice row shows the voice in use and the natural voice can be chosen (a failed download says so); practise: ✕ Exit, the phone's Back, back on the same duʿāʾ or hadith at the same place; practise ⚙ listening choices
 - `t157`: one sound at a time (what is started by hand ends the Quran duʿāʾ and Play all); Play all waits at the voice question; the phone's Back closes the practise settings before practise
 - `t158`: Read along in the Quran shows the tajweed colours, on the same words as the memory check; Live stays plain; results keep the colours; every āyah of the Qurʾān is cut into the same words
+- `t159`: Namaz and Zakat among All Islamic guides: opened directly, ← back there, a share button on that tab only, the Cards / List switch clear of the line above it
 - `t156`: practise, From memory: the next word stays hidden until it is heard or Hint is tapped (its dashed line stays sharp), Hint before Recite too, Read along unchanged; light and dark
 - `t155`: what is read stays in sight inside a card that scrolls by itself (al-Baqarah 285–286, the Quls, a long hadith, the practise page), cards and list
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
