@@ -61,3 +61,5 @@
 .hzre[hidden]{display:none}.hifz .fa .num~.small{display:none}
 .csb .hzsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.csb .hzsel label{display:block;min-width:0}.csb .hzsel select{width:100%;margin-top:4px}
 body:has(#surahView[data-rc=rec]) :is(#totop,#tobot,#sk){display:none!important}
+/* a way out that says so (owner, 2026-12-28), beside the round back arrow */
+.ptexit{min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}

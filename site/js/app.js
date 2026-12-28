@@ -1736,21 +1736,25 @@ function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
 function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
-function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect())}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect(),r.startContainer.parentElement)}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
 /* in the Muṣḥaf the moving word is ALSO drawn as a box behind the text: the page-turn library's 3-D page layers can stop some phones painting ::highlight */
 function musWord(r){document.querySelectorAll(".musw").forEach(x=>x.remove());if(!r||view!=="mus")return;const pgEl=r.startContainer.parentElement&&r.startContainer.parentElement.closest(".muspage");if(!pgEl)return;
   const pr=pgEl.getBoundingClientRect(),sc=pr.width/(pgEl.offsetWidth||pr.width)||1;
   const q=r.getBoundingClientRect();if(!q.width)return;const d=document.createElement("div");d.className="musw";d.style.cssText=`left:${(q.left-pr.left)/sc-3}px;top:${(q.top-pr.top)/sc}px;width:${q.width/sc+6}px;height:${q.height/sc}px`;pgEl.append(d)}
 /* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
-function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect())}}
+function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect(),el)}}
 function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* WHAT IS BEING READ STAYS IN SIGHT (owner, 2026-12-27), between the top and the player: called with the place of the word, the text or the line. Not for 4 s after the user's own finger moved the page */
 const rdBot=()=>{const f=$("floatP");return f.classList.contains("hide")?innerHeight-90:f.getBoundingClientRect().top-12};
-function rdSee(r){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;const t=64,h=rdBot()-t,H=r.bottom-r.top;
-  if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
+function rdSee(r,n){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;
+  /* n = what is read: a duʿāʾ or hadith card, or the practise page, scrolls inside itself (owner, 2026-12-28), never sideways */
+  const S=rdBox.sc(n),b=S&&S.getBoundingClientRect(),t=S?Math.max(b.top+8,0):64,h=(S?Math.min(b.bottom-8,rdBot()):rdBot())-t,H=r.bottom-r.top;if(h<40)return;
+  if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;(S||window).scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
+/* the nearest box that scrolls up and down around n (none = the page) */
+rdBox.sc=n=>{for(let e=n&&(n.nodeType===1?n:n.parentElement);e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight+2)return e}return null};
 ["touchmove","wheel"].forEach(ev=>addEventListener(ev,()=>{RD.tch=Date.now()},{passive:true}));
 /* a voice whose words are not the ones shown (nothing moves word by word): follow a long text by time */
-function rdSeeTime(m){const el=!RD.mw&&document.querySelector(".rdcOn"),d=m.duration;if(!el||!(d>0)||!isFinite(d))return;const r=el.getBoundingClientRect(),y=r.top+r.height*m.currentTime/d;rdSee({top:Math.max(r.top,y-30),bottom:Math.min(r.bottom,y+40)})}
+function rdSeeTime(m){const el=!RD.mw&&document.querySelector(".rdcOn"),d=m.duration;if(!el||!(d>0)||!isFinite(d))return;const r=el.getBoundingClientRect(),y=r.top+r.height*m.currentTime/d;rdSee({top:Math.max(r.top,y-30),bottom:Math.min(r.bottom,y+40)},el)}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
@@ -1833,7 +1837,9 @@ function phoneSay(btn,card,l,el){
   const go=()=>{const v=ttsVoice(l);
     ttsMsg(card,v?"":`No ${TTS_NAMES[l]} voice found on this phone — trying anyway. If you hear nothing, install the ${TTS_NAMES[l]} voice: phone Settings → Text-to-speech (Google “Speech Services”), or iPhone Settings → Accessibility → Spoken Content → Voices. Then pick it with ⚙ Voice.`);
     ttsOn(btn);const tok=TTS.tok,mine=f=>(...a)=>{if(tok===TTS.tok)f(...a)};
-    const c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsStop),mine(()=>{ldOff(btn);fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card)})}),()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
+    let c=null;   /* a voice may say it started before urSpeak has returned: the player is told a moment later */
+    const own=mine(()=>{ldOff(btn);if(c)fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card)});else setTimeout(own,0)});
+    c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsStop),own,()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
       err:mine(e=>{if(e!=="interrupted"&&e!=="canceled")ttsMsg(card,`The phone couldn’t read this (${e}). Check that a ${TTS_NAMES[l]} voice is installed.`)})});
     c.ontimeupdate=()=>{if(FPX&&FPX.m===c)fpSeekUpdate()}};
   if(speechSynthesis.getVoices().length)go();else{let done=false;const f=()=>{if(done)return;done=true;go()};speechSynthesis.onvoiceschanged=f;setTimeout(f,700)}}
@@ -1851,9 +1857,14 @@ function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* the natural voice is not used any more: the phone's voice is stored and shown in every voice row on the screen */
+function arPhone(){store.set("tts-voice-ar","");document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value="";try{selNice(s)}catch(_){}})}
 /* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
-DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
-  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())arPhone();
+  arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
+/* the natural voice was just chosen in a ⚙ (owner, 2026-12-28): download it now, with the download bar; if that fails, say so and go back to
+   the phone's voice, so the row never shows a voice that is not there */
+function arChoose(){audNote("Downloading the natural Arabic voice… you can keep reading.");arReady().then(()=>audNote("✓ The natural Arabic voice is ready."),e=>{if(dlGone(e))return;arPhone();audNote("Couldn’t download the natural Arabic voice ("+e.message+"). Your phone’s voice reads for now; choose the natural voice again to try again.")})}
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}
@@ -1900,12 +1911,13 @@ function hRefresh(id){const c=id&&$(id),off=c?c.getBoundingClientRect().top:0,y=
 function csOpen(title,rows,id="csSheet"){return popUp(id,title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
-function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
+function ttsOpts(l){const vs=ttsVoices(l),c0=store.get("tts-voice-"+l)||"",cur=c0==="piper"&&l==="ar"||vs.some(v=>v.voiceURI===c0)?c0:"";   /* unset, or a voice no longer on the phone = the phone's best: that one is shown chosen */
+  let h=`<option value=""${cur?"":" selected"}>${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
   if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice (112 MB, once)</option>`+h;
   for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h}
 const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
-  if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
+  if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();if(s.dataset.csv==="ar"&&s.value==="piper")arChoose()}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
   else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
 const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);
@@ -3689,6 +3701,9 @@ const RELEASES=[
   "Practise: “Listen first” now lights up each word on the practise screen while it is read, with the player on top. The same for hadith.",
   "Before Sleep: “The last two āyāt of al-Baqarah” now shows both āyāt, 285 and 286. Before, only the last one was shown.",
   "The three Quls and al-Kāfirūn now read as one passage each: the whole Arabic, then the whole transliteration, then the whole meaning.",
+  "Practise: a clear ✕ Exit at the top, and your phone's Back button now closes practise. Both bring you back to the same duʿāʾ or hadith. Its ⚙ now also has the Arabic voice and the real recording for Listen first.",
+  "Fixed: the natural Arabic voice could not be chosen when it was not downloaded yet; the voice list showed it as chosen already. Choosing it now downloads it, and if that fails the app says so.",
+  "While a duʿāʾ or hadith is read in a card, the card scrolls by itself so the words being read stay in sight, also on the last two āyāt of al-Baqarah and in practise.",
   "Share a guide: a share button at the top of every guide and of All Islamic guides. It sends the link with a picture of the page: its title, what it is about and its chapters."]},
  {v:"15.1.0",d:"2026-12-27",pr:54,t:"💧 Three new guides",up:{"#dua-s-guides":["#dua-s-purify","#dua-s-iman","#dua-s-tawbah"],"#quran":[]},i:[
   "💧 Purification: wuḍūʾ and ghusl step by step, tayammum, wiping over socks, what breaks wuḍūʾ, menstruation.",
@@ -5841,7 +5856,7 @@ $("fullList").addEventListener("click",e=>{
 const PT={on:false,rec:false,busy:false,toks:[],A:0,w:0,n:0,st:{},res:null,chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,gap:1500,mode:store.get("pt-mode")||"read",card:null,lvl:0,rate:16000};
 const PT_RE=/[ء-يٱ]/,PT_MAX=60;
 function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
-  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button></header>
+  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button><button type="button" class="lksec ptexit" id="ptExit">✕ Exit</button></header>
   <div class="vt" role="group" aria-label="Practice mode"><button data-pm="read" aria-pressed="true">Read along</button><button data-pm="mem" aria-pressed="false">From memory</button></div>
   <div class="lkbox ptcard"><div class="pthead"><b id="ptScore"></b><span class="small" id="ptTip"></span></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
    <div class="wave"><i id="ptLvl"></i>${"<i></i>".repeat(10)}</div><b id="ptState" aria-live="polite">Ready</b><div class="small" id="ptHint"></div></div>
@@ -5872,8 +5887,13 @@ function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0)
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  PT.ret={y:scrollY,card};if(!(history.state&&history.state.pt))history.pushState({...(history.state||{}),pt:1},"",location.href);   /* the phone's Back closes the sheet (owner, 2026-12-28) */
   const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
-function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton")}
+/* back = the same duʿāʾ or hadith, where it stood on the screen (owner, 2026-12-28); back = true when the phone's Back already went back */
+function ptClose(back,nav){const on=PT.on;drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}try{pFocus(null)}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton");
+  const R=PT.ret;PT.ret=null;if(on&&R&&!nav){scrollTo(0,R.y);const c=R.card;if(c&&c.isConnected){const r=c.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)c.scrollIntoView({block:"center"})}}
+  if(on&&!back&&history.state&&history.state.pt)history.back()}
+addEventListener("popstate",()=>{if(PT.on&&!(history.state&&history.state.pt))ptClose(true)});
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
@@ -5944,7 +5964,7 @@ document.addEventListener("click",e=>{
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
   if(e.target.closest("#ptGear")){if(!PT.rec)ptGear();return}
   const pp=e.target.closest("[data-ptp]");if(pp){store.set("chk-passes",pp.dataset.ptp);document.querySelectorAll(".chkP").forEach(x=>x.value=pp.dataset.ptp);ptLook();return}
-  if(e.target.closest("#ptClose")){ptClose();return}
+  if(e.target.closest("#ptClose,#ptExit")){ptClose();return}
 
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
@@ -5955,7 +5975,7 @@ document.addEventListener("click",e=>{
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
   const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("From word "+(i+1),"")}});
-addEventListener("hashchange",()=>{if(PT.on)ptClose()});
+addEventListener("hashchange",()=>{if(PT.on)ptClose(false,true)});   /* a link left the page: no way back to restore */
 /* previous / next āyah under the recitation section */
 function nextSurah(d){const a=[...AVAIL].sort((x,y)=>x-y),k=a.indexOf(SUR)+d;return a[k]}
 function updPN(){
@@ -6125,8 +6145,8 @@ const chkTag=k=>`<button type="button" class="chktag" data-chkx="${k}">🧪 Expe
 function chkVals(el){chkSync();el.querySelectorAll(".chkP").forEach(x=>x.value=String(chkPasses()));document.querySelectorAll(".pop").forEach(selPaint)}
 /* the two choices as rows of a settings card */
 const chkRows=()=>csRow("Checker",`<select class="chkQ" aria-label="Recitation checker quality"><option value="std">Standard</option><option value="high">High accuracy</option></select>`,"High is slower: 83 MB, once")+csRow("How to check",`<select class="chkP" aria-label="How many passes the final check makes"><option value="1">Once, fast</option><option value="2">Twice, surer</option></select>`);
-function chkSheet(k){const el=csOpen("Recitation checker",csBox("",chkRows())+`<button type="button" class="lksec lkfull" data-chkre="${k}">↻ Check my last recording again</button><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
-  chkVals(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
+function chkSheet(k){const el=csOpen(k==="pt"?"Practise settings":"Recitation checker",(k==="pt"?csBox("Listen first reads with",csVoice(["ar"]),`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`)+`<p class="lklab">Recitation checker</p>`:"")+csBox("",chkRows())+`<button type="button" class="lksec lkfull" data-chkre="${k}">↻ Check my last recording again</button><p class="lklab">🧪 Experimental</p><p class="small">${k==="pt"?`The checker (<a href="#sources">HisnLabs tajweed-v2</a>) was built for the Qurʾān; here it follows ordinary vowelled Arabic and marks only clear mistakes — a wrong, missing or added letter or vowel — not tajweed fine points. It can miss a mistake or mark a correct word: confirm with your teacher.`:$("hzExp").innerHTML}</p>`);
+  chkVals(el);if(k==="pt")csBindAudio(el);el.addEventListener("change",()=>setTimeout(ptLook,0));el.addEventListener("click",e=>{if(e.target.closest("[data-chkre],a"))el.remove()})}
 /* many words marked wrong: more often the checker's hearing than the reciter, so offer the surer ways it has not used yet */
 function chkTip(k,bad,n){const one=chkPasses()===1,std=chkQ()==="std",box=document.querySelector(`[data-chktip="${k}"]`);if(!box)return;
   box.innerHTML=bad>1&&bad/n>=.3&&(one||std)?`<div class="chktip"><b>Many words marked wrong?</b><p>The checker may have misheard you. Check the same recording in a surer way:</p><div>${one?`<button type="button" data-chkgo="2" data-k="${k}">Check twice</button>`:""}${std?`<button type="button" data-chkgo="high" data-k="${k}">High accuracy<small>slower · 83 MB, once</small></button>`:""}</div></div>`:""}

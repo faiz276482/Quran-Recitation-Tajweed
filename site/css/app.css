@@ -808,6 +808,8 @@ li.colrow.drag{pointer-events:none}.cgul.dropt{outline:2px dashed var(--acc);out
 :is(#card,.ayp) .row{gap:8px}
 /* a duʿāʾ or hadith that plays uses this player too (owner, 2026-12-28): its “now playing” bar steps aside, and the player stands over the practise sheet */
 html.fpx #dFocusBar{display:none}.pton #floatP{z-index:75}.pton .ptbox{padding-bottom:calc(28px + var(--fpH,0px))}
+/* a card that scrolls inside itself has room to bring its last line above the player (2026-12-28) */
+html.fpx :is(.rail .dbody,.hdrail>li>.dbody){padding-bottom:calc(var(--fpH,0px) + 18px)}
 
 
 .recite{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px}
@@ -902,6 +904,8 @@ h2{font:700 26px/1.1 Amiri,serif;margin:0 0 4px}
 .hzre[hidden]{display:none}.hifz .fa .num~.small{display:none}
 .csb .hzsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.csb .hzsel label{display:block;min-width:0}.csb .hzsel select{width:100%;margin-top:4px}
 body:has(#surahView[data-rc=rec]) :is(#totop,#tobot,#sk){display:none!important}
+/* a way out that says so (owner, 2026-12-28), beside the round back arrow */
+.ptexit{min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap;flex:none}
 /* SHEETS, as drawn (owner, 2026-12-26): settings in white cards with small headings, pills instead of dropdowns, questions in the middle of the screen */
 .pop,.tsbsh{--bg:light-dark(#f7f3ea,#232926);--card:light-dark(#fffdf7,#2e3531);--line:light-dark(#e4ddcc,#414a44)}
 .cs .csdone{min-height:50px;border:0;background:var(--acc);color:var(--accInk);font-size:17px}.csb>.lklab{margin:14px 4px 8px}.csb>.lklab:first-child{margin-top:4px}.csb>p.small{margin:0 4px 12px}

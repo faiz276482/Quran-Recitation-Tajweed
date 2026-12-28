@@ -39,6 +39,8 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t132`: every in-app link goes back to where it came from (place and opened sections)
 - `t130`: 🎓 scholars' search: only the allowed sites, by language; `t131`: room for the Netlify badge on every page and sheet
 - `t153`: a duʿāʾ, a hadith and a Quran duʿāʾ in the bottom player (seek bar, pause, stop, word highlight, also in the practise sheet); both last āyāt of al-Baqarah; the Quls and al-Kāfirūn as one block; share a guide
+- `t154`: the voice row shows the voice in use and the natural voice can be chosen (a failed download says so); practise: ✕ Exit, the phone's Back, back on the same duʿāʾ or hadith at the same place; practise ⚙ listening choices
+- `t155`: what is read stays in sight inside a card that scrolls by itself (al-Baqarah 285–286, the Quls, a long hadith, the practise page), cards and list
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
 - When a change alters wording or layout on purpose, update the assertion in the same commit; tests that pointed at removed behaviour are deleted, not left failing.
 

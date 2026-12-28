@@ -38,3 +38,5 @@ li.colrow.drag{pointer-events:none}.cgul.dropt{outline:2px dashed var(--acc);out
 :is(#card,.ayp) .row{gap:8px}
 /* a duʿāʾ or hadith that plays uses this player too (owner, 2026-12-28): its “now playing” bar steps aside, and the player stands over the practise sheet */
 html.fpx #dFocusBar{display:none}.pton #floatP{z-index:75}.pton .ptbox{padding-bottom:calc(28px + var(--fpH,0px))}
+/* a card that scrolls inside itself has room to bring its last line above the player (2026-12-28) */
+html.fpx :is(.rail .dbody,.hdrail>li>.dbody){padding-bottom:calc(var(--fpH,0px) + 18px)}

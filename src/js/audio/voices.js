@@ -48,7 +48,9 @@ function phoneSay(btn,card,l,el){
   const go=()=>{const v=ttsVoice(l);
     ttsMsg(card,v?"":`No ${TTS_NAMES[l]} voice found on this phone — trying anyway. If you hear nothing, install the ${TTS_NAMES[l]} voice: phone Settings → Text-to-speech (Google “Speech Services”), or iPhone Settings → Accessibility → Spoken Content → Voices. Then pick it with ⚙ Voice.`);
     ttsOn(btn);const tok=TTS.tok,mine=f=>(...a)=>{if(tok===TTS.tok)f(...a)};
-    const c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsStop),mine(()=>{ldOff(btn);fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card)})}),()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
+    let c=null;   /* a voice may say it started before urSpeak has returned: the player is told a moment later */
+    const own=mine(()=>{ldOff(btn);if(c)fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card)});else setTimeout(own,0)});
+    c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsStop),own,()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
       err:mine(e=>{if(e!=="interrupted"&&e!=="canceled")ttsMsg(card,`The phone couldn’t read this (${e}). Check that a ${TTS_NAMES[l]} voice is installed.`)})});
     c.ontimeupdate=()=>{if(FPX&&FPX.m===c)fpSeekUpdate()}};
   if(speechSynthesis.getVoices().length)go();else{let done=false;const f=()=>{if(done)return;done=true;go()};speechSynthesis.onvoiceschanged=f;setTimeout(f,700)}}
@@ -66,9 +68,14 @@ function arWorker(){if(arW)return;arWLast=performance.now();arWStage="";keepData
     else if(f)f(m)};
   arW.onerror=e=>{dlHide();arWState="idle";try{arW.terminate()}catch(_){}arW=null;arWWait.splice(0).forEach(w=>w.rej(new Error(e.message||"voice worker failed")))};
   arW.postMessage({type:"init"});arWatch()}
+/* the natural voice is not used any more: the phone's voice is stored and shown in every voice row on the screen */
+function arPhone(){store.set("tts-voice-ar","");document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value="";try{selNice(s)}catch(_){}})}
 /* ■ Stop on the download bar: end the voice's download and go back to the phone's own voice (or the next page would start it again) */
-DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())store.set("tts-voice-ar","");
-  document.querySelectorAll('[data-csv="ar"]').forEach(s=>{s.value=""});arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
+DL.stop["Arabic voice"]=()=>{clearInterval(arWDog);try{arW&&arW.terminate()}catch(e){}arW=null;arWState="idle";arWTries=0;dlHide();if(ttsUsePiper())arPhone();
+  arWWait.splice(0).forEach(w=>w.rej(new Error("stopped")))};
+/* the natural voice was just chosen in a ⚙ (owner, 2026-12-28): download it now, with the download bar; if that fails, say so and go back to
+   the phone's voice, so the row never shows a voice that is not there */
+function arChoose(){audNote("Downloading the natural Arabic voice… you can keep reading.");arReady().then(()=>audNote("✓ The natural Arabic voice is ready."),e=>{if(dlGone(e))return;arPhone();audNote("Couldn’t download the natural Arabic voice ("+e.message+"). Your phone’s voice reads for now; choose the natural voice again to try again.")})}
 /* if the natural voice is chosen, start loading it as soon as the hadith pages open, so it's ready by the first tap */
 function arPrewarm(){if(store.get("tts-voice-ar")==="piper"&&!arW&&arWState==="idle")setTimeout(()=>{try{arWorker()}catch(e){}},1500)}
 function arReady(){if(arWState==="ready")return Promise.resolve();arWorker();return new Promise((res,rej)=>arWWait.push({res,rej}))}

@@ -209,6 +209,8 @@ Tests: `t119` (every loading sign, with requests that never answer), `t120` (all
   a text, then a final check. Worker messages `ptprep` (load text), `ptfollow` (live cursor), `ptcheck` (final judge); Python `pt_prep`,
   `pt_follow`, `pt_check`, `pt_lex`, `to_words`; the word lexicon is `static/data/pt-lex.json` (copied to `site/data/`; cached for offline).
   Follow guard: a far-ahead word counts only if at least half of the words before it matched; coverage is capped at 6 words a second.
+  **Way out (owner, 2026-12-28):** `#ptExit` (“✕ Exit”, every state) and `#ptClose` both call `ptClose()`; `ptOpen` pushes a history entry (`{pt:1}`), so the phone's Back closes the sheet (`popstate`); both return to the same duʿāʾ or hadith at the same place (`PT.ret`). Its ⚙ (`chkSheet("pt")`) also holds what “Listen first” reads with: `csVoice(["ar"])` and the real recording (`data-csu`). Test: `t154`.
+  **The voice row shows the voice really in use** (`ttsOpts`: unset, or a phone voice no longer installed = the phone's best, selected); choosing the natural voice runs `arChoose` (download now, with the bar; failure → a note and back to the phone's voice, `arPhone`). Test: `t154`.
   “Hear this word” (`ptSayWord`) reads only the tapped word. Hint text uses class `ptpeek`. The re-listen / predicted cursor are NOT applied to
   the live follower (`ptTick`), only to the final check.
 - **Microphone:** `getMic()` / `MIC` pick the input; `BT_RE` spots Bluetooth / narrow-band mics and falls back to the built-in one;

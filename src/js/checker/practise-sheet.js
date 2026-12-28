@@ -3,7 +3,7 @@
 const PT={on:false,rec:false,busy:false,toks:[],A:0,w:0,n:0,st:{},res:null,chunks:[],len:0,cut:0,lastSent:0,ctx:null,proc:null,stream:null,timer:null,gap:1500,mode:store.get("pt-mode")||"read",card:null,lvl:0,rate:16000};
 const PT_RE=/[ء-يٱ]/,PT_MAX=60;
 function ptEl(){let s=$("ptSheet");if(s)return s;s=document.createElement("div");s.id="ptSheet";s.className="ptsheet hide";s.setAttribute("role","dialog");s.setAttribute("aria-modal","true");
-  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button></header>
+  s.innerHTML=`<div class="ptbox"><header class="lkhd"><button type="button" class="back lkic" id="ptClose" aria-label="Back"></button><div><h1>Practise</h1><p class="sub" id="ptTitle"></p></div><button type="button" class="lkic" id="ptGear" aria-label="Practise settings">${icn("gear")}</button><button type="button" class="lksec ptexit" id="ptExit">✕ Exit</button></header>
   <div class="vt" role="group" aria-label="Practice mode"><button data-pm="read" aria-pressed="true">Read along</button><button data-pm="mem" aria-pressed="false">From memory</button></div>
   <div class="lkbox ptcard"><div class="pthead"><b id="ptScore"></b><span class="small" id="ptTip"></span></div><div class="key"><span class="ok">Right</span><span class="maybe">Unsure</span><span class="bad">Needs work</span></div><p class="ptar" id="ptText" dir="rtl" lang="ar"></p>
    <div class="wave"><i id="ptLvl"></i>${"<i></i>".repeat(10)}</div><b id="ptState" aria-live="polite">Ready</b><div class="small" id="ptHint"></div></div>
@@ -34,8 +34,13 @@ function ptReset(a){ptStop(true);PT.A=Math.max(0,Math.min(PT.toks.length-1,a||0)
 function ptOpen(card){const el=card.querySelector(".nzar,.hdar");if(!el)return;const text=el.textContent;
   PT.card=card;PT.toks=text.split(/\s+/).filter(x=>PT_RE.test(x));if(!PT.toks.length)return;
   try{ttsStop()}catch(e){}try{au.pause()}catch(e){}
+  PT.ret={y:scrollY,card};if(!(history.state&&history.state.pt))history.pushState({...(history.state||{}),pt:1},"",location.href);   /* the phone's Back closes the sheet (owner, 2026-12-28) */
   const s=ptEl();$("ptTitle").textContent=pfTitle(card).trim().slice(0,80);s.classList.remove("hide");PT.on=true;document.documentElement.classList.add("pton");ptReset(0)}
-function ptClose(){drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton")}
+/* back = the same duʿāʾ or hadith, where it stood on the screen (owner, 2026-12-28); back = true when the phone's Back already went back */
+function ptClose(back,nav){const on=PT.on;drillCancel();ptStop(true);PT.on=false;try{ttsStop()}catch(e){}try{pFocus(null)}catch(e){}const s=$("ptSheet");if(s)s.classList.add("hide");document.documentElement.classList.remove("pton");
+  const R=PT.ret;PT.ret=null;if(on&&R&&!nav){scrollTo(0,R.y);const c=R.card;if(c&&c.isConnected){const r=c.getBoundingClientRect();if(r.bottom<60||r.top>innerHeight-60)c.scrollIntoView({block:"center"})}}
+  if(on&&!back&&history.state&&history.state.pt)history.back()}
+addEventListener("popstate",()=>{if(PT.on&&!(history.state&&history.state.pt))ptClose(true)});
 async function ptStart(){
   if(PT.res)ptReset(PT.A);
   const mic=await recBegin(ptState,d=>{if(PT.rec)recAdd(PT,d,"ptLvl")});if(!mic)return;
@@ -106,7 +111,7 @@ document.addEventListener("click",e=>{
   const s=$("ptSheet");if(!s||!s.contains(e.target)){return}
   if(e.target.closest("#ptGear")){if(!PT.rec)ptGear();return}
   const pp=e.target.closest("[data-ptp]");if(pp){store.set("chk-passes",pp.dataset.ptp);document.querySelectorAll(".chkP").forEach(x=>x.value=pp.dataset.ptp);ptLook();return}
-  if(e.target.closest("#ptClose")){ptClose();return}
+  if(e.target.closest("#ptClose,#ptExit")){ptClose();return}
 
   const m=e.target.closest("[data-pm]");if(m){PT.mode=m.dataset.pm;store.set("pt-mode",PT.mode);if(PT.rec){ptRender()}else ptReset(PT.A);return}
   if(e.target.closest("#ptMic")){if(PT.rec)ptStop(false);else ptStart();return}
@@ -117,4 +122,4 @@ document.addEventListener("click",e=>{
   const pd=e.target.closest("[data-ptd]");if(pd){if(PT.rec)return;ptDrill(+pd.dataset.ptd,pd);return}
   const me=e.target.closest("[data-ptme]");if(me){const w=PT.res&&PT.res.r.words[+me.dataset.ptme-PT.A];if(w&&w.t){stopAll();playBuf(pcmBuf(PT.res.pcm),w.t[0],w.t[1])}return}
   const w=e.target.closest(".pw");if(w){const i=+w.dataset.i;if(PT.rec)return;if(PT.res&&PT.st[i]&&PT.st[i].c!=="skip"){ptDetail(i);return}ptReset(i);ptState("From word "+(i+1),"")}});
-addEventListener("hashchange",()=>{if(PT.on)ptClose()});
+addEventListener("hashchange",()=>{if(PT.on)ptClose(false,true)});   /* a link left the page: no way back to restore */

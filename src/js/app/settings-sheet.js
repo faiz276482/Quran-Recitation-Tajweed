@@ -3,12 +3,13 @@
 function csOpen(title,rows,id="csSheet"){return popUp(id,title,`<div class="cs"><div class="cshd"><h3>${escH(title)}</h3><button data-csx class="csx" aria-label="Close">✕</button></div><div class="csb">${rows}</div><button data-csx class="csdone">Done</button></div>`,{close:"[data-csx]"})}
 function csKeep(card,fn){const id=card&&card.id,top=card?card.getBoundingClientRect().top:0;fn();const c=id&&document.getElementById(id);if(c)scrollBy(0,c.getBoundingClientRect().top-top)}
 const csGrp=(g,list,cur)=>`<div class="vt" data-csg="${g}" role="group">${list.map(([v,l,lg])=>`<button data-v="${v}" aria-pressed="${v===cur}"${lg?` lang="${lg}"`:""}>${l}</button>`).join("")}</div>`;
-function ttsOpts(l){const cur=store.get("tts-voice-"+l)||"",vs=ttsVoices(l);let h=`<option value="">${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
+function ttsOpts(l){const vs=ttsVoices(l),c0=store.get("tts-voice-"+l)||"",cur=c0==="piper"&&l==="ar"||vs.some(v=>v.voiceURI===c0)?c0:"";   /* unset, or a voice no longer on the phone = the phone's best: that one is shown chosen */
+  let h=`<option value=""${cur?"":" selected"}>${vs.length?"Phone: best available":"Phone default (no "+TTS_NAMES[l]+" voice installed)"}</option>`;
   if(l==="ar")h=`<option value="piper"${cur==="piper"?" selected":""}>Natural voice (112 MB, once)</option>`+h;
   for(const v of vs)h+=`<option value="${escH(v.voiceURI)}"${cur===v.voiceURI?" selected":""}>${escH(v.name)}${v.localService===false?" (online)":""}</option>`;return h}
 const csVoice=ls=>ls.map(l=>`<div class="csr"><span>${TTS_NAMES[l]} voice</span><select data-csv="${l}" aria-label="${TTS_NAMES[l]} voice">${ttsOpts(l)}</select></div>`).join("")+`<p class="small">The natural voice is optional (one-time download); without it the phone’s own voice is used.</p>`;
 function csBindAudio(el){el.addEventListener("change",e=>{const s=e.target;
-  if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();try{arPrewarm()}catch(_){}}
+  if(s.dataset.csv){store.set("tts-voice-"+s.dataset.csv,s.value);ttsStop();if(s.dataset.csv==="ar"&&s.value==="piper")arChoose()}
   else if(s.hasAttribute("data-csu")){store.set("tts-userec",s.checked);ttsStop()}
   else if(s.hasAttribute("data-csq")){$("rec").value=s.value;$("rec").dispatchEvent(new Event("change"));try{dQuranStop()}catch(_){}}})}
 const qariOpts=()=>$("rec").innerHTML.replace(`value="${$("rec").value}"`,`value="${$("rec").value}" selected`);

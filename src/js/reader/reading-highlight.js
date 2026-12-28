@@ -7,21 +7,25 @@ function rdTokens(el,ar){const tx=el.textContent,out=[],re=/\S+/g;let m;
 function rdW(t,ar){return Math.max(1,ar?t.w.replace(/[^ء-يٱ-ۓ]/g,"").length+1.5*(t.w.match(/[\u0653\u0670]/g)||[]).length+0.5*(t.w.match(/\u0651/g)||[]).length:t.w.replace(/[^\p{L}\p{N}]/gu,"").length)}
 function rdRange(el,s,e){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let p=0,n,started=false;const r=document.createRange();
   while((n=w.nextNode())){const L=n.nodeValue.length;if(!started&&s<p+L){r.setStart(n,s-p);started=true}if(started&&e<=p+L){r.setEnd(n,e-p);return r}p+=L}return null}
-function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect())}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
+function rdSet(name,el,s,e){const r=el&&e>s?rdRange(el,s,e):null;if(name==="rdw"){const k=r?s+":"+e:"";if(k!==RD.mw||el!==RD.mwe){RD.mw=k;RD.mwe=el;try{musWord(r)}catch(_){}if(r)rdSee(r.getBoundingClientRect(),r.startContainer.parentElement)}}if(!RD.ok)return;if(r)CSS.highlights.set(name,new Highlight(r));else CSS.highlights.delete(name)}
 /* in the Muṣḥaf the moving word is ALSO drawn as a box behind the text: the page-turn library's 3-D page layers can stop some phones painting ::highlight */
 function musWord(r){document.querySelectorAll(".musw").forEach(x=>x.remove());if(!r||view!=="mus")return;const pgEl=r.startContainer.parentElement&&r.startContainer.parentElement.closest(".muspage");if(!pgEl)return;
   const pr=pgEl.getBoundingClientRect(),sc=pr.width/(pgEl.offsetWidth||pr.width)||1;
   const q=r.getBoundingClientRect();if(!q.width)return;const d=document.createElement("div");d.className="musw";d.style.cssText=`left:${(q.left-pr.left)/sc-3}px;top:${(q.top-pr.top)/sc}px;width:${q.width/sc+6}px;height:${q.height/sc}px`;pgEl.append(d)}
 /* the soft tint behind the whole āyah is a CSS background on the element, not a ::highlight: a highlight over the whole tajweed-coloured text made Chrome re-shape the word at each colour span and drop letters (wa-liyyan drew as wa-li-bban) */
-function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect())}}
+function rdBox(el){document.querySelectorAll(".rdcOn").forEach(x=>x.classList.remove("rdcOn"));if(el){el.classList.add("rdcOn");rdSee(el.getBoundingClientRect(),el)}}
 function rdClear(){RD.mw="";try{musWord(null)}catch(_){}cancelAnimationFrame(RD.raf);RD.raf=0;RD.gen=(RD.gen||0)+1;rdBox(null);if(RD.ok){CSS.highlights.delete("rdw");CSS.highlights.delete("rdc")}}
 /* WHAT IS BEING READ STAYS IN SIGHT (owner, 2026-12-27), between the top and the player: called with the place of the word, the text or the line. Not for 4 s after the user's own finger moved the page */
 const rdBot=()=>{const f=$("floatP");return f.classList.contains("hide")?innerHeight-90:f.getBoundingClientRect().top-12};
-function rdSee(r){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;const t=64,h=rdBot()-t,H=r.bottom-r.top;
-  if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
+function rdSee(r,n){if($("floatP").classList.contains("hide")||!r||!(r.bottom>r.top)||Date.now()-(RD.tch||0)<4000)return;
+  /* n = what is read: a duʿāʾ or hadith card, or the practise page, scrolls inside itself (owner, 2026-12-28), never sideways */
+  const S=rdBox.sc(n),b=S&&S.getBoundingClientRect(),t=S?Math.max(b.top+8,0):64,h=(S?Math.min(b.bottom-8,rdBot()):rdBot())-t,H=r.bottom-r.top;if(h<40)return;
+  if(r.top>=t&&r.bottom<=t+h||H>h&&r.top<=t&&r.bottom>=t+h)return;(S||window).scrollBy({top:r.top-t-Math.max(0,h-H)*.2,behavior:"smooth"})}
+/* the nearest box that scrolls up and down around n (none = the page) */
+rdBox.sc=n=>{for(let e=n&&(n.nodeType===1?n:n.parentElement);e&&e!==document.body&&e!==document.documentElement;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==="auto"||o==="scroll")&&e.scrollHeight>e.clientHeight+2)return e}return null};
 ["touchmove","wheel"].forEach(ev=>addEventListener(ev,()=>{RD.tch=Date.now()},{passive:true}));
 /* a voice whose words are not the ones shown (nothing moves word by word): follow a long text by time */
-function rdSeeTime(m){const el=!RD.mw&&document.querySelector(".rdcOn"),d=m.duration;if(!el||!(d>0)||!isFinite(d))return;const r=el.getBoundingClientRect(),y=r.top+r.height*m.currentTime/d;rdSee({top:Math.max(r.top,y-30),bottom:Math.min(r.bottom,y+40)})}
+function rdSeeTime(m){const el=!RD.mw&&document.querySelector(".rdcOn"),d=m.duration;if(!el||!(d>0)||!isFinite(d))return;const r=el.getBoundingClientRect(),y=r.top+r.height*m.currentTime/d;rdSee({top:Math.max(r.top,y-30),bottom:Math.min(r.bottom,y+40)},el)}
 /* pick the word at fraction x (0..1) of a token list, weighting by word length */
 function rdAt(toks,ar,x){const W=toks.map(t=>rdW(t,ar)),tot=W.reduce((a,b)=>a+b,0);let acc=0,k=0;const v=Math.min(0.9999,Math.max(0,x))*tot;
   for(;k<W.length-1;k++){acc+=W[k];if(acc>v)break}return toks[k]}
