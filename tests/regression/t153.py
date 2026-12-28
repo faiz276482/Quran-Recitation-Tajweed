@@ -22,7 +22,8 @@ with sync_playwright() as p:
         if u.startswith(U) or re.search(r"jsdelivr|githubusercontent",u):return r.continue_()
         if re.search(r"everyayah|islamic\.network",u):return r.fulfill(status=200,body=body,content_type="audio/wav",headers={"access-control-allow-origin":"*"})
         return r.abort()
-    c.route("**/*",h);c.add_init_script(VOICE)
+    c.route("**/*",h);c.add_init_script(VOICE);c.add_init_script("window.__h={};const M=navigator.mediaSession,h0=M.setActionHandler.bind(M);M.setActionHandler=(k,f)=>{__h[k]=f;h0(k,f)}")
+    LOCK="[navigator.mediaSession.metadata&&navigator.mediaSession.metadata.title,navigator.mediaSession.playbackState]"
     g.goto(U+"#home");g.evaluate("localStorage.setItem('tts-voice-ar','\"\"');localStorage.setItem('tts-userec','false')")
     go=lambda h,w=1800:(g.goto("about:blank"),g.goto(U+h),g.wait_for_timeout(w))
     # the last two āyāt of al-Baqarah, before sleep
@@ -41,7 +42,16 @@ with sync_playwright() as p:
     ok(s["show"] and s["seek"] and s["lbl"].startswith("Arabic") and s["w"],f"a duʿāʾ: the player, the seek bar and the word highlight {s}")
     g.click("#fpPause");g.wait_for_timeout(300);n=len(g.evaluate("window.__said"));g.wait_for_timeout(1200);ok(g.evaluate(FP)["btn"]=="Resume" and len(g.evaluate("window.__said"))==n,"Pause stops the voice")
     g.click("#fpPause");g.wait_for_timeout(500);ok(g.evaluate(FP)["btn"]=="Pause" and len(g.evaluate("window.__said"))>n,"Resume reads on")
-    g.click("#fpStop");g.wait_for_timeout(400);ok(not g.evaluate(FP)["show"],"■ stops it")
+    first=g.evaluate("window.__said[0]");g.evaluate("()=>{const r=document.getElementById('fpRange');r.value=700;r.dispatchEvent(new Event('input'));r.dispatchEvent(new Event('change'))}");g.wait_for_timeout(300)
+    ok(len(g.evaluate("window.__said.at(-1)"))<len(first),"the seek bar jumps in the phone's voice: it reads on from a later word")
+    L=g.evaluate(LOCK);ok(L[0] and L[0].startswith("Arabic") and L[1]=="playing",f"the lock screen shows the duʿāʾ, not the Quran reader {L}")
+    g.evaluate("__h.pause()");g.wait_for_timeout(300);ok(g.evaluate(FP)["btn"]=="Resume" and g.evaluate(LOCK)[1]=="paused","the lock screen's Pause pauses it")
+    g.evaluate("__h.play()");g.wait_for_timeout(300);ok(g.evaluate(FP)["btn"]=="Pause" and g.evaluate(LOCK)[1]=="playing","…and Play goes on")
+    h0=g.evaluate("location.hash");g.evaluate("__h.previoustrack()");g.wait_for_timeout(300);ok(g.evaluate("location.hash")==h0 and g.evaluate(FP)["show"],"back starts the duʿāʾ again and never moves the reader")
+    g.evaluate("__h.stop()");g.wait_for_timeout(2300);ok(not g.evaluate(FP)["show"] and g.evaluate(LOCK)==[None,"none"],"the lock screen's ■ stops it, and the card leaves the notifications")
+    # a player that cannot change speed (the natural Arabic voice) has no speed button
+    g.evaluate("(()=>{window.__m={duration:9,currentTime:0,paused:false,hold(){this.paused=true},go(){this.paused=false}};fpOwn({m:__m,stop:()=>fpFree(__m),lbl:()=>'test',noRate:1})})()");g.wait_for_timeout(300)
+    ok(g.evaluate(FP)["show"] and not g.is_visible("#fpSpdB") and not g.is_visible("#fpSlpB"),"natural voice: no speed and no sleep timer");g.click("#fpPause");ok(g.evaluate("__m.paused"),"…its Pause");g.click("#fpStop");g.wait_for_timeout(300);ok(g.is_visible("#fpSpdB") or not g.evaluate(FP)["show"],"…and ■")
     # practise sheet: Listen first lights the words on the sheet, under the player
     g.click('.nzdk [data-ptpractice] >> nth=0');g.wait_for_timeout(600);g.click("#ptListen");g.wait_for_timeout(1000);s=g.evaluate(FP)
     on=g.evaluate("(()=>{const h=CSS.highlights.get('rdw');if(!h)return false;for(const r of h)return document.getElementById('ptText').contains(r.startContainer);return false})()")
@@ -62,3 +72,16 @@ with sync_playwright() as p:
         ok(t[0] and ("#dua-s-"+gd) in t[0] and t[1],f"{gd}: Share gives the page's link and its picture")
     g.screenshot(path="/tmp/t153.png")
     ok(not errs,"no page errors "+str(errs[:2]))
+# the natural Arabic voice: its parts on one timeline (piperCtl, run by node with a fake sound card): a jump forward, back, inside a part, while paused
+import subprocess,json
+JS=r"""const src=require('fs').readFileSync(process.argv[1],'utf8'),TTS={};eval(src.slice(src.indexOf('function piperCtl'),src.indexOf('async function piperSay'))+';global.piperCtl=piperCtl');
+let now=10;const ctx={get currentTime(){return now},state:'running',suspend(){this.state='suspended'},resume(){this.state='running'},destination:{},createBufferSource(){const s={start(){},stop(){},connect(){}};return s}};
+const mk=()=>{now=10;TTS.ctx=ctx;TTS.srcs=[];TTS.pn=4;const parts=[0,1,2,3].map(i=>({s:i*11,e:i*11+10}));TTS.sched=parts.map((P,i)=>({i,b:{},at:10+5*i,d:5,P}));return piperCtl(parts,()=>{})};
+const hl=t=>{const x=TTS.sched.find(q=>t>=q.at&&t<q.at+q.d);return x?x.i:null},out={};
+for(const [k,a,b] of [['fwd',1,12],['back',12,3],['in',1,3.5]]){const P=mk();now=10+a;P.currentTime=b;now+=1.05;out[k]=[+P.currentTime.toFixed(2),hl(now)]}
+{const P=mk();now=11;P.hold();P.currentTime=12;out.paused=[P.paused,ctx.state];P.go();now+=1.05;out.paused.push(+P.currentTime.toFixed(2),ctx.state)}
+console.log(JSON.stringify(out))"""
+src=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","src/js/audio/voices.js")
+R=json.loads(subprocess.run(["node","-e",JS,src],capture_output=True,text=True).stdout)
+ok(R["fwd"]==[13.0,2] and R["back"]==[4.0,0] and R["in"]==[4.5,0],f"natural voice: a jump forward, back and inside a part lands on the right second and part {R}")
+ok(R["paused"]==[True,"suspended",13.0,"running"],f"natural voice: a jump while paused, then Resume {R['paused']}")

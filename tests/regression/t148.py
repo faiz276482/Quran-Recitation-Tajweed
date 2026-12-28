@@ -25,6 +25,7 @@ with sync_playwright() as p:
     # sūrah, Muṣḥaf page, the app, and any plain text
     go("#surah-36");r=pic("document.querySelector('[data-ab=share]').click()");s=send();ok("83 āyāt" in s["text"] and r["dark"]>1500,"a sūrah")
     go("#page-50",3500);r=pic("document.querySelector('#musSh').click()");s=send();ok(r["h"]>1300 and r["dark"]>20000 and "#page-50" in s["text"],f"a Muṣḥaf page: its āyāt are on the picture {r}");g.evaluate("localStorage.setItem('view','\"ayah\"')")
+    go("#dua-s-pillars");pic("document.querySelector('[data-gdshare=pillars]').click()");s=send();ok(s["n"]==1 and "#dua-s-pillars" in s["text"] and "Pillars of Islam" in s["text"],"a guide: its link and a picture of its page")
     go("#home");pic("document.querySelector('#shareApp').click()");s=send();ok(s["n"]==1 and "Free, no ads" in s["text"],"the app")
     # hadith: switches change the picture, a doubt always stays
     go("#hadith-nasai-99",500);g.wait_for_selector("article.hd.now",timeout=60000);g.wait_for_timeout(1500);r=pic("document.querySelector('article.hd.now [data-hshare]').click()")
