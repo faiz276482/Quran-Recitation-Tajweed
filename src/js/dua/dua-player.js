@@ -65,5 +65,5 @@ function dPlayAll(s){const btn=$("dPlayAll");if(btn.dataset.on){dByHand();ttsSto
     d.open=true;const b=d.querySelector(".dbody");if(!b.innerHTML){b.innerHTML=dCard(k,s.id);refLinks(b)}dFocus(k);
     if(k.startsWith("q:")){dQuranPlay(b.querySelector("[data-dqplay]"),()=>setTimeout(step,600));return}
     const pb=b.querySelector('[data-hsay="ar"]');if(!pb){step();return}hSay(pb,{all:true});
-    const wait=setInterval(()=>{if(tok!==DPA.tok){clearInterval(wait);return}if(TTS.btn!==pb){clearInterval(wait);setTimeout(step,700)}},400)};step()}
+    const wait=setInterval(()=>{if(tok!==DPA.tok){clearInterval(wait);return}if(TTS.btn!==pb&&!(TTS.wait===pb&&pb.isConnected)){clearInterval(wait);setTimeout(step,700)}},400)};step()}
 const DPA={tok:0};

@@ -27,12 +27,12 @@ function arSpeak(t){return t.replace(/[‎‏ـ]/g,"").replace(/\[رقم:?\s*\d*
 function recSay(btn,card,el,url){ttsOn(btn);const tok=TTS.tok,a=TTS.au||(TTS.au=new Audio()),mine=f=>()=>{if(tok===TTS.tok)f()};
   playClip(a,[url],{started:mine(()=>{ldOff(btn);rdFollowMedia(a,el,true,0.4,0.4);fpOwn({m:a,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"})}),done:mine(ttsEnd),
     fail:mine(()=>{ttsStop();ttsMsg(card,"Couldn’t load the recording — using the voice instead.");if(ttsUsePiper())piperSay(btn,card,el);else phoneSay(btn,card,"ar",el)})})}
-function ttsStop(){TTS.tok++;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
+function ttsStop(){TTS.tok++;TTS.wait=null;rdClear();const c=TTS.say;TTS.say=null;if(c)c();fpFree(TTS.au);fpFree(c);fpFree(TTS.pc);try{TTS.au&&TTS.au.pause()}catch(e){}
   const pa=TTS.pa;if(pa){pa.onended=pa.onpause=pa.onplay=null;pa._seq=(pa._seq||0)+1;pa.pause();pa.removeAttribute("src");delete pa.dataset.u;pa.load()}TTS.urls.splice(0).forEach(u=>URL.revokeObjectURL(u));try{speechSynthesis.cancel()}catch(e){}for(const s of TTS.srcs){try{s.stop()}catch(e){}}TTS.srcs=[];
   if(arW)arW.postMessage({type:"stop"});if(TTS.btn){TTS.btn.classList.remove("on");ldOff(TTS.btn);TTS.btn.textContent=TTS.btn.dataset.lbl}TTS.btn=null}
 function ttsMsg(card,m,html){let el=card.querySelector(".hdsay");if(!m){if(el)el.remove();return}if(!el){el=document.createElement("p");el.className="small hdsay";const at=card.querySelector(".hdplay");if(at)at.after(el);else card.append(el)}
   if(html)el.innerHTML=m;else ldSay(el,m);return el}
-function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");ldOn(btn);TTS.btn=btn}
+function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textContent="⏹ Stop";btn.classList.add("on");ldOn(btn);TTS.btn=btn;TTS.wait=null}
 /* the line on the bottom player while a duʿāʾ or hadith is read */
 function sayLbl(btn,card){const b=document.querySelector("#dFocusBar .dfl"),pt=$("ptSheet"),t=pt&&!pt.classList.contains("hide")?$("ptTitle").textContent:b?b.textContent.replace(/^🔊\s*/,"").trim():card.closest(".hd,.nzdk")?pfTitle(card).trim():"";
   return (TTS_NAMES[btn.dataset.hsay]||"")+(t?" · "+t:"")}
@@ -42,8 +42,9 @@ function hSay(btn,o={}){
   const card=btn.closest(".hd,.nzdk"),l=btn.dataset.hsay,el=o.el||(card.classList.contains("nzdk")?card.querySelector(l==="ar"?".nzar":l==="ur"?".nzur":".nzen"):card.querySelector(l==="ar"?".hdar":`.hdtr[data-tl="${l}"]`));if(!el)return;
   const box=o.box||card;
   if(l==="ar"&&card.dataset.au&&store.get("tts-userec")!==false){recSay(btn,box,el,card.dataset.au);return}
-  if(l==="ar"&&store.get("tts-voice-ar")==null){ttsMsg(box,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);
-    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");ttsMsg(box,"");hSay(btn,{...o,all:false})});return}
+  /* TTS.wait = this button reads as soon as the question is answered (or the phone's voices are known): Play all waits there (owner, 2026-12-28) */
+  if(l==="ar"&&store.get("tts-voice-ar")==null){TTS.wait=btn;const q=ttsMsg(box,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);if(o.all)q.scrollIntoView({block:"nearest"});
+    box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");const all=o.all&&TTS.wait===btn;ttsMsg(box,"");hSay(btn,{...o,all})});return}
   if(l==="ar"&&ttsUsePiper()){piperSay(btn,box,el);return}
   phoneSay(btn,box,l,el)}
 function phoneSay(btn,card,l,el){
@@ -56,7 +57,7 @@ function phoneSay(btn,card,l,el){
     c=TTS.say=urSpeak(el.textContent,()=>el,mine(ttsEnd),own,()=>fpRate,{lang:l,conv:l==="ar"?arSpeak:null,
       err:mine(e=>{if(e!=="interrupted"&&e!=="canceled")ttsMsg(card,`The phone couldn’t read this (${e}). Check that a ${TTS_NAMES[l]} voice is installed.`)})});
     c.ontimeupdate=()=>{if(FPX&&FPX.m===c)fpSeekUpdate()}};
-  if(speechSynthesis.getVoices().length)go();else{let done=false;const f=()=>{if(done)return;done=true;go()};speechSynthesis.onvoiceschanged=f;setTimeout(f,700)}}
+  if(speechSynthesis.getVoices().length)go();else{let done=false;const tok=TTS.tok,f=()=>{if(done)return;done=true;if(tok===TTS.tok)go()};TTS.wait=btn;speechSynthesis.onvoiceschanged=f;setTimeout(f,700)}}
 /* the natural Arabic voice runs in its own worker */
 let arW=null,arWState="idle",arWWait=[],arWId=0,arWOn={},arWLast=0,arWDog=null,arWTries=0,arWStage="";
 /* if the voice stops making progress while loading (seen on phones), restart it once by itself instead of needing a reload */

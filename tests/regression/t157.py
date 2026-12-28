@@ -34,6 +34,10 @@ with sync_playwright() as p:
     g.wait_for_timeout(2500);ok(g.evaluate(ON)==[K[-1]] and g.evaluate(SND)==1,"…and is not cut off");tap(K[-1],'[data-hsay="ar"]')
     g.click("#dPlayAll");g.wait_for_timeout(700);tap(g.evaluate(ON)[0],"[data-ptpractice]");g.wait_for_timeout(2500);ok(g.evaluate(PT) and g.evaluate(SND)==0 and g.evaluate(ON)==[] and not g.evaluate(ALL),"Practise during Play all: nothing is read over it");g.click("#ptExit");g.wait_for_timeout(400)
     g.click("#dPlayAll");g.wait_for_timeout(700);tap(g.evaluate(ON)[0],".on[data-hsay]");g.wait_for_timeout(1500);ok(not g.evaluate(ALL) and g.evaluate(SND)==0,"⏹ on the card being read ends Play all")
+    # no Arabic voice ever chosen: Play all waits at the first voice question, then plays that duʿāʾ and the rest
+    Q="()=>document.querySelectorAll('[data-hvdl=\"piper\"]').length";g.evaluate("localStorage.removeItem('tts-voice-ar')")
+    go("#dua-s-emosick");K=keys();g.click("#dPlayAll");g.wait_for_timeout(3500);ok(g.evaluate(Q)==1 and g.evaluate(ALL) and g.evaluate(SND)==0 and g.locator('[data-hvdl="piper"]').is_visible() and g.evaluate("(()=>{const r=document.querySelector('[data-hvdl=piper]').getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight})()"),"Play all without a chosen voice waits at the first question, in view")
+    g.click('[data-hvdl="piper"]');g.wait_for_timeout(700);f=g.evaluate(ON);ok(f==[K[0]] and g.evaluate(ALL) and g.evaluate(SND)==1,"…the voice is chosen: that duʿāʾ plays");g.wait_for_function("f=>{const b=document.querySelector('.dsec .on[data-hsay]');return b&&b.closest('details').dataset.dk!==f}",arg=f[0],timeout=15000);ok(g.evaluate(ALL) and g.evaluate(Q)==0,"…and the rest follows");g.click("#dPlayAll")
     # 2) Back and the practise settings
     go("#dua-s-emosick");k=keys()[0];opn(k);s0=g.evaluate(ST);h0=g.evaluate("location.hash")
     def prac():tap(k,"[data-ptpractice]");g.wait_for_timeout(300)
