@@ -4,7 +4,7 @@
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
  {v:"15.3.0",d:"2026-12-28",pr:56,t:"🌙 The life of the Prophet ﷺ",up:{"#dua-s-guides":["#dua-s-seerah"]},i:[
-  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 18 chapters. As cards or as a list, like the other guides.",
+  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. Each battle has its own: why it happened, how it ended and what the Qurʾān says of it. As cards or as a list, like the other guides.",
   "Every line has its āyah or hadith: al-Bukhārī, Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Tap the reference to read it.",
   "The last chapter names well-known stories that are weak or false, and who says so.",
   "All guides, How to pray, the Zakat rules and the duʿāʾ notes now say raḍiya llāhu ʿanhu, or its right form, after a Companion's name."]},

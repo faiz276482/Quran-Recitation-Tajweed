@@ -16,17 +16,27 @@ Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; ev
 | 7 | The pledges of al-ʿAqabah | Abū Dāwūd 4734; Bukhārī 18, 3889, 3925, 3777 | done |
 | 8 | The Hijrah | Bukhārī 3905, 3653, 3906, 3615, 3851; at-Tirmidhī 3925; Q 9:40 | done |
 | 9 | A new life in Madīnah | Bukhārī 3932, 3911, 3781, 3329, 40; Muslim 2053; Abū Dāwūd 499; at-Tirmidhī 2485, 3618; Q 59:9, 2:144 | done |
-| 10 | Badr | Bukhārī 3951, 3958, 3952, 3953, 3995, 3141, 3976, 3130; Muslim 1763; Q 3:123, 22:39 | done |
-| 11 | Uḥud and after | Bukhārī 3039, 4050, 4072, 4075, 4047, 2805, 4078, 4079, 4077, 4086, 4088, 4028; Q 3:144 | done |
-| 12 | The Trench | Bukhārī 4100, 4101, 4104, 4110, 4119, 4122, 4141; Muslim 1788; Q 33:9, 24:11 | done |
-| 13 | Al-Ḥudaybiyah and Khaybar | Bukhārī 2731, 4154, 4172, 7, 4424, 4210, 2617, 4230, 4252; Muslim 1774, 1783; Q 48:18 | done |
-| 14 | Makkah is opened | Bukhārī 1246, 4274, 4275, 4280, 4286, 4287, 1834, 4298; Muslim 1780; Q 17:81, 110 | done |
-| 15 | Ḥunayn, Tabūk, the delegations | Bukhārī 4315, 4318, 4330, 4325, 4416, 4418, 4419, 369, 4372, 4347; at-Tirmidhī 3701; Q 9:25, 9:118 | done |
-| 16 | The Farewell Ḥajj | Bukhārī 4404, 1778, 1741, 45; Muslim 1218, 1297; Q 5:3 | done |
-| 17 | His illness and passing | Bukhārī 4428, 4442, 466, 678, 435, 680, 4449, 4437, 3668, 4466, 1264, 2739; Abū Dāwūd 3141; at-Tirmidhī 1018; Ibn Mājah 1625; Q 3:144, 39:30 | done |
-| 18 | What he was like | Bukhārī 3549, 3547, 6, 3560, 6038, 676, 3535, 1303, 1043; Muslim 746; Q 33:21, 21:107, 68:4 | done |
+| 10 | The battles: why and how | an-Nasāʾī 3086; Q 4:77, 22:39–40, 2:190; Bukhārī 3015, 2966, 2810, 3949; Muslim 1814 | done |
+| 11 | Badr | Bukhārī 3951, 3950, 3958, 3952, 3966, 3995, 3141, 3976, 3130; Muslim 1763, 1779, 1901; Q 8:11, 22:19, 3:123, 8:67–69, 8:17, 8:41 | done |
+| 12 | Uḥud | Bukhārī 3039, 4081, 4050, 4051, 4065, 4064, 4075, 2880, 4072, 4047, 2805, 4068, 4043, 4078, 4079, 4077, 4042, 1344; Q 3:122, 3:154, 3:172, 3:144, 3:152, 3:155, 3:169; Muslim 1789, 1887 | done |
+| 13 | Betrayed, and Banū n-Naḍīr | Bukhārī 4086, 4088, 4090, 4031, 4028; Abū Dāwūd 3004; Q 59:5, 59:2 | done |
+| 14 | The Trench | Q 33:22, 33:10–11, 33:12–13, 33:9, 33:25; Bukhārī 4100, 4104, 4102, 4112, 2933, 4113, 4110; an-Nasāʾī 3176; Muslim 1788 | done |
+| 15 | Banū Qurayẓah | Bukhārī 4028, 4117, 4119, 4121, 4122, 3803; at-Tirmidhī 1582; Q 33:26–27 | done |
+| 16 | Banū l-Muṣṭaliq and the slander | Bukhārī 2541, 4900, 4905, 4141; Abū Dāwūd 3931; Q 63:8, 24:11 | done |
+| 17 | The peace of al-Ḥudaybiyah | Bukhārī 4154, 4252, 4152, 2731, 4172, 65, 4424, 7; Q 48:18, 48:1; Muslim 1783, 1774 | done |
+| 18 | Khaybar and after | Q 48:18–20; Bukhārī 610, 4210, 4196, 371, 4200, 2328, 2617, 4199, 4230, 4231, 4128, 4129, 4135, 4136, 4252 | done |
+| 19 | Muʾtah | Bukhārī 4261, 1246, 4260, 4265, 1299; at-Tirmidhī 3763 | done |
+| 20 | Makkah is opened | Q 9:13, 17:81, 110:1–3; Bukhārī 4274, 4276, 4280, 4286, 4281, 4287, 4289, 357, 1834, 4298, 4302, 4294; Muslim 1780; an-Nasāʾī 4067 | done |
+| 21 | Ḥunayn and aṭ-Ṭāʾif | Bukhārī 4337, 4315, 4323, 4318, 4330, 4325; Abū Dāwūd 2501; Q 9:25–26; Muslim 1775, 1777 | done |
+| 22 | Tabūk | Bukhārī 4418, 4416, 4419, 1481, 4423; Muslim 2769, 27; at-Tirmidhī 3701; Q 9:92, 9:81, 9:118, 9:117, 9:107–108 | done |
+| 23 | The delegations | Bukhārī 4372, 4380, 369, 4347 | done |
+| 24 | The Farewell Ḥajj | Bukhārī 4404, 1778, 1741, 45; Muslim 1218, 1297; Q 5:3 | done |
+| 25 | His illness and passing | Bukhārī 4428, 4442, 466, 678, 435, 680, 4449, 4437, 3668, 4466, 1264, 2739; Abū Dāwūd 3141; at-Tirmidhī 1018; Ibn Mājah 1625; Q 3:144, 39:30 | done |
+| 26 | What he was like | Bukhārī 3549, 3547, 6, 3560, 6038, 676, 3535, 1303, 1043; Muslim 746; Q 33:21, 21:107, 68:4 | done |
 | ⓘ | Left out | weak or unproven stories, each with the page opened | done |
+
+The battles: on the owner's word of 2026-12-29 each battle got its own chapter (10–23), after an overview with the years ([IslamQA 11575](https://islamqa.info/en/answers/11575), books of sīrah) and pointers. Each says why it happened, what happened, how it ended and what the Qurʾān says. Not in the hadith data, so left out and named in the last chapter: the market quarrel of Banū Qaynuqāʿ, the killed envoy before Muʾtah, Khuzāʿah's call for help. at-Tirmidhī 3942 (duʿāʾ for Thaqīf) is weak and not used.
 
 After the chapters: `guide-family.js` (joining, āyah cards), `index.html` include, `GD_PAGE`, t146 / t147, release note, CLAUDE.md, ROADMAP.md, README, Sources & credits.
 
-State on 2026-12-28: all chapters written, joined and built. Next: the owner reads it, then a scholar.
+State on 2026-12-29: all chapters written, joined and built. Next: the owner reads it, then a scholar.

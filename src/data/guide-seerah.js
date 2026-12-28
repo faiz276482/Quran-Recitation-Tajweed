@@ -10,7 +10,7 @@ const SEERAH=[
     "ev": ["“An excellent example”", "al-Aḥzāb 33:21"],
     "top": ["q:sr_example"],
     "intro": "Allah calls the Messenger ﷺ an excellent example for whoever hopes in Allah and the Last Day (al-Aḥzāb 33:21). This guide tells his life in order, only from the Qurʾān and authentic hadith.",
-    "foot": "Written for this app from the Qurʾān and from hadith checked in its own data: only hadith of al-Bukhārī and Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Where Zubair ʿAlī Zaʾī graded one differently, both are named. The reference opens the hadith with its gradings. Hadith are told in short, not word for word. The years of the battles are not given, because the hadith rarely name them. Many well-known stories are missing on purpose: see the last chapter.",
+    "foot": "Written for this app from the Qurʾān and from hadith checked in its own data: only hadith of al-Bukhārī and Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Where Zubair ʿAlī Zaʾī graded one differently, both are named. The reference opens the hadith with its gradings. Hadith are told in short, not word for word. The years of the battles come from the books of sīrah, not from a hadith. Many well-known stories are missing on purpose: see the last chapter.",
     "secs": [
       {
         "id": "early",
@@ -183,75 +183,163 @@ const SEERAH=[
         "links": []
       },
       {
+        "id": "battles",
+        "em": "⚔️",
+        "t": "The battles: why and how",
+        "what": "What to know before the chapters on each battle.",
+        "titles": ["Told to hold back in Makkah", "Leave to fight back", "Not beyond the limits", "Women and children", "Do not wish for it", "Only for Allah’s word", "How many there were", "In which year", "Find a battle"],
+        "pts": [
+          "In Makkah some Companions asked the Prophet ﷺ for leave to fight. He said that he had been ordered to forgive, and that they should not fight (an-Nasāʾī 3086 — ṣaḥīḥ; an-Nisāʾ 4:77).",
+          "Those who were being fought were given leave to fight back, because they had been wronged and driven from their homes only for saying “Our Lord is Allah” (al-Ḥajj 22:39–40).",
+          "Allah told the Muslims to fight those who fight them and not to go beyond the limits, because He does not love those who do (al-Baqarah 2:190).",
+          "A woman was found killed in one of the battles, and the Prophet ﷺ forbade the killing of women and children (al-Bukhārī 3015).",
+          "The Prophet ﷺ said: do not wish to meet the enemy, and ask Allah for safety; but when you meet them, be patient (al-Bukhārī 2966).",
+          "A man may fight for spoils, for fame or to be seen. The Prophet ﷺ said that only the one who fights so that Allah’s word is the highest is on Allah’s path (al-Bukhārī 2810).",
+          "Zayd ibn Arqam raḍiya llāhu ʿanhu said that the Prophet ﷺ went out on nineteen campaigns (al-Bukhārī 3949). Buraydah raḍiya llāhu ʿanhu said the same, and that he fought in eight of them (Muslim 1814).",
+          "Badr was in the 2nd year after the Hijrah, Uḥud in the 3rd, Banū n-Naḍīr in the 4th, the Trench and Banū l-Muṣṭaliq in the 5th, al-Ḥudaybiyah in the 6th, Khaybar in the 7th, Ḥunayn and aṭ-Ṭāʾif in the 8th and Tabūk in the 9th ([[IslamQA 11575|https://islamqa.info/en/answers/11575]]). These dates come from the books of sīrah, and for some battles they differ.",
+          "Each has its own chapter: [[Badr|seerah/badr]], [[Uḥud|seerah/uhud]], [[Banū n-Naḍīr|seerah/betrayed]], [[the Trench|seerah/trench]], [[Banū Qurayẓah|seerah/qurayzah]], [[Banū l-Muṣṭaliq|seerah/mustaliq]], [[Khaybar|seerah/khaybar]], [[Muʾtah|seerah/mutah]], [[Makkah|seerah/makkah]], [[Ḥunayn and aṭ-Ṭāʾif|seerah/hunayn]] and [[Tabūk|seerah/tabuk]]."
+        ],
+        "ev": ["q:sr_leave"],
+        "links": []
+      },
+      {
         "id": "badr",
         "em": "🌟",
         "t": "Badr",
-        "what": "The first great battle, in the month of Ramaḍān after the Hijrah.",
-        "titles": ["Leave to fight back", "Not planned as a battle", "How many they were", "“We will not say what Mūsā’s people said”", "The duʿāʾ of the Prophet ﷺ", "Angels came down", "Two young men and Abū Jahl", "He spoke to the dead of Quraysh", "The captives", "ʿUthmān stayed behind"],
+        "what": "The first great battle, won by a small army.",
+        "titles": ["Why: a caravan of Quraysh", "Abū Jahl calls Makkah out", "How many they were", "“We will not say what Mūsā’s people said”", "“Into the sea, if you order us”", "He showed where they would fall", "Sleep and rain", "Three against three", "The duʿāʾ of the Prophet ﷺ", "Angels came down", "ʿUmayr throws his dates away", "Two young men and Abū Jahl", "How it ended", "He spoke to the dead of Quraysh", "The captives", "ʿUthmān stayed behind", "What the Qurʾān says of it"],
         "pts": [
-          "Those who were being fought were given leave to fight back, because they had been wronged and driven from their homes only for saying “Our Lord is Allah” (al-Ḥajj 22:39–40).",
           "The Prophet ﷺ had gone out for a caravan of Quraysh, and Allah brought the two sides together without an appointment. So nobody who missed Badr was blamed (al-Bukhārī 3951).",
+          "Abū Jahl told the men of Makkah to go out and protect their caravan. Umayyah ibn Khalaf did not want to go, as he had heard that the Prophet ﷺ had said he would be killed. Abū Jahl kept pressing him until he went, and he was killed at Badr (al-Bukhārī 3950).",
           "ʿUmar raḍiya llāhu ʿanhu counted three hundred and nineteen Muslims and a thousand enemies (Muslim 1763). Al-Barāʾ raḍiya llāhu ʿanhu said that they were a little more than three hundred and ten, as many as those who crossed the river with Ṭālūt (al-Bukhārī 3958).",
           "Al-Miqdād raḍiya llāhu ʿanhu told the Prophet ﷺ: we will not say as the people of Mūsā said, “Go, you and your Lord, and fight”. We will fight on your right, on your left, in front of you and behind you. The face of the Prophet ﷺ lit up with joy (al-Bukhārī 3952).",
+          "The Prophet ﷺ asked his Companions what they thought. Saʿd ibn ʿUbādah raḍiya llāhu ʿanhu answered for the people of Madīnah: if you ordered us to ride our horses into the sea, we would do it (Muslim 1779).",
+          "Before the battle the Prophet ﷺ put his hand on the ground here and there, and named who would fall in each place. Not one of them fell anywhere else (Muslim 1779).",
+          "Allah sent the believers sleep to calm them, and rain to clean them and make their feet firm (al-Anfāl 8:11).",
+          "ʿAlī, Ḥamzah and ʿUbaydah ibn al-Ḥārith raḍiya llāhu ʿanhum faced three men of Quraysh: Shaybah, ʿUtbah and al-Walīd. The āyah about two sides who dispute over their Lord came down about these six (al-Bukhārī 3966; al-Ḥajj 22:19).",
           "The Prophet ﷺ faced the qiblah with raised hands and begged Allah for what He had promised, until his cloak fell from his shoulders. Abū Bakr raḍiya llāhu ʿanhu put it back and said: this is enough, your Lord will keep His promise (Muslim 1763).",
           "The Prophet ﷺ said on the day of Badr: this is Jibrīl, holding the head of his horse, armed for battle (al-Bukhārī 3995). Allah reminded the Muslims that He helped them at Badr when they were weak (Āl ʿImrān 3:123).",
+          "The Prophet ﷺ called them to a Paradise as wide as the heavens and the earth. ʿUmayr ibn al-Ḥumām raḍiya llāhu ʿanhu was eating dates. He said that it would be a long life if he stayed to finish them, threw them away and fought until he was killed (Muslim 1901).",
           "Two young men of Madīnah asked ʿAbd ar-Raḥmān ibn ʿAwf raḍiya llāhu ʿanhu to show them Abū Jahl, because he used to insult the Prophet ﷺ. They ran at him and struck him down (al-Bukhārī 3141).",
+          "Seventy men of Quraysh were killed at Badr and seventy were captured (Muslim 1763).",
           "Twenty-four chiefs of Quraysh were thrown into a well at Badr. The Prophet ﷺ called them by name: have you found what your Lord promised you to be true? He told ʿUmar raḍiya llāhu ʿanhu that they heard him as well as the living did (al-Bukhārī 3976).",
           "The Prophet ﷺ asked his Companions about the captives and took the advice of Abū Bakr raḍiya llāhu ʿanhu to let them go for a ransom. Then Allah sent down āyāt that corrected this choice (Muslim 1763; al-Anfāl 8:67–69).",
-          "The wife of ʿUthmān raḍiya llāhu ʿanhu, a daughter of the Prophet ﷺ, was ill. The Prophet ﷺ told him to stay with her, and gave him the reward and the share of a man who fought at Badr (al-Bukhārī 3130)."
+          "The wife of ʿUthmān raḍiya llāhu ʿanhu, a daughter of the Prophet ﷺ, was ill. The Prophet ﷺ told him to stay with her, and gave him the reward and the share of a man who fought at Badr (al-Bukhārī 3130).",
+          "Sūrah al-Anfāl speaks of Badr. It tells the believers that they did not kill the enemy, but Allah did (al-Anfāl 8:17), and calls that day the Day of the Criterion, when the two armies met (al-Anfāl 8:41)."
         ],
-        "ev": ["q:sr_badr"],
+        "ev": ["q:sr_badr", "q:sr_anfal"],
         "links": []
       },
       {
         "id": "uhud",
         "em": "⛰️",
-        "t": "Uḥud and the losses after it",
-        "what": "A day of loss, and what it taught.",
-        "titles": ["Some turned back", "The archers", "The Prophet ﷺ is wounded", "Only a messenger", "Ḥamzah", "Muṣʿab ibn ʿUmayr", "Anas ibn an-Naḍr", "Seventy martyrs", "They went out again, hurt", "Khubayb’s two rakʿahs", "The seventy reciters", "Banū n-Naḍīr leave Madīnah"],
+        "t": "Uḥud",
+        "what": "A victory that was lost, and what it taught.",
+        "titles": ["Why: revenge for Badr", "A dream of a broken sword", "Some turned back", "The archers", "Killed by his own side", "Only a few around him", "The Prophet ﷺ is wounded", "Water for the wounded", "Ḥamzah", "Muṣʿab ibn ʿUmayr", "Anas ibn an-Naḍr", "A sleep that calmed them", "“Allah is our Helper”", "Seventy martyrs", "They went out again, hurt", "He prayed for them years later", "Only a messenger", "Why they lost, and His pardon", "The martyrs are alive"],
         "pts": [
-          "When the Prophet ﷺ set out for Uḥud, some of those who had gone out with him turned back (al-Bukhārī 4050).",
+          "Quraysh had lost seventy men at Badr. When Uḥud was over, Abū Sufyān raḍiya llāhu ʿanhu, their leader then, called out to the Prophet ﷺ and his Companions that this day was for the day of Badr (al-Bukhārī 3039).",
+          "The Prophet ﷺ saw in a dream that he moved a sword and its blade broke: that was what the believers suffered at Uḥud. He moved it again and it was better than before: that was the victory Allah gave later (al-Bukhārī 4081).",
+          "When the Prophet ﷺ set out for Uḥud, some of those who had gone out with him turned back (al-Bukhārī 4050). Two clans of Madīnah nearly lost heart too, but Allah was their protector (al-Bukhārī 4051; Āl ʿImrān 3:122).",
           "The Prophet ﷺ placed fifty archers and told them not to leave their place, even if they saw birds snatching the others. When the enemy fled, most of them left it for the spoils, and the battle turned against the Muslims (al-Bukhārī 3039).",
+          "In the confusion the Muslims struck at each other. Ḥudhayfah raḍiya llāhu ʿanhu saw them attack his father, al-Yamān raḍiya llāhu ʿanhu, and shouted “my father!”, but they did not stop until he was dead. He said: may Allah forgive you (al-Bukhārī 4065).",
+          "At one time only nine men were left with the Prophet ﷺ, seven of Madīnah and two of Quraysh, and the seven were killed one after another (Muslim 1789). Abū Ṭalḥah raḍiya llāhu ʿanhu covered him with his shield (al-Bukhārī 4064).",
           "The Prophet ﷺ was wounded in the face, his front tooth was broken and his helmet was crushed on his head. Fāṭimah raḍiya llāhu ʿanhā washed the blood while ʿAlī raḍiya llāhu ʿanhu poured water. When it did not stop, she burned a mat and put its ashes on the wound (al-Bukhārī 4075).",
-          "Allah told the Muslims that Muḥammad ﷺ is only a messenger, and that messengers passed away before him: if he died or was killed, would you turn back? (Āl ʿImrān 3:144)",
+          "ʿĀʾishah and Umm Sulaym raḍiya llāhu ʿanhumā hurried with water skins on their backs, poured water into people’s mouths, and went back to fill them again (al-Bukhārī 2880).",
           "Waḥshī raḍiya llāhu ʿanhu, a slave who was promised his freedom for it, killed Ḥamzah raḍiya llāhu ʿanhu, the uncle of the Prophet ﷺ, with a spear. Waḥshī later became Muslim, and the Prophet ﷺ asked him to keep his face out of his sight (al-Bukhārī 4072).",
           "Muṣʿab raḍiya llāhu ʿanhu was martyred at Uḥud and left only one sheet. When they covered his head, his feet showed. The Prophet ﷺ told them to cover his head and to put some grass over his feet (al-Bukhārī 4047).",
           "Anas ibn an-Naḍr raḍiya llāhu ʿanhu had missed Badr. At Uḥud he said that he smelled Paradise, and went forward alone. They found more than eighty wounds on him, and only his sister knew him, by his fingertips (al-Bukhārī 2805).",
+          "Sleep came over some of the believers in the battle. Abū Ṭalḥah raḍiya llāhu ʿanhu said that his sword fell from his hand again and again (al-Bukhārī 4068). Allah sent it down as safety after grief (Āl ʿImrān 3:154).",
+          "Abū Sufyān raḍiya llāhu ʿanhu, an enemy then, praised the idols of Makkah. The Prophet ﷺ told his Companions to answer: Allah is higher and greater; Allah is our Helper, and you have no helper (al-Bukhārī 4043).",
           "Seventy of the people of Madīnah were martyred on the day of Uḥud (al-Bukhārī 4078). The Prophet ﷺ had them buried in their blood, two in one cloth, and put first the one who knew more Qurʾān (al-Bukhārī 4079).",
           "The Prophet ﷺ feared that the enemy would come back and asked who would go after them. Seventy men answered, among them Abū Bakr and az-Zubayr raḍiya llāhu ʿanhumā (al-Bukhārī 4077; Āl ʿImrān 3:172).",
+          "Eight years later the Prophet ﷺ prayed for the martyrs of Uḥud, like someone saying goodbye to the living and the dead. He said that he did not fear shirk for his Companions, but that they would compete for this world (al-Bukhārī 4042, 1344).",
+          "Allah told the Muslims that Muḥammad ﷺ is only a messenger, and that messengers passed away before him: if he died or was killed, would you turn back? (Āl ʿImrān 3:144)",
+          "Allah told the believers that He had kept His promise, until they lost heart, disagreed and disobeyed; and that He has forgiven them (Āl ʿImrān 3:152, 3:155).",
+          "Allah says that those killed in His path are not dead: they are alive with their Lord and provided for (Āl ʿImrān 3:169). The Prophet ﷺ said that their souls are in green birds that go where they like in Paradise (Muslim 1887)."
+        ],
+        "ev": ["q:sr_uhud", "q:sr_alive"],
+        "links": []
+      },
+      {
+        "id": "betrayed",
+        "em": "📜",
+        "t": "Betrayed, and Banū n-Naḍīr",
+        "what": "Two groups killed by treachery, and a tribe that broke its treaty.",
+        "titles": ["Khubayb’s two rakʿahs", "The seventy reciters", "Why: Banū n-Naḍīr’s plan", "The siege", "How it ended", "Banū Qaynuqāʿ", "What the Qurʾān says of it"],
+        "pts": [
           "Ten men sent out by the Prophet ﷺ were betrayed on their way. Khubayb raḍiya llāhu ʿanhu was sold in Makkah to be killed. He asked for time to pray two rakʿahs first, and became the first to leave this Sunnah for whoever is put to death (al-Bukhārī 4086).",
           "The Prophet ﷺ sent seventy men known as “the reciters” to tribes that had asked for help, and they were killed by treachery at the well of Maʿūnah. He made duʿāʾ against those tribes in Fajr for a month (al-Bukhārī 4088, 4090).",
-          "Banū n-Naḍīr, a Jewish tribe of Madīnah, broke their treaty and fought the Prophet ﷺ, and he sent them out of the city. Banū Qurayẓah were allowed to stay (al-Bukhārī 4028)."
+          "Quraysh wrote to the Jews of Madīnah and told them to fight the Prophet ﷺ. Banū n-Naḍīr asked him to come and talk, and planned to betray him (Abū Dāwūd 3004 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
+          "The Prophet ﷺ besieged Banū n-Naḍīr and had some of their palm trees cut and burned. Allah said that it was with His leave (al-Bukhārī 4031; al-Ḥashr 59:5).",
+          "Banū n-Naḍīr left Madīnah with what their camels could carry, even the doors of their houses (Abū Dāwūd 3004 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). Banū Qurayẓah were allowed to stay then (al-Bukhārī 4028).",
+          "The Prophet ﷺ also sent Banū Qaynuqāʿ out of Madīnah, the tribe of ʿAbdullāh ibn Salām raḍiya llāhu ʿanhu (al-Bukhārī 4028).",
+          "Sūrah al-Ḥashr tells how Banū n-Naḍīr thought that their forts would protect them from Allah, and how He threw fear into their hearts (al-Ḥashr 59:2)."
         ],
-        "ev": ["q:sr_uhud"],
+        "ev": ["q:sr_hashr"],
         "links": []
       },
       {
         "id": "trench",
         "em": "🌬️",
         "t": "The Trench",
-        "what": "Madīnah under siege, and the slander against ʿĀʾishah raḍiya llāhu ʿanhā.",
-        "titles": ["Digging in cold and hunger", "The rock", "A thousand fed from one pot", "Their faith grew", "Ḥudhayfah in the night", "“Now we will go to them”", "ʿAṣr at Banū Qurayẓah", "Saʿd’s judgement", "The slander against ʿĀʾishah"],
+        "what": "Madīnah under siege by many tribes.",
+        "titles": ["Who came, and what they met", "The Prophet ﷺ dug with them", "The rock", "A thousand fed from one pot", "Hearts reached the throats", "The believers’ faith grew", "ʿAṣr after sunset", "His duʿāʾ against them", "Az-Zubayr, his helper", "Ḥudhayfah in the night", "How it ended", "What the Qurʾān says of it"],
         "pts": [
-          "The Muslims dug a trench around Madīnah and carried the earth on their backs, with only a handful of barley to eat (al-Bukhārī 4100). The Prophet ﷺ carried earth with them until the dust covered his belly (al-Bukhārī 4104).",
+          "Quraysh and other tribes came together against Madīnah, so this day is also called al-Aḥzāb, “the groups” (al-Aḥzāb 33:22). The Muslims dug a trench around the city, with only a handful of barley to eat (al-Bukhārī 4100).",
+          "The Prophet ﷺ carried earth with his Companions until the dust covered his belly (al-Bukhārī 4104).",
           "A rock stopped the digging. The Prophet ﷺ broke it with three blows, and said that the cities of Kisrā, of Caesar and of Abyssinia were shown to him (an-Nasāʾī 3176 — ḥasan).",
           "Jābir raḍiya llāhu ʿanhu saw that the Prophet ﷺ was hungry and had a small animal and some barley cooked, enough for a few. The Prophet ﷺ called everyone who was digging. A thousand ate, and the pot was still full (al-Bukhārī 4102).",
-          "The enemy came from above and from below, and hearts reached the throats (al-Aḥzāb 33:10–11). When the believers saw the armies, they said that this was what Allah and His Messenger had promised, and it only added to their faith (al-Aḥzāb 33:22).",
+          "The enemy came from above and from below, and hearts reached the throats (al-Aḥzāb 33:10–11). The hypocrites said that the promise was only a deception, and some asked to go home (al-Aḥzāb 33:12–13).",
+          "When the believers saw the armies, they said that this was what Allah and His Messenger had promised, and it only added to their faith (al-Aḥzāb 33:22).",
+          "The fighting kept the Prophet ﷺ from praying ʿAṣr until the sun had set. He made wuḍūʾ and prayed ʿAṣr, and Maghrib after it (al-Bukhārī 4112).",
+          "The Prophet ﷺ asked Allah, who sent down the Book and is swift in reckoning, to defeat the tribes and shake them (al-Bukhārī 2933).",
+          "The Prophet ﷺ asked three times who would bring news of the enemy, and each time az-Zubayr raḍiya llāhu ʿanhu said “I will”. He said that every prophet has a special helper, and his is az-Zubayr (al-Bukhārī 4113).",
           "On a night of strong wind and bitter cold the Prophet ﷺ sent Ḥudhayfah raḍiya llāhu ʿanhu to look at the enemy camp. He felt warm as if in a bath until he came back, and the Prophet ﷺ covered him with his own cloak (Muslim 1788).",
           "Allah drove the armies away with a wind and with soldiers that nobody saw (al-Aḥzāb 33:9). The Prophet ﷺ said: from now on we go to them, and they will not come to us (al-Bukhārī 4110).",
-          "The Prophet ﷺ told his Companions to pray ʿAṣr only at Banū Qurayẓah. Some prayed on the way, as they took it to mean “hurry”, and some waited until they arrived. He did not blame either of them (al-Bukhārī 4119).",
-          "Banū Qurayẓah, who had fought the Prophet ﷺ (al-Bukhārī 4028), gave themselves up after a siege. Saʿd ibn Muʿādh raḍiya llāhu ʿanhu was made their judge. He ruled that their fighting men be killed and their women and children taken captive, and died of his own wound from the Trench soon after (al-Bukhārī 4122).",
-          "After another journey, hypocrites slandered ʿĀʾishah raḍiya llāhu ʿanhā, the wife of the Prophet ﷺ, and people talked about it for a month. Then Allah declared her innocent in Sūrah an-Nūr (al-Bukhārī 4141; an-Nūr 24:11)."
+          "Allah turned the disbelievers back in their rage with nothing gained, and spared the believers from fighting (al-Aḥzāb 33:25)."
         ],
         "ev": ["q:sr_trench"],
         "links": []
       },
       {
+        "id": "qurayzah",
+        "em": "🏰",
+        "t": "Banū Qurayẓah",
+        "what": "What followed the Trench at once.",
+        "titles": ["Why: they broke their treaty", "Jibrīl had not put down his arms", "ʿAṣr at Banū Qurayẓah", "How it ended: Saʿd’s judgement", "The Throne shook for Saʿd", "What the Qurʾān says of it"],
+        "pts": [
+          "Banū Qurayẓah had been allowed to stay in Madīnah, until they fought the Prophet ﷺ as well (al-Bukhārī 4028).",
+          "The Prophet ﷺ had come back from the Trench, put down his weapons and washed. Jibrīl came and said that the angels had not put theirs down yet, and pointed to Banū Qurayẓah (al-Bukhārī 4117).",
+          "The Prophet ﷺ told his Companions to pray ʿAṣr only at Banū Qurayẓah. Some prayed on the way, as they took it to mean “hurry”, and some waited until they arrived. He did not blame either of them (al-Bukhārī 4119).",
+          "After a siege Banū Qurayẓah agreed to be judged by Saʿd ibn Muʿādh raḍiya llāhu ʿanhu. He ruled that their fighting men be killed and their women and children taken captive. The Prophet ﷺ said that this was Allah’s judgement (al-Bukhārī 4121, 4122). They were four hundred men (at-Tirmidhī 1582 — ṣaḥīḥ).",
+          "Saʿd ibn Muʿādh raḍiya llāhu ʿanhu died of the wound he had from the Trench (al-Bukhārī 4122). The Prophet ﷺ said that the Throne of the Most Merciful shook at his death (al-Bukhārī 3803).",
+          "Allah brought down from their forts those People of the Book who had helped the enemy, and threw fear into their hearts (al-Aḥzāb 33:26–27)."
+        ],
+        "ev": ["q:sr_forts"],
+        "links": []
+      },
+      {
+        "id": "mustaliq",
+        "em": "🗣️",
+        "t": "Banū l-Muṣṭaliq and the slander",
+        "what": "A short battle, and two trials that hypocrites caused.",
+        "titles": ["The battle", "Juwayriyah and her people", "What Ibn Ubayy said", "“Leave him”", "The slander against ʿĀʾishah"],
+        "pts": [
+          "The Prophet ﷺ came upon Banū l-Muṣṭaliq by surprise while their animals were drinking. Their fighting men were killed and the others taken captive (al-Bukhārī 2541).",
+          "The Prophet ﷺ paid for the freedom of Juwayriyah raḍiya llāhu ʿanhā, one of the captives, and married her. When people heard it, they freed her relatives, a hundred families. ʿĀʾishah raḍiya llāhu ʿanhā said that she knew no woman who brought more blessing to her people (Abū Dāwūd 3931 — ḥasan).",
+          "On a campaign the hypocrite Ibn Ubayy said that the mighty would drive the weak out of Madīnah. Zayd ibn Arqam raḍiya llāhu ʿanhu told of it, Ibn Ubayy denied it on oath, and Allah showed that Zayd had told the truth (al-Bukhārī 4900; al-Munāfiqūn 63:8).",
+          "ʿUmar raḍiya llāhu ʿanhu wanted to kill Ibn Ubayy. The Prophet ﷺ said: leave him, so that people do not say that Muḥammad kills his Companions (al-Bukhārī 4905).",
+          "After one of the campaigns of the Prophet ﷺ, hypocrites slandered ʿĀʾishah raḍiya llāhu ʿanhā, his wife, and people talked about it for a month. Then Allah declared her innocent in Sūrah an-Nūr (al-Bukhārī 4141; an-Nūr 24:11)."
+        ],
+        "ev": ["q:sr_ifk"],
+        "links": []
+      },
+      {
         "id": "hudaybiyah",
         "em": "🌳",
-        "t": "Al-Ḥudaybiyah and Khaybar",
-        "what": "A peace that opened the way.",
-        "titles": ["Fourteen hundred, only for ʿUmrah", "The pledge under the tree", "The terms of the peace", "Umm Salamah’s advice", "“A clear victory”", "Letters to the kings", "Heraclius asks about him", "The flag at Khaybar", "The poisoned sheep", "Jaʿfar comes home", "The ʿUmrah a year later"],
+        "t": "The peace of al-Ḥudaybiyah",
+        "what": "No battle, and yet a clear victory.",
+        "titles": ["Fourteen hundred, only for ʿUmrah", "The pledge under the tree", "The terms of the peace", "Umm Salamah’s advice", "“A clear victory”", "Letters to the kings", "Heraclius asks about him"],
         "pts": [
           "The Prophet ﷺ set out with fourteen hundred Companions for ʿUmrah, and Quraysh stopped them at al-Ḥudaybiyah (al-Bukhārī 4154, 4252). There was no water left except in one small vessel. He put his hand in it, and water flowed from between his fingers until all had drunk and made wuḍūʾ (al-Bukhārī 4152).",
           "The Companions gave the Prophet ﷺ their pledge under a tree, and Allah said that He was pleased with them (al-Fatḥ 48:18).",
@@ -259,13 +347,49 @@ const SEERAH=[
           "The Companions were so sad that nobody got up to slaughter and shave. Umm Salamah raḍiya llāhu ʿanhā told the Prophet ﷺ to go out and do it himself without a word. He did, and all of them followed (al-Bukhārī 2731).",
           "Allah called al-Ḥudaybiyah a clear victory for the Prophet ﷺ (al-Bukhārī 4172; al-Fatḥ 48:1).",
           "The Prophet ﷺ wrote to Kisrā, to Caesar, to the Najāshī of that time and to every ruler, and called them to Allah (Muslim 1774). He had a silver ring made to seal the letters, with “Muḥammad, the Messenger of Allah” on it (al-Bukhārī 65). Kisrā tore up his letter (al-Bukhārī 4424).",
-          "Heraclius asked Abū Sufyān raḍiya llāhu ʿanhu, still an enemy then, about the Prophet ﷺ. Abū Sufyān had to say that he never lied and never broke his word. Heraclius said that he would wash his feet if he were with him, but he kept his throne and did not follow him (al-Bukhārī 7).",
-          "At Khaybar the Prophet ﷺ promised the flag to a man who loves Allah and His Messenger, and whom Allah and His Messenger love. He gave it to ʿAlī raḍiya llāhu ʿanhu, whose sore eyes were healed at once, and told him to call the people to Islam first (al-Bukhārī 4210).",
-          "A Jewish woman of Khaybar gave the Prophet ﷺ a poisoned sheep, and he ate from it. When he was asked whether she should be killed, he said no (al-Bukhārī 2617).",
-          "Jaʿfar raḍiya llāhu ʿanhu and the Muslims of Abyssinia came to the Prophet ﷺ when Khaybar had just been taken. He told them that they had the reward of two Hijrahs (al-Bukhārī 4230, 4231).",
-          "A year after al-Ḥudaybiyah the Prophet ﷺ entered Makkah for ʿUmrah as agreed, stayed three days and left (al-Bukhārī 4252)."
+          "Heraclius asked Abū Sufyān raḍiya llāhu ʿanhu, still an enemy then, about the Prophet ﷺ. Abū Sufyān had to say that he never lied and never broke his word. Heraclius said that he would wash his feet if he were with him, but he kept his throne and did not follow him (al-Bukhārī 7)."
         ],
         "ev": ["q:sr_tree"],
+        "links": []
+      },
+      {
+        "id": "khaybar",
+        "em": "🌴",
+        "t": "Khaybar and after",
+        "what": "The forts of Khaybar, the prayer of fear and the ʿUmrah.",
+        "titles": ["Promised at al-Ḥudaybiyah", "At dawn", "The flag at Khaybar", "ʿĀmir’s reward", "Ṣafiyyah", "How it ended", "The poisoned sheep", "Donkey meat forbidden", "Jaʿfar comes home", "Dhāt ar-Riqāʿ: prayer in fear", "“Who will save you from me?”", "The ʿUmrah a year later"],
+        "pts": [
+          "Allah was pleased with those who gave the pledge under the tree, and promised them a victory soon and many spoils (al-Fatḥ 48:18–20).",
+          "The Prophet ﷺ reached Khaybar at night and waited for the morning. He would hold back if he heard the adhān. The people came out with their baskets and spades and saw the army (al-Bukhārī 610).",
+          "At Khaybar the Prophet ﷺ promised the flag to a man who loves Allah and His Messenger, and whom Allah and His Messenger love. He gave it to ʿAlī raḍiya llāhu ʿanhu, whose sore eyes were healed at once, and told him to call the people to Islam first (al-Bukhārī 4210).",
+          "ʿĀmir ibn al-Akwaʿ raḍiya llāhu ʿanhu was killed when his own sword turned back on him. People said that his deeds were lost. The Prophet ﷺ said that they were wrong, and that he has a double reward (al-Bukhārī 4196).",
+          "Ṣafiyyah raḍiya llāhu ʿanhā was among the captives of Khaybar. The Prophet ﷺ freed her and married her, and her freedom was her mahr (al-Bukhārī 371, 4200).",
+          "The Prophet ﷺ let the people of Khaybar work the land for half of what it grew (al-Bukhārī 2328).",
+          "A Jewish woman of Khaybar gave the Prophet ﷺ a poisoned sheep, and he ate from it. When he was asked whether she should be killed, he said no (al-Bukhārī 2617).",
+          "At Khaybar the Prophet ﷺ had it called out that the meat of donkeys is forbidden, and the pots were turned over while it was still cooking (al-Bukhārī 4199).",
+          "Jaʿfar raḍiya llāhu ʿanhu and the Muslims of Abyssinia came to the Prophet ﷺ when Khaybar had just been taken. He told them that they had the reward of two Hijrahs (al-Bukhārī 4230, 4231).",
+          "On this campaign the Muslims wrapped their torn feet in rags (al-Bukhārī 4128). They prayed in two groups behind the Prophet ﷺ, one praying while the other faced the enemy (al-Bukhārī 4129). Abū Mūsā raḍiya llāhu ʿanhu was there, and he came to Madīnah when Khaybar had just been taken (al-Bukhārī 4230), so it is told here, though many books of sīrah place it earlier.",
+          "On a campaign towards Najd a man took the sword of the Prophet ﷺ, which hung on a tree while he rested, and asked who would save him now. The Prophet ﷺ said: Allah. He did not punish the man (al-Bukhārī 4135, 4136).",
+          "A year after al-Ḥudaybiyah the Prophet ﷺ entered Makkah for ʿUmrah as agreed, stayed three days and left (al-Bukhārī 4252)."
+        ],
+        "ev": ["q:sr_spoils"],
+        "links": []
+      },
+      {
+        "id": "mutah",
+        "em": "🚩",
+        "t": "Muʾtah",
+        "what": "Three commanders martyred, one after another.",
+        "titles": ["Three commanders named", "The news before the messenger", "Wounds only in front", "Nine swords broke", "The Prophet ﷺ grieved", "Jaʿfar with the angels"],
+        "pts": [
+          "The Prophet ﷺ put Zayd ibn Ḥārithah raḍiya llāhu ʿanhu in command. If he was martyred, Jaʿfar raḍiya llāhu ʿanhu was to follow, and then ʿAbdullāh ibn Rawāḥah raḍiya llāhu ʿanhu (al-Bukhārī 4261). The hadith in this app do not say why the army was sent.",
+          "Before any news came from Muʾtah, the Prophet ﷺ told the people with tears in his eyes that Zayd, then Jaʿfar, then ʿAbdullāh ibn Rawāḥah raḍiya llāhu ʿanhum had been martyred with the flag, and that Khālid raḍiya llāhu ʿanhu had taken it and was given victory (al-Bukhārī 1246).",
+          "Ibn ʿUmar raḍiya llāhu ʿanhumā found more than ninety wounds on Jaʿfar raḍiya llāhu ʿanhu (al-Bukhārī 4261). In another report he counted fifty, and not one of them was in his back (al-Bukhārī 4260).",
+          "Khālid ibn al-Walīd raḍiya llāhu ʿanhu said that nine swords broke in his hand on the day of Muʾtah (al-Bukhārī 4265).",
+          "When the news of the three came, the Prophet ﷺ sat down in the masjid, and the grief could be seen on him (al-Bukhārī 1299).",
+          "The Prophet ﷺ said that he saw Jaʿfar raḍiya llāhu ʿanhu flying in Paradise with the angels (at-Tirmidhī 3763 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī)."
+        ],
+        "ev": [],
         "links": []
       },
       {
@@ -273,14 +397,19 @@ const SEERAH=[
         "em": "🕋",
         "t": "Makkah is opened",
         "what": "He came back to the city that had driven him out.",
-        "titles": ["Muʾtah", "Ḥāṭib’s letter", "Ten thousand in Ramaḍān", "Abū Sufyān sees the army", "He enters Makkah", "The idols fall", "“I will live and die with you”", "A sacred city", "Tribes enter Islam"],
+        "titles": ["Why: broken oaths", "Ḥāṭib’s letter", "Ten thousand in Ramaḍān", "Abū Sufyān sees the army", "Little fighting", "He enters Makkah", "The idols fall", "He prayed inside the Kaʿbah", "Safety for the people", "ʿIkrimah comes back", "Umm Hāniʾ’s guest", "“I will live and die with you”", "A sacred city", "Tribes enter Islam"],
         "pts": [
-          "An army was sent to Muʾtah. Before any news came, the Prophet ﷺ told the people with tears in his eyes that Zayd, then Jaʿfar, then ʿAbdullāh ibn Rawāḥah raḍiya llāhu ʿanhum had been martyred with the flag, and that Khālid raḍiya llāhu ʿanhu had taken it and was given victory (al-Bukhārī 1246).",
+          "Allah asked the believers why they would not fight people who had broken their oaths, had wanted to drive out the Messenger and had attacked first (at-Tawbah 9:13).",
           "Ḥāṭib raḍiya llāhu ʿanhu wrote to warn the people of Makkah, and the Prophet ﷺ was told of the letter by Allah. ʿUmar raḍiya llāhu ʿanhu wanted to kill Ḥāṭib. The Prophet ﷺ said that Ḥāṭib had told the truth about his reason, and that he had fought at Badr (al-Bukhārī 4274).",
           "The Prophet ﷺ left Madīnah with ten thousand men in Ramaḍān, eight and a half years after the Hijrah. They fasted until they came near Makkah, then broke their fast (al-Bukhārī 4276).",
           "Abū Sufyān raḍiya llāhu ʿanhu came out to look for news and became Muslim. Al-ʿAbbās raḍiya llāhu ʿanhu stood with him while the army passed, tribe by tribe (al-Bukhārī 4280). The Prophet ﷺ said that whoever entered Abū Sufyān’s house would be safe (Muslim 1780).",
+          "The Prophet ﷺ sent az-Zubayr raḍiya llāhu ʿanhu on one side and Khālid raḍiya llāhu ʿanhu on the other. Quraysh sent out their followers to fight, and nobody could stand against the Muslims (Muslim 1780).",
           "The Prophet ﷺ entered Makkah with a helmet on his head (al-Bukhārī 4286). He was seen on his camel that day, reciting Sūrah al-Fatḥ aloud in a long, quivering voice (al-Bukhārī 4281).",
           "Three hundred and sixty idols stood around the Kaʿbah. The Prophet ﷺ struck them with a stick and recited: truth has come and falsehood has vanished (al-Bukhārī 4287; al-Isrāʾ 17:81).",
+          "The Prophet ﷺ went into the Kaʿbah with Usāmah, Bilāl and ʿUthmān ibn Ṭalḥah raḍiya llāhu ʿanhum, stayed there a long time and prayed (al-Bukhārī 4289).",
+          "The Prophet ﷺ gave safety to everyone except four men and two women (an-Nasāʾī 4067 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
+          "ʿIkrimah raḍiya llāhu ʿanhu, the son of Abū Jahl, was one of the four. He fled by sea. In a storm he promised Allah to go to the Prophet ﷺ if he was saved, and he came and became Muslim (an-Nasāʾī 4067 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
+          "Umm Hāniʾ raḍiya llāhu ʿanhā had given a man shelter, and her brother wanted to kill him. The Prophet ﷺ said: we give shelter to whom you gave shelter (al-Bukhārī 357).",
           "The people of Madīnah feared that the Prophet ﷺ would now stay in his own city. He told them that he had made Hijrah to Allah and to them: he would live with them and die with them. They wept (Muslim 1780).",
           "The Prophet ﷺ said that Makkah is sacred until the Last Day, and that there is no Hijrah from it any more, but jihād and intention remain (al-Bukhārī 1834). He stayed nineteen days (al-Bukhārī 4298).",
           "Many Arab tribes had waited to see whether the Prophet ﷺ would win over his people. After Makkah was opened, they hurried to Islam (al-Bukhārī 4302). Sūrah an-Naṣr spoke of it, and Ibn ʿAbbās raḍiya llāhu ʿanhumā understood from it that his life was coming to its end (al-Bukhārī 4294; an-Naṣr 110:1–3)."
@@ -289,25 +418,61 @@ const SEERAH=[
         "links": []
       },
       {
-        "id": "tabuk",
-        "em": "🏜️",
-        "t": "Ḥunayn, Tabūk and the delegations",
-        "what": "The last campaigns, and people coming from all sides.",
-        "titles": ["Ḥunayn: numbers did not help", "Captives set free", "“You go home with the Prophet ﷺ”", "He leaves aṭ-Ṭāʾif", "The army of hardship", "ʿAlī in his place", "Past the homes of Thamūd", "Kaʿb told the truth", "Abū Bakr leads the Ḥajj", "Thumāmah", "Muʿādh is sent to Yemen"],
+        "id": "hunayn",
+        "em": "🏹",
+        "t": "Ḥunayn and aṭ-Ṭāʾif",
+        "what": "Just after Makkah was opened.",
+        "titles": ["Why: Hawāzin gathered", "“Spoils for the Muslims tomorrow”", "Ḥunayn: numbers did not help", "They came back at the call", "A handful of dust", "Awṭās", "Captives set free", "“You go home with the Prophet ﷺ”", "The siege of aṭ-Ṭāʾif", "What the Qurʾān says of it"],
         "pts": [
+          "Hawāzin, Ghaṭafān and others came to fight the Prophet ﷺ with their families and animals. He had ten thousand men with him, and the people of Makkah whom he had set free (al-Bukhārī 4337).",
+          "When the Prophet ﷺ heard how much Hawāzin had brought, he smiled and said: tomorrow it will be spoils for the Muslims, if Allah wills. Anas ibn Abī Marthad raḍiya llāhu ʿanhu kept watch on his horse that night (Abū Dāwūd 2501 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
           "On the day of Ḥunayn the Muslims were pleased with their numbers, but it did not help them (at-Tawbah 9:25–26). Many fell back under the arrows of Hawāzin. The Prophet ﷺ stayed on his white mule and called out that he was the Prophet, it was no lie (al-Bukhārī 4315).",
+          "Al-ʿAbbās raḍiya llāhu ʿanhu had a loud voice. The Prophet ﷺ told him to call the people of the pledge, and they turned back to him at once (Muslim 1775).",
+          "The Prophet ﷺ got down from his mule and threw a handful of dust towards the enemy. It filled the eyes of every one of them, and they turned and fled (Muslim 1777).",
+          "The Prophet ﷺ sent Abū ʿĀmir raḍiya llāhu ʿanhu after those who fled to Awṭās. Allah defeated them, but Abū ʿĀmir was hit by an arrow and died. The Prophet ﷺ raised his hands and asked Allah to forgive him (al-Bukhārī 4323).",
           "The people of Hawāzin came as Muslims and asked for their families and their wealth. The Prophet ﷺ let them choose one of the two. They chose their families, and he and his Companions gave the captives back (al-Bukhārī 4318).",
           "The Prophet ﷺ gave the spoils of Ḥunayn to people new in Islam, and the Muslims of Madīnah felt hurt. He told them: others go home with sheep and camels, and you go home with the Prophet. If it were not for the Hijrah, I would have been one of you (al-Bukhārī 4330).",
           "The Prophet ﷺ besieged aṭ-Ṭāʾif but did not take it, and in the end he went back with his Companions (al-Bukhārī 4325).",
+          "Allah reminded the believers that the earth closed in on them on the day of Ḥunayn, and that He then sent down His calm and armies that they did not see (at-Tawbah 9:25–26)."
+        ],
+        "ev": ["q:sr_hunayn"],
+        "links": []
+      },
+      {
+        "id": "tabuk",
+        "em": "🏜️",
+        "t": "Tabūk",
+        "what": "A long march in the heat.",
+        "titles": ["Far away and very hot", "The army of hardship", "Those who wept", "Those who made excuses", "ʿAlī in his place", "Past the homes of Thamūd", "A little food was enough", "How it ended", "With them, though at home", "Kaʿb told the truth", "What the Qurʾān says of it"],
+        "pts": [
+          "For Tabūk the Prophet ﷺ told the people openly where they were going, because of the great heat, the long way and the many enemies (al-Bukhārī 4418). More than ten thousand went with him (Muslim 2769).",
           "When the army for Tabūk was being prepared, a time of great hardship, ʿUthmān raḍiya llāhu ʿanhu poured a thousand dinars into the lap of the Prophet ﷺ. He turned them over in his hand and said: nothing ʿUthmān does after today will harm him (at-Tirmidhī 3701 — ḥasan).",
+          "Some came to the Prophet ﷺ for an animal to ride, and he had none. They went away in tears because they had nothing to spend (at-Tawbah 9:92).",
+          "Others were glad to stay at home and said: do not go out in the heat. Allah answered that the fire of Hell is hotter (at-Tawbah 9:81).",
           "The Prophet ﷺ left ʿAlī raḍiya llāhu ʿanhu in charge in Madīnah when he went to Tabūk. He told him that he was to him as Hārūn was to Mūsā, but that there is no prophet after him (al-Bukhārī 4416).",
           "When the Prophet ﷺ passed al-Ḥijr, where Thamūd had lived, he covered his head and rode fast. He told his Companions not to enter such places except weeping (al-Bukhārī 4419).",
+          "Food ran out on the march. The Prophet ﷺ had what was left put on a mat and asked Allah to bless it. They filled every vessel in the army, ate their fill, and some was left (Muslim 27).",
+          "At Tabūk the Prophet ﷺ warned of a strong wind that night, and it came. The king of Aylah wrote to him and sent him a white mule and a garment as gifts (al-Bukhārī 1481). The hadith in this app tell of no fighting there.",
+          "On the way back the Prophet ﷺ said that some people in Madīnah had been with them in every valley they crossed: a true excuse had held them back (al-Bukhārī 4423).",
           "Kaʿb ibn Mālik raḍiya llāhu ʿanhu stayed behind from Tabūk without an excuse and told the Prophet ﷺ the truth. Nobody spoke to him and two others for fifty nights. Then Allah accepted their repentance, and the Prophet ﷺ called it the best day of Kaʿb’s life (al-Bukhārī 4418; at-Tawbah 9:118).",
-          "In the year before his own Ḥajj the Prophet ﷺ sent Abū Bakr raḍiya llāhu ʿanhu to lead the pilgrims. It was announced at Minā that no idol worshipper may make Ḥajj after that year, and that nobody may go around the Kaʿbah naked (al-Bukhārī 369).",
+          "Allah accepted the repentance of the Prophet ﷺ and of those who followed him in the hour of hardship (at-Tawbah 9:117). He told him never to stand in the masjid that hypocrites had built to do harm (at-Tawbah 9:107–108)."
+        ],
+        "ev": ["q:sr_three"],
+        "links": []
+      },
+      {
+        "id": "delegations",
+        "em": "🐎",
+        "t": "The delegations",
+        "what": "People came to Islam from all sides.",
+        "titles": ["Thumāmah", "The people of Najrān", "Abū Bakr leads the Ḥajj", "Muʿādh is sent to Yemen"],
+        "pts": [
           "Thumāmah raḍiya llāhu ʿanhu, a chief of Banū Ḥanīfah, was held in the masjid for three days. The Prophet ﷺ spoke with him each day and then set him free. He washed, came back and became Muslim: no face had been more hated to him, and now none was dearer (al-Bukhārī 4372).",
+          "Two leaders of Najrān came to the Prophet ﷺ to call down Allah’s curse on whoever was lying, but drew back, because they feared that he was a prophet. They asked for a trustworthy man, and he sent Abū ʿUbaydah raḍiya llāhu ʿanhu with them (al-Bukhārī 4380).",
+          "In the year before his own Ḥajj the Prophet ﷺ sent Abū Bakr raḍiya llāhu ʿanhu to lead the pilgrims. It was announced at Minā that no idol worshipper may make Ḥajj after that year, and that nobody may go around the Kaʿbah naked (al-Bukhārī 369).",
           "The Prophet ﷺ sent Muʿādh raḍiya llāhu ʿanhu to Yemen and told him to call the people step by step: first the shahādah, then the five prayers, then zakāh, and to fear the duʿāʾ of the wronged (al-Bukhārī 4347)."
         ],
-        "ev": ["q:sr_hunayn", "q:sr_three"],
+        "ev": [],
         "links": []
       },
       {
@@ -386,7 +551,7 @@ const SEERAH=[
           "The claim that the Prophet ﷺ praised the idols while reciting Sūrah an-Najm is false: Ibn Kathīr found no connected chain for it ([[Tohed|https://en.tohed.com/debunking-the-satanic-verses-allegation-against-the-prophet/]]).",
           "The duʿāʾ “To You I complain of my weakness”, told of the Prophet ﷺ at aṭ-Ṭāʾif: some scholars graded its chain weak ([[Islamweb 190579|https://g1.islamweb.net/en/printfatwa.php?id=190579]]). What he said about that day himself is in al-Bukhārī 3231.",
           "The monk Baḥīrā who knew the Prophet ﷺ as a boy: the story is hadith 3620 in the Sunan of at-Tirmidhī. In this app’s data al-Albānī’s grading is munkar (rejected), and Zubair ʿAlī Zaʾī’s is ḍaʿīf.",
-          "Some stories come from the books of sīrah and are not in this app’s hadith data, so they are not told here: the Prophet ﷺ settling the quarrel over the Black Stone, the idea of Salmān raḍiya llāhu ʿanhu to dig the trench, the age of Khadījah raḍiya llāhu ʿanhā at her marriage, and the words “Go, you are free” at Makkah."
+          "Some stories come from the books of sīrah and are not in this app’s hadith data, so they are not told here: the Prophet ﷺ settling the quarrel over the Black Stone, the idea of Salmān raḍiya llāhu ʿanhu to dig the trench, the age of Khadījah raḍiya llāhu ʿanhā at her marriage, the words “Go, you are free” at Makkah, the quarrel in the market of Banū Qaynuqāʿ, the killed envoy before Muʾtah, and Khuzāʿah’s call for help before Makkah was opened."
         ],
         "ev": [],
         "links": []
