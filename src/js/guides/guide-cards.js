@@ -33,7 +33,7 @@ function gdChapter(G,id,open){return bkChapter(gdBook(G,id),open)}
 function bkChapter(K,open){const {v,base,id,name:nm,secs:S}=K,[c,n]=open.split("/"),p=S.find(x=>x.id===c)||S.find(x=>(x.ev||[]).includes(open));if(!p)return false;
   const L=K.list(p),h=`${base}/${p.id}`,at=n?Math.min(Math.max(1,parseInt(n)||1),L.length)-1:p.id===c?-1:L.length-1;
   if(at<0){const R=gdRead().r[id+"/"+p.id]||[],to=L.findIndex((x,i)=>!R.includes(i)),none=!R.length||to<0;
-    v.innerHTML=`${lkHead(p.t,{b:base,bt:nm,s:`${nm} · ${L.length===1?"1 card":L.length+" cards"}`,x:K.x})}
+    v.innerHTML=`${lkHead(p.t,{b:base,bt:nm,s:`${nm}\u200e · ${L.length===1?"1 card":L.length+" cards"}`,x:K.x})}
      ${p.what?`<div class="dhead"><p>${escH(p.what)}</p></div>`:""}<a class="lkgo lkfull bkgo" href="${h}/${none?1:to+1}">${none?"Go through the cards":"Go on with card "+(to+1)}</a>
      <div class="gdg">${L.map((x,i)=>gdTile(`${h}/${i+1}`,x.ev?"📖":i+1,x.t,x.ev&&(p.ev||[]).length?"Āyāt and hadith, read or listen":"Card "+(i+1),R.includes(i))).join("")}</div>`;
     const d=v.querySelector(".dhead");if(d)refLinks(d);scrollTo(0,0);return true}

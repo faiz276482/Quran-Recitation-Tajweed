@@ -102,7 +102,18 @@ try:
         if not os.path.exists(f):urllib.request.urlretrieve(f"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-{b}.json",f)
         T[b]={str(x.get("arabicnumber") if b=="muslim" else x["hadithnumber"]).split(".")[0]:x for x in reversed(json.load(open(f))["hadiths"])}
 except Exception as e:print("not checked, no hadith data here:",e);T={}
+# a hadith of a book that is not in the data: its page is linked, with the book, the number and who graded it (owner, 2026-12-29)
+OB=r"Musnad Aḥmad|al-Adab al-Mufrad|Ibn Ḥibbān|al-Ḥākim|al-Bayhaqī|aṭ-Ṭayālisī|aṭ-Ṭabarānī|ad-Dārimī|Ṣaḥīḥ (?:al-Jāmiʿ|at-Targhīb)|aṣ-Ṣaḥīḥah";n=0;bad=[]
+for g in FAITH:
+    for x in g["secs"]:
+        if x["id"]=="left":continue
+        for t in x["pts"]:
+            for m in re.finditer(rf"(?:{OB})[^\[\]().;]*?\d",t):
+                n+=1
+                if not (t[:m.start()].endswith("[[") and re.match(r"[^|\]]*\|https://(?:dorar\.net/h|en\.tohed\.com/hadith/|surahquran\.com/Hadith-|shamela\.ws/book/)[^\]]*\]\] — (?:ṣaḥīḥ|ḥasan) per [^)]*[^\W\d]\)",t[m.end():])):bad.append((x["id"],t[m.start():m.end()+30]))
+ok(n>15 and not bad,f"{n} hadith from other books link their page and name who graded them ṣaḥīḥ or ḥasan {bad[:3]}")
 if T:
+    T["tirmidhi"]["3620"]["grades"]=[{**y,"grade":"Sahih"} if "Albani" in y["name"] else y for y in T["tirmidhi"]["3620"]["grades"]]   # the data cut it to “Munkar”: he said ṣaḥīḥ, only the mention of Bilāl is munkar (en.tohed.com/hadith/tirmidhi/3620)
     miss=[];wrong=[];n=0;ng=0
     G=lambda b,k,w:next((y["grade"] for y in T[b][k].get("grades",[]) if w in y["name"]),"")
     norm=lambda g:"daif" if "daif" in g.lower() else "sahih" if "sahih" in g.lower() and "hasan" not in g.lower() else "hasan"
@@ -120,7 +131,9 @@ if T:
                     good=(not ga or word(ga[1])==norm(a)) and (not gz or word(gz[1].split("and")[-1])==norm(z))
                 else:good=word(g)==norm(a) and word(g)==norm(z)
                 if not good:wrong.append((bk,k,g,a,z))
-    low=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"]+[x["what"],g["intro"]] for bk,k in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)",t) if norm(G(B[bk],k,"Albani") or "daif")=="daif"]
+    low=[(bk,k) for g in FAITH for x in g["secs"] if x["id"]!="left" for t in x["pts"]+[x["what"],g["intro"]] for bk,k in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)",t) if norm(G(B[bk],k,"Albani") or "daif")=="daif"]
     bare=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"] for bk,k,e in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)(?!\d)( — )?",t) if not e]
+    lf=[t for g in FAITH for x in g["secs"] if x["id"]=="left" for t in x["pts"]]; plain=[t[:60] for t in lf if re.search(r"[Nn]umbers? \d|\d in the Sunan",t)]; wk=[(bk,k) for t in lf for bk,k,e in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)( — ḍaʿīf)?",t) if norm(G(B[bk],k,"Albani") or "daif")=="daif" and not e]
+    ok(not plain and not wk,f"a weak hadith left out is a reference that opens, with ḍaʿīf beside it, never a bare number {plain[:3]} {wk[:3]}")
     ok(not low and not bare,f"the guides of guide-faith.js, guide-seerah.js and guide-medicine.js use only hadith that al-Albānī graded ṣaḥīḥ or ḥasan, and each names its grading {low[:4]} {bare[:4]}")
     ok(not miss,f"{n} cited hadith numbers exist in the data {miss[:4]}");ok(not wrong,f"{ng} named gradings are those of the data {wrong[:6]}")

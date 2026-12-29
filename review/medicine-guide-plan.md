@@ -2,7 +2,7 @@
 
 Asked for by the owner on 2026-12-28: “a new guide Islamic medicine, like the book of Sealed Nectar”. That book is on the life of the Prophet ﷺ, so it was read as: just as thorough. Id `medicine`, data in `src/data/guide-medicine.js`, under its own heading “Health and healing” in All Islamic guides. Branch `guide-seerah`: the owner wanted both guides in one PR (#56, 2026-12-29).
 
-Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; every hadith read in the hadith data before use; al-Albānī's grading decides, Zubair ʿAlī Zaʾī's is named where it differs. Health text: no dose, no cure of our own, “⚠️” points link the medical page that was opened.
+Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; every hadith read in the hadith data, or on the linked page for other books (the owner, 2026-12-29: not only al-Bukhārī and Muslim), before use; al-Albānī's grading decides, Zubair ʿAlī Zaʾī's is named where it differs. Health text: no dose, no cure of our own, “⚠️” points link the medical page that was opened.
 
 | # | Chapter | Points | Hadith read in the data |
 |---|---|---|---|

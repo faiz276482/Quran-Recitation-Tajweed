@@ -3,7 +3,7 @@
 Asked for by the owner on 2026-12-28. Id `seerah`, data in `src/data/guide-seerah.js`, stands under its own heading, “The Prophet ﷺ”, in All Islamic guides.
 Branch `guide-seerah`, from main after PR #55 was merged (15.2.0).
 
-Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; every number read in the hadith data before use; disputed dates say so; what rests only on Ibn Isḥāq or a weak chain is left out and named in the last chapter, with the page that was opened.
+Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; every number read in the hadith data, or on the linked page for other books (the owner, 2026-12-29: not only al-Bukhārī and Muslim), before use; disputed dates say so; what rests only on Ibn Isḥāq or a weak chain is left out and named in the last chapter, with the page that was opened.
 
 | # | Chapter | Sources read | State |
 |---|---|---|---|
@@ -36,6 +36,8 @@ Rules: al-Bukhārī, Muslim, or graded ṣaḥīḥ / ḥasan by al-Albānī; ev
 | ⓘ | Left out | weak or unproven stories, each with the page opened | done |
 
 The battles: on the owner's word of 2026-12-29 each battle got its own chapter (10–23), after an overview with the years ([IslamQA 11575](https://islamqa.info/en/answers/11575), books of sīrah) and pointers. Each says why it happened, what happened, how it ended and what the Qurʾān says. Not in the hadith data, so left out and named in the last chapter: the market quarrel of Banū Qaynuqāʿ, the killed envoy before Muʾtah, Khuzāʿah's call for help. at-Tirmidhī 3942 (duʿāʾ for Thaqīf) is weak and not used.
+
+Added from other books on 2026-12-29: the light his mother saw, the pact, the Black Stone (no grading by al-Albānī found: al-Ḥākim and al-Aʿẓamī), Jaʿfar before the king (al-Wādiʿī), the second pledge, three men to a camel, the Book and the Sunnah, no Arab above a non-Arab, good character, mending his sandals; from the Sunan: Ṭalḥah at Uḥud, Thaqīf, the monk in Syria. Looked up and weak, so in the last chapter with the reason: Khadījah's age, Salmān's idea, the market of Banū Qaynuqāʿ, the envoy before Muʾtah, Khuzāʿah's call, “Go, you are free”.
 
 After the chapters: `guide-family.js` (joining, āyah cards), `index.html` include, `GD_PAGE`, t146 / t147, release note, CLAUDE.md, ROADMAP.md, README, Sources & credits.
 
