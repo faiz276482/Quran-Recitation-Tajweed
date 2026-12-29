@@ -35,7 +35,7 @@ Notably:
     OpenITI corpus (Romanov, Savant, Miller et al., doi 10.5281/zenodo.3082463; CC BY-NC-SA 4.0): the Arabic text of
     al-Adab al-Mufrad with al-Albānī's gradings. The file static/data/hadith-lib/adab.json (and its copy in site/) is an
     adaptation of it: it is NOT under this project's Apache-2.0 licence but under CC BY-NC-SA 4.0
-    (https://creativecommons.org/licenses/by-nc-sa/4.0/), so not for commercial use; what was changed is listed in
+    (licence text: licenses/OpenITI-CC-BY-NC-SA-4.0.txt), so not for commercial use; what was changed is listed in
     scripts/make_hadith_adab.py,
     adhan-js by Batoul Apps (MIT), tz-lookup by PhotoStructure (CC0; only in server/), StPageFlip / page-flip by Nodlik (MIT; licence text:
     licenses/StPageFlip-MIT.txt), Open-Meteo geocoding / GeoNames (CC BY 4.0),
