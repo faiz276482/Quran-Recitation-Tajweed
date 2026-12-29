@@ -3,10 +3,11 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.3.0",d:"2026-12-28",pr:56,t:"🌙 The life of the Prophet ﷺ",up:{"#dua-s-guides":["#dua-s-seerah"]},i:[
-  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. Each battle has its own: why it happened, how it ended and what the Qurʾān says of it. As cards or as a list, like the other guides.",
-  "Every line has its āyah or hadith: al-Bukhārī, Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Tap the reference to read it.",
-  "The last chapter names well-known stories that are weak or false, and who says so.",
+ {v:"15.3.0",d:"2026-12-29",pr:56,t:"🌙 The life of the Prophet ﷺ, and Islamic medicine",up:{"#dua-s-guides":["#dua-s-seerah","#dua-s-medicine"]},i:[
+  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. The battles each have their own chapter, with an overview first.",
+  "New guide in All Islamic guides: Islamic medicine. Healing is from Allah, seeking treatment, patience, visiting the sick, honey, black seed, cupping, Zamzam, fever, epidemics, ruqyah, the evil eye and more, in 19 chapters.",
+  "In both, every hadith is from al-Bukhārī or Muslim, or graded ṣaḥīḥ or ḥasan by al-Albānī. Tap the reference to read it. The last chapter names well-known stories and sayings that are weak or false.",
+  "In Islamic medicine, points marked ⚠️ say who can be harmed by a remedy, such as honey for a baby under one year, with the medical page they come from. The guide does not replace a doctor.",
   "All guides, How to pray, the Zakat rules and the duʿāʾ notes now say raḍiya llāhu ʿanhu, or its right form, after a Companion's name."]},
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
   "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, speed (the natural Arabic voice too, at the same pitch) and the 🌙 sleep timer, which stops at the end of the duʿāʾ, hadith or āyah being read. Your phone's lock screen shows it too.",

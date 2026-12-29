@@ -71,13 +71,17 @@ S=app([dict(x="m",s=1,o=[k]) for k in("gp","ub","ms","dd","dv")]+[dict(x="m",s=1
 ok([bool(r["stop"]) for r in S]==[True]*5+[False,True,False,False,True],"it stops for the hard families, and only when that person matters")
 # ---- the texts
 j=lambda p,n:json.JSONDecoder().raw_decode((lambda t:t[t.index(n)+len(n):])(open(p,encoding="utf8").read()))[0]
-FAITH=j("src/data/guide-faith.js","const FAITH=")+j("src/data/guide-seerah.js","const SEERAH=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
+FAITH=j("src/data/guide-faith.js","const FAITH=")+j("src/data/guide-seerah.js","const SEERAH=")+j("src/data/guide-medicine.js","const MEDICINE=");FAM=j("src/data/guide-family.js","const FAMILY=")+FAITH;secs=[(g["id"],x) for g in FAM for x in g["secs"]]
 ok(all(len(x["pts"])==len(x["titles"]) for _,x in secs),"every point has its title")
 bare_he=[t[:60] for _,x in secs for t in x["pts"]+[x["what"]] if (m:=re.search(r"\b([Hh]e|him) ﷺ",t)) and "Prophet ﷺ" not in t[:m.start()]]; ok(not bare_he,f"every line names the Prophet ﷺ first, never only “he” {bare_he[:3]}")
 L=re.findall(r"\[\[[^|\]]+\|(https:[^\]]+)\]\]"," ".join(t for _,x in secs for t in x["pts"])); un=[t[:70] for g in FAITH for x in g["secs"] for t in x["pts"] if "(scholars’ ruling)" in t]; ok(len(L)>18 and not un,f"{len(L)} rulings link to the scholar's page; none in the faith guides or the Sīrah without a source {un[:2]}")
 SR=next(g for g in FAITH if g["id"]=="seerah"); ids=[x["id"] for x in SR["secs"]]
 ok(ids[:1]+ids[7:23]+ids[-4:]==["early","hijrah","madinah","battles","badr","uhud","betrayed","trench","qurayzah","mustaliq","hudaybiyah","khaybar","mutah","makkah","hunayn","tabuk","delegations","farewell","passing","character","left"] and len(ids)==27 and "{{include data/guide-seerah.js}}" in open("src/index.html",encoding="utf8").read(),"the Sīrah has its 26 chapters in order, the battles each on their own, then the stories left out")
 unsourced=[t[:60] for x in SR["secs"] for t in x["pts"] if not re.search(r"\d+:\d+|(al-Bukhārī|Muslim|Dāwūd|Tirmidhī|Nasāʾī|Mājah) \d+|\]\]|hadith data|hadith 3620",t)]; ok(not unsourced,f"every line of the Sīrah has its source {unsourced[:3]}")
+MD=next(g for g in FAITH if g["id"]=="medicine"); mi=[x["id"] for x in MD["secs"]]
+ok(mi[:1]+mi[-3:]==["first","ruqyah","eye","left"] and len(mi)==20 and "{{include data/guide-medicine.js}}" in open("src/index.html",encoding="utf8").read(),"Islamic medicine has its 19 chapters, then the sayings left out")
+un=[t[:60] for x in MD["secs"] for t in x["pts"] if not re.search(r"\d+:\d+|(al-Bukhārī|Muslim|Dāwūd|Tirmidhī|Nasāʾī|Mājah) \d+|\]\]|hadith data",t)]; ok(not un,f"every line of it has its source {un[:3]}")
+wn=[a for x in MD["secs"] for a,t in zip(x["titles"],x["pts"]) if a.startswith("⚠️") and x["id"]!="first" and "|https://" not in t]; ok(not wn and "does not replace a doctor" in MD["intro"] and any("baby under one year" in a for x in MD["secs"] for a in x["titles"]),f"every health warning links its medical page, and the page says first that it does not replace a doctor {wn[:3]}")
 import glob;sg=[f for f in glob.glob("src/**/*.js",recursive=True)+["src/data/adhkar.json"] if "\u0613" in open(f,encoding="utf8").read()];ok(not sg,f"the words are written out, never the small sign {sg}")
 ok("p.titles[i]" in open("src/js/guides/pillars.js",encoding="utf8").read(),"List shows the title above each point")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
@@ -118,5 +122,5 @@ if T:
                 if not good:wrong.append((bk,k,g,a,z))
     low=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"]+[x["what"],g["intro"]] for bk,k in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)",t) if norm(G(B[bk],k,"Albani") or "daif")=="daif"]
     bare=[(bk,k) for g in FAITH for x in g["secs"] for t in x["pts"] for bk,k,e in re.findall(r"(Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah) (\d+)(?!\d)( — )?",t) if not e]
-    ok(not low and not bare,f"the guides of guide-faith.js and guide-seerah.js use only hadith that al-Albānī graded ṣaḥīḥ or ḥasan, and each names its grading {low[:4]} {bare[:4]}")
+    ok(not low and not bare,f"the guides of guide-faith.js, guide-seerah.js and guide-medicine.js use only hadith that al-Albānī graded ṣaḥīḥ or ḥasan, and each names its grading {low[:4]} {bare[:4]}")
     ok(not miss,f"{n} cited hadith numbers exist in the data {miss[:4]}");ok(not wrong,f"{ng} named gradings are those of the data {wrong[:6]}")
