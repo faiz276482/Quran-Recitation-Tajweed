@@ -5,6 +5,8 @@ EXE=os.environ.get("CHROME_EXE") or None   # None = Playwright's own Chromium
 ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
 DATA=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","data","hadith-lib","adab.json"),encoding="utf-8"))
 H={x[0]:x for x in DATA["h"]}
+TR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","data","hadith-lib","adab-tr.json"),encoding="utf-8"))
+ok(set(TR)=={f"{n:g}" for n in H} and all(v[0].strip() and v[1].strip() for v in TR.values()),"every report has an English and an Urdu translation")
 ok(len(DATA["h"])==1343 and sorted({int(n) for n in H})==list(range(1,1323)) and all(x[3] and x[2].strip() for x in DATA["h"]),"data: 1 to 1322 without a gap, each with its text and a grade")
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE);g=b.new_page(viewport={"width":390,"height":844});errs=[];net=[]
@@ -21,7 +23,8 @@ with sync_playwright() as p:
         ok(c.locator(".hdar").text_content()==H[n][2],f"{n:g}: the text is the data's, letter by letter")
         ok((w[1] in t) if " " in w[1] else c.locator("p.hdsn").count()==0,f"{n:g}: his words stand there when they say more than the tag")
         ok(("not for every word" in t)==bool(w[2]),f"{n:g}: a grade of a part is marked")
-        ok(c.locator("[data-ptpractice],[data-hsay]").count()==0 and "hadith-api" not in t and c.locator(".hdown a").count()==2,f"{n:g}: not read aloud, two links to translations")
+        ok(c.locator("[data-ptpractice],.hdar ~ .hdplay [data-hsay]").count()==0 and "hadith-api" not in t and c.locator(".hdown a").count()==2,f"{n:g}: Arabic not read aloud, two links to a published translation")
+        ok(c.locator("details.hdaid:not([open])").count()==2 and [c.locator(f".hdtr[data-tl={l}]").text_content() for l in ("en","ur")]==TR[f"{n:g}"][:2],f"{n:g}: 🤖 English and Urdu, closed until tapped")
     go("hadith-adab-290");card(290).locator("[data-hshare]").click();g.locator("#csSheet [data-shgo]").click();g.wait_for_timeout(800);s=g.evaluate("window.__sh")["text"]
     ok(H[290][2][:60] in s and H[290][3][0][1] in s and "OpenITI" in s and "hadith-api" not in s,"share: text, grade in his words, where it is from")
     go("hadith-adab-273");card(273).locator("[data-hbm]").click();go("hadith-bookmarks");ok("Adab al-Mufrad 273" in g.inner_text("#hdBody"),"bookmark")

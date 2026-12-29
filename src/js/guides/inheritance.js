@@ -19,7 +19,7 @@ function ihShare(H){const c=k=>Math.max(0,Math.floor(+H[k]||0)),man=H.x!=="f",s=
   const one=fr(1),Sp=wv||hb?(hb?(ch?fr(1,4):fr(1,2)):(ch?fr(1,8):fr(1,4))):fr(0);
   if(hb)add("Husband",1,Sp,ch?"she left a child: 1/4 (an-Nisāʾ 4:12)":"she left no child: 1/2 (an-Nisāʾ 4:12)");
   if(wv)add(wv>1?"Wives":"Wife",wv,Sp,(ch?"he left a child: 1/8":"he left no child: 1/4")+" (an-Nisāʾ 4:12)"+(wv>1?", shared equally":""));
-  if(M){if(F&&Sp.n&&!ch&&sib<2){add("Mother",1,fdiv(fsub(one,Sp),fr(3)),`1/3 of what remains after the ${hb?"husband":"wife"} (most scholars, after ʿUmar’s judgement — IslamQA 566119)`);notes.push("Ibn ʿAbbās gave the mother 1/3 of everything in this family. Most scholars follow ʿUmar.")}
+  if(M){if(F&&Sp.n&&!ch&&sib<2){add("Mother",1,fdiv(fsub(one,Sp),fr(3)),`1/3 of what remains after the ${hb?"husband":"wife"} (most scholars, after the judgement of ʿUmar raḍiya llāhu ʿanhu — IslamQA 566119)`);notes.push("Ibn ʿAbbās raḍiya llāhu ʿanhumā gave the mother 1/3 of everything in this family. Most scholars follow ʿUmar raḍiya llāhu ʿanhu.")}
     else add("Mother",1,ch||sib>1?fr(1,6):fr(1,3),ch?`${he} left a child: 1/6 (an-Nisāʾ 4:11)`:sib>1?`${he} had two or more brothers or sisters: 1/6 (an-Nisāʾ 4:11)`:`no child and not two brothers or sisters: 1/3 (an-Nisāʾ 4:11)`);
     if(F&&!ch&&sib>1)notes.push("The brothers and sisters get nothing beside the father, but they still bring the mother’s share down to 1/6 (most scholars).")}
   if(F&&ch)add("Father",1,fr(1,6),`${he} left a child: 1/6 (an-Nisāʾ 4:11)`);

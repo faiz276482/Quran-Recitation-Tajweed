@@ -46,7 +46,7 @@ const FAMILY=[
           "1/2 if she left no child, 1/4 if she left a child (an-Nisāʾ 4:12).",
           "1/4 if he left no child, 1/8 if he left a child (an-Nisāʾ 4:12). If he had more than one wife, they share this one part equally (scholars’ ruling).",
           "A son gets twice the part of a daughter (an-Nisāʾ 4:11). Sons and daughters together take what is left after the husband or wife and the parents (al-Bukhārī 6732).",
-          "With a brother: half of his part. Without a brother: one daughter gets 1/2; two or more share 2/3 (an-Nisāʾ 4:11). That two daughters also get 2/3 is what the Prophet ﷺ gave the two daughters of Saʿd b. ar-Rabīʿ (at-Tirmidhī 2092 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
+          "With a brother: half of his part. Without a brother: one daughter gets 1/2; two or more share 2/3 (an-Nisāʾ 4:11). That two daughters also get 2/3 is what the Prophet ﷺ gave the two daughters of Saʿd b. ar-Rabīʿ raḍiya llāhu ʿanhu (at-Tirmidhī 2092 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "1/6 if he left a child, or if he had two or more brothers or sisters; otherwise 1/3 (an-Nisāʾ 4:11).",
           "1/6 if he left a son. If he left only daughters: 1/6, and then what is left. If he left no child: all that is left (an-Nisāʾ 4:11; al-Bukhārī 6732; IslamQA 83065).",
           "From the same father and mother: they get nothing if there is a son or the father. Otherwise one sister gets 1/2, two or more share 2/3, and with a brother they take what is left, a brother twice a sister (an-Nisāʾ 4:176). A sister beside a daughter takes what is left (al-Bukhārī 6734, 6736).",
@@ -91,9 +91,9 @@ const FAMILY=[
         ],
         "pts": [
           "Give the shares to those who own them; what remains goes to the nearest male relative (al-Bukhārī 6732).",
-          "Then what is left goes back to the heirs, each by the size of his share, but not to the husband or wife (scholars’ ruling: reported from ʿUmar, ʿAlī, Ibn Masʿūd and Ibn ʿAbbās — IslamQA 160948, 184914). Others said it goes to the public treasury.",
+          "Then what is left goes back to the heirs, each by the size of his share, but not to the husband or wife (scholars’ ruling: reported from ʿUmar, ʿAlī, Ibn Masʿūd and Ibn ʿAbbās raḍiya llāhu ʿanhum — IslamQA 160948, 184914). Others said it goes to the public treasury.",
           "Then everyone’s part becomes smaller in the same measure (called ʿawl). A husband, a mother and two sisters: 3, 1 and 4 parts of 8 (scholars’ ruling — IslamQA 109214).",
-          "With no child and not two brothers or sisters: first the husband or wife, then the mother gets 1/3 of what remains, and the father the rest. This is ʿUmar’s judgement and the view of most scholars; Ibn ʿAbbās gave her 1/3 of all (IslamQA 169748, 566119)."
+          "With no child and not two brothers or sisters: first the husband or wife, then the mother gets 1/3 of what remains, and the father the rest. This is the judgement of ʿUmar raḍiya llāhu ʿanhu and the view of most scholars; Ibn ʿAbbās raḍiya llāhu ʿanhumā gave her 1/3 of all (IslamQA 169748, 566119)."
         ],
         "ev": [],
         "links": [
@@ -166,9 +166,9 @@ const FAMILY=[
         "pts": [
           "Gently prompt the dying to say “Lā ilāha illā Allāh” (Muslim 916).",
           "Whoever’s last words are “Lā ilāha illā Allāh” enters Paradise (Abū Dāwūd 3116 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
-          "The Prophet ﷺ closed the eyes of Abū Salamah and said that the sight follows the soul (Muslim 920).",
+          "The Prophet ﷺ closed the eyes of Abū Salamah raḍiya llāhu ʿanhu and said that the sight follows the soul (Muslim 920).",
           "Say only good words then, for the angels say āmīn to what you say (Abū Dāwūd 3118 — ṣaḥīḥ).",
-          "When the Prophet ﷺ died he was covered with a cloth; Abū Bakr uncovered his face, kissed him and wept (al-Bukhārī 1241).",
+          "When the Prophet ﷺ died he was covered with a cloth; Abū Bakr raḍiya llāhu ʿanhu uncovered his face, kissed him and wept (al-Bukhārī 1241).",
           "Pay them soon: the believer’s soul is held back by his debt (at-Tirmidhī 1078). See [[First: costs, debts, will|virasat/first]]."
         ],
         "ev": [],
@@ -187,7 +187,7 @@ const FAMILY=[
           "If he cannot be washed", "The martyr and the pilgrim"
         ],
         "pts": [
-          "Men wash a man and women a woman; husband and wife may wash each other (scholars’ ruling). ʿĀʾishah said that only his wives would have washed the Prophet ﷺ, had she known then what she knew later (Ibn Mājah 1464 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
+          "Men wash a man and women a woman; husband and wife may wash each other (scholars’ ruling). ʿĀʾishah raḍiya llāhu ʿanhā said that only his wives would have washed the Prophet ﷺ, had she known then what she knew later (Ibn Mājah 1464 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
           "Keep him covered from the navel to the knee. Clean the private parts with a cloth over the hand, then give him wuḍūʾ, then wash the head and the body (IslamQA 201085).",
           "Begin with the right side and with the parts washed in wuḍūʾ (al-Bukhārī 1255).",
           "Three times, five, or more if needed, with water and lote leaves (sidr), and camphor in the last one (al-Bukhārī 1253).",
@@ -407,7 +407,7 @@ const FAMILY=[
         "pts": [
           "“Give the women their mahr as a gift” (an-Nisāʾ 4:4). It is hers, not her family’s.",
           "“Look for something, even an iron ring” (al-Bukhārī 5087).",
-          "ʿUmar said: do not go to extremes with the mahr; if it were an honour, the Prophet ﷺ would have been the first to do so (Abū Dāwūd 2106 — ḥasan ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
+          "ʿUmar raḍiya llāhu ʿanhu said: do not go to extremes with the mahr; if it were an honour, the Prophet ﷺ would have been the first to do so (Abū Dāwūd 2106 — ḥasan ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
           "Not even if it was a great amount (an-Nisāʾ 4:20–21)."
         ],
         "ev": ["q:nk_4"],
@@ -447,7 +447,7 @@ const FAMILY=[
         "titles": ["Even one sheep", "Simple is fine", "Invite the poor too", "Accept the invitation"],
         "pts": [
           "“Give a walīmah, even with one sheep” (al-Bukhārī 5155).",
-          "For his marriage with Zaynab a simple dish of dates and butter was served, and many people ate (al-Bukhārī 5163).",
+          "For his marriage with Zaynab raḍiya llāhu ʿanhā a simple dish of dates and butter was served, and many people ate (al-Bukhārī 5163).",
           "The worst food is that of a walīmah to which the rich are invited and the poor are not (al-Bukhārī 5177).",
           "Whoever refuses it has disobeyed Allah and His Messenger (al-Bukhārī 5177)."
         ],
@@ -493,8 +493,8 @@ const FAMILY=[
           "Ṭalāq said in anger or as a joke can count (Abū Dāwūd 2194). Go to a scholar first.",
           "Once, when she is pure and he has not touched her since, not during her menses (aṭ-Ṭalāq 65:1; al-Bukhārī 5251).",
           "Ṭalāq with the right to return is twice; then keep her in kindness or let her go well (al-Baqarah 2:229).",
-          "In the time of the Prophet ﷺ, Abū Bakr and the first years of ʿUmar, three at once counted as one; then ʿUmar counted it as three (Muslim 1472). So three at once count as one, and he may take her back in her waiting time ([[the view of the Ahl-e-Hadith|https://en.tohed.com/threads/11490/]]); the four schools of law count three. Go to a scholar before you decide anything.",
-          "She may ask to leave and give back the mahr, as the wife of Thābit b. Qays did (al-Bukhārī 5273).",
+          "In the time of the Prophet ﷺ, Abū Bakr raḍiya llāhu ʿanhu and the first years of ʿUmar raḍiya llāhu ʿanhu, three at once counted as one; then ʿUmar counted it as three (Muslim 1472). So three at once count as one, and he may take her back in her waiting time ([[the view of the Ahl-e-Hadith|https://en.tohed.com/threads/11490/]]); the four schools of law count three. Go to a scholar before you decide anything.",
+          "She may ask to leave and give back the mahr, as the wife of Thābit b. Qays raḍiya llāhu ʿanhu did (al-Bukhārī 5273).",
           "A woman who asks for divorce without a strong reason: the scent of Paradise is forbidden to her (Abū Dāwūd 2226 — ṣaḥīḥ).",
           "Three cycles (al-Baqarah 2:228); if she is pregnant, until the birth (aṭ-Ṭalāq 65:4)."
         ],
@@ -539,9 +539,9 @@ const FAMILY=[
         "titles": ["Be glad, girl or boy", "Taḥnīk", "Adhān in his ear", "Ask protection for him"],
         "pts": [
           "Allah blames those whose face darkens at the news of a girl (an-Naḥl 16:58–59).",
-          "Abū Mūsā brought his newborn son: the Prophet ﷺ rubbed a chewed date in his mouth and asked blessing for him (al-Bukhārī 5467).",
-          "It is not proven. Abū Rāfiʿ said that he saw the Prophet ﷺ say the adhān in the ear of al-Ḥasan (at-Tirmidhī 1514), but the chain is weak: ḍaʿīf per Zubair ʿAlī Zaʾī, and [[al-Albānī, who called it ḥasan in one book, called it weak in another|https://en.tohed.com/threads/13192/]]. The iqāmah in the other ear has no proof at all.",
-          "The Prophet ﷺ asked Allah’s protection for al-Ḥasan and al-Ḥusayn with the words of Ibrāhīm (al-Bukhārī 3371)."
+          "Abū Mūsā raḍiya llāhu ʿanhu brought his newborn son: the Prophet ﷺ rubbed a chewed date in his mouth and asked blessing for him (al-Bukhārī 5467).",
+          "It is not proven. Abū Rāfiʿ raḍiya llāhu ʿanhu said that he saw the Prophet ﷺ say the adhān in the ear of al-Ḥasan raḍiya llāhu ʿanhu (at-Tirmidhī 1514), but the chain is weak: ḍaʿīf per Zubair ʿAlī Zaʾī, and [[al-Albānī, who called it ḥasan in one book, called it weak in another|https://en.tohed.com/threads/13192/]]. The iqāmah in the other ear has no proof at all.",
+          "The Prophet ﷺ asked Allah’s protection for al-Ḥasan and al-Ḥusayn raḍiya llāhu ʿanhumā with the words of Ibrāhīm (al-Bukhārī 3371)."
         ],
         "ev": ["q:nb_49"],
         "links": [
@@ -558,7 +558,7 @@ const FAMILY=[
         "pts": [
           "On the first day (al-Bukhārī 5467) or on the seventh (Abū Dāwūd 2838 — ṣaḥīḥ).",
           "ʿAbdullāh and ʿAbd ar-Raḥmān (Muslim 2132).",
-          "The Prophet ﷺ named the son of Abū Mūsā Ibrāhīm (al-Bukhārī 5467).",
+          "The Prophet ﷺ named the son of Abū Mūsā raḍiya llāhu ʿanhu Ibrāhīm (al-Bukhārī 5467).",
           "The Prophet ﷺ changed ʿĀṣiyah (disobedient) to Jamīlah (beautiful) (Muslim 2139)."
         ],
         "ev": [],
@@ -578,7 +578,7 @@ const FAMILY=[
         "pts": [
           "A sacrifice for the newborn (al-Bukhārī 5472). It is a strong Sunnah, not an obligation (IslamQA 175537).",
           "For a boy two sheep, for a girl one; male or female animals are both fine (at-Tirmidhī 1516 — ṣaḥīḥ per al-Albānī; isnād ḥasan per Zubair ʿAlī Zaʾī).",
-          "The Prophet ﷺ sacrificed one ram each for al-Ḥasan and al-Ḥusayn (Abū Dāwūd 2841 — ṣaḥīḥ); in another report two rams each (an-Nasāʾī 4219 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
+          "The Prophet ﷺ sacrificed one ram each for al-Ḥasan and al-Ḥusayn raḍiya llāhu ʿanhumā (Abū Dāwūd 2841 — ṣaḥīḥ); in another report two rams each (an-Nasāʾī 4219 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "On the seventh day (Abū Dāwūd 2838 — ṣaḥīḥ). The day of birth counts: born on Saturday, the seventh day is Friday (IslamQA 171377).",
           "The hadith of the fourteenth and twenty-first day is weak. The Sunnah is the seventh day; done later it is a making up ([[Shaykh Fārūq Rafīʿ|https://en.tohed.com/threads/13744/]]). Others say: only the seventh ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/300/]]).",
           "Eat from it, give some away, or cook it and share it with family, neighbours and the poor (scholars’ ruling — IslamQA 32554)."
@@ -596,7 +596,7 @@ const FAMILY=[
         "titles": ["All three on one day", "Silver for his hair", "A girl’s head", "Circumcision"],
         "pts": [
           "The sacrifice is made, his head is shaved and he is named (Abū Dāwūd 2838 — ṣaḥīḥ).",
-          "The Prophet ﷺ told Fāṭimah to give the weight of the hair in silver as charity (at-Tirmidhī 1519). Scholars differ on the chain: ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī.",
+          "The Prophet ﷺ told Fāṭimah raḍiya llāhu ʿanhā to give the weight of the hair in silver as charity (at-Tirmidhī 1519). Scholars differ on the chain: ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī.",
           "A girl’s head is shaved on the seventh day too, like a boy’s ([[Shaykh Khiḍr Ḥayāt|https://en.tohed.com/threads/5506/]]). Others say: only a boy’s (IslamQA 59869).",
           "It is part of the fiṭrah (al-Bukhārī 5889). It has no fixed day: before the seventh or later, as is good for the child (IslamQA 1165)."
         ],

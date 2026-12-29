@@ -628,6 +628,11 @@ body:has(.rlbar) #floatP{bottom:calc(var(--rb) + 2px)}body:has(.rlbar) .rbpill{b
 .ihp .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ihp .row2>*{margin:0;box-sizing:border-box;width:100%}
 /* List view: the title of the card stands above its text, or the text is hard to follow (owner, 2026-12-27) */
 .ptt{display:block;color:var(--ink)}
+/* the story of a chapter; its small numbers open the points */
+.gdst{margin:0 4px 12px}.gdst p{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
+.gdsw{white-space:nowrap}.gdsn{display:inline-block;min-width:22px;margin:0 1px 0 3px;padding:0 5px;border-radius:9px;background:var(--tint);color:var(--acc);font-size:12px;line-height:20px;text-align:center;text-decoration:none;vertical-align:2px}
+.gdnx{display:block;margin:0 4px 18px;font-weight:600;color:var(--acc);text-decoration:none}
+.gdnum{list-style:decimal}
 /* NAMAZ: times, the steps of the prayer, attendance, reminders, counters. Lists of rows sit in a .lkbox */
 .nznow{margin-top:0;align-items:flex-end}.nznow b{font-size:28px;font-weight:700}.nznow .nzcd{font-size:23px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nztab,.nzadj{list-style:none;margin:0 0 12px;padding:0}.nztab li,.nzadj li{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 16px;border-bottom:1px solid var(--line)}:is(.nztab,.nzadj) li:last-child{border-bottom:0}:is(.nztab,.nzadj) li>span:first-child{flex:1;min-width:0}:is(.nztab,.nzadj) b{font-weight:600;font-size:17px}:is(.nztab,.nzadj) small{display:block;font-size:14px;line-height:1.4;color:var(--mute)}

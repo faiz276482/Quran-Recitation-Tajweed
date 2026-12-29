@@ -3,14 +3,20 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.4.0",d:"2026-12-29",pr:57,t:"📖 al-Adab al-Mufrad, and a look-up for al-Albānī's books",up:{"#hadith":["#hadith-adab","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
+ {v:"15.4.0",d:"2026-12-30",pr:57,t:"📖 al-Adab al-Mufrad, and a look-up for al-Albānī's books",up:{"#hadith":["#hadith-adab","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
-  "It is in Arabic only, without vowel marks, because no translation of it is free to copy. Each card links to pages with an English and an Urdu translation. It is not read aloud, and Practise is left out.",
+  "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
   "Find a hadith in it by Arabic words, on the book's own page. Search all books does not have it yet.",
   "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
   "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "These three are look-ups, not books in the app: their text is protected, so nothing of it is saved, they need internet, and Dorar may not have every hadith."]},
+ {v:"15.3.0",d:"2026-12-29",pr:56,t:"🌙 The life of the Prophet ﷺ, and Islamic medicine",up:{"#dua-s-guides":["#dua-s-seerah","#dua-s-medicine"]},i:[
+  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. The battles each have their own chapter, with an overview first. Every chapter opens with its story, and small numbers in it lead to the points with their sources.",
+  "New guide in All Islamic guides: Islamic medicine. Healing is from Allah, seeking treatment, patience, visiting the sick, honey, black seed, cupping, Zamzam, fever, epidemics, ruqyah, the evil eye and more, in 19 chapters.",
+  "In both, every hadith is ṣaḥīḥ or ḥasan: al-Bukhārī, Muslim, the four Sunan and other books such as the Musnad of Aḥmad. Tap the reference to read it. The last chapter names well-known stories and sayings that are weak or false.",
+  "In Islamic medicine, points marked ⚠️ say who can be harmed by a remedy, such as honey for a baby under one year, with the medical page they come from. The guide does not replace a doctor.",
+  "All guides, How to pray, the Zakat rules and the duʿāʾ notes now say raḍiya llāhu ʿanhu, or its right form, after a Companion's name."]},
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
   "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, speed (the natural Arabic voice too, at the same pitch) and the 🌙 sleep timer, which stops at the end of the duʿāʾ, hadith or āyah being read. Your phone's lock screen shows it too.",
   "Practise: “Listen first” now marks each word on the practise screen in green while it is read, with the player on top. The same for hadith.",

@@ -2,7 +2,7 @@
 function dSettings(){const el=csOpen("Settings",csBox("Duʿāʾ are read by",csVoice(["ar","ur","en"]),`<label class="csr"><span>Use the real recording when there is one</span><input type="checkbox" data-csu${store.get("tts-userec")!==false?" checked":""}></label>`)+csBox("Āyāt are read by",csQari())+`<p class="lklab">Counting</p>`+cntRow());
   csBindAudio(el)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dset]");if(b){e.preventDefault();dSettings()}});
-function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk),card={id:""};   /* the gear of every hadith page */
+function hSettings(btn){const bk=(location.hash.match(/^#hadith-([a-z]+)/)||[])[1],ur=!HBOOKS[bk]||HB_URDU.has(bk)||!!HB_OWN[bk],card={id:""};   /* the gear of every hadith page */
   const el=csOpen("Hadith settings",
    csBox("Text size",fsRow("ha","Arabic"),fsRow("ht","English and Urdu"))+csBox("Show",`<label class="csr"><span>Show English translation</span><input type="checkbox" data-hst="en"${HTR.en?" checked":""}></label><label class="csr"><span>Show Urdu translation <span lang="ur">(اردو)</span></span><input type="checkbox" data-hst="ur"${HTR.ur?" checked":""}></label>${ur?"":`<p class="small">This book has no Urdu.</p>`}`)+csBox("Grades",`<div class="csr"><span>Whose grade stands first?<small>All grades stay under the hadith</small></span><select data-csg="g" aria-label="Scholar for the darjah tag">${["Al-Albani","Zubair Ali Zai","Shuaib Al Arnaut"].map(x=>`<option value="${x}"${x===HGRADER?" selected":""}>${HG_NAME[x]}</option>`).join("")}</select></div>`)+csBox("Listening",csVoice(["ar"].concat(HTR.en?["en"]:[],HTR.ur&&ur?["ur"]:[]))));
   csBindAudio(el);fsBind(el);

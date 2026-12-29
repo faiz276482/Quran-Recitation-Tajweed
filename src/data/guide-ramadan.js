@@ -8,15 +8,15 @@ const RAMADAN={
     {
       "pts": [
         "Do not fast the “day of doubt” or a day or two before Ramaḍān as a precaution — unless it is a fast you regularly keep (al-Bukhārī 1914).",
-        "Scholars differ on following a sighting from another country; following your own country’s Muslims keeps the community together — Ibn ʿAbbās followed his own city’s sighting and said “this is what the Messenger of Allah ﷺ commanded us” (Muslim 1087).",
+        "Scholars differ on following a sighting from another country; following your own country’s Muslims keeps the community together — Ibn ʿAbbās raḍiya llāhu ʿanhumā followed his own city’s sighting and said “this is what the Messenger of Allah ﷺ commanded us” (Muslim 1087).",
         "Late news — Ramaḍān: if you did not know the month had begun (you didn’t see the moon, the news reached you late) and you only learn during the day that others started fasting: stop eating and drinking at once and abstain for the rest of the day out of respect for Ramaḍān — even if you had already eaten. That day does not count, because you had no intention from the night; make it up after ʿĪd. The Prophet ﷺ ordered the same abstaining when the news of ʿĀshūrāʾ came during the day (al-Bukhārī 2007).",
         "Late news — ʿĪd: if, on the day after the 29th fast, trustworthy witnesses report that the Shawwāl moon was seen the night before, the fast must be broken at once — fasting on ʿĪd is forbidden (al-Bukhārī 1990). The Prophet ﷺ ordered the people to break their fast, and to go out for the ʿĪd prayer the next morning (Abū Dāwūd 1157 — ṣaḥīḥ).",
         "Watch for the Shawwāl moon on the evening of your 29th fast. If it is seen, the next day is ʿĪd and the month was 29 days; if not, fast a 30th day. If the sighting is only announced during that 30th day, break the fast at once (as above) (al-Bukhārī 1907, 1909).",
         "Witnesses: for the start of Ramaḍān one upright adult Muslim is enough; to end Ramaḍān (the Shawwāl crescent) two are needed — the view of the majority of scholars (Shaykh Madanī, dars 2 (17:27, 19:09)).",
-        "Which country’s moon: the Shaykh prefers that each region follows its own sighting (scholars differ), from the report of Kurayb and Ibn ʿAbbās (Muslim 1087, above) and the distances in the Companions’ time (Shaykh Madanī, dars 2 (20:07, 21:15, 26:14)).",
+        "Which country’s moon: the Shaykh prefers that each region follows its own sighting (scholars differ), from the report of Kurayb and Ibn ʿAbbās raḍiya llāhu ʿanhumā (Muslim 1087, above) and the distances in the Companions’ time (Shaykh Madanī, dars 2 (20:07, 21:15, 26:14)).",
         "Tools: looking through binoculars or a telescope from the ground still counts as seeing the moon; a satellite picture does not (Ibn ʿUthaymīn), and astronomers’ calculation cannot replace sighting (scholars’ ruling; Shaykh Madanī, dars 2 (30:38, 32:03, 33:02)).",
         "Cloud on the 29th of Shaʿbān: complete thirty days. Do not fast the 30th “as a precaution” (the day of doubt) (Shaykh Madanī, dars 2 (12:03, 12:51)).",
-        "A crescent seen only in the daytime counts for nothing — do not break the fast or call ʿĪd, however big it looks, until it is seen at night. This follows ʿUmar’s letter and Ibn ʿUmar’s practice (Companions’ practice; Shaykh Madanī, dars 2 (40:25, 43:12, 45:09)).",
+        "A crescent seen only in the daytime counts for nothing — do not break the fast or call ʿĪd, however big it looks, until it is seen at night. This follows the letter of ʿUmar and the practice of Ibn ʿUmar raḍiya llāhu ʿanhumā (Companions’ practice; Shaykh Madanī, dars 2 (40:25, 43:12, 45:09)).",
         "Late ʿĪd news — if it reaches you before zawāl (the sun passing its peak): break the fast and pray ʿĪd that day; after zawāl: break the fast and pray ʿĪd the next morning, as in Abū Dāwūd 1157 above (Shaykh Madanī, dars 2 (36:45, 37:52))."
       ],
       "steps": [
@@ -113,7 +113,7 @@ const RAMADAN={
         "BREAKS (make up the day): eating or drinking deliberately — including smoking and nutritional drips or injections; deliberate vomiting (at-Tirmidhī 720 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī); deliberate ejaculation; menstruation or post-natal bleeding, even if it starts just before sunset.",
         "BREAKS + KAFFĀRAH: marital relations during the fasting day — make up the day and expiate: free a slave, else fast two consecutive months, else feed sixty poor people (al-Bukhārī 1936).",
         "DOES NOT BREAK: eating or drinking by forgetting — complete your fast (al-Bukhārī 1933); vomiting that overcomes you; waking up in janābah or a wet dream — bathe and fast (al-Bukhārī 1926); swallowing your own saliva.",
-        "ALSO FINE: siwāk and brushing without swallowing; bath, wuḍūʾ and rinsing the mouth (without exaggerating); tasting food on the tip of the tongue without swallowing — when needed (Ibn ʿAbbās, in al-Bukhārī’s Book of Fasting, mu‘allaq; Standing Committee 10/332 — IslamQA 49658); blood tests; non-nutritional injections; eye or ear drops (Islamic Fiqh Council — IslamQA 2299) (scholars differ on nose drops — avoid swallowing).",
+        "ALSO FINE: siwāk and brushing without swallowing; bath, wuḍūʾ and rinsing the mouth (without exaggerating); tasting food on the tip of the tongue without swallowing — when needed (Ibn ʿAbbās raḍiya llāhu ʿanhumā, in al-Bukhārī’s Book of Fasting, mu‘allaq; Standing Committee 10/332 — IslamQA 49658); blood tests; non-nutritional injections; eye or ear drops (Islamic Fiqh Council — IslamQA 2299) (scholars differ on nose drops — avoid swallowing).",
         "If you ate thinking it was still night or the sun had set, and then learnt otherwise — scholars differ; many say complete the fast and make it up to be safe.",
         "Deliberate eating or drinking voids the fast: repent, keep abstaining until sunset and make up the day. The Shaykh says there is no kaffārah for it (some scholars differ — [[see Qaḍāʾ, kaffārah and fidyah|ramguide/kaffarah]]) (Shaykh Madanī, dars 4 (20:07)).",
         "Does NOT break it: swallowing your own saliva, smelling perfume, an asthma inhaler, oxygen, eye and ear drops, surma, a blood test, pouring water on the head or bathing, spontaneous vomiting, a wet dream, madhy (it breaks wuḍūʾ only), and eating by forgetting (Shaykh Madanī, dars 4 (21:13, 23:06, 24:05, 26:27, 28:10, 33:04, 33:57)).",
@@ -136,7 +136,7 @@ const RAMADAN={
         "Other expiations in the Qurʾān that name these same options: a broken oath — feed ten poor people, clothe them or free a slave; if unable, fast three days (al-Māʾidah 5:89). Ẓihār — free a slave, else fast two consecutive months, else feed sixty (al-Mujādilah 58:3–4). Killing someone by mistake — free a believing slave, else fast two consecutive months, plus blood money to the family (an-Nisāʾ 4:92).",
         "Illness: a temporary one — qaḍāʾ only; a chronic one — fidyah. After paying fidyah, if you recover, nothing more is owed (Ibn ʿUthaymīn) (Shaykh Madanī, dars 3 (51:08, 53:08, 54:33)).",
         "Fidyah is food, not cash; it may be paid all at once and need not be in Ramaḍān; the poor person need not be fasting, and it is not given to a non-Muslim, by analogy with zakāh (Shaykh Madanī, dars 3 (59:37, 60:51); dars 4 (00:50)).",
-        "If the next Ramaḍān arrives before you made up the old days: fast the new Ramaḍān first, then make up. Delay with a valid excuse — qaḍāʾ only; delay without one — qaḍāʾ and feeding a poor person for each day (Abū Hurayrah’s ruling — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).",
+        "If the next Ramaḍān arrives before you made up the old days: fast the new Ramaḍān first, then make up. Delay with a valid excuse — qaḍāʾ only; delay without one — qaḍāʾ and feeding a poor person for each day (the ruling of Abū Hurayrah raḍiya llāhu ʿanhu — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).",
         "A person who died owing fasts — three cases: (1) the excuse had ended but he did not make up — his guardian fasts for him; (2) the excuse never ended — nothing is due; (3) fidyah was due and unpaid — the heirs pay it, they do not fast (Shaykh Madanī, dars 4 (15:45))."
       ],
       "steps": [
@@ -146,7 +146,7 @@ const RAMADAN={
         "Marital relations during a Ramaḍān day: make up the day and pay kaffārah, in this order (al-Bukhārī 1936): (1) free a slave; if not possible — and today it is not — (2) fast two consecutive months (60 days in a row; a break for menses, illness or travel does not cut the sequence, but missing a day without excuse restarts it); if you truly cannot, (3) feed sixty poor people. The wife owes the same if she agreed willingly; if forced, she owes nothing.",
         "Fidyah — feeding instead of fasting: for the elderly who cannot fast and the chronically ill with no hope of cure — feed one poor person for each day missed, with no make-up (al-Bukhārī 4505). It can be given each day or all together at the end of the month (Ibn Bāz 15/203 — IslamQA 49944, 231840). If Allah heals you after you paid it, even years later, those days are not made up (Ibn Bāz — IslamQA 106496).",
         "How much fidyah: a meal for one poor person per day, or about half a ṣāʿ (roughly 1.25–1.5 kg) of the staple food — rice, wheat, dates. Scholars differ on paying cash; food follows the āyah (al-Baqarah 2:184) (Standing Committee 10/198 — IslamQA 93243, 66886).",
-        "Delayed your qaḍāʾ until the next Ramaḍān without an excuse: make it up and feed one poor person for each day (Abū Hurayrah’s ruling — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).",
+        "Delayed your qaḍāʾ until the next Ramaḍān without an excuse: make it up and feed one poor person for each day (the ruling of Abū Hurayrah raḍiya llāhu ʿanhu — Companions’ practice) (Shaykh Madanī, dars 4 (12:30)).",
         "A sick person who could have made up but died before doing so: the heir may fast on his behalf (al-Bukhārī 1952); feeding for each day instead is also accepted (IslamQA 81030, 130647)."
       ],
       "links": [],
@@ -203,7 +203,7 @@ const RAMADAN={
         "Illness where fasting is dangerous (a trustworthy doctor says so — e.g. uncontrolled diabetes, kidney disease, needing tablets or insulin during the day): you must not fast; make up later if you recover (al-Baqarah 2:195) (IslamQA 11107, 506809).",
         "Chronic or incurable illness, and old age, where you will never be able to make up: pay fidyah — feed one poor person for each day (al-Bukhārī 4505).",
         "Medicines: anything swallowed or taken as nourishment breaks the fast; non-nutritional injections, blood tests, eye drops and inhalers for asthma are judged not to break it by many scholars (Islamic Fiqh Council — IslamQA 2299; inhalers: Ibn Bāz, Ibn ʿUthaymīn — IslamQA 37650, 124204).",
-        "Pregnant or nursing woman who fears for herself or the child: Allah has lifted fasting from her (an-Nasāʾī 2275 — ḥasan). She breaks and makes up later; Ibn ʿAbbās held she feeds a poor person per day instead — scholars differ, so ask a scholar for your case.",
+        "Pregnant or nursing woman who fears for herself or the child: Allah has lifted fasting from her (an-Nasāʾī 2275 — ḥasan). She breaks and makes up later; Ibn ʿAbbās raḍiya llāhu ʿanhumā held she feeds a poor person per day instead — scholars differ, so ask a scholar for your case.",
         "The traveller: may fast or break the fast and make up later; choose what is easier (al-Bukhārī 1943).",
         "Children: not obliged, but the Companions trained their children to fast before maturity (al-Bukhārī 1960).",
         "Who must fast: every sane, adult Muslim who is able and not travelling (al-Baqarah 2:183, 2:185). Denying that fasting is obligatory is kufr; neglecting it is a major sin (Shaykh Madanī, dars 3 (20:48, 22:18, 24:57)).",
@@ -212,8 +212,8 @@ const RAMADAN={
         "The traveller may break and make up later, on three conditions: (1) a journey of about 80 km or more, and he may break only after leaving the boundary of his city, not while packing or leaving home; (2) the journey is not a sin; (3) it is not made only to avoid the fast. Fast or not — do what is easier. People always on the road (drivers, pilots, sailors) may break (Shaykh Madanī, dars 4 (04:59, 07:09, 07:46, 08:28)).",
         "A traveller who did not fast and reaches home before sunset may keep eating that day; one who was fasting may not break it once he is home (Shaykh Madanī, dars 4 (08:46)).",
         "The very old who cannot fast: feed a poor person for each day, with no make-up (Shaykh Madanī, dars 4 (09:46)).",
-        "Pregnant and nursing women: scholars differ between qaḍāʾ and fidyah. The Shaykh prefers fidyah without qaḍāʾ if she cannot fast, from reports of Ibn ʿAbbās; ask a scholar about your own case (Shaykh Madanī, dars 4 (11:17)).",
-        "If you recover during the day after eating under an excuse, you may keep eating, discreetly (Ibn Masʿūd — Companions’ practice) (Shaykh Madanī, dars 3 (55:31))."
+        "Pregnant and nursing women: scholars differ between qaḍāʾ and fidyah. The Shaykh prefers fidyah without qaḍāʾ if she cannot fast, from reports of Ibn ʿAbbās raḍiya llāhu ʿanhumā; ask a scholar about your own case (Shaykh Madanī, dars 4 (11:17)).",
+        "If you recover during the day after eating under an excuse, you may keep eating, discreetly (Ibn Masʿūd raḍiya llāhu ʿanhu — Companions’ practice) (Shaykh Madanī, dars 3 (55:31))."
       ],
       "steps": [],
       "links": [],
@@ -226,13 +226,13 @@ const RAMADAN={
     },
     {
       "pts": [
-        "Tarāwīḥ: eleven rakʿahs as ʿĀʾishah described (al-Bukhārī 1147); praying it with faith forgives past sins (al-Bukhārī 2009).",
+        "Tarāwīḥ: eleven rakʿahs as ʿĀʾishah raḍiya llāhu ʿanhā described (al-Bukhārī 1147); praying it with faith forgives past sins (al-Bukhārī 2009).",
         "Recite and study the Qurʾān; be most generous in Ramaḍān (al-Bukhārī 6).",
         "ʿUmrah in Ramaḍān equals a Ḥajj in reward (al-Bukhārī 1782) — though it does not replace the obligatory Ḥajj.",
-        "Tarāwīḥ is Sunnah muʾakkadah, not obligatory (an-Nawawī reports agreement). The Shaykh holds eleven rakʿahs (eight and three witr), as in al-Bukhārī 1147 above, and says ʿUmar told Ubayy ibn Kaʿb and Tamīm ad-Dārī to lead eleven (Muwaṭṭaʾ Mālik; al-Albānī, Ṣalāt at-Tarāwīḥ). Scholars differ on the number (Shaykh Madanī, dars 4 (36:12, 36:49, 39:24)).",
+        "Tarāwīḥ is Sunnah muʾakkadah, not obligatory (an-Nawawī reports agreement). The Shaykh holds eleven rakʿahs (eight and three witr), as in al-Bukhārī 1147 above, and says ʿUmar raḍiya llāhu ʿanhu told Ubayy ibn Kaʿb and Tamīm ad-Dārī raḍiya llāhu ʿanhumā to lead eleven (Muwaṭṭaʾ Mālik; al-Albānī, Ṣalāt at-Tarāwīḥ). Scholars differ on the number (Shaykh Madanī, dars 4 (36:12, 36:49, 39:24)).",
         "Pray it with the imam to the end: whoever stands with the imam until he finishes has a whole night’s qiyām written for him (at-Tirmidhī 806 — ṣaḥīḥ per al-Albānī and Aḥmad Shākir; Abū Dāwūd 1375 — ṣaḥīḥ per al-Albānī; isnād ṣaḥīḥ per Zubair ʿAlī Zaʾī) (Shaykh Madanī, dars 1 (54:25)).",
-        "Tarāwīḥ right after ʿIshāʾ keeps the congregation together (ʿUmar’s practice), though the last part of the night is better for qiyām. Completing the Qurʾān is better but not obligatory; do not rush past understanding (Shaykh Madanī, dars 1 (47:48, 49:48)).",
-        "Joining the imam’s tarāwīḥ while you still owe ʿIshāʾ: pray with the intention of ʿIshāʾ, then complete your rakʿahs after his salām (Muʿādh ibn Jabal’s practice) (Shaykh Madanī, dars 4 (65:15)).",
+        "Tarāwīḥ right after ʿIshāʾ keeps the congregation together (the practice of ʿUmar raḍiya llāhu ʿanhu), though the last part of the night is better for qiyām. Completing the Qurʾān is better but not obligatory; do not rush past understanding (Shaykh Madanī, dars 1 (47:48, 49:48)).",
+        "Joining the imam’s tarāwīḥ while you still owe ʿIshāʾ: pray with the intention of ʿIshāʾ, then complete your rakʿahs after his salām (the practice of Muʿādh ibn Jabal raḍiya llāhu ʿanhu) (Shaykh Madanī, dars 4 (65:15)).",
         "Witr is not obligatory; if you slept through it, the Shaykh says to pray after sunrise in an even number (Shaykh Madanī, dars 2 (50:32, 51:13))."
       ],
       "steps": [],
@@ -248,7 +248,7 @@ const RAMADAN={
     },
     {
       "pts": [
-        "That hadith (narrated by Ibn Khuzaymah from Salmān) is graded weak / munkar by the scholars of hadith, including al-Albānī. It is not in the six books (al-Albānī, Silsilat al-Aḥādīth aḍ-Ḍaʿīfah — not in this app’s data).",
+        "That hadith (narrated by Ibn Khuzaymah from Salmān raḍiya llāhu ʿanhu) is graded weak / munkar by the scholars of hadith, including al-Albānī. It is not in the six books (al-Albānī, Silsilat al-Aḥādīth aḍ-Ḍaʿīfah — not in this app’s data).",
         "The whole month is mercy, forgiveness and release from the Fire — every night Allah frees people from the Fire (at-Tirmidhī 682; al-Bukhārī 1899).",
         "No special duʿāʾ is fixed for the first, second or third ten. Make any authentic duʿāʾ in any part of the month (IslamQA 220647).",
         "What the Sunnah does single out is the last ten nights ([[The last ten nights|ramguide/last10]]) (Muslim 1175; al-Bukhārī 2024)."
@@ -265,7 +265,7 @@ const RAMADAN={
     {
       "pts": [
         "Iʿtikāf: ten days is the Sunnah but a day or part of a day is allowed; it begins as the 20th ends (enter before Maghrib on the night of the 21st). Fasting is not a condition (Shaykh Madanī, dars 4 (42:50)).",
-        "It must be in a masjid, women too — the Prophet’s ﷺ wives did it in the masjid, not at home (al-Baqarah 2:187). Leave only for urgent need; intercourse voids it (Ibn ʿAbbās) (Shaykh Madanī, dars 4 (44:05, 45:05, 46:05))."
+        "It must be in a masjid, women too — the Prophet’s ﷺ wives did it in the masjid, not at home (al-Baqarah 2:187). Leave only for urgent need; intercourse voids it (Ibn ʿAbbās raḍiya llāhu ʿanhumā) (Shaykh Madanī, dars 4 (44:05, 45:05, 46:05))."
       ],
       "steps": [
         "Strive more than at any other time: the Prophet ﷺ tightened his waist-wrapper, stayed up the night and woke his family (al-Bukhārī 2024; Muslim 1175).",
@@ -312,7 +312,7 @@ const RAMADAN={
       "steps": [
         "Pay Zakāt al-Fiṭr before you go out to the prayer — a day or two before ʿĪd is allowed (al-Bukhārī 1503, 1511).",
         "Takbīr from the sighting of the moon until the prayer — men aloud, women quietly. The Companions said: “Allāhu akbar, Allāhu akbar, lā ilāha illā Allāh, wa Allāhu akbar, Allāhu akbar, wa lillāhi l-ḥamd.” (al-Baqarah 2:185) — the wording is from the Companions (Companions’ practice), not in this app’s hadith data",
-        "Bathe, wear your best clothes (al-Bukhārī 948), men use perfume (Ibn ʿUmar’s practice, al-Firyābī p. 83 — IslamQA 148039) — the bath is from Ibn ʿUmar (Companions’ practice).",
+        "Bathe, wear your best clothes (al-Bukhārī 948), men use perfume (the practice of Ibn ʿUmar raḍiya llāhu ʿanhumā, al-Firyābī p. 83 — IslamQA 148039) — the bath is from him too (Companions’ practice).",
         "Eat an odd number of dates before going out (al-Bukhārī 953).",
         "Go to the open prayer ground; women and girls attend too. Pray the two rakʿahs with 7 and 5 takbīrs, then listen to the khuṭbah (al-Bukhārī 956, 974; Abū Dāwūd 1151).",
         "Return by a different route (al-Bukhārī 986). The Companions greeted each other: “Taqabbala Allāhu minnā wa minkum.”",

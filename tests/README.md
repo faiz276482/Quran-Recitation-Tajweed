@@ -44,7 +44,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t158`: Read along in the Quran shows the tajweed colours, on the same words as the memory check; Live stays plain; results keep the colours; every āyah of the Qurʾān is cut into the same words
 - `t159`: Namaz and Zakat among All Islamic guides: opened directly, ← back there, a share button on that tab only, the Cards / List switch clear of the line above it
 - `t161`: look-up in al-Albānī’s three books on Dorar (stubbed): one book only, his words, more results, offline, no answer, nothing stored
-- `t160`: al-Adab al-Mufrad: listed, loaded only when opened, grades with his own words, second reports, word search, share, bookmark, citations that open it
+- `t160`: al-Adab al-Mufrad: listed, 🤖 English and Urdu behind a tap with notes, loaded only when opened, grades with his own words, second reports, word search, share, bookmark, citations that open it
 - `t156`: practise, From memory: the next word stays hidden until it is heard or Hint is tapped (its dashed line stays sharp), Hint before Recite too, Read along unchanged; light and dark
 - `t155`: what is read stays in sight inside a card that scrolls by itself (al-Baqarah 285–286, the Quls, a long hadith, the practise page), cards and list
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.
