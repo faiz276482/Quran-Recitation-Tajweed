@@ -74,6 +74,7 @@ async function renderHadith(){arPrewarm();
   if(location.hash==="#hadith-search"){if(!H_KEEP)scrollTo(0,0);++hTok;
     B.innerHTML=`${lkHead("Search hadith",{s:"By its meaning, in all books",b:"#hadith",bt:"the hadith library",x:GR})}${hssHTML()}`;
     return hssMount()}
+  const al=location.hash.slice(8);if(Object.hasOwn(ALB,al)){++hTok;if(!H_KEEP)scrollTo(0,0);renderAlb(al,B,GR);return}
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
@@ -81,6 +82,7 @@ async function renderHadith(){arPrewarm();
   if(!b){B.innerHTML=`${HH}${HT(0)}
     ${hssLinkHTML()}
     ${(BK=>`<p class="lklab">The six books</p><ul class="list">${BK.slice(0,6).map(bl).join("")}</ul><p class="lklab">More</p><ul class="list">${BK.slice(6).map(bl).join("")}</ul>`)(Object.keys(HBOOKS))}
+    ${albRows()}
     ${lkFold({e:"🔎",t:"Check any hadith on Dorar",s:"Paste Arabic words, see the scholars’ verdicts",cls:"drsearch"},dorarBox("",true))}
     <p class="small">Languages and whose grade to show are under the gear. Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī, and al-Adab al-Mufrad by al-Albānī. Open “All gradings” on any hadith to compare.</p>${H_CREDIT}`;return}
   const bk=HBOOKS[b];

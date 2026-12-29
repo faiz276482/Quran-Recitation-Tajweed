@@ -1237,10 +1237,10 @@ function hDarjah(b,n,gr,sx){
 /* Dorar (al-Durar as-Saniyyah) — official hadith-encyclopedia API, called by JSONP from the reader's own browser.
    Its HTML result is parsed with DOMParser and only textContent is used (nothing from it is injected as HTML). */
 const DORAR_SALAFI=["الألباني","ابن باز","ابن عثيمين","مقبل","الوادعي","أحمد شاكر","ابن تيمية","ابن القيم","الذهبي","ابن حجر","ابن كثير"];
-function dorarJSONP(q){return new Promise((ok,no)=>{const cb="__dorar"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script");
+function dorarJSONP(q,x=""){return new Promise((ok,no)=>{const cb="__dorar"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script");
   let got=false;const done=()=>{delete window[cb];sc.remove();clearTimeout(t)};const t=setTimeout(()=>{done();no(new Error("timeout"))},15000);
   window[cb]=d=>{got=true;done();ok(d)};sc.onerror=()=>{done();no(new Error("blocked"))};sc.onload=()=>setTimeout(()=>{if(!got){done();no(new Error("not-jsonp"))}},50);
-  sc.src="https://dorar.net/dorar_api.json?skey="+encodeURIComponent(q)+"&callback="+cb;document.head.appendChild(sc)})}
+  sc.src="https://dorar.net/dorar_api.json?skey="+encodeURIComponent(q)+x+"&callback="+cb;document.head.appendChild(sc)})}
 function dorarParse(d){const html=d&&d.ahadith&&(d.ahadith.result||d.ahadith);if(typeof html!=="string")return [];
   const tx=document.createElement("textarea");tx.innerHTML=html;const doc=new DOMParser().parseFromString(tx.value,"text/html");
   return [...doc.querySelectorAll(".hadith-info")].map(info=>{const h=info.previousElementSibling,f={};
@@ -1276,11 +1276,12 @@ function dorarRender(list,only){const L=only?list.filter(x=>DORAR_SALAFI.some(n=
     <p class="drmeta" dir="rtl" lang="ar">المحدث: <b>${escH(x.mohdith)}</b> · المصدر: ${escH(x.book)}${x.num?" · "+escH(x.num):""}${x.rawi?" · الراوي: "+escH(x.rawi):""}</p>
     <p class="drg">${gLinks(x.text)}</p></div>`).join("")}
 let DORAR_LOG=[];
-async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
+/* x = more of the API's own parameters, e.g. &s[]=531 (one book) */
+async function dorarGet(q,x=""){DORAR_LOG=[];const k=encodeURIComponent(q)+x;
   const tryJSON=async(name,url)=>{try{const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok){DORAR_LOG.push(name+": HTTP "+r.status);return null}
     const t=await r.text();try{const d=JSON.parse(t);if(d&&d.ahadith)return d;DORAR_LOG.push(name+": unexpected reply")}catch(e){DORAR_LOG.push(name+": not JSON ("+t.slice(0,40).replace(/</g,"‹")+")")}}catch(e){DORAR_LOG.push(name+": "+(e.message||"failed"))}return null};
   return (await tryJSON("relay","/api/dorar?skey="+k))||(await tryJSON("direct","https://dorar.net/dorar_api.json?skey="+k))
-    ||dorarJSONP(q).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
+    ||dorarJSONP(q,x).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
   out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
@@ -1289,6 +1290,47 @@ function dorarBox(q,editable){return `<div class="drbox"><p class="small">Search
   <textarea class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to search"${editable?' placeholder="اكتب كلمات من الحديث"':""}>${escH(q)}</textarea><button type="button" class="lkgo lkfull drGo">${icn("search",18)} Search Dorar</button>
   <div class="lkbox cset"><label class="csr"><span>Only the scholars we follow<small>al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir, and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</small></span><input type="checkbox" class="lksw drOnly"></label></div>
   <div class="drOut"></div></div>`}
+/* 🔎 al-Albānī's own books (Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ, aṣ-Ṣaḥīḥah): LOOK-UP ONLY (owner, 2026-12-29). Their texts are rights-reserved, so the app
+   holds nothing of them. Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
+   st=w (every word), and what comes back is shown once and never stored (the service worker leaves /api/ alone). Dorar must stay named and linked beside
+   the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t161 */
+const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
+ jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
+ sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};
+const albU=(A,n)=>["en.",""].map(x=>`https://${x}tohed.com/hadith/${A.p}/${n?n+"/":""}`),
+ albTr=(A,n)=>{const [e,u]=albU(A,n);return `<a href="${e}" target="_blank" rel="noopener">English ↗</a> · <a href="${u}" target="_blank" rel="noopener" lang="ur">اردو ↗</a>`};
+const albRows=()=>`<p class="lklab">al-Albānī’s books, look-up only</p><ul class="list">${Object.entries(ALB).map(([k,A])=>`<li class="on"><a href="#hadith-${k}"><span class="badge">🔎</span><span class="nm"><b>${A.t}</b><span>Not in the app: searched live on Dorar</span></span></a></li>`).join("")}</ul>`;
+/* “5/70” in aṣ-Ṣaḥīḥah = volume / page */
+const albNo=(A,n)=>/^\d+$/.test(n)?`No. ${n}`:/^\d+\/\d+$/.test(n)?`Volume ${n.replace("/",", page ")}`:escH(n);
+/* his words decide the colour; “it has a strong supporting report” is not a grade of this one */
+const albCat=g=>/شاهد/.test(g)?"no":arCat(g);
+const albCard=(A,x)=>`<div class="drr"><p class="drtx" dir="rtl" lang="ar">${escH(x.text)}</p><p class="dj"><span class="djt dj-${albCat(x.grade)}" dir="rtl" lang="ar">${escH(x.grade)}</span></p>
+  <p class="small"><b>${albNo(A,x.num)}</b>${x.rawi?` · narrator: <bdi lang="ar">${escH(x.rawi)}</bdi>`:""}</p>${A.n&&/^\d+$/.test(x.num)?`<p class="drg">With a translation, on tohed.com: ${albTr(A,x.num)}</p>`:""}</div>`;
+const ALBQ={};   /* the words typed in this visit, so they stand there again after ← */
+let albTok=0;
+function renderAlb(k,B,GR){const A=ALB[k];albTok++;
+  B.innerHTML=`${lkHead(A.t,{b:"#hadith",bt:"the hadith library",s:"Look-up on Dorar, not a book in the app",x:GR})}
+  <p class="small" style="margin:0 0 8px">The text of this book is protected, so the app doesn’t hold it. Type Arabic words of a hadith, and Dorar.net lists what it has from this book, with al-Albānī’s number and grade. It needs internet, nothing is saved, and Dorar may not have every hadith of the book.${A.n?"":" Some of his words here judge one chain of narrators, not the whole hadith."}</p>
+  <div class="drbox"><textarea id="albQ" class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to look up" placeholder="كلمات من الحديث">${escH(ALBQ[k]||"")}</textarea><button type="button" class="lkgo lkfull" id="albGo" data-k="${k}">${icn("search",18)} Look up</button><div id="albR" aria-live="polite"></div></div>
+  ${A.n?`<p class="lklab">You know the number?</p><div class="row2 hdgo"><input type="number" id="albN" inputmode="numeric" min="1" max="${A.n}" placeholder="1 to ${A.n}" aria-label="Hadith number in this book"><button type="button" id="albNGo" class="lksec" data-k="${k}">Show links</button></div><p class="small" id="albNR" aria-live="polite"></p>`:""}
+  <p class="small">Read the whole book with a translation on tohed.com: ${albTr(A)}${A.n?"":". It is ordered by subject there, so its numbers are not al-Albānī’s."}</p>`}
+async function albRun(k,page){const A=ALB[k],R=$("albR"),q=$("albQ").value.replace(/\s+/g," ").trim(),tok=++albTok;
+  if(!/[\u0621-\u064A]{2}/.test(q)){R.innerHTML=`<p class="small">Type one or more Arabic words.</p>`;return}
+  ALBQ[k]=q;page=page||1;
+  if(navigator.onLine===false){R.innerHTML=`<p class="small">You are offline. This look-up needs internet, because the app holds nothing of this book.</p>`;return}
+  const more=$("albMore");if(page>1&&more)more.remove();else R.innerHTML="";
+  const ld=document.createElement("div");ld.innerHTML=ldLine("Asking Dorar…");R.append(ld);
+  try{const all=dorarParse(await dorarGet(arPlain(q),`&st=w&s[]=${A.id}&page=${page}`)),L=all.filter(x=>x.book.trim()===A.src&&x.mohdith.includes("الألباني")&&x.grade&&x.text);if(tok!==albTok||!R.isConnected)return;
+    if(all.length&&!L.length)throw new Error("not this book");
+    ld.innerHTML=L.length?L.map(x=>albCard(A,x)).join("")+(all.length>=15?`<button type="button" class="lksec lkfull" id="albMore" data-k="${k}" data-pg="${page+1}">More results</button>`:""):`<p class="small">${page>1?"That was all of them.":"Dorar has no hadith from this book with "+(q.includes(" ")?"all these words":"this word")+". Try fewer or other words."}</p>`;
+    const c=$("albC");if(c)c.remove();R.insertAdjacentHTML("beforeend",`<p class="small" id="albC">Source: <b>Dorar.net</b> (<span lang="ar" dir="rtl">الدرر السنية</span>) · <a href="${dorarURL(q)}" target="_blank" rel="noopener">These words on Dorar ↗</a></p>`)}
+  catch(e){if(tok!==albTok||!R.isConnected)return;
+    ld.innerHTML=`<p class="small">Dorar didn’t answer for this book. It may be busy, or this connection blocks it.</p><div class="row2"><button type="button" class="lkgo" id="albAgain" data-k="${k}" data-pg="${page}">Try again</button><a class="lksec" href="${dorarURL(q)}" target="_blank" rel="noopener">Open dorar.net ↗</a></div>`}}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("#albGo,#albMore,#albAgain,#albNGo");if(!t)return;
+  if(t.id==="albNGo"){const A=ALB[t.dataset.k],n=+$("albN").value;$("albNR").innerHTML=Number.isInteger(n)&&n>0&&n<=A.n?`${A.t} ${n}, with a translation on tohed.com: ${albTr(A,n)}`:`Type a number from 1 to ${A.n}.`;return}
+  if(t.id==="albAgain")t.closest("div").parentElement.remove();
+  albRun(t.dataset.k,+t.dataset.pg||1)});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="albN"){e.preventDefault();$("albNGo").click()}else if(e.target.id==="albQ"&&!e.shiftKey){e.preventDefault();$("albGo").click()}});
 /* Muwaṭṭaʾ entries whose English in hadith-api belongs to a different passage (usually Imām Mālik's comment sitting under a narration): found by matching each Arabic text to its Sunnah.com entry and comparing the English; the wrong English is hidden, not replaced */
 const HB_ENBAD={malik:new Set([58, 237, 238, 239, 292, 441, 444, 458, 524, 580, 586, 587, 593, 599, 601, 602, 604, 610, 611, 625, 629, 630, 661, 681, 686, 690, 696, 697, 740, 743, 745, 758, 788, 790, 798, 859, 872, 875, 880, 905, 908, 938, 944, 957, 968, 975, 1007, 1015, 1067, 1074, 1083, 1115, 1131, 1148, 1179, 1183, 1227, 1232, 1316, 1345, 1356, 1358, 1359, 1364, 1371, 1376, 1388, 1405, 1409, 1415, 1416, 1425, 1437, 1439, 1442, 1443, 1449, 1459, 1461, 1463, 1465, 1483, 1493, 1494, 1497, 1499, 1500, 1516, 1520, 1558, 1571, 1589, 1595, 1706, 1729, 1743]),bukhari:new Set([2624])};
 /* English written by AI from the Arabic for Muwaṭṭaʾ entries where hadith-api has none or the wrong passage; each is [translation, translator's note]. Shown with a clear label; the dataset's own English stays behind a button. */
@@ -1685,6 +1727,7 @@ async function renderHadith(){arPrewarm();
   if(location.hash==="#hadith-search"){if(!H_KEEP)scrollTo(0,0);++hTok;
     B.innerHTML=`${lkHead("Search hadith",{s:"By its meaning, in all books",b:"#hadith",bt:"the hadith library",x:GR})}${hssHTML()}`;
     return hssMount()}
+  const al=location.hash.slice(8);if(Object.hasOwn(ALB,al)){++hTok;if(!H_KEEP)scrollTo(0,0);renderAlb(al,B,GR);return}
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
@@ -1692,6 +1735,7 @@ async function renderHadith(){arPrewarm();
   if(!b){B.innerHTML=`${HH}${HT(0)}
     ${hssLinkHTML()}
     ${(BK=>`<p class="lklab">The six books</p><ul class="list">${BK.slice(0,6).map(bl).join("")}</ul><p class="lklab">More</p><ul class="list">${BK.slice(6).map(bl).join("")}</ul>`)(Object.keys(HBOOKS))}
+    ${albRows()}
     ${lkFold({e:"🔎",t:"Check any hadith on Dorar",s:"Paste Arabic words, see the scholars’ verdicts",cls:"drsearch"},dorarBox("",true))}
     <p class="small">Languages and whose grade to show are under the gear. Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī, and al-Adab al-Mufrad by al-Albānī. Open “All gradings” on any hadith to compare.</p>${H_CREDIT}`;return}
   const bk=HBOOKS[b];
@@ -3758,12 +3802,14 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.4.0",d:"2026-12-29",pr:57,t:"📖 al-Adab al-Mufrad in the hadith library",up:{"#hadith":["#hadith-adab"]},i:[
+ {v:"15.4.0",d:"2026-12-29",pr:57,t:"📖 al-Adab al-Mufrad, and a look-up for al-Albānī's books",up:{"#hadith":["#hadith-adab","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It is in Arabic only, without vowel marks, because no translation of it is free to copy. Each card links to pages with an English and an Urdu translation. It is not read aloud, and Practise is left out.",
   "Find a hadith in it by Arabic words, on the book's own page. Search all books does not have it yet.",
-  "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith."]},
+  "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
+  "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "These three are look-ups, not books in the app: their text is protected, so nothing of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.2.0",d:"2026-12-28",pr:55,t:"🔊 Duʿāʾ and hadith in the player, share a guide",i:[
   "Duʿāʾ, hadith and the Quran duʿāʾ now play in the same player as the Quran: a seek bar, Pause and Resume, 5 seconds back and forward, speed (the natural Arabic voice too, at the same pitch) and the 🌙 sleep timer, which stops at the end of the duʿāʾ, hadith or āyah being read. Your phone's lock screen shows it too.",
   "Practise: “Listen first” now marks each word on the practise screen in green while it is read, with the player on top. The same for hadith.",

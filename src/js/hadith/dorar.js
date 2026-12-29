@@ -1,10 +1,10 @@
 /* Dorar (al-Durar as-Saniyyah) — official hadith-encyclopedia API, called by JSONP from the reader's own browser.
    Its HTML result is parsed with DOMParser and only textContent is used (nothing from it is injected as HTML). */
 const DORAR_SALAFI=["الألباني","ابن باز","ابن عثيمين","مقبل","الوادعي","أحمد شاكر","ابن تيمية","ابن القيم","الذهبي","ابن حجر","ابن كثير"];
-function dorarJSONP(q){return new Promise((ok,no)=>{const cb="__dorar"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script");
+function dorarJSONP(q,x=""){return new Promise((ok,no)=>{const cb="__dorar"+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement("script");
   let got=false;const done=()=>{delete window[cb];sc.remove();clearTimeout(t)};const t=setTimeout(()=>{done();no(new Error("timeout"))},15000);
   window[cb]=d=>{got=true;done();ok(d)};sc.onerror=()=>{done();no(new Error("blocked"))};sc.onload=()=>setTimeout(()=>{if(!got){done();no(new Error("not-jsonp"))}},50);
-  sc.src="https://dorar.net/dorar_api.json?skey="+encodeURIComponent(q)+"&callback="+cb;document.head.appendChild(sc)})}
+  sc.src="https://dorar.net/dorar_api.json?skey="+encodeURIComponent(q)+x+"&callback="+cb;document.head.appendChild(sc)})}
 function dorarParse(d){const html=d&&d.ahadith&&(d.ahadith.result||d.ahadith);if(typeof html!=="string")return [];
   const tx=document.createElement("textarea");tx.innerHTML=html;const doc=new DOMParser().parseFromString(tx.value,"text/html");
   return [...doc.querySelectorAll(".hadith-info")].map(info=>{const h=info.previousElementSibling,f={};
@@ -40,11 +40,12 @@ function dorarRender(list,only){const L=only?list.filter(x=>DORAR_SALAFI.some(n=
     <p class="drmeta" dir="rtl" lang="ar">المحدث: <b>${escH(x.mohdith)}</b> · المصدر: ${escH(x.book)}${x.num?" · "+escH(x.num):""}${x.rawi?" · الراوي: "+escH(x.rawi):""}</p>
     <p class="drg">${gLinks(x.text)}</p></div>`).join("")}
 let DORAR_LOG=[];
-async function dorarGet(q){DORAR_LOG=[];const k=encodeURIComponent(q);
+/* x = more of the API's own parameters, e.g. &s[]=531 (one book) */
+async function dorarGet(q,x=""){DORAR_LOG=[];const k=encodeURIComponent(q)+x;
   const tryJSON=async(name,url)=>{try{const r=await fetch(url,{headers:{Accept:"application/json"}});if(!r.ok){DORAR_LOG.push(name+": HTTP "+r.status);return null}
     const t=await r.text();try{const d=JSON.parse(t);if(d&&d.ahadith)return d;DORAR_LOG.push(name+": unexpected reply")}catch(e){DORAR_LOG.push(name+": not JSON ("+t.slice(0,40).replace(/</g,"‹")+")")}}catch(e){DORAR_LOG.push(name+": "+(e.message||"failed"))}return null};
   return (await tryJSON("relay","/api/dorar?skey="+k))||(await tryJSON("direct","https://dorar.net/dorar_api.json?skey="+k))
-    ||dorarJSONP(q).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
+    ||dorarJSONP(q,x).catch(e=>{DORAR_LOG.push("jsonp: "+e.message);throw e})}
 async function dorarRun(box,q){const only=box.querySelector(".drOnly")&&box.querySelector(".drOnly").checked;const out=box.querySelector(".drOut");
   out.innerHTML=ldLine("Asking Dorar…");
   try{const d=await dorarGet(q);box._dr=dorarParse(d);out.innerHTML=dorarRender(box._dr,only)}
