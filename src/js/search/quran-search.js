@@ -74,7 +74,7 @@ async function renderHadith(){arPrewarm();
   if(location.hash==="#hadith-search"){if(!H_KEEP)scrollTo(0,0);++hTok;
     B.innerHTML=`${lkHead("Search hadith",{s:"By its meaning, in all books",b:"#hadith",bt:"the hadith library",x:GR})}${hssHTML()}`;
     return hssMount()}
-  const al=location.hash.slice(8);if(Object.hasOwn(ALB,al)){++hTok;if(!H_KEEP)scrollTo(0,0);renderAlb(al,B,GR);return}
+  const al=location.hash.slice(8);if(Object.hasOwn(ALB,al)){++hTok;if(!H_KEEP)scrollTo(0,0);renderAlb(al,B);return}
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);

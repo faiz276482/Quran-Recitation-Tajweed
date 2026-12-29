@@ -16,8 +16,8 @@ const albCard=(A,x)=>`<div class="drr"><p class="drtx" dir="rtl" lang="ar">${esc
   <p class="small"><b>${albNo(A,x.num)}</b>${x.rawi?` · narrator: <bdi lang="ar">${escH(x.rawi)}</bdi>`:""}</p>${A.n&&/^\d+$/.test(x.num)?`<p class="drg">With a translation, on tohed.com: ${albTr(A,x.num)}</p>`:""}</div>`;
 const ALBQ={};   /* the words typed in this visit, so they stand there again after ← */
 let albTok=0;
-function renderAlb(k,B,GR){const A=ALB[k];albTok++;
-  B.innerHTML=`${lkHead(A.t,{b:"#hadith",bt:"the hadith library",s:"Look-up on Dorar, not a book in the app",x:GR})}
+function renderAlb(k,B){const A=ALB[k];albTok++;
+  B.innerHTML=`${lkHead(A.t,{b:"#hadith",bt:"the hadith library",s:"Look-up on Dorar, not a book in the app"})}
   <p class="small" style="margin:0 0 8px">The text of this book is protected, so the app doesn’t hold it. Type Arabic words of a hadith, and Dorar.net lists what it has from this book, with al-Albānī’s number and grade. It needs internet, nothing is saved, and Dorar may not have every hadith of the book.${A.n?"":" Some of his words here judge one chain of narrators, not the whole hadith."}</p>
   <div class="drbox"><textarea id="albQ" class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to look up" placeholder="كلمات من الحديث">${escH(ALBQ[k]||"")}</textarea><button type="button" class="lkgo lkfull" id="albGo" data-k="${k}">${icn("search",18)} Look up</button><div id="albR" aria-live="polite"></div></div>
   ${A.n?`<p class="lklab">You know the number?</p><div class="row2 hdgo"><input type="number" id="albN" inputmode="numeric" min="1" max="${A.n}" placeholder="1 to ${A.n}" aria-label="Hadith number in this book"><button type="button" id="albNGo" class="lksec" data-k="${k}">Show links</button></div><p class="small" id="albNR" aria-live="polite"></p>`:""}

@@ -16,6 +16,7 @@ https://quran-recitation-tajweed.netlify.app/ . Owner: Faiz. Read this whole fil
 3. **School: Ahl-e-Hadith (Salafi).** Only authentic duʿāʾ in the main lists; weak ones go under “ⓘ Left out” with
    their gradings. **If al-Albānī says ṣaḥīḥ or ḥasan and others say ḍaʿīf, follow al-Albānī and use the hadith (owner, 2026-12-27)**; still name both gradings. Guides use ṣaḥīḥ or ḥasan hadith only, never ḍaʿīf. **Rulings come from Ahl-e-Hadith scholars first (owner, 2026-12-27)**: name the scholar and link the page that was opened (`[[name|https://…]]` in guide data; en.tohed.com, islamicurdubooks.com), then Ibn Bāz / Ibn ʿUthaymīn / IslamQA; no ruling without a source.
    Where scholars differ on a ruling, offer the views with who held them.
+- **The Darussalam grade that sunnah.com shows is an accepted grading (owner, 2026-12-29):** a hadith without a grade by al-Albānī may be used on it, named as “Darussalam, per sunnah.com”. Where al-Albānī graded the hadith, his grade still comes first.
 4. **Zakat** follows Shaykh Dil Muhammad Salafi, *Zakāt ke Masāʾil* (4 parts, YouTube playlist
    PLUodWv3jwTVV9wJbHuyKJUI1yaYuQ9KUA; part video IDs in `ZK_DMV`). Default niṣāb rule: gold only by its own weight
    (87.48 g pure); silver + cash + trade goods together against the silver niṣāb; debts deducted. Ibn ʿUthaymīn’s and
