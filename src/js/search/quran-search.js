@@ -77,17 +77,17 @@ async function renderHadith(){arPrewarm();
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
-  const BE=["📕","📗","📘","📙","📔","📒","📓"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?"":" · no Urdu"}</span></span></a></li>`;
+  const BE=["📕","📗","📘","📙","📔","📒","📓","📖"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${HBOOKS[k].secs.length} book${HBOOKS[k].secs.length>1?"s":""}${HB_URDU.has(k)?"":HB_OWN[k]?" · Arabic only, graded":" · no Urdu"}</span></span></a></li>`;
   if(!b){B.innerHTML=`${HH}${HT(0)}
     ${hssLinkHTML()}
     ${(BK=>`<p class="lklab">The six books</p><ul class="list">${BK.slice(0,6).map(bl).join("")}</ul><p class="lklab">More</p><ul class="list">${BK.slice(6).map(bl).join("")}</ul>`)(Object.keys(HBOOKS))}
     ${lkFold({e:"🔎",t:"Check any hadith on Dorar",s:"Paste Arabic words, see the scholars’ verdicts",cls:"drsearch"},dorarBox("",true))}
-    <p class="small">Languages and whose grade to show are under the gear. Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī. Open “All gradings” on any hadith to compare.</p>${H_CREDIT}`;return}
+    <p class="small">Languages and whose grade to show are under the gear. Grades come from the hadith-api dataset. When the chosen scholar has no grade for a hadith, the tag uses al-Albānī, then Zubair ʿAlī Zaʾī; Muwaṭṭaʾ Mālik is graded by Salīm al-Hilālī, and al-Adab al-Mufrad by al-Albānī. Open “All gradings” on any hadith to compare.</p>${H_CREDIT}`;return}
   const bk=HBOOKS[b];
   if(!m[3]){B.innerHTML=`${lkHead(HB_LABEL[b],{b:"#hadith",bt:"the hadith library",s:`${bk.count.toLocaleString()} hadith · ${bk.secs.length} book${bk.secs.length>1?"s":""}`,x:GR})}
-    <div class="lkhx"><div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number"}" aria-label="Hadith number"><button id="hdGo" class="lkgo">Open</button></div>${vwSwitch("hd-view")}</div>
-    <p class="small" style="margin:0 0 8px">${hCnt(b)}.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>
-    <ul class="list">${bk.secs.map(([sn,nm,a,z])=>`<li class="on"><a href="#hadith-${b}-s${sn}"><span class="badge">${sn}</span><span class="nm"><b>${escH(nm||"Introduction")}</b><span>${hRng(b,a,z)}</span></span></a></li>`).join("")}</ul>${H_CREDIT}`;return}
+    <div class="lkhx"><div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number"}" aria-label="Hadith number"><button id="hdGo" class="lkgo">Open</button></div>${vwSwitch("hd-view")}</div>${HB_OWN[b]?hOwnFindHTML(b):""}
+    <p class="small" style="margin:0 0 8px">${hCnt(b)}.${HB_SAHIH[b]?" The scholars of hadith accept the connected (musnad) narrations of this collection as authentic.":HB_OWN[b]?" Imam al-Bukhārī’s book on manners. It is not part of his Ṣaḥīḥ and also holds weak reports, so each hadith shows al-Albānī’s grade. Arabic only, without vowel marks, so it isn’t read aloud. Search all books doesn’t have it yet: look for Arabic words here.":" Grades from the scholars are shown on each hadith where the dataset has them."}</p>
+    <ul class="list">${bk.secs.map(([sn,nm,a,z])=>`<li class="on"><a href="#hadith-${b}-s${sn}"><span class="badge">${sn}</span><span class="nm"><b>${escH(nm||"Introduction")}</b><span>${hRng(b,a,z)}</span></span></a></li>`).join("")}</ul>${hCredit(b)}`;return}
   let sec,target=0;
   if(m[2])sec=bk.secs.find(x=>x[0]===+m[3]);else{target=+m[3];sec=hSecOf(b,target)}
   if(!sec){B.innerHTML=`${lkHead(HB_LABEL[b],{b:"#hadith-"+b,bt:HB_LABEL[b]})}<p>Hadith ${escH(m[3])} isn’t in this book’s numbering (1–${b==="muslim"?MUSLIM_MAP.length-1:bk.secs[bk.secs.length-1][3]}).</p>`;return}
@@ -106,7 +106,7 @@ async function renderHadith(){arPrewarm();
     if(old&&LS)at=Math.min(+old.dataset.at||0,n);
     const O={at,hash:i=>i<n?`#hadith-${b}-${A[i].hadithnumber}`:`#hadith-${b}-s${sec[0]}`,out:go,
       fill:i=>i<n?(near&&i===T0?`<p class="small hdmiss">Hadith ${escH(target)} isn’t in this dataset (it skips some numbers) — showing the nearest one, ${escH(near)}.</p>`:"")+hCard(b,A[i],T[A[i].hadithnumber])
-        :`<div class="hdend"><b>End of this book</b><p>${escH(sec[1]||"Introduction")}</p>${pn}${H_CREDIT}</div>`,
+        :`<div class="hdend"><b>End of this book</b><p>${escH(sec[1]||"Introduction")}</p>${pn}${hCredit(b)}</div>`,
       done:(e,i)=>{e.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks);if(i===T0){if(target&&!H_KEEP){const c=e.querySelector(".hd");c&&c.classList.add("now")}if(old&&!LS)requestAnimationFrame(()=>{e.scrollTop=oldY})}},
       bar:i=>railNav(i,n,"Go to a number",i<n?"":"End"),
       pick:()=>{csOpen("Go to a number",`<div class="row2 hdgo"><input type="number" id="hdN" inputmode="numeric" min="1" placeholder="${b==="muslim"?"Hadith number as cited, e.g. 2137":"Hadith number in this book"}" aria-label="Hadith number"><button type="button" id="hdGo" class="lkgo">Open</button></div><div class="lkbox" style="margin-top:12px">${lkRow({h:`#hadith-${b}-s${sec[0]}`,e:"📖",t:"First hadith of this book",s:n+" hadith",at:"data-csx"})}${nx?lkRow({h:`#hadith-${b}-s${nx[0]}`,e:"➡️",t:"Next book",s:nx[1],at:"data-csx"}):""}${lkRow({h:"#hadith-"+b,e:"📁",t:"All books",at:"data-csx"})}</div>`);$("hdN").focus()}};

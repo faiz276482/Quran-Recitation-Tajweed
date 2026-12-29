@@ -34,7 +34,7 @@ const hssLinkHTML=()=>`<a class="qcont hsslink" href="#hadith-search">${icn("sea
 function hssHTML(){return `<div class="panel hss" id="hssD">
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="Smiling at your brother is charity" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <p class="small" id="hssRu" aria-live="polite" style="margin:0 0 6px"></p>
-    <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo" class="lkgo">${icn("search",18)} Search</button></div></div>
+    <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).filter(k=>!HB_OWN[k]).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo" class="lkgo">${icn("search",18)} Search</button></div></div>
   ${srTry(HSS,["muskurana sadqa hai","actions are by intentions"])}
   <div class="lkbox"><label class="lkfld"><span>Bukhārī and Muslim first<small>When the same hadith is in several books: then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ</small></span><input type="checkbox" id="hssBooks"${HSS.books?" checked":""}></label><label class="lkfld"><span>Ignore narrator names<small>Count only words of the hadith itself. Being tested; downloads ${HSS_KWMMB} MB once</small></span><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}></label></div><div id="hssHB">${srHistHTML(HSS)}</div>
   <p class="small" id="hssSt" role="status" aria-live="polite">${HSS.res?"":hssNote()}</p>

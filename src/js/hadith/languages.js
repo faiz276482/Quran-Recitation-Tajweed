@@ -1,5 +1,5 @@
-const HB_LABEL={bukhari:"Ṣaḥīḥ al-Bukhārī",muslim:"Ṣaḥīḥ Muslim",abudawud:"Sunan Abī Dāwūd",tirmidhi:"Jāmiʿ at-Tirmidhī",nasai:"Sunan an-Nasāʾī",ibnmajah:"Sunan Ibn Mājah",malik:"Muwaṭṭaʾ Mālik",nawawi:"Forty Hadith of an-Nawawī",qudsi:"Forty Hadith Qudsī",dehlawi:"Forty Hadith of Shāh Walīullāh"};
-const HB_SHORT={bukhari:"Bukhari",muslim:"Muslim",abudawud:"Abu Dawud",tirmidhi:"Tirmidhi",nasai:"Nasāʾī",ibnmajah:"Ibn Mājah",malik:"Muwaṭṭaʾ",nawawi:"Nawawī 40",qudsi:"Qudsī 40",dehlawi:"Dehlawī 40"};
+const HB_LABEL={bukhari:"Ṣaḥīḥ al-Bukhārī",muslim:"Ṣaḥīḥ Muslim",abudawud:"Sunan Abī Dāwūd",tirmidhi:"Jāmiʿ at-Tirmidhī",nasai:"Sunan an-Nasāʾī",ibnmajah:"Sunan Ibn Mājah",malik:"Muwaṭṭaʾ Mālik",adab:"al-Adab al-Mufrad",nawawi:"Forty Hadith of an-Nawawī",qudsi:"Forty Hadith Qudsī",dehlawi:"Forty Hadith of Shāh Walīullāh"};
+const HB_SHORT={bukhari:"Bukhari",muslim:"Muslim",abudawud:"Abu Dawud",tirmidhi:"Tirmidhi",nasai:"Nasāʾī",ibnmajah:"Ibn Mājah",malik:"Muwaṭṭaʾ",adab:"Adab al-Mufrad",nawawi:"Nawawī 40",qudsi:"Qudsī 40",dehlawi:"Dehlawī 40"};
 const HB_URDU=new Set(["bukhari","muslim","abudawud","tirmidhi","nasai","ibnmajah","malik"]);
 const HB_SAHIH={bukhari:1,muslim:1};
 let HBM=store.get("hadith-bookmarks")||[];
