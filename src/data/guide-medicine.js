@@ -9,7 +9,7 @@ const MEDICINE=[
     "at": "Health and healing",
     "ev": ["“When I am ill, it is He who cures me”", "ash-Shuʿarāʾ 26:80"],
     "top": ["q:md_cures"],
-    "intro": "Allah sends the illness and He sends the cure (al-Bukhārī 5678). This guide tells what the Qurʾān and authentic hadith say about illness, treatment and healing. It does not replace a doctor. Do not stop or delay a medicine that was prescribed for you, and in an emergency get medical help first. Seeking treatment is itself from the Sunnah.",
+    "intro": "Allah sends the illness and He sends the cure (al-Bukhārī 5678). This guide tells what the Qurʾān and authentic hadith say about illness, treatment and healing. It does not replace a doctor. Do not stop or delay a medicine that was prescribed for you, and in an emergency get medical help first. Seeking treatment is itself from the Sunnah. Each chapter opens with its story. The small numbers in it lead to the points below, where the sources stand.",
     "foot": "Written for this app from the Qurʾān and from hadith that are ṣaḥīḥ or ḥasan: al-Bukhārī, Muslim, the four Sunan, and other books such as the Musnad of Aḥmad and al-Adab al-Mufrad. Al-Albānī’s grading is followed; where none of his was found, the scholar who graded it is named. Where Zubair ʿAlī Zaʾī graded one differently, both are named. A hadith of the first six books opens in the app with its gradings; one from another book opens the page that shows its grading. Hadith are told in short, not word for word. The points marked ⚠️ are not from a religious text: they come from the medical page that is linked. The app gives no doses and no cures of its own. Ask a doctor about your health, and a scholar about rulings. Magic and how it is treated are not in this guide.",
     "secs": [
       {
@@ -17,7 +17,13 @@ const MEDICINE=[
         "em": "🩺",
         "t": "Before you read",
         "what": "What this guide is, and what it is not.",
-        "titles": ["It does not replace a doctor", "In an emergency, help comes first", "Ask those who know", "A remedy must fit the illness", "How to use the ⚠️ points"],
+        "story": [
+          "This guide tells what the Qurʾān and the Sunnah say about illness and healing. It does not take the place of a doctor: the Prophet ﷺ himself sent a doctor to a sick Companion {{It does not replace a doctor}}. In an emergency, medical help comes first {{In an emergency, help comes first}}. A man once died because people answered him without knowing, and the Prophet ﷺ said that the cure for not knowing is to ask {{Ask those who know}}. A remedy has to fit the illness {{A remedy must fit the illness}}, and some can do harm; the ⚠️ points say to whom {{How to use the ⚠️ points}}. With that in mind, begin where every healing begins: with Allah."
+        ],
+        "titles": [
+          "It does not replace a doctor", "In an emergency, help comes first",
+          "Ask those who know", "A remedy must fit the illness", "How to use the ⚠️ points"
+        ],
         "pts": [
           "The Prophet ﷺ sent a doctor to Ubayy ibn Kaʿb raḍiya llāhu ʿanhu when he was ill (Muslim 2207). Do the same: ask a doctor, and do not stop or change a prescribed medicine because of something you read here.",
           "Call for medical help at once when life may be in danger, and make duʿāʾ while you wait. The Prophet ﷺ said that there should be no harming and no returning of harm (Ibn Mājah 2341 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī), and Allah says: “Do not kill yourselves” (an-Nisāʾ 4:29).",
@@ -33,7 +39,14 @@ const MEDICINE=[
         "em": "🌿",
         "t": "Healing is from Allah",
         "what": "Every illness has a cure, and the One who cures is Allah.",
-        "titles": ["He is the One who cures", "No illness without a cure", "Some know it, some do not", "By Allah’s permission", "Except old age", "Only He removes harm", "The Qurʾān is a healing"],
+        "story": [
+          "When Ibrāhīm, peace be upon him, was ill, he knew who cures him {{He is the One who cures}}. The Prophet ﷺ said that Allah created no disease without a treatment {{No illness without a cure}}. Some people know it and some do not {{Some know it, some do not}}, and it works by the permission of Allah {{By Allah’s permission}}. Only old age has no remedy {{Except old age}}. So we ask Allah first, because only He removes harm {{Only He removes harm}}, and we turn to the Qurʾān, which He called a healing {{The Qurʾān is a healing}}. Does that mean sitting still and waiting? The next chapter gives the answer."
+        ],
+        "titles": [
+          "He is the One who cures", "No illness without a cure", "Some know it, some do not",
+          "By Allah’s permission", "Except old age", "Only He removes harm",
+          "The Qurʾān is a healing"
+        ],
         "pts": [
           "Ibrāhīm, peace be upon him, said about his Lord: “And when I am ill, it is He who cures me” (ash-Shuʿarāʾ 26:80).",
           "The Prophet ﷺ said that Allah created no disease without also creating its treatment (al-Bukhārī 5678).",
@@ -44,14 +57,24 @@ const MEDICINE=[
           "Allah calls the Qurʾān a healing and a mercy for the believers (al-Isrāʾ 17:82), and a healing for what is in the hearts (Yūnus 10:57)."
         ],
         "ev": ["q:md_cures", "q:md_quran"],
-        "links": [["🍯 Ruqyah & illness: the duʿāʾ", "#dua-s-ruqyah"]]
+        "links": [
+          ["🍯 Ruqyah & illness: the duʿāʾ", "#dua-s-ruqyah"]
+        ]
       },
       {
         "id": "treat",
         "em": "💊",
         "t": "Seeking treatment",
         "what": "Taking medicine and trusting Allah go together.",
-        "titles": ["“Treat yourselves”", "It does not spoil your trust", "When it becomes a duty", "The Prophet ﷺ was treated too", "Give charity for the sick", "Go to someone who knows medicine", "Women treating the wounded", "A woman and a male doctor", "Protection before illness"],
+        "story": [
+          "It does not. When people asked the Prophet ﷺ whether they should use medicine, he said yes {{“Treat yourselves”}}, and that does not spoil your trust in Allah {{It does not spoil your trust}}. He was treated himself {{The Prophet ﷺ was treated too}}, and he said to treat the sick with charity as well {{Give charity for the sick}}. But go to someone who knows medicine {{Go to someone who knows medicine}}. Women treated the wounded on his campaigns {{Women treating the wounded}}, and care before an illness comes is allowed too {{Protection before illness}}. Some illnesses stay a while, even with treatment. For those days there is patience."
+        ],
+        "titles": [
+          "“Treat yourselves”", "It does not spoil your trust", "When it becomes a duty",
+          "The Prophet ﷺ was treated too", "Give charity for the sick",
+          "Go to someone who knows medicine", "Women treating the wounded",
+          "A woman and a male doctor", "Protection before illness"
+        ],
         "pts": [
           "When people asked the Prophet ﷺ whether they should use medicine, he said yes, and told the servants of Allah to use remedies (at-Tirmidhī 2038 — ṣaḥīḥ). Taking medicine is a Sunnah and recommended ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/prophetic-medicine.293/]]).",
           "Whoever relies on Allah, He is enough for him (aṭ-Ṭalāq 65:3). Using a remedy does not go against that. Ibn al-Qayyim said that being helpless is not trust in Allah ([[IslamQA 2438|https://islamqa.info/en/answers/2438]]).",
@@ -71,7 +94,14 @@ const MEDICINE=[
         "em": "🤲",
         "t": "Patience in illness",
         "what": "What a Muslim gains from pain, and what he may say.",
-        "titles": ["Even a thorn", "Like leaves from a tree", "The prophets were tested most", "Good in every case", "The woman with seizures", "Who loses his sight", "Do not curse the fever", "You may say that it hurts", "Do not wish for death"],
+        "story": [
+          "Not even the prick of a thorn is lost: for every hurt Allah wipes away some of the sins of a Muslim {{Even a thorn}}, and they fall like leaves from a tree {{Like leaves from a tree}}. The prophets were tested the hardest {{The prophets were tested most}}. One woman was given the choice between a cure and Paradise, and chose to be patient {{The woman with seizures}}. Being patient does not mean being silent: the Prophet ﷺ himself said “Oh, my head!” {{You may say that it hurts}}. He only forbade wishing for death {{Do not wish for death}}. And whoever lies ill can still worship."
+        ],
+        "titles": [
+          "Even a thorn", "Like leaves from a tree", "The prophets were tested most",
+          "Good in every case", "The woman with seizures", "Who loses his sight",
+          "Do not curse the fever", "You may say that it hurts", "Do not wish for death"
+        ],
         "pts": [
           "The Prophet ﷺ said that no tiredness, illness, worry, sadness or hurt touches a Muslim, not even the prick of a thorn, without Allah wiping away some of his sins for it (al-Bukhārī 5641).",
           "Ibn Masʿūd raḍiya llāhu ʿanhu visited the Prophet ﷺ when he had a high fever. The Prophet ﷺ said that the sins of a Muslim who is harmed fall away like the leaves of a tree (al-Bukhārī 5647).",
@@ -84,14 +114,22 @@ const MEDICINE=[
           "The Prophet ﷺ forbade wishing for death because of a harm. Whoever feels he must say something asks Allah to let him live as long as life is better for him, and to let him die when death is better for him (al-Bukhārī 5671). If such thoughts come to you, talk to someone today; the button below has numbers to call."
         ],
         "ev": ["q:md_patient", "q:md_ayyub"],
-        "links": [["🌧️ When you feel hopeless", "#dua-s-emohopeless"]]
+        "links": [
+          ["🌧️ When you feel hopeless", "#dua-s-emohopeless"]
+        ]
       },
       {
         "id": "worship",
         "em": "🧎",
         "t": "Worship when you are ill",
         "what": "Allah made it easy for the sick.",
-        "titles": ["Your good deeds are still written", "Pray as you can", "The Prophet ﷺ prayed sitting", "If water harms you", "Fasting"],
+        "story": [
+          "Someone who falls ill still gets the reward of what he used to do when he was healthy {{Your good deeds are still written}}. He prays as he can: standing, sitting or on his side {{Pray as you can}}, as the Prophet ﷺ prayed sitting when he was ill {{The Prophet ﷺ prayed sitting}}. If he may not use water, clean earth takes its place {{If water harms you}}, and the fasts of Ramaḍān can wait {{Fasting}}. Allah made it easy for him. The people around him have a duty too: to visit him."
+        ],
+        "titles": [
+          "Your good deeds are still written", "Pray as you can", "The Prophet ﷺ prayed sitting",
+          "If water harms you", "Fasting"
+        ],
         "pts": [
           "The Prophet ﷺ said that a servant who falls ill or travels gets the reward of what he used to do at home when he was healthy (al-Bukhārī 2996).",
           "ʿImrān ibn Ḥuṣayn raḍiya llāhu ʿanhu asked the Prophet ﷺ about prayer in his illness. He said: pray standing; if you cannot, sitting; if you cannot, on your side (al-Bukhārī 1117).",
@@ -100,14 +138,24 @@ const MEDICINE=[
           "Whoever is ill in Ramaḍān makes up the days later: Allah wants ease for you and not hardship (al-Baqarah 2:185). The details: [[Illness, pregnancy, travel|ramguide/excused]]."
         ],
         "ev": ["q:md_ease"],
-        "links": [["🕌 How to pray", "#namaz-pray"]]
+        "links": [
+          ["🕌 How to pray", "#namaz-pray"]
+        ]
       },
       {
         "id": "visit",
         "em": "💐",
         "t": "Visiting the sick",
         "what": "A right of every Muslim, and a great reward.",
-        "titles": ["It is a right", "In the gardens of Paradise", "Into mercy", "Seventy thousand angels", "“You would have found Me with him”", "Words of hope", "Ask Allah to cure him", "Say only what is good", "Your neighbour who is not a Muslim", "Do not force food on him", "⚠️ When a child will not eat"],
+        "story": [
+          "Visiting the sick is a right of every Muslim {{It is a right}}. Whoever goes is among the fruits of Paradise {{In the gardens of Paradise}}, settles in mercy {{Into mercy}}, and seventy thousand angels pray for him {{Seventy thousand angels}}. Bring words of hope {{Words of hope}}, ask Allah to cure him {{Ask Allah to cure him}} and say only what is good {{Say only what is good}}. The Prophet ﷺ visited a Jewish boy who was ill, and called him to Islam {{Your neighbour who is not a Muslim}}. Do not force food on the sick {{Do not force food on him}}. When you leave, you may think of your own health, which many people waste."
+        ],
+        "titles": [
+          "It is a right", "In the gardens of Paradise", "Into mercy", "Seventy thousand angels",
+          "“You would have found Me with him”", "Words of hope", "Ask Allah to cure him",
+          "Say only what is good", "Your neighbour who is not a Muslim",
+          "Do not force food on him", "⚠️ When a child will not eat"
+        ],
         "pts": [
           "The Prophet ﷺ counted visiting the sick among the five rights of a Muslim over a Muslim (al-Bukhārī 1240).",
           "The Prophet ﷺ said that whoever visits the sick is among the fruits of Paradise until he returns (Muslim 2568).",
@@ -122,14 +170,24 @@ const MEDICINE=[
           "A child with a fever who does not want to eat, or does not seem well in himself, needs medical advice ([[NHS|https://www.nhs.uk/symptoms/fever-in-children/]])."
         ],
         "ev": [],
-        "links": [["🤲 Duʿāʾ for the sick", "#dua-s-ruqyah"], ["🕊️ When death is near", "#dua-s-janazah/dying"]]
+        "links": [
+          ["🤲 Duʿāʾ for the sick", "#dua-s-ruqyah"],
+          ["🕊️ When death is near", "#dua-s-janazah/dying"]
+        ]
       },
       {
         "id": "health",
         "em": "🥗",
         "t": "Keeping healthy",
         "what": "Eating, resting and cleanliness in the Sunnah.",
-        "titles": ["A blessing many waste", "Your body has a right", "Eat and drink, but not too much", "A third, a third, a third", "Gentle food after an illness", "Clean hands", "Cover food and drink", "Keep shared places clean", "Be strong, and ask Allah for help"],
+        "story": [
+          "Health is one of the two blessings that many people lose out on {{A blessing many waste}}. The Prophet ﷺ told a Companion who fasted every day that his body has a right over him {{Your body has a right}}. Eat and drink, Allah says, but not too much {{Eat and drink, but not too much}}: a third for food, a third for drink and a third for breath {{A third, a third, a third}}. Wash your hands {{Clean hands}}, cover food and drink {{Cover food and drink}} and keep shared places clean {{Keep shared places clean}}. Then be eager for what benefits you, and ask Allah for help {{Be strong, and ask Allah for help}}. One small habit that he kept until his last illness has a chapter of its own."
+        ],
+        "titles": [
+          "A blessing many waste", "Your body has a right", "Eat and drink, but not too much",
+          "A third, a third, a third", "Gentle food after an illness", "Clean hands",
+          "Cover food and drink", "Keep shared places clean", "Be strong, and ask Allah for help"
+        ],
         "pts": [
           "The Prophet ﷺ said that many people lose out on two blessings: health and free time (al-Bukhārī 6412).",
           "ʿAbdullāh ibn ʿAmr raḍiya llāhu ʿanhumā fasted every day and prayed all night. The Prophet ﷺ told him to do less, because his body has a right over him (al-Bukhārī 1975).",
@@ -142,14 +200,22 @@ const MEDICINE=[
           "The Prophet ﷺ said that the strong believer is better and dearer to Allah than the weak believer, and that there is good in both. Be eager for what benefits you, and ask Allah for help (Muslim 2664)."
         ],
         "ev": ["q:md_excess"],
-        "links": [["💧 Purification", "#dua-s-purify"]]
+        "links": [
+          ["💧 Purification", "#dua-s-purify"]
+        ]
       },
       {
         "id": "siwak",
         "em": "🪥",
         "t": "The siwāk",
         "what": "The tooth stick: clean for the mouth, pleasing to the Lord.",
-        "titles": ["Pleasing to your Lord", "For every prayer", "At night", "On coming home", "Part of the fiṭrah", "Rinse after milk", "Until his last day"],
+        "story": [
+          "The siwāk cleans the mouth and pleases the Lord {{Pleasing to your Lord}}. The Prophet ﷺ used it when he got up at night {{At night}} and when he came home {{On coming home}}, and would have ordered it for every prayer if that were not hard for his people {{For every prayer}}. It was with him until his last illness {{Until his last day}}. After these daily habits come the remedies that the Qurʾān and the Sunnah name. The first of them comes from a bee."
+        ],
+        "titles": [
+          "Pleasing to your Lord", "For every prayer", "At night", "On coming home",
+          "Part of the fiṭrah", "Rinse after milk", "Until his last day"
+        ],
         "pts": [
           "The Prophet ﷺ said that the siwāk cleans the mouth and pleases the Lord (an-Nasāʾī 5 — ṣaḥīḥ).",
           "The Prophet ﷺ said that he would have ordered it for every prayer if that were not hard for his people (al-Bukhārī 887).",
@@ -167,7 +233,13 @@ const MEDICINE=[
         "em": "🍯",
         "t": "Honey",
         "what": "“In it there is healing for people.”",
-        "titles": ["Healing from the bee", "One of three", "The man with the ill stomach", "The Prophet ﷺ loved it", "⚠️ Never for a baby under one year"],
+        "story": [
+          "Allah says that there is healing for people in what comes from the bee {{Healing from the bee}}, and the Prophet ﷺ named honey among three things that heal {{One of three}}. He told a man to give it to his brother with an ill stomach, again and again, until he recovered {{The man with the ill stomach}}. He loved it himself {{The Prophet ﷺ loved it}}. But never give it to a baby under one year {{⚠️ Never for a baby under one year}}. The next remedy is as small as a seed."
+        ],
+        "titles": [
+          "Healing from the bee", "One of three", "The man with the ill stomach",
+          "The Prophet ﷺ loved it", "⚠️ Never for a baby under one year"
+        ],
         "pts": [
           "Allah inspired the bee, and from its belly comes a drink of different colours in which there is healing for people (an-Naḥl 16:68–69).",
           "The Prophet ﷺ said that healing is in three: a drink of honey, cupping, and cautery with fire. But he forbade his people cautery (al-Bukhārī 5680).",
@@ -183,7 +255,13 @@ const MEDICINE=[
         "em": "⚫",
         "t": "Black seed",
         "what": "Al-ḥabbah as-sawdāʾ, kalonji.",
-        "titles": ["A healing for every disease but death", "How it was used early on", "What “every disease” means", "⚠️ Who should ask a doctor first"],
+        "story": [
+          "The Prophet ﷺ said that in the black seed there is healing for every disease except death {{A healing for every disease but death}}, and the first Muslims used it {{How it was used early on}}. Scholars explained what “every disease” means: what can be treated with it, in the right way {{What “every disease” means}}. Some people should ask a doctor before they take it {{⚠️ Who should ask a doctor first}}. The next remedy is not something to eat."
+        ],
+        "titles": [
+          "A healing for every disease but death", "How it was used early on",
+          "What “every disease” means", "⚠️ Who should ask a doctor first"
+        ],
         "pts": [
           "The Prophet ﷺ said that in the black seed there is healing for every disease except death (al-Bukhārī 5688; Muslim 2215).",
           "Ghālib ibn Abjar fell ill on a journey. Ibn Abī ʿAtīq told his friends to treat him with black seed, because ʿĀʾishah raḍiya llāhu ʿanhā had told him this hadith (al-Bukhārī 5687).",
@@ -198,7 +276,14 @@ const MEDICINE=[
         "em": "🩸",
         "t": "Cupping (ḥijāmah)",
         "what": "Among the best of remedies.",
-        "titles": ["Among the best remedies", "For a headache", "Where on the body", "Women too", "Paying for it", "The 17th, 19th and 21st", "Days of the week", "⚠️ Clean tools, trained hands", "⚠️ Who should not do it without a doctor"],
+        "story": [
+          "The Prophet ﷺ called cupping one of the best remedies {{Among the best remedies}}. He was cupped for a headache {{For a headache}} and paid the man who did it {{Paying for it}}. Scholars differ on whether any day is better than another {{The 17th, 19th and 21st}}. Today it needs clean tools and trained hands {{⚠️ Clean tools, trained hands}}, and some people should not have it done without a doctor {{⚠️ Who should not do it without a doctor}}. From here the guide goes to the table, and to the foods that he named."
+        ],
+        "titles": [
+          "Among the best remedies", "For a headache", "Where on the body", "Women too",
+          "Paying for it", "The 17th, 19th and 21st", "Days of the week",
+          "⚠️ Clean tools, trained hands", "⚠️ Who should not do it without a doctor"
+        ],
         "pts": [
           "The Prophet ﷺ said that cupping is among the best remedies you use (al-Bukhārī 5696), and that there is healing in it (al-Bukhārī 5697).",
           "The Prophet ﷺ was cupped on his head for a headache on one side while he was in iḥrām (al-Bukhārī 5701).",
@@ -218,7 +303,13 @@ const MEDICINE=[
         "em": "🌴",
         "t": "Foods the Prophet ﷺ named",
         "what": "ʿAjwah, talbīnah, olive oil, truffles, milk.",
-        "titles": ["Seven ʿajwah dates", "Which dates?", "Talbīnah for a sad heart", "⚠️ Barley has gluten", "Olive oil", "Truffles", "⚠️ Your eyes", "Cow’s milk"],
+        "story": [
+          "The Prophet ﷺ spoke of seven ʿajwah dates in the morning {{Seven ʿajwah dates}}, of talbīnah, which soothes a sad heart {{Talbīnah for a sad heart}}, of olive oil from a blessed tree {{Olive oil}}, of truffles {{Truffles}} and of cow’s milk {{Cow’s milk}}. They are food first. Someone with coeliac disease should not eat barley {{⚠️ Barley has gluten}}, and nothing home-made belongs in the eye {{⚠️ Your eyes}}. One drink stands apart from all of them, and it comes from beside the Kaʿbah."
+        ],
+        "titles": [
+          "Seven ʿajwah dates", "Which dates?", "Talbīnah for a sad heart", "⚠️ Barley has gluten",
+          "Olive oil", "Truffles", "⚠️ Your eyes", "Cow’s milk"
+        ],
         "pts": [
           "The Prophet ﷺ said that whoever eats seven ʿajwah dates in the morning will not be harmed by poison or magic that day (al-Bukhārī 5769). He also said that there is healing in the ʿajwah of al-ʿĀliyah, the upper part of Madīnah (Muslim 2048).",
           "Scholars differ: only the ʿajwah of Madīnah, all dates of Madīnah, or any dates ([[Dr Raza ʿAbdullāh Pasha|https://en.tohed.com/threads/protection-from-poison-and-magic-through-%CA%BFajwah-dates.8635]]). Whoever has swallowed poison needs emergency help at once: the hadith is about dates eaten before.",
@@ -237,7 +328,13 @@ const MEDICINE=[
         "em": "💧",
         "t": "Zamzam",
         "what": "Blessed water that is also food.",
-        "titles": ["Blessed, and it is food", "“A cure for illness”", "For whatever it is drunk", "Taking it home", "Sitting or standing"],
+        "story": [
+          "Abū Dharr raḍiya llāhu ʿanhu lived for thirty days on Zamzam alone, and the Prophet ﷺ told him that it is blessed {{Blessed, and it is food}}. He also called it a cure for illness {{“A cure for illness”}}. Whether it is “for whatever it is drunk for” is a hadith on which scholars differ {{For whatever it is drunk}}. ʿĀʾishah raḍiya llāhu ʿanhā carried it home with her, and said that he had carried it too {{Taking it home}}. Some other remedies are less well known today."
+        ],
+        "titles": [
+          "Blessed, and it is food", "“A cure for illness”", "For whatever it is drunk",
+          "Taking it home", "Sitting or standing"
+        ],
         "pts": [
           "Abū Dharr raḍiya llāhu ʿanhu lived for thirty days in Makkah on Zamzam alone. The Prophet ﷺ told him that it is blessed and that it is food (Muslim 2473).",
           "The Prophet ﷺ also called Zamzam a cure for illness ([[Ṣaḥīḥ at-Targhīb 1162|https://surahquran.com/Hadith-87551.html]] — ṣaḥīḥ per al-Albānī).",
@@ -246,14 +343,24 @@ const MEDICINE=[
           "Ibn ʿAbbās raḍiya llāhu ʿanhumā gave the Prophet ﷺ Zamzam and he drank it standing (al-Bukhārī 1637). Sitting is better, and standing is allowed ([[Aḥkām wa Masāʾil|https://en.tohed.com/threads/virtue-of-drinking-zamzam-water-with-intention-and-in-a-seated-position.8704]])."
         ],
         "ev": [],
-        "links": [["🕋 Ḥajj & ʿUmrah", "#dua-s-hajjguide"]]
+        "links": [
+          ["🕋 Ḥajj & ʿUmrah", "#dua-s-hajjguide"]
+        ]
       },
       {
         "id": "remedies",
         "em": "🧪",
         "t": "More remedies in the hadith",
         "what": "Costus, senna, henna, kohl, ash, cautery and camel’s milk.",
-        "titles": ["Indian costus", "⚠️ Costus powder", "Senna", "⚠️ Senna is a strong laxative", "Henna", "Stopping the blood", "⚠️ A wound today", "Kohl of antimony (ithmid)", "⚠️ Lead in kohl and surma", "Cautery, the last choice", "Fat of a sheep’s tail", "Camel’s milk and urine", "⚠️ Raw camel’s milk and urine"],
+        "story": [
+          "The Prophet ﷺ named costus {{Indian costus}}, senna {{Senna}}, henna for a wound {{Henna}} and ithmid for the eyes {{Kohl of antimony (ithmid)}}. Fāṭimah raḍiya llāhu ʿanhā stopped the bleeding of his wound at Uḥud with the ash of a mat {{Stopping the blood}}. He did not like cautery, though he used it when it was needed {{Cautery, the last choice}}. For several of these there is a warning beside them, because what is sold today can be harmful: read those on costus {{⚠️ Costus powder}}, senna {{⚠️ Senna is a strong laxative}}, kohl {{⚠️ Lead in kohl and surma}} and camel’s milk {{⚠️ Raw camel’s milk and urine}} before you try anything. One illness has its own chapter, because he spoke of it often."
+        ],
+        "titles": [
+          "Indian costus", "⚠️ Costus powder", "Senna", "⚠️ Senna is a strong laxative", "Henna",
+          "Stopping the blood", "⚠️ A wound today", "Kohl of antimony (ithmid)",
+          "⚠️ Lead in kohl and surma", "Cautery, the last choice", "Fat of a sheep’s tail",
+          "Camel’s milk and urine", "⚠️ Raw camel’s milk and urine"
+        ],
         "pts": [
           "The Prophet ﷺ told people to use Indian costus (al-ʿūd al-hindī, qusṭ), because there are seven cures in it (al-Bukhārī 5692). He told the mothers not to press their children’s sore throats with a finger, and to use costus instead (al-Bukhārī 5713).",
           "A review of studies on costus asks for proper trials to confirm that it is safe ([[Heliyon 2024|https://pmc.ncbi.nlm.nih.gov/articles/PMC11422592]]). Herbs with similar names have also been mixed up with plants that damage the kidneys ([[FDA|https://www.accessdata.fda.gov/cms_ia/importalert_141.html]]). Ask a doctor or pharmacist before you take it, and before you give it to a child.",
@@ -277,7 +384,13 @@ const MEDICINE=[
         "em": "🌡️",
         "t": "Fever",
         "what": "“Cool it with water.”",
-        "titles": ["Cool it with water", "How Asmāʾ did it", "With Zamzam", "It washes sins away", "⚠️ A child with fever", "⚠️ When to get help fast"],
+        "story": [
+          "The Prophet ﷺ said to cool fever with water {{Cool it with water}}, and Asmāʾ raḍiya llāhu ʿanhā did so with the women who were brought to her {{How Asmāʾ did it}}. Fever also takes away sins {{It washes sins away}}. For a child, ask your doctor: today’s advice is not to undress or sponge him {{⚠️ A child with fever}}, and some signs mean that help is needed fast {{⚠️ When to get help fast}}. One sick person is a matter for a family. When a whole land falls ill, the Sunnah has a rule for that as well."
+        ],
+        "titles": [
+          "Cool it with water", "How Asmāʾ did it", "With Zamzam", "It washes sins away",
+          "⚠️ A child with fever", "⚠️ When to get help fast"
+        ],
         "pts": [
           "The Prophet ﷺ said that fever is from the heat of Hell, so cool it with water (al-Bukhārī 5725).",
           "When a woman with fever was brought to Asmāʾ bint Abī Bakr raḍiya llāhu ʿanhumā, she made duʿāʾ for her and poured water inside the neck of her dress. She said that the Prophet ﷺ told them to cool it with water (al-Bukhārī 5724).",
@@ -294,7 +407,14 @@ const MEDICINE=[
         "em": "😷",
         "t": "Epidemics and contagion",
         "what": "Stay out, stay in, and trust Allah.",
-        "titles": ["Do not enter, do not leave", "From Allah’s decree to Allah’s decree", "Keep the sick from the healthy", "“No contagion”", "How both fit together", "Those who care for the sick", "The reward of a martyr"],
+        "story": [
+          "Do not enter a land where there is plague, and do not leave it, said the Prophet ﷺ {{Do not enter, do not leave}}. So ʿUmar raḍiya llāhu ʿanhu turned back from Syria: from the decree of Allah to the decree of Allah {{From Allah’s decree to Allah’s decree}}. The ill are kept from the healthy {{Keep the sick from the healthy}}, and still no illness spreads by its own power, only if Allah wills {{How both fit together}}. Whoever stays patiently has a reward like that of a martyr {{The reward of a martyr}}. In fear people reach for anything that promises a cure, so the next chapter tells what is not one."
+        ],
+        "titles": [
+          "Do not enter, do not leave", "From Allah’s decree to Allah’s decree",
+          "Keep the sick from the healthy", "“No contagion”", "How both fit together",
+          "Those who care for the sick", "The reward of a martyr"
+        ],
         "pts": [
           "The Prophet ﷺ said: if you hear of plague in a land, do not enter it. If it breaks out where you are, do not leave (al-Bukhārī 5728).",
           "ʿUmar raḍiya llāhu ʿanhu turned back from Syria because of plague. Abū ʿUbaydah raḍiya llāhu ʿanhu asked if he was running from the decree of Allah. He said: yes, from the decree of Allah to the decree of Allah. Then ʿAbd ar-Raḥmān ibn ʿAwf raḍiya llāhu ʿanhu told him that the Prophet ﷺ had said not to enter such a land (al-Bukhārī 5729).",
@@ -312,7 +432,14 @@ const MEDICINE=[
         "em": "🚫",
         "t": "What is not a medicine",
         "what": "Allah did not put the cure in what He forbade.",
-        "titles": ["Wine is a disease", "Foul and poisonous things", "Frogs", "Forbidden substances", "Medicine with some alcohol in it", "Do not stop it on your own", "Forced by need", "What the Prophet ﷺ allowed"],
+        "story": [
+          "Someone told the Prophet ﷺ that he made wine only as medicine. It is not a medicine, he said, but a disease {{Wine is a disease}}. He forbade foul medicine {{Foul and poisonous things}}, and Allah created lawful medicine for every disease {{Forbidden substances}}. About medicine with a little alcohol in it scholars differ {{Medicine with some alcohol in it}}, so ask, and do not stop a treatment on your own {{Do not stop it on your own}}. Whoever is forced by need has no sin on him {{Forced by need}}. There is also a healing with no medicine in it at all: words."
+        ],
+        "titles": [
+          "Wine is a disease", "Foul and poisonous things", "Frogs", "Forbidden substances",
+          "Medicine with some alcohol in it", "Do not stop it on your own", "Forced by need",
+          "What the Prophet ﷺ allowed"
+        ],
         "pts": [
           "Ṭāriq ibn Suwayd raḍiya llāhu ʿanhu said that he made wine only as medicine. The Prophet ﷺ said that it is not a medicine but a disease (Muslim 1984).",
           "The Prophet ﷺ forbade foul medicine (Abū Dāwūd 3870 — ṣaḥīḥ per al-Albānī, isnād ḥasan per Zubair ʿAlī Zaʾī). In one narration it is explained as poison (at-Tirmidhī 2045 — ṣaḥīḥ).",
@@ -331,7 +458,14 @@ const MEDICINE=[
         "em": "📖",
         "t": "Ruqyah",
         "what": "Reciting the Qurʾān and the duʿāʾ of the Prophet ﷺ over the sick.",
-        "titles": ["What is allowed", "Al-Fātiḥah", "The last sūrahs", "A hand on the pain", "The right hand, and this duʿāʾ", "What Jibrīl recited", "Better not to ask others", "A fee", "No amulets", "No fortune-tellers", "Together with medicine"],
+        "story": [
+          "Ruqyah is reciting over the sick, and it is allowed as long as there is no shirk in it {{What is allowed}}. A Companion recited al-Fātiḥah over a man who had been stung, and he was cured {{Al-Fātiḥah}}. The Prophet ﷺ recited the last sūrahs over himself {{The last sūrahs}}, and Jibrīl recited over him {{What Jibrīl recited}}. Amulets {{No amulets}} and fortune-tellers {{No fortune-tellers}} have no place in it, and it goes together with the doctor {{Together with medicine}}. People often ask for ruqyah because of one thing: the eye."
+        ],
+        "titles": [
+          "What is allowed", "Al-Fātiḥah", "The last sūrahs", "A hand on the pain",
+          "The right hand, and this duʿāʾ", "What Jibrīl recited", "Better not to ask others",
+          "A fee", "No amulets", "No fortune-tellers", "Together with medicine"
+        ],
         "pts": [
           "The Prophet ﷺ said that there is no harm in ruqyah as long as there is no shirk in it (Muslim 2200).",
           "The chief of a tribe was stung. One of the Companions raḍiya llāhu ʿanhum recited al-Fātiḥah over him and he was cured. The Prophet ﷺ smiled and asked how he knew that it is a ruqyah (al-Bukhārī 5736).",
@@ -346,14 +480,22 @@ const MEDICINE=[
           "Ruqyah does not take the place of the doctor. The Prophet ﷺ did both: he recited over the sick (al-Bukhārī 5743), and he sent a doctor (Muslim 2207)."
         ],
         "ev": ["q:md_quran"],
-        "links": [["🍯 Ruqyah: the duʿāʾ to read", "#dua-s-ruqyah"]]
+        "links": [
+          ["🍯 Ruqyah: the duʿāʾ to read", "#dua-s-ruqyah"]
+        ]
       },
       {
         "id": "eye",
         "em": "👁️",
         "t": "The evil eye",
         "what": "It is real, and only Allah protects from it.",
-        "titles": ["It is real", "Pray for blessing", "“Mā shāʾa llāh”", "Protecting children", "The two sūrahs of refuge", "Ruqyah for it", "Washing", "Do not live in fear of it"],
+        "story": [
+          "The evil eye is real {{It is real}}. Whoever sees something he likes should ask Allah to bless it {{Pray for blessing}}. The Prophet ﷺ asked Allah’s protection for his grandsons {{Protecting children}}, and kept to the two sūrahs of refuge {{The two sūrahs of refuge}}. When the eye has touched someone, there is ruqyah {{Ruqyah for it}} and washing {{Washing}}. But do not live in fear of it, and do not blame every illness on it {{Do not live in fear of it}}. So the guide ends where it began: Allah alone cures. What is often said about health and is not proven stands in the last chapter."
+        ],
+        "titles": [
+          "It is real", "Pray for blessing", "“Mā shāʾa llāh”", "Protecting children",
+          "The two sūrahs of refuge", "Ruqyah for it", "Washing", "Do not live in fear of it"
+        ],
         "pts": [
           "The Prophet ﷺ said that the evil eye is real (al-Bukhārī 5740). If anything could outrun the decree, it would be the eye (Muslim 2188). He also said that, after the decree of Allah, most of the deaths among his people are from the eye ([[aṭ-Ṭayālisī 1760|https://en.tohed.com/hadith/silsilah-sahihah/1733]] — ḥasan per al-Albānī).",
           "ʿĀmir ibn Rabīʿah raḍiya llāhu ʿanhu admired the skin of Sahl ibn Ḥunayf raḍiya llāhu ʿanhu, and Sahl fell to the ground. The Prophet ﷺ asked why anyone would kill his brother: if he sees something he likes, let him pray for blessing for him (Ibn Mājah 3509 — ṣaḥīḥ).",
@@ -365,14 +507,22 @@ const MEDICINE=[
           "A Muslim should not let suspicion and fear of the eye take over until it makes him ill (Shaykh ʿAbd al-Karīm al-Khuḍayr, [[IslamQA 89604|https://islamqa.info/en/answers/89604]]). Not every illness is the eye: see a doctor too, and do not accuse people."
         ],
         "ev": ["q:md_falaq"],
-        "links": [["🤲 Protection for children", "#dua-s-ruqyah"]]
+        "links": [
+          ["🤲 Protection for children", "#dua-s-ruqyah"]
+        ]
       },
       {
         "id": "left",
         "em": "ⓘ",
         "t": "Sayings left out",
         "what": "Well known, but weak, made up or not a hadith.",
-        "titles": ["“The stomach is the house of disease”", "“We do not eat until we are hungry”", "“Fast and you will be healthy”", "Salt before food cures seventy diseases", "“What a believer leaves in his cup is a cure”", "Honey on three mornings a month", "“Take the two cures: honey and the Qurʾān”", "“The best medicine is the Qurʾān”", "No cupping on Tuesday", "“Do not treat yourselves with what is forbidden”"],
+        "titles": [
+          "“The stomach is the house of disease”", "“We do not eat until we are hungry”",
+          "“Fast and you will be healthy”", "Salt before food cures seventy diseases",
+          "“What a believer leaves in his cup is a cure”", "Honey on three mornings a month",
+          "“Take the two cures: honey and the Qurʾān”", "“The best medicine is the Qurʾān”",
+          "No cupping on Tuesday", "“Do not treat yourselves with what is forbidden”"
+        ],
         "pts": [
           "This is not a hadith. It is a saying of doctors, first of al-Ḥārith ibn Kaladah ([[Islamweb 7372|https://www.islamweb.net/en/printfatwa.php?id=7372]]).",
           "It is told of a doctor sent by al-Muqawqis, with no chain. Al-Albānī said that it has no basis ([[Islamweb 378094|https://islamweb.net/en/printfatwa.php?id=378094]]). What is ṣaḥīḥ is the hadith of the three thirds; see [[Keeping healthy|medicine/health]].",

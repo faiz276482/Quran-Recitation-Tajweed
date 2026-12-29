@@ -16,3 +16,8 @@
 .ihp .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ihp .row2>*{margin:0;box-sizing:border-box;width:100%}
 /* List view: the title of the card stands above its text, or the text is hard to follow (owner, 2026-12-27) */
 .ptt{display:block;color:var(--ink)}
+/* the story of a chapter; its small numbers open the points */
+.gdst{margin:0 4px 12px}.gdst p{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
+.gdsn{display:inline-block;min-width:22px;margin:0 1px 0 3px;padding:0 5px;border-radius:9px;background:var(--tint);font-size:12px;line-height:20px;text-align:center;text-decoration:none;vertical-align:2px}
+.gdnx{display:block;margin:0 4px 18px;font-weight:600;text-decoration:none}
+.gdnum{list-style:decimal}

@@ -37,6 +37,7 @@ def guide_html(Gd):
     h=''.join(card(k) for k in Gd.get('top',[]))
     for x in Gd['secs']:
         h+=f'<section><h2>{esc(x["t"])}</h2>'+(f'<p>{esc(x["what"])}</p>' if x.get('what') else '')
+        h+=''.join(f"<p>{esc(BR.sub(r'\1',re.sub(r' ?\{\{.+?\}\}','',t)))}</p>" for t in x.get('story',[]))
         if x.get('orgs'): h+='<ul>'+''.join(f'<li><a href="{esc(u)}">{esc(n)}</a> — {esc(d)}</li>' for n,d,u in x['orgs'])+'</ul>'
         if x.get('steps'): h+='<ol>'+''.join(f'<li>{esc(t)}</li>' for t in x['steps'])+'</ol>'
         if x.get('pts'): h+='<ul>'+''.join('<li>'+(f'<b>{esc(x["titles"][i])}</b> — ' if x.get('titles') else '')+f'{esc(BR.sub(r'\1',t))}</li>' for i,t in enumerate(x['pts']))+'</ul>'

@@ -4,7 +4,7 @@
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
  {v:"15.3.0",d:"2026-12-29",pr:56,t:"🌙 The life of the Prophet ﷺ, and Islamic medicine",up:{"#dua-s-guides":["#dua-s-seerah","#dua-s-medicine"]},i:[
-  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. The battles each have their own chapter, with an overview first.",
+  "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. The battles each have their own chapter, with an overview first. Every chapter opens with its story, and small numbers in it lead to the points with their sources.",
   "New guide in All Islamic guides: Islamic medicine. Healing is from Allah, seeking treatment, patience, visiting the sick, honey, black seed, cupping, Zamzam, fever, epidemics, ruqyah, the evil eye and more, in 19 chapters.",
   "In both, every hadith is ṣaḥīḥ or ḥasan: al-Bukhārī, Muslim, the four Sunan and other books such as the Musnad of Aḥmad. Tap the reference to read it. The last chapter names well-known stories and sayings that are weak or false.",
   "In Islamic medicine, points marked ⚠️ say who can be harmed by a remedy, such as honey for a baby under one year, with the medical page they come from. The guide does not replace a doctor.",

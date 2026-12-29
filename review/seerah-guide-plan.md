@@ -39,6 +39,8 @@ The battles: on the owner's word of 2026-12-29 each battle got its own chapter (
 
 Added from other books on 2026-12-29: the light his mother saw, the pact, the Black Stone (no grading by al-Albānī found: al-Ḥākim and al-Aʿẓamī), Jaʿfar before the king (al-Wādiʿī), the second pledge, three men to a camel, the Book and the Sunnah, no Arab above a non-Arab, good character, mending his sandals; from the Sunan: Ṭalḥah at Uḥud, Thaqīf, the monk in Syria. Looked up and weak, so in the last chapter with the reason: Khadījah's age, Salmān's idea, the market of Banū Qaynuqāʿ, the envoy before Muʾtah, Khuzāʿah's call, “Go, you are free”.
 
+The stories (owner, 2026-12-29): every chapter opens with a story of 2 to 6 paragraphs that tells its points in order and leads into the next chapter; the small numbers open the points.
+
 After the chapters: `guide-family.js` (joining, āyah cards), `index.html` include, `GD_PAGE`, t146 / t147, release note, CLAUDE.md, ROADMAP.md, README, Sources & credits.
 
 State on 2026-12-29: all chapters written, joined and built. Next: the owner reads it, then a scholar.

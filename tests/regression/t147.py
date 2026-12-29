@@ -82,12 +82,24 @@ MD=next(g for g in FAITH if g["id"]=="medicine"); mi=[x["id"] for x in MD["secs"
 ok(mi[:1]+mi[-3:]==["first","ruqyah","eye","left"] and len(mi)==20 and "{{include data/guide-medicine.js}}" in open("src/index.html",encoding="utf8").read(),"Islamic medicine has its 19 chapters, then the sayings left out")
 un=[t[:60] for x in MD["secs"] for t in x["pts"] if not re.search(r"\d+:\d+|(al-Bukhārī|Muslim|Dāwūd|Tirmidhī|Nasāʾī|Mājah) \d+|\]\]|hadith data",t)]; ok(not un,f"every line of it has its source {un[:3]}")
 wn=[a for x in MD["secs"] for a,t in zip(x["titles"],x["pts"]) if a.startswith("⚠️") and x["id"]!="first" and "|https://" not in t]; ok(not wn and "does not replace a doctor" in MD["intro"] and any("baby under one year" in a for x in MD["secs"] for a in x["titles"]),f"every health warning links its medical page, and the page says first that it does not replace a doctor {wn[:3]}")
+# the story of each chapter (owner, 2026-12-29): every paragraph points to the points it tells ({{title}}), which hold the sources
+st=[];sn=0
+for g in (SR,MD):
+    for x in g["secs"]:
+        if x["id"]=="left":continue
+        if not x.get("story"):st.append((x["id"],"no story"))
+        for t in x.get("story",[]):
+            r=re.findall(r"\{\{(.+?)\}\}",t);sn+=len(r)
+            if not r or any(y not in x["titles"] for y in r) or re.search(r"\{\d",t):st.append((x["id"],t[:50]))
+        m=re.search(r"\b([Hh]e|him) ﷺ"," ".join(x.get("story",[])));
+        if m:st.append((x["id"],m[0]))
+ok(not st and sn>150,f"every chapter of the Sīrah and of Islamic medicine opens with its story, each paragraph pointing to its points ({sn} pointers) {st[:4]}")
 import glob;sg=[f for f in glob.glob("src/**/*.js",recursive=True)+["src/data/adhkar.json"] if "\u0613" in open(f,encoding="utf8").read()];ok(not sg,f"the words are written out, never the small sign {sg}")
 ok("p.titles[i]" in open("src/js/guides/pillars.js",encoding="utf8").read(),"List shows the title above each point")
 allg={"prayers":j("src/data/guide-prayers.js","const PRAYERS="),"ramguide":j("src/data/guide-ramadan.js","const RAMADAN="),"bidah":j("src/data/guide-bidah.js","const BIDAH="),"shirk":j("src/data/guide-shirk.js","const SHIRK="),**{g["id"]:g for g in FAM}}
 SAH="Abū Ayyūb|Abū Bakr|Abū Dharr|Abū Mūsā|Abū Sufyān|[aA]l-(?:Barāʾ|Miqdād|ʿAbbās)|Anas|Asmāʾ|az-Zubayr|Bilāl|Fāṭimah|Hind|Ibn Masʿūd|Ibn ʿAbbās|Ibn Umm Maktūm|Jaʿfar|Jābir|Kaʿb|Khabbāb|Khadījah|Khubayb|Khālid|Muʿādh|Muṣʿab|Salmān|Saʿd|Sumayyah|Surāqah|Ṣuhayb|Thumāmah|Umm Salamah|Waḥshī|Zayd|ʿAbd ar-Raḥmān|ʿAbdullāh|ʿAlī|ʿAmmār|ʿAmr|ʿĀʾishah|ʿĀmir|ʿUmar|ʿUthmān|Ḥamzah|Ḥudhayfah|Ḥāṭib"; norad=[]; OTH=SAH.replace("|ʿAbd ar-Raḥmān|ʿAbdullāh","")+"|Abū (?:Salamah|Rāfiʿ|Hurayrah)|Ibn ʿUmar|Maymūnah|Zaynab|Qays|Thābit|Ubayy|al-Ḥasan(?! al-Baṣrī)|al-Ḥusayn"   # in the baby names “ʿAbdullāh and ʿAbd ar-Raḥmān” are names, not people
 for x,W in [(x,SAH if gg is SR else OTH) for gg in [*allg.values(),j("src/data/guide-hajj-and-give.js","const HAJJ=")] for x in gg["secs"]]:
-    for t in [*x.get("steps",[]),*x.get("pts",[]),x.get("what","")]:
+    for t in [*x.get("steps",[]),*x.get("pts",[]),x.get("what",""),re.sub(r"\{\{.*?\}\}"," "," ".join(x.get("story",[])))]:
         u=re.sub(r"“[^”]*”|\[\[.*?\]\]|\([^)]*\d[^)]*\)|Zubair ʿAlī Zaʾī|Banū ʿA[a-z]+ ibn ʿAwf"," ",t).replace(" b. "," ibn ")
         for nm in {m[0]:0 for m in re.finditer(rf"(?<![\wʿʾ-])(?<!ibn )(?:{W})(?![\wʿʾ])",u)}:
             if not re.match(r"[^.;:]{0,110}?raḍiya llāhu ʿan",u[u.index(nm)+len(nm):]):norad.append((x["id"],nm))
