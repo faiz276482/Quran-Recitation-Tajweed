@@ -27,7 +27,7 @@ const ST_DL=[
   stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",s:"Hadith and Quran, by meaning",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dlTxt:()=>"Download (about 225 MB)",stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dlTxt:()=>"Download (about 227 MB)",stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",s:"For offline reading",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],

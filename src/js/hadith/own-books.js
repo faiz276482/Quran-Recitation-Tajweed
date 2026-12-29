@@ -15,15 +15,3 @@ const hCredit=b=>HB_OWN[b]?`<p class="small hdsrc">${HB_OWN[b].credit}</p>`:H_CR
 /* under the tag: the scholar's own words, when they say more than the tag does */
 const hOwnGr=gr=>{const g=gr.find(x=>x.ar&&(x.part||/\s/.test(x.ar)));return g?`<p class="small hdsn${g.part?" hdwarn":""}">${g.part?"<b>⚠ This grade is not for every word of the hadith.</b> ":""}${escH(HG_NAME[g.name]||g.name)}’s words: <span lang="ar" dir="rtl">${escH(g.ar)}</span></p>`:""};
 const hOwnTr=(b,h)=>`<p class="small hdown">The English leaves out the chain of narrators. A published translation is on tohed.com: ${HB_OWN[b].tr(h.hadithnumber).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener"${l==="اردو"?' lang="ur"':""}>${l} ↗</a>`).join(" · ")}</p>`;
-/* 🔎 Arabic words in this book: smart search does not have it (its index is made once for all books) */
-const hOwnFindHTML=b=>`<div class="row2 hdgo"><input type="search" id="hdW" dir="rtl" lang="ar" placeholder="كلمات من الحديث" aria-label="Arabic words in this book" data-b="${b}"><button id="hdWGo" class="lksec">Find</button></div><div id="hdWR" aria-live="polite"></div>`;
-async function hOwnFind(){const I=$("hdW"),R=$("hdWR"),b=I.dataset.b,w=hssNorm(I.value).trim().split(/\s+/).filter(Boolean);
-  if(!w.length||!/[\u0621-\u064A]/.test(I.value)){R.innerHTML=`<p class="small">Type one or more Arabic words, with or without vowel marks.</p>`;return}
-  R.innerHTML=ldLine("Looking through the book…");
-  try{const d=await hOwn(b);if(!R.isConnected)return;
-    const F=d.h.filter(h=>{const t=hssNorm(h[2]);return w.every(x=>t.includes(x))}),
-      cut=t=>{const W=t.split(/\s+/),i=Math.max(0,W.findIndex(x=>hssNorm(x).includes(w[0])));return (i>6?"… ":"")+W.slice(Math.max(0,i-6),i+14).join(" ")+" …"};
-    R.innerHTML=`<p class="small">${F.length?`${F.length} hadith ha${F.length>1?"ve":"s"} ${w.length>1?"all these words":"this word"}${F.length>50?", the first 50 are shown":""}.`:"No hadith in this book has "+(w.length>1?"all these words":"this word")+". Try fewer or other words."}</p>${F.length?`<ul class="list">${F.slice(0,50).map(h=>{const c=hCat(h[3][0][0]);return `<li class="on"><a href="#hadith-${b}-${h[0]}"><span class="nm"><b>${escH(hLabel(b,h[0]))}${c?` · ${escH(c[1].split(" · ")[0])}`:""}</b><span class="hdwx" lang="ar" dir="rtl">${escH(cut(h[2]))}</span></span></a></li>`}).join("")}</ul>`:""}`}
-  catch(e){if(R.isConnected)R.innerHTML=`<p class="small">Couldn’t load the book. Check your connection and try again.</p>`}}
-document.addEventListener("click",e=>{if(e.target.id==="hdWGo")hOwnFind()});
-document.addEventListener("keydown",e=>{if(e.target.id==="hdW"&&e.key==="Enter"){e.preventDefault();hOwnFind()}});

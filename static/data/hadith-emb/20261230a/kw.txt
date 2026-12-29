@@ -1,14 +1,21 @@
+aabah
+aabi
 aaid
 aal
 aameen
 aaqadat
 aarafat
 aaron
+aas
+aasadi
+aawad
 aba
 abad
 abadan
 abadi
+abah
 abaina
+abajj
 abal
 abalat
 aban
@@ -22,6 +29,7 @@ abasement
 abaser
 abat
 abatil
+abaya
 abayah
 abb
 abba
@@ -29,8 +37,11 @@ abbad
 abbaka
 abban
 abbar
+abbba
 abbi
 abbirn
+abbu
+abbul
 abci
 abd
 abda
@@ -40,26 +51,33 @@ abdaka
 abdal
 abdallah
 abdar
+abddur
 abdi
 abdid
 abdika
 abdiki
 abdil
 abdilhu
+abdillah
 abdiln
+abdin
 abdomen
 abdominal
 abdu
+abduallah
 abdud
 abduha
 abduhu
+abduilah
 abduka
 abdul
 abdula
 abdulah
 abdulashhal
 abdulaziz
+abduleh
 abdulhamid
+abdulharith
 abduliali
 abduljabbar
 abdull
@@ -69,17 +87,23 @@ abdullah
 abdullahb
 abdullahsaid
 abdullan
+abdulldh
+abdulleh
 abdullih
 abdulllah
+abdullsh
 abdulmalik
 abdulmuttalib
 abdulqay
+abdulr
 abdulwarith
 abdun
 abdur
+abdurabbih
 abdurrahm
 abdurrahman
 abdurrazzaq
+abdussalam
 abdussulami
 abdutlah
 abduuah
@@ -95,6 +119,8 @@ abia
 abid
 abida
 abidah
+abidin
+abidith
 abidun
 abiduna
 abih
@@ -103,9 +129,11 @@ abika
 abil
 ability
 abir
+abitalib
 abiu
 abiyda
 abjar
+abkr
 abl
 abla
 ablah
@@ -118,6 +146,7 @@ ablution
 abmad
 abn
 abnormal
+abnu
 aboat
 abod
 aboininabl
@@ -148,6 +177,8 @@ absces
 abscond
 absenc
 absent
+absi
+absiy
 absolut
 absolution
 absolv
@@ -167,6 +198,8 @@ abuali
 abuamir
 abuasim
 abuasma
+abuaw
+abuawfa
 abuayyash
 abuayyub
 abubakr
@@ -179,10 +212,16 @@ abudawud
 abudaygham
 abuddarda
 abudharr
+abudl
+abudllah
+abudullah
 abughalib
+abugharazah
+abughutayf
 abuhaf
 abuhamzah
 abuhanzalah
+abuhathmah
 abuhazim
 abuhind
 abuhubaysh
@@ -195,38 +234,58 @@ abuishaq
 abuja
 abujahl
 abujahm
+abujubayrah
+abujuhayfah
+abujurayy
+abukarimah
 abukhirash
 abul
 abulabba
+abulabid
+abulajfa
 abulashhab
 abulation
 abulayla
+abulazhar
+abulbakhtari
 abulfadl
 abulhakam
+abulhamsa
 abulhasan
 abulhaytham
 abulhuqayq
+abulja
+abuljawza
+abuljuwayriyyah
 abullah
+abullahm
 abulmalih
 abulmu
+abulmujahid
 abulqasim
 abulqu
+abulsha
 abulubabah
 abulushara
 abulution
+abulwadi
 abulwalid
 abulyusr
 abuma
+abumajidah
 abumalik
 abumarhab
 abumarthad
 abumarwan
 abumaryam
+abumijlaz
+abumisbah
 abumuhammad
 abumulaykah
 abumusa
 abunadrah
 abunajih
+abunamlah
 abundanc
 abundant
 abunu
@@ -237,6 +296,7 @@ abuqu
 abur
 aburabah
 aburafi
+aburamlah
 aburayhanah
 aburazin
 aburighal
@@ -247,45 +307,63 @@ aburrabi
 abus
 abusa
 abusafwan
+abusahlah
+abusakhrah
 abusalam
 abusalama
 abusalamah
 abusalih
 abusallam
 abusarh
+abusasan
+abushurayb
 abushurayh
 abusinan
+abusirmah
+abussahba
 abussalt
+abussamh
 abussari
+abusufrah
 abusufyan
 abusulayman
 abutalhah
 abutalib
+abutalut
+abutamimah
 abutha
 abuthabit
 abuthumamah
+abuttufayl
 abuubayd
 abuubaydah
 abuumamah
+abuumar
 abuumayr
 abuumayyah
+abuumrah
 abuuqbah
 abuurubah
 abuusamah
 abuusayd
+abuuthman
 abuuway
 abuw
 abuwa
+abuwahb
 abuwaqid
 abuwaqqa
+abuy
 abuyahya
 abuzabyah
 abuzakariyya
 abuzayd
 abuziyad
+abuzubyan
 abuzuhayr
 abuzumayl
 abuzur
+abuzzinad
 abuzzubayr
 abwa
 abwaba
@@ -368,12 +446,16 @@ activ
 activiti
 activity
 actual
+ada
 adada
 adah
 adahu
 adam
 adan
+adani
+adawf
 adawi
+adawiyya
 adawiyyah
 adawl
 adb
@@ -381,6 +463,7 @@ adba
 adbat
 adbi
 adbul
+adbullah
 adbur
 add
 adda
@@ -418,6 +501,7 @@ adham
 adhan
 adharba
 adharbijan
+adhbin
 adhdbin
 adhdhabu
 adhdhibu
@@ -482,12 +566,14 @@ adoration
 adorn
 adornment
 adr
+adra
 adress
 adri
 adta
 adtah
 adtahu
 adu
+adullah
 adult
 adulterer
 adulteres
@@ -495,6 +581,7 @@ adulteress
 adultery
 adulthood
 adun
+adur
 aduwwan
 aduwwi
 advanc
@@ -661,11 +748,15 @@ ahm
 ahma
 ahmad
 ahmadu
+ahmar
+ahmasi
+ahmasiyyah
 ahmatullahi
 ahna
 ahnaf
 aho
 ahout
+ahqaf
 ahr
 ahrna
 ahs
@@ -714,8 +805,10 @@ aimmah
 ain
 ainain
 ainan
+ainb
 aini
 ainin
+ainsari
 ainu
 aiqama
 aiqib
@@ -728,6 +821,7 @@ aisha
 aishah
 aishan
 aishi
+aishsh
 ait
 aithu
 aiyash
@@ -736,11 +830,13 @@ aiyuha
 aiyuhan
 aiyyash
 aiyyuha
+aizar
 ajabta
 ajal
 ajam
 ajar
 ajda
+ajfa
 ajhala
 ajib
 ajid
@@ -760,6 +856,7 @@ ajran
 ajurrahu
 ajwa
 ajwah
+ajyad
 ajzi
 akabar
 akala
@@ -772,6 +869,7 @@ akh
 akhartu
 akhbara
 akhdar
+akhdari
 akhi
 akhidhun
 akhir
@@ -795,12 +893,14 @@ akhtab
 akhtal
 akhtam
 akhtaq
+akhudri
 akhzam
 akin
 akiru
 akk
 akkar
 akkarun
+akki
 akr
 akrim
 aks
@@ -848,6 +948,7 @@ alamu
 alamuhammad
 alan
 alana
+alaniya
 alantu
 alaq
 alaqah
@@ -876,10 +977,13 @@ alayna
 alayt
 alayya
 alaziz
+alba
+albdullah
 alcohol
 alcoholic
 aledina
 aleganc
+aleppo
 alert
 alfadl
 alfan
@@ -892,6 +996,7 @@ alhamdu
 alhamdulilah
 alhamdulillah
 alhamduu
+alhani
 alharith
 alhasan
 alhimn
@@ -923,6 +1028,7 @@ aliv
 aliy
 aliya
 aliyah
+aliyat
 aliyil
 aliyul
 aliyy
@@ -977,6 +1083,7 @@ allahummighfir
 allahupon
 allahwhen
 allahy
+allal
 allalhu
 allall
 allam
@@ -1013,9 +1120,11 @@ allow
 allowabl
 allowanc
 alloy
+allsah
 allud
 allur
 allurement
+allusion
 ally
 alm
 alma
@@ -1083,6 +1192,7 @@ amad
 amadan
 amah
 amain
+amair
 amakumul
 amal
 amalalladh
@@ -1154,6 +1264,8 @@ amirah
 amirat
 amiri
 amiriyyah
+amirul
+amit
 amiyyah
 aml
 amlah
@@ -1191,6 +1303,7 @@ amputation
 amr
 amra
 amrah
+amrbin
 amri
 amribn
 amrin
@@ -1226,6 +1339,7 @@ anay
 anaza
 anazah
 anazi
+anba
 anbar
 anbari
 anbasa
@@ -1242,6 +1356,9 @@ ancestral
 ancestry
 ancient
 anda
+andarayim
+andarun
+andarward
 andh
 andienc
 andsay
@@ -1317,6 +1434,7 @@ another
 anotherflow
 anothertim
 anothery
+anothr
 anqaitath
 anqi
 ans
@@ -1327,6 +1445,7 @@ ansair
 ansar
 ansare
 ansari
+ansarit
 ansariya
 ansariyah
 ansariyya
@@ -1343,6 +1462,7 @@ answerabl
 answerer
 ant
 anta
+antabulu
 antal
 antalghafur
 antalghafurur
@@ -1361,6 +1481,7 @@ antidot
 antimony
 antum
 anu
+anum
 anw
 anwa
 anwat
@@ -1378,6 +1499,7 @@ anyway
 anywher
 anzah
 anzalta
+anzi
 aorta
 apart
 apartment
@@ -1466,10 +1588,12 @@ aqiyah
 aql
 aqmar
 aqq
+aqqar
 aqqi
 aqqibat
 aqr
 aqra
+aqrab
 aqram
 aqsa
 aqtarifa
@@ -1480,11 +1604,13 @@ aqwam
 aqwamu
 ara
 arab
+arabah
 arabi
 arabia
 arabian
 arabic
 aradta
+araf
 arafa
 arafah
 arafat
@@ -1496,6 +1622,7 @@ aranda
 araq
 araqa
 ararya
+arat
 aratt
 aray
 araya
@@ -1521,6 +1648,9 @@ arenibbl
 arf
 arfa
 arfada
+arfah
+arfaj
+arfaja
 arfajah
 arfida
 arfidah
@@ -1535,6 +1665,7 @@ arham
 ari
 arib
 arid
+arif
 aright
 ariha
 arij
@@ -1544,6 +1675,7 @@ aris
 arisen
 arish
 arisiyin
+arisiyyin
 aristocratic
 arit
 ariya
@@ -1624,6 +1756,8 @@ asa
 asaba
 asabah
 asabi
+asabiyya
+asabta
 asad
 asadi
 asadiya
@@ -1632,16 +1766,19 @@ asadiyyah
 asafir
 asahab
 asahah
+asakk
 asalam
 asalamu
 asam
 asamm
 asanatan
+asar
 asari
 asb
 asbah
 asbahi
 asbahna
+asbaranj
 asbat
 ascend
 ascendant
@@ -1662,12 +1799,15 @@ ashadu
 ashahadu
 ashahdu
 ashaim
+ashaja
 ashajj
 ashal
 ashali
 asham
 ashama
+ashara
 asharan
+ashare
 ashari
 asharit
 ashariyin
@@ -1678,10 +1818,12 @@ ashbar
 ashhab
 ashhadu
 ashhal
+ashhali
 ashi
 ashira
 ashiru
 ashja
+ashjai
 ashkal
 ashl
 ashor
@@ -1710,6 +1852,7 @@ asiyah
 ask
 askad
 askanc
+asker
 askforhelp
 askingyou
 askyou
@@ -1718,6 +1861,7 @@ aslami
 aslamiya
 aslamiyya
 aslamiyyah
+aslaml
 aslamna
 aslamtu
 aslamu
@@ -1728,6 +1872,7 @@ aslih
 aslihal
 asm
 asma
+asmar
 aspect
 aspers
 aspir
@@ -1767,6 +1912,7 @@ assiddiq
 assiduou
 assign
 assignment
+assil
 assist
 assistanc
 assit
@@ -1799,11 +1945,14 @@ aswaf
 aswida
 asylum
 asyou
+aszidi
 ata
+ataa
 atait
 atajammalu
 ataka
 atakallafa
+atakiyya
 atalah
 atama
 atamah
@@ -1869,6 +2018,7 @@ attentiv
 attentivenes
 attest
 attestation
+attib
 attic
 attil
 attitud
@@ -1882,12 +2032,15 @@ atu
 atubu
 atud
 atwa
+atwal
+auah
 aub
 auction
 aud
 audaciou
 audacity
 audhu
+audi
 audib
 audibl
 audicity
@@ -1913,9 +2066,11 @@ authoriti
 authority
 authorityo
 authoriz
+authorrity
 automatical
 auttiniity
 autumn
+auwidh
 auwidhat
 auza
 auzai
@@ -1935,6 +2090,7 @@ avoid
 avoidanc
 awa
 awaajah
+awadi
 await
 awak
 awaken
@@ -1948,12 +2104,14 @@ awana
 awanah
 awanahand
 awaq
+awaqi
 awar
 award
 awauq
 away
 awayah
 awbat
+awdi
 awe
 awf
 awfa
@@ -1961,12 +2119,14 @@ awfi
 awful
 awhil
 awi
+awidh
 awidhat
 awina
 awiya
 awiyah
 awiyya
 awiyyah
+awka
 awl
 awla
 awlih
@@ -2005,9 +2165,11 @@ awyia
 awza
 awzai
 axe
+aya
 ayaat
 ayah
 ayam
+ayan
 ayat
 ayaya
 ayb
@@ -2018,9 +2180,11 @@ ayibun
 ayibuna
 ayidh
 ayidhi
+ayla
 aylah
 aylan
 ayli
+ayliya
 aym
 ayman
 ayn
@@ -2035,6 +2199,7 @@ ayyad
 ayyah
 ayyash
 ayyb
+ayydb
 ayyiban
 ayyish
 ayyob
@@ -2049,6 +2214,7 @@ ayyuhanabiyyu
 ayyuhannabiyyu
 ayyul
 ayyun
+ayzar
 aza
 azad
 azadi
@@ -2093,11 +2259,13 @@ azzuhri
 baa
 baack
 bab
+babanu
 babbl
 babi
 babu
 baby
 babylon
+babz
 bachelor
 back
 backbit
@@ -2128,6 +2296,7 @@ badihah
 badltb
 badnah
 badr
+badre
 badri
 badu
 bag
@@ -2143,12 +2312,14 @@ bahili
 bahiliyyah
 bahira
 bahiyy
+bahiyyah
 bahr
 bahrah
 bahrain
 bahrani
 bahrayn
 bahri
+bahriyyah
 bahz
 bahzi
 bahziyyah
@@ -2177,9 +2348,11 @@ baitihi
 baitil
 baitul
 bajala
+bajalah
 bajali
 bajila
 bajilah
+bajir
 bak
 baka
 bakali
@@ -2187,10 +2360,12 @@ bakar
 baker
 bakht
 bakhtari
+bakka
 bakkar
 bakr
 bakra
 bakrah
+bakri
 bakribn
 bal
 balaat
@@ -2208,8 +2383,10 @@ baldah
 baldhead
 baldnes
 balh
+balharish
 bali
 balim
+balj
 ball
 balqa
 balt
@@ -2241,6 +2418,7 @@ banua
 baqara
 baqarah
 baqi
+baqiyya
 baqiyyah
 baql
 baqqal
@@ -2272,6 +2450,7 @@ barasi
 baraza
 barb
 barber
+barda
 bardah
 bardal
 bardi
@@ -2296,6 +2475,7 @@ barmaki
 barni
 barr
 barra
+barrad
 barrah
 barren
 barrid
@@ -2311,6 +2491,7 @@ bas
 basarahu
 basari
 basariy
+baser
 basest
 bash
 bashair
@@ -2337,6 +2518,7 @@ basr
 basra
 basrah
 basri
+bassam
 bast
 bat
 batala
@@ -2360,6 +2542,7 @@ batshah
 batt
 battalion
 batter
+batti
 battl
 battlefield
 battlement
@@ -2374,6 +2557,7 @@ bayadah
 bayadi
 bayan
 bayda
+bayedi
 bayhaqe
 bayina
 bayna
@@ -2389,6 +2573,7 @@ bazar
 bazari
 bazi
 bazil
+bazza
 bba
 bdullah
 beach
@@ -2485,6 +2670,7 @@ bell
 belli
 belligerent
 bellow
+bellowing
 belong
 belongin
 belonging
@@ -2507,6 +2693,7 @@ benefitt
 benevolenc
 benevolent
 benfft
+benpon
 bent
 beor
 bequeath
@@ -2599,6 +2786,7 @@ bikum
 bil
 bilah
 bilahi
+bilai
 bilal
 bilat
 bilil
@@ -2621,7 +2809,10 @@ bind
 binding
 binhusain
 bini
+binishaq
+binjabal
 bint
+binwa
 biood
 biqudratika
 bir
@@ -2672,6 +2863,7 @@ bitternes
 biyadayka
 biyadihil
 biyika
+biyyah
 biz
 bjh
 bkar
@@ -2702,6 +2894,7 @@ blemish
 blend
 bles
 bless
+blessednes
 blesshim
 blessing
 blew
@@ -2728,6 +2921,7 @@ blown
 blu
 blunt
 bnegan
+bnin
 bnu
 board
 boast
@@ -2736,6 +2930,7 @@ bodi
 body
 boil
 bold
+boldest
 boldnes
 bolster
 bolt
@@ -2897,14 +3092,19 @@ buhainah
 buhair
 buhairah
 buhaisah
+buhayanah
 buhayna
+buhaynah
+buhayr
 buhaysah
 buhkari
+buhm
 build
 building
 built
 bujaid
 bujainah
+bujalah
 bujayd
 bukair
 bukayr
@@ -2913,6 +3113,7 @@ bukhari
 bukhl
 bukhli
 bukht
+bukhtari
 bukhti
 bukhtuj
 bukratan
@@ -2932,13 +3133,18 @@ bunani
 bunch
 bundar
 bundl
+bung
 bunnani
+buqayra
+buradah
 buraid
 buraida
 buraidah
 buraih
 buram
 buraq
+burayda
+buraydah
 burd
 burda
 burdah
@@ -2950,6 +3156,7 @@ burhen
 buri
 burial
 burkan
+burma
 burn
 burnoos
 burnou
@@ -2964,6 +3171,7 @@ burst
 burud
 buruj
 bury
+burza
 bus
 busaisah
 busayrah
@@ -3131,6 +3339,7 @@ categori
 categorical
 category
 cater
+cation
 catiphat
 cattl
 catuch
@@ -3140,6 +3349,7 @@ caul
 caulk
 caus
 causest
+cauteri
 cauteris
 cauterisation
 cauteriz
@@ -3158,6 +3368,7 @@ ceaseles
 ced
 cedar
 ceil
+ceiling
 celebrat
 celebration
 celestial
@@ -3223,6 +3434,7 @@ chastity
 chat
 chatper
 chatt
+chatterer
 cheap
 cheaper
 cheat
@@ -3259,6 +3471,7 @@ cholera
 choos
 chop
 chopp
+chor
 chos
 chosen
 chosro
@@ -3340,6 +3553,7 @@ clench
 clergyman
 clerk
 clever
+clevernes
 client
 clientag
 clim
@@ -3371,6 +3585,7 @@ cloven
 clu
 clug
 clump
+clumsines
 clung
 cluster
 clutch
@@ -3378,6 +3593,8 @@ coagulat
 coal
 coam
 coars
+coarsenes
+coarsest
 coast
 coastlin
 coat
@@ -3794,6 +4011,7 @@ cow
 coward
 cowardic
 cowardlines
+cowherd
 cqnfer
 crack
 cradl
@@ -3911,11 +4129,13 @@ cypru
 daaghter
 daalleen
 dab
+dabab
 dababi
 dabb
 dabbatin
 dabbi
 dabbik
+dabi
 dabiq
 dabur
 dadhi
@@ -3946,6 +4166,8 @@ daika
 dail
 dailam
 dailami
+dailani
+daili
 dain
 daina
 daini
@@ -4001,6 +4223,7 @@ darar
 darari
 darawardi
 darda
+dardh
 dardi
 dare
 dari
@@ -4017,6 +4240,7 @@ darrah
 dart
 dasah
 dash
+dashtaki
 dastawa
 dastuwa
 dat
@@ -4047,12 +4271,16 @@ dawsi
 dawud
 day
 daybreak
+daylam
+daylami
+dayli
 daylight
 dayna
 dayr
 daytim
 daywhen
 dazzl
+dbarr
 dbu
 dctual
 dda
@@ -4317,6 +4545,7 @@ dhabh
 dhabihah
 dhad
 dhafif
+dhahak
 dhahhak
 dhahran
 dhahri
@@ -4344,6 +4573,7 @@ dhara
 dharira
 dhariyat
 dharr
+dharrr
 dharwan
 dhastiqb
 dhat
@@ -4375,6 +4605,7 @@ dhimma
 dhimmah
 dhimmi
 dhin
+dhira
 dhirwah
 dhit
 dhni
@@ -4401,6 +4632,7 @@ dhuriyatti
 dhurriyatihi
 dhurriyyatihi
 dhut
+dhuw
 dhuwaib
 dhuwayb
 diaf
@@ -4426,6 +4658,7 @@ died
 diet
 dieth
 diety
+diferent
 differ
 differenc
 different
@@ -4436,10 +4669,12 @@ difficulti
 difficulty
 difficultyh
 diffus
+difterent
 dig
 digest
 digg
 digger
+dighfal
 digit
 dignifi
 dignify
@@ -4497,6 +4732,7 @@ direst
 dirham
 dirhan
 dirharm
+dirnar
 dirt
 dirtines
 dirty
@@ -4680,9 +4916,11 @@ diwud
 diya
 diyah
 diyahwa
+diyakrib
 diyar
 diyari
 diyat
+diykarib
 diyya
 dizinatil
 dobt
@@ -4810,6 +5048,7 @@ dubaib
 dubaila
 dubayb
 dubba
+dubu
 duck
 due
 duel
@@ -4827,6 +5066,7 @@ dujanah
 duka
 dukain
 dukal
+dukayn
 dukh
 dukhaishin
 dukhan
@@ -4874,7 +5114,9 @@ dusty
 dut
 duti
 dutiful
+dutifulnes
 duty
+duwaid
 dwell
 dweller
 dwelling
@@ -4915,6 +5157,7 @@ earthquak
 eas
 easi
 easier
+easiest
 east
 easter
 eastern
@@ -4943,6 +5186,8 @@ education
 edug
 eeach
 eed
+eedbin
+eeed
 een
 eet
 effac
@@ -5134,6 +5379,7 @@ entitl
 entitlement
 entr
 entranc
+entrant
 entreat
 entri
 entrust
@@ -5179,6 +5425,7 @@ erroneou
 error
 eruption
 erysipela
+esa
 esaid
 escap
 escort
@@ -5208,6 +5455,7 @@ euphemism
 euphemistic
 euphorb
 euphrat
+eupon
 evacuat
 evacuation
 evad
@@ -5429,6 +5677,7 @@ fag
 faghfir
 faghfirl
 faghfirli
+faghwa
 fagot
 fah
 fahal
@@ -5440,7 +5689,9 @@ fahishah
 fahl
 fahm
 fahter
+fahther
 fai
+faid
 fail
 failing
 failur
@@ -5513,6 +5764,7 @@ faradnaha
 faraj
 faraq
 faratun
+farazi
 fard
 farewell
 farhamha
@@ -5526,6 +5778,8 @@ farqad
 farra
 farrajta
 farrajtahu
+farrasiyyah
+farrier
 farruj
 farrukh
 farsakh
@@ -5545,6 +5799,7 @@ fascination
 fashaffi
 fashion
 fashioner
+fasilah
 fasiq
 fasiqin
 fasrifhu
@@ -5681,6 +5936,7 @@ few
 fewer
 ffi
 fgr
+fhater
 fiber
 fibr
 fibver
@@ -5764,6 +6020,7 @@ firsttim
 firullahi
 firuz
 firyabi
+firyabl
 fis
 fish
 fisq
@@ -5812,6 +6069,7 @@ flaw
 flax
 flay
 fle
+flea
 fled
 fledgling
 fleet
@@ -5822,6 +6080,7 @@ flew
 flexibl
 flhinna
 fli
+flick
 flight
 fling
 flint
@@ -5844,6 +6103,7 @@ fluff
 fluid
 flung
 flush
+flut
 flutter
 fly
 foal
@@ -6000,7 +6260,9 @@ fraud
 fraudulent
 fre
 freckl
+freedman
 freedom
+freedwoman
 freeman
 freewoman
 freez
@@ -6022,12 +6284,15 @@ fright
 frighten
 frightend
 frightful
+frim
 fring
 frist
+frivolity
 frivolou
 fro
 frog
 fromabdullah
+fromabu
 fromt
 fromumayr
 fromyahyaibn
@@ -6035,6 +6300,7 @@ fron
 frond
 front
 frontier
+frorn
 frost
 frown
 froz
@@ -6081,6 +6347,7 @@ fundamental
 funeral
 fungu
 funjani
+funnel
 fuqa
 fuqaha
 fuqaim
@@ -6088,6 +6355,7 @@ fuqara
 fur
 furafisa
 furah
+furai
 furanc
 furat
 furay
@@ -6103,8 +6371,10 @@ further
 furthermor
 furthest
 furtiv
+furu
 furuhun
 fury
+fusayla
 fussaq
 fustat
 fusuq
@@ -6150,6 +6420,7 @@ gav
 gaz
 gazell
 gdest
+gear
 gecko
 gem
 gemston
@@ -6195,13 +6466,16 @@ ghadir
 ghadiri
 ghaf
 ghafala
+ghafalah
 ghafara
 ghafari
 ghafartahu
 ghaff
 ghaffar
+ghafiqi
 ghafir
 ghaflah
+ghaftan
 ghafur
 ghafuru
 ghafurur
@@ -6223,6 +6497,7 @@ ghalabatid
 ghalabatil
 ghalabatir
 ghalaq
+ghalian
 ghalib
 ghallab
 ghamid
@@ -6267,8 +6542,10 @@ ghatafani
 ghatfan
 ghatif
 ghaurath
+ghawth
 ghayath
 ghaybi
+ghaydin
 ghaylan
 ghayra
 ghayri
@@ -6316,6 +6593,8 @@ ghubar
 ghubari
 ghubayra
 ghubayrah
+ghudaif
+ghudayf
 ghufailah
 ghufailat
 ghufranak
@@ -6340,6 +6619,7 @@ ghusn
 ghutah
 ghutaif
 ghutaifi
+ghutayf
 ghutayfi
 ghuy
 ghuyub
@@ -6377,6 +6657,7 @@ glimps
 glioriou
 glisten
 glitter
+gloat
 glob
 gloomines
 gloomy
@@ -6461,6 +6742,7 @@ grav
 gravel
 gravest
 graveyard
+graveyeard
 gravity
 gray
 graynes
@@ -6602,7 +6884,9 @@ hadhihi
 hadhihid
 hadhihidda
 hadhihir
+hadhlam
 hadi
+hadid
 hadih
 hadith
 hadiya
@@ -6620,6 +6904,7 @@ hadramout
 hadrarmaut
 hadrat
 hadst
+hadthan
 hadtth
 hadu
 hady
@@ -6635,6 +6920,7 @@ hafsa
 hafsah
 hafsh
 hafsha
+hafshah
 hafsi
 hafya
 hag
@@ -6647,12 +6933,14 @@ haidam
 haidar
 hail
 haildhold
+haim
 hair
 hairdresser
 hairles
 hairpiec
 hairy
 haisa
+haisam
 haita
 haitham
 haithu
@@ -6661,6 +6949,7 @@ haiwa
 haiwah
 haiy
 haiya
+haiyah
 haiyan
 haiyi
 haiyya
@@ -6674,12 +6963,14 @@ hajah
 hajaj
 hajar
 hajara
+hajari
 hajaru
 hajatan
 hajati
 hajib
 hajir
 hajj
+hajja
 hajjah
 hajjaj
 hajjalong
@@ -6692,17 +6983,21 @@ hajjatul
 hajjatun
 hajjun
 hajr
+hajri
 hajun
 hakam
 hakami
 hakamtu
 hakarn
 hakim
+hakin
 hakk
 hakkam
 hal
 hala
 halal
+halb
+halba
 half
 halfboy
 halfman
@@ -6769,6 +7064,7 @@ hammal
 hammam
 hammamat
 hamman
+hammar
 hammatin
 hammer
 hammi
@@ -6801,6 +7097,7 @@ hanafiyah
 hanafiyya
 hanafiyyah
 hanain
+hanash
 hanata
 hanatim
 hanbal
@@ -6810,6 +7107,8 @@ handful
 handhold
 handkerchief
 handl
+handmaiden
+handshak
 handsom
 handsomest
 handspan
@@ -6822,6 +7121,7 @@ hanifah
 hanifan
 hanker
 hannad
+hannani
 hannat
 hano
 hantab
@@ -6834,6 +7134,7 @@ hanut
 hanzala
 hanzalah
 hanzali
+hanzaliyya
 hanzaliyyah
 hanzall
 hanzlah
@@ -6846,6 +7147,7 @@ happiest
 happines
 happy
 haq
+haqah
 haql
 haqq
 haqqah
@@ -6854,8 +7156,11 @@ haqqu
 haqqun
 har
 haraira
+harairah
 haram
 harami
+harar
+harari
 harass
 harauriyya
 harawriya
@@ -6884,11 +7189,13 @@ harisah
 harith
 haritha
 harithah
+harithi
 hariz
 harj
 hark
 harlotry
 harm
+harma
 harmala
 harmalah
 harmer
@@ -6906,6 +7213,7 @@ harrin
 harsh
 harsha
 harsher
+harshest
 harshnes
 harun
 harura
@@ -6927,6 +7235,7 @@ hasanat
 hasba
 hasbab
 hasbah
+hasha
 hashaf
 hashafa
 hashalm
@@ -6938,6 +7247,7 @@ hashir
 hashishah
 hashr
 hashraj
+hasib
 hasidin
 hasir
 hasn
@@ -6949,10 +7259,12 @@ hasti
 hasty
 hat
 hatab
+hatamah
 hatani
 hatchet
 hateful
 hath
+hathamah
 hathma
 hathmah
 hathman
@@ -6976,6 +7288,7 @@ hav
 haven
 haveto
 havin
+havinc
 havingsaid
 havoc
 hawairi
@@ -6985,6 +7298,7 @@ hawazin
 hawbati
 hawd
 hawdhah
+hawdhani
 hawizin
 hawk
 hawl
@@ -6992,7 +7306,9 @@ hawla
 hawlin
 hawra
 hawri
+hawshab
 hawshah
+hawtakiyyah
 hawwa
 hawwin
 hawzani
@@ -7003,6 +7319,7 @@ hayat
 hayata
 hayati
 hayatu
+haydah
 haym
 haysah
 haytham
@@ -7020,12 +7337,14 @@ hayyu
 hayyun
 hayyyan
 haz
+hazalah
 hazali
 hazama
 hazamal
 hazani
 hazarat
 hazim
+hazin
 hazm
 hazn
 hazwarah
@@ -7038,6 +7357,7 @@ headdres
 headfirst
 headgear
 headlong
+headman
 headmen
 headstrong
 heal
@@ -7063,6 +7383,7 @@ heav
 heaven
 heavi
 heavier
+heaviest
 heavines
 heavy
 heavyset
@@ -7078,6 +7399,7 @@ heinou
 heir
 heirles
 held
+helf
 hell
 hellfir
 hellish
@@ -7098,6 +7420,7 @@ hepull
 heput
 her
 heracliu
+heraira
 herald
 herat
 herb
@@ -7139,6 +7462,7 @@ hid
 hidayah
 hidden
 hideou
+hidhyam
 hidith
 hidu
 hiduka
@@ -7214,10 +7538,12 @@ hirash
 hirel
 hiri
 hirith
+hirma
 hirn
 hirr
 hiru
 his
+hisam
 hisfac
 hisfatherfromaliibnabitalibthatthemessengerof
 hisforehead
@@ -7247,6 +7573,7 @@ hizb
 hizbul
 hjijatun
 hjjja
+hlmg
 hnad
 hoard
 hoarder
@@ -7270,6 +7597,7 @@ homeand
 homeland
 homesick
 homeward
+homicid
 homosexual
 homosexuality
 honest
@@ -7291,6 +7619,7 @@ hop
 hopeful
 hoples
 hopp
+horaira
 hord
 horizon
 horizontal
@@ -7335,6 +7664,7 @@ hte
 htey
 hth
 htief
+htim
 huaifah
 hubab
 hubaib
@@ -7349,8 +7679,10 @@ hubaysh
 hubba
 hubla
 hublah
+hubrani
 hubshi
 hubula
+hubuli
 hud
 huda
 hudabiyah
@@ -7370,22 +7702,31 @@ hudaybiya
 hudaybiyah
 hudaybiyya
 hudaybiyyah
+hudayj
+hudayn
 hudayr
 hudba
 hudbah
+hudbaifa
+huddaifa
+huddani
 hudhafa
 hudhafah
+hudhah
 hudhaifa
 hudhaifah
 hudhail
 hudhaila
+hudhaili
 hudhaita
 hudhali
 hudhayfa
 hudhayfah
 hudhayl
 hudhaym
+hudhifah
 hudnah
+hudu
 hudud
 hue
 hufaid
@@ -7394,14 +7735,22 @@ hug
 hugest
 hugg
 hujaim
+hujaimi
+hujair
 hujairah
 hujarat
+hujari
+hujaymi
+hujayni
 hujayr
+hujayyah
 hujjah
 hujjati
 hujr
 hujra
+hujurat
 hukaim
+hukaym
 hukm
 hukrah
 hul
@@ -7421,7 +7770,9 @@ hum
 huma
 humah
 humaid
+humaidah
 humaidi
+humain
 humaira
 humam
 human
@@ -7444,10 +7795,13 @@ humma
 hummaghfir
 hummaghfirl
 hummaghsil
+hummaid
 hummaj
 hummakfin
+hummam
 hummanfa
 hummar
+hummara
 hummarah
 hummarzuqn
 hummazwi
@@ -7462,6 +7816,7 @@ hunaidah
 hunaif
 hunain
 hunayd
+hunaydah
 hunayf
 hunayn
 hunayy
@@ -7476,6 +7831,7 @@ hung
 hunger
 hungriest
 hungry
+hunif
 hunna
 hunt
 huntama
@@ -7486,12 +7842,17 @@ huqayq
 huqqun
 huqul
 hur
+huraiarh
 huraidah
 huraim
+hurair
 huraira
 hurairah
+hurairh
+huraitah
 huraith
 huraithiya
+huraiyrah
 huraqa
 huraqat
 hurariah
@@ -7537,19 +7898,24 @@ husky
 husna
 husni
 hussain
+hussein
 hut
 hutaim
 hutami
 hutamiyyah
+huthaifah
 huti
 huw
 huwa
 huwaala
+huwairih
 huwairith
 huwairth
+huwaitib
 huwaiyisa
 huwal
 huwayisaah
+huwayrith
 huwaytib
 huwayyasah
 huwayyisa
@@ -7557,6 +7923,7 @@ huwayyisah
 huwayysah
 huwhayysah
 huyai
+huyaiyah
 huyay
 huyayy
 huyy
@@ -7565,8 +7932,11 @@ huyysah
 huzaba
 huzail
 huzaim
+huzali
+huzayl
 huzayla
 huzni
+huzuna
 huzzal
 hve
 hwat
@@ -7630,6 +8000,7 @@ idawah
 idda
 iddah
 iddat
+ide
 idea
 ideal
 identical
@@ -7644,6 +8015,7 @@ idhastufrijta
 idhasturhimta
 idhd
 idhhu
+idhi
 idhkhar
 idhkhir
 idhkir
@@ -7762,6 +8134,7 @@ ilaiyya
 ilaj
 ilal
 ilaqa
+ilaqah
 ilat
 ilayha
 ilayhi
@@ -7825,6 +8198,7 @@ imamil
 iman
 imani
 imarah
+imaran
 imati
 imay
 imbu
@@ -7915,6 +8289,7 @@ imun
 ina
 inab
 inabah
+inability
 inaccessibl
 inadequat
 inadvertenc
@@ -7978,6 +8353,7 @@ indakumu
 indal
 inde
 indebt
+indecenci
 indecency
 indecent
 indemnity
@@ -8019,6 +8395,8 @@ infant
 infanticid
 infantry
 infatarat
+infatuat
+infatuation
 infect
 infection
 inferior
@@ -8132,6 +8510,7 @@ insinuation
 insist
 insistenc
 insistent
+insolenc
 insolent
 insolvent
 insomnia
@@ -8278,6 +8657,7 @@ irahim
 irak
 iraq
 iraqi
+irbaad
 irbad
 irbihi
 irdab
@@ -8306,11 +8686,13 @@ irrigation
 irritat
 irsh
 isa
+isaa
 isaac
 isaf
 isafa
 isah
 isaid
+isam
 isba
 isbagh
 isbah
@@ -8325,6 +8707,7 @@ ishaaq
 ishah
 ishaq
 ishati
+ishawq
 ishfihi
 ishhaq
 ishiq
@@ -8340,6 +8723,7 @@ isit
 iskaf
 iskandarani
 isl
+isla
 islam
 islami
 islamic
@@ -8364,6 +8748,7 @@ israelit
 israfi
 israfil
 israfila
+israii
 israil
 isral
 isrii
@@ -8423,7 +8808,9 @@ iyannaka
 iyatihi
 iyin
 iying
+iyla
 iynx
+iyy
 iyyad
 iyyah
 iyyaka
@@ -8439,6 +8826,7 @@ izzati
 izzatil
 izzatill
 izzatillah
+jabair
 jabal
 jabala
 jabalah
@@ -8449,7 +8837,11 @@ jabaruti
 jabb
 jabban
 jabbar
+jaber
+jabi
 jabir
+jabira
+jabirah
 jabiya
 jabiyah
 jabiyyah
@@ -8460,6 +8852,7 @@ jabrir
 jabsh
 jacob
 jad
+jadali
 jadd
 jaddi
 jaddu
@@ -8473,9 +8866,11 @@ jadhimah
 jadhu
 jadi
 jadida
+jadilah
 jadli
 jaf
 jafar
+jaff
 jafil
 jaftar
 jahada
@@ -8509,11 +8904,13 @@ jahliyyah
 jahm
 jahmin
 jahmiyyah
+jahni
 jahsh
 jaibir
 jaihan
 jail
 jailiyyah
+jair
 jaish
 jaishan
 jaishani
@@ -8523,6 +8920,7 @@ jal
 jala
 jalab
 jalali
+jalbir
 jalil
 jalla
 jallalah
@@ -8534,6 +8932,7 @@ jamajim
 jamal
 jamarat
 jamart
+jamhan
 jami
 jamiah
 jamil
@@ -8558,7 +8957,9 @@ janb
 janbaiha
 janbi
 jandal
+jandara
 jandb
+jandub
 janib
 jannah
 jannat
@@ -8576,10 +8977,12 @@ jannibnish
 jar
 jara
 jarada
+jararah
 jarasat
 jarashi
 jarba
 jarbah
+jardah
 jarhad
 jari
 jarin
@@ -8617,8 +9020,11 @@ jawami
 jawaniyyah
 jawathi
 jawbon
+jawdan
 jawn
 jawni
+jawsh
+jawshan
 jawth
 jawwa
 jawwab
@@ -8626,6 +9032,7 @@ jawwaniya
 jawwaniyyah
 jawwaz
 jawza
+jaydah
 jaysh
 jaz
 jazari
@@ -8663,6 +9070,7 @@ jid
 jidal
 jiddan
 jiddi
+jidhl
 jihad
 jiirrana
 jijjah
@@ -8699,7 +9107,10 @@ journey
 joy
 joyful
 joyou
+jraij
 jubair
+jubairah
+jubaish
 jubaitah
 jubani
 jubari
@@ -8707,13 +9118,17 @@ jubayr
 jubba
 jubbah
 jubilat
+jubir
 jubn
 jubnah
 jubni
 jud
+judaima
 judaism
 judama
+judamah
 judamat
+judan
 juddgedit
 judg
 judgement
@@ -8724,6 +9139,7 @@ judhami
 jug
 jugular
 juhadah
+juhaidah
 juhaifa
 juhaifah
 juhaim
@@ -8731,8 +9147,11 @@ juhaina
 juhainah
 juhan
 juhani
+juhaniyy
+juhaniyyah
 juhanni
 juhanniy
+juhayfa
 juhaym
 juhayna
 juhaynah
@@ -8755,8 +9174,11 @@ jumah
 jumahi
 jumahiyyah
 jumahiyyain
+jumai
 jumaida
+jumay
 jumdan
+jumhan
 jumjumah
 jummah
 jump
@@ -8771,18 +9193,26 @@ junbi
 junction
 junctur
 jundab
+jundah
+jundani
 jundu
 jundub
 jungl
+junida
+juniper
 junub
 junubuhum
 jununi
+jura
 juraid
+juraih
 juraij
 jurairi
 jurash
 juray
+jurayi
 jurayj
+jurayri
 jurayy
 jurf
 jurhum
@@ -8812,13 +9242,17 @@ justify
 jut
 jutification
 juwairiya
+juwairiyah
+juwairiyya
 juwairiyyah
 juwatha
+juwaybir
 juwayriya
 juwayriyah
 juwayriyyah
 juyubihinna
 juz
+jya
 kab
 kaba
 kabah
@@ -8861,8 +9295,10 @@ kaisan
 kaiysah
 kak
 kakh
+kakim
 kal
 kala
+kalada
 kaladah
 kalala
 kalalah
@@ -8889,31 +9325,39 @@ kamtu
 kan
 kana
 kanatil
+kandi
 kanif
 kanu
+kanud
 kanun
 kanz
 kaow
 kar
+karabisi
+karah
 karai
 karaib
 karam
 kardam
+karib
 kariha
 karihal
 karim
+karima
 karimah
 karish
 kariyz
 kariz
 karkara
 karm
+karmani
 kas
 kasali
 kasan
 kasani
 kashmaihani
 kasib
+kaskar
 katab
 katad
 katal
@@ -8924,6 +9368,7 @@ kathir
 kathira
 kathiran
 kathirin
+katib
 kattab
 kauthar
 kav
@@ -8932,11 +9377,13 @@ kawni
 kawr
 kawri
 kawthar
+kawwa
 kaysan
 kayyisah
 kazamah
 kbalid
 kbattab
+kbudri
 kcorpion
 keeh
 keen
@@ -8972,11 +9419,14 @@ khabuthat
 khadamat
 khadhaf
 khadhf
+khadi
 khadij
 khadija
 khadijah
 khadir
 khadira
+khadji
+khadlj
 khadrah
 khadri
 khadumat
@@ -9036,6 +9486,7 @@ khalilur
 khaliq
 khaliqin
 khalisah
+khalla
 khallad
 khallah
 khalqi
@@ -9051,6 +9502,7 @@ khamir
 khamisa
 khamisah
 khamr
+khanbash
 khandamah
 khandaq
 khansa
@@ -9058,24 +9510,31 @@ khar
 khara
 kharaj
 kharaja
+kharajah
 kharajtu
 kharasha
+kharashah
 kharbah
 kharibar
 kharif
 kharija
+kharijab
 kharijah
 kharijit
 kharqa
+kharrabudh
 kharrar
 khartf
 khartu
 khasafa
 khasafat
 khasamtu
+khasasiyya
 khasasiyyah
+khasba
 khasf
 khasha
+khashkhash
 khashram
 khashyataka
 khashyatika
@@ -9091,6 +9550,8 @@ khatfah
 khath
 khatham
 khathama
+khathir
+khathmah
 khati
 khatl
 khatmah
@@ -9127,6 +9588,9 @@ khayri
 khayriha
 khayruk
 khayrun
+khayshana
+khaythama
+khaythamah
 khaywan
 khazim
 khazir
@@ -9134,6 +9598,7 @@ khazira
 khazirah
 khazraj
 khazz
+khdij
 khiba
 khibal
 khibaq
@@ -9160,11 +9625,14 @@ khiyanah
 khiyanati
 khiyar
 khiyfatihi
+khizamah
 khkhir
 khmaishah
 khorasan
 khosrau
+khosrow
 khoukha
+khtubah
 khtulifa
 khu
 khuail
@@ -9176,11 +9644,15 @@ khubthi
 khubuth
 khubuthan
 khubuthi
+khudari
+khudayj
 khudh
+khudi
 khudra
 khudrah
 khudre
 khudri
+khudrl
 khufaf
 khufah
 khuff
@@ -9192,6 +9664,7 @@ khulba
 khuluq
 khum
 khumair
+khumayr
 khumlu
 khumm
 khumra
@@ -9207,8 +9680,10 @@ khuraim
 khurasan
 khurasani
 khuraym
+khurfa
 khurfah
 khurfat
+khuri
 khusaib
 khusaif
 khusaifa
@@ -9218,24 +9693,30 @@ khushram
 khushu
 khusrau
 khutab
+khutami
 khutba
 khutbah
 khutbat
 khuthaim
+khuthaym
 khuwailid
 khuwaisira
 khuwar
 khuwasira
+khuwaylah
 khuza
 khuzai
+khuzaii
 khuzaima
 khuzaimah
 khuzaymah
 khuzi
 khuzili
 khuzill
+khwarizmi
 kibar
 kibari
+kibash
 kiblah
 kibr
 kibriya
@@ -9248,6 +9729,7 @@ kifl
 kila
 kilab
 kilabi
+kilfa
 kili
 kill
 killer
@@ -9274,10 +9756,12 @@ kingdom
 kingship
 kinsfolk
 kinship
+kinsman
 kinsmen
 kiramil
 kirkah
 kirman
+kirmani
 kis
 kisa
 kisah
@@ -9298,6 +9782,7 @@ kkalaf
 kkattab
 kliaibar
 kludri
+knarrat
 kne
 knead
 kneal
@@ -9321,12 +9806,14 @@ knowledgeabl
 known
 knuckl
 kohl
+kuba
 kubah
 kubra
 kuda
 kudari
 kudh
 kudhibu
+kudri
 kufa
 kufah
 kuffira
@@ -9335,6 +9822,7 @@ kufic
 kufr
 kufraihinna
 kufri
+kufur
 kufuwan
 kuhail
 kuhl
@@ -9374,17 +9862,20 @@ kunyah
 kur
 kura
 kuraib
+kuraibth
 kuraiz
 kurayb
 kuraz
 kurdi
 kursi
 kurz
+kusaib
 kushaif
 kushane
 kusirat
 kutaibah
 kutaybah
+kuthair
 kuthbah
 kuttab
 kuwwirat
@@ -9706,6 +10197,7 @@ lien
 lieu
 lieutenant
 lif
+lifeles
 lifelong
 lifespan
 lifestyl
@@ -9962,6 +10454,7 @@ lxxxii
 lxxxiv
 lxxxvii
 lxxxviii
+lya
 lyad
 lying
 lyman
@@ -9969,6 +10462,7 @@ lyric
 lyudia
 maa
 maafir
+maafiri
 maafr
 maalik
 maaliki
@@ -9998,6 +10492,7 @@ madhhij
 madhi
 madhkur
 madhun
+madi
 madikarib
 madina
 madinah
@@ -10043,11 +10538,13 @@ mahbub
 mahdhura
 mahdhurah
 mahdi
+mahdurah
 mahi
 mahijir
 mahilli
 mahita
 mahk
+mahmiid
 mahmiya
 mahmiyyah
 mahmud
@@ -10065,12 +10562,15 @@ mahyaya
 mahzur
 mai
 maid
+maida
 maiden
 maidservant
 maika
 mail
 mailk
 maim
+maimuana
+maimuin
 maimum
 maimun
 maimuna
@@ -10089,6 +10589,7 @@ maiyathir
 maiz
 maj
 majah
+majammi
 majanna
 majannah
 majarat
@@ -10114,6 +10615,7 @@ maker
 makfiy
 makfiyyin
 makhad
+makharamah
 makhdaji
 makhid
 makhlad
@@ -10121,6 +10623,9 @@ makhraf
 makhrafah
 makhrama
 makhramah
+makhramali
+makhrumah
+makhshi
 makhtum
 makhul
 makhzulmi
@@ -10129,6 +10634,7 @@ makhzumi
 makhzumiya
 makhzuml
 makhzun
+makith
 makka
 makkah
 makkan
@@ -10151,6 +10657,7 @@ malediction
 malhamah
 malhan
 mali
+malib
 malic
 maliciou
 malign
@@ -10171,6 +10678,7 @@ mam
 mamar
 mamat
 mamati
+mamlak
 mamluk
 mamshaya
 mamtur
@@ -10191,8 +10699,11 @@ mandhir
 mandub
 maner
 manfa
+manfaa
 mang
+manger
 mangy
+manh
 manhar
 manhood
 manhu
@@ -10240,13 +10751,16 @@ maqami
 maqamun
 maqburi
 maqburl
+maqbury
 maqdi
 maqi
+maqil
 maqsura
 maqsurah
 maqtu
 maquf
 mar
+marahil
 marauder
 marbab
 marbl
@@ -10270,7 +10784,9 @@ marking
 marksmanship
 marn
 marr
+marrah
 marran
+marrar
 marri
 marriag
 marriageabl
@@ -10281,6 +10797,7 @@ marsh
 marshal
 mart
 marthad
+marthan
 martryrdom
 martyr
 martyrdom
@@ -10326,6 +10843,8 @@ mask
 maslad
 maslama
 maslamah
+masood
+masriq
 masrubah
 masruh
 masruq
@@ -10410,11 +10929,13 @@ mayallah
 mayathir
 mayb
 mayest
+maymun
 maymuna
 maymunah
 maypeac
 maysara
 maysir
+mayya
 mayyitina
 mayyittina
 maz
@@ -10422,6 +10943,7 @@ mazabana
 mazaffat
 mazamir
 mazdaism
+mazida
 mazidah
 mazini
 mazlum
@@ -10447,6 +10969,7 @@ means
 meant
 meantim
 meanwhil
+measenger
 measl
 measur
 measurement
@@ -10532,6 +11055,7 @@ mess
 messag
 messager
 messedger
+messeenger
 messeiiger
 messeinger
 messen
@@ -10540,6 +11064,7 @@ messeneer
 messener
 messenfger
 messeng
+messengar
 messengcr
 messengef
 messenger
@@ -10547,6 +11072,7 @@ messengerof
 messengership
 messengger
 messengher
+messengor
 messengr
 messengtr
 messenoer
@@ -10556,6 +11082,7 @@ messeuger
 messiah
 messneger
 messnger
+messsenger
 messtnger
 messwger
 messy
@@ -10593,6 +11120,7 @@ midway
 mighfar
 might
 mighti
+mightier
 mighty
 mighwal
 migrat
@@ -10601,6 +11129,7 @@ mihjan
 mihram
 mihran
 mihsan
+mihsin
 mijanna
 mijdah
 mijlaz
@@ -10610,17 +11139,23 @@ mikal
 mikhbar
 mikhdab
 mikhmar
+mikhnaf
+miknaf
 mikraz
 mil
 milch
 mild
+mildam
 milddl
 mildest
+milhah
 milhan
 milik
 military
+miljaz
 milk
 milking
+milky
 mill
 millah
 millat
@@ -10654,6 +11189,7 @@ mindhir
 mingl
 minh
 minha
+minhai
 minhal
 minhar
 minhom
@@ -10728,17 +11264,21 @@ misguid
 misguidanc
 misguider
 mish
+mishaj
 mishap
 mishar
 mishear
+mishkam
 mishkin
 mishq
+mishwar
 miskin
 misl
 mislead
 misma
 mismar
 misplac
+misr
 misrepresentation
 misri
 misruq
@@ -10756,6 +11296,7 @@ misunderstand
 misunderstood
 miswak
 miswar
+miswer
 mit
 mitahrah
 mitakhah
@@ -10872,19 +11413,27 @@ movement
 mover
 mrbad
 mrneritoriou
+msjid
+mssenger
 mti
 mua
+muadah
 muaddhin
 muadh
+muadhah
 muadhdhin
 muafatika
+muahammad
 muahmmad
 muahmmadan
 muait
+muakadir
 muakhkhiru
+mualla
 muammad
 muarra
 muattal
+muauwidh
 muawayah
 muawi
 muawidhatan
@@ -10892,7 +11441,9 @@ muawiya
 muawiyah
 muawwidh
 muayqib
+muayt
 mub
+muba
 muballigh
 mubarak
 mubarakan
@@ -10914,7 +11465,9 @@ mudabbar
 mudabbara
 mudammar
 mudar
+mudarrab
 mudarrajah
+mudarri
 mudarrib
 mudbiran
 mudd
@@ -10957,12 +11510,16 @@ mughfil
 mughibar
 mughira
 mughirah
+mughirahbin
 mughith
 mughni
 mughriah
 mughul
 mughwiyah
+mugirah
+muhaarish
 muhabbaq
+muhabbiq
 muhaddathun
 muhaddithin
 muhaddithun
@@ -10973,6 +11530,7 @@ muhaisin
 muhaiyisa
 muhaiysah
 muhajhir
+muhajid
 muhajir
 muhajirah
 muhajirin
@@ -11006,11 +11564,15 @@ muhariz
 muharram
 muharramah
 muharrar
+muharririn
+muharrish
 muhassab
+muhassin
 muhassir
 muhawiyah
 muhaymin
 muhayriz
+muhayyah
 muhayyasah
 muhayyisa
 muhayyisah
@@ -11019,6 +11581,7 @@ muhayysah
 muhazzim
 muhdana
 muhdhurah
+muhgirah
 muhijir
 muhill
 muhkam
@@ -11043,6 +11606,7 @@ muj
 mujabbar
 mujabbir
 mujaddir
+mujahi
 mujahid
 mujahidin
 mujahidun
@@ -11068,12 +11632,15 @@ mukafaatan
 mukafi
 mukaital
 mukaltham
+mukarram
 mukatab
 mukataba
+mukatib
 mukaytil
 mukhabara
 mukhabarah
 mukhadara
+mukhaimirah
 mukhalata
 mukhallad
 mukhamma
@@ -11094,6 +11661,7 @@ mukhlisina
 mukhtar
 mukhzumi
 mukmil
+mukram
 muktabah
 muktib
 mul
@@ -11130,9 +11698,11 @@ mumin
 mumina
 muminim
 muminin
+muminun
 mumit
 mummaghit
 mumra
+mumtahana
 mumur
 mun
 munabadha
@@ -11146,6 +11716,7 @@ munafiqin
 munafiqun
 munafiqunn
 munaqqila
+munayyisah
 munba
 munbaith
 mundbadhah
@@ -11166,6 +11737,7 @@ muntafiq
 muntaha
 muntaqim
 muntashir
+muntathir
 munya
 munyah
 munzari
@@ -11176,6 +11748,7 @@ muqabalah
 muqadda
 muqaddim
 muqaddimu
+muqaffa
 muqaffi
 muqaiyar
 muqaiyyar
@@ -11215,6 +11788,7 @@ murd
 murder
 murderer
 murderes
+muri
 murid
 muriyi
 murji
@@ -11224,6 +11798,7 @@ murmur
 murra
 murrah
 murri
+murriyyah
 mursal
 mursalat
 mursalati
@@ -11246,19 +11821,24 @@ musaffa
 musafi
 musafir
 musahif
+musaik
 musaika
 musailama
 musailamah
 musailima
 musailimah
 musaiyab
+musajjala
 musalla
 musan
+musani
 musarrah
 musarraha
 musarrif
 musawir
 musawwir
+musayk
+musaykah
 musaylima
 musaylimah
 musayyab
@@ -11270,6 +11850,7 @@ musbil
 muscl
 muscular
 mush
+mushabbir
 mushaf
 mushahin
 mushalla
@@ -11300,6 +11881,7 @@ muslin
 muslinnah
 musnad
 musran
+mussaddad
 mussaddaqah
 mussah
 must
@@ -11320,6 +11902,8 @@ mustarah
 mustard
 mustarih
 mustaurid
+mustawarid
+mustawrad
 mustawrid
 mustawshimah
 mustawsilah
@@ -11338,6 +11922,7 @@ mutala
 mutalammi
 mutalikah
 mutamattil
+mutamir
 mutanammisah
 mutanammisat
 mutaqabbalan
@@ -11356,6 +11941,7 @@ mutawarrikan
 mutawashshihan
 mutawwa
 mutayr
+mutayyab
 muthafaihiqun
 muthana
 muthani
@@ -11368,8 +11954,10 @@ muti
 mutilat
 mutilation
 mutim
+mutlim
 muttablib
 muttalib
+muttammad
 muttaqin
 muttarif
 muttasil
@@ -11382,6 +11970,7 @@ muwadda
 muwaffaqqah
 muwaliya
 muwarrad
+muwarriq
 muwatta
 muwwidhat
 muyassar
@@ -11395,10 +11984,12 @@ muzahim
 muzahir
 muzaina
 muzainah
+muzam
 muzammil
 muzani
 muzaqqat
 muzara
+muzarrad
 muzayna
 muzaynah
 muzayni
@@ -11417,6 +12008,8 @@ naa
 naamana
 nab
 naba
+nabaih
+nabaisha
 nabatean
 nabati
 nabawah
@@ -11500,12 +12093,14 @@ nahr
 nahrain
 nahrawan
 nahshal
+nahshali
 nahwi
 nahya
 naibiyyu
 nail
 naila
 naiv
+najabah
 najah
 najar
 najash
@@ -11514,8 +12109,11 @@ najd
 najda
 najdah
 najdand
+najdat
+najeeh
 najhala
 naji
+najib
 najih
 najir
 najiya
@@ -11534,8 +12132,10 @@ najwa
 nak
 naka
 nakarah
+naked
 nakednes
 nakha
+nakhai
 nakhb
 nakhl
 nakhla
@@ -11591,9 +12191,11 @@ nari
 narmtion
 narra
 narrar
+narrart
 narrat
 narrata
 narratd
+narratedon
 narrater
 narraterd
 narration
@@ -11623,6 +12225,7 @@ nash
 nashi
 nashib
 nashir
+nashit
 nashra
 nashrah
 nashsh
@@ -11632,6 +12235,7 @@ nasihah
 nasl
 nasr
 nasri
+nasriyyin
 nasrullahi
 nassah
 nasta
@@ -11650,6 +12254,7 @@ natil
 nation
 national
 nativ
+nattat
 natur
 natural
 nau
@@ -11703,6 +12308,7 @@ need
 needful
 needier
 needl
+needles
 needy
 nega
 negat
@@ -11765,6 +12371,7 @@ nightfall
 nightingal
 nightmar
 nightor
+nightt
 nighttim
 nihayah
 nijih
@@ -11875,14 +12482,18 @@ nuaman
 nuaym
 nubaib
 nubaih
+nubaisha
 nubaishah
+nubait
 nubayh
+nubayshah
 nubayt
 nubayysah
 nubian
 nubuwwa
 nuddar
 nudg
+nudhayr
 nudity
 nufai
 nufail
@@ -11894,18 +12505,27 @@ nufayli
 nufayr
 nufitha
 nughair
+nughar
+nughayr
 nuh
+nuhayla
 nuhba
 nuisanc
 nujaid
+nujayd
+nujayy
 nujum
 nukhayla
 nulaim
 null
 nullifi
+num
 numair
 numan
+numaylah
+numayr
 numayri
+numb
 number
 numberles
 numerou
@@ -11936,6 +12556,7 @@ nutfah
 nutur
 nuzulahu
 nuzulash
+oai
 oasi
 oasim
 oath
@@ -12017,11 +12638,13 @@ oft
 often
 oif
 oil
+oilabah
 oilskin
 oily
 old
 older
 oldest
+oli
 oliv
 omar
 omen
@@ -12113,6 +12736,7 @@ ostentatiou
 ostrich
 other
 otherwis
+ouch
 ought
 ounc
 our
@@ -12129,6 +12753,7 @@ outcom
 outer
 outfit
 outhaggl
+outhority
 outliv
 outly
 outnumber
@@ -12168,6 +12793,7 @@ overload
 overlook
 overnight
 overpower
+overprais
 overseen
 overshadow
 oversight
@@ -12243,6 +12869,7 @@ paradis
 parallel
 paralysi
 paralyz
+parapet
 parch
 parchment
 pardon
@@ -12317,6 +12944,7 @@ payabl
 payent
 payer
 payment
+pceac
 pea
 peaac
 peaceb
@@ -12382,6 +13010,7 @@ perfom
 perforation
 perform
 performanc
+performd
 performer
 perfum
 perfumer
@@ -12500,6 +13129,7 @@ piti
 pitles
 pitt
 pity
+pjeas
 plac
 placenta
 plagu
@@ -12529,12 +13159,14 @@ plead
 pleas
 pleasant
 pleasantest
+pleasedwith
 pleasest
 pleaseth
 pleasur
 pleat
 pledg
 pledger
+pleeas
 pleiad
 plentiful
 plenty
@@ -12546,6 +13178,7 @@ plight
 pligrim
 pligrimag
 plot
+plott
 plough
 plu
 pluck
@@ -12589,6 +13222,7 @@ polytlieist
 pomegranat
 pommel
 pomp
+pompou
 pon
 pond
 ponder
@@ -12602,6 +13236,7 @@ popular
 population
 por
 porcupin
+pork
 porphet
 porpos
 porridg
@@ -12647,6 +13282,7 @@ powder
 power
 powerful
 powerles
+prac
 practic
 practical
 practis
@@ -12774,6 +13410,7 @@ pro
 probab
 probability
 probabl
+probhet
 problem
 proc
 procedur
@@ -13035,6 +13672,7 @@ qamat
 qamati
 qami
 qana
+qanab
 qanah
 qanat
 qani
@@ -13044,7 +13682,9 @@ qar
 qara
 qarad
 qaran
+qarash
 qarashi
+qarawanda
 qaraz
 qaraza
 qarazah
@@ -13059,6 +13699,7 @@ qarn
 qarnath
 qarrab
 qarraba
+qartha
 qas
 qasab
 qasam
@@ -13086,10 +13727,12 @@ qatada
 qatadaal
 qatadah
 qatadh
+qatadi
 qatan
 qatara
 qatari
 qatat
+qatbani
 qatda
 qati
 qatida
@@ -13113,7 +13756,10 @@ qawluka
 qawmin
 qay
 qayamu
+qayla
 qaylah
+qaynuqa
+qaysi
 qayy
 qayyam
 qayyamu
@@ -13127,11 +13773,13 @@ qbithni
 qbu
 qdurhu
 qiah
+qibalah
 qibalh
 qibhiy
 qibla
 qiblah
 qibni
+qibtiyyah
 qihi
 qil
 qilaba
@@ -13151,6 +13799,8 @@ qiran
 qirat
 qirbah
 qirfah
+qirsafa
+qirsafah
 qirt
 qisa
 qisim
@@ -13162,6 +13812,7 @@ qiswa
 qit
 qital
 qitan
+qitbani
 qitri
 qiya
 qiyam
@@ -13278,24 +13929,30 @@ qurrah
 qurran
 qurrata
 qurri
+qurt
 quru
 qurzi
 qusai
 qusamah
 qusayt
 qusayy
+qushair
 qushairi
 qusham
+qushayr
+qushayri
 qussa
 qust
 qut
 qutada
 qutaiba
 qutaibah
+qutailah
 qutalba
 qutayba
 qutaybah
 qutba
+qutbah
 qutdah
 qutham
 qutri
@@ -13309,6 +13966,7 @@ quwwatin
 quwwatina
 quwwatiy
 quwwatta
+quza
 quzah
 quzman
 rab
@@ -13400,11 +14058,13 @@ ragg
 raghba
 raghbatan
 rah
+rahabi
 rahada
 rahaman
 rahamn
 rahan
 rahawi
+rahba
 rahbah
 rahbatan
 rahbi
@@ -13415,6 +14075,7 @@ rahim
 rahimin
 rahimta
 rahm
+rahmaan
 rahmah
 rahman
 rahmani
@@ -13435,6 +14096,7 @@ rahrman
 rahuwyah
 rahuyah
 rai
+raib
 raic
 raid
 raider
@@ -13443,6 +14105,7 @@ raihanah
 raihanillah
 raihanun
 rain
+rainbow
 raindrop
 rainfall
 rainwater
@@ -13453,6 +14116,8 @@ raisd
 raisen
 raisest
 raisin
+rait
+raita
 raiyan
 raiyyan
 raj
@@ -13481,6 +14146,7 @@ ralli
 ram
 rama
 ramad
+ramada
 ramadan
 ramadhan
 ramadin
@@ -13494,6 +14160,7 @@ rami
 ramih
 ramil
 raml
+ramlah
 ramli
 rampant
 ramy
@@ -14003,6 +14670,7 @@ ribaldry
 ribat
 ribbon
 ribi
+ribii
 ribiyy
 ric
 rich
@@ -14071,6 +14739,7 @@ ris
 risaf
 risen
 rishdin
+rishk
 risk
 risky
 risl
@@ -14079,6 +14748,7 @@ rith
 ritha
 ritual
 rival
+rivall
 rivalry
 river
 rivulet
@@ -14087,6 +14757,7 @@ riyah
 riyahi
 riyal
 riyyan
+rizmah
 rizq
 rizqan
 rnarri
@@ -14143,8 +14814,10 @@ rtiay
 rub
 ruba
 rubai
+rubay
 rubayy
 rubayyi
+rubayyia
 rubb
 rubba
 rubbaya
@@ -14158,6 +14831,8 @@ rue
 ruf
 rufa
 rufai
+rufay
+rufayda
 ruffian
 rug
 rugg
@@ -14188,11 +14863,14 @@ ruling
 rum
 ruma
 rumah
+rumaid
+rumail
 rumaisa
 ruman
 rumani
 rumbl
 rumh
+rumi
 ruminat
 rumor
 rumour
@@ -14204,10 +14882,13 @@ runn
 runner
 rupt
 ruqaiqah
+ruqaiyah
 ruqash
 ruqashi
 ruqayqa
+ruqayqah
 ruqayya
+ruqayyah
 ruqba
 ruqya
 ruqyah
@@ -14227,15 +14908,20 @@ ruwaiba
 ruwaibah
 ruwaibidah
 ruwaifi
+ruwaim
+ruwaybah
 ruwayfi
 ruwaytha
 ruwaythah
 ruzaiq
+ruzayq
 rxi
 rye
 saa
+saabirah
 saad
 saahi
+saariyah
 sab
 saba
 sabab
@@ -14243,6 +14929,7 @@ sabaha
 sabahah
 sabai
 sabaib
+sabalan
 sabb
 sabbaba
 sabbah
@@ -14257,6 +14944,9 @@ sabih
 sabil
 sabilik
 sabilika
+sabir
+sabira
+sabirah
 sabit
 sabl
 sabotag
@@ -14297,6 +14987,7 @@ sadaqatul
 sadayka
 sadd
 sadden
+saddi
 saddid
 saddik
 saddl
@@ -14329,17 +15020,20 @@ safer
 safety
 saffah
 saffat
+saffiyah
 saffiyya
 safflower
 saffon
 saffron
 safi
 safif
+safina
 safinah
 safiya
 safiyy
 safiyya
 safiyyah
+safr
 safwan
 safwin
 safwina
@@ -14402,6 +15096,7 @@ sair
 sairafi
 saitan
 saiyad
+saiyar
 saiyid
 saiyidi
 saiyyad
@@ -14414,6 +15109,8 @@ sajdah
 sak
 sakan
 sakana
+sakary
+sakba
 sakeenah
 sakh
 sakha
@@ -14433,6 +15130,8 @@ sakhtiyani
 sakina
 sakinah
 sakkin
+saksaki
+sakuni
 sal
 sala
 salaam
@@ -14496,9 +15195,11 @@ saliva
 salla
 sallaita
 sallal
+sallallahu
 sallam
 sallat
 sallayta
+salld
 salli
 sallim
 sallu
@@ -14511,6 +15212,7 @@ salsabil
 salt
 salty
 salul
+saluli
 salut
 salutation
 salv
@@ -14520,10 +15222,14 @@ sam
 sama
 samaa
 samad
+saman
 samasir
+samat
 samawati
 samawatiwal
+samh
 sami
+samil
 saminah
 samit
 samiy
@@ -14532,9 +15238,11 @@ sammah
 sammak
 samman
 sammani
+sammurah
 samn
 samor
 samra
+samt
 samu
 samum
 samur
@@ -14548,6 +15256,7 @@ sanabihi
 sanabil
 sanah
 sanam
+sanani
 sanctifi
 sanctify
 sanction
@@ -14558,6 +15267,7 @@ sancturary
 sand
 sandal
 sandara
+sandgrous
 sandhill
 sandy
 sang
@@ -14565,6 +15275,7 @@ sanih
 sanil
 sanity
 sank
+sannah
 sannut
 sant
 sapostl
@@ -14577,7 +15288,9 @@ saqifa
 saqimuna
 sar
 sara
+sarad
 saraf
+sarafan
 sarah
 sarat
 saraya
@@ -14589,17 +15302,24 @@ sarh
 sari
 sarif
 sariha
+sarihah
 sariya
 sariyah
 sariyya
+sariyyah
+sarja
 sarji
+sarm
 sarmah
+sarra
 sarri
 saruj
+saryah
 sas
 sasaa
 sasaca
 sasan
+sasmurah
 sat
 satan
 satiat
@@ -14638,6 +15358,7 @@ sawdha
 saweeq
 sawhan
 sawiq
+sawiyyah
 sawm
 sawwad
 sawwaf
@@ -14646,6 +15367,7 @@ sawwarahu
 say
 sayamin
 sayatihi
+sayf
 sayhani
 sayi
 sayidg
@@ -14654,8 +15376,10 @@ saying
 sayinp
 sayy
 sayyad
+sayyah
 sayyar
 sayyara
+sayyarah
 sayyi
 sayyiban
 sayyid
@@ -14723,6 +15447,7 @@ scum
 scuttl
 sea
 seal
+seam
 sear
 search
 seashor
@@ -14776,6 +15501,7 @@ semen
 semi
 seminal
 send
+sender
 sendest
 senger
 senil
@@ -14840,16 +15566,20 @@ shab
 shababa
 shababah
 shabain
+shabakat
 shaban
 shabath
+shabbar
 shabbi
 shabbiest
+shabbir
 shabbuyah
 shabby
 shabi
 shabib
 shackl
 shad
+shadad
 shaddad
 shaddid
 shadhan
@@ -14863,6 +15593,7 @@ shafayy
 shafi
 shaft
 shah
+shahab
 shahadah
 shahadati
 shahan
@@ -14883,9 +15614,13 @@ shaibah
 shaiban
 shaibani
 shaibi
+shaibini
 shaih
+shaihab
 shaikh
 shail
+shailh
+shaimah
 shaitan
 shaitana
 shaitani
@@ -14899,8 +15634,11 @@ shajra
 shak
 shakal
 shaken
+shakhkhir
 shakk
 shakkaran
+shakl
+shakr
 shakur
 shal
 shalba
@@ -14928,6 +15666,7 @@ shamsi
 shamsu
 shan
 shana
+shanai
 shank
 shann
 shanu
@@ -14945,6 +15684,7 @@ sharaf
 sharafa
 sharahbil
 sharahil
+sharaih
 sharakihi
 sharecropp
 sharecropper
@@ -14985,6 +15725,7 @@ shaut
 shav
 shaven
 shaver
+shawdhab
 shawkah
 shawkani
 shawkar
@@ -14996,6 +15737,7 @@ shayatin
 shayba
 shaybah
 shayban
+shaybani
 shayin
 shaykh
 shaytan
@@ -15034,9 +15776,11 @@ shifa
 shift
 shighar
 shih
+shihaab
 shihab
 shikal
 shikh
+shikhir
 shikhkhir
 shilab
 shim
@@ -15047,6 +15791,7 @@ shin
 shinn
 ship
 shiqaqi
+shirahbil
 shirak
 shirat
 shirk
@@ -15092,6 +15837,7 @@ showest
 shown
 shr
 shrahil
+shrid
 shriek
 shrik
 shrink
@@ -15101,19 +15847,24 @@ shrub
 shrud
 shshamalayn
 shu
+shua
 shuaib
 shuaibah
+shuara
 shuayb
 shuba
 shubah
 shubayb
 shubaybah
+shubayl
 shubrum
 shubruma
 shubrumah
 shudder
 shuf
+shufa
 shufaiy
+shufayy
 shuh
 shuhad
 shuin
@@ -15128,6 +15879,7 @@ shum
 shumail
 shumair
 shumasa
+shumaysa
 shun
 shuniz
 shunn
@@ -15142,6 +15894,8 @@ shurayh
 shuriah
 shururi
 shut
+shutair
+shutayr
 shuwniz
 shuyukh
 shy
@@ -15188,6 +15942,7 @@ significanc
 significant
 signpost
 sihah
+sijan
 sijill
 sijistan
 sikhtiyani
@@ -15216,6 +15971,7 @@ simiar
 similar
 similarity
 similitud
+simit
 simma
 simmat
 simni
@@ -15293,6 +16049,7 @@ skinn
 skirt
 skull
 sky
+slac
 slack
 slacken
 slacknes
@@ -15373,6 +16130,7 @@ smooth
 smoothen
 smot
 smudg
+smurah
 snak
 snakebit
 snal
@@ -15478,6 +16236,7 @@ sovereign
 sovereignty
 sow
 sowaid
+sower
 sown
 spac
 spaciou
@@ -15563,6 +16322,7 @@ sprain
 sprang
 spray
 spread
+spreader
 spring
 sprinkl
 sprit
@@ -15578,12 +16338,14 @@ sqina
 squad
 squadron
 squander
+squanderer
 squar
 squash
 squat
 squatt
 squeez
 squint
+squirt
 ssalawatu
 ssalihin
 ssub
@@ -15749,6 +16511,7 @@ struck
 structur
 struggl
 struggler
+strut
 strutt
 stub
 stubborn
@@ -15761,10 +16524,12 @@ studi
 study
 stuff
 stumbl
+stumbling
 stump
 stung
 stupefi
 stupid
+stupidity
 stupor
 sturdy
 stw
@@ -15775,7 +16540,14 @@ subabah
 subahana
 subahna
 subai
+subaia
+subaih
+subair
+subay
 subaya
+subayh
+subayy
+subayya
 subbuhun
 subdu
 subh
@@ -15880,6 +16652,7 @@ suhayb
 suhayl
 suhaym
 suhba
+suhban
 suhul
 suhuli
 suhuliya
@@ -15893,6 +16666,7 @@ suitor
 suj
 sujud
 suk
+sukainah
 sukhair
 sukhtika
 sukhtiyani
@@ -15905,9 +16679,16 @@ sulaimah
 sulaiman
 sulaimi
 sulaimin
+sulam
 sulamah
+sulamain
 sulami
+sulamiyya
+sulamiyyah
+sulay
+sulayhi
 sulaym
+sulayma
 sulayman
 sulaymaz
 sulma
@@ -15918,8 +16699,11 @@ sultanika
 sum
 sumair
 sumairah
+sumait
 sumarah
 sumari
+sumayi
+sumayr
 sumayy
 sumayyah
 summ
@@ -15935,7 +16719,9 @@ summoner
 sumud
 sumur
 sumura
+sumurah
 sun
+sunabih
 sunabihi
 sunabil
 sunah
@@ -16016,6 +16802,7 @@ surayusuf
 sureti
 surety
 surfac
+surfyan
 surg
 suriqa
 suriya
@@ -16027,7 +16814,9 @@ surplu
 surprass
 surpris
 surprising
+surqah
 surrabah
+surraq
 surrender
 surround
 surrounding
@@ -16046,6 +16835,7 @@ sutra
 sutrah
 suw
 suwa
+suwai
 suwaibit
 suwaid
 suwaida
@@ -16054,6 +16844,7 @@ suwaiqatain
 suwaiqatan
 suwayd
 suwhan
+suwiad
 swa
 swad
 swagger
@@ -16107,6 +16898,7 @@ syrria
 syrup
 system
 systematical
+taa
 tab
 taba
 tabah
@@ -16134,6 +16926,7 @@ tabut
 tada
 tadbir
 tadli
+tadud
 taf
 tafath
 tafdila
@@ -16145,7 +16938,9 @@ taghabun
 taghanni
 taghfira
 taghfirali
+taghilb
 taghlib
+taghlibi
 taghsila
 taghut
 tah
@@ -16187,6 +16982,7 @@ tahrlm
 tahsabanna
 tahsib
 tahsibanna
+taht
 tahti
 tahur
 tahyyatulillah
@@ -16210,6 +17006,7 @@ taint
 tait
 taita
 taiy
+taiyah
 taiyiban
 taiyibat
 taiyibatu
@@ -16237,6 +17034,7 @@ takir
 taktafi
 takwir
 tal
+talabb
 talaq
 talba
 talbah
@@ -16251,12 +17049,15 @@ talbyia
 talha
 talhafrom
 talhah
+talhat
 talib
+talid
 taliqani
 taliqini
 taliqunahu
 talisman
 talk
+talker
 tall
 tallah
 taller
@@ -16276,6 +17077,7 @@ tamattul
 tamattur
 tambourin
 tameem
+tamii
 tamim
 tamima
 tamimah
@@ -16383,6 +17185,7 @@ tatter
 tattoo
 tauba
 taubah
+taubat
 taught
 tauhid
 taunt
@@ -16435,10 +17238,13 @@ tayhan
 tayibaat
 tayiban
 tayibatu
+taym
 taymi
 tayml
+taysala
 tayta
 tayy
+tayyab
 tayyah
 tayyi
 tayyib
@@ -16532,8 +17338,11 @@ thabbit
 thabbuta
 thabir
 thabit
+thabnit
 thad
 thadyah
+thafihan
+thafinah
 thaghamah
 thah
 thajj
@@ -16575,13 +17384,17 @@ thanthat
 thaqafe
 thaqaff
 thaqafi
+thaqafiya
 thaqafiyya
+thaqafiyyah
 thaqal
 thaqid
 thaqif
 tharid
 thartharun
+tharwa
 tharwah
+thatal
 thatch
 thatt
 thatumar
@@ -16600,6 +17413,7 @@ thawbul
 thawr
 thawri
 thayyib
+thcm
 the
 theanimal
 thebless
@@ -16664,6 +17478,7 @@ thingq
 thingswith
 think
 thinner
+thinnes
 thir
 third
 thirst
@@ -16735,6 +17550,7 @@ thumb
 thumma
 thump
 thunder
+thunderbolt
 thunya
 thuraiya
 thurmulah
@@ -16767,20 +17583,26 @@ tigri
 tihama
 tihamah
 tihamanb
+tihfah
 tihi
 tiim
 tijarah
 tika
 tikaf
+tikhfa
+tikhfah
+tikhfat
 tikif
 til
 tila
+tilha
 till
 tillag
 tiller
 tilt
 tilth
 tim
+timber
 timeof
 timidhi
 timing
@@ -16815,12 +17637,14 @@ tiwu
 tiya
 tiyara
 tiyarah
+tiyyah
 tjem
 tle
 tlicm
 tliority
 tlire
 tmd
+tmnamitter
 tnan
 tnat
 tne
@@ -16929,6 +17753,7 @@ traitor
 trampl
 tran
 trangresser
+tranmitter
 tranquil
 tranquility
 tranquillity
@@ -16950,6 +17775,7 @@ transitiv
 translat
 translation
 translator
+transmetter
 transmission
 transmit
 transmiter
@@ -16963,7 +17789,9 @@ transrmitter
 transrritter
 transvers
 transversal
+transwitter
 tranversid
+trap
 trapp
 trarisaction
 trarismitt
@@ -17095,6 +17923,7 @@ tuklanu
 tul
 tulaqa
 tulayha
+tulayq
 tulhimun
 tulzima
 tumailah
@@ -17129,6 +17958,7 @@ tut
 tutor
 tuwa
 tuwaibah
+tuwail
 tuwait
 tuwayt
 tuzakk
@@ -17154,7 +17984,9 @@ tyrannical
 tyranny
 tyrant
 uad
+uaib
 uala
+uar
 uasmah
 ubad
 ubada
@@ -17177,6 +18009,7 @@ ubay
 ubayd
 ubayda
 ubaydah
+ubaydayn
 ubaydcontinu
 ubaydullah
 ubayy
@@ -17194,7 +18027,9 @@ ubdi
 ubida
 ubn
 ubna
+ubu
 ubullah
+udaisah
 udd
 udder
 udhaib
@@ -17208,13 +18043,16 @@ udhu
 udhunan
 udi
 udm
+udri
 udu
 ues
 ufa
 ufair
+ufayyidi
 uff
 ugh
 ughtala
+uglier
 ugliest
 uglines
 ugly
@@ -17231,6 +18069,7 @@ uhu
 uhud
 uidhu
 ujair
+ujara
 ujjat
 ujra
 ujrah
@@ -17238,6 +18077,7 @@ uka
 ukaidir
 ukaim
 ukaimah
+ukami
 ukasha
 ukashah
 ukaydir
@@ -17281,12 +18121,15 @@ umaimah
 umaina
 umair
 umairah
+umaish
 umaiya
 umaiyah
+umaiyay
 umaiyya
 umaiyyah
 umama
 umamah
+umamat
 umamir
 uman
 umar
@@ -17298,7 +18141,9 @@ umari
 umat
 umawi
 umay
+umayah
 umayma
+umaymah
 umayr
 umayrah
 umayral
@@ -17319,8 +18164,10 @@ ummah
 ummal
 ummar
 ummati
+ummayah
 ummayyah
 ummik
+ummm
 ummu
 ummul
 umr
@@ -17423,6 +18270,8 @@ undres
 undress
 undu
 undutiful
+undutifulnes
+uneasi
 uneasines
 uneasy
 unequal
@@ -17552,6 +18401,7 @@ unstitch
 unsuccessful
 unsuitabl
 unsur
+unsuspect
 untam
 untann
 untether
@@ -17586,6 +18436,8 @@ unwill
 unwilling
 unworthy
 unzilu
+upan
+upbah
 upbn
 upbraid
 updn
@@ -17601,6 +18453,7 @@ upo
 upod
 upoh
 upoi
+upoin
 upol
 upom
 uport
@@ -17608,6 +18461,7 @@ upou
 upp
 upper
 uppermost
+upqn
 uprais
 upright
 uprightnes
@@ -17626,6 +18480,8 @@ uqail
 uqaili
 uqaish
 uqaya
+uqayl
+uqayli
 uqaysh
 uqba
 uqbah
@@ -17642,11 +18498,13 @@ uquq
 ura
 uradda
 urafa
+uraij
 uraina
 urainah
 uraiya
 urana
 uranah
+urani
 uraynah
 urban
 urder
@@ -17667,7 +18525,9 @@ urn
 urna
 urnar
 uron
+urqah
 urru
+urs
 ursila
 ursilat
 urubah
@@ -17685,6 +18545,8 @@ usaidi
 usair
 usaira
 usaiya
+usaiyidi
+usaiyyidi
 usama
 usamah
 usayd
@@ -17725,9 +18587,12 @@ usuriou
 usurp
 usury
 uswamah
+utabah
 utabiyya
 utaibah
 utarid
+utaridi
+utayy
 utba
 utbah
 utban
@@ -17765,6 +18630,7 @@ utt
 utter
 uttera
 utteranc
+utthman
 uula
 uvula
 uwai
@@ -17784,6 +18650,7 @@ uyaina
 uyainab
 uyainah
 uyaiyna
+uyayna
 uyaynah
 uyun
 uzainah
@@ -17963,16 +18830,21 @@ waaimullah
 waalayka
 wab
 wabara
+wabarah
 wabb
 wabika
 wabil
 wabir
+wabirah
 wabisah
 wabr
+wabra
+wabrah
 wabtigha
 wad
 wada
 wadaa
+wadaah
 wadd
 wadda
 waddak
@@ -17981,6 +18853,7 @@ wadh
 wadhakarina
 wadhdhakari
 wadi
+wadiah
 wadud
 waduka
 waf
@@ -18001,6 +18874,7 @@ wahab
 waharah
 wahat
 wahb
+wahban
 wahbi
 wahdah
 wahdahu
@@ -18027,13 +18901,17 @@ wahshi
 wahshiyyah
 waht
 wahuwa
+wahwah
 wahy
+wai
+waih
 waihaka
 waihakum
 wail
 wailaka
 wailakum
 waist
+waistband
 wait
 waiv
 waj
@@ -18077,6 +18955,7 @@ walaq
 walaquwata
 walawtu
 walayta
+wald
 walhamdu
 walharami
 wali
@@ -18126,6 +19005,7 @@ waqim
 waqina
 waqlibn
 waqqa
+waqqq
 war
 wara
 warahmat
@@ -18134,6 +19014,7 @@ waraqa
 waraqah
 ward
 warda
+wardan
 warden
 warfa
 warhamhu
@@ -18237,6 +19118,7 @@ waymark
 waywardnes
 wayy
 waz
+wazi
 wazir
 weak
 weaken
@@ -18251,6 +19133,7 @@ wealthy
 wean
 weapon
 wear
+wearines
 weary
 weather
 weav
@@ -18395,6 +19278,7 @@ wing
 wink
 winn
 winner
+winning
 winter
 wintry
 wio
@@ -18440,6 +19324,8 @@ witnes
 witness
 witr
 witt
+witter
+wityh
 wiv
 wiy
 wiya
@@ -18460,6 +19346,7 @@ wolf
 wolv
 woman
 womanarid
+womary
 womb
 women
 womenfolk
@@ -18507,6 +19394,7 @@ wouldn
 wouldst
 woum
 wound
+wounding
 wouold
 wov
 woven
@@ -18567,6 +19455,7 @@ xlix
 xlvi
 xlvii
 xlviii
+xoit
 xth
 xvii
 xviii
@@ -18617,6 +19506,7 @@ yaghulla
 yaghuth
 yah
 yahab
+yahaya
 yahd
 yahdi
 yahdih
@@ -18634,6 +19524,7 @@ yahyi
 yaish
 yajij
 yajuj
+yajya
 yakhruju
 yakhsha
 yakhsifan
@@ -18646,6 +19537,7 @@ yala
 yalail
 yalamalam
 yalamlam
+yali
 yalid
 yalil
 yalmlam
@@ -18653,11 +19545,13 @@ yam
 yama
 yamama
 yamamah
+yamami
 yaman
 yamani
 yamanit
 yamaniya
 yamaniyya
+yamari
 yamii
 yamin
 yamini
@@ -18698,11 +19592,13 @@ yarmuk
 yarn
 yaruju
 yas
+yasa
 yasaf
 yasar
 yasarall
 yasarfrom
 yasari
+yasariyyah
 yaser
 yash
 yashfik
@@ -18738,8 +19634,10 @@ yawn
 yaya
 yayha
 yaytan
+yaz
 yazan
 yazani
+yazdad
 yazdi
 yazid
 yazld
@@ -18804,6 +19702,7 @@ yughadiru
 yughsaluth
 yuhanna
 yuhannah
+yuhanni
 yuhibbu
 yuhyi
 yujawazu
@@ -18830,7 +19729,9 @@ yur
 yurwa
 yusabihu
 yusair
+yusairah
 yusamma
+yusayrah
 yusha
 yuslaha
 yuslih
@@ -18854,14 +19755,18 @@ zabn
 zabra
 zabur
 zabyan
+zadan
 zadhan
 zafar
+zahadam
 zahaqa
 zahara
 zahdam
 zahid
 zahidi
 zahir
+zahiriyah
+zahiriyyah
 zahiru
 zahm
 zahra
@@ -18869,11 +19774,14 @@ zahran
 zahri
 zahrin
 zahuw
+zaib
 zaid
+zain
 zainab
 zait
 zaitun
 zaituni
+zaiyat
 zak
 zakah
 zakariya
@@ -18886,6 +19794,7 @@ zakiyatu
 zakkaha
 zakkiha
 zakriyya
+zakwan
 zal
 zalamtu
 zalim
@@ -18908,6 +19817,7 @@ zaqqum
 zar
 zara
 zaraiq
+zari
 zarn
 zarnab
 zarqa
@@ -18919,6 +19829,7 @@ zaurd
 zawa
 zawaita
 zawal
+zawiya
 zawjan
 zawjihi
 zawra
@@ -18929,12 +19840,15 @@ zayt
 zayyat
 zayyina
 zayyinn
+zbair
 zeal
 zealous
 zenit
 zenith
+zhuri
 ziad
 zibair
+zibyan
 zid
 zidn
 zidna
@@ -18956,6 +19870,7 @@ ziqq
 zir
 zirr
 ziyad
+ziyadah
 ziyarah
 ziyari
 znash
@@ -18994,9 +19909,11 @@ zur
 zurah
 zurai
 zuraiq
+zurair
 zuraqi
 zurara
 zurarah
+zurarahbin
 zurayq
 zurh
 zurhrl
@@ -19187,6 +20104,7 @@ zzubayr
 ~بحت
 ~بحتم
 ~بحث
+~بحثن
 ~بحج
 ~بحجت
 ~بحجف
@@ -19285,6 +20203,7 @@ zzubayr
 ~بذل
 ~بذم
 ~بذن
+~بذهب
 ~برؤں
 ~برئ
 ~برئت
@@ -19298,6 +20217,7 @@ zzubayr
 ~برت
 ~برتن
 ~برج
+~برجت
 ~برح
 ~برحق
 ~برحم
@@ -19354,6 +20274,7 @@ zzubayr
 ~بزغ
 ~بزق
 ~بزقن
+~بزكر
 ~بزل
 ~بزم
 ~بزمع
@@ -19390,6 +20311,7 @@ zzubayr
 ~بسلرد
 ~بسلم
 ~بسم
+~بسمت
 ~بسمح
 ~بسمعل
 ~بسن
@@ -19440,6 +20362,7 @@ zzubayr
 ~بصع
 ~بصعر
 ~بصعصع
+~بصغر
 ~بصف
 ~بصق
 ~بصقت
@@ -19525,6 +20448,7 @@ zzubayr
 ~بعلقم
 ~بعم
 ~بعمر
+~بعمس
 ~بعمش
 ~بعمل
 ~بعن
@@ -19648,6 +20572,7 @@ zzubayr
 ~بلحبب
 ~بلحبش
 ~بلحر
+~بلحزم
 ~بلحس
 ~بلحسن
 ~بلحص
@@ -19666,6 +20591,7 @@ zzubayr
 ~بلر
 ~بلربع
 ~بلرجل
+~بلرح
 ~بلرحل
 ~بلرد
 ~بلردد
@@ -19680,13 +20606,19 @@ zzubayr
 ~بلسبحت
 ~بلسد
 ~بلسر
+~بلسع
 ~بلسفر
+~بلسك
 ~بلسلم
 ~بلسمح
 ~بلسن
 ~بلسنبل
+~بلسند
 ~بلشطر
 ~بلشعث
+~بلشهب
+~بلشھب
+~بلصبح
 ~بلصح
 ~بلصدق
 ~بلصف
@@ -19698,8 +20630,10 @@ zzubayr
 ~بلعجف
 ~بلعر
 ~بلعرب
+~بلعس
 ~بلعشر
 ~بلعص
+~بلعصم
 ~بلعل
 ~بلعم
 ~بلعمس
@@ -19724,6 +20658,7 @@ zzubayr
 ~بلكل
 ~بلل
 ~بللد
+~بللم
 ~بلم
 ~بلمبر
 ~بلمتكل
@@ -19734,6 +20669,7 @@ zzubayr
 ~بلمصر
 ~بلمطس
 ~بلمعذت
+~بلمغر
 ~بلمقدم
 ~بلملح
 ~بلمنذر
@@ -19742,6 +20678,7 @@ zzubayr
 ~بلمهزم
 ~بلمھزم
 ~بلن
+~بلنجش
 ~بلنخل
 ~بلنس
 ~بلنصر
@@ -19869,6 +20806,7 @@ zzubayr
 ~بهلل
 ~بهم
 ~بهمت
+~بهمم
 ~بهن
 ~بهند
 ~بهں
@@ -19888,6 +20826,7 @@ zzubayr
 ~بڑھ
 ~بگر
 ~بگش
+~بگنں
 ~بگڑ
 ~بگھ
 ~بھؤ
@@ -19923,6 +20862,7 @@ zzubayr
 ~تبتل
 ~تبختر
 ~تبد
+~تبدح
 ~تبر
 ~تبرئ
 ~تبرد
@@ -20052,7 +20992,9 @@ zzubayr
 ~تخلفن
 ~تخلق
 ~تخلل
+~تخن
 ~تدبر
+~تدخل
 ~تدر
 ~تدرس
 ~تدرسن
@@ -20122,6 +21064,7 @@ zzubayr
 ~تزرت
 ~تزعفر
 ~تزعفرلرجل
+~تزعم
 ~تزك
 ~تزلزل
 ~تزم
@@ -20155,6 +21098,7 @@ zzubayr
 ~تسقط
 ~تسك
 ~تسل
+~تسلم
 ~تسم
 ~تسمع
 ~تسمن
@@ -20165,6 +21109,7 @@ zzubayr
 ~تشته
 ~تشح
 ~تشحط
+~تشدد
 ~تشر
 ~تشرب
 ~تشغل
@@ -20183,6 +21128,7 @@ zzubayr
 ~تصدق
 ~تصدقن
 ~تصر
+~تصرم
 ~تصعد
 ~تصف
 ~تصفح
@@ -20232,6 +21178,7 @@ zzubayr
 ~تعرف
 ~تعرفن
 ~تعرق
+~تعز
 ~تعس
 ~تعش
 ~تعص
@@ -20251,6 +21198,7 @@ zzubayr
 ~تعلم
 ~تعلمن
 ~تعمد
+~تعمق
 ~تعن
 ~تعهد
 ~تغب
@@ -20266,6 +21214,7 @@ zzubayr
 ~تغلظ
 ~تغمدن
 ~تغمز
+~تغمس
 ~تغن
 ~تفئ
 ~تفت
@@ -20323,6 +21272,7 @@ zzubayr
 ~تكتب
 ~تكتحل
 ~تكثر
+~تكذب
 ~تكر
 ~تكرر
 ~تكس
@@ -20353,6 +21303,7 @@ zzubayr
 ~تلط
 ~تلع
 ~تلعب
+~تلعن
 ~تلف
 ~تلق
 ~تلقن
@@ -20435,6 +21386,7 @@ zzubayr
 ~تهئ
 ~تهب
 ~تهبنن
+~تهتر
 ~تهجد
 ~تهجر
 ~تهد
@@ -20489,7 +21441,9 @@ zzubayr
 ~ثرندز
 ~ثرهم
 ~ثرپ
+~ثطط
 ~ثعب
+~ثعث
 ~ثعرر
 ~ثعلب
 ~ثغب
@@ -20701,6 +21655,7 @@ zzubayr
 ~جرثم
 ~جرج
 ~جرجر
+~جرجرئ
 ~جرجس
 ~جرجن
 ~جرح
@@ -20715,6 +21670,7 @@ zzubayr
 ~جررر
 ~جررك
 ~جررن
+~جرز
 ~جرس
 ~جرست
 ~جرش
@@ -20737,6 +21693,7 @@ zzubayr
 ~جزئر
 ~جزئن
 ~جزت
+~جزجن
 ~جزجگ
 ~جزد
 ~جزدں
@@ -21013,6 +21970,7 @@ zzubayr
 ~جگر
 ~جگرت
 ~جگرمں
+~جگرں
 ~جگزں
 ~جگل
 ~جگمگ
@@ -21165,6 +22123,7 @@ zzubayr
 ~حتمل
 ~حته
 ~حتهم
+~حتں
 ~حثت
 ~حثتں
 ~حثث
@@ -21194,6 +22153,7 @@ zzubayr
 ~حجرں
 ~حجز
 ~حجزت
+~حجزن
 ~حجف
 ~حجفت
 ~حجكم
@@ -21312,6 +22272,7 @@ zzubayr
 ~حسبتم
 ~حسبكم
 ~حسبن
+~حسحس
 ~حسد
 ~حسدت
 ~حسدن
@@ -21414,8 +22375,10 @@ zzubayr
 ~حفهم
 ~حفں
 ~حقئب
+~حقئق
 ~حقب
 ~حقت
+~حقد
 ~حقدر
 ~حقدره
 ~حقدرں
@@ -21512,6 +22475,7 @@ zzubayr
 ~حملت
 ~حملتم
 ~حملتهم
+~حملق
 ~حملن
 ~حملهم
 ~حملں
@@ -21533,6 +22497,7 @@ zzubayr
 ~حنظ
 ~حنظل
 ~حنف
+~حنفت
 ~حنك
 ~حنن
 ~حنں
@@ -21590,9 +22555,11 @@ zzubayr
 ~خترن
 ~ختزل
 ~ختص
+~ختصر
 ~ختصم
 ~ختضب
 ~ختطف
+~ختطم
 ~ختف
 ~ختل
 ~ختلج
@@ -21605,6 +22572,7 @@ zzubayr
 ~ختمر
 ~ختمن
 ~ختن
+~ختنن
 ~ختنں
 ~ختں
 ~ختھ
@@ -21686,6 +22654,7 @@ zzubayr
 ~خرر
 ~خررت
 ~خرز
+~خرزم
 ~خرس
 ~خرسن
 ~خرش
@@ -21778,6 +22747,7 @@ zzubayr
 ~خصتں
 ~خصر
 ~خصرت
+~خصرم
 ~خصرهم
 ~خصص
 ~خصصت
@@ -21810,6 +22780,7 @@ zzubayr
 ~خطئت
 ~خطئں
 ~خطب
+~خطبؤ
 ~خطبت
 ~خطبتهم
 ~خطبن
@@ -21836,6 +22807,7 @@ zzubayr
 ~خفش
 ~خفض
 ~خفضت
+~خفضهم
 ~خفف
 ~خففت
 ~خففهم
@@ -21892,6 +22864,7 @@ zzubayr
 ~خلل
 ~خللهم
 ~خلن
+~خلنج
 ~خلهم
 ~خلں
 ~خمد
@@ -22075,6 +23048,7 @@ zzubayr
 ~درئ
 ~درئفر
 ~درب
+~دربجرد
 ~دربر
 ~دربرں
 ~دربعد
@@ -22120,6 +23094,7 @@ zzubayr
 ~درك
 ~دركت
 ~دركتم
+~دركتن
 ~دركر
 ~دركرد
 ~دركعت
@@ -22230,6 +23205,7 @@ zzubayr
 ~دعب
 ~دعت
 ~دعتم
+~دعتمن
 ~دعتن
 ~دعتهم
 ~دعتں
@@ -22249,6 +23225,7 @@ zzubayr
 ~دعم
 ~دعمت
 ~دعمر
+~دعمص
 ~دعمل
 ~دعن
 ~دعنهں
@@ -22270,6 +23247,7 @@ zzubayr
 ~دغه
 ~دغں
 ~دفؤ
+~دفئن
 ~دفت
 ~دفتر
 ~دفترں
@@ -22404,6 +23382,7 @@ zzubayr
 ~دمعت
 ~دمغ
 ~دمغتن
+~دمغن
 ~دمكن
 ~دمل
 ~دمم
@@ -22469,9 +23448,11 @@ zzubayr
 ~دهشت
 ~دهضم
 ~دهق
+~دهقنں
 ~دهكئ
 ~دهكت
 ~دهل
+~دهلز
 ~دهم
 ~دهن
 ~دهنت
@@ -22690,6 +23671,7 @@ zzubayr
 ~ذهل
 ~ذهم
 ~ذهن
+~ذهنت
 ~رؤئں
 ~رؤب
 ~رؤت
@@ -22714,6 +23696,7 @@ zzubayr
 ~رئص
 ~رئصهم
 ~رئض
+~رئط
 ~رئع
 ~رئم
 ~رئهم
@@ -22728,6 +23711,7 @@ zzubayr
 ~رببكر
 ~ربت
 ~ربتم
+~ربتن
 ~ربث
 ~ربح
 ~ربحت
@@ -22852,6 +23836,7 @@ zzubayr
 ~رجھ
 ~رجھنڈ
 ~رحب
+~رحبت
 ~رحت
 ~رحتں
 ~رحج
@@ -22965,6 +23950,7 @@ zzubayr
 ~رذنت
 ~ررئ
 ~ررتم
+~ررتن
 ~ررح
 ~ررر
 ~ررز
@@ -22992,6 +23978,7 @@ zzubayr
 ~رزدرن
 ~رزركھ
 ~رزركھن
+~رزش
 ~رزق
 ~رزقت
 ~رزقتم
@@ -23009,6 +23996,7 @@ zzubayr
 ~رزنت
 ~رزند
 ~رزندں
+~رزنهم
 ~رزه
 ~رزهر
 ~رزگر
@@ -23016,6 +24004,7 @@ zzubayr
 ~رسؤ
 ~رسئ
 ~رسئب
+~رسئل
 ~رسب
 ~رسبل
 ~رست
@@ -23177,6 +24166,7 @@ zzubayr
 ~رغت
 ~رغتم
 ~رغتن
+~رغث
 ~رغثن
 ~رغرض
 ~رغس
@@ -23203,6 +24193,7 @@ zzubayr
 ~رفرم
 ~رفرمره
 ~رفسح
+~رفش
 ~رفص
 ~رفض
 ~رفضل
@@ -23463,6 +24454,7 @@ zzubayr
 ~رهتھ
 ~رهتھس
 ~رهحت
+~رهد
 ~رهر
 ~رهزن
 ~رهشم
@@ -23685,6 +24677,7 @@ zzubayr
 ~زلم
 ~زلن
 ~زمؤ
+~زمؤں
 ~زمئ
 ~زمئش
 ~زمئشں
@@ -23804,6 +24797,7 @@ zzubayr
 ~سبرئ
 ~سبرش
 ~سبرق
+~سبرنج
 ~سبز
 ~سبزگھڑں
 ~سبزں
@@ -23828,6 +24822,7 @@ zzubayr
 ~سبكم
 ~سبل
 ~سبلغ
+~سبلهم
 ~سبن
 ~سبنت
 ~سبندھ
@@ -23917,6 +24912,7 @@ zzubayr
 ~ستذكرن
 ~ستذن
 ~ستذنن
+~ستذنهم
 ~ستر
 ~سترت
 ~سترتم
@@ -23936,6 +24932,8 @@ zzubayr
 ~سترں
 ~ستزد
 ~ستس
+~ستسب
+~ستسخر
 ~ستسع
 ~ستسق
 ~ستسقط
@@ -23980,6 +24978,7 @@ zzubayr
 ~ستعط
 ~ستعف
 ~ستعفف
+~ستعقب
 ~ستعلن
 ~ستعمل
 ~ستعملن
@@ -24120,6 +25119,7 @@ zzubayr
 ~سحذ
 ~سحر
 ~سحرت
+~سحرتن
 ~سحرهم
 ~سحرں
 ~سحشت
@@ -24181,6 +25181,7 @@ zzubayr
 ~سدبر
 ~سدبرت
 ~سدت
+~سدتم
 ~سدخزع
 ~سدخل
 ~سدد
@@ -24235,6 +25236,7 @@ zzubayr
 ~سربرهں
 ~سربست
 ~سربل
+~سربلح
 ~سربلند
 ~سربن
 ~سرت
@@ -24294,12 +25296,14 @@ zzubayr
 ~سركشں
 ~سركم
 ~سركن
+~سركنڈں
 ~سركگل
 ~سركں
 ~سرل
 ~سرم
 ~سرمئ
 ~سرمبر
+~سرمر
 ~سرمنڈ
 ~سرمنڈت
 ~سرمگں
@@ -24402,6 +25406,7 @@ zzubayr
 ~سطعتن
 ~سطعم
 ~سطعمت
+~سطعمتن
 ~سطعمن
 ~سطق
 ~سطل
@@ -24510,6 +25515,7 @@ zzubayr
 ~سفسرك
 ~سفض
 ~سفضل
+~سفط
 ~سفع
 ~سفعل
 ~سفق
@@ -24575,6 +25581,7 @@ zzubayr
 ~سكئ
 ~سكب
 ~سكبت
+~سكبر
 ~سكبرت
 ~سكبرتم
 ~سكت
@@ -24763,6 +25770,7 @@ zzubayr
 ~سمنقل
 ~سمنكھڑ
 ~سمنلم
+~سمنن
 ~سمنگت
 ~سمنں
 ~سمه
@@ -24792,6 +25800,7 @@ zzubayr
 ~سنت
 ~سنتر
 ~سنتس
+~سنتل
 ~سنته
 ~سنتں
 ~سنتھ
@@ -24860,6 +25869,7 @@ zzubayr
 ~سنكل
 ~سنكه
 ~سنكڑ
+~سنكڑں
 ~سنكں
 ~سنل
 ~سنم
@@ -25002,6 +26012,7 @@ zzubayr
 ~شبه
 ~شبهت
 ~شبهتم
+~شبهن
 ~شبههم
 ~شبهں
 ~شتب
@@ -25064,6 +26075,7 @@ zzubayr
 ~شددن
 ~شدق
 ~شدن
+~شدهم
 ~شدگ
 ~شدں
 ~شذب
@@ -25107,6 +26119,7 @@ zzubayr
 ~شرطك
 ~شرطں
 ~شرع
+~شرعب
 ~شرعت
 ~شرغل
 ~شرف
@@ -25130,6 +26143,7 @@ zzubayr
 ~شرمت
 ~شرمخلق
 ~شرمل
+~شرمن
 ~شرمند
 ~شرمندگ
 ~شرمنگ
@@ -25180,6 +26194,7 @@ zzubayr
 ~شغبت
 ~شغر
 ~شغزب
+~شغف
 ~شغفت
 ~شغفن
 ~شغل
@@ -25213,6 +26228,7 @@ zzubayr
 ~شقت
 ~شقح
 ~شقر
+~شقشق
 ~شقص
 ~شقق
 ~شققت
@@ -25276,6 +26292,7 @@ zzubayr
 ~شنر
 ~شنز
 ~شنس
+~شنطر
 ~شنظر
 ~شنع
 ~شنف
@@ -25316,6 +26333,7 @@ zzubayr
 ~شگفت
 ~شگن
 ~شھد
+~صؤل
 ~صئب
 ~صئح
 ~صئد
@@ -25431,6 +26449,7 @@ zzubayr
 ~صرفن
 ~صرم
 ~صرمت
+~صرمهم
 ~صرن
 ~صره
 ~صرهن
@@ -25465,7 +26484,9 @@ zzubayr
 ~صعل
 ~صعه
 ~صغت
+~صغد
 ~صغر
+~صغرت
 ~صغرهم
 ~صغن
 ~صغۂ
@@ -25715,7 +26736,9 @@ zzubayr
 ~طحنت
 ~طحنن
 ~طخف
+~طرئف
 ~طرئق
+~طرب
 ~طرت
 ~طرح
 ~طرحت
@@ -25739,6 +26762,7 @@ zzubayr
 ~طرن
 ~طرپر
 ~طست
+~طسل
 ~طشت
 ~طشتر
 ~طشترں
@@ -25754,6 +26778,7 @@ zzubayr
 ~طعن
 ~طعنت
 ~طعنن
+~طعهم
 ~طغت
 ~طغتں
 ~طغف
@@ -25828,6 +26853,7 @@ zzubayr
 ~طنز
 ~طنس
 ~طنفس
+~طنن
 ~طنه
 ~طنهم
 ~طهر
@@ -25903,6 +26929,8 @@ zzubayr
 ~عبدل
 ~عبدلجبر
 ~عبدلجلل
+~عبدلح
+~عبدلحجر
 ~عبدلحد
 ~عبدلحدك
 ~عبدلحدن
@@ -25934,11 +26962,14 @@ zzubayr
 ~عبدلكبر
 ~عبدلكرم
 ~عبدلل
+~عبدللد
 ~عبدلمؤمن
+~عبدلمتعل
 ~عبدلمجد
 ~عبدلمزن
 ~عبدلمطلب
 ~عبدلمل
+~عبدلممن
 ~عبدلمنذر
 ~عبدلمنعم
 ~عبدلمهمن
@@ -25959,8 +26990,10 @@ zzubayr
 ~عبشم
 ~عبط
 ~عبقر
+~عبقس
 ~عبكسئ
 ~عبل
+~عبلهب
 ~عبن
 ~عبهم
 ~عبں
@@ -26076,6 +27109,7 @@ zzubayr
 ~عذبكلم
 ~عذبلل
 ~عذبن
+~عذبهم
 ~عذبں
 ~عذت
 ~عذر
@@ -26094,6 +27128,7 @@ zzubayr
 ~عرتهم
 ~عرتں
 ~عرج
+~عرد
 ~عرر
 ~عرزم
 ~عرس
@@ -26121,6 +27156,7 @@ zzubayr
 ~عرك
 ~عرم
 ~عرن
+~عرنت
 ~عرندس
 ~عرنں
 ~عرهم
@@ -26253,6 +27289,7 @@ zzubayr
 ~عفر
 ~عفرت
 ~عفرن
+~عفز
 ~عفس
 ~عفص
 ~عفف
@@ -26308,6 +27345,7 @@ zzubayr
 ~عكن
 ~عكه
 ~علب
+~علبك
 ~علت
 ~علتم
 ~علتن
@@ -26377,6 +27415,7 @@ zzubayr
 ~عمرس
 ~عمرسخبر
 ~عمرسلم
+~عمرعمر
 ~عمرف
 ~عمرك
 ~عمرن
@@ -26431,6 +27470,7 @@ zzubayr
 ~عنقرب
 ~عنقز
 ~عنقكم
+~عنقن
 ~عنكبت
 ~عنكم
 ~عنكن
@@ -26466,6 +27506,7 @@ zzubayr
 ~غئص
 ~غئط
 ~غئطهم
+~غئظ
 ~غئل
 ~غبئں
 ~غبب
@@ -26485,6 +27526,7 @@ zzubayr
 ~غتسل
 ~غتسلن
 ~غتصب
+~غتلم
 ~غتلن
 ~غتم
 ~غتن
@@ -26521,6 +27563,7 @@ zzubayr
 ~غررقت
 ~غرز
 ~غرس
+~غرست
 ~غرض
 ~غرضك
 ~غرغر
@@ -26578,6 +27621,8 @@ zzubayr
 ~غضضن
 ~غضف
 ~غطت
+~غطرس
+~غطش
 ~غطط
 ~غطف
 ~غطفعن
@@ -26750,6 +27795,7 @@ zzubayr
 ~فحه
 ~فخبر
 ~فختص
+~فخخ
 ~فخذ
 ~فخر
 ~فخرجت
@@ -26766,6 +27812,7 @@ zzubayr
 ~فدسفرم
 ~فدع
 ~فدعت
+~فدفع
 ~فدق
 ~فدك
 ~فدل
@@ -26862,10 +27909,12 @@ zzubayr
 ~فسف
 ~فسق
 ~فسل
+~فسلن
 ~فسم
 ~فسن
 ~فسه
 ~فسں
+~فشئ
 ~فشب
 ~فشت
 ~فشترط
@@ -26889,6 +27938,7 @@ zzubayr
 ~فصل
 ~فصلت
 ~فصم
+~فصن
 ~فضت
 ~فضح
 ~فضحن
@@ -26985,6 +28035,7 @@ zzubayr
 ~فكحلهم
 ~فكد
 ~فكر
+~فكرت
 ~فكس
 ~فكسر
 ~فكشف
@@ -27006,6 +28057,7 @@ zzubayr
 ~فلح
 ~فلحت
 ~فلحن
+~فلد
 ~فلذ
 ~فلذج
 ~فلر
@@ -27049,6 +28101,7 @@ zzubayr
 ~فندخل
 ~فنذبح
 ~فنر
+~فنرفع
 ~فنز
 ~فنزل
 ~فنزلت
@@ -27094,6 +28147,7 @@ zzubayr
 ~قئل
 ~قئم
 ~قبؤں
+~قبئ
 ~قبئل
 ~قبئں
 ~قبب
@@ -27257,6 +28311,7 @@ zzubayr
 ~قرط
 ~قرطت
 ~قرطس
+~قرطط
 ~قرطق
 ~قرطں
 ~قرظ
@@ -27277,10 +28332,12 @@ zzubayr
 ~قرهم
 ~قرهنزل
 ~قرں
+~قزر
 ~قزز
 ~قززس
 ~قزع
 ~قزم
+~قزن
 ~قست
 ~قسر
 ~قسط
@@ -27357,6 +28414,7 @@ zzubayr
 ~قظن
 ~قظهم
 ~قعب
+~قعبن
 ~قعت
 ~قعد
 ~قعدت
@@ -27403,6 +28461,7 @@ zzubayr
 ~قلد
 ~قلدت
 ~قلدں
+~قلر
 ~قلس
 ~قلش
 ~قلص
@@ -27410,6 +28469,7 @@ zzubayr
 ~قلع
 ~قلعت
 ~قلعں
+~قلقت
 ~قلقل
 ~قلل
 ~قلم
@@ -27427,6 +28487,7 @@ zzubayr
 ~قمتں
 ~قمح
 ~قمر
+~قمس
 ~قمص
 ~قمصهم
 ~قمصں
@@ -27447,6 +28508,7 @@ zzubayr
 ~قنطر
 ~قنع
 ~قنعت
+~قنعن
 ~قنف
 ~قنقع
 ~قنل
@@ -27462,6 +28524,7 @@ zzubayr
 ~قهر
 ~قهرم
 ~قهزذ
+~قهستن
 ~قهقر
 ~قهم
 ~قهن
@@ -27615,6 +28678,7 @@ zzubayr
 ~كسر
 ~كسرت
 ~كسرن
+~كسرهم
 ~كسع
 ~كسف
 ~كسفت
@@ -27668,6 +28732,7 @@ zzubayr
 ~كقع
 ~ككب
 ~ككر
+~ككل
 ~ككڑ
 ~ككھ
 ~كلؤ
@@ -27804,6 +28869,7 @@ zzubayr
 ~لؤخر
 ~لؤد
 ~لؤذن
+~لؤذنن
 ~لؤلؤ
 ~لؤم
 ~لؤمر
@@ -27860,6 +28926,7 @@ zzubayr
 ~لبلل
 ~لبلن
 ~لبلهٹ
+~لبلهٹں
 ~لبن
 ~لبه
 ~لبهم
@@ -27963,6 +29030,7 @@ zzubayr
 ~لتكلم
 ~لتكم
 ~لتكن
+~لتل
 ~لتلبس
 ~لتلج
 ~لتلدن
@@ -28013,6 +29081,7 @@ zzubayr
 ~لجر
 ~لجرد
 ~لجز
+~لجزئ
 ~لجسد
 ~لجش
 ~لجص
@@ -28252,10 +29321,12 @@ zzubayr
 ~لسرع
 ~لسرق
 ~لسط
+~لسطن
 ~لسع
 ~لسعد
 ~لسق
 ~لسقف
+~لسكت
 ~لسل
 ~لسلب
 ~لسلت
@@ -28266,6 +29337,7 @@ zzubayr
 ~لسم
 ~لسمن
 ~لسن
+~لسهل
 ~لسں
 ~لشب
 ~لشبه
@@ -28426,6 +29498,7 @@ zzubayr
 ~لغدد
 ~لغر
 ~لغرب
+~لغرس
 ~لغرم
 ~لغرمئ
 ~لغز
@@ -28541,6 +29614,7 @@ zzubayr
 ~لكفل
 ~لكفن
 ~لكل
+~لكلب
 ~لكلكم
 ~لكلم
 ~لكم
@@ -28657,6 +29731,7 @@ zzubayr
 ~لمحلل
 ~لمحمد
 ~لمد
+~لمدب
 ~لمدد
 ~لمدع
 ~لمدن
@@ -28670,6 +29745,7 @@ zzubayr
 ~لمزن
 ~لمس
 ~لمست
+~لمستسق
 ~لمسح
 ~لمسر
 ~لمسفر
@@ -28683,6 +29759,7 @@ zzubayr
 ~لمشرك
 ~لمص
 ~لمصدق
+~لمصر
 ~لمصطلق
 ~لمضرب
 ~لمضع
@@ -28692,6 +29769,7 @@ zzubayr
 ~لمطفف
 ~لمطلب
 ~لمطلق
+~لمظ
 ~لمظلم
 ~لمع
 ~لمعتد
@@ -28917,6 +29995,7 @@ zzubayr
 ~مبذل
 ~مبر
 ~مبرئ
+~مبرح
 ~مبرر
 ~مبرز
 ~مبرزت
@@ -28976,6 +30055,8 @@ zzubayr
 ~متحتں
 ~متحد
 ~متحر
+~متحرف
+~متحزق
 ~متحش
 ~متحن
 ~متخ
@@ -29090,7 +30171,9 @@ zzubayr
 ~متلفع
 ~متلفف
 ~متم
+~متمت
 ~متمتع
+~متمحل
 ~متمسك
 ~متمطر
 ~متمك
@@ -29115,6 +30198,7 @@ zzubayr
 ~مثت
 ~مثد
 ~مثر
+~مثرد
 ~مثرں
 ~مثعب
 ~مثق
@@ -29267,6 +30351,7 @@ zzubayr
 ~محرم
 ~محرمت
 ~محرں
+~محز
 ~محزن
 ~محس
 ~محسب
@@ -29365,6 +30450,7 @@ zzubayr
 ~مخطب
 ~مخطت
 ~مخطر
+~مخطط
 ~مخطم
 ~مخف
 ~مخفت
@@ -29398,6 +30484,7 @@ zzubayr
 ~مدت
 ~مدتں
 ~مدح
+~مدحت
 ~مدحض
 ~مدحن
 ~مدخل
@@ -29444,6 +30531,7 @@ zzubayr
 ~مذبر
 ~مذحج
 ~مذد
+~مذع
 ~مذعر
 ~مذق
 ~مذك
@@ -29517,6 +30605,7 @@ zzubayr
 ~مردف
 ~مردك
 ~مردن
+~مردنب
 ~مرده
 ~مردں
 ~مرذ
@@ -29582,12 +30671,14 @@ zzubayr
 ~مرمركر
 ~مرمطلب
 ~مرمع
+~مرمل
 ~مرن
 ~مرنل
 ~مرنم
 ~مرنن
 ~مرنهں
 ~مره
+~مرهب
 ~مرهت
 ~مرهتھ
 ~مرهق
@@ -29645,6 +30736,7 @@ zzubayr
 ~مزن
 ~مزه
 ~مزں
+~مسؤل
 ~مسئ
 ~مسئل
 ~مسب
@@ -29685,6 +30777,7 @@ zzubayr
 ~مستطر
 ~مستطل
 ~مستع
+~مستعتب
 ~مستعجل
 ~مستعذ
 ~مستعر
@@ -29709,6 +30802,7 @@ zzubayr
 ~مستمع
 ~مستمل
 ~مستند
+~مستنر
 ~مستنس
 ~مستنطق
 ~مستنقذ
@@ -29720,6 +30814,7 @@ zzubayr
 ~مسجدلحرم
 ~مسجدمں
 ~مسجدں
+~مسجل
 ~مسح
 ~مسحت
 ~مسحتم
@@ -29796,6 +30891,7 @@ zzubayr
 ~مسلمنں
 ~مسلمں
 ~مسم
+~مسمت
 ~مسمر
 ~مسمط
 ~مسمع
@@ -29819,10 +30915,12 @@ zzubayr
 ~مسڑں
 ~مسڑھ
 ~مسڑھں
+~مشؤ
 ~مشئ
 ~مشئت
 ~مشئخ
 ~مشب
+~مشبر
 ~مشبع
 ~مشبه
 ~مشبهت
@@ -29840,10 +30938,12 @@ zzubayr
 ~مشتمل
 ~مشتهر
 ~مشتهم
+~مشجع
 ~مشحن
 ~مشخ
 ~مشد
 ~مشدد
+~مشدق
 ~مشر
 ~مشرب
 ~مشربت
@@ -29909,6 +31009,7 @@ zzubayr
 ~مصرع
 ~مصرف
 ~مصرفت
+~مصرم
 ~مصص
 ~مصطر
 ~مصعب
@@ -29917,6 +31018,7 @@ zzubayr
 ~مصفح
 ~مصفر
 ~مصفن
+~مصقل
 ~مصل
 ~مصلب
 ~مصلت
@@ -30092,6 +31194,7 @@ zzubayr
 ~معم
 ~معمد
 ~معمر
+~معمرعبدلل
 ~معمرك
 ~معمرن
 ~معمل
@@ -30149,6 +31252,7 @@ zzubayr
 ~مفترش
 ~مفترق
 ~مفتق
+~مفتن
 ~مفج
 ~مفحص
 ~مفد
@@ -30173,6 +31277,7 @@ zzubayr
 ~مفقت
 ~مفقد
 ~مفل
+~مفلج
 ~مفلح
 ~مفلس
 ~مفلسں
@@ -30325,6 +31430,7 @@ zzubayr
 ~ملحت
 ~ملحظ
 ~ملحف
+~ملحفت
 ~ملحق
 ~ملحم
 ~ملد
@@ -30349,6 +31455,7 @@ zzubayr
 ~ملقت
 ~ملقتں
 ~ملقح
+~ملقم
 ~ملك
 ~ملكت
 ~ملكتك
@@ -30397,6 +31504,7 @@ zzubayr
 ~ممطر
 ~ممقت
 ~ممل
+~مملح
 ~مملك
 ~ممم
 ~مممت
@@ -30405,12 +31513,14 @@ zzubayr
 ~ممنعت
 ~ممنن
 ~ممنں
+~ممهم
 ~ممں
 ~منئ
 ~منئح
 ~منئں
 ~منب
 ~منبت
+~منبج
 ~منبح
 ~منبذ
 ~منبذت
@@ -30418,7 +31528,9 @@ zzubayr
 ~منبرس
 ~منبرنب
 ~منبرں
+~منبطح
 ~منبل
+~منبه
 ~منت
 ~منتبذ
 ~منتبذت
@@ -30428,6 +31540,7 @@ zzubayr
 ~منترں
 ~منتزع
 ~منتعل
+~منتف
 ~منتقب
 ~منتقل
 ~منتقم
@@ -30444,6 +31557,7 @@ zzubayr
 ~منجف
 ~منجم
 ~منجمل
+~منجن
 ~منجنب
 ~منجنق
 ~منجھ
@@ -30462,6 +31576,7 @@ zzubayr
 ~مند
 ~مندب
 ~مندتھ
+~مندح
 ~مندر
 ~مندرج
 ~مندل
@@ -30583,6 +31698,7 @@ zzubayr
 ~منڈھں
 ~منگ
 ~منگئ
+~منگئں
 ~منگت
 ~منگتں
 ~منگر
@@ -30732,6 +31848,7 @@ zzubayr
 ~نبجن
 ~نبجنت
 ~نبح
+~نبخل
 ~نبد
 ~نبدر
 ~نبذ
@@ -30742,6 +31859,7 @@ zzubayr
 ~نبذهم
 ~نبر
 ~نبرد
+~نبرس
 ~نبرهم
 ~نبز
 ~نبس
@@ -30773,6 +31891,7 @@ zzubayr
 ~نبڑ
 ~نبں
 ~نبھ
+~نبھؤ
 ~نبھئ
 ~نبھن
 ~نتئ
@@ -30780,6 +31899,7 @@ zzubayr
 ~نتبدر
 ~نتبذ
 ~نتبع
+~نتبن
 ~نتبندھ
 ~نتت
 ~نتثبت
@@ -30878,6 +31998,7 @@ zzubayr
 ~نجد
 ~نجدت
 ~نجذ
+~نجذل
 ~نجر
 ~نجرد
 ~نجردن
@@ -30901,6 +32022,7 @@ zzubayr
 ~نجلس
 ~نجم
 ~نجمع
+~نجمں
 ~نجن
 ~نجنم
 ~نجنں
@@ -30947,6 +32069,7 @@ zzubayr
 ~نحط
 ~نحطت
 ~نحع
+~نحفظ
 ~نحق
 ~نحقل
 ~نحك
@@ -30986,6 +32109,7 @@ zzubayr
 ~نخش
 ~نخض
 ~نخع
+~نخعت
 ~نخف
 ~نخفر
 ~نخل
@@ -31028,6 +32152,7 @@ zzubayr
 ~ندرست
 ~ندركھجر
 ~ندرلؤ
+~ندرم
 ~ندرن
 ~ندرگ
 ~ندرں
@@ -31068,6 +32193,7 @@ zzubayr
 ~ندھتں
 ~ندھر
 ~ندھرك
+~ندھرں
 ~ندھن
 ~ندھنں
 ~ندھه
@@ -31168,6 +32294,7 @@ zzubayr
 ~نست
 ~نستبح
 ~نستبدل
+~نستثر
 ~نستثق
 ~نستح
 ~نستحلف
@@ -31185,6 +32312,7 @@ zzubayr
 ~نستطع
 ~نستع
 ~نستعجل
+~نستعذ
 ~نستعمل
 ~نستعن
 ~نستغفر
@@ -31348,6 +32476,7 @@ zzubayr
 ~نطبخ
 ~نطبق
 ~نطبقت
+~نطبلس
 ~نطح
 ~نطحن
 ~نطر
@@ -31417,6 +32546,7 @@ zzubayr
 ~نعقل
 ~نعل
 ~نعلج
+~نعلف
 ~نعلم
 ~نعلهم
 ~نعلں
@@ -31494,6 +32624,7 @@ zzubayr
 ~نفضت
 ~نفضح
 ~نفضل
+~نفضن
 ~نفضهم
 ~نفطت
 ~نفطر
@@ -31602,6 +32733,7 @@ zzubayr
 ~نكتب
 ~نكتف
 ~نكتم
+~نكث
 ~نكح
 ~نكحت
 ~نكحتك
@@ -31967,6 +33099,7 @@ zzubayr
 ~هئر
 ~هئس
 ~هئم
+~هئن
 ~هئهنس
 ~هئهں
 ~هئں
@@ -32148,6 +33281,7 @@ zzubayr
 ~هصن
 ~هضب
 ~هضم
+~هضهض
 ~هعذ
 ~هعل
 ~هغر
@@ -32166,6 +33300,7 @@ zzubayr
 ~هكرصف
 ~هكرنں
 ~هكرپن
+~هكشں
 ~هكفر
 ~هكل
 ~هكلت
@@ -32258,6 +33393,7 @@ zzubayr
 ~هنكئ
 ~هنكت
 ~هنكن
+~هنكں
 ~هنل
 ~هنلگ
 ~هنمز
@@ -32393,6 +33529,7 @@ zzubayr
 ~ٹھس
 ~ٹھك
 ~ٹھكر
+~ٹھكرئ
 ~ٹھكردں
 ~ٹھكرں
 ~ٹھكن
@@ -32670,6 +33807,7 @@ zzubayr
 ~پكڑ
 ~پكڑئں
 ~پكڑت
+~پكڑتں
 ~پكڑر
 ~پكڑل
 ~پكڑلت
@@ -32721,11 +33859,13 @@ zzubayr
 ~پنبعض
 ~پنبھئ
 ~پنت
+~پنتر
 ~پنتس
 ~پنتلس
 ~پنتلسں
 ~پنج
 ~پنجت
+~پنجرں
 ~پنحص
 ~پنحض
 ~پند
@@ -32851,6 +33991,7 @@ zzubayr
 ~پچھ
 ~پچھئ
 ~پچھت
+~پچھتں
 ~پچھس
 ~پچھكرت
 ~پچھل
@@ -33003,6 +34144,7 @@ zzubayr
 ~پھپڑں
 ~پھپھ
 ~پھپھل
+~پھپھڑ
 ~پھپھں
 ~پھڑ
 ~پھڑت
@@ -33098,6 +34240,7 @@ zzubayr
 ~چشم
 ~چشمں
 ~چغل
+~چغلں
 ~چقف
 ~چقمق
 ~چكؤ
@@ -33153,6 +34296,7 @@ zzubayr
 ~چمٹ
 ~چمٹت
 ~چمٹتر
+~چمٹن
 ~چمچ
 ~چمڑ
 ~چمڑں
@@ -33426,10 +34570,12 @@ zzubayr
 ~ڑره
 ~ڑسن
 ~ڑسں
+~ڑكت
 ~ڑكتھ
 ~ڑكر
 ~ڑكپن
 ~ڑكڑت
+~ڑكڑن
 ~ڑكڑهٹ
 ~ڑكں
 ~ڑكھت
@@ -33446,6 +34592,7 @@ zzubayr
 ~ڑھئں
 ~ڑھت
 ~ڑھتر
+~ڑھتں
 ~ڑھك
 ~ڑھكؤ
 ~ڑھكئ
@@ -33510,6 +34657,7 @@ zzubayr
 ~گرج
 ~گرجئ
 ~گرجت
+~گرجں
 ~گرخر
 ~گرد
 ~گردت
@@ -33621,6 +34769,7 @@ zzubayr
 ~گنهگرں
 ~گنهں
 ~گنٹھ
+~گنٹھت
 ~گنٹھن
 ~گنڈ
 ~گنگ
@@ -33670,6 +34819,7 @@ zzubayr
 ~گھبرت
 ~گھبرن
 ~گھبرهٹ
+~گھبرهٹں
 ~گھت
 ~گھر
 ~گھرؤ
@@ -33836,6 +34986,7 @@ zzubayr
 ~ھلل
 ~ھلن
 ~ھلنهں
+~ھلنں
 ~ھلچھڑ
 ~ھلڑ
 ~ھلگ
@@ -33895,6 +35046,7 @@ zzubayr
 ~ھٹكٹھ
 ~ھٹكں
 ~ھٹكھٹ
+~ھٹكھٹئ
 ~ھٹكھٹن
 ~ھٹل
 ~ھٹں
@@ -33922,6 +35074,7 @@ zzubayr
 ~ھڑكن
 ~ھڑكں
 ~ھڑكھڑن
+~ھڑكھڑهٹ
 ~ھڑن
 ~ھڑه
 ~ھڑهن
@@ -33972,8 +35125,10 @@ zzubayr
 اؤدي
 اؤديها
 اؤذن
+اؤذيك
 اؤمر
 اؤمكم
+اؤمن
 اؤمنهم
 اؤمهم
 اؤگي
@@ -34046,6 +35201,7 @@ zzubayr
 ااقتله
 ااقرا
 ااكرهتك
+االج
 االله
 االلهكي
 االلهم
@@ -34067,6 +35223,7 @@ zzubayr
 ابا
 اباؤكم
 اباؤنا
+اباؤه
 ابائ
 ابائك
 ابائكم
@@ -34134,6 +35291,7 @@ zzubayr
 ابتدانه
 ابتداني
 ابتدرن
+ابتدره
 ابتدرها
 ابتدروا
 ابتدع
@@ -34160,6 +35318,7 @@ zzubayr
 ابتلاكم
 ابتلاه
 ابتلاهم
+ابتلت
 ابتلي
 ابتليت
 ابتليتم
@@ -34184,6 +35343,8 @@ zzubayr
 ابدال
 ابدان
 ابدانهم
+ابداها
+ابداهم
 ابدع
 ابدعت
 ابدل
@@ -34199,6 +35360,7 @@ zzubayr
 ابرا
 ابراد
 ابرار
+ابرارا
 ابرالود
 ابراهم
 ابراهيم
@@ -34270,6 +35432,7 @@ zzubayr
 ابعث
 ابعثت
 ابعثك
+ابعثني
 ابعثه
 ابعثها
 ابعج
@@ -34300,6 +35463,7 @@ zzubayr
 ابقيت
 ابقيتني
 ابقينا
+ابقيه
 ابك
 ابكار
 ابكارا
@@ -34350,6 +35514,7 @@ zzubayr
 ابناه
 ابناهم
 ابناهما
+ابناوي
 ابناي
 ابنايا
 ابنت
@@ -34419,6 +35584,9 @@ zzubayr
 ابوالازهر
 ابوالاسود
 ابوالاشعث
+ابوالاشهب
+ابوالاشھب
+ابوالاعلي
 ابوالاعور
 ابوالبختري
 ابوالبداح
@@ -34431,6 +35599,7 @@ zzubayr
 ابوالجهم
 ابوالجوزا
 ابوالجويريه
+ابوالحازم
 ابوالحباب
 ابوالحبش
 ابوالحسن
@@ -34440,6 +35609,7 @@ zzubayr
 ابوالحكم
 ابوالحمرا
 ابوالحورا
+ابوالحوص
 ابوالخليل
 ابوالخير
 ابوالخيل
@@ -34451,6 +35621,7 @@ zzubayr
 ابوالرحال
 ابوالردا
 ابوالرداد
+ابوالروح
 ابوالروم
 ابوالزاهريه
 ابوالزبير
@@ -34459,14 +35630,19 @@ zzubayr
 ابوالسائب
 ابوالسفر
 ابوالسكن
+ابوالسكين
 ابوالسمح
 ابوالسنابل
+ابوالسوار
 ابوالسودا
 ابوالشعثا
+ابوالصبيح
 ابوالصديق
 ابوالضحي
 ابوالطفيل
+ابوالعاس
 ابوالعاص
+ابوالعاصم
 ابوالعاليه
 ابوالعباس
 ابوالعجفا
@@ -34487,6 +35663,7 @@ zzubayr
 ابوالمخارق
 ابوالمساكين
 ابوالمطوس
+ابوالمغيره
 ابوالمقدام
 ابوالمليح
 ابوالمنذر
@@ -34494,6 +35671,7 @@ zzubayr
 ابوالمهاجر
 ابوالمهزم
 ابوالمھزم
+ابوالنجاشي
 ابوالنصر
 ابوالنضر
 ابوالنعمان
@@ -34506,7 +35684,9 @@ zzubayr
 ابوالورقا
 ابوالوضي
 ابوالوليد
+ابوالوليمان
 ابواليسر
+ابواليسع
 ابواليقظان
 ابواليمان
 ابوالھيثم
@@ -34618,6 +35798,7 @@ zzubayr
 ابوذر
 ابوذرع
 ابوذرغفاري
+ابوذهبان
 ابوراشد
 ابورافع
 ابورباح
@@ -34643,6 +35824,7 @@ zzubayr
 ابوزر
 ابوزرع
 ابوزرعه
+ابوزكريا
 ابوزمعه
 ابوزميل
 ابوزناد
@@ -34695,10 +35877,12 @@ zzubayr
 ابوصالح
 ابوصبها
 ابوصخر
+ابوصخره
 ابوصديق
 ابوصرمه
 ابوصعصعه
 ابوصعير
+ابوصغيره
 ابوصفوان
 ابوصفيه
 ابوصلت
@@ -34724,6 +35908,7 @@ zzubayr
 ابوعاصم
 ابوعاليه
 ابوعامر
+ابوعباد
 ابوعباس
 ابوعبدالرحمان
 ابوعبدالرحمن
@@ -34756,6 +35941,7 @@ zzubayr
 ابوعمرو
 ابوعمير
 ابوعميره
+ابوعميس
 ابوعنبه
 ابوعوانه
 ابوعوف
@@ -34777,6 +35963,7 @@ zzubayr
 ابوفاطمه
 ابوفراس
 ابوفروه
+ابوفضاله
 ابوفضل
 ابوفلاں
 ابوفهم
@@ -34785,6 +35972,7 @@ zzubayr
 ابوقحافه
 ابوقدامه
 ابوقراد
+ابوقره
 ابوقزعه
 ابوقعيس
 ابوقلابه
@@ -34807,9 +35995,11 @@ zzubayr
 ابولعاليه
 ابولغيث
 ابولمليح
+ابولنعمان
 ابولهب
 ابولولو
 ابوليلي
+ابوليمان
 ابوماجد
 ابوماجده
 ابومالك
@@ -34874,6 +36064,7 @@ zzubayr
 ابونضر
 ابونضره
 ابونعامه
+ابونعم
 ابونعمان
 ابونعيم
 ابونمله
@@ -34891,6 +36082,7 @@ zzubayr
 ابوهلال
 ابوهم
 ابوهما
+ابوهمام
 ابوهند
 ابوهياج
 ابووائل
@@ -34950,6 +36142,7 @@ zzubayr
 ابيهما
 ابيٹا
 ابيٹھي
+ابگينوں
 ابھا
 ابھائي
 ابھار
@@ -35134,6 +36327,7 @@ zzubayr
 اتخرجون
 اتخشي
 اتخشين
+اتخطي
 اتخلف
 اتخلفني
 اتخلق
@@ -35141,6 +36335,7 @@ zzubayr
 اتخوف
 اتخولكم
 اتدبره
+اتدخل
 اتدرون
 اتدري
 اتدرين
@@ -35164,6 +36359,7 @@ zzubayr
 اتراني
 اتراه
 اتراها
+اترايا
 اترتا
 اترتي
 اترتيهوئي
@@ -35172,6 +36368,7 @@ zzubayr
 اترجع
 اترجم
 اترجه
+اترحمه
 اترد
 اتردين
 اترضون
@@ -35209,6 +36406,7 @@ zzubayr
 اتريدين
 اتريں
 اتزر
+اتزعمون
 اتزوج
 اتزوجت
 اتزوجك
@@ -35227,6 +36425,7 @@ zzubayr
 اتسخر
 اتسرر
 اتسعت
+اتسلم
 اتسمع
 اتسوك
 اتش
@@ -35281,6 +36480,7 @@ zzubayr
 اتفاق
 اتفاقا
 اتفاقي
+اتفرق
 اتفعل
 اتفعلها
 اتفق
@@ -35341,6 +36541,7 @@ zzubayr
 اتكلف
 اتكلم
 اتكلمني
+اتكم
 اتل
 اتلافها
 اتلفه
@@ -35453,6 +36654,7 @@ zzubayr
 اثال
 اثام
 اثاما
+اثامه
 اثامهم
 اثايا
 اثايه
@@ -35535,6 +36737,7 @@ zzubayr
 اجاب
 اجابت
 اجابته
+اجابتهم
 اجابك
 اجابني
 اجابه
@@ -35558,6 +36761,7 @@ zzubayr
 اجازه
 اجازها
 اجازوا
+اجافت
 اجافه
 اجالا
 اجالس
@@ -35607,6 +36811,7 @@ zzubayr
 اجتنا
 اجتناب
 اجتنب
+اجتنبت
 اجتنبوا
 اجتنبي
 اجتنيها
@@ -35633,6 +36838,7 @@ zzubayr
 اجدهما
 اجذم
 اجر
+اجرئهن
 اجرا
 اجراس
 اجران
@@ -35719,6 +36925,7 @@ zzubayr
 اجلسوا
 اجلسوني
 اجلسي
+اجلف
 اجلك
 اجلكم
 اجله
@@ -35777,6 +36984,8 @@ zzubayr
 اجي
 اجيئك
 اجيئهن
+اجياد
+اجيبكم
 اجيبها
 اجيبهم
 اجيبوا
@@ -35792,6 +37001,7 @@ zzubayr
 اجيزه
 اجيزهم
 اجيزوهن
+اجيف
 اجڑ
 اجڑاهوا
 اجڑي
@@ -35801,6 +37011,7 @@ zzubayr
 احاج
 احاديثه
 احاسنكم
+احاسنهم
 احاط
 احاطت
 احاطه
@@ -35812,6 +37023,7 @@ zzubayr
 احبار
 احبارنا
 احبارهم
+احباه
 احبب
 احببت
 احببتم
@@ -36122,6 +37334,7 @@ zzubayr
 احلي
 احم
 احمال
+احمالها
 احمالهن
 احمد
 احمدقال
@@ -36134,6 +37347,7 @@ zzubayr
 احمرت
 احمرتا
 احمرني
+احمري
 احمرين
 احمس
 احمسي
@@ -36157,6 +37371,7 @@ zzubayr
 احناش
 احناه
 احناها
+احنث
 احنف
 احنه
 احوال
@@ -36174,6 +37389,7 @@ zzubayr
 احيان
 احيانا
 احيانه
+احيانها
 احياه
 احياها
 احياهم
@@ -36199,6 +37415,7 @@ zzubayr
 اخا
 اخابوا
 اخاف
+اخافته
 اخافه
 اخافها
 اخاك
@@ -36268,6 +37485,7 @@ zzubayr
 اختاره
 اختاروا
 اختاروه
+اختال
 اختان
 اختبئ
 اختبا
@@ -36438,6 +37656,7 @@ zzubayr
 اخريين
 اخزاك
 اخزاه
+اخزاها
 اخزم
 اخزه
 اخزي
@@ -36446,6 +37665,7 @@ zzubayr
 اخسئوا
 اخسا
 اخسرون
+اخسها
 اخشاكم
 اخشبين
 اخشن
@@ -36485,6 +37705,7 @@ zzubayr
 اخفرت
 اخفش
 اخفض
+اخفضوهما
 اخفها
 اخفي
 اخفيا
@@ -36496,10 +37717,12 @@ zzubayr
 اخلاط
 اخلاق
 اخلاقا
+اخلاقكم
 اخلاقهم
 اخلاقي
 اخلده
 اخلص
+اخلصه
 اخلصوا
 اخلع
 اخلف
@@ -36569,6 +37792,7 @@ zzubayr
 اخيرنا
 اخيره
 اخيس
+اخيط
 اخيك
 اخيكم
 اخيكما
@@ -36606,6 +37830,7 @@ zzubayr
 ادبارا
 ادبارهم
 ادبارهن
+ادبت
 ادبتك
 ادبته
 ادبر
@@ -36632,6 +37857,7 @@ zzubayr
 ادخلتهم
 ادخلتهما
 ادخلك
+ادخلناه
 ادخلني
 ادخلنيها
 ادخله
@@ -36657,6 +37883,7 @@ zzubayr
 ادركتم
 ادركتموهم
 ادركتنا
+ادركتني
 ادركته
 ادركتها
 ادركتهم
@@ -36703,6 +37930,7 @@ zzubayr
 ادعيا
 ادغام
 ادغم
+ادفئيني
 ادفع
 ادفعه
 ادفعها
@@ -36717,6 +37945,7 @@ zzubayr
 ادق
 ادل
 ادلاجا
+ادلال
 ادلتا
 ادلج
 ادلع
@@ -36758,6 +37987,7 @@ zzubayr
 ادوف
 ادومه
 ادومها
+ادوي
 ادويتكم
 ادويه
 ادي
@@ -36834,6 +38064,8 @@ zzubayr
 اذروا
 اذروني
 اذروه
+اذعر
+اذعرت
 اذفر
 اذقت
 اذكار
@@ -36846,6 +38078,7 @@ zzubayr
 اذكرنيها
 اذكره
 اذكرها
+اذكرهم
 اذكروا
 اذكروني
 اذكي
@@ -36893,6 +38126,7 @@ zzubayr
 اذوقه
 اذي
 اذيت
+اذيتك
 اذيته
 اذيتوں
 اذيتيں
@@ -36912,6 +38146,7 @@ zzubayr
 اراد
 ارادا
 ارادت
+ارادك
 اراده
 ارادهن
 ارادوا
@@ -37032,6 +38267,7 @@ zzubayr
 ارحام
 ارحاما
 ارحامكم
+ارحامهم
 ارحامهن
 ارحبي
 ارحت
@@ -37079,6 +38315,7 @@ zzubayr
 ارز
 ارزا
 ارزاق
+ارزاقكم
 ارزاقنا
 ارزاني
 ارزاں
@@ -37087,11 +38324,13 @@ zzubayr
 ارزقنا
 ارزقني
 ارزقه
+ارزنهما
 ارزه
 ارزو
 ارزوئيں
 ارزوتھي
 ارزومند
+ارزي
 ارسال
 ارسالا
 ارساله
@@ -37177,6 +38416,7 @@ zzubayr
 ارفانا
 ارفاه
 ارفده
+ارفش
 ارفض
 ارفضي
 ارفع
@@ -37191,7 +38431,10 @@ zzubayr
 ارفقوا
 ارفقي
 ارق
+ارقا
 ارقائكم
+ارقائهم
+ارقاكم
 ارقب
 ارقبه
 ارقبها
@@ -37246,6 +38489,7 @@ zzubayr
 ارها
 ارهاتھا
 ارهاهوں
+ارهب
 ارهبهم
 ارهقتنا
 ارهقنا
@@ -37266,12 +38510,14 @@ zzubayr
 ارواه
 اروز
 اروع
+اروغ
 اروني
 اروه
 اروها
 اروي
 ارويه
 اري
+ارياف
 اريت
 اريتك
 اريتكن
@@ -37280,8 +38526,11 @@ zzubayr
 اريحا
 اريد
 اريده
+اريدها
+اريدهما
 اريس
 اريسين
+اريسيوں
 اريسيين
 اريصح
 اريق
@@ -37300,6 +38549,7 @@ zzubayr
 ارپار
 از
 ازاد
+ازادانه
 ازادت
 ازادكرده
 ازادكرنا
@@ -37333,6 +38583,7 @@ zzubayr
 ازداري
 ازدحام
 ازدحمنا
+ازدحموا
 ازددت
 ازددتم
 ازدرع
@@ -37358,6 +38609,7 @@ zzubayr
 ازرهم
 ازرهن
 ازروئي
+ازري
 ازسرنو
 ازق
 ازكي
@@ -37369,6 +38621,7 @@ zzubayr
 ازلي
 ازما
 ازماؤ
+ازماؤں
 ازمائش
 ازمائشوں
 ازمائشيں
@@ -37404,6 +38657,7 @@ zzubayr
 ازوجك
 ازوجكها
 ازوجه
+ازودتكم
 ازودتهم
 ازور
 ازوره
@@ -37421,6 +38675,7 @@ zzubayr
 اساب
 اساببت
 اسابقك
+اسابه
 اسات
 اساتذه
 اساتك
@@ -37443,6 +38698,7 @@ zzubayr
 اساله
 اسالها
 اسالهم
+اسالهما
 اسام
 اسامات
 اسامه
@@ -37459,12 +38715,15 @@ zzubayr
 اسب
 اسباب
 اسباط
+اسباطي
 اسباغ
 اسبال
+اسبت
 اسبح
 اسبذي
 اسبذيوں
 اسبذيين
+اسبرنج
 اسبع
 اسبغ
 اسبغوا
@@ -37519,6 +38778,7 @@ zzubayr
 استامن
 استانس
 استانف
+استانفوا
 استانيت
 استاه
 استاههم
@@ -37660,7 +38920,9 @@ zzubayr
 استرقيت
 استره
 استرهبوهم
+استري
 استزاد
+استزادني
 استزدته
 استزدناه
 استزدنه
@@ -37678,6 +38940,7 @@ zzubayr
 استسلفك
 استسلفه
 استشار
+استشاره
 استشارهم
 استشرفت
 استشرفها
@@ -37706,6 +38969,7 @@ zzubayr
 استطعم
 استطعما
 استطعمتك
+استطعمتني
 استطعمك
 استطعنا
 استطلاقا
@@ -37716,6 +38980,7 @@ zzubayr
 استظل
 استعاذ
 استعاذت
+استعاذك
 استعاذكم
 استعاذني
 استعاذه
@@ -37753,6 +39018,7 @@ zzubayr
 استعيذي
 استعين
 استعينوا
+استعينوهم
 استغاثوا
 استغراق
 استغرب
@@ -37841,7 +39107,9 @@ zzubayr
 استقيم
 استقيموا
 استقينا
+استك
 استكان
+استكبر
 استكثر
 استكثرته
 استكثروا
@@ -37902,8 +39170,10 @@ zzubayr
 استنزلوهم
 استنشاق
 استنشدني
+استنشقت
 استنصت
 استنصحك
+استنصحه
 استنظرك
 استنظره
 استنفر
@@ -37941,7 +39211,9 @@ zzubayr
 استودعك
 استودعكها
 استوركي
+استوص
 استوصوا
+استوصي
 استوعبت
 استوعي
 استوفي
@@ -37978,6 +39250,7 @@ zzubayr
 اسجد
 اسجدها
 اسجع
+اسح
 اسحا
 اسحاق
 اسحر
@@ -38050,6 +39323,7 @@ zzubayr
 اسفارا
 اسفاركم
 اسفاره
+اسفاطي
 اسفر
 اسفرت
 اسفرتم
@@ -38115,6 +39389,7 @@ zzubayr
 اسلافهم
 اسلال
 اسلام
+اسلاما
 اسلامنا
 اسلامه
 اسلامهم
@@ -38155,6 +39430,7 @@ zzubayr
 اسما
 اسماؤه
 اسمائكم
+اسمائه
 اسمائي
 اسمائيل
 اسمابنت
@@ -38300,6 +39576,7 @@ zzubayr
 اشاروا
 اشاروں
 اشاري
+اشاع
 اشاعت
 اشافه
 اشافهها
@@ -38395,9 +39672,11 @@ zzubayr
 اشده
 اشدها
 اشدهم
+اشدهما
 اشدهن
 اشر
 اشرا
+اشرار
 اشراط
 اشراطها
 اشراف
@@ -38429,9 +39708,11 @@ zzubayr
 اشرك
 اشركنا
 اشركوا
+اشره
 اشرها
 اشطاط
 اشعار
+اشعارا
 اشعارهم
 اشعارهن
 اشعبها
@@ -38513,6 +39794,7 @@ zzubayr
 اشياخ
 اشياخه
 اشياعكم
+اشيب
 اشيخ
 اشيخه
 اشير
@@ -38545,7 +39827,9 @@ zzubayr
 اصابهما
 اصابوا
 اصابوها
+اصاحب
 اصادفته
+اصاغركم
 اصاغرنا
 اصافح
 اصافر
@@ -38555,6 +39839,7 @@ zzubayr
 اصبب
 اصبت
 اصبتم
+اصبتما
 اصبتموه
 اصبتني
 اصبته
@@ -38675,6 +39960,7 @@ zzubayr
 اصلح
 اصلحك
 اصلحه
+اصلحوا
 اصلحوها
 اصلحيها
 اصلع
@@ -38698,6 +39984,7 @@ zzubayr
 اصناف
 اصنافا
 اصنام
+اصنامهم
 اصنع
 اصنعه
 اصنعها
@@ -38765,6 +40052,7 @@ zzubayr
 اضراسه
 اضرب
 اضربته
+اضربه
 اضربها
 اضربهم
 اضربوا
@@ -38825,6 +40113,7 @@ zzubayr
 اضيع
 اضيق
 اضيقه
+اضيقها
 اطؤها
 اطا
 اطاب
@@ -38873,8 +40162,10 @@ zzubayr
 اطرحه
 اطرحوا
 اطرد
+اطرده
 اطرق
 اطري
+اطريه
 اطع
 اطعام
 اطعتم
@@ -38888,6 +40179,7 @@ zzubayr
 اطعمته
 اطعمتها
 اطعمتهم
+اطعمتيها
 اطعمك
 اطعمكم
 اطعمكموها
@@ -38900,6 +40192,7 @@ zzubayr
 اطعموا
 اطعمونا
 اطعموه
+اطعموهم
 اطعموهن
 اطعمينا
 اطعميه
@@ -38975,6 +40268,7 @@ zzubayr
 اطين
 اظ
 اظافر
+اظافيره
 اظرفه
 اظفار
 اظفارك
@@ -38994,6 +40288,7 @@ zzubayr
 اظله
 اظلهم
 اظلهما
+اظلوا
 اظن
 اظنكم
 اظننت
@@ -39115,6 +40410,7 @@ zzubayr
 اعتمري
 اعتموا
 اعتنق
+اعتنقه
 اعجابا
 اعجازهن
 اعجب
@@ -39127,6 +40423,7 @@ zzubayr
 اعجبها
 اعجبهم
 اعجبهما
+اعجز
 اعجزتم
 اعجفها
 اعجل
@@ -39144,6 +40441,7 @@ zzubayr
 اعد
 اعدا
 اعداد
+اعدادهم
 اعدادهن
 اعدالله
 اعدت
@@ -39187,6 +40485,7 @@ zzubayr
 اعرس
 اعرستم
 اعرض
+اعرضت
 اعرضتم
 اعرضتمو
 اعرضوا
@@ -39281,6 +40580,7 @@ zzubayr
 اعطيته
 اعطيتها
 اعطيتهم
+اعطيتهن
 اعطيتيها
 اعطيك
 اعطيكم
@@ -39407,6 +40707,7 @@ zzubayr
 اعندك
 اعندهم
 اعنز
+اعنق
 اعنك
 اعنه
 اعني
@@ -39461,6 +40762,7 @@ zzubayr
 اعيننا
 اعينه
 اعينهم
+اعينوا
 اعيه
 اعيي
 اغا
@@ -39470,11 +40772,14 @@ zzubayr
 اغاروا
 اغاز
 اغازفرماتي
+اغافلهم
 اغاليق
 اغبر
 اغبرت
 اغبط
 اغبق
+اغتابه
+اغتابوا
 اغتال
 اغتبته
 اغتر
@@ -39489,6 +40794,8 @@ zzubayr
 اغتلم
 اغتلمت
 اغتم
+اغتياب
+اغتيب
 اغتيل
 اغث
 اغثنا
@@ -39537,6 +40844,7 @@ zzubayr
 اغضبه
 اغضبها
 اغضض
+اغطش
 اغفاله
 اغفاه
 اغفر
@@ -39572,6 +40880,7 @@ zzubayr
 اغنها
 اغني
 اغنيا
+اغنيائكم
 اغنيائنا
 اغنيائهم
 اغنياهم
@@ -39613,6 +40922,7 @@ zzubayr
 افاخرجته
 افاد
 افادع
+افادفع
 افاده
 افادها
 افاذبحها
@@ -39666,6 +40976,7 @@ zzubayr
 افت
 افتاب
 افتاخذ
+افتاده
 افتاركهم
 افتاسف
 افتاك
@@ -39766,6 +41077,7 @@ zzubayr
 افراطكم
 افراغ
 افراغات
+افراغك
 افراق
 افرايت
 افرايتك
@@ -39794,6 +41106,7 @@ zzubayr
 افزائي
 افزع
 افزعك
+افزعنا
 افساده
 افسح
 افسحوا
@@ -39812,6 +41125,7 @@ zzubayr
 افسون
 افسوں
 افشا
+افشائه
 افشانه
 افشاه
 افشته
@@ -39853,6 +41167,7 @@ zzubayr
 افطروا
 افطس
 افطنت
+افطنكم
 افطيب
 افظ
 افظع
@@ -39885,11 +41200,13 @@ zzubayr
 افكلهم
 افكنا
 افكنت
+افكه
 افلا
 افلائها
 افلاذ
 افلاس
 افلان
+افلت
 افلح
 افلحت
 افلحن
@@ -39910,6 +41227,7 @@ zzubayr
 افند
 افندخلها
 افنذبح
+افنرفعهم
 افنسعدهن
 افنسيت
 افنعرف
@@ -40003,6 +41321,7 @@ zzubayr
 اقبضوا
 اقبل
 اقبلت
+اقبلتم
 اقبلك
 اقبلنا
 اقبله
@@ -40069,6 +41388,7 @@ zzubayr
 اقتلوه
 اقتلوها
 اقتلوهم
+اقتمرا
 اقتني
 اقحطت
 اقد
@@ -40095,6 +41415,7 @@ zzubayr
 اقرؤنا
 اقرؤها
 اقرؤهم
+اقرؤوا
 اقرئ
 اقرئت
 اقرئك
@@ -40245,6 +41566,7 @@ zzubayr
 اقومه
 اقوي
 اقيامه
+اقيد
 اقيدك
 اقيدكها
 اقيش
@@ -40257,6 +41579,7 @@ zzubayr
 اقيموا
 اك
 اكابر
+اكابركم
 اكابرين
 اكاد
 اكار
@@ -40301,6 +41624,7 @@ zzubayr
 اكتباها
 اكتبه
 اكتبها
+اكتبهم
 اكتبوا
 اكتبوه
 اكتبي
@@ -40321,6 +41645,7 @@ zzubayr
 اكتم
 اكتموا
 اكتنفني
+اكتني
 اكتوي
 اكتويت
 اكتيسواں
@@ -40399,6 +41724,7 @@ zzubayr
 اكفئها
 اكفئوا
 اكفا
+اكفائهم
 اكفالها
 اكفانه
 اكفاها
@@ -40414,6 +41740,7 @@ zzubayr
 اكفنيهم
 اكفه
 اكفها
+اكفهم
 اكفيكماه
 اكفيكماها
 اكفيكها
@@ -40544,6 +41871,7 @@ zzubayr
 التا
 التف
 التفات
+التل
 التي
 الثا
 الثغ
@@ -40552,6 +41880,7 @@ zzubayr
 الجر
 الجز
 الجص
+الجف
 الجم
 الجن
 الجو
@@ -40576,6 +41905,7 @@ zzubayr
 الد
 الدا
 الدخ
+الدد
 الدر
 الدف
 الدم
@@ -40703,6 +42033,7 @@ zzubayr
 الود
 الوط
 الوه
+الوي
 الوں
 الي
 اليا
@@ -40724,6 +42055,7 @@ zzubayr
 اما
 امابعد
 امات
+اماتك
 اماتنا
 اماتني
 اماته
@@ -40740,6 +42072,7 @@ zzubayr
 امارته
 امارتها
 امارتي
+امارتيں
 اماره
 اماري
 اماريك
@@ -40756,6 +42089,7 @@ zzubayr
 امامه
 امامها
 امامهم
+امامهما
 اماموں
 امامي
 امامين
@@ -40785,6 +42119,7 @@ zzubayr
 امتحن
 امتد
 امتدت
+امتدحت
 امتروا
 امتري
 امتشط
@@ -40851,6 +42186,7 @@ zzubayr
 امراتي
 امراتين
 امراض
+امراك
 امران
 امراه
 امربالمعروف
@@ -40863,6 +42199,7 @@ zzubayr
 امرته
 امرتها
 امرتهم
+امرحوا
 امرد
 امرر
 امرض
@@ -40897,6 +42234,7 @@ zzubayr
 امست
 امسح
 امسحه
+امسست
 امسك
 امسكت
 امسكته
@@ -40908,6 +42246,7 @@ zzubayr
 امسكني
 امسكه
 امسكها
+امسكهما
 امسكوا
 امسكوها
 امسكوهن
@@ -40940,6 +42279,7 @@ zzubayr
 امضيت
 امضيتهما
 امضيناه
+امط
 امطار
 امطر
 امطرت
@@ -41054,6 +42394,7 @@ zzubayr
 اموره
 امورهم
 اموز
+امونهما
 اموي
 امي
 اميال
@@ -41113,6 +42454,7 @@ zzubayr
 اناخ
 اناخبره
 اناخه
+اناخها
 انادي
 اناديهم
 انار
@@ -41271,6 +42613,7 @@ zzubayr
 انتها
 انتهاؤں
 انتهائي
+انتهاكه
 انتهب
 انتهت
 انتهش
@@ -41300,8 +42643,10 @@ zzubayr
 انثييه
 انج
 انجا
+انجار
 انجام
 انجامعهن
+انجاموں
 انجان
 انجانا
 انجاني
@@ -41317,6 +42662,7 @@ zzubayr
 انجش
 انجشه
 انجعافها
+انجعل
 انجفل
 انجلا
 انجلت
@@ -41369,11 +42715,14 @@ zzubayr
 اندراج
 اندران
 اندراوردي
+اندراييم
 اندربنني
 اندرجنت
 اندرداخل
 اندركھجور
 اندرلاؤ
+اندرورد
+اندرون
 اندروني
 اندزه
 اندفعت
@@ -41391,6 +42740,7 @@ zzubayr
 اندھي
 اندھير
 اندھيرا
+اندھيروں
 اندھيري
 اندھيريكي
 اندھيوں
@@ -41428,6 +42778,7 @@ zzubayr
 انزلوه
 انزلوهم
 انس
+انسئ
 انسا
 انساب
 انسابكم
@@ -41472,10 +42823,13 @@ zzubayr
 انشبها
 انشد
 انشدت
+انشدته
 انشدك
 انشدكم
 انشدكما
 انشدكن
+انشدنا
+انشده
 انشر
 انشرب
 انشرها
@@ -41529,6 +42883,7 @@ zzubayr
 انضخ
 انضم
 انضيت
+انطابلس
 انطاك
 انطاكي
 انطاكيه
@@ -41616,6 +42971,7 @@ zzubayr
 انفعكما
 انفعني
 انفق
+انفقات
 انفقال
 انفقت
 انفقتم
@@ -41686,6 +43042,7 @@ zzubayr
 انكاور
 انكتب
 انكتها
+انكثه
 انكح
 انكحا
 انكحت
@@ -41920,6 +43277,7 @@ zzubayr
 اهدرها
 اهدكم
 اهدمه
+اهدموا
 اهدنا
 اهدني
 اهده
@@ -41928,6 +43286,7 @@ zzubayr
 اهدي
 اهديت
 اهديتم
+اهديتها
 اهدينا
 اهديه
 اهذا
@@ -41983,6 +43342,7 @@ zzubayr
 اهلي
 اهليت
 اهليكم
+اهلينا
 اهليه
 اهليهم
 اهم
@@ -42002,6 +43362,7 @@ zzubayr
 اهوازي
 اهواهم
 اهوت
+اهولنك
 اهوله
 اهون
 اهوي
@@ -42040,6 +43401,7 @@ zzubayr
 اوازي
 اوازيں
 اواصل
+اوافقه
 اواق
 اواقي
 اوامر
@@ -42124,6 +43486,7 @@ zzubayr
 اوحي
 اوخير
 اود
+اودا
 اوداج
 اوداجه
 اوداجها
@@ -42134,6 +43497,7 @@ zzubayr
 اوديتهم
 اوديه
 اوذلك
+اوذن
 اوذي
 اوذيت
 اور
@@ -42616,6 +43980,7 @@ zzubayr
 اويس
 اويسا
 اويسي
+اويشك
 اويصنع
 اويطيق
 اويك
@@ -42634,6 +43999,7 @@ zzubayr
 اوڑھاؤ
 اوڑھاتي
 اوڑھاني
+اوڑھايا
 اوڑھتا
 اوڑھتي
 اوڑھنا
@@ -42750,6 +44116,7 @@ zzubayr
 ايسا
 ايساتھا
 ايساخيال
+ايسار
 ايساكام
 ايساكرنا
 ايساكه
@@ -42790,6 +44157,7 @@ zzubayr
 ايعذب
 ايعرف
 ايعض
+ايعمل
 ايغتسل
 ايغرك
 ايغسله
@@ -42852,6 +44220,7 @@ zzubayr
 ايمانه
 ايمانها
 ايمانهم
+ايمتها
 ايمس
 ايمن
 ايمنا
@@ -42886,6 +44255,7 @@ zzubayr
 ايهماري
 ايو
 ايوب
+ايوجعك
 ايود
 ايٹريوں
 ايڑ
@@ -43031,6 +44401,7 @@ zzubayr
 اچھلتي
 اچھلنا
 اچھلني
+اچھوں
 اچھي
 اڈمي
 اڈھير
@@ -43104,6 +44475,7 @@ zzubayr
 اگنا
 اگني
 اگوا
+اگوں
 اگي
 اگيا
 اگياتوحضرت
@@ -43115,6 +44487,7 @@ zzubayr
 اھاديث
 اھد
 اھرا
+بؤذويه
 بؤس
 بؤسا
 بئارها
@@ -43176,6 +44549,7 @@ zzubayr
 بابنتيها
 بابنك
 بابنه
+بابنوس
 بابني
 بابنيتهن
 بابه
@@ -43214,6 +44588,7 @@ zzubayr
 باثنتين
 باثني
 باثنين
+باثوار
 باجا
 باجاره
 باجر
@@ -43223,12 +44598,14 @@ zzubayr
 باجل
 باجماعت
 باجمعنا
+باجمعهم
 باجنحتها
 باجنحتهم
 باجي
 باح
 باحاديث
 باحب
+باحبكم
 باحجار
 باحجارك
 باحد
@@ -43569,6 +44946,7 @@ zzubayr
 باغباني
 باغغ
 باغني
+باغون
 باغوں
 باغي
 باغيرت
@@ -43649,6 +45027,7 @@ zzubayr
 بالاتفاق
 بالاثايه
 بالاثر
+بالاثقال
 بالاثم
 بالاثمد
 بالاثنين
@@ -43657,6 +45036,7 @@ zzubayr
 بالاجاره
 بالاجر
 بالاجور
+بالاجياد
 بالاحتكار
 بالاحتلام
 بالاحدث
@@ -43666,13 +45046,17 @@ zzubayr
 بالاخانوں
 بالاخاني
 بالاخبار
+بالاختتان
 بالاخدود
 بالاخر
 بالاخري
 بالاخسرين
+بالاخضر
 بالاخوه
+بالاخيار
 بالاداوه
 بالادم
+بالادني
 بالاذان
 بالاذن
 بالارش
@@ -43703,6 +45087,7 @@ zzubayr
 بالاصل
 بالاضحيه
 بالاطعمه
+بالاظافير
 بالاعبد
 بالاعتكاف
 بالاعراب
@@ -43723,7 +45108,9 @@ zzubayr
 بالاقرع
 بالاقط
 بالاقعا
+بالاكباد
 بالاكف
+بالاكفان
 بالاكل
 بالالف
 بالالقاب
@@ -43733,6 +45120,7 @@ zzubayr
 بالامان
 بالامانه
 بالامر
+بالامره
 بالامس
 بالامه
 بالاموال
@@ -43780,6 +45168,7 @@ zzubayr
 بالبراه
 بالبرد
 بالبركه
+بالبره
 بالبساط
 بالبصره
 بالبطحا
@@ -43810,6 +45199,7 @@ zzubayr
 بالبينات
 بالبينه
 بالت
+بالتؤده
 بالتا
 بالتاذين
 بالتاسعه
@@ -43961,6 +45351,7 @@ zzubayr
 بالحلف
 بالحلقه
 بالحمار
+بالحمامين
 بالحمد
 بالحمر
 بالحمره
@@ -44025,6 +45416,7 @@ zzubayr
 بالدنيا
 بالدهنا
 بالدوا
+بالدواب
 بالدوالي
 بالديباج
 بالدين
@@ -44040,6 +45432,7 @@ zzubayr
 بالذي
 بالذين
 بالرؤيا
+بالراحتين
 بالراحله
 بالراكب
 بالراهب
@@ -44063,6 +45456,7 @@ zzubayr
 بالرحيم
 بالرخا
 بالرخصه
+بالرزق
 بالرسل
 بالرصد
 بالرطب
@@ -44081,6 +45475,7 @@ zzubayr
 بالركن
 بالركوع
 بالرمح
+بالرمله
 بالرميصا
 بالرنين
 بالروايه
@@ -44089,6 +45484,7 @@ zzubayr
 بالروم
 بالري
 بالريح
+بالزاويه
 بالزبيب
 بالزبير
 بالزرع
@@ -44097,6 +45493,7 @@ zzubayr
 بالزنا
 بالزني
 بالزهو
+بالزور
 بالزورا
 بالزيت
 بالزيتون
@@ -44180,6 +45577,7 @@ zzubayr
 بالسويدا
 بالسويق
 بالسويه
+بالسي
 بالسيئه
 بالسياط
 بالسيف
@@ -44220,6 +45618,7 @@ zzubayr
 بالصاع
 بالصاعين
 بالصافات
+بالصالحين
 بالصبا
 بالصباح
 بالصبح
@@ -44235,6 +45634,7 @@ zzubayr
 بالصدقه
 بالصرعه
 بالصرف
+بالصعدات
 بالصعيد
 بالصف
 بالصفا
@@ -44279,6 +45679,7 @@ zzubayr
 بالظهائر
 بالظهر
 بالظهيره
+بالعافيه
 بالعاليه
 بالعباس
 بالعبث
@@ -44318,6 +45719,8 @@ zzubayr
 بالعصفر
 بالعصمه
 بالعضبا
+بالعطا
+بالعطيه
 بالعظام
 بالعظم
 بالعفه
@@ -44368,6 +45771,7 @@ zzubayr
 بالغوطه
 بالغوں
 بالغيب
+بالغيث
 بالغيره
 بالغين
 بالغيه
@@ -44390,6 +45794,7 @@ zzubayr
 بالفساطيط
 بالفسطاط
 بالفسوق
+بالفصين
 بالفضل
 بالفضه
 بالفطر
@@ -44442,6 +45847,7 @@ zzubayr
 بالقليب
 بالقليل
 بالقمح
+بالقمل
 بالقميص
 بالقنو
 بالقوارير
@@ -44484,6 +45890,7 @@ zzubayr
 بالكلمه
 بالكم
 بالكنف
+بالكوبه
 بالكوفه
 بالكوكب
 بالكيس
@@ -44494,6 +45901,7 @@ zzubayr
 باللحيم
 باللذين
 باللسان
+باللعب
 باللغو
 باللقحه
 باللقمه
@@ -44533,6 +45941,7 @@ zzubayr
 بالمدري
 بالمدينه
 بالمر
+بالمراحل
 بالمراه
 بالمربد
 بالمرتفع
@@ -44605,6 +46014,7 @@ zzubayr
 بالملطي
 بالملك
 بالملكين
+بالمملوكين
 بالمناخ
 بالمناكب
 بالمنديل
@@ -44806,6 +46216,7 @@ zzubayr
 بانسابها
 بانسان
 بانسري
+بانسريوں
 بانسه
 بانسوں
 بانصات
@@ -44841,6 +46252,7 @@ zzubayr
 باهاب
 باهابها
 باهاله
+باهاليهم
 باهر
 باهرنكال
 باهرنكالو
@@ -44863,6 +46275,7 @@ zzubayr
 باوا
 باواز
 باوثانها
+باوجب
 باوجود
 باوردي
 باورچي
@@ -44872,6 +46285,7 @@ zzubayr
 باوضو
 باوعيتهم
 باوفا
+باوقار
 باوقعت
 باوقيه
 باول
@@ -44937,6 +46351,7 @@ zzubayr
 باپوں
 باچھيں
 باڑ
+باڑا
 باڑه
 باڑوں
 باڑي
@@ -45021,6 +46436,7 @@ zzubayr
 ببكا
 ببكائه
 ببكره
+ببلا
 ببلادك
 ببلادهم
 ببلالها
@@ -45038,6 +46454,7 @@ zzubayr
 ببني
 ببنيه
 ببهتان
+ببهمه
 ببوانه
 ببول
 ببولا
@@ -45049,6 +46466,7 @@ zzubayr
 ببيدا
 ببيروت
 ببيضا
+ببيضتها
 ببيع
 ببيعه
 ببيعها
@@ -45107,6 +46525,7 @@ zzubayr
 بتحويل
 بتحويله
 بتحيه
+بتخلفهم
 بتخيير
 بتدريج
 بتذليلهم
@@ -45136,6 +46555,7 @@ zzubayr
 بتع
 بتعذيب
 بتعريفها
+بتعليق
 بتعهن
 بتعوذ
 بتغطيه
@@ -45183,6 +46603,7 @@ zzubayr
 بثالث
 بثبير
 بثثته
+بثريده
 بثقه
 بثلاث
 بثلاثه
@@ -45226,6 +46647,8 @@ zzubayr
 بجائييحثي
 بجائيں
 بجاتي
+بجارنا
+بجاره
 بجارهيں
 بجاريه
 بجاله
@@ -45285,6 +46708,7 @@ zzubayr
 بجلوس
 بجلي
 بجليس
+بجليوں
 بجمار
 بجماعه
 بجمته
@@ -45294,6 +46718,7 @@ zzubayr
 بجمل
 بجملتهم
 بجملك
+بجمله
 بجملي
 بجميع
 بجنائزكم
@@ -45357,11 +46782,13 @@ zzubayr
 بحاضر
 بحاطب
 بحافات
+بحافرها
 بحافظ
 بحال
 بحالت
 بحاملي
 بحب
+بحبالهم
 بحبشي
 بحبك
 بحبل
@@ -45451,6 +46878,7 @@ zzubayr
 بحصياته
 بحضرتكم
 بحضرته
+بحضرتهم
 بحضرموت
 بحضره
 بحطب
@@ -45468,6 +46896,7 @@ zzubayr
 بحقو
 بحقوه
 بحكم
+بحكيم
 بحلاب
 بحلالك
 بحلب
@@ -45489,6 +46918,7 @@ zzubayr
 بحمدالله
 بحمدك
 بحمدلله
+بحمده
 بحمزه
 بحمص
 بحمل
@@ -45550,6 +46980,7 @@ zzubayr
 بخرصه
 بخرصها
 بخرقه
+بخره
 بخروج
 بخروجه
 بخروجهما
@@ -45583,6 +47014,7 @@ zzubayr
 بخفيه
 بخقا
 بخل
+بخلا
 بخلاف
 بخلاكم
 بخلبه
@@ -45625,6 +47057,7 @@ zzubayr
 بخيلي
 بد
 بدئ
+بدئه
 بدئهما
 بدا
 بدابته
@@ -45728,6 +47161,7 @@ zzubayr
 بدفعلي
 بدفعه
 بدفنهم
+بدفني
 بدفهن
 بدفوفهن
 بدفين
@@ -45741,6 +47175,7 @@ zzubayr
 بدكاري
 بدكاريوں
 بدكايا
+بدكتا
 بدكتي
 بدكردار
 بدكلامي
@@ -45821,6 +47256,7 @@ zzubayr
 بديل
 بدين
 بدينار
+بديناره
 بدينارين
 بدينه
 بدينها
@@ -45847,6 +47283,7 @@ zzubayr
 بذبح
 بذج
 بذر
+بذرا
 بذراريهم
 بذراع
 بذراعي
@@ -46002,6 +47439,7 @@ zzubayr
 برحق
 برحمتك
 برحمته
+برحمتها
 برحمتي
 برحمه
 برحوا
@@ -46025,6 +47463,7 @@ zzubayr
 بردباري
 بردت
 بردتان
+بردتك
 بردتي
 بردزبه
 بردعه
@@ -46037,6 +47476,7 @@ zzubayr
 برديه
 برذعه
 برذون
+بررتني
 برره
 برز
 برزخ
@@ -46045,6 +47485,7 @@ zzubayr
 برزنا
 برزه
 برزوا
+برزين
 برس
 برسا
 برساؤ
@@ -46091,6 +47532,7 @@ zzubayr
 برعدل
 برعكس
 برعه
+برغوثا
 برف
 برق
 برقاق
@@ -46135,7 +47577,9 @@ zzubayr
 بركوا
 بركوع
 بركوعهم
+بركي
 بركيه
+برلسي
 برم
 برماحهم
 برمانتين
@@ -46151,6 +47595,7 @@ zzubayr
 برمله
 برمه
 برنا
+برند
 برنس
 برنسا
 برنه
@@ -46230,6 +47675,7 @@ zzubayr
 بزدلي
 بزر
 بزراعتي
+بزرعه
 بزري
 بزرگ
 بزرگوار
@@ -46238,6 +47684,7 @@ zzubayr
 بزرگياں
 بزعفران
 بزغت
+بزفره
 بزق
 بزكاه
 بزمام
@@ -46257,6 +47704,7 @@ zzubayr
 بزياره
 بزيت
 بزيع
+بزيغ
 بزينب
 بزينه
 بس
@@ -46330,6 +47778,7 @@ zzubayr
 بسخالها
 بسخاوه
 بسخط
+بسخله
 بسد
 بسر
 بسرا
@@ -46391,6 +47840,7 @@ zzubayr
 بسنتي
 بسنتين
 بسند
+بسنك
 بسنه
 بسني
 بسنين
@@ -46460,6 +47910,7 @@ zzubayr
 بشاهدين
 بشبر
 بشبع
+بشبكه
 بشجره
 بشحمه
 بشدقه
@@ -46469,6 +47920,7 @@ zzubayr
 بشرائع
 بشراب
 بشرابه
+بشراركم
 بشراس
 بشراك
 بشراكين
@@ -46489,6 +47941,7 @@ zzubayr
 بشرها
 بشروا
 بشري
+بشريط
 بشريك
 بشسع
 بشطر
@@ -46590,6 +48043,7 @@ zzubayr
 بصريوں
 بصريين
 بصعقته
+بصعقك
 بصعقه
 بصغر
 بصغير
@@ -46645,6 +48099,7 @@ zzubayr
 بضرب
 بضربه
 بضربهن
+بضرعه
 بضع
 بضعا
 بضعفائكم
@@ -46736,6 +48191,7 @@ zzubayr
 بطين
 بظاهر
 بظاهربھڑكتي
+بظبي
 بظبيه
 بظر
 بظعنهم
@@ -46744,6 +48200,7 @@ zzubayr
 بظلف
 بظلفها
 بظلم
+بظلمه
 بظلها
 بظهر
 بظهران
@@ -46798,6 +48255,7 @@ zzubayr
 بعثها
 بعثهم
 بعثوا
+بعجز
 بعجزها
 بعجل
 بعجله
@@ -46852,6 +48310,7 @@ zzubayr
 بعرق
 بعرندس
 بعره
+بعزا
 بعزتك
 بعزتي
 بعزه
@@ -46898,6 +48357,7 @@ zzubayr
 بعطيته
 بعظم
 بعظمائها
+بعظمائهم
 بعظمتك
 بعظيم
 بعفاصها
@@ -46906,6 +48366,7 @@ zzubayr
 بعقاب
 بعقابه
 بعقال
+بعقب
 بعقبه
 بعقل
 بعقله
@@ -46918,6 +48379,7 @@ zzubayr
 بعلاماتهم
 بعلامتها
 بعلامه
+بعلبكي
 بعلقمه
 بعلك
 بعلم
@@ -46938,6 +48400,7 @@ zzubayr
 بعمل
 بعملك
 بعمله
+بعملهم
 بعملي
 بعمود
 بعمي
@@ -47013,12 +48476,14 @@ zzubayr
 بغضب
 بغضبك
 بغضبه
+بغضك
 بغضه
 بغل
 بغلام
 بغلامين
 بغلته
 بغلس
+بغلمه
 بغله
 بغلوں
 بغلي
@@ -47040,6 +48505,7 @@ zzubayr
 بغير
 بغيرتك
 بغيرزين
+بغيركم
 بغيركه
 بغيرنا
 بغيره
@@ -47049,6 +48515,7 @@ zzubayr
 بغيضك
 بغيضه
 بغيقه
+بغيل
 بفؤاده
 بفئوسهم
 بفاتحه
@@ -47066,6 +48533,7 @@ zzubayr
 بفتيه
 بفج
 بفخ
+بفخاره
 بفخذها
 بفخذيها
 بفدا
@@ -47081,6 +48549,7 @@ zzubayr
 بفرس
 بفرسي
 بفرق
+بفرقان
 بفرمايا
 بفرو
 بفروجهم
@@ -47218,6 +48687,7 @@ zzubayr
 بقطع
 بقطعتين
 بقطعه
+بقطيعه
 بقطيفه
 بقع
 بقعا
@@ -47268,6 +48738,7 @@ zzubayr
 بقيتهم
 بقيراط
 بقيراطين
+بقيره
 بقيع
 بقيمته
 بقيمتها
@@ -47362,6 +48833,7 @@ zzubayr
 بكلبي
 بكلك
 بكلمات
+بكلماتك
 بكلمتهما
 بكلمه
 بكلوب
@@ -47426,6 +48898,7 @@ zzubayr
 بلاغ
 بلاغا
 بلاغت
+بلاغنا
 بلاقع
 بلاك
 بلاكيفيت
@@ -47455,9 +48928,11 @@ zzubayr
 بلبلائي
 بلبلاني
 بلبلاهٹ
+بلبلاهٹوں
 بلبلي
 بلبن
 بلبنها
+بلبيد
 بلت
 بلتا
 بلتعه
@@ -47467,6 +48942,7 @@ zzubayr
 بلجامه
 بلجامها
 بلح
+بلحت
 بلحريش
 بلحم
 بلحمان
@@ -47499,6 +48975,7 @@ zzubayr
 بلسانهم
 بلساني
 بلص
+بلعبه
 بلعجلان
 بلعق
 بلعنبر
@@ -47596,6 +49073,7 @@ zzubayr
 بمثلهما
 بمثلهن
 بمثلي
+بمجامع
 بمجلس
 بمجلسه
 بمجلسي
@@ -47656,8 +49134,10 @@ zzubayr
 بمسطح
 بمسكنه
 بمسكين
+بمسلم
 بمسلمين
 بمسمع
+بمسوح
 بمسير
 بمسيطر
 بمسيلمه
@@ -47825,6 +49305,7 @@ zzubayr
 بناقه
 بناكح
 بناكر
+بناكم
 بنالو
 بنالوں
 بنالي
@@ -47919,6 +49400,7 @@ zzubayr
 بنسائهم
 بنسب
 بنسبت
+بنسبتي
 بنسبي
 بنسري
 بنسريوں
@@ -47934,6 +49416,7 @@ zzubayr
 بنصب
 بنصحك
 بنصر
+بنصراني
 بنصرانيه
 بنصف
 بنصفه
@@ -48144,6 +49627,7 @@ zzubayr
 بهكي
 بهلائي
 بهلاتا
+بهلاتي
 بهلاك
 بهلانا
 بهلكتها
@@ -48174,6 +49658,7 @@ zzubayr
 بهيه
 بهيں
 بو
+بوؤ
 بوئي
 بوئيں
 بوا
@@ -48220,6 +49705,7 @@ zzubayr
 بوجهك
 بوجهه
 بوجهها
+بوجهي
 بوجوه
 بوجوهكم
 بوجوهنا
@@ -48269,6 +49755,7 @@ zzubayr
 بوعده
 بوفا
 بوفائه
+بوفد
 بوق
 بوقا
 بوقت
@@ -48336,6 +49823,7 @@ zzubayr
 بياضه
 بياضهما
 بياضي
+بياطره
 بياع
 بياعتدالي
 بياليس
@@ -48439,10 +49927,12 @@ zzubayr
 بيض
 بيضا
 بيضت
+بيضتها
 بيضتهم
 بيضتين
 بيضرورت
 بيضه
+بيطار
 بيطاقت
 بيع
 بيعا
@@ -48459,6 +49949,7 @@ zzubayr
 بيعلي
 بيعه
 بيعها
+بيعهم
 بيعهما
 بيعوا
 بيعوها
@@ -48729,6 +50220,7 @@ zzubayr
 بڑھاپي
 بڑھتا
 بڑھتي
+بڑھتيں
 بڑھنا
 بڑھني
 بڑھو
@@ -48742,6 +50234,7 @@ zzubayr
 بڑھيں
 بگار
 بگاڑ
+بگاڑا
 بگاڑنا
 بگاڑني
 بگاڑو
@@ -48750,6 +50243,7 @@ zzubayr
 بگوش
 بگڑ
 بگڑا
+بگڑتا
 بگھا
 بگھاڑتي
 بگھي
@@ -48930,6 +50424,7 @@ zzubayr
 بھٹك
 بھٹكا
 بھٹكتي
+بھٹكني
 بھٹكوں
 بھٹكي
 بھٹي
@@ -48985,6 +50480,7 @@ zzubayr
 تؤتي
 تؤثر
 تؤجروا
+تؤجرون
 تؤخذ
 تؤخذوا
 تؤخر
@@ -49173,6 +50669,7 @@ zzubayr
 تاكيد
 تاكيدا
 تاكيدي
+تالا
 تالاب
 تالابوں
 تالكه
@@ -49238,6 +50735,7 @@ zzubayr
 تبادروني
 تبادله
 تبادلي
+تباذلوا
 تبارزوا
 تبارك
 تباركت
@@ -49299,6 +50797,8 @@ zzubayr
 تبد
 تبدا
 تبدان
+تبداه
+تبداوهم
 تبددت
 تبدر
 تبدل
@@ -49337,8 +50837,10 @@ zzubayr
 تبزق
 تبزقن
 تبسط
+تبسطها
 تبسم
 تبسما
+تبسمت
 تبسمك
 تبسمه
 تبشبش
@@ -49464,6 +50966,7 @@ zzubayr
 تتركنا
 تتركها
 تتركهم
+تتركهما
 تتركوا
 تتركوه
 تتركوها
@@ -49488,10 +50991,12 @@ zzubayr
 تتكلم
 تتكلمون
 تتكلوا
+تتلاعنوا
 تتلقي
 تتم
 تتمارون
 تتمرغ
+تتمناه
 تتمنوا
 تتمنوه
 تتمه
@@ -49592,6 +51097,7 @@ zzubayr
 تجذ
 تجر
 تجربه
+تجربي
 تجرد
 تجرر
 تجرني
@@ -49641,6 +51147,7 @@ zzubayr
 تجمعوه
 تجمل
 تجملت
+تجملوا
 تجن
 تجنح
 تجني
@@ -49676,6 +51183,7 @@ zzubayr
 تحابا
 تحاببتم
 تحابوا
+تحابون
 تحات
 تحاج
 تحاجان
@@ -49712,6 +51220,7 @@ zzubayr
 تحت
 تحتاج
 تحتب
+تحتبس
 تحتبسون
 تحتج
 تحتجبي
@@ -49748,8 +51257,10 @@ zzubayr
 تحدثوا
 تحدثون
 تحدثوني
+تحدثي
 تحدثيني
 تحدر
+تحدك
 تحديث
 تحديد
 تحذر
@@ -49875,6 +51386,7 @@ zzubayr
 تحمار
 تحمحم
 تحمد
+تحمده
 تحمدون
 تحمر
 تحمل
@@ -49884,6 +51396,7 @@ zzubayr
 تحملنا
 تحمله
 تحملوا
+تحملونها
 تحميد
 تحميدا
 تحميده
@@ -49906,6 +51419,7 @@ zzubayr
 تحيات
 تحياتكم
 تحيتك
+تحيتيں
 تحيض
 تحيضهن
 تحيضي
@@ -49939,6 +51453,7 @@ zzubayr
 تخبره
 تخبرهما
 تخبرونا
+تخبروني
 تخبروه
 تخبري
 تخبزن
@@ -50069,6 +51584,7 @@ zzubayr
 تخيروا
 تخيروني
 تخيط
+تخيفكم
 تخيل
 تخيلت
 تخيير
@@ -50079,6 +51595,7 @@ zzubayr
 تدارا
 تداراتم
 تدارك
+تدارها
 تداري
 تداريني
 تداعبنا
@@ -50115,6 +51632,7 @@ zzubayr
 تدردر
 تدرس
 تدرك
+تدركا
 تدركني
 تدركه
 تدركها
@@ -50211,6 +51729,7 @@ zzubayr
 تذكرنا
 تذكره
 تذكرهكرتي
+تذكرهم
 تذكرهما
 تذكروا
 تذكرون
@@ -50232,6 +51751,7 @@ zzubayr
 تراب
 ترابا
 ترابها
+تراث
 تراثه
 تراثي
 تراجع
@@ -50270,6 +51790,7 @@ zzubayr
 تراه
 تراها
 تراهم
+تراهما
 تراهن
 تراون
 تراويح
@@ -50313,6 +51834,7 @@ zzubayr
 ترجعي
 ترجف
 ترجل
+ترجلك
 ترجله
 ترجم
 ترجمان
@@ -50323,6 +51845,7 @@ zzubayr
 ترجموں
 ترجو
 ترجوه
+ترجوها
 ترجي
 ترجيح
 ترجيحي
@@ -50331,9 +51854,11 @@ zzubayr
 ترجين
 ترح
 ترحا
+ترحب
 ترحل
 ترحم
 ترحمت
+ترحموا
 ترخص
 ترخصت
 ترخي
@@ -50355,11 +51880,14 @@ zzubayr
 ترده
 تردها
 تردهم
+تردوا
 تردون
 تردي
 ترديد
 تردين
+ترذلون
 ترزق
+ترزقهن
 ترزقوا
 ترزقون
 ترس
@@ -50399,6 +51927,7 @@ zzubayr
 ترغيب
 ترغيم
 ترغيما
+ترف
 ترفع
 ترفعان
 ترفعن
@@ -50408,6 +51937,7 @@ zzubayr
 ترفعوا
 ترفعين
 ترفل
+ترق
 ترقبوا
 ترقد
 ترقعيه
@@ -50451,6 +51981,7 @@ zzubayr
 تركناه
 تركناها
 تركناهم
+تركني
 تركه
 تركها
 تركهم
@@ -50525,7 +52056,9 @@ zzubayr
 تزالي
 تزام
 تزاني
+تزاوروا
 تزجر
+تزجرها
 تزد
 تزداد
 تزدادوا
@@ -50544,6 +52077,7 @@ zzubayr
 تزعمين
 تزغ
 تزفر
+تزفزف
 تزفزفين
 تزفن
 تزكوا
@@ -50577,6 +52111,7 @@ zzubayr
 تزورنا
 تزوره
 تزول
+تزولا
 تزويج
 تزويجا
 تزويجها
@@ -50634,6 +52169,7 @@ zzubayr
 تسبقيني
 تسبل
 تسبن
+تسبني
 تسبه
 تسبها
 تسبهم
@@ -50648,11 +52184,14 @@ zzubayr
 تسبيحيں
 تسبيد
 تسبين
+تسبيها
 تستاذن
+تستاذنهما
 تستاصل
 تستامر
 تستامره
 تستامري
+تستانسوا
 تستانف
 تستبضع
 تستتر
@@ -50690,8 +52229,11 @@ zzubayr
 تستطيع
 تستطيعه
 تستطيعها
+تستطيعوا
+تستطيعون
 تستطيعونه
 تستعجب
+تستعجل
 تستعجلون
 تستعجلي
 تستعف
@@ -50746,6 +52288,7 @@ zzubayr
 تسحرنا
 تسحروا
 تسخر
+تسخي
 تسد
 تسديدك
 تسر
@@ -50843,6 +52386,7 @@ zzubayr
 تسميه
 تسن
 تسنديه
+تسنيم
 تسهم
 تسود
 تسودوا
@@ -50867,6 +52411,7 @@ zzubayr
 تشاجروا
 تشاحوا
 تشاركه
+تشاره
 تشافهني
 تشام
 تشامت
@@ -50914,6 +52459,7 @@ zzubayr
 تشديدا
 تشر
 تشرب
+تشربن
 تشربنه
 تشربه
 تشربوا
@@ -50924,6 +52470,7 @@ zzubayr
 تشرق
 تشرك
 تشركه
+تشركهم
 تشركوا
 تشركون
 تشريح
@@ -50950,6 +52497,7 @@ zzubayr
 تشقق
 تشققت
 تشقه
+تشقيق
 تشك
 تشكو
 تشكون
@@ -50989,6 +52537,7 @@ zzubayr
 تصادفه
 تصاغر
 تصاف
+تصافح
 تصافحوا
 تصافوا
 تصاليب
@@ -51042,6 +52591,7 @@ zzubayr
 تصديه
 تصرخ
 تصرران
+تصرعه
 تصرعها
 تصرف
 تصرفه
@@ -51066,6 +52616,7 @@ zzubayr
 تصل
 تصلبني
 تصلح
+تصلحها
 تصلحي
 تصلها
 تصلوا
@@ -51130,6 +52681,7 @@ zzubayr
 تضر
 تضرب
 تضربان
+تضربه
 تضربها
 تضربوا
 تضربوهن
@@ -51205,12 +52757,14 @@ zzubayr
 تطعنوا
 تطعنون
 تطعه
+تطعهما
 تطغيهن
 تطف
 تطفئ
 تطفئيه
 تطفا
 تطفيف
+تطق
 تطلب
 تطلبني
 تطلع
@@ -51259,6 +52813,7 @@ zzubayr
 تطيقوا
 تطيقون
 تطيقونه
+تطيلوا
 تطيين
 تظالموا
 تظاهر
@@ -51267,6 +52822,7 @@ zzubayr
 تظاهرت
 تظاهرتا
 تظاهره
+تظفر
 تظل
 تظلم
 تظلمني
@@ -51291,6 +52847,7 @@ zzubayr
 تعاظم
 تعافوا
 تعاقب
+تعاقبني
 تعاقل
 تعاقله
 تعال
@@ -51325,6 +52882,7 @@ zzubayr
 تعتدي
 تعتذر
 تعتذروا
+تعترض
 تعترف
 تعتريهم
 تعتزل
@@ -51414,6 +52972,7 @@ zzubayr
 تعزروا
 تعززا
 تعزموا
+تعزي
 تعزيت
 تعزير
 تعزيرا
@@ -51437,6 +52996,7 @@ zzubayr
 تعض
 تعضد
 تعضلوهن
+تعضوض
 تعط
 تعطاه
 تعطر
@@ -51527,6 +53087,7 @@ zzubayr
 تعهد
 تعهن
 تعود
+تعوده
 تعودوا
 تعودوهم
 تعوذ
@@ -51543,6 +53104,7 @@ zzubayr
 تعيد
 تعيدني
 تعيدها
+تعيدوه
 تعيذني
 تعير
 تعيرني
@@ -51576,6 +53138,7 @@ zzubayr
 تغذوه
 تغرب
 تغرس
+تغرسها
 تغرف
 تغرق
 تغرمني
@@ -51592,6 +53155,7 @@ zzubayr
 تغشاه
 تغشي
 تغضب
+تغطرسه
 تغطوا
 تغطي
 تغفر
@@ -51685,6 +53249,7 @@ zzubayr
 تفرد
 تفردات
 تفردوا
+تفرر
 تفرش
 تفرض
 تفرع
@@ -51752,12 +53317,14 @@ zzubayr
 تفعلين
 تفعيل
 تفقا
+تفقات
 تفقد
 تفقدون
 تفقع
 تفقه
 تفقهه
 تفكر
+تفكرت
 تفل
 تفلات
 تفلت
@@ -51780,6 +53347,7 @@ zzubayr
 تفور
 تفوق
 تفوقا
+تفويضا
 تفي
 تفيئه
 تفيئها
@@ -51844,6 +53412,7 @@ zzubayr
 تقتلونني
 تقتلوه
 تقتنص
+تقتير
 تقحل
 تقحم
 تقحمون
@@ -51877,6 +53446,7 @@ zzubayr
 تقرؤه
 تقرؤها
 تقرؤهن
+تقرؤون
 تقرئ
 تقرئك
 تقرئني
@@ -51899,6 +53469,7 @@ zzubayr
 تقررني
 تقرره
 تقرصه
+تقرع
 تقرن
 تقرنوا
 تقرها
@@ -51970,6 +53541,7 @@ zzubayr
 تقليد
 تقليم
 تقم
+تقنط
 تقنطوا
 تقنع
 تقوا
@@ -51978,6 +53550,7 @@ zzubayr
 تقود
 تقول
 تقولان
+تقولن
 تقوله
 تقولها
 تقولهن
@@ -52041,6 +53614,7 @@ zzubayr
 تكتحلي
 تكتسون
 تكتفي
+تكتمون
 تكتمونه
 تكتنوا
 تكتني
@@ -52055,6 +53629,7 @@ zzubayr
 تكد
 تكذب
 تكذبان
+تكذبني
 تكذبوا
 تكذبون
 تكذبوه
@@ -52062,6 +53637,7 @@ zzubayr
 تكذبي
 تكذبيني
 تكذيب
+تكذيبا
 تكذيبه
 تكر
 تكرا
@@ -52085,6 +53661,7 @@ zzubayr
 تكسب
 تكسر
 تكسرت
+تكسرها
 تكسوها
 تكسي
 تكشف
@@ -52095,6 +53672,7 @@ zzubayr
 تكفئها
 تكفا
 تكفر
+تكفران
 تكفره
 تكفرها
 تكفل
@@ -52128,6 +53706,7 @@ zzubayr
 تكلموا
 تكلمون
 تكلمي
+تكلنا
 تكلني
 تكله
 تكلهم
@@ -52143,7 +53722,10 @@ zzubayr
 تكميل
 تكن
 تكنوا
+تكنوه
 تكني
+تكنيت
+تكنيني
 تكه
 تكهنت
 تكهه
@@ -52172,6 +53754,7 @@ zzubayr
 تلاش
 تلاشتي
 تلاشي
+تلاطم
 تلاع
 تلاعبك
 تلاعبها
@@ -52249,6 +53832,7 @@ zzubayr
 تلفي
 تلق
 تلقا
+تلقانا
 تلقاني
 تلقاه
 تلقاها
@@ -52269,6 +53853,7 @@ zzubayr
 تلقيهم
 تلك
 تلكم
+تلمزوا
 تلمع
 تلمني
 تلهب
@@ -52298,6 +53883,7 @@ zzubayr
 تلياها
 تليت
 تليد
+تليكم
 تليني
 تليه
 تليها
@@ -52306,11 +53892,13 @@ zzubayr
 تم
 تمائم
 تماثل
+تماثلوا
 تماثيل
 تماد
 تمادت
 تمادح
 تمار
+تماره
 تماروا
 تمارون
 تماري
@@ -52352,6 +53940,7 @@ zzubayr
 تمحيد
 تمحيص
 تمخض
+تمخط
 تمد
 تمده
 تمر
@@ -52364,6 +53953,7 @@ zzubayr
 تمرغ
 تمرق
 تمرك
+تمركم
 تمرنا
 تمره
 تمرها
@@ -52435,6 +54025,7 @@ zzubayr
 تمنعوا
 تمنعوني
 تمنعي
+تمنعيه
 تمنه
 تمنوا
 تمني
@@ -52450,6 +54041,7 @@ zzubayr
 تمهاريهاتھ
 تمهاريپاس
 تمهاي
+تمهد
 تمهل
 تمهي
 تمهيں
@@ -52494,6 +54086,7 @@ zzubayr
 تنادون
 تنادي
 تنازع
+تنازعن
 تنازعه
 تنازعوا
 تناسخت
@@ -52521,6 +54114,7 @@ zzubayr
 تناولها
 تناوليها
 تنبت
+تنبحي
 تنبذ
 تنبذوا
 تنبذوه
@@ -52558,11 +54152,13 @@ zzubayr
 تنجز
 تنجلي
 تنجو
+تنجين
 تنجيه
 تنجيهم
 تنح
 تنحت
 تنحتون
+تنحدر
 تنحر
 تنحرها
 تنحري
@@ -52614,6 +54210,7 @@ zzubayr
 تنسيق
 تنشب
 تنشد
+تنشدني
 تنشرت
 تنشرها
 تنشف
@@ -52658,7 +54255,9 @@ zzubayr
 تنفرد
 تنفروا
 تنفس
+تنفسا
 تنفست
+تنفض
 تنفع
 تنفعانك
 تنفعنا
@@ -52699,6 +54298,7 @@ zzubayr
 تنكا
 تنكح
 تنكحان
+تنكحني
 تنكحه
 تنكحها
 تنكحوهن
@@ -52785,12 +54385,14 @@ zzubayr
 تهرموا
 تهزا
 تهززت
+تهش
 تهل
 تهلك
 تهلكنا
 تهلكه
 تهلكوا
 تهلل
+تهللين
 تهليل
 تهليله
 تهم
@@ -52828,6 +54430,7 @@ zzubayr
 تواثقنا
 تواجه
 تواجهه
+تواد
 توادهم
 توارت
 تواري
@@ -52849,10 +54452,13 @@ zzubayr
 تواعدوھن
 توافق
 توافقا
+توافقك
 توافقه
 توافقوا
 توافوني
+توافي
 تواقصت
+توالت
 توالله
 توام
 توامه
@@ -52883,6 +54489,7 @@ zzubayr
 توبيخا
 توبھي
 توتر
+توتري
 توتم
 توتو
 توتيسري
@@ -52903,6 +54510,7 @@ zzubayr
 توحضرت
 توحيد
 توخالد
+توخيت
 تودائيں
 تودجال
 توده
@@ -52978,6 +54586,8 @@ zzubayr
 توفاه
 توفاها
 توفاهم
+توفنا
+توفني
 توفوا
 توفي
 توفيا
@@ -52995,6 +54605,7 @@ zzubayr
 توقف
 توقي
 توقيت
+توقير
 توقيرا
 توكا
 توكل
@@ -53091,6 +54702,7 @@ zzubayr
 تيامنوا
 تيب
 تيبسا
+تيبه
 تيتھي
 تيجان
 تيدكم
@@ -53141,6 +54753,7 @@ zzubayr
 تيميين
 تين
 تينتيس
+تينسي
 تينوں
 تيه
 تيهان
@@ -53267,6 +54880,7 @@ zzubayr
 ثارت
 ثارنا
 ثارهن
+ثاري
 ثاقب
 ثالث
 ثالثا
@@ -53319,8 +54933,10 @@ zzubayr
 ثريدكھاياتھا
 ثريده
 ثريناه
+ثطاط
 ثعارير
 ثعالب
+ثعثا
 ثعلب
 ثعلبا
 ثعلبه
@@ -53348,6 +54964,7 @@ zzubayr
 ثقل
 ثقلا
 ثقلت
+ثقله
 ثقلها
 ثقلوا
 ثقلين
@@ -53409,6 +55026,7 @@ zzubayr
 ثمرتك
 ثمرته
 ثمرتها
+ثمرتي
 ثمرنا
 ثمره
 ثمرها
@@ -53439,6 +55057,7 @@ zzubayr
 ثنتي
 ثنتين
 ثندوته
+ثندوتيه
 ثندوه
 ثني
 ثنيا
@@ -53452,6 +55071,7 @@ zzubayr
 ثنيه
 ثواب
 ثوابا
+ثوابك
 ثوابه
 ثوابها
 ثوابوں
@@ -53497,6 +55117,7 @@ zzubayr
 جئتكم
 جئتم
 جئتماني
+جئتموني
 جئتنا
 جئتني
 جئته
@@ -53528,6 +55149,7 @@ zzubayr
 جائعا
 جائعان
 جائعكم
+جائعه
 جائفه
 جائي
 جائيجو
@@ -53585,6 +55207,7 @@ zzubayr
 جارتها
 جارح
 جارك
+جاركم
 جاره
 جارها
 جارهاتھا
@@ -53592,6 +55215,7 @@ zzubayr
 جارهم
 جارهي
 جارود
+جارودي
 جاري
 جاريا
 جاريتان
@@ -53721,6 +55345,7 @@ zzubayr
 جاهلوں
 جاهلي
 جاهليت
+جاهليتهم
 جاهلين
 جاهليه
 جاهم
@@ -53783,6 +55408,7 @@ zzubayr
 جبار
 جبارا
 جبارعزوجل
+جباره
 جبارون
 جبارين
 جبال
@@ -53838,6 +55464,7 @@ zzubayr
 جبيرسي
 جبيرني
 جبيره
+جبيري
 جبيل
 جبين
 جبينه
@@ -53850,6 +55477,7 @@ zzubayr
 جتائي
 جتاتا
 جتاتي
+جتانا
 جتاني
 جتلاني
 جتن
@@ -53882,8 +55510,10 @@ zzubayr
 جحرها
 جحري
 جحش
+جحشي
 جحضمي
 جحفه
+جحل
 جحمي
 جحودا
 جحون
@@ -53937,6 +55567,7 @@ zzubayr
 جده
 جدها
 جدهم
+جدهما
 جدهن
 جدوجهد
 جدود
@@ -53947,6 +55578,7 @@ zzubayr
 جديدا
 جديدين
 جديله
+جديه
 جدھر
 جذ
 جذاذ
@@ -53971,6 +55603,7 @@ zzubayr
 جذل
 جذم
 جذما
+جذمي
 جذوع
 جذوعه
 جذوه
@@ -54010,6 +55643,7 @@ zzubayr
 جرثم
 جرثوم
 جرجاني
+جرجرائي
 جرجسي
 جرح
 جرحا
@@ -54025,6 +55659,7 @@ zzubayr
 جرذا
 جرذان
 جررتم
+جرزي
 جرس
 جرست
 جرش
@@ -54083,6 +55718,7 @@ zzubayr
 جزافا
 جزاك
 جزامي
+جزاه
 جزاهم
 جزتها
 جزر
@@ -54106,6 +55742,7 @@ zzubayr
 جزوه
 جزوں
 جزي
+جزيتها
 جزيتهم
 جزيتيها
 جزير
@@ -54159,8 +55796,10 @@ zzubayr
 جشمي
 جشن
 جشيشه
+جعاد
 جعبه
 جعت
+جعثم
 جعد
 جعدا
 جعده
@@ -54174,6 +55813,7 @@ zzubayr
 جعفر
 جعفرا
 جعفررضي
+جعفرمحمد
 جعفرني
 جعفري
 جعفي
@@ -54240,6 +55880,7 @@ zzubayr
 جلاديتي
 جلاديں
 جلارهي
+جلاس
 جلال
 جلاله
 جلالها
@@ -54357,6 +55998,7 @@ zzubayr
 جماليا
 جمان
 جماني
+جماهر
 جماو
 جمتك
 جمته
@@ -54497,11 +56139,13 @@ zzubayr
 جندا
 جندب
 جندبا
+جندره
 جندعي
 جندعيين
 جندك
 جندل
 جنده
+جندي
 جنس
 جنسوں
 جنسي
@@ -54526,6 +56170,7 @@ zzubayr
 جنيبا
 جنيتك
 جنيتوں
+جنيد
 جنيدب
 جنين
 جنينا
@@ -54589,6 +56234,7 @@ zzubayr
 جهزت
 جهزتني
 جهزتها
+جهزني
 جهزه
 جهزهما
 جهزهن
@@ -54676,6 +56322,7 @@ zzubayr
 جواچھا
 جوباري
 جوباقي
+جوبري
 جوبه
 جوبھي
 جوتا
@@ -54702,6 +56349,7 @@ zzubayr
 جوده
 جودهيں
 جودوسري
+جودي
 جوذان
 جور
 جورا
@@ -54713,6 +56361,7 @@ zzubayr
 جورو
 جوروؤں
 جوزا
+جوزجاني
 جوزه
 جوزي
 جوس
@@ -54760,6 +56409,7 @@ zzubayr
 جووه
 جوويں
 جووں
+جويبر
 جويريات
 جويريه
 جوين
@@ -54804,13 +56454,16 @@ zzubayr
 جيدا
 جيده
 جيران
+جيرانا
 جيرانك
 جيرانكم
 جيراننا
 جيرانه
+جيرانها
 جيرانهم
 جيراني
 جيز
+جيزي
 جيسا
 جيسابن
 جيسسي
@@ -54837,6 +56490,7 @@ zzubayr
 جيوبهن
 جيوش
 جيوشا
+جيوں
 جيٹھ
 جٹي
 جچي
@@ -54867,6 +56521,7 @@ zzubayr
 جگايا
 جگر
 جگرميں
+جگروں
 جگري
 جگمگا
 جگه
@@ -54904,6 +56559,7 @@ zzubayr
 جھرمٹ
 جھروكي
 جھري
+جھضم
 جھك
 جھكا
 جھكائي
@@ -55074,6 +56730,7 @@ zzubayr
 حاربتم
 حاربناهن
 حاربوا
+حارت
 حارث
 حارثه
 حارثي
@@ -55325,6 +56982,7 @@ zzubayr
 حجان
 حجبت
 حجبته
+حجبتها
 حجبنا
 حجبني
 حجبه
@@ -55379,6 +57037,7 @@ zzubayr
 حجوا
 حجور
 حجورهما
+حجوري
 حجوز
 حجون
 حجونه
@@ -55435,6 +57094,7 @@ zzubayr
 حدثها
 حدثهم
 حدثهما
+حدثهن
 حدثوا
 حدثوني
 حدثوه
@@ -55506,6 +57166,7 @@ zzubayr
 حذف
 حذفت
 حذقته
+حذلم
 حذو
 حذوها
 حذيفه
@@ -55517,6 +57178,7 @@ zzubayr
 حراب
 حرابه
 حرارت
+حرارتها
 حراره
 حرازي
 حراسه
@@ -55572,6 +57234,7 @@ zzubayr
 حرقات
 حرقاني
 حرقانيه
+حرقت
 حرقناها
 حرقه
 حرقوا
@@ -55664,6 +57327,7 @@ zzubayr
 حزور
 حزورا
 حزوره
+حزونت
 حزونه
 حزيمه
 حزين
@@ -55682,6 +57346,7 @@ zzubayr
 حسان
 حساني
 حسب
+حسبا
 حسبانا
 حسبت
 حسبتموه
@@ -55692,14 +57357,18 @@ zzubayr
 حسبنا
 حسبه
 حسبي
+حسحاس
 حسد
 حسدا
 حسدت
 حسدتكم
+حسدكم
 حسدنها
+حسدوكم
 حسر
 حسرا
 حسرت
+حسرك
 حسره
 حسك
 حسمهم
@@ -55708,6 +57377,9 @@ zzubayr
 حسنات
 حسناتنا
 حسناته
+حسناتي
+حسنان
+حسنتان
 حسنته
 حسنتين
 حسنفي
@@ -55808,6 +57480,7 @@ zzubayr
 حضركم
 حضرموت
 حضرمي
+حضرميين
 حضرنا
 حضرني
 حضره
@@ -55894,6 +57567,7 @@ zzubayr
 حق
 حقا
 حقائب
+حقائق
 حقارت
 حقاق
 حقانيت
@@ -56030,6 +57704,7 @@ zzubayr
 حليتهم
 حليف
 حليفا
+حليفنا
 حليفه
 حليفوں
 حليفين
@@ -56037,6 +57712,7 @@ zzubayr
 حليلته
 حليله
 حليم
+حليما
 حليمه
 حليه
 حليهم
@@ -56055,15 +57731,18 @@ zzubayr
 حمارا
 حماران
 حمارك
+حماره
 حماري
 حماز
 حماس
 حماقت
 حماقتيں
+حماك
 حمال
 حمالتهم
 حماله
 حمالي
+حماليق
 حمام
 حماما
 حمامات
@@ -56080,6 +57759,7 @@ zzubayr
 حمدا
 حمدالله
 حمدان
+حمدت
 حمدتيري
 حمدك
 حمدكا
@@ -56090,6 +57770,7 @@ zzubayr
 حمدو
 حمدوثنا
 حمدي
+حمديه
 حمر
 حمرا
 حمرات
@@ -56146,6 +57827,7 @@ zzubayr
 حموقه
 حمولتهم
 حموله
+حمويه
 حمي
 حميت
 حميتهم
@@ -56203,6 +57885,7 @@ zzubayr
 حنيف
 حنيفا
 حنيفه
+حنيفيت
 حنيفيه
 حنين
 حنينا
@@ -56236,12 +57919,14 @@ zzubayr
 حوت
 حوتا
 حوتكيه
+حوثره
 حور
 حورا
 حورعين
 حوروں
 حوريں
 حوسب
+حوش
 حوشب
 حوص
 حوصر
@@ -56264,14 +57949,17 @@ zzubayr
 حولها
 حولهم
 حولهما
+حولوه
 حولي
 حولين
 حوليه
+حومل
 حوي
 حويت
 حويرث
 حويصه
 حويطب
+حويلي
 حي
 حيا
 حيائي
@@ -56288,6 +57976,7 @@ zzubayr
 حياض
 حياضي
 حياط
+حياك
 حياكرتي
 حيال
 حياله
@@ -56345,6 +58034,7 @@ zzubayr
 حيي
 حييا
 حييت
+حييتم
 حيين
 حيينا
 حييه
@@ -56379,6 +58069,7 @@ zzubayr
 خادمها
 خادمهم
 خادموں
+خادمي
 خاذ
 خار
 خارا
@@ -56589,6 +58280,7 @@ zzubayr
 خبزته
 خبزه
 خبزهم
+خبزوا
 خبصورت
 خبط
 خبطه
@@ -56608,10 +58300,12 @@ zzubayr
 ختانان
 ختانين
 ختر
+ختلي
 ختم
 ختمتها
 ختمها
 ختن
+ختنني
 ختنه
 ختنوں
 ختني
@@ -56635,6 +58329,7 @@ zzubayr
 خدانخواسته
 خداوند
 خداوندي
+خدرت
 خدره
 خدرها
 خدري
@@ -56723,6 +58418,7 @@ zzubayr
 خربه
 خربوذ
 خربوزه
+خربوزي
 خرت
 خرث
 خرثي
@@ -56789,6 +58485,7 @@ zzubayr
 خريطه
 خريف
 خريفا
+خريق
 خريم
 خريما
 خرچ
@@ -56803,6 +58500,7 @@ zzubayr
 خزاعي
 خزاعيه
 خزامه
+خزامي
 خزانتك
 خزانته
 خزانه
@@ -56872,6 +58570,7 @@ zzubayr
 خشيش
 خشيم
 خشينا
+خشينه
 خشيه
 خص
 خصا
@@ -56884,11 +58583,13 @@ zzubayr
 خصب
 خصبه
 خصر
+خصرمي
 خصرها
 خصري
 خصفه
 خصفيه
 خصك
+خصكم
 خصلت
 خصلتان
 خصلتوں
@@ -56940,6 +58641,7 @@ zzubayr
 خط
 خطئ
 خطئه
+خطئي
 خطا
 خطاؤں
 خطائي
@@ -56948,6 +58650,7 @@ zzubayr
 خطاب
 خطابن
 خطاطيف
+خطاف
 خطاك
 خطاكار
 خطاكي
@@ -56955,6 +58658,7 @@ zzubayr
 خطاما
 خطامه
 خطامها
+خطانا
 خطاه
 خطاها
 خطاهم
@@ -56968,6 +58672,7 @@ zzubayr
 خطاياي
 خطب
 خطبا
+خطباؤه
 خطباني
 خطباها
 خطبت
@@ -56987,6 +58692,7 @@ zzubayr
 خطبوں
 خطبي
 خطر
+خطرا
 خطرات
 خطرناك
 خطره
@@ -57018,6 +58724,7 @@ zzubayr
 خطيا
 خطيب
 خطيبا
+خطيبان
 خطيبهم
 خطيطه
 خطيفه
@@ -57060,6 +58767,7 @@ zzubayr
 خل
 خلا
 خلائق
+خلائقك
 خلائلها
 خلابه
 خلات
@@ -57067,6 +58775,7 @@ zzubayr
 خلاخيل
 خلاد
 خلاس
+خلاسا
 خلاص
 خلاصه
 خلاصي
@@ -57078,6 +58787,7 @@ zzubayr
 خلافها
 خلافي
 خلاق
+خلاقه
 خلال
 خلالا
 خلالكم
@@ -57128,6 +58838,7 @@ zzubayr
 خلفهما
 خلفوا
 خلفي
+خلفيه
 خلق
 خلقا
 خلقان
@@ -57147,8 +58858,10 @@ zzubayr
 خلقهم
 خلقوا
 خلقي
+خلقين
 خلل
 خللا
+خلنجي
 خلني
 خله
 خلو
@@ -57175,8 +58888,10 @@ zzubayr
 خليطا
 خليطين
 خليعا
+خليف
 خليفاؤں
 خليفتك
+خليفتنا
 خليفته
 خليفتي
 خليفتين
@@ -57199,6 +58914,7 @@ zzubayr
 خمارك
 خمارها
 خماري
+خماشات
 خماشه
 خماصا
 خمت
@@ -57279,6 +58995,7 @@ zzubayr
 خواتين
 خوار
 خوارج
+خوارزمي
 خواري
 خوارگي
 خواستگار
@@ -57289,6 +59006,7 @@ zzubayr
 خوافق
 خوان
 خوانا
+خوانه
 خواني
 خواه
 خواهانه
@@ -57363,6 +59081,7 @@ zzubayr
 خوص
 خوف
 خوفا
+خوفته
 خوفزده
 خوفناك
 خول
@@ -57443,12 +59162,14 @@ zzubayr
 خيزي
 خيشتين
 خيشمه
+خيشنه
 خيشومه
 خيط
 خيطا
 خيطان
 خيطين
 خيف
+خيفته
 خيفه
 خيل
 خيلا
@@ -57462,6 +59183,7 @@ zzubayr
 خيموں
 خيمي
 خيوان
+خيواني
 خيوط
 خيولهم
 خچر
@@ -57533,6 +59255,7 @@ zzubayr
 دارالقضا
 دارالكفر
 دارالهجرت
+دارت
 داردا
 دارعبا
 دارعبرت
@@ -57589,6 +59312,7 @@ zzubayr
 دامادي
 دامت
 دامعه
+دامغاني
 دامن
 دامنوں
 دامني
@@ -57674,6 +59398,7 @@ zzubayr
 دبوچتي
 دبوچني
 دبي
+دبيب
 دبيبا
 دبيز
 دبيله
@@ -57740,12 +59465,14 @@ zzubayr
 دخيل
 دخين
 دخينا
+دد
 ددسري
 ددھ
 ددھيال
 در
 درا
 درااوردي
+درابجردي
 دراج
 دراجا
 دراد
@@ -57841,12 +59568,14 @@ zzubayr
 درهمه
 درهمها
 درهموں
+درهمي
 درهمين
 درواز
 دروازه
 دروازوں
 دروازي
 دروازيپربيٹھيهوئي
+دروان
 درود
 دروريه
 دروزاي
@@ -57918,6 +59647,7 @@ zzubayr
 دشواريوں
 دع
 دعا
+دعاؤك
 دعاؤں
 دعائك
 دعائه
@@ -57925,6 +59655,7 @@ zzubayr
 دعائي
 دعائيه
 دعائيں
+دعابات
 دعابه
 دعاتك
 دعادي
@@ -57940,6 +59671,7 @@ zzubayr
 دعاكي
 دعامر
 دعامه
+دعاميص
 دعانا
 دعانه
 دعانهيں
@@ -57970,6 +59702,7 @@ zzubayr
 دعوتك
 دعوتم
 دعوتما
+دعوتموني
 دعوتنا
 دعوتني
 دعوته
@@ -58053,6 +59786,7 @@ zzubayr
 دقيق
 دقيقا
 دقيقه
+دقيقي
 دكا
 دكان
 دكانا
@@ -58203,6 +59937,7 @@ zzubayr
 دمها
 دموا
 دموع
+دموعا
 دموعه
 دموعها
 دموں
@@ -58232,6 +59967,7 @@ zzubayr
 دنوت
 دنوتم
 دنونا
+دنوها
 دنوں
 دني
 دنيا
@@ -58280,10 +60016,12 @@ zzubayr
 دهشا
 دهشت
 دهقان
+دهقانوں
 دهك
 دهكائي
 دهكتي
 دهلا
+دهليزه
 دهم
 دهما
 دهن
@@ -58579,6 +60317,7 @@ zzubayr
 ديكر
 ديكني
 ديكه
+ديكين
 ديكھ
 ديكھئي
 ديكھئيي
@@ -58830,6 +60569,7 @@ zzubayr
 ذات
 ذاته
 ذاتي
+ذاذان
 ذارع
 ذاريات
 ذاق
@@ -58881,10 +60621,12 @@ zzubayr
 ذخائر
 ذخر
 ذخرا
+ذخرها
 ذخيره
 ذخيروں
 ذر
 ذرا
+ذراره
 ذراري
 ذراريكم
 ذراريهم
@@ -58898,6 +60640,7 @@ zzubayr
 ذراني
 ذرب
 ذرع
+ذرعا
 ذرعته
 ذرعه
 ذرعها
@@ -58922,6 +60665,7 @@ zzubayr
 ذريتي
 ذريح
 ذريره
+ذريع
 ذريعا
 ذريعتيها
 ذريعه
@@ -58936,6 +60680,7 @@ zzubayr
 ذفراها
 ذفيف
 ذقن
+ذقنه
 ذكا
 ذكاؤها
 ذكاته
@@ -58985,6 +60730,7 @@ zzubayr
 ذلت
 ذلحجه
 ذلف
+ذلق
 ذلقيه
 ذلك
 ذلكم
@@ -59023,6 +60769,7 @@ zzubayr
 ذنوبين
 ذه
 ذهاب
+ذهانت
 ذهب
 ذهبا
 ذهبت
@@ -59036,10 +60783,12 @@ zzubayr
 ذهلي
 ذهن
 ذهير
+ذهيل
 ذهين
 ذو
 ذوا
 ذوات
+ذواد
 ذواقا
 ذوالبطين
 ذوالجلال
@@ -59101,6 +60850,7 @@ zzubayr
 رؤساؤنا
 رؤسكم
 رؤف
+رؤوا
 رؤي
 رؤيا
 رؤياكم
@@ -59114,11 +60864,13 @@ zzubayr
 رؤيه
 رئا
 رئاب
+رئه
 رئي
 رئيت
 رئيته
 رئيس
 رئيسوں
+رئينا
 رئيهما
 را
 رائث
@@ -59126,6 +60878,7 @@ zzubayr
 رائح
 رائحات
 رائحه
+رائطه
 رائي
 رائيبتا
 رائينا
@@ -59147,8 +60900,10 @@ zzubayr
 رابوبكر
 رابيه
 رات
+راتا
 راتاها
 راتب
+راتكن
 راته
 راتها
 راتوں
@@ -59204,6 +60959,7 @@ zzubayr
 رازقها
 رازقي
 رازقيتين
+رازقين
 رازقيه
 رازقيين
 رازوں
@@ -59253,6 +61009,7 @@ zzubayr
 راغبين
 راغمت
 راغمه
+راف
 رافده
 رافضي
 رافع
@@ -59263,6 +61020,7 @@ zzubayr
 رافعي
 رافعين
 رافقا
+رافقي
 رافله
 رافه
 راق
@@ -59431,11 +61189,13 @@ zzubayr
 ربوه
 ربي
 ربيئه
+ربياني
 ربيب
 ربيبتا
 ربيبتي
 ربيبتيها
 ربيبه
+ربيتني
 ربيح
 ربيري
 ربيع
@@ -59470,6 +61230,7 @@ zzubayr
 رجبيه
 رجحان
 رجز
+رجزك
 رجزي
 رجزيعني
 رجزيه
@@ -59519,6 +61280,7 @@ zzubayr
 رجوتك
 رجوشخص
 رجوع
+رجوعه
 رجيع
 رجيم
 رجيما
@@ -59530,6 +61292,7 @@ zzubayr
 رحالكم
 رحالكما
 رحالنا
+رحالها
 رحالهم
 رحب
 رحبت
@@ -59558,6 +61321,7 @@ zzubayr
 رحمتك
 رحمتنا
 رحمته
+رحمتها
 رحمتوں
 رحمتي
 رحمتيں
@@ -59579,6 +61343,7 @@ zzubayr
 رحيمات
 رخ
 رخا
+رخامي
 رخت
 رخدا
 رخسار
@@ -59610,6 +61375,7 @@ zzubayr
 رداه
 ردت
 ردتني
+ردحا
 ردد
 رددت
 رددتموه
@@ -59639,6 +61405,7 @@ zzubayr
 ردوها
 ردوهم
 ردي
+رديح
 رديف
 رديفته
 رديفه
@@ -59682,6 +61449,7 @@ zzubayr
 رزيناكم
 رزيه
 رس
+رسائل
 رسائي
 رسالت
 رسالته
@@ -59811,6 +61579,7 @@ zzubayr
 رطب
 رطبا
 رطبات
+رطبتين
 رطبه
 رطل
 رطلا
@@ -59852,9 +61621,11 @@ zzubayr
 رغا
 رغال
 رغالب
+رغام
 رغب
 رغبا
 رغبت
+رغبتنا
 رغبتهم
 رغبتي
 رغبه
@@ -59865,6 +61636,7 @@ zzubayr
 رغم
 رغمتم
 رغنيمت
+رغوب
 رغوه
 رغيف
 رغيفا
@@ -59885,6 +61657,7 @@ zzubayr
 رفتاري
 رفته
 رفث
+رفده
 رفرف
 رفرفا
 رفع
@@ -59912,6 +61685,7 @@ zzubayr
 رفقه
 رفه
 رفي
+رفيده
 رفيع
 رفيق
 رفيقا
@@ -59934,6 +61708,7 @@ zzubayr
 رقاع
 رقاق
 رقاكم
+رقام
 رقاني
 رقاه
 رقاها
@@ -59985,6 +61760,7 @@ zzubayr
 ركاب
 ركابكم
 ركابه
+ركابها
 ركابهم
 ركابوں
 ركابي
@@ -60130,6 +61906,7 @@ zzubayr
 رمالك
 رماله
 رمان
+رمانا
 رمانه
 رماني
 رماه
@@ -60183,6 +61960,7 @@ zzubayr
 رميتني
 رميته
 رميثه
+رميح
 رميري
 رميصا
 رمينا
@@ -60232,6 +62010,7 @@ zzubayr
 رهاهوں
 رهاهي
 رهاوي
+رهبان
 رهبانيت
 رهبانيه
 رهبت
@@ -60297,6 +62076,7 @@ zzubayr
 رواج
 رواح
 رواحل
+رواحلكم
 رواحلنا
 رواحله
 رواحلهم
@@ -60306,6 +62086,7 @@ zzubayr
 روازانه
 رواسي
 رواضه
+رواع
 روافض
 رواقه
 روان
@@ -60385,6 +62166,7 @@ zzubayr
 روضه
 روع
 روعاتي
+روعتي
 روعي
 روغن
 روغني
@@ -60411,6 +62193,7 @@ zzubayr
 روميه
 روميو
 روميوں
+رون
 رونا
 روناشروع
 روند
@@ -60489,6 +62272,7 @@ zzubayr
 ريحان
 ريحانتاي
 ريحانه
+ريحاني
 ريحك
 ريحنا
 ريحه
@@ -60496,6 +62280,7 @@ zzubayr
 ريحهم
 ريحهما
 ريز
+ريزش
 ريزه
 ريزي
 ريس
@@ -60573,15 +62358,18 @@ zzubayr
 زار
 زارع
 زارنا
+زاره
 زارهم
 زاروں
 زاري
 زاغت
+زافر
 زاق
 زاكيات
 زاكيه
 زال
 زالت
+زالتا
 زالوا
 زام
 زامات
@@ -60659,6 +62447,7 @@ zzubayr
 زحف
 زحفا
 زحم
+زحما
 زحمت
 زخرف
 زخرفت
@@ -60701,6 +62490,7 @@ zzubayr
 زرعي
 زرقا
 زرقي
+زرنا
 زرناك
 زرناها
 زرنب
@@ -60764,6 +62554,7 @@ zzubayr
 زكيات
 زكيت
 زكير
+زكينا
 زكيه
 زل
 زلازل
@@ -61001,6 +62792,7 @@ zzubayr
 زيورات
 زيوروں
 زيوه
+زييد
 زپڑھي
 زچه
 زچگي
@@ -61066,7 +62858,10 @@ zzubayr
 سابقون
 سابلغهم
 سابلها
+سابلهما
 سابه
+سابور
+سابيا
 سات
 ساتلو
 ساتواں
@@ -61088,6 +62883,7 @@ zzubayr
 ساحدثك
 ساحدثكم
 ساحر
+ساحرا
 ساحروں
 ساحل
 ساحلي
@@ -61100,6 +62896,8 @@ zzubayr
 ساخطه
 ساد
 سادا
+سادتكم
+سادتنا
 سادتي
 سادرخت
 سادس
@@ -61171,6 +62969,7 @@ zzubayr
 ساعي
 ساعيا
 ساعيه
+ساغ
 ساغبا
 ساغدو
 سافر
@@ -61286,6 +63085,7 @@ zzubayr
 سامه
 سامي
 سانبئك
+سانبئكم
 سانحه
 سانحي
 سانس
@@ -61349,6 +63149,8 @@ zzubayr
 سبتا
 سبتان
 سبتي
+سبتيتان
+سبتيتك
 سبتيتيك
 سبتيتين
 سبتيه
@@ -61379,6 +63181,7 @@ zzubayr
 سبزگھڑوں
 سبط
 سبطا
+سبطان
 سبع
 سبعا
 سبعت
@@ -61420,6 +63223,7 @@ zzubayr
 سبوك
 سبي
 سبيا
+سبيت
 سبيع
 سبيعه
 سبيعي
@@ -61525,6 +63329,7 @@ zzubayr
 ستھرائي
 ستھري
 سج
+سجا
 سجاؤ
 سجائي
 سجاتي
@@ -61581,6 +63386,7 @@ zzubayr
 سحابات
 سحابه
 سحاق
+سحامه
 سحبا
 سحبوا
 سحت
@@ -61590,6 +63396,7 @@ zzubayr
 سحرا
 سحرتكم
 سحرتها
+سحرتيني
 سحرك
 سحرنا
 سحره
@@ -61733,6 +63540,7 @@ zzubayr
 سرجا
 سرجس
 سرجكم
+سرجي
 سرح
 سرحات
 سرحتني
@@ -61773,6 +63581,7 @@ zzubayr
 سرغنه
 سرغي
 سرف
+سرفا
 سرفراز
 سرفروشي
 سرق
@@ -61795,6 +63604,7 @@ zzubayr
 سركشوں
 سركشي
 سركني
+سركنڈوں
 سركه
 سركو
 سركي
@@ -61802,6 +63612,7 @@ zzubayr
 سركياں
 سركٹ
 سرمئي
+سرماري
 سرمايه
 سرمبارك
 سرمت
@@ -61823,6 +63634,7 @@ zzubayr
 سرور
 سروسامان
 سروعه
+سروق
 سروكار
 سروں
 سري
@@ -61831,6 +63643,7 @@ zzubayr
 سريانيه
 سريت
 سريج
+سريح
 سريحه
 سرير
 سريرته
@@ -61959,7 +63772,9 @@ zzubayr
 سفله
 سفلي
 سفن
+سفه
 سفها
+سفهاؤها
 سفهاؤهم
 سفيا
 سفيابن
@@ -61973,6 +63788,7 @@ zzubayr
 سفينتهم
 سفينه
 سفيه
+سفيها
 سقا
 سقاؤها
 سقائك
@@ -62005,6 +63821,7 @@ zzubayr
 سقم
 سقما
 سقمك
+سقمه
 سقمي
 سقهن
 سقوا
@@ -62016,6 +63833,7 @@ zzubayr
 سقيت
 سقيته
 سقيتها
+سقيتيها
 سقيفه
 سقيم
 سقيما
@@ -62032,6 +63850,7 @@ zzubayr
 سكان
 سكانا
 سكبت
+سكبه
 سكت
 سكتا
 سكتات
@@ -62040,6 +63859,7 @@ zzubayr
 سكتت
 سكتتان
 سكتتين
+سكتني
 سكته
 سكتوا
 سكتوں
@@ -62086,6 +63906,7 @@ zzubayr
 سكيں
 سكيھني
 سكڑ
+سكڑي
 سكھا
 سكھاؤ
 سكھاؤں
@@ -62139,6 +63960,7 @@ zzubayr
 سلاها
 سلب
 سلبا
+سلبت
 سلبك
 سلبه
 سلت
@@ -62159,6 +63981,7 @@ zzubayr
 سلعتك
 سلعته
 سلعه
+سلعي
 سلف
 سلفا
 سلفنا
@@ -62210,6 +64033,7 @@ zzubayr
 سليحي
 سليخه
 سليط
+سليطي
 سليقه
 سليقي
 سليك
@@ -62268,6 +64092,7 @@ zzubayr
 سمتني
 سمتها
 سمتوں
+سمتي
 سمجھ
 سمجھئي
 سمجھا
@@ -62295,6 +64120,7 @@ zzubayr
 سمح
 سمحا
 سمحاكم
+سمحه
 سمر
 سمرا
 سمرقندي
@@ -62333,11 +64159,13 @@ zzubayr
 سمعوه
 سمعي
 سمك
+سمكه
 سمل
 سملوا
 سمن
 سمنا
 سمنان
+سمناني
 سمندر
 سمندروں
 سمندري
@@ -62362,7 +64190,10 @@ zzubayr
 سميت
 سميتك
 سميتم
+سميتموه
+سميته
 سميتها
+سميتهم
 سمير
 سميره
 سميط
@@ -62374,6 +64205,7 @@ zzubayr
 سمينه
 سمينين
 سميه
+سميها
 سميٹ
 سميٹا
 سميٹتا
@@ -62571,6 +64403,7 @@ zzubayr
 سهمها
 سهمي
 سهمين
+سهميه
 سهن
 سهنا
 سهني
@@ -62666,6 +64499,7 @@ zzubayr
 سوجب
 سوجن
 سوجھ
+سوجھا
 سوجھوٹ
 سود
 سودا
@@ -62676,7 +64510,9 @@ zzubayr
 سوداگروں
 سوداگري
 سودت
+سودتم
 سوده
+سودوا
 سودوں
 سودي
 سودينارهيں
@@ -62803,6 +64639,7 @@ zzubayr
 سيئها
 سيا
 سياتي
+سياتيك
 سياتيكم
 سياتيها
 سياح
@@ -62813,6 +64650,7 @@ zzubayr
 سياخر
 سيادت
 سيار
+سيارابوالحكم
 سياره
 سياري
 سياريس
@@ -62865,6 +64703,7 @@ zzubayr
 سيتير
 سيتھام
 سيجا
+سيجان
 سيجده
 سيجعل
 سيجو
@@ -62884,6 +64723,7 @@ zzubayr
 سيدا
 سيدائيں
 سيدالاستغفار
+سيدان
 سيدتها
 سيدتي
 سيدخلون
@@ -63027,6 +64867,7 @@ zzubayr
 سينك
 سينكالا
 سينكل
+سينكڑوں
 سينكڑي
 سينه
 سينوں
@@ -63047,6 +64888,7 @@ zzubayr
 سيهدي
 سيهزم
 سيهوا
+سيهون
 سيهي
 سيهيں
 سيوب
@@ -63129,11 +64971,13 @@ zzubayr
 شابا
 شاباش
 شابه
+شابور
 شات
 شاتا
 شاتان
 شاتك
 شاتمه
+شاته
 شاتي
 شاتين
 شاحب
@@ -63166,6 +65010,7 @@ zzubayr
 شارفا
 شارفاي
 شارفت
+شارفنا
 شاركت
 شاركني
 شاركه
@@ -63238,6 +65083,7 @@ zzubayr
 شاهر
 شاهرا
 شاهي
+شاهين
 شاوا
 شاور
 شايان
@@ -63277,6 +65123,7 @@ zzubayr
 شبعوا
 شبك
 شبكت
+شبكه
 شبل
 شبنه
 شبه
@@ -63291,7 +65138,9 @@ zzubayr
 شبويه
 شبيان
 شبيب
+شبيبا
 شبيبه
+شبير
 شبيعه
 شبيكه
 شبيل
@@ -63436,6 +65285,7 @@ zzubayr
 شربها
 شربوا
 شربوه
+شرج
 شرجبيل
 شرجه
 شرجيل
@@ -63458,6 +65308,7 @@ zzubayr
 شرطين
 شرطيں
 شرع
+شرعبي
 شرعي
 شرعيه
 شرف
@@ -63493,6 +65344,7 @@ zzubayr
 شرماتا
 شرماتي
 شرماخلق
+شرماني
 شرماو
 شرمايا
 شرمنده
@@ -63507,6 +65359,7 @@ zzubayr
 شرنا
 شره
 شرها
+شرهم
 شرور
 شرورهم
 شروط
@@ -63620,6 +65473,7 @@ zzubayr
 شعيره
 شعيري
 شغار
+شغاف
 شغب
 شغزبا
 شغف
@@ -63651,6 +65505,7 @@ zzubayr
 شفاف
 شفافيت
 شفاني
+شفاه
 شفاهي
 شفاووں
 شفاياب
@@ -63661,6 +65516,7 @@ zzubayr
 شفتيه
 شفرته
 شفره
+شفرين
 شفع
 شفعا
 شفعت
@@ -63692,6 +65548,7 @@ zzubayr
 شق
 شقا
 شقائق
+شقاشق
 شقاق
 شقاه
 شقاوت
@@ -63797,10 +65654,12 @@ zzubayr
 شمالا
 شمالك
 شماله
+شمالها
 شمالي
 شمالين
 شمامه
 شمت
+شمته
 شمر
 شمراخ
 شمردل
@@ -63818,7 +65677,10 @@ zzubayr
 شموس
 شموليت
 شمي
+شميخ
 شمير
+شميسه
+شميط
 شميل
 شميله
 شن
@@ -63832,6 +65694,7 @@ zzubayr
 شناقها
 شنان
 شنبه
+شنطير
 شنظير
 شنفوا
 شنق
@@ -63839,6 +65702,8 @@ zzubayr
 شنه
 شنوا
 شنوه
+شنوي
+شني
 شنيع
 شه
 شها
@@ -63933,6 +65798,7 @@ zzubayr
 شوكه
 شوكها
 شونيز
+شوهت
 شوهر
 شوهرني
 شوهروں
@@ -63963,6 +65829,7 @@ zzubayr
 شيدائي
 شيده
 شير
+شيرازي
 شيرخوار
 شيره
 شيروں
@@ -64012,6 +65879,7 @@ zzubayr
 شھاده
 شھدا
 شھر
+صؤول
 صئر
 صا
 صائب
@@ -64044,6 +65912,7 @@ zzubayr
 صاحباك
 صاحبان
 صاحباه
+صاحباهما
 صاحباي
 صاحبت
 صاحبتك
@@ -64084,10 +65953,12 @@ zzubayr
 صارخ
 صارخا
 صارع
+صارما
 صاروج
 صاع
 صاعا
 صاعان
+صاعد
 صاعقه
 صاعنا
 صاعها
@@ -64195,11 +66066,13 @@ zzubayr
 صبيح
 صبيحتها
 صبيحه
+صبيحي
 صبيغ
 صبيغا
 صبيه
 صبيها
 صبيين
+صبييها
 صح
 صحا
 صحابته
@@ -64231,6 +66104,7 @@ zzubayr
 صحبوا
 صحت
 صحتك
+صحته
 صحح
 صحرا
 صحرائي
@@ -64259,6 +66133,7 @@ zzubayr
 صحيفه
 صحيفوں
 صحيفي
+صخاب
 صخابا
 صخب
 صخر
@@ -64270,6 +66145,7 @@ zzubayr
 صدا
 صدائق
 صدائي
+صداع
 صداعا
 صداق
 صداقا
@@ -64335,6 +66211,7 @@ zzubayr
 صديق
 صديقا
 صديقته
+صديقك
 صديقه
 صديقهما
 صديقين
@@ -64349,11 +66226,13 @@ zzubayr
 صراط
 صراطا
 صرام
+صرامهما
 صرت
 صرتم
 صرحه
 صرخ
 صرخات
+صرخت
 صرد
 صردا
 صرع
@@ -64361,6 +66240,7 @@ zzubayr
 صرعي
 صرف
 صرفا
+صرفان
 صرفت
 صرفتها
 صرفنا
@@ -64370,6 +66250,7 @@ zzubayr
 صرمتنا
 صرمته
 صرمه
+صرمها
 صرنا
 صره
 صروره
@@ -64410,6 +66291,7 @@ zzubayr
 صغاره
 صغاني
 صغت
+صغدي
 صغر
 صغره
 صغرها
@@ -64485,8 +66367,10 @@ zzubayr
 صقتها
 صقر
 صقرين
+صقعب
 صقل
 صقور
+صقير
 صك
 صكاك
 صككتها
@@ -64536,6 +66420,7 @@ zzubayr
 صلوا
 صلوات
 صلواتك
+صلواته
 صلواتهم
 صلواه
 صلوت
@@ -64673,6 +66558,7 @@ zzubayr
 صوريا
 صوف
 صوفه
+صوفي
 صولحوا
 صوم
 صوما
@@ -64791,6 +66677,7 @@ zzubayr
 ضحا
 ضحاك
 ضحايا
+ضحاياكم
 ضحايانا
 ضحاياهم
 ضحر
@@ -64911,6 +66798,7 @@ zzubayr
 ضغابيس
 ضغثا
 ضغطه
+ضغن
 ضغينه
 ضفائر
 ضفت
@@ -64922,6 +66810,7 @@ zzubayr
 ضفره
 ضفير
 ضفيره
+ضقت
 ضل
 ضلال
 ضلالا
@@ -64964,6 +66853,7 @@ zzubayr
 ضميري
 ضن
 ضنا
+ضني
 ضو
 ضوؤه
 ضوال
@@ -64985,6 +66875,7 @@ zzubayr
 ضيعته
 ضيعتي
 ضيعنا
+ضيعناه
 ضيعه
 ضيعها
 ضيعوا
@@ -65120,8 +67011,10 @@ zzubayr
 طخفه
 طر
 طرا
+طرائفي
 طرائق
 طرار
+طربا
 طرح
 طرحت
 طرحته
@@ -65133,14 +67026,17 @@ zzubayr
 طردا
 طردتكم
 طرز
+طرسوسي
 طرف
 طرفا
+طرفان
 طرفاها
 طرفدار
 طرفداري
 طرفه
 طرفها
 طرفي
+طرفيك
 طرفين
 طرفيه
 طرفيها
@@ -65196,12 +67092,14 @@ zzubayr
 طعمه
 طعمها
 طعموا
+طعموها
 طعن
 طعنت
 طعنتم
 طعنتين
 طعنه
 طعنوا
+طعني
 طعيم
 طعيما
 طعيمه
@@ -65222,6 +67120,7 @@ zzubayr
 طفل
 طفلا
 طفنا
+طفه
 طفهم
 طفيتين
 طفيل
@@ -65253,6 +67152,7 @@ zzubayr
 طلحات
 طلحان
 طلحه
+طلحي
 طلع
 طلعت
 طلعه
@@ -65281,6 +67181,7 @@ zzubayr
 طمانينه
 طمانچه
 طماچه
+طمت
 طمثت
 طمثها
 طمح
@@ -65318,6 +67219,7 @@ zzubayr
 طهوركم
 طهوره
 طهورها
+طهوي
 طوا
 طوائف
 طواب
@@ -65347,6 +67249,7 @@ zzubayr
 طور
 طورا
 طورپر
+طوسي
 طوع
 طوعا
 طوعت
@@ -65363,6 +67266,7 @@ zzubayr
 طوقوں
 طول
 طولا
+طولك
 طوله
 طولها
 طولي
@@ -65388,6 +67292,7 @@ zzubayr
 طيباتهم
 طيبت
 طيبتني
+طيبتهم
 طيبكم
 طيبنا
 طيبه
@@ -65398,6 +67303,7 @@ zzubayr
 طير
 طيرا
 طيره
+طيسله
 طيلسان
 طيلها
 طين
@@ -65473,6 +67379,7 @@ zzubayr
 ظلم
 ظلما
 ظلمات
+ظلماه
 ظلمت
 ظلمتكم
 ظلمتم
@@ -65481,6 +67388,7 @@ zzubayr
 ظلمتهم
 ظلمتيں
 ظلمنا
+ظلمني
 ظلمه
 ظلمهم
 ظلموا
@@ -65542,8 +67450,10 @@ zzubayr
 ظهيره
 ظوا
 عا
+عائ
 عائد
 عائدا
+عائده
 عائدون
 عائذ
 عائذا
@@ -65605,6 +67515,7 @@ zzubayr
 عادي
 عاديات
 عاديت
+عاديناهن
 عاديه
 عاذ
 عاذب
@@ -65650,6 +67561,7 @@ zzubayr
 عاضده
 عاطس
 عاعا
+عافانا
 عافاني
 عافاه
 عافسنا
@@ -65665,6 +67577,7 @@ zzubayr
 عاقب
 عاقبت
 عاقبتم
+عاقبته
 عاقبتها
 عاقبه
 عاقدت
@@ -65745,6 +67658,7 @@ zzubayr
 عباد
 عبادا
 عبادات
+عباداني
 عبادبن
 عبادت
 عبادتاور
@@ -65785,6 +67699,8 @@ zzubayr
 عبدالجبار
 عبدالجليل
 عبدالحارث
+عبدالحجر
+عبدالحكم
 عبدالحميد
 عبدالخالق
 عبدالدار
@@ -65795,6 +67711,7 @@ zzubayr
 عبدالرحمن
 عبدالرحيم
 عبدالرزاق
+عبدالرزق
 عبدالسلام
 عبدالصمد
 عبدالعزي
@@ -65804,6 +67721,7 @@ zzubayr
 عبدالعزيزهيں
 عبدالعظيم
 عبدالغافر
+عبدالغفار
 عبدالقاري
 عبدالقدوس
 عبدالقيس
@@ -65812,6 +67730,8 @@ zzubayr
 عبدالكريم
 عبدالله
 عبدالمؤمن
+عبدالمالك
+عبدالمتعال
 عبدالمجيد
 عبدالمزني
 عبدالمطلب
@@ -65819,11 +67739,14 @@ zzubayr
 عبدالمنذر
 عبدالمنعم
 عبدالمهيمن
+عبدالمومن
 عبداله
 عبدالواحد
 عبدالواحدكي
 عبدالواحدني
 عبدالوارث
+عبدالوحد
+عبدالوليد
 عبدالوهاب
 عبدالوھاب
 عبدان
@@ -65860,8 +67783,10 @@ zzubayr
 عبشميه
 عبقري
 عبقريا
+عبقسي
 عبلات
 عبله
+عبوالوهاب
 عبور
 عبيد
 عبيدا
@@ -65874,6 +67799,7 @@ zzubayr
 عبيدكي
 عبيده
 عبيدهم
+عبيدين
 عبير
 عبيرا
 عبيره
@@ -65900,8 +67826,10 @@ zzubayr
 عتقه
 عتقها
 عتقوا
+عتقي
 عتكاف
 عتكي
+عتكيه
 عتل
 عتله
 عتمر
@@ -65911,6 +67839,7 @@ zzubayr
 عتواري
 عتود
 عتودا
+عتي
 عتيبه
 عتيدتها
 عتيره
@@ -65931,6 +67860,7 @@ zzubayr
 عثريا
 عثكالا
 عثل
+عثم
 عثما
 عثمان
 عثمانقال
@@ -65980,6 +67910,7 @@ zzubayr
 عجميوں
 عجنا
 عجوز
+عجوزا
 عجوزان
 عجوزتان
 عجوزتين
@@ -65992,6 +67923,7 @@ zzubayr
 عجير
 عجيزته
 عجيزتها
+عجيفي
 عجين
 عجينا
 عجينتكم
@@ -66008,6 +67940,7 @@ zzubayr
 عداوت
 عداوتيں
 عداوه
+عدبس
 عدت
 عدتك
 عدتكم
@@ -66065,6 +67998,7 @@ zzubayr
 عدوي
 عدويه
 عدي
+عديا
 عديبن
 عديد
 عديسه
@@ -66076,8 +68010,10 @@ zzubayr
 عذابه
 عذابها
 عذابهم
+عذابهما
 عذابوں
 عذابي
+عذار
 عذاري
 عذاقا
 عذاقها
@@ -66110,6 +68046,7 @@ zzubayr
 عرابه
 عرابي
 عراجين
+عراده
 عرار
 عراض
 عرافا
@@ -66118,6 +68055,7 @@ zzubayr
 عراق
 عراقي
 عراقيا
+عراقين
 عراك
 عراكا
 عراه
@@ -66171,7 +68109,9 @@ zzubayr
 عرضهم
 عرضوا
 عرضي
+عرعر
 عرعره
+عرعري
 عرف
 عرفا
 عرفاؤكم
@@ -66225,11 +68165,13 @@ zzubayr
 عروق
 عروقك
 عروقه
+عروقي
 عروه
 عروهني
 عري
 عريان
 عريانا
+عريانتين
 عريانه
 عرياں
 عريب
@@ -66276,6 +68218,7 @@ zzubayr
 عزمه
 عزه
 عزو
+عزوان
 عزوجل
 عزورا
 عزي
@@ -66311,6 +68254,7 @@ zzubayr
 عسكري
 عسل
 عسلا
+عسله
 عسي
 عسيب
 عسيت
@@ -66410,6 +68354,7 @@ zzubayr
 عصوا
 عصوه
 عصي
+عصيان
 عصيبه
 عصيت
 عصيته
@@ -66444,6 +68389,7 @@ zzubayr
 عضوض
 عضين
 عطا
+عطاؤك
 عطاؤه
 عطائه
 عطائي
@@ -66457,6 +68403,7 @@ zzubayr
 عطاس
 عطاش
 عطاشا
+عطاف
 عطافر
 عطافرما
 عطافرمائي
@@ -66479,15 +68426,18 @@ zzubayr
 عطس
 عطسا
 عطست
+عطسه
 عطش
 عطشا
 عطشت
 عطشنا
+عطف
 عطفا
 عطفان
 عطفتهم
 عطفه
 عطفها
+عطفيه
 عطن
 عطنا
 عطيات
@@ -66524,6 +68474,7 @@ zzubayr
 عظيمه
 عظيمين
 عفا
+عفازه
 عفاص
 عفاصها
 عفاف
@@ -66581,7 +68532,9 @@ zzubayr
 عقر
 عقرب
 عقربا
+عقرت
 عقرته
+عقرك
 عقرها
 عقري
 عقص
@@ -66627,6 +68580,7 @@ zzubayr
 عقيله
 عقيلي
 عقيم
+عقيما
 عك
 عكا
 عكار
@@ -66647,6 +68601,7 @@ zzubayr
 عكه
 عكوف
 عكومها
+عكي
 عكيم
 عكھ
 علا
@@ -66773,6 +68728,7 @@ zzubayr
 عليهوسلمد
 عليهوسلمل
 عليهوسلمه
+عليي
 عليين
 عليھا
 عم
@@ -66793,6 +68749,7 @@ zzubayr
 عمال
 عمالا
 عمالتي
+عمالك
 عماله
 عمالي
 عمامته
@@ -66836,6 +68793,7 @@ zzubayr
 عمردراز
 عمررسيده
 عمرسي
+عمرعمري
 عمرك
 عمركي
 عمرني
@@ -66897,6 +68855,7 @@ zzubayr
 عمومتي
 عمومه
 عمومي
+عموي
 عمي
 عميا
 عمير
@@ -67018,6 +68977,7 @@ zzubayr
 عواتق
 عواتقنا
 عواتقهم
+عواثر
 عوادها
 عوار
 عوارض
@@ -67042,6 +69002,7 @@ zzubayr
 عوده
 عودهما
 عودهندي
+عودوا
 عودي
 عوذ
 عوذه
@@ -67132,6 +69093,7 @@ zzubayr
 عير
 عيرا
 عيرات
+عيرك
 عيركم
 عيروه
 عيرين
@@ -67143,6 +69105,8 @@ zzubayr
 عيسي
 عيسيي
 عيش
+عيشا
+عيشكم
 عيشنا
 عيشه
 عيشهم
@@ -67179,12 +69143,14 @@ zzubayr
 غائبانه
 غائباني
 غائبكم
+غائبه
 غائبهم
 غائبي
 غائر
 غائص
 غائط
 غائطهما
+غائظ
 غائله
 غاب
 غابات
@@ -67269,7 +69235,9 @@ zzubayr
 غبره
 غبري
 غبطه
+غبن
 غبنا
+غبنت
 غبنته
 غبوق
 غبوقهما
@@ -67281,6 +69249,7 @@ zzubayr
 غثران
 غد
 غدا
+غداؤنا
 غداؤه
 غدائر
 غدائكم
@@ -67386,6 +69355,7 @@ zzubayr
 غريبا
 غريبه
 غريبوں
+غرير
 غريف
 غريق
 غريقا
@@ -67473,6 +69443,7 @@ zzubayr
 غصيكا
 غصيميں
 غض
+غضابا
 غضب
 غضبا
 غضبان
@@ -67572,6 +69543,7 @@ zzubayr
 غلقا
 غلقت
 غلقهما
+غلقوا
 غللتم
 غللته
 غلمان
@@ -67631,6 +69603,7 @@ zzubayr
 غنائها
 غنام
 غناه
+غناي
 غنبري
 غنته
 غنثر
@@ -67669,6 +69642,7 @@ zzubayr
 غواث
 غوافل
 غوت
+غوث
 غور
 غورث
 غوروخوض
@@ -67781,6 +69755,7 @@ zzubayr
 فابتغوها
 فابتغيا
 فابتغينا
+فابتلني
 فابتلي
 فابتلينا
 فابتني
@@ -67863,6 +69838,7 @@ zzubayr
 فاتجوز
 فاتحا
 فاتحانه
+فاتحدث
 فاتحفتنا
 فاتحه
 فاتحوں
@@ -67898,6 +69874,7 @@ zzubayr
 فاتموا
 فاتن
 فاتنا
+فاتناول
 فاتنف
 فاتني
 فاته
@@ -67938,6 +69915,7 @@ zzubayr
 فاثرت
 فاثرهم
 فاثري
+فاثمه
 فاثنت
 فاثنوا
 فاثني
@@ -68048,6 +70026,7 @@ zzubayr
 فاجيب
 فاجيبوا
 فاجيبوه
+فاجيبيه
 فاجيروه
 فاحاط
 فاحاطت
@@ -68056,6 +70035,7 @@ zzubayr
 فاحب
 فاحببت
 فاحببه
+فاحبت
 فاحبس
 فاحبلها
 فاحبه
@@ -68074,11 +70054,16 @@ zzubayr
 فاحتثي
 فاحتجب
 فاحتجموا
+فاحترق
 فاحتسب
 فاحتسبت
+فاحتسبك
+فاحتسبه
+فاحتسبهم
 فاحتضنني
 فاحتضنه
 فاحتطب
+فاحتفز
 فاحتفزت
 فاحتقن
 فاحتككت
@@ -68107,6 +70092,7 @@ zzubayr
 فاحذره
 فاحذروا
 فاحذروه
+فاحذروها
 فاحذروهم
 فاحرتها
 فاحرز
@@ -68299,6 +70285,7 @@ zzubayr
 فاخف
 فاخفاه
 فاخفاها
+فاخفضوهما
 فاخفف
 فاخفي
 فاخفيت
@@ -68318,6 +70305,7 @@ zzubayr
 فاداها
 فاداويه
 فادبر
+فادبرت
 فادبروا
 فادبها
 فادبهن
@@ -68638,6 +70626,7 @@ zzubayr
 فاستامي
 فاستانف
 فاستب
+فاستبان
 فاستبد
 فاستبضعي
 فاستبطا
@@ -68660,12 +70649,14 @@ zzubayr
 فاستجار
 فاستجيب
 فاستحالت
+فاستحثثت
 فاستحلب
 فاستحلف
 فاستحلفني
 فاستحلفه
 فاستحلفوهم
 فاستحله
+فاستحلوا
 فاستحملناه
 فاستحيا
 فاستحياهم
@@ -68695,6 +70686,7 @@ zzubayr
 فاسترقي
 فاستره
 فاستريح
+فاستزادوه
 فاستسعي
 فاستسق
 فاستسقي
@@ -68734,6 +70726,7 @@ zzubayr
 فاستعن
 فاستعنت
 فاستعنتهم
+فاستعيذوا
 فاستعين
 فاستعينوا
 فاستغاثني
@@ -68813,6 +70806,7 @@ zzubayr
 فاستن
 فاستنار
 فاستنت
+فاستنتل
 فاستنثر
 فاستنجي
 فاستند
@@ -69009,8 +71003,10 @@ zzubayr
 فاصبنا
 فاصبناها
 فاصبهم
+فاصحبه
 فاصد
 فاصدق
+فاصدقك
 فاصرف
 فاصرفني
 فاصرفه
@@ -69100,6 +71096,7 @@ zzubayr
 فاطعمت
 فاطعمته
 فاطعمتها
+فاطعمتهم
 فاطعمك
 فاطعمني
 فاطعمه
@@ -69152,6 +71149,7 @@ zzubayr
 فاعارته
 فاعاره
 فاعافيه
+فاعاناه
 فاعبد
 فاعبرها
 فاعتبط
@@ -69201,6 +71199,7 @@ zzubayr
 فاعتمرت
 فاعتمري
 فاعتنق
+فاعتنقني
 فاعتنقه
 فاعتنقها
 فاعجب
@@ -69229,6 +71228,8 @@ zzubayr
 فاعرفيهم
 فاعزلوا
 فاعزموا
+فاعضه
+فاعضوه
 فاعط
 فاعطاك
 فاعطانا
@@ -69377,6 +71378,7 @@ zzubayr
 فافتوا
 فافتي
 فافجرها
+فافحم
 فافرج
 فافرجوا
 فافرشوه
@@ -69389,6 +71391,10 @@ zzubayr
 فافزعوا
 فافسدت
 فافسدته
+فافسدهم
+فافشاها
+فافشوا
+فافشوه
 فافصلوا
 فافضت
 فافضل
@@ -69519,6 +71525,7 @@ zzubayr
 فاقعصه
 فاقعقعها
 فاقل
+فاقلب
 فاقلبوه
 فاقلع
 فاقلعت
@@ -69539,6 +71546,7 @@ zzubayr
 فاقيم
 فاقيمت
 فاقيموا
+فاك
 فاكافئ
 فاكب
 فاكببنا
@@ -69560,6 +71568,7 @@ zzubayr
 فاكثروا
 فاكذب
 فاكرم
+فاكرمكم
 فاكرمنا
 فاكرموه
 فاكرموهم
@@ -69599,6 +71608,7 @@ zzubayr
 فاكمل
 فاكملها
 فاكملوا
+فاكنني
 فاكه
 فاكهه
 فاكون
@@ -69611,6 +71621,7 @@ zzubayr
 فالاخر
 فالاخري
 فالادني
+فالاذن
 فالارض
 فالازد
 فالاسلام
@@ -69680,6 +71691,7 @@ zzubayr
 فالجنه
 فالحت
 فالحجامه
+فالحذر
 فالحشر
 فالحق
 فالحقتها
@@ -69763,6 +71775,7 @@ zzubayr
 فالقمه
 فالقه
 فالقها
+فالقهما
 فالقوا
 فالقول
 فالقوه
@@ -69822,6 +71835,7 @@ zzubayr
 فاماط
 فاماطه
 فاماطها
+فامان
 فامتحشت
 فامتحنوهن
 فامتك
@@ -69878,6 +71892,7 @@ zzubayr
 فامطرت
 فامطرنا
 فامطه
+فامعنت
 فامقلوه
 فامكث
 فامكم
@@ -69912,6 +71927,7 @@ zzubayr
 فان
 فانا
 فاناخ
+فاناخا
 فاناخت
 فاناخه
 فاناخوا
@@ -69971,6 +71987,7 @@ zzubayr
 فانتظمها
 فانتفخ
 فانتفخت
+فانتفض
 فانتفع
 فانتفعت
 فانتفعتم
@@ -69999,6 +72016,7 @@ zzubayr
 فانثر
 فانثني
 فانجابت
+فانجز
 فانجلت
 فانجوا
 فانحدر
@@ -70040,6 +72058,7 @@ zzubayr
 فانساه
 فانسك
 فانسل
+فانسلخ
 فانسللت
 فانسنا
 فانسي
@@ -70047,8 +72066,10 @@ zzubayr
 فانشا
 فانشات
 فانشد
+فانشدته
 فانشدك
 فانشدكم
+فانشده
 فانشق
 فانصت
 فانصتوا
@@ -70060,6 +72081,7 @@ zzubayr
 فانصرفنا
 فانصرفوا
 فانصرنا
+فانضم
 فانطبق
 فانطبقت
 فانطلق
@@ -70277,6 +72299,8 @@ zzubayr
 فباتوا
 فبادر
 فبادرت
+فبادرته
+فبادرتها
 فبادرن
 فبادرنا
 فبادره
@@ -70299,6 +72323,7 @@ zzubayr
 فبالحري
 فبالذي
 فبالشطر
+فبالغ
 فبالوا
 فبان
 فباي
@@ -70321,11 +72346,13 @@ zzubayr
 فبجحت
 فبحبي
 فبحث
+فبحثناها
 فبحساب
 فبخلوا
 فبدا
 فبدات
 فبداني
+فبداه
 فبدت
 فبدد
 فبدرت
@@ -70379,6 +72406,7 @@ zzubayr
 فبعثنا
 فبعثني
 فبعثه
+فبعثها
 فبعثهم
 فبعثهما
 فبعثوا
@@ -70424,6 +72452,7 @@ zzubayr
 فبلي
 فبم
 فبما
+فبماذا
 فبمن
 فبناه
 فبناها
@@ -70493,8 +72522,10 @@ zzubayr
 فتبايعوا
 فتبتاعان
 فتبتغي
+فتبددوا
 فتبدو
 فتبرئكم
+فتبرجت
 فتبرز
 فتبريكم
 فتبزق
@@ -70571,6 +72602,7 @@ zzubayr
 فتحبسها
 فتحت
 فتحتسبه
+فتحتسبهم
 فتحتموها
 فتحثو
 فتحجزوا
@@ -70622,6 +72654,7 @@ zzubayr
 فتخرج
 فتخطف
 فتخطي
+فتخطيت
 فتخطيته
 فتخلص
 فتخلف
@@ -70650,6 +72683,7 @@ zzubayr
 فتذاكروا
 فتذبحوا
 فتذكر
+فتذكرتهم
 فتذهب
 فتذهبون
 فتر
@@ -70672,6 +72706,8 @@ zzubayr
 فترخص
 فترد
 فترده
+فتردوها
+فتردي
 فتردين
 فترسل
 فترضعيه
@@ -70680,6 +72716,7 @@ zzubayr
 فترك
 فتركت
 فتركته
+فتركتها
 فتركناه
 فتركناها
 فتركه
@@ -70723,6 +72760,7 @@ zzubayr
 فتستعين
 فتستغفر
 فتستقبله
+فتستقبلهم
 فتسحر
 فتسخطته
 فتسخطه
@@ -70744,6 +72782,7 @@ zzubayr
 فتشبعهم
 فتشبكت
 فتشتريها
+فتشجعت
 فتشربه
 فتشربوا
 فتشركه
@@ -70764,7 +72803,9 @@ zzubayr
 فتصدقت
 فتصدقتم
 فتصدقن
+فتصدقني
 فتصدقوا
+فتصدقون
 فتصدقي
 فتصلوا
 فتصلي
@@ -70774,6 +72815,8 @@ zzubayr
 فتصيبني
 فتصيبوا
 فتصيبون
+فتصير
+فتضاحكن
 فتضرب
 فتضربوا
 فتضربوني
@@ -70823,6 +72866,7 @@ zzubayr
 فتعشي
 فتعصره
 فتعطي
+فتعطيني
 فتعطيه
 فتعلق
 فتعلقهما
@@ -70844,6 +72888,7 @@ zzubayr
 فتغسل
 فتغسله
 فتغشته
+فتغضب
 فتغضبت
 فتغلبوني
 فتغلق
@@ -70888,6 +72933,7 @@ zzubayr
 فتقدمه
 فتقذرته
 فتقذفون
+فتقر
 فتقراه
 فتقرب
 فتقرها
@@ -70901,12 +72947,15 @@ zzubayr
 فتقضمها
 فتقضي
 فتقطع
+فتقعد
 فتقلص
 فتقوا
+فتقوض
 فتقول
 فتقولان
 فتقولها
 فتقولوا
+فتقولون
 فتقوم
 فتقومان
 فتقيم
@@ -70922,6 +72971,7 @@ zzubayr
 فتكسرت
 فتكشطت
 فتكفئ
+فتكفر
 فتكفينا
 فتكلفوا
 فتكلم
@@ -70940,6 +72990,7 @@ zzubayr
 فتلاعنا
 فتلاها
 فتلاهن
+فتلاومنا
 فتلبث
 فتلت
 فتلتئم
@@ -70950,6 +73001,7 @@ zzubayr
 فتلطفت
 فتلفت
 فتلقانا
+فتلقاني
 فتلقاه
 فتلقاها
 فتلقاهم
@@ -70966,6 +73018,7 @@ zzubayr
 فتلك
 فتلكا
 فتلكات
+فتلمظ
 فتله
 فتلهفت
 فتلوت
@@ -71004,6 +73057,8 @@ zzubayr
 فتمكن
 فتملانها
 فتملهم
+فتمنعه
+فتمني
 فتمنيت
 فتموت
 فتموله
@@ -71068,6 +73123,7 @@ zzubayr
 فتهل
 فتهلك
 فتهلككم
+فتهلكه
 فتهلكوا
 فتهلكي
 فتهلكين
@@ -71093,6 +73149,7 @@ zzubayr
 فتوحات
 فتوحيه
 فتوخاه
+فتوخي
 فتور
 فتورك
 فتوزعوها
@@ -71191,6 +73248,7 @@ zzubayr
 فجافي
 فجال
 فجالت
+فجالس
 فجالست
 فجالسوهم
 فجامع
@@ -71201,6 +73259,7 @@ zzubayr
 فجاهد
 فجاهم
 فجاهما
+فجاهن
 فجاوا
 فجاوزها
 فجاوزهم
@@ -71240,6 +73299,7 @@ zzubayr
 فجر
 فجرب
 فجربته
+فجربوا
 فجرت
 فجرح
 فجرروه
@@ -71249,6 +73309,7 @@ zzubayr
 فجري
 فجزا
 فجزاؤه
+فجزاك
 فجزاه
 فجزاها
 فجزاهم
@@ -71320,6 +73381,7 @@ zzubayr
 فجهزته
 فجهزتهم
 فجهزناهما
+فجهزه
 فجهش
 فجوات
 فجور
@@ -71338,8 +73400,10 @@ zzubayr
 فحافظ
 فحاك
 فحال
+فحام
 فحامل
 فحانت
+فحبا
 فحبس
 فحبست
 فحبسته
@@ -71360,6 +73424,7 @@ zzubayr
 فحجبوه
 فحججت
 فحجزت
+فحجزني
 فحجمه
 فحجنه
 فحجوا
@@ -71373,6 +73438,7 @@ zzubayr
 فحدثتني
 فحدثته
 فحدثتها
+فحدثتهم
 فحدثتهما
 فحدثنا
 فحدثناه
@@ -71404,6 +73470,7 @@ zzubayr
 فحرقوهما
 فحرك
 فحركت
+فحركني
 فحرم
 فحرمت
 فحرموه
@@ -71479,6 +73546,7 @@ zzubayr
 فحلبت
 فحلبنا
 فحلبناه
+فحلبها
 فحلبوا
 فحلت
 فحلف
@@ -71537,6 +73605,7 @@ zzubayr
 فحيلا
 فحينئذ
 فحيهلا
+فحيوا
 فخ
 فخاصم
 فخاصمته
@@ -71560,6 +73629,7 @@ zzubayr
 فخبرتها
 فخبطت
 فختمت
+فختنوا
 فخد
 فخدت
 فخدش
@@ -71790,6 +73860,7 @@ zzubayr
 فديي
 فذات
 فذاك
+فذاكرت
 فذبح
 فذبحت
 فذبحتها
@@ -71855,6 +73926,7 @@ zzubayr
 فرابطوا
 فرات
 فراتني
+فراته
 فراث
 فراجع
 فراجعت
@@ -71915,6 +73987,8 @@ zzubayr
 فراهم
 فراهما
 فراهمي
+فراهن
+فراهيدي
 فراوا
 فراواني
 فراواں
@@ -71967,6 +74041,7 @@ zzubayr
 فرجف
 فرجك
 فرجل
+فرجله
 فرجم
 فرجما
 فرجمت
@@ -71981,10 +74056,12 @@ zzubayr
 فرجونا
 فرجي
 فرجين
+فرجيها
 فرح
 فرحا
 فرحب
 فرحبا
+فرحبت
 فرحبوا
 فرحت
 فرحتان
@@ -72283,6 +74360,7 @@ zzubayr
 فريقوں
 فريقين
 فريه
+فزاحمت
 فزاد
 فزادني
 فزاده
@@ -72477,6 +74555,7 @@ zzubayr
 فسدلها
 فسر
 فسرت
+فسررت
 فسرق
 فسرقت
 فسرنا
@@ -72523,6 +74602,7 @@ zzubayr
 فسكتت
 فسكتن
 فسكتنا
+فسكتني
 فسكتوا
 فسكر
 فسكن
@@ -72599,6 +74679,7 @@ zzubayr
 فسوس
 فسوف
 فسوق
+فسووا
 فسوي
 فسويت
 فسويته
@@ -72621,6 +74702,7 @@ zzubayr
 فسيله
 فسيملك
 فسينغضون
+فسييسر
 فشا
 فشاتان
 فشام
@@ -72680,6 +74762,7 @@ zzubayr
 فشقا
 فشقت
 فشقته
+فشقتها
 فشققتها
 فشققنها
 فشققنهن
@@ -72756,6 +74839,7 @@ zzubayr
 فصبحنا
 فصبحهم
 فصبر
+فصبرت
 فصبرنا
 فصبرني
 فصبه
@@ -72788,6 +74872,7 @@ zzubayr
 فصرعه
 فصرف
 فصرفت
+فصرفه
 فصرهن
 فصعد
 فصعدا
@@ -72796,6 +74881,7 @@ zzubayr
 فصعق
 فصعلوك
 فصغر
+فصغرتها
 فصف
 فصفت
 فصففت
@@ -72813,6 +74899,7 @@ zzubayr
 فصلا
 فصلاته
 فصلاتها
+فصلان
 فصلاها
 فصلاهما
 فصلب
@@ -72862,6 +74949,7 @@ zzubayr
 فضاقت
 فضاله
 فضج
+فضجر
 فضجرت
 فضح
 فضحت
@@ -72931,6 +75019,7 @@ zzubayr
 فضيلت
 فضيلتك
 فضيلته
+فضيلتوں
 فضيلتيں
 فضيله
 فطابت
@@ -72946,6 +75035,7 @@ zzubayr
 فطافوا
 فطال
 فطالت
+فطالما
 فطام
 فطبخت
 فطبخنا
@@ -72954,6 +75044,7 @@ zzubayr
 فطبخوها
 فطبع
 فطبقت
+فطحنت
 فطر
 فطرا
 فطرانه
@@ -73026,6 +75117,7 @@ zzubayr
 فطنا
 فطنت
 فطنته
+فطنه
 فطهر
 فطهرت
 فطهرني
@@ -73065,6 +75157,7 @@ zzubayr
 فعادني
 فعاده
 فعادوا
+فعادوه
 فعاذت
 فعاش
 فعاضني
@@ -73075,6 +75168,7 @@ zzubayr
 فعالكما
 فعالها
 فعاملهم
+فعانقه
 فعاهدوه
 فعاودته
 فعاوده
@@ -73101,6 +75195,7 @@ zzubayr
 فعدت
 فعدتها
 فعدتهن
+فعدد
 فعددت
 فعددتها
 فعددنا
@@ -73184,6 +75279,7 @@ zzubayr
 فعقلناها
 فعقله
 فعقلها
+فعقلهم
 فعل
 فعلا
 فعلام
@@ -73283,6 +75379,7 @@ zzubayr
 فغرت
 فغرز
 فغرس
+فغرست
 فغرسه
 فغرف
 فغرق
@@ -73362,11 +75459,14 @@ zzubayr
 ففتحتها
 ففتحنا
 ففتشنا
+ففتشهم
 ففتق
 ففتلها
+ففجاه
 ففجاهم
 ففجروا
 ففحص
+ففداه
 ففدعت
 ففدي
 ففديت
@@ -73464,6 +75564,7 @@ zzubayr
 فقاتلونا
 فقاتلوهم
 فقار
+فقارب
 فقاسمهم
 فقاسموهم
 فقاسوا
@@ -73547,6 +75648,7 @@ zzubayr
 فقرئ
 فقرئت
 فقرا
+فقرائكم
 فقرائنا
 فقرائهم
 فقرائي
@@ -73697,6 +75799,7 @@ zzubayr
 فقيروں
 فقيري
 فقيل
+فقيلوا
 فقيم
 فقيما
 فقيمته
@@ -73729,6 +75832,7 @@ zzubayr
 فكاني
 فكبر
 فكبرا
+فكبرت
 فكبرنا
 فكبرو
 فكبروا
@@ -73739,6 +75843,7 @@ zzubayr
 فكتبنا
 فكتبه
 فكتبها
+فكتبهم
 فكتبوا
 فكتم
 فكتمت
@@ -73792,6 +75897,7 @@ zzubayr
 فكسرناه
 فكسره
 فكسرها
+فكسرهما
 فكسروا
 فكسع
 فكسفت
@@ -73799,6 +75905,7 @@ zzubayr
 فكسوته
 فكسوتهما
 فكسوه
+فكشر
 فكشطت
 فكشف
 فكشفت
@@ -73840,6 +75947,7 @@ zzubayr
 فكلمتا
 فكلمته
 فكلمتها
+فكلمناه
 فكلمني
 فكلمه
 فكلمها
@@ -73867,6 +75975,7 @@ zzubayr
 فكنت
 فكنتم
 فكنس
+فكنسه
 فكنوني
 فكوا
 فكواه
@@ -74003,6 +76112,7 @@ zzubayr
 فلحقته
 فلحقتها
 فلحقنا
+فلحقناهم
 فلحقني
 فلحقه
 فلحقوا
@@ -74022,6 +76132,7 @@ zzubayr
 فلس
 فلست
 فلسطين
+فلسطيني
 فلسنا
 فلصقت
 فلطخت
@@ -74089,12 +76200,14 @@ zzubayr
 فللامام
 فللذي
 فللزوج
+فللشيطان
 فللعصبه
 فللمحرم
 فلله
 فللورثه
 فلم
 فلما
+فلمته
 فلمح
 فلمست
 فلمسته
@@ -74136,6 +76249,7 @@ zzubayr
 فليؤد
 فليؤذن
 فليؤذنه
+فليؤذنوني
 فليؤمروا
 فليؤمكم
 فليؤمهم
@@ -74152,6 +76266,7 @@ zzubayr
 فلياكله
 فلياكلها
 فلياكلوه
+فليامر
 فليبايعني
 فليبت
 فليبتلع
@@ -74207,12 +76322,14 @@ zzubayr
 فليتوضا
 فليثبت
 فليثن
+فليج
 فليجئ
 فليجاهن
 فليجب
 فليجتنب
 فليجتهد
 فليجز
+فليجزئه
 فليجعل
 فليجعلها
 فليجعلهما
@@ -74266,6 +76383,7 @@ zzubayr
 فليدفعها
 فليدفنه
 فليدن
+فليدهن
 فليذادن
 فليذبح
 فليذكر
@@ -74325,10 +76443,12 @@ zzubayr
 فليسرع
 فليسع
 فليسقه
+فليسكت
 فليسلبه
 فليسلف
 فليسلم
 فليسلمها
+فليسهل
 فليسوره
 فليشتره
 فليشد
@@ -74371,6 +76491,7 @@ zzubayr
 فليطل
 فليطلب
 فليطلبه
+فليطلبها
 فليطلع
 فليطلق
 فليطلقها
@@ -74399,6 +76520,7 @@ zzubayr
 فليعنه
 فليغتسل
 فليغتمس
+فليغرسها
 فليغسل
 فليغسله
 فليغمسه
@@ -74434,6 +76556,7 @@ zzubayr
 فليقل
 فليقم
 فليقولن
+فليكبر
 فليكتب
 فليكتسب
 فليكثر
@@ -74500,11 +76623,13 @@ zzubayr
 فلينصره
 فلينضح
 فلينظر
+فلينظره
 فلينفث
 فلينفروا
 فلينفس
 فلينفض
 فلينفضه
+فلينفع
 فلينفعه
 فلينقعه
 فلينقلب
@@ -74518,6 +76643,7 @@ zzubayr
 فليهرق
 فليهل
 فليهلل
+فليوار
 فليواصل
 فليوافنا
 فليواقعها
@@ -74529,6 +76655,7 @@ zzubayr
 فم
 فما
 فمات
+فماتا
 فماتت
 فماتوا
 فماذا
@@ -74536,6 +76663,7 @@ zzubayr
 فمازلنا
 فمال
 فمالت
+فمالك
 فماله
 فمالوا
 فمانوس
@@ -74671,6 +76799,7 @@ zzubayr
 فناج
 فناجاه
 فناجاها
+فناجي
 فناخذ
 فناد
 فنادانا
@@ -74758,6 +76887,7 @@ zzubayr
 فنحر
 فنحرت
 فنحرنا
+فنحرناه
 فنحرناها
 فنحرها
 فنحروا
@@ -74845,6 +76975,7 @@ zzubayr
 فنسميه
 فنسي
 فنسيت
+فنسيتك
 فنسيته
 فنسيتها
 فنسينا
@@ -74872,6 +77003,7 @@ zzubayr
 فنصبه
 فنصبوا
 فنصر
+فنصره
 فنصف
 فنصفه
 فنصفها
@@ -74911,6 +77043,7 @@ zzubayr
 فنفختهما
 فنفد
 فنفدت
+فنفذ
 فنفر
 فنفرت
 فنفرح
@@ -74921,6 +77054,7 @@ zzubayr
 فنفشناه
 فنفض
 فنفضت
+فنفضه
 فنفضها
 فنفط
 فنفطت
@@ -74974,6 +77108,7 @@ zzubayr
 فنلت
 فنلعق
 فنلعقه
+فنلقي
 فنم
 فنمت
 فنمر
@@ -75045,6 +77180,7 @@ zzubayr
 فهجرها
 فهد
 فهداكم
+فهدان
 فهدانا
 فهداهم
 فهدم
@@ -75108,6 +77244,7 @@ zzubayr
 فوائد
 فوات
 فواتح
+فواحد
 فواحده
 فواحش
 فواده
@@ -75125,6 +77262,7 @@ zzubayr
 فواصل
 فواطم
 فواطيت
+فواعدنا
 فواعده
 فوافت
 فوافته
@@ -75140,6 +77278,7 @@ zzubayr
 فوافيت
 فوافيته
 فوافينا
+فوافيناها
 فواق
 فواقعتها
 فواقعنا
@@ -75205,6 +77344,7 @@ zzubayr
 فورد
 فورميں
 فورنا
+فوره
 فورها
 فوري
 فوريا
@@ -75286,7 +77426,10 @@ zzubayr
 فول
 فولا
 فولاؤهم
+فولت
+فولج
 فولجت
+فولد
 فولدت
 فولدته
 فولدنا
@@ -75313,6 +77456,7 @@ zzubayr
 فيؤتاها
 فيؤتي
 فيؤثر
+فيؤثرهم
 فيؤخذ
 فيؤخرون
 فيؤدي
@@ -75441,6 +77585,7 @@ zzubayr
 فيتعلم
 فيتغسل
 فيتفرق
+فيتفرقون
 فيتقاصون
 فيتقحمن
 فيتقدم
@@ -75509,7 +77654,9 @@ zzubayr
 فيجيئون
 فيجيب
 فيجيبني
+فيجيبها
 فيجيبهم
+فيجيلون
 فيح
 فيحارب
 فيحاسب
@@ -75527,9 +77674,11 @@ zzubayr
 فيحجب
 فيحد
 فيحدثنا
+فيحرسني
 فيحرقه
 فيحرقوا
 فيحرم
+فيحزنها
 فيحسب
 فيحسن
 فيحشرون
@@ -75559,6 +77708,7 @@ zzubayr
 فيحول
 فيخالطها
 فيخبر
+فيخبرك
 فيخبره
 فيخبرهم
 فيخبرونه
@@ -75621,6 +77771,7 @@ zzubayr
 فيدلج
 فيدنو
 فيدنيه
+فيده
 فيدور
 فيذب
 فيذبح
@@ -75783,6 +77934,7 @@ zzubayr
 فيشتد
 فيشتدون
 فيشترط
+فيشترون
 فيشتري
 فيشتريه
 فيشتم
@@ -75872,6 +78024,8 @@ zzubayr
 فيطعمنا
 فيطعمني
 فيطعمه
+فيطفئ
+فيطفا
 فيطفن
 فيطلبه
 فيطلع
@@ -75896,6 +78050,7 @@ zzubayr
 فيعتقه
 فيعتقون
 فيعتلون
+فيعتمل
 فيعجبني
 فيعجبه
 فيعجزوا
@@ -75963,6 +78118,7 @@ zzubayr
 فيغلي
 فيغمزني
 فيغمس
+فيغنمك
 فيغيب
 فيفاض
 فيفتتحون
@@ -75976,13 +78132,16 @@ zzubayr
 فيفرج
 فيفرض
 فيفرغ
+فيفرق
 فيفزع
+فيفزعني
 فيفصم
 فيفضوا
 فيفطر
 فيفعل
 فيفغر
 فيفقا
+فيفقد
 فيفقدها
 فيفكه
 فيفوتني
@@ -76027,6 +78186,7 @@ zzubayr
 فيقرره
 فيقرض
 فيقرقر
+فيقرقره
 فيقرقرها
 فيقرن
 فيقره
@@ -76106,9 +78266,11 @@ zzubayr
 فيل
 فيلبث
 فيلبس
+فيلبسها
 فيلتئم
 فيلتزمه
 فيلتفت
+فيلتقيان
 فيلج
 فيلحق
 فيلزق
@@ -76134,13 +78296,16 @@ zzubayr
 فيمثل
 فيمحو
 فيمد
+فيمدحه
 فيمر
 فيمرون
 فيمسح
 فيمسحون
 فيمسك
 فيمسكن
+فيمسكه
 فيمسها
+فيمسي
 فيمشي
 فيمضي
 فيمكث
@@ -76182,6 +78347,7 @@ zzubayr
 فينتهي
 فينجو
 فينجيه
+فينحرها
 فينحي
 فينزل
 فينزلوا
@@ -76225,6 +78391,7 @@ zzubayr
 فيهاب
 فيهب
 فيهتمون
+فيهدون
 فيهدي
 فيهديه
 فيهديها
@@ -76249,9 +78416,11 @@ zzubayr
 فيوطئون
 فيوعي
 فيوقف
+فيوكا
 فيوكي
 فيول
 فيوم
+فيومئ
 فيومئذ
 فييسر
 فييسرون
@@ -76261,9 +78430,11 @@ zzubayr
 قا
 قائد
 قائدا
+قائدنا
 قائده
 قائدين
 قائظ
+قائظه
 قائف
 قائفا
 قائكم
@@ -76335,6 +78506,7 @@ zzubayr
 قارب
 قاربوا
 قارظ
+قارظي
 قارعه
 قارفت
 قارملي
@@ -76380,6 +78552,7 @@ zzubayr
 قاعدوں
 قاعدي
 قاعدين
+قاعه
 قاف
 قافلا
 قافله
@@ -76390,6 +78563,7 @@ zzubayr
 قافه
 قافور
 قافيه
+قافيي
 قاك
 قال
 قالا
@@ -76431,6 +78605,7 @@ zzubayr
 قبائل
 قبائلهم
 قبائلي
+قبائي
 قبائيں
 قباب
 قباث
@@ -76577,6 +78752,7 @@ zzubayr
 قتلوهم
 قتلي
 قته
+قتيب
 قتيبه
 قتير
 قتيل
@@ -76810,6 +78986,7 @@ zzubayr
 قرضي
 قرط
 قرطاس
+قرطاط
 قرطها
 قرطين
 قرظ
@@ -76872,6 +79049,7 @@ zzubayr
 قرينه
 قرينين
 قريه
+قزار
 قزاز
 قزازسي
 قزح
@@ -76880,6 +79058,7 @@ zzubayr
 قزمان
 قزه
 قزوين
+قزويني
 قس
 قسار
 قسام
@@ -76892,6 +79071,7 @@ zzubayr
 قسطا
 قسطنطنيه
 قسطنطينيه
+قسطه
 قسطوں
 قسطيں
 قسقاسته
@@ -76992,6 +79172,7 @@ zzubayr
 قضائهن
 قضائي
 قضادي
+قضاعه
 قضاعي
 قضاني
 قضاه
@@ -77079,7 +79260,9 @@ zzubayr
 قطين
 قع
 قعب
+قعبني
 قعد
+قعدا
 قعدت
 قعدتم
 قعدد
@@ -77092,6 +79275,7 @@ zzubayr
 قعره
 قعرها
 قعقاع
+قعقعه
 قعنب
 قعنبا
 قعنبي
@@ -77103,6 +79287,7 @@ zzubayr
 قفا
 قفازين
 قفاك
+قفان
 قفاه
 قفاي
 قفدني
@@ -77189,6 +79374,7 @@ zzubayr
 قلوبكما
 قلوبنا
 قلوبهم
+قلوري
 قلوصا
 قلوصك
 قلوصه
@@ -77201,6 +79387,7 @@ zzubayr
 قليلها
 قم
 قمار
+قمارا
 قمت
 قمتم
 قمته
@@ -77208,6 +79395,7 @@ zzubayr
 قمحا
 قمر
 قمرا
+قمرها
 قمص
 قمط
 قمعه
@@ -77216,6 +79404,7 @@ zzubayr
 قملا
 قمن
 قمنا
+قموص
 قمي
 قميت
 قمير
@@ -77240,6 +79429,7 @@ zzubayr
 قناع
 قناعت
 قنافه
+قنان
 قناه
 قنت
 قنتين
@@ -77255,11 +79445,13 @@ zzubayr
 قنع
 قنعا
 قنعت
+قنعني
 قنفذ
 قنو
 قنوا
 قنوت
 قنوته
+قنوط
 قنوين
 قني
 قها
@@ -77270,6 +79462,7 @@ zzubayr
 قهرمان
 قهرنا
 قهزاذ
+قهستاني
 قهطم
 قهقري
 قهم
@@ -77322,6 +79515,7 @@ zzubayr
 قوما
 قومت
 قومتي
+قومسي
 قومك
 قومكم
 قومنا
@@ -77383,6 +79577,7 @@ zzubayr
 قيصه
 قيض
 قيعان
+قيفوں
 قيل
 قيلا
 قيلت
@@ -77609,6 +79804,7 @@ zzubayr
 كاعذر
 كاعراب
 كاعلم
+كاعمر
 كاعمل
 كاعناق
 كاعيب
@@ -77645,6 +79841,7 @@ zzubayr
 كاكام
 كاكره
 كاكفاره
+كاكل
 كاكوئي
 كاكيا
 كاكھانا
@@ -77652,6 +79849,7 @@ zzubayr
 كالئ
 كالئي
 كالا
+كالاب
 كالابل
 كالاترجه
 كالارزه
@@ -77720,6 +79918,7 @@ zzubayr
 كالعاب
 كالعدم
 كالغازي
+كالغامس
 كالغسل
 كالغيث
 كالف
@@ -77894,6 +80093,7 @@ zzubayr
 كباركم
 كباره
 كبارها
+كباش
 كباڑ
 كبب
 كببته
@@ -77928,6 +80128,7 @@ zzubayr
 كبكبوا
 كبله
 كبه
+كبهم
 كبوا
 كبوتر
 كبوتروں
@@ -78072,6 +80273,7 @@ zzubayr
 كجھور
 كجھوروں
 كجھوريں
+كحال
 كحامل
 كحبنا
 كحجه
@@ -78106,6 +80308,7 @@ zzubayr
 كدرها
 كدعا
 كدك
+كدمه
 كدنا
 كده
 كدو
@@ -78239,6 +80442,7 @@ zzubayr
 كرجل
 كرح
 كرخت
+كرد
 كردئيي
 كردار
 كردكھايا
@@ -78247,6 +80451,7 @@ zzubayr
 كرده
 كردو
 كردوباره
+كردوس
 كردوسري
 كردوں
 كردي
@@ -78435,6 +80640,7 @@ zzubayr
 كريم
 كريما
 كريمتي
+كريمتيك
 كريمك
 كريمه
 كريموں
@@ -78465,6 +80671,7 @@ zzubayr
 كسائهاسي
 كسائي
 كسار
+كساكن
 كسان
 كسانوں
 كساني
@@ -78506,6 +80713,7 @@ zzubayr
 كسفا
 كسفت
 كسفك
+كسكر
 كسل
 كسلا
 كسلان
@@ -78545,6 +80753,7 @@ zzubayr
 كشتيوں
 كشجره
 كشحه
+كشحين
 كشد
 كشر
 كشرب
@@ -78599,6 +80808,7 @@ zzubayr
 كعامل
 كعب
 كعبا
+كعبتين
 كعبه
 كعبي
 كعبيكيسائي
@@ -78701,6 +80911,7 @@ zzubayr
 كفها
 كفو
 كفوا
+كفور
 كفونا
 كفي
 كفيئا
@@ -78708,6 +80919,7 @@ zzubayr
 كفيت
 كفيتك
 كفيتكم
+كفيتم
 كفيك
 كفيل
 كفيلا
@@ -78715,6 +80927,7 @@ zzubayr
 كفيه
 كقاتله
 كقاطع
+كقبيح
 كقتالكم
 كقتله
 كقدر
@@ -78725,6 +80938,7 @@ zzubayr
 كقضم
 كقطع
 كقعاص
+كقعقعه
 كقلب
 كقولك
 كقولي
@@ -78772,6 +80986,7 @@ zzubayr
 كلب
 كلبا
 كلبك
+كلبه
 كلبها
 كلبهم
 كلبي
@@ -78783,6 +80998,7 @@ zzubayr
 كلثوم
 كلده
 كلف
+كلفا
 كلفت
 كلفتموها
 كلفتموهم
@@ -78807,6 +81023,7 @@ zzubayr
 كلمح
 كلمك
 كلمنا
+كلمناه
 كلمنها
 كلمني
 كلمه
@@ -78842,6 +81059,7 @@ zzubayr
 كليا
 كلياں
 كليب
+كليبا
 كليبه
 كليبي
 كليث
@@ -78932,12 +81150,15 @@ zzubayr
 كمين
 كمينه
 كمينوں
+كميني
 كمينگي
 كميه
 كميها
 كن
 كنا
+كنائسكم
 كنائسها
+كنائي
 كنابوں
 كناحر
 كناد
@@ -78954,6 +81175,7 @@ zzubayr
 كنانتي
 كنانه
 كناني
+كناه
 كنايته
 كنايه
 كنايي
@@ -79002,6 +81224,7 @@ zzubayr
 كنفتيه
 كنفه
 كنفي
+كنفيه
 كنقره
 كنكر
 كنكري
@@ -79113,6 +81336,7 @@ zzubayr
 كهر
 كهرني
 كهف
+كهكشاں
 كهل
 كهلا
 كهلائي
@@ -79130,6 +81354,7 @@ zzubayr
 كهلوانا
 كهلوايا
 كهمس
+كهمسا
 كهنا
 كهناكه
 كهنه
@@ -79735,7 +81960,9 @@ zzubayr
 كڑا
 كڑاكي
 كڑك
+كڑكتي
 كڑكڑاتي
+كڑكڑاني
 كڑكڑاهٹ
 كڑوا
 كڑوي
@@ -79817,6 +82044,7 @@ zzubayr
 كھردرا
 كھردري
 كھرلتي
+كھرلي
 كھروں
 كھري
 كھريا
@@ -79867,6 +82095,7 @@ zzubayr
 كھلوايا
 كھلواڑ
 كھلونا
+كھلونوں
 كھلوني
 كھلي
 كھليان
@@ -79969,6 +82198,7 @@ zzubayr
 كھٹكي
 كھٹكٹھايا
 كھٹكھٹا
+كھٹكھٹائي
 كھٹكھٹاني
 كھٹكھٹايا
 كھٹلا
@@ -79991,6 +82221,7 @@ zzubayr
 كھڑكي
 كھڑكياں
 كھڑكھڑاني
+كھڑكھڑاهٹ
 كھڑهوگيا
 كھڑي
 كھڑياں
@@ -80043,6 +82274,8 @@ zzubayr
 لابركم
 لابره
 لابس
+لابسا
+لابشركم
 لابصر
 لابصرت
 لابصرنا
@@ -80069,6 +82302,7 @@ zzubayr
 لابيع
 لابيعه
 لابيك
+لابيكم
 لابينا
 لابيه
 لابيها
@@ -80094,6 +82328,7 @@ zzubayr
 لاتصدقن
 لاتعاهد
 لاتعداد
+لاتعرف
 لاتعلق
 لاتعلقي
 لاتقا
@@ -80139,6 +82374,7 @@ zzubayr
 لاجرين
 لاجزا
 لاجزاك
+لاجعلنك
 لاجلدنه
 لاجلس
 لاجنح
@@ -80169,6 +82405,7 @@ zzubayr
 لاحدهم
 لاحدهما
 لاحرامه
+لاحراهم
 لاحرزه
 لاحرسك
 لاحرقت
@@ -80199,6 +82436,7 @@ zzubayr
 لاخبركم
 لاخبرن
 لاخبرنك
+لاخبره
 لاخترت
 لاختصينا
 لاختطفته
@@ -80211,6 +82449,7 @@ zzubayr
 لاخذت
 لاخذته
 لاخذنه
+لاخذنها
 لاخذه
 لاخذها
 لاخر
@@ -80242,6 +82481,7 @@ zzubayr
 لادع
 لادعن
 لادعنهم
+لادعو
 لادعون
 لادعوه
 لادعي
@@ -80254,6 +82494,7 @@ zzubayr
 لاديں
 لادھ
 لاذ
+لاذبح
 لاذرنهم
 لاذكر
 لاذكرن
@@ -80272,6 +82513,7 @@ zzubayr
 لارجمن
 لارجمنك
 لارجو
+لارحم
 لارد
 لارسلت
 لارغب
@@ -80400,10 +82642,12 @@ zzubayr
 لاظنه
 لاظنها
 لاعاجله
+لاعب
 لاعبا
 لاعتامهم
 لاعتقها
 لاعتمد
+لاعد
 لاعدائك
 لاعدك
 لاعدوي
@@ -80428,6 +82672,7 @@ zzubayr
 لاعلي
 لاعمين
 لاعن
+لاعنا
 لاعنان
 لاعناه
 لاعنت
@@ -80454,6 +82699,7 @@ zzubayr
 لافرينهم
 لافسدت
 لافشي
+لافضل
 لافضلنهم
 لافعل
 لافعلن
@@ -80471,6 +82717,7 @@ zzubayr
 لاقتلنهم
 لاقتله
 لاقتلها
+لاقحا
 لاقرا
 لاقرب
 لاقربكم
@@ -80479,7 +82726,10 @@ zzubayr
 لاقضي
 لاقضين
 لاقطعن
+لاقلن
+لاقماع
 لاقو
+لاقوام
 لاقول
 لاقولن
 لاقوم
@@ -80547,6 +82797,7 @@ zzubayr
 لامكما
 لامن
 لامنا
+لامنح
 لامنعنك
 لامنعه
 لامه
@@ -80557,7 +82808,9 @@ zzubayr
 لامي
 لامير
 لاميركم
+لاميطن
 لاميمه
+لامينا
 لاميه
 لان
 لانا
@@ -80640,6 +82893,7 @@ zzubayr
 لاوجعته
 لاوجعن
 لاوذنه
+لاوزعه
 لاوشك
 لاوشكوا
 لاوقد
@@ -80748,6 +83002,7 @@ zzubayr
 لبلغت
 لبن
 لبنا
+لبنات
 لبناتك
 لبنتين
 لبنه
@@ -80759,10 +83014,12 @@ zzubayr
 لبه
 لبوابه
 لبوس
+لبوسكم
 لبوله
 لبون
 لبي
 لبيانهما
+لبيب
 لبيبا
 لبيبه
 لبيت
@@ -80839,6 +83096,7 @@ zzubayr
 لتحرق
 لتحفن
 لتحكم
+لتحلف
 لتحملنا
 لتحملهم
 لتحول
@@ -80852,6 +83110,7 @@ zzubayr
 لتخرجن
 لتخرجنه
 لتخطفن
+لتدخلن
 لتدع
 لتدعني
 لتدعو
@@ -80892,6 +83151,7 @@ zzubayr
 لتستحيي
 لتستعين
 لتستفرغ
+لتستقر
 لتستكفئ
 لتستمتع
 لتسرج
@@ -80929,10 +83189,12 @@ zzubayr
 لتضع
 لتضي
 لتطردن
+لتطعم
 لتطف
 لتطفئ
 لتعارفوا
 لتعاطيت
+لتعبدوا
 لتعتدوا
 لتعتقها
 لتعجل
@@ -80967,6 +83229,7 @@ zzubayr
 لتفطر
 لتفطرن
 لتفعلن
+لتفعلوا
 لتفعلون
 لتفور
 لتقاتل
@@ -81034,6 +83297,7 @@ zzubayr
 لتنظر
 لتنظروا
 لتنعتها
+لتنفع
 لتنفقن
 لتنو
 لتهتدوا
@@ -81057,6 +83321,7 @@ zzubayr
 لثلاثه
 لثلث
 لثمان
+لثنتي
 لثه
 لثواب
 لثوب
@@ -81113,8 +83378,10 @@ zzubayr
 لجنابه
 لجنازه
 لجنب
+لجنبه
 لجهد
 لجهنم
+لجواب
 لجياع
 لجيد
 لجيرانك
@@ -81152,6 +83419,7 @@ zzubayr
 لحبان
 لحبشي
 لحبلي
+لحبه
 لحبي
 لحبيب
 لحج
@@ -81231,6 +83499,7 @@ zzubayr
 لحمه
 لحمها
 لحمي
+لحميد
 لحمير
 لحمين
 لحن
@@ -81278,6 +83547,7 @@ zzubayr
 لخلف
 لخلفه
 لخلق
+لخلقين
 لخلوف
 لخليط
 لخليفتين
@@ -81322,6 +83592,7 @@ zzubayr
 لدغته
 لدغفل
 لدغه
+لدك
 لدم
 لدن
 لدنك
@@ -81392,6 +83663,7 @@ zzubayr
 لربيعه
 لرجال
 لرجالا
+لرجحت
 لرجعت
 لرجل
 لرجلين
@@ -81404,6 +83676,7 @@ zzubayr
 لرحمن
 لرددت
 لرددته
+لرددنا
 لردك
 لردها
 لرديف
@@ -81499,6 +83772,7 @@ zzubayr
 لسحر
 لسحرا
 لسرادق
+لسراقه
 لسرعته
 لسرعه
 لسرني
@@ -81654,6 +83928,8 @@ zzubayr
 لضللتم
 لضمناه
 لضيفك
+لضيفنا
+لضيفه
 لطافت
 لطالب
 لطاوس
@@ -81735,6 +84011,7 @@ zzubayr
 لعدتهن
 لعدو
 لعدوكم
+لعدوه
 لعدوهم
 لعدي
 لعرسه
@@ -81773,6 +84050,7 @@ zzubayr
 لعلكم
 لعلكن
 لعلم
+لعلمت
 لعلمه
 لعلنا
 لعله
@@ -81898,11 +84176,13 @@ zzubayr
 لفتن
 لفتيان
 لفتيانه
+لفحشه
 لفحها
 لفخذه
 لفرس
 لفرسه
 لفرضته
+لفروجهم
 لفروه
 لفضاله
 لفضل
@@ -81947,6 +84227,8 @@ zzubayr
 لقبلناه
 لقبه
 لقبورنا
+لقبوں
+لقبيصه
 لقتاده
 لقتال
 لقتالهم
@@ -81975,6 +84257,7 @@ zzubayr
 لقست
 لقسمته
 لقسمه
+لقصمتهن
 لقضا
 لقضينا
 لقطته
@@ -82057,6 +84340,7 @@ zzubayr
 لكاذبون
 لكارهون
 لكاع
+لكاعا
 لكافر
 لكافرهم
 لكافيك
@@ -82269,6 +84553,7 @@ zzubayr
 للحقته
 للحل
 للحلاق
+للحمد
 للحوت
 للحور
 للحي
@@ -82348,8 +84633,10 @@ zzubayr
 للشام
 للشاه
 للشتا
+للشر
 للشراب
 للشرف
+للشرك
 للشعبي
 للشفيع
 للشقا
@@ -82368,6 +84655,7 @@ zzubayr
 للصبيان
 للصبيه
 للصحيح
+للصديق
 للصغري
 للصف
 للصلاه
@@ -82408,6 +84696,7 @@ zzubayr
 للعقب
 للعلم
 للعمره
+للعمل
 للعمه
 للعنب
 للعوافي
@@ -82452,6 +84741,7 @@ zzubayr
 للقحه
 للقران
 للقروي
+للقريب
 للقريه
 للقصوا
 للقطيعه
@@ -82466,10 +84756,12 @@ zzubayr
 للكبير
 للكبيره
 للكذب
+للكريم
 للكسب
 للكعبه
 للكعبين
 للكفل
+للكلاب
 للكلمه
 للله
 للمؤذن
@@ -82477,6 +84769,7 @@ zzubayr
 للمؤمن
 للمؤمنات
 للمؤمنين
+للمادبه
 للمانع
 للمبتاع
 للمتحابين
@@ -82499,6 +84792,7 @@ zzubayr
 للمذاهب
 للمذنب
 للمذنبين
+للمر
 للمراه
 للمرضي
 للمريض
@@ -82506,6 +84800,7 @@ zzubayr
 للمسافر
 للمساقي
 للمساكين
+للمستسقي
 للمسكين
 للمسلم
 للمسلمين
@@ -82514,6 +84809,7 @@ zzubayr
 للمشتري
 للمشركين
 للمصدق
+للمصرين
 للمضارب
 للمطففين
 للمطلب
@@ -82563,6 +84859,7 @@ zzubayr
 للنفيلي
 للنكاح
 لله
+للهوي
 للهي
 للوارث
 للوالد
@@ -82574,6 +84871,7 @@ zzubayr
 للوضو
 للوط
 للوفد
+للوفود
 للوقت
 للولد
 للولي
@@ -82671,6 +84969,7 @@ zzubayr
 لمشمرتان
 لمشهد
 لمشيت
+لمصافحه
 لمصدق
 لمصل
 لمضر
@@ -82700,6 +84999,7 @@ zzubayr
 لمكانك
 لمكانه
 لمكانها
+لمكاني
 لمكه
 لملائكته
 لملك
@@ -82710,6 +85010,8 @@ zzubayr
 لمن
 لمناديل
 لمناه
+لمنخريه
+لمندوحه
 لمنذرانصاري
 لمنزلتي
 لمنشد
@@ -82722,6 +85024,7 @@ zzubayr
 لمه
 لمهاجر
 لموالي
+لمواليك
 لمواليه
 لمواليهم
 لموت
@@ -82767,6 +85070,7 @@ zzubayr
 لنتلقاها
 لنجا
 لنجد
+لنجذل
 لنجردنك
 لنجهد
 لنجي
@@ -82868,6 +85172,7 @@ zzubayr
 له
 لهؤلا
 لها
+لهاتين
 لهارون
 لهب
 لهبط
@@ -82954,6 +85259,7 @@ zzubayr
 لوجدتني
 لوجدنا
 لوجه
+لوجهك
 لوجهه
 لوجههما
 لوجهي
@@ -82978,6 +85284,7 @@ zzubayr
 لوطي
 لوطيه
 لوعد
+لوعيد
 لوفد
 لوفود
 لوقت
@@ -83112,6 +85419,7 @@ zzubayr
 ليبعد
 ليبعها
 ليبغض
+ليبقينه
 ليبك
 ليبكون
 ليبكيان
@@ -83178,6 +85486,7 @@ zzubayr
 ليتيهيں
 ليتيں
 ليث
+ليثا
 ليثبتوك
 ليثري
 ليثقل
@@ -83205,6 +85514,7 @@ zzubayr
 ليجعلهما
 ليجلس
 ليجلسوه
+ليجي
 ليجيئي
 ليجيز
 ليجيو
@@ -83338,6 +85648,7 @@ zzubayr
 ليسالني
 ليسبي
 ليست
+ليستا
 ليستاخر
 ليستاذن
 ليستاذنكم
@@ -83352,6 +85663,7 @@ zzubayr
 ليستغفر
 ليستقبل
 ليستكثر
+ليستمعوا
 ليستن
 ليستنثر
 ليستنج
@@ -83371,6 +85683,7 @@ zzubayr
 ليسميها
 ليسوا
 ليسواں
+ليسوقنهم
 ليسير
 ليسيل
 ليشبعني
@@ -83385,6 +85698,7 @@ zzubayr
 ليشرق
 ليشفع
 ليشفي
+ليشق
 ليشهدن
 ليشهده
 ليشهدوا
@@ -83474,6 +85788,9 @@ zzubayr
 ليعلي
 ليعمل
 ليعملوا
+ليعمهم
+ليعن
+ليعه
 ليعوده
 ليعيش
 ليغان
@@ -83483,6 +85800,7 @@ zzubayr
 ليغسله
 ليغشي
 ليغضب
+ليغضبه
 ليغفر
 ليغلي
 ليغنم
@@ -83493,6 +85811,7 @@ zzubayr
 ليفتح
 ليفرح
 ليفرن
+ليفسدوا
 ليفعل
 ليفقا
 ليفوح
@@ -83507,6 +85826,7 @@ zzubayr
 ليقتص
 ليقتطع
 ليقتطعن
+ليقتل
 ليقتلني
 ليقتله
 ليقتلوه
@@ -83548,10 +85868,12 @@ zzubayr
 ليكن
 ليكون
 ليكونن
+ليكونون
 ليكھ
 ليل
 ليلا
 ليلتئذ
+ليلتقيان
 ليلتك
 ليلتكم
 ليلتكما
@@ -83660,7 +85982,9 @@ zzubayr
 ليوجر
 ليوحنه
 ليوحون
+ليودن
 ليورثنه
+ليورثه
 ليوسف
 ليوشك
 ليوشكن
@@ -83762,6 +86086,7 @@ zzubayr
 لڑائيوں
 لڑاتا
 لڑاكا
+لڑانا
 لڑاني
 لڑايا
 لڑتا
@@ -83914,6 +86239,7 @@ zzubayr
 مؤنه
 مؤوده
 مؤونته
+مؤونه
 مؤوي
 مئزر
 مئزره
@@ -84064,6 +86390,7 @@ zzubayr
 ماشيتهما
 ماشيه
 ماشيين
+ماصر
 ماض
 ماضي
 ماضيا
@@ -84082,6 +86409,7 @@ zzubayr
 مال
 مالا
 مالت
+مالج
 مالحا
 مالدار
 مالداروں
@@ -84168,6 +86496,7 @@ zzubayr
 مانگيں
 ماه
 ماها
+ماهان
 ماهر
 ماهك
 ماهم
@@ -84207,9 +86536,11 @@ zzubayr
 مباركباد
 مباركبادي
 مباركه
+مباركي
 مبازرت
 مباشرت
 مباشره
+مباعد
 مباك
 مبالغ
 مبالغه
@@ -84242,9 +86573,11 @@ zzubayr
 مبداه
 مبدل
 مبديه
+مبذرين
 مبذول
 مبرئي
 مبرح
+مبرحا
 مبرك
 مبرو
 مبرور
@@ -84307,6 +86640,7 @@ zzubayr
 متاعنا
 متاعنين
 متاعه
+متاعها
 متاعهم
 متاعي
 متالي
@@ -84335,6 +86669,7 @@ zzubayr
 متثبت
 متجالسين
 متجاله
+متجبرون
 متجبرين
 متجر
 متجردا
@@ -84343,9 +86678,11 @@ zzubayr
 متحابون
 متحد
 متحدث
+متحرفا
 متحرق
 متحرك
 متحريها
+متحزقين
 متخذ
 متخذا
 متخذين
@@ -84389,6 +86726,7 @@ zzubayr
 متشبهين
 متشدق
 متشدقون
+متشمس
 متشهد
 متشوفين
 متصارمان
@@ -84521,8 +86859,10 @@ zzubayr
 متلو
 متلوثين
 متم
+متماحله
 متماسكون
 متماسكين
+متماوتين
 متمتع
 متمتعا
 متمرد
@@ -84593,9 +86933,11 @@ zzubayr
 مثال
 مثاليں
 مثاني
+مثاويكم
 مثبت
 مثدون
 مثراه
+مثرود
 مثقال
 مثقالا
 مثقلا
@@ -84641,12 +86983,14 @@ zzubayr
 مجال
 مجالد
 مجالدا
+مجالدي
 مجالس
 مجالست
 مجالسكم
 مجالسنا
 مجالسهم
 مجامرهم
+مجامع
 مجامعت
 مجان
 مجانه
@@ -84710,6 +87054,7 @@ zzubayr
 مجرمه
 مجرموں
 مجرمين
+مجره
 مجروح
 مجروحين
 مجري
@@ -84776,6 +87121,7 @@ zzubayr
 مجوب
 مجوس
 مجوسي
+مجوسيا
 مجوسيت
 مجوسيه
 مجوسيوں
@@ -84900,6 +87246,7 @@ zzubayr
 محدثون
 محدثونكا
 محدثين
+محددا
 محدقون
 محدوج
 محدود
@@ -84932,6 +87279,7 @@ zzubayr
 محروما
 محرومي
 محريز
+محزونا
 محسر
 محسرا
 محسن
@@ -84941,6 +87289,7 @@ zzubayr
 محسنهم
 محسنين
 محسوب
+محسورا
 محسوس
 محشر
 محشرهم
@@ -84962,6 +87311,7 @@ zzubayr
 محض
 محضا
 محضر
+محضرا
 محضوره
 محظوظ
 محفتها
@@ -85151,6 +87501,7 @@ zzubayr
 مخضرمه
 مخضوبا
 مخضوبه
+مخططه
 مخطوم
 مخطومه
 مخفف
@@ -85226,6 +87577,7 @@ zzubayr
 مداومت
 مداوي
 مداين
+مدايني
 مدبر
 مدبرا
 مدبرات
@@ -85239,6 +87591,8 @@ zzubayr
 مدثر
 مدجج
 مدح
+مدحت
+مدحتك
 مدحضه
 مدحه
 مدخل
@@ -85295,6 +87649,7 @@ zzubayr
 مدلس
 مدله
 مدلي
+مدليا
 مدمقابل
 مدمن
 مدمنا
@@ -85334,6 +87689,7 @@ zzubayr
 مذاكيره
 مذاكيري
 مذاهب
+مذاييع
 مذبح
 مذبرا
 مذبوح
@@ -85352,6 +87708,7 @@ zzubayr
 مذكورهيں
 مذكوه
 مذل
+مذلل
 مذلله
 مذله
 مذمت
@@ -85367,6 +87724,7 @@ zzubayr
 مذيد
 مذينيب
 مر
+مرئي
 مرا
 مرائي
 مرائيا
@@ -85388,6 +87746,7 @@ zzubayr
 مراحل
 مراحها
 مراحيض
+مراحيل
 مراد
 مرادحضرت
 مرادهي
@@ -85494,6 +87853,7 @@ zzubayr
 مرداس
 مرداسا
 مردان
+مردانبه
 مردانه
 مرداني
 مردخطا
@@ -85526,6 +87886,7 @@ zzubayr
 مرسله
 مرسلين
 مرسي
+مرشد
 مرصع
 مرض
 مرضا
@@ -85554,6 +87915,7 @@ zzubayr
 مرغوبا
 مرغوبه
 مرغوبيت
+مرغوں
 مرغي
 مرغياں
 مرغيوں
@@ -85580,6 +87942,7 @@ zzubayr
 مركب
 مركبا
 مركبك
+مركبنا
 مركبه
 مركبهما
 مركبي
@@ -85593,6 +87956,7 @@ zzubayr
 مرمر
 مرمره
 مرمل
+مرمول
 مرمي
 مرن
 مرنا
@@ -85600,6 +87964,7 @@ zzubayr
 مرنيوالي
 مره
 مرها
+مرهبي
 مرهم
 مرهونا
 مرهونه
@@ -85654,6 +88019,8 @@ zzubayr
 مزاجي
 مزاح
 مزاحا
+مزاحات
+مزاحك
 مزاحم
 مزاحمت
 مزادتين
@@ -85669,6 +88036,8 @@ zzubayr
 مزاودنا
 مزبله
 مزجت
+مزحت
+مزحنا
 مزدرعا
 مزدلفه
 مزدور
@@ -85713,6 +88082,8 @@ zzubayr
 مزين
 مزينه
 مس
+مسؤول
+مسؤوله
 مسئل
 مسئله
 مسئلي
@@ -85745,6 +88116,7 @@ zzubayr
 مسافروں
 مسافرين
 مسافع
+مسافعا
 مساق
 مساقاه
 مساقي
@@ -85758,6 +88130,7 @@ zzubayr
 مسالح
 مسالحهم
 مساله
+مساوئ
 مساوات
 مساور
 مساوروراق
@@ -85809,6 +88182,7 @@ zzubayr
 مستراح
 مسترد
 مسترزق
+مسترضع
 مسترضعا
 مسترق
 مسترقا
@@ -85871,6 +88245,7 @@ zzubayr
 مستندين
 مستنطقات
 مستنقذ
+مستنير
 مسته
 مستهترون
 مستهل
@@ -85878,6 +88253,7 @@ zzubayr
 مستورد
 مستوردا
 مستوردقرشي
+مستوره
 مستوشمات
 مستوشمه
 مستوصله
@@ -85903,6 +88279,8 @@ zzubayr
 مسجدين
 مسجديں
 مسجع
+مسجل
+مسجله
 مسجي
 مسح
 مسحا
@@ -85917,6 +88295,7 @@ zzubayr
 مسحوا
 مسحور
 مسحورا
+مسحوره
 مسخ
 مسخت
 مسخر
@@ -85928,6 +88307,7 @@ zzubayr
 مسدود
 مسر
 مسراي
+مسرب
 مسربه
 مسرت
 مسرتوں
@@ -85937,6 +88317,7 @@ zzubayr
 مسرعا
 مسرعين
 مسرف
+مسره
 مسرهد
 مسروح
 مسرور
@@ -85944,6 +88325,7 @@ zzubayr
 مسروق
 مسروقا
 مسروقه
+مسروقي
 مسست
 مسستما
 مسطح
@@ -85987,9 +88369,12 @@ zzubayr
 مسكه
 مسكها
 مسكوب
+مسكون
+مسكونه
 مسكوں
 مسكين
 مسكينا
+مسكينكم
 مسكينه
 مسكينو
 مسكينوں
@@ -86019,6 +88404,7 @@ zzubayr
 مسلمه
 مسلمهم
 مسلمون
+مسلموها
 مسلموں
 مسلمين
 مسلول
@@ -86027,6 +88413,7 @@ zzubayr
 مسليمه
 مسمار
 مسماه
+مسمع
 مسمعي
 مسموطه
 مسموع
@@ -86061,6 +88448,7 @@ zzubayr
 مسود
 مسور
 مسوربن
+مسوري
 مسوك
 مسوڑوں
 مسوڑي
@@ -86091,6 +88479,7 @@ zzubayr
 مسيهم
 مسٹنڈا
 مشئي
+مشاؤون
 مشائخ
 مشائين
 مشابه
@@ -86116,6 +88505,7 @@ zzubayr
 مشاهده
 مشاهدي
 مشاون
+مشبر
 مشبع
 مشبعات
 مشبك
@@ -86144,8 +88534,10 @@ zzubayr
 مشتها
 مشتهرات
 مشجب
+مشجعه
 مشدب
 مشدد
+مشدقون
 مشدهم
 مشر
 مشرب
@@ -86159,6 +88551,7 @@ zzubayr
 مشرفه
 مشرق
 مشرقا
+مشرقهم
 مشرقي
 مشرقين
 مشرك
@@ -86218,7 +88611,9 @@ zzubayr
 مشمرا
 مشمرج
 مشمرخ
+مشمره
 مشمرون
+مشمعل
 مشنج
 مشهد
 مشهدا
@@ -86264,6 +88659,7 @@ zzubayr
 مصارع
 مصارعهم
 مصارف
+مصارمه
 مصاريع
 مصاف
 مصافحه
@@ -86274,6 +88670,8 @@ zzubayr
 مصافو
 مصالحت
 مصالحه
+مصالي
+مصاليا
 مصاهرته
 مصباح
 مصباحا
@@ -86315,6 +88713,7 @@ zzubayr
 مصر
 مصرا
 مصراع
+مصراعا
 مصراعين
 مصران
 مصراه
@@ -86346,6 +88745,7 @@ zzubayr
 مصفره
 مصفع
 مصفي
+مصقله
 مصك
 مصل
 مصلاك
@@ -86389,6 +88789,7 @@ zzubayr
 مصيخه
 مصير
 مصيرا
+مصيصه
 مصيصي
 مضائقه
 مضاجع
@@ -86455,6 +88856,7 @@ zzubayr
 مضيا
 مضيت
 مضيع
+مضيعا
 مضيعه
 مضيف
 مضيق
@@ -86535,6 +88937,7 @@ zzubayr
 مطويه
 مطي
 مطيب
+مطيبين
 مطيته
 مطيتها
 مطيتي
@@ -86551,6 +88954,7 @@ zzubayr
 مظاهر
 مظاهره
 مظعون
+مظفر
 مظلل
 مظلم
 مظلمته
@@ -86574,11 +88978,13 @@ zzubayr
 معارض
 معارفها
 معارك
+معاريض
 معازف
 معازين
 معاش
 معاشر
 معاشرت
+معاشرته
 معاشري
 معاشنا
 معاشي
@@ -86590,6 +88996,8 @@ zzubayr
 معافاه
 معافر
 معافري
+معافريك
+معافريه
 معافكرديي
 معافي
 معاقبي
@@ -86602,6 +89010,7 @@ zzubayr
 معاملات
 معامله
 معاملي
+معان
 معاندانه
 معاندين
 معانق
@@ -86642,6 +89051,7 @@ zzubayr
 معتدي
 معتدين
 معتذر
+معتر
 معترض
 معترضا
 معترضه
@@ -86687,6 +89097,7 @@ zzubayr
 معذبا
 معذبه
 معذبهم
+معذبي
 معذبين
 معذرت
 معذرتيں
@@ -86745,6 +89156,7 @@ zzubayr
 معطل
 معطم
 معطونا
+معطوه
 معطي
 معطيه
 معظمه
@@ -86782,6 +89194,7 @@ zzubayr
 معمبر
 معمر
 معمرا
+معمرعبدالله
 معمركي
 معمرني
 معمره
@@ -86920,6 +89333,7 @@ zzubayr
 مغنيه
 مغوثين
 مغول
+مغوي
 مغويه
 مغيب
 مغيبات
@@ -86941,6 +89355,7 @@ zzubayr
 مفارقتهم
 مفاصل
 مفاصله
+مفاض
 مفاطير
 مفاهيم
 مفاوضه
@@ -86959,6 +89374,7 @@ zzubayr
 مفتوحه
 مفتوقه
 مفتون
+مفتونين
 مفدم
 مفدمه
 مفر
@@ -86975,6 +89391,7 @@ zzubayr
 مفسد
 مفسدا
 مفسده
+مفسدون
 مفسر
 مفسرا
 مفسره
@@ -86998,6 +89415,7 @@ zzubayr
 مفلسوں
 مفلسي
 مفلطحه
+مفلوج
 مفلوك
 مفندا
 مفهمون
@@ -87022,6 +89440,7 @@ zzubayr
 مقادم
 مقادير
 مقارب
+مقاربا
 مقاربتان
 مقاربه
 مقارض
@@ -87050,6 +89469,8 @@ zzubayr
 مقامهم
 مقاموں
 مقامي
+مقاوم
+مقاومك
 مقبره
 مقبري
 مقبل
@@ -87098,6 +89519,7 @@ zzubayr
 مقدرت
 مقدس
 مقدسه
+مقدسي
 مقدم
 مقدما
 مقدمات
@@ -87281,6 +89703,7 @@ zzubayr
 مكفف
 مكفور
 مكفوف
+مكفوفان
 مكفوفه
 مكفوفين
 مكفي
@@ -87293,6 +89716,7 @@ zzubayr
 مكمل
 مكناتها
 مكندر
+مكنف
 مكه
 مكو
 مكوران
@@ -87374,6 +89798,7 @@ zzubayr
 ملاهما
 ملاهوں
 ملاو
+ملاوا
 ملاوه
 ملاوٹ
 ملاي
@@ -87412,12 +89837,14 @@ zzubayr
 ملحان
 ملحد
 ملحف
+ملحفته
 ملحفه
 ملحقه
 ملحقها
 ملحمه
 ملحه
 ملحوظ
+ملدم
 ملزقا
 ملص
 ملصقا
@@ -87428,6 +89855,7 @@ zzubayr
 ملعونه
 ملعونون
 ملفقا
+ملقام
 ملقاه
 ملقب
 ملقي
@@ -87454,6 +89882,7 @@ zzubayr
 مللت
 ملم
 ململمه
+ملمه
 ملن
 ملنا
 ملنسار
@@ -87470,6 +89899,7 @@ zzubayr
 ملوكهم
 ملوكيت
 ملول
+ملوما
 ملوي
 ملويا
 ملوگي
@@ -87539,6 +89969,7 @@ zzubayr
 ممقتا
 ممكن
 مملاه
+مملحا
 مملك
 مملكت
 مملكه
@@ -87641,6 +90072,7 @@ zzubayr
 مناه
 مناهل
 منايا
+منبجي
 منبر
 منبرا
 منبرسي
@@ -87653,10 +90085,13 @@ zzubayr
 منبرپر
 منبسط
 منبطح
+منبطحا
 منبع
 منبعت
 منبعث
 منبه
+منبهه
+منبهي
 منبوحا
 منبوذ
 منبوذا
@@ -87692,6 +90127,7 @@ zzubayr
 منتهب
 منتهون
 منتهي
+منتوف
 منتھي
 منثورا
 منجا
@@ -87702,6 +90138,8 @@ zzubayr
 منجمه
 منجنيق
 منجوف
+منجوفي
+منجوني
 منجي
 منجيه
 منح
@@ -87713,6 +90151,7 @@ zzubayr
 منحها
 منحوس
 منحوهم
+منخراه
 منخرقه
 منخره
 منخري
@@ -87723,6 +90162,7 @@ zzubayr
 مند
 مندا
 مندتھي
+مندر
 مندرجه
 مندل
 مندمل
@@ -87815,6 +90255,7 @@ zzubayr
 منعلين
 منعم
 منعمات
+منعمين
 منعن
 منعنا
 منعناك
@@ -87826,6 +90267,7 @@ zzubayr
 منعونا
 منعوني
 منعوه
+منفذ
 منفرد
 منفردان
 منفرون
@@ -87974,6 +90416,7 @@ zzubayr
 منگوا
 منگوائي
 منگوائيي
+منگوائيں
 منگواتي
 منگواتيں
 منگواني
@@ -88076,6 +90519,7 @@ zzubayr
 مهواه
 مهيا
 مهياكيا
+مهيبا
 مهيعه
 مهيم
 مهيمن
@@ -88123,6 +90567,7 @@ zzubayr
 موافقه
 موافين
 مواقع
+مواقعه
 مواقف
 مواقيت
 مواقيتها
@@ -88132,6 +90577,7 @@ zzubayr
 موالات
 موالاه
 موالي
+مواليك
 موالينا
 مواليه
 مواليها
@@ -88156,6 +90602,7 @@ zzubayr
 موتها
 موتهم
 موتهما
+موتهن
 موتوں
 موتي
 موتيوں
@@ -88210,6 +90657,7 @@ zzubayr
 مورد
 موردا
 مورده
+مورع
 مورق
 مورك
 موروثا
@@ -88225,10 +90673,12 @@ zzubayr
 موسرا
 موسره
 موسل
+موسلا
 موسلادھار
 موسم
 موسموں
 موسوم
+موسومتين
 موسي
 موشومات
 موشومه
@@ -88263,12 +90713,14 @@ zzubayr
 موعدا
 موعدك
 موعدكم
+موعدكن
 موعده
 موعدهم
 موعظت
 موعظه
 موعود
 موعودها
+موعوك
 موعوكا
 موعوكه
 موغرين
@@ -88303,6 +90755,7 @@ zzubayr
 مولا
 مولات
 مولاتان
+مولاتك
 مولاته
 مولاتها
 مولاتي
@@ -88345,6 +90798,7 @@ zzubayr
 مونڈ
 مونڈا
 مونڈاني
+مونڈتي
 مونڈديي
 مونڈنا
 مونڈني
@@ -88391,6 +90845,7 @@ zzubayr
 مياب
 مياثر
 ميازر
+مياس
 مياسير
 ميامن
 مياميس
@@ -88481,6 +90936,7 @@ zzubayr
 ميسرين
 ميسم
 ميسور
+ميسورا
 ميضاتك
 ميضاه
 ميطان
@@ -88508,13 +90964,16 @@ zzubayr
 ميلي
 ميلين
 ميم
+ميمنا
 ميمنه
 ميمني
 ميمون
+ميمونا
 ميمونه
 مين
 مينا
 مينار
+ميناس
 مينه
 مينيجر
 مينڈك
@@ -88595,6 +91054,7 @@ zzubayr
 مں
 مھدي
 نؤاجرها
+نؤبن
 نؤتي
 نؤتيه
 نؤخره
@@ -88644,11 +91104,13 @@ zzubayr
 ناتئ
 ناتئا
 ناتا
+ناتك
 ناتل
 ناتمام
 ناته
 ناتواني
 ناتواں
+ناتوں
 ناتي
 ناتيك
 ناتيه
@@ -88656,6 +91118,7 @@ zzubayr
 ناتھ
 ناج
 ناجائز
+ناجد
 ناجز
 ناجش
 ناجي
@@ -88675,6 +91138,7 @@ zzubayr
 ناخذكم
 ناخذه
 ناخذها
+ناخله
 ناخن
 ناخنوں
 ناخوش
@@ -88715,6 +91179,7 @@ zzubayr
 ناري
 ناز
 نازاں
+نازع
 نازعات
 نازعته
 نازعني
@@ -88817,6 +91282,7 @@ zzubayr
 ناقصا
 ناقصات
 ناقصه
+ناقط
 ناقع
 ناقل
 ناقه
@@ -88828,6 +91294,7 @@ zzubayr
 ناكافي
 ناكام
 ناكامي
+ناكبان
 ناكح
 ناكحا
 ناكحهم
@@ -88884,6 +91351,7 @@ zzubayr
 ناهك
 ناهموار
 ناهي
+ناهيا
 ناواقف
 ناواقفي
 ناواهم
@@ -88950,6 +91418,7 @@ zzubayr
 نبال
 نباليا
 نبانا
+نباه
 نباهم
 نباوه
 نبايع
@@ -88960,6 +91429,7 @@ zzubayr
 نبتت
 نبتدر
 نبتغي
+نبخله
 نبدا
 نبذ
 نبذا
@@ -88968,6 +91438,7 @@ zzubayr
 نبذه
 نبذهم
 نبذوا
+نبراس
 نبرح
 نبردها
 نبشتم
@@ -89020,6 +91491,7 @@ zzubayr
 نبيك
 نبيكم
 نبيل
+نبيلين
 نبين
 نبينا
 نبينه
@@ -89032,6 +91504,7 @@ zzubayr
 نبيين
 نبھ
 نبھا
+نبھاؤ
 نبھائي
 نبھان
 نبھاني
@@ -89058,6 +91531,7 @@ zzubayr
 نتداول
 نتداوي
 نتذاكر
+نتراهن
 نتراي
 نترك
 نتركه
@@ -89125,6 +91599,7 @@ zzubayr
 نجار
 نجارا
 نجارهيں
+نجاري
 نجاز
 نجاست
 نجاسه
@@ -89140,9 +91615,11 @@ zzubayr
 نجاور
 نجاوز
 نجبا
+نجبه
 نجت
 نجتمع
 نجد
+نجدات
 نجدتها
 نجدك
 نجدنا
@@ -89155,6 +91632,7 @@ zzubayr
 نجرانيه
 نجرد
 نجره
+نجزي
 نجس
 نجسه
 نجش
@@ -89232,6 +91710,7 @@ zzubayr
 نحعي
 نحفر
 نحفظ
+نحفظه
 نحكم
 نحكيه
 نحل
@@ -89263,9 +91742,11 @@ zzubayr
 نحي
 نحيا
 نحيض
+نحيله
 نحيه
 نحيي
 نخابر
+نخاعته
 نخاعه
 نخاف
 نخالف
@@ -89279,6 +91760,7 @@ zzubayr
 نختبط
 نختصي
 نختضب
+نختم
 نخرت
 نخرج
 نخرجك
@@ -89415,6 +91897,7 @@ zzubayr
 نرضي
 نرضيي
 نرعي
+نرغب
 نرفع
 نرفعه
 نرقد
@@ -89477,6 +91960,7 @@ zzubayr
 نزوه
 نزيدهم
 نس
+نسئ
 نسا
 نساؤكم
 نساؤكن
@@ -89517,6 +92001,7 @@ zzubayr
 نسبك
 نسبه
 نسبي
+نستاثر
 نستبق
 نستثبت
 نستحب
@@ -89536,11 +92021,13 @@ zzubayr
 نستشفع
 نستشفي
 نستطيع
+نستطيعه
 نستظل
 نستعمل
 نستعمله
 نستعين
 نستعينه
+نستغفر
 نستغفرك
 نستفي
 نستقبل
@@ -89708,6 +92195,7 @@ zzubayr
 نشيبي
 نشيط
 نشيطا
+نشيطه
 نشيميں
 نشين
 نشينوں
@@ -89864,6 +92352,7 @@ zzubayr
 نطوف
 نطيب
 نطيق
+نطيقه
 نطيقها
 نظائر
 نظاري
@@ -89962,6 +92451,7 @@ zzubayr
 نعلا
 نعلان
 نعلاه
+نعلفها
 نعلم
 نعلمه
 نعله
@@ -89990,6 +92480,7 @@ zzubayr
 نعملها
 نعمه
 نعمهم
+نعمي
 نعوده
 نعوذ
 نعوذبالله
@@ -90103,6 +92594,7 @@ zzubayr
 نفضتا
 نفضحهم
 نفضنا
+نفضه
 نفضها
 نفضهما
 نفضي
@@ -90153,15 +92645,19 @@ zzubayr
 نقاتلهم
 نقاده
 نقارب
+نقاش
 نقاعه
 نقاهت
 نقب
 نقبا
+نقبتي
 نقبر
 نقبضها
 نقبل
 نقبله
+نقبلها
 نقبلهم
+نقبه
 نقترئ
 نقترف
 نقتطع
@@ -90331,6 +92827,7 @@ zzubayr
 نكلته
 نكلتي
 نكلتيں
+نكلف
 نكلمه
 نكلنا
 نكلني
@@ -90554,6 +93051,7 @@ zzubayr
 نهارك
 نهاره
 نهاس
+نهاق
 نهاك
 نهاكم
 نهالو
@@ -90608,6 +93106,7 @@ zzubayr
 نهلاني
 نهلاو
 نهمته
+نهمي
 نهنهها
 نههمان
 نهوا
@@ -90654,6 +93153,7 @@ zzubayr
 نواس
 نواسك
 نواسه
+نواسوں
 نواسي
 نواصي
 نواصيها
@@ -90683,6 +93183,7 @@ zzubayr
 نوح
 نوحا
 نوحه
+نوحي
 نودعه
 نودي
 نوديت
@@ -90691,6 +93192,7 @@ zzubayr
 نورانكھ
 نورث
 نورذبح
+نورك
 نوركردي
 نوره
 نورهما
@@ -90763,6 +93265,7 @@ zzubayr
 ني
 نيئه
 نيا
+نيابت
 نيابراهيم
 نيابن
 نيابو
@@ -90774,13 +93277,16 @@ zzubayr
 نيار
 نياراده
 نياز
+نيازكي
 نيازي
 نياس
 نياسما
 نياسماعيل
 نياسي
+نياط
 نياعرج
 نياعمش
+نياق
 نيالله
 نياللهم
 نياليا
@@ -91088,9 +93594,11 @@ zzubayr
 هانكا
 هانكتا
 هانكتي
+هانكنا
 هانكني
 هانكو
 هانكي
+هانكيں
 هاني
 هانپ
 هانپتي
@@ -91149,6 +93657,7 @@ zzubayr
 هتھيلي
 هتھيلياں
 هتھيليوں
+هثيم
 هجا
 هجار
 هجاهم
@@ -91170,6 +93679,7 @@ zzubayr
 هجري
 هجع
 هجعه
+هجم
 هجمت
 هجن
 هجو
@@ -91186,6 +93696,7 @@ zzubayr
 هدئيي
 هدا
 هداب
+هدابها
 هدات
 هداك
 هدانا
@@ -91215,6 +93726,8 @@ zzubayr
 هدنه
 هده
 هدهد
+هدو
+هدوا
 هدي
 هديا
 هديت
@@ -91287,6 +93800,7 @@ zzubayr
 هرمعامله
 هرمه
 هرمهيني
+هرمي
 هرن
 هرنشه
 هرنوں
@@ -91317,6 +93831,7 @@ zzubayr
 هزرار
 هززت
 هززته
+هزل
 هزلا
 هزلي
 هزم
@@ -91330,6 +93845,7 @@ zzubayr
 هزيمه
 هستي
 هسنجاني
+هش
 هشا
 هشاس
 هشاش
@@ -91340,10 +93856,12 @@ zzubayr
 هشمت
 هشيم
 هشيما
+هصان
 هصر
 هضبه
 هضم
 هضمي
+هضهاض
 هفاني
 هفته
 هفتي
@@ -91793,6 +94311,7 @@ zzubayr
 وابار
 واباك
 وابان
+واباه
 واباها
 واباهما
 وابت
@@ -91835,7 +94354,9 @@ zzubayr
 وابصرته
 وابصق
 وابصه
+وابصي
 وابطا
+وابطات
 وابطل
 وابعث
 وابعثه
@@ -91907,6 +94428,7 @@ zzubayr
 واتاها
 واتباع
 واتباعا
+واتباعه
 واتباعهم
 واتبع
 واتبعت
@@ -91916,6 +94438,7 @@ zzubayr
 واتبعه
 واتبعهم
 واتبعهما
+واتبعوا
 واتت
 واتته
 واتجاوز
@@ -91959,8 +94482,10 @@ zzubayr
 واتمم
 واتممت
 واتممناه
+واتممها
 واتمها
 واتموا
+واتنا
 واتني
 واتهمتا
 واتوا
@@ -92004,6 +94529,7 @@ zzubayr
 واثنيتم
 واثنين
 واثيبك
+واثيبيه
 واجابه
 واجازه
 واجازها
@@ -92157,6 +94683,8 @@ zzubayr
 واحرقني
 واحرم
 واحرمي
+واحزابه
+واحزر
 واحزناه
 واحزنني
 واحسان
@@ -92204,6 +94732,7 @@ zzubayr
 واحيا
 واحيانا
 واحيل
+واحينا
 واخا
 واخاف
 واخافهم
@@ -92308,7 +94837,9 @@ zzubayr
 واخفاؤهم
 واخفافها
 واخفاه
+واخفض
 واخفف
+واخفهم
 واخفي
 واخفيته
 واخلاصهم
@@ -92332,6 +94863,7 @@ zzubayr
 واخي
 واخيرهم
 واخيضر
+واخيفوا
 واخيه
 واد
 وادا
@@ -92344,6 +94876,7 @@ zzubayr
 وادباره
 وادبر
 وادبها
+وادت
 وادخروا
 وادخفي
 وادخل
@@ -92501,6 +95034,7 @@ zzubayr
 وارسل
 وارسلت
 وارسلناه
+وارسلني
 وارسله
 وارسلوا
 وارشاد
@@ -92519,6 +95053,7 @@ zzubayr
 وارضيه
 وارعاه
 وارعبه
+وارغب
 وارفئوا
 وارفع
 وارفعني
@@ -92526,6 +95061,7 @@ zzubayr
 وارفعوا
 وارفقوا
 وارق
+وارقا
 وارقائنا
 وارقب
 وارقبه
@@ -92553,6 +95089,7 @@ zzubayr
 واريشها
 واريه
 وازارا
+وازاره
 وازت
 وازجرها
 وازدحم
@@ -92630,6 +95167,7 @@ zzubayr
 واستدبار
 واستذفري
 واستذكروا
+واستر
 واسترجع
 واستزاده
 واستسقي
@@ -92701,6 +95239,7 @@ zzubayr
 واستنشق
 واستنشقت
 واستنصر
+واستنفق
 واستنقات
 واستنقع
 واستنكرهم
@@ -92820,11 +95359,13 @@ zzubayr
 واشتري
 واشتغل
 واشتفي
+واشتققت
 واشتكت
 واشتكي
 واشتمال
 واشتمهم
 واشجع
+واشحي
 واشد
 واشده
 واشدهم
@@ -92867,6 +95408,7 @@ zzubayr
 واشهدهم
 واشهر
 واشيا
+واشياعه
 واشير
 واشگاف
 واصاب
@@ -92917,6 +95459,7 @@ zzubayr
 واصطفوا
 واصطفي
 واصطلحنا
+واصطناعه
 واصعد
 واصغت
 واصغرهم
@@ -92931,8 +95474,10 @@ zzubayr
 واصلاحها
 واصلح
 واصلحا
+واصلحت
 واصلحنني
 واصلحوا
+واصلحي
 واصله
 واصلي
 واصنافه
@@ -92952,6 +95497,7 @@ zzubayr
 واضجع
 واضح
 واضحاكم
+واضحكهما
 واضحه
 واضرب
 واضربهم
@@ -92967,6 +95513,7 @@ zzubayr
 واضطجعوا
 واضطرب
 واضطربوا
+واضطروهم
 واضع
 واضعا
 واضعف
@@ -92995,10 +95542,12 @@ zzubayr
 واطعمت
 واطعمتا
 واطعمتموه
+واطعمتها
 واطعمنا
 واطعمني
 واطعمه
 واطعمها
+واطعمهم
 واطعمهن
 واطعموا
 واطعموهم
@@ -93007,6 +95556,7 @@ zzubayr
 واطفئ
 واطفئوا
 واطفئي
+واطفا
 واطقتن
 واطل
 واطلبا
@@ -93059,6 +95609,7 @@ zzubayr
 واعتق
 واعتقت
 واعتقك
+واعتقل
 واعتقها
 واعتقي
 واعتقيني
@@ -93070,10 +95621,12 @@ zzubayr
 واعتمد
 واعتمر
 واعتمرنا
+واعتنق
 واعجاب
 واعجازها
 واعجبا
 واعجباه
+واعجبني
 واعجبه
 واعجبهم
 واعجبي
@@ -93157,6 +95710,7 @@ zzubayr
 واعلنت
 واعلي
 واعمال
+واعمالا
 واعمالكم
 واعماهم
 واعمرها
@@ -93177,12 +95731,14 @@ zzubayr
 واعين
 واعينك
 واعينوا
+واعينوهم
 واعيي
 واغاروا
 واغتبطت
 واغترف
 واغتسل
 واغتسلت
+واغتسلوا
 واغتسلي
 واغد
 واغدوا
@@ -93201,6 +95757,7 @@ zzubayr
 واغضب
 واغفر
 واغفرها
+واغفروا
 واغلالها
 واغلاها
 واغلظ
@@ -93342,6 +95899,7 @@ zzubayr
 واقعات
 واقعتا
 واقعد
+واقعدني
 واقعده
 واقعه
 واقعها
@@ -93399,6 +95957,7 @@ zzubayr
 واكسروها
 واكسها
 واكسوه
+واكسوهم
 واكسوهن
 واكسيه
 واكشف
@@ -93454,6 +96013,7 @@ zzubayr
 والدا
 والدات
 والدر
+والدك
 والدل
 والدم
 والده
@@ -93461,6 +96021,7 @@ zzubayr
 والدين
 والذي
 والرب
+والرد
 والزق
 والس
 والست
@@ -93573,11 +96134,13 @@ zzubayr
 وامسحوا
 وامسحيه
 وامسك
+وامسكت
 وامسكني
 وامسكه
 وامسكوا
 وامسكي
 وامسي
+وامسيت
 وامسينا
 وامشاطهم
 وامشطنها
@@ -93683,6 +96246,7 @@ zzubayr
 وانثييه
 وانجاه
 وانجح
+وانجز
 وانجشه
 وانجلت
 وانحر
@@ -93693,6 +96257,7 @@ zzubayr
 وانحسر
 وانخسفت
 وانخلع
+واندرورد
 وانذر
 وانذرهم
 وانزع
@@ -93711,6 +96276,7 @@ zzubayr
 وانسلخ
 وانسي
 وانشاد
+وانشدته
 وانشر
 وانشق
 وانصار
@@ -93745,6 +96311,7 @@ zzubayr
 وانفسها
 وانفسهم
 وانفع
+وانفعه
 وانفق
 وانفقوا
 وانفه
@@ -93776,6 +96343,7 @@ zzubayr
 وانها
 وانهاره
 وانهارها
+وانهاك
 وانهاكم
 وانهزم
 وانهزمت
@@ -93838,6 +96406,7 @@ zzubayr
 واوتيناه
 واوثق
 واوجب
+واوجرهن
 واوجز
 واوجزت
 واوجعه
@@ -93947,10 +96516,12 @@ zzubayr
 وبائي
 وباب
 وبابا
+وبابان
 وبابنها
 وبابها
 وبابي
 وبات
+وباتا
 وباحكام
 وباخوال
 وباخي
@@ -93996,6 +96567,7 @@ zzubayr
 وبالذي
 وبالذين
 وبالسباحتين
+وبالسند
 وبالسواك
 وبالصفا
 وبالصياح
@@ -94016,6 +96588,7 @@ zzubayr
 وبالنخل
 وبالنعال
 وبالنهار
+وباله
 وبالوتر
 وباليوم
 وبامراه
@@ -94138,6 +96711,7 @@ zzubayr
 وبصل
 وبصله
 وبصيام
+وبضع
 وبضعته
 وبضعه
 وبطارقتهم
@@ -94175,6 +96749,7 @@ zzubayr
 وبعمل
 وبعهد
 وبعيرا
+وبعيرها
 وبعين
 وبغالها
 وبغض
@@ -94274,6 +96849,7 @@ zzubayr
 وبياض
 وبيان
 وبيت
+وبيتا
 وبيته
 وبيتها
 وبيتي
@@ -94321,6 +96897,7 @@ zzubayr
 وتؤخرين
 وتؤدبهن
 وتؤدي
+وتؤذي
 وتؤمرني
 وتؤمن
 وتؤوي
@@ -94332,6 +96909,7 @@ zzubayr
 وتاتون
 وتاتي
 وتاخذ
+وتاخذوا
 وتاخر
 وتاخرت
 وتاخرنا
@@ -94353,6 +96931,7 @@ zzubayr
 وتبدر
 وتبريها
 وتبسم
+وتبسمك
 وتبطر
 وتبعته
 وتبعه
@@ -94402,6 +96981,7 @@ zzubayr
 وتجوز
 وتجي
 وتحاقروا
+وتحب
 وتحبين
 وتحت
 وتحتسب
@@ -94410,10 +96990,12 @@ zzubayr
 وتحتي
 وتحج
 وتحجر
+وتحجوا
 وتحجيله
 وتحدثني
 وتحدثوا
 وتحرجوا
+وتحرك
 وتحركت
 وتحرم
 وتحرمان
@@ -94477,6 +97059,7 @@ zzubayr
 وتدع
 وتدعنا
 وتدعو
+وتدعوا
 وتدعون
 وتدعونه
 وتدعي
@@ -94511,6 +97094,7 @@ zzubayr
 وترجله
 وترجم
 وترجي
+وترحم
 وترحمني
 وترد
 وتردد
@@ -94561,6 +97145,7 @@ zzubayr
 وتسبحاه
 وتسبحه
 وتسبحونه
+وتسبحين
 وتسبقون
 وتسبه
 وتسبي
@@ -94589,11 +97174,13 @@ zzubayr
 وتسلب
 وتسلسل
 وتسلم
+وتسلموا
 وتسلمون
 وتسليم
 وتسليما
 وتسمعهم
 وتسمعوا
+وتسمون
 وتسميد
 وتسود
 وتشاغلنا
@@ -94643,6 +97230,7 @@ zzubayr
 وتصوبت
 وتصورات
 وتصوم
+وتصوموا
 وتصيب
 وتصير
 وتضاحكك
@@ -94858,6 +97446,7 @@ zzubayr
 وتمر
 وتمرا
 وتمرات
+وتمرجت
 وتمركم
 وتمسح
 وتمسحينه
@@ -94938,6 +97527,7 @@ zzubayr
 وتهمتنا
 وتهنا
 وتهيئها
+وتهيا
 وتو
 وتوابعها
 وتوادهم
@@ -94954,6 +97544,7 @@ zzubayr
 وتوسدها
 وتوسط
 وتوسعوا
+وتوشكون
 وتوصيف
 وتوضئوا
 وتوضئي
@@ -94993,6 +97584,7 @@ zzubayr
 وثديي
 وثدييها
 وثرت
+وثري
 وثعلبه
 وثق
 وثقفي
@@ -95082,6 +97674,7 @@ zzubayr
 وجاهد
 وجاهدنا
 وجاهدوا
+وجاهليه
 وجاهه
 وجاههم
 وجاوا
@@ -95090,6 +97683,7 @@ zzubayr
 وجبال
 وجباه
 وجبت
+وجبتك
 وجبتها
 وجبذتها
 وجبريائي
@@ -95111,6 +97705,7 @@ zzubayr
 وجدتموه
 وجدتموهم
 وجدتموهما
+وجدتني
 وجدته
 وجدتها
 وجدتيه
@@ -95141,6 +97736,7 @@ zzubayr
 وجرست
 وجرسها
 وجرير
+وجز
 وجزا
 وجزر
 وجزعهم
@@ -95155,6 +97751,7 @@ zzubayr
 وجعفرا
 وجعك
 وجعل
+وجعلا
 وجعلت
 وجعلتني
 وجعلته
@@ -95232,6 +97829,7 @@ zzubayr
 وجندبا
 وجنكم
 وجنه
+وجنوده
 وجنينها
 وجه
 وجها
@@ -95262,11 +97860,13 @@ zzubayr
 وجواري
 وجواريه
 وجواز
+وجوامعه
 وجوب
 وجوبا
 وجوبي
 وجود
 وجوداس
+وجودهما
 وجور
 وجورا
 وجوزه
@@ -95366,6 +97966,7 @@ zzubayr
 وحدثوا
 وحدثوه
 وحدك
+وحدنا
 وحده
 وحدها
 وحدي
@@ -95465,6 +98066,7 @@ zzubayr
 وحفر
 وحفص
 وحفصه
+وحفظ
 وحفظته
 وحفظنا
 وحفظها
@@ -95522,6 +98124,7 @@ zzubayr
 وحملني
 وحمله
 وحملها
+وحملهم
 وحملهما
 وحملوه
 وحملوها
@@ -95529,6 +98132,7 @@ zzubayr
 وحمي
 وحميد
 وحمير
+وحميرنا
 وحنثت
 وحنش
 وحنطه
@@ -95562,7 +98166,9 @@ zzubayr
 وحيوه
 وخاتم
 وخاتما
+وخاتمك
 وخادم
+وخادمك
 وخادمه
 وخادمي
 وخارجه
@@ -95656,6 +98262,7 @@ zzubayr
 وخطبته
 وخطبني
 وخطبه
+وخطبها
 وخطبهم
 وخطط
 وخطفه
@@ -95698,6 +98305,7 @@ zzubayr
 وخليت
 وخليط
 وخليطه
+وخليفه
 وخليل
 وخليلك
 وخليله
@@ -95772,6 +98380,7 @@ zzubayr
 ودبا
 ودبدي
 ودبر
+ودجيه
 ودحيبه
 ودخان
 ودخانه
@@ -95795,6 +98404,7 @@ zzubayr
 ودرك
 ودرهم
 ودرهمك
+ودرهمه
 ودرهمها
 ودع
 ودعا
@@ -95817,6 +98427,7 @@ zzubayr
 ودعوها
 ودعوي
 ودعي
+ودعينا
 ودعيهم
 ودغفل
 ودفع
@@ -95844,6 +98455,7 @@ zzubayr
 ودلاهما
 ودلك
 ودلكه
+ودله
 ودلي
 ودليل
 ودم
@@ -95881,6 +98493,7 @@ zzubayr
 ودين
 ودينا
 ودينار
+ودينارا
 ودينارها
 ودينه
 ودينهم
@@ -96097,6 +98710,7 @@ zzubayr
 ورديفه
 ورزق
 ورزقا
+ورزقك
 ورزقنيه
 ورزقه
 ورزقها
@@ -96300,6 +98914,7 @@ zzubayr
 وزعم
 وزعمتم
 وزعموا
+وزعيمكم
 وزغ
 وزغا
 وزغات
@@ -96323,6 +98938,7 @@ zzubayr
 وزناهم
 وزنت
 وزنتم
+وزنتهن
 وزنك
 وزنه
 وزنها
@@ -96331,11 +98947,13 @@ zzubayr
 وزنيت
 وزه
 وزهدنا
+وزهدوا
 وزهق
 وزهير
 وزواياه
 وزوج
 وزوجا
+وزوجتك
 وزوجتكها
 وزوجته
 وزوجني
@@ -96365,6 +98983,7 @@ zzubayr
 وسا
 وسائد
 وسائر
+وسائره
 وسائل
 وسابق
 وسابقته
@@ -96378,6 +98997,7 @@ zzubayr
 وساخذ
 وساد
 وسادتك
+وسادته
 وسادتي
 وسادتين
 وسادك
@@ -96588,6 +99208,7 @@ zzubayr
 وسلاحا
 وسلاحنا
 وسلاحه
+وسلاحي
 وسلاسلها
 وسلام
 وسلاما
@@ -96615,6 +99236,7 @@ zzubayr
 وسلوا
 وسليمان
 وسليني
+وسليها
 وسم
 وسما
 وسماسم
@@ -96679,6 +99301,7 @@ zzubayr
 وسواك
 وسواكه
 وسوده
+وسودوا
 وسورتين
 وسوره
 وسوست
@@ -96709,6 +99332,7 @@ zzubayr
 وسيدتي
 وسيدنا
 وسيدهم
+وسيدي
 وسيرد
 وسيرهم
 وسيري
@@ -96722,6 +99346,7 @@ zzubayr
 وسيكون
 وسيله
 وسيلي
+وسيم
 وسيما
 وسيوفنا
 وسيي
@@ -96749,6 +99374,7 @@ zzubayr
 وشاهده
 وشاهدهم
 وشاهديه
+وشاورهم
 وشب
 وشباب
 وشبابه
@@ -96761,9 +99387,11 @@ zzubayr
 وشبه
 وشبههما
 وشبهوا
+وشبير
 وشتات
 وشتم
 وشتمني
+وشتير
 وشج
 وشجاع
 وشجرهم
@@ -96844,6 +99472,7 @@ zzubayr
 وشققت
 وشقه
 وشقي
+وشقيا
 وشقيق
 وشك
 وشكا
@@ -96867,6 +99496,7 @@ zzubayr
 وشهد
 وشهدت
 وشهدته
+وشهدنا
 وشهدني
 وشهده
 وشهر
@@ -97113,6 +99743,7 @@ zzubayr
 وضعفت
 وضعفه
 وضعك
+وضعن
 وضعنا
 وضعناه
 وضعناها
@@ -97185,6 +99816,7 @@ zzubayr
 وطاقت
 وطال
 وطالب
+وطالت
 وطاوس
 وطبت
 وطبق
@@ -97240,6 +99872,7 @@ zzubayr
 وطهرته
 وطهرهم
 وطهرهن
+وطهروهما
 وطهور
 وطهورا
 وطهوره
@@ -97303,6 +99936,7 @@ zzubayr
 وعادات
 وعادوا
 وعارضيها
+وعارم
 وعاريه
 وعاش
 وعاشت
@@ -97395,7 +100029,9 @@ zzubayr
 وعديكو
 وعذ
 وعذاب
+وعذابك
 وعذابي
+وعذب
 وعذر
 وعذرني
 وعذره
@@ -97403,6 +100039,7 @@ zzubayr
 وعذيري
 وعذيقها
 وعر
+وعرا
 وعراقيبها
 وعراك
 وعرباض
@@ -97441,6 +100078,7 @@ zzubayr
 وعسرك
 وعسرنا
 وعسفان
+وعسل
 وعسلا
 وعسي
 وعش
@@ -97473,6 +100111,7 @@ zzubayr
 وعصيه
 وعض
 وعضاهه
+وعضدي
 وعضني
 وعضوا
 وعطا
@@ -97498,6 +100137,7 @@ zzubayr
 وعظيم
 وعفا
 وعفاصها
+وعفاف
 وعفان
 وعفروا
 وعفروه
@@ -97633,6 +100273,7 @@ zzubayr
 وعهدنا
 وعهده
 وعودوا
+وعوذوا
 وعورات
 وعوف
 وعول
@@ -97709,6 +100350,7 @@ zzubayr
 وغضبت
 وغضبه
 وغطفان
+وغطوا
 وغطيف
 وغفار
 وغفر
@@ -97773,6 +100415,7 @@ zzubayr
 وفاجرها
 وفادار
 وفاداري
+وفادتنا
 وفاديت
 وفارس
 وفارق
@@ -97807,6 +100450,8 @@ zzubayr
 وفخذيها
 وفخرا
 وفخرها
+وفخوخا
+وفخوخه
 وفد
 وفدا
 وفدت
@@ -97835,6 +100480,7 @@ zzubayr
 وفرضت
 وفرضناها
 وفرعها
+وفرعون
 وفرغ
 وفرغت
 وفرق
@@ -97854,18 +100500,22 @@ zzubayr
 وفزعنا
 وفزعوا
 وفساد
+وفساق
 وفسر
 وفسره
 وفسرها
 وفسطاط
 وفسقوا
+وفسلناها
 وفسوق
+وفشو
 وفصاله
 وفصه
 وفضاله
 وفضحه
 وفضل
 وفضلت
+وفضلك
 وفضلني
 وفضه
 وفضيل
@@ -97905,6 +100555,7 @@ zzubayr
 وفي
 وفيتم
 وفيح
+وفيك
 وفيكم
 وفيم
 وفيما
@@ -97970,6 +100621,7 @@ zzubayr
 وقبل
 وقبلا
 وقبلت
+وقبلته
 وقبلناه
 وقبله
 وقبلها
@@ -97977,6 +100629,7 @@ zzubayr
 وقبور
 وقبورنا
 وقبورهم
+وقبيحه
 وقبيصه
 وقبيعه
 وقت
@@ -98141,6 +100794,7 @@ zzubayr
 وقلده
 وقلدها
 وقلدوها
+وقلقت
 وقللها
 وقلما
 وقلن
@@ -98172,6 +100826,7 @@ zzubayr
 وقود
 وقوس
 وقوع
+وقوعك
 وقوف
 وقوفا
 وقوفوں
@@ -98272,6 +100927,7 @@ zzubayr
 وكتفي
 وكتم
 وكتما
+وكتمان
 وكتيبه
 وكثر
 وكثرت
@@ -98347,8 +101003,10 @@ zzubayr
 وكفارتها
 وكفانا
 وكفاه
+وكفاها
 وكفر
 وكفرا
+وكفران
 وكفرت
 وكفركن
 وكفره
@@ -98360,6 +101018,7 @@ zzubayr
 وكفنه
 وكفنها
 وكفنوا
+وكفنوني
 وكفنوه
 وكفه
 وكفوا
@@ -98374,6 +101033,7 @@ zzubayr
 وكلام
 وكلاما
 وكلامه
+وكلانا
 وكلاها
 وكلاهما
 وكلب
@@ -98413,6 +101073,7 @@ zzubayr
 وكننته
 وكنه
 وكنوها
+وكني
 وكنيته
 وكهانتها
 وكهمس
@@ -98456,6 +101117,7 @@ zzubayr
 ولاتين
 ولاثتني
 ولاجدال
+ولاحدهم
 ولاحدهما
 ولاحلاله
 ولاحمس
@@ -98490,6 +101152,7 @@ zzubayr
 ولامك
 ولامه
 ولاموها
+ولامي
 ولان
 ولانا
 ولانازعن
@@ -98652,6 +101315,7 @@ zzubayr
 ولشهيد
 ولصاحب
 ولصاحبه
+ولصدره
 ولضحكتم
 ولضيفك
 ولضيفهم
@@ -98871,6 +101535,7 @@ zzubayr
 وليتخير
 وليترك
 وليتزوج
+وليتصدق
 وليتصدقا
 وليتعوذ
 وليتفل
@@ -98918,6 +101583,7 @@ zzubayr
 وليردفك
 وليردن
 وليرفعن
+وليرفعنه
 وليرقد
 وليركب
 وليروا
@@ -98934,6 +101600,7 @@ zzubayr
 وليسري
 وليسعك
 وليسلت
+وليسلم
 وليسم
 وليسوا
 وليشترطوا
@@ -98948,6 +101615,7 @@ zzubayr
 وليصفق
 وليصل
 وليضربن
+وليضطجع
 وليضع
 وليضعن
 وليضعهما
@@ -99088,6 +101756,7 @@ zzubayr
 ومتفرقين
 ومتلطف
 ومتهبط
+ومتوضئ
 ومتي
 ومثل
 ومثلكم
@@ -99138,6 +101807,7 @@ zzubayr
 ومخبرهم
 ومخدوج
 ومخدوش
+ومخرج
 ومخرجا
 ومخرفه
 ومخرمه
@@ -99152,6 +101822,8 @@ zzubayr
 ومدبرات
 ومدبره
 ومدتهم
+ومدح
+ومدحت
 ومدخل
 ومدنا
 ومدها
@@ -99195,10 +101867,12 @@ zzubayr
 ومساكم
 ومساكينهم
 ومسالته
+ومساله
 ومست
 ومستراح
 ومسترق
 ومسترقو
+ومستعتبا
 ومستلقيات
 ومستنقذ
 ومسجد
@@ -99227,6 +101901,7 @@ zzubayr
 ومشاقه
 ومشاهدهم
 ومشاورته
+ومشبر
 ومشتريا
 ومشدد
 ومشربه
@@ -99277,6 +101952,7 @@ zzubayr
 ومعاشي
 ومعاطن
 ومعافر
+ومعافري
 ومعافي
 ومعاويه
 ومعبد
@@ -99334,6 +102010,7 @@ zzubayr
 ومكثنا
 ومكحول
 ومكدوس
+ومكر
 ومكرهك
 ومكرهنا
 ومكفره
@@ -99381,6 +102058,7 @@ zzubayr
 ومنبله
 ومنتعلا
 ومنجاب
+ومنح
 ومنحر
 ومنخره
 ومندل
@@ -99416,6 +102094,7 @@ zzubayr
 ومنيحتها
 ومنيحه
 ومنين
+ومه
 ومهدي
 ومهر
 ومهل
@@ -99428,6 +102107,7 @@ zzubayr
 ومواقيتهن
 وموالي
 ومواليكم
+وموالينا
 ومواليهم
 وموتا
 وموته
@@ -99629,6 +102309,7 @@ zzubayr
 ونستبيح
 ونستخبر
 ونستشفع
+ونستعيذك
 ونستعين
 ونستعينه
 ونستغفر
@@ -99701,10 +102382,12 @@ zzubayr
 ونضيجه
 ونطرد
 ونطعم
+ونطعمهم
 ونطهرها
 ونطوف
 ونطوي
 ونظر
+ونظرا
 ونظرت
 ونظرنا
 ونظره
@@ -99713,6 +102396,7 @@ zzubayr
 ونعبد
 ونعت
 ونعتت
+ونعدها
 ونعزل
 ونعله
 ونعلي
@@ -99726,6 +102410,7 @@ zzubayr
 ونعود
 ونعوذ
 ونعيم
+ونعيما
 ونعيمه
 ونعيمها
 ونعين
@@ -99748,6 +102433,7 @@ zzubayr
 ونفسك
 ونفسه
 ونفسها
+ونفسي
 ونفشي
 ونفض
 ونفضته
@@ -99757,6 +102443,7 @@ zzubayr
 ونفعل
 ونفعه
 ونفقاتك
+ونفقتك
 ونفقه
 ونفل
 ونفلنا
@@ -99778,6 +102465,7 @@ zzubayr
 ونقشه
 ونقص
 ونقصان
+ونقني
 ونقه
 ونقوا
 ونقوم
@@ -99800,6 +102488,7 @@ zzubayr
 ونكفي
 ونكلنا
 ونكلني
+ونكيل
 ونلبس
 ونلت
 ونلطخه
@@ -99823,6 +102512,7 @@ zzubayr
 ونهاهم
 ونهب
 ونهتني
+ونهتهم
 ونهر
 ونهرا
 ونهران
@@ -99867,6 +102557,7 @@ zzubayr
 وها
 وهاب
 وهات
+وهاتين
 وهاجت
 وهاجر
 وهاجرت
@@ -99878,6 +102569,7 @@ zzubayr
 وهام
 وهامه
 وهان
+وهاهنا
 وهاں
 وهب
 وهبات
@@ -99899,11 +102591,13 @@ zzubayr
 وهجرتنا
 وهجره
 وهداه
+وهدايتك
 وهدبه
 وهدموا
 وهدنه
 وهدي
 وهديا
+وهديته
 وهديه
 وهذا
 وهذاك
@@ -99911,6 +102605,7 @@ zzubayr
 وهذبوا
 وهذه
 وهذين
+وهرام
 وهرب
 وهربوا
 وهرقل
@@ -100013,6 +102708,7 @@ zzubayr
 ووجلت
 ووجه
 ووجهت
+ووجهك
 ووجهه
 ووجهها
 ووجهوا
@@ -100047,6 +102743,7 @@ zzubayr
 ووصف
 ووصفت
 ووصفوا
+ووصل
 ووصيته
 ووصينا
 ووضا
@@ -100184,7 +102881,9 @@ zzubayr
 ويباعدني
 ويبايع
 ويبتاعونها
+ويبتلي
 ويبتليك
+ويبدا
 ويبذو
 ويبرا
 ويبرز
@@ -100198,6 +102897,7 @@ zzubayr
 ويبطئ
 ويبطش
 ويبعث
+ويبغضها
 ويبغضونكم
 ويبقي
 ويبكي
@@ -100262,6 +102962,7 @@ zzubayr
 ويتقدم
 ويتقفرون
 ويتقي
+ويتكاذبان
 ويتكلم
 ويتكلمون
 ويتلذذون
@@ -100308,6 +103009,7 @@ zzubayr
 ويجعل
 ويجعلها
 ويجعلون
+ويجل
 ويجلد
 ويجلدون
 ويجلس
@@ -100351,6 +103053,7 @@ zzubayr
 ويحذي
 ويحذين
 ويحرض
+ويحرك
 ويحرم
 ويحرمان
 ويحرمه
@@ -100361,6 +103064,7 @@ zzubayr
 ويحصر
 ويحصي
 ويحضر
+ويحضره
 ويحط
 ويحطمنا
 ويحفظ
@@ -100399,6 +103103,7 @@ zzubayr
 ويخبركم
 ويخبرني
 ويخبره
+ويخبرهم
 ويختاره
 ويختضب
 ويختلفوا
@@ -100418,12 +103123,14 @@ zzubayr
 ويخلل
 ويخلوا
 ويخلون
+ويخلوها
 ويخلي
 ويخمر
 ويخنقونها
 ويخون
 ويخونون
 ويخونونني
+ويخيط
 ويخيفونه
 ويد
 ويدال
@@ -100432,6 +103139,7 @@ zzubayr
 ويداوي
 ويداوين
 ويداويه
+ويدبر
 ويدخل
 ويدخلكم
 ويدخلنا
@@ -100469,6 +103177,7 @@ zzubayr
 ويذكرنا
 ويذكره
 ويذكرهن
+ويذكرون
 ويذكرونك
 ويذكروني
 ويذل
@@ -100494,6 +103203,7 @@ zzubayr
 ويرحبون
 ويرحم
 ويرحمه
+ويرحمهن
 ويرخي
 ويرد
 ويرددها
@@ -100502,6 +103212,7 @@ zzubayr
 ويرده
 ويردون
 ويردونها
+ويرزقها
 ويرزقهم
 ويرسل
 ويرش
@@ -100516,6 +103227,7 @@ zzubayr
 ويرفعها
 ويرفعهما
 ويرفعوا
+ويرقع
 ويرقي
 ويركب
 ويركع
@@ -100571,6 +103283,7 @@ zzubayr
 ويستجيرونك
 ويستحب
 ويستحبون
+ويستحد
 ويستحق
 ويستحيي
 ويستخبركم
@@ -100619,6 +103332,7 @@ zzubayr
 ويسعي
 ويسقط
 ويسقطان
+ويسقون
 ويسقي
 ويسقين
 ويسقيني
@@ -100661,6 +103375,7 @@ zzubayr
 ويشكو
 ويشمتن
 ويشمته
+ويشمه
 ويشهد
 ويشهدن
 ويشهده
@@ -100702,6 +103417,7 @@ zzubayr
 ويصيبهم
 ويصيح
 ويصير
+ويضاعف
 ويضحكون
 ويضر
 ويضرب
@@ -100726,6 +103442,7 @@ zzubayr
 ويطعم
 ويطعما
 ويطعمون
+ويطفئها
 ويطلب
 ويطلبه
 ويطهركم
@@ -100775,6 +103492,7 @@ zzubayr
 ويعصبوه
 ويعصر
 ويعصونني
+ويعصي
 ويعطف
 ويعطوها
 ويعطي
@@ -100814,6 +103532,7 @@ zzubayr
 ويغربان
 ويغرر
 ويغرف
+ويغرم
 ويغسل
 ويغسلوها
 ويغضب
@@ -100826,6 +103545,7 @@ zzubayr
 ويفت
 ويفتتح
 ويفتح
+ويفتحوا
 ويفتخ
 ويفتدي
 ويفدي
@@ -100887,6 +103607,7 @@ zzubayr
 ويقلن
 ويقلون
 ويقنت
+ويقهره
 ويقول
 ويقولان
 ويقولها
@@ -100911,11 +103632,13 @@ zzubayr
 ويكبرونك
 ويكبو
 ويكتب
+ويكتبون
 ويكتسي
 ويكثر
 ويكدحون
 ويكذب
 ويكذبه
+ويكذبون
 ويكره
 ويكرهون
 ويكسر
@@ -100929,6 +103652,7 @@ zzubayr
 ويكفوهم
 ويكفي
 ويكفيكم
+ويكفيهن
 ويكملها
 ويكنني
 ويكني
@@ -100943,6 +103667,7 @@ zzubayr
 ويلتمس
 ويلتمسان
 ويلجمهم
+ويلجني
 ويلحق
 ويلحقني
 ويلد
@@ -101016,6 +103741,8 @@ zzubayr
 وينتقص
 وينتهك
 وينتهون
+وينثر
+وينجدوا
 وينجنا
 وينحاز
 وينحدر
@@ -101027,12 +103754,14 @@ zzubayr
 وينزل
 وينزلوها
 وينسا
+وينسي
 وينشدون
 وينشرها
 وينصب
 وينصبني
 وينصت
 وينصح
+وينصحه
 وينصرانه
 وينصرف
 وينصرفون
@@ -101091,6 +103820,7 @@ zzubayr
 ويهودي
 ويهوديه
 ويهوي
+ويهيئونه
 ويواريه
 ويواصل
 ويوتر
@@ -101170,6 +103900,7 @@ zzubayr
 يؤخرون
 يؤد
 يؤدب
+يؤدبهم
 يؤدم
 يؤدون
 يؤدونه
@@ -101214,6 +103945,7 @@ zzubayr
 يؤنبوني
 يؤوب
 يؤووه
+يؤويهن
 يؤيد
 يؤيدك
 يئدها
@@ -101374,6 +104106,7 @@ zzubayr
 يالم
 يالو
 يالون
+يالوه
 ياليد
 ياليل
 يامجھ
@@ -101397,6 +104130,7 @@ zzubayr
 يامن
 يامومن
 يامي
+يامين
 يان
 يانف
 يانكيل
@@ -101466,14 +104200,20 @@ zzubayr
 يبتلي
 يبتليهم
 يبتها
+يبث
+يبثهم
 يبثهن
 يبخسون
+يبخل
 يبخلنا
 يبخلون
 يبخلوني
 يبد
 يبدئ
 يبدا
+يبداك
+يبداونك
+يبدر
 يبدل
 يبدله
 يبدلها
@@ -101542,6 +104282,7 @@ zzubayr
 يبعر
 يبعه
 يبعها
+يبغ
 يبغض
 يبغضك
 يبغضني
@@ -101564,6 +104305,7 @@ zzubayr
 يبل
 يبلغ
 يبلغا
+يبلغن
 يبلغنا
 يبلغني
 يبلغه
@@ -101610,6 +104352,7 @@ zzubayr
 يبچنا
 يبچي
 يت
+يتاب
 يتابع
 يتابعاه
 يتابعه
@@ -101617,6 +104360,7 @@ zzubayr
 يتاجلونه
 يتاخر
 يتاخرون
+يتاخوني
 يتاذي
 يتالفهم
 يتالي
@@ -101626,6 +104370,7 @@ zzubayr
 يتاول
 يتاولون
 يتب
+يتبادحون
 يتباعد
 يتباهون
 يتباهي
@@ -101793,6 +104538,7 @@ zzubayr
 يتزودون
 يتسائلون
 يتسار
+يتساقط
 يتساقطون
 يتسالون
 يتسحر
@@ -101809,8 +104555,10 @@ zzubayr
 يتشبه
 يتشبهون
 يتشحط
+يتشدد
 يتشهد
 يتصابها
+يتصارمان
 يتصبر
 يتصدع
 يتصدعا
@@ -101840,6 +104588,7 @@ zzubayr
 يتطير
 يتطيرون
 يتظاهر
+يتظني
 يتعادون
 يتعاطسون
 يتعاطفون
@@ -101867,8 +104616,10 @@ zzubayr
 يتعلمه
 يتعلمها
 يتعلمون
+يتعلمونها
 يتعلي
 يتعمد
+يتعمق
 يتعودوا
 يتعوذ
 يتعوذوا
@@ -101878,6 +104629,7 @@ zzubayr
 يتغدي
 يتغشاه
 يتغمدني
+يتغمس
 يتغن
 يتغني
 يتغوطون
@@ -101915,6 +104667,7 @@ zzubayr
 يتقلب
 يتقلع
 يتقمعن
+يتقوا
 يتقول
 يتقون
 يتقوي
@@ -102008,6 +104761,7 @@ zzubayr
 يتنكر
 يته
 يتها
+يتهاتران
 يتهادي
 يتهادين
 يتهارجون
@@ -102047,6 +104801,7 @@ zzubayr
 يتوفاهن
 يتوفون
 يتوفي
+يتوق
 يتوقد
 يتوقص
 يتوكا
@@ -102063,6 +104818,7 @@ zzubayr
 يتيمته
 يتيمتي
 يتيمك
+يتيمكم
 يتيمم
 يتيمموا
 يتيمه
@@ -102112,6 +104868,7 @@ zzubayr
 يجامعوهن
 يجانئ
 يجاهد
+يجاهده
 يجاهدوا
 يجاهدونك
 يجاور
@@ -102219,6 +104976,7 @@ zzubayr
 يجلسكن
 يجلسني
 يجلسه
+يجلسها
 يجلسون
 يجلل
 يجللها
@@ -102245,6 +105003,7 @@ zzubayr
 يجهز
 يجهزها
 يجهل
+يجوبها
 يجود
 يجوز
 يجوع
@@ -102313,6 +105072,7 @@ zzubayr
 يحتال
 يحتبس
 يحتبسها
+يحتبسوا
 يحتبي
 يحتثي
 يحتج
@@ -102406,6 +105166,7 @@ zzubayr
 يحرسونه
 يحرسونها
 يحرسونهم
+يحرش
 يحرفون
 يحرق
 يحرك
@@ -102488,6 +105249,7 @@ zzubayr
 يحفظون
 يحفظونه
 يحفلها
+يحقد
 يحقر
 يحقرن
 يحقره
@@ -102525,6 +105287,7 @@ zzubayr
 يحمده
 يحمدوا
 يحمدونك
+يحمدي
 يحمر
 يحمل
 يحملك
@@ -102535,6 +105298,7 @@ zzubayr
 يحمله
 يحملها
 يحملهما
+يحملون
 يحملونه
 يحملوهم
 يحملوهما
@@ -102622,15 +105386,18 @@ zzubayr
 يخترف
 يختزلونا
 يختص
+يختصر
 يختصم
 يختصمان
 يختصمون
 يختضب
+يختطمه
 يختل
 يختلجن
 يختلس
 يختلسه
 يختلط
+يختلطوا
 يختلف
 يختلفا
 يختلفان
@@ -102686,6 +105453,7 @@ zzubayr
 يخشي
 يخص
 يخصص
+يخصف
 يخصفها
 يخصني
 يخصه
@@ -102787,6 +105555,7 @@ zzubayr
 يدخرها
 يدخروا
 يدخل
+يدخلا
 يدخلان
 يدخلاه
 يدخلك
@@ -102802,6 +105571,7 @@ zzubayr
 يدخلونها
 يدخلوه
 يدخلوها
+يدخن
 يدر
 يدرس
 يدرسها
@@ -102823,6 +105593,7 @@ zzubayr
 يدريه
 يدس
 يدع
+يدعا
 يدعني
 يدعه
 يدعها
@@ -102830,6 +105601,7 @@ zzubayr
 يدعهن
 يدعو
 يدعوا
+يدعوان
 يدعوك
 يدعون
 يدعونا
@@ -102886,6 +105658,7 @@ zzubayr
 يدوم
 يدي
 يديتين
+يديران
 يديره
 يديرون
 يديك
@@ -102909,6 +105682,7 @@ zzubayr
 يذرعنها
 يذرعونها
 يذرن
+يذره
 يذرها
 يذرون
 يذكر
@@ -102979,6 +105753,7 @@ zzubayr
 يرتاب
 يرتاد
 يرتبطون
+يرتج
 يرتجز
 يرتجزون
 يرتجع
@@ -103069,6 +105844,7 @@ zzubayr
 يرزقنا
 يرزقني
 يرزقه
+يرزقها
 يرزقهم
 يرزقون
 يرسف
@@ -103159,6 +105935,7 @@ zzubayr
 يرمونها
 يرمونهم
 يرمي
+يرميان
 يرمينا
 يرميه
 يرميها
@@ -103198,11 +105975,13 @@ zzubayr
 يريدان
 يريدني
 يريده
+يريدها
 يريدون
 يريدونني
 يريدوني
 يريسين
 يريسيين
+يريك
 يريكم
 يريكموهما
 يريم
@@ -103223,6 +106002,7 @@ zzubayr
 يزبد
 يزجر
 يزجرا
+يزجران
 يزحزح
 يزحفون
 يزد
@@ -103232,6 +106012,7 @@ zzubayr
 يزدري
 يزدلفن
 يزدن
+يزدني
 يزده
 يزرران
 يزرع
@@ -103256,6 +106037,7 @@ zzubayr
 يزن
 يزنون
 يزني
+يزنيان
 يزنين
 يزهدها
 يزهدوا
@@ -103301,6 +106083,7 @@ zzubayr
 يسافرون
 يساق
 يساقوا
+يساقون
 يساقي
 يسال
 يسالانه
@@ -103348,6 +106131,7 @@ zzubayr
 يسبقونا
 يسبقوني
 يسبقوه
+يسبني
 يسبه
 يسبون
 يسبونه
@@ -103444,6 +106228,8 @@ zzubayr
 يستره
 يسترها
 يستريح
+يستسب
+يستسخر
 يستسع
 يستسعي
 يستسقطان
@@ -103479,10 +106265,12 @@ zzubayr
 يستعجل
 يستعدوا
 يستعدي
+يستعديه
 يستعذب
 يستعط
 يستعف
 يستعفف
+يستعقب
 يستعلن
 يستعمل
 يستعمله
@@ -103589,6 +106377,7 @@ zzubayr
 يسحر
 يسخب
 يسخر
+يسخرن
 يسخرها
 يسخط
 يسخطك
@@ -103625,6 +106414,7 @@ zzubayr
 يسرون
 يسري
 يسرين
+يسطو
 يسع
 يسعط
 يسعك
@@ -103709,6 +106499,7 @@ zzubayr
 يسنده
 يسندوه
 يسنه
+يسنو
 يسهل
 يسهم
 يسهو
@@ -103767,6 +106558,7 @@ zzubayr
 يشبهه
 يشبهها
 يشبهون
+يشبهونها
 يشتد
 يشتددن
 يشتر
@@ -103892,12 +106684,15 @@ zzubayr
 يشيب
 يشير
 يشيرون
+يشيع
 يصاب
 يصابوا
 يصاح
 يصاد
 يصادف
 يصادفها
+يصارم
+يصافح
 يصافحكم
 يصالحا
 يصام
@@ -103934,6 +106729,7 @@ zzubayr
 يصدقه
 يصدقها
 يصدقهم
+يصدقوه
 يصدنكم
 يصدنهم
 يصدني
@@ -103953,6 +106749,7 @@ zzubayr
 يصرفون
 يصرم
 يصروا
+يصرون
 يصريني
 يصطاد
 يصطد
@@ -103982,9 +106779,11 @@ zzubayr
 يصلحني
 يصلحه
 يصلحها
+يصلحوا
 يصلحون
 يصلني
 يصله
+يصلها
 يصلوا
 يصلون
 يصلونها
@@ -104045,6 +106844,7 @@ zzubayr
 يصيره
 يصيرون
 يضاجعها
+يضاحكه
 يضارع
 يضاعف
 يضاعفها
@@ -104062,6 +106862,7 @@ zzubayr
 يضرب
 يضربان
 يضربن
+يضربنه
 يضربني
 يضربه
 يضربها
@@ -104106,6 +106907,7 @@ zzubayr
 يضمر
 يضمن
 يضمنه
+يضمه
 يضمهما
 يضور
 يضي
@@ -104169,6 +106971,7 @@ zzubayr
 يطعنه
 يطعنها
 يطعنون
+يطغي
 يطف
 يطفئ
 يطفئون
@@ -104261,6 +107064,7 @@ zzubayr
 يعار
 يعارضني
 يعارضه
+يعاشر
 يعافيك
 يعافيني
 يعافيهم
@@ -104269,6 +107073,8 @@ zzubayr
 يعاقبها
 يعاقبوهم
 يعالج
+يعاملهم
+يعاملون
 يعانقها
 يعاهدوه
 يعاود
@@ -104291,6 +107097,7 @@ zzubayr
 يعتد
 يعتدل
 يعتدون
+يعتدي
 يعتذرون
 يعتر
 يعترض
@@ -104324,6 +107131,7 @@ zzubayr
 يعجز
 يعجزن
 يعجل
+يعجلان
 يعجلك
 يعجلن
 يعجله
@@ -104332,6 +107140,7 @@ zzubayr
 يعددها
 يعدكم
 يعدل
+يعدلن
 يعدلني
 يعدلوا
 يعدلون
@@ -104339,6 +107148,7 @@ zzubayr
 يعدمك
 يعده
 يعدها
+يعدهن
 يعدو
 يعدون
 يعدونه
@@ -104448,12 +107258,14 @@ zzubayr
 يعطيها
 يعطيهم
 يعظ
+يعظكم
 يعظم
 يعظمه
 يعظمون
 يعظمونه
 يعظه
 يعظهم
+يعف
 يعفر
 يعفه
 يعفهم
@@ -104520,6 +107332,7 @@ zzubayr
 يعن
 يعنف
 يعنق
+يعنك
 يعنه
 يعنهم
 يعنون
@@ -104547,6 +107360,7 @@ zzubayr
 يعيبه
 يعيبوا
 يعيبونا
+يعيثان
 يعيد
 يعيدني
 يعيدها
@@ -104574,6 +107388,8 @@ zzubayr
 يغبطه
 يغبطهم
 يغبن
+يغتاب
+يغتابون
 يغتالونه
 يغتر
 يغترن
@@ -104584,6 +107400,7 @@ zzubayr
 يغتسلوا
 يغتسلون
 يغتصب
+يغتلم
 يغثنا
 يغدر
 يغدرون
@@ -104602,6 +107419,7 @@ zzubayr
 يغرزها
 يغرس
 يغرسه
+يغرسها
 يغرغر
 يغرف
 يغرم
@@ -104689,6 +107507,7 @@ zzubayr
 يغنيني
 يغنيه
 يغنيها
+يغنيهم
 يغوث
 يغيب
 يغيبوا
@@ -104780,6 +107599,7 @@ zzubayr
 يفرحون
 يفرد
 يفرش
+يفرشه
 يفرض
 يفرضه
 يفرضوا
@@ -104812,6 +107632,7 @@ zzubayr
 يفض
 يفضحه
 يفضل
+يفضلان
 يفضلوننا
 يفضي
 يفضين
@@ -104847,6 +107668,7 @@ zzubayr
 يفلته
 يفلح
 يفلس
+يفلي
 يفن
 يفني
 يفهم
@@ -104964,6 +107786,7 @@ zzubayr
 يقرؤه
 يقرؤها
 يقرؤهن
+يقرؤون
 يقرئ
 يقرئان
 يقرئاننا
@@ -105120,9 +107943,11 @@ zzubayr
 يقيك
 يقيل
 يقيله
+يقيلون
 يقيم
 يقيمك
 يقيمن
+يقيمهم
 يقيموا
 يقيمون
 يقيمونه
@@ -105140,6 +107965,7 @@ zzubayr
 يك
 يكا
 يكائيل
+يكابده
 يكابرهما
 يكاتب
 يكاتباه
@@ -105192,6 +108018,7 @@ zzubayr
 يكدم
 يكدن
 يكذب
+يكذبك
 يكذبني
 يكذبه
 يكذبون
@@ -105261,6 +108088,7 @@ zzubayr
 يكفيه
 يكل
 يكلؤنا
+يكلؤه
 يكلف
 يكلفه
 يكلفوا
@@ -105350,6 +108178,7 @@ zzubayr
 يلث
 يلج
 يلجمه
+يلجني
 يلحد
 يلحظ
 يلحق
@@ -105378,6 +108207,7 @@ zzubayr
 يلعق
 يلعقها
 يلعن
+يلعنه
 يلعنهم
 يلعنوا
 يلعنون
@@ -105420,10 +108250,14 @@ zzubayr
 يلهمنيه
 يلهمون
 يلهو
+يلهون
+يلهيهن
+يلوا
 يلوذون
 يلوط
 يلوك
 يلوم
+يلومك
 يلومن
 يلون
 يلونه
@@ -105459,8 +108293,11 @@ zzubayr
 يمتشط
 يمتلئ
 يمتنع
+يمتها
+يمتهن
 يمثل
 يمجد
+يمجدوا
 يمجسانه
 يمحاها
 يمحق
@@ -105601,6 +108438,7 @@ zzubayr
 ينازعنك
 ينازعني
 ينازعه
+يناشدان
 يناشدانها
 يناشده
 يناشدها
@@ -105610,6 +108448,7 @@ zzubayr
 ينافح
 يناق
 يناقش
+يناقضوهم
 يناقله
 يناكحوهم
 ينال
@@ -105634,6 +108473,7 @@ zzubayr
 ينبذا
 ينبذوا
 ينبذون
+ينبسط
 ينبش
 ينبض
 ينبع
@@ -105645,6 +108485,7 @@ zzubayr
 ينتاب
 ينتابوا
 ينتابون
+ينتابوني
 ينتبذ
 ينتبذوا
 ينتبذون
@@ -105659,6 +108500,7 @@ zzubayr
 ينتضل
 ينتضلون
 ينتظر
+ينتظرني
 ينتظرها
 ينتظرون
 ينتظرونك
@@ -105666,6 +108508,7 @@ zzubayr
 ينتعل
 ينتعلون
 ينتف
+ينتفض
 ينتفع
 ينتفعوا
 ينتفعون
@@ -105691,6 +108534,7 @@ zzubayr
 ينثرونه
 ينثني
 ينج
+ينجز
 ينجزكموه
 ينجس
 ينجسه
@@ -105746,6 +108590,7 @@ zzubayr
 ينسا
 ينساه
 ينساها
+ينساهن
 ينسب
 ينسح
 ينسخ
@@ -105763,6 +108608,7 @@ zzubayr
 ينشب
 ينشد
 ينشدنك
+ينشدني
 ينشدها
 ينشر
 ينشره
@@ -105781,6 +108627,7 @@ zzubayr
 ينصرف
 ينصرفوا
 ينصرفون
+ينصره
 ينصروا
 ينصرون
 ينض
@@ -105824,6 +108671,7 @@ zzubayr
 ينفرون
 ينفسح
 ينفض
+ينفضن
 ينفضه
 ينفضهن
 ينفضوا
@@ -105983,12 +108831,14 @@ zzubayr
 يهدون
 يهدي
 يهديان
+يهديك
 يهديكم
 يهدين
 يهديني
 يهديه
 يهديها
 يهديهم
+يهذب
 يهراق
 يهرق
 يهرم
@@ -106004,6 +108854,7 @@ zzubayr
 يهل
 يهلك
 يهلكا
+يهلكان
 يهلكنا
 يهلكني
 يهلكه
@@ -106085,6 +108936,7 @@ zzubayr
 يوثقه
 يوثقوه
 يوجب
+يوجبه
 يوجبها
 يوجد
 يوجز
@@ -106109,6 +108961,7 @@ zzubayr
 يورد
 يوردن
 يوروا
+يوزع
 يوزن
 يوسع
 يوسعها
@@ -106116,6 +108969,7 @@ zzubayr
 يوسف
 يوشع
 يوشك
+يوشونها
 يوص
 يوصف
 يوصل
@@ -106129,6 +108983,7 @@ zzubayr
 يوطا
 يوطان
 يوطن
+يوطونني
 يوعدون
 يوعك
 يوفق
@@ -106352,6 +109207,7 @@ zzubayr
 ٹھكانوں
 ٹھكاني
 ٹھكرا
+ٹھكرائي
 ٹھكراديں
 ٹھن
 ٹھني
@@ -106511,6 +109367,7 @@ zzubayr
 پاليتا
 پاليں
 پامال
+پامالي
 پامردي
 پانا
 پانسه
@@ -106760,6 +109617,7 @@ zzubayr
 پسندياں
 پسنديده
 پسنديدگي
+پسو
 پسيج
 پسينه
 پسيني
@@ -106808,6 +109666,7 @@ zzubayr
 پكڑايا
 پكڑتا
 پكڑتي
+پكڑتيں
 پكڑكر
 پكڑلواور
 پكڑلي
@@ -106878,6 +109737,7 @@ zzubayr
 پنتاليسواں
 پنتيس
 پنج
+پنجروں
 پنجه
 پنجي
 پند
@@ -106941,6 +109801,7 @@ zzubayr
 پهنانني
 پهناني
 پهناو
+پهناوا
 پهناووں
 پهناوي
 پهناوں
@@ -107062,6 +109923,7 @@ zzubayr
 پونچھتي
 پونچھنا
 پونچھني
+پونچھو
 پونچھي
 پوٹ
 پوٹا
@@ -107073,6 +109935,7 @@ zzubayr
 پوچھاگيا
 پوچھتا
 پوچھتي
+پوچھتيں
 پوچھنا
 پوچھناي
 پوچھني
@@ -107185,6 +110048,7 @@ zzubayr
 پيماني
 پينا
 پينتاليس
+پينترا
 پينتيس
 پينسٹھ
 پيني
@@ -107456,6 +110320,7 @@ zzubayr
 پھلانگ
 پھلانگتا
 پھلانگتي
+پھلانگنا
 پھلانگي
 پھلتا
 پھلكا
@@ -107466,6 +110331,7 @@ zzubayr
 پھن
 پھندا
 پھندوں
+پھندي
 پھنس
 پھنسا
 پھنسني
@@ -107509,6 +110375,7 @@ zzubayr
 پھوڑا
 پھوڑتا
 پھوڑتاهي
+پھوڑتي
 پھوڑدو
 پھوڑدي
 پھوڑديں
@@ -107568,6 +110435,7 @@ zzubayr
 پھينكيگا
 پھينكيں
 پھيپڑوں
+پھيپھڑي
 پھٹ
 پھٹا
 پھٹتا
@@ -107620,6 +110488,7 @@ zzubayr
 چاقو
 چاك
 چاكر
+چاكوں
 چال
 چالاك
 چالاكي
@@ -107745,6 +110614,7 @@ zzubayr
 چشمي
 چغل
 چغلي
+چغلياں
 چغه
 چقفي
 چقماق
@@ -107835,6 +110705,7 @@ zzubayr
 چمكيں
 چمٹ
 چمٹا
+چمٹاني
 چمٹتا
 چمٹتااور
 چمٹتي
@@ -107912,6 +110783,7 @@ zzubayr
 چوسني
 چوسي
 چوغه
+چوغي
 چوك
 چوكتا
 چوكتي
@@ -108342,6 +111214,7 @@ zzubayr
 ڈبوئي
 ڈبوديتي
 ڈبونا
+ڈبوني
 ڈبويا
 ڈبوچا
 ڈبوچتا
@@ -108375,6 +111248,7 @@ zzubayr
 ڈرني
 ڈرهي
 ڈرو
+ڈروں
 ڈري
 ڈريئي
 ڈريں
@@ -108411,6 +111285,7 @@ zzubayr
 ڈورياں
 ڈول
 ڈولوں
+ڈولي
 ڈي
 ڈيره
 ڈيروں
@@ -108418,6 +111293,7 @@ zzubayr
 ڈيل
 ڈيوٹي
 ڈيوٹياں
+ڈيوڑھي
 ڈيڑھ
 ڈٹ
 ڈٹا
@@ -108565,6 +111441,7 @@ zzubayr
 گانه
 گاني
 گانٹھ
+گانٹھتي
 گانٹھني
 گاه
 گاهكوں
@@ -108641,6 +111518,7 @@ zzubayr
 گرجائي
 گرجاتي
 گرجتي
+گرجوں
 گرجي
 گرد
 گردا
@@ -108812,6 +111690,7 @@ zzubayr
 گنوائي
 گنوائيں
 گنوار
+گنوايا
 گني
 گنيں
 گنڈا
@@ -108833,6 +111712,7 @@ zzubayr
 گهنائي
 گهناتي
 گهنايا
+گهواري
 گهيوں
 گو
 گوئي
@@ -109008,6 +111888,7 @@ zzubayr
 گھبرانا
 گھبراني
 گھبراهٹ
+گھبراهٹوں
 گھبراو
 گھبرايا
 گھر

@@ -2,7 +2,7 @@
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261221b",HSS_IXMB=49,HSS_MODMB=165,HSS_KWMMB=7;
+const HSS_V="20261230a",HSS_IXMB=51,HSS_MODMB=165,HSS_KWMMB=7;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
   p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json"],pack:F=>({chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
@@ -34,7 +34,7 @@ const hssLinkHTML=()=>`<a class="qcont hsslink" href="#hadith-search">${icn("sea
 function hssHTML(){return `<div class="panel hss" id="hssD">
   <textarea id="hssQ" rows="2" dir="auto" maxlength="600" placeholder="Smiling at your brother is charity" aria-label="What do you remember of the hadith?">${escH(HSS.text)}</textarea>
   <p class="small" id="hssRu" aria-live="polite" style="margin:0 0 6px"></p>
-    <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).filter(k=>!HB_OWN[k]).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo" class="lkgo">${icn("search",18)} Search</button></div></div>
+    <div class="row2"><select id="hssB" aria-label="Search in"><option value="">All books</option>${Object.keys(HBOOKS).map(k=>`<option value="${k}"${k===HSS.only?" selected":""}>${escH(HB_LABEL[k])}</option>`).join("")}</select><button id="hssGo" class="lkgo">${icn("search",18)} Search</button></div></div>
   ${srTry(HSS,["muskurana sadqa hai","actions are by intentions"])}
   <div class="lkbox"><label class="lkfld"><span>Bukhārī and Muslim first<small>When the same hadith is in several books: then Abū Dāwūd and at-Tirmidhī when graded ṣaḥīḥ</small></span><input type="checkbox" id="hssBooks"${HSS.books?" checked":""}></label><label class="lkfld"><span>Ignore narrator names<small>Count only words of the hadith itself. Being tested; downloads ${HSS_KWMMB} MB once</small></span><input type="checkbox" id="hssStrict"${HSS.strict?" checked":""}></label></div><div id="hssHB">${srHistHTML(HSS)}</div>
   <p class="small" id="hssSt" role="status" aria-live="polite">${HSS.res?"":hssNote()}</p>
@@ -82,7 +82,7 @@ function hssMatch(r,lz,miss=HSS.miss,noun="hadith"){if(r.s==null)return "";let [
 async function hssCard(r,pre){const sec=hSecOf(r.b,r.n),lk=`<a href="#hadith-${r.b}-${r.n}">open in its chapter</a>`;
   try{if(!sec)throw 0;const [ar,en,ur]=await hSection(r.b,sec[0]),h=ar.hadiths.find(x=>+x.hadithnumber===+r.n);if(!h)throw 0;
     const t={en:en.hadiths.find(x=>+x.hadithnumber===+r.n),ur:ur&&ur.hadiths.find(x=>+x.hadithnumber===+r.n)};
-    const lz=hssLafz(HSS.qq||HSS.text,[h.text,t.en&&t.en.text,t.ur&&t.ur.text]);
+    const lz=hssLafz(HSS.qq||HSS.text,[h.text,t.en&&t.en.text,t.ur&&t.ur.text,...(h.ai||[]).slice(0,2)]);
     const mt=hssMatch(r,lz);return {ok:1,lz,p:r._p,html:`<p class="small hssk">${pre}${escH(HB_LABEL[r.b])} · ${escH(hLabel(r.b,r.n,h.arabicnumber))} · ${lk}${mt}</p>`+hCard(r.b,h,t)}}
   catch(e){return {ok:0,html:`<p class="small hssk">${pre}${escH(hLabel(r.b,r.n))} — ${navigator.onLine?"couldn’t load it, try again":"not saved on this phone"}. ${lk}${hssMatch(r)}</p>`}}}
 /* the same hadith found in other books / chains: listed, and each opens as its own full card with its own grading
