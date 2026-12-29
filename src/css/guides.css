@@ -18,6 +18,6 @@
 .ptt{display:block;color:var(--ink)}
 /* the story of a chapter; its small numbers open the points */
 .gdst{margin:0 4px 12px}.gdst p{margin:0 0 14px;font-size:17px;line-height:1.6;color:var(--ink)}
-.gdsn{display:inline-block;min-width:22px;margin:0 1px 0 3px;padding:0 5px;border-radius:9px;background:var(--tint);font-size:12px;line-height:20px;text-align:center;text-decoration:none;vertical-align:2px}
-.gdnx{display:block;margin:0 4px 18px;font-weight:600;text-decoration:none}
+.gdsw{white-space:nowrap}.gdsn{display:inline-block;min-width:22px;margin:0 1px 0 3px;padding:0 5px;border-radius:9px;background:var(--tint);color:var(--acc);font-size:12px;line-height:20px;text-align:center;text-decoration:none;vertical-align:2px}
+.gdnx{display:block;margin:0 4px 18px;font-weight:600;color:var(--acc);text-decoration:none}
 .gdnum{list-style:decimal}

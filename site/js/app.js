@@ -2738,7 +2738,7 @@ const PIL=[{"id":"shahadah","n":"1","t":"Shahādah — the testimony of faith","
 /* [[words|guide/section]] = a place in the guides, [[words|https://…]] = the page of the scholar whose ruling it is */
 const pilTx=x=>escH(x).replace(/\[\[([^|\]]+)\|(https:[^\]\s]+)\]\]/g,(m,t,u)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`).replace(/\[\[([^|\]]+)\|([a-z0-9]+\/[a-z0-9]+)\]\]/g,(m,t,h)=>`<a class="seclink" href="#dua-s-${h}">${t}</a>`);
 /* p.story = the chapter told in one go, above its points (owner, 2026-12-29). {{title of a point}} in it = a small number: that point, where the source stands. h = the chapter's address */
-const pilStory=(p,h)=>p.story?`<div class="gdst">${p.story.map(x=>`<p>${pilTx(x).replace(/ ?\{\{(.+?)\}\}/g,(m,t)=>{const i=p.titles.map(escH).indexOf(t)+1;return i?`<a class="gdsn" href="${h}/${i}" aria-label="Point ${i}: ${t}">${i}</a>`:""})}</p>`).join("")}</div>`:"";
+const pilStory=(p,h)=>p.story?`<div class="gdst">${p.story.map(x=>`<p>${pilTx(x).replace(/([^\s<>]*) ?\{\{(.+?)\}\}([.,;:]?)/g,(m,w,t,e)=>{const i=p.titles.map(escH).indexOf(t)+1;return i?`<span class="gdsw">${w}<a class="gdsn" href="${h}/${i}" aria-label="Point ${i}: ${t}">${i}</a>${e}</span>`:w+e})}</p>`).join("")}</div>`:"";
 const pilCards=(L,h)=>L.map(p=>`<details class="panel pil" id="pil-${p.id}"><summary><span class="dn">${p.n}</span><span><b>${escH(p.t)}</b></span></summary>
      <div class="pilbody"><p class="pilwhat">${escH(p.what)}</p>${pilStory(p,h+"/"+p.id)}
      ${p.steps&&p.steps.length?`<h3>Step by step</h3><ol class="pilsteps">${p.steps.map(x=>`<li>${pilTx(x)}</li>`).join("")}</ol>`:""}
