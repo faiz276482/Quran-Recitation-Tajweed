@@ -19,7 +19,7 @@ dec=json.JSONDecoder()
 def jconst(key):
     a=s.index(key)+len(key);return dec.raw_decode(s,a)[0]
 G={'prayers':jconst('const PRAYERS='),'hajjguide':jconst('const HAJJ='),'ramguide':jconst('const RAMADAN='),'give':jconst(',GIVE='),'bidah':jconst('const BIDAH='),'shirk':jconst('const SHIRK=')}
-G.update({x['id']:x for n in ('FAMILY','FAITH') for x in jconst(f'const {n}=')})
+G.update({x['id']:x for n in ('FAMILY','FAITH','SEERAH','MEDICINE') for x in jconst(f'const {n}=')})
 G['pillars']=dict(t="Pillars of Islam",intro="Islam is built on five pillars (al-Bukhārī 8, Muslim 16): the Shahādah, the prayer, zakāh, fasting Ramaḍān and Ḥajj — what each is, its key rulings and its evidence.",secs=jconst('const PIL='),top=["pe_jibril"])
 SURAHS=json.loads(re.search(r'<script type="application/json" id="surahs">(.*?)</script>',s,re.S).group(1))
 def card(k):
@@ -37,6 +37,7 @@ def guide_html(Gd):
     h=''.join(card(k) for k in Gd.get('top',[]))
     for x in Gd['secs']:
         h+=f'<section><h2>{esc(x["t"])}</h2>'+(f'<p>{esc(x["what"])}</p>' if x.get('what') else '')
+        h+=''.join(f"<p>{esc(BR.sub(r'\1',re.sub(r' ?\{\{.+?\}\}','',t)))}</p>" for t in x.get('story',[]))
         if x.get('orgs'): h+='<ul>'+''.join(f'<li><a href="{esc(u)}">{esc(n)}</a> — {esc(d)}</li>' for n,d,u in x['orgs'])+'</ul>'
         if x.get('steps'): h+='<ol>'+''.join(f'<li>{esc(t)}</li>' for t in x['steps'])+'</ol>'
         if x.get('pts'): h+='<ul>'+''.join('<li>'+(f'<b>{esc(x["titles"][i])}</b> — ' if x.get('titles') else '')+f'{esc(BR.sub(r'\1',t))}</li>' for i,t in enumerate(x['pts']))+'</ul>'
@@ -72,6 +73,8 @@ GP={'pillars':('/pillars-of-islam/',"Pillars of Islam — the five pillars expla
     'purify':('/purification/',"Purification — wuḍūʾ, ghusl, tayammum and menstruation step by step, with evidence"),
     'iman':('/pillars-of-iman/',"Pillars of Īmān — Allah, angels, books, messengers, the Last Day and the decree, with evidence"),
     'tawbah':('/tawbah/',"Tawbah and major sins — how to repent, and what to stay away from, with evidence"),
+    'seerah':('/seerah/',"Life of the Prophet ﷺ — the Sīrah in order, from the Qurʾān and authentic hadith"),
+    'medicine':('/islamic-medicine/',"Islamic medicine — illness, treatment and healing in the Qurʾān and authentic Sunnah"),
     'virasat':('/inheritance/',"Inheritance in Islam (mīrāth) — who gets how much, with a calculator and evidence"),
     'janazah':('/janazah/',"Janāzah — washing, shroud, prayer, burial and grief, with evidence"),
     'nikah':('/nikah/',"Nikāḥ — choosing, consent, guardian, mahr, walīmah and living together, with evidence"),

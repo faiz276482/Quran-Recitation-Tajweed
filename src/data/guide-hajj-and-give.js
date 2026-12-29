@@ -69,7 +69,7 @@ const HAJJ={
       "steps": [
         "Cutting hair, clipping nails, using perfume or wearing fitted clothes deliberately (or out of need, like illness or lice): choose one — fast 3 days, or feed 6 poor people (half a ṣāʿ each), or sacrifice a sheep (al-Baqarah 2:196; al-Bukhārī 1814).",
         "Hunting while in iḥrām: an equivalent animal from livestock sacrificed and given to the poor of the Ḥaram, or its value in food, or fasting (al-Māʾidah 5:95).",
-        "Leaving a wājib of Ḥajj (entering iḥrām after the mīqāt, not staying in Muzdalifah or Minā, not stoning, missing the farewell ṭawāf without excuse): scholars rule a sheep slaughtered in Makkah for its poor (Ibn ʿAbbās in al-Muwaṭṭaʾ, Book of Ḥajj; Ibn ʿUthaymīn, Fatāwā Arkān al-Islām p. 566 — IslamQA 34761).",
+        "Leaving a wājib of Ḥajj (entering iḥrām after the mīqāt, not staying in Muzdalifah or Minā, not stoning, missing the farewell ṭawāf without excuse): scholars rule a sheep slaughtered in Makkah for its poor (Ibn ʿAbbās raḍiya llāhu ʿanhumā in al-Muwaṭṭaʾ, Book of Ḥajj; Ibn ʿUthaymīn, Fatāwā Arkān al-Islām p. 566 — IslamQA 34761).",
         "Intercourse before the first release from iḥrām (before the stoning on the 10th): the Ḥajj is spoilt — complete it anyway, make it up the next year, and slaughter a camel (fatwa of the Companions). After the first release: the Ḥajj is valid; a sheep is due according to many scholars.",
         "Tamattuʿ and qirān pilgrims must slaughter a hady (not fidyah); if unable, fast 3 days during Ḥajj and 7 when home (al-Baqarah 2:196)."
       ],
@@ -151,7 +151,7 @@ const HAJJ={
       "n": "9",
       "t": "Ḥajj — day by day (8–13 Dhul-Ḥijjah)",
       "ar": "أيام الحج",
-      "what": "The days of Ḥajj follow the Prophet’s ﷺ own Ḥajj, described by Jābir (Muslim 1218, Abū Dāwūd 1905).",
+      "what": "The days of Ḥajj follow the Prophet’s ﷺ own Ḥajj, described by Jābir raḍiya llāhu ʿanhu (Muslim 1218, Abū Dāwūd 1905).",
       "steps": [
         "8th — Yawm at-Tarwiyah: enter iḥrām for Ḥajj from where you are staying in Makkah, go to Minā, and pray Ẓuhr, ʿAṣr, Maghrib, ʿIshāʾ and the next Fajr there, each in its time, shortening the four-rakʿah prayers (Abū Dāwūd 1905).",
         "9th — ʿArafah: after sunrise go to ʿArafah. Pray Ẓuhr and ʿAṣr together, shortened, at Ẓuhr time. Then stand facing the qiblah making duʿāʾ and dhikr until sunset — this is the heart of Ḥajj: “Ḥajj is ʿArafah” (Abū Dāwūd 1949). The best duʿāʾ is the duʿāʾ of ʿArafah (at-Tirmidhī 3585).",

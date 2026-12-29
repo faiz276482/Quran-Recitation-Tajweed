@@ -29,7 +29,7 @@ const FAITH=[
           "Pour water over the spot. That is what the Prophet ﷺ told them to do when a man urinated in the masjid (al-Bukhārī 220).",
           "Urine of a baby girl is washed off; that of a baby boy is only sprinkled with water (an-Nasāʾī 304 — ṣaḥīḥ), as long as he does not eat food yet (al-Bukhārī 223).",
           "Rub the blood off, scrub the place with water, then you may pray in those clothes (al-Bukhārī 227).",
-          "ʿĀʾishah scraped it off his clothes, and the Prophet ﷺ prayed in them (Muslim 288).",
+          "ʿĀʾishah raḍiya llāhu ʿanhā scraped it off his clothes, and the Prophet ﷺ prayed in them (Muslim 288).",
           "If a dog licks your bowl, throw away what is in it and wash it seven times (Muslim 279).",
           "What a cat has drunk from is not impure; cats go round among you (Abū Dāwūd 75 — ḥasan per al-Albānī, ṣaḥīḥ per Zubair ʿAlī Zaʾī).",
           "The earth makes it clean when you walk on (Abū Dāwūd 385 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
@@ -51,7 +51,7 @@ const FAITH=[
         "pts": [
           "Before you go into the toilet, say Bismillāh: it is a screen from the jinn (at-Tirmidhī 606 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī). Then the duʿāʾ for entering (al-Bukhārī 142).",
           "When you come out, say “Ghufrānak”: I ask You for forgiveness (Abū Dāwūd 30 — ṣaḥīḥ).",
-          "When you relieve yourself in the open, do not face the qiblah and do not turn your back to it (al-Bukhārī 144). Ibn ʿUmar once saw the Prophet ﷺ facing Jerusalem on a house roof (al-Bukhārī 145). So al-Bukhārī wrote over this chapter: except behind a building or a wall.",
+          "When you relieve yourself in the open, do not face the qiblah and do not turn your back to it (al-Bukhārī 144). Ibn ʿUmar raḍiya llāhu ʿanhumā once saw the Prophet ﷺ facing Jerusalem on a house roof (al-Bukhārī 145). So al-Bukhārī wrote over this chapter: except behind a building or a wall.",
           "Clean your private parts with the left hand. Do not touch or clean them with the right (al-Bukhārī 153).",
           "Afterwards the Prophet ﷺ cleaned himself with water (al-Bukhārī 150). If you use stones: not fewer than three, and no dung or bone (Muslim 262). Toilet paper alone: only when you need it ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/9649/]]).",
           "Keep urine off your body and clothes. Two people were being punished in their graves; one of them did not guard himself from it (al-Bukhārī 216).",
@@ -86,7 +86,7 @@ const FAITH=[
         "id": "wudu",
         "em": "💧",
         "t": "Wuḍūʾ step by step",
-        "what": "As ʿUthmān showed it: al-Bukhārī 159, Muslim 226.",
+        "what": "As ʿUthmān raḍiya llāhu ʿanhu showed it: al-Bukhārī 159, Muslim 226.",
         "titles": [
           "1. Intend it", "2. Say Bismillāh", "3. Hands, three times", "4. Mouth and nose",
           "5. Face, three times", "6. Arms, three times", "7. Wipe the head, once",
@@ -170,7 +170,7 @@ const FAITH=[
           "The socks must come off when ghusl is due (at-Tirmidhī 96 — ḥasan).",
           "The Prophet ﷺ wiped over his stockings and shoes (Abū Dāwūd 159 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "The Prophet ﷺ also wiped over his turban (al-Bukhārī 205).",
-          "Wash what is around it and wipe over the bandage: [[the words of Ibn ʿUmar, ṣaḥīḥ per al-Bayhaqī|https://en.tohed.com/threads/6062/]] (not in this app’s hadith data)."
+          "Wash what is around it and wipe over the bandage: [[the words of Ibn ʿUmar raḍiya llāhu ʿanhumā, ṣaḥīḥ per al-Bayhaqī|https://en.tohed.com/threads/6062/]] (not in this app’s hadith data)."
         ],
         "ev": [],
         "links": []
@@ -188,7 +188,7 @@ const FAITH=[
           "After intercourse ghusl is due (al-Bukhārī 291), even if nothing came out (Muslim 348).",
           "After a wet dream ghusl is due, for a man and for a woman, if there is fluid (al-Bukhārī 282). A dream without a trace needs none (same hadith).",
           "When the bleeding has ended, she bathes and prays (al-Bukhārī 320). The same after childbirth bleeding ([[Shaykh Ghulām Muṣṭafā Ẓahīr Amanpūrī|https://en.tohed.com/threads/2088/]]).",
-          "The Prophet ﷺ told Qays to bathe with water and sidr (Abū Dāwūd 355 — ṣaḥīḥ).",
+          "The Prophet ﷺ told Qays raḍiya llāhu ʿanhu to bathe with water and sidr (Abū Dāwūd 355 — ṣaḥīḥ).",
           "Whoever comes to Jumuʿah should bathe (al-Bukhārī 877). See [[Jumuʿah|prayers/jumuah]].",
           "The living wash him (al-Bukhārī 1253). See [[Washing the body|janazah/wash]]."
         ],
@@ -199,7 +199,7 @@ const FAITH=[
         "id": "ghuslhow",
         "em": "🛁",
         "t": "Ghusl step by step",
-        "what": "As ʿĀʾishah and Maymūnah saw it.",
+        "what": "As ʿĀʾishah and Maymūnah raḍiya llāhu ʿanhumā saw it.",
         "titles": [
           "1. Intend it", "2. Hands, then private parts", "3. Wuḍūʾ", "4. The head",
           "5. The whole body", "Tight braids", "After menstruation", "How much water"
@@ -251,7 +251,7 @@ const FAITH=[
           "Strike the earth once with your hands, blow off the dust, wipe your face and your hands (al-Bukhārī 338).",
           "The Prophet ﷺ told a man who needed ghusl and had no water: use clean earth, it is enough for you (al-Bukhārī 344).",
           "A man with a head wound was told he must bathe, and he died. The Prophet ﷺ said that they had killed him: why did they not ask? Asking cures not knowing (Abū Dāwūd 336 — ḥasan per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
-          "ʿAmr feared he would die from the cold water, so he made tayammum and led the prayer. The Prophet ﷺ laughed and said nothing against it (Abū Dāwūd 334 — ṣaḥīḥ).",
+          "ʿAmr raḍiya llāhu ʿanhu feared he would die from the cold water, so he made tayammum and led the prayer. The Prophet ﷺ laughed and said nothing against it (Abū Dāwūd 334 — ṣaḥīḥ).",
           "Tayammum is enough as long as there is no water, even for ten years. When you find water, use it (Abū Dāwūd 332 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī).",
           "If you find water after you have prayed, the prayer counts and you need not repeat it (Abū Dāwūd 338 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī)."
         ],
@@ -270,11 +270,11 @@ const FAITH=[
         ],
         "pts": [
           "In her period she does not pray and does not fast (al-Bukhārī 304). See [[Fasting and menstruation|ramguide/menses]].",
-          "ʿĀʾishah said that they were not told to make up the prayers they had missed (al-Bukhārī 321).",
+          "ʿĀʾishah raḍiya llāhu ʿanhā said that they were not told to make up the prayers they had missed (al-Bukhārī 321).",
           "In her period she does everything of Ḥajj except the ṭawāf (al-Bukhārī 305).",
           "In her period everything is lawful for the couple except intercourse (Muslim 302; al-Baqarah 2:222). After the bleeding has ended and she has bathed, that is lawful again (al-Baqarah 2:222).",
           "If they had intercourse in her period, he repents and gives one dīnār or half a dīnār in charity (Abū Dāwūd 264 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
-          "ʿĀʾishah combed his hair ﷺ in her period (al-Bukhārī 295), and he recited the Qurʾān leaning on her lap (al-Bukhārī 297).",
+          "ʿĀʾishah raḍiya llāhu ʿanhā combed his hair ﷺ in her period (al-Bukhārī 295), and he recited the Qurʾān leaning on her lap (al-Bukhārī 297).",
           "She may recite from memory: no ṣaḥīḥ hadith forbids it. She does not touch the Muṣḥaf itself ([[the ruling and its proof|https://en.tohed.com/threads/7272/]]; the same in IslamQA 2564).",
           "Yellow or brown fluid counts for nothing once she is clean (Abū Dāwūd 307 — ṣaḥīḥ)."
         ],
@@ -331,7 +331,7 @@ const FAITH=[
           "“O Turner of hearts, keep my heart firm on Your religion”: the Prophet ﷺ said it often (at-Tirmidhī 2140 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).",
           "“Were they created from nothing, or are they the creators?” (aṭ-Ṭūr 52:35).",
           "Allah alone creates, owns and commands (al-Aʿrāf 7:54).",
-          "That we worship Allah alone is what every messenger called to (an-Naḥl 16:36), and what Muʿādh was told to teach first (al-Bukhārī 7372). See [[Tawḥīd|shirk/tawhid]].",
+          "That we worship Allah alone is what every messenger called to (an-Naḥl 16:36), and what Muʿādh raḍiya llāhu ʿanhu was told to teach first (al-Bukhārī 7372). See [[Tawḥīd|shirk/tawhid]].",
           "Allah has ninety-nine names; who keeps them enters Paradise (al-Bukhārī 2736).",
           "Nothing is like Allah, and He hears and sees (ash-Shūrā 42:11). We say of Him what He and His Messenger ﷺ said, without likening Him to anything.",
           "“Where is Allah?” She said: in the heaven. The Prophet ﷺ said: she is a believer (Muslim 537). He rose over the Throne (Ṭā Hā 20:5).",
@@ -484,7 +484,7 @@ const FAITH=[
           "You do not will unless Allah wills (at-Takwīr 81:29).",
           "Allah is the Creator of all things (az-Zumar 39:62). These are the four parts of it (scholars’ ruling — IslamQA 49004).",
           "People asked the Prophet ﷺ: if all is written, why do deeds? He said: do deeds, each is helped to what he was created for (al-Bukhārī 4949). We choose, and we are asked about it.",
-          "ʿUmar turned back from the plague: “We flee from Allah’s decree to Allah’s decree” (al-Bukhārī 5729).",
+          "ʿUmar raḍiya llāhu ʿanhu turned back from the plague: “We flee from Allah’s decree to Allah’s decree” (al-Bukhārī 5729).",
           "What hit you could not have missed you (Abū Dāwūd 4700 — ṣaḥīḥ). Do not say “if only I had”; say: Allah decreed it, and He did what He willed (Muslim 2664).",
           "The believer is thankful in ease, patient in hardship: both are good for him (Muslim 2999).",
           "If all people wanted to harm you, they could only do what Allah wrote (at-Tirmidhī 2516 — ṣaḥīḥ per al-Albānī, ḥasan per Zubair ʿAlī Zaʾī)."
@@ -671,7 +671,7 @@ const FAITH=[
           "From Friday to Friday", "Good after bad", "Hardship"
         ],
         "pts": [
-          "Anas: you do things thinner than a hair in your eyes; we counted them as things that destroy (al-Bukhārī 6492).",
+          "Anas raḍiya llāhu ʿanhu: you do things thinner than a hair in your eyes; we counted them as things that destroy (al-Bukhārī 6492).",
           "If you keep away from the major sins, Allah wipes away the small ones (an-Nisāʾ 4:31).",
           "The five prayers are like a river at your door, five baths a day (al-Bukhārī 528).",
           "The five prayers, and one Friday to the next, wipe out what lies between, if you keep away from major sins (Muslim 233).",
