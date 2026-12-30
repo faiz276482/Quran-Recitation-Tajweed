@@ -1,0 +1,363 @@
+#10783
+E: “No man has a prayer (that he prays) at night and sleep overcomes him from it but Allah Most High writes for him the reward of his prayer, and his sleep is a charity to him.” From Aishah ~e.
+U: “کوئی آدمی نہیں جس کی رات کی کوئی نماز ہو، پھر نیند اس پر غالب آ جائے، مگر اللہ تعالیٰ اس کے لیے اس کی نماز کا اجر لکھ دیتا ہے، اور اس کی نیند اس پر صدقہ ہوتی ہے۔” عائشہ ~e سے روایت ہے۔
+#10784
+E: “No woman goes out in conspicuous perfume, so that men look at her, but she stays under the displeasure of Allah until she goes back to her house.” From Maimunah bint Sad ~e.
+U: “کوئی عورت نہیں جو نمایاں خوشبو لگا کر نکلے، پھر مرد اس کی طرف دیکھیں، مگر وہ اللہ کی ناراضی میں رہتی ہے یہاں تک کہ اپنے گھر لوٹ آئے۔” میمونہ بنت سعد ~e سے روایت ہے۔
+#10785
+E: “No woman takes off her clothes in a house other than her own but she tears down what is between her and Allah.” From Aishah ~e.
+U: “کوئی عورت نہیں جو اپنے گھر کے سوا کہیں اپنے کپڑے اتارے مگر وہ اس (پردے) کو پھاڑ دیتی ہے جو اس کے اور اللہ کے درمیان ہے۔” عائشہ ~e سے روایت ہے۔
+N: A warning about modesty. The text does not say in which cases it applies; ask a scholar.
+#10786
+E: “No ummah has brought an innovation (bidah) into its religion after its prophet but it has lost the like of it from the Sunnah.” From Afif ibn al-Harith.
+U: “کسی امت نے اپنے نبی کے بعد اپنے دین میں کوئی بدعت نہیں نکالی مگر اس جیسی ایک سنت ضائع کر دی۔” عفیف بن حارث سے روایت ہے۔
+N: The narrator is printed “Afif”; it seems to be the Ghudaif ibn al-Harith of 10443.
+#10787
+E: “There is no ummah but some of it are in the Fire and some of it in Paradise, except my ummah, for all of it is in Paradise.” From Ibn Umar ~t.
+U: “کوئی امت نہیں مگر اس کا کچھ حصہ آگ میں ہے اور کچھ حصہ جنت میں، سوائے میری امت کے، کیونکہ وہ ساری جنت میں ہے۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading. Many other entries warn sinners of this ummah of the Fire.
+#10788
+E: “There is no commander but he has two inner circles of his own people: an inner circle that tells him to do right and forbids him to do wrong, and an inner circle that spares (nothing) to ruin him. Whoever is kept safe from its evil has been kept safe; and he belongs to the one of the two that gets the better of him.” From Abu Hurairah ~h.
+U: “کوئی امیر نہیں مگر اس کے اپنے لوگوں میں سے دو رازدار گروہ ہوتے ہیں: ایک گروہ اسے نیکی کا حکم دیتا ہے اور اسے برائی سے روکتا ہے، اور ایک گروہ اسے بگاڑنے میں کسر (نہیں) چھوڑتا۔ جو اس کے شر سے بچا لیا گیا وہ بچا لیا گیا؛ اور وہ ان دونوں میں سے اسی کا ہے جو اس پر غالب آ جائے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The word “not” (la) seems to be missing in the print before “spares”; compare 10556, where it stands.
+#10789
+E: “There is no commander of ten but he will be brought on the Day of Resurrection in shackles, until justice sets him free or injustice destroys him.” From Abu Hurairah ~h.
+U: “دس آدمیوں کا کوئی امیر نہیں مگر اسے قیامت کے دن طوق میں جکڑا ہوا لایا جائے گا، یہاں تک کہ انصاف اسے چھڑا دے یا ظلم اسے ہلاک کر دے۔” ابوہریرہ ~h سے روایت ہے۔
+#10790
+E: “There is no commander of ten but he will be brought on the Day of Resurrection with his hand shackled to his neck.” From Abu Hurairah ~h.
+U: “دس آدمیوں کا کوئی امیر نہیں مگر اسے قیامت کے دن اس حال میں لایا جائے گا کہ اس کا ہاتھ اس کی گردن سے بندھا ہو گا۔” ابوہریرہ ~h سے روایت ہے۔
+#10791
+E: “No commander is put in command over ten but he will be asked about them on the Day of Resurrection.” From Ibn Abbas ~t.
+U: “کوئی امیر نہیں جسے دس آدمیوں پر امیر بنایا جائے مگر اس سے قیامت کے دن ان کے بارے میں پوچھا جائے گا۔” ابن عباس ~t سے روایت ہے۔
+#10792
+E: “No commander is in charge of the affairs of the Muslims and then does not strive for them and wish them well but he will not enter Paradise with them.” From Maqil ibn Yasar ~h.
+U: “کوئی امیر نہیں جو مسلمانوں کے معاملے کا والی ہو، پھر ان کے لیے کوشش اور خیر خواہی نہ کرے مگر وہ ان کے ساتھ جنت میں داخل نہیں ہو گا۔” معقل بن یسار ~h سے روایت ہے۔
+#10793
+E: “No human being kills a sparrow, or what is bigger than it, without its right but Allah will ask him about it on the Day of Resurrection.” It was said, “And what is its right?” He said, “That you slaughter it and eat it, and do not cut off its head and throw it away.” From Ibn Amr ~t.
+U: “کوئی انسان نہیں جو کسی چڑیا کو یا اس سے بڑی چیز کو اس کے حق کے بغیر قتل کرے مگر اللہ قیامت کے دن اس سے اس کے بارے میں پوچھے گا۔” کہا گیا: “اور اس کا حق کیا ہے؟” فرمایا: “یہ کہ تم اسے ذبح کرو اور کھاؤ، اور اس کا سر کاٹ کر اسے پھینک نہ دو۔” ابن عمرو ~t سے روایت ہے۔
+#10794
+E: “There is no household to whom a flock of sheep comes back in the evening but the angels spend the night praying for them until the morning.” From Abu Thifal, from his maternal uncle.
+U: “کوئی گھر والے نہیں جن کے پاس شام کو بکریوں کا ریوڑ لوٹ کر آئے مگر فرشتے صبح تک رات بھر ان کے لیے دعا کرتے ہیں۔” ابو ثفال سے روایت ہے، وہ اپنے ماموں سے۔
+#10795
+E: “There is no household that has a sheep with them but there is blessing in their house.” From Abu al-Haitham ibn al-Tayyihan ~h.
+U: “کوئی گھر والے نہیں جن کے پاس ایک بکری ہو مگر ان کے گھر میں برکت ہوتی ہے۔” ابو الہیثم بن تیہان ~h سے روایت ہے۔
+#10796
+E: “No household keep joining but Allah Most High makes provision flow to them, and they are in the shelter of Allah Most High.” From Ibn Abbas ~t.
+U: “کوئی گھر والے نہیں جو ملاتے رہیں مگر اللہ تعالیٰ ان پر رزق جاری کر دیتا ہے، اور وہ اللہ تعالیٰ کی پناہ میں ہوتے ہیں۔” ابن عباس ~t سے روایت ہے۔
+N: The text does not say what they join: it can mean keeping the ties of kin, or joining one day's fast to the next.
+#10797
+E: “There is no household to whom a yoke of oxen comes in the morning but they are abased.” From Abu Umamah ~h.
+U: “کوئی گھر والے نہیں جن کے پاس صبح کو بیلوں کی جوڑی آئے مگر وہ ذلیل ہو جاتے ہیں۔” ابو امامہ ~h سے روایت ہے۔
+N: The yoke of oxen stands for ploughing. The text does not say why; it is no ground for contempt of farmers. Compare 10837.
+#10798
+E: “There are no days on which it is dearer to Allah Most High that He be worshipped than the ten (days) of Dhu al-Hijjah. The fast of each day of them equals the fast of a year, and the standing (in prayer) on each night of them equals standing on the Night of Decree.” From Abu Hurairah ~h.
+U: “کوئی دن ایسے نہیں جن میں اللہ تعالیٰ کی عبادت کیا جانا اسے ذوالحجہ کے دس (دنوں) سے زیادہ محبوب ہو۔ ان میں سے ہر دن کا روزہ ایک سال کے روزوں کے برابر ہے، اور ان میں سے ہر رات کا قیام شب قدر کے قیام کے برابر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The tenth day is Eid al-Adha, on which one does not fast.
+#10799
+E: “There is no camel but there is a devil on its hump. When you ride them, remember the favour of Allah Most High upon you, as Allah commanded you, then make them work for you; for it is only Allah Most High Who carries.” From Abu al-Aus al-Khuzai.
+U: “کوئی اونٹ نہیں مگر اس کے کوہان پر ایک شیطان ہے۔ پس جب تم ان پر سوار ہو تو اپنے اوپر اللہ تعالیٰ کی نعمت یاد کرو جس طرح اللہ نے تمہیں حکم دیا، پھر ان سے اپنے کام لو؛ کیونکہ اٹھانے والا تو اللہ تعالیٰ ہی ہے۔” ابو الاوس خزاعی سے روایت ہے۔
+N: The narrator is given as printed; “Abu Las al-Khuzai” seems to be meant.
+#10800
+E: “There is no spot in which the name of Allah is mentioned but it is glad at the remembrance of Allah Most High, down to its end in the seven earths, and it boasts over the spots of the earth around it. And when the believer wants to pray on some ground, the ground adorns itself for him.” From Anas ~h.
+U: “زمین کا کوئی ٹکڑا نہیں جس میں اللہ کا نام لیا جائے مگر وہ سات زمینوں میں اپنی انتہا تک اللہ تعالیٰ کے ذکر سے خوش ہوتا ہے، اور اپنے ارد گرد کے زمین کے ٹکڑوں پر فخر کرتا ہے۔ اور جب مومن زمین پر نماز کا ارادہ کرتا ہے تو زمین اس کے لیے سج جاتی ہے۔” انس ~h سے روایت ہے۔
+#10801
+E: “There is no child born of the children of Adam but Shaytan touches him when he is born, and he raises his voice crying from the touch of Shaytan, except Maryam and her son, peace be upon them.” From Abu Hurairah ~h.
+U: “آدم کی اولاد میں سے کوئی بچہ پیدا نہیں ہوتا مگر پیدائش کے وقت شیطان اسے چھوتا ہے، تو وہ شیطان کے چھونے سے چیخ کر روتا ہے، سوائے مریم اور ان کے بیٹے علیہما السلام کے۔” ابوہریرہ ~h سے روایت ہے۔
+#10802
+E: “There are no three (people) in a village or in the desert among whom the prayer is not established but Shaytan has got the mastery over them. So hold to the congregation, for the wolf eats only the (sheep) that strays far off.” From Abu al-Darda ~h.
+U: “کسی بستی یا صحرا میں کوئی تین (آدمی) نہیں جن میں نماز قائم نہ کی جاتی ہو مگر شیطان ان پر غالب آ جاتا ہے۔ پس جماعت کو لازم پکڑو، کیونکہ بھیڑیا دور نکل جانے والی (بکری) ہی کو کھاتا ہے۔” ابو درداء ~h سے روایت ہے۔
+#10803
+E: “No gulp is dearer to Allah Most High than a gulp of anger that a servant holds back. No servant holds it back but Allah Most High fills his inside with faith.” From Ibn Abbas ~t.
+U: “کوئی گھونٹ اللہ تعالیٰ کو غصے کے اس گھونٹ سے زیادہ محبوب نہیں جسے کوئی بندہ پی جائے۔ کوئی بندہ اسے نہیں پیتا مگر اللہ تعالیٰ اس کا باطن ایمان سے بھر دیتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#10804
+E: “No gulp has a greater reward with Allah than a gulp of anger that a servant holds back, seeking the Face of Allah Most High.” From Ibn Umar ~t.
+U: “اللہ کے نزدیک کسی گھونٹ کا اجر غصے کے اس گھونٹ سے بڑا نہیں جسے کوئی بندہ اللہ تعالیٰ کا چہرہ چاہتے ہوئے پی جائے۔” ابن عمر ~t سے روایت ہے۔
+#10805
+E: “No two guardian (angels) raise up to Allah what they have recorded, and He sees good at the beginning of the sheet and good at the end of it, but Allah Most High says to His angels, ‘Bear witness that I have forgiven My servant what is between the two ends of the sheet.’” From Anas ~h.
+U: “کوئی دو نگران (فرشتے) نہیں جو اللہ کی طرف وہ اٹھائیں جو انہوں نے محفوظ کیا، پھر وہ صحیفے کے شروع میں بھلائی دیکھے اور اس کے آخر میں بھلائی، مگر اللہ تعالیٰ اپنے فرشتوں سے فرماتا ہے: گواہ رہو کہ میں نے اپنے بندے کو وہ بخش دیا جو صحیفے کے دونوں سروں کے درمیان ہے۔” انس ~h سے روایت ہے۔
+#10806
+E: “No two guardian (angels) raise up to Allah a man’s prayer with (another) prayer but Allah Most High says, ‘I call you both to witness that I have forgiven My servant what is between the two.’” From Anas ~h.
+U: “کوئی دو نگران (فرشتے) نہیں جو اللہ کی طرف کسی آدمی کی ایک نماز (دوسری) نماز کے ساتھ اٹھائیں مگر اللہ تعالیٰ فرماتا ہے: میں تم دونوں کو گواہ بناتا ہوں کہ میں نے اپنے بندے کو وہ بخش دیا جو ان دونوں کے درمیان ہے۔” انس ~h سے روایت ہے۔
+#10807
+E: “No judge judges between people but he will be gathered on the Day of Resurrection with an angel holding the back of his neck, until he makes him stand over Hell; then he raises his head to Allah. If Allah Most High says, ‘Throw him,’ he throws him into a pit forty autumns deep.” From Ibn Masud ~h.
+U: “کوئی حاکم نہیں جو لوگوں کے درمیان فیصلہ کرے مگر وہ قیامت کے دن اس حال میں اٹھایا جائے گا کہ ایک فرشتہ اسے گدی سے پکڑے ہو گا، یہاں تک کہ اسے جہنم پر کھڑا کر دے گا؛ پھر وہ اپنا سر اللہ کی طرف اٹھائے گا۔ اگر اللہ تعالیٰ نے فرمایا: اسے پھینک دے، تو وہ اسے چالیس خزاں (سال) کی گہرائی میں پھینک دے گا۔” ابن مسعود ~h سے روایت ہے۔
+N: “Forty autumns” means a fall of forty years.
+#10808
+E: “There is no state in which the servant is dearer to Allah Most High than that He sees him prostrating, covering his face with dust.” From Hudhaifah ~h.
+U: “بندے کی کوئی حالت اللہ تعالیٰ کو اس سے زیادہ محبوب نہیں کہ وہ اسے سجدے میں دیکھے، اپنا چہرہ مٹی میں ملاتے ہوئے۔” حذیفہ ~h سے روایت ہے۔
+#10809
+E: “No one goes out of his house in search of knowledge but the angels lower their wings for him, pleased with what he does, until he comes back.” From Safwan ibn Assal ~h.
+U: “کوئی نکلنے والا علم کی تلاش میں اپنے گھر سے نہیں نکلتا مگر فرشتے اس کے کام سے خوش ہو کر اس کے لیے اپنے پر بچھا دیتے ہیں، یہاں تک کہ وہ لوٹ آئے۔” صفوان بن عسال ~h سے روایت ہے۔
+#10810
+E: “No creature, a bird or any other, is killed without right but it will bring a case against him on the Day of Resurrection.” From Ibn Amr ~t.
+U: “کوئی جاندار، پرندہ ہو یا کوئی اور، ناحق قتل نہیں کیا جاتا مگر وہ قیامت کے دن اس (قاتل) سے جھگڑا کرے گا۔” ابن عمرو ~t سے روایت ہے۔
+#10811
+E: “There is no creature in the sea but Allah has made it lawful (as if slaughtered) for the children of Adam.” From Jabir ~h.
+U: “سمندر میں کوئی جاندار نہیں مگر اللہ نے اسے آدم کی اولاد کے لیے (گویا) ذبح کر کے حلال کر دیا ہے۔” جابر ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it. Compare 10508.
+#10812
+E: “No caller calls a man to a thing but he will be made to stand with him on the Day of Resurrection, clinging to him and not parting from him, even if it was (one) man who called (one) man.” From Anas ~h and from Abu Hurairah ~h.
+U: “کوئی بلانے والا نہیں جس نے کسی آدمی کو کسی چیز کی طرف بلایا مگر وہ قیامت کے دن اس کے ساتھ کھڑا کیا جائے گا، اس سے چمٹا ہوا، اس سے جدا نہ ہو گا، اگرچہ ایک آدمی نے ایک ہی آدمی کو بلایا ہو۔” انس ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+#10813
+E: “No supplication is dearer to Allah Most High than that the servant says: O Allah, have mercy on the ummah of Muhammad, a mercy for all.” From Abu Hurairah ~h.
+U: “کوئی دعا اللہ تعالیٰ کو اس سے زیادہ محبوب نہیں کہ بندہ کہے: اے اللہ! محمد کی امت پر رحم فرما، ایسی رحمت جو سب کے لیے عام ہو۔” ابوہریرہ ~h سے روایت ہے۔
+#10814
+E: “No supplication that the servant makes is better than: O Allah, I ask You for well-being in this world and the Hereafter.” From Abu Hurairah ~h.
+U: “بندہ کوئی ایسی دعا نہیں مانگتا جو اس سے افضل ہو: اے اللہ! میں تجھ سے دنیا اور آخرت میں عافیت مانگتا ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+#10815
+E: “No sin deserves more that Allah Most High hasten its punishment for the one who does it in this world, along with what He stores up for him in the Hereafter, than injustice and the cutting of the ties of kin.” From Abu Bakrah ~h.
+U: “کوئی گناہ اس بات کا زیادہ مستحق نہیں کہ اللہ تعالیٰ اس کے کرنے والے کو دنیا میں جلد سزا دے، اس کے ساتھ جو وہ اس کے لیے آخرت میں جمع رکھتا ہے، جتنا ظلم و زیادتی اور رشتے داری توڑنا۔” ابو بکرہ ~h سے روایت ہے۔
+#10816
+E: “No sin deserves more that Allah Most High hasten its punishment for the one who does it in this world, along with what He stores up for him in the Hereafter, than the cutting of the ties of kin, betrayal and lying. And the obedience that is rewarded soonest is keeping the ties of kin: even a household may be wicked, and yet their wealth grows and their number becomes many when they keep their ties with one another.” From Abu Bakrah ~h.
+U: “کوئی گناہ اس بات کا زیادہ مستحق نہیں کہ اللہ تعالیٰ اس کے کرنے والے کو دنیا میں جلد سزا دے، اس کے ساتھ جو وہ اس کے لیے آخرت میں جمع رکھتا ہے، جتنا رشتے داری توڑنا، خیانت اور جھوٹ۔ اور جس اطاعت کا ثواب سب سے جلد ملتا ہے وہ صلہ رحمی ہے، یہاں تک کہ گھر والے بدکار ہوتے ہیں پھر بھی ان کے مال بڑھتے ہیں اور ان کی تعداد زیادہ ہوتی ہے جب وہ آپس میں صلہ رحمی کریں۔” ابو بکرہ ~h سے روایت ہے۔
+#10817
+E: “There is no sin but it has a repentance with Allah, except bad character; for (such a man) does not repent of a sin but he goes back to what is worse than it.” From Aishah ~e.
+U: “کوئی گناہ نہیں مگر اللہ کے ہاں اس کی توبہ ہے، سوائے بد اخلاقی کے؛ کیونکہ (بد اخلاق) کسی گناہ سے توبہ نہیں کرتا مگر اس سے بدتر کی طرف لوٹ جاتا ہے۔” عائشہ ~e سے روایت ہے۔
+N: See the grading. It is no ground to despair of repentance.
+#10818
+E: “No sin, after associating others with Allah, is greater with Allah than a drop of seed that a man puts into a womb that is not lawful to him.” From al-Haitham ibn Malik al-Tai.
+U: “شرک کے بعد کوئی گناہ اللہ کے نزدیک اس نطفے سے بڑا نہیں جسے کوئی آدمی ایسے رحم میں رکھے جو اس کے لیے حلال نہیں۔” ہیثم بن مالک طائی سے روایت ہے۔
+#10819
+E: “There is no one with riches but he will wish on the Day of Resurrection that he had been given only bare sustenance of this world.” From Anas ~h.
+U: “کوئی مال دار نہیں مگر وہ قیامت کے دن چاہے گا کہ کاش اسے دنیا میں سے بس گزارے کی روزی دی گئی ہوتی۔” انس ~h سے روایت ہے۔
+#10820
+E: “No rider is alone on his way with Allah and His remembrance but an angel rides behind him; and he is not alone with poetry and the like but a devil rides behind him.” From Uqbah ibn Amir ~h.
+U: “کوئی سوار اپنے سفر میں اللہ اور اس کے ذکر کے ساتھ تنہا نہیں ہوتا مگر ایک فرشتہ اس کے پیچھے سوار ہوتا ہے؛ اور وہ شعر اور اس جیسی چیزوں کے ساتھ تنہا نہیں ہوتا مگر ایک شیطان اس کے پیچھے سوار ہوتا ہے۔” عقبہ بن عامر ~h سے روایت ہے۔
+#10821
+E: “No man does not pay the zakah of his wealth but Allah will put it on his neck on the Day of Resurrection as a bald snake. And whoever takes away the wealth of a Muslim by an oath will meet Allah while He is angry with him.” From Ibn Masud ~h.
+U: “کوئی آدمی نہیں جو اپنے مال کی زکوٰۃ ادا نہ کرے مگر اللہ قیامت کے دن اس (مال) کو اس کی گردن میں گنجا سانپ بنا دے گا۔ اور جس نے قسم کے ذریعے مسلمان کا مال مار لیا وہ اللہ سے اس حال میں ملے گا کہ وہ اس پر غضب ناک ہو گا۔” ابن مسعود ~h سے روایت ہے۔
+N: A false oath is meant.
+#10822
+E: “No man has wealth and does not pay the right due on his wealth but it will be made a collar on his neck: it is a bald snake; he flees from it and it follows him.” From Ibn Masud ~h.
+U: “کوئی آدمی نہیں جس کے پاس مال ہو اور وہ اپنے مال کا حق ادا نہ کرے مگر وہ اس کی گردن میں طوق بنا دیا جائے گا، اور وہ ایک گنجا سانپ ہو گا؛ وہ اس سے بھاگے گا اور وہ اس کا پیچھا کرے گا۔” ابن مسعود ~h سے روایت ہے۔
+#10823
+E: “No Muslim man is hurt in his body by something and gives it away as charity but Allah raises him a rank by it and removes a sin from him by it.” From Abu al-Darda ~h.
+U: “کوئی مسلمان آدمی نہیں جسے اس کے جسم میں کوئی چوٹ پہنچائی جائے، پھر وہ اسے صدقہ کر دے مگر اللہ اس کے بدلے اس کا ایک درجہ بلند کرتا ہے اور اس کے بدلے اس کا ایک گناہ اتار دیتا ہے۔” ابو درداء ~h سے روایت ہے۔
+N: “Gives it away as charity” seems to mean pardoning the one who hurt him.
+#10824
+E: “No Muslim man dies and forty men who associate nothing with Allah stand over his bier but Allah accepts their intercession for him.” From Ibn Abbas ~t.
+U: “کوئی مسلمان آدمی نہیں جو مر جائے، پھر اس کے جنازے پر چالیس آدمی کھڑے ہوں جو اللہ کے ساتھ کسی چیز کو شریک نہ کرتے ہوں مگر اللہ اس کے بارے میں ان کی شفاعت قبول کرتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#10825
+E: “No Muslim man loses three of his children who had not reached the age of sin but Allah admits him to Paradise by the bounty of His mercy to them.” From Anas ~h.
+U: “کوئی مسلمان آدمی نہیں جس کے تین بچے مر جائیں جو گناہ کی عمر کو نہ پہنچے ہوں مگر اللہ ان پر اپنی رحمت کے فضل سے اسے جنت میں داخل کرتا ہے۔” انس ~h سے روایت ہے۔
+#10826
+E: “No man comes to some people and they make room for him until he is pleased but it is a right upon Allah to please them.” From Abu Musa ~h.
+U: “کوئی آدمی نہیں جو کچھ لوگوں کے پاس آئے اور وہ اس کے لیے جگہ کشادہ کریں یہاں تک کہ وہ راضی ہو جائے، مگر اللہ پر حق ہوتا ہے کہ انہیں راضی کرے۔” ابو موسیٰ ~h سے روایت ہے۔
+#10827
+E: “No man purifies himself on Friday as he was commanded, then goes out of his house until he comes to the Friday prayer, and listens in silence until his prayer is finished, but it is an expiation for what was before it from the (last) Friday.” From Salman ~h.
+U: “کوئی آدمی نہیں جو جمعہ کے دن اس طرح پاکی حاصل کرے جس طرح اسے حکم دیا گیا، پھر اپنے گھر سے نکلے یہاں تک کہ جمعہ میں آئے، اور خاموشی سے سنے یہاں تک کہ اس کی نماز پوری ہو جائے، مگر یہ اس سے پہلے کے جمعے (تک) کا کفارہ ہو جاتا ہے۔” سلمان ~h سے روایت ہے۔
+#10828
+E: “No man thinks himself great and swaggers in his walk but he will meet Allah Most High while He is angry with him.” From Ibn Umar ~t.
+U: “کوئی آدمی نہیں جو اپنے آپ کو بڑا سمجھے اور اپنی چال میں اترائے مگر وہ اللہ تعالیٰ سے اس حال میں ملے گا کہ وہ اس پر غضب ناک ہو گا۔” ابن عمر ~t سے روایت ہے۔
+#10829
+E: “No man is given a wound in his body and gives it away as charity but Allah wipes away from him the like of what he gave.” From Ubadah ~h.
+U: “کوئی آدمی نہیں جسے اس کے جسم میں کوئی زخم لگایا جائے، پھر وہ اسے صدقہ کر دے مگر اللہ اس سے اتنے ہی (گناہ) مٹا دیتا ہے جتنا اس نے صدقہ کیا۔” عبادہ ~h سے روایت ہے۔
+N: “Gives it away as charity” seems to mean pardoning the one who wounded him.
+#10830
+E: “No man holds some knowledge in memory and then hides it but he will come on the Day of Resurrection bridled with a bridle of fire.” From Abu Hurairah ~h.
+U: “کوئی آدمی نہیں جو کوئی علم یاد رکھے، پھر اسے چھپا لے مگر وہ قیامت کے دن آگ کی لگام پہنے ہوئے آئے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#10831
+E: “No man has two daughters who grow up and does good to them as long as they are with him, or he is with them, but they bring him into Paradise.” From Ibn Abbas ~t.
+U: “کوئی آدمی نہیں جس کی دو بیٹیاں بڑی ہو جائیں اور وہ ان کے ساتھ اچھا سلوک کرے جب تک وہ اس کے ساتھ رہیں، یا وہ ان کے ساتھ رہے، مگر وہ دونوں اسے جنت میں داخل کر دیں گی۔” ابن عباس ~t سے روایت ہے۔
+#10832
+E: “No man makes a supplication but he is answered: either it is hastened for him in this world, or it is stored up for him in the Hereafter, or his sins are wiped away from him in the measure of his supplicating, as long as he does not ask for a sin or the cutting of a tie of kin, or is hasty, saying, ‘I called on my Lord and He did not answer me.’” From Abu Hurairah ~h.
+U: “کوئی آدمی نہیں جو کوئی دعا مانگے مگر اس کی دعا قبول کی جاتی ہے: یا تو اسے دنیا میں جلد دے دیا جاتا ہے، یا اس کے لیے آخرت میں جمع رکھا جاتا ہے، یا اس کی دعا کے برابر اس کے گناہ اس سے مٹا دیے جاتے ہیں، جب تک وہ گناہ یا رشتے داری توڑنے کی دعا نہ کرے، یا جلدی نہ کرے کہ کہے: میں نے اپنے رب کو پکارا مگر اس نے میری دعا قبول نہ کی۔” ابوہریرہ ~h سے روایت ہے۔
+#10833
+E: “No man takes a road seeking knowledge on it but Allah makes the road to Paradise easy for him; and whoever is slowed down by his deeds is not hurried on by his lineage.” From Abu Hurairah ~h.
+U: “کوئی آدمی نہیں جو ایسے راستے پر چلے جس میں وہ علم طلب کرے مگر اللہ اس کے لیے جنت کا راستہ آسان کر دیتا ہے؛ اور جسے اس کا عمل پیچھے رکھے اسے اس کا نسب آگے نہیں بڑھاتا۔” ابوہریرہ ~h سے روایت ہے۔
+#10834
+E: “No man has a hundred people pray over him but he is forgiven.” From Ibn Umar ~t.
+U: “کوئی آدمی نہیں جس پر سو آدمی نماز (جنازہ) پڑھیں مگر اسے بخش دیا جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#10835
+E: “No man visits a sick person in the evening but seventy thousand angels go out with him, asking forgiveness for him until the morning; and whoever comes to him in the morning, seventy thousand angels go out with him, asking forgiveness for him until the evening.” From Ali ~h.
+U: “کوئی آدمی نہیں جو شام کو کسی بیمار کی عیادت کرے مگر اس کے ساتھ ستر ہزار فرشتے نکلتے ہیں جو صبح تک اس کے لیے بخشش مانگتے ہیں؛ اور جو صبح کو اس کے پاس آئے اس کے ساتھ ستر ہزار فرشتے نکلتے ہیں جو شام تک اس کے لیے بخشش مانگتے ہیں۔” علی ~h سے روایت ہے۔
+#10836
+E: “No man’s face becomes dusty in the way of Allah but Allah keeps him safe from the Fire on the Day of Resurrection.” From Abu Umamah ~h.
+U: “کوئی آدمی نہیں جس کا چہرہ اللہ کی راہ میں غبار آلود ہو مگر اللہ قیامت کے دن اسے آگ سے امن دے گا۔” ابو امامہ ~h سے روایت ہے۔
+#10837
+E: “No man plants a plant but Allah writes for him as much reward as the fruit that comes out of that plant.” From Abu Ayyub ~h.
+U: “کوئی آدمی نہیں جو کوئی پودا لگائے مگر اللہ اس کے لیے اتنا اجر لکھتا ہے جتنا اس پودے سے پھل نکلتا ہے۔” ابو ایوب ~h سے روایت ہے۔
+#10838
+E: “No man is in charge of the affairs of ten or more than that but he will come to Allah with his hand shackled to his neck: his righteousness sets him free or his sin binds him fast. The beginning of it is blame, the middle of it is regret, and the end of it is disgrace on the Day of Resurrection.” From Abu Umamah ~h.
+U: “کوئی آدمی نہیں جو دس یا اس سے زیادہ لوگوں کے معاملے کا والی ہو مگر وہ اللہ کے پاس اس حال میں آئے گا کہ اس کا ہاتھ اس کی گردن سے بندھا ہو گا: اس کی نیکی اسے چھڑا دے گی یا اس کا گناہ اسے جکڑ دے گا۔ اس (حکومت) کا شروع ملامت ہے، اس کا درمیان ندامت ہے، اور اس کا آخر قیامت کے دن رسوائی ہے۔” ابو امامہ ~h سے روایت ہے۔
+#10839
+E: “No man looks at the face of his parents with a look of mercy but Allah writes for him by it an accepted, righteous hajj.” From Ibn Abbas ~t.
+U: “کوئی آدمی نہیں جو اپنے والدین کے چہرے کی طرف رحمت کی نظر سے دیکھے مگر اللہ اس کے بدلے اس کے لیے ایک مقبول، مبرور حج لکھتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#10840
+E: “No man revives a truth with his tongue and it is acted on after him but its reward is made to run for him until the Day of Resurrection; then Allah Most High pays him his reward in full on the Day of Resurrection.” From Anas ~h.
+U: “کوئی آدمی نہیں جو اپنی زبان سے کسی حق کو زندہ کرے، پھر اس کے بعد اس پر عمل کیا جائے مگر اس کا اجر قیامت کے دن تک اس کے لیے جاری رکھا جاتا ہے؛ پھر اللہ تعالیٰ قیامت کے دن اسے اس کا ثواب پورا دے گا۔” انس ~h سے روایت ہے۔
+#10841
+E: “No man does not pay the zakah of his wealth but Allah will put a snake on his neck on the Day of Resurrection. And whoever takes away the wealth of a Muslim by an oath will meet Allah while He is angry with him.” From Ibn Masud ~h.
+U: “کوئی آدمی نہیں جو اپنے مال کی زکوٰۃ ادا نہ کرے مگر اللہ قیامت کے دن اس کی گردن میں ایک سانپ ڈال دے گا۔ اور جس نے قسم کے ذریعے مسلمان کا مال مار لیا وہ اللہ سے اس حال میں ملے گا کہ وہ اس پر غضب ناک ہو گا۔” ابن مسعود ~h سے روایت ہے۔
+N: A false oath is meant.
+#10842
+E: “No hour passes by the son of Adam in which he did not remember Allah but he will grieve over it on the Day of Resurrection.” From Aishah ~e.
+U: “ابن آدم پر کوئی گھڑی نہیں گزرتی جس میں اس نے اللہ کا ذکر نہ کیا ہو مگر وہ قیامت کے دن اس پر حسرت کرے گا۔” عائشہ ~e سے روایت ہے۔
+#10843
+E: “Nothing is dearer to Allah Most High than a young person who repents, and nothing is more hateful to Allah Most High than an old person who persists in his sins. No good deed among the good deeds is dearer to Allah Most High than a good deed done on the night of Friday or the day of Friday, and no sin among the sins is more hateful to Allah Most High than a sin done on the night of Friday or the day of Friday.” From Salman ~h.
+U: “اللہ تعالیٰ کو توبہ کرنے والے جوان سے زیادہ کوئی چیز محبوب نہیں، اور اللہ تعالیٰ کو اپنے گناہوں پر جمے ہوئے بوڑھے سے زیادہ کوئی چیز ناپسند نہیں۔ اور نیکیوں میں کوئی نیکی اللہ تعالیٰ کو اس نیکی سے زیادہ محبوب نہیں جو جمعہ کی رات یا جمعہ کے دن کی جائے، اور گناہوں میں کوئی گناہ اللہ تعالیٰ کو اس گناہ سے زیادہ ناپسند نہیں جو جمعہ کی رات یا جمعہ کے دن کیا جائے۔” سلمان ~h سے روایت ہے۔
+#10844
+E: “Nothing breaks the back of Iblis more than a scholar who comes forth in a tribe.” From Wathilah ~h.
+U: “کوئی چیز ابلیس کی کمر اس عالم سے زیادہ توڑنے والی نہیں جو کسی قبیلے میں نکلے۔” واثلہ ~h سے روایت ہے۔
+#10845
+E: “There is nothing but it knows that I am the Messenger of Allah ﷺ, except the disbelievers of the jinn and mankind.” From Yala ibn Murrah ~h.
+U: “کوئی چیز نہیں مگر وہ جانتی ہے کہ میں اللہ کا رسول ﷺ ہوں، سوائے جنوں اور انسانوں کے کافروں کے۔” یعلیٰ بن مرہ ~h سے روایت ہے۔
+#10846
+E: “There is nothing but it grows less, except evil, for it is added to.” From Abu al-Darda ~h.
+U: “کوئی چیز نہیں مگر وہ گھٹتی ہے، سوائے برائی کے، کیونکہ وہ بڑھائی جاتی ہے۔” ابو درداء ~h سے روایت ہے۔
+#10847
+E: “Nothing in the scale is heavier than good character.” From Abu al-Darda ~h.
+U: “ترازو میں کوئی چیز اچھے اخلاق سے زیادہ بھاری نہیں۔” ابو درداء ~h سے روایت ہے۔
+#10848
+E: “There is nothing that I had not been shown but I have seen it in this place where I stand, even Paradise and the Fire. And it has been revealed to me that you will be tried in your graves with the like of, or something close to, the trial of the False Messiah (al-Masih al-Dajjal). One of you will be come to and it will be said to him, ‘What do you know of this man?’ As for the believer, or the one who is certain, he will say, ‘He is Muhammad, the Messenger of Allah ﷺ. He came to us with the clear proofs and the guidance, and we answered, believed and followed. He is Muhammad ﷺ,’ three times. It will be said to him, ‘Sleep in goodness. We knew that you were certain of him.’ As for the hypocrite, or the doubter, he will say, ‘I do not know. I heard the people saying something, and I said it.’” From Asma bint Abi Bakr ~t.
+U: “کوئی چیز نہیں جو مجھے نہیں دکھائی گئی تھی مگر میں نے اسے اپنی اس جگہ میں دیکھ لیا، یہاں تک کہ جنت اور آگ بھی۔ اور میری طرف وحی کی گئی کہ تم اپنی قبروں میں آزمائے جاؤ گے، مسیح دجال کے فتنے جیسی یا اس کے قریب (آزمائش سے)۔ تم میں سے ایک کے پاس آیا جائے گا اور اس سے کہا جائے گا: تم اس آدمی کے بارے میں کیا جانتے ہو؟ تو مومن، یا یقین رکھنے والا، کہے گا: یہ محمد، اللہ کے رسول ﷺ ہیں۔ یہ ہمارے پاس کھلی دلیلیں اور ہدایت لے کر آئے تو ہم نے قبول کیا، ایمان لائے اور پیروی کی۔ یہ محمد ﷺ ہیں، تین بار۔ تو اس سے کہا جائے گا: اچھی طرح سو جا، ہم جانتے تھے کہ تو ان پر یقین رکھنے والا تھا۔ اور منافق، یا شک کرنے والا، کہے گا: میں نہیں جانتا؛ میں نے لوگوں کو کچھ کہتے سنا تو میں نے بھی وہ کہہ دیا۔” اسماء بنت ابی بکر ~t سے روایت ہے۔
+#10849
+E: “Nothing strikes the believer, even the thorn that pricks him, but Allah writes a good deed for him by it and removes a sin from him by it.” From Aishah ~e.
+U: “مومن کو کوئی چیز نہیں پہنچتی، یہاں تک کہ کانٹا بھی جو اسے لگے، مگر اللہ اس کے بدلے اس کے لیے ایک نیکی لکھتا ہے اور اس کے بدلے اس کا ایک گناہ اتار دیتا ہے۔” عائشہ ~e سے روایت ہے۔
+#10850
+E: “Nothing strikes the believer in his body and hurts him but Allah wipes away some of his evil deeds from him by it.” From Muawiyah ~h.
+U: “مومن کو اس کے جسم میں کوئی چیز نہیں پہنچتی جو اسے تکلیف دے مگر اللہ اس کے بدلے اس کی کچھ برائیاں اس سے مٹا دیتا ہے۔” معاویہ ~h سے روایت ہے۔
+#10851
+E: “Nothing strikes the believer of weariness, sorrow or illness, even the worry that worries him, but Allah wipes away some of his evil deeds from him by it.” From Abu Said ~h.
+U: “مومن کو کوئی تھکن، غم یا بیماری نہیں پہنچتی، یہاں تک کہ وہ فکر بھی جو اسے پریشان کرے، مگر اللہ اس کے بدلے اس کی کچھ برائیاں اس سے مٹا دیتا ہے۔” ابو سعید ~h سے روایت ہے۔
+#10852
+E: “Nothing is put in the scale heavier than good character; and the one with good character reaches by it the rank of the one who fasts and prays.” From Abu al-Darda ~h.
+U: “ترازو میں کوئی چیز نہیں رکھی جاتی جو اچھے اخلاق سے زیادہ بھاری ہو؛ اور اچھے اخلاق والا اس کے ذریعے روزے اور نماز والے کے درجے کو پہنچ جاتا ہے۔” ابو درداء ~h سے روایت ہے۔
+#10853
+E: “There is no owner of camels, cattle or sheep who does not pay their zakah but they will come on the Day of Resurrection as big as they ever were and as fat. They will gore him with their horns and tread on him with their hooves. Whenever the last of them have passed on, the first of them come back upon him, until judgement is given between the people.” From Abu Dharr ~h.
+U: “اونٹوں، گایوں یا بکریوں کا کوئی مالک نہیں جو ان کی زکوٰۃ ادا نہ کرے مگر وہ قیامت کے دن اس سے بڑے اور موٹے ہو کر آئیں گے جتنے وہ کبھی تھے۔ وہ اسے اپنے سینگوں سے ماریں گے اور اپنے پاؤں سے روندیں گے۔ جب بھی ان میں سے آخری گزر جائیں گے پہلے اس پر لوٹ آئیں گے، یہاں تک کہ لوگوں کے درمیان فیصلہ کر دیا جائے۔” ابو ذر ~h سے روایت ہے۔
+#10854
+E: “There is no owner of camels who does not do what is due on them but they will come on the Day of Resurrection as many as they ever were, and he will be made to sit for them on a flat, level plain, and they will run over him with their legs and their feet. There is no owner of cattle who does not do what is due on them but they will come on the Day of Resurrection as many as they ever were, and he will be made to sit for them on a flat, level plain, and they will gore him with their horns and tread on him with their legs. Nor is there an owner of sheep who does not do what is due on them but they will come on the Day of Resurrection as many as they ever were, and he will be made to sit for them on a flat, level plain, and they will gore him with their horns and tread on him with their hooves; none of them is hornless and none has a broken horn. Nor is there an owner of treasure who does not do what is due on it but his treasure will come on the Day of Resurrection as a bald snake that follows him with its mouth open. When it comes to him he flees from it, and his Lord, Mighty and Majestic, calls to him, ‘Take your treasure that you hid, for I am in less need of it than you.’ When he sees that there is no escape from it, he puts his hand into its mouth, and it bites it as a stallion bites.” From Jabir ~h.
+U: “اونٹوں کا کوئی مالک نہیں جو ان کا حق ادا نہ کرے مگر وہ قیامت کے دن اس سے زیادہ (تعداد میں) آئیں گے جتنے وہ کبھی تھے، اور اسے ان کے لیے ایک ہموار، چٹیل میدان میں بٹھایا جائے گا، وہ اپنی ٹانگوں اور اپنے پاؤں سے اس پر دوڑیں گے۔ اور گایوں کا کوئی مالک نہیں جو ان کا حق ادا نہ کرے مگر وہ قیامت کے دن اس سے زیادہ آئیں گی جتنی وہ تھیں، اور اسے ان کے لیے ایک ہموار، چٹیل میدان میں بٹھایا جائے گا، وہ اسے اپنے سینگوں سے ماریں گی اور اپنی ٹانگوں سے روندیں گی۔ اور نہ بکریوں کا کوئی مالک ہے جو ان کا حق ادا نہ کرے مگر وہ قیامت کے دن اس سے زیادہ آئیں گی جتنی وہ تھیں، اور اسے ان کے لیے ایک ہموار، چٹیل میدان میں بٹھایا جائے گا، وہ اسے اپنے سینگوں سے ماریں گی اور اپنے کھروں سے روندیں گی؛ ان میں نہ کوئی بغیر سینگ کی ہو گی اور نہ کوئی ٹوٹے سینگ والی۔ اور نہ خزانے کا کوئی مالک ہے جو اس کا حق ادا نہ کرے مگر اس کا خزانہ قیامت کے دن گنجا سانپ بن کر آئے گا جو منہ کھولے اس کا پیچھا کرے گا۔ جب وہ اس کے پاس آئے گا تو وہ اس سے بھاگے گا، تو اس کا رب عز و جل اسے پکارے گا: اپنا خزانہ لے جسے تو نے چھپایا تھا، کیونکہ میں تجھ سے زیادہ بے نیاز ہوں۔ جب وہ دیکھے گا کہ اس سے کوئی چارہ نہیں تو اپنا ہاتھ اس کے منہ میں ڈال دے گا، تو وہ اسے اس طرح چبائے گا جس طرح نر اونٹ چباتا ہے۔” جابر ~h سے روایت ہے۔
+#10855
+E: “There is no owner of gold or silver who does not pay what is due on it but, when it is the Day of Resurrection, plates of fire will be beaten out for him and heated in the fire of Hell, and his side, his forehead and his back will be branded with them. Whenever they grow cold they are brought back for him, in a day whose measure is fifty thousand years, until judgement is given between the servants and he sees his way, either to Paradise or to the Fire. Nor is there an owner of camels who does not pay what is due on them (and what is due on them is also to milk them on the day when they come to the water) but, when it is the Day of Resurrection, he will be thrown down for them on a flat, level plain, as many as they ever were, with not a single young one of them missing. They will tread on him with their feet and bite him with their mouths. Whenever the first of them have passed over him, the last of them are brought back upon him, in a day whose measure is fifty thousand years, until judgement is given between the servants and he sees his way, either to Paradise or to the Fire. Nor is there an owner of cattle or sheep who does not pay what is due on them but, when it is the Day of Resurrection, he will be thrown down for them on a flat, level plain, with none of them missing; none of them has twisted horns, none is hornless and none has a broken horn. They will gore him with their horns and tread on him with their hooves. Whenever the first of them have passed over him, the last of them are brought back upon him, in a day whose measure is fifty thousand years, until judgement is given between the servants and he sees his way, either to Paradise or to the Fire.” From Abu Hurairah ~h.
+U: “سونے یا چاندی کا کوئی مالک نہیں جو اس کا حق ادا نہ کرے مگر جب قیامت کا دن ہو گا تو اس کے لیے آگ کی تختیاں بنائی جائیں گی، پھر انہیں جہنم کی آگ میں تپایا جائے گا، پھر ان سے اس کے پہلو، اس کی پیشانی اور اس کی پیٹھ کو داغا جائے گا۔ جب بھی وہ ٹھنڈی ہوں گی اس کے لیے دوبارہ لائی جائیں گی، ایسے دن میں جس کی مقدار پچاس ہزار سال ہے، یہاں تک کہ بندوں کے درمیان فیصلہ کر دیا جائے اور وہ اپنا راستہ دیکھ لے، یا جنت کی طرف یا آگ کی طرف۔ اور نہ اونٹوں کا کوئی مالک ہے جو ان کا حق ادا نہ کرے (اور ان کے حق میں سے یہ بھی ہے کہ ان کے پانی پر آنے کے دن انہیں دوہا جائے) مگر جب قیامت کا دن ہو گا تو اسے ان کے لیے ایک ہموار، چٹیل میدان میں گرا دیا جائے گا، وہ اتنے پورے ہوں گے جتنے کبھی تھے، وہ ان میں سے ایک بچہ بھی کم نہیں پائے گا۔ وہ اسے اپنے پاؤں سے روندیں گے اور اپنے مونہوں سے کاٹیں گے۔ جب بھی ان میں سے پہلے اس پر سے گزر جائیں گے آخری اس پر لوٹا دیے جائیں گے، ایسے دن میں جس کی مقدار پچاس ہزار سال ہے، یہاں تک کہ بندوں کے درمیان فیصلہ کر دیا جائے اور وہ اپنا راستہ دیکھ لے، یا جنت کی طرف یا آگ کی طرف۔ اور نہ گایوں یا بکریوں کا کوئی مالک ہے جو ان کا حق ادا نہ کرے مگر جب قیامت کا دن ہو گا تو اسے ان کے لیے ایک ہموار، چٹیل میدان میں گرا دیا جائے گا، وہ ان میں سے کسی کو کم نہیں پائے گا؛ ان میں نہ کوئی مڑے ہوئے سینگوں والی ہو گی، نہ بغیر سینگ کی اور نہ ٹوٹے سینگ والی۔ وہ اسے اپنے سینگوں سے ماریں گی اور اپنے کھروں سے روندیں گی۔ جب بھی ان میں سے پہلی اس پر سے گزر جائیں گی آخری اس پر لوٹا دی جائیں گی، ایسے دن میں جس کی مقدار پچاس ہزار سال ہے، یہاں تک کہ بندوں کے درمیان فیصلہ کر دیا جائے اور وہ اپنا راستہ دیکھ لے، یا جنت کی طرف یا آگ کی طرف۔” ابوہریرہ ~h سے روایت ہے۔
+#10856
+E: “There is no morning but two angels call out: Woe to the men from the women, and woe to the women from the men!” From Abu Said ~h.
+U: “کوئی صبح نہیں مگر دو فرشتے پکارتے ہیں: مردوں کے لیے عورتوں سے ہلاکت ہے، اور عورتوں کے لیے مردوں سے ہلاکت ہے!” ابو سعید ~h سے روایت ہے۔
+N: It warns men and women alike.
+#10857
+E: “There is no morning and no evening but the spots of the earth call to one another: ‘O neighbour, has a righteous servant passed by you today who prayed on you or remembered Allah?’ If she says ‘Yes’, she sees that she has an excellence by that.” From Anas ~h.
+U: “کوئی صبح اور کوئی شام نہیں مگر زمین کے ٹکڑے ایک دوسرے کو پکارتے ہیں: اے پڑوسن! کیا آج تجھ پر سے کوئی نیک بندہ گزرا جس نے تجھ پر نماز پڑھی یا اللہ کا ذکر کیا؟ اگر وہ کہے: ہاں، تو وہ سمجھتی ہے کہ اس وجہ سے اسے فضیلت حاصل ہے۔” انس ~h سے روایت ہے۔
+#10858
+E: “There is no morning on which the servants wake but a caller calls out: Glory be to the King, the Most Holy!” From al-Zubair ~h.
+U: “کوئی صبح نہیں جو بندوں پر آئے مگر ایک پکارنے والا پکارتا ہے: پاک ہے وہ بادشاہ، نہایت پاکیزہ!” زبیر ~h سے روایت ہے۔
+#10859
+E: “There is no morning on which the servants wake but one cries out: ‘O people, give birth for the dust, gather for perishing, and build for ruin!’” From al-Zubair ~h.
+U: “کوئی صبح نہیں جو بندوں پر آئے مگر ایک چیخنے والا چیختا ہے: اے لوگو! مٹی کے لیے جنو، فنا کے لیے جمع کرو، اور ویرانی کے لیے تعمیر کرو!” زبیر ~h سے روایت ہے۔
+N: It means that this is where birth, wealth and buildings end.
+#10860
+E: “There is no morning on which the servants wake but one cries out: ‘O creatures, glorify the King, the Most Holy!’” From al-Zubair ~h.
+U: “کوئی صبح نہیں جو بندوں پر آئے مگر ایک چیخنے والا چیختا ہے: اے مخلوقات! اس بادشاہ، نہایت پاکیزہ کی تسبیح کرو!” زبیر ~h سے روایت ہے۔
+#10861
+E: “No charity is dearer to Allah than speaking the truth.” From Abu Hurairah ~h.
+U: “کوئی صدقہ اللہ کو حق بات کہنے سے زیادہ محبوب نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#10862
+E: “No charity is better than speech.” From Jabir ~h.
+U: “کوئی صدقہ بات سے افضل نہیں۔” جابر ~h سے روایت ہے۔
+N: The print stops at “speech”; good or true speech seems to be meant, as in 10861.
+#10863
+E: “There is no obligatory prayer but there are two rakahs before it.” From al-Zubair ~h.
+U: “کوئی فرض نماز نہیں مگر اس سے پہلے دو رکعتیں ہیں۔” زبیر ~h سے روایت ہے۔
+#10864
+E: “No scholar comes to one who holds power, of his own will, but he will be his partner in every kind (of punishment) with which he is punished in the fire of Hell.” From Muadh ~h.
+U: “کوئی عالم نہیں جو اپنی خوشی سے کسی صاحب اقتدار کے پاس آئے مگر وہ ہر اس قسم (کے عذاب) میں اس کا شریک ہو گا جس سے اسے جہنم کی آگ میں عذاب دیا جائے گا۔” معاذ ~h سے روایت ہے۔
+#10865
+E: “There is no year but the one after it is worse than it, until you meet your Lord.” From Anas ~h.
+U: “کوئی سال نہیں مگر اس کے بعد والا اس سے برا ہے، یہاں تک کہ تم اپنے رب سے ملو۔” انس ~h سے روایت ہے۔
+#10866
+E: “There is no year but good grows less in it and evil grows more.” From Abu al-Darda ~h.
+U: “کوئی سال نہیں مگر اس میں بھلائی گھٹتی ہے اور برائی بڑھتی ہے۔” ابو درداء ~h سے روایت ہے۔
+#10867
+E: “No servant is tried with an affliction in this world but for a sin; and Allah is too generous and too great in pardon to ask him about that sin on the Day of Resurrection.” From Abu Musa ~h.
+U: “کوئی بندہ دنیا میں کسی بلا میں مبتلا نہیں کیا جاتا مگر کسی گناہ کی وجہ سے؛ اور اللہ اس سے زیادہ کریم اور معاف کرنے میں زیادہ عظیم ہے کہ قیامت کے دن اس سے اس گناہ کے بارے میں پوچھے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: No one who suffers is to be blamed on the ground of this saying. See the grading, and compare 1849.
+#10868
+E: “No servant is ashamed of what is lawful but Allah tries him with what is forbidden.” From Anas ~h.
+U: “کوئی بندہ نہیں جو حلال سے شرمائے مگر اللہ اسے حرام میں مبتلا کر دیتا ہے۔” انس ~h سے روایت ہے۔
+#10869
+E: “There is no servant but he has a name in heaven. If his name in heaven is good, it is set down on the earth; and if his name in heaven is bad, it is set down on the earth.” From Abu Hurairah ~h.
+U: “کوئی بندہ نہیں مگر آسمان میں اس کی ایک شہرت ہے۔ اگر آسمان میں اس کی شہرت اچھی ہو تو وہ زمین میں رکھ دی جاتی ہے، اور اگر آسمان میں اس کی شہرت بری ہو تو وہ زمین میں رکھ دی جاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#10870
+E: “No servant says ‘There is no god but Allah’ and then dies upon that but he enters Paradise, even if he committed adultery and even if he stole, even if he committed adultery and even if he stole, and even if the nose of Abu Dharr is rubbed in the dust.” From Abu Dharr ~h.
+U: “کوئی بندہ نہیں جو لا الٰہ الا اللہ کہے، پھر اسی پر مر جائے مگر وہ جنت میں داخل ہو گا، اگرچہ اس نے زنا کیا ہو اور اگرچہ اس نے چوری کی ہو، اگرچہ اس نے زنا کیا ہو اور اگرچہ اس نے چوری کی ہو، اور اگرچہ ابو ذر کی ناک خاک آلود ہو۔” ابو ذر ~h سے روایت ہے۔
+N: The nose rubbed in the dust is an Arab expression: even if he does not like it. It is no permission to sin.
+#10871
+E: “No servant has the intention to pay his debt but he has help from Allah.” From Aishah ~e.
+U: “کوئی بندہ نہیں جس کی اپنا قرض ادا کرنے کی نیت ہو مگر اسے اللہ کی طرف سے مدد حاصل ہوتی ہے۔” عائشہ ~e سے روایت ہے۔
+#10872
+E: “There is no believing servant but he has a sin to which he comes back from time to time, or a sin on which he stays, which does not leave him until he leaves this world. The believer was created often tried, often repenting, forgetful; when he is reminded, he remembers.” From Ibn Abbas ~t.
+U: “کوئی مومن بندہ نہیں مگر اس کا کوئی گناہ ہوتا ہے جس کی طرف وہ وقتا فوقتا لوٹتا ہے، یا کوئی گناہ جس پر وہ قائم رہتا ہے، وہ اس سے جدا نہیں ہوتا یہاں تک کہ وہ دنیا سے جدا ہو جائے۔ مومن بار بار آزمایا جانے والا، بار بار توبہ کرنے والا، بھولنے والا پیدا کیا گیا ہے؛ جب اسے یاد دلایا جائے تو یاد کر لیتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#10873
+E: “It does not happen that tears the size of a fly’s head come out of the eyes of a believing servant from fear of Allah Most High and reach the open part of his face, and that the Fire then ever touches him.” From Ibn Masud ~h.
+U: “ایسا نہیں ہوتا کہ کسی مومن بندے کی آنکھوں سے اللہ تعالیٰ کے خوف سے مکھی کے سر جتنے آنسو نکلیں اور اس کے چہرے کے کھلے حصے پر پہنچیں، پھر آگ کبھی اسے چھوئے۔” ابن مسعود ~h سے روایت ہے۔
+#10874
+E: “There is no Muslim servant but he has two doors in heaven: a door from which his provision comes down, and a door by which his deeds and his words go in. When the two lose him, they weep over him.” From Anas ~h.
+U: “کوئی مسلمان بندہ نہیں مگر آسمان میں اس کے دو دروازے ہیں: ایک دروازہ جس سے اس کا رزق اترتا ہے، اور ایک دروازہ جس سے اس کا عمل اور اس کی بات داخل ہوتی ہے۔ جب وہ دونوں اسے کھو دیتے ہیں تو اس پر روتے ہیں۔” انس ~h سے روایت ہے۔
+#10875
+E: “No Muslim servant does wudu, doing the wudu fully, and then prays to Allah every day twelve voluntary rakahs, other than his obligatory ones, but Allah builds a house for him in Paradise.” From Umm Habibah ~e.
+U: “کوئی مسلمان بندہ نہیں جو وضو کرے اور پورا وضو کرے، پھر اپنے فرض کے علاوہ ہر روز اللہ کے لیے بارہ رکعتیں نفل پڑھے مگر اللہ اس کے لیے جنت میں ایک گھر بناتا ہے۔” ام حبیبہ ~e سے روایت ہے۔
+#10876
+E: “No Muslim servant supplicates for his brother in his absence but the angel says, ‘And for you the like.’” From Abu al-Darda ~h.
+U: “کوئی مسلمان بندہ نہیں جو اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا کرے مگر فرشتہ کہتا ہے: اور تیرے لیے بھی اسی جیسا ہو۔” ابو درداء ~h سے روایت ہے۔
+#10877
+E: “No servant of my ummah asks for a blessing on me, sincere in it from himself, but Allah Most High blesses him ten times for it, writes ten good deeds for him for it, and wipes out ten evil deeds from him for it.” From Said ibn Umair al-Ansari.
+U: “میری امت کا کوئی بندہ نہیں جو اپنے دل کی سچائی سے مجھ پر ایک درود بھیجے مگر اللہ تعالیٰ اس کے بدلے اس پر دس رحمتیں بھیجتا ہے، اس کے بدلے اس کے لیے دس نیکیاں لکھتا ہے، اور اس کے بدلے اس کی دس برائیاں مٹاتا ہے۔” سعید بن عمیر انصاری سے روایت ہے۔
+#10878
+E: “No male or female servant (of Allah) asks forgiveness of Allah seventy times every day but Allah Most High forgives him seven hundred sins. And lost indeed is a male or female servant who does more than seven hundred sins in a day and a night.” From Anas ~h.
+U: “کوئی بندہ اور کوئی بندی نہیں جو ہر روز ستر بار اللہ سے بخشش مانگے مگر اللہ تعالیٰ اس کے سات سو گناہ بخش دیتا ہے۔ اور وہ بندہ یا بندی نامراد ہوئی جس نے ایک دن اور رات میں سات سو سے زیادہ گناہ کیے۔” انس ~h سے روایت ہے۔
+#10879
+E: “No servant sells inherited property but Allah sets something destructive upon him.” From Imran ~h.
+U: “کوئی بندہ نہیں جو پرانی موروثی چیز بیچے مگر اللہ اس پر کوئی تلف کرنے والی چیز مسلط کر دیتا ہے۔” عمران ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#10880
+E: “No servant judges between people but he will come on the Day of Resurrection with an angel holding the back of his neck; then he raises his head to heaven. If Allah says, ‘Throw him,’ he throws him into a pit forty autumns deep.” From Ibn Masud ~h.
+U: “کوئی بندہ نہیں جو لوگوں کے درمیان فیصلہ کرے مگر وہ قیامت کے دن اس حال میں آئے گا کہ ایک فرشتہ اسے گدی سے پکڑے ہو گا؛ پھر وہ اپنا سر آسمان کی طرف اٹھائے گا۔ اگر اللہ نے فرمایا: اسے پھینک دے، تو وہ اسے چالیس خزاں (سال) کے گڑھے میں پھینک دے گا۔” ابن مسعود ~h سے روایت ہے۔
+N: “Forty autumns” means a fall of forty years.
+#10881
+E: “No servant gives a sermon but Allah will ask him about it: what did he intend by it?” From al-Hasan, without naming a Companion (mursal).
+U: “کوئی بندہ نہیں جو کوئی خطبہ دے مگر اللہ اس سے اس کے بارے میں پوچھنے والا ہے کہ اس نے اس سے کیا ارادہ کیا۔” حسن سے مرسل روایت ہے۔
+#10882
+E: “No servant takes a step but he will be asked about it: what did he intend by it?” From Ibn Masud ~h.
+U: “کوئی بندہ نہیں جو کوئی قدم اٹھائے مگر اس سے اس کے بارے میں پوچھا جائے گا کہ اس نے اس سے کیا ارادہ کیا۔” ابن مسعود ~h سے روایت ہے۔
+#10883
+E: “No servant commits a sin, then does wudu and purifies himself well, then stands and prays two rakahs, then asks forgiveness of Allah for that sin, but Allah forgives him.” From Abu Bakr ~h.
+U: “کوئی بندہ نہیں جو کوئی گناہ کرے، پھر وضو کرے اور اچھی طرح پاکی حاصل کرے، پھر کھڑا ہو کر دو رکعت نماز پڑھے، پھر اس گناہ کی اللہ سے بخشش مانگے مگر اللہ اسے بخش دیتا ہے۔” ابوبکر ~h سے روایت ہے۔
+#10884
+E: “No servant raises his hands until his armpits show, asking Allah for something, but He gives it to him, as long as he is not hasty, saying, ‘I have asked and asked and I was given nothing.’” From Abu Hurairah ~h.
+U: “کوئی بندہ نہیں جو اپنے دونوں ہاتھ اٹھائے یہاں تک کہ اس کی بغل ظاہر ہو جائے، اللہ سے کوئی سوال کرتے ہوئے، مگر وہ اسے وہ دے دیتا ہے، جب تک وہ جلدی نہ کرے کہ کہے: میں نے مانگا اور مانگا، مگر مجھے کچھ نہ دیا گیا۔” ابوہریرہ ~h سے روایت ہے۔
+#10885
+E: “No servant wants to rise a rank in this world and rises but Allah puts him down in the Hereafter a rank greater than it and longer.” From Salman ~h.
+U: “کوئی بندہ نہیں جو دنیا میں ایک درجہ بلند ہونا چاہے اور بلند ہو جائے مگر اللہ آخرت میں اسے اس سے بڑا اور لمبا ایک درجہ نیچے کر دیتا ہے۔” سلمان ~h سے روایت ہے۔
+#10886
+E: “No servant whom Allah puts in charge of subjects dies, on the day he dies, cheating his subjects but Allah forbids him Paradise.” From Maqil ibn Yasar ~h.
+U: “کوئی بندہ نہیں جسے اللہ کسی رعایا کا نگہبان بنائے، اور جس دن وہ مرے اس حال میں مرے کہ اپنی رعایا کو دھوکا دیتا ہو، مگر اللہ اس پر جنت حرام کر دیتا ہے۔” معقل بن یسار ~h سے روایت ہے۔
+#10887
+E: “No servant prostrates and says ‘My Lord, forgive me’ three times but he is forgiven before he raises his head.” From the father of Abu Malik al-Ashjai ~h.
+U: “کوئی بندہ نہیں جو سجدہ کرے اور تین بار کہے: اے میرے رب! مجھے بخش دے، مگر اسے اس کے سر اٹھانے سے پہلے بخش دیا جاتا ہے۔” ابو مالک اشجعی کے والد ~h سے روایت ہے۔
+#10888
+E: “No servant makes a prostration to Allah but Allah raises him a rank by it and removes a sin from him by it.” From Thawban ~h.
+U: “کوئی بندہ نہیں جو اللہ کے لیے ایک سجدہ کرے مگر اللہ اس کے بدلے اس کا ایک درجہ بلند کرتا ہے اور اس کے بدلے اس کا ایک گناہ اتار دیتا ہے۔” ثوبان ~h سے روایت ہے۔
+#10889
+E: “No servant makes a prostration to Allah but Allah writes a good deed for him by it, removes an evil deed from him by it, and raises a rank for him by it; so prostrate much.” From Ubadah ibn al-Samit ~h.
+U: “کوئی بندہ نہیں جو اللہ کے لیے ایک سجدہ کرے مگر اللہ اس کے بدلے اس کے لیے ایک نیکی لکھتا ہے، اس کے بدلے اس کی ایک برائی اتار دیتا ہے، اور اس کے بدلے اس کا ایک درجہ بلند کرتا ہے؛ پس کثرت سے سجدے کرو۔” عبادہ بن صامت ~h سے روایت ہے۔
+#10890
+E: “No servant is struck down by an illness but Allah raises him up from it pure.” From Abu Umamah ~h.
+U: “کوئی بندہ نہیں جسے کوئی بیماری پچھاڑ دے مگر اللہ اسے اس سے پاک کر کے اٹھاتا ہے۔” ابو امامہ ~h سے روایت ہے۔
+#10891
+E: “No servant asks for blessing on me but the angels ask for blessing on him as long as he asks for blessing on me; so let the servant do little of that or do much.” From Amir ibn Rabiah ~h.
+U: “کوئی بندہ نہیں جو مجھ پر درود بھیجے مگر فرشتے اس کے لیے رحمت کی دعا کرتے رہتے ہیں جب تک وہ مجھ پر درود بھیجتا رہے؛ پس بندہ اس میں سے کم کرے یا زیادہ کرے۔” عامر بن ربیعہ ~h سے روایت ہے۔
+#10892
+E: “No servant does a man a wrong in this world and does not let him take retaliation from himself but Allah Most High will give him retaliation from him on the Day of Resurrection.” From Abu Said ~h.
+U: “کوئی بندہ نہیں جو دنیا میں کسی آدمی پر کوئی ظلم کرے، اور اسے اپنے آپ سے بدلہ نہ لینے دے مگر اللہ تعالیٰ قیامت کے دن اسے اس سے بدلہ دلائے گا۔” ابو سعید ~h سے روایت ہے۔
+#10893
+E: “No servant says in the morning of every day and the evening of every night, ‘In the name of Allah, with Whose name nothing on the earth or in the heaven does harm, and He is the All-Hearing, the All-Knowing,’ three times, and is then harmed by anything.” From Uthman ~h.
+U: “کوئی بندہ نہیں جو ہر دن کی صبح اور ہر رات کی شام کو تین بار کہے: اللہ کے نام سے، جس کے نام کے ساتھ نہ زمین میں کوئی چیز نقصان دیتی ہے اور نہ آسمان میں، اور وہی سننے والا، جاننے والا ہے، پھر اسے کوئی چیز نقصان دے۔” عثمان ~h سے روایت ہے۔
+#10894
+E: “No servant passes by the grave of a man whom he knew in this world and greets him with peace but he knows him and answers his greeting.” From Abu Hurairah ~h.
+U: “کوئی بندہ نہیں جو کسی ایسے آدمی کی قبر کے پاس سے گزرے جسے وہ دنیا میں جانتا تھا، پھر اسے سلام کرے مگر وہ اسے پہچان لیتا ہے اور اسے سلام کا جواب دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading.
+#10895
+E: “There is no stumble, no twitch of a vein and no scratch of a twig but for what your hands have sent ahead; and what Allah forgives is more.” From al-Bara ~h.
+U: “کوئی ٹھوکر نہیں، نہ کسی رگ کا پھڑکنا، اور نہ کسی لکڑی کی خراش مگر اس کی وجہ سے جو تمہارے ہاتھوں نے آگے بھیجا؛ اور جو اللہ بخش دیتا ہے وہ زیادہ ہے۔” براء ~h سے روایت ہے۔
+N: No one who is hurt or ill is to be blamed on the ground of this saying. See the grading.

@@ -186,3 +186,16 @@ The verses quoted or named in the notes were checked against the app's Quran dat
 - **Only a neutral caution, a sourced explanation would help:** 8873, 8891, 9009, 9047, 9063, 9101, 9215, 9320, 9347, 9367, 9373, 9395 with 9357, 9433, 9441, 9461, 9471 with 9312, 9495, 9525, 9536, 9590, 9592, 9593 with 8958, 9600.2. No note yet: 9229, 9566.
 - **Pairs that seem to differ:** 9253 / 8919, 9282 / 9252, 9570 / 9511.
 - **Honorifics:** 8983, 9075, 9076, 9155, 9218 (left out inside the exact words of a duʿāʾ).
+
+## 071–075
+
+Every Quran reference in the notes (written N:N) is to be checked by program.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 9661, 9681, 9778, 9806, 9933, 9985 (a doubled word translated once).
+- **Text or print:** 9663, 9707, 9914, 9980, 10019, 10043, 10088 (note there), 9664 (a second hadith inside the source line, translated in the same entry), 9785 (an addition in the source line, translated), 10122 (a stray word in the source line, no note).
+- **Meaning not certain:** 9638, 9689, 9706, 9731, 9734, 9787, 9790, 9815, 9816, 9827, 9830, 9845, 9869, 9894, 9951, 9961, 9966, 9974, 9976, 10012, 10040, 10085, 10177, 10200, 10214, 10217, 10237, 10254, 10280, 10293, 10306.
+- **The note guesses the occasion or what “it” is, to source or cut:** 9646, 9865, 9891, 9898, 9962, 9963, 9964, 9966, 10013, 10029, 10048, 10049, 10080, 10085, 10086, 10088, 10144, 10173, 10231, 10252, 10314, 10328.
+- **Narrator names:** 9762, 9835, 9884, 9974, 10323; no note yet: 9774. 10061 has no narrator in the source line.
+- **No sign because it is not certain that they were Companions:** 9670, 9672, 9701, 9710, 9760, 9762, 9786, 9827, 9835, 9869, 9884, 9898, 9949, 9955, 9961, 9977, 10032, 10040, 10065, 10097, 10143, 10159, 10166, 10178, 10183, 10193, 10212, 10249, 10277, 10291, 10323. Has a sign, check it: 9811, 9812, 9877, 9891, 9941, 9990, 10014, 10028, 10060, 10064, 10306.
+- **Only a neutral caution, a sourced explanation would help:** 9623, 9624, 9648, 9679, 9684, 9726, 9736, 9737, 9744, 9745, 9750, 9754, 9776, 9792, 9793, 9795, 9819, 9820, 9855, 9873, 9883, 9904, 9907, 9915, 9916, 9920, 9935, 9936, 9944, 9953, 9978, 9989, 10015, 10029, 10030, 10038, 10041, 10044, 10064, 10065, 10077–10079, 10100, 10112–10114, 10128–10131, 10133, 10138, 10140, 10147, 10158, 10186, 10188, 10206, 10208, 10216, 10218, 10219, 10230, 10245, 10250, 10259, 10264, 10279, 10281, 10285–10292, 10297, 10303, 10308–10328, 10330, 10331. No note yet: 9682, 9741–9743, 10165.
+- **Honorifics:** 9726 has “peace be upon them” after Harut and Marut (called angels in the text); the entries in 002 and 003 do not. Decide once for all three.
