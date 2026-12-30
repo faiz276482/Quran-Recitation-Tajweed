@@ -92,8 +92,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 084 | 4612-4676 | 4612, 4620, 4623, 4625, 4627 (Urdu; note on 4627), 4619, 4647, 4648, 4656 (brackets); note: 4644 |
 | 085 | 4677-4749 | 4683, 4686, 4698 (Urdu), 4684, 4685, 4727, 4728, 4748 (brackets), 4708 (“towards him”, Urdu), 4724 (“marrow”), 4735, 4736 (“father”) |
 | 086 | 4750-4795 | 4754 (“death rattle”), 4756 (“guardian angels”), 4757, 4767 (Urdu), 4781 (quotation marks), 4782 (“dallied”, “touching”), 4795 (“Listen!” missing; “stinginess”); note: 4780 |
+| 087 | 4796-4838 | 4803, 4819, 4822, 4827 (brackets; “I said”, not “it was said”; “pearl”), 4806 (“food for a day”), 4807 (“unsightly”), 4825 (Urdu), 4830 (“Listen!” missing; Urdu) |
+| 088 | 4839-4893 | 4852 (“my friends”; Urdu), 4859 (“averse to them”; Urdu), 4865 (“making you successors”), 4870 (Urdu), 4892 (“very small ears”); note: 4883 |
+| 089 | 4894-4952 | 4905, 4916 (Urdu), 4920 (“after you have turned aside”, as printed; note), 4943 (“Listen!” missing) |
+| 090 | 4953-5000 | 4955, 4984, 4991 (Urdu), 4968 (“green” is not in the Arabic), 4969, 4990 (“Listen!” missing; “command”), 4995 (“Surely you are better”), 5000 (“soul”, not “heart”) |
+| 091 | 5001-5050 | 5005, 5026, 5036, 5040 (Urdu), 5011 (“with nothing mixed in it”), 5012 (“in myself”), 5037 (brackets) |
 
-**Not read yet: batches 087-107.**
+**Not read yet: batches 092-107.**
 
 The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
@@ -155,3 +160,5 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 4499: “my soul”, as printed, or “perhaps you”? 4502 and 3478: the same word is “marked part” in one and “joint” in the other.
 - 4604: “hangs something on himself”, or “attaches himself to something”? 4780: did he say it for six days, or say “Six days; then understand”?
 - 4769: “as My servant thinks of Me”; the Urdu is word for word.
+- 4852: are “my friends with me” the Prophet's ﷺ words about himself, or Allah's words? 4916: “bears no ill will”, or “is not treacherous”?
+- 4920: “after you have turned aside”, as printed, or “after me, if you turn aside”? 4995: “Surely you are better today”, or “No, you are better today”?
