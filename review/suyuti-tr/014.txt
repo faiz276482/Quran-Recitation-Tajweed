@@ -180,9 +180,9 @@ U: “سب سے سچے خواب سحر کے وقتوں کے ہیں۔” ابو �
 E: “The truest of omens is the good word, and it does not turn a Muslim back. When you see something of omens that you dislike, say: O Allah, none brings good things but You, and none takes away evil things but You, and there is no might and no power except by Allah.” From Uqbah ibn Amir ~h.
 U: “شگونوں میں سب سے سچا نیک فال ہے، اور یہ کسی مسلمان کو (اس کے کام سے) نہیں لوٹاتا۔ جب تم شگون میں سے کوئی ناپسندیدہ چیز دیکھو تو کہو: اے اللہ! بھلائیاں تیرے سوا کوئی نہیں لاتا، اور برائیاں تیرے سوا کوئی دور نہیں کرتا، اور اللہ کے بغیر نہ کوئی طاقت ہے اور نہ کوئی قوت۔” عقبہ بن عامر ~h سے روایت ہے۔
 #1894
-E: “The truest word a poet has said is the word of Labid: ‘Indeed, everything apart from Allah is vain.’” From Abu Hurairah ~h.
-U: “سب سے سچی بات جو کسی شاعر نے کہی وہ لبید کی بات ہے: سن لو! اللہ کے سوا ہر چیز باطل ہے۔” ابوہریرہ ~h سے روایت ہے۔
-N: The next hadith, no. 1895, is printed inside the source line of this one: “Turn your sight away.” From Jarir.
+E: “The truest word a poet has said is the word of Labid: ‘Indeed, everything apart from Allah is vain.’” From Abu Hurairah ~h. “Turn your sight away.” From Jarir ~h.
+U: “سب سے سچی بات جو کسی شاعر نے کہی وہ لبید کی بات ہے: سن لو! اللہ کے سوا ہر چیز باطل ہے۔” ابوہریرہ ~h سے روایت ہے۔ “اپنی نظر پھیر لو۔” جریر ~h سے روایت ہے۔
+N: The second saying is a hadith of its own, no. 1895, printed inside the source line of the first.
 #1896
 E: “Cut yourself off from the fool.” From Busair al-Ansari.
 U: “احمق سے تعلق توڑ دو۔” بسیر انصاری سے روایت ہے۔

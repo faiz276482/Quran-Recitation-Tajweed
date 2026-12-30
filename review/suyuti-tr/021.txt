@@ -13,6 +13,7 @@ N: The text does not say to whom it was said.
 #2766
 E: “I am the house of wisdom and Ali is its gate.” From Ali ~h.
 U: “میں حکمت کا گھر ہوں اور علی اس کا دروازہ ہیں۔” علی ~h سے روایت ہے۔
+N: See the grading.
 #2767
 E: “I am the supplication of Ibrahim, peace be upon him, and the last to give the good news of me was Isa ibn Maryam, peace be upon him.” From Ubadah ibn al-Samit ~h.
 U: “میں ابراہیم علیہ السلام کی دعا ہوں، اور آخری شخص جس نے میری خوش خبری دی عیسیٰ بن مریم علیہ السلام تھے۔” عبادہ بن صامت ~h سے روایت ہے۔
@@ -46,9 +47,9 @@ N: The verse is al-Isra 17:79. The text itself says of the “three lies” that
 E: “I am an intercessor for every two brothers who loved each other for Allah’s sake, from (the time) I was sent until the Day of Resurrection.” From Salman ~h.
 U: “میں ہر ان دو بھائیوں کا شفیع ہوں جنہوں نے اللہ کے لیے آپس میں محبت کی، میری بعثت سے لے کر قیامت کے دن تک۔” سلمان ~h سے روایت ہے۔
 #2777
-E: “I am the company of the Muslims.” From Ibn Umar ~t.
-U: “میں مسلمانوں کی جماعت ہوں۔” ابن عمر ~t سے روایت ہے۔
-N: The word (fiah) is a company to which fighters fall back. The hadith no. 2779 is printed inside the source line of this one: “I shall be ahead of you at the Pool, waiting for you. Some men of you will be raised up to me, and when I have recognized them they will be pulled away from me. I shall say, ‘My Lord, my companions! My Lord, my companions!’ It will be said, ‘You do not know what they brought in after you.’” From Hudhaifah.
+E: “I am the company of the Muslims.” From Ibn Umar ~t. “I shall be ahead of you at the Pool, waiting for you. Some men of you will be raised up to me, and when I have recognized them they will be pulled away from me. I shall say, ‘My Lord, my companions! My Lord, my companions!’ It will be said, ‘You do not know what they brought in after you.’” From Hudhaifah ~h.
+U: “میں مسلمانوں کی جماعت ہوں۔” ابن عمر ~t سے روایت ہے۔ “میں حوض پر تم سے پہلے پہنچا ہوا تمہارا انتظار کروں گا۔ تم میں سے کچھ آدمی میرے سامنے لائے جائیں گے، یہاں تک کہ جب میں انہیں پہچان لوں گا تو وہ مجھ سے ہٹا کر کھینچ لیے جائیں گے۔ میں کہوں گا: اے میرے رب! میرے ساتھی! اے میرے رب! میرے ساتھی! تو کہا جائے گا: آپ نہیں جانتے کہ انہوں نے آپ کے بعد کیا نئی باتیں نکالیں۔” حذیفہ ~h سے روایت ہے۔
+N: The word (fiah) is a company to which fighters fall back. The second saying is a hadith of its own, no. 2779, printed inside the source line of the first.
 #2780
 E: “I shall be ahead of you at the Pool. I shall contend over some people, then I shall be overcome over them. I shall say, ‘My Lord, my companions, my companions!’ He will say, ‘You do not know what they brought in after you.’” From Ibn Masud ~h.
 U: “میں حوض پر تم سے پہلے پہنچا ہوا ہوں گا۔ میں ضرور کچھ لوگوں کے بارے میں کشمکش کروں گا، پھر ان کے بارے میں مجھ پر غلبہ پا لیا جائے گا۔ میں کہوں گا: اے میرے رب! میرے ساتھی، میرے ساتھی! وہ فرمائے گا: تم نہیں جانتے کہ انہوں نے تمہارے بعد کیا نئی باتیں نکالیں۔” ابن مسعود ~h سے روایت ہے۔
@@ -73,6 +74,7 @@ U: “میں محمد ﷺ اور احمد ﷺ ہوں، سب کے پیچھے آن
 #2786
 E: “I am the city of knowledge and Ali is its gate. So whoever wants knowledge, let him come to the gate.” From Ibn Abbas ~t and from Jabir ~h.
 U: “میں علم کا شہر ہوں اور علی اس کا دروازہ ہیں۔ پس جو علم چاہے وہ دروازے پر آئے۔” ابن عباس ~t سے اور جابر ~h سے روایت ہے۔
+N: See the grading.
 #2787
 E: “I am the heir of the one who has no heir: I set his captive free and inherit his wealth. And the maternal uncle is the heir of the one who has no heir: he sets his captive free and inherits his wealth.” From al-Miqdam ~h.
 U: “میں اس کا وارث ہوں جس کا کوئی وارث نہ ہو: اس کے قیدی کو چھڑاتا ہوں اور اس کے مال کا وارث ہوتا ہوں۔ اور ماموں اس کا وارث ہے جس کا کوئی وارث نہ ہو: اس کے قیدی کو چھڑاتا ہے اور اس کے مال کا وارث ہوتا ہے۔” مقدام ~h سے روایت ہے۔
