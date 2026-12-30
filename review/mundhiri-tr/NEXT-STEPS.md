@@ -42,3 +42,9 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Batches 81-82: 4438 (drinking the water of his ablution: "for him alone" is our note, needs a source); 4478-4485 (swearing by other than Allah / by another religion: needs a named scholar); 4495 ("My lineage": our note); 4518-4531 (killing snakes, geckos, dogs: safety note added; the rule on house snakes and on dogs needs a named scholar); 4519 ("whose blood had become lawful": must not go live without a named scholar's explanation); 4540 (4:58 corrected); misprints 4461, 4520, 4530, 4535, 4553 (a supplication with a misprint: check before it can be shared).
 - `same.py` now also copies from earlier batches (`=4409`).
 - Batches 83-84: 4558-4562 (killing a non-Muslim under covenant: a strong text to put beside 3591-3605, 4126 and 4519); 4584 ("the spirit of Allah"), 4579, 4672 (attributes, literal); 4606-4616 (fortune-tellers: "disbelieved", named scholar); 4620-4635 (images and photographs: named scholar, scholars differ on photographs); 4628-4629 (levelling graves: note says only those in authority; the Arabic of 4629 is shortened); 4640-4641 (the curse on sitting in the middle of a circle: explanation); 4666 (Najd: named scholar); 4666-4676 (al-Sham); verse numbers corrected 4580, 4584 (10:62), 4602 (3:31); misprint 4658.
+
+## Right after the first run (owner, 2026-12-30), before anything else
+
+1. Merge `origin/main` into this branch (never push to main). Main already has another feature released as 15.4.0.
+2. This PR's release note becomes **15.5.0** (not 15.4.0), at the top of `RELEASES`, above main's 15.4.0.
+3. Rebuild, run the tests of what the merge touched, push to PR #57. No merge of the PR without his word "merge".
