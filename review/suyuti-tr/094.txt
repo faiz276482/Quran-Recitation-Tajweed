@@ -1,0 +1,518 @@
+#12950
+E: He ﷺ forbade the skins of beasts of prey. From the father of Abu al-Malih ~h.
+U: آپ ﷺ نے درندوں کی کھالوں سے منع فرمایا۔ ابو الملیح کے والد ~h سے روایت ہے۔
+#12951
+E: He ﷺ forbade shaving the back of the neck except for cupping. From Umar ~h.
+U: آپ ﷺ نے پچھنے لگوانے کے سوا گدی مونڈنے سے منع فرمایا۔ عمر ~h سے روایت ہے۔
+#12952
+E: He ﷺ forbade the gold ring. From Abu Hurairah ~h.
+U: آپ ﷺ نے سونے کی انگوٹھی سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+N: Compare 424: gold is lawful for women and forbidden for men.
+#12953
+E: He ﷺ forbade the gold ring and the iron ring. From Ibn Amr ~t.
+U: آپ ﷺ نے سونے کی انگوٹھی اور لوہے کی انگوٹھی سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+N: For gold compare 424: it is lawful for women and forbidden for men.
+#12954
+E: He ﷺ forbade castrating horses and (other) animals. From Ibn Umar ~t.
+U: آپ ﷺ نے گھوڑوں اور (دوسرے) جانوروں کو خصی کرنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12955
+E: He ﷺ forbade the animal slaughtered by a Magian, and the game caught by his dog and his bird. From Jabir ~h.
+U: آپ ﷺ نے مجوسی کے ذبیحے اور اس کے کتے اور اس کے پرندے کے شکار سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12956
+E: He ﷺ forbade the animal slaughtered by the Christians of the Arabs. From Ibn Abbas ~t.
+U: آپ ﷺ نے عرب کے عیسائیوں کے ذبیحے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+N: See the grading. The food of those who were given the Book is spoken of in al-Maidah 5:5; ask a scholar.
+#12957
+E: He ﷺ forbade the slaughterings of the jinn. From al-Zuhri, without naming a Companion (mursal).
+U: آپ ﷺ نے جنوں کے ذبیحوں سے منع فرمایا۔ زہری سے مرسل روایت ہے۔
+N: Animals slaughtered for the sake of the jinn seem to be meant.
+#12958
+E: He ﷺ forbade riding on leopards (that is, on their skins). From Abu Raihanah ~h.
+U: آپ ﷺ نے چیتوں (یعنی ان کی کھالوں) پر سواری کرنے سے منع فرمایا۔ ابو ریحانہ ~h سے روایت ہے۔
+N: The Arabic has only “riding leopards”; 12858 names the skins.
+#12959
+E: He ﷺ forbade insulting the dead. From Zaid ibn Arqam ~h.
+U: آپ ﷺ نے مردوں کو گالی دینے سے منع فرمایا۔ زید بن ارقم ~h سے روایت ہے۔
+#12960
+E: He ﷺ forbade a loan with a sale, two conditions in one sale, selling what is not with you, and the profit of what you have not become responsible for. From Hakim ibn Hizam ~h.
+U: آپ ﷺ نے قرض اور بیع (کو ملانے) سے، ایک بیع میں دو شرطوں سے، اس چیز کی بیع سے جو تمہارے پاس نہیں، اور اس چیز کے نفع سے منع فرمایا جس کے تم ضامن نہیں ہوئے۔ حکیم بن حزام ~h سے روایت ہے۔
+N: “Responsible for” means that the loss would be yours if the goods were destroyed.
+#12961
+E: He ﷺ forbade the “cut of Shaytan”. From Ibn Abbas ~t and Abu Hurairah ~h.
+U: آپ ﷺ نے ‘شیطان کے چیرے’ سے منع فرمایا۔ ابن عباس ~t اور ابوہریرہ ~h سے روایت ہے۔
+N: It seems to be an animal whose skin is only slit at the throat, without cutting the veins, and which is left to die.
+#12962
+E: He ﷺ forbade tying up a living being to kill it, and castrating animals. From Ibn Abbas ~t.
+U: آپ ﷺ نے جان دار کو باندھ کر مارنے سے اور جانوروں کو خصی کرنے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12963
+E: He ﷺ forbade fasting on six days of the year: the three days of tashriq, the day of al-Fitr, the day of al-Adha, and Friday singled out from the (other) days. From Anas ~h.
+U: آپ ﷺ نے سال کے چھ دنوں کے روزے سے منع فرمایا: تشریق کے تین دن، عید الفطر کا دن، عید الاضحیٰ کا دن، اور جمعہ کا دن جب (دوسرے) دنوں میں سے خاص کیا جائے۔ انس ~h سے روایت ہے۔
+N: The days of tashriq are the three days after al-Adha.
+#12964
+E: He ﷺ forbade fasting on the day of al-Fitr and (the day of) sacrifice. From Umar ~h and from Abu Said ~h.
+U: آپ ﷺ نے عید الفطر کے دن اور قربانی (کے دن) کے روزے سے منع فرمایا۔ عمر ~h سے اور ابو سعید ~h سے روایت ہے۔
+#12965
+E: He ﷺ forbade fasting on the day of Arafah at Arafah. From Abu Hurairah ~h.
+U: آپ ﷺ نے عرفہ میں عرفہ کے دن کے روزے سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+N: It is about the one who is at Arafah for the hajj.
+#12966
+E: He ﷺ forbade fasting the whole of Rajab. From Ibn Abbas ~t.
+U: آپ ﷺ نے پورے رجب کے روزوں سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12967
+E: He ﷺ forbade fasting on Friday. From Jabir ~h.
+U: آپ ﷺ نے جمعہ کے دن کے روزے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+N: 12795 and 12963 have: when it is singled out.
+#12968
+E: He ﷺ forbade fasting on Saturday. From Bishr al-Mazini.
+U: آپ ﷺ نے ہفتے کے دن کے روزے سے منع فرمایا۔ بشر مازنی سے روایت ہے۔
+N: Busr, one dot less, may be meant in the narrator’s name. Ask a scholar how this fits with other fasts that fall on a Saturday.
+#12969
+E: He ﷺ forbade fasting on a day before Ramadan, on al-Adha, on al-Fitr and on the days of tashriq. From Abu Hurairah ~h.
+U: آپ ﷺ نے رمضان سے پہلے کے ایک دن، عید الاضحیٰ، عید الفطر اور تشریق کے دنوں کے روزے سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+#12970
+E: He ﷺ forbade beating the hand-drum (duff), playing the cymbals and playing the flute. From Ali ~h.
+U: آپ ﷺ نے دف بجانے، جھانجھ کھیلنے (بجانے) اور بانسری بجانے سے منع فرمایا۔ علی ~h سے روایت ہے۔
+N: See the grading.
+#12971
+E: He ﷺ forbade that the food of two who vie with each other be eaten. From Ibn Abbas ~t.
+U: آپ ﷺ نے آپس میں مقابلہ کرنے والے دو شخصوں کا کھانا کھانے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+N: See the note at 12521.
+#12972
+E: He ﷺ forbade (payment for) the covering by a stallion. From Ibn Umar ~t.
+U: آپ ﷺ نے نر جانور کی جفتی (کی اجرت) سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12973
+E: He ﷺ forbade (payment for) the covering by a stallion and the miller’s measure. From Abu Said ~h.
+U: آپ ﷺ نے نر جانور کی جفتی (کی اجرت) اور پیسنے والے کے قفیز سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+N: The miller’s measure (qafiz) is that he takes a part of the flour he grinds as his wage.
+#12974
+E: He ﷺ forbade ten things: filing the teeth, tattooing, plucking (hair), a man’s lying with a man without a garment between them, a woman’s lying with a woman without a garment between them, that a man put silk at the bottom of his clothes like the non-Arabs, that he put silk on his shoulders like the non-Arabs, plundering, riding on leopards (their skins), and wearing a ring except for one in authority. From Abu Raihanah ~h.
+U: آپ ﷺ نے دس چیزوں سے منع فرمایا: دانت رگڑنے (تیز کرنے) سے، گودنے سے، (بال) اکھیڑنے سے، مرد کے مرد کے ساتھ بغیر کپڑے کے لیٹنے سے، عورت کے عورت کے ساتھ بغیر کپڑے کے لیٹنے سے، اس سے کہ آدمی عجمیوں کی طرح اپنے کپڑوں کے نیچے (کنارے پر) ریشم لگائے، اس سے کہ عجمیوں کی طرح اپنے کندھوں پر ریشم لگائے، لوٹ مار سے، چیتوں (کی کھالوں) پر سواری سے، اور انگوٹھی پہننے سے سوائے صاحب اختیار کے۔ ابو ریحانہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar about the ring.
+#12975
+E: He ﷺ forbade opening up a dried date and peeling a fresh date. From Ishaq.
+U: آپ ﷺ نے خشک کھجور کو کھولنے اور تازہ کھجور کو چھیلنے سے منع فرمایا۔ اسحاق سے روایت ہے۔
+N: See the grading. The source line does not say which Ishaq this is.
+#12976
+E: He ﷺ forbade killing four creatures: the ant, the bee, the hoopoe and the shrike (surad). From Ibn Abbas ~t.
+U: آپ ﷺ نے چار جانوروں کو مارنے سے منع فرمایا: چیونٹی، شہد کی مکھی، ہدہد اور لٹورا (صرد)۔ ابن عباس ~t سے روایت ہے۔
+#12977
+E: He ﷺ forbade killing swallows. From Abdur-Rahman ibn Muawiyah al-Muradi, without naming a Companion (mursal).
+U: آپ ﷺ نے ابابیلوں کو مارنے سے منع فرمایا۔ عبدالرحمٰن بن معاویہ مرادی سے مرسل روایت ہے۔
+#12978
+E: He ﷺ forbade killing (anyone) tied up. From Abu Ayyub ~h.
+U: آپ ﷺ نے باندھ کر قتل کرنے سے منع فرمایا۔ ابو ایوب ~h سے روایت ہے۔
+#12979
+E: He ﷺ forbade killing the shrike (surad), the frog, the ant and the hoopoe. From Abu Hurairah ~h.
+U: آپ ﷺ نے لٹورے (صرد)، مینڈک، چیونٹی اور ہدہد کو مارنے سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+#12980
+E: He ﷺ forbade killing the frog for medicine. From Abdur-Rahman ibn Uthman al-Taimi ~h.
+U: آپ ﷺ نے دوا کے لیے مینڈک کو مارنے سے منع فرمایا۔ عبدالرحمٰن بن عثمان تیمی ~h سے روایت ہے۔
+#12981
+E: He ﷺ forbade killing women and children. From Ibn Umar ~t.
+U: آپ ﷺ نے عورتوں اور بچوں کو قتل کرنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+N: It is about war.
+#12982
+E: He ﷺ forbade killing anything that has a soul unless it does harm. From Ibn Abbas ~t.
+U: آپ ﷺ نے ہر جان دار کو مارنے سے منع فرمایا سوائے اس کے کہ وہ تکلیف دے۔ ابن عباس ~t سے روایت ہے۔
+N: It is about animals; it gives no leave to harm a person.
+#12983
+E: He ﷺ forbade a division (of property) that causes harm. From Nusair, the freed slave of Muawiyah ~h, without naming a Companion (mursal).
+U: آپ ﷺ نے نقصان پہنچانے والی تقسیم سے منع فرمایا۔ معاویہ ~h کے آزاد کردہ غلام نصیر سے مرسل روایت ہے۔
+#12984
+E: He ﷺ forbade the earnings of slave women. From Abu Hurairah ~h.
+U: آپ ﷺ نے لونڈیوں کی کمائی سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+N: The next hadith (12985) explains it: earnings whose source is not known. Compare al-Nur 24:33.
+#12985
+E: He ﷺ forbade the earnings of a slave woman until it is known where they come from. From Rafi ibn Khadij ~h.
+U: آپ ﷺ نے لونڈی کی کمائی سے منع فرمایا یہاں تک کہ معلوم ہو جائے کہ وہ کہاں سے ہے۔ رافع بن خدیج ~h سے روایت ہے۔
+#12986
+E: He ﷺ forbade the earnings of the cupper. From Ibn Masud ~h.
+U: آپ ﷺ نے پچھنے لگانے والے کی کمائی سے منع فرمایا۔ ابن مسعود ~h سے روایت ہے۔
+N: Compare 12679, which praises the cupper; ask a scholar about the ruling.
+#12987
+E: He ﷺ forbade everything that intoxicates and everything that makes the body slack. From Umm Salamah ~e.
+U: آپ ﷺ نے ہر نشہ آور اور (بدن کو) سست کرنے والی چیز سے منع فرمایا۔ ام سلمہ ~e سے روایت ہے۔
+N: Do not stop a medicine because of this; ask a doctor and a scholar.
+#12988
+E: He ﷺ forbade two kinds of dress: that which is conspicuous for its beauty and that which is conspicuous for its ugliness. From Ibn Umar ~t.
+U: آپ ﷺ نے دو لباسوں سے منع فرمایا: وہ جو اپنی خوبصورتی میں مشہور (نمایاں) ہو اور وہ جو اپنی بدصورتی میں مشہور (نمایاں) ہو۔ ابن عمر ~t سے روایت ہے۔
+#12989
+E: He ﷺ forbade the milk of the animal that feeds on filth (jallalah). From Ibn Abbas ~t.
+U: آپ ﷺ نے گندگی کھانے والے جانور (جلالہ) کے دودھ سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12990
+E: He ﷺ forbade picking up what a pilgrim has lost. From Abdur-Rahman ibn Uthman al-Taimi ~h.
+U: آپ ﷺ نے حاجی کی گری پڑی چیز اٹھانے سے منع فرمایا۔ عبدالرحمٰن بن عثمان تیمی ~h سے روایت ہے۔
+#12991
+E: He ﷺ forbade (entering) women from behind (in the anus). From Jabir ~h.
+U: آپ ﷺ نے عورتوں کی دبر (میں ہم بستری) سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12992
+E: He ﷺ forbade plucking out grey hairs. From Ibn Amr ~t.
+U: آپ ﷺ نے سفید بال اکھیڑنے سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+#12993
+E: He ﷺ forbade pecking like the crow, spreading out (the forearms) like a beast of prey, and that a man keep to one place in the mosque as the camel keeps to its place. From Abdur-Rahman ibn Shibl ~h.
+U: آپ ﷺ نے کوے کی طرح ٹھونگ مارنے، درندے کی طرح (بازو) بچھانے، اور اس سے منع فرمایا کہ آدمی مسجد میں ایک جگہ (اپنے لیے) مقرر کر لے جس طرح اونٹ مقرر کر لیتا ہے۔ عبدالرحمٰن بن شبل ~h سے روایت ہے۔
+N: It is about the prayer: pecking is a hurried prostration.
+#12994
+E: “Emigrate; you will leave your children glory as an inheritance.” From Aishah ~e.
+U: “ہجرت کرو، تم اپنی اولاد کو بزرگی کا وارث بناؤ گے۔” عائشہ ~e سے روایت ہے۔
+#12995
+E: “Emigrate from the world and what is in it.” From Aishah ~e.
+U: “دنیا اور جو کچھ اس میں ہے اس سے ہجرت کرو۔” عائشہ ~e سے روایت ہے۔
+N: It seems to mean turning the heart away from the world, not leaving one’s duties and family.
+#12996
+E: “This is the son of Adam, and this is his term; and there is his hope, and there is his hope.” From Anas ~h.
+U: “یہ ابن آدم ہے، اور یہ اس کی اجل (مقررہ مدت) ہے؛ اور وہاں اس کی امید ہے، اور وہاں اس کی امید ہے۔” انس ~h سے روایت ہے۔
+N: The words go with a gesture or a drawing: death is near and hope reaches far beyond it. Compare 12998 and 12999.
+#12997
+E: “This is the most complete wudu, and it is my wudu and the wudu of the Close Friend of Allah, Ibrahim, peace be upon him. Whoever does wudu like this,” meaning each part three times, “then says when he has finished: ‘I bear witness that there is no god but Allah, and I bear witness that Muhammad is His servant and His Messenger,’ eight gates of Paradise are opened for him: he enters by whichever of them he wishes.” From Ibn Umar ~t.
+U: “یہ سب سے کامل وضو ہے، اور یہ میرا وضو اور اللہ کے خلیل ابراہیم علیہ السلام کا وضو ہے۔ جس نے اس طرح وضو کیا”، یعنی تین تین بار، “پھر فارغ ہو کر کہا: ‘میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، اور میں گواہی دیتا ہوں کہ محمد اس کے بندے اور اس کے رسول ہیں،’ اس کے لیے جنت کے آٹھ دروازے کھول دیے جاتے ہیں: وہ ان میں سے جس سے چاہے داخل ہو۔” ابن عمر ~t سے روایت ہے۔
+#12998
+E: “This is hope, and this is his term; and while he is so, the nearest line comes to him.” From Anas ~h.
+U: “یہ امید ہے، اور یہ اس کی اجل (مقررہ مدت) ہے؛ وہ اسی حال میں ہوتا ہے کہ سب سے قریب والی لکیر اس کے پاس آ پہنچتی ہے۔” انس ~h سے روایت ہے۔
+N: The words go with lines that were drawn; “the nearest line” is his death.
+#12999
+E: “This is man, and this is his term, surrounding him; and this one that goes outside is his hope; and these small lines are the mishaps. If this one misses him, this one bites him; and if this one misses him, this one bites him.” From Ibn Masud ~h.
+U: “یہ انسان ہے، اور یہ اس کی اجل (مقررہ مدت) ہے جو اسے گھیرے ہوئے ہے؛ اور یہ جو باہر نکلی ہوئی ہے اس کی امید ہے؛ اور یہ چھوٹی لکیریں آفتیں ہیں: اگر یہ اس سے چوک جائے تو یہ اسے ڈس لیتی ہے، اور اگر یہ اس سے چوک جائے تو یہ اسے ڈس لیتی ہے۔” ابن مسعود ~h سے روایت ہے۔
+N: The words go with a drawing of lines.
+#13000
+E: “This is gourd; we make our food more with it.” From Jabir ibn Tariq ~h.
+U: “یہ کدو ہے؛ ہم اس سے اپنا کھانا زیادہ کرتے ہیں۔” جابر بن طارق ~h سے روایت ہے۔
+#13001
+E: “This is the one for whom the Throne moved, for whom the gates of heaven were opened, and at whose (funeral) seventy thousand angels were present. He was squeezed once, then he was given relief.” From Ibn Umar ~t.
+U: “یہ وہ ہے جس کے لیے عرش ہل گیا، جس کے لیے آسمان کے دروازے کھول دیے گئے، اور جس (کے جنازے) میں ستر ہزار فرشتے حاضر ہوئے۔ اسے ایک بار بھینچا گیا، پھر اسے کشادگی دی گئی۔” ابن عمر ~t سے روایت ہے۔
+N: The text does not name him; 4707 says the Throne shook at the death of Sad ibn Muadh. The squeezing seems to be that of the grave.
+#13002
+E: “This is the place of standing, and all of Arafah is a place of standing.” From Ali ~h.
+U: “یہ ٹھہرنے کی جگہ ہے، اور عرفہ سارا ٹھہرنے کی جگہ ہے۔” علی ~h سے روایت ہے۔
+#13003
+E: “This is the wudu. Whoever does more than this has done badly,” or “has gone beyond the limit, and done wrong.” From Ibn Amr ~t.
+U: “یہ وضو ہے۔ پس جس نے اس سے زیادہ کیا اس نے برا کیا”، یا “حد سے بڑھا، اور ظلم کیا۔” ابن عمرو ~t سے روایت ہے۔
+#13004
+E: “This is the time when knowledge is snatched away from the people, until they are able to have nothing of it. May your mother lose you, Ziyad! I used to count you among those of the people of Madinah who understand. Here are the Torah and the Gospel with the Jews and the Christians, and what do they avail them?” From Abu al-Darda ~h and from Ziyad ibn Labid ~h.
+U: “یہ وہ وقت ہے جب لوگوں سے علم اچک لیا جائے گا یہاں تک کہ وہ اس میں سے کسی چیز پر قادر نہ ہوں گے۔ زیاد! تمہاری ماں تمہیں روئے! میں تو تمہیں مدینہ والوں کے فقیہوں میں شمار کرتا تھا۔ یہ تورات اور انجیل یہودیوں اور عیسائیوں کے پاس ہیں، تو وہ انہیں کیا فائدہ دیتی ہیں؟” ابو درداء ~h سے اور زیاد بن لبید ~h سے روایت ہے۔
+N: “May your mother lose you” is an old Arab saying used in surprise; harm is not meant.
+#13005
+E: “This is Jibril, peace be upon him, holding the head of his horse, with the gear of war on him.” From Ibn Abbas ~t.
+U: “یہ جبریل علیہ السلام ہیں، اپنے گھوڑے کا سر پکڑے ہوئے، ان پر جنگ کا سامان ہے۔” ابن عباس ~t سے روایت ہے۔
+#13006
+E: “This is a mountain that loves us and we love it.” From Anas ~h.
+U: “یہ وہ پہاڑ ہے جو ہم سے محبت کرتا ہے اور ہم اس سے محبت کرتے ہیں۔” انس ~h سے روایت ہے۔
+N: The mountain is Uhud; see 13029.
+#13007
+E: “This is a stone that was thrown into the Fire seventy autumns ago, and it has been falling in the Fire until now, when it reached its bottom.” From Abu Hurairah ~h.
+U: “یہ ایک پتھر ہے جو ستر خزاں (سال) پہلے آگ میں پھینکا گیا تھا، اور وہ آگ میں گرتا رہا یہاں تک کہ اب اس کی تہہ تک پہنچا۔” ابوہریرہ ~h سے روایت ہے۔
+N: “Autumns” means years. The words seem to follow a sound that was heard.
+#13008
+E: “This is my maternal uncle; so let a man show me his maternal uncle.” From Jabir ~h.
+U: “یہ میرے ماموں ہیں؛ پس کوئی آدمی مجھے اپنا ماموں دکھائے۔” جابر ~h سے روایت ہے۔
+N: It is said in praise of the uncle; the text does not name him.
+#13009
+E: “This is the month of Ramadan that has come to you. In it the gates of Paradise are opened, in it the gates of the Fire are shut, and in it the devils are put in chains.” From Anas ~h.
+U: “یہ رمضان کا مہینہ ہے جو تمہارے پاس آ گیا ہے۔ اس میں جنت کے دروازے کھولے جاتے ہیں، اس میں آگ کے دروازے بند کیے جاتے ہیں، اور اس میں شیطانوں کو زنجیروں میں جکڑا جاتا ہے۔” انس ~h سے روایت ہے۔
+#13010
+E: “This is the grave of Abu Righal. He was in this Sanctuary, which protected him; but when he went out, the vengeance that had struck his people struck him at this place, and he was buried in it. The sign of that is that a branch of gold was buried with him: if you dig him up you will find it with him.” From Ibn Amr ~t.
+U: “یہ ابو رغال کی قبر ہے۔ وہ اس حرم میں تھا جو اس سے (عذاب کو) روکتا تھا؛ پھر جب وہ نکلا تو اس جگہ اسے وہ عذاب پہنچا جو اس کی قوم کو پہنچا تھا، تو وہ اسی میں دفن کیا گیا۔ اور اس کی نشانی یہ ہے کہ اس کے ساتھ سونے کی ایک شاخ دفن کی گئی: اگر تم اسے کھودو گے تو اسے اس کے ساتھ پاؤ گے۔” ابن عمرو ~t سے روایت ہے۔
+#13011
+E: “This is the grave of so-and-so. He sent him as a collector (of zakah) to the family of so-and-so, and he stole a striped cloak; and now he has been dressed in the like of it, of fire.” From Abu Rafi ~h.
+U: “یہ فلاں کی قبر ہے۔ انہوں نے اسے فلاں کے خاندان پر (زکوٰۃ) وصول کرنے والا بنا کر بھیجا تو اس نے ایک دھاری دار چادر خیانت سے لے لی؛ پس اب اسے اسی جیسی آگ کی (چادر) پہنا دی گئی ہے۔” ابو رافع ~h سے روایت ہے۔
+N: The print has “he sent him” and does not say who; “I sent him”, one letter more, may be meant.
+#13012
+E: “This is Quzah, and it is the place of standing; and all of Jam (Muzdalifah) is a place of standing. I have sacrificed here, and all of Mina is a place of sacrifice, so sacrifice where you are staying.” From Ali ~h.
+U: “یہ قزح ہے، اور یہ ٹھہرنے کی جگہ ہے؛ اور جمع (مزدلفہ) سارا ٹھہرنے کی جگہ ہے۔ اور میں نے یہاں قربانی کی، اور منیٰ سارا قربانی کی جگہ ہے، پس اپنی ٹھہرنے کی جگہوں میں قربانی کرو۔” علی ~h سے روایت ہے۔
+N: Quzah is a hill at Muzdalifah.
+#13013
+E: “This is Quzah, and it is the place of standing; all of Jam (Muzdalifah) is a place of standing. This is the place of sacrifice, and all of Mina is a place of sacrifice.” From Ali ~h.
+U: “یہ قزح ہے، اور یہ ٹھہرنے کی جگہ ہے؛ جمع (مزدلفہ) سارا ٹھہرنے کی جگہ ہے۔ یہ قربانی کی جگہ ہے، اور منیٰ سارا قربانی کی جگہ ہے۔” علی ~h سے روایت ہے۔
+#13014
+E: “This is one of those who have fulfilled their vow,” meaning Talhah ~h. From Talhah ~h.
+U: “یہ ان میں سے ہے جنہوں نے اپنی نذر پوری کر دی”، یعنی طلحہ ~h۔ طلحہ ~h سے روایت ہے۔
+N: The words point to al-Ahzab 33:23.
+#13015
+E: “This one is of me,” meaning al-Hasan, “and Husain is of Ali.” From al-Miqdam ibn Madikarib ~h.
+U: “یہ مجھ سے ہے”، یعنی حسن، “اور حسین علی سے ہے۔” مقدام بن معدی کرب ~h سے روایت ہے۔
+#13016
+E: “This is the place of the waist-cloth; if you refuse, then lower; and if you refuse, then the waist-cloth has no right to what is below the ankles.” From Hudhaifah ~h.
+U: “یہ تہبند کی جگہ ہے؛ اگر تم نہ مانو تو (کچھ) نیچے؛ پھر اگر تم نہ مانو تو ٹخنوں سے نیچے تہبند کا کوئی حق نہیں۔” حذیفہ ~h سے روایت ہے۔
+N: The words go with a gesture; the text does not say which place was shown.
+#13017
+E: “This, by Him in Whose Hand is my soul, is of the bliss about which you will be asked: cool shade, good fresh dates and cool water.” From Abu Hurairah ~h.
+U: “اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! یہ ان نعمتوں میں سے ہے جن کے بارے میں تم سے پوچھا جائے گا: ٹھنڈا سایہ، اچھی تازہ کھجوریں اور ٹھنڈا پانی۔” ابوہریرہ ~h سے روایت ہے۔
+N: The asking is that of al-Takathur 102:8.
+#13018
+E: “This is the day of Ashura. Allah has not prescribed its fast for you, but I am fasting; so whoever wishes, let him fast, and whoever wishes, let him not fast.” From Muawiyah ~h.
+U: “یہ عاشوراء کا دن ہے۔ اللہ نے تم پر اس کا روزہ فرض نہیں کیا، اور میں روزے سے ہوں؛ پس جو چاہے روزہ رکھے اور جو چاہے نہ رکھے۔” معاویہ ~h سے روایت ہے۔
+#13019
+E: “These two are my sons and the sons of my daughter. O Allah, I love them, so love them, and love whoever loves them.” From Usamah ibn Zaid ~h.
+U: “یہ دونوں میرے بیٹے اور میری بیٹی کے بیٹے ہیں۔ اے اللہ! میں ان سے محبت کرتا ہوں، پس تو بھی ان سے محبت کر، اور اس سے محبت کر جو ان سے محبت کرے۔” اسامہ بن زید ~h سے روایت ہے۔
+N: The text does not name them; al-Hasan and al-Husain, the sons of his ﷺ daughter Fatimah, are meant.
+#13020
+E: “These two are the hearing and the sight,” meaning Abu Bakr ~h and Umar ~h. From Abdullah ibn Hantab.
+U: “یہ دونوں سماعت اور بصارت ہیں”، یعنی ابوبکر ~h اور عمر ~h۔ عبداللہ بن حنطب سے روایت ہے۔
+#13021
+E: “These two are the masters of the grown men of Paradise, of the first and the last, except the prophets and the messengers. Do not tell them, Ali.” He meant Abu Bakr ~h and Umar ~h. From Anas ~h and Ali ~h.
+U: “یہ دونوں نبیوں اور رسولوں کے سوا پہلے اور پچھلے جنتی ادھیڑ عمر لوگوں کے سردار ہیں۔ علی! انہیں نہ بتانا۔” یعنی ابوبکر ~h اور عمر ~h۔ انس ~h اور علی ~h سے روایت ہے۔
+#13022
+E: “This is the condiment of this.” From Yusuf ibn Abdullah ibn Salam, without naming a Companion (mursal).
+U: “یہ اس کا سالن ہے۔” یوسف بن عبداللہ بن سلام سے مرسل روایت ہے۔
+N: The text does not say which two foods were meant.
+#13023
+E: “These privies are attended (by devils); so when one of you enters, let him say, ‘In the name of Allah.’” From Anas ~h.
+U: “ان بیت الخلاؤں میں (شیطان) حاضر ہوتے ہیں؛ پس جب تم میں سے کوئی داخل ہو تو کہے: ‘بسم اللہ’۔” انس ~h سے روایت ہے۔
+#13024
+E: “This fire is one part of a hundred parts of Hell.” From Abu Hurairah ~h.
+U: “یہ آگ جہنم کے سو حصوں میں سے ایک حصہ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: 12634 has seventy parts.
+#13025
+E: “This one is for that race.” From Aishah ~e.
+U: “یہ اس دوڑ کے بدلے ہے۔” عائشہ ~e سے روایت ہے۔
+N: The words are about two races; it seems that one of the two had won the first and the other the second.
+#13026
+E: “This (hajj), then the backs of the mats.” He ﷺ said it to his wives ~p at the Farewell Hajj. From Abu Waqid ~h.
+U: “یہ (حج)، پھر چٹائیوں کی پشتیں۔” آپ ﷺ نے یہ حجۃ الوداع میں اپنی بیویوں ~p سے فرمایا۔ ابو واقد ~h سے روایت ہے۔
+N: “The backs of the mats” seems to mean staying at home. Ask a scholar before drawing a rule from it.
+#13027
+E: “This is mercy that Allah puts into the hearts of whom He wishes of His servants; and Allah has mercy only on those of His servants who are merciful.” From Usamah ibn Zaid ~h.
+U: “یہ رحمت ہے جسے اللہ اپنے بندوں میں سے جن کے دلوں میں چاہتا ہے ڈال دیتا ہے؛ اور اللہ اپنے بندوں میں سے رحم کرنے والوں ہی پر رحم کرتا ہے۔” اسامہ بن زید ~h سے روایت ہے۔
+#13028
+E: “This is the prayer of the homes,” meaning the voluntary prayer after Maghrib. From Kab ibn Ujrah ~h.
+U: “یہ گھروں کی نماز ہے”، یعنی مغرب کے بعد کے نفل۔ کعب بن عجرہ ~h سے روایت ہے۔
+#13029
+E: “This is Tabah, and this is Uhud; and it is a mountain that loves us and we love it.” From Abu Humaid ~h.
+U: “یہ طابہ ہے، اور یہ احد ہے؛ اور یہ وہ پہاڑ ہے جو ہم سے محبت کرتا ہے اور ہم اس سے محبت کرتے ہیں۔” ابو حمید ~h سے روایت ہے۔
+N: Tabah is a name of Madinah.
+#13030
+E: “This is Arafah, and it is the place of standing; and all of Arafah is a place of standing.” From Ali ~h.
+U: “یہ عرفہ ہے، اور یہ ٹھہرنے کی جگہ ہے؛ اور عرفہ سارا ٹھہرنے کی جگہ ہے۔” علی ~h سے روایت ہے۔
+#13031
+E: “This is an umrah that we have enjoyed. Whoever does not have the sacrificial animal with him, let him leave ihram completely, for the umrah has entered into the hajj until the Day of Resurrection.” From Ibn Abbas ~t.
+U: “یہ عمرہ ہے جس سے ہم نے فائدہ اٹھایا (تمتع کیا)۔ پس جس کے پاس قربانی کا جانور نہ ہو وہ احرام سے پوری طرح نکل آئے، کیونکہ عمرہ قیامت کے دن تک حج میں داخل ہو گیا ہے۔” ابن عباس ~t سے روایت ہے۔
+#13032
+E: “This is Allah’s reproof of His servant, through the fever and the misfortune that strike him, even the goods that he puts in the sleeve of his shirt and then misses and is alarmed for them; until the servant comes out of his sins as red gold comes out of the bellows.” From Aishah ~e.
+U: “یہ اللہ کا اپنے بندے کو عتاب کرنا ہے، اس بخار اور مصیبت کے ذریعے جو اسے پہنچتی ہے، یہاں تک کہ وہ سامان بھی جسے وہ اپنی قمیص کی آستین میں رکھتا ہے پھر اسے گم پاتا ہے اور اس کے لیے گھبرا جاتا ہے؛ حتیٰ کہ بندہ اپنے گناہوں سے اس طرح نکل آتا ہے جیسے سرخ سونا بھٹی سے نکلتا ہے۔” عائشہ ~e سے روایت ہے۔
+N: The print seems to have “and is free for them” (fa-yafrughu); “and is alarmed for them”, with a dot moved, fits and is translated.
+#13033
+E: “This and this are equal,” meaning the little finger and the thumb. From Ibn Abbas ~t.
+U: “یہ اور یہ برابر ہیں”، یعنی چھنگلی اور انگوٹھا۔ ابن عباس ~t سے روایت ہے۔
+N: It is about the blood-money for an injury to a finger.
+#13034
+E: “Hashim and al-Muttalib are like these two. May Allah curse whoever divides them! They brought us up when we were young and carried us when we were old.” From Zaid ibn Ali, without naming a Companion (mursal).
+U: “ہاشم اور مطلب ان دو کی طرح ہیں۔ اللہ اس پر لعنت کرے جو ان میں جدائی ڈالے! انہوں نے ہمیں بچپن میں پالا اور بڑے ہونے پر ہمارا بوجھ اٹھایا۔” زید بن علی سے مرسل روایت ہے۔
+N: The families of Hashim and al-Muttalib are meant; “these two” goes with a gesture, perhaps of two fingers.
+#13035
+E: “The wudu is like this; and whoever does more than this or less has done badly and done wrong.” From Ibn Amr ~t.
+U: “وضو اس طرح ہے؛ پس جس نے اس سے زیادہ کیا یا کم کیا اس نے برا کیا اور ظلم کیا۔” ابن عمرو ~t سے روایت ہے۔
+#13036
+E: “(Stand) like this, for asking permission is only because of looking.” From Sad ~h.
+U: “اس طرح (کھڑے ہو)، کیونکہ اجازت مانگنا تو نظر ہی کی وجہ سے ہے۔” سعد ~h سے روایت ہے۔
+N: It is about standing at a door without looking into the house.
+#13037
+E: “Like this we shall be raised on the Day of Resurrection.” From Ibn Umar ~t.
+U: “اسی طرح ہم قیامت کے دن اٹھائے جائیں گے۔” ابن عمر ~t سے روایت ہے۔
+N: The words go with something that was shown; the text does not say what.
+#13038
+E: “Is there anyone here of the sons of so-and-so? Your companion is held captive by his debt.” From Samurah ~h.
+U: “یہاں بنو فلاں میں سے کوئی ہے؟ تمہارا ساتھی اپنے قرض میں قید ہے۔” سمرہ ~h سے روایت ہے۔
+N: The companion seems to be one who had died in debt; compare 12689.
+#13039
+E: “Here is the land of tribulations, where the horn of Shaytan comes up.” From Ibn Umar ~t.
+U: “یہاں فتنوں کی سرزمین ہے، جہاں شیطان کا سینگ نکلتا ہے۔” ابن عمر ~t سے روایت ہے۔
+N: The text does not say which direction was pointed to. Do not use it against the people of a particular country; ask a scholar.
+#13040
+E: “Here tears are earned,” meaning at the (Black) Stone. From Ibn Umar ~t.
+U: “یہاں آنسو کمائے جاتے ہیں”، یعنی حجر (اسود) کے پاس۔ ابن عمر ~t سے روایت ہے۔
+N: The print has tuksab, “are earned”; tuskab, “are shed”, with two letters changed about, seems to be meant.
+#13041
+E: “Hassan has satirised them, and he has given satisfaction and found satisfaction.” From Aishah ~e.
+U: “حسان نے ان کی ہجو کی، تو (دلوں کو) شفا دی اور خود شفا پائی۔” عائشہ ~e سے روایت ہے۔
+N: “Them” seems to be the enemies who attacked the Muslims with their poems.
+#13042
+E: “A Muslim’s forsaking his brother is like shedding his blood.” From Abu Hadrad ~h.
+U: “مسلمان کا اپنے بھائی کو چھوڑ دینا (اس سے قطع تعلق کرنا) اس کا خون بہانے کی طرح ہے۔” ابو حدرد ~h سے روایت ہے۔
+#13043
+E: “The gifts to officials are all forbidden.” From Hudhaifah ~h.
+U: “عاملوں (سرکاری کارندوں) کے تحفے سارے حرام ہیں۔” حذیفہ ~h سے روایت ہے۔
+#13044
+E: “The gifts to officials are a theft from the common wealth.” From Abu Humaid al-Saidi ~h.
+U: “عاملوں (سرکاری کارندوں) کے تحفے خیانت (غلول) ہیں۔” ابو حمید ساعدی ~h سے روایت ہے۔
+#13045
+E: “The gift of Allah Most High to the believer is the beggar at his door.” From Ibn Umar ~t.
+U: “مومن کے لیے اللہ تعالیٰ کا تحفہ اس کے دروازے پر سوال کرنے والا ہے۔” ابن عمر ~t سے روایت ہے۔
+#13046
+E: “Marriage, divorce, the waiting period and inheritance have done away with mutah.” From Abu Hurairah ~h.
+U: “نکاح، طلاق، عدت اور میراث نے متعہ کو ختم کر دیا۔” ابوہریرہ ~h سے روایت ہے۔
+N: Mutah here is temporary marriage.
+#13047
+E: “Are you anything but a finger that has bled? And what you have met with is in the way of Allah.” From Jundub al-Bajali ~h.
+U: “تو ایک انگلی ہی تو ہے جو خون آلود ہوئی، اور جو تجھے پہنچا وہ اللہ کی راہ میں ہے۔” جندب بجلی ~h سے روایت ہے۔
+#13048
+E: “Will you leave my commanders to me? For you is the clear part of their affair, and upon them is its murky part.” From Awf ibn Malik ~h.
+U: “کیا تم میرے امیروں کو میرے لیے چھوڑو گے؟ ان کے معاملے کا صاف حصہ تمہارے لیے ہے، اور اس کا گدلا حصہ ان پر ہے۔” عوف بن مالک ~h سے روایت ہے۔
+#13049
+E: “Will you leave my commanders to me? The likeness of you and them is that of a man who was given camels or sheep to tend. He tended them, then waited for the time of their watering and brought them to a trough. They went into it, drank its clear part and left its murky part. So its clear part is for you and its murky part is upon them.” From Awf ibn Malik ~h.
+U: “کیا تم میرے امیروں کو میرے لیے چھوڑو گے؟ تمہاری اور ان کی مثال اس آدمی جیسی ہے جسے اونٹ یا بکریاں چرانے کو دی گئیں۔ اس نے انہیں چرایا، پھر ان کے پانی پلانے کے وقت کا انتظار کیا اور انہیں ایک حوض پر لایا۔ وہ اس میں اتریں، اس کا صاف پانی پی لیا اور گدلا چھوڑ دیا۔ پس اس کا صاف حصہ تمہارے لیے ہے اور اس کا گدلا حصہ ان پر ہے۔” عوف بن مالک ~h سے روایت ہے۔
+#13050
+E: “Do you know where this sets? It sets in a hot spring.” From Abu Dharr ~h.
+U: “کیا تم جانتے ہو یہ کہاں ڈوبتا ہے؟ یہ ایک گرم چشمے میں ڈوبتا ہے۔” ابو ذر ~h سے روایت ہے۔
+N: “This” is the sun. Compare al-Kahf 18:86, where Dhul-Qarnain found it setting in a spring; ask a scholar how it is understood.
+#13051
+E: “Do you know how much there is between heaven and earth? Between them is a journey of five hundred years, and from each heaven to the next is a journey of five hundred years, and the thickness of each heaven is five hundred years. Above the seventh heaven is a sea: between its top and its bottom is as between heaven and earth. Then above that are eight mountain goats: between their knees and their hooves is as between heaven and earth. Then above that is the Throne: between its top and its bottom is as between heaven and earth. And Allah, glorified and exalted is He, is above that; and nothing of the deeds of the children of Adam is hidden from Him.” From al-Abbas ~h.
+U: “کیا تم جانتے ہو کہ آسمان اور زمین کے درمیان کتنا (فاصلہ) ہے؟ ان کے درمیان پانچ سو سال کی مسافت ہے، اور ہر آسمان سے (دوسرے) آسمان تک پانچ سو سال کی مسافت ہے، اور ہر آسمان کی موٹائی پانچ سو سال ہے۔ ساتویں آسمان کے اوپر ایک سمندر ہے: اس کے اوپر اور نیچے کے درمیان اتنا ہے جتنا آسمان اور زمین کے درمیان۔ پھر اس کے اوپر آٹھ پہاڑی بکرے ہیں: ان کے گھٹنوں اور ان کے کھروں کے درمیان اتنا ہے جتنا آسمان اور زمین کے درمیان۔ پھر اس کے اوپر عرش ہے: اس کے اوپر اور نیچے کے درمیان اتنا ہے جتنا آسمان اور زمین کے درمیان۔ اور اللہ سبحانہ و تعالیٰ اس کے اوپر ہے؛ اور بنی آدم کے اعمال میں سے کوئی چیز اس سے چھپی نہیں۔” عباس ~h سے روایت ہے۔
+N: See the grading. The words about Allah are left as they stand, without asking how. The “mountain goats” seem to be the eight bearers of the Throne (al-Haqqah 69:17).
+#13052
+E: “Do you know what al-Kawthar is? It is a river that my Lord has given me in Paradise, with much good on it. My ummah will come to it on the Day of Resurrection; its vessels are as many as the stars. A servant from among them will be pulled away, and I shall say, ‘My Lord, he is of my ummah!’ It will be said, ‘You do not know what they brought about after you.’” From Anas ~h.
+U: “کیا تم جانتے ہو کوثر کیا ہے؟ یہ ایک نہر ہے جو میرے رب نے مجھے جنت میں دی ہے، اس پر بہت بھلائی ہے۔ قیامت کے دن میری امت اس پر آئے گی؛ اس کے برتن ستاروں کی گنتی کے برابر ہیں۔ ان میں سے ایک بندہ کھینچ لیا جائے گا تو میں کہوں گا: ‘اے میرے رب! یہ میری امت میں سے ہے۔’ کہا جائے گا: ‘آپ نہیں جانتے کہ انہوں نے آپ کے بعد کیا نئی باتیں نکالیں۔’” انس ~h سے روایت ہے۔
+N: For al-Kawthar see surah 108. The text does not name those who are pulled away.
+#13053
+E: “Do you know what your Lord said tonight? Allah said: ‘This morning some of My servants are believers in Me and some are disbelievers. As for the one who said, “We were given rain by the favour of Allah and His mercy,” he is a believer in Me and a disbeliever in the stars. And as for the one who said, “We were given rain by such and such a star,” he is a disbeliever in Me and a believer in the stars.’” From Zaid ibn Khalid ~h.
+U: “کیا تم جانتے ہو کہ آج رات تمہارے رب نے کیا فرمایا؟ اللہ نے فرمایا: ‘میرے بندوں میں سے کچھ نے اس حال میں صبح کی کہ مجھ پر ایمان رکھنے والے ہیں اور کچھ نے اس حال میں کہ انکار کرنے والے ہیں۔ جس نے کہا: ہم پر اللہ کے فضل اور اس کی رحمت سے بارش ہوئی، وہ مجھ پر ایمان رکھنے والا اور ستاروں کا انکار کرنے والا ہے۔ اور جس نے کہا: ہم پر فلاں فلاں ستارے سے بارش ہوئی، وہ میرا انکار کرنے والا اور ستاروں پر ایمان رکھنے والا ہے۔’” زید بن خالد ~h سے روایت ہے۔
+N: It is about giving the stars the credit for what Allah sends. Do not call a particular person a disbeliever because of it; ask a scholar.
+#13054
+E: “Do you know what this is? This is the clouds, these are the water-carriers of the earth; Allah drives them to people who do not thank Him and do not call upon Him. Do you know what is above you? It is al-Raqi, a guarded roof and a wave held back. Do you know how much there is between you and it? Between you and it are five hundred years. Do you know what is above that? Above that are two heavens; between the two is a journey of five hundred years,” until he counted seven heavens, “between each two heavens being as between heaven and earth. Do you know what is above that? Above that is the Throne, and between it and the heaven is a distance like that between the two heavens. Do you know what is beneath you? It is the earth. Do you know what is beneath that? Beneath it is another earth; between the two is a journey of five hundred years,” until he counted seven earths, “between each two earths being a journey of five hundred years.” From Abu Hurairah ~h.
+U: “کیا تم جانتے ہو یہ کیا ہے؟ یہ بادل ہیں، یہ زمین کے پانی اٹھانے والے (اونٹ) ہیں؛ اللہ انہیں ایسے لوگوں کی طرف ہانکتا ہے جو نہ اس کا شکر کرتے ہیں اور نہ اسے پکارتے ہیں۔ کیا تم جانتے ہو تمہارے اوپر کیا ہے؟ وہ رقیع ہے، ایک محفوظ چھت اور ایک روکی ہوئی موج۔ کیا تم جانتے ہو کہ تمہارے اور اس کے درمیان کتنا (فاصلہ) ہے؟ تمہارے اور اس کے درمیان پانچ سو سال ہیں۔ کیا تم جانتے ہو اس کے اوپر کیا ہے؟ اس کے اوپر دو آسمان ہیں جن کے درمیان پانچ سو سال کی مسافت ہے”، یہاں تک کہ آپ ﷺ نے سات آسمان گنے، “ہر دو آسمانوں کے درمیان اتنا ہے جتنا آسمان اور زمین کے درمیان۔ کیا تم جانتے ہو اس کے اوپر کیا ہے؟ اس کے اوپر عرش ہے، اور اس کے اور آسمان کے درمیان اتنی دوری ہے جتنی دو آسمانوں کے درمیان۔ کیا تم جانتے ہو تمہارے نیچے کیا ہے؟ وہ زمین ہے۔ کیا تم جانتے ہو اس کے نیچے کیا ہے؟ اس کے نیچے ایک اور زمین ہے، ان دونوں کے درمیان پانچ سو سال کی مسافت ہے”، یہاں تک کہ آپ ﷺ نے سات زمینیں گنیں، “ہر دو زمینوں کے درمیان پانچ سو سال کی مسافت ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading. Al-Raqi is a name of the heaven. For the seven heavens the print has “in the number of seven heavens”; for the earths it has “until he counted”, and it is translated so in both places.
+#13055
+E: “Do you see my facing the qiblah here? By Allah, neither your humility nor your bowing is hidden from me; I see you from behind my back.” From Abu Hurairah ~h.
+U: “کیا تم دیکھتے ہو کہ میرا قبلہ یہاں ہے؟ اللہ کی قسم! نہ تمہارا خشوع مجھ سے چھپا ہے اور نہ تمہارا رکوع؛ میں تمہیں اپنی پیٹھ کے پیچھے سے دیکھتا ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about the prayer, when he ﷺ was the imam.
+#13056
+E: “Do you see what I see? I see the places where tribulations fall among your houses like the places where rain falls.” From Usamah ~h.
+U: “کیا تم وہ دیکھتے ہو جو میں دیکھتا ہوں؟ میں تمہارے گھروں کے درمیان فتنوں کے گرنے کی جگہیں دیکھتا ہوں جیسے بارش کے گرنے کی جگہیں۔” اسامہ ~h سے روایت ہے۔
+#13057
+E: “Do you have any trouble in seeing the sun at noon, when it is clear, with no cloud by it? And do you have any trouble in seeing the moon on the night when it is full, when it is clear, with no cloud in it? You will have no trouble in seeing Allah on the Day of Resurrection except as you have trouble in seeing either of these two. When it is the Day of Resurrection, a crier will call out: ‘Let every nation follow what it used to worship.’ None who used to worship idols and stone altars besides Allah will remain, but they will fall into the Fire; until, when there remain only those who used to worship Allah, good and wicked, and some remnants of the people of the Book, the Jews will be called and it will be said to them, ‘What did you use to worship?’ They will say, ‘We used to worship Uzair, the son of Allah.’ It will be said, ‘You lie. Allah has taken neither a wife nor a son. What do you want?’ They will say, ‘We are thirsty, our Lord, so give us to drink.’ It will be pointed out to them, ‘Will you not go to the water?’ And they will be gathered to the Fire, which is like a mirage, parts of it crushing other parts, and they will fall into the Fire. Then the Christians will be called and it will be said to them, ‘What did you use to worship?’ They will say, ‘We used to worship the Messiah, the son of Allah.’ It will be said to them, ‘You lie. Allah has taken neither a wife nor a son.’ It will be said to them, ‘What do you want?’ They will say, ‘We are thirsty, our Lord, so give us to drink.’ It will be pointed out to them, ‘Will you not go to the water?’ And they will be gathered to Hell, which is like a mirage, parts of it crushing other parts, and they will fall into the Fire; until, when there remain only those who used to worship Allah, good and wicked, the Lord of the worlds will come to them in the nearest form to that in which they had seen Him. He will say, ‘What are you waiting for? Every nation follows what it used to worship.’ They will say, ‘Our Lord, we parted from the people in the world when we were most in need of them, and we did not keep company with them.’ He will say, ‘I am your Lord.’ They will say, ‘We seek refuge with Allah from you; we do not associate anything with Allah,’ twice or three times, until some of them are on the point of turning back. He will say, ‘Is there a sign between you and Him by which you will know Him?’ They will say, ‘Yes, the Shin.’ Then a Shin will be uncovered, and none who used to prostrate to Allah of his own accord will remain but Allah will permit him to prostrate; and none who used to prostrate out of fear (of people) and for show will remain but Allah will make his back one single plate: whenever he wants to prostrate, he will fall on the back of his head. Then they will raise their heads, and He will have changed into the form in which they had seen Him the first time. He will say, ‘I am your Lord,’ and they will say, ‘You are our Lord.’ Then the bridge will be set over Hell, and intercession will be permitted, and they will say, ‘O Allah, keep safe, keep safe!’” It was said, “O Messenger of Allah ﷺ, what is the bridge?” He said, “A slippery, stumbling place. On it are hooks and claws, and thorns that are found in Najd, with small spikes, called al-sadan. The believers will pass over like the blink of an eye, like lightning, like the wind, like birds, and like the finest horses and camels. One will be saved unharmed, one will be scratched and let go, and one will be heaped into the fire of Hell; until, when the believers have come out safely from the Fire: by Him in Whose Hand is my soul, none of you pleads more strongly with Allah for the full taking of a right than the believers will plead with Allah on the Day of Resurrection for their brothers who are in the Fire. They will say, ‘Our Lord, they used to fast with us, pray and make the hajj.’ It will be said to them, ‘Bring out those whom you know.’ And their forms will be forbidden to the Fire. They will bring out many people; the Fire will have taken some up to the middle of the shin and some up to the knees. Then they will say, ‘Our Lord, not one of those about whom You commanded us remains in it.’ Allah, Mighty and Majestic, will say, ‘Go back, and whoever you find with the weight of a dinar of good in his heart, bring him out.’ They will bring out many people, then they will say, ‘Our Lord, we have not left in it anyone of those about whom You commanded us.’ Then He will say, ‘Go back, and whoever you find with the weight of half a dinar of good in his heart, bring him out.’ They will bring out many people, then they will say, ‘Our Lord, we have not left in it anyone of those about whom You commanded us.’ Then He will say, ‘Go back, and whoever you find with an atom’s weight of good in his heart, bring him out.’ They will bring out many people, then they will say, ‘Our Lord, we have not left any good in it.’ Allah will say, ‘The angels have interceded, the prophets have interceded and the believers have interceded, and none remains but the Most Merciful of those who show mercy.’ Then He will take a handful from the Fire and bring out of it people who never did any good, who have turned to charcoal. He will throw them into a river at the mouths of Paradise called the River of Life, and they will come out as a seed comes out in what the flood carries. Do you not see it beside a rock or a tree: what is towards the sun is yellowish and greenish, and what of it is towards the shade is white? They will come out like pearls, with seals on their necks; the people of Paradise will know them: ‘These are the ones set free by Allah from the Fire, whom He admitted to Paradise without any deed that they did or any good that they sent ahead.’ Then He will say, ‘Enter Paradise, and whatever you see is yours.’ They will say, ‘Our Lord, You have given us what You gave to no one in the worlds.’ He will say, ‘You have with Me something better than this.’ They will say, ‘Our Lord, what thing is better than this?’ He will say, ‘My good pleasure: I shall never be angry with you after it.’” From Abu Said ~h.
+U: “کیا تمہیں دوپہر کے وقت صاف سورج کو دیکھنے میں کوئی دشواری ہوتی ہے جب اس کے ساتھ بادل نہ ہو؟ اور کیا تمہیں چودھویں کی رات صاف چاند کو دیکھنے میں کوئی دشواری ہوتی ہے جب اس میں بادل نہ ہو؟ تمہیں قیامت کے دن اللہ کو دیکھنے میں اتنی ہی دشواری ہو گی جتنی ان دونوں میں سے کسی ایک کو دیکھنے میں ہوتی ہے۔ جب قیامت کا دن ہو گا تو ایک پکارنے والا پکارے گا: ‘ہر امت اس کے پیچھے جائے جس کی وہ عبادت کرتی تھی۔’ تو اللہ کے سوا بتوں اور تھانوں کی عبادت کرنے والا کوئی باقی نہ رہے گا مگر وہ آگ میں گرتے جائیں گے؛ یہاں تک کہ جب صرف وہ باقی رہ جائیں گے جو اللہ کی عبادت کرتے تھے، نیک اور بد، اور اہل کتاب کے کچھ باقی لوگ، تو یہودیوں کو بلایا جائے گا اور ان سے کہا جائے گا: ‘تم کس کی عبادت کرتے تھے؟’ وہ کہیں گے: ‘ہم اللہ کے بیٹے عزیر کی عبادت کرتے تھے۔’ کہا جائے گا: ‘تم نے جھوٹ کہا، اللہ نے نہ کوئی بیوی بنائی اور نہ کوئی اولاد۔ تو تم کیا چاہتے ہو؟’ وہ کہیں گے: ‘اے ہمارے رب! ہم پیاسے ہیں، ہمیں پانی پلا۔’ تو ان کی طرف اشارہ کیا جائے گا: ‘کیا تم پانی پر نہیں جاتے؟’ پھر وہ آگ کی طرف اکٹھے کیے جائیں گے، گویا وہ سراب ہے جس کا ایک حصہ دوسرے کو توڑ رہا ہے، تو وہ آگ میں گرتے جائیں گے۔ پھر عیسائیوں کو بلایا جائے گا اور ان سے کہا جائے گا: ‘تم کس کی عبادت کرتے تھے؟’ وہ کہیں گے: ‘ہم اللہ کے بیٹے مسیح کی عبادت کرتے تھے۔’ ان سے کہا جائے گا: ‘تم نے جھوٹ کہا، اللہ نے نہ کوئی بیوی بنائی اور نہ کوئی اولاد۔’ پھر ان سے کہا جائے گا: ‘تم کیا چاہتے ہو؟’ وہ کہیں گے: ‘اے ہمارے رب! ہم پیاسے ہیں، ہمیں پانی پلا۔’ تو ان کی طرف اشارہ کیا جائے گا: ‘کیا تم پانی پر نہیں جاتے؟’ پھر وہ جہنم کی طرف اکٹھے کیے جائیں گے، گویا وہ سراب ہے جس کا ایک حصہ دوسرے کو توڑ رہا ہے، تو وہ آگ میں گرتے جائیں گے؛ یہاں تک کہ جب صرف وہ باقی رہ جائیں گے جو اللہ کی عبادت کرتے تھے، نیک اور بد، تو رب العالمین ان کے پاس اس صورت سے سب سے قریب صورت میں آئے گا جس میں انہوں نے اسے دیکھا تھا۔ فرمائے گا: ‘تم کس چیز کا انتظار کر رہے ہو؟ ہر امت اس کے پیچھے جا رہی ہے جس کی وہ عبادت کرتی تھی۔’ وہ کہیں گے: ‘اے ہمارے رب! ہم دنیا میں لوگوں سے اس وقت جدا ہوئے جب ہمیں ان کی سب سے زیادہ حاجت تھی، اور ہم نے ان کا ساتھ نہ دیا۔’ وہ فرمائے گا: ‘میں تمہارا رب ہوں۔’ وہ کہیں گے: ‘ہم تجھ سے اللہ کی پناہ مانگتے ہیں، ہم اللہ کے ساتھ کسی چیز کو شریک نہیں کرتے،’ دو یا تین بار، یہاں تک کہ ان میں سے کچھ پلٹ جانے کے قریب ہو جائیں گے۔ وہ فرمائے گا: ‘کیا تمہارے اور اس کے درمیان کوئی نشانی ہے جس سے تم اسے پہچان لو؟’ وہ کہیں گے: ‘ہاں، پنڈلی۔’ تو ایک پنڈلی کھولی جائے گی، پھر جو اپنی خوشی سے اللہ کو سجدہ کرتا تھا ایسا کوئی باقی نہ رہے گا مگر اللہ اسے سجدے کی اجازت دے گا؛ اور جو (لوگوں کے) ڈر سے اور دکھاوے کے لیے سجدہ کرتا تھا ایسا کوئی باقی نہ رہے گا مگر اللہ اس کی پیٹھ کو ایک ہی تختہ بنا دے گا: جب بھی وہ سجدہ کرنا چاہے گا اپنی گدی کے بل گر پڑے گا۔ پھر وہ اپنے سر اٹھائیں گے، اور وہ اس صورت میں بدل چکا ہو گا جس میں انہوں نے اسے پہلی بار دیکھا تھا۔ وہ فرمائے گا: ‘میں تمہارا رب ہوں۔’ وہ کہیں گے: ‘تو ہمارا رب ہے۔’ پھر جہنم پر پل رکھا جائے گا اور شفاعت کی اجازت ہو گی، اور وہ کہیں گے: ‘اے اللہ! سلامت رکھ، سلامت رکھ۔’” کہا گیا: “یا رسول اللہ ﷺ! پل کیا ہے؟” فرمایا: “پھسلنے اور لڑکھڑانے کی جگہ۔ اس میں اچکنے والے کانٹے اور آنکڑے ہیں، اور ایسے خار ہیں جو نجد میں ہوتے ہیں، ان میں چھوٹے کانٹے ہوتے ہیں، انہیں سعدان کہا جاتا ہے۔ مومن پلک جھپکنے کی طرح، بجلی کی طرح، ہوا کی طرح، پرندوں کی طرح، اور بہترین گھوڑوں اور اونٹوں کی طرح گزریں گے۔ کوئی صحیح سلامت نجات پائے گا، کوئی خراشیں کھا کر چھوڑ دیا جائے گا، اور کوئی جہنم کی آگ میں ڈھیر کر دیا جائے گا؛ یہاں تک کہ جب مومن آگ سے چھٹکارا پا لیں گے: تو اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! تم میں سے کوئی حق پورا لینے کے لیے اللہ سے اتنا سخت مطالبہ کرنے والا نہیں جتنا مومن قیامت کے دن اللہ سے اپنے ان بھائیوں کے لیے کریں گے جو آگ میں ہوں گے۔ وہ کہیں گے: ‘اے ہمارے رب! وہ ہمارے ساتھ روزے رکھتے، نماز پڑھتے اور حج کرتے تھے۔’ ان سے کہا جائے گا: ‘جنہیں تم پہچانتے ہو انہیں نکال لو۔’ تو ان کی صورتیں آگ پر حرام کر دی جائیں گی۔ وہ بہت سی خلقت کو نکالیں گے؛ آگ کسی کو اس کی آدھی پنڈلی تک اور کسی کو اس کے گھٹنوں تک پکڑ چکی ہو گی۔ پھر وہ کہیں گے: ‘اے ہمارے رب! جن کے بارے میں تو نے ہمیں حکم دیا تھا ان میں سے کوئی اس میں باقی نہیں رہا۔’ اللہ عز و جل فرمائے گا: ‘واپس جاؤ، اور جس کے دل میں ایک دینار کے وزن کے برابر بھلائی پاؤ اسے نکال لو۔’ وہ بہت سی خلقت کو نکالیں گے، پھر کہیں گے: ‘اے ہمارے رب! جن کے بارے میں تو نے ہمیں حکم دیا تھا ہم نے ان میں سے کسی کو اس میں نہیں چھوڑا۔’ پھر وہ فرمائے گا: ‘واپس جاؤ، اور جس کے دل میں آدھے دینار کے وزن کے برابر بھلائی پاؤ اسے نکال لو۔’ وہ بہت سی خلقت کو نکالیں گے، پھر کہیں گے: ‘اے ہمارے رب! جن کے بارے میں تو نے ہمیں حکم دیا تھا ہم نے ان میں سے کسی کو اس میں نہیں چھوڑا۔’ پھر وہ فرمائے گا: ‘واپس جاؤ، اور جس کے دل میں ذرہ برابر بھلائی پاؤ اسے نکال لو۔’ وہ بہت سی خلقت کو نکالیں گے، پھر کہیں گے: ‘اے ہمارے رب! ہم نے اس میں کوئی بھلائی نہیں چھوڑی۔’ تو اللہ فرمائے گا: ‘فرشتوں نے شفاعت کر لی، نبیوں نے شفاعت کر لی اور مومنوں نے شفاعت کر لی، اور سب رحم کرنے والوں سے زیادہ رحم کرنے والے کے سوا کوئی باقی نہ رہا۔’ پھر وہ آگ میں سے ایک مٹھی بھرے گا اور اس سے ایسے لوگوں کو نکالے گا جنہوں نے کبھی کوئی بھلائی نہیں کی، جو کوئلہ ہو چکے ہوں گے۔ وہ انہیں جنت کے دہانوں پر ایک نہر میں ڈالے گا جسے نہر حیات کہا جاتا ہے، تو وہ اس طرح نکلیں گے جیسے سیلاب کے لائے ہوئے کوڑے میں دانہ نکلتا ہے۔ کیا تم اسے نہیں دیکھتے کہ وہ پتھر یا درخت کے پاس ہوتا ہے: جو سورج کی طرف ہو وہ زردی مائل اور سبزی مائل ہوتا ہے، اور جو اس میں سے سائے کی طرف ہو وہ سفید ہوتا ہے؟ پس وہ موتیوں کی طرح نکلیں گے، ان کی گردنوں میں مہریں ہوں گی؛ جنت والے انہیں پہچان لیں گے: ‘یہ آگ سے اللہ کے آزاد کیے ہوئے ہیں، جنہیں اس نے بغیر کسی عمل کے جو انہوں نے کیا ہو اور بغیر کسی بھلائی کے جو انہوں نے آگے بھیجی ہو جنت میں داخل کیا۔’ پھر وہ فرمائے گا: ‘جنت میں داخل ہو جاؤ، پس جو کچھ تم دیکھو وہ تمہارا ہے۔’ وہ کہیں گے: ‘اے ہمارے رب! تو نے ہمیں وہ دیا جو جہانوں میں سے کسی کو نہیں دیا۔’ وہ فرمائے گا: ‘تمہارے لیے میرے پاس اس سے بھی افضل ہے۔’ وہ کہیں گے: ‘اے ہمارے رب! اس سے افضل کون سی چیز ہے؟’ وہ فرمائے گا: ‘میری رضا، پس میں اس کے بعد تم پر کبھی ناراض نہیں ہوں گا۔’” ابو سعید ~h سے روایت ہے۔
+N: In the print the second half of this hadith stands inside the source line; all of it is translated here. The words about Allah (the form, the Shin, the handful) are left as they stand, without asking how. “Allah has taken neither a wife nor a son” is the answer to the false belief quoted before it.
+#13058
+E: “Do you have any trouble in seeing the sun at noon, when it is not in a cloud? Do you have any trouble in seeing the moon on the night when it is full, when it is not in a cloud? By Him in Whose Hand is my soul, you will have no trouble in seeing your Lord, Mighty and Majestic, except as you have trouble in seeing either of these two. He will meet the servant and say, ‘O so-and-so, did I not honour you, make you a master, give you a wife, put horses and camels at your service, and let you be a chief and take the fourth (of the spoils)?’ He will say, ‘Yes, my Lord.’ He will say, ‘Did you think that you would meet Me?’ He will say, ‘No.’ He will say, ‘Then I forget you as you forgot Me.’ Then He will meet the second and say to him, ‘O so-and-so, did I not honour you, make you a master, give you a wife, put horses and camels at your service, and let you be a chief and take the fourth?’ He will say, ‘Yes, my Lord.’ He will say, ‘Did you think that you would meet Me?’ He will say, ‘No.’ He will say, ‘I forget you as you forgot Me.’ Then He will meet the third and say to him the like of that. He will say, ‘My Lord, I believed in You, in Your Book and in Your messengers, and I prayed, fasted and gave charity,’ and he will praise (himself) with as much good as he can. He will say, ‘Here, then.’ Then it will be said, ‘Now We shall raise a witness against you.’ He will think to himself, ‘Who is it that will bear witness against me?’ Then a seal will be put on his mouth, and it will be said to his thigh, ‘Speak!’ And his thigh, his flesh and his bones will speak of his deeds. That is so that he may have no excuse left from himself. That is the hypocrite, and that is the one with whom Allah is angry.” From Abu Hurairah ~h.
+U: “کیا تمہیں دوپہر کے وقت سورج کو دیکھنے میں کوئی دشواری ہوتی ہے جب وہ بادل میں نہ ہو؟ کیا تمہیں چودھویں کی رات چاند کو دیکھنے میں کوئی دشواری ہوتی ہے جب وہ بادل میں نہ ہو؟ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! تمہیں اپنے رب عز و جل کو دیکھنے میں اتنی ہی دشواری ہو گی جتنی ان دونوں میں سے کسی ایک کو دیکھنے میں ہوتی ہے۔ وہ بندے سے ملے گا اور فرمائے گا: ‘اے فلاں! کیا میں نے تجھے عزت نہیں دی، تجھے سردار نہیں بنایا، تیرا نکاح نہیں کرایا، گھوڑے اور اونٹ تیرے تابع نہیں کیے، اور تجھے نہیں چھوڑا کہ تو سرداری کرے اور (غنیمت کا) چوتھا حصہ لے؟’ وہ کہے گا: ‘کیوں نہیں، اے میرے رب!’ وہ فرمائے گا: ‘کیا تجھے گمان تھا کہ تو مجھ سے ملنے والا ہے؟’ وہ کہے گا: ‘نہیں۔’ وہ فرمائے گا: ‘تو میں تجھے بھلاتا ہوں جس طرح تو نے مجھے بھلایا۔’ پھر وہ دوسرے سے ملے گا اور اس سے فرمائے گا: ‘اے فلاں! کیا میں نے تجھے عزت نہیں دی، تجھے سردار نہیں بنایا، تیرا نکاح نہیں کرایا، گھوڑے اور اونٹ تیرے تابع نہیں کیے، اور تجھے نہیں چھوڑا کہ تو سرداری کرے اور چوتھا حصہ لے؟’ وہ کہے گا: ‘کیوں نہیں، اے میرے رب!’ وہ فرمائے گا: ‘کیا تجھے گمان تھا کہ تو مجھ سے ملنے والا ہے؟’ وہ کہے گا: ‘نہیں۔’ وہ فرمائے گا: ‘میں تجھے بھلاتا ہوں جس طرح تو نے مجھے بھلایا۔’ پھر وہ تیسرے سے ملے گا اور اس سے ویسا ہی فرمائے گا۔ وہ کہے گا: ‘اے میرے رب! میں تجھ پر، تیری کتاب پر اور تیرے رسولوں پر ایمان لایا، میں نے نماز پڑھی، روزہ رکھا اور صدقہ دیا،’ اور جتنی ہو سکے گی (اپنی) اچھی تعریف کرے گا۔ وہ فرمائے گا: ‘تو پھر یہیں (ٹھہر)۔’ پھر کہا جائے گا: ‘اب ہم تجھ پر ایک گواہ کھڑا کرتے ہیں۔’ وہ اپنے دل میں سوچے گا: ‘وہ کون ہے جو میرے خلاف گواہی دے گا؟’ پھر اس کے منہ پر مہر لگا دی جائے گی اور اس کی ران سے کہا جائے گا: ‘بول!’ تو اس کی ران، اس کا گوشت اور اس کی ہڈیاں اس کے عمل بتائیں گی۔ اور یہ اس لیے کہ اس کی اپنی طرف سے کوئی عذر باقی نہ رہے۔ اور یہ منافق ہے، اور یہی وہ ہے جس پر اللہ ناراض ہوتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: “I forget you” is left as it stands; compare al-Tawbah 9:67 and Maryam 19:64, where the Lord is not forgetful.
+#13059
+E: “Do you doubt about the moon on the night when it is full, with no cloud before it? Do you doubt in seeing the sun, with no cloud before it? You will see Him like that. Allah will gather the people on the Day of Resurrection and say, ‘Whoever used to worship something, let him follow it.’ So whoever used to worship the sun will follow the sun, whoever used to worship the moon will follow the moon, and whoever used to worship the false gods will follow the false gods. This ummah will remain, with its hypocrites in it. Allah will come to them in a form other than His form that they know, and say, ‘I am your Lord.’ They will say, ‘We seek refuge with Allah from you. This is our place until our Lord comes to us; and when He comes to us we shall know Him.’ Then Allah will come to them in His form that they know and say, ‘I am your Lord.’ They will say, ‘You are our Lord,’ and they will follow Him. The path (sirat) will be set across the midst of Hell, and I shall be the first of the messengers to pass over with his ummah. No one will speak that day but the messengers, and the words of the messengers that day will be, ‘O Allah, keep safe, keep safe!’ In Hell there are hooks like the thorns of al-sadan, except that no one knows how great they are but Allah. They will snatch the people according to their deeds: some of them will perish by their deeds, and some of them will be cut up and then be saved. Then, when Allah has finished judging between the servants and wants to bring out by His mercy whom He wants of the people of the Fire, He will command the angels to bring out of the Fire those who associated nothing with Allah, of those who say ‘There is no god but Allah’. They will bring them out, knowing them by the marks of prostration; for Allah has forbidden the Fire to consume the marks of prostration. They will come out of the Fire burnt, and the water of life will be poured over them, and they will grow as a seed grows in what the flood carries. Then Allah will finish judging between the servants, and a man will remain between Paradise and the Fire: he is the last of the people of the Fire to enter Paradise. He will be facing the Fire, and he will say, ‘My Lord, turn my face away from the Fire, for its smell has poisoned me and its blaze has burnt me.’ He will say, ‘Might it be that if I do that for you, you will ask for something else?’ He will say, ‘No, by Your might!’ And he will give Allah whatever promise and covenant He wishes, and Allah will turn his face away from the Fire. When he turns to Paradise and sees its splendour, he will be silent as long as Allah wishes him to be silent; then he will say, ‘My Lord, bring me forward to the gate of Paradise.’ Allah will say, ‘Have you not given the promise and the covenant that you would not ask for anything but what you had asked for?’ He will say, ‘My Lord, let me not be the most wretched of Your creation!’ He will say, ‘Might it be that if I give you that, you will ask for something else?’ He will say, ‘No, by Your might! I shall not ask You for anything but that.’ And he will give his Lord whatever promise and covenant He wishes, and He will bring him forward to the gate of Paradise. When he reaches its gate and sees its bloom and the freshness and joy that are in it, he will be silent as long as Allah wishes him to be silent; then he will say, ‘My Lord, admit me to Paradise.’ Allah will say, ‘Woe to you, son of Adam, how faithless you are! Have you not given the promise and the covenant that you would not ask for anything but what you were given?’ He will say, ‘My Lord, do not make me the most wretched of Your creation!’ Allah will laugh at him, then He will permit him to enter Paradise. He will say, ‘Wish!’ And he will wish, until, when his wishes have come to an end, Allah Most High will say, ‘More, of such and such!’ His Lord will go on reminding him, until, when the wishes come to an end with him, Allah, Mighty and Majestic, will say, ‘You have that and the like of it with it.’” From Abu Hurairah ~h and from Abu Said ~h; but he (Abu Said) said: “and ten times the like of it.”
+U: “کیا تمہیں چودھویں کی رات چاند میں شک ہوتا ہے جب اس کے آگے بادل نہ ہو؟ کیا تمہیں سورج کو دیکھنے میں شک ہوتا ہے جب اس کے آگے بادل نہ ہو؟ پس تم اسے اسی طرح دیکھو گے۔ اللہ قیامت کے دن لوگوں کو جمع کرے گا اور فرمائے گا: ‘جو جس چیز کی عبادت کرتا تھا اس کے پیچھے جائے۔’ تو جو سورج کی عبادت کرتا تھا وہ سورج کے پیچھے جائے گا، جو چاند کی عبادت کرتا تھا وہ چاند کے پیچھے جائے گا، اور جو طاغوتوں کی عبادت کرتا تھا وہ طاغوتوں کے پیچھے جائے گا۔ اور یہ امت باقی رہ جائے گی، اس میں اس کے منافق بھی ہوں گے۔ تو اللہ ان کے پاس اس صورت کے سوا کسی صورت میں آئے گا جسے وہ پہچانتے ہیں، اور فرمائے گا: ‘میں تمہارا رب ہوں۔’ وہ کہیں گے: ‘ہم تجھ سے اللہ کی پناہ مانگتے ہیں۔ یہ ہماری جگہ ہے یہاں تک کہ ہمارا رب ہمارے پاس آئے؛ پس جب وہ ہمارے پاس آئے گا تو ہم اسے پہچان لیں گے۔’ پھر اللہ ان کے پاس اپنی اس صورت میں آئے گا جسے وہ پہچانتے ہیں اور فرمائے گا: ‘میں تمہارا رب ہوں۔’ وہ کہیں گے: ‘تو ہمارا رب ہے،’ اور اس کے پیچھے چلیں گے۔ اور جہنم کے بیچوں بیچ صراط رکھا جائے گا، اور رسولوں میں سب سے پہلے میں اپنی امت کے ساتھ پار ہوں گا۔ اس دن رسولوں کے سوا کوئی بات نہ کرے گا، اور اس دن رسولوں کی بات یہ ہو گی: ‘اے اللہ! سلامت رکھ، سلامت رکھ۔’ اور جہنم میں سعدان کے کانٹوں جیسے آنکڑے ہیں، مگر ان کی بڑائی کتنی ہے یہ اللہ کے سوا کوئی نہیں جانتا۔ وہ لوگوں کو ان کے اعمال کے مطابق اچک لیں گے: ان میں سے کوئی اپنے عمل کی وجہ سے ہلاک ہو گا، اور کوئی ٹکڑے ٹکڑے کیا جائے گا پھر نجات پائے گا۔ یہاں تک کہ جب اللہ بندوں کے درمیان فیصلے سے فارغ ہو جائے گا اور آگ والوں میں سے جنہیں چاہے گا اپنی رحمت سے نکالنے کا ارادہ کرے گا تو فرشتوں کو حکم دے گا کہ آگ سے انہیں نکالیں جو اللہ کے ساتھ کسی چیز کو شریک نہیں کرتے تھے، ان میں سے جو لا الٰہ الا اللہ کہتے ہیں۔ وہ انہیں نکالیں گے اور انہیں سجدوں کے نشانوں سے پہچانیں گے؛ اور اللہ نے آگ پر حرام کر دیا ہے کہ وہ سجدوں کے نشانوں کو کھائے۔ وہ آگ سے جھلسے ہوئے نکلیں گے، تو ان پر زندگی کا پانی ڈالا جائے گا اور وہ اس طرح اگیں گے جیسے سیلاب کے لائے ہوئے کوڑے میں دانہ اگتا ہے۔ پھر اللہ بندوں کے درمیان فیصلے سے فارغ ہو جائے گا، اور ایک آدمی جنت اور آگ کے درمیان رہ جائے گا، اور وہ آگ والوں میں سب سے آخر میں جنت میں داخل ہونے والا ہو گا۔ اس کا رخ آگ کی طرف ہو گا، تو وہ کہے گا: ‘اے میرے رب! میرا چہرہ آگ سے پھیر دے، کیونکہ اس کی بو نے مجھے زہر چڑھا دیا ہے اور اس کی لپٹ نے مجھے جلا دیا ہے۔’ وہ فرمائے گا: ‘کیا ایسا تو نہ ہو گا کہ اگر میں تیرے ساتھ یہ کر دوں تو تو اس کے سوا کچھ اور مانگے؟’ وہ کہے گا: ‘نہیں، تیری عزت کی قسم!’ اور وہ اللہ کو جو عہد و پیمان وہ چاہے گا دے گا، تو اللہ اس کا چہرہ آگ سے پھیر دے گا۔ پھر جب وہ جنت کی طرف رخ کرے گا اور اس کی رونق دیکھے گا تو جب تک اللہ چاہے گا خاموش رہے گا، پھر کہے گا: ‘اے میرے رب! مجھے جنت کے دروازے کے پاس آگے کر دے۔’ اللہ فرمائے گا: ‘کیا تو نے عہد و پیمان نہیں دیا تھا کہ جو تو نے مانگا تھا اس کے سوا کچھ نہیں مانگے گا؟’ وہ کہے گا: ‘اے میرے رب! میں تیری مخلوق میں سب سے بدبخت نہ رہوں!’ وہ فرمائے گا: ‘کیا ایسا تو نہ ہو گا کہ اگر میں تجھے یہ دے دوں تو تو اس کے سوا کچھ اور مانگے؟’ وہ کہے گا: ‘نہیں، تیری عزت کی قسم! میں تجھ سے اس کے سوا کچھ نہیں مانگوں گا۔’ اور وہ اپنے رب کو جو عہد و پیمان وہ چاہے گا دے گا، تو وہ اسے جنت کے دروازے تک آگے کر دے گا۔ پھر جب وہ اس کے دروازے پر پہنچے گا اور اس کی بہار اور جو تازگی اور خوشی اس میں ہے دیکھے گا تو جب تک اللہ چاہے گا خاموش رہے گا، پھر کہے گا: ‘اے میرے رب! مجھے جنت میں داخل کر دے۔’ اللہ فرمائے گا: ‘تجھ پر افسوس، اے ابن آدم! تو کتنا عہد توڑنے والا ہے! کیا تو نے عہد و پیمان نہیں دیا تھا کہ جو تجھے دیا گیا اس کے سوا کچھ نہیں مانگے گا؟’ وہ کہے گا: ‘اے میرے رب! مجھے اپنی مخلوق میں سب سے بدبخت نہ بنا!’ تو اللہ اس پر ہنسے گا، پھر اسے جنت میں داخل ہونے کی اجازت دے گا اور فرمائے گا: ‘تمنا کر!’ تو وہ تمنا کرے گا، یہاں تک کہ جب اس کی تمنا ختم ہو جائے گی تو اللہ تعالیٰ فرمائے گا: ‘فلاں فلاں چیز اور مانگ!’ اس کا رب اسے یاد دلاتا رہے گا، یہاں تک کہ جب اس کی تمنائیں ختم ہو جائیں گی تو اللہ عز و جل فرمائے گا: ‘تیرے لیے یہ ہے اور اس کے ساتھ اس جیسا اور بھی۔’” ابوہریرہ ~h سے اور ابو سعید ~h سے روایت ہے؛ لیکن انہوں نے (ابو سعید نے) کہا: “اور اس جیسے دس گنا۔”
+N: The words about Allah (the form, the laughing) are left as they stand, without asking how.
+#13060
+E: “Are you given victory except through the weak among you, through their supplication and their sincerity?” From Sad ~h.
+U: “کیا تمہاری مدد تمہارے کمزوروں کے سوا کسی اور وجہ سے کی جاتی ہے، ان کی دعا اور ان کے اخلاص کی وجہ سے؟” سعد ~h سے روایت ہے۔
+#13061
+E: “Are you given victory and provision except through the weak among you?” From Sad ~h.
+U: “کیا تمہیں تمہارے کمزوروں کے سوا کسی اور وجہ سے مدد اور رزق دیا جاتا ہے؟” سعد ~h سے روایت ہے۔
+#13062
+E: “Did any of you recite with me just now? I say: why am I being contended with in the Quran?” From Abu Hurairah ~h.
+U: “کیا تم میں سے کسی نے ابھی میرے ساتھ پڑھا؟ میں کہتا ہوں: کیا بات ہے کہ قرآن (کے پڑھنے) میں مجھ سے کھینچا تانی کی جا رہی ہے؟” ابوہریرہ ~h سے روایت ہے۔
+N: It is about reciting behind him ﷺ in the prayer. Ask a scholar about reciting behind an imam.
+#13063
+E: “Does anyone walk on water without his feet getting wet? So it is with the companion of this world: he is not safe from sins.” From Anas ~h.
+U: “کیا کوئی ایسا ہے جو پانی پر چلے اور اس کے پاؤں نہ بھیگیں؟ اسی طرح دنیا والا گناہوں سے محفوظ نہیں رہتا۔” انس ~h سے روایت ہے۔
+#13064
+E: “Is there a man among you who, when he comes to his wife, shuts his door on himself, lets down his curtain over himself and is covered by the covering of Allah?” They said, “Yes.” He said, “Then after that he sits and says, ‘I did this, I did that’?” They were silent. Then he turned to the women and said, “Is there any among you who talks (of it)?” They were silent. Then a young woman knelt on one of her knees and stretched herself up towards the Messenger of Allah ﷺ, so that he might see her and hear her words, and said, “O Messenger of Allah ﷺ, the men do talk of it, and the women do talk of it.” He said, “Do you know what that is like? That is like a she-devil who met a devil in the street, and he satisfied his desire while the people were looking at him. Truly, the perfume of men is that whose scent shows and whose colour does not show; and truly, the perfume of women is that whose colour shows and whose scent does not show. Truly, no man is to lie (uncovered) with a man, nor a woman with a woman, except with a child or a father.” From Abu Hurairah ~h.
+U: “کیا تم میں کوئی ایسا آدمی ہے کہ جب اپنی بیوی کے پاس آئے تو اپنا دروازہ بند کر لے، اپنے اوپر اپنا پردہ ڈال لے اور اللہ کے پردے میں چھپ جائے؟” انہوں نے کہا: “ہاں۔” فرمایا: “پھر اس کے بعد بیٹھ کر کہے: میں نے یوں کیا، میں نے یوں کیا؟” تو وہ خاموش رہے۔ پھر آپ ﷺ عورتوں کی طرف متوجہ ہوئے اور فرمایا: “کیا تم میں کوئی ایسی ہے جو (یہ) بیان کرتی ہو؟” تو وہ خاموش رہیں۔ پھر ایک نوجوان لڑکی اپنے ایک گھٹنے پر بیٹھی اور رسول اللہ ﷺ کے لیے اونچی ہوئی تاکہ آپ اسے دیکھیں اور اس کی بات سنیں، اور کہا: “یا رسول اللہ ﷺ! بے شک مرد بیان کرتے ہیں اور بے شک عورتیں بھی بیان کرتی ہیں۔” فرمایا: “کیا تم جانتے ہو اس کی مثال کیا ہے؟ اس کی مثال تو اس شیطان عورت جیسی ہے جو گلی میں ایک شیطان سے ملی، تو اس نے اپنی حاجت پوری کی اور لوگ اسے دیکھ رہے تھے۔ سن لو! مردوں کی خوشبو وہ ہے جس کی مہک ظاہر ہو اور رنگ ظاہر نہ ہو؛ سن لو! عورتوں کی خوشبو وہ ہے جس کا رنگ ظاہر ہو اور مہک ظاہر نہ ہو۔ سن لو! کوئی مرد کسی مرد کے ساتھ (بے پردہ) نہ لیٹے اور نہ کوئی عورت کسی عورت کے ساتھ، سوائے اولاد یا والد کے۔” ابوہریرہ ~h سے روایت ہے۔
+#13065
+E: “The destruction of my ummah is at the hands of some youths of Quraish.” From Abu Hurairah ~h.
+U: “میری امت کی ہلاکت قریش کے کچھ لڑکوں کے ہاتھوں ہو گی۔” ابوہریرہ ~h سے روایت ہے۔
+N: The text does not name them.
+#13066
+E: “The mutaqadhdhirun have perished.” From Abu Hurairah ~h.
+U: “گندگی میں پڑنے والے ہلاک ہوئے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The meaning of the word is not certain: those who do filthy things, or those who find everything filthy.
+#13067
+E: “Those who go to extremes have perished.” From Ibn Masud ~h.
+U: “حد سے بڑھ کر باریکیوں میں پڑنے والے ہلاک ہوئے۔” ابن مسعود ~h سے روایت ہے۔
+#13068
+E: “Khosrau has perished; then there will be no Khosrau after him. And Caesar will surely perish; then there will be no Caesar after him. And their treasures will surely be divided in the way of Allah.” From Abu Hurairah ~h.
+U: “کسریٰ ہلاک ہو گیا، پھر اس کے بعد کوئی کسریٰ نہ ہو گا۔ اور قیصر ضرور ہلاک ہو گا، پھر اس کے بعد کوئی قیصر نہ ہو گا۔ اور ان دونوں کے خزانے ضرور اللہ کی راہ میں تقسیم کیے جائیں گے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Khosrau and Caesar are the kings of the Persians and the Romans.
+#13069
+E: “Men perished when they obeyed women.” From Abu Bakrah ~h.
+U: “مرد ہلاک ہوئے جب انہوں نے عورتوں کی اطاعت کی۔” ابو بکرہ ~h سے روایت ہے۔
+N: See the grading. It is no ground for contempt of women or for refusing good counsel from them; ask a scholar before drawing a rule from it.
+#13070
+E: “Why did you not take its skin, tan it and make use of it? Only eating it is forbidden.” From Ibn Abbas ~t.
+U: “تم نے اس کی کھال کیوں نہ لے لی، پھر اسے رنگ (دباغت دے) کر اس سے فائدہ کیوں نہ اٹھایا؟ حرام تو صرف اس کا کھانا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: It is about an animal that had died without being slaughtered.
+#13071
+E: “Why did you not leave him? Perhaps he would repent and Allah would accept his repentance,” meaning Maiz ~h. From Nuaim ibn Hazzal.
+U: “تم نے اسے کیوں نہ چھوڑ دیا؟ شاید وہ توبہ کرتا اور اللہ اس کی توبہ قبول کر لیتا”، یعنی ماعز ~h۔ نعیم بن ہزال سے روایت ہے۔
+#13072
+E: “Come to the blessed nourishment,” meaning the meal before the fast (suhur). From al-Irbad ~h.
+U: “مبارک غذا کی طرف آؤ”، یعنی سحری۔ عرباض ~h سے روایت ہے۔
+N: The print has al-ghidha, “nourishment”; al-ghada, “the morning meal”, one dot less, may be meant.
+#13073
+E: “Come to a jihad in which there is no thorn (of weapons): the hajj.” From al-Husain ~h.
+U: “ایسے جہاد کی طرف آؤ جس میں کوئی کانٹا (ہتھیار) نہیں: حج۔” حسین ~h سے روایت ہے۔
+#13074
+E: “They are your Paradise and your Fire,” meaning the parents. From Abu Umamah ~h.
+U: “وہ دونوں تمہاری جنت اور تمہاری آگ ہیں”، یعنی والدین۔ ابو امامہ ~h سے روایت ہے۔
+N: That is, by the way you treat them.
+#13075
+E: “They are my two sweet-scented flowers of this world,” meaning al-Hasan and al-Husain ~t. From Ibn Umar ~t.
+U: “وہ دونوں دنیا میں سے میرے دو خوشبودار پھول ہیں”، یعنی حسن اور حسین ~t۔ ابن عمر ~t سے روایت ہے۔
+#13076
+E: “They are the greatest losers, by the Lord of the Kabah! They are the greatest losers, by the Lord of the Kabah, on the Day of Resurrection: those who have the most, except the one who does with it among the servants of Allah like this and like this; and few are they. By Him in Whose Hand is my soul, no man dies leaving sheep or camels or cattle whose zakah he did not pay but they will come to him on the Day of Resurrection as large as they ever were and as fat, and trample him with their hooves and butt him with their horns, until judgement is given between the people. Whenever the last of them has passed on, the first of them comes back.” From Abu Dharr ~h.
+U: “وہی سب سے زیادہ گھاٹے والے ہیں، کعبہ کے رب کی قسم! کعبہ کے رب کی قسم! قیامت کے دن وہی سب سے زیادہ گھاٹے والے ہیں: زیادہ (مال) والے، سوائے اس کے جو اللہ کے بندوں میں اس طرح اور اس طرح (خرچ) کرے، اور ایسے لوگ تھوڑے ہیں۔ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! جو آدمی بھی مرتا ہے اور ایسی بکریاں یا اونٹ یا گائیں چھوڑتا ہے جن کی زکوٰۃ اس نے ادا نہیں کی، وہ قیامت کے دن اس کے پاس اس سے بڑی اور موٹی ہو کر آئیں گی جتنی کبھی تھیں، یہاں تک کہ اسے اپنے کھروں سے روندیں گی اور اپنے سینگوں سے ماریں گی، حتیٰ کہ لوگوں کے درمیان فیصلہ کر دیا جائے۔ جب بھی ان کی آخری گزر جائے گی ان کی پہلی لوٹ آئے گی۔” ابو ذر ~h سے روایت ہے۔
+N: “Like this and like this” goes with a gesture of giving out on all sides.
+#13077
+E: “The concern of the scholars is to keep (what they learn), and the concern of the foolish is to pass it on.” From al-Hasan, without naming a Companion (mursal). “They are the ones who prevail more,” meaning women. From Umm Salamah ~e.
+U: “علماء کی فکر (علم کی) نگہداشت ہے، اور نادانوں کی فکر روایت کرنا ہے۔” حسن سے مرسل روایت ہے۔ “وہ زیادہ غالب آنے والی ہیں”، یعنی عورتیں۔ ام سلمہ ~e سے روایت ہے۔
+N: In the print a second hadith stands inside the source line; it is translated here after the first. “To keep” is to guard the knowledge and act by it.
+#13078
+E: “It is a snatching by which Shaytan snatches from the servant’s prayer,” meaning looking around. From Aishah ~e.
+U: “یہ ایک جھپٹ ہے جسے شیطان بندے کی نماز میں سے جھپٹ لیتا ہے”، یعنی ادھر ادھر دیکھنا۔ عائشہ ~e سے روایت ہے۔
+#13079
+E: “Its water is pure and purifying, and its dead creatures are lawful.” From Abu Hurairah ~h, from Jabir ~h and from Ibn al-Firasi.
+U: “اس کا پانی پاک کرنے والا ہے، اس کا مردار حلال ہے۔” ابوہریرہ ~h سے، جابر ~h سے اور ابن فراسی سے روایت ہے۔
+N: It is about the sea.
+#13080
+E: “He is free, all of him; Allah has no partner.” From the father of Abu al-Malih ~h.
+U: “وہ سارا آزاد ہے؛ اللہ کا کوئی شریک نہیں۔” ابو الملیح کے والد ~h سے روایت ہے۔
+N: It seems to be about a slave of whom only a part had been set free.
+#13081
+E: “It is charity for her, and it is a gift from her to us.” From Anas ~h and from Aishah ~e.
+U: “یہ اس پر صدقہ ہے، اور یہ اس کی طرف سے ہمارے لیے ہدیہ ہے۔” انس ~h سے اور عائشہ ~e سے روایت ہے۔
+N: The text does not name the woman who had been given the charity.
+#13082
+E: “He is in a shallow part of the Fire; and were it not for me, he would be in the lowest depth of the Fire,” meaning Abu Talib. From al-Abbas ~h.
+U: “وہ آگ کے اتھلے حصے میں ہے؛ اور اگر میں نہ ہوتا تو وہ آگ کے سب سے نچلے درجے میں ہوتا”، یعنی ابو طالب۔ عباس ~h سے روایت ہے۔
+#13083
+E: “Be at ease, for I am not a king; I am only the son of a woman of Quraish who used to eat dried meat.” From Abu Masud al-Badri ~h and from Jarir ~h.
+U: “اطمینان رکھو، کیونکہ میں کوئی بادشاہ نہیں ہوں؛ میں تو قریش کی ایک عورت کا بیٹا ہوں جو سوکھا گوشت کھایا کرتی تھی۔” ابو مسعود بدری ~h سے اور جریر ~h سے روایت ہے۔
+#13084
+E: “It is the protector, it is the rescuer; it rescues him from the punishment of the grave,” meaning (surah) Tabarak. From Ibn Abbas ~t.
+U: “یہ روکنے والی ہے، یہ نجات دینے والی ہے؛ یہ اسے قبر کے عذاب سے نجات دیتی ہے”، یعنی (سورہ) تبارک۔ ابن عباس ~t سے روایت ہے۔
+N: The surah is al-Mulk (67).
+#13085
+E: “It is in every Ramadan,” meaning the Night of Decree (Laylat al-Qadr). From Ibn Umar ~t.
+U: “یہ ہر رمضان میں ہے”، یعنی لیلۃ القدر۔ ابن عمر ~t سے روایت ہے۔
+#13086
+E: “It is between the time when the imam sits down and the time when the prayer is finished,” meaning the hour of answering. From Abu Musa ~h.
+U: “یہ امام کے بیٹھنے سے نماز پوری ہونے تک کے درمیان ہے”، یعنی قبولیت کی گھڑی۔ ابو موسیٰ ~h سے روایت ہے۔
+N: The hour on Friday in which supplication is answered is meant.
+#13087
+E: “Emigrations are two: the emigration of the townsman and the emigration of the desert-dweller. As for the desert-dweller, he answers when he is called and obeys when he is commanded. As for the townsman, he is the one of the two with the greater trial and the greater reward.” From Ibn Amr ~t.
+U: “ہجرتیں دو ہیں: شہری کی ہجرت اور بدوی کی ہجرت۔ بدوی تو جب بلایا جائے آتا ہے اور جب حکم دیا جائے اطاعت کرتا ہے۔ اور شہری، وہ ان دونوں میں بڑی آزمائش والا اور بڑے اجر والا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#13088
+E: “A gift to the ruler is a theft from the common wealth.” From Ibn Abbas ~t.
+U: “حاکم کو (دیا گیا) تحفہ خیانت (غلول) ہے۔” ابن عباس ~t سے روایت ہے۔
+#13089
+E: “A gift takes away the hearing, the heart and the sight.” From Ismah ibn Malik ~h.
+U: “تحفہ سماعت، دل اور بصارت کو لے جاتا ہے۔” عصمہ بن مالک ~h سے روایت ہے۔
+N: That is, the one who takes it no longer sees and hears the truth about the giver.
+#13090
+E: “A gift blinds the eye of the wise man.” From Ibn Abbas ~t.
+U: “تحفہ دانا کی آنکھ کو کانا کر دیتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#13091
+E: “The cat does not break the prayer, because it is one of the belongings of the house.” From Abu Hurairah ~h.
+U: “بلی نماز نہیں توڑتی، کیونکہ وہ گھر کے سامان میں سے ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about a cat that passes in front of one who prays.
+#13092
+E: “Desire is forgiven to the one who has it, as long as he does not act by it or speak of it.” From Abu Hurairah ~h.
+U: “خواہش اس کے صاحب کو معاف ہے جب تک وہ اس پر عمل نہ کرے یا (اسے) زبان پر نہ لائے۔” ابوہریرہ ~h سے روایت ہے۔
+#13093
+E: “Eat with your guest, for the guest is shy to eat alone.” From Thawban ~h.
+U: “اپنے مہمان کے ساتھ کھاؤ، کیونکہ مہمان اکیلا کھانے سے شرماتا ہے۔” ثوبان ~h سے روایت ہے۔
+N: The Arabic verb is in the feminine: it is said to a woman.
+#13094
+E: “And the sheep: if you have mercy on it, Allah has mercy on you.” From Qurrah ibn Iyas ~h and from Maqil ibn Yasar ~h.
+U: “اور بکری، اگر تم اس پر رحم کرو گے تو اللہ تم پر رحم کرے گا۔” قرہ بن ایاس ~h سے اور معقل بن یسار ~h سے روایت ہے۔
+#13095
+E: “By Him in Whose Hand is the soul of Muhammad ﷺ, there is no believer on the earth but I am the nearest of the people to him. So whichever of you leaves a debt or dependants, I am his guardian; and whichever of you leaves wealth, it goes to the relatives (asabah), whoever they are.” From Abu Hurairah ~h.
+U: “اس ذات کی قسم جس کے ہاتھ میں محمد ﷺ کی جان ہے! زمین پر کوئی مومن ایسا نہیں جس کا میں سب لوگوں سے زیادہ قریبی نہ ہوں۔ پس تم میں سے جو کوئی قرض یا بے سہارا بچے چھوڑ جائے تو میں اس کا ولی ہوں، اور تم میں سے جو کوئی مال چھوڑ جائے تو وہ عصبہ (وارث رشتے داروں) کا ہے، جو بھی ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The print has dunya, “this world”; dayn, “a debt”, which differs by the order of the letters, is plainly meant beside “wealth” in the next sentence and is translated here.

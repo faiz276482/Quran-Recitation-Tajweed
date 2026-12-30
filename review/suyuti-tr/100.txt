@@ -1,0 +1,513 @@
+#13848
+E: “Let the people not say that Muhammad ﷺ kills his companions.” From Jabir ~h.
+U: “لوگ یہ بات نہ کریں کہ محمد ﷺ اپنے ساتھیوں کو قتل کرتے ہیں۔” جابر ~h سے روایت ہے۔
+N: The text does not tell the occasion; it gives a reason for not having someone killed.
+#13849
+E: “Let none of you seek out (the time) and pray at the rising of the sun nor at its setting.” From Ibn Umar ~t.
+U: “تم میں سے کوئی قصد کر کے نہ سورج نکلتے وقت نماز پڑھے اور نہ اس کے ڈوبتے وقت۔” ابن عمر ~t سے روایت ہے۔
+#13850
+E: “Allah does not leave anyone on Friday without forgiving him.” From Abu Hurairah ~h.
+U: “اللہ جمعہ کے دن کسی کو نہیں چھوڑتا مگر اسے بخش دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading.
+#13851
+E: “Let them not part from a sale except in mutual consent.” From Abu Hurairah ~h.
+U: “وہ (دونوں) سودے سے ہرگز جدا نہ ہوں مگر باہمی رضامندی سے۔” ابوہریرہ ~h سے روایت ہے۔
+#13852
+E: “Let no one burden himself for his guest with what he is not able to do.” From Salman ~h.
+U: “کوئی اپنے مہمان کے لیے اس چیز کا تکلف ہرگز نہ کرے جس کی وہ طاقت نہیں رکھتا۔” سلمان ~h سے روایت ہے۔
+#13853
+E: “There is no being an orphan after coming of age, and no keeping silent for a day until the night.” From Ali ~h.
+U: “بالغ ہونے کے بعد یتیمی نہیں، اور نہ دن بھر رات تک خاموش رہنا ہے۔” علی ~h سے روایت ہے۔
+N: The second part is about silence as an act of worship.
+#13854
+E: “Let none of you wish for death: either he does good, and perhaps he will do more; or he does evil, and perhaps he will seek to make amends.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی موت کی تمنا نہ کرے: یا تو وہ نیک ہے تو شاید (نیکی میں) بڑھ جائے؛ یا برا ہے تو شاید (توبہ کر کے) رضامندی چاہ لے۔” ابوہریرہ ~h سے روایت ہے۔
+#13855
+E: “Let none of you wish for death because of a harm that has come down on him. If he must wish, let him say, ‘O Allah, keep me alive as long as life is better for me, and take me when death is better for me.’” From Anas ~h.
+U: “تم میں سے کوئی کسی تکلیف کی وجہ سے جو اس پر اتری ہو موت کی تمنا ہرگز نہ کرے۔ اگر اسے تمنا کرنی ہی ہو تو کہے: اے اللہ! مجھے زندہ رکھ جب تک زندگی میرے لیے بہتر ہو، اور مجھے وفات دے جب وفات میرے لیے بہتر ہو۔” انس ~h سے روایت ہے۔
+#13856
+E: “Let none of you wish for death, nor pray for it before it comes to him. When one of you dies, his work is cut off; and his life increases the believer only in good.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی موت کی تمنا ہرگز نہ کرے، اور نہ اس کے آنے سے پہلے اس کی دعا کرے۔ جب تم میں سے کوئی مر جاتا ہے تو اس کا عمل کٹ جاتا ہے؛ اور مومن کی عمر اس کے لیے بھلائی ہی بڑھاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#13857
+E: “The people of two religions do not inherit from one another.” From Jabir ~h and from Usamah ~h.
+U: “دو ملتوں (دینوں) والے ایک دوسرے کے وارث نہیں ہوتے۔” جابر ~h سے اور اسامہ ~h سے روایت ہے۔
+#13858
+E: “The people of two different religions do not inherit from one another.” From Ibn Amr ~t.
+U: “دو مختلف ملتوں (دینوں) والے ایک دوسرے کے وارث نہیں ہوتے۔” ابن عمرو ~t سے روایت ہے۔
+#13859
+E: “No man does wudu and does his wudu well and then prays the prayer but he is forgiven what is between him and the prayer that follows it.” From Uthman ~h.
+U: “کوئی آدمی وضو نہیں کرتا کہ اپنا وضو اچھی طرح کرے، پھر نماز پڑھے، مگر اس کے اور اس کے بعد والی نماز کے درمیان کے (گناہ) اسے بخش دیے جاتے ہیں۔” عثمان ~h سے روایت ہے۔
+#13860
+E: “Dust in the way of Allah and the smoke of Hell will never come together inside a servant; and greed and faith will never come together in the heart of a servant.” From Abu Hurairah ~h.
+U: “اللہ کی راہ کی گرد اور جہنم کا دھواں کسی بندے کے پیٹ میں کبھی جمع نہیں ہوتے؛ اور حرص و بخل اور ایمان کسی بندے کے دل میں کبھی جمع نہیں ہوتے۔” ابوہریرہ ~h سے روایت ہے۔
+#13861
+E: “Dust in the way of Allah and the smoke of Hell will never come together in the nostrils of a Muslim.” From Abu Hurairah ~h.
+U: “اللہ کی راہ کی گرد اور جہنم کا دھواں کسی مسلمان کے نتھنوں میں کبھی جمع نہیں ہوتے۔” ابوہریرہ ~h سے روایت ہے۔
+#13862
+E: “A disbeliever and the one who killed him will never come together in the Fire.” From Abu Hurairah ~h.
+U: “کافر اور اسے قتل کرنے والا آگ میں کبھی جمع نہیں ہوں گے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about lawful fighting in war; it gives no one leave to kill. Compare 13863, with its condition.
+#13863
+E: “Two do not come together in the Fire in such a way that one of them harms the other: a believer who killed a disbeliever, then kept to the right way.” From Abu Hurairah ~h.
+U: “دو آگ میں اس طرح جمع نہیں ہوں گے کہ ان میں سے ایک دوسرے کو نقصان پہنچائے: وہ مومن جس نے کسی کافر کو قتل کیا پھر سیدھی راہ پر رہا۔” ابوہریرہ ~h سے روایت ہے۔
+N: The two are the believer and the disbeliever. It is about lawful fighting in war; it gives no one leave to kill.
+#13864
+E: “Two do not come together in the Fire: a Muslim who killed a disbeliever, then kept to the right way and stayed close to it. Two do not come together inside a believer: dust in the way of Allah and the blast of Hell. And two do not come together in the heart of a servant: faith and envy.” From Abu Hurairah ~h.
+U: “دو آگ میں جمع نہیں ہوں گے: وہ مسلمان جس نے کسی کافر کو قتل کیا پھر سیدھی راہ پر رہا اور اس کے قریب رہا۔ اور دو مومن کے پیٹ میں جمع نہیں ہوتے: اللہ کی راہ کی گرد اور جہنم کی لپٹ۔ اور دو بندے کے دل میں جمع نہیں ہوتے: ایمان اور حسد۔” ابوہریرہ ~h سے روایت ہے۔
+N: The first two are the Muslim and the disbeliever. It is about lawful fighting in war; it gives no one leave to kill.
+#13865
+E: “A woman and her paternal aunt are not to be joined (in marriage to one man), nor a woman and her maternal aunt.” From Abu Hurairah ~h.
+U: “عورت اور اس کی پھوپھی کو (ایک نکاح میں) جمع نہ کیا جائے، اور نہ عورت اور اس کی خالہ کو۔” ابوہریرہ ~h سے روایت ہے۔
+#13866
+E: “A child does not repay a father unless he finds him a slave, buys him and sets him free.” From Abu Hurairah ~h.
+U: “اولاد والد کا بدلہ نہیں چکا سکتی مگر یہ کہ اسے غلام پائے، پھر اسے خرید کر آزاد کر دے۔” ابوہریرہ ~h سے روایت ہے۔
+#13867
+E: “No one is to be flogged with more than ten lashes except in one of the set punishments of Allah.” From Abu Burdah ibn Niyar ~h.
+U: “دس کوڑوں سے زیادہ نہ مارے جائیں مگر اللہ کی حدوں میں سے کسی حد میں۔” ابو بردہ بن نیار ~h سے روایت ہے۔
+N: Punishments belong to a court, never to private persons.
+#13868
+E: “A man is not to sit between a man and his son in a gathering.” From Sahl ibn Sad ~h.
+U: “آدمی مجلس میں کسی آدمی اور اس کے بیٹے کے درمیان نہ بیٹھے۔” سہل بن سعد ~h سے روایت ہے۔
+#13869
+E: “No people sit in a gathering in which they do not send blessings on the Messenger of Allah ﷺ but it will be a regret upon them, even if they enter Paradise, because of the reward that they see.” From Abu Said ~h.
+U: “کوئی قوم کسی ایسی مجلس میں نہیں بیٹھتی جس میں وہ رسول اللہ ﷺ پر درود نہ بھیجے مگر وہ (مجلس) ان پر حسرت ہو گی، اگرچہ وہ جنت میں داخل ہو جائیں، اس ثواب کی وجہ سے جو وہ دیکھیں گے۔” ابو سعید ~h سے روایت ہے۔
+#13870
+E: “No dealing by a woman in her wealth is allowed once her husband holds the tie of her marriage.” From Ibn Amr ~t.
+U: “عورت کے لیے اپنے مال میں کوئی معاملہ جائز نہیں جب اس کا شوہر اس کی عصمت (نکاح کے بندھن) کا مالک ہو جائے۔” ابن عمرو ~t سے روایت ہے۔
+N: The text itself calls the wealth hers. Ask a scholar before acting on it; compare 13362.
+#13871
+E: “A gift by a woman is not allowed unless her husband gives leave.” From Ibn Amr ~t.
+U: “عورت کے لیے کوئی عطیہ دینا جائز نہیں مگر یہ کہ اس کا شوہر اجازت دے۔” ابن عمرو ~t سے روایت ہے۔
+N: See the note at 13870.
+#13872
+E: “The people of a house who have dates do not go hungry.” From Aishah ~e.
+U: “وہ گھر والے بھوکے نہیں رہتے جن کے پاس کھجوریں ہوں۔” عائشہ ~e سے روایت ہے۔
+#13873
+E: “None keeps to the two rakahs of dawn but one who turns back (to Allah) again and again.” From Abu Hurairah ~h.
+U: “فجر کی دو رکعتوں کی پابندی نہیں کرتا مگر (اللہ کی طرف) بہت رجوع کرنے والا۔” ابوہریرہ ~h سے روایت ہے۔
+#13874
+E: “None keeps to the forenoon prayer (Duha) but one who turns back (to Allah) again and again; and it is the prayer of those who turn back again and again.” From Abu Hurairah ~h.
+U: “چاشت کی نماز کی پابندی نہیں کرتا مگر (اللہ کی طرف) بہت رجوع کرنے والا؛ اور یہی اوابین (بہت رجوع کرنے والوں) کی نماز ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#13875
+E: “None loves the Ansar but a believer, and none hates them but a hypocrite. Whoever loves them, Allah loves him; and whoever hates them, Allah hates him.” From al-Bara ~h.
+U: “انصار سے محبت نہیں کرتا مگر مومن، اور ان سے بغض نہیں رکھتا مگر منافق۔ جس نے ان سے محبت کی اللہ اس سے محبت کرے گا، اور جس نے ان سے بغض رکھا اللہ اس سے بغض رکھے گا۔” براء ~h سے روایت ہے۔
+#13876
+E: “Allah does not love disobedience to parents (uquq). And if a child is born to someone and he would love to offer a sacrifice for him, let him sacrifice for a boy two equal sheep, and for a girl a sheep.” From Ibn Umar ~t.
+U: “اللہ عقوق (نافرمانی) کو پسند نہیں کرتا۔ اور جس کے ہاں بچہ پیدا ہو اور وہ اس کی طرف سے قربانی کرنا چاہے تو لڑکے کی طرف سے دو برابر کی بکریاں قربان کرے، اور لڑکی کی طرف سے ایک بکری۔” ابن عمر ~t سے روایت ہے۔
+N: The sacrifice for a newborn child is called aqiqah, a word from the same root as uquq.
+#13877
+E: “No hypocrite loves Ali, and no believer hates him.” From Umm Salamah ~e.
+U: “کوئی منافق علی سے محبت نہیں کرتا، اور کوئی مومن ان سے بغض نہیں رکھتا۔” ام سلمہ ~e سے روایت ہے۔
+#13878
+E: “None hoards goods (to raise the price) but one who does wrong.” From Mamar ibn Abdullah ~h.
+U: “ذخیرہ اندوزی نہیں کرتا مگر گناہگار۔” معمر بن عبداللہ ~h سے روایت ہے۔
+#13879
+E: “No one who associates others with Allah is to make the hajj after this year, and no one naked is to go round the House.” From Abu Hurairah ~h.
+U: “اس سال کے بعد کوئی مشرک حج نہ کرے، اور کوئی برہنہ بیت (اللہ) کا طواف نہ کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13880
+E: “What is forbidden does not make forbidden what is lawful.” From Ibn Umar ~t and from Aishah ~e.
+U: “حرام حلال کو حرام نہیں کرتا۔” ابن عمر ~t سے اور عائشہ ~e سے روایت ہے۔
+N: See the grading; ask a scholar before drawing a rule from it.
+#13881
+E: “No nursing makes forbidden except what opens up the bowels, from the breast, and is before weaning.” From Umm Salamah ~e.
+U: “رضاعت (نکاح کو) حرام نہیں کرتی مگر وہ جو پستان سے آنتوں کو کھولے اور دودھ چھڑانے سے پہلے ہو۔” ام سلمہ ~e سے روایت ہے۔
+N: It is about the marriages that become forbidden through nursing a child.
+#13882
+E: “Let none of you look down on any good deed. If he finds nothing, let him meet his brother with a cheerful face. And when you buy meat or cook a pot, make its broth plentiful and ladle out some of it for your neighbour.” From Abu Dharr ~h.
+U: “تم میں سے کوئی کسی بھی بھلائی کو ہرگز حقیر نہ جانے۔ اگر کچھ نہ پائے تو اپنے بھائی سے کھلے چہرے کے ساتھ ملے۔ اور جب تم گوشت خریدو یا ہانڈی پکاؤ تو اس کا شوربا زیادہ کرو اور اس میں سے اپنے پڑوسی کے لیے نکالو۔” ابو ذر ~h سے روایت ہے۔
+#13883
+E: “Let none of you belittle himself, so that he sees a matter of Allah Most High about which he ought to speak and does not speak about it, and then meets Allah having let that be lost. Allah says, ‘What kept you from speaking about it?’ He says, ‘My Lord, fear of the people.’ He says, ‘I had more right that you should fear Me.’” From Abu Said ~h.
+U: “تم میں سے کوئی اپنے آپ کو ہرگز حقیر نہ جانے کہ وہ اللہ تعالیٰ کا کوئی معاملہ دیکھے جس میں اس پر بات کہنا لازم ہو اور وہ اس میں کچھ نہ کہے، پھر اللہ سے اس حال میں ملے کہ اس نے اسے ضائع کر دیا ہو۔ تو اللہ فرمائے گا: تجھے اس میں بولنے سے کس چیز نے روکا؟ وہ کہے گا: اے میرے رب! لوگوں کے ڈر نے۔ تو وہ فرمائے گا: میں زیادہ حق دار تھا کہ تو مجھ سے ڈرتا۔” ابو سعید ~h سے روایت ہے۔
+#13884
+E: “Let none of you judge between two while he is angry.” From Abu Bakrah ~h.
+U: “تم میں سے کوئی دو (آدمیوں) کے درمیان غصے کی حالت میں فیصلہ نہ کرے۔” ابو بکرہ ~h سے روایت ہے۔
+#13885
+E: “Let no one milk the animals of a man without his leave. Would any of you love that someone comes to his upper room, his store is broken open and his food is carried off? The udders of their animals only store up their food for them. So let no one milk the animals of anyone except with his leave.” From Ibn Umar ~t.
+U: “کوئی کسی آدمی کے مویشیوں کا دودھ اس کی اجازت کے بغیر ہرگز نہ دوہے۔ کیا تم میں سے کوئی پسند کرتا ہے کہ اس کے بالا خانے میں آیا جائے، پھر اس کا گودام توڑا جائے اور اس کا کھانا اٹھا لیا جائے؟ ان کے مویشیوں کے تھن تو ان کے لیے ان کے کھانے جمع رکھتے ہیں۔ پس کوئی کسی کے مویشیوں کا دودھ ہرگز نہ دوہے مگر اس کی اجازت سے۔” ابن عمر ~t سے روایت ہے۔
+#13886
+E: “No one swears a sinful oath at my pulpit, even about a fresh tooth-stick, but the Fire becomes due to him.” From Abu Hurairah ~h.
+U: “کوئی میرے منبر کے پاس گناہ والی (جھوٹی) قسم نہیں کھاتا، اگرچہ ایک تازہ مسواک پر ہو، مگر اس کے لیے آگ واجب ہو جاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#13887
+E: “No one swears a sinful oath at this pulpit of mine, even about a green tooth-stick, but he takes his seat in the Fire.” From Jabir ~h.
+U: “کوئی میرے اس منبر کے پاس گناہ والی (جھوٹی) قسم نہیں کھاتا، اگرچہ ایک ہری مسواک پر ہو، مگر وہ اپنا ٹھکانا آگ میں بنا لیتا ہے۔” جابر ~h سے روایت ہے۔
+#13888
+E: “Eating the meat of horses, mules and donkeys is not lawful.” From Khalid ibn al-Walid ~h.
+U: “گھوڑوں، خچروں اور گدھوں کا گوشت کھانا حلال نہیں۔” خالد بن ولید ~h سے روایت ہے۔
+N: See the grading; ask a scholar about horse meat.
+#13889
+E: “It is not lawful to take as one’s patron the patron of a Muslim man without his leave.” From Jabir ~h.
+U: “یہ حلال نہیں کہ کسی مسلمان آدمی کے مولیٰ کو اس کی اجازت کے بغیر (اپنا) مولیٰ بنایا جائے۔” جابر ~h سے روایت ہے۔
+N: The word mawla is used for both sides of the tie between a freed slave and the one who set him free; taking over this tie from another seems to be meant.
+#13890
+E: “The price of a dog is not lawful, nor the fee of a soothsayer, nor the wage of a prostitute.” From Abu Hurairah ~h.
+U: “کتے کی قیمت حلال نہیں، نہ کاہن کا نذرانہ، اور نہ زانیہ کی اجرت۔” ابوہریرہ ~h سے روایت ہے۔
+#13891
+E: “The blood of a Muslim person is not lawful except for one of three: a man who commits adultery after marriage, or turns back (from Islam) after accepting Islam, or kills a soul without right and is killed for it.” From Uthman ~h and from Aishah ~e.
+U: “کسی مسلمان آدمی کا خون حلال نہیں مگر تین میں سے ایک سے: وہ آدمی جس نے شادی کے بعد زنا کیا، یا اسلام کے بعد مرتد ہوا، یا کسی جان کو ناحق قتل کیا تو اس کے بدلے اسے قتل کیا جائے۔” عثمان ~h سے اور عائشہ ~e سے روایت ہے۔
+N: This belongs to a court alone, never to private persons.
+#13892
+E: “The blood of a Muslim person who bears witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah ﷺ is not lawful except for one of three: a man who commits adultery after marriage, for he is stoned; a man who goes out making war on Allah and His Messenger ﷺ, for he is killed or crucified or banished from the land; or one who kills a soul and is killed for it.” From Aishah ~e.
+U: “کسی مسلمان آدمی کا خون، جو گواہی دیتا ہو کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ﷺ ہیں، حلال نہیں مگر تین میں سے ایک سے: وہ آدمی جس نے شادی کے بعد زنا کیا، تو اسے رجم کیا جائے؛ وہ آدمی جو اللہ اور اس کے رسول ﷺ سے جنگ کرتا ہوا نکلا، تو اسے قتل کیا جائے یا سولی دی جائے یا زمین سے نکال دیا جائے؛ یا وہ جو کسی جان کو قتل کرے تو اس کے بدلے قتل کیا جائے۔” عائشہ ~e سے روایت ہے۔
+N: This belongs to a court alone, never to private persons. On the second compare al-Maidah 5:33.
+#13893
+E: “The blood of a Muslim person who bears witness that there is no god but Allah and that I am the Messenger of Allah ﷺ is not lawful except for one of three: the married person who commits adultery, a life for a life, and the one who leaves his religion and parts from the community.” From Ibn Masud ~h.
+U: “کسی مسلمان آدمی کا خون، جو گواہی دیتا ہو کہ اللہ کے سوا کوئی معبود نہیں اور میں اللہ کا رسول ﷺ ہوں، حلال نہیں مگر تین میں سے ایک سے: شادی شدہ زانی، جان کے بدلے جان، اور اپنا دین چھوڑنے والا، جماعت سے جدا ہونے والا۔” ابن مسعود ~h سے روایت ہے۔
+N: This belongs to a court alone, never to private persons.
+#13894
+E: “A loan together with a sale is not lawful, nor two conditions in one sale, nor the profit of what one does not answer for, nor the sale of what is not with you.” From Ibn Amr ~t.
+U: “قرض اور بیع (اکٹھے) حلال نہیں، نہ ایک بیع میں دو شرطیں، نہ اس چیز کا نفع جس کی ذمہ داری (ضمان) نہ لی ہو، اور نہ اس چیز کی بیع جو تمہارے پاس نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: “What one does not answer for” seems to mean goods whose loss would not yet be one’s own.
+#13895
+E: “It is not lawful for any of you to carry weapons in Makkah.” From Jabir ~h.
+U: “تم میں سے کسی کے لیے حلال نہیں کہ مکہ میں ہتھیار اٹھائے۔” جابر ~h سے روایت ہے۔
+#13896
+E: “It is not lawful for a woman to travel unless a mahram of hers is with her.” From Abu Hurairah ~h.
+U: “عورت کے لیے حلال نہیں کہ سفر کرے مگر اس حال میں کہ اس کے ساتھ اس کا کوئی محرم ہو۔” ابوہریرہ ~h سے روایت ہے۔
+N: A mahram is a close male relative whom she may not marry.
+#13897
+E: “It is not lawful for a woman to fast while her husband is present except with his leave, nor to give leave (to enter) in his house except with his leave; and whatever she spends without his command, half of it is paid to her.” From Abu Hurairah ~h.
+U: “عورت کے لیے حلال نہیں کہ روزہ رکھے جبکہ اس کا شوہر موجود ہو مگر اس کی اجازت سے، یا اس کے گھر میں (کسی کو آنے کی) اجازت دے مگر اس کی اجازت سے؛ اور وہ اس کے حکم کے بغیر جو کچھ خرچ کرے تو اس کا آدھا اسے ادا کیا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
+N: Compare 13513, which leaves out Ramadan and speaks of half of the reward. “Is paid to her” (ilaiha) is as printed; “to him” may be meant.
+#13898
+E: “It is not lawful for a woman who believes in Allah and the Last Day to mourn for a dead person for more than three nights, except for a husband; for him she mourns four months and ten (days).” From Umm Habibah and Zainab bint Jahsh ~p, from Hafsah and Aishah ~p, and from Umm Salamah ~e.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ کسی میت پر تین راتوں سے زیادہ سوگ کرے، سوائے شوہر کے؛ اس پر وہ چار مہینے اور دس (دن) سوگ کرے گی۔” ام حبیبہ اور زینب بنت جحش ~p سے، حفصہ اور عائشہ ~p سے، اور ام سلمہ ~e سے روایت ہے۔
+N: Compare al-Baqarah 2:234.
+#13899
+E: “It is not lawful for a woman who believes in Allah and the Last Day to mourn for more than three, except for a husband, four months and ten (days). She does not put kohl on her eyes, does not wear a dyed garment except a garment of asb, and does not touch perfume, except, when she becomes pure from her menstruation, a little of the costus of azfar.” From Umm Atiyyah ~e.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ تین (دن) سے زیادہ سوگ کرے، سوائے شوہر کے، چار مہینے اور دس (دن)۔ وہ نہ سرمہ لگائے، نہ رنگا ہوا کپڑا پہنے سوائے عصب کے کپڑے کے، اور نہ خوشبو چھوئے، سوائے اس کے کہ جب اپنے حیض سے پاک ہو تو قسط اظفار میں سے تھوڑا سا (لے لے)۔” ام عطیہ ~e سے روایت ہے۔
+N: Asb is a cloth whose thread is dyed before it is woven. Costus is a plant root; azfar is the name of a scent, or of a place written almost the same.
+#13900
+E: “It is not lawful for a woman who believes in Allah and the Last Day to travel a journey of three days or more unless her father, or her son, or her husband, or her brother, or a mahram of hers is with her.” From Abu Said ~h.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ تین دن یا اس سے زیادہ کا سفر کرے مگر اس حال میں کہ اس کے ساتھ اس کا باپ، یا اس کا بیٹا، یا اس کا شوہر، یا اس کا بھائی، یا اس کا کوئی محرم ہو۔” ابو سعید ~h سے روایت ہے۔
+#13901
+E: “It is not lawful for a woman who believes in Allah and the Last Day to travel a journey of three (days) unless a mahram is with her.” From Ibn Umar ~t.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ تین (دن) کی مسافت کا سفر کرے مگر اس حال میں کہ اس کے ساتھ محرم ہو۔” ابن عمر ~t سے روایت ہے۔
+#13902
+E: “It is not lawful for a woman who believes in Allah and the Last Day to travel a journey of a day except with a mahram.” From Abu Hurairah ~h.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ ایک دن کی مسافت کا سفر کرے مگر محرم کے ساتھ۔” ابوہریرہ ~h سے روایت ہے۔
+#13903
+E: “It is not lawful for a woman who believes in Allah and the Last Day to travel a journey of a day and a night except with a mahram.” From Abu Hurairah ~h.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ ایک دن اور ایک رات کی مسافت کا سفر کرے مگر محرم کے ساتھ۔” ابوہریرہ ~h سے روایت ہے۔
+#13904
+E: “It is not lawful for a person to look into the inside of a person’s house until he asks leave; if he looks, he has already entered. He is not to lead people in prayer and make a supplication for himself alone, leaving them out; if he does, he has betrayed them. And he is not to stand up for the prayer while he is holding back his urine.” From Thawban ~h.
+U: “کسی آدمی کے لیے حلال نہیں کہ کسی آدمی کے گھر کے اندر دیکھے یہاں تک کہ اجازت لے لے؛ اگر اس نے دیکھ لیا تو وہ داخل ہو چکا۔ اور وہ کسی قوم کی امامت نہ کرے کہ انہیں چھوڑ کر صرف اپنے لیے دعا کرے؛ اگر اس نے ایسا کیا تو ان سے خیانت کی۔ اور وہ پیشاب روکے ہوئے نماز کے لیے کھڑا نہ ہو۔” ثوبان ~h سے روایت ہے۔
+#13905
+E: “It is not lawful for a person who believes in Allah and the Last Day to water with his water the crop of another; nor to buy spoils until they are divided; nor to wear a garment from the public wealth (fai) of the Muslims and, when he has worn it out, give it back; nor to ride an animal from the public wealth (fai) of the Muslims and, when he has made it lean, give it back.” From Ruwaifi ibn Thabit al-Ansari ~h; and al-Tirmidhi reported its first part.
+U: “جو آدمی اللہ اور آخرت کے دن پر ایمان رکھتا ہو اس کے لیے حلال نہیں کہ اپنے پانی سے دوسرے کی کھیتی سیراب کرے؛ نہ یہ کہ مال غنیمت خریدے یہاں تک کہ وہ تقسیم ہو جائے؛ نہ یہ کہ مسلمانوں کے (مشترک) مال فے میں سے کپڑا پہنے یہاں تک کہ جب اسے پرانا کر دے تو اس میں لوٹا دے؛ اور نہ یہ کہ مسلمانوں کے مال فے میں سے کسی جانور پر سوار ہو یہاں تک کہ جب اسے دبلا کر دے تو اس میں لوٹا دے۔” رویفع بن ثابت انصاری ~h سے روایت ہے؛ اور ترمذی نے اس کا ابتدائی حصہ روایت کیا۔
+N: “To water with his water the crop of another” seems to mean relations with a woman who is pregnant by another man; compare 13679.
+#13906
+E: “It is not lawful for a man to give a gift or make a present and then take it back, except the father in what he gives his child. The likeness of the one who gives a gift and then takes it back is as the likeness of the dog: it eats, and when it is full it vomits, then goes back to its vomit.” From Ibn Umar ~t and from Ibn Abbas ~t.
+U: “کسی آدمی کے لیے حلال نہیں کہ کوئی عطیہ دے یا کوئی ہبہ کرے پھر اسے واپس لے، سوائے والد کے اس چیز میں جو وہ اپنی اولاد کو دے۔ جو عطیہ دیتا ہے پھر اسے واپس لیتا ہے اس کی مثال کتے کی مثال جیسی ہے: وہ کھاتا ہے، پھر جب پیٹ بھر جاتا ہے تو قے کرتا ہے، پھر اپنی قے میں لوٹ آتا ہے۔” ابن عمر ~t سے اور ابن عباس ~t سے روایت ہے۔
+#13907
+E: “It is not lawful for a man to separate two except with their leave.” From Ibn Amr ~t.
+U: “کسی آدمی کے لیے حلال نہیں کہ دو (آدمیوں) کے درمیان جدائی کرے مگر ان کی اجازت سے۔” ابن عمرو ~t سے روایت ہے۔
+N: Sitting down between two who sit together seems to be meant; compare 13350.
+#13908
+E: “It is not lawful for a believer to forsake his brother for more than three days.” From Ibn Umar ~t.
+U: “کسی مومن کے لیے حلال نہیں کہ اپنے بھائی کو تین دن سے زیادہ چھوڑے رکھے۔” ابن عمر ~t سے روایت ہے۔
+#13909
+E: “It is not lawful for a Muslim to forsake his brother for more than three nights: they meet, and this one turns away and that one turns away. The better of the two is the one who begins with the greeting of peace.” From Abu Ayyub ~h.
+U: “کسی مسلمان کے لیے حلال نہیں کہ اپنے بھائی کو تین راتوں سے زیادہ چھوڑے رکھے: وہ دونوں ملتے ہیں تو یہ منہ پھیر لیتا ہے اور وہ منہ پھیر لیتا ہے۔ اور ان دونوں میں بہتر وہ ہے جو سلام سے ابتدا کرے۔” ابو ایوب ~h سے روایت ہے۔
+#13910
+E: “It is not lawful for a believer to forsake his brother for more than three (days). Whoever forsakes for more than three and dies enters the Fire.” From Abu Hurairah ~h.
+U: “کسی مومن کے لیے حلال نہیں کہ اپنے بھائی کو تین (دن) سے زیادہ چھوڑے رکھے۔ جس نے تین سے زیادہ چھوڑا پھر مر گیا وہ آگ میں داخل ہوا۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is a stern warning; do not say it of a particular dead person.
+#13911
+E: “It is not lawful for a believer to forsake a believer for more than three (days). If three pass by him, let him go to him and greet him with peace. If he returns the greeting, the two share in the reward; and if he does not return the greeting, he has taken the sin on himself.” From Abu Hurairah ~h.
+U: “کسی مومن کے لیے حلال نہیں کہ کسی مومن کو تین (دن) سے زیادہ چھوڑے رکھے۔ اگر اس پر تین گزر جائیں تو وہ اس کے پاس آئے اور اسے سلام کرے۔ اگر اس نے سلام کا جواب دیا تو دونوں اجر میں شریک ہو گئے؛ اور اگر اس نے سلام کا جواب نہ دیا تو وہ گناہ لے کر لوٹا۔” ابوہریرہ ~h سے روایت ہے۔
+#13912
+E: “It is not lawful for a Muslim to frighten a Muslim.” From some men.
+U: “کسی مسلمان کے لیے حلال نہیں کہ کسی مسلمان کو ڈرائے۔” کچھ آدمیوں سے روایت ہے۔
+#13913
+E: “Nothing of your spoils, not even the like of this, is lawful for me except the fifth; and the fifth is given back among you.” From Amr ibn Abasah ~h.
+U: “تمہاری غنیمتوں میں سے میرے لیے اس جیسی (چیز) بھی حلال نہیں سوائے پانچویں حصے کے؛ اور پانچواں حصہ بھی تم میں لوٹا دیا جاتا ہے۔” عمرو بن عبسہ ~h سے روایت ہے۔
+N: “The like of this” seems to be some very small thing that he ﷺ showed; the text does not name it.
+#13914
+E: “The wealth of a Muslim person is not lawful except with the good will of his soul.” From Khifah al-Raqashi.
+U: “کسی مسلمان آدمی کا مال حلال نہیں مگر اس کے دل کی خوشی سے۔” خیفہ رقاشی سے روایت ہے۔
+N: The narrator’s name is given as printed; Hanifah al-Raqashi may be meant.
+#13915
+E: “Let nothing stir (as a doubt) in your chest in which you would be like the Christians.” From Hulb ~h.
+U: “تمہارے سینے میں کوئی ایسی چیز ہرگز نہ کھٹکے جس میں تم نصرانیت (عیسائیوں) کے مشابہ ہو جاؤ۔” ہلب ~h سے روایت ہے۔
+N: The text does not say what was asked about; a doubt about some food seems to be meant.
+#13916
+E: “Let not two men go out to relieve themselves with their private parts uncovered, talking to each other, for Allah detests that.” From Abu Said ~h.
+U: “دو آدمی اس طرح قضائے حاجت کے لیے نہ نکلیں کہ اپنی شرم گاہیں کھولے ہوئے باتیں کر رہے ہوں، کیونکہ اللہ اس پر سخت ناراض ہوتا ہے۔” ابو سعید ~h سے روایت ہے۔
+#13917
+E: “The reciter of the Quran does not lose his mind in old age.” From Anas ~h.
+U: “قرآن پڑھنے والے کی عقل بڑھاپے میں خراب نہیں ہوتی۔” انس ~h سے روایت ہے۔
+N: See the grading. Do not think ill of anyone whose mind grows weak; this is not medical advice.
+#13918
+E: “Let none of you propose marriage over the proposal of his brother.” From Abu Hurairah ~h and from Ibn Umar ~t.
+U: “تم میں سے کوئی اپنے بھائی کے پیغام نکاح پر پیغام نہ دے۔” ابوہریرہ ~h سے اور ابن عمر ~t سے روایت ہے۔
+#13919
+E: “Let none of you propose marriage over the proposal of his brother until he marries or gives up.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی اپنے بھائی کے پیغام نکاح پر پیغام نہ دے یہاں تک کہ وہ نکاح کر لے یا چھوڑ دے۔” ابوہریرہ ~h سے روایت ہے۔
+#13920
+E: “A man is not to propose marriage over the proposal of his brother, nor bargain over the bargaining of his brother. A woman is not married in addition to her paternal aunt, nor in addition to her maternal aunt. And let not a woman ask for the divorce of her sister so as to tip out her bowl and to marry; for she has only what Allah has written for her.” From Abu Hurairah ~h.
+U: “آدمی اپنے بھائی کے پیغام نکاح پر پیغام نہ دے، اور نہ اپنے بھائی کے بھاؤ پر بھاؤ لگائے۔ عورت سے نہ اس کی پھوپھی کے ہوتے ہوئے نکاح کیا جائے اور نہ اس کی خالہ کے ہوتے ہوئے۔ اور عورت اپنی بہن کی طلاق نہ مانگے تاکہ اس کا پیالہ انڈیل لے اور (خود) نکاح کر لے؛ کیونکہ اس کے لیے تو وہی ہے جو اللہ نے اس کے لیے لکھا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: On the last part see the note at 13448.
+#13921
+E: “The deeds of none of you bring him into Paradise, nor protect him from the Fire; and not me either, except by the mercy of Allah.” From Jabir ~h.
+U: “تم میں سے کسی کو اس کا عمل جنت میں داخل نہیں کرے گا، اور نہ آگ سے بچائے گا؛ اور نہ مجھے، مگر اللہ کی رحمت سے۔” جابر ~h سے روایت ہے۔
+#13922
+E: “No one enters Paradise without being shown his seat in the Fire, had he done evil, so that he grows in thankfulness; and no one enters the Fire without being shown his seat in Paradise, had he done good, so that it is a regret upon him.” From Abu Hurairah ~h.
+U: “کوئی جنت میں داخل نہیں ہوتا مگر اسے آگ میں اس کا ٹھکانا دکھایا جاتا ہے، اگر وہ برائی کرتا، تاکہ وہ شکر میں بڑھ جائے؛ اور کوئی آگ میں داخل نہیں ہوتا مگر اسے جنت میں اس کا ٹھکانا دکھایا جاتا ہے، اگر وہ نیکی کرتا، تاکہ وہ اس پر حسرت ہو۔” ابوہریرہ ~h سے روایت ہے۔
+#13923
+E: “Neither the rude and greedy one (jawwaz) nor the coarse and arrogant one (jazari) enters Paradise.” From Harithah ibn Wahb ~h.
+U: “جنت میں نہ بدخو حریص (جواظ) داخل ہو گا اور نہ سخت مزاج متکبر (جعظری)۔” حارثہ بن وہب ~h سے روایت ہے۔
+N: The two rare words are explained in more than one way.
+#13924
+E: “None enters Paradise but one who is merciful.” From Anas ~h.
+U: “جنت میں داخل نہیں ہو گا مگر رحم کرنے والا۔” انس ~h سے روایت ہے۔
+#13925
+E: “None enters Paradise but a Muslim soul; no one naked is to go round the House; the Muslims and those who associate others with Allah are not to come together in the Sacred Mosque after this year of theirs; whoever has a treaty between him and the Prophet ﷺ, his treaty is until its term; and whoever has no treaty, his term is four months.” From Ali ~h.
+U: “جنت میں داخل نہیں ہو گی مگر مسلمان جان؛ کوئی برہنہ بیت (اللہ) کا طواف نہ کرے؛ مسلمان اور مشرک ان کے اس سال کے بعد مسجد حرام میں جمع نہ ہوں؛ جس کے اور نبی ﷺ کے درمیان کوئی عہد ہو تو اس کا عہد اس کی مدت تک ہے؛ اور جس کا کوئی عہد نہ ہو تو اس کی مہلت چار مہینے ہے۔” علی ~h سے روایت ہے۔
+N: Compare al-Tawbah 9:1-4 and 9:28.
+#13926
+E: “No deceiver, no miser and no one who throws his favours in people’s faces enters Paradise.” From Abu Bakr ~h.
+U: “جنت میں نہ دھوکے باز داخل ہو گا، نہ بخیل اور نہ احسان جتانے والا۔” ابو بکر ~h سے روایت ہے۔
+N: It is a stern warning; do not say it of a particular person.
+#13927
+E: “One who treats badly those he owns does not enter Paradise.” From Abu Bakr ~h.
+U: “جنت میں وہ داخل نہیں ہو گا جو اپنی ملکیت والوں (غلاموں) سے برا سلوک کرے۔” ابو بکر ~h سے روایت ہے۔
+#13928
+E: “One who takes unjust tolls (maks) does not enter Paradise.” From Uqbah ibn Amir ~h.
+U: “(ظلم سے) محصول (مکس) لینے والا جنت میں داخل نہیں ہو گا۔” عقبہ بن عامر ~h سے روایت ہے۔
+N: It is a stern warning; do not say it of a particular person.
+#13929
+E: “One who cuts off does not enter Paradise.” From Jubair ibn Mutim ~h.
+U: “کاٹنے والا جنت میں داخل نہیں ہو گا۔” جبیر بن مطعم ~h سے روایت ہے۔
+N: One who cuts off the ties of kinship seems to be meant.
+#13930
+E: “A tale-bearer does not enter Paradise.” From Hudhaifah ~h.
+U: “چغل خور جنت میں داخل نہیں ہو گا۔” حذیفہ ~h سے روایت ہے۔
+#13931
+E: “One who is given to wine does not enter Paradise.” From Abu al-Darda ~h.
+U: “شراب کا عادی جنت میں داخل نہیں ہو گا۔” ابو درداء ~h سے روایت ہے۔
+N: It is a stern warning; the door of repentance is open to every sinner (al-Zumar 39:53).
+#13932
+E: “No one in whose heart there is an atom’s weight of pride enters Paradise.” It was said, “A man loves that his clothes are fine and his sandals are fine.” He said, “Allah is beautiful, He loves beauty. Pride is to reject the truth and to look down on people.” From Ibn Masud ~h.
+U: “جس کے دل میں ذرہ برابر بھی تکبر ہو وہ جنت میں داخل نہیں ہو گا۔” کہا گیا: “آدمی پسند کرتا ہے کہ اس کا کپڑا اچھا ہو اور اس کا جوتا اچھا ہو۔” فرمایا: “بے شک اللہ جمیل ہے، جمال کو پسند کرتا ہے۔ تکبر حق کو ٹھکرانا اور لوگوں کو حقیر جاننا ہے۔” ابن مسعود ~h سے روایت ہے۔
+#13933
+E: “One whose neighbour is not safe from his mischief does not enter Paradise.” From Abu Hurairah ~h.
+U: “وہ جنت میں داخل نہیں ہو گا جس کا پڑوسی اس کی شرارتوں سے محفوظ نہ ہو۔” ابوہریرہ ~h سے روایت ہے۔
+#13934
+E: “No one who throws his favours in people’s faces, no one who is disobedient to his parents and no one who is given to wine enters Paradise.” From Ibn Amr ~t.
+U: “جنت میں نہ احسان جتانے والا داخل ہو گا، نہ (والدین کا) نافرمان، اور نہ شراب کا عادی۔” ابن عمرو ~t سے روایت ہے۔
+N: See the note at 13931.
+#13935
+E: “The Messiah and the plague do not enter al-Madinah.” From Abu Hurairah ~h.
+U: “مدینہ میں مسیح اور طاعون داخل نہیں ہوں گے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The False Messiah (al-Dajjal) is meant, as in 13936.
+#13936
+E: “The terror of the False Messiah (al-Masih al-Dajjal) does not enter al-Madinah. On that day it will have seven gates, at every gate two angels.” From Abu Bakrah ~h.
+U: “مدینہ میں مسیح دجال کا رعب داخل نہیں ہو گا۔ اس دن اس کے سات دروازے ہوں گے، ہر دروازے پر دو فرشتے ہوں گے۔” ابو بکرہ ~h سے روایت ہے۔
+#13937
+E: “No one in whose heart there is the weight of a mustard seed of faith enters the Fire, and no one in whose heart there is the weight of a mustard seed of pride enters Paradise.” From Ibn Masud ~h.
+U: “کوئی ایسا آگ میں داخل نہیں ہو گا جس کے دل میں رائی کے دانے کے برابر ایمان ہو، اور کوئی ایسا جنت میں داخل نہیں ہو گا جس کے دل میں رائی کے دانے کے برابر تکبر ہو۔” ابن مسعود ~h سے روایت ہے۔
+N: Ask a scholar how this goes together with the hadith about believers who are taken out of the Fire.
+#13938
+E: “No one of those who gave the pledge under the tree enters the Fire.” From Jabir ~h and from Umm Mubashshir ~e.
+U: “جنہوں نے درخت کے نیچے بیعت کی ان میں سے کوئی آگ میں داخل نہیں ہو گا۔” جابر ~h سے اور ام مبشر ~e سے روایت ہے۔
+N: For the pledge under the tree compare al-Fath 48:18.
+#13939
+E: “None enters the Fire but the wretched: one who did not act in obedience to Allah and did not leave a sin for Him.” From Abu Hurairah ~h.
+U: “آگ میں داخل نہیں ہو گا مگر بدبخت: جس نے اللہ کی اطاعت کا عمل نہ کیا اور اس کے لیے کوئی گناہ نہ چھوڑا۔” ابوہریرہ ~h سے روایت ہے۔
+#13940
+E: “After this day of mine let no man go in to a woman whose husband is away unless a man or two are with him.” From Ibn Umar ~t.
+U: “میرے اس دن کے بعد کوئی آدمی کسی ایسی عورت کے پاس ہرگز نہ جائے جس کا شوہر غائب ہو، مگر اس حال میں کہ اس کے ساتھ ایک آدمی یا دو ہوں۔” ابن عمر ~t سے روایت ہے۔
+#13941
+E: “Let none of you slaughter until he has prayed.” From al-Bara ~h.
+U: “تم میں سے کوئی ہرگز ذبح نہ کرے یہاں تک کہ نماز پڑھ لے۔” براء ~h سے روایت ہے۔
+N: The sacrifice on the day of Eid al-Adha is meant; compare 11764.
+#13942
+E: “The night and the day will not pass away until al-Lat and al-Uzza are worshipped. Then Allah sends a pleasant wind and takes everyone in whose heart there was the weight of a mustard seed of faith; and there remain those in whom there is no good, and they go back to the religion of their fathers.” From Aishah ~e.
+U: “رات اور دن ختم نہیں ہوں گے یہاں تک کہ لات اور عزیٰ کی عبادت کی جائے گی۔ پھر اللہ ایک پاکیزہ ہوا بھیجے گا اور ہر اس شخص کو وفات دے گا جس کے دل میں رائی کے دانے کے برابر ایمان ہو گا؛ تو وہ باقی رہ جائیں گے جن میں کوئی بھلائی نہیں، پھر وہ اپنے باپ دادا کے دین کی طرف لوٹ جائیں گے۔” عائشہ ~e سے روایت ہے۔
+N: Al-Lat and al-Uzza are idols named in al-Najm 53:19.
+#13943
+E: “The night and the day will not pass away until a man of the freed slaves (mawali) called Jahjah rules.” From Abu Hurairah ~h.
+U: “رات اور دن ختم نہیں ہوں گے یہاں تک کہ موالی (آزاد کیے ہوئے غلاموں) میں سے ایک آدمی بادشاہ بنے گا جسے جہجاہ کہا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#13944
+E: “The disbeliever does not inherit from the Muslim, nor the Muslim from the disbeliever.” From Usamah ~h.
+U: “نہ کافر مسلمان کا وارث ہوتا ہے اور نہ مسلمان کافر کا۔” اسامہ ~h سے روایت ہے۔
+#13945
+E: “No one takes back his gift except the father from his child; and the one who goes back on his gift is like the one who goes back to his vomit.” From Ibn Amr ~t.
+U: “کوئی اپنا ہبہ واپس نہ لے سوائے والد کے اپنی اولاد سے؛ اور اپنے ہبہ میں لوٹنے والا ایسا ہے جیسے اپنی قے میں لوٹنے والا۔” ابن عمرو ~t سے روایت ہے۔
+#13946
+E: “Nothing turns back the decree but supplication, and nothing increases life but goodness.” From Salman ~h.
+U: “تقدیر کو نہیں ٹالتی مگر دعا، اور عمر میں اضافہ نہیں کرتی مگر نیکی۔” سلمان ~h سے روایت ہے۔
+#13947
+E: “None travels on the sea but one who makes the hajj or the umrah or fights in the way of Allah; for under the sea there is a fire, and under the fire a sea.” From Ibn Amr ~t.
+U: “سمندر میں سفر نہ کرے مگر حج کرنے والا، یا عمرہ کرنے والا، یا اللہ کی راہ میں لڑنے والا؛ کیونکہ سمندر کے نیچے آگ ہے، اور آگ کے نیچے سمندر ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#13948
+E: “One of you is still in prayer as long as the prayer keeps him: nothing holds him back from going home to his family but the prayer.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی برابر نماز میں رہتا ہے جب تک نماز اسے روکے رکھے: اسے اپنے گھر والوں کی طرف لوٹنے سے نماز کے سوا کوئی چیز نہ روکتی ہو۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about sitting in wait for the prayer; compare 13951.
+#13949
+E: “The religion will remain uppermost as long as the people hasten the breaking of the fast, because the Jews and the Christians delay it.” From Abu Hurairah ~h.
+U: “دین غالب رہے گا جب تک لوگ افطار میں جلدی کریں، کیونکہ یہودی اور عیسائی دیر کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#13950
+E: “A man goes on being proud and carrying himself high until he is written among the tyrants, and there strikes him what struck them.” From Salamah ibn al-Akwa ~h.
+U: “آدمی تکبر کرتا رہتا ہے اور اپنے آپ کو اونچا لے جاتا رہتا ہے یہاں تک کہ جابروں میں لکھ دیا جاتا ہے، پھر اسے وہی پہنچتا ہے جو انہیں پہنچا۔” سلمہ بن اکوع ~h سے روایت ہے۔
+#13951
+E: “A servant is still in prayer as long as he is in the mosque waiting for the prayer, so long as he does not break his wudu.” From Abu Hurairah ~h.
+U: “بندہ برابر نماز میں رہتا ہے جب تک مسجد میں نماز کا انتظار کرتا رہے، جب تک اس کا وضو نہ ٹوٹے۔” ابوہریرہ ~h سے روایت ہے۔
+#13952
+E: “A servant stays in ease in his religion as long as he does not shed blood that is forbidden.” From Ibn Umar ~t.
+U: “بندہ اپنے دین کی کشادگی میں رہتا ہے جب تک وہ کوئی حرام خون نہ کرے۔” ابن عمر ~t سے روایت ہے۔
+#13953
+E: “Allah keeps turning towards the servant while he is in his prayer, as long as he does not look about; and when he turns his face away, He turns away from him.” From Abu Dharr ~h.
+U: “اللہ بندے کی طرف برابر متوجہ رہتا ہے جبکہ وہ اپنی نماز میں ہو، جب تک وہ ادھر ادھر نہ دیکھے؛ پھر جب وہ اپنا چہرہ پھیر لیتا ہے تو وہ بھی اس سے رخ پھیر لیتا ہے۔” ابو ذر ~h سے روایت ہے۔
+#13954
+E: “Allah will keep planting plants in this religion, whom He uses in it in obedience to Him, until the Day of Resurrection.” From Abu Inabah al-Khawlani.
+U: “اللہ اس دین میں پودے لگاتا رہے گا جن سے وہ اس میں اپنی اطاعت کا کام لے گا، قیامت کے دن تک۔” ابو عنبہ خولانی سے روایت ہے۔
+N: The plants are people.
+#13955
+E: “The believer keeps going lightly and in goodness as long as he does not shed blood that is forbidden; and when he sheds blood that is forbidden, he is worn out and stands still.” From Abu al-Darda ~h and from Ubadah ibn al-Samit ~h.
+U: “مومن ہلکا پھلکا، نیک چلتا رہتا ہے جب تک کوئی حرام خون نہ کرے؛ پھر جب وہ حرام خون کر لیتا ہے تو تھک کر رک جاتا ہے۔” ابو درداء ~h سے اور عبادہ بن صامت ~h سے روایت ہے۔
+#13956
+E: “The one who was stolen from keeps suspecting one who is innocent of it, until he becomes greater in crime than the thief.” From Aishah ~e.
+U: “جس کی چوری ہوئی وہ برابر ایسے پر تہمت لگاتا رہتا ہے جو اس سے بری ہے، یہاں تک کہ وہ چور سے بڑا مجرم ہو جاتا ہے۔” عائشہ ~e سے روایت ہے۔
+#13957
+E: “The people will stay in good as long as they hasten the breaking of the fast.” From Sahl ibn Sad ~h.
+U: “لوگ بھلائی میں رہیں گے جب تک وہ افطار میں جلدی کریں۔” سہل بن سعد ~h سے روایت ہے۔
+#13958
+E: “The people will stay in good as long as they hasten the breaking of the fast, for the Jews delay it.” From Abu Hurairah ~h.
+U: “لوگ بھلائی میں رہیں گے جب تک وہ افطار میں جلدی کریں، کیونکہ یہودی دیر کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#13959
+E: “The people will keep asking one another until this is said: ‘Allah created the creation; then who created Allah?’ Whoever finds anything of that, let him say, ‘I believe in Allah and His Messenger ﷺ.’” From Abu Hurairah ~h.
+U: “لوگ ایک دوسرے سے پوچھتے رہیں گے یہاں تک کہ یہ کہا جائے گا: اللہ نے مخلوق کو پیدا کیا، تو اللہ کو کس نے پیدا کیا؟ جو اس میں سے کچھ (اپنے اندر) پائے وہ کہے: میں اللہ اور اس کے رسول ﷺ پر ایمان لایا۔” ابوہریرہ ~h سے روایت ہے۔
+#13960
+E: “The people of the west will always be uppermost upon the truth until the Hour comes.” From Sad ~h.
+U: “مغرب والے ہمیشہ حق پر غالب رہیں گے یہاں تک کہ قیامت قائم ہو جائے۔” سعد ~h سے روایت ہے۔
+N: The word taken as “the west” (gharb) also means a large bucket; which people are meant is not said in the text.
+#13961
+E: “The heart of an old man stays young in two things: in the love of this world and in long hope.” From Abu Hurairah ~h.
+U: “بوڑھے کا دل دو چیزوں میں جوان رہتا ہے: دنیا کی محبت میں اور لمبی امید میں۔” ابوہریرہ ~h سے روایت ہے۔
+#13962
+E: “People will keep staying back from the first row until Allah puts them back in the Fire.” From Aishah ~e.
+U: “کچھ لوگ پہلی صف سے پیچھے رہتے رہیں گے یہاں تک کہ اللہ انہیں آگ میں پیچھے کر دے گا۔” عائشہ ~e سے روایت ہے۔
+N: It is a stern warning; do not say it of a particular person.
+#13963
+E: “Let your tongue stay moist with the remembrance of Allah.” From Abdullah ibn Busr ~h.
+U: “تمہاری زبان ہمیشہ اللہ کے ذکر سے تر رہے۔” عبداللہ بن بسر ~h سے روایت ہے۔
+#13964
+E: “Some people of my ummah will always be uppermost upon the truth until the command of Allah comes to them while they are uppermost.” From al-Mughirah ibn Shubah ~h.
+U: “میری امت کے کچھ لوگ ہمیشہ حق پر غالب رہیں گے یہاں تک کہ اللہ کا حکم ان کے پاس آ جائے اور وہ غالب ہوں گے۔” مغیرہ بن شعبہ ~h سے روایت ہے۔
+#13965
+E: “This matter will stay with Quraish as long as two of the people remain.” From Ibn Umar ~t.
+U: “یہ معاملہ قریش میں رہے گا جب تک لوگوں میں سے دو بھی باقی ہوں۔” ابن عمر ~t سے روایت ہے۔
+N: “This matter” seems to be the rule over the Muslims. Ask a scholar about the meaning.
+#13966
+E: “This religion will stay standing until there have been over you twelve caliphs, on every one of whom the ummah comes together, all of them from Quraish; then there will be harj.” From Jabir ibn Samurah ~h.
+U: “یہ دین قائم رہے گا یہاں تک کہ تم پر بارہ خلیفہ ہوں گے، ان میں سے ہر ایک پر امت جمع ہو گی، وہ سب قریش سے ہوں گے؛ پھر ہرج ہو گا۔” جابر بن سمرہ ~h سے روایت ہے۔
+N: Harj is killing; see 13609. The text does not name the twelve.
+#13967
+E: “This religion will stay standing, a band of the Muslims fighting for it, until the Hour comes.” From Jabir ibn Samurah ~h.
+U: “یہ دین قائم رہے گا، مسلمانوں کی ایک جماعت اس پر لڑتی رہے گی، یہاں تک کہ قیامت قائم ہو جائے۔” جابر بن سمرہ ~h سے روایت ہے۔
+#13968
+E: “The servant will keep being answered as long as he does not pray for a sin or for the cutting of a tie of kinship, as long as he is not hasty: he says, ‘I have prayed and I have prayed, and I have not been answered’; then he grows weary at that and gives up supplication.” From Abu Hurairah ~h.
+U: “بندے کی دعا برابر قبول ہوتی رہتی ہے جب تک وہ کسی گناہ یا رشتہ توڑنے کی دعا نہ کرے، جب تک وہ جلدی نہ کرے: وہ کہتا ہے: میں نے دعا کی اور میں نے دعا کی مگر میری دعا قبول نہ ہوئی؛ پھر وہ اس پر تھک جاتا ہے اور دعا چھوڑ دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#13969
+E: “The matter will only grow harder, this world will only turn away more, and the people will only grow greedier. The Hour will not come except upon the worst of people; and there is no Mahdi but Isa ibn Maryam, peace be upon him.” From Anas ~h.
+U: “معاملہ سخت ہی ہوتا جائے گا، دنیا پیٹھ ہی پھیرتی جائے گی، اور لوگ بخل و حرص ہی میں بڑھتے جائیں گے۔ قیامت قائم نہیں ہو گی مگر بدترین لوگوں پر؛ اور کوئی مہدی نہیں سوائے عیسیٰ ابن مریم علیہ السلام کے۔” انس ~h سے روایت ہے۔
+N: Compare 13409, about a man of the Prophet’s ﷺ house. See the grading; ask a scholar about the last words.
+#13970
+E: “The adulterer is not a believer at the time when he commits adultery, the thief is not a believer at the time when he steals, and (the drinker) is not a believer at the time when he drinks wine; and repentance is still offered afterwards.” From Abu Hurairah ~h.
+U: “زانی جس وقت زنا کرتا ہے مومن نہیں ہوتا، چور جس وقت چوری کرتا ہے مومن نہیں ہوتا، اور (پینے والا) جس وقت شراب پیتا ہے مومن نہیں ہوتا؛ اور توبہ اس کے بعد بھی پیش کی ہوئی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is a stern warning. Do not call a particular person a disbeliever because of it.
+#13971
+E: “The adulterer is not a believer at the time when he commits adultery; (the drinker) is not a believer at the time when he drinks wine; the thief is not a believer at the time when he steals; and one who plunders something of value, for which the people raise their eyes to him, is not a believer at the time when he plunders it.” From Abu Hurairah ~h. Ahmad and Muslim add: “and none of you is a believer at the time when he steals from the spoils; so beware, beware!”
+U: “زانی جس وقت زنا کرتا ہے مومن نہیں ہوتا؛ (پینے والا) جس وقت شراب پیتا ہے مومن نہیں ہوتا؛ چور جس وقت چوری کرتا ہے مومن نہیں ہوتا؛ اور کوئی قیمتی چیز لوٹنے والا، جس کی وجہ سے لوگ اس کی طرف اپنی نگاہیں اٹھاتے ہیں، جس وقت اسے لوٹتا ہے مومن نہیں ہوتا۔” ابوہریرہ ~h سے روایت ہے۔ احمد اور مسلم نے یہ بڑھایا: “اور تم میں سے کوئی جس وقت مال غنیمت میں خیانت کرتا ہے مومن نہیں ہوتا؛ پس بچو، بچو!”
+N: See the note at 13970.
+#13972
+E: “The servant is not a believer at the time when he commits adultery, he is not a believer at the time when he steals, he is not a believer at the time when he drinks wine, and he does not kill while he is a believer.” From Ibn Abbas ~t.
+U: “بندہ جس وقت زنا کرتا ہے مومن نہیں ہوتا، جس وقت چوری کرتا ہے مومن نہیں ہوتا، جس وقت شراب پیتا ہے مومن نہیں ہوتا، اور وہ مومن ہوتے ہوئے قتل نہیں کرتا۔” ابن عباس ~t سے روایت ہے۔
+N: See the note at 13970.
+#13973
+E: “Nothing increases life but goodness, and nothing turns back the decree but supplication; and a man is kept from provision by the sin that he commits.” From Thawban ~h.
+U: “عمر میں اضافہ نہیں کرتی مگر نیکی، اور تقدیر کو نہیں ٹالتی مگر دعا؛ اور آدمی اس گناہ کی وجہ سے جو وہ کرتا ہے رزق سے محروم کر دیا جاتا ہے۔” ثوبان ~h سے روایت ہے۔
+#13974
+E: “A man is not to be asked for what he struck his wife.” From Umar ~h.
+U: “آدمی سے نہ پوچھا جائے کہ اس نے اپنی بیوی کو کس بات پر مارا۔” عمر ~h سے روایت ہے۔
+N: See the note at 13446.
+#13975
+E: “No man asks his patron for something extra that he has, and he withholds it from him, but the extra (wealth) that he withheld is called for him on the Day of Resurrection as a bald serpent.” From Muawiyah ibn Haidah ~h.
+U: “کوئی آدمی اپنے مولیٰ سے اس کے پاس موجود زائد چیز نہیں مانگتا اور وہ اسے نہ دے، مگر قیامت کے دن اس کی وہ زائد چیز جو اس نے روکی تھی اس کے لیے گنجے سانپ کی صورت میں بلائی جائے گی۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+N: On the patron (mawla) see the note at 13810.
+#13976
+E: “Nothing is to be asked by the Face of Allah but Paradise.” From Jabir ~h.
+U: “اللہ کے چہرے کے واسطے سے جنت کے سوا کچھ نہ مانگا جائے۔” جابر ~h سے روایت ہے۔
+#13977
+E: “Let none of you insult time, for Allah is time; and let none of you call grapes ‘karm’, for the karm is the Muslim man.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی زمانے کو گالی نہ دے، کیونکہ اللہ ہی زمانہ ہے؛ اور تم میں سے کوئی انگور کو ہرگز کرم نہ کہے، کیونکہ کرم تو مسلمان آدمی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the notes at 13453 and 13482.
+#13978
+E: “Allah is not shy of the truth, Allah is not shy of the truth: do not go in to women in their back passages.” From Khuzaimah ibn Thabit ~h.
+U: “اللہ حق (بات) سے حیا نہیں کرتا، اللہ حق (بات) سے حیا نہیں کرتا: عورتوں کے پاس ان کے پچھلے حصوں میں نہ آؤ۔” خزیمہ بن ثابت ~h سے روایت ہے۔
+#13979
+E: “Allah does not cover (the faults of) a servant in this world but Allah covers him on the Day of Resurrection.” From Abu Hurairah ~h.
+U: “اللہ دنیا میں کسی بندے پر پردہ نہیں ڈالتا مگر اللہ قیامت کے دن بھی اس پر پردہ ڈالے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#13980
+E: “No servant covers (the faults of) a servant in this world but Allah covers him on the Day of Resurrection.” From Abu Hurairah ~h.
+U: “کوئی بندہ دنیا میں کسی بندے پر پردہ نہیں ڈالتا مگر اللہ قیامت کے دن اس پر پردہ ڈالے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#13981
+E: “Let not a person lie on his back and put one of his legs on the other.” From Jabir ~h.
+U: “انسان چت لیٹ کر اپنی ایک ٹانگ دوسری پر نہ رکھے۔” جابر ~h سے روایت ہے۔
+N: See the note at 13651.
+#13982
+E: “Let none of you clean himself with fewer than three stones.” From Salman ~h.
+U: “تم میں سے کوئی تین پتھروں سے کم سے استنجا نہ کرے۔” سلمان ~h سے روایت ہے۔
+#13983
+E: “Let none of you point at his brother with a weapon, for he does not know: perhaps Shaytan will pull at his hand, and he will fall into a pit of the Fire.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی اپنے بھائی کی طرف ہتھیار سے اشارہ نہ کرے، کیونکہ وہ نہیں جانتا: شاید شیطان اس کے ہاتھ میں کھینچ لگا دے اور وہ آگ کے گڑھے میں جا گرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13984
+E: “No man of my ummah drinks wine and Allah then accepts from him a prayer for forty days.” From Ibn Amr ~t.
+U: “ایسا نہیں کہ میری امت کا کوئی آدمی شراب پیے اور پھر اللہ چالیس دن تک اس کی کوئی نماز قبول کرے۔” ابن عمرو ~t سے روایت ہے۔
+N: It is no reason to leave the prayer; repentance is open, see 13970.
+#13985
+E: “Let none of you drink standing; and whoever forgets, let him make himself vomit.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی کھڑے ہو کر ہرگز نہ پیے؛ اور جو بھول جائے وہ قے کر دے۔” ابوہریرہ ~h سے روایت ہے۔
+N: This is not medical advice; ask a scholar before acting on it.
+#13986
+E: “He does not thank Allah who does not thank the people.” From Abu Hurairah ~h.
+U: “وہ اللہ کا شکر نہیں کرتا جو لوگوں کا شکر نہیں کرتا۔” ابوہریرہ ~h سے روایت ہے۔
+#13987
+E: “No one bears witness that there is no god but Allah and that I am the Messenger of Allah ﷺ and then enters the Fire or is eaten by it.” From Itban ibn Malik ~h.
+U: “ایسا نہیں کہ کوئی گواہی دے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ میں اللہ کا رسول ﷺ ہوں، پھر وہ آگ میں داخل ہو یا آگ اسے کھائے۔” عتبان بن مالک ~h سے روایت ہے۔
+N: It is no leave to sin; ask a scholar how it goes together with the warnings, such as 13931.
+#13988
+E: “No one of my ummah is patient with the hardship and severity of al-Madinah but I shall be an intercessor or a witness for him on the Day of Resurrection.” From Abu Hurairah ~h, from Ibn Umar ~t and from Abu Said ~h.
+U: “میری امت میں سے کوئی مدینہ کی تنگی اور سختی پر صبر نہیں کرتا مگر میں قیامت کے دن اس کا سفارشی یا گواہ ہوں گا۔” ابوہریرہ ~h سے، ابن عمر ~t سے اور ابو سعید ~h سے روایت ہے۔
+#13989
+E: “Fasting is not right on two days: the day of al-Adha and the day of al-Fitr after Ramadan.” From Abu Said ~h.
+U: “دو دنوں میں روزہ درست نہیں: عید الاضحیٰ کے دن اور رمضان کے (بعد) عید الفطر کے دن۔” ابو سعید ~h سے روایت ہے۔
+#13990
+E: “Lying is not right except in three: a man talks to his wife to please her, lying in war, and lying to put things right between people.” From Asma bint Yazid ~e.
+U: “جھوٹ درست نہیں مگر تین میں: آدمی اپنی بیوی سے اسے راضی کرنے کے لیے بات کرے، جنگ میں جھوٹ، اور لوگوں کے درمیان صلح کرانے کے لیے جھوٹ۔” اسماء بنت یزید ~e سے روایت ہے۔
+N: It gives no leave to deceive anyone out of a right; compare 13270.
+#13991
+E: “A sa of dates for two sa is not right, nor a dirham for two dirhams; a dirham for a dirham and a dinar for a dinar, with no excess between them, only by weight.” From Abu Said ~h.
+U: “ایک صاع کھجور دو صاع کے بدلے درست نہیں، اور نہ ایک درہم دو درہموں کے بدلے؛ درہم درہم کے بدلے اور دینار دینار کے بدلے، ان دونوں کے درمیان کوئی زیادتی نہ ہو، صرف وزن سے (برابر)۔” ابو سعید ~h سے روایت ہے۔
+N: The sa is an old measure.
+#13992
+E: “It is not right for a human being to prostrate to a human being. If it were right for a human being to prostrate to a human being, I would command the woman to prostrate to her husband, because of the greatness of his right over her. By Him in Whose Hand is my soul, if from his foot to the parting of his hair there were a sore bursting with pus and matter, and she came up to him and licked it, she would not have fulfilled his right.” From Anas ~h.
+U: “کسی انسان کے لیے درست نہیں کہ کسی انسان کو سجدہ کرے۔ اگر کسی انسان کا انسان کو سجدہ کرنا درست ہوتا تو میں عورت کو حکم دیتا کہ اپنے شوہر کو سجدہ کرے، اس کے اس پر حق کی عظمت کی وجہ سے۔ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! اگر اس کے پاؤں سے اس کے سر کی مانگ تک زخم ہو جو پیپ اور کچ لہو سے بہہ رہا ہو، پھر وہ آگے بڑھ کر اسے چاٹے تو بھی اس نے اس کا حق ادا نہیں کیا۔” انس ~h سے روایت ہے۔
+N: The text says “if”: prostration is for Allah alone. The last sentence speaks of how great the right is; it commands no such act. It is no leave for a husband to wrong his wife. See the grading.
+#13993
+E: “Let none of you pray in a single garment with nothing of it on his shoulder.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ایک کپڑے میں اس طرح نماز نہ پڑھے کہ اس کے کندھے پر اس میں سے کچھ نہ ہو۔” ابوہریرہ ~h سے روایت ہے۔
+#13994
+E: “The imam is not to pray in the place in which he prayed the obligatory prayer until he moves.” From al-Mughirah ibn Shubah ~h.
+U: “امام اس جگہ (نفل) نماز نہ پڑھے جہاں اس نے فرض پڑھی یہاں تک کہ (وہاں سے) ہٹ جائے۔” مغیرہ بن شعبہ ~h سے روایت ہے۔
+#13995
+E: “One is not to pray in the resting places of the camels, and one may pray in the night fold of the sheep.” From Sabrah ibn Mabad ~h.
+U: “اونٹوں کے بیٹھنے کی جگہوں میں نماز نہ پڑھی جائے، اور بکریوں کے باڑے میں نماز پڑھی جائے۔” سبرہ بن معبد ~h سے روایت ہے۔
+#13996
+E: “Let none of you pray while he has his hair tied up.” From Abu Rafi ~h.
+U: “تم میں سے کوئی اس حال میں نماز ہرگز نہ پڑھے کہ اس نے اپنے بال باندھ رکھے ہوں۔” ابو رافع ~h سے روایت ہے۔
+#13997
+E: “Let none of you fast on Friday unless he fasts a day before it or a day after it.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی جمعہ کے دن ہرگز روزہ نہ رکھے مگر یہ کہ اس سے ایک دن پہلے یا ایک دن بعد (بھی) روزہ رکھے۔” ابوہریرہ ~h سے روایت ہے۔

@@ -1,0 +1,535 @@
+#13698
+E: “‘There is no might and no power except by Allah’ is a remedy for ninety-nine illnesses, the lightest of which is worry.” From Abu Hurairah ~h.
+U: “‘لا حول ولا قوۃ الا باللہ’ ننانوے بیماریوں کی دوا ہے، جن میں سب سے ہلکی فکر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading. This is not medical advice.
+#13699
+E: “There is no nose ring, no halter, no wandering, no cutting oneself off from marriage and no monasticism in Islam.” From Tawus, without naming a Companion (mursal).
+U: “اسلام میں نہ ناک کا چھلا ہے، نہ نکیل، نہ سیاحت (گھر بار چھوڑ کر پھرنا)، نہ نکاح سے کٹ جانا، اور نہ رہبانیت۔” طاوس سے مرسل روایت ہے۔
+N: People who pierce or bridle themselves as an act of worship seem to be meant by the first two words, not jewellery.
+#13700
+E: “There is no good in command for a Muslim man.” From Hayyan ibn Buhh.
+U: “مسلمان آدمی کے لیے امارت (حکومت) میں کوئی بھلائی نہیں۔” حیان بن بح سے روایت ہے۔
+#13701
+E: “There is no good in wealth from which nothing is lost, nor in a body from which nothing is taken.” From Abdullah ibn Ubaid ibn Umair, without naming a Companion (mursal).
+U: “اس مال میں کوئی بھلائی نہیں جس میں سے کچھ کم نہ ہو، اور نہ اس جسم میں جس سے کچھ نہ لیا جائے۔” عبداللہ بن عبید بن عمیر سے مرسل روایت ہے۔
+N: Loss of wealth and illness of the body seem to be meant. It is no reason to leave an illness untreated.
+#13702
+E: “There is no good in the one who does not receive guests.” From Uqbah ibn Amir ~h.
+U: “اس میں کوئی بھلائی نہیں جو مہمان نوازی نہ کرے۔” عقبہ بن عامر ~h سے روایت ہے۔
+#13703
+E: “There is no claiming (of a child) in Islam; the affair of the time of ignorance is gone. The child belongs to the bed, and for the adulterer is the stone.” From Ibn Amr ~t.
+U: “اسلام میں (کسی بچے کا) دعویٰ نہیں؛ جاہلیت کا معاملہ ختم ہو گیا۔ بچہ بستر والے کا ہے، اور زانی کے لیے پتھر ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: Claiming a child born outside marriage seems to be meant. “The bed” means the marriage: the child belongs to the husband. These are matters for a court and a scholar, never for private persons.
+#13704
+E: “There is no usury (riba) in what is hand to hand.” From Usamah ibn Zaid ~h.
+U: “جو ہاتھوں ہاتھ ہو اس میں کوئی سود (ربا) نہیں۔” اسامہ بن زید ~h سے روایت ہے۔
+N: Other hadith forbid unequal exchange of the same kind also when it is hand to hand; see 13324 and 13720. Ask a scholar before acting on it.
+#13705
+E: “There is no nursing except what opens up the bowels.” From al-Zubair ~h.
+U: “رضاعت نہیں مگر وہ جو آنتوں کو کھولے۔” زبیر ~h سے روایت ہے۔
+N: It is about the nursing by which marriages become forbidden; the age at which milk is the food of the child seems to be meant.
+#13706
+E: “There is no nursing except what spreads the flesh and makes the bone grow.” From Ibn Masud ~h.
+U: “رضاعت نہیں مگر وہ جو گوشت کو پھیلائے اور ہڈی کو اگائے۔” ابن مسعود ~h سے روایت ہے۔
+N: See the note at 13705.
+#13707
+E: “There is no healing recitation (ruqyah) except for the (evil) eye, or a sting, or blood.” From Buraidah ~h and from Imran ~h.
+U: “دم (رقیہ) نہیں مگر (بری) نظر سے، یا ڈنک سے، یا خون سے۔” بریدہ ~h سے اور عمران ~h سے روایت ہے۔
+N: This is not medical advice.
+#13708
+E: “There is no healing recitation (ruqyah) except for the (evil) eye, or a sting, or blood that does not stop.” From Anas ~h.
+U: “دم (رقیہ) نہیں مگر (بری) نظر سے، یا ڈنک سے، یا ایسے خون سے جو تھمتا نہ ہو۔” انس ~h سے روایت ہے۔
+N: This is not medical advice; heavy bleeding needs a doctor at once.
+#13709
+E: “There is no zakah on a stone.” From Ibn Amr ~t.
+U: “پتھر میں کوئی زکوٰۃ نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: Precious stones seem to be meant. See the grading.
+#13710
+E: “There is no zakah on wealth until a year has passed over it.” From Aishah ~e.
+U: “مال میں کوئی زکوٰۃ نہیں یہاں تک کہ اس پر سال گزر جائے۔” عائشہ ~e سے روایت ہے۔
+#13711
+E: “There is no stake except on (what has) a camel’s foot, or a hoof, or an arrowhead.” From Abu Hurairah ~h.
+U: “(مقابلے کی) انعامی شرط نہیں مگر اونٹ کے پاؤں، یا گھوڑے کے سم، یا تیر کے پھل میں۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about races of camels and horses and about shooting. It gives no leave for gambling.
+#13712
+E: “There is no staying up to talk at night except for one who prays or one who travels.” From Ibn Masud ~h.
+U: “رات کو جاگ کر باتیں کرنا نہیں مگر نماز پڑھنے والے یا مسافر کے لیے۔” ابن مسعود ~h سے روایت ہے۔
+#13713
+E: “There is no ill omen; and there may be blessing in the house, the woman and the horse.” From Hakim ibn Muawiyah.
+U: “کوئی نحوست نہیں؛ اور کبھی گھر، عورت اور گھوڑے میں برکت ہوتی ہے۔” حکیم بن معاویہ سے روایت ہے۔
+#13714
+E: “There is no exchange marriage (shighar) in Islam.” From Anas ~h and from Ibn Umar ~t.
+U: “اسلام میں کوئی شغار نہیں۔” انس ~h سے اور ابن عمر ~t سے روایت ہے۔
+N: Shighar: two men give each other a daughter or sister in marriage without a dowry.
+#13715
+E: “There is no right of pre-emption except in a house or in land.” From Abu Hurairah ~h.
+U: “شفعہ نہیں مگر گھر یا زمین میں۔” ابوہریرہ ~h سے روایت ہے۔
+N: Pre-emption (shufah) is a partner’s right to buy the share that his partner sells before anyone else.
+#13716
+E: “There is no right of pre-emption for a partner against a partner when he has gone ahead of him in buying, nor for a young child, nor for one who is absent.” From Ibn Umar ~t.
+U: “ایک شریک کو دوسرے شریک پر شفعہ نہیں جب وہ خریدنے میں اس سے پہل کر جائے، اور نہ چھوٹے (بچے) کے لیے ہے، اور نہ غائب کے لیے۔” ابن عمر ~t سے روایت ہے۔
+N: For pre-emption see the note at 13715. See the grading; ask a scholar before acting on it.
+#13717
+E: “Nothing is more jealous than Allah Most High.” From Asma bint Abi Bakr ~e.
+U: “اللہ تعالیٰ سے زیادہ غیرت والی کوئی چیز نہیں۔” اسماء بنت ابی بکر ~e سے روایت ہے۔
+#13718
+E: “There is nothing in animals; the (evil) eye is real; and the truest of omens is the good word.” From Habis.
+U: “جانوروں میں کچھ نہیں؛ (بری) نظر حق ہے؛ اور سب سے سچا شگون فال (اچھی بات) ہے۔” حابس سے روایت ہے۔
+N: “Animals” (al-bahaim) is as printed; al-ham, the bird in which the Arabs of the time of ignorance saw a bad omen (see 13747), seems to be meant. In either case: there is no bad omen in them.
+#13719
+E: “No two sa of dates for one sa, no two sa of wheat for one sa, and no two dirhams for one dirham.” From Abu Said ~h.
+U: “نہ دو صاع کھجور ایک صاع کے بدلے، نہ دو صاع گندم ایک صاع کے بدلے، اور نہ دو درہم ایک درہم کے بدلے۔” ابو سعید ~h سے روایت ہے۔
+N: The sa is an old measure.
+#13720
+E: “No two sa for one sa, and no two dirhams for one dirham.” From Abu Said ~h.
+U: “نہ دو صاع ایک صاع کے بدلے، اور نہ دو درہم ایک درہم کے بدلے۔” ابو سعید ~h سے روایت ہے۔
+N: See 13719.
+#13721
+E: “He has not fasted who fasts forever.” From Ibn Amr ~t.
+U: “اس نے روزہ نہیں رکھا جس نے ہمیشہ روزہ رکھا۔” ابن عمرو ~t سے روایت ہے۔
+N: Fasting every day without a break is meant.
+#13722
+E: “He has not fasted who fasts all time. The fast of three days is the fast of all time.” From Ibn Amr ~t.
+U: “اس نے روزہ نہیں رکھا جس نے سارا زمانہ روزہ رکھا۔ تین دن کا روزہ پورے زمانے کا روزہ ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: Three days of every month seem to be meant.
+#13723
+E: “There is no sarurah in Islam.” From Ibn Abbas ~t.
+U: “اسلام میں کوئی صرورت نہیں۔” ابن عباس ~t سے روایت ہے۔
+N: The word sarurah is used for one who has never made the hajj, and for one who keeps away from marriage; the text does not say which is meant.
+#13724
+E: “There is no fast above the fast of Dawud, peace be upon him, half of all time: fast a day and leave off a day.” From Ibn Amr ~t.
+U: “داؤد علیہ السلام کے روزے سے بڑھ کر کوئی روزہ نہیں، آدھا زمانہ: ایک دن روزہ رکھو اور ایک دن نہ رکھو۔” ابن عمرو ~t سے روایت ہے۔
+#13725
+E: “There is no prayer in the presence of food, nor while the two foul things are pressing on one.” From Aishah ~e.
+U: “کھانے کی موجودگی میں کوئی نماز نہیں، اور نہ اس حال میں کہ آدمی کو دو گندی چیزیں زور دے رہی ہوں۔” عائشہ ~e سے روایت ہے۔
+N: The two foul things are urine and stool.
+#13726
+E: “There is no prayer after the morning prayer until the sun has risen high, and no prayer after Asr until the sun has set.” From Abu Said ~h and from Umar ~h.
+U: “صبح (کی نماز) کے بعد کوئی نماز نہیں یہاں تک کہ سورج بلند ہو جائے، اور عصر کے بعد کوئی نماز نہیں یہاں تک کہ سورج ڈوب جائے۔” ابو سعید ~h سے اور عمر ~h سے روایت ہے۔
+#13727
+E: “There is no prayer after dawn except two prostrations.” From Ibn Umar ~t.
+U: “فجر (طلوع ہونے) کے بعد کوئی نماز نہیں سوائے دو سجدوں کے۔” ابن عمر ~t سے روایت ہے۔
+N: “Two prostrations” means two rakahs: those before the obligatory dawn prayer.
+#13728
+E: “There is no prayer for the neighbour of the mosque except in the mosque.” From Jabir ~h and from Abu Hurairah ~h.
+U: “مسجد کے پڑوسی کی کوئی نماز نہیں مگر مسجد میں۔” جابر ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar before judging anyone’s prayer by it.
+#13729
+E: “There is no prayer for the one who turns to look about.” From Abdullah ibn Salam ~h.
+U: “ادھر ادھر دیکھنے والے کی کوئی نماز نہیں۔” عبداللہ بن سلام ~h سے روایت ہے۔
+N: See the grading.
+#13730
+E: “There is no prayer for the one who has no wudu, and there is no wudu for the one who does not mention the name of Allah over it.” From Abu Hurairah ~h and from Said ibn Zaid ~h.
+U: “اس کی کوئی نماز نہیں جس کا وضو نہیں، اور اس کا کوئی وضو نہیں جس نے اس پر اللہ کا نام نہیں لیا۔” ابوہریرہ ~h سے اور سعید بن زید ~h سے روایت ہے۔
+N: Ask a scholar about one who forgets to say it.
+#13731
+E: “There is no prayer for the one who does not recite the Mother of the Quran and upwards.” From Ubadah ibn al-Samit ~h.
+U: “اس کی کوئی نماز نہیں جس نے ام القرآن اور اس سے زیادہ نہ پڑھا۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: The Mother of the Quran is Surah al-Fatihah.
+#13732
+E: “There is no prayer for the one who does not recite the Opening of the Book.” From Ubadah ~h.
+U: “اس کی کوئی نماز نہیں جس نے فاتحۃ الکتاب نہ پڑھی۔” عبادہ ~h سے روایت ہے۔
+#13733
+E: “There is no prayer for the one who does not recite in every rakah ‘Praise be to Allah’ and a surah, in an obligatory prayer or any other.” From Abu Said ~h.
+U: “اس کی کوئی نماز نہیں جس نے ہر رکعت میں الحمد اور ایک سورت نہ پڑھی، فرض میں ہو یا اس کے سوا میں۔” ابو سعید ~h سے روایت ہے۔
+N: “Praise be to Allah” is Surah al-Fatihah. See the grading; ask a scholar before acting on it.
+#13734
+E: “There is no prayer for the one who has no wudu, and there is no wudu for the one who does not mention the name of Allah over it; there is no prayer for the one who does not send blessings on the Prophet ﷺ; and there is no prayer for the one who does not love the Ansar.” From Sahl ibn Sad ~h.
+U: “اس کی کوئی نماز نہیں جس کا وضو نہیں، اور اس کا کوئی وضو نہیں جس نے اس پر اللہ کا نام نہیں لیا؛ اس کی کوئی نماز نہیں جس نے نبی ﷺ پر درود نہیں بھیجا؛ اور اس کی کوئی نماز نہیں جو انصار سے محبت نہیں رکھتا۔” سہل بن سعد ~h سے روایت ہے۔
+N: See the grading.
+#13735
+E: “There is no fasting for the one who does not make it binding from the night.” From Hafsah ~e.
+U: “اس کا کوئی روزہ نہیں جس نے اسے رات سے لازم نہیں کیا۔” حفصہ ~e سے روایت ہے۔
+N: Making the intention before dawn seems to be meant.
+#13736
+E: “There is to be no harm and no harming in return.” From Ibn Abbas ~t and from Ubadah ~h.
+U: “نہ نقصان پہنچانا ہے اور نہ بدلے میں نقصان پہنچانا۔” ابن عباس ~t سے اور عبادہ ~h سے روایت ہے۔
+#13737
+E: “There is no liability on one who has been entrusted.” From Ibn Amr ~t.
+U: “امانت رکھنے والے پر کوئی تاوان نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: It seems to be about loss without his fault of a thing left in his keeping. Ask a scholar in such a case.
+#13738
+E: “There is no obedience to anyone in disobeying Allah; obedience is only in what is right.” From Ali ~h.
+U: “اللہ کی نافرمانی میں کسی کی کوئی اطاعت نہیں؛ اطاعت تو صرف بھلائی میں ہے۔” علی ~h سے روایت ہے۔
+#13739
+E: “There is no obedience to a created being in disobeying the Creator.” From Imran and al-Hakam ibn Amr al-Ghifari ~t.
+U: “خالق کی نافرمانی میں کسی مخلوق کی کوئی اطاعت نہیں۔” عمران اور حکم بن عمرو غفاری ~t سے روایت ہے۔
+#13740
+E: “There is no obedience to one who does not obey Allah.” From Anas ~h.
+U: “اس کی کوئی اطاعت نہیں جو اللہ کی اطاعت نہ کرے۔” انس ~h سے روایت ہے۔
+N: Compare 13738: it is about what disobeys Allah. It is no call to revolt or to break the law.
+#13741
+E: “There is no divorce except in what one possesses, no setting free except in what one possesses, no sale except in what one possesses, no fulfilling of a vow except in what one possesses, and no vow except in that by which the Face of Allah is sought. Whoever swears to (do) a sin, there is no oath for him; and whoever swears to cut a tie of kinship, there is no oath for him.” From Ibn Amr ~t.
+U: “طلاق نہیں مگر اس میں جس کا (آدمی) مالک ہو، آزاد کرنا نہیں مگر اس میں جس کا مالک ہو، بیچنا نہیں مگر اس میں جس کا مالک ہو، نذر پوری کرنا نہیں مگر اس میں جس کا مالک ہو، اور نذر نہیں مگر اس میں جس سے اللہ کا چہرہ چاہا جائے۔ جس نے کسی گناہ پر قسم کھائی اس کی کوئی قسم نہیں، اور جس نے رشتہ توڑنے پر قسم کھائی اس کی کوئی قسم نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: On divorce it means that a man cannot divorce a woman to whom he is not married; compare 13743.
+#13742
+E: “There is no divorce except for a waiting period, and no setting free except for the Face of Allah.” From Ibn Abbas ~t.
+U: “طلاق نہیں مگر عدت کے لیے، اور آزاد کرنا نہیں مگر اللہ کے چہرے کے لیے۔” ابن عباس ~t سے روایت ہے۔
+N: “For a waiting period” seems to mean at the time from which the waiting period can be counted; compare al-Talaq 65:1. Ask a scholar in such a case.
+#13743
+E: “There is no divorce before marriage.” From Ali ~h and from Jabir ~h.
+U: “نکاح سے پہلے کوئی طلاق نہیں۔” علی ~h سے اور جابر ~h سے روایت ہے۔
+#13744
+E: “There is no divorce before marriage, and no setting free before possession.” From al-Miswar ~h.
+U: “نکاح سے پہلے کوئی طلاق نہیں، اور ملکیت سے پہلے کوئی آزاد کرنا نہیں۔” مسور ~h سے روایت ہے۔
+#13745
+E: “There is no divorce and no setting free when (the mind) is closed.” From Aishah ~e.
+U: “اغلاق (بند ہو جانے) کی حالت میں نہ طلاق ہے اور نہ آزاد کرنا۔” عائشہ ~e سے روایت ہے۔
+N: The word ighlaq means closing. It can be taken as being forced, or as an anger that closes the mind. Ask a scholar in such a case.
+#13746
+E: “There is no bad omen; and the best of it is the good omen: the good word that one of you hears.” From Abu Hurairah ~h.
+U: “کوئی بدشگونی نہیں؛ اور اس میں سب سے بہتر فال ہے: وہ اچھی بات جو تم میں سے کوئی سنے۔” ابوہریرہ ~h سے روایت ہے۔
+#13747
+E: “There is no contagion, no Safar and no hamah.” From Abu Hurairah ~h and from al-Saib ibn Yazid ~h.
+U: “نہ بیماری کا لگنا ہے، نہ صفر، اور نہ ہامہ۔” ابوہریرہ ~h سے اور سائب بن یزید ~h سے روایت ہے۔
+N: Beliefs of the time of ignorance are denied. Hamah is a bird, such as the owl, held to be a bad omen; Safar is the month, held to be unlucky, or a disease of the belly. This is not medical advice and no reason to be careless about infection; compare 13750.
+#13748
+E: “There is no contagion and no bad omen; ill luck is only in three: in the horse, the woman and the house.” From Ibn Umar ~t.
+U: “نہ بیماری کا لگنا ہے اور نہ بدشگونی؛ نحوست تو صرف تین میں ہے: گھوڑے، عورت اور گھر میں۔” ابن عمر ~t سے روایت ہے۔
+N: Compare 13713 and 13804. It is no ground for contempt of women; ask a scholar about the meaning. On contagion see the note at 13747.
+#13749
+E: “There is no contagion, no bad omen and no hamah. That is the decree. Who then gave mange to the first?” From Ibn Umar ~t.
+U: “نہ بیماری کا لگنا ہے، نہ بدشگونی، اور نہ ہامہ۔ یہ تقدیر ہے۔ تو پہلے کو خارش کس نے لگائی؟” ابن عمر ~t سے روایت ہے۔
+N: The first camel that had mange seems to be meant. See the note at 13747.
+#13750
+E: “There is no contagion, no bad omen, no hamah and no Safar; and flee from the one who has leprosy as you flee from the lion.” From Abu Hurairah ~h.
+U: “نہ بیماری کا لگنا ہے، نہ بدشگونی، نہ ہامہ اور نہ صفر؛ اور جذام والے سے ایسے بھاگو جیسے شیر سے بھاگتے ہو۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13747. It is no ground for contempt of the sick.
+#13751
+E: “There is no contagion, no bad omen, no hamah, no Safar and no ghoul.” From Jabir ~h.
+U: “نہ بیماری کا لگنا ہے، نہ بدشگونی، نہ ہامہ، نہ صفر اور نہ غول (بھوت)۔” جابر ~h سے روایت ہے۔
+N: See the note at 13747. The ghoul is a desert demon in the belief of the time of ignorance.
+#13752
+E: “There is no contagion and no bad omen; and the good omen pleases me, and the good omen is the fine word.” From Anas ~h.
+U: “نہ بیماری کا لگنا ہے اور نہ بدشگونی؛ اور مجھے نیک فال پسند ہے، اور نیک فال اچھی بات ہے۔” انس ~h سے روایت ہے۔
+N: On contagion see the note at 13747.
+#13753
+E: “There is no contagion, no hamah and no bad omen; and I love the good omen.” From Abu Hurairah ~h.
+U: “نہ بیماری کا لگنا ہے، نہ ہامہ، اور نہ بدشگونی؛ اور میں اچھی فال پسند کرتا ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13747.
+#13754
+E: “There is no contagion, no hamah, no (rain) star and no Safar.” From Abu Hurairah ~h.
+U: “نہ بیماری کا لگنا ہے، نہ ہامہ، نہ (بارش کا) ستارہ، اور نہ صفر۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13747. The rain star (naw) is a star to which people gave the credit for the rain.
+#13755
+E: “There is no slaughtering (at graves) in Islam.” From Anas ~h.
+U: “اسلام میں (قبروں پر) جانور کاٹنا نہیں۔” انس ~h سے روایت ہے۔
+#13756
+E: “There is no intelligence like planning, no scrupulousness like holding back, and no nobility like good character.” From Abu Dharr ~h.
+U: “تدبیر جیسی کوئی عقل نہیں، رک جانے جیسی کوئی پرہیزگاری نہیں، اور اچھے اخلاق جیسی کوئی خاندانی شرافت نہیں۔” ابو ذر ~h سے روایت ہے۔
+#13757
+E: “There is no punishment above ten blows except in one of the set punishments of Allah.” From a man.
+U: “دس ضربوں سے زیادہ کوئی سزا نہیں مگر اللہ کی حدوں میں سے کسی حد میں۔” ایک آدمی سے روایت ہے۔
+N: Punishments belong to a court, never to private persons.
+#13758
+E: “It does not matter for you two; fast another day in its place.” From Aishah ~e.
+U: “تم دونوں پر کوئی حرج نہیں؛ اس کی جگہ کسی اور دن روزہ رکھ لو۔” عائشہ ~e سے روایت ہے۔
+N: The text does not tell the occasion; it seems to be about a fast that was broken.
+#13759
+E: “It is no loss for you if you do not do it, for Allah Most High has written whom He will create until the Day of Resurrection.” From Abu Said ~h.
+U: “تم پر کچھ (حرج) نہیں کہ تم ایسا نہ کرو، کیونکہ اللہ تعالیٰ نے لکھ دیا ہے کہ وہ قیامت کے دن تک کسے پیدا کرنے والا ہے۔” ابو سعید ~h سے روایت ہے۔
+N: The text does not say what “it” is; withdrawing before the end of relations, so that no child comes, seems to be meant.
+#13760
+E: “It is no loss for you if you do not do it. Allah has not written the creation of any soul that is to be until the Day of Resurrection but it will be.” From Abu Said ~h.
+U: “تم پر کچھ (حرج) نہیں کہ تم ایسا نہ کرو۔ اللہ نے قیامت کے دن تک ہونے والی جس جان کی پیدائش لکھ دی ہے وہ ضرور ہو گی۔” ابو سعید ~h سے روایت ہے۔
+N: See the note at 13759.
+#13761
+E: “There is no (taking back of a) gift for life (umra). Whoever is given something for life, it is his.” From Abu Hurairah ~h.
+U: “کوئی عمریٰ (واپس ہونے والا) نہیں۔ جسے عمر بھر کے لیے کوئی چیز دی گئی وہ اسی کی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Umra is a gift, for example of a house, for as long as someone lives.
+#13762
+E: “There is no (taking back of a) gift for life (umra) and no ruqba. Whoever is given something for life or as ruqba, it is his in his life and his death.” From Ibn Umar ~t.
+U: “کوئی عمریٰ (واپس ہونے والا) نہیں اور نہ کوئی رقبیٰ۔ جسے عمر بھر کے لیے یا رقبیٰ کے طور پر کوئی چیز دی گئی وہ اس کی زندگی اور موت میں اسی کی ہے۔” ابن عمر ~t سے روایت ہے۔
+N: For the two words see the notes at 13415 and 13416.
+#13763
+E: “There is no guarantee after four.” From Uqbah ibn Amir ~h.
+U: “چار کے بعد کوئی ذمہ داری (ضمانت) نہیں۔” عقبہ بن عامر ~h سے روایت ہے۔
+N: The text is brief; four days after the sale of a slave, in which the seller answers for a fault, seem to be meant.
+#13764
+E: “There is to be no falling short in the prayer, nor in the greeting.” From Abu Hurairah ~h.
+U: “نہ نماز میں کمی ہے اور نہ سلام میں۔” ابوہریرہ ~h سے روایت ہے۔
+#13765
+E: “There is to be no seizing (of what belongs to others) and no plundering.” From Amr ibn Awf ~h.
+U: “نہ (کسی کی چیز) چھیننا ہے اور نہ لوٹ مار۔” عمرو بن عوف ~h سے روایت ہے۔
+#13766
+E: “There is no ghoul.” From Abu Hurairah ~h.
+U: “کوئی غول (بھوت) نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13751.
+#13767
+E: “There is no fara and no atirah.” From Abu Hurairah ~h.
+U: “نہ فرع ہے اور نہ عتیرہ۔” ابوہریرہ ~h سے روایت ہے۔
+N: Fara is the first young one of an animal, slaughtered as an offering; atirah is a sheep slaughtered in the month of Rajab.
+#13768
+E: “There is no cutting off (of the hand) for fruit, nor for the pith of palm trees.” From Rafi ibn Khadij ~h.
+U: “پھل میں (ہاتھ) کاٹنا نہیں، اور نہ کھجور کے گابھے میں۔” رافع بن خدیج ~h سے روایت ہے۔
+N: It is about theft. Punishments belong to a court, never to private persons.
+#13769
+E: “There is no cutting off (of the hand) in a time of famine.” From Abu Umamah ~h.
+U: “قحط کے زمانے میں (ہاتھ) کاٹنا نہیں۔” ابو امامہ ~h سے روایت ہے۔
+N: It is about theft. Punishments belong to a court, never to private persons.
+#13770
+E: “No hurt to the neighbour is little.” From Umm Salamah ~e.
+U: “پڑوسی کو تکلیف دینا (کوئی بھی) تھوڑا نہیں۔” ام سلمہ ~e سے روایت ہے۔
+#13771
+E: “There is no retaliation except with the sword.” From Abu Bakrah ~h and from al-Numan ibn Bashir ~h.
+U: “قصاص نہیں مگر تلوار سے۔” ابو بکرہ ~h سے اور نعمان بن بشیر ~h سے روایت ہے۔
+N: Retaliation for a killing belongs to a court, never to private persons.
+#13772
+E: “There is no retaliation for the wound that reaches the skin of the brain (mamumah), nor for the wound that reaches the inside of the body (jaifah), nor for the wound that moves a bone from its place (munaqqilah).” From al-Abbas ~h.
+U: “دماغ کی جھلی تک پہنچنے والے زخم (مامومہ) میں قصاص نہیں، نہ جسم کے اندر تک پہنچنے والے زخم (جائفہ) میں، اور نہ ہڈی کو اپنی جگہ سے ہٹا دینے والے زخم (منقلہ) میں۔” عباس ~h سے روایت ہے۔
+N: These are matters for a court.
+#13773
+E: “No sin is great along with asking forgiveness, and no sin is small along with persisting in it.” From Ibn Abbas ~t.
+U: “استغفار کے ساتھ کوئی (گناہ) کبیرہ نہیں، اور اصرار کے ساتھ کوئی (گناہ) صغیرہ نہیں۔” ابن عباس ~t سے روایت ہے۔
+#13774
+E: “There is no bail in a set punishment.” From Ibn Amr ~t.
+U: “حد میں کوئی ضمانت (کفالت) نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: It is a rule for a court.
+#13775
+E: “There is no musaah in Islam. Whoever did musaah in the time of ignorance, (the child) has been joined to his male relatives. And whoever claims a parent without a lawful birth does not inherit and is not inherited from.” From Ibn Abbas ~t.
+U: “اسلام میں کوئی مساعاۃ نہیں۔ جس نے جاہلیت میں مساعاۃ کی تو (بچہ) اس کے عصبہ (مرد رشتے داروں) سے مل گیا۔ اور جس نے جائز پیدائش کے بغیر کسی والد کا دعویٰ کیا تو وہ نہ وارث ہو گا اور نہ اس کا کوئی وارث ہو گا۔” ابن عباس ~t سے روایت ہے۔
+N: Musaah is relations outside marriage with slave women who had to earn by it. “A parent” (walid) is as printed; “a child” (walad) seems to be meant. It is a rule for a court. No child bears the sin of its parents (compare al-Anam 6:164).
+#13776
+E: “There is no vow in anger, and its expiation is the expiation of an oath.” From Imran ibn Husain ~h.
+U: “غصے میں کوئی نذر نہیں، اور اس کا کفارہ قسم کا کفارہ ہے۔” عمران بن حصین ~h سے روایت ہے۔
+N: The expiation of an oath is in al-Maidah 5:89.
+#13777
+E: “There is no vow in disobeying Allah, nor in what the son of Adam does not possess.” From Imran ibn Husain ~h.
+U: “اللہ کی نافرمانی میں کوئی نذر نہیں، اور نہ اس میں جس کا ابن آدم مالک نہیں۔” عمران بن حصین ~h سے روایت ہے۔
+#13778
+E: “There is no vow in a sin, and its expiation is the expiation of an oath.” From Aishah ~e and from Imran ibn Husain ~h.
+U: “گناہ میں کوئی نذر نہیں، اور اس کا کفارہ قسم کا کفارہ ہے۔” عائشہ ~e سے اور عمران بن حصین ~h سے روایت ہے۔
+N: The expiation of an oath is in al-Maidah 5:89.
+#13779
+E: “There is no vow for the son of Adam in what he does not possess, no oath for him in what he does not possess, and no divorce for him in what he does not possess.” From Ibn Amr ~t.
+U: “ابن آدم کے لیے اس میں کوئی نذر نہیں جس کا وہ مالک نہیں، نہ اس کے لیے اس میں کوئی قسم ہے جس کا وہ مالک نہیں، اور نہ اس کے لیے اس میں کوئی طلاق ہے جس کا وہ مالک نہیں۔” ابن عمرو ~t سے روایت ہے۔
+N: On divorce see the note at 13741.
+#13780
+E: “There is no vow and no oath in what the son of Adam does not possess, nor in disobeying Allah, nor in cutting a tie of kinship. Whoever swears an oath and then sees something else better than it, let him leave it and do what is better; for leaving it is its expiation.” From Ibn Amr ~t.
+U: “اس میں نہ کوئی نذر ہے اور نہ کوئی قسم جس کا ابن آدم مالک نہیں، نہ اللہ کی نافرمانی میں، اور نہ رشتہ توڑنے میں۔ جس نے کوئی قسم کھائی پھر اس کے سوا کو اس سے بہتر دیکھا تو وہ اسے چھوڑ دے اور جو بہتر ہے وہ کرے؛ کیونکہ اسے چھوڑنا ہی اس کا کفارہ ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: Ask a scholar about the expiation; compare al-Maidah 5:89.
+#13781
+E: “We do not know of anything that is better than a thousand of its like except the believing man.” From Ibn Umar ~t.
+U: “ہم کوئی ایسی چیز نہیں جانتے جو اپنے جیسی ہزار سے بہتر ہو سوائے مومن آدمی کے۔” ابن عمر ~t سے روایت ہے۔
+#13782
+E: “There is no maintenance for you unless you are pregnant.” From Fatimah bint Qais ~e.
+U: “تمہارے لیے کوئی نفقہ (خرچ) نہیں مگر یہ کہ تم حاملہ ہو۔” فاطمہ بنت قیس ~e سے روایت ہے۔
+N: It is said to a woman; one who has been divorced seems to be meant. Ask a scholar in such a case.
+#13783
+E: “There is no maintenance for you and no lodging.” From Fatimah bint Qais ~e.
+U: “تمہارے لیے نہ کوئی نفقہ (خرچ) ہے اور نہ رہائش۔” فاطمہ بنت قیس ~e سے روایت ہے۔
+N: See the note at 13782.
+#13784
+E: “There is no extra share (of the spoils) except after the fifth.” From Man ibn Yazid ~h.
+U: “(مال غنیمت میں سے) کوئی زائد انعام نہیں مگر خمس (پانچویں حصے) کے بعد۔” معن بن یزید ~h سے روایت ہے۔
+#13785
+E: “We do not cross al-Abtah except at a run.” From the mother of a child of Shaibah ~e.
+U: “ہم ابطح کو طے نہیں کرتے مگر دوڑ کر۔” شیبہ کی ام ولد ~e سے روایت ہے۔
+N: The bed of the valley between al-Safa and al-Marwah seems to be meant. “The mother of a child” (umm walad) is a slave woman who has borne her master a child.
+#13786
+E: “We do not cross the valley except at a run.” From a woman of the Companions ~e.
+U: “ہم وادی کو طے نہیں کرتے مگر دوڑ کر۔” ایک صحابیہ ~e سے روایت ہے۔
+N: See the note at 13785.
+#13787
+E: “There is no marriage except with a guardian.” From Abu Musa ~h and from Ibn Abbas ~t.
+U: “ولی کے بغیر کوئی نکاح نہیں۔” ابو موسیٰ ~h سے اور ابن عباس ~t سے روایت ہے۔
+#13788
+E: “There is no marriage except with a guardian; and the ruler is the guardian of the one who has no guardian.” From Aishah ~e.
+U: “ولی کے بغیر کوئی نکاح نہیں؛ اور سلطان اس کا ولی ہے جس کا کوئی ولی نہیں۔” عائشہ ~e سے روایت ہے۔
+#13789
+E: “There is no marriage except with a guardian and two upright witnesses.” From Imran ~h and from Aishah ~e.
+U: “ولی اور دو عادل گواہوں کے بغیر کوئی نکاح نہیں۔” عمران ~h سے اور عائشہ ~e سے روایت ہے۔
+#13790
+E: “There is no marriage except with a guardian and two witnesses.” From Abu Musa ~h.
+U: “ولی اور دو گواہوں کے بغیر کوئی نکاح نہیں۔” ابو موسیٰ ~h سے روایت ہے۔
+#13791
+E: “We are not inherited from; what we leave is charity.” From Umar, Uthman, Sad, Talhah, al-Zubair and Abd al-Rahman ibn Awf ~p, from Aishah ~e and from Abu Hurairah ~h.
+U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔” عمر، عثمان، سعد، طلحہ، زبیر اور عبدالرحمن بن عوف ~p سے، عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔
+#13792
+E: “We are not inherited from; what we leave is charity. The family of Muhammad ﷺ only eat from this wealth.” From Abu Bakr ~h.
+U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔ محمد ﷺ کے گھر والے تو اس مال میں سے صرف کھاتے ہیں۔” ابو بکر ~h سے روایت ہے۔
+#13793
+E: “We are not inherited from; what we leave is charity. This wealth is only for the family of Muhammad ﷺ, for what befalls them and for their guests; and when I die, it goes to the one in authority after me.” From Aishah ~e.
+U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔ یہ مال تو صرف محمد ﷺ کے گھر والوں کے لیے ہے، ان کی پیش آنے والی ضرورتوں اور ان کے مہمانوں کے لیے؛ پھر جب میں وفات پا جاؤں تو یہ میرے بعد کے ولی امر (حاکم) کے پاس جائے گا۔” عائشہ ~e سے روایت ہے۔
+#13794
+E: “There is no plague along with the sword, and no escape along with the locusts.” From al-Bara ~h.
+U: “تلوار کے ساتھ کوئی وبا نہیں، اور ٹڈیوں کے ساتھ کوئی بچاؤ نہیں۔” براء ~h سے روایت ہے۔
+N: The meaning is not clear from the text. See the grading.
+#13795
+E: “There are no two witr prayers in one night.” From Talq ibn Ali ~h.
+U: “ایک رات میں دو وتر نہیں۔” طلق بن علی ~h سے روایت ہے۔
+#13796
+E: “May you not find it, may you not find it, may you not find it! These mosques were built only for what they were built for.” From Buraidah ~h.
+U: “تم اسے نہ پاؤ، تم اسے نہ پاؤ، تم اسے نہ پاؤ! یہ مسجدیں تو اسی کے لیے بنائی گئی ہیں جس کے لیے بنائی گئیں۔” بریدہ ~h سے روایت ہے۔
+N: It seems to be said to someone who called out in the mosque for a thing he had lost.
+#13797
+E: “There is no joining of days without a break in fasting.” From Jabir ~h.
+U: “روزے میں وصال (بغیر افطار لگاتار روزہ) نہیں۔” جابر ~h سے روایت ہے۔
+#13798
+E: “There is no bequest for an heir.” From Jabir ~h.
+U: “وارث کے لیے کوئی وصیت نہیں۔” جابر ~h سے روایت ہے۔
+#13799
+E: “There is no wudu except because of a smell or a hearing.” From al-Saib ibn Khabbab ~h.
+U: “وضو نہیں مگر بو سے یا سننے سے۔” سائب بن خباب ~h سے روایت ہے۔
+N: It seems to be about someone who doubts whether wind has passed from him.
+#13800
+E: “There is no wudu except because of a sound or a smell.” From Abu Hurairah ~h.
+U: “وضو نہیں مگر آواز سے یا بو سے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13799.
+#13801
+E: “There is no wudu for the one who does not mention the name of Allah over it.” From Said ibn Zaid ~h, from Abu Hurairah ~h and from Abu Said ~h.
+U: “اس کا کوئی وضو نہیں جس نے اس پر اللہ کا نام نہیں لیا۔” سعید بن زید ~h سے، ابوہریرہ ~h سے اور ابو سعید ~h سے روایت ہے۔
+N: Ask a scholar about one who forgets to say it.
+#13802
+E: “There is no wudu for the one who does not send blessings on the Prophet ﷺ.” From Sahl ibn Sad ~h.
+U: “اس کا کوئی وضو نہیں جس نے نبی ﷺ پر درود نہیں بھیجا۔” سہل بن سعد ~h سے روایت ہے۔
+N: See the grading.
+#13803
+E: “There is no fulfilling of a vow in disobeying Allah.” From Jabir ~h.
+U: “اللہ کی نافرمانی میں کسی نذر کو پورا کرنا نہیں۔” جابر ~h سے روایت ہے۔
+#13804
+E: “There is no hamah, no contagion and no bad omen; and if there is a bad omen in anything, it is in the horse, the woman and the house.” From Sad ibn Malik ~h.
+U: “نہ ہامہ ہے، نہ بیماری کا لگنا، اور نہ بدشگونی؛ اور اگر کسی چیز میں بدشگونی ہو تو گھوڑے، عورت اور گھر میں ہے۔” سعد بن مالک ~h سے روایت ہے۔
+N: See the notes at 13747 and 13748. It is no ground for contempt of women.
+#13805
+E: “There is no migration after the conquest, but jihad and intention; and when you are called to go out, go out.” From Aishah ~e, from Safwan ibn Umayyah ~h and from Ibn Abbas ~t.
+U: “فتح کے بعد کوئی ہجرت نہیں، لیکن جہاد اور نیت ہے؛ اور جب تمہیں نکلنے کے لیے بلایا جائے تو نکلو۔” عائشہ ~e سے، صفوان بن امیہ ~h سے اور ابن عباس ~t سے روایت ہے۔
+N: The conquest is that of Makkah; see 13807. The call is that of the ruler; it is no call for anyone to take up arms on his own.
+#13806
+E: “There is no forsaking (of one another) after three.” From Abu Hurairah ~h.
+U: “تین (دن) کے بعد کوئی قطع تعلق نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The word (hijrah) also means migration; three days of not speaking to one another are meant; compare 13310.
+#13807
+E: “There is no migration after the conquest of Makkah.” From Mujashi ibn Masud ~h.
+U: “مکہ کی فتح کے بعد کوئی ہجرت نہیں۔” مجاشع بن مسعود ~h سے روایت ہے۔
+#13808
+E: “There is no migration, but jihad and intention; and when you are called to go out, go out. This is a land that Allah made sacred on the day He created the heavens and the earth, and it is sacred by the sacredness of Allah until the Day of Resurrection. Fighting in it was not lawful for anyone before me, and it is not lawful for me except for an hour of a day; so it is sacred by the sacredness of Allah until the Day of Resurrection. Its thorns are not to be cut, its game is not to be driven away, what is dropped in it is not to be picked up except by one who makes it known, and its fresh grass is not to be cut, except idhkhir.” From Ibn Abbas ~t.
+U: “کوئی ہجرت نہیں، لیکن جہاد اور نیت ہے؛ اور جب تمہیں نکلنے کے لیے بلایا جائے تو نکلو۔ یہ وہ شہر ہے جسے اللہ نے اس دن حرمت والا بنایا جس دن آسمانوں اور زمین کو پیدا کیا، اور یہ اللہ کی حرمت سے قیامت کے دن تک حرمت والا ہے۔ اس میں لڑنا مجھ سے پہلے کسی کے لیے حلال نہیں ہوا، اور میرے لیے بھی حلال نہیں مگر دن کی ایک گھڑی؛ پس یہ اللہ کی حرمت سے قیامت کے دن تک حرمت والا ہے۔ نہ اس کا کانٹا کاٹا جائے، نہ اس کا شکار بھگایا جائے، نہ اس کی گری پڑی چیز اٹھائی جائے سوائے اس کے جو اس کا اعلان کرے، اور نہ اس کی تازہ گھاس کاٹی جائے سوائے اذخر کے۔” ابن عباس ~t سے روایت ہے۔
+N: The land is Makkah. Idhkhir is a sweet-smelling grass.
+#13809
+E: “There is no worry but the worry of debt, and no pain but the pain of the eye.” From Jabir ~h.
+U: “کوئی فکر نہیں مگر قرض کی فکر، اور کوئی درد نہیں مگر آنکھ کا درد۔” جابر ~h سے روایت ہے۔
+N: That these are the hardest seems to be meant. See the grading.
+#13810
+E: “No man comes to his patron and asks him for something extra that he has, and he withholds it from him, but there is called for him on the Day of Resurrection a bald serpent, licking up his extra (wealth) that he withheld.” From Muawiyah ibn Haidah ~h.
+U: “کوئی آدمی اپنے مولیٰ کے پاس نہیں آتا کہ اس سے اس کے پاس موجود زائد چیز مانگے اور وہ اسے نہ دے، مگر قیامت کے دن اس کے لیے ایک گنجا سانپ بلایا جائے گا جو اس کی وہ زائد چیز چاٹ رہا ہو گا جو اس نے روکی تھی۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+N: The patron (mawla) can be the one who set a slave free, a master or a relative.
+#13811
+E: “No year and no day comes upon you but the one after it is worse than it, until you meet your Lord.” From Anas ~h.
+U: “تم پر کوئی سال اور کوئی دن نہیں آئے گا مگر اس کے بعد والا اس سے بدتر ہو گا، یہاں تک کہ تم اپنے رب سے ملو۔” انس ~h سے روایت ہے۔
+#13812
+E: “No one takes a hand span of land without right but Allah will put it round his neck down to seven earths on the Day of Resurrection.” From Abu Hurairah ~h.
+U: “کوئی شخص ناحق ایک بالشت زمین نہیں لیتا مگر اللہ قیامت کے دن سات زمینوں تک اسے اس کے گلے کا طوق بنا دے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#13813
+E: “Let none of you take the belongings of his companion, neither in play nor in earnest; and if he has taken the stick of his companion, let him give it back to him.” From al-Saib ibn Yazid ~h.
+U: “تم میں سے کوئی اپنے ساتھی کا سامان ہرگز نہ لے، نہ مذاق میں اور نہ سنجیدگی سے؛ اور اگر اس نے اپنے ساتھی کی لاٹھی لی ہو تو اسے لوٹا دے۔” سائب بن یزید ~h سے روایت ہے۔
+#13814
+E: “None is to call to prayer but one who has wudu.” From Abu Hurairah ~h.
+U: “اذان نہ دے مگر باوضو (شخص)۔” ابوہریرہ ~h سے روایت ہے۔
+#13815
+E: “Let none of you eat with his left hand nor drink with his left hand, for Shaytan eats with his left hand and drinks with his left hand.” From Ibn Umar ~t.
+U: “تم میں سے کوئی نہ اپنے بائیں ہاتھ سے کھائے اور نہ اپنے بائیں ہاتھ سے پیے، کیونکہ شیطان اپنے بائیں ہاتھ سے کھاتا ہے اور اپنے بائیں ہاتھ سے پیتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#13816
+E: “Let none of you eat of the meat of his sacrifice for more than three days.” From Ibn Umar ~t.
+U: “تم میں سے کوئی اپنی قربانی کے گوشت میں سے تین دن سے زیادہ نہ کھائے۔” ابن عمر ~t سے روایت ہے۔
+N: Ask a scholar before acting on it; it may have been said for one time only.
+#13817
+E: “A man is not to be led in prayer where he has authority, and no one is to sit in his place of honour in his house, except with his leave.” From Ibn Masud ~h.
+U: “کسی آدمی کی اس کے اختیار کی جگہ میں امامت نہ کی جائے، اور نہ اس کے گھر میں اس کی عزت کی نشست پر بیٹھا جائے، مگر اس کی اجازت سے۔” ابن مسعود ~h سے روایت ہے۔
+#13818
+E: “None of you believes until I am dearer to him than his child, his father and all people.” From Anas ~h.
+U: “تم میں سے کوئی ایمان والا نہیں ہوتا یہاں تک کہ میں اسے اس کی اولاد، اس کے والد اور تمام لوگوں سے زیادہ محبوب ہو جاؤں۔” انس ~h سے روایت ہے۔
+#13819
+E: “None of you believes until he loves for his brother what he loves for himself.” From Anas ~h.
+U: “تم میں سے کوئی ایمان والا نہیں ہوتا یہاں تک کہ اپنے بھائی کے لیے وہ پسند کرے جو اپنے لیے پسند کرتا ہے۔” انس ~h سے روایت ہے۔
+#13820
+E: “A servant does not believe until he believes in four: he bears witness that there is no god but Allah and that I am the Messenger of Allah ﷺ, Who sent me with the truth; he believes in death; he believes in being raised after death; and he believes in the decree, its good and its evil.” From Ali ~h.
+U: “بندہ ایمان والا نہیں ہوتا یہاں تک کہ چار چیزوں پر ایمان لائے: گواہی دے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ میں اللہ کا رسول ﷺ ہوں، اس نے مجھے حق کے ساتھ بھیجا؛ موت پر ایمان لائے؛ موت کے بعد اٹھائے جانے پر ایمان لائے؛ اور تقدیر پر ایمان لائے، اس کی بھلائی اور اس کی برائی پر۔” علی ~h سے روایت ہے۔
+#13821
+E: “A servant does not believe until he believes in the decree, its good and its evil, until he knows that what has struck him was not going to miss him, and what has missed him was not going to strike him.” From Jabir ~h.
+U: “بندہ ایمان والا نہیں ہوتا یہاں تک کہ تقدیر پر ایمان لائے، اس کی بھلائی اور اس کی برائی پر، یہاں تک کہ جان لے کہ جو کچھ اسے پہنچا وہ اس سے چوکنے والا نہ تھا، اور جو اس سے چوک گیا وہ اسے پہنچنے والا نہ تھا۔” جابر ~h سے روایت ہے۔
+#13822
+E: “None gives shelter to a stray animal but one who has gone astray.” From Jarir ~h.
+U: “بھٹکے ہوئے جانور کو پناہ نہیں دیتا مگر بھٹکا ہوا۔” جریر ~h سے روایت ہے۔
+N: Keeping it for oneself without making it known seems to be meant, not caring for it.
+#13823
+E: “Surplus water is not to be sold so that by it the pasture is sold.” From Abu Hurairah ~h.
+U: “زائد پانی نہ بیچا جائے کہ اس کے ذریعے گھاس (چراگاہ) بیچی جائے۔” ابوہریرہ ~h سے روایت ہے۔
+#13824
+E: “Let none of you sell over the sale of his brother.” From Ibn Umar ~t.
+U: “تم میں سے کوئی اپنے بھائی کے سودے پر سودا نہ کرے۔” ابن عمر ~t سے روایت ہے۔
+#13825
+E: “Let not a man sell over the sale of his brother until he buys or leaves it.” From Ibn Umar ~t.
+U: “آدمی اپنے بھائی کے سودے پر سودا نہ کرے یہاں تک کہ وہ خرید لے یا چھوڑ دے۔” ابن عمر ~t سے روایت ہے۔
+#13826
+E: “Let none of you sell over the sale of another, and do not go out to meet the goods until they are brought down to the market.” From Ibn Umar ~t.
+U: “تم میں سے کوئی دوسرے کے سودے پر سودا نہ کرے، اور سامان کو آگے جا کر نہ لو یہاں تک کہ اسے بازار میں اتارا جائے۔” ابن عمر ~t سے روایت ہے۔
+#13827
+E: “Let none of you sell over the sale of another, and let none of you propose marriage over the proposal of another.” From Ibn Umar ~t.
+U: “تم میں سے کوئی دوسرے کے سودے پر سودا نہ کرے، اور تم میں سے کوئی دوسرے کے پیغام نکاح پر پیغام نہ دے۔” ابن عمر ~t سے روایت ہے۔
+#13828
+E: “Let not a townsman sell for a desert-dweller; do not raise prices against one another falsely; let not a man sell over the sale of his brother, nor propose marriage over the proposal of his brother; and let not a woman ask for the divorce of her sister so as to tip out what is in her vessel and to marry; for she has only what Allah has written for her.” From Abu Hurairah ~h.
+U: “شہری دیہاتی کے لیے نہ بیچے؛ (دھوکے سے) ایک دوسرے پر بولی نہ بڑھاؤ؛ آدمی اپنے بھائی کے سودے پر سودا نہ کرے، اور نہ اپنے بھائی کے پیغام نکاح پر پیغام دے؛ اور عورت اپنی بہن کی طلاق نہ مانگے تاکہ جو کچھ اس کے برتن میں ہے اسے انڈیل لے اور (خود) نکاح کر لے؛ کیونکہ اس کے لیے تو وہی ہے جو اللہ نے اس کے لیے لکھا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: On the last part see the note at 13448.
+#13829
+E: “No man who believes in Allah and the Last Day hates the Ansar.” From Abu Hurairah ~h, from Ibn Abbas ~t and from Abu Said ~h.
+U: “کوئی آدمی جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو انصار سے بغض نہیں رکھتا۔” ابوہریرہ ~h سے، ابن عباس ~t سے اور ابو سعید ~h سے روایت ہے۔
+#13830
+E: “None oppresses the people but a child of adultery or one in whom there is a vein of it.” From Abu Musa ~h.
+U: “لوگوں پر زیادتی نہیں کرتا مگر زنا کی اولاد، یا وہ جس میں اس کی کوئی رگ ہو۔” ابو موسیٰ ~h سے روایت ہے۔
+N: See the grading; ask a scholar about the meaning. No child bears the sin of its parents (compare al-Anam 6:164). Say this of no one.
+#13831
+E: “A servant does not reach being one of those who fear Allah until he leaves what there is no harm in, to beware of what there is harm in.” From Atiyyah al-Sadi ~h.
+U: “بندہ متقیوں میں سے ہونے تک نہیں پہنچتا یہاں تک کہ وہ چیز چھوڑ دے جس میں کوئی حرج نہیں، اس چیز سے بچنے کے لیے جس میں حرج ہے۔” عطیہ سعدی ~h سے روایت ہے۔
+#13832
+E: “A servant does not reach the reality of faith until he stores up some of his tongue.” From Anas ~h.
+U: “بندہ ایمان کی حقیقت کو نہیں پہنچتا یہاں تک کہ اپنی زبان کو (سنبھال کر) جمع رکھے۔” انس ~h سے روایت ہے۔
+N: To store up one’s tongue is to hold back one’s words.
+#13833
+E: “Let no one bring me anything about any of my Companions, for I love to come out to you with a sound heart.” From Ibn Masud ~h.
+U: “کوئی مجھے میرے صحابہ میں سے کسی کے بارے میں کوئی بات نہ پہنچائے، کیونکہ میں پسند کرتا ہوں کہ تمہارے پاس اس حال میں نکلوں کہ میرا سینہ صاف ہو۔” ابن مسعود ~h سے روایت ہے۔
+N: Telling tales about them seems to be meant.
+#13834
+E: “Let none of you urinate in still water that does not flow and then wash in it.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ٹھہرے ہوئے پانی میں جو بہتا نہ ہو ہرگز پیشاب نہ کرے کہ پھر اسی میں غسل کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13835
+E: “Let none of you urinate in still water and then do wudu from it.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ٹھہرے ہوئے پانی میں ہرگز پیشاب نہ کرے کہ پھر اسی سے وضو کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13836
+E: “Let none of you urinate in still water, and let him not wash in it from major impurity (janabah).” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ٹھہرے ہوئے پانی میں ہرگز پیشاب نہ کرے، اور نہ اس میں جنابت کا غسل کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13837
+E: “Let none of you urinate in standing water.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی رکے ہوئے پانی میں ہرگز پیشاب نہ کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#13838
+E: “Let none of you urinate in water that has gathered.” From Ibn Umar ~t.
+U: “تم میں سے کوئی جمع شدہ پانی میں ہرگز پیشاب نہ کرے۔” ابن عمر ~t سے روایت ہے۔
+#13839
+E: “Let none of you urinate in a hole (in the ground).” From Abdullah ibn Sarjis ~h.
+U: “تم میں سے کوئی (زمین کے) بل میں ہرگز پیشاب نہ کرے۔” عبداللہ بن سرجس ~h سے روایت ہے۔
+#13840
+E: “Let none of you urinate in the place where he washes and then do wudu in it, for most whispering doubt is from that.” From Abdullah ibn Mughaffal ~h.
+U: “تم میں سے کوئی اپنے غسل کی جگہ میں ہرگز پیشاب نہ کرے کہ پھر اسی میں وضو کرے، کیونکہ اکثر وسوسے اسی سے ہوتے ہیں۔” عبداللہ بن مغفل ~h سے روایت ہے۔
+#13841
+E: “Let none of you urinate facing the qiblah.” From Abdullah ibn al-Harith ibn Jaz ~h.
+U: “تم میں سے کوئی قبلے کی طرف منہ کر کے ہرگز پیشاب نہ کرے۔” عبداللہ بن حارث بن جزء ~h سے روایت ہے۔
+#13842
+E: “Let no man spend the night with a woman in a house unless he is married (to her) or is a mahram.” From Jabir ~h.
+U: “کوئی مرد کسی گھر میں کسی عورت کے پاس ہرگز رات نہ گزارے مگر یہ کہ وہ (اس کا) شوہر ہو یا محرم ہو۔” جابر ~h سے روایت ہے۔
+N: A mahram is a close relative whom one may not marry.
+#13843
+E: “A man does not sell over the sale of his brother, nor propose marriage over the proposal of his brother, unless he gives him leave.” From Ibn Umar ~t.
+U: “آدمی اپنے بھائی کے سودے پر سودا نہیں کرتا، اور نہ اپنے بھائی کے پیغام نکاح پر پیغام دیتا ہے، مگر یہ کہ وہ اسے اجازت دے۔” ابن عمر ~t سے روایت ہے۔
+#13844
+E: “A man does not sell over the sale of his brother, nor bargain over the bargaining of his brother.” From Abu Hurairah ~h.
+U: “آدمی اپنے بھائی کے سودے پر سودا نہیں کرتا، اور نہ اپنے بھائی کے بھاؤ پر بھاؤ لگاتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#13845
+E: “A townsman does not sell for a desert-dweller, even if he is his brother or his father.” From Anas ~h.
+U: “شہری دیہاتی کے لیے نہیں بیچتا، اگرچہ وہ اس کا بھائی یا اس کا باپ ہو۔” انس ~h سے روایت ہے۔
+#13846
+E: “Let not a townsman sell for a desert-dweller. Leave the people; some of them are given provision through others.” From Jabir ~h.
+U: “شہری دیہاتی کے لیے ہرگز نہ بیچے۔ لوگوں کو چھوڑ دو؛ ان میں سے بعض کو بعض سے رزق ملتا ہے۔” جابر ~h سے روایت ہے۔
+#13847
+E: “People do not sit together except by trust.” From Marwan ibn al-Hakam.
+U: “لوگ آپس میں نہیں بیٹھتے مگر امانت کے ساتھ۔” مروان بن حکم سے روایت ہے۔
+N: That what is said in a gathering is kept as a trust seems to be meant.

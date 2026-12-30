@@ -1,0 +1,499 @@
+#11771
+E: “Whoever mentions a man by what is in him has backbitten him.” From Abu Hurairah ~h.
+U: “جس نے کسی آدمی کا ذکر اس بات سے کیا جو اس میں ہے، اس نے اس کی غیبت کی۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about something he would dislike to have said of him.
+#11772
+E: “Whoever has me mentioned in his presence and misses sending blessings on me has missed the way to Paradise.” From al-Husain ~h.
+U: “جس کے پاس میرا ذکر کیا گیا اور وہ مجھ پر درود بھیجنے سے چوک گیا، وہ جنت کے راستے سے چوک گیا۔” حسین ~h سے روایت ہے۔
+#11773
+E: “Whoever has me mentioned in his presence and does not send blessings on me has become wretched.” From Jabir ~h.
+U: “جس کے پاس میرا ذکر کیا گیا اور اس نے مجھ پر درود نہ بھیجا، وہ بدبخت ہوا۔” جابر ~h سے روایت ہے۔
+#11774
+E: “Whoever has me mentioned in his presence, let him send blessings on me; for whoever sends blessings on me once, Allah sends blessings on him ten times.” From Anas ~h.
+U: “جس کے پاس میرا ذکر کیا جائے وہ مجھ پر درود بھیجے؛ کیونکہ جس نے مجھ پر ایک بار درود بھیجا، اللہ اس پر دس بار درود (رحمت) بھیجتا ہے۔” انس ~h سے روایت ہے۔
+#11775
+E: “Whoever loses his sight in this world, Allah makes a light for him on the Day of Resurrection, if he was righteous.” From Ibn Masud ~h.
+U: “جس کی بینائی دنیا میں چلی گئی، اللہ قیامت کے دن اس کے لیے نور بنائے گا، اگر وہ نیک تھا۔” ابن مسعود ~h سے روایت ہے۔
+#11776
+E: “Whoever goes out for a need of his Muslim brother and his need is fulfilled, a hajj and an umrah are written for him; and if it is not fulfilled, an umrah is written for him.” From al-Hasan ibn Ali ~h.
+U: “جو اپنے مسلمان بھائی کی حاجت کے لیے گیا اور اس کی حاجت پوری ہو گئی، اس کے لیے ایک حج اور ایک عمرہ لکھا جاتا ہے؛ اور اگر پوری نہ ہوئی تو اس کے لیے ایک عمرہ لکھا جاتا ہے۔” حسن بن علی ~h سے روایت ہے۔
+#11777
+E: “Whoever sees a snake and does not kill it for fear that it will be avenged is not of us.” From Ibn Abi Laila.
+U: “جس نے سانپ دیکھا اور اس کے بدلہ لینے کے خوف سے اسے نہ مارا، وہ ہم میں سے نہیں۔” ابن ابی لیلیٰ سے روایت ہے۔
+N: “For fear that it will be avenged” is literally “for fear of its pursuit”. For “not of us” see the note at 10308. With a dangerous animal, keep yourself safe first.
+#11778
+E: “Whoever sees something that pleases him and says, ‘What Allah has willed; there is no strength except with Allah’, the (evil) eye does not harm it.” From Anas ~h.
+U: “جس نے کوئی ایسی چیز دیکھی جو اسے اچھی لگے اور کہا: جو اللہ نے چاہا (وہی ہوا)، اللہ کے بغیر کوئی قوت نہیں، تو اسے نظر نقصان نہیں پہنچاتی۔” انس ~h سے روایت ہے۔
+#11779
+E: “Whoever sees one who is afflicted and says, ‘Praise be to Allah, Who has kept me safe from what He has tried you with and has favoured me greatly over many of those He created’, he is kept safe from that affliction, whatever it may be, as long as he lives.” From Ibn Umar ~t.
+U: “جس نے کسی مصیبت والے کو دیکھا اور کہا: سب تعریف اللہ کے لیے ہے جس نے مجھے اس چیز سے عافیت دی جس میں تجھے مبتلا کیا، اور مجھے اپنی بہت سی مخلوق پر بڑی فضیلت دی، تو وہ اس مصیبت سے، جو بھی ہو، جب تک زندہ رہے محفوظ رکھا جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#11780
+E: “Whoever sees something shameful and covers it is like one who brought to life a girl buried alive, out of her grave.” From Uqbah ibn Amir ~h.
+U: “جس نے کوئی عیب دیکھا اور اسے چھپا دیا، وہ اس شخص کی طرح ہے جس نے زندہ دفن کی ہوئی لڑکی کو اس کی قبر سے زندہ کیا۔” عقبہ بن عامر ~h سے روایت ہے۔
+#11781
+E: “Whoever sees one who is afflicted and says, ‘Praise be to Allah, Who has kept me safe from what He has tried you with and has favoured me greatly over many of those He created’, that affliction does not strike him.” From Abu Hurairah ~h.
+U: “جس نے کسی مصیبت زدہ کو دیکھا اور کہا: سب تعریف اللہ کے لیے ہے جس نے مجھے اس چیز سے عافیت دی جس میں تجھے مبتلا کیا، اور مجھے اپنی بہت سی مخلوق پر بڑی فضیلت دی، تو وہ مصیبت اسے نہیں پہنچتی۔” ابوہریرہ ~h سے روایت ہے۔
+#11782
+E: “Whoever sees from his ruler something that he dislikes, let him be patient over it; for no one parts from the community by a hand’s span and then dies but he dies a death of the time of ignorance (Jahiliyyah).” From Ibn Abbas ~t.
+U: “جو اپنے امیر سے کوئی ایسی چیز دیکھے جسے وہ ناپسند کرتا ہے تو اس پر صبر کرے؛ کیونکہ جو کوئی جماعت سے ایک بالشت بھی جدا ہوا اور پھر مر گیا، وہ جاہلیت کی موت مرا۔” ابن عباس ~t سے روایت ہے۔
+#11783
+E: “Whoever of you sees a wrong, let him change it with his hand; if he is not able, then with his tongue; and if he is not able, then with his heart, and that is the weakest faith.” From Abu Said ~h.
+U: “تم میں سے جو کوئی برائی دیکھے وہ اسے اپنے ہاتھ سے بدل دے؛ اگر نہ کر سکے تو اپنی زبان سے؛ اور اگر نہ کر سکے تو اپنے دل سے، اور یہ سب سے کمزور ایمان ہے۔” ابو سعید ~h سے روایت ہے۔
+#11784
+E: “Whoever of you sees the new moon of Dhu al-Hijjah and wants to offer a sacrifice, let him not take anything of his hair or of his nails until he has sacrificed.” From Umm Salamah ~e.
+U: “تم میں سے جو ذوالحجہ کا چاند دیکھے اور قربانی کرنا چاہے، وہ اپنے بالوں اور اپنے ناخنوں میں سے کچھ نہ لے یہاں تک کہ قربانی کر لے۔” ام سلمہ ~e سے روایت ہے۔
+#11785
+E: “Whoever sees me, it is truly I; for it is not for Shaytan to take my likeness.” From Abu Hurairah ~h.
+U: “جس نے مجھے دیکھا تو وہ میں ہی ہوں؛ کیونکہ شیطان کے لیے یہ نہیں کہ وہ میری شکل اختیار کرے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about seeing him ﷺ in a dream; compare 11789.
+#11786
+E: “Whoever sees me has seen the truth, for Shaytan does not put on my appearance.” From Abu Qatadah ~h.
+U: “جس نے مجھے دیکھا اس نے حق دیکھا، کیونکہ شیطان میرا روپ نہیں دھارتا۔” ابو قتادہ ~h سے روایت ہے۔
+N: It is about seeing him ﷺ in a dream; compare 11789.
+#11787
+E: “Whoever sees me has seen the truth, for Shaytan does not put on my appearance.” From Abu Said ~h.
+U: “جس نے مجھے دیکھا اس نے حق دیکھا، کیونکہ شیطان میرا روپ نہیں دھارتا۔” ابو سعید ~h سے روایت ہے۔
+N: It is about seeing him ﷺ in a dream; compare 11789.
+#11788
+E: “Whoever sees me in a dream will see me while awake, and Shaytan does not take my likeness.” From Abu Hurairah ~h.
+U: “جس نے مجھے خواب میں دیکھا وہ مجھے جاگتے میں بھی دیکھے گا، اور شیطان میری شکل اختیار نہیں کرتا۔” ابوہریرہ ~h سے روایت ہے۔
+N: The text does not say when or where “while awake” will be; do not build a claim on it.
+#11789
+E: “Whoever sees me in a dream has seen me; it is not possible for Shaytan to appear in my form.” From Jabir ~h.
+U: “جس نے مجھے خواب میں دیکھا اس نے مجھے ہی دیکھا؛ شیطان کے بس میں نہیں کہ وہ میری صورت میں ظاہر ہو۔” جابر ~h سے روایت ہے۔
+#11790
+E: “Whoever sees me in a dream has seen me, for Shaytan does not take my likeness.” From Anas ~h.
+U: “جس نے مجھے خواب میں دیکھا اس نے مجھے ہی دیکھا، کیونکہ شیطان میری شکل اختیار نہیں کرتا۔” انس ~h سے روایت ہے۔
+#11791
+E: “Whoever of you (women) sees that and has a discharge, let her take a bath (ghusl).” From Anas ~h.
+U: “تم (عورتوں) میں سے جو یہ دیکھے اور اسے انزال ہو تو وہ غسل کرے۔” انس ~h سے روایت ہے۔
+N: “That” seems to be a dream like the one a man has.
+#11792
+E: “Whomever you see mentioning Abu Bakr and Umar with evil, it is only Islam that he is after.” From al-Hajjaj al-Sahmi.
+U: “جسے تم ابوبکر اور عمر کا برائی سے ذکر کرتے دیکھو تو وہ اسلام ہی کے درپے ہے۔” حجاج سہمی سے روایت ہے۔
+N: Literally “he only wants Islam”: it is Islam that he wants to attack.
+#11793
+E: “Whomever you see reciting poetry in the mosque, say to him three times, ‘May Allah break your mouth!’ Whomever you see calling out for a lost animal in the mosque, say three times, ‘May you not find it!’ And whomever you see selling or buying in the mosque, say, ‘May Allah not make your trade profitable!’” From Abu Hurairah ~h.
+U: “جسے تم مسجد میں شعر پڑھتے دیکھو تو تین بار کہو: اللہ تیرا منہ توڑے! جسے تم مسجد میں گم شدہ جانور کا اعلان کرتے دیکھو تو تین بار کہو: تو اسے نہ پائے! اور جسے تم مسجد میں بیچتے یا خریدتے دیکھو تو کہو: اللہ تیری تجارت میں نفع نہ دے!” ابوہریرہ ~h سے روایت ہے۔
+N: The part about poetry is harsh: see the grading, and ask a scholar before acting on it.
+#11794
+E: “Whoever keeps guard at the frontier for the time between two milkings of a she-camel, Allah forbids him to the Fire.” From Aishah ~e.
+U: “جس نے اونٹنی کے دو بار دوہنے کے درمیانی وقفے جتنا (سرحد پر) پہرہ دیا، اللہ اسے آگ پر حرام کر دے گا۔” عائشہ ~e سے روایت ہے۔
+#11795
+E: “Whoever keeps guard at the frontier for one night in the way of Allah, it is for him like a thousand nights with their fasting and their standing in prayer.” From Uthman ~h.
+U: “جس نے اللہ کی راہ میں ایک رات (سرحد پر) پہرہ دیا، وہ اس کے لیے ہزار راتوں کے روزوں اور قیام کی طرح ہے۔” عثمان ~h سے روایت ہے۔
+#11796
+E: “Whoever keeps guard at the frontier for a day and a night in the way of Allah has the like of the reward of a month’s fasting and standing in prayer. Whoever dies while keeping guard, the like of that reward keeps coming to him, his provision is kept coming to him, and he is safe from the one who tries (people in the grave).” From Salman ~h.
+U: “جس نے اللہ کی راہ میں ایک دن اور ایک رات (سرحد پر) پہرہ دیا، اس کے لیے ایک مہینے کے روزوں اور قیام کے اجر کی مثل ہے۔ اور جو پہرہ دیتے ہوئے مرا، اس کے لیے اس جیسا اجر جاری رہتا ہے، اس کا رزق جاری رکھا جاتا ہے، اور وہ (قبر میں) آزمانے والے سے امن میں رہتا ہے۔” سلمان ~h سے روایت ہے۔
+N: Without vowel marks the last word can be one who tries, or several who try.
+#11797
+E: “Whoever goes out once in the evening in the way of Allah will have, on the Day of Resurrection, musk as much as the dust that reached him.” From Anas ~h.
+U: “جو ایک شام اللہ کی راہ میں نکلا، قیامت کے دن اس کے لیے اتنی ہی کستوری ہو گی جتنا غبار اسے پہنچا۔” انس ~h سے روایت ہے۔
+#11798
+E: “Whoever makes a show with (what is for) Allah for someone other than Allah is cut off from Allah.” From Abu Hind ~h.
+U: “جس نے اللہ (کے کام) کے ساتھ غیر اللہ کے لیے دکھاوا کیا، وہ اللہ سے بری (بے تعلق) ہو گیا۔” ابو ہند ~h سے روایت ہے۔
+#11799
+E: “Whoever brings up a little one until he says ‘There is no god but Allah’, Allah will not call him to account.” From Aishah ~e.
+U: “جس نے کسی چھوٹے کی پرورش کی یہاں تک کہ وہ لا الٰہ الا اللہ کہنے لگے، اللہ اس سے حساب نہیں لے گا۔” عائشہ ~e سے روایت ہے۔
+#11800
+E: “Whoever shows mercy, even to a sparrow being slaughtered, Allah will have mercy on him on the Day of Resurrection.” From Abu Umamah ~h.
+U: “جس نے رحم کیا، خواہ ذبح کی جانے والی چڑیا پر ہی ہو، اللہ قیامت کے دن اس پر رحم کرے گا۔” ابو امامہ ~h سے روایت ہے۔
+#11801
+E: “Whoever turns back a rush of water or a rush of fire has the reward of a martyr.” From Ali ~h.
+U: “جس نے پانی کے حملے (سیلاب) کو یا آگ کے حملے کو روکا، اس کے لیے شہید کا اجر ہے۔” علی ~h سے روایت ہے۔
+#11802
+E: “Whoever defends the honour of his brother, Allah turns the Fire away from his face on the Day of Resurrection.” From Abu al-Darda ~h.
+U: “جس نے اپنے بھائی کی عزت کا دفاع کیا، اللہ قیامت کے دن اس کے چہرے سے آگ ہٹا دے گا۔” ابو درداء ~h سے روایت ہے۔
+#11803
+E: “Whoever defends the honour of his brother, it will be a screen for him from the Fire.” From Abu al-Darda ~h.
+U: “جس نے اپنے بھائی کی عزت کا دفاع کیا، یہ اس کے لیے آگ سے پردہ ہو گا۔” ابو درداء ~h سے روایت ہے۔
+#11804
+E: “Whoever is turned back from his need by a bad omen has associated something with Allah (shirk).” From Ibn Amr ~t.
+U: “جسے بدشگونی نے اس کی حاجت سے لوٹا دیا، اس نے شرک کیا۔” ابن عمرو ~t سے روایت ہے۔
+N: A warning against believing in omens; do not call a particular person a disbeliever because of it.
+#11805
+E: “Whoever is granted fear of Allah has been granted the good of this world and the Hereafter.” From Aishah ~e.
+U: “جسے تقویٰ دیا گیا اسے دنیا اور آخرت کی بھلائی دی گئی۔” عائشہ ~e سے روایت ہے۔
+#11806
+E: “Whoever is given provision through something, let him keep to it.” From Anas ~h.
+U: “جسے کسی چیز میں رزق دیا جائے وہ اسے لازم پکڑے۔” انس ~h سے روایت ہے۔
+#11807
+E: “Whomever Allah grants a righteous wife, He has helped him with half of his religion; so let him fear Allah in the remaining half.” From Anas ~h.
+U: “جسے اللہ نے نیک بیوی عطا کی، اس نے اس کے آدھے دین پر اس کی مدد کی؛ پس وہ باقی آدھے میں اللہ سے ڈرے۔” انس ~h سے روایت ہے۔
+#11808
+E: “Whoever is pleased with Allah, Allah is pleased with him.” From Aishah ~e.
+U: “جو اللہ سے راضی ہوا، اللہ اس سے راضی ہوا۔” عائشہ ~e سے روایت ہے۔
+#11809
+E: “Whoever is content with little provision from Allah, Allah is content with little work from him.” From Ali ~h.
+U: “جو اللہ کی طرف سے تھوڑے رزق پر راضی ہوا، اللہ اس کی طرف سے تھوڑے عمل پر راضی ہو گا۔” علی ~h سے روایت ہے۔
+N: “Little work” is no leave to give up what is obligatory; see the grading.
+#11810
+E: “Whoever lifts a stone off the road, a good deed is written for him; and whoever has a good deed enters Paradise.” From Muadh ~h.
+U: “جس نے راستے سے پتھر اٹھایا، اس کے لیے ایک نیکی لکھی جاتی ہے؛ اور جس کی کوئی نیکی ہو وہ جنت میں داخل ہو گا۔” معاذ ~h سے روایت ہے۔
+#11811
+E: “Whoever raises his head before the imam, or lowers it (before him), there is no prayer for him.” From Shaiban.
+U: “جس نے امام سے پہلے اپنا سر اٹھایا یا رکھا، اس کی کوئی نماز نہیں۔” شیبان سے روایت ہے۔
+#11812
+E: “Whoever prays twelve rakahs, a house is built for him in Paradise.” From Abu Dharr ~h.
+U: “جس نے بارہ رکعتیں پڑھیں، اس کے لیے جنت میں ایک گھر بنایا جاتا ہے۔” ابو ذر ~h سے روایت ہے۔
+N: The text here does not say which prayer or what time is meant.
+#11813
+E: “Whoever prays ten rakahs between Maghrib and Isha, a palace is built for him in Paradise.” From Abd al-Karim ibn al-Harith, without naming a Companion (mursal).
+U: “جس نے مغرب اور عشاء کے درمیان دس رکعتیں پڑھیں، اس کے لیے جنت میں ایک محل بنایا جاتا ہے۔” عبدالکریم بن حارث سے مرسل روایت ہے۔
+#11814
+E: “Whoever shoots an arrow at the enemy in the way of Allah and his arrow reaches the enemy, whether it hits or misses, it equals (the freeing of) a slave.” From Amr ibn Abasah ~h.
+U: “جس نے اللہ کی راہ میں دشمن پر تیر چلایا اور اس کا تیر دشمن تک پہنچا، لگا یا چوک گیا، وہ ایک غلام (آزاد کرنے) کے برابر ہے۔” عمرو بن عبسہ ~h سے روایت ہے۔
+#11815
+E: “Whoever shoots an arrow in the way of Allah, it is for him the equal of a freed slave.” From Abu Najih ~h.
+U: “جس نے اللہ کی راہ میں تیر چلایا، وہ اس کے لیے ایک آزاد کیے ہوئے غلام کے برابر ہے۔” ابو نجیح ~h سے روایت ہے۔
+#11816
+E: “Whoever accuses a believer of disbelief, it is like killing him.” From Hisham ibn Amir ~h.
+U: “جس نے کسی مومن پر کفر کی تہمت لگائی تو یہ اسے قتل کرنے کی طرح ہے۔” ہشام بن عامر ~h سے روایت ہے۔
+#11817
+E: “Whoever shoots at us by night is not of us.” From Abu Hurairah ~h.
+U: “جس نے رات کو ہم پر تیر چلایا، وہ ہم میں سے نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: For “not of us” see the note at 10308.
+#11818
+E: “Whoever frightens a believer, Allah will not make him safe from his own fright on the Day of Resurrection; and whoever informs against a believer, Allah will make him stand in a place of humiliation and disgrace on the Day of Resurrection.” From Anas ~h.
+U: “جس نے کسی مومن کو ڈرایا، اللہ قیامت کے دن اسے اس کی گھبراہٹ سے امن نہیں دے گا؛ اور جس نے کسی مومن کی (حاکم کے پاس) چغلی کھائی، اللہ قیامت کے دن اسے ذلت اور رسوائی کی جگہ کھڑا کرے گا۔” انس ~h سے روایت ہے۔
+#11819
+E: “Whoever visits the grave of his parents, or of one of them, once in every week, Allah forgives him and he is written down as dutiful.” From Abu Hurairah ~h.
+U: “جس نے ہر جمعہ (ہفتے) میں ایک بار اپنے والدین کی یا ان میں سے ایک کی قبر کی زیارت کی، اللہ اسے بخش دیتا ہے اور وہ فرمانبردار لکھا جاتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The Arabic word (jumuah) can mean the week or Friday.
+#11820
+E: “Whoever visits the grave of his parents, or of one of them, on Friday and recites Ya-Sin at it is forgiven.” From Abu Bakr ~h.
+U: “جس نے جمعہ کے دن اپنے والدین کی یا ان میں سے ایک کی قبر کی زیارت کی اور اس کے پاس یٰس پڑھی، اسے بخش دیا گیا۔” ابوبکر ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#11821
+E: “Whoever visits my grave, my intercession is assured for him.” From Ibn Umar ~t.
+U: “جس نے میری قبر کی زیارت کی، اس کے لیے میری شفاعت واجب ہو گئی۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#11822
+E: “Whoever visits a people, let him not lead them in prayer; let a man from among them lead them.” From Malik ibn al-Huwairith ~h.
+U: “جو کسی قوم سے ملنے جائے وہ ان کی امامت نہ کرے؛ ان میں سے ہی کوئی آدمی ان کی امامت کرے۔” مالک بن حویرث ~h سے روایت ہے۔
+#11823
+E: “Whoever visits me in al-Madinah, hoping for the reward, I shall be a witness and an intercessor for him on the Day of Resurrection.” From Anas ~h.
+U: “جس نے ثواب کی امید میں مدینہ میں میری زیارت کی، میں قیامت کے دن اس کے لیے گواہ اور شفاعت کرنے والا ہوں گا۔” انس ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#11824
+E: “Whoever sows land without the permission of its people has his expenses back, and nothing of the crop is his.” From Rafi ibn Khadij ~h.
+U: “جس نے کسی زمین میں اس کے مالکوں کی اجازت کے بغیر کھیتی کی، اس کے لیے اس کا خرچ ہے اور کھیتی میں اس کا کچھ نہیں۔” رافع بن خدیج ~h سے روایت ہے۔
+#11825
+E: “Whoever sows a crop and birds or any creature seeking food eat of it, it is a sadaqah for him.” From Khallad ibn al-Saib.
+U: “جس نے کوئی کھیتی بوئی اور اس میں سے پرندوں یا روزی ڈھونڈنے والے کسی جاندار نے کھایا، وہ اس کے لیے صدقہ ہے۔” خلاد بن سائب سے روایت ہے۔
+#11826
+E: “Whoever accuses a slave woman of adultery without having seen her commit it, Allah will flog him on the Day of Resurrection with a whip of fire.” From Abu Dharr ~h.
+U: “جس نے کسی لونڈی پر زنا کی تہمت لگائی جبکہ اس نے اسے زنا کرتے نہیں دیکھا، اللہ قیامت کے دن اسے آگ کے کوڑے سے مارے گا۔” ابو ذر ~h سے روایت ہے۔
+#11827
+E: “Whoever commits adultery or drinks wine, Allah pulls faith out of him as a person pulls the shirt off over his head.” From Abu Hurairah ~h.
+U: “جس نے زنا کیا یا شراب پی، اللہ اس سے ایمان اس طرح کھینچ لیتا ہے جس طرح انسان اپنے سر سے قمیص اتارتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: A stern warning; do not call a particular person a disbeliever because of it. The next hadith (11828) speaks of repentance.
+#11828
+E: “Whoever commits adultery, faith goes out of him; and if he repents, Allah accepts his repentance.” From Sharik.
+U: “جس نے زنا کیا اس سے ایمان نکل جاتا ہے؛ پھر اگر وہ توبہ کرے تو اللہ اس کی توبہ قبول کرتا ہے۔” شریک سے روایت ہے۔
+N: A stern warning; do not call a particular person a disbeliever because of it.
+#11829
+E: “Whoever commits adultery, adultery is committed against him, even if with the walls of his house.” From Anas ~h.
+U: “جس نے زنا کیا اس کے ساتھ زنا کیا جائے گا، خواہ اس کے گھر کی دیواروں سے ہی ہو۔” انس ~h سے روایت ہے۔
+N: See the grading. The meaning is not certain; suspect no one in a family because of it. No one bears the burden of another (al-Anam 6:164).
+#11830
+E: “Whoever turns away from the world, Allah teaches him without his being taught, guides him without (another’s) guiding, makes him one who sees, and removes blindness from him.” From Ali ~h.
+U: “جس نے دنیا سے بے رغبتی اختیار کی، اللہ اسے سیکھے بغیر سکھا دیتا ہے، (کسی کی) رہنمائی کے بغیر ہدایت دیتا ہے، اسے بصیرت والا بنا دیتا ہے، اور اس سے اندھا پن دور کر دیتا ہے۔” علی ~h سے روایت ہے۔
+N: See the grading. It does not take the place of learning the religion.
+#11831
+E: “Whoever has a bad character torments himself; whoever worries much, his body falls ill; and whoever quarrels with men, his dignity goes and his manly honour falls.” From Abu Hurairah ~h.
+U: “جس کا اخلاق برا ہوا اس نے اپنے آپ کو عذاب دیا؛ جس کی فکر زیادہ ہوئی اس کا بدن بیمار ہوا؛ اور جس نے لوگوں سے جھگڑا کیا اس کی عزت چلی گئی اور اس کی مروت گر گئی۔” ابوہریرہ ~h سے روایت ہے۔
+#11832
+E: “Whoever asks for the office of judge is left to himself; and whoever is forced into it, an angel comes down to him who guides him aright.” From Anas ~h.
+U: “جس نے قضا (کا عہدہ) مانگا اسے اس کے اپنے سپرد کر دیا جاتا ہے؛ اور جسے اس پر مجبور کیا گیا اس پر ایک فرشتہ اترتا ہے جو اسے سیدھا رکھتا ہے۔” انس ~h سے روایت ہے۔
+#11833
+E: “Whoever asks Allah for Paradise three times, Paradise says, ‘O Allah, let him into Paradise’; and whoever seeks protection from the Fire three times, the Fire says, ‘O Allah, protect him from the Fire.’” From Anas ~h.
+U: “جس نے اللہ سے تین بار جنت مانگی، جنت کہتی ہے: اے اللہ! اسے جنت میں داخل کر دے؛ اور جس نے تین بار آگ سے پناہ مانگی، آگ کہتی ہے: اے اللہ! اسے آگ سے پناہ دے۔” انس ~h سے روایت ہے۔
+#11834
+E: “Whoever sincerely asks Allah for martyrdom, Allah brings him to the ranks of the martyrs, even if he dies on his bed.” From Sahl ibn Hunaif ~h.
+U: “جس نے سچائی سے اللہ سے شہادت مانگی، اللہ اسے شہیدوں کے مرتبوں تک پہنچا دیتا ہے، اگرچہ وہ اپنے بستر پر مرے۔” سہل بن حنیف ~h سے روایت ہے۔
+#11835
+E: “Whoever asks Allah to be killed in the way of Allah, truthfully from his heart, Allah gives him the reward of a martyr, even if he dies on his bed.” From Muadh ~h and from Anas ~h.
+U: “جس نے اپنے دل کی سچائی سے اللہ سے اللہ کی راہ میں قتل ہونا مانگا، اللہ اسے شہید کا اجر دیتا ہے، اگرچہ وہ اپنے بستر پر مرے۔” معاذ ~h سے اور انس ~h سے روایت ہے۔
+#11836
+E: “Whoever asks people for their wealth in order to hoard is only asking for a live coal of Hell, so let him ask for little of it or for much.” From Abu Hurairah ~h.
+U: “جس نے جمع کرنے کے لیے لوگوں سے ان کا مال مانگا، وہ تو جہنم کا انگارہ ہی مانگ رہا ہے؛ اب چاہے کم مانگے یا زیادہ۔” ابوہریرہ ~h سے روایت ہے۔
+N: The printed word means “hoarding”; a word that looks almost the same, “to have more”, may be meant.
+#11837
+E: “Whoever asks people while he has what suffices him will come on the Day of Resurrection with his asking on his face as scrapes, or scratches, or gashes.” It was said, “And what is sufficiency?” He said, “Fifty dirhams or their value in gold.” From Ibn Masud ~h.
+U: “جس نے لوگوں سے مانگا جبکہ اس کے پاس اتنا ہے جو اسے کافی ہو، وہ قیامت کے دن اس حال میں آئے گا کہ اس کا مانگنا اس کے چہرے پر خراشیں، یا کھرونچیں، یا زخم ہو گا۔” کہا گیا: “غنا (کافی ہونا) کیا ہے؟” فرمایا: “پچاس درہم یا اس کی قیمت کا سونا۔” ابن مسعود ~h سے روایت ہے۔
+#11838
+E: “Whoever is asked by Allah and gives, seventy good deeds are written for him.” From Ibn Umar ~t.
+U: “جس سے اللہ کے نام پر مانگا گیا اور اس نے دیا، اس کے لیے ستر نیکیاں لکھی جاتی ہیں۔” ابن عمر ~t سے روایت ہے۔
+N: “Asked by Allah” means that the one asking says “for Allah’s sake”.
+#11839
+E: “Whoever asks for something while he has what suffices him is only gathering more of the coals of Hell.” They said, “And what suffices him?” He said, “As much as gives him a morning meal and an evening meal.” From Sahl ibn al-Hanzaliyyah ~h.
+U: “جس نے کوئی چیز مانگی جبکہ اس کے پاس اتنا ہے جو اسے کافی ہو، وہ جہنم کے انگارے ہی بڑھا رہا ہے۔” لوگوں نے کہا: “کیا چیز اسے کافی ہے؟” فرمایا: “اتنا جو اسے صبح کا کھانا اور شام کا کھانا دے۔” سہل بن حنظلیہ ~h سے روایت ہے۔
+#11840
+E: “Whoever asks without being poor, it is as if he is eating live coals.” From Hubshi ibn Junadah ~h.
+U: “جس نے محتاجی کے بغیر مانگا وہ گویا انگارے کھا رہا ہے۔” حبشی بن جنادہ ~h سے روایت ہے۔
+#11841
+E: “Whoever asks while he has forty dirhams is the one who asks insistently.” From Ibn Amr ~t.
+U: “جس نے مانگا جبکہ اس کے پاس چالیس درہم ہیں، وہی اصرار سے مانگنے والا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#11842
+E: “Whoever asks while he has the value of an uqiyyah has asked insistently.” From Abu Said ~h.
+U: “جس نے مانگا جبکہ اس کے پاس ایک اوقیہ کی قیمت ہے، اس نے اصرار سے مانگا۔” ابو سعید ~h سے روایت ہے۔
+N: An uqiyyah is a weight of silver; compare the forty dirhams in the hadith before (11841).
+#11843
+E: “Whoever is asked about knowledge and hides it, Allah will bridle him on the Day of Resurrection with a bridle of fire.” From Abu Hurairah ~h.
+U: “جس سے علم کی کوئی بات پوچھی گئی اور اس نے اسے چھپایا، اللہ قیامت کے دن اسے آگ کی لگام پہنائے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#11844
+E: “Whoever abuses my Companions, upon him is the curse of Allah, the angels and all the people.” From Ibn Abbas ~t.
+U: “جس نے میرے صحابہ کو گالی دی، اس پر اللہ، فرشتوں اور تمام لوگوں کی لعنت ہے۔” ابن عباس ~t سے روایت ہے۔
+#11845
+E: “Whoever abuses the prophets is killed, and whoever abuses my Companions is flogged.” From Ali ~h.
+U: “جس نے نبیوں کو گالی دی اسے قتل کیا جائے، اور جس نے میرے صحابہ کو گالی دی اسے کوڑے مارے جائیں۔” علی ~h سے روایت ہے۔
+N: See the grading. Punishments are for a Muslim court alone, never for any person to carry out.
+#11846
+E: “Whoever abuses the Arabs, those are the ones who associate others with Allah.” From Umar ~h.
+U: “جس نے عربوں کو گالی دی تو وہی لوگ مشرک ہیں۔” عمر ~h سے روایت ہے۔
+N: See the grading; do not call a particular person a disbeliever because of it.
+#11847
+E: “Whoever abuses Ali has abused me, and whoever abuses me has abused Allah.” From Umm Salamah ~e.
+U: “جس نے علی کو گالی دی اس نے مجھے گالی دی، اور جس نے مجھے گالی دی اس نے اللہ کو گالی دی۔” ام سلمہ ~e سے روایت ہے۔
+#11848
+E: “Whoever says ‘Glory be to Allah’ after every prayer thirty-three times, ‘Praise be to Allah’ thirty-three times and ‘Allah is the Greatest’ thirty-three times, that is ninety-nine, and says to complete the hundred, ‘There is no god but Allah alone, He has no partner; His is the kingdom and His is the praise, and He has power over all things’, his sins are forgiven even if they are like the foam of the sea.” From Abu Hurairah ~h.
+U: “جس نے ہر نماز کے بعد تینتیس بار سبحان اللہ، تینتیس بار الحمد للہ اور تینتیس بار اللہ اکبر کہا، تو یہ ننانوے ہوئے، اور سو پورا کرنے کے لیے کہا: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اسی کی بادشاہی ہے اور اسی کی تعریف ہے، اور وہ ہر چیز پر قادر ہے، اس کی خطائیں بخش دی جاتی ہیں اگرچہ سمندر کے جھاگ جیسی ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+#11849
+E: “Whoever says ‘Glory be to Allah’ a hundred times in the morning and a hundred times in the evening is like one who made a hundred hajj. Whoever says ‘Praise be to Allah’ a hundred times in the morning and a hundred times in the evening is like one who gave a hundred horses to ride in the way of Allah,” or he said, “went out on a hundred battles. Whoever says ‘There is no god but Allah’ a hundred times in the morning and a hundred times in the evening is like one who freed a hundred slaves of the children of Ismail. And whoever says ‘Allah is the Greatest’ a hundred times in the morning and a hundred times in the evening, no one brings on that day more than he brought, except one who said the like of what he said or more than he said.” From Ibn Amr ~t.
+U: “جس نے سو بار صبح اور سو بار شام سبحان اللہ کہا، وہ اس کی طرح ہے جس نے سو حج کیے۔ جس نے سو بار صبح اور سو بار شام الحمد للہ کہا، وہ اس کی طرح ہے جس نے اللہ کی راہ میں سو گھوڑے سواری کے لیے دیے”، یا فرمایا: “سو غزوے کیے۔ جس نے سو بار صبح اور سو بار شام لا الٰہ الا اللہ کہا، وہ اس کی طرح ہے جس نے اسماعیل کی اولاد میں سے سو غلام آزاد کیے۔ اور جس نے سو بار صبح اور سو بار شام اللہ اکبر کہا، اس دن کوئی اس سے زیادہ (عمل) لے کر نہیں آیا جتنا وہ لایا، سوائے اس کے جس نے اس جیسا کہا یا اس کے کہے سے زیادہ کہا۔” ابن عمرو ~t سے روایت ہے۔
+#11850
+E: “Whoever prays the voluntary prayer of the forenoon (duha) for a full year, Allah writes for him freedom from the Fire.” From Sad ~h.
+U: “جس نے پورا ایک سال چاشت کی نفل نماز پڑھی، اللہ اس کے لیے آگ سے نجات لکھ دیتا ہے۔” سعد ~h سے روایت ہے۔
+#11851
+E: “Whoever says after the morning prayer a hundred times ‘Glory be to Allah’ and a hundred times ‘There is no god but Allah’, his sins are forgiven, even if they were like the foam of the sea.” From Abu Hurairah ~h.
+U: “جس نے صبح کی نماز کے بعد سو بار سبحان اللہ اور سو بار لا الٰہ الا اللہ کہا، اس کے گناہ بخش دیے جاتے ہیں، اگرچہ وہ سمندر کے جھاگ جیسے ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+#11852
+E: “Whoever gets first to something that no Muslim has got to before him, it is his.” From Umm Jundub ~e.
+U: “جو کسی ایسی چیز تک پہلے پہنچا جس تک اس سے پہلے کوئی مسلمان نہیں پہنچا، وہ اس کی ہے۔” ام جندب ~e سے روایت ہے۔
+N: It seems to be about things that have no owner.
+#11853
+E: “Whoever covers his Muslim brother in this world and does not disgrace him, Allah will cover him on the Day of Resurrection.” From a man.
+U: “جس نے دنیا میں اپنے مسلمان بھائی کی پردہ پوشی کی اور اسے رسوا نہ کیا، اللہ قیامت کے دن اس کی پردہ پوشی کرے گا۔” ایک آدمی سے روایت ہے۔
+#11854
+E: “Whoever covers a shameful thing of a believer, it is as if he brought a dead person to life.” From Shihab.
+U: “جس نے کسی مومن کا عیب چھپایا، اس نے گویا ایک مردے کو زندہ کیا۔” شہاب سے روایت ہے۔
+#11855
+E: “Whoever covers the shame of his Muslim brother, Allah will cover his shame on the Day of Resurrection; and whoever uncovers the shame of his Muslim brother, Allah will uncover his shame until He disgraces him by it in his own house.” From Ibn Abbas ~t.
+U: “جس نے اپنے مسلمان بھائی کا عیب چھپایا، اللہ قیامت کے دن اس کا عیب چھپائے گا؛ اور جس نے اپنے مسلمان بھائی کا عیب کھولا، اللہ اس کا عیب کھول دے گا یہاں تک کہ اسے اس کے ذریعے اس کے گھر میں رسوا کر دے گا۔” ابن عباس ~t سے روایت ہے۔
+#11856
+E: “Whoever would be glad to marry a woman of the people of Paradise, let him marry Umm Ayman.” From Sufyan ibn Uqbah, without naming a Companion (mursal).
+U: “جسے یہ بات خوش کرے کہ وہ جنت والوں میں سے کسی عورت سے نکاح کرے، وہ ام ایمن سے نکاح کر لے۔” سفیان بن عقبہ سے مرسل روایت ہے۔
+#11857
+E: “Whoever would be glad to find the sweetness of faith, let him love a person, loving him only for Allah.” From Abu Hurairah ~h.
+U: “جسے یہ بات خوش کرے کہ وہ ایمان کی مٹھاس پائے، وہ آدمی سے محبت کرے، اور اس سے صرف اللہ کے لیے محبت کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#11858
+E: “Whoever would be glad to love Allah and His Messenger ﷺ, let him read from the mushaf.” From Ibn Masud ~h.
+U: “جسے یہ بات خوش کرے کہ وہ اللہ اور اس کے رسول ﷺ سے محبت کرے، وہ مصحف میں پڑھے۔” ابن مسعود ~h سے روایت ہے۔
+N: The Arabic can also be read “that Allah and His Messenger ﷺ love him”. The mushaf is the written Quran.
+#11859
+E: “Whoever would be glad that Allah answers him in hardships and distress, let him supplicate much in times of ease.” From Abu Hurairah ~h.
+U: “جسے یہ بات خوش کرے کہ اللہ سختیوں اور مصیبتوں کے وقت اس کی دعا قبول کرے، وہ آسانی کے وقت کثرت سے دعا کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#11860
+E: “Whoever would be glad to be safe, let him keep to silence.” From Anas ~h.
+U: “جسے یہ بات خوش کرے کہ وہ سلامت رہے، وہ خاموشی کو لازم پکڑے۔” انس ~h سے روایت ہے۔
+#11861
+E: “Whoever would be glad that Allah makes his provision great and that his term is extended, let him keep the ties of kin.” From Anas ~h.
+U: “جسے یہ بات خوش کرے کہ اللہ اس کا رزق بڑا کر دے اور اس کی عمر دراز کر دے، وہ رشتے داری جوڑے۔” انس ~h سے روایت ہے۔
+#11862
+E: “Whoever would be glad to be given the fullest measure when he sends blessings on us, the people of the household, let him say: O Allah, send blessings on Muhammad the Prophet, his wives the mothers of the believers, his offspring and the people of his household, as You sent blessings on Ibrahim. You are Praiseworthy, Glorious.” From Abu Hurairah ~h.
+U: “جسے یہ بات خوش کرے کہ جب وہ ہم اہل بیت پر درود بھیجے تو اسے پورے سے پورا پیمانہ بھر کر ملے، وہ کہے: اے اللہ! درود بھیج محمد نبی پر، ان کی بیویوں امہات المؤمنین پر، ان کی اولاد پر اور ان کے اہل بیت پر، جس طرح تو نے ابراہیم پر درود بھیجا۔ بے شک تو تعریف والا، بزرگی والا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#11863
+E: “Whoever would be glad to be the strongest of people, let him put his trust in Allah.” From Ibn Abbas ~t.
+U: “جسے یہ بات خوش کرے کہ وہ لوگوں میں سب سے زیادہ قوی ہو، وہ اللہ پر توکل کرے۔” ابن عباس ~t سے روایت ہے۔
+#11864
+E: “Whoever would be glad to look at a woman of the wide-eyed maidens of Paradise (al-hur al-in), let him look at Umm Ruman.” From al-Qasim ibn Muhammad, without naming a Companion (mursal).
+U: “جسے یہ بات خوش کرے کہ وہ حور عین میں سے کسی عورت کو دیکھے، وہ ام رومان کو دیکھ لے۔” قاسم بن محمد سے مرسل روایت ہے۔
+N: It is praise of her, not leave to look at women one may not look at.
+#11865
+E: “Whoever would be glad to look at the humility of Isa, peace be upon him, let him look at Abu Dharr.” From Abu Hurairah ~h.
+U: “جسے یہ بات خوش کرے کہ وہ عیسیٰ علیہ السلام کی تواضع دیکھے، وہ ابو ذر کو دیکھ لے۔” ابوہریرہ ~h سے روایت ہے۔
+#11866
+E: “Whoever would be glad to look at the master of the young men of the people of Paradise, let him look at al-Hasan.” From Jabir ~h.
+U: “جسے یہ بات خوش کرے کہ وہ جنت والوں کے نوجوانوں کے سردار کو دیکھے، وہ حسن کو دیکھ لے۔” جابر ~h سے روایت ہے۔
+#11867
+E: “Whoever would be glad to look at the Day of Resurrection as if seeing it with the eye, let him recite ‘When the sun is wound up’, ‘When the sky is split open’ and ‘When the sky is torn apart’.” From Ibn Umar ~t.
+U: “جسے یہ بات خوش کرے کہ وہ قیامت کے دن کو یوں دیکھے گویا آنکھوں سے دیکھ رہا ہو، وہ پڑھے: ‘جب سورج لپیٹ دیا جائے گا’، ‘جب آسمان پھٹ جائے گا’ اور ‘جب آسمان شق ہو جائے گا’۔” ابن عمر ~t سے روایت ہے۔
+N: These are the opening words of surahs 81, 82 and 84.
+#11868
+E: “Whoever is made glad by his good deed and grieved by his bad deed is a believer.” From Abu Musa ~h.
+U: “جسے اس کی نیکی خوش کرے اور اس کی برائی غمگین کرے، وہ مومن ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+#11869
+E: “Whoever is robbed and finds what was stolen from him with a man who is not under suspicion, then if he wishes he takes it for its price, and if he wishes he goes after the one who took it.” From Usaid ibn Hudair ~h and from Usaid ibn Zuhair ~h.
+U: “جس کی چوری ہوئی اور اس نے اپنا چوری شدہ مال کسی ایسے آدمی کے پاس پایا جس پر کوئی تہمت نہیں، تو اگر چاہے قیمت دے کر اسے لے لے، اور اگر چاہے اس کے (چرانے) والے کا پیچھا کرے۔” اسید بن حضیر ~h سے اور اسید بن ظہیر ~h سے روایت ہے۔
+N: Without vowel marks the first words read “whoever steals”; “whoever is robbed” fits the rest. “The one who took it” is literally “its companion”. Such matters are for a court.
+#11870
+E: “Whoever informs against people is not of a lawful birth, or there is something of that in him.” From Abu Musa ~h.
+U: “جو لوگوں کی چغلی کھائے وہ حلال نسب کا نہیں، یا اس میں اس کا کچھ حصہ ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: See the grading. A harsh saying against informers; it proves nothing about anyone’s birth, and accusing someone of that is a grave matter.
+#11871
+E: “Whoever lives in the desert becomes rough, whoever follows the hunt becomes heedless, and whoever comes to the ruler falls into trial.” From Ibn Abbas ~t.
+U: “جو صحرا میں رہا وہ سخت مزاج ہو گیا، جو شکار کے پیچھے لگا وہ غافل ہو گیا، اور جو بادشاہ کے پاس گیا وہ فتنے میں پڑ گیا۔” ابن عباس ~t سے روایت ہے۔
+#11872
+E: “Whoever takes a road on which he seeks knowledge, Allah makes him take by it one of the roads of Paradise. The angels lay down their wings for the seeker of knowledge, pleased with what he does. All who are in the heavens and all who are on the earth ask forgiveness for the scholar, even the fish inside the water. The excellence of the scholar over the worshipper is like the excellence of the moon on the night when it is full over all the other stars. The scholars are the heirs of the prophets, and the prophets did not leave as inheritance a dinar or a dirham; they left only knowledge, so whoever takes it takes an abundant share.” From Abu al-Darda ~h.
+U: “جو ایسے راستے پر چلا جس میں وہ علم طلب کرتا ہے، اللہ اسے اس کے ذریعے جنت کے راستوں میں سے ایک راستے پر چلا دیتا ہے۔ فرشتے طالب علم کے لیے اپنے پر بچھا دیتے ہیں، اس کے کام سے خوش ہو کر۔ عالم کے لیے وہ سب بخشش مانگتے ہیں جو آسمانوں میں ہیں اور جو زمین میں ہیں اور پانی کے اندر کی مچھلیاں بھی۔ عالم کی فضیلت عابد پر ایسی ہے جیسی چودھویں رات کے چاند کی فضیلت باقی تمام ستاروں پر۔ علماء نبیوں کے وارث ہیں، اور نبیوں نے نہ دینار وراثت میں چھوڑا نہ درہم؛ انہوں نے تو صرف علم وراثت میں چھوڑا، پس جس نے اسے لیا اس نے وافر حصہ لیا۔” ابو درداء ~h سے روایت ہے۔
+#11873
+E: “Whoever takes a road on which he looks for knowledge, Allah makes easy for him a road to Paradise.” From Abu Hurairah ~h.
+U: “جو ایسے راستے پر چلا جس میں وہ علم تلاش کرتا ہے، اللہ اس کے لیے جنت کی طرف ایک راستہ آسان کر دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#11874
+E: “Whoever draws his sword in the way of Allah has given Allah his pledge.” From Abu Hurairah ~h.
+U: “جس نے اللہ کی راہ میں اپنی تلوار سونتی، اس نے اللہ سے بیعت کی۔” ابوہریرہ ~h سے روایت ہے۔
+#11875
+E: “Whoever draws the sword against us is not of us.” From Salamah ibn al-Akwa ~h.
+U: “جس نے ہم پر تلوار سونتی، وہ ہم میں سے نہیں۔” سلمہ بن اکوع ~h سے روایت ہے۔
+N: For “not of us” see the note at 10308.
+#11876
+E: “Whoever gives the greeting of peace to a people has surpassed them by ten good deeds, even if they return it to him.” From a man.
+U: “جس نے کسی قوم کو سلام کیا وہ ان سے دس نیکیوں میں بڑھ گیا، اگرچہ وہ اسے جواب دیں۔” ایک آدمی سے روایت ہے۔
+#11877
+E: “Whoever hears the one who calls to prayer and says the like of what he says has the like of his reward.” From Muawiyah ~h.
+U: “جس نے مؤذن کو سنا اور ویسا ہی کہا جیسا وہ کہتا ہے، اس کے لیے اس کے اجر کی مثل ہے۔” معاویہ ~h سے روایت ہے۔
+#11878
+E: “Whoever hears the caller and no excuse, fear or illness, keeps him from following him, the prayer that he prayed is not accepted from him.” From Ibn Abbas ~t.
+U: “جس نے پکارنے والے (مؤذن) کو سنا اور اس کے پیچھے جانے سے اسے کسی عذر، یعنی خوف یا بیماری، نے نہیں روکا، اس کی وہ نماز قبول نہیں کی جاتی جو اس نے پڑھی۔” ابن عباس ~t سے روایت ہے۔
+#11879
+E: “Whoever hears the call and does not come to it, there is no prayer for him, except with an excuse.” From Ibn Abbas ~t.
+U: “جس نے اذان سنی اور اس کے لیے نہ آیا، اس کی کوئی نماز نہیں، سوائے عذر کے۔” ابن عباس ~t سے روایت ہے۔
+#11880
+E: “Whoever hears of al-Dajjal, let him keep far from him; for by Allah, a man will come to him thinking that he himself is a believer, and then follow him because of the doubts that he is sent with.” From Imran ibn Husain ~h.
+U: “جو دجال کے بارے میں سنے وہ اس سے دور رہے؛ کیونکہ اللہ کی قسم! آدمی اس کے پاس آئے گا اور وہ اپنے آپ کو مومن سمجھتا ہو گا، پھر ان شبہات کی وجہ سے جن کے ساتھ وہ بھیجا گیا ہے اس کی پیروی کر لے گا۔” عمران بن حصین ~h سے روایت ہے۔
+#11881
+E: “Whoever hears a man calling out for a lost animal in the mosque, let him say, ‘May Allah not return it to you!’, for the mosques were not built for this.” From Abu Hurairah ~h.
+U: “جو کسی آدمی کو مسجد میں گم شدہ جانور کا اعلان کرتے سنے وہ کہے: اللہ اسے تجھے نہ لوٹائے! کیونکہ مسجدیں اس کے لیے نہیں بنائی گئیں۔” ابوہریرہ ~h سے روایت ہے۔
+#11882
+E: “Whoever makes (his deeds) heard, Allah will make him heard of; and whoever makes a show, Allah will make a show of him.” From Ibn Abbas ~t.
+U: “جس نے (اپنے عمل) لوگوں کو سنائے، اللہ اس (کی حقیقت) سنوا دے گا؛ اور جس نے دکھاوا کیا، اللہ اس (کی حقیقت) دکھا دے گا۔” ابن عباس ~t سے روایت ہے۔
+#11883
+E: “Whoever makes (his deeds) heard, Allah will make him heard of; whoever makes a show, Allah will make a show of him; and whoever makes things hard (for people), Allah will make things hard for him on the Day of Resurrection.” From Jundub ~h.
+U: “جس نے (اپنے عمل) لوگوں کو سنائے، اللہ اس (کی حقیقت) سنوا دے گا؛ جس نے دکھاوا کیا، اللہ اس (کی حقیقت) دکھا دے گا؛ اور جس نے (لوگوں پر) سختی کی، اللہ قیامت کے دن اس پر سختی کرے گا۔” جندب ~h سے روایت ہے۔
+#11884
+E: “Whoever calls al-Madinah Yathrib, let him ask Allah’s forgiveness. It is Tabah, it is Tabah.” From al-Bara ~h.
+U: “جس نے مدینہ کو یثرب کہا وہ اللہ سے بخشش مانگے۔ وہ طابہ ہے، وہ طابہ ہے۔” براء ~h سے روایت ہے۔
+N: Tabah comes from a word for “good, pleasant”.
+#11885
+E: “Whoever starts a good practice in Islam has its reward and the reward of those who act on it after him, without anything being taken away from their rewards; and whoever starts a bad practice in Islam, on him is its burden and the burden of those who act on it after him, without anything being taken away from their burdens.” From Jarir ~h.
+U: “جس نے اسلام میں اچھا طریقہ جاری کیا، اس کے لیے اس کا اجر ہے اور ان کا اجر جو اس کے بعد اس پر عمل کریں، بغیر اس کے کہ ان کے اجروں میں سے کچھ کم ہو؛ اور جس نے اسلام میں برا طریقہ جاری کیا، اس پر اس کا بوجھ ہے اور ان کا بوجھ جو اس کے بعد اس پر عمل کریں، بغیر اس کے کہ ان کے بوجھوں میں سے کچھ کم ہو۔” جریر ~h سے روایت ہے۔
+#11886
+E: “Whoever starts a good practice that is acted on after him has his reward and the like of their rewards, without anything being taken away from their rewards; and whoever starts a bad practice that is acted on after him, on him is its burden and the like of their burdens, without anything being taken away from their burdens.” From Abu Juhaifah ~h.
+U: “جس نے اچھا طریقہ جاری کیا جس پر اس کے بعد عمل کیا گیا، اس کے لیے اس کا اجر ہے اور ان کے اجروں کی مثل، بغیر اس کے کہ ان کے اجروں میں سے کچھ کم ہو؛ اور جس نے برا طریقہ جاری کیا جس پر اس کے بعد عمل کیا گیا، اس پر اس کا بوجھ ہے اور ان کے بوجھوں کی مثل، بغیر اس کے کہ ان کے بوجھوں میں سے کچھ کم ہو۔” ابو جحیفہ ~h سے روایت ہے۔
+#11887
+E: “Whoever adds to the number of a people is one of them; and whoever frightens a Muslim to please a ruler will be brought with him on the Day of Resurrection.” From Anas ~h.
+U: “جس نے کسی قوم کی تعداد بڑھائی وہ انہی میں سے ہے؛ اور جس نے کسی بادشاہ کی خوشی کے لیے کسی مسلمان کو ڈرایا، قیامت کے دن اسے اس (بادشاہ) کے ساتھ لایا جائے گا۔” انس ~h سے روایت ہے۔
+#11888
+E: “Whoever forgets in his prayer between three and four, let him complete it; for too much is better than too little.” From Abd al-Rahman ibn Awf ~h.
+U: “جو اپنی نماز میں تین یا چار (رکعتوں) کے بارے میں بھول جائے وہ (نماز) پوری کرے؛ کیونکہ زیادتی کمی سے بہتر ہے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
+#11889
+E: “Whoever wishes offers the fara and whoever wishes does not offer it; whoever wishes offers the atirah and whoever wishes does not offer it; and in sheep there is their sacrifice. Listen! Your blood and your property are sacred to you, like the sacredness of this day of yours, in this month of yours, in this town of yours.” From al-Harith ibn Amr al-Sahmi ~h.
+U: “جو چاہے فرع کرے اور جو چاہے فرع نہ کرے؛ جو چاہے عتیرہ کرے اور جو چاہے عتیرہ نہ کرے؛ اور بکریوں میں ان کی قربانی ہے۔ سن لو! تمہارے خون اور تمہارے مال تم پر حرام ہیں جس طرح تمہارے اس دن کی حرمت ہے، تمہارے اس مہینے میں، تمہارے اس شہر میں۔” حارث بن عمرو سہمی ~h سے روایت ہے۔
+N: The fara is the slaughter of an animal’s first young; the atirah is an animal slaughtered in the month of Rajab.
+#11890
+E: “Whoever grows a white hair in Islam, it is a light for him as long as he does not cover it with dust.” From Umm Sulaim ~e.
+U: “جس کا اسلام میں ایک بال سفید ہوا، وہ اس کے لیے نور ہو گا جب تک وہ اسے غبار آلود نہ کرے۔” ام سلیم ~e سے روایت ہے۔
+N: “Cover it with dust” is the word as printed; one that differs by a dot, “change it”, seems to be meant.
+#11891
+E: “Whoever grows a white hair in Islam, it will be a light for him on the Day of Resurrection.” From Kab ibn Murrah ~h.
+U: “جس کا اسلام میں ایک بال سفید ہوا، وہ قیامت کے دن اس کے لیے نور ہو گا۔” کعب بن مرہ ~h سے روایت ہے۔
+#11892
+E: “Whoever grows a white hair in the way of Allah, Hell is put a journey of five hundred years away from him.” From Anas ~h.
+U: “جس کا اللہ کی راہ میں ایک بال سفید ہوا، جہنم اس سے پانچ سو سال کی مسافت دور ہو جاتی ہے۔” انس ~h سے روایت ہے۔
+#11893
+E: “Whoever grows a white hair in the way of Allah, it will be a light for him on the Day of Resurrection.” From Amr ibn Abasah ~h.
+U: “جس کا اللہ کی راہ میں ایک بال سفید ہوا، وہ قیامت کے دن اس کے لیے نور ہو گا۔” عمرو بن عبسہ ~h سے روایت ہے۔
+#11894
+E: “Whoever strengthens his power by disobeying Allah, Allah will make his plotting weak on the Day of Resurrection.” From Qais ibn Sad ~h.
+U: “جس نے اللہ کی نافرمانی سے اپنی سلطنت مضبوط کی، اللہ قیامت کے دن اس کی چال کمزور کر دے گا۔” قیس بن سعد ~h سے روایت ہے۔
+N: “His power” (sultan) can also mean “his ruler”.
+#11895
+E: “Whoever drinks wine will come thirsty on the Day of Resurrection.” From Qais ibn Sad ~h and Ibn Amr ~t.
+U: “جس نے شراب پی وہ قیامت کے دن پیاسا آئے گا۔” قیس بن سعد ~h اور ابن عمرو ~t سے روایت ہے۔
+#11896
+E: “Whoever drinks wine, flog him; if he does it again a second time, flog him; if he does it again a third time, flog him; and if he does it again a fourth time, kill him.” From Ibn Umar ~t, from Muawiyah ~h, from Dhuaib, from Abu Hurairah ~h, from Shurahbil ibn Aws ~h, from Jarir ~h, from Ibn Amr ~t and Ibn Khuzaimah, from Jabir ~h, from Ghudaif, from al-Sharid ibn Suwaid ~h, and from a number of the Companions ~p.
+U: “جو شراب پیے اسے کوڑے مارو؛ پھر اگر دوسری بار کرے تو اسے کوڑے مارو؛ پھر اگر تیسری بار کرے تو اسے کوڑے مارو؛ پھر اگر چوتھی بار کرے تو اسے قتل کر دو۔” ابن عمر ~t سے، معاویہ ~h سے، ذؤیب سے، ابوہریرہ ~h سے، شرحبیل بن اوس ~h سے، جریر ~h سے، ابن عمرو ~t اور ابن خزیمہ سے، جابر ~h سے، غضیف سے، شرید بن سوید ~h سے، اور صحابہ کی ایک جماعت ~p سے روایت ہے۔
+N: Punishments are for a Muslim court alone, never for any person to carry out; ask a scholar about the fourth time. Ibn Khuzaimah stands here among the narrators; he seems to be one of the collectors.
+#11897
+E: “Whoever drinks wine and puts it into his belly, Allah does not accept a prayer from him for seven (days); if he dies in them he dies a disbeliever. And if it takes his mind away from any of the obligatory duties, no prayer of his is accepted for forty days; if he dies in them he dies a disbeliever.” From Ibn Amr ~t.
+U: “جس نے شراب پی اور اسے اپنے پیٹ میں اتارا، اللہ سات (دن) اس کی نماز قبول نہیں کرتا؛ اگر وہ ان میں مر گیا تو کافر مرا۔ پھر اگر اس نے اس کی عقل کو فرائض میں سے کسی چیز سے غافل کر دیا تو چالیس دن اس کی کوئی نماز قبول نہیں کی جاتی؛ اگر وہ ان میں مر گیا تو کافر مرا۔” ابن عمرو ~t سے روایت ہے۔
+N: A stern warning: do not call a particular person a disbeliever because of it. It is no leave to give up the prayer during those days, and the door of repentance is open; ask a scholar.
+#11898
+E: “Whoever drinks wine in this world and then does not repent of it is denied it in the Hereafter.” From Ibn Umar ~t.
+U: “جس نے دنیا میں شراب پی پھر اس سے توبہ نہ کی، وہ آخرت میں اس سے محروم کر دیا جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#11899
+E: “Whoever drinks wine in this world will not drink it in the Hereafter.” From Abu Hurairah ~h.
+U: “جس نے دنیا میں شراب پی، وہ آخرت میں اسے نہیں پیے گا۔” ابوہریرہ ~h سے روایت ہے۔
+N: The hadith before (11898) adds: “and then does not repent of it”.
+#11900
+E: “Whoever drinks a spit of wine, flog him eighty (lashes).” From Ibn Amr ~t.
+U: “جس نے تھوک کے برابر شراب پی، اسے اسی کوڑے مارو۔” ابن عمرو ~t سے روایت ہے۔
+N: “A spit” means a very small amount. Punishments are for a Muslim court alone.
+#11901
+E: “Whoever drinks wine, the light of faith goes out from inside him.” From Abu Hurairah ~h.
+U: “جس نے شراب پی، اس کے اندر سے ایمان کا نور نکل جاتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#11902
+E: “Whoever drinks wine, no prayer of his is accepted for forty mornings. If he repents, Allah accepts his repentance. If he does it again, no prayer of his is accepted for forty mornings. If he repents, Allah accepts his repentance. If he does it again, no prayer of his is accepted for forty mornings. If he repents, Allah accepts his repentance. If he does it again a fourth time, no prayer of his is accepted for forty mornings; and if he repents, Allah does not accept his repentance, and He gives him to drink from the river of khabal.” From Ibn Umar ~t and from Ibn Amr ~t.
+U: “جس نے شراب پی، چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ پھر اگر توبہ کرے تو اللہ اس کی توبہ قبول کرتا ہے۔ پھر اگر دوبارہ پیے تو چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ پھر اگر توبہ کرے تو اللہ اس کی توبہ قبول کرتا ہے۔ پھر اگر دوبارہ پیے تو چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ پھر اگر توبہ کرے تو اللہ اس کی توبہ قبول کرتا ہے۔ پھر اگر چوتھی بار پیے تو چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی؛ اور اگر توبہ کرے تو اللہ اس کی توبہ قبول نہیں کرتا، اور اسے خبال کی نہر سے پلائے گا۔” ابن عمر ~t سے اور ابن عمرو ~t سے روایت ہے۔
+N: Khabal is explained in the next hadith as what is pressed out of the people of the Fire. No one should give up repentance or the prayer because of this; ask a scholar about the last part.
+#11903
+E: “Whoever drinks wine and becomes drunk, no prayer of his is accepted for forty mornings. If he dies he enters the Fire, and if he repents, Allah accepts his repentance. If he goes back and drinks and becomes drunk, no prayer of his is accepted for forty mornings. If he dies he enters the Fire, and if he repents, Allah accepts his repentance. If he goes back and drinks and becomes drunk, no prayer of his is accepted for forty mornings. If he dies he enters the Fire, and if he repents, Allah accepts his repentance. If he goes back (again), it is a right upon Allah to give him to drink of the mud of khabal on the Day of Resurrection: what is pressed out of the people of the Fire.” From Ibn Amr ~t.
+U: “جس نے شراب پی اور نشے میں ہوا، چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ اگر مر گیا تو آگ میں داخل ہو گا، اور اگر توبہ کی تو اللہ اس کی توبہ قبول کرتا ہے۔ اور اگر وہ لوٹا اور پی کر نشے میں ہوا تو چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ اگر مر گیا تو آگ میں داخل ہو گا، اور اگر توبہ کی تو اللہ اس کی توبہ قبول کرتا ہے۔ اور اگر وہ لوٹا اور پی کر نشے میں ہوا تو چالیس صبحوں تک اس کی کوئی نماز قبول نہیں کی جاتی۔ اگر مر گیا تو آگ میں داخل ہو گا، اور اگر توبہ کی تو اللہ اس کی توبہ قبول کرتا ہے۔ پھر اگر وہ (پھر) لوٹا تو اللہ پر حق ہے کہ قیامت کے دن اسے خبال کی مٹی پلائے: آگ والوں کا نچوڑ۔” ابن عمرو ~t سے روایت ہے۔
+N: It is no leave to give up the prayer during those days, and it closes the door of repentance to no one; ask a scholar.
+#11904
+E: “Whoever drinks from a silver vessel, it is as if he is gulping the fire of Hell into his belly.” From Aishah ~e.
+U: “جس نے چاندی کے برتن میں پیا، وہ گویا اپنے پیٹ میں جہنم کی آگ غٹاغٹ اتار رہا ہے۔” عائشہ ~e سے روایت ہے۔
+#11905
+E: “Whoever drinks from a vessel of gold or silver is only gulping a fire of Hell into his belly.” From Umm Salamah ~e.
+U: “جس نے سونے یا چاندی کے برتن میں پیا، وہ تو اپنے پیٹ میں جہنم کی آگ ہی غٹاغٹ اتار رہا ہے۔” ام سلمہ ~e سے روایت ہے۔
+#11906
+E: “Whoever drinks an intoxicant, whatever it may be, Allah does not accept a prayer of his for forty days.” From al-Saib ibn Yazid ~h.
+U: “جس نے کوئی نشہ لانے والی چیز پی، جو بھی ہو، اللہ چالیس دن اس کی کوئی نماز قبول نہیں کرتا۔” سائب بن یزید ~h سے روایت ہے۔
+N: It is no leave to give up the prayer during those days, and it closes the door of repentance to no one; ask a scholar.
+#11907
+E: “Whoever intercedes for his brother, and is given a gift for it and accepts it from him, has come to a great gate of the gates of usury (riba).” From Abu Umamah ~h.
+U: “جس نے اپنے بھائی کے لیے کوئی سفارش کی، پھر اسے اس پر ہدیہ دیا گیا اور اس نے وہ اس سے قبول کر لیا، وہ سود کے دروازوں میں سے ایک بڑے دروازے پر آ گیا۔” ابو امامہ ~h سے روایت ہے۔
+#11908
+E: “Whoever is in doubt in his prayer, let him make two prostrations after he gives the salam.” From Abdullah ibn Jafar ~t.
+U: “جسے اپنی نماز میں شک ہو وہ سلام پھیرنے کے بعد دو سجدے کرے۔” عبداللہ بن جعفر ~t سے روایت ہے۔
+#11909
+E: “Whoever attends the funeral until he has prayed over it has one qirat; and whoever attends it until (the dead person) is buried has two qirats, like the two great mountains.” From Abu Hurairah ~h.
+U: “جو جنازے میں حاضر رہا یہاں تک کہ اس پر نماز پڑھ لے، اس کے لیے ایک قیراط ہے؛ اور جو اس میں حاضر رہا یہاں تک کہ (میت) دفن کر دی جائے، اس کے لیے دو قیراط ہیں، دو بڑے پہاڑوں کی طرح۔” ابوہریرہ ~h سے روایت ہے۔
+N: A qirat is a measure; here it is a share of reward.
+#11910
+E: “Whoever bears witness that there is no god but Allah enters Paradise.” From Ibn Umar ~t.
+U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں، وہ جنت میں داخل ہو گا۔” ابن عمر ~t سے روایت ہے۔
+#11911
+E: “Whoever bears witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah, Allah forbids the Fire to him.” From Ubadah ~h.
+U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد ﷺ اللہ کے رسول ہیں، اللہ اس پر آگ حرام کر دیتا ہے۔” عبادہ ~h سے روایت ہے۔
+#11912
+E: “Whoever bears witness that there is no god but Allah alone, Who has no partner, that Muhammad ﷺ is His servant and His Messenger, that Isa, peace be upon him, is His servant and His Messenger, the son of His maidservant, His word that He cast to Maryam, and a spirit from Him, that Paradise is true, that the Fire is true and that the raising of the dead is true, Allah lets him into Paradise, whatever his deeds were, by whichever of the eight gates of Paradise he wishes.” From Ubadah ibn al-Samit ~h.
+U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور یہ کہ محمد ﷺ اس کے بندے اور اس کے رسول ہیں، اور یہ کہ عیسیٰ علیہ السلام اس کے بندے اور اس کے رسول ہیں، اس کی بندی کے بیٹے، اس کا کلمہ جو اس نے مریم کی طرف ڈالا، اور اس کی طرف سے ایک روح، اور یہ کہ جنت حق ہے، آگ حق ہے اور دوبارہ اٹھایا جانا حق ہے، اللہ اسے جنت میں داخل کرے گا، اس کا عمل جو بھی ہو، جنت کے آٹھ دروازوں میں سے جس سے وہ چاہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+#11913
+E: “Whoever gives a testimony by which the property of a Muslim person is made free to take, or blood is shed by it, has made the Fire certain (for himself).” From Ibn Abbas ~t.
+U: “جس نے ایسی گواہی دی جس سے کسی مسلمان آدمی کا مال حلال کر لیا جائے یا اس سے خون بہایا جائے، اس نے (اپنے لیے) آگ واجب کر لی۔” ابن عباس ~t سے روایت ہے۔
+N: False testimony seems to be meant.
+#11914
+E: “Whoever is present at this prayer of ours and stands with us until we move on, having stood at Arafah before that by night or by day, his hajj is complete and he may end his untidy state.” From Urwah ibn Mudarris ~h.
+U: “جو ہماری اس نماز میں حاضر ہوا اور ہمارے ساتھ ٹھہرا رہا یہاں تک کہ ہم روانہ ہوں، اور وہ اس سے پہلے رات یا دن میں عرفہ میں ٹھہر چکا ہو، اس کا حج پورا ہو گیا اور اس نے اپنا میل کچیل دور کر لیا۔” عروہ بن مضرس ~h سے روایت ہے۔
+N: “His untidy state” (tafath) is what the pilgrim ends by cutting the hair and nails; literally “he has finished” it. “This prayer” seems to be the dawn prayer at Muzdalifah.
+#11915
+E: “Whoever draws his sword and then puts it down (strikes with it), his blood is without compensation.” From Ibn az-Zubayr ~t.
+U: “جس نے اپنی تلوار سونتی پھر اسے رکھا (اس سے مارا)، اس کا خون رائیگاں ہے۔” ابن زبیر ~t سے روایت ہے۔
+N: “Puts it down” seems to mean that he puts it to people. It is no leave for anyone to kill; such matters are for a court.
+#11916
+E: “Whoever fasts always has neither fasted nor broken the fast.” From Abdullah ibn al-Shikhkhir ~h.
+U: “جس نے ہمیشہ روزہ رکھا، اس نے نہ روزہ رکھا اور نہ افطار کیا۔” عبداللہ بن شخیر ~h سے روایت ہے۔
+#11917
+E: “Whoever fasts three days of a sacred month, Thursday, Friday and Saturday, the worship of two years is written for him.” From Anas ~h.
+U: “جس نے حرمت والے مہینے کے تین دن، جمعرات، جمعہ اور ہفتہ، روزہ رکھا، اس کے لیے دو سال کی عبادت لکھی جاتی ہے۔” انس ~h سے روایت ہے۔
+#11918
+E: “Whoever fasts three days of every month has fasted the whole of time.” From Abu Dharr ~h.
+U: “جس نے ہر مہینے کے تین دن روزے رکھے، اس نے سارا زمانہ روزے رکھے۔” ابو ذر ~h سے روایت ہے۔
+#11919
+E: “Whoever fasts Ramadan out of faith and hope for the reward, his past sins and the later ones are forgiven.” From Ibn Abbas ~t.
+U: “جس نے ایمان اور ثواب کی امید کے ساتھ رمضان کے روزے رکھے، اس کے پچھلے گناہ اور جو بعد میں ہوں بخش دیے جاتے ہیں۔” ابن عباس ~t سے روایت ہے۔
+#11920
+E: “Whoever fasts Ramadan out of faith and hope for the reward, his past sins are forgiven.” From Abu Hurairah ~h.
+U: “جس نے ایمان اور ثواب کی امید کے ساتھ رمضان کے روزے رکھے، اس کے پچھلے گناہ بخش دیے جاتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔

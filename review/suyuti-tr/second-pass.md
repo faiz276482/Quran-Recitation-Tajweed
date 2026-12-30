@@ -230,3 +230,29 @@ Every Quran reference in the notes (written N:N or with the name of the surah) i
   - Rules and belief: 11043, 11092, 11101, 11109, 11141, 11166, 11202, 11205, 11250, 11289, 11290, 11299, 11313, 11392, 11409, 11454, 11476, 11482, 11494, 11511, 11525, 11575, 11589, 11619, 11693, 11697, 11714, 11741.
   - Remedies: 11096, 11256–11259, 11331, 11429, 11492, 11500, 11505, 11557, 11602, 11621, 11680.
 - **Honorifics:** 11646, 11649, 11650, 11672 (left out inside the exact words of the testimony).
+
+## 086–090
+
+090 was first drafted without the Arabic open, then corrected against it by the translator, and all its entries were compared with the Arabic once more before the push. Read it first all the same. The Quran references in the notes were looked up in the app's data by the translator; for ranges only the first and last verse.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 11931 (“onto the Fire” is printed), 12429.
+- **Text or print:** 11836, 11890, 11965/11966 (differ in one word), 12038, 12102 (the verses are printed with slips), 12202/12205, 12300, 12336, 12349, 12355, 12362, 12437.
+- **Meaning not certain:** 11777, 11788, 11791, 11796, 11798, 11814, 11829, 11858, 11869, 11894, 11914, 11915, 11932, 11942, 11955, 11980, 12009, 12018, 12025, 12033, 12042, 12043, 12061, 12064, 12069, 12079, 12092, 12093, 12117, 12141, 12145, 12151, 12159, 12160, 12166, 12201, 12228, 12237, 12268, 12282, 12290, 12291, 12316, 12320, 12322, 12331, 12352, 12364, 12390, 12411, 12413, 12421, 12454, 12456, 12459, 12462, 12466, 12469, 12470, 12487.
+- **Narrator names:** 11896, 12023, 12084, 12119, 12171, 12172, 12195, 12279, 12283, 12397, 12419.
+- **No sign because it is not certain that they were Companions:** 11777, 11792, 11811, 11825, 11828, 11853, 11854, 11876, 11896, 11922, 11959, 11982, 12013, 12014, 12039, 12103, 12128, 12140, 12171, 12183, 12191, 12194, 12238, 12239, 12263, 12279 (several; Abu Kabshah has ~h elsewhere), 12285, 12318, 12320, 12331, 12358, 12419. Has a sign, check it: 11798, 11852, 11869, 11889, 11896, 12003, 12023, 12067, 12084, 12098, 12139, 12172, 12197, 12283, 12309.
+- **Only a neutral caution, a sourced explanation would help:** 11793, 11809, 11820, 11821, 11823, 11829, 11830, 11845, 11846, 11870, 11896, 11897, 11900, 11902, 11903, 11906, 11965, 11966, 11972, 11998, 12009, 12035, 12036, 12041, 12055, 12059, 12062, 12065, 12093, 12132, 12133, 12141, 12145–12150, 12155, 12160, 12173, 12201, 12206, 12212, 12229, 12262, 12263, 12267, 12268, 12277, 12283, 12284, 12290, 12291, 12301, 12302, 12304, 12308, 12315, 12322, 12330, 12339, 12342–12345, 12355, 12358, 12360, 12364, 12390, 12396, 12398–12402, 12405, 12406, 12410, 12412, 12413, 12418, 12421, 12446, 12449, 12462–12464, 12480, 12481.
+- **Honorifics:** 11862, 12095, 12096, 12097, 12100, 12103, 12107, 12108, 12398 (left out inside the exact words of a duʿāʾ or the durūd); 12465 (added, not in the Arabic).
+
+## 096–100
+
+The Quran references in the notes were looked up in the app's data by the translator; for a range only the first verse.
+
+- **Translated by the meant word, not as printed (the note says so; keep or change):** 13341, 13382 (“do not prefer” for “do not tell”), 13412, 13473 (first word), 13592, 13655.
+- **Text or print:** 13312, 13361, 13368, 13404, 13451, 13473 (“their rings”), 13494, 13517, 13539, 13603, 13627, 13657, 13718, 13775, 13897 (translated as printed), 13406, 13613 (joined words; no note yet at 13613). 13437 and 13438 are not in the app's data.
+- **Meaning not certain:** 13272, 13340, 13342, 13462, 13543, 13570 (no note on the reading), 13616, 13638, 13689, 13723, 13745, 13889, 13960. The text does not say who or what is meant: 13259, 13299, 13311, 13352, 13381, 13391, 13433, 13521, 13525, 13542, 13550–13553, 13674, 13679, 13705, 13758, 13759, 13763, 13785, 13794, 13899, 13905, 13913, 13915.
+- **Word meanings and background in the notes to source or cut:** 13249, 13265, 13290, 13324 (no note; see 13704), 13338, 13415, 13416, 13434, 13442, 13465, 13467, 13480, 13482, 13490, 13516, 13565, 13578, 13588, 13589, 13594, 13604, 13608, 13612, 13637, 13651, 13685, 13686, 13695, 13696, 13699, 13714, 13715, 13723, 13747, 13751, 13754, 13767, 13772, 13775, 13808, 13876, 13899.
+- **Narrator names:** 13256, 13281, 13285, 13522, 13620, 13914; no note yet: 13287.
+- **No sign because it is not certain that they were Companions:** 13256, 13281, 13285, 13287, 13290, 13353, 13518, 13522, 13545, 13574, 13620, 13700, 13713, 13718, 13757, 13847, 13912, 13914, 13954. Has a sign, check it: 13280, 13340, 13553, 13562, 13684, 13785, 13799, 13898 (~p for each pair of women).
+- **Only a neutral caution, a sourced explanation would help:** 13246, 13263, 13269, 13291, 13301, 13315, 13358, 13362, 13392, 13436, 13440, 13446, 13453, 13507, 13508, 13519, 13593, 13608, 13619, 13626, 13678, 13704, 13716, 13728, 13730, 13733, 13748, 13801, 13816, 13830, 13862–13864, 13870, 13880, 13888, 13891–13893, 13937, 13947, 13965, 13969, 13985, 13987, 13992. No note yet: 13466, 13555 (one only on the second part), 13650, 13944.
+- **Source line:** 13905, 13971 (as-Suyūṭī's own words there are translated too).
+- **Honorifics:** 13582 (left out inside the exact words of the tashahhud); 13528 and 13959 have it.
