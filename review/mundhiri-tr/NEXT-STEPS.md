@@ -36,3 +36,4 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - 4108-4109 (standing up for someone): needs a named scholar's explanation.
 - 4122: misprint in the Arabic ("evil" for "secret"), noted.
 - 4126 (not greeting first, the narrow part of the road) and 4128-4133 (looking into a house): the notes name no scholar yet; a named, opened source is needed before they go live.
+- Batches 76-77: 4185, 4201, 4205, 4253 ("outside Islam" / "disbelief": a named scholar's explanation needed); 4190-4196 (15th Shaʿbān: see the gradings); 4197 (wife whose husband is angry); 4202 and 4217 (taking one's own life: help note, helpline buttons as for 3697-3704); 4235-4241 ("I am time": the note is ours, needs a source); 4270 and 4274 (branches on graves: must not be read as a custom to copy without a scholar's ruling); misprints 4171 ("laughed"), 4207 (name), 4258 (doubtful word); verse numbers corrected 4164 (23:96), 4275 (33:58).
