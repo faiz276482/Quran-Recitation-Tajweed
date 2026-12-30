@@ -159,3 +159,16 @@ Read the long ones first: 7751, 8585, 8767. Every Quran reference in the notes (
 - **No sign because it is not certain that they were Companions:** 7461, 7465, 7508, 7539, 7545, 7555, 7585, 7611, 7685, 7711, 7714, 7725, 7734, 7762, 7818, 7840, 7904, 8574, 8604, 8639, 8670 (Abu Usaid; earlier batches differ), 8687, 8827, 8834. Has a sign, check it: 7481, 7494 (Ammar), 7581, 7649, 7661, 7662, 7663, 7667, 7691, 7772, 7788, 7807, 7860, 7898, 8587, 8632, 8638 (Ammar), 8659, 8661 (Hudhaifah has ~t here, both signs elsewhere), 8739, 8786, 8835, 8868.
 - **Only a neutral caution, a sourced explanation would help:** 7459, 7470, 7482, 7483, 7487, 7488, 7489, 7510, 7530, 7556, 7559, 7569, 7593, 7599, 7600, 7601, 7603, 7611, 7614, 7616, 7619, 7636, 7637, 7638, 7647, 7652, 7662, 7663, 7666, 7672, 7689, 7690, 7693, 7698, 7709, 7711, 7715, 7717, 7718, 7719, 7721, 7722, 7727, 7728, 7735, 7742, 7777, 7780, 7781, 7786, 7790, 7791, 7799, 7805, 7863, 7864, 7865, 7870, 7888, 7899, 8585, 8586, 8611, 8624, 8636, 8643, 8644, 8645, 8657, 8703, 8718, 8720, 8732, 8736, 8738, 8744, 8752, 8754, 8760, 8763, 8775, 8790, 8797, 8816, 8819, 8824, 8826, 8840. No note yet: 7561, 7562 (its note explains words only), 7660, 7867, 7871, 7873, 7877, 7889.
 - **Honorifics:** 7462, 7769 (left out inside the exact words of a duʿāʾ).
+
+## 059–063
+
+Every Quran reference in the notes (written N:N) is to be checked by program.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 8153, 8192, 8195, 8243, 8399 and 8400 (“kissing” and “fighting” have changed places in the print). Printed twice, translated once: 7928, 8006.
+- **Text or print:** 7918, 7978, 8061, 8098, 8198, 8255, 8485, 8558 (translated as printed), 8279, 8445, 8453 (word not certain), 7953 (a source line inside the text), 8390 (a second hadith inside the source line), 8131 (as-Suyūṭī's remark on 8130, not a hadith), 8422 (the camel numbers 61 to 90 missing). Small slips without a note: 7949, 8102, 8211, 8328, 8374.
+- **Meaning not certain:** 7911, 7942, 7944, 7955, 7962, 8017, 8052, 8076, 8087, 8106, 8115, 8123, 8245, 8249, 8253, 8264, 8268, 8286, 8295, 8335, 8363, 8407, 8423, 8439, 8479, 8497, 8499, 8514, 8532, 8536.
+- **Word meanings and background in the notes to source or cut:** 7924, 7934, 7947, 7950, 7960, 8001, 8014, 8019, 8033, 8078, 8089, 8121, 8166, 8199, 8206, 8224, 8225, 8247, 8263, 8425, 8456, 8534.
+- **Narrator names:** 8002, 8174, 8257, 8371, 8418, 8465; no note yet: 8205, 8254, 8499.
+- **No sign because it is not certain that they were Companions:** 7971, 7973, 8002, 8040, 8052, 8099, 8103, 8115, 8162, 8164, 8199, 8217, 8254, 8271, 8288, 8295, 8299, 8368, 8369, 8384, 8418, 8437, 8451, 8457, 8499, 8531, 8538, 8549. Has a sign, check it: 7974, 7988, 8048, 8131, 8240, 8371, 8413, 8463, 8465, 8491, 8506.
+- **Only a neutral caution, a sourced explanation would help:** 7911, 7916, 7939, 7944, 7947, 7961, 7962, 7969, 7971, 7999, 8015, 8016, 8017, 8020, 8080, 8104, 8127, 8132, 8138, 8161, 8170, 8175, 8178, 8184, 8190, 8197, 8216, 8240, 8245, 8266, 8271, 8296–8301, 8309, 8354, 8388, 8400, 8401, 8408, 8450, 8486, 8494, 8495, 8498, 8499, 8523, 8544, 8545, 8550, 8556, 8564, 8565. No note yet: 7930, 7932, 8430, 8444.
+- **Honorifics:** 8502–8505 (left out inside the exact words of the durūd).
