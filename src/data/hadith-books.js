@@ -519,7 +519,7 @@ const HBOOKS={
   },
   "mundhiri": {
     "name": "At-Targhib wat-Tarhib",
-    "count": 5770,
+    "count": 5772,
     "secs": [
       [1, "Sincerity, and following the Sunnah", 1, 99],
       [2, "Knowledge", 100, 238],

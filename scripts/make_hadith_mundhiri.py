@@ -44,6 +44,21 @@ def raw_blocks(t):
     return B
 
 
+def lost(B):
+    """a number the corpus left in the middle of a line ("… ثقات 69 وعن عبد الله …" inside 68) begins its hadith again"""
+    have = {b[0] for b in B}; out = []
+    for n, P in B:
+        cur = [n, []]; out.append(cur); last = n
+        for p in P:
+            while isinstance(last, int):
+                m = next((m for m in re.finditer(r"(?:(?<=\s)|^)(\d{2,4})(?=\s|$)", p) if int(m[1]) == last + 1 and last + 1 not in have), None)
+                if not m: break
+                if p[:m.start()].strip(): cur[1].append(p[:m.start()].strip())
+                last += 1; cur = [last, []]; out.append(cur); p = p[m.end():].strip()
+            if p: cur[1].append(p)
+    return [b for b in out if b[1] or b[0] == "T"]
+
+
 def parse(raw):
     H, books, bab, book = [], [], "", ""
     babs = []
@@ -70,7 +85,7 @@ def parse(raw):
 
     title("الترغيب في الإخلاص والصدق والنية الصالحة")
     first = True
-    for n, P in raw_blocks(raw):
+    for n, P in lost(raw_blocks(raw)):
         P = list(P)
         if n == "T":
             if first: first = False; P = P[1:]
