@@ -1,5 +1,7 @@
 # al-Jāmiʿ aṣ-Ṣaghīr: second reading (not started)
 
+**All batches:** the Quran references in the notes were written from memory; check them by program against the app's Quran data.
+
 What the second reader must look at first, besides reading every entry against the Arabic. Strike a line through when it is settled.
 
 **005–010, in general:** several notes state background (what scholars hold, what other books have, who a narrator really is, an occasion) written from general knowledge and not looked up.
@@ -95,4 +97,20 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 4863, 4882, 4964, 4982, 4999, 5057, 5067, 5069, 5123, 5127, 5154, 5166, 5236, 5242, 5244, 5246. Has a sign, check it: 4902, 4903, 5016, 5023, 5071, 5112, 5172, 5174, 5179.
 - **Only a neutral caution, a sourced explanation would help:** 4861, 4898, 4906, 4910, 4912, 4915, 4919, 4920, 4921, 4923, 4942, 4943, 4946, 4949, 4950, 4953, 4958, 4959, 4966, 4967, 4996, 5006, 5008, 5009, 5010, 5011, 5012, 5013, 5060, 5062, 5075, 5101, 5118, 5126, 5130, 5152, 5157, 5159, 5170, 5171, 5175, 5189, 5190, 5199, 5200, 5214, 5227, 5231, 5238, 5242, 5247, 5254.
 
-**All batches:** the Quran references in the notes were written from memory; check them by program against the app's Quran data.
+## 041–043
+
+- **Translated by the sense, not as printed (the note says so):** 5600.
+- **Text or print:** 5285, 5310, 5322, 5367 (a second hadith inside the source line, translated in the same entry), 5413, 5502, 5538, 5561, 5564, 5573, 5596, 5601 (no note yet), 5631, 5654, 5658.
+- **Meaning not certain:** 5284, 5294, 5296, 5300, 5316, 5324, 5336, 5338, 5343, 5394, 5395, 5406, 5411, 5443, 5461, 5470, 5484, 5503, 5540, 5541, 5559, 5599, 5602, 5603, 5623 (no note yet), 5629, 5640, 5645, 5662, 5664, 5665, 5666, 5667. Word meanings and context in the notes not looked up: 5272, 5333, 5334, 5339, 5365, 5382, 5417, 5447, 5463, 5504, 5513, 5540, 5583, 5611, 5632, 5636.
+- **Narrator names:** 5358, 5404, 5436; no note yet: 5295, 5516, 5581.
+- **No sign because it is not certain that they were Companions:** 5277, 5291, 5315, 5317, 5358, 5359, 5365, 5375, 5386, 5397, 5404, 5436, 5456, 5463, 5470, 5505, 5515, 5529, 5578, 5581, 5599, 5621, 5634. Has a sign, check it: 5279, 5439, 5484, 5560, 5564; Ammar ibn Yasir (see 017–019) in 5518, 5549, 5632, 5633, 5636.
+- **Only a neutral caution, a sourced explanation would help:** 5276, 5292, 5312, 5319, 5320, 5327, 5340, 5349, 5353, 5366, 5376, 5404, 5431, 5433, 5435, 5436, 5437, 5451, 5460, 5477, 5486, 5489, 5548, 5553, 5571, 5574, 5580, 5583, 5591, 5592, 5594, 5597, 5603, 5609, 5611, 5616, 5624, 5625, 5628, 5631, 5636, 5637, 5638, 5643, 5644, 5651, 5662, 5665, 5666. No note yet: 5308, 5321, 5337, 5363, 5454, 5531, 5551, 5635.
+
+## 044–046
+
+- **Text or print:** 5674, 5715 (no note yet), 5758, 5815, 5861, 5920, 5930, 5937, 5942, 5998 (its end stands inside the source line, all translated), 6033, 6034 (no note yet), 6088, 6098, 6101.
+- **Meaning not certain:** 5672, 5694, 5699, 5705, 5721, 5737, 5749, 5764, 5777, 5791, 5796, 5802, 5811, 5812, 5835, 5838, 5845, 5862, 5885, 5886, 5897, 5899, 5925, 5926, 5927, 5928, 5935, 5943, 5947, 5955, 5986, 5999, 6000, 6005, 6018, 6031, 6032, 6035, 6042, 6043, 6045, 6046, 6112, 6116. Word meanings in the notes not looked up: 5669, 5680, 5687, 5691, 5706, 5722, 5731, 5739, 5784, 5880, 5901, 5911, 5922, 5969, 5970, 5971, 6008, 6018, 6048.
+- **Narrator names:** 5932, 6070; no note yet: 5682, 5813, 5870.
+- **No sign because it is not certain that they were Companions:** 5682, 5701, 5801, 5813, 5865, 5932, 5933, 5991, 5999, 6070, 6086, 6099. Has a sign, check it: 5695, 5704, 5747, 5752, 5755, 5773, 5835 (Ammar ibn Yasir, see 017–019), 5944, 5956, 5987, 6008, 6013, 6114.
+- **Only a neutral caution, a sourced explanation would help:** 5671, 5676, 5683, 5690, 5704, 5713, 5729, 5734, 5735, 5736, 5745, 5748, 5752, 5753, 5757, 5760, 5770, 5771, 5777, 5779, 5783, 5785, 5804, 5806, 5843, 5849, 5853, 5854, 5855, 5856, 5889, 5909, 5912, 5913, 5923, 5924, 5928, 5929, 5933, 5952, 5963, 5968, 5989, 6012, 6017, 6037, 6047, 6049, 6050, 6055, 6064, 6066, 6076, 6077, 6103. No note yet: 5997, 6063, 6094, 6095.
+- **“Peace be upon him” after the second mention of Adam:** 6046 has none, 6050 has it in “children of Adam”: make it one rule.

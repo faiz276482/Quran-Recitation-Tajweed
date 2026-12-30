@@ -1,0 +1,512 @@
+#5818
+E: “Two eyes are forbidden to be reached by the Fire: an eye that wept out of fear of Allah, and an eye that spent the night guarding Islam and its people from the people of disbelief.” From Abu Hurairah ~h.
+U: “دو آنکھوں پر حرام کر دیا گیا کہ آگ انہیں پہنچے: ایک آنکھ جو اللہ کے خوف سے روئی، اور ایک آنکھ جس نے اہل کفر سے اسلام اور اہل اسلام کی پہرہ داری کرتے رات گزاری۔” ابوہریرہ ~h سے روایت ہے۔
+#5819
+E: “The wearing of silk and gold has been forbidden to the males of my ummah and made lawful for their females.” From Abu Musa ~h.
+U: “ریشم اور سونے کا پہننا میری امت کے مردوں پر حرام کیا گیا اور ان کی عورتوں کے لیے حلال کیا گیا۔” ابو موسیٰ ~h سے روایت ہے۔
+#5820
+E: “What is between the two lava tracts of al-Madinah has been made sacred on my tongue.” From Abu Hurairah ~h and from Abu Said ~h.
+U: “مدینہ کی دونوں سنگلاخ زمینوں کے درمیان جو کچھ ہے وہ میری زبان پر حرم بنایا گیا۔” ابوہریرہ ~h سے اور ابو سعید ~h سے روایت ہے۔
+#5821
+E: “Trade in wine has been forbidden.” From Aishah ~e.
+U: “شراب کی تجارت حرام کی گئی۔” عائشہ ~e سے روایت ہے۔
+#5822
+E: “The Fire has been forbidden to an eye that wept out of fear of Allah; the Fire has been forbidden to an eye that stayed awake in the way of Allah; and the Fire has been forbidden to an eye that was lowered from what Allah has forbidden, or an eye that was put out in the way of Allah.” From Abu Raihanah ~h.
+U: “آگ اس آنکھ پر حرام کی گئی جو اللہ کے خوف سے روئی؛ اور آگ اس آنکھ پر حرام کی گئی جو اللہ کی راہ میں جاگی؛ اور آگ اس آنکھ پر حرام کی گئی جو اللہ کی حرام کی ہوئی چیزوں سے جھکی، یا وہ آنکھ جو اللہ کی راہ میں پھوڑ دی گئی۔” ابو ریحانہ ~h سے روایت ہے۔
+#5823
+E: “The sacredness of the neighbour to the neighbour is like the sacredness of his blood.” From Abu Hurairah ~h.
+U: “پڑوسی پر پڑوسی کی حرمت اس کے خون کی حرمت کی طرح ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#5824
+E: “The sacredness of the wealth of the Muslim is like the sacredness of his blood.” From Ibn Masud ~h.
+U: “مسلمان کے مال کی حرمت اس کے خون کی حرمت کی طرح ہے۔” ابن مسعود ~h سے روایت ہے۔
+#5825
+E: “The sacredness of the women of those who strive to those who stay behind is like the sacredness of their mothers. There is no man of those who stay behind who takes the place of a man of those who strive with his family and then betrays him with them, but he will be made to stand for him on the Day of Resurrection, and it will be said to him (the one who strove), ‘This man took your place with your family, so take of his good deeds what you wish.’ Then he takes of his deeds what he wishes. So what do you think?” From Buraidah ~h.
+U: “پیچھے بیٹھ رہنے والوں پر مجاہدین کی عورتوں کی حرمت ان کی اپنی ماؤں کی حرمت کی طرح ہے۔ بیٹھ رہنے والوں میں سے جو بھی آدمی مجاہدین میں سے کسی آدمی کے گھر والوں میں اس کی جگہ لے، پھر ان کے بارے میں اس سے خیانت کرے، اسے قیامت کے دن اس (مجاہد) کے لیے کھڑا کیا جائے گا اور اس سے کہا جائے گا: اس نے تمہارے گھر والوں میں تمہاری جگہ لی تھی، تو اس کی نیکیوں میں سے جو چاہو لے لو۔ پھر وہ اس کے عمل میں سے جو چاہے گا لے گا۔ تو تمہارا کیا خیال ہے؟” بریدہ ~h سے روایت ہے۔
+#5826
+E: “The protected area of a well is the length of its rope.” From Abu Said ~h.
+U: “کنویں کا حریم (محفوظ حصہ) اس کی رسی کی لمبائی ہے۔” ابو سعید ~h سے روایت ہے۔
+N: The land around a well that belongs with it.
+#5827
+E: “The protected area of a palm tree is the length of its branches.” From Ibn Umar ~t and from Ubadah ibn al-Samit ~h.
+U: “کھجور کے درخت کا حریم (محفوظ حصہ) اس کی شاخوں کی لمبائی ہے۔” ابن عمر ~t سے اور عبادہ بن صامت ~h سے روایت ہے۔
+#5828
+E: “Little short-stepping one, little short-stepping one! Climb up, eye of a gnat!” From Abu Hurairah ~h.
+U: “ننھے چھوٹے قدموں والے، ننھے چھوٹے قدموں والے! چڑھ آ، مچھر کی آنکھ!” ابوہریرہ ~h سے روایت ہے۔
+N: These are rhyming words of play; they seem to be said to a small child. The text does not say to whom.
+#5829
+E: “Hassan is a barrier between the believers and the hypocrites: no hypocrite loves him and no believer hates him.” From Aishah ~e.
+U: “حسان مومنوں اور منافقوں کے درمیان رکاوٹ ہیں: کوئی منافق ان سے محبت نہیں کرتا اور کوئی مومن ان سے بغض نہیں رکھتا۔” عائشہ ~e سے روایت ہے۔
+N: See the grading; do not call a particular person a hypocrite because of this text.
+#5830
+E: “It is enough of discord and failure for the believer that he hears the muezzin calling to the prayer and does not answer him.” From Muadh ibn Anas ~h.
+U: “مومن کے لیے مخالفت اور ناکامی میں سے یہی کافی ہے کہ وہ مؤذن کو نماز کے لیے پکارتے سنے اور اسے جواب نہ دے۔” معاذ بن انس ~h سے روایت ہے۔
+#5831
+E: “It is enough of miserliness for a man that he says, ‘I shall take my right, all of it, and not leave anything of it.’” From Abu Umamah ~h.
+U: “آدمی کے بخل کے لیے یہی کافی ہے کہ وہ کہے: میں اپنا پورا حق لوں گا اور اس میں سے کچھ نہیں چھوڑوں گا۔” ابو امامہ ~h سے روایت ہے۔
+#5832
+E: “Enough for you of the women of the worlds are Maryam bint Imran, Khadijah bint Khuwailid, Fatimah bint Muhammad ﷺ and Asiyah the wife of Pharaoh.” From Anas ~h.
+U: “تمام جہانوں کی عورتوں میں سے تمہارے لیے مریم بنت عمران، خدیجہ بنت خویلد، فاطمہ بنت محمد ﷺ اور فرعون کی بیوی آسیہ کافی ہیں۔” انس ~h سے روایت ہے۔
+#5833
+E: “‘Allah is enough for me, and He is the best guardian’ is a safety for everyone who is afraid.” From Shaddad ibn Aws ~h.
+U: “‘اللہ مجھے کافی ہے اور وہ بہترین کارساز ہے’ ہر خوف زدہ کے لیے امان ہے۔” شداد بن اوس ~h سے روایت ہے۔
+#5834
+E: “My hope from my Creator is enough for me, and my religion is enough for me from my world.” From Ibrahim ibn Adham, from Abu Thabit, without naming a Companion (mursal).
+U: “مجھے اپنے خالق سے اپنی امید کافی ہے، اور مجھے اپنی دنیا میں سے اپنا دین کافی ہے۔” ابراہیم بن ادہم سے روایت ہے، وہ ابو ثابت سے، مرسل۔
+#5835
+E: “Good character is the greatest character of Allah.” From Ammar ibn Yasir ~h.
+U: “اچھا اخلاق اللہ کا سب سے بڑا خلق ہے۔” عمار بن یاسر ~h سے روایت ہے۔
+N: The print has no vowel marks: the second word can be read khuluq, “character”, or khalq, “creation”. See the grading; ask a scholar about its meaning.
+#5836
+E: “Good character is half of the religion.” From Anas ~h.
+U: “اچھا اخلاق آدھا دین ہے۔” انس ~h سے روایت ہے۔
+#5837
+E: “Good character melts sins as the sun melts ice.” From Ibn Abbas ~t.
+U: “اچھا اخلاق گناہوں کو اس طرح پگھلا دیتا ہے جس طرح سورج برف کو پگھلا دیتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#5838
+E: “Beauty of hair is wealth, beauty of face is wealth, beauty of tongue is wealth, and wealth is wealth.” From Anas ~h.
+U: “بالوں کی خوبصورتی مال ہے، چہرے کی خوبصورتی مال ہے، زبان کی خوبصورتی مال ہے، اور مال مال ہے۔” انس ~h سے روایت ہے۔
+N: The print has no vowel marks: the word for “hair” (shar) can also be read shir, “poetry”.
+#5839
+E: “Beauty of voice is the adornment of the Quran.” From Ibn Masud ~h.
+U: “آواز کی خوبصورتی قرآن کی زینت ہے۔” ابن مسعود ~h سے روایت ہے۔
+#5840
+E: “Thinking well is part of worshipping well.” From Abu Hurairah ~h.
+U: “اچھا گمان رکھنا اچھی عبادت میں سے ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The text does not say of whom one thinks well.
+#5841
+E: “Treating well those one owns is growth, bad character is misfortune, goodness is an increase in life, and charity keeps off a bad death.” From Rafi ibn Makith ~h.
+U: “اپنی ملکیت والوں سے اچھا سلوک بڑھوتری ہے، بد اخلاقی نحوست ہے، نیکی عمر میں اضافہ ہے، اور صدقہ بری موت کو روکتا ہے۔” رافع بن مکیث ~h سے روایت ہے۔
+#5842
+E: “Treating well those one owns is a blessing, and bad character is misfortune.” From Rafi ibn Makith ~h.
+U: “اپنی ملکیت والوں سے اچھا سلوک برکت ہے، اور بد اخلاقی نحوست ہے۔” رافع بن مکیث ~h سے روایت ہے۔
+#5843
+E: “Treating well those one owns is a blessing, bad character is misfortune, obeying a woman is regret, and charity wards off the evil decree.” From Jabir ~h.
+U: “اپنی ملکیت والوں سے اچھا سلوک برکت ہے، بد اخلاقی نحوست ہے، عورت کی اطاعت ندامت ہے، اور صدقہ بری تقدیر کو دور کرتا ہے۔” جابر ~h سے روایت ہے۔
+N: See the grading; it is no ground for contempt of women.
+#5844
+E: “Make the Quran beautiful with your voices, for a beautiful voice increases the Quran in beauty.” From al-Bara ~h.
+U: “قرآن کو اپنی آوازوں سے خوبصورت بناؤ، کیونکہ اچھی آواز قرآن کے حسن کو بڑھاتی ہے۔” براء ~h سے روایت ہے۔
+#5845
+E: “Husain is from me and I am from him. May Allah love the one who loves Husain. Al-Hasan and al-Husain are two sibts of the sibts.” From Yala ibn Murrah ~h.
+U: “حسین مجھ سے ہیں اور میں ان سے ہوں۔ اللہ اس سے محبت کرے جو حسین سے محبت کرے۔ حسن اور حسین سبطوں میں سے دو سبط ہیں۔” یعلیٰ بن مرہ ~h سے روایت ہے۔
+N: Sibt means a grandchild; it is also the word for the tribes of the Children of Israel. “May Allah love” can also be read “Allah loves”.
+#5846
+E: “Fortify your wealth with zakah, treat your sick with charity, and seek help in bearing affliction with supplication and humble pleading.” From al-Hasan, without naming a Companion (mursal).
+U: “اپنے مالوں کو زکوٰۃ سے محفوظ کرو، اپنے بیماروں کا علاج صدقے سے کرو، اور بلا کا بوجھ اٹھانے پر دعا اور گڑگڑانے سے مدد لو۔” حسن سے مرسل روایت ہے۔
+N: This is not medical advice: it does not say to leave a doctor’s treatment.
+#5847
+E: “Fortify your wealth with zakah, treat your sick with charity, and prepare supplication for affliction.” From Ibn Masud ~h.
+U: “اپنے مالوں کو زکوٰۃ سے محفوظ کرو، اپنے بیماروں کا علاج صدقے سے کرو، اور بلا کے لیے دعا تیار رکھو۔” ابن مسعود ~h سے روایت ہے۔
+N: This is not medical advice: it does not say to leave a doctor’s treatment.
+#5848
+E: “The Angel of Death came to a man and split open his limbs, but did not find that he had done any good. Then he split open his heart and did not find any good in it. Then he parted his jaws and found the tip of his tongue clinging to his palate, saying, ‘There is no god but Allah.’ So he was forgiven by the word of sincerity.” From Abu Hurairah ~h.
+U: “موت کا فرشتہ ایک آدمی کے پاس حاضر ہوا، اس کے اعضاء چیرے تو نہ پایا کہ اس نے کوئی بھلائی کی ہو۔ پھر اس کا دل چیرا تو اس میں کوئی بھلائی نہ پائی۔ پھر اس کے دونوں جبڑے کھولے تو اس کی زبان کا سرا اس کے تالو سے چپکا پایا، وہ لا الٰہ الا اللہ کہہ رہا تھا۔ تو کلمہ اخلاص کی وجہ سے اسے بخش دیا گیا۔” ابوہریرہ ~h سے روایت ہے۔
+#5849
+E: “Hadramawt is better than Banu al-Harith.” From Amr ibn Abasah ~h.
+U: “حضرموت بنو حارث سے بہتر ہے۔” عمرو بن عبسہ ~h سے روایت ہے۔
+N: Both are names of tribes here. No one today is to be judged by their tribe.
+#5850
+E: “The memorising of a small boy is like engraving on stone, and the memorising of a man after he grows old is like writing on water.” From Ibn Abbas ~t.
+U: “چھوٹے لڑکے کا یاد کرنا پتھر پر نقش کی طرح ہے، اور آدمی کا بڑا ہو جانے کے بعد یاد کرنا پانی پر لکھنے کی طرح ہے۔” ابن عباس ~t سے روایت ہے۔
+#5851
+E: “Paradise has been surrounded by things that are disliked, and the Fire has been surrounded by desires.” From Anas ~h and from Abu Hurairah ~h; and from Ibn Masud ~h as his own words.
+U: “جنت کو ناگوار چیزوں سے گھیر دیا گیا ہے، اور آگ کو خواہشات سے گھیر دیا گیا ہے۔” انس ~h سے اور ابوہریرہ ~h سے؛ اور ابن مسعود ~h سے موقوف روایت ہے۔
+#5852
+E: “The right of the neighbour is that if he falls ill you visit him, if he dies you follow his bier, if he asks you for a loan you lend to him, if he is in want you cover him, if good comes to him you congratulate him, and if a misfortune strikes him you console him. Do not raise your building above his building so that you shut off the wind from him, and do not annoy him with the smell of your pot unless you ladle some of it out for him.” From Muawiyah ibn Haidah ~h.
+U: “پڑوسی کا حق یہ ہے کہ اگر وہ بیمار ہو تو اس کی عیادت کرو، اگر وہ مر جائے تو اس کے جنازے کے ساتھ چلو، اگر وہ تم سے قرض مانگے تو اسے قرض دو، اگر وہ محتاج ہو تو اس کی پردہ پوشی کرو، اگر اسے بھلائی پہنچے تو اسے مبارک باد دو، اور اگر اسے مصیبت پہنچے تو اس کی تعزیت کرو۔ اپنی عمارت اس کی عمارت سے اونچی نہ کرو کہ اس کی ہوا روک دو، اور اپنی ہنڈیا کی بو سے اسے تکلیف نہ دو مگر یہ کہ اس میں سے اس کے لیے بھی نکالو۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+#5853
+E: “The right of the husband over the wife is that she does not leave his bed, that she fulfils his oath, that she obeys his command, that she does not go out except with his permission, and that she does not let in to him anyone he dislikes.” From Tamim al-Dari ~h.
+U: “بیوی پر شوہر کا حق یہ ہے کہ وہ اس کا بستر نہ چھوڑے، اس کی قسم پوری کرے، اس کا حکم مانے، اس کی اجازت کے بغیر باہر نہ نکلے، اور اس کے پاس ایسے شخص کو نہ آنے دے جسے وہ ناپسند کرتا ہو۔” تمیم داری ~h سے روایت ہے۔
+N: See the grading. It is no leave for a husband to wrong his wife; for her rights see 5856.
+#5854
+E: “The right of the husband over his wife is that she does not refuse herself to him, even if she is on the back of a saddle; that she does not fast a single day except with his permission, other than the obligatory: if she does, she has sinned and it is not accepted from her; that she gives nothing from his house except with his permission: if she does, the reward is his and the burden is on her; and that she does not go out of his house except with his permission: if she does, Allah and the angels of anger curse her until she repents or comes back, even if he is a wrongdoer.” From Ibn Umar ~t.
+U: “بیوی پر شوہر کا حق یہ ہے کہ وہ اپنے آپ کو اس سے نہ روکے، اگرچہ وہ کجاوے کی پیٹھ پر ہو؛ اور فرض کے سوا ایک دن کا روزہ بھی اس کی اجازت کے بغیر نہ رکھے: اگر ایسا کیا تو گناہ گار ہوئی اور وہ اس سے قبول نہ کیا گیا؛ اور اس کے گھر سے اس کی اجازت کے بغیر کوئی چیز نہ دے: اگر ایسا کیا تو اجر اس (شوہر) کا ہو گا اور گناہ اس (بیوی) پر ہو گا؛ اور اس کے گھر سے اس کی اجازت کے بغیر نہ نکلے: اگر ایسا کیا تو اللہ اور غضب کے فرشتے اس پر لعنت کریں گے یہاں تک کہ توبہ کر لے یا لوٹ آئے، اگرچہ وہ (شوہر) ظالم ہو۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it. It gives no husband leave to force, harm or wrong his wife.
+#5855
+E: “The right of the husband over his wife is that if he had a sore and she licked it, she would not have fulfilled his right.” From Abu Said ~h.
+U: “بیوی پر شوہر کا حق یہ ہے کہ اگر اسے کوئی پھوڑا ہو اور وہ اسے چاٹ لے تو بھی اس نے اس کا حق ادا نہ کیا۔” ابو سعید ~h سے روایت ہے۔
+N: The text says “if”: it speaks of the greatness of the right and does not ask for this act. It is no leave for a husband to wrong his wife.
+#5856
+E: “The right of the wife over the husband is that he feeds her when he eats, clothes her when he clothes himself, does not strike the face, does not say ugly things, and does not stay apart (from her) except in the house.” From Muawiyah ibn Haidah ~h.
+U: “شوہر پر بیوی کا حق یہ ہے کہ جب وہ کھائے تو اسے کھلائے، جب وہ پہنے تو اسے پہنائے، چہرے پر نہ مارے، برا بھلا نہ کہے، اور (اس سے) علیحدگی نہ کرے مگر گھر ہی میں۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+N: It lists what a husband must not do; it is no leave to hurt a wife in any other way.
+#5857
+E: “The right of the Muslim over the Muslim is five: returning the greeting, visiting the sick, following the biers, accepting the invitation, and saying a prayer of mercy for the one who sneezes.” From Abu Hurairah ~h.
+U: “مسلمان کے مسلمان پر پانچ حق ہیں: سلام کا جواب دینا، بیمار کی عیادت کرنا، جنازوں کے ساتھ چلنا، دعوت قبول کرنا، اور چھینکنے والے کو رحمت کی دعا دینا۔” ابوہریرہ ~h سے روایت ہے۔
+#5858
+E: “The right of the Muslim over the Muslim is six: when you meet him, greet him with peace; when he invites you, accept; when he asks you for sincere advice, advise him sincerely; when he sneezes and praises Allah, say a prayer of mercy for him; when he falls ill, visit him; and when he dies, follow him.” From Abu Hurairah ~h.
+U: “مسلمان کے مسلمان پر چھ حق ہیں: جب تم اس سے ملو تو اسے سلام کرو؛ جب وہ تمہیں دعوت دے تو قبول کرو؛ جب وہ تم سے خیر خواہی چاہے تو اس کی خیر خواہی کرو؛ جب وہ چھینکے اور اللہ کی حمد کرے تو اسے رحمت کی دعا دو؛ جب وہ بیمار ہو تو اس کی عیادت کرو؛ اور جب وہ مر جائے تو اس کے (جنازے کے) پیچھے چلو۔” ابوہریرہ ~h سے روایت ہے۔
+#5859
+E: “The right of the child over the father is that he gives him a good name and good manners.” From Ibn Abbas ~t.
+U: “باپ پر اولاد کا حق یہ ہے کہ وہ اس کا نام اچھا رکھے اور اسے اچھا ادب سکھائے۔” ابن عباس ~t سے روایت ہے۔
+#5860
+E: “The right of the child over the father is that he teaches him writing, swimming and shooting, and that he provides him only with what is good.” From Abu Rafi ~h.
+U: “باپ پر اولاد کا حق یہ ہے کہ وہ اسے لکھنا، تیرنا اور تیر اندازی سکھائے، اور اسے صرف پاکیزہ رزق دے۔” ابو رافع ~h سے روایت ہے۔
+#5861
+E: “The right of the child over his father is that he gives him a good name, makes his place good, and gives him good manners.” From Aishah ~e.
+U: “باپ پر اس کی اولاد کا حق یہ ہے کہ وہ اس کا نام اچھا رکھے، اس کی جگہ اچھی رکھے، اور اسے اچھا ادب سکھائے۔” عائشہ ~e سے روایت ہے۔
+N: The text does not say what is meant by “his place”.
+#5862
+E: “The right of the child over his father is that he gives him a good name, marries him when he comes of age, and teaches him the Book.” From Abu Hurairah ~h.
+U: “باپ پر اس کی اولاد کا حق یہ ہے کہ وہ اس کا نام اچھا رکھے، جب وہ بالغ ہو تو اس کی شادی کرے، اور اسے کتاب سکھائے۔” ابوہریرہ ~h سے روایت ہے۔
+N: “The Book” is the Quran; the word can also mean writing.
+#5863
+E: “It is a right on Allah to help the one who marries seeking to keep chaste from what Allah has forbidden.” From Abu Hurairah ~h.
+U: “اللہ پر حق ہے اس کی مدد کرنا جس نے اللہ کی حرام کی ہوئی چیز سے پاک دامنی کی طلب میں نکاح کیا۔” ابوہریرہ ~h سے روایت ہے۔
+#5864
+E: “It is a duty on the one who gets up from a gathering to greet them with peace, and it is a duty on the one who comes to a gathering to greet with peace.” From Muadh ibn Anas ~h.
+U: “جو کسی مجلس سے اٹھے اس پر حق ہے کہ انہیں سلام کرے، اور جو کسی مجلس میں آئے اس پر حق ہے کہ سلام کرے۔” معاذ بن انس ~h سے روایت ہے۔
+#5865
+E: “The right of the eldest of the brothers over the younger of them is like the right of the father over his child.” From Said ibn al-As.
+U: “بھائیوں میں سے بڑے کا حق ان کے چھوٹے پر ایسا ہے جیسا باپ کا حق اس کی اولاد پر۔” سعید بن عاص سے روایت ہے۔
+#5866
+E: “The duty of every Muslim is the tooth-stick, washing on Friday, and to put on some of the perfume of his family if there is any.” From Thawban ~h.
+U: “ہر مسلمان کا حق مسواک، جمعہ کے دن کا غسل، اور یہ ہے کہ وہ اپنے گھر والوں کی خوشبو میں سے لگائے اگر ہو۔” ثوبان ~h سے روایت ہے۔
+#5867
+E: “It is a right of Allah over every Muslim that he washes one day in every seven days, washing in it his head and his body.” From Abu Hurairah ~h.
+U: “ہر مسلمان پر اللہ کا حق ہے کہ وہ ہر سات دنوں میں ایک دن غسل کرے، جس میں اپنا سر اور اپنا جسم دھوئے۔” ابوہریرہ ~h سے روایت ہے۔
+#5868
+E: “It is truly a duty on the Muslims that they wash on Friday and that each of them puts on some of the perfume of his family. If he does not find any, then water is perfume for him.” From al-Bara ~h.
+U: “مسلمانوں پر بے شک حق ہے کہ وہ جمعہ کے دن غسل کریں، اور ان میں سے ہر ایک اپنے گھر والوں کی خوشبو میں سے لگائے۔ پھر اگر نہ پائے تو پانی اس کے لیے خوشبو ہے۔” براء ~h سے روایت ہے۔
+#5869
+E: “It is fitting for a man that he has sittings in which he is alone and remembers his sins and asks Allah’s forgiveness for them.” From Masruq, without naming a Companion (mursal).
+U: “آدمی کے لائق ہے کہ اس کی کچھ مجلسیں ہوں جن میں وہ تنہا ہو، اپنے گناہ یاد کرے اور اللہ سے ان کی بخشش مانگے۔” مسروق سے مرسل روایت ہے۔
+#5870
+E: “The wise man of my ummah is Uwaimir.” From Shuraih ibn Ubaid, without naming a Companion (mursal).
+U: “میری امت کا حکیم عویمر ہے۔” شریح بن عبید سے مرسل روایت ہے۔
+N: The text does not say more about who Uwaimir is.
+#5871
+E: “Shaving the back of the neck, other than for cupping, is a Magian (custom).” From Umar ~h.
+U: “پچھنے لگوانے کے بغیر گدی مونڈنا مجوسیت (کا طریقہ) ہے۔” عمر ~h سے روایت ہے۔
+#5872
+E: “The sweet of this world is the bitter of the Hereafter, and the bitter of this world is the sweet of the Hereafter.” From Abu Malik al-Ashari ~h.
+U: “دنیا کی مٹھاس آخرت کی کڑواہٹ ہے، اور دنیا کی کڑواہٹ آخرت کی مٹھاس ہے۔” ابو مالک اشعری ~h سے روایت ہے۔
+#5873
+E: “The ally of a people is one of them, and the sister’s son of a people is one of them.” From Amr ibn Awf ~h.
+U: “کسی قوم کا حلیف انہی میں سے ہے، اور کسی قوم کا بھانجا انہی میں سے ہے۔” عمرو بن عوف ~h سے روایت ہے۔
+#5874
+E: “Hamzah ibn Abd al-Muttalib is my brother through nursing.” From Ibn Abbas ~t and Umm Salamah ~e.
+U: “حمزہ بن عبدالمطلب میرے رضاعی بھائی ہیں۔” ابن عباس ~t اور ام سلمہ ~e سے روایت ہے۔
+#5875
+E: “Hamzah is the master of the martyrs on the Day of Resurrection.” From Jabir ~h.
+U: “حمزہ قیامت کے دن شہیدوں کے سردار ہیں۔” جابر ~h سے روایت ہے۔
+#5876
+E: “Carrying a staff is the mark of the believer and the way of the prophets.” From Anas ~h.
+U: “لاٹھی اٹھانا مومن کی علامت اور نبیوں کی سنت ہے۔” انس ~h سے روایت ہے۔
+#5877
+E: “Nuh, peace be upon him, carried with him in the ship some of every tree.” From Ali ~h.
+U: “نوح علیہ السلام نے کشتی میں اپنے ساتھ ہر درخت میں سے اٹھایا۔” علی ~h سے روایت ہے۔
+#5878
+E: “The bearers of the Quran are the friends of Allah. Whoever takes them as enemies has taken Allah as an enemy, and whoever takes them as friends has taken Allah as a friend.” From Ibn Umar ~t.
+U: “قرآن کے حامل اللہ کے ولی ہیں۔ جس نے ان سے دشمنی کی اس نے اللہ سے دشمنی کی، اور جس نے ان سے دوستی کی اس نے اللہ سے دوستی کی۔” ابن عمر ~t سے روایت ہے۔
+#5879
+E: “The bearers of the Quran are the chiefs of the people of Paradise on the Day of Resurrection.” From al-Husain ibn Ali ~h.
+U: “قرآن کے حامل قیامت کے دن جنت والوں کے سردار ہیں۔” حسین بن علی ~h سے روایت ہے۔
+#5880
+E: “My disciple among the men is al-Zubair, and my disciple among the women is Aishah.” From Abu al-Khair Marthad ibn Abdullah, without naming a Companion (mursal).
+U: “مردوں میں سے میرے حواری زبیر ہیں، اور عورتوں میں سے میری حواری عائشہ ہیں۔” ابو الخیر مرثد بن عبداللہ سے مرسل روایت ہے۔
+N: “Disciple” (hawari) means a close and sincere helper.
+#5881
+E: “A man of those who were before you was called to account, and nothing good was found for him, except that he was a well-off man who used to deal with people, and he used to order his servants to pass over the one in hardship. Allah, Mighty and Majestic, said to His angels, ‘We have more right to that than he. Pass over him.’” From Abu Masud ~h.
+U: “تم سے پہلے لوگوں میں سے ایک آدمی کا حساب لیا گیا تو اس کی کوئی بھلائی نہ ملی، سوائے اس کے کہ وہ خوش حال آدمی تھا، لوگوں سے لین دین رکھتا تھا، اور اپنے غلاموں کو حکم دیتا تھا کہ تنگ دست سے درگزر کریں۔ تو اللہ عز و جل نے اپنے فرشتوں سے فرمایا: ہم اس کے اس سے زیادہ حق دار ہیں، اس سے درگزر کرو۔” ابو مسعود ~h سے روایت ہے۔
+#5882
+E: “My Pool is as (wide as) what is between Sana and al-Madinah; in it are vessels like the stars.” From Harithah ibn Wahb ~h and al-Mustawrid ~h.
+U: “میرا حوض اتنا ہے جتنا صنعاء اور مدینہ کے درمیان؛ اس میں ستاروں جیسے برتن ہیں۔” حارثہ بن وہب ~h اور مستورد ~h سے روایت ہے۔
+#5883
+E: “My Pool is a month’s journey, and its sides are equal. Its water is whiter than milk, its scent is better than musk, and its jugs are like the stars of the sky. Whoever drinks from it will never be thirsty.” From Ibn Amr ~t.
+U: “میرا حوض ایک مہینے کی مسافت ہے، اور اس کے کونے برابر ہیں۔ اس کا پانی دودھ سے زیادہ سفید، اس کی خوشبو مشک سے زیادہ پاکیزہ، اور اس کے کوزے آسمان کے ستاروں کی طرح ہیں۔ جو اس سے پیے گا وہ کبھی پیاسا نہ ہو گا۔” ابن عمرو ~t سے روایت ہے۔
+#5884
+E: “My Pool is from Aden to Amman of al-Balqa. Its water is whiter than milk and sweeter than honey, and its cups are as many as the stars of the sky. Whoever takes one drink from it will never be thirsty after that. The first of the people to come to it are the poor Emigrants, those with dishevelled heads and soiled clothes, who do not marry women who live in luxury and for whom the doors are not opened.” From Thawban ~h.
+U: “میرا حوض عدن سے بلقاء کے عمان تک ہے۔ اس کا پانی دودھ سے زیادہ سفید اور شہد سے زیادہ میٹھا ہے، اور اس کے پیالے آسمان کے ستاروں کی تعداد میں ہیں۔ جو اس سے ایک گھونٹ پیے گا اس کے بعد کبھی پیاسا نہ ہو گا۔ لوگوں میں سب سے پہلے اس پر آنے والے فقیر مہاجر ہیں، بکھرے سروں والے، میلے کپڑوں والے، جو ناز و نعمت والی عورتوں سے نکاح نہیں کرتے اور جن کے لیے دروازے نہیں کھولے جاتے۔” ثوبان ~h سے روایت ہے۔
+#5885
+E: “Around it we murmur.” From one of the Companions ~h and from Abu Hurairah ~h.
+U: “ہم اسی کے گرد گنگناتے ہیں۔” صحابہ میں سے ایک ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+N: “It” is not named in the text; Paradise seems to be meant, and “murmur” is asking for it in a low voice.
+#5886
+E: “My life is good for you: you speak and you are spoken to. When I die, my death is good for you: your deeds are shown to me; if I see good I praise Allah, and if I see evil I ask forgiveness for you.” From Bakr ibn Abdullah, without naming a Companion (mursal).
+U: “میری زندگی تمہارے لیے بہتر ہے: تم بات کرتے ہو اور تم سے بات کی جاتی ہے۔ پھر جب میں وفات پا جاؤں گا تو میری وفات تمہارے لیے بہتر ہو گی: تمہارے اعمال مجھ پر پیش کیے جائیں گے؛ اگر میں بھلائی دیکھوں گا تو اللہ کی حمد کروں گا، اور اگر برائی دیکھوں گا تو تمہارے لیے بخشش مانگوں گا۔” بکر بن عبداللہ سے مرسل روایت ہے۔
+N: “You speak and you are spoken to” can also be read “you do new things and new things are brought about for you”. See the grading.
+#5887
+E: “My life is good for you, and my death is good for you.” From Anas ~h.
+U: “میری زندگی تمہارے لیے بہتر ہے، اور میری موت تمہارے لیے بہتر ہے۔” انس ~h سے روایت ہے۔
+#5888
+E: “Wherever you are, send blessings on me, for your blessings reach me.” From al-Hasan ibn Ali ~h.
+U: “تم جہاں بھی ہو مجھ پر درود بھیجو، کیونکہ تمہارا درود مجھے پہنچتا ہے۔” حسن بن علی ~h سے روایت ہے۔
+#5889
+E: “Wherever you pass by the grave of a disbeliever, give him the news of the Fire.” From Ibn Umar ~t and from Sad ~h.
+U: “تم جہاں بھی کسی کافر کی قبر کے پاس سے گزرو اسے آگ کی خبر دو۔” ابن عمر ~t سے اور سعد ~h سے روایت ہے۔
+N: The text does not say to whom it was said. See the grading; ask a scholar before acting on it.
+#5890
+E: “The menstruating woman and the woman bleeding after childbirth, when they come to the appointed place, wash, enter ihram and carry out all the rites except going around the House.” From Ibn Abbas ~t.
+U: “حیض والی اور نفاس والی عورتیں جب میقات پر آئیں تو غسل کریں، احرام باندھیں اور بیت اللہ کے طواف کے سوا تمام مناسک ادا کریں۔” ابن عباس ~t سے روایت ہے۔
+#5891
+E: “The hajj pilgrim who rides has a good deed for every foot that his camel puts down.” From Ibn Abbas ~t.
+U: “سوار حاجی کے لیے ہر اس قدم کے بدلے جو اس کا اونٹ رکھتا ہے ایک نیکی ہے۔” ابن عباس ~t سے روایت ہے۔
+#5892
+E: “The hajj pilgrim is the one with dishevelled hair and without perfume.” From Ibn Umar ~t.
+U: “حاجی وہ ہے جس کے بال بکھرے ہوں اور جو خوشبو سے خالی ہو۔” ابن عمر ~t سے روایت ہے۔
+#5893
+E: “The hajj pilgrim is in the guarantee of Allah, going and returning.” From Abu Umamah ~h.
+U: “حاجی جاتے اور لوٹتے ہوئے اللہ کی ضمانت میں ہے۔” ابو امامہ ~h سے روایت ہے۔
+#5894
+E: “The hajj pilgrim and the fighter (in the way of Allah) are the delegation of Allah, Mighty and Majestic. If they call on Him, He answers them, and if they ask His forgiveness, He forgives them.” From Abu Hurairah ~h.
+U: “حاجی اور غازی اللہ عز و جل کا وفد ہیں۔ اگر وہ اس سے دعا کریں تو وہ ان کی دعا قبول کرتا ہے، اور اگر وہ اس سے بخشش مانگیں تو وہ انہیں بخش دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#5895
+E: “The hajj pilgrim, the umrah pilgrim, the fighter in the way of Allah and the one who attends the Friday prayer are in the guarantee of Allah. He called them and they answered Him, and they asked Him and He gave to them.” From Jabir ~h.
+U: “حاجی، عمرہ کرنے والا، اللہ کی راہ میں غازی اور جمعہ ادا کرنے والا اللہ کی ضمانت میں ہیں۔ اس نے انہیں بلایا تو انہوں نے اسے جواب دیا، اور انہوں نے اس سے مانگا تو اس نے انہیں دیا۔” جابر ~h سے روایت ہے۔
+#5896
+E: “The barefoot person has more right to the front of the road than the one wearing sandals.” From Ibn Abbas ~t.
+U: “ننگے پاؤں والا جوتے والے سے راستے کے سامنے والے حصے کا زیادہ حق دار ہے۔” ابن عباس ~t سے روایت ہے۔
+#5897
+E: “Al-Hubab is a devil.” From Urwah, from al-Shabi and from Abu Bakr ibn Muhammad ibn Amr ibn Hazm, without naming a Companion (mursal).
+U: “حباب شیطان ہے۔” عروہ سے، شعبی سے اور ابوبکر بن محمد بن عمرو بن حزم سے مرسل روایت ہے۔
+N: Al-Hubab is a word that is used as a man’s name; it seems to be said against that name. It is not a judgement on a person who bears it.
+#5898
+E: “In the black seed there is healing from every illness except death.” From Buraidah ~h.
+U: “کلونجی میں موت کے سوا ہر بیماری سے شفا ہے۔” بریدہ ~h سے روایت ہے۔
+N: This is not medical advice.
+#5899
+E: “Cupping is disliked at the beginning of the new moon, and its benefit is not hoped for until the moon wanes.” From Abd al-Karim, with two or more narrators missing (mudal).
+U: “چاند کے شروع میں پچھنے لگوانا ناپسندیدہ ہے، اور جب تک چاند گھٹنے نہ لگے اس کے فائدے کی امید نہیں۔” عبدالکریم سے معضل روایت ہے (یعنی سند میں دو یا زیادہ راوی رہ گئے ہیں)۔
+N: This is not medical advice.
+#5900
+E: “Cupping benefits against every illness; so have yourselves cupped!” From Abu Hurairah ~h.
+U: “پچھنے لگوانا ہر بیماری میں فائدہ دیتا ہے؛ سنو، پچھنے لگواؤ!” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading. This is not medical advice.
+#5901
+E: “Cupping on an empty stomach is best; in it are healing and blessing, and it increases memory and understanding. So have yourselves cupped, with the blessing of Allah, on Thursday; avoid cupping on Friday, Saturday and Sunday; and have yourselves cupped on Monday and Tuesday, for that is the day on which Allah relieved Ayyub, peace be upon him, of the affliction. Avoid cupping on Wednesday, for it is the day on which Ayyub, peace be upon him, was afflicted; and neither leprosy (judham) nor baras appears except on the day of Wednesday or the night of Wednesday.” From Ibn Umar ~t.
+U: “نہار منہ پچھنے لگوانا بہتر ہے، اس میں شفا اور برکت ہے، اور یہ حافظے اور عقل کو بڑھاتا ہے۔ تو اللہ کی برکت کے ساتھ جمعرات کے دن پچھنے لگواؤ؛ جمعہ، ہفتہ اور اتوار کے دن پچھنے لگوانے سے بچو؛ اور پیر اور منگل کو پچھنے لگواؤ، کیونکہ یہ وہ دن ہے جس میں اللہ نے ایوب علیہ السلام کو بلا سے عافیت دی۔ اور بدھ کے دن پچھنے لگوانے سے بچو، کیونکہ یہ وہ دن ہے جس میں ایوب علیہ السلام آزمائش میں ڈالے گئے؛ اور جذام اور برص بدھ کے دن یا بدھ کی رات ہی میں ظاہر ہوتے ہیں۔” ابن عمر ~t سے روایت ہے۔
+N: Baras is an illness that turns the skin white. This is not medical advice.
+#5902
+E: “Cupping on the head is a healing from seven, when the one who has it done intends it: from madness, headache, leprosy (judham), baras, drowsiness, toothache, and a darkness that he finds in his eyes.” From Ibn Abbas ~t.
+U: “سر میں پچھنے لگوانا سات (بیماریوں) سے شفا ہے جب پچھنے لگوانے والا اس کی نیت کرے: دیوانگی سے، سر درد سے، جذام سے، برص سے، اونگھ سے، داڑھ کے درد سے، اور اس اندھیرے سے جو وہ اپنی آنکھوں میں پاتا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: This is not medical advice.
+#5903
+E: “Cupping on the head is for madness, leprosy (judham), baras, the teeth and drowsiness.” From Ibn Abbas ~t and from Ibn Umar ~t.
+U: “سر میں پچھنے لگوانا دیوانگی، جذام، برص، داڑھوں اور اونگھ کے لیے ہے۔” ابن عباس ~t سے اور ابن عمر ~t سے روایت ہے۔
+N: This is not medical advice.
+#5904
+E: “Cupping on the head is the rescuer. Jibril, peace be upon him, ordered me to do it when I ate the food of the Jewish woman.” From Anas ~h.
+U: “سر میں پچھنے لگوانا ہی فریاد رسی کرنے والا ہے۔ جب میں نے یہودی عورت کا کھانا کھایا تو جبریل علیہ السلام نے مجھے اس کا حکم دیا۔” انس ~h سے روایت ہے۔
+N: The text does not say more about the food; it seems to have done harm. This is not medical advice.
+#5905
+E: “Cupping on Sunday is a healing.” From Jabir ~h and from Abd al-Karim al-Hadrami, with two or more narrators missing (mudal).
+U: “اتوار کے دن پچھنے لگوانا شفا ہے۔” جابر ~h سے؛ اور عبدالکریم حضرمی سے معضل روایت ہے (یعنی سند میں دو یا زیادہ راوی رہ گئے ہیں)۔
+N: 5901 says to avoid Sunday; see the grading of both. This is not medical advice.
+#5906
+E: “Cupping on Tuesday, on the seventeenth of the month, is a remedy for the illness of a year.” From Maqil ibn Yasar ~h.
+U: “مہینے کی سترہ تاریخ کو منگل کے دن پچھنے لگوانا سال بھر کی بیماری کی دوا ہے۔” معقل بن یسار ~h سے روایت ہے۔
+N: This is not medical advice.
+#5907
+E: “The accepted hajj (mabrur) has no reward but Paradise.” From Ibn Abbas ~t and from Jabir ~h.
+U: “حج مبرور کا بدلہ جنت کے سوا کچھ نہیں۔” ابن عباس ~t سے اور جابر ~h سے روایت ہے۔
+#5908
+E: “The hajj is the jihad of every weak person.” From Umm Salamah ~e.
+U: “حج ہر کمزور کا جہاد ہے۔” ام سلمہ ~e سے روایت ہے۔
+#5909
+E: “The hajj is a jihad, and the umrah is voluntary.” From Talhah ibn Ubaidullah ~h and from Ibn Abbas ~t.
+U: “حج جہاد ہے، اور عمرہ نفل ہے۔” طلحہ بن عبیداللہ ~h سے اور ابن عباس ~t سے روایت ہے۔
+N: 5913 says that both are obligatory; see the grading of both and ask a scholar.
+#5910
+E: “The hajj is the way of Allah; what is spent in it is multiplied seven hundred times.” From Anas ~h.
+U: “حج اللہ کی راہ ہے؛ اس میں خرچ سات سو گنا بڑھایا جاتا ہے۔” انس ~h سے روایت ہے۔
+#5911
+E: “The hajj is Arafah. Whoever comes before the break of dawn on the night of Jam has caught the hajj. The days of Mina are three; whoever hastens (away) in two days, there is no sin on him, and whoever delays, there is no sin on him.” From Abd al-Rahman ibn Yamar ~h.
+U: “حج عرفہ ہے۔ جو جمع کی رات کو طلوع فجر سے پہلے آ گیا اس نے حج پا لیا۔ منیٰ کے دن تین ہیں؛ جس نے دو دنوں میں جلدی کی اس پر کوئی گناہ نہیں، اور جس نے تاخیر کی اس پر کوئی گناہ نہیں۔” عبدالرحمن بن یعمر ~h سے روایت ہے۔
+N: Jam is a name of al-Muzdalifah. The last words are from al-Baqarah 2:203.
+#5912
+E: “The hajj is before marrying.” From Abu Hurairah ~h.
+U: “حج شادی کرنے سے پہلے ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#5913
+E: “The hajj and the umrah are two obligations; it does not harm you with which of them you begin.” From Jabir ~h and from Zaid ibn Thabit ~h.
+U: “حج اور عمرہ دو فرض ہیں؛ تم ان میں سے جس سے بھی شروع کرو تمہیں کوئی نقصان نہیں۔” جابر ~h سے اور زید بن ثابت ~h سے روایت ہے۔
+N: 5909 says that the umrah is voluntary; see the grading of both and ask a scholar.
+#5914
+E: “The hajj pilgrims and the umrah pilgrims are the delegation of Allah. If they ask, they are given; if they call on Him, He answers them; and if they spend, He replaces it for them. By Him in Whose Hand is the soul of Abu al-Qasim ﷺ, no one says ‘Allah is the Greatest’ on a rise and no one raises the talbiyah on a height but what is before him raises the talbiyah and says ‘Allah is the Greatest’, as far as where the earth ends.” From Ibn Amr ~t.
+U: “حج کرنے والے اور عمرہ کرنے والے اللہ کا وفد ہیں۔ اگر وہ مانگیں تو انہیں دیا جاتا ہے، اگر وہ دعا کریں تو وہ قبول کرتا ہے، اور اگر وہ خرچ کریں تو وہ انہیں اس کا بدل دیتا ہے۔ اس ذات کی قسم جس کے ہاتھ میں ابو القاسم ﷺ کی جان ہے! کوئی تکبیر کہنے والا کسی ٹیلے پر تکبیر نہیں کہتا اور نہ کوئی تلبیہ کہنے والا کسی اونچی جگہ پر تلبیہ کہتا ہے مگر جو کچھ اس کے سامنے ہے وہ تلبیہ اور تکبیر کہتا ہے، جہاں تک مٹی (زمین) ختم ہوتی ہے۔” ابن عمرو ~t سے روایت ہے۔
+#5915
+E: “The hajj pilgrims and the umrah pilgrims are the delegation of Allah. He called them and they answered Him, and they asked Him and He gave to them.” From Jabir ~h.
+U: “حج کرنے والے اور عمرہ کرنے والے اللہ کا وفد ہیں۔ اس نے انہیں بلایا تو انہوں نے اسے جواب دیا، اور انہوں نے اس سے مانگا تو اس نے انہیں دیا۔” جابر ~h سے روایت ہے۔
+#5916
+E: “The hajj pilgrims and the umrah pilgrims are the delegation of Allah. He gives them what they ask of Him, answers them in what they call on Him for, and replaces for them what they spend: a dirham (as) a million.” From Anas ~h.
+U: “حج کرنے والے اور عمرہ کرنے والے اللہ کا وفد ہیں۔ وہ جو مانگیں وہ انہیں دیتا ہے، جو دعا کریں وہ قبول کرتا ہے، اور جو خرچ کریں اس کا انہیں بدل دیتا ہے: ایک درہم (کے بدلے) دس لاکھ۔” انس ~h سے روایت ہے۔
+#5917
+E: “The Black Stone is from Paradise.” From Anas ~h and from Ibn Abbas ~t.
+U: “حجر اسود جنت سے ہے۔” انس ~h سے اور ابن عباس ~t سے روایت ہے۔
+#5918
+E: “The Black Stone is from Paradise. It was whiter than snow until the sins of the people who associate others with Allah blackened it.” From Ibn Abbas ~t.
+U: “حجر اسود جنت سے ہے۔ وہ برف سے زیادہ سفید تھا یہاں تک کہ اہل شرک کے گناہوں نے اسے سیاہ کر دیا۔” ابن عباس ~t سے روایت ہے۔
+#5919
+E: “The Black Stone is one of the stones of Paradise.” From Anas ~h.
+U: “حجر اسود جنت کے پتھروں میں سے ہے۔” انس ~h سے روایت ہے۔
+#5920
+E: “The Black Stone is one of the stones of Paradise, and there is nothing on the earth from Paradise but it. It was white like water; and were it not for the filth of the time of ignorance that touched it, no one with an affliction would have touched it without being healed.” From Ibn Abbas ~t.
+U: “حجر اسود جنت کے پتھروں میں سے ہے، اور زمین میں اس کے سوا جنت کی کوئی چیز نہیں۔ وہ پانی کی طرح سفید تھا؛ اور اگر اسے جاہلیت کی گندگی نہ چھوئی ہوتی تو جو بھی آفت زدہ اسے چھوتا تندرست ہو جاتا۔” ابن عباس ~t سے روایت ہے۔
+N: This is not medical advice.
+#5921
+E: “An angel came down with the Black Stone from heaven.” From Ubayy ~h.
+U: “حجر اسود کو ایک فرشتہ آسمان سے لے کر اترا۔” ابی ~h سے روایت ہے۔
+#5922
+E: “The Black Stone is a white ruby of the rubies of Paradise; only the sins of those who associate others with Allah blackened it. On the Day of Resurrection it will be raised like Uhud, bearing witness for those of the people of this world who touched it and kissed it.” From Ibn Abbas ~t.
+U: “حجر اسود جنت کے یاقوتوں میں سے ایک سفید یاقوت ہے؛ اسے تو مشرکوں کے گناہوں نے سیاہ کیا۔ وہ قیامت کے دن احد جیسا اٹھایا جائے گا، دنیا والوں میں سے جس نے اسے چھوا اور اسے بوسہ دیا اس کے لیے گواہی دے گا۔” ابن عباس ~t سے روایت ہے۔
+N: Uhud is a mountain at al-Madinah.
+#5923
+E: “The Stone is the right hand of Allah. Whoever strokes it has pledged allegiance to Allah.” From Anas ~h; and from Ikrimah, as his own words.
+U: “حجر (اسود) اللہ کا دایاں ہاتھ ہے۔ جس نے اس پر ہاتھ پھیرا اس نے اللہ سے بیعت کی۔” انس ~h سے؛ اور عکرمہ سے موقوف روایت ہے۔
+N: See the grading; ask a scholar about its meaning.
+#5924
+E: “The Stone is the right hand of Allah on the earth, with which He shakes hands with His servants.” From Jarir ~h.
+U: “حجر (اسود) زمین میں اللہ کا دایاں ہاتھ ہے جس سے وہ اپنے بندوں سے مصافحہ کرتا ہے۔” جریر ~h سے روایت ہے۔
+N: See the grading; ask a scholar about its meaning.
+#5925
+E: “Sharpness comes over the bearers of the Quran because of the might of the Quran in their insides.” From Muadh ~h.
+U: “قرآن کے حاملوں پر ان کے اندر قرآن کی عزت کی وجہ سے تیزی طاری ہوتی ہے۔” معاذ ~h سے روایت ہے۔
+N: “Sharpness” (hiddah) is a quick temper. See the grading; it is no excuse for wronging anyone.
+#5926
+E: “Sharpness comes over the best of my ummah.” From Ibn Abbas ~t.
+U: “تیزی میری امت کے بہترین لوگوں پر طاری ہوتی ہے۔” ابن عباس ~t سے روایت ہے۔
+N: “Sharpness” (hiddah) is a quick temper. See the grading; it is no excuse for wronging anyone.
+#5927
+E: “Sharpness is only in the righteous and the good of my ummah; then it goes back.” From Anas ~h.
+U: “تیزی صرف میری امت کے صالح اور نیک لوگوں میں ہوتی ہے؛ پھر وہ لوٹ جاتی ہے۔” انس ~h سے روایت ہے۔
+N: “Sharpness” (hiddah) is a quick temper; “goes back” seems to mean that it soon calms down. See the grading.
+#5928
+E: “Hadith from me is what you recognise.” From Ali ~h.
+U: “مجھ سے حدیث وہ ہے جسے تم پہچانتے ہو۔” علی ~h سے روایت ہے۔
+N: See the grading. It gives no one leave to judge hadith by their own liking; ask a scholar.
+#5929
+E: “Free women are the soundness of the house, and slave women are the corruption of the house.” From Abu Hurairah ~h.
+U: “آزاد عورتیں گھر کی درستی ہیں، اور لونڈیاں گھر کی خرابی ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; it is no ground for contempt of anyone.
+#5930
+E: “War is deception.” From Jabir ~h, from Abu Hurairah ~h, from Anas ~h, from Kab ibn Malik ~h, from Ibn Abbas ~t, from Aishah ~e, from al-Husain ~h, from al-Husain ~h, from Zaid ibn Thabit ~h, from Abdullah ibn Salam ~h, from Awf ibn Malik ~h, from Nuaim ibn Masud ~h, from al-Nawwas ibn Saman ~h and from Khalid ibn al-Walid ~h.
+U: “جنگ دھوکا ہے۔” جابر ~h سے، ابوہریرہ ~h سے، انس ~h سے، کعب بن مالک ~h سے، ابن عباس ~t سے، عائشہ ~e سے، حسین ~h سے، حسین ~h سے، زید بن ثابت ~h سے، عبداللہ بن سلام ~h سے، عوف بن مالک ~h سے، نعیم بن مسعود ~h سے، نواس بن سمعان ~h سے اور خالد بن ولید ~h سے روایت ہے۔
+N: Al-Husain is printed twice; one of the two may be a misprint for al-Hasan. It is about war with an enemy; it does not make deceiving people lawful.
+#5931
+E: “Silk is the clothing of the one who has no share.” From Ibn Umar ~t.
+U: “ریشم اس کا لباس ہے جس کا کوئی حصہ نہیں۔” ابن عمر ~t سے روایت ہے۔
+N: “No share” seems to mean in the Hereafter. Silk is forbidden to men and lawful for women in 5819.
+#5932
+E: “The greedy one is he who seeks earnings from where it is not lawful.” From Wailah.
+U: “حریص وہ ہے جو کمائی ناجائز طریقے سے طلب کرے۔” وائلہ سے روایت ہے۔
+N: The narrator’s name is as printed; Wathilah seems to be meant.
+#5933
+E: “Prudence is thinking ill.” From Ali ~h and from Abd al-Rahman ibn Aidh.
+U: “احتیاط بدگمانی ہے۔” علی ~h سے اور عبدالرحمن بن عائذ سے روایت ہے۔
+N: See the grading. It seems to be about being careful; it does not make suspicion of people lawful: see al-Hujurat 49:12.
+#5934
+E: “Standing is wealth, and nobility is fear of Allah.” From Samurah ~h.
+U: “حسب مال ہے، اور بزرگی تقویٰ ہے۔” سمرہ ~h سے روایت ہے۔
+N: “Standing” (hasab) is a person’s rank among people. The text sets it against nobility, which is fear of Allah.
+#5935
+E: “Envy is in two: a man to whom Allah gave the Quran, so he stood by it, held its lawful as lawful and its forbidden as forbidden; and a man to whom Allah gave wealth, so he kept ties by it with his relatives and his kin and acted in obedience to Allah: you wish to be like him.” From Ibn Amr ~t.
+U: “حسد دو (آدمیوں) میں ہے: ایک وہ آدمی جسے اللہ نے قرآن دیا تو اس نے اسے قائم رکھا، اس کے حلال کو حلال اور اس کے حرام کو حرام جانا؛ اور ایک وہ آدمی جسے اللہ نے مال دیا تو اس نے اس سے اپنے قرابت داروں اور رشتے داروں سے صلہ رحمی کی اور اللہ کی اطاعت کے کام کیے: تم تمنا کرو کہ اس جیسے ہو جاؤ۔” ابن عمرو ~t سے روایت ہے۔
+N: “Envy” here is the wish to be like them, as the last words say, not the wish that they lose what they have.
+#5936
+E: “Envy eats up good deeds as fire eats up firewood; charity puts out sin as water puts out fire; prayer is the light of the believer; and fasting is a shield from the Fire.” From Anas ~h.
+U: “حسد نیکیوں کو اس طرح کھا جاتا ہے جس طرح آگ لکڑی کو کھا جاتی ہے؛ صدقہ گناہ کو اس طرح بجھا دیتا ہے جس طرح پانی آگ کو بجھا دیتا ہے؛ نماز مومن کا نور ہے؛ اور روزہ آگ سے ڈھال ہے۔” انس ~h سے روایت ہے۔
+#5937
+E: “Envy spoils oaths as aloes spoil honey.” From Muawiyah ibn Haidah ~h.
+U: “حسد قسموں کو اس طرح خراب کر دیتا ہے جس طرح ایلوا شہد کو خراب کر دیتا ہے۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+N: “Oaths” is as printed (al-ayman); al-iman, “faith”, which differs only in the place of the hamzah, seems to be meant.
+#5938
+E: “Al-Hasan is from me and al-Husain is from Ali.” From al-Miqdam ibn Madikarib ~h.
+U: “حسن مجھ سے ہیں اور حسین علی سے۔” مقدام بن معدی کرب ~h سے روایت ہے۔
+N: In 5845 it is said of al-Husain too that he is “from me”.
+#5939
+E: “Al-Hasan and al-Husain are the masters of the young men of the people of Paradise.” From Abu Said ~h, from Umar ~h, from Ali ~h, from Jabir ~h, from Abu Hurairah ~h, from Usamah ibn Zaid ~h, from al-Bara ~h and from Ibn Masud ~h.
+U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں۔” ابو سعید ~h سے، عمر ~h سے، علی ~h سے، جابر ~h سے، ابوہریرہ ~h سے، اسامہ بن زید ~h سے، براء ~h سے اور ابن مسعود ~h سے روایت ہے۔
+#5940
+E: “Al-Hasan and al-Husain are the masters of the young men of the people of Paradise, except for the two cousins, Isa ibn Maryam and Yahya ibn Zakariyya, peace be upon them. And Fatimah is the mistress of the women of the people of Paradise, except for what is of Maryam bint Imran.” From Abu Said ~h.
+U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں، سوائے دو خالہ زاد بھائیوں عیسیٰ بن مریم اور یحییٰ بن زکریا علیہما السلام کے۔ اور فاطمہ جنت والوں کی عورتوں کی سردار ہیں، سوائے اس کے جو مریم بنت عمران کا (مقام) ہے۔” ابو سعید ~h سے روایت ہے۔
+#5941
+E: “Al-Hasan and al-Husain are the masters of the young men of the people of Paradise, and their father is better than they are.” From Ibn Umar ~t, from Qurrah ~h, from Malik ibn al-Huwairith ~h and from Ibn Masud ~h.
+U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں، اور ان کے والد ان دونوں سے بہتر ہیں۔” ابن عمر ~t سے، قرہ ~h سے، مالک بن حویرث ~h سے اور ابن مسعود ~h سے روایت ہے۔
+#5942
+E: “Al-Hasan and al-Husain are the two earrings of the Throne, and they are not tied.” From Uqbah ibn Amir ~h.
+U: “حسن اور حسین عرش کی دو بالیاں ہیں، اور وہ بندھے ہوئے نہیں ہیں۔” عقبہ بن عامر ~h سے روایت ہے۔
+N: “Tied” is as printed (muqalain or muaqqalain); muallaqain, “hung”, seems to be meant.
+#5943
+E: “Truth is a root in Paradise, and falsehood is a root in the Fire.” From Umar ~h.
+U: “حق جنت میں ایک جڑ ہے، اور باطل آگ میں ایک جڑ ہے۔” عمر ~h سے روایت ہے۔
+#5944
+E: “The truth after me is with Umar wherever he is.” From al-Fadl ibn al-Abbas ~t.
+U: “میرے بعد حق عمر کے ساتھ ہے جہاں بھی وہ ہوں۔” فضل بن عباس ~t سے روایت ہے۔
+#5945
+E: “Wisdom increases the noble in nobility, and raises the owned slave until it seats him in the seats of kings.” From Anas ~h.
+U: “حکمت شریف کی شرافت بڑھاتی ہے، اور مملوک غلام کو بلند کرتی ہے یہاں تک کہ اسے بادشاہوں کی مجلسوں میں بٹھا دیتی ہے۔” انس ~h سے روایت ہے۔
+#5946
+E: “Wisdom is ten parts: nine of them are in keeping apart from people and one is in silence.” From Abu Hurairah ~h.
+U: “حکمت کے دس حصے ہیں: ان میں سے نو گوشہ نشینی میں ہیں اور ایک خاموشی میں۔” ابوہریرہ ~h سے روایت ہے۔
+#5947
+E: “Swearing is breaking (the oath) or regret.” From Ibn Umar ~t.
+U: “قسم کھانا (یا تو) قسم توڑنا ہے یا ندامت۔” ابن عمر ~t سے روایت ہے۔
+#5948
+E: “Swearing makes the goods sell and wipes out the blessing.” From Abu Hurairah ~h.
+U: “قسم کھانا سامان کو بکوانے والا اور برکت کو مٹانے والا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#5949
+E: “The forbearing person is a master in this world and a master in the Hereafter.” From Anas ~h.
+U: “بردبار دنیا میں سردار ہے اور آخرت میں سردار ہے۔” انس ~h سے روایت ہے۔
+#5950
+E: “Praise is the head of thanks. A servant who does not praise Allah has not thanked Him.” From Ibn Amr ~t.
+U: “حمد شکر کا سر ہے۔ جو بندہ اللہ کی حمد نہیں کرتا اس نے اس کا شکر ادا نہیں کیا۔” ابن عمرو ~t سے روایت ہے۔
+#5951
+E: “Praise for a favour is a safeguard against its passing away.” From Umar ~h.
+U: “نعمت پر حمد اس کے زوال سے امان ہے۔” عمر ~h سے روایت ہے۔
+#5952
+E: “Praise be to Allah! The burial of daughters is one of the honours.” From Ibn Abbas ~t.
+U: “الحمد للہ! بیٹیوں کا دفن کرنا عزت کی باتوں میں سے ہے۔” ابن عباس ~t سے روایت ہے۔
+N: See the grading. It cannot mean harming a daughter, which the Quran condemns (at-Takwir 81:8–9), nor is it any ground for contempt of daughters; ask a scholar.
+#5953
+E: “‘Praise be to Allah, Lord of the worlds’ is the Mother of the Quran, the Mother of the Book and the seven oft-repeated.” From Abu Hurairah ~h.
+U: “‘سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے’ ام القرآن، ام الکتاب اور سبع مثانی (بار بار دہرائی جانے والی سات آیتیں) ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: The first words stand for the whole surah al-Fatihah.
+#5954
+E: “‘Praise be to Allah, Lord of the worlds’: it is the seven oft-repeated that I have been given, and the mighty Quran.” From Abu Said ibn al-Mualla ~h.
+U: “‘سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے’: یہی وہ سبع مثانی ہے جو مجھے دی گئی، اور قرآن عظیم۔” ابو سعید بن معلیٰ ~h سے روایت ہے۔
+N: The first words stand for the whole surah al-Fatihah; “the seven oft-repeated and the mighty Quran” are the words of al-Hijr 15:87.
+#5955
+E: “Red is of the adornment of Shaytan.” From al-Hasan, without naming a Companion (mursal).
+U: “سرخی شیطان کی زینت میں سے ہے۔” حسن سے مرسل روایت ہے۔
+N: The text does not say in what the red is. See the grading.
+#5956
+E: “Fever sheds sins as a tree sheds its leaves.” From Asad ibn Kurz ~h.
+U: “بخار گناہوں کو اس طرح جھاڑ دیتا ہے جس طرح درخت اپنے پتے جھاڑتا ہے۔” اسد بن کرز ~h سے روایت ہے۔
+#5957
+E: “Fever is the believer’s share of the Fire on the Day of Resurrection.” From Uthman ~h.
+U: “بخار قیامت کے دن کی آگ میں سے مومن کا حصہ ہے۔” عثمان ~h سے روایت ہے۔
+#5958
+E: “Fever is my ummah’s share of Hell.” From Anas ~h.
+U: “بخار جہنم میں سے میری امت کا حصہ ہے۔” انس ~h سے روایت ہے۔
+#5959
+E: “Fever is every believer’s share of the Fire.” From Aishah ~e.
+U: “بخار آگ میں سے ہر مومن کا حصہ ہے۔” عائشہ ~e سے روایت ہے۔
+#5960
+E: “Fever is every believer’s share of the Fire, and the fever of one night expiates the sins of a full year.” From Ibn Masud ~h.
+U: “بخار آگ میں سے ہر مومن کا حصہ ہے، اور ایک رات کا بخار پورے سال کے گناہوں کا کفارہ ہے۔” ابن مسعود ~h سے روایت ہے۔
+#5961
+E: “Fever is the scout of death and the prison of Allah on the earth.” From Anas ~h.
+U: “بخار موت کا پیش رو اور زمین میں اللہ کا قید خانہ ہے۔” انس ~h سے روایت ہے۔
+#5962
+E: “Fever is the scout of death, and it is the prison of Allah on the earth for the believer: He holds His servant in it when He wills, then releases him when He wills. So make it abate with water.” From al-Hasan, without naming a Companion (mursal).
+U: “بخار موت کا پیش رو ہے، اور یہ زمین میں مومن کے لیے اللہ کا قید خانہ ہے: وہ جب چاہتا ہے اس میں اپنے بندے کو قید کرتا ہے، پھر جب چاہتا ہے اسے چھوڑ دیتا ہے۔ تو اسے پانی سے ہلکا کرو۔” حسن سے مرسل روایت ہے۔
+N: This is not medical advice.
+#5963
+E: “Fever is a martyrdom.” From Anas ~h.
+U: “بخار شہادت ہے۔” انس ~h سے روایت ہے۔
+N: See the grading.
+#5964
+E: “Fever is a bellows from Hell; what reaches the believer of it is his share of the Fire.” From Abu Umamah ~h.
+U: “بخار جہنم کی ایک دھونکنی ہے؛ اس میں سے جو مومن کو پہنچے وہ آگ میں سے اس کا حصہ ہے۔” ابو امامہ ~h سے روایت ہے۔
+#5965
+E: “Fever is a bellows from Hell, so drive it away from you with cold water.” From Abu Hurairah ~h.
+U: “بخار جہنم کی ایک دھونکنی ہے، تو اسے ٹھنڈے پانی سے اپنے سے دور کرو۔” ابوہریرہ ~h سے روایت ہے۔
+N: This is not medical advice.
+#5966
+E: “Fever is a bellows from Hell, and it is the believer’s portion of the Fire.” From Abu Raihanah ~h.
+U: “بخار جہنم کی ایک دھونکنی ہے، اور وہ آگ میں سے مومن کا حصہ ہے۔” ابو ریحانہ ~h سے روایت ہے۔
+#5967
+E: “Fever is from the blast of Hell, so cool it with water.” From Ibn Abbas ~t, from Ibn Umar ~t, from Aishah ~e, from Rafi ibn Khadij ~h and from Asma bint Abi Bakr ~e.
+U: “بخار جہنم کی بھاپ میں سے ہے، تو اسے پانی سے ٹھنڈا کرو۔” ابن عباس ~t سے، ابن عمر ~t سے، عائشہ ~e سے، رافع بن خدیج ~h سے اور اسماء بنت ابی بکر ~e سے روایت ہے۔
+N: This is not medical advice.
