@@ -199,3 +199,16 @@ Every Quran reference in the notes (written N:N) is to be checked by program.
 - **No sign because it is not certain that they were Companions:** 9670, 9672, 9701, 9710, 9760, 9762, 9786, 9827, 9835, 9869, 9884, 9898, 9949, 9955, 9961, 9977, 10032, 10040, 10065, 10097, 10143, 10159, 10166, 10178, 10183, 10193, 10212, 10249, 10277, 10291, 10323. Has a sign, check it: 9811, 9812, 9877, 9891, 9941, 9990, 10014, 10028, 10060, 10064, 10306.
 - **Only a neutral caution, a sourced explanation would help:** 9623, 9624, 9648, 9679, 9684, 9726, 9736, 9737, 9744, 9745, 9750, 9754, 9776, 9792, 9793, 9795, 9819, 9820, 9855, 9873, 9883, 9904, 9907, 9915, 9916, 9920, 9935, 9936, 9944, 9953, 9978, 9989, 10015, 10029, 10030, 10038, 10041, 10044, 10064, 10065, 10077–10079, 10100, 10112–10114, 10128–10131, 10133, 10138, 10140, 10147, 10158, 10186, 10188, 10206, 10208, 10216, 10218, 10219, 10230, 10245, 10250, 10259, 10264, 10279, 10281, 10285–10292, 10297, 10303, 10308–10328, 10330, 10331. No note yet: 9682, 9741–9743, 10165.
 - **Honorifics:** 9726 has “peace be upon them” after Harut and Marut (called angels in the text); the entries in 002 and 003 do not. Decide once for all three.
+
+## 076–080
+
+The translator looked up the Quran references in the notes in the app's data; for a range only the first verse.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 10518 (“embroidery” for “kinship”; 13184 has the same misprint and must be treated the same way), 10523 (its beginning), 10788, 10944, 10966 (a missing “not” or “only” added in brackets).
+- **Text or print:** 10361, 10432, 10693, 10862, 10896, 10953 (translated as printed); no note about it yet: 10433, 10445, 10800 (“or else it boasts” is printed).
+- **Meaning not certain:** 10422, 10460, 10476, 10539, 10627, 10656, 10662, 10672, 10703 (no note yet), 10709, 10748, 10796, 10903 (no note yet), 10926, 10968, 10969, 10995. The text does not say who or what is meant: 10391, 10431, 10515, 10516, 10520, 10629, 10981, 10982.
+- **Word meanings and background in the notes to source or cut:** 10342, 10354, 10361, 10364, 10394, 10395, 10422, 10472, 10619, 10624, 10641, 10748, 10751, 10782.
+- **Narrator names:** 10340, 10601, 10605, 10786, 10799; no note yet: 10385, 10399, 10532, 10720, 10975.
+- **No sign because it is not certain that they were Companions:** 10385, 10399, 10413, 10443, 10464, 10489, 10491, 10532, 10541, 10548, 10595, 10605, 10627, 10629, 10672, 10682, 10720, 10724, 10771, 10786, 10794, 10799, 10818, 10877, 10905, 10926, 10975, 11002. Has a sign, check it: 10367, 10469 (~p), 10601, 10616, 10643, 10685, 10712, 10887.
+- **Only a neutral caution, a sourced explanation would help:** 10383, 10390, 10421, 10438, 10449, 10450, 10478, 10492, 10498, 10503, 10508, 10545, 10553, 10559, 10579, 10581, 10583, 10590, 10611, 10621, 10634, 10649, 10735, 10746, 10750, 10759, 10785, 10787, 10797, 10811, 10817, 10867, 10879, 10894, 10895, 10925, 10938, 10952, 10955, 10957, 10980, 11014. No note yet: 10362, 10647, 10864, 11007; and no “not medical advice” at 10522, 10523.
+- **Honorifics:** 10813, 10971 (left out inside the exact words of a duʿāʾ or the shahādah).

@@ -1,0 +1,407 @@
+#10896
+E: “No fighting party fights in the way of Allah and gains booty but they have been given two thirds of their reward early, out of the wage, and a third is left for them; and if they gain no booty, their reward is complete for them.” From Ibn Amr ~t.
+U: “کوئی لڑنے والا دستہ نہیں جو اللہ کی راہ میں لڑے اور غنیمت پائے مگر انہوں نے اپنے اجر کا دو تہائی، اجرت میں سے، جلد لے لیا اور ان کے لیے ایک تہائی باقی رہتا ہے؛ اور اگر وہ غنیمت نہ پائیں تو ان کے لیے ان کا اجر پورا ہو گیا۔” ابن عمرو ~t سے روایت ہے۔
+N: “Out of the wage” (al-ujrah) is as printed; “out of the Hereafter” (al-akhirah), which is written almost the same, seems to be meant.
+#10897
+E: “There is no judge among the judges of the Muslims but there are two angels with him who guide him straight to the truth, as long as he does not want something else. When he wants something else and is unjust on purpose, the two angels turn away from him and leave him to himself.” From Imran ~h.
+U: “مسلمانوں کے قاضیوں میں سے کوئی قاضی نہیں مگر اس کے ساتھ دو فرشتے ہوتے ہیں جو اسے حق کی طرف سیدھا رکھتے ہیں، جب تک وہ اس کے سوا کچھ نہ چاہے۔ جب وہ اس کے سوا کچھ چاہے اور جان بوجھ کر ظلم کرے تو دونوں فرشتے اس سے الگ ہو جاتے ہیں اور اسے اس کے اپنے سپرد کر دیتے ہیں۔” عمران ~h سے روایت ہے۔
+#10898
+E: “There is no heart but it hangs between two Fingers of the Fingers of the Most Merciful: if He wills He keeps it straight, and if He wills He makes it swerve. And the balance is in the Hand of the Most Merciful: He raises some peoples and lowers others until the Day of Resurrection.” From al-Nawwas ~h.
+U: “کوئی دل نہیں مگر وہ رحمٰن کی انگلیوں میں سے دو انگلیوں کے درمیان لٹکا ہوا ہے: اگر وہ چاہے تو اسے سیدھا رکھے، اور اگر چاہے تو اسے ٹیڑھا کر دے۔ اور ترازو رحمٰن کے ہاتھ میں ہے: وہ قیامت کے دن تک کچھ قوموں کو بلند کرتا ہے اور دوسروں کو پست کرتا ہے۔” نواس ~h سے روایت ہے۔
+#10899
+E: “No people remember Allah but the angels surround them, mercy covers them, tranquillity comes down on them, and Allah mentions them among those who are with Him.” From Abu Hurairah ~h and Abu Said ~h.
+U: “کوئی لوگ نہیں جو اللہ کا ذکر کریں مگر فرشتے انہیں گھیر لیتے ہیں، رحمت انہیں ڈھانپ لیتی ہے، ان پر سکینت اترتی ہے، اور اللہ ان کا ذکر ان میں کرتا ہے جو اس کے پاس ہیں۔” ابوہریرہ ~h اور ابو سعید ~h سے روایت ہے۔
+#10900
+E: “No people have usury (riba) appear among them but they are seized by drought; and no people have bribery appear among them but they are seized by terror.” From Amr ibn al-As ~h.
+U: “کوئی قوم نہیں جس میں سود ظاہر ہو مگر وہ قحط میں پکڑی جاتی ہے؛ اور کوئی قوم نہیں جس میں رشوت ظاہر ہو مگر وہ خوف میں پکڑی جاتی ہے۔” عمرو بن عاص ~h سے روایت ہے۔
+#10901
+E: “No people have sins done among them, while they are mightier and more in number than those who do them, and then do not change it, but Allah Most High covers them all with a punishment from Him.” From Jarir ~h.
+U: “کوئی قوم نہیں جس میں گناہ کیے جائیں، جبکہ وہ ان کے کرنے والوں سے زیادہ طاقتور اور زیادہ تعداد میں ہوں، پھر وہ اسے نہ بدلیں، مگر اللہ تعالیٰ ان سب پر اپنی طرف سے سزا عام کر دیتا ہے۔” جریر ~h سے روایت ہے۔
+#10902
+E: “No people get up from a gathering in which they do not remember Allah Most High but they get up from something like the carcass of a donkey, and that gathering will be a regret for them on the Day of Resurrection.” From Abu Hurairah ~h.
+U: “کوئی لوگ نہیں جو ایسی مجلس سے اٹھیں جس میں وہ اللہ تعالیٰ کا ذکر نہ کریں مگر وہ گدھے کے مردار جیسی چیز پر سے اٹھے، اور وہ مجلس قیامت کے دن ان پر حسرت ہو گی۔” ابوہریرہ ~h سے روایت ہے۔
+#10903
+E: “No people have a righteous man among them who dies, and a child is left after him among them whom they name with his name, but Allah Most High makes up for him among them with what is best.” From Ali ~h.
+U: “کوئی قوم نہیں جس میں کوئی نیک آدمی ہو، پھر وہ مر جائے اور اس کے پیچھے ان میں کوئی بچہ ہو جس کا نام وہ اس کے نام پر رکھیں، مگر اللہ تعالیٰ ان میں اس کی جگہ بھلائی سے پر کر دیتا ہے۔” علی ~h سے روایت ہے۔
+#10904
+E: “It is not from all the water that the child comes; and when Allah wants to create a thing, nothing prevents Him.” From Abu Said ~h.
+U: “بچہ سارے پانی سے نہیں ہوتا؛ اور جب اللہ کسی چیز کو پیدا کرنا چاہے تو اسے کوئی چیز نہیں روک سکتی۔” ابو سعید ~h سے روایت ہے۔
+N: The water is a man's seed. Compare 10695, about withdrawing.
+#10905
+E: “There is no night and no day but the sky rains in it; Allah turns it wherever He wills.” From al-Muttalib ibn Hantab.
+U: “کوئی رات اور کوئی دن نہیں مگر آسمان اس میں بارش برساتا ہے؛ اللہ اسے جہاں چاہتا ہے پھیر دیتا ہے۔” مطلب بن حنطب سے روایت ہے۔
+#10906
+E: “There is no believer but I am the nearest to him in this world and the Hereafter. Recite, if you wish: ‘The Prophet is nearer to the believers than their own selves.’ So any believer who dies and leaves wealth, let his male relatives (asabah) inherit it, whoever they are; and whoever leaves a debt or helpless dependants, let him come to me, for I am his protector.” From Abu Hurairah ~h.
+U: “کوئی مومن نہیں مگر میں دنیا اور آخرت میں اس کا سب سے زیادہ حق دار ہوں۔ اگر چاہو تو پڑھو: ‘نبی مومنوں پر ان کی اپنی جانوں سے زیادہ حق رکھتے ہیں’۔ پس جو مومن مر جائے اور مال چھوڑے تو اس کے عصبہ، وہ جو بھی ہوں، اس کے وارث ہوں؛ اور جو قرض یا بے سہارا اہل و عیال چھوڑے تو وہ میرے پاس آئے، کیونکہ میں اس کا مولیٰ ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The verse is al-Ahzab 33:6.
+#10907
+E: “There is no believer but he has two doors: a door from which his deeds go up and a door from which his provision comes down. When he dies, the two weep over him.” From Anas ~h.
+U: “کوئی مومن نہیں مگر اس کے دو دروازے ہیں: ایک دروازہ جس سے اس کا عمل چڑھتا ہے اور ایک دروازہ جس سے اس کا رزق اترتا ہے۔ جب وہ مر جاتا ہے تو وہ دونوں اس پر روتے ہیں۔” انس ~h سے روایت ہے۔
+#10908
+E: “No believer consoles his brother in an affliction but Allah clothes him with garments of honour on the Day of Resurrection.” From Amr ibn Hazm ~h.
+U: “کوئی مومن نہیں جو کسی مصیبت میں اپنے بھائی کی تعزیت کرے مگر اللہ قیامت کے دن اسے عزت کے جوڑوں میں سے پہنائے گا۔” عمرو بن حزم ~h سے روایت ہے۔
+#10909
+E: “No one is wounded in the way of Allah (and Allah knows best who is wounded in His way) but he will come on the Day of Resurrection with his wound as it was on the day when he was wounded: the colour is the colour of blood and the scent is the scent of musk.” From Abu Hurairah ~h.
+U: “کوئی زخمی نہیں جو اللہ کی راہ میں زخمی کیا جائے (اور اللہ خوب جانتا ہے کہ کون اس کی راہ میں زخمی کیا جاتا ہے) مگر وہ قیامت کے دن اس حال میں آئے گا کہ اس کا زخم ویسا ہی ہو گا جیسا زخمی ہونے کے دن تھا: رنگ خون کا رنگ ہو گا اور خوشبو مشک کی خوشبو۔” ابوہریرہ ~h سے روایت ہے۔
+#10910
+E: “No one in ihram stays in the sun for Allah through his day, saying the talbiyah until the sun sets, but it sets with his sins, and he goes back as his mother gave birth to him.” From Jabir ~h.
+U: “کوئی احرام والا نہیں جو اپنا دن اللہ کے لیے دھوپ میں گزارے، تلبیہ کہتا رہے یہاں تک کہ سورج ڈوب جائے، مگر وہ اس کے گناہوں کے ساتھ ڈوبتا ہے، تو وہ ایسا ہو جاتا ہے جیسے اسے اس کی ماں نے جنا تھا۔” جابر ~h سے روایت ہے۔
+#10911
+E: “No Muslim has two daughters who grow up and does good to them as long as they are with him but they bring him into Paradise.” From Ibn Abbas ~t.
+U: “کوئی مسلمان نہیں جس کی دو بیٹیاں بڑی ہو جائیں اور وہ ان کے ساتھ اچھا سلوک کرے جب تک وہ اس کے ساتھ رہیں مگر وہ دونوں اسے جنت میں داخل کر دیں گی۔” ابن عباس ~t سے روایت ہے۔
+#10912
+E: “No Muslim clothes a Muslim with a garment but he is in the keeping of Allah Most High as long as a rag of it is on him.” From Ibn Abbas ~t.
+U: “کوئی مسلمان نہیں جس نے کسی مسلمان کو کوئی کپڑا پہنایا مگر وہ اللہ تعالیٰ کی حفاظت میں ہوتا ہے جب تک اس (کپڑے) کا ایک ٹکڑا بھی اس پر رہے۔” ابن عباس ~t سے روایت ہے۔
+#10913
+E: “No Muslim takes to his bed reciting a surah of the Book of Allah but Allah puts an angel in charge of him who guards him, so that nothing that would hurt him comes near him until he wakes, whenever he wakes.” From Shaddad ibn Aws ~h.
+U: “کوئی مسلمان نہیں جو اپنے بستر پر جائے اور اللہ کی کتاب میں سے ایک سورت پڑھے مگر اللہ اس پر ایک فرشتہ مقرر کر دیتا ہے جو اس کی حفاظت کرتا ہے، تو کوئی تکلیف دینے والی چیز اس کے قریب نہیں آتی یہاں تک کہ وہ جاگے، جب بھی جاگے۔” شداد بن اوس ~h سے روایت ہے۔
+#10914
+E: “No Muslim goes to sleep remembering (Allah) and in a state of purity, then wakes in the night and asks Allah Most High for some good of this world and the Hereafter, but He gives it to him.” From Muadh ~h.
+U: “کوئی مسلمان نہیں جو ذکر کرتے ہوئے، پاکی کی حالت میں رات گزارے، پھر رات کو اس کی آنکھ کھلے اور وہ اللہ تعالیٰ سے دنیا اور آخرت کی کوئی بھلائی مانگے مگر وہ اسے وہ دے دیتا ہے۔” معاذ ~h سے روایت ہے۔
+#10915
+E: “No Muslim purifies himself, completing the purification that Allah has written upon him, and prays these five prayers but they are an expiation for what is between them.” From Uthman ~h.
+U: “کوئی مسلمان نہیں جو پاکی حاصل کرے اور وہ پاکی پوری کرے جو اللہ نے اس پر لکھی ہے، پھر یہ پانچ نمازیں پڑھے مگر وہ ان کے درمیان (کے گناہوں) کا کفارہ ہو جاتی ہیں۔” عثمان ~h سے روایت ہے۔
+#10916
+E: “No Muslim does wudu, does his wudu well, and then stands and prays two rakahs, turning to them with his heart and his face, but Paradise becomes certain for him.” From Uqbah ibn Amir ~h.
+U: “کوئی مسلمان نہیں جو وضو کرے اور اپنا وضو اچھی طرح کرے، پھر کھڑا ہو کر دو رکعت نماز پڑھے، اپنے دل اور اپنے چہرے سے ان کی طرف متوجہ ہو کر، مگر اس کے لیے جنت واجب ہو جاتی ہے۔” عقبہ بن عامر ~h سے روایت ہے۔
+#10917
+E: “No Muslim sows a crop or plants a plant, and a bird, a human being or an animal eats of it, but it is a charity for him.” From Anas ~h.
+U: “کوئی مسلمان نہیں جو کوئی کھیتی بوئے یا کوئی پودا لگائے، پھر اس میں سے کوئی پرندہ، یا انسان، یا جانور کھائے مگر یہ اس کے لیے صدقہ ہوتا ہے۔” انس ~h سے روایت ہے۔
+#10918
+E: “No Muslim is pricked by a thorn, or by what is more than it, but a rank is written for him by it and a sin is wiped away from him by it.” From Aishah ~e.
+U: “کوئی مسلمان نہیں جسے کانٹا یا اس سے بڑی کوئی چیز چبھے مگر اس کے بدلے اس کے لیے ایک درجہ لکھا جاتا ہے، اور اس کے بدلے اس کا ایک گناہ مٹا دیا جاتا ہے۔” عائشہ ~e سے روایت ہے۔
+#10919
+E: “No Muslim has three (people) bear witness for him but Paradise becomes certain for him.” It was said, “And two?” He said, “And two.” From Umar ~h.
+U: “کوئی مسلمان نہیں جس کے لیے تین (آدمی) گواہی دیں مگر اس کے لیے جنت واجب ہو جاتی ہے۔” کہا گیا: “اور دو؟” فرمایا: “اور دو بھی۔” عمر ~h سے روایت ہے۔
+N: Bearing witness to good about him seems to be meant.
+#10920
+E: “No Muslim has a hair turn grey in Islam but Allah writes a good deed for him by it and removes a sin from him by it.” From Ibn Amr ~t.
+U: “کوئی مسلمان نہیں جس کا اسلام میں ایک بال سفید ہو مگر اللہ اس کے بدلے اس کے لیے ایک نیکی لکھتا ہے اور اس کے بدلے اس کا ایک گناہ اتار دیتا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#10921
+E: “No Muslim is struck in his body but Allah Most High commands the guardian (angels): ‘Write for My servant, in every day and night, the good that he used to do, as long as he is held in My bond.’” From Ibn Amr ~t.
+U: “کوئی مسلمان نہیں جسے اس کے جسم میں تکلیف پہنچے مگر اللہ تعالیٰ نگران (فرشتوں) کو حکم دیتا ہے: میرے بندے کے لیے ہر دن اور رات میں وہ نیکی لکھو جو وہ کیا کرتا تھا، جب تک وہ میری بندش میں رکا ہوا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#10922
+E: “No Muslim has a community pray over him but their intercession for him is accepted.” From Maimunah ~e.
+U: “کوئی مسلمان نہیں جس پر ایک جماعت نماز (جنازہ) پڑھے مگر اس کے بارے میں ان کی شفاعت قبول کی جاتی ہے۔” میمونہ ~e سے روایت ہے۔
+#10923
+E: “No Muslim is struck by a hurt, a thorn or what is more than it, but Allah sheds his evil deeds for it as a tree sheds its leaves.” From Ibn Masud ~h.
+U: “کوئی مسلمان نہیں جسے کوئی تکلیف پہنچے، کانٹا یا اس سے بڑی کوئی چیز، مگر اللہ اس کے بدلے اس کی برائیاں اس طرح جھاڑ دیتا ہے جس طرح درخت اپنے پتے جھاڑتا ہے۔” ابن مسعود ~h سے روایت ہے۔
+#10924
+E: “No Muslim is struck by an affliction and says what Allah has commanded him, ‘We belong to Allah and to Him we return. O Allah, reward me in my affliction and give me something better than it in its place,’ but Allah rewards him in his affliction and gives him something better than it in its place.” From Umm Salamah ~e, and from Umm Salamah ~e, from Abu Salamah ~h.
+U: “کوئی مسلمان نہیں جسے کوئی مصیبت پہنچے اور وہ وہی کہے جس کا اللہ نے اسے حکم دیا: بے شک ہم اللہ ہی کے ہیں اور ہم اسی کی طرف لوٹنے والے ہیں۔ اے اللہ! مجھے میری مصیبت میں اجر دے اور مجھے اس کے بدلے اس سے بہتر عطا فرما، مگر اللہ اسے اس کی مصیبت میں اجر دیتا ہے اور اس کے بدلے اسے اس سے بہتر عطا کرتا ہے۔” ام سلمہ ~e سے، اور ام سلمہ ~e سے، وہ ابو سلمہ ~h سے، روایت ہے۔
+N: The first words are those of al-Baqarah 2:156.
+#10925
+E: “No Muslim is done a wrong and fights and is killed but he has been killed as a martyr.” From Ibn Amr ~t.
+U: “کوئی مسلمان نہیں جس پر کوئی ظلم کیا جائے، پھر وہ لڑے اور قتل کر دیا جائے مگر وہ شہید قتل ہوا۔” ابن عمرو ~t سے روایت ہے۔
+N: It is about one who defends himself; it is no call to take the law into one's own hands.
+#10926
+E: “No Muslim does a sin but the angel holds it back for three hours. If he asks forgiveness for his sin, (the angel) does not set it down against him, and he will not be punished on the Day of Resurrection.” From Umm Ismah.
+U: “کوئی مسلمان نہیں جو کوئی گناہ کرے مگر فرشتہ تین گھڑیاں اسے روکے رکھتا ہے۔ اگر وہ اپنے گناہ سے بخشش مانگ لے تو (فرشتہ) اسے اس پر قائم نہیں کرتا، اور قیامت کے دن اسے عذاب نہیں دیا جائے گا۔” ام عصمہ سے روایت ہے۔
+N: The Arabic is brief; holding back the writing of the sin seems to be meant.
+#10927
+E: “No Muslim visits a sick person whose term has not come and says seven times, ‘I ask Allah the Mighty, Lord of the mighty Throne, to heal you,’ but he is made well.” From Ibn Abbas ~t.
+U: “کوئی مسلمان نہیں جو کسی ایسے بیمار کی عیادت کرے جس کی موت کا وقت نہ آیا ہو اور سات بار کہے: میں عظمت والے اللہ سے، جو عرش عظیم کا رب ہے، سوال کرتا ہوں کہ وہ تجھے شفا دے، مگر اسے عافیت دے دی جاتی ہے۔” ابن عباس ~t سے روایت ہے۔
+#10928
+E: “No Muslim visits a (sick) Muslim in the morning but seventy thousand angels pray for him until the evening; and if he visits him in the evening, seventy thousand angels pray for him until the morning; and he has a harvest of fruit in Paradise.” From Ali ~h.
+U: “کوئی مسلمان نہیں جو صبح کو کسی (بیمار) مسلمان کی عیادت کرے مگر ستر ہزار فرشتے شام تک اس کے لیے دعا کرتے ہیں؛ اور اگر شام کو اس کی عیادت کرے تو ستر ہزار فرشتے صبح تک اس کے لیے دعا کرتے ہیں؛ اور اس کے لیے جنت میں چنے ہوئے پھل ہوں گے۔” علی ~h سے روایت ہے۔
+#10929
+E: “No Muslim plants a plant but what is eaten of it is a charity for him, what is stolen of it is a charity, what the beasts of prey eat is a charity for him, what the birds eat is a charity for him, and no one takes anything from it but it is a charity for him.” From Jabir ~h.
+U: “کوئی مسلمان نہیں جو کوئی پودا لگائے مگر اس میں سے جو کھایا جائے وہ اس کے لیے صدقہ ہے، جو اس میں سے چوری ہو جائے وہ صدقہ ہے، جو درندے کھائیں وہ اس کے لیے صدقہ ہے، جو پرندے کھائیں وہ اس کے لیے صدقہ ہے، اور جو کوئی بھی اس میں کمی کرے وہ اس کے لیے صدقہ ہے۔” جابر ~h سے روایت ہے۔
+#10930
+E: “No Muslim lends a Muslim a loan twice but it is like giving it once in charity.” From Ibn Masud ~h.
+U: “کوئی مسلمان نہیں جو کسی مسلمان کو دو بار قرض دے مگر وہ ایک بار اسے صدقہ کرنے کی طرح ہے۔” ابن مسعود ~h سے روایت ہے۔
+#10931
+E: “No Muslim says the talbiyah but whatever is on his right and on his left says the talbiyah, stones, trees or clods, until the earth ends here and here.” From Sahl ibn Sad ~h.
+U: “کوئی مسلمان نہیں جو تلبیہ کہے مگر اس کے دائیں اور بائیں جو پتھر، یا درخت، یا ڈھیلے ہوں وہ بھی تلبیہ کہتے ہیں، یہاں تک کہ زمین ادھر سے اور ادھر سے ختم ہو جائے۔” سہل بن سعد ~h سے روایت ہے۔
+#10932
+E: “No Muslim dies and three rows of Muslims pray over him but it makes (Paradise) certain (for him).” From Malik ibn Hubairah ~h.
+U: “کوئی مسلمان نہیں جو مر جائے، پھر مسلمانوں کی تین صفیں اس پر نماز پڑھیں مگر (اس کے لیے جنت) واجب ہو جاتی ہے۔” مالک بن ہبیرہ ~h سے روایت ہے۔
+#10933
+E: “No Muslim dies and forty men who associate nothing with Allah stand over his bier but their intercession for him is accepted.” From Ibn Abbas ~t.
+U: “کوئی مسلمان نہیں جو مر جائے، پھر اس کے جنازے پر چالیس آدمی کھڑے ہوں جو اللہ کے ساتھ کسی چیز کو شریک نہ کرتے ہوں مگر اس کے بارے میں ان کی شفاعت قبول کی جاتی ہے۔” ابن عباس ~t سے روایت ہے۔
+#10934
+E: “No Muslim loses three children, while they had not reached the age of sin, but they meet him at the eight gates of Paradise: by whichever of them he wishes, he enters.” From Utbah ibn Abd ~h.
+U: “کوئی مسلمان نہیں جس کے تین بچے مر جائیں جبکہ وہ گناہ کی عمر کو نہ پہنچے ہوں مگر وہ جنت کے آٹھوں دروازوں پر اس کا استقبال کریں گے: وہ جس سے چاہے داخل ہو جائے۔” عتبہ بن عبد ~h سے روایت ہے۔
+#10935
+E: “No Muslim dies on the day of Friday or the night of Friday but Allah Most High keeps him safe from the trial of the grave.” From Ibn Amr ~t.
+U: “کوئی مسلمان نہیں جو جمعہ کے دن یا جمعہ کی رات مرے مگر اللہ تعالیٰ اسے قبر کے فتنے سے بچا لیتا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#10936
+E: “No Muslim looks at a woman with the first glance and then lowers his eyes but Allah Most High makes for him an act of worship whose sweetness he finds in his heart.” From Abu Umamah ~h.
+U: “کوئی مسلمان نہیں جس کی کسی عورت پر پہلی نظر پڑے، پھر وہ اپنی نگاہ نیچی کر لے مگر اللہ تعالیٰ اس کے لیے ایک ایسی عبادت پیدا کر دیتا ہے جس کی مٹھاس وہ اپنے دل میں پاتا ہے۔” ابو امامہ ~h سے روایت ہے۔
+#10937
+E: “No Muslim spends a pair of every wealth of his in the way of Allah but the doorkeepers of Paradise come to meet him, each of them calling him to what is with him.” From Abu Dharr ~h.
+U: “کوئی مسلمان نہیں جو اپنے ہر مال میں سے ایک جوڑا اللہ کی راہ میں خرچ کرے مگر جنت کے دربان اس کا استقبال کریں گے، ان میں سے ہر ایک اسے اس کی طرف بلائے گا جو اس کے پاس ہے۔” ابو ذر ~h سے روایت ہے۔
+#10938
+E: “No two Muslims meet each other with their swords but the killer and the killed are in the Fire.” From Anas ~h.
+U: “کوئی دو مسلمان نہیں جو اپنی تلواروں کے ساتھ آمنے سامنے ہوں مگر قاتل اور مقتول (دونوں) آگ میں ہیں۔” انس ~h سے روایت ہے۔
+N: A strong warning. Do not judge particular people by it; compare 10925.
+#10939
+E: “No two Muslims lose three children who had not reached the age of sin but Allah admits both of them to Paradise by the bounty of His mercy to them.” From Anas ~h.
+U: “کوئی دو مسلمان (ماں باپ) نہیں جن کے تین بچے وفات پا جائیں جو گناہ کی عمر کو نہ پہنچے ہوں مگر اللہ ان (بچوں) پر اپنی رحمت کے فضل سے ان دونوں کو جنت میں داخل کرتا ہے۔” انس ~h سے روایت ہے۔
+#10940
+E: “No two Muslims meet and shake hands but they are forgiven before they part.” From al-Bara ~h.
+U: “کوئی دو مسلمان نہیں جو ملیں اور مصافحہ کریں مگر جدا ہونے سے پہلے ان دونوں کو بخش دیا جاتا ہے۔” براء ~h سے روایت ہے۔
+#10941
+E: “No two Muslims meet and one of them greets his companion with peace and takes his hand, taking his hand only for the sake of Allah, but they do not part until they are both forgiven.” From al-Bara ~h.
+U: “کوئی دو مسلمان نہیں جو ملیں، پھر ان میں سے ایک اپنے ساتھی کو سلام کرے اور اس کا ہاتھ پکڑے، صرف اللہ ہی کے لیے اس کا ہاتھ پکڑے، مگر وہ جدا نہیں ہوتے یہاں تک کہ ان دونوں کو بخش دیا جاتا ہے۔” براء ~h سے روایت ہے۔
+#10942
+E: “No two Muslims lose three of their children who had not reached the age of sin but they are both forgiven.” From Abu Dharr ~h.
+U: “کوئی دو مسلمان (ماں باپ) نہیں جن کے درمیان ان کے تین بچے مر جائیں جو گناہ کی عمر کو نہ پہنچے ہوں مگر ان دونوں کو بخش دیا جاتا ہے۔” ابو ذر ~h سے روایت ہے۔
+#10943
+E: “No two Muslims lose three children who had not reached the age of sin but Allah admits both of them to Paradise by the bounty of His mercy to them. It will be said to (the children), ‘Enter Paradise.’ They will say, ‘Not until our parents enter.’ So it will be said, ‘Enter Paradise, you and your parents.’” From Abu Hurairah ~h.
+U: “کوئی دو مسلمان (ماں باپ) نہیں جن کے تین بچے مر جائیں جو گناہ کی عمر کو نہ پہنچے ہوں مگر اللہ ان (بچوں) پر اپنی رحمت کے فضل سے ان دونوں کو جنت میں داخل کرتا ہے۔ ان (بچوں) سے کہا جائے گا: جنت میں داخل ہو جاؤ۔ وہ کہیں گے: جب تک ہمارے ماں باپ داخل نہ ہوں (ہم داخل نہیں ہوں گے)۔ تو کہا جائے گا: تم اور تمہارے ماں باپ جنت میں داخل ہو جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
+#10944
+E: “No two Muslims lose three children who had not reached the age of sin but Allah admits both of them to Paradise by the bounty of His mercy to them.” From Abu Dharr ~h.
+U: “کوئی دو مسلمان (ماں باپ) نہیں جن کے تین بچے مر جائیں جو گناہ کی عمر کو نہ پہنچے ہوں مگر اللہ ان (بچوں) پر اپنی رحمت کے فضل سے ان دونوں کو جنت میں داخل کرتا ہے۔” ابو ذر ~h سے روایت ہے۔
+N: In the word for “sin” (hinth) the print has a dot too many (khunth); it is translated as in 10942 and 10943.
+#10945
+E: “No one prays but there is an angel on his right and an angel on his left. If he completes the prayer, they go up with it; and if he does not complete it, they strike his face with it.” From Umar ~h.
+U: “کوئی نماز پڑھنے والا نہیں مگر ایک فرشتہ اس کے دائیں اور ایک فرشتہ اس کے بائیں ہوتا ہے۔ اگر وہ اسے پورا کرے تو دونوں اسے لے کر چڑھ جاتے ہیں، اور اگر اسے پورا نہ کرے تو دونوں اسے اس کے منہ پر مار دیتے ہیں۔” عمر ~h سے روایت ہے۔
+#10946
+E: “No affliction strikes the Muslim but Allah wipes away (sins) from him by it, even the thorn that pricks him.” From Aishah ~e.
+U: “مسلمان کو کوئی مصیبت نہیں پہنچتی مگر اللہ اس کے بدلے اس سے (گناہ) مٹا دیتا ہے، یہاں تک کہ وہ کانٹا بھی جو اسے چبھے۔” عائشہ ~e سے روایت ہے۔
+#10947
+E: “No one is wounded for the sake of Allah but he will come on the Day of Resurrection with his wound bleeding: the colour is the colour of blood and the scent is the scent of musk.” From Abu Hurairah ~h.
+U: “کوئی زخمی نہیں جو اللہ کی راہ میں زخمی کیا جائے مگر وہ قیامت کے دن اس حال میں آئے گا کہ اس کے زخم سے خون بہتا ہو گا: رنگ خون کا رنگ ہو گا اور خوشبو مشک کی خوشبو۔” ابوہریرہ ~h سے روایت ہے۔
+#10948
+E: “No child is born but on the natural way (fitrah); then his parents make him a Jew, or a Christian, or a Magian, as an animal gives birth to a whole animal: do you see any in it with a cut ear?” From Abu Hurairah ~h.
+U: “کوئی بچہ پیدا نہیں ہوتا مگر فطرت پر؛ پھر اس کے ماں باپ اسے یہودی، یا عیسائی، یا مجوسی بنا دیتے ہیں، جس طرح جانور پورے اعضا والا جانور جنتا ہے: کیا تم ان میں کوئی کان کٹا دیکھتے ہو؟” ابوہریرہ ~h سے روایت ہے۔
+#10949
+E: “No child is born but Shaytan pricks him, and he raises his voice crying from the prick of Shaytan, except the son of Maryam and his mother, peace be upon them.” From Abu Hurairah ~h.
+U: “کوئی بچہ پیدا نہیں ہوتا مگر شیطان اسے چوکا لگاتا ہے، تو وہ شیطان کے چوکے سے چیخ کر روتا ہے، سوائے ابن مریم اور ان کی والدہ علیہما السلام کے۔” ابوہریرہ ~h سے روایت ہے۔
+#10950
+E: “No dead person has a community of Muslims pray over him who reach a hundred and intercede for him but their intercession for him is accepted.” From Anas ~h and Aishah ~e.
+U: “کوئی میت نہیں جس پر مسلمانوں کی ایک جماعت نماز پڑھے جو سو تک پہنچ جائیں، پھر اس کی شفاعت کریں، مگر اس کے بارے میں ان کی شفاعت قبول کی جاتی ہے۔” انس ~h اور عائشہ ~e سے روایت ہے۔
+#10951
+E: “No dead person has a community of people pray over him but their intercession for him is accepted.” From Maimunah ~e.
+U: “کوئی میت نہیں جس پر لوگوں کی ایک جماعت نماز پڑھے مگر اس کے بارے میں ان کی شفاعت قبول کی جاتی ہے۔” میمونہ ~e سے روایت ہے۔
+#10952
+E: “No dead person dies and the one who weeps for them stands up and says, ‘O my mountain! O my support!’ or something like that, but two angels are put in charge of him who jab him: ‘Were you like this?’” From Abu Musa ~h.
+U: “کوئی میت نہیں جو مرے، پھر ان پر رونے والا کھڑا ہو کر کہے: ہائے میرے پہاڑ! ہائے میرے سہارے! یا اس جیسی بات، مگر اس (میت) پر دو فرشتے مقرر کر دیے جاتے ہیں جو اسے گھونسے مارتے ہیں (اور کہتے ہیں): کیا تو ایسا ہی تھا؟” ابو موسیٰ ~h سے روایت ہے۔
+N: It is about loud wailing with praise of the dead, not about tears. The text does not explain why the dead person is asked; ask a scholar.
+#10953
+E: “There is no prophet but he has warned his ummah of the one-eyed great liar. Listen: he is one-eyed, and your Lord is not one-eyed. It is written between his eyes.” From Anas ~h.
+U: “کوئی نبی نہیں مگر اس نے اپنی امت کو کانے، بہت جھوٹے سے ڈرایا۔ سنو! وہ کانا ہے، اور تمہارا رب کانا نہیں ہے۔ اس کی دونوں آنکھوں کے درمیان لکھا ہوا ہے۔” انس ~h سے روایت ہے۔
+N: The Dajjal is meant. The print stops before the word that is written, “disbeliever”; compare 10554.
+#10954
+E: “There is no prophet but he has two ministers of the people of heaven and two ministers of the people of the earth. As for my two ministers of the people of heaven, they are Jibril and Mikail, peace be upon them; and as for my two ministers of the people of the earth, they are Abu Bakr and Umar.” From Abu Said ~h.
+U: “کوئی نبی نہیں مگر اس کے دو وزیر آسمان والوں میں سے اور دو وزیر زمین والوں میں سے ہوتے ہیں۔ آسمان والوں میں سے میرے دو وزیر جبریل اور میکائیل علیہما السلام ہیں؛ اور زمین والوں میں سے میرے دو وزیر ابوبکر اور عمر ہیں۔” ابو سعید ~h سے روایت ہے۔
+#10955
+E: “No prophet was sent by Allah to an ummah before me but he had disciples from his ummah, and companions who held to his way and bound themselves to his command. Then after them came successors who say what they do not do and do what they are not commanded. Whoever strives against them with his hand is a believer, whoever strives against them with his tongue is a believer, and whoever strives against them with his heart is a believer; and beyond that there is not a mustard seed of faith.” From Ibn Masud ~h.
+U: “مجھ سے پہلے اللہ نے کسی امت میں کوئی نبی نہیں بھیجا مگر اس کی امت میں سے اس کے حواری اور ساتھی ہوتے تھے جو اس کی سنت کو لیتے اور اس کے حکم کے پابند رہتے۔ پھر ان کے بعد ایسے جانشین آتے ہیں جو وہ کہتے ہیں جو کرتے نہیں، اور وہ کرتے ہیں جس کا انہیں حکم نہیں دیا جاتا۔ تو جو اپنے ہاتھ سے ان کے خلاف جہاد کرے وہ مومن ہے، جو اپنی زبان سے ان کے خلاف جہاد کرے وہ مومن ہے، اور جو اپنے دل سے ان کے خلاف جہاد کرے وہ مومن ہے؛ اس کے آگے رائی کے دانے برابر بھی ایمان نہیں۔” ابن مسعود ~h سے روایت ہے۔
+N: This is no call for anyone to use force on his own; ask a scholar.
+#10956
+E: “No prophet falls ill but he is given the choice between this world and the Hereafter.” From Aishah ~e.
+U: “کوئی نبی بیمار نہیں ہوتا مگر اسے دنیا اور آخرت کے درمیان اختیار دیا جاتا ہے۔” عائشہ ~e سے روایت ہے۔
+N: The last illness before death seems to be meant.
+#10957
+E: “No prophet dies and stays in his grave but forty mornings.” From Anas ~h.
+U: “کوئی نبی نہیں جو فوت ہو اور اپنی قبر میں چالیس صبحوں سے زیادہ ٹھہرے۔” انس ~h سے روایت ہے۔
+N: See the grading.
+#10958
+E: “No soul dies that has good with Allah and would be glad to come back to this world, even if it were to have this world and what is in it, except the martyr; for he wishes to come back to this world and be killed another time, because of what he sees of the excellence of martyrdom.” From Anas ~h.
+U: “کوئی جان نہیں جو مرے اور اللہ کے پاس اس کے لیے بھلائی ہو کہ اسے دنیا میں لوٹنا خوش کرے، اگرچہ دنیا اور جو کچھ اس میں ہے وہ اس کا ہو، سوائے شہید کے؛ کیونکہ وہ تمنا کرتا ہے کہ دنیا میں لوٹے اور ایک بار اور قتل کیا جائے، اس وجہ سے کہ وہ شہادت کی فضیلت دیکھتا ہے۔” انس ~h سے روایت ہے۔
+#10959
+E: “No soul dies bearing witness that there is no god but Allah and that I am the Messenger of Allah ﷺ, that coming from a heart that is certain, but Allah forgives it.” From Muadh ~h.
+U: “کوئی جان نہیں جو اس حال میں مرے کہ وہ گواہی دیتی ہو کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ میں اللہ کا رسول ﷺ ہوں، اور یہ (گواہی) یقین والے دل کی طرف لوٹتی ہو، مگر اللہ اسے بخش دیتا ہے۔” معاذ ~h سے روایت ہے۔
+#10960
+E: “There is no soul born but Allah has written its place in Paradise and the Fire, and it has been written as wretched or happy.” It was said, “Then shall we not rely (on that)?” He said, “No. Work, and do not rely, for everyone is made ready for what he was created for. As for the people of happiness, the work of the people of happiness is made easy for them; and as for the people of wretchedness, the work of the people of wretchedness is made easy for them.” From Ali ~h.
+U: “کوئی پیدا ہونے والی جان نہیں مگر اللہ نے جنت اور آگ میں اس کی جگہ لکھ دی ہے، اور یہ لکھ دیا گیا ہے کہ وہ بدبخت ہے یا نیک بخت۔” کہا گیا: “تو کیا ہم (اسی پر) بھروسا نہ کر لیں؟” فرمایا: “نہیں، عمل کرو اور بھروسا نہ کرو، کیونکہ ہر ایک کے لیے وہ آسان کیا گیا ہے جس کے لیے وہ پیدا کیا گیا۔ نیک بختی والوں کے لیے نیک بختی والوں کا عمل آسان کیا جاتا ہے، اور بدبختی والوں کے لیے بدبختی والوں کا عمل آسان کیا جاتا ہے۔” علی ~h سے روایت ہے۔
+#10961
+E: “There is no soul born today upon which a hundred years will come while it is alive on that day.” From Jabir ~h.
+U: “آج کوئی پیدا شدہ جان ایسی نہیں جس پر سو سال آئیں اور وہ اس دن زندہ ہو۔” جابر ~h سے روایت ہے۔
+N: Those who were alive on the day when it was said seem to be meant.
+#10962
+E: “There is no day on which the servants wake but a caller calls out: Glorify the King, the Most Holy!” From al-Zubair ~h.
+U: “کوئی دن نہیں جس کی صبح بندوں پر آئے مگر ایک پکارنے والا پکارتا ہے: اس بادشاہ، نہایت پاکیزہ کی تسبیح کرو!” زبیر ~h سے روایت ہے۔
+#10963
+E: “There is no day on which the servants wake but two angels come down. One of them says, ‘O Allah, give the one who spends something in its place,’ and the other says, ‘O Allah, give the one who withholds ruin.’” From Abu Hurairah ~h.
+U: “کوئی دن نہیں جس میں بندے صبح کریں مگر دو فرشتے اترتے ہیں۔ ان میں سے ایک کہتا ہے: اے اللہ! خرچ کرنے والے کو بدلہ دے، اور دوسرا کہتا ہے: اے اللہ! روکنے والے کو تلف (نقصان) دے۔” ابوہریرہ ~h سے روایت ہے۔
+#10964
+E: “There is no day on which Allah frees more servants, male or female, from the Fire than the day of Arafah. He draws near, then He boasts of them to the angels and says, ‘What do these want?’” From Aishah ~e.
+U: “کوئی دن ایسا نہیں جس میں اللہ عرفہ کے دن سے زیادہ بندوں اور بندیوں کو آگ سے آزاد کرتا ہو۔ اور وہ قریب ہوتا ہے، پھر ان پر فرشتوں کے سامنے فخر کرتا ہے اور فرماتا ہے: یہ لوگ کیا چاہتے ہیں؟” عائشہ ~e سے روایت ہے۔
+#10965
+E: “There is no day but weights of the blessings of Paradise are shared out in it into the Euphrates.” From Ibn Masud ~h.
+U: “کوئی دن نہیں مگر اس میں جنت کی برکتوں کے کئی مثقال (دریائے) فرات میں تقسیم کیے جاتے ہیں۔” ابن مسعود ~h سے روایت ہے۔
+N: The word is mithqals, small weights.
+#10966
+E: “There is none of you but Allah will speak to him on the Day of Resurrection with no interpreter between him and Him. He will look to his right and see only what he sent ahead; he will look to his left and see (only) what he sent ahead; and he will look before him and see only the Fire in front of his face. So guard yourselves from the Fire, even with half a date, even with a good word.” From Adi ibn Hatim ~h.
+U: “تم میں سے کوئی نہیں مگر قیامت کے دن اللہ اس سے کلام کرے گا، اس کے اور اس (اللہ) کے درمیان کوئی ترجمان نہ ہو گا۔ وہ اپنے دائیں دیکھے گا تو اسے صرف وہی نظر آئے گا جو اس نے آگے بھیجا؛ اور اپنے بائیں دیکھے گا تو اسے (صرف) وہی نظر آئے گا جو اس نے آگے بھیجا؛ اور اپنے سامنے دیکھے گا تو اسے اپنے چہرے کے سامنے صرف آگ نظر آئے گی۔ پس آگ سے بچو، خواہ کھجور کے ایک ٹکڑے سے، خواہ ایک اچھی بات سے۔” عدی بن حاتم ~h سے روایت ہے۔
+N: In the second part, about the left, the word “only” (illa) seems to be missing in the print: it reads “and does not see what he sent ahead”.
+#10967
+E: “There is none of you but he has two dwellings: a dwelling in Paradise and a dwelling in the Fire. When he dies and enters the Fire, the people of Paradise inherit his dwelling. That is His saying: ‘They are the inheritors.’” From Abu Hurairah ~h.
+U: “تم میں سے کوئی نہیں مگر اس کے دو ٹھکانے ہیں: ایک ٹھکانا جنت میں اور ایک ٹھکانا آگ میں۔ جب وہ مر کر آگ میں داخل ہوتا ہے تو جنت والے اس کے ٹھکانے کے وارث ہو جاتے ہیں۔ یہی اس (اللہ) کا فرمان ہے: ‘وہی وارث ہیں’۔” ابوہریرہ ~h سے روایت ہے۔
+N: The words are from al-Muminun 23:10.
+#10968
+E: “There is none of you but his companion from the jinn and his companion from the angels have been put in charge of him.” They said, “And you too?” He said, “And I too, except that Allah helped me against him, so he submitted (aslama) and tells me only to do good.” From Ibn Masud ~h.
+U: “تم میں سے کوئی نہیں مگر اس پر جنوں میں سے اس کا ساتھی اور فرشتوں میں سے اس کا ساتھی مقرر کیا گیا ہے۔” انہوں نے کہا: “اور آپ پر بھی؟” فرمایا: “اور مجھ پر بھی، مگر اللہ نے اس کے خلاف میری مدد کی تو وہ مطیع ہو گیا، پس وہ مجھے صرف بھلائی ہی کا کہتا ہے۔” ابن مسعود ~h سے روایت ہے۔
+N: The word can mean “he accepted Islam” or “he submitted”; without vowel marks it can also be read “so I am safe (from him)”.
+#10969
+E: “There is none of you but there is a devil with him.” They said, “And you, O Messenger of Allah ﷺ?” He said, “And I, except that Allah helped me against him, so he submitted (aslama).” From Aishah ~e.
+U: “تم میں سے کوئی نہیں مگر اس کے ساتھ ایک شیطان ہے۔” انہوں نے کہا: “اور آپ، اے اللہ کے رسول ﷺ؟” فرمایا: “اور میں بھی، مگر اللہ نے اس کے خلاف میری مدد کی تو وہ مطیع ہو گیا۔” عائشہ ~e سے روایت ہے۔
+N: The word can mean “he accepted Islam” or “he submitted”; without vowel marks it can also be read “so I am safe (from him)”.
+#10970
+E: “None of you does wudu, does the wudu well, and then stands and prays two rakahs, turning to them with his heart and his face, but Paradise becomes certain for him and he is forgiven.” From Uqbah ibn Amir ~h.
+U: “تم میں سے کوئی نہیں جو وضو کرے اور اچھی طرح وضو کرے، پھر کھڑا ہو کر دو رکعتیں پڑھے، اپنے دل اور اپنے چہرے سے ان کی طرف متوجہ ہو کر، مگر اس کے لیے جنت واجب ہو جاتی ہے اور اسے بخش دیا جاتا ہے۔” عقبہ بن عامر ~h سے روایت ہے۔
+#10971
+E: “None of you does wudu, doing the wudu fully, and then says when he finishes his wudu, ‘I bear witness that there is no god but Allah alone, with no partner, and that Muhammad is His servant and His messenger,’ but the eight gates of Paradise are opened for him: he enters by whichever of them he wishes.” From Umar ~h.
+U: “تم میں سے کوئی نہیں جو وضو کرے اور پورا وضو کرے، پھر اپنے وضو سے فارغ ہو کر کہے: میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور یہ کہ محمد اس کے بندے اور اس کے رسول ہیں، مگر اس کے لیے جنت کے آٹھوں دروازے کھول دیے جاتے ہیں: وہ جس سے چاہے داخل ہو۔” عمر ~h سے روایت ہے۔
+#10972
+E: “No man among you brings his water for wudu near, rinses his mouth and spits out, draws water into his nose and blows it out, but the sins of his face, his mouth and his nostrils flow away. Then when he washes his face as Allah has commanded him, the sins of his face flow away from the ends of his beard with the water. Then he washes his hands up to the elbows, and the sins of his hands flow away from the ends of his fingers with the water. Then he wipes his head as Allah has commanded him, and the sins of his head flow away from the ends of his hair with the water. Then he washes his feet up to the ankles as Allah has commanded him, and the sins of his feet flow away from the ends of his toes with the water. Then if he stands and prays, and praises Allah, extols Him and glorifies Him with what He is worthy of, and empties his heart for Allah, he goes away from his sin as he was on the day when his mother gave birth to him.” From Amr ibn Abasah ~h.
+U: “تم میں سے کوئی آدمی نہیں جو اپنے وضو کا پانی قریب کرے، پھر کلی کرے اور تھوکے، اور ناک میں پانی چڑھائے اور جھاڑے مگر اس کے چہرے، اس کے منہ اور اس کے نتھنوں کے گناہ بہہ جاتے ہیں۔ پھر جب وہ اپنا چہرہ دھوتا ہے جس طرح اللہ نے اسے حکم دیا تو اس کے چہرے کے گناہ پانی کے ساتھ اس کی داڑھی کے کناروں سے بہہ جاتے ہیں۔ پھر وہ اپنے دونوں ہاتھ کہنیوں تک دھوتا ہے تو اس کے ہاتھوں کے گناہ پانی کے ساتھ اس کی انگلیوں کے پوروں سے بہہ جاتے ہیں۔ پھر وہ اپنے سر کا مسح کرتا ہے جس طرح اللہ نے اسے حکم دیا تو اس کے سر کے گناہ پانی کے ساتھ اس کے بالوں کے کناروں سے بہہ جاتے ہیں۔ پھر وہ اپنے دونوں پاؤں ٹخنوں تک دھوتا ہے جس طرح اللہ نے اسے حکم دیا تو اس کے پاؤں کے گناہ پانی کے ساتھ اس کی انگلیوں کے پوروں سے بہہ جاتے ہیں۔ پھر اگر وہ کھڑا ہو کر نماز پڑھے، اللہ کی حمد کرے، اس کی ثنا کرے اور اس کی ایسی بزرگی بیان کرے جس کا وہ اہل ہے، اور اپنا دل اللہ کے لیے فارغ کر لے تو وہ اپنے گناہ سے اس طرح لوٹتا ہے جیسے اس دن تھا جب اس کی ماں نے اسے جنا۔” عمرو بن عبسہ ~h سے روایت ہے۔
+#10973
+E: “There is no woman among you who sends three of her children ahead of her but they are a screen for her from the Fire.” A woman said, “And two?” He said, “And two.” From Abu Said ~h.
+U: “تم میں سے کوئی عورت نہیں جو اپنے تین بچے اپنے آگے بھیج دے مگر وہ اس کے لیے آگ سے پردہ ہوں گے۔” ایک عورت نے کہا: “اور دو؟” فرمایا: “اور دو بھی۔” ابو سعید ~h سے روایت ہے۔
+N: “Sends ahead” means that they die before her.
+#10974
+E: “What kept you, O Ubayy, from answering me when I called you? Do you not find in what Allah revealed to me: ‘Answer Allah and the Messenger when he calls you to what gives you life’?” From Abu Hurairah ~h.
+U: “اے ابی! جب میں نے تمہیں بلایا تو تمہیں مجھے جواب دینے سے کس چیز نے روکا؟ کیا تم اس میں جو اللہ نے میری طرف وحی کی یہ نہیں پاتے: ‘اللہ اور رسول کی پکار کا جواب دو جب وہ تمہیں اس چیز کی طرف بلائیں جو تمہیں زندگی دیتی ہے’؟” ابوہریرہ ~h سے روایت ہے۔
+N: The verse is al-Anfal 8:24.
+#10975
+E: “No father has given his child a gift better than good manners.” From Amr ibn Said ibn al-Asi.
+U: “کسی باپ نے اپنی اولاد کو اچھے ادب سے افضل کوئی عطیہ نہیں دیا۔” عمرو بن سعید بن عاصی سے روایت ہے۔
+#10976
+E: “No wealth has ever benefited me as the wealth of Abu Bakr has benefited me.” From Abu Hurairah ~h.
+U: “مجھے کبھی کسی مال نے اتنا فائدہ نہیں دیا جتنا ابوبکر کے مال نے مجھے فائدہ دیا۔” ابوہریرہ ~h سے روایت ہے۔
+#10977
+E: “Charity does not lessen any wealth; Allah does not increase a servant by pardoning but in might; and no one humbles himself for Allah but Allah raises him.” From Abu Hurairah ~h.
+U: “صدقہ کسی مال کو کم نہیں کرتا؛ اور معاف کرنے سے اللہ بندے کی عزت ہی بڑھاتا ہے؛ اور کوئی اللہ کے لیے عاجزی نہیں کرتا مگر اللہ اسے بلند کر دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#10978
+E: “What I have forbidden you, keep away from it; and what I have commanded you, do of it what you are able. Those who were before you were destroyed only by their many questions and their differing with their prophets.” From Abu Hurairah ~h.
+U: “جس سے میں نے تمہیں روکا اس سے بچو، اور جس کا میں نے تمہیں حکم دیا اس میں سے جتنا تم سے ہو سکے کرو۔ تم سے پہلے لوگوں کو تو ان کے سوالوں کی کثرت اور اپنے نبیوں سے ان کے اختلاف ہی نے ہلاک کیا۔” ابوہریرہ ~h سے روایت ہے۔
+#10979
+E: “I did not set the qiblah of this mosque of mine until what is between me and the Kabah was opened up for me.” From Ibn Shihab, without naming a Companion (mursal).
+U: “میں نے اپنی اس مسجد کا قبلہ مقرر نہیں کیا یہاں تک کہ میرے اور کعبہ کے درمیان جو کچھ ہے وہ میرے لیے کھول دیا گیا۔” ابن شہاب سے مرسل روایت ہے۔
+#10980
+E: “No boy is born into a household but there comes to be among them a might that was not there.” From Ibn Umar ~t.
+U: “کسی گھر والوں میں کوئی لڑکا پیدا نہیں ہوتا مگر ان میں ایسی عزت آ جاتی ہے جو (پہلے) نہ تھی۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading. It is no ground for thinking less of daughters; compare 10831.
+#10981
+E: “What is this, O owner of the food? Why did you not put it on top of the food so that the people see it? Whoever cheats is not of me.” From Abu Hurairah ~h.
+U: “اے غلے والے! یہ کیا ہے؟ تم نے اسے غلے کے اوپر کیوں نہ رکھا تاکہ لوگ اسے دیکھ لیں؟ جس نے دھوکا دیا وہ مجھ سے نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The text does not say what “this” is; some fault hidden under the food seems to be meant. “Not of me” is a strong warning; do not judge by it that a person is not a Muslim.
+#10982
+E: “What is this? Throw it away, and hold to this and the like of it, and to spears of cane; for it is by them that Allah supports you in the religion and establishes you in the lands.” From Ali ~h.
+U: “یہ کیا ہے؟ اسے پھینک دو، اور اسے اور اس جیسی چیزوں کو اور بانس کے نیزوں کو لازم پکڑو؛ کیونکہ اللہ انہی کے ذریعے دین میں تمہاری مدد کرتا ہے اور تمہیں ملکوں میں جماتا ہے۔” علی ~h سے روایت ہے۔
+N: The text does not say what the two things are; two kinds of weapon seem to be meant.
+#10983
+E: “The one who raises his head in his prayer before the imam is not safe from Allah changing his form into the form of a donkey.” From Abu Hurairah ~h.
+U: “جو اپنی نماز میں امام سے پہلے اپنا سر اٹھاتا ہے وہ اس سے بے خوف نہیں کہ اللہ اس کی صورت گدھے کی صورت میں بدل دے۔” ابوہریرہ ~h سے روایت ہے۔
+#10984
+E: “The martyr feels of the touch of being killed only what one of you feels of the touch of a pinch.” From Abu Hurairah ~h.
+U: “شہید قتل ہونے کی تکلیف صرف اتنی محسوس کرتا ہے جتنی تم میں سے کوئی چٹکی کی تکلیف محسوس کرتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#10985
+E: “It is not lawful for a believer to look hard at his brother with a look that hurts him.” From Hamzah ibn Ubaid, without naming a Companion (mursal).
+U: “کسی مومن کے لیے حلال نہیں کہ وہ اپنے بھائی کی طرف ایسی سخت نظر سے دیکھے جو اسے تکلیف دے۔” حمزہ بن عبید سے مرسل روایت ہے۔
+#10986
+E: “A man does not bring out any charity until he pulls it free from the jaws of seventy devils.” From Buraidah ~h.
+U: “کوئی آدمی صدقے کی کوئی چیز نہیں نکالتا یہاں تک کہ اسے ستر شیطانوں کے جبڑوں سے چھڑا لے۔” بریدہ ~h سے روایت ہے۔
+#10987
+E: “Trial does not cease with the believing man and the believing woman, in their own self, their children and their wealth, until they meet Allah with no sin on them.” From Abu Hurairah ~h.
+U: “مومن مرد اور مومن عورت پر ان کی جان، ان کی اولاد اور ان کے مال میں آزمائش آتی رہتی ہے، یہاں تک کہ وہ اللہ سے اس حال میں ملتے ہیں کہ ان پر کوئی گناہ نہیں ہوتا۔” ابوہریرہ ~h سے روایت ہے۔
+#10988
+E: “A man keeps on begging from people until he comes on the Day of Resurrection with not a shred of flesh on his face.” From Abu Hurairah ~h.
+U: “آدمی لوگوں سے مانگتا رہتا ہے یہاں تک کہ وہ قیامت کے دن اس حال میں آئے گا کہ اس کے چہرے پر گوشت کا ایک ٹکڑا بھی نہ ہو گا۔” ابوہریرہ ~h سے روایت ہے۔
+#10989
+E: “It would not please me to have Uhud as gold and a third (night) come upon me while I still have a dinar of it with me, except a dinar that I set aside for a debt that I owe.” From Abu Hurairah ~h.
+U: “مجھے یہ خوش نہیں کرتا کہ میرے پاس احد (کے برابر) سونا ہو، مجھ پر تیسری (رات) آ جائے اور اس میں سے ایک دینار بھی میرے پاس ہو، سوائے اس دینار کے جسے میں اپنے اوپر کے کسی قرض کے لیے رکھ چھوڑوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: Uhud is the mountain near al-Madinah.
+#10990
+E: “No weariness, illness, worry, sorrow, hurt or grief strikes the Muslim, not even the thorn that pricks him, but Allah wipes away some of his sins by it.” From Abu Said and Abu Hurairah ~t together.
+U: “مسلمان کو کوئی تھکن، کوئی بیماری، کوئی فکر، کوئی غم، کوئی تکلیف اور کوئی رنج نہیں پہنچتا، یہاں تک کہ وہ کانٹا بھی جو اسے چبھے، مگر اللہ اس کے بدلے اس کے کچھ گناہ مٹا دیتا ہے۔” ابو سعید اور ابوہریرہ ~t دونوں سے روایت ہے۔
+#10991
+E: “Whatever good I have, I shall not store it away from you. Whoever keeps himself from asking, Allah keeps him from it; whoever does without, Allah makes him free of need; and whoever makes himself patient, Allah gives him patience. No one has been given a gift better and wider than patience.” From Abu Said ~h.
+U: “میرے پاس جو بھی مال ہو گا میں اسے تم سے بچا کر ہرگز جمع نہیں رکھوں گا۔ اور جو مانگنے سے بچے اللہ اسے بچا لیتا ہے؛ جو بے نیازی اختیار کرے اللہ اسے بے نیاز کر دیتا ہے؛ اور جو صبر کی کوشش کرے اللہ اسے صبر دے دیتا ہے۔ اور کسی کو صبر سے بہتر اور زیادہ کشادہ کوئی عطیہ نہیں دیا گیا۔” ابو سعید ~h سے روایت ہے۔
+#10992
+E: “What keeps you from listening to what I enjoin on you: that you say when you wake in the morning and when evening comes, ‘O Living One, O Sustainer, by Your mercy I seek help. Set right for me my affairs, all of them, and do not leave me to myself for the blink of an eye’?” From Anas ~h.
+U: “(اے عورت!) تمہیں اس بات کے سننے سے کیا چیز روکتی ہے جس کی میں تمہیں وصیت کرتا ہوں: کہ تم صبح کو اور شام کو کہو: اے زندہ، اے قائم رکھنے والے! میں تیری رحمت کے ذریعے فریاد کرتی ہوں۔ میرے سارے کام درست کر دے، اور مجھے پلک جھپکنے جتنی دیر بھی میرے اپنے سپرد نہ کر۔” انس ~h سے روایت ہے۔
+N: It is said to a woman, whom the text does not name.
+#10993
+E: “It is not fitting for any prophet to say, ‘I am better than Yunus ibn Matta, peace be upon him.’” From Abdullah ibn Jafar ~t.
+U: “کسی نبی کے لیے مناسب نہیں کہ وہ کہے: میں یونس بن متیٰ علیہ السلام سے بہتر ہوں۔” عبداللہ بن جعفر ~t سے روایت ہے۔
+#10994
+E: “Ibn Jamil has nothing to resent but that he was poor and Allah made him rich. As for Khalid, you are wronging Khalid, for he has given his coats of mail and his equipment for good in the way of Allah. As for al-Abbas, it is upon me, and the like of it with it. O Umar, do you not know that a man’s paternal uncle is the twin (branch) of his father?” From Abu Hurairah ~h.
+U: “ابن جمیل کو صرف یہی بات بری لگتی ہے کہ وہ فقیر تھا تو اللہ نے اسے مال دار کر دیا۔ اور خالد، تو تم خالد پر ظلم کرتے ہو، اس نے تو اپنی زرہیں اور اپنا سامان اللہ کی راہ میں وقف کر رکھا ہے۔ اور عباس، تو وہ مجھ پر ہے اور اس کے ساتھ اتنا ہی اور۔ اے عمر! کیا تمہیں معلوم نہیں کہ آدمی کا چچا اس کے باپ کی جڑواں (شاخ) ہے؟” ابوہریرہ ~h سے روایت ہے۔
+N: It seems to be about the zakah that these three were asked for; “it is upon me” is the zakah of al-Abbas.
+#10995
+E: “(It is) the wealth of Allah: part of it has stolen part of it.” From Ibn Abbas ~t.
+U: “(یہ) اللہ کا مال ہے: اس کے ایک حصے نے دوسرے حصے کو چرا لیا۔” ابن عباس ~t سے روایت ہے۔
+N: The text does not say what happened; a slave who belonged to the public wealth and stole from it seems to be meant.
+#10996
+E: “The one who withholds hadith from those who are worthy of it is like the one who tells it to those who are not worthy of it.” From Ibn Masud ~h.
+U: “حدیث کو اس کے اہل لوگوں سے روکنے والا اس کی طرح ہے جو اسے نااہل لوگوں سے بیان کرے۔” ابن مسعود ~h سے روایت ہے۔
+#10997
+E: “The one who withholds zakah will be in the Fire on the Day of Resurrection.” From Anas ~h.
+U: “زکوٰۃ روکنے والا قیامت کے دن آگ میں ہو گا۔” انس ~h سے روایت ہے۔
+#10998
+E: “Give her a gift, for there must be a gift, even if it is half a sa of dates.” From Jabir ~h.
+U: “اسے کچھ سامان دو، کیونکہ سامان دینا ضروری ہے، خواہ کھجور کا آدھا صاع ہو۔” جابر ~h سے روایت ہے۔
+N: The gift that a husband gives to the wife whom he divorces (mutah, al-Baqarah 2:236) seems to be meant. The sa is an old measure.
+#10999
+E: “Give her a gift, even if it is a sa.” From Jabir ~h.
+U: “اسے کچھ سامان دو، خواہ ایک صاع ہو۔” جابر ~h سے روایت ہے۔
+N: See the note to 10998.
+#11000
+E: “The likeness of the son of Adam is that there are ninety-nine deaths at his side: if the deaths miss him, he falls into old age until he dies.” From Abdullah ibn al-Shikhkhir ~h.
+U: “ابن آدم کی مثال یہ ہے کہ اس کے پہلو میں ننانوے موتیں ہیں: اگر وہ موتیں اس سے چوک جائیں تو وہ بڑھاپے میں جا پڑتا ہے یہاں تک کہ مر جاتا ہے۔” عبداللہ بن شخیر ~h سے روایت ہے۔
+#11001
+E: “The likeness of my Companions is the likeness of salt in food: food is not good without salt.” From Anas ~h.
+U: “میرے صحابہ کی مثال کھانے میں نمک کی مثال ہے: کھانا نمک کے بغیر درست نہیں ہوتا۔” انس ~h سے روایت ہے۔
+#11002
+E: “The likeness of faith is the likeness of a shirt: at one time you put it on and at another you take it off.” From the father of Madan.
+U: “ایمان کی مثال قمیص کی مثال ہے: کبھی تم اسے پہنتے ہو اور کبھی اسے اتار دیتے ہو۔” معدان کے والد سے روایت ہے۔
+#11003
+E: “The likeness of the miser and the one who gives charity is that of two men wearing two coats of iron from their breasts to their collarbones. As for the one who spends, he spends nothing but it grows wide over his skin until it hides his fingertips and wipes out his footprints. As for the miser, he does not want to spend anything but every ring sticks in its place: he tries to widen it and it does not widen.” From Abu Hurairah ~h.
+U: “بخیل اور صدقہ دینے والے کی مثال ان دو آدمیوں جیسی ہے جن پر ان کی چھاتیوں سے ان کی ہنسلیوں تک لوہے کے دو جبے ہوں۔ خرچ کرنے والا تو جو بھی خرچ کرتا ہے وہ (جبہ) اس کی کھال پر کشادہ ہوتا جاتا ہے یہاں تک کہ اس کی انگلیوں کے پوروں کو چھپا لیتا ہے اور اس کے قدموں کے نشان مٹا دیتا ہے۔ اور بخیل جب بھی کچھ خرچ کرنا چاہتا ہے ہر کڑی اپنی جگہ چمٹ جاتی ہے: وہ اسے کشادہ کرتا ہے مگر وہ کشادہ نہیں ہوتی۔” ابوہریرہ ~h سے روایت ہے۔
+#11004
+E: “The likeness of the house in which Allah is remembered and the house in which Allah is not remembered is the likeness of the living and the dead.” From Abu Musa ~h.
+U: “جس گھر میں اللہ کا ذکر کیا جاتا ہے اور جس گھر میں اللہ کا ذکر نہیں کیا جاتا ان کی مثال زندہ اور مردہ کی مثال ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+#11005
+E: “The likeness of the righteous companion is that of the perfume seller: if he does not give you of his perfume, some of its scent reaches you.” From Anas ~h.
+U: “نیک ہم نشین کی مثال عطر والے جیسی ہے: اگر وہ تمہیں اپنے عطر میں سے نہ دے تو اس کی خوشبو تمہیں پہنچ جائے گی۔” انس ~h سے روایت ہے۔
+#11006
+E: “The likeness of the righteous companion and the evil companion is that of the owner of musk and the bellows of the blacksmith. You do not go without something from the owner of musk: either you buy it or you find its scent. And the bellows of the blacksmith burns your house or your garment, or you find a foul smell from it.” From Abu Musa ~h.
+U: “نیک ہم نشین اور برے ہم نشین کی مثال مشک والے اور لوہار کی بھٹی جیسی ہے۔ مشک والے سے تم محروم نہیں رہتے: یا تو تم اسے خرید لو گے یا اس کی خوشبو پاؤ گے۔ اور لوہار کی بھٹی تمہارا گھر یا تمہارا کپڑا جلا دے گی، یا تم اس سے بدبو پاؤ گے۔” ابو موسیٰ ~h سے روایت ہے۔
+#11007
+E: “The likeness of the woman who trails along in finery among those who are not her family is that of the darkness of the Day of Resurrection: she has no light.” From Maimunah bint Sad ~e.
+U: “اپنے گھر والوں کے سوا دوسروں میں زینت کے ساتھ اترا کر چلنے والی عورت کی مثال قیامت کے دن کی تاریکی جیسی ہے: اس کے لیے کوئی نور نہیں۔” میمونہ بنت سعد ~e سے روایت ہے۔
+#11008
+E: “The likeness of the five prayers is that of a flowing, sweet river at the door of one of you, in which he washes himself five times every day: what does that leave of dirt?” From Jabir ~h.
+U: “پانچ نمازوں کی مثال ایک بہتی، میٹھی نہر جیسی ہے جو تم میں سے کسی کے دروازے پر ہو، جس میں وہ ہر روز پانچ بار نہائے: تو یہ کون سا میل باقی چھوڑے گی؟” جابر ~h سے روایت ہے۔
+#11009
+E: “The likeness of the scholar who teaches people good and forgets himself is that of the lamp, which gives light to people and burns itself.” From Jundub ~h.
+U: “جو عالم لوگوں کو بھلائی سکھاتا ہے اور اپنے آپ کو بھول جاتا ہے اس کی مثال چراغ جیسی ہے جو لوگوں کو روشنی دیتا ہے اور اپنے آپ کو جلاتا ہے۔” جندب ~h سے روایت ہے۔
+#11010
+E: “The likeness of the one who upholds the limits of Allah and the one who is lax about them is that of people who drew lots over a ship at sea. Some of them got its upper part and some of them got its lower part. When those in the lower part drew water, they passed by those above them. Those in the upper part said, ‘We will not let you come up and annoy us.’ They said, ‘What if we made a hole in our share and did not annoy those above us?’ If they leave them to what they want, they all perish; and if they hold back their hands, they are saved, and all are saved.” From al-Numan ibn Bashir ~h.
+U: “اللہ کی حدوں کو قائم رکھنے والے اور ان میں نرمی برتنے والے کی مثال ان لوگوں جیسی ہے جنہوں نے سمندر میں ایک کشتی پر قرعہ ڈالا۔ ان میں سے کچھ کو اس کا اوپر کا حصہ ملا اور کچھ کو اس کا نیچے کا حصہ۔ نیچے والے جب پانی لیتے تو اپنے اوپر والوں کے پاس سے گزرتے۔ اوپر والوں نے کہا: ہم تمہیں اوپر چڑھ کر ہمیں تکلیف نہیں دینے دیں گے۔ انہوں نے کہا: اگر ہم اپنے حصے میں ایک سوراخ کر لیں اور اپنے اوپر والوں کو تکلیف نہ دیں (تو کیسا ہو)؟ پس اگر وہ انہیں ان کے ارادے پر چھوڑ دیں تو سب ہلاک ہو جائیں گے؛ اور اگر ان کے ہاتھ پکڑ لیں تو وہ بھی بچ جائیں گے اور سب بچ جائیں گے۔” نعمان بن بشیر ~h سے روایت ہے۔
+#11011
+E: “The likeness of the heart is the likeness of a feather that the winds turn over and over in an open desert.” From Abu Musa ~h.
+U: “دل کی مثال اس پر جیسی ہے جسے چٹیل میدان میں ہوائیں الٹتی پلٹتی رہتی ہیں۔” ابو موسیٰ ~h سے روایت ہے۔
+#11012
+E: “The likeness of the one who gives charity and then takes back his charity is that of the dog that vomits, then goes back to its vomit and eats it.” From Ibn Abbas ~t.
+U: “جو صدقہ دے، پھر اپنا صدقہ واپس لے اس کی مثال کتے جیسی ہے جو قے کرتا ہے، پھر اپنی قے کی طرف لوٹتا ہے اور اسے کھاتا ہے۔” ابن عباس ~t سے روایت ہے۔
+#11013
+E: “The likeness of the one who learns knowledge and then does not tell of it is that of the one who hoards a treasure and does not spend of it.” From Abu Hurairah ~h.
+U: “جو علم سیکھے، پھر اسے بیان نہ کرے اس کی مثال اس جیسی ہے جو خزانہ جمع کرے، پھر اس میں سے خرچ نہ کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#11014
+E: “The likeness of the one who learns knowledge when he is young is that of engraving on stone, and the likeness of the one who learns knowledge when he is old is that of the one who writes on water.” From Abu al-Darda ~h.
+U: “جو اپنے بچپن میں علم سیکھے اس کی مثال پتھر پر نقش جیسی ہے، اور جو اپنے بڑھاپے میں علم سیکھے اس کی مثال پانی پر لکھنے والے جیسی ہے۔” ابو درداء ~h سے روایت ہے۔
+N: See the grading. It is no reason to give up learning when one is old.
+#11015
+E: “The likeness of the one who talks on Friday while the imam is giving the sermon is that of the donkey that carries books; and the one to whom it is said ‘Be silent’ has no Friday prayer.” From Ibn Abbas ~t.
+U: “جو جمعہ کے دن بات کرے جبکہ امام خطبہ دے رہا ہو اس کی مثال گدھے جیسی ہے جو کتابیں اٹھائے ہوئے ہو؛ اور جس سے کہا جائے: خاموش رہو، اس کا کوئی جمعہ نہیں۔” ابن عباس ~t سے روایت ہے۔
+#11016
+E: “The likeness of the one who sits listening to wisdom and then tells of the one he heard it from only the worst of what he hears is that of a man who came to a herdsman and said, ‘O herdsman, give me a sheep of your flock for slaughter.’ He said, ‘Go and take the best sheep of them by the ear.’ He went and took the dog of the flock by the ear.” From Abu Hurairah ~h.
+U: “جو بیٹھ کر حکمت کی بات سنے، پھر اپنے ساتھی کی طرف سے صرف وہی بات بیان کرے جو اس نے سب سے بری سنی، اس کی مثال اس آدمی جیسی ہے جو ایک چرواہے کے پاس آیا اور کہا: اے چرواہے! مجھے اپنی بکریوں میں سے ذبح کرنے کے لیے ایک بکری دو۔ اس نے کہا: جاؤ اور ان میں سے سب سے اچھی بکری کا کان پکڑ لو۔ وہ گیا اور بکریوں کے کتے کا کان پکڑ لیا۔” ابوہریرہ ~h سے روایت ہے۔
+#11017
+E: “The likeness of the one who takes back what he gave as a gift is that of the dog that vomits and eats its vomit. When the giver asks for it back, let him be made to stand and be told what it is that he has asked back; then let what he gave be handed to him.” From Ibn Amr ~t.
+U: “جو اپنا دیا ہوا ہبہ واپس مانگے اس کی مثال کتے جیسی ہے جو قے کرتا ہے، پھر اپنی قے کھاتا ہے۔ پس جب دینے والا واپس مانگے تو اسے کھڑا کیا جائے اور بتایا جائے کہ اس نے کیا واپس مانگا ہے؛ پھر جو اس نے دیا تھا وہ اس کے حوالے کر دیا جائے۔” ابن عمرو ~t سے روایت ہے۔
+#11018
+E: “The likeness of the one who frees a slave at (his) death is that of the one who gives a gift when he is full.” From Abu al-Darda ~h.
+U: “جو موت کے وقت (غلام) آزاد کرے اس کی مثال اس جیسی ہے جو پیٹ بھر جانے پر ہدیہ دے۔” ابو درداء ~h سے روایت ہے۔
+#11019
+E: “The likeness of the one who teaches people good and forgets himself is the likeness of the wick, which gives light to people and burns itself.” From Abu Barzah ~h.
+U: “جو لوگوں کو بھلائی سکھائے اور اپنے آپ کو بھول جائے اس کی مثال بتی کی مثال ہے جو لوگوں کو روشنی دیتی ہے اور اپنے آپ کو جلاتی ہے۔” ابو برزہ ~h سے روایت ہے۔
+#11020
+E: “The likeness of the one who helps his people in what is not right is the likeness of a camel that has fallen (into a well) and is being pulled out by its tail.” From Ibn Masud ~h.
+U: “جو ناحق بات پر اپنی قوم کی مدد کرے اس کی مثال اس اونٹ کی مثال ہے جو (کنویں میں) گر گیا ہو اور اسے اس کی دم سے کھینچا جا رہا ہو۔” ابن مسعود ~h سے روایت ہے۔
