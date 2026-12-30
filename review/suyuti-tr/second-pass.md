@@ -15,7 +15,7 @@ Check each against the app's data or an opened page, or cut it down to what the 
 ## 011–016
 
 - **Translated by the sense, not as printed (the note says so); keep or go back to the print:** 1421, 1463, 1498, 1651, 1691, 1967, 2120, 2243.
-- **Text or print:** 1457, 1476, 1532, 1644, 1650, 1723, 1870, 1885, 1894 (1895 stands inside its source line, so 1895 has no Urdu), 1907, 1928, 1949, 1969, 1981, 1983, 2105, 2117, 2167, 2188, 2254, 2265.
+- **Text or print:** 1457, 1476, 1532, 1644, 1650, 1723, 1870, 1885, 1894 (1895 stands inside its source line, translated in the same entry), 1907, 1928, 1949, 1969, 1981, 1983, 2105, 2117, 2167, 2188, 2254, 2265.
 - **Meaning not certain:** 1546, 1590, 1642, 1741, 1791, 1793, 1801, 1828.
 - **Narrator names:** 1512, 1578 (no note yet), 1732 (no note yet), 1757 (no note yet), 1764, 1805, 2029, 2108, 2129, 2184, 2200.
 - **No sign because it is not certain that they were Companions:** 1509, 1534, 1601, 1648, 1673, 1679, 1719, 1721, 1739, 1740, 1753, 1801, 1812, 1817, 1818, 1889, 1896, 1912, 2002, 2015, 2059, 2087, 2140, 2153, 2170, 2231, 2276, 2279. Has a sign, check it: 1983, 2093.
@@ -29,3 +29,12 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 2336, 2337, 2370, 2371, 2376, 2378, 2402, 2411, 2419, 2519, 2528, 2535, 2541, 2552, 2559, 2585, 2611. Has a sign, check it: 2338, 2413, 2482, 2491, 2506. Ammar ibn Yasir has `~h` in some batches and `~t` in others: make it one.
 - **Only a neutral caution, a sourced explanation would help:** 2295, 2296, 2300, 2330, 2376, 2402, 2413, 2467, 2489, 2499, 2513, 2519, 2535, 2552, 2555, 2558, 2563, 2566, 2584, 2585, 2588, 2600, 2604, 2605, 2607, 2610, 2611. No note yet: 2363.
 - **ﷺ left out inside the exact words of a duʿāʾ (rule 4):** 2412, 2438, 2442, 2445, 2446, 2464, 2467, 2502, 2503.
+
+## 020–022
+
+- **Translated by the sense, not as printed (the note says so):** 2899.
+- **Text or print:** 2618, 2645, 2669, 2754, 2777 (2779 stands inside its source line, translated in the same entry), 2854, 2902, 2926, 2949.
+- **Meaning not certain:** 2622, 2637, 2640, 2711, 2743, 2750, 2817, 2822, 2851, 2853, 2874, 2893, 2904, 2995. Word meanings in the notes not looked up: 2615, 2641, 2674, 2707, 2739, 2748, 2759, 2847, 2914, 2960, 2984.
+- **Narrator names:** 2837; no note yet: 2659 (Abu Bakr as printed; Abu Hurairah may be meant), 2699, 2739, 2792, 2924, 2957.
+- **No sign because it is not certain that they were Companions:** 2614, 2665, 2673, 2674, 2684, 2739, 2747, 2750, 2885, 2935, 2956, 2957, 2974, 2979, 2990, 3005. Has a sign, check it: 1476, 2699, 2703, 2729, 2791, 2844, 2921, 2932, 2975, 3009.
+- **Only a neutral caution, a sourced explanation would help:** 2613, 2617, 2618, 2619, 2620, 2633, 2668, 2690, 2693, 2711, 2713, 2720, 2727, 2729, 2732, 2764, 2765, 2766, 2772, 2780, 2784, 2786, 2804, 2805, 2806, 2822, 2841, 2843, 2844, 2864, 2880, 2907, 2912, 2938, 2941, 2954, 2963, 2971, 2972, 2982, 2986, 2991, 3004, 3006, 3007, 3009, 3010, 3014. No note yet: 2869.

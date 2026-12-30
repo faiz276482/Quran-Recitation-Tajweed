@@ -85,7 +85,7 @@ U: “جبریل علیہ السلام کو حکم دیا گیا کہ جنت س�
 #2636
 E: “Make the blood flow with whatever you wish, and mention the name of Allah, Mighty and Majestic.” From Adi ibn Hatim ~h.
 U: “جس چیز سے چاہو خون بہاؤ، اور اللہ عز و جل کا نام لو۔” عدی بن حاتم ~h سے روایت ہے۔
-N: It is about slaughtering an animal. See also 2707 and 2708 for animals of sacrifice.
+N: It is about slaughtering an animal.
 #2637
 E: “Your affair is one of the things that concern me (for the time) after me; and none will be patient over you but the patient.” From Aishah ~e.
 U: “تمہارا معاملہ ان چیزوں میں سے ہے جو مجھے اپنے بعد کے لیے فکرمند کرتی ہیں؛ اور تم پر صبر نہیں کریں گے مگر صبر کرنے والے۔” عائشہ ~e سے روایت ہے۔
@@ -292,7 +292,7 @@ U: “اگر تم پر رات کو حملہ کیا جائے تو تمہارا ش
 N: The watchword is a sign by which the fighters of one side know each other in the dark. Ha Mim are letters with which some surahs begin.
 #2696
 E: “If you are true to Allah, He will be true to you.” From Shaddad ibn al-Had ~h.
-U: “اگر تم اللہ سے سچے رہو گے تو وہ تمہیں سچا کر دے گا۔” شداد بن الہاد ~h سے روایت ہے۔
+U: “اگر تم اللہ سے سچے رہو گے تو وہ تم سے سچا رہے گا۔” شداد بن الہاد ~h سے روایت ہے۔
 #2697
 E: “If you find fault with his command, you used to find fault with the command of his father before. By Allah, he was indeed fit for command, and he was indeed one of the most beloved of people to me; and this one is indeed one of the most beloved of people to me after him. I urge you to be good to him, for he is one of your righteous,” meaning Usamah ibn Zaid. From Ibn Umar ~t.
 U: “اگر تم اس کی امارت پر اعتراض کرتے ہو تو تم اس سے پہلے اس کے باپ کی امارت پر بھی اعتراض کرتے تھے۔ اللہ کی قسم! وہ یقینا امارت کے لائق تھا، اور وہ یقینا مجھے سب سے زیادہ محبوب لوگوں میں سے تھا؛ اور یہ یقینا اس کے بعد مجھے سب سے زیادہ محبوب لوگوں میں سے ہے۔ میں تمہیں اس کے بارے میں وصیت کرتا ہوں، کیونکہ وہ تمہارے نیک لوگوں میں سے ہے”، یعنی اسامہ بن زید۔ ابن عمر ~t سے روایت ہے۔
@@ -407,8 +407,8 @@ N: Ask a scholar before acting on the last sentence.
 E: “If you love the ornaments and the silk of Paradise, do not wear them in this world.” From Uqbah ibn Amir ~h.
 U: “اگر تم جنت کے زیور اور اس کے ریشم کو پسند کرتے ہو تو انہیں دنیا میں نہ پہنو۔” عقبہ بن عامر ~h سے روایت ہے۔
 #2729
-E: “If you meet a collector of the tithe, kill him.” From Malik ibn Atahiyah.
-U: “اگر تم عشر وصول کرنے والے سے ملو تو اسے قتل کر دو۔” مالک بن عتاہیہ سے روایت ہے۔
+E: “If you meet a collector of the tithe, kill him.” From Malik ibn Atahiyah ~h.
+U: “اگر تم عشر وصول کرنے والے سے ملو تو اسے قتل کر دو۔” مالک بن عتاہیہ ~h سے روایت ہے۔
 N: The word (ashshar) is used of one who takes a tenth from people’s goods. See the grading. This is no leave to kill or harm anyone; no private person may act on it. Ask a scholar.
 #2730
 E: “If you find nothing but the resting places of sheep and the kneeling places of camels, pray in the resting places of sheep and do not pray in the kneeling places of camels, for they were created from the devils.” From Abu Hurairah ~h.
