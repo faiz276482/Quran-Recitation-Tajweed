@@ -52,8 +52,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 044 | 2300-2355 | 2301 (Urdu), 2317, 2323 (“Listen!” missing), 2325 (“in the morning or in the evening”) |
 | 045 | 2356-2404 | 2388 (Urdu: “taken by night”, not mi‘rāj) |
 | 046 | 2405-2450 | 2419, 2450 (brackets), 2423 (“the pleasure of His Self”), 2424, 2424.2 (a statement, not a question), 2437.2 (“the dictating author” missing), 2439 (“gates”), 2442, 2442.2 (“struck”, not “nudged”), 2443 |
+| 047 | 2451-2494 | 2468, 2471, 2494 (literal Urdu), 2483 (negation missing in the Urdu) |
+| 048 | 2495-2544 | 2496, 2498, 2507, 2514 (Urdu “what is with Me”, not “My treasury”), 2501, 2523 (“Listen!” missing), 2520, 2522 (“Allah is more”), 2543 |
+| 049 | 2545-2603 | 2549, 2550 (Urdu: “last” added, “depth” missing), 2561 (the narrator's “or” missing), 2577, 2584 (Urdu), 2596 (“nose in dust” literal in English) |
+| 050 | 2604-2664 | 2604, 2620, 2630, 2632, 2633, 2645 (literal Urdu), 2610 (brackets), 2637 (“Listen!” missing), 2638 (“or anyone on the earth”) |
+| 051 | 2665-2723 | 2671 (the doubled verb missing; note), 2681, 2706 (“Listen!”, not “know that”), 2689 (Urdu); note: 2715 |
 
-**Not read yet: batches 047-107.**
+**Not read yet: batches 052-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -95,3 +100,5 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 2225: ajdham: hand cut off, or leprous? Both are given.
 - 2273, 2276, 2451, 2536: aṣ-Ṣamad is “the Eternal” in English, بے نیاز in Urdu: one meaning for both?
 - 2354: the narrator is printed as ‘Amr without his father's name: ‘Umar? 2424: a statement or a question?
+- 2498: “One” (wāḥid): a misprint for wājid? 2562: “gardens of the nobles” (al-ashrāf): or the place al-Aswāf?
+- 2671: which reading of the doubled word comes first, “submit” or “be safe”? 2715: “and pick and choose”, or “and do not choose”?
