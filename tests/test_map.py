@@ -19,7 +19,7 @@ def page(name):
     return [t for t in scripts() if re.search(PAGES[name], open(os.path.join(REG, t + ".py"), encoding="utf8").read())]
 def changed(base):
     """{file: changed line numbers} against base (default: where this branch left main), uncommitted work included"""
-    g = lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True).stdout
+    g = lambda *a: subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True, errors="replace").stdout
     base = base or g("merge-base", "HEAD", "origin/main").strip() or "HEAD"; out, f = {}, None
     for l in g("diff", "-U0", base, "--", "src", "static", "server", "scripts", "tests").splitlines():
         if l.startswith("+++ "): f = l[6:] if l[4:] != "/dev/null" else None; out.setdefault(f, []) if f else None

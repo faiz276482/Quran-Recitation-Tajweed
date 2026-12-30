@@ -3,13 +3,17 @@
 For whoever works on this next (another session or person). Read `CLAUDE.md` first, then `README.md` in this folder.
 Work on branch `hadith-adab-mufrad` (PR #57). Never push to `main`; the owner merges with the word “merge”.
 
-## 1. First pass: finish the translation
+## Where it stands (2026-12-30)
 
-1. `python3 review/mundhiri-tr/next.py 2600` prints the next untranslated Arabic and how many are done.
-2. Write the next `NNN.txt` (same format: `#number`, `E:`, `U:`, optional `N:`). Look at the last two files for the style and signs.
-   `expand.py <draft> <NNN.txt>` replaces the short forms `@L@ @S@ @T@ @F@ @H@` of often repeated dhikr, so they stay the same everywhere.
-3. `sh review/mundhiri-tr/push.sh "at-Targhib wa-t-Tarhib: translation, batch N (from-to)"` builds, commits and pushes to the PR branch.
-4. After a few batches run `t162`.
+- First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, not checked a second time yet.
+- `origin/main` (PR #58, 15.4.0) is merged into this branch; this PR's release note is **15.5.0**, above it.
+- Next: section 2 (the owner starts it), then 3 and 4. Nothing of them has been started.
+- If main gets another release before this PR is merged: merge `origin/main` in again and give this PR the next free version.
+
+## 1. First pass (done), and how to correct an entry
+
+Change the entry in its `NNN.txt` (`grep -l '^#4567$' review/mundhiri-tr/*.txt` finds the file), keep the signs, then
+`sh review/mundhiri-tr/push.sh "at-Targhib wa-t-Tarhib: second check, N-M"` builds, commits and pushes to the PR branch. Run `t162` after a few pushes.
 
 Rules: translate from this Arabic only; no Arabic of a hadith or verse typed by hand; no text, note or translation of al-Albānī's
 books (only his number, short grade and link are kept); printed verse numbers are often reversed, give the right one and say so in `N:`.
@@ -29,7 +33,7 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Write the list for a scholar (like `review/adab-ai-translation.md`): all entries with an `N:` line and the points told to the owner.
 - Update CLAUDE.md and ROADMAP.md; build; run t101 t106 t107 t109 t152 t160 t161 t162; push; wait for “merge”.
 
-## Points for a scholar from batches 73-75
+## Points for a scholar from batches 73-107
 
 - 3949, 3951 and 4017, 3999: see the grading and the N: notes.
 - 4034 (a woman who had two husbands): see the grading.
@@ -42,12 +46,6 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Batches 81-82: 4438 (drinking the water of his ablution: "for him alone" is our note, needs a source); 4478-4485 (swearing by other than Allah / by another religion: needs a named scholar); 4495 ("My lineage": our note); 4518-4531 (killing snakes, geckos, dogs: safety note added; the rule on house snakes and on dogs needs a named scholar); 4519 ("whose blood had become lawful": must not go live without a named scholar's explanation); 4540 (4:58 corrected); misprints 4461, 4520, 4530, 4535, 4553 (a supplication with a misprint: check before it can be shared).
 - `same.py` now also copies from earlier batches (`=4409`).
 - Batches 83-84: 4558-4562 (killing a non-Muslim under covenant: a strong text to put beside 3591-3605, 4126 and 4519); 4584 ("the spirit of Allah"), 4579, 4672 (attributes, literal); 4606-4616 (fortune-tellers: "disbelieved", named scholar); 4620-4635 (images and photographs: named scholar, scholars differ on photographs); 4628-4629 (levelling graves: note says only those in authority; the Arabic of 4629 is shortened); 4640-4641 (the curse on sitting in the middle of a circle: explanation); 4666 (Najd: named scholar); 4666-4676 (al-Sham); verse numbers corrected 4580, 4584 (10:62), 4602 (3:31); misprint 4658.
-
-## Right after the first run (owner, 2026-12-30), before anything else
-
-1. Merge `origin/main` into this branch (never push to main). Main already has another feature released as 15.4.0.
-2. This PR's release note becomes **15.5.0** (not 15.4.0), at the top of `RELEASES`, above main's 15.4.0.
-3. Rebuild, run the tests of what the merge touched, push to PR #57. No merge of the PR without his word "merge".
 - Batches 85-86: 4687-4696 (dogs; 4696 says the puppy was killed, 4693 and 4695 that it was put out); 4698 (cursing those who imitate the other sex: named scholar); 4702-4705 (a woman travelling without a mahram: named scholar); 4710-4720 (bells: what it means for ringtones and doorbells); 4708, 4740, 4762, 4769-4771 (attributes, literal); 4764 (stoning: note says only courts); 4794 (grief: our note); verse numbers corrected 4731 (7:54), 4743 (6:158), 4752 (83:14), 4782 (11:114), 4785 (42:20), 4795 (5:105); names 4707.
 - Batches 87-88: 4810, 4823-4824 (most of the people of the Fire are women: named scholar); 4809 (keeping water from the sick: our note says follow the doctor); 4830 (Yaqub's story, as 3848: make the two notes the same); 4842-4843, 4829 (help by the weak = their supplication; our note, needs a source); 4847 (death better than trial: help note, ours); 4859 (Musa's private talk, attributes); 4797 (attributes); 4886; verse number corrected 4880 (90:10); misprints 4828, 4874, 4883 (name).
 - Batches 89-90: 4915 (complaining of a calamity: our note); 4921 ("your child is your enemy": our note points to 64:14-15); 4924 (as 4810); 4941-4971 (his hunger ﷺ: no one should starve himself to imitate it; think of one note at the head of the chapter, with a named scholar); verse numbers corrected 4906 (19:39), 4943 (29:60), 4991 (46:20); misprint 4901.

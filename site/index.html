@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="NaFzPNnrtpqQb-Egiz9TtsTT8fXZD5fdVAxWFcZ9fXQ" />
-<meta name="app-version" content="20261230085500">
+<meta name="app-version" content="20261230085525">
 <title>Quran Tajweed Reader — Quran with Tajweed, Authentic Hadith, Duʿāʾ & Namaz Guide</title>
 <meta name="description" content="Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.">
 <meta name="keywords" content="Quran with tajweed, tajweed Quran online, Quran transliteration, Quran Urdu translation, Quran recitation check, hifz app, sahih hadith, Hisnul Muslim duas, morning evening adhkar, namaz method, prayer times, qibla, zakat calculator, Ramadan guide, Hajj Umrah guide, Ahl e Hadith">
@@ -36,7 +36,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Quran Tajweed Reader", "alternateName": ["Tajweed Reader", "Quran Tajweed Recitation", "Quran Recitation Tajweed", "Quran with tajweed app"], "url": "https://quran-recitation-tajweed.netlify.app/", "description": "Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser, installable PWA)", "inLanguage": ["en", "ar", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["All 114 sūrahs with colour-coded tajweed", "English tajweed transliteration", "English and Urdu translation", "Choice of qāri audio", "Recite-from-memory check in the browser", "Six hadith books with gradings (al-Albānī, Zubair ʿAlī Zaʾī)", "Authentic duʿāʾ & dhikr with references", "Prayer times and step-by-step Namaz", "Qibla compass", "Zakat calculator", "Ramaḍān, ʿĪd, Ḥajj & ʿUmrah guides", "Bidʿah & Shirk guide", "Works offline"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Quran Tajweed Reader free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, has no ads and needs no account. It can be installed on a phone as an app and works offline after the first visit."}}, {"@type": "Question", "name": "Where does the Quran text come from?", "acceptedAnswer": {"@type": "Answer", "text": "The Madani (Uthmani) text is from the Tanzil Project, used unchanged; the Indo-Pak text is from QuranWBW. The Arabic is never typed by hand."}}, {"@type": "Question", "name": "Are the hadith and duʿāʾ authentic?", "acceptedAnswer": {"@type": "Answer", "text": "Every hadith shows its reference and gradings (al-Albānī, Zubair ʿAlī Zaʾī and others) from the hadith-api dataset. Weak or invented practices are listed separately with their gradings. The approach follows the Ahl al-Ḥadīth."}}, {"@type": "Question", "name": "Can it check my recitation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The recite-from-memory mode listens to your recitation in the browser, transcribes it and highlights mistakes against the āyah. Recordings never leave your phone."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261230085500">
+<link rel="stylesheet" href="css/app.css?v=20261230085525">
 
 <script>
 /* Light or dark for the whole app (owner, 2026-12-26). Saved as "theme" = "light" / "dark"; nothing saved = the phone decides.
@@ -343,7 +343,7 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
     <div class="hzsum"><span><b id="hzSumT"></b><small id="hzScore"></small></span><button type="button" id="hzFix">Practise it</button></div><div data-chktip="hz"></div>
     <div class="wave"><i id="hzLvl"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b id="hzState">Hifz practice</b><span class="hzdots" aria-hidden="true"> following…</span><div class="small" id="hzHint">Tap Recite and say it from āyah <input type="number" id="hzFrom" min="1" value="1" aria-label="Start from āyah"> or tap Start here on any āyah.</div>
     <details class="lkbox rcset" open><summary><b>Recite settings</b><small>Hint, text, checker</small></summary><div class="hzrow hzact"><button id="hzHintB">💡 Hint</button><button id="hzReset" title="Hide all again" aria-label="Hide all again">↺ Hide all</button></div>
-    <p class="hzexp" id="hzExp" hidden>Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), plus the engine that runs it (55 MB, once), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ Me</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>Check again</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>Practise word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop</b>, <b>Check again</b> (with the Checker chosen) and <b>Practise word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
+    <p class="hzexp" id="hzExp" hidden>Checking uses an open-source recitation model (<a href="#sources">HisnLabs tajweed-v2</a>) running on your own phone — <b>Standard</b> (8-bit, 23 MB, faster) or <b>High accuracy</b> (full precision, 83 MB, slower, more memory), plus the engine that runs it (55 MB, once), chosen under <b>Checker</b>. Speed and accuracy depend on your device and microphone, and it was trained mostly on adult male reciters, so other voices may be checked less accurately. The mic is recorded raw; tick <b>Noise filter</b> only in a noisy room. When you practise one word, a word that joins to the one before it may be said joined or on its own. Live mode checks every 1.5–2 seconds and up to 10 āyāt (about 60 words) per recording. In a long āyah (such as Āyat al-Kursī) the live marking only moves ahead when most of the words before it were also heard, so it follows your pace. After you stop, each word marked wrong is listened to once more together with the word before and after it (never alone, because joined sounds change a word); if that second listen sounds right, the word is shown in amber as “unsure”. The underline moves ahead of the confirmed words, estimating your speed from the words already heard, and is corrected as each word is confirmed — so it can briefly be a word ahead or behind. On duʿāʾ and hadith cards, <b>Practise</b> offers the same two ways (read along, or from memory); it marks only clear letter/vowel mistakes, not tajweed fine points. Tick <b>👁 Keep the text visible</b> (or choose <b>📖 Read along</b>) to read from the text instead of from memory: words are marked as you read, and the next word is underlined. For ghunnah, ikhfāʾ, iqlāb and qalqalah a doubtful sound is compared with both the right way and the mistake; a clear nūn held with a nasal sound can still pass as ikhfāʾ. A madd of 4–5 or 6 counts is marked when it is held only about 2; whether a 6 was held 4, or a 2-count vowel was cut short, is not judged. Some ways of reciting Ḥafṣ hold the separated madd (munfaṣil) 2 counts; this app teaches 4–5. It can mark a correct word wrong or miss a mistake: tap any checked word and use <b>▶ Qari</b> and <b>▶ Me</b> to compare by ear — and confirm with your teacher. Words the model is known to be weak on (a nūn or tanwīn merged into lām, with its shadda) are shown as <b>unsure</b> in gold, not as mistakes; tested on recitations by Alafasy, Husary and Abdul Basit. <b>While checking</b> you can tap <b>■ Stop</b>; <b>Passes</b> chooses <b>One go</b> (a single pass over the recording) or <b>Double run</b> (the default: a second look at each āyah, then a re-listen to each wrong word); and <b>Check again</b> runs the saved recording again over its whole length with the Checker and Passes you now have chosen, so you can compare Standard and High accuracy. On a word marked wrong, <b>Practise word</b> records you saying it (alone, or with the word before and/or after) and judges just that stretch. <b>Stop</b>, <b>Check again</b> (with the Checker chosen) and <b>Practise word</b> are also in Āyah by āyah and in the Practise sheet on duʿāʾ and hadith cards.</p><label class="small" title="Words are marked as you read: green right, red mistake; tap a word for the qari and your voice" style="display:flex;align-items:center;gap:8px;margin-top:8px"><input type="checkbox" id="hzShow" style="width:18px;height:18px;accent-color:var(--acc)"> 👁 Keep the text visible</label><details class="hzset"><summary>⚙ Settings · checker, passes, re-check</summary><div class="chkctl" data-kind="hz"></div><label class="small micf" style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" class="micFilter" style="width:18px;height:18px;accent-color:var(--acc)"> Noise filter — only for noisy rooms (can cut long madd and soft endings)</label>
     </details><div class="small" id="hzDiag" style="opacity:.65"></div></details><div data-chktag="hz"></div></div>
   <div class="fbar"><label class="small" style="display:flex;align-items:center;gap:6px">from āyah <input type="number" id="fullFrom" min="1" value="1" inputmode="numeric" aria-label="Start playing from āyah" style="width:64px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 8px"></label>
     <label class="fhide qari"><span>🎙 Qari <em>· tap to change</em></span><select id="fullRec" aria-label="Choose qari for the whole surah"></select></label><button class="qchip" data-qchip type="button"></button>
@@ -443,7 +443,11 @@ addEventListener("load",()=>setTimeout(go,Math.max(0,1100-(performance.now()-t0)
 ["ء", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "ه", "و", "ي", "ا", "ۦ", "ۥ", "َ", "ُ", "ِ", "۪", "ـ", "ٲ", "ڇ", "ں", "۾", "ۜ", "ؙ"]
 </script>
 <script type="text/plain" id="py-imam">
-# imam.py from https://github.com/HisnLabs/tajweed (Apache-2.0, Copyright HisnLabs). Unmodified.
+# imam.py from https://github.com/HisnLabs/tajweed (Apache-2.0, Copyright HisnLabs). Modified for Quran Tajweed Reader:
+# _run clamps its range; the qalqalah is read from the script (quran-transcript 0.7 no longer tags it where this file
+# looked, so it was never checked); `weigh` lets the sound itself decide a doubtful ghunnah, ikhfa, iqlab or qalqalah;
+# a stop needs a pause, and with one it needs no other proof (`recited`); the long madds are taken from the library's
+# rule list (`LONG_MADD`), the tags this file looked for being gone; a mim hidden before ب is not called iqlab.
 # The "imam": turns what the model heard (Quran phonetic script + sifat) into per-word tajweed remarks, the way a
 # teacher would correct a student: «لَنَآ: المد المنفصل حركتان بدل أربع», «ٱلْغُيُوبِ: القلقلة غير ظاهرة».
 #
@@ -496,6 +500,9 @@ WARSH_ALLOWED = {'NormalMaddRule': {2}, 'MonfaselMaddRule': {4, 5, 6}, 'Mottasel
 TIME_SIX, TIME_FIVE = 8.3, 7.0
 # the phonetizer is Hafs-only: Warsh's text (warsh.phrase) with the longest lengths it writes (munfasil 5 ≈ Warsh's 6)
 WARSH_MOSHAF = dict(madd_monfasel_len=5, madd_mottasel_len=6, madd_mottasel_waqf=6, madd_aared_len=4)
+# the madds a learner must hold longer than 2 counts: library rule → (class above, what to say). Munfasil 4-5 as the app teaches it (2 is a way of
+# Hafs too, not of the Shatibiyya). The model writes 4 at most, so only a madd held about 2 is marked, never 4 against 5 or 6.
+LONG_MADD = {'MONFASEL_MADD': ('MonfaselMaddRule', '4–5'), 'MOTTASEL_MADD': ('MottaselMaddRule', '4–5'), 'LAZIM_MADD': ('LazemMaddRule', '6')}
 WORDS = {'ar': {2: 'حركتان', 3: 'ثلاث حركات', 4: 'أربع حركات', 5: 'خمس حركات', 6: 'ست حركات'},
          'en': 'counts', 'fr': 'temps'}
 
@@ -534,13 +541,13 @@ def expected(words, moshaf=None, riwaya='hafs'):
     text = ' '.join(words)
     warsh = riwaya == 'warsh'
     o = quran_phonetizer(text, moshaf or default_moshaf(**(WARSH_MOSHAF if warsh else {})), remove_spaces=True)
-    ph, mp = o.phonemes, o.mappings
+    ph, mp = o.phonemes.rstrip('ۢ'), o.mappings  # the small mim of an iqlab at a stop (مِنۢ) is a sign, not a sound
     # word spans: union of the spans of its letters; letters that vanish (hamzat wasl, the nun of an idgham) give
     # an empty span and are skipped
     spans, pos = [], 0
     for w in words:
         ps = [m.pos for m in mp[pos:pos + len(w)] if m.pos[1] > m.pos[0]]
-        spans.append((min(p[0] for p in ps), max(p[1] for p in ps)) if ps else (spans[-1][1] if spans else 0,) * 2)
+        spans.append((min(p[0] for p in ps), min(len(ph), max(p[1] for p in ps))) if ps else (spans[-1][1] if spans else 0,) * 2)
         pos += len(w) + 1
     word_at = lambda i: next((k for k, (a, b) in enumerate(spans) if a <= i < b), len(spans) - 1)
     # did the word end with a nun / tanween that disappears into the next word (idgham)?
@@ -583,6 +590,17 @@ def expected(words, moshaf=None, riwaya='hafs'):
                 units.append(Unit(i, i + 1, 'madd', word_at(i), golden=4, allowed=WARSH_ALLOWED['LeenHamzaMadd'],
                                   rule='LeenHamzaMadd', char=ph[i]))
                 ruled.add(i)
+    hidden_mim = set()
+    for k, ms in enumerate(mp.ph_to_taj_rule_metas):
+        for r in ms:
+            if r.rule_type.name == 'IKHFAA_MEEM': hidden_mim.update((k - 1, k, k + 1))
+            elif r.rule_type.name in LONG_MADD and not warsh:
+                a = next((x for x in range(k, min(k + 3, len(ph))) if ph[x] in LONG), None)
+                if a is None: continue
+                b = a
+                while b < len(ph) and ph[b] == ph[a]: b += 1
+                if b - a >= 4:
+                    units.append(Unit(a, b, 'long', word_at(a), golden=b - a, rule=r.rule_type.name, char=ph[a])); ruled.update(range(a, b))
     i = 0
     while i < len(ph):  # untagged rules, read from the script itself
         j = i
@@ -590,7 +608,8 @@ def expected(words, moshaf=None, riwaya='hafs'):
         c, n, w = ph[i], j - i, word_at(i)
         if i not in ruled:
             if c == 'ں': units.append(Unit(i, j, 'ikhfa', w, golden=n, char=c))
-            elif c == '۾': units.append(Unit(i, j, 'iqlab', w, golden=n, char=c))
+            elif c == '۾': units.append(Unit(i, j, 'ikhfa_mim' if i in hidden_mim else 'iqlab', w, golden=n, char=c))
+            elif c == 'ڇ': units.append(Unit(i, j, 'qalqalah', w, char=c))
             elif c in NASAL and n >= 3:  # ننننَ / ممممِ : nun / mim with shadda, or a nun merged into ن / م
                 prev_w = word_at(i - 1) if i else w
                 kind = 'idgham_ghunnah' if (prev_w != w and vanishing[prev_w]) else 'ghunnah'
@@ -624,10 +643,15 @@ def _join(parts):
                parts[0][0].riwaya if parts else 'hafs')
 
 
-def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs'):
+PAUSE = 0.45  # seconds between two sounds at a stop: 0.6 and more in real recitations, 0.14 - 0.38 where a clear nun was taken for one
+
+
+def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs', times=None):
     """The passage as the reciter actually delivered it: where they stopped (waqf: the word takes its pausal form,
     tanween → alif or silence, ة → ه, silat al-ha' dropped...) and where they started again (ibtida: often a few words
     back). Each breath is judged against its own reference, so a correct stop is not taken for a mistake.
+    times (as in listen): a stop without a pause is not a stop (a clear nun in مِن شَرِّ is a mistake, not a waqf on مِن);
+    where there is a pause, one sound better is enough (a right waqf often changes only one: the bounce of ٱلْحَقّْ).
     Greedy search: split a breath wherever it brings the expected script clearly closer to what was heard."""
     heard = heard.replace(' ', '')
     cache = {}
@@ -635,18 +659,32 @@ def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs'):
         if (a, b) not in cache: cache[(a, b)] = expected(words[a:b], moshaf, riwaya)
         return cache[(a, b)]
     def cost(phr): return Levenshtein.distance(''.join(ref(a, b).phonemes for a, b in phr), heard)
+    gap = lambda j, d=1: not 0 < j < len(heard) or max(times[x] - times[x - 1] for x in range(j - d, j + d + 1) if 0 < x < len(heard)) >= PAUSE
+    def pauses(phr):  # the words with a pause near them, as the breaths stand now (a stop itself may shift the match by a few sounds)
+        b, at, out = _boundaries(''.join(ref(a, z).phonemes for a, z in phr), heard), 0, set()
+        for a, z in phr:
+            r = ref(a, z)
+            for w in range(a + 1, z):
+                if gap(b[at + r.spans[w - a - 1][1]], 4): out.add((a, w))
+            at += len(r.phonemes)
+        return out
+    def paused(phr, k):  # and exactly there, once the text is split at word k
+        ph = [ref(a, z).phonemes for a, z in phr]
+        return gap(_boundaries(''.join(ph), heard)[sum(len(p) for p, (a, z) in zip(ph, phr) if z <= k)])
     phr = [(0, len(words))]
     best = cost(phr)
-    while True:
-        cands = []
+    while best:
+        cands, quiet = [], pauses(phr) if times else None
         for i, (a, b) in enumerate(phr):
             for k in range(a + 1, b):              # stop after word k-1 ...
                 for j in range(max(a + 1, k - back), k + 1):  # ... start again from word j (j < k: repeat)
-                    cands.append(phr[:i] + [(a, k), (j, b)] + phr[i + 1:])
-        if not cands: break
-        c, new = min((cost(x), x) for x in cands)
-        if c > best - margin: break                # a split must explain at least `margin` sounds better
-        best, phr = c, new
+                    if j == k and quiet is not None and (a, k) not in quiet: continue
+                    need = 1 if j == k and quiet is not None else margin  # what a split must explain better, in sounds
+                    if need <= best: cands.append((phr[:i] + [(a, k), (j, b)] + phr[i + 1:], need, k if need < margin else None))
+        cands = sorted((c, x, k or 0) for c, x, need, k in ((cost(x), x, need, k) for x, need, k in cands) if c <= best - need)
+        new = next(((c, x) for c, x, k in cands if not k or paused(x, k)), None)
+        if not new: break
+        best, phr = new
     return _join([(ref(a, b), a) for a, b in phr])
 
 
@@ -669,6 +707,13 @@ def _run(heard, a, b, c):
     while s > 0 and heard[s - 1] == c: s -= 1
     while e < len(heard) and heard[e] == c: e += 1
     return e - s, s, e
+
+
+def _own(heard, s, e, chars):
+    """heard[s:e] grown over the neighbouring sounds that belong to the same rule"""
+    while s > 0 and heard[s - 1] in chars: s -= 1
+    while e < len(heard) and heard[e] in chars: e += 1
+    return s, e
 
 
 def _dur(heard, times, s, e):
@@ -713,6 +758,12 @@ def _msg(kind, lang, **k):
         'ikhfa_izhar': {'ar': 'إخفاء: أظهرتَ النون، والصواب إخفاؤها مع الغنة', 'en': 'ikhfaʾ: the nun was pronounced clearly; hide it with ghunnah',
                         'fr': 'ikhfaʾ : le noun a été prononcé clairement ; il faut le cacher avec la ghunna'},
         'ikhfa_short': {'ar': 'إخفاء: الغنة قصيرة', 'en': 'ikhfaʾ: the ghunnah is too short', 'fr': 'ikhfaʾ : la ghunna est trop courte'},
+        'long_short': {'ar': '{name}: أطِل المد {want} حركات', 'en': '{name} too short: hold it {want} counts', 'fr': '{name} trop court : tiens-le {want} temps'},
+        'mim_clear': {'ar': 'إخفاء شفوي: أظهرتَ الميم، والصواب إخفاؤها مع الغنة قبل ب', 'en': 'ikhfaʾ shafawi: the mim was pronounced clearly; hide it with ghunnah before ب',
+                      'fr': 'ikhfaʾ chafawi : le mim a été prononcé clairement ; il faut le cacher avec ghunna devant ب'},
+        'izhar_hidden': {'ar': 'إظهار: أخفيتَ {letter}، والصواب إظهارها', 'en': 'izhar: {letter} was hidden; say it clearly here', 'fr': 'izhar : {letter} a été caché ; prononce-le clairement'},
+        'lam_said': {'ar': 'لام شمسية: لا تُنطق اللام، والشدة على {letter}', 'en': 'lam shamsiyyah: the l is silent; go straight to {letter} with its shadda',
+                     'fr': 'lam chamsiyya : le l ne se prononce pas ; passe directement à {letter} avec sa chadda'},
         'iqlab_missed': {'ar': 'إقلاب: تُقلب النون ميمًا مخفاة مع الغنة', 'en': 'iqlab: the nun becomes a hidden mim with ghunnah before ب',
                          'fr': 'iqlab : le noun devient un mim caché avec ghunna devant ب'},
         'idgham_missed': {'ar': 'إدغام: أظهرتَ النون، والصواب إدغامها في {letter}', 'en': 'idgham: the nun was pronounced; merge it into {letter}',
@@ -746,7 +797,7 @@ SIFA_LETTERS = set('رلا')
 
 
 def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=None, min_prob=0.7, min_prob_jali=None,
-           heard_times=None, tempo=None):
+           heard_times=None, tempo=None, weigh=None):
     """heard_probs: the model's confidence for each heard symbol: a remark about sounds it is not sure of
     (< min_prob) is left out: better say nothing than correct a reciter who was right. A clear mistake (another letter,
     vowel or sound) asks for more: min_prob_jali (default: min_prob).
@@ -755,6 +806,9 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
     heard_times: the time (s) of each heard symbol, plus the end of the last one (tajweed.hear): long madds are then
     measured in seconds. tempo: a list kept by the caller for the whole session (the natural madds heard so far), for a
     phrase with too few natural madds of its own.
+    weigh(hs, he, right, wrong): is heard[hs:he], by the sound itself, one of the `wrong` readings rather than a `right`
+    one? True / False, None = cannot tell. Asked only where the model did not write the rule as expected; its written
+    script holds just its first guess for each sound.
     → one entry per word: {'word', 'index', 'ok', 'notes': [{'rule', 'severity', 'expected', 'heard', 'msg': {lang: text}}],
        'madd': [{'rule', 'heard': 2|4|6, 'name': {lang: text}}]}  (every madd other than the natural one, as heard)"""
     heard = heard.replace(' ', '')
@@ -766,7 +820,7 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
     span = [(0, 0)]  # the heard symbols the current remark is about
 
     def unsure(hs, he, thr=None):
-        if not heard_probs: return False
+        if not heard_probs or (weigh and (hs, he) == (0, 0)): return False
         seg = heard_probs[max(0, hs - 1):min(len(heard_probs), he + 1)]
         return bool(seg) and min(seg) < (thr if thr is not None else min_prob)
     jali_thr = min_prob_jali if min_prob_jali is not None else min_prob
@@ -776,10 +830,16 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
         notes[w].append({'rule': rule, 'severity': sev, 'expected': exp, 'heard': got, 'pos': pos[0],
                          'msg': {l: _msg(kind, l, **{a: v[l] if isinstance(v, dict) else v for a, v in k.items()}) for l in langs}})
 
+    def sounds(hs, he, right, wrong): return weigh(hs, he, right, wrong) if weigh else None
+
+    def fine(w, rule, exp, got, kind, **k):  # with `weigh` the sound was asked: the written script's own doubt no longer counts
+        if weigh: span[0] = (0, 0)
+        add(w, rule, 'khafi', exp, got, kind, **k)
+
     def more_nun(u, hs, he):  # the heard script has a nun the expected one has not (the nun was not merged)
         return heard[max(0, hs - 2):he].count('ن') > ref.phonemes[max(0, u.s - 2):u.e].count('ن')
 
-    madd_seen = {}
+    madd_seen, lam = {}, set()
     madd_heard = [[] for _ in ref.words]
     unit = _tempo(ref, heard, b, heard_times, tempo)
     for u in ref.units:
@@ -810,25 +870,45 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
                 notes[u.word].append({'rule': u.rule, 'severity': 'khafi', 'expected': sorted(allowed), 'heard': n, 'pos': u.s,
                                       'msg': {l: _msg('madd_long' if long_ else 'madd_short', l, **for_l[l]) for l in langs}})
         elif u.kind == 'qalqalah':
-            if 'ڇ' not in heard[max(0, hs - 1):he + 1]:
+            hs, he = _own(heard, hs, he, 'ڇ')
+            if 'ڇ' not in heard[hs:he] and sounds(hs, he, ['ڇ'], ['']) is not False:
                 letter = ref.phonemes[u.s - 1] if u.s else ''
-                add(u.word, 'qalqalah', 'khafi', 'ڇ', '', 'qalqalah_missing', letter=letter)
+                fine(u.word, 'qalqalah', 'ڇ', '', 'qalqalah_missing', letter=letter)
         elif u.kind == 'ikhfa':
             n, _, _ = _run(heard, hs, max(he, hs + 1), 'ں')
-            if n == 0 and 'ن' in heard[hs:he + 1]: add(u.word, 'ikhfa', 'khafi', u.golden, 0, 'ikhfa_izhar')
+            hs, he = _own(heard, hs, he, 'نں')
+            v = sounds(hs, he, ['ں' * k for k in (2, 3, 4)], ['ن' * k for k in (1, 2, 3)]) if n == 0 else False
+            if v or (v is None and 'ن' in heard[hs:he + 1]): fine(u.word, 'ikhfa', u.golden, 0, 'ikhfa_izhar')
             elif n and n < u.golden - 1: add(u.word, 'ikhfa', 'khafi', u.golden, n, 'ikhfa_short')
+        elif u.kind == 'long':
+            hs, he = _own(heard, hs, he, u.char)
+            n, (cls, want) = heard[hs:he].count(u.char), LONG_MADD[u.rule]
+            if n >= 3:
+                if u.rule != 'LAZIM_MADD': madd_heard[u.word].append({'rule': cls, 'heard': want, 'name': {l: name_l(MADD[cls], l) for l in langs}})
+            elif sounds(hs, he, [u.char * k for k in (3, 4, 5)], [u.char * k for k in (0, 1, 2)]) is not False:
+                fine(u.word, cls, want, n, 'long_short', name={l: name_l(MADD[cls], l) for l in langs}, want=want)
+        elif u.kind == 'ikhfa_mim':
+            hs, he = _own(heard, hs, he, 'م۾')
+            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['م', 'مم']) is not False:
+                fine(u.word, 'ikhfa', u.golden, 0, 'mim_clear')
         elif u.kind == 'iqlab':
-            if '۾' not in heard[max(0, hs - 1):he + 1]: add(u.word, 'iqlab', 'khafi', u.golden, 0, 'iqlab_missed')
+            hs, he = _own(heard, hs, he, 'نم۾')
+            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['ن', 'نن', 'ننن', 'م']) is not False:
+                fine(u.word, 'iqlab', u.golden, 0, 'iqlab_missed')
         elif u.kind in ('ghunnah', 'idgham_ghunnah'):
             n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
             if u.kind == 'idgham_ghunnah' and u.char != 'ن' and more_nun(u, hs, he):
                 add(u.word, 'idgham', 'khafi', u.golden, n, 'idgham_missed', letter=u.char)
-            elif n < u.golden:  # human transcripts write a ghunnah left out as نننَ (3) against ننننَ (4)
-                add(u.word, u.kind, 'khafi', u.golden, n, 'ghunnah_short' if u.kind == 'ghunnah' else 'idgham_ghunnah_short')
+            elif n < u.golden and sounds(*_own(heard, hs, he, u.char), [u.char * k for k in (u.golden, u.golden + 1)],
+                                         [u.char * k for k in range(1, u.golden)]) is not False:
+                # human transcripts write a ghunnah left out as نننَ (3) against ننننَ (4)
+                fine(u.word, u.kind, u.golden, n, 'ghunnah_short' if u.kind == 'ghunnah' else 'idgham_ghunnah_short')
         elif u.kind in ('shadda', 'idgham'):
-            n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
+            n, rs, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
             if u.kind == 'idgham' and more_nun(u, hs, he):
                 add(u.word, 'idgham', 'khafi', 2, n, 'idgham_missed', letter=u.char)
+            elif n == 1 and rs and heard[rs - 1] == 'ل' != u.char and 'ٱل' in ref.words[u.word]:
+                add(u.word, 'lam', 'jali', 2, 1, 'lam_said', letter=u.char); lam.add(u.word)
             elif n == 1:
                 add(u.word, 'shadda', 'jali', 2, 1, 'shadda_missing', letter=u.char)
 
@@ -852,6 +932,9 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
             L = {'ar': 0, 'en': 1, 'fr': 2}
             notes[w].append({'rule': 'vowel', 'severity': 'jali', 'expected': exp, 'heard': got, 'pos': i1,
                              'msg': {l: _msg('vowel', l, want=VOWEL_NAME[e_core][L[l]], heard=VOWEL_NAME[g_core][L[l]]) for l in langs}})
+        elif tag == 'replace' and w in lam and set(got) == {'ل'}: continue  # said above
+        elif tag == 'replace' and (e_core, ''.join(set(got))) in (('ن', 'ں'), ('م', '۾')):
+            add(w, 'izhar', 'jali', exp, got, 'izhar_hidden', letter=e_core)
         elif tag == 'replace':
             add(w, 'letter', 'jali', exp, got, 'letter', want=exp, heard=got)
         elif tag == 'delete':
@@ -1080,6 +1163,58 @@ QALQALAH = set("قطبجد")
 HARAKAT = set("\u064e\u064f\u0650")
 
 
+LP = None   # what the model thought of EVERY sound at every moment of the last recording: (log-probabilities [frame, sound], time of each frame)
+
+
+def set_lp(lp, frame_times, sounds):
+    """Called by the worker after each listen, before the judging: the written script keeps only the first guess."""
+    global LP
+    import numpy as np
+    t = np.asarray(frame_times, dtype="float64")
+    LP = (np.asarray(lp, dtype="float32").reshape(len(t), -1), t, {c: i + 1 for i, c in enumerate(sounds)}) if len(t) else None
+
+
+def _fit(lp, ids):
+    """log P(these sounds, in this order | this stretch of the recording): CTC forward pass (0 = no sound)"""
+    import numpy as np
+    L = np.zeros(2 * len(ids) + 1, dtype=int); L[1::2] = ids
+    skip = np.zeros(len(L), bool); skip[2:] = (L[2:] != 0) & (L[2:] != L[:-2])
+    a = np.full(len(L), -np.inf); a[:2] = lp[0, L[:2]]
+    for f in lp[1:]:
+        b = a.copy()
+        b[1:] = np.logaddexp(b[1:], a[:-1])
+        b[2:] = np.where(skip[2:], np.logaddexp(b[2:], a[:-2]), b[2:])
+        a = b + f[L]
+    return float(np.logaddexp.reduce(a[-2:]))
+
+
+def _weigher(heard, times, margin, ctx=4):
+    """For imam.listen: which reading of a rule fits the sound better, the right one or the mistake? Both are scored on the
+    same short stretch with the same neighbours (`ctx` sounds each side). `margin`: how much better (natural log) the
+    mistake must fit before it is called a mistake; anything less is left alone."""
+    if LP is None:
+        return None
+    import numpy as np
+    lp, ft, ids = LP
+
+    def weigh(hs, he, right, wrong):
+        a, z = max(0, hs - ctx), min(len(heard), he + ctx)
+        if z <= a:
+            return None
+        f0 = int(np.searchsorted(ft, (times[a - 1] + times[a]) / 2 if a else times[a]))
+        f1 = int(np.searchsorted(ft, (times[z - 1] + times[z]) / 2 if z < len(heard) else times[z] - 1e-6))
+        for _ in range(12):   # at the edge of the recording (or of this ayah): the silence around it, never another sound
+            if a == 0 and 0 < f0 and not lp[f0 - 1].argmax(): f0 -= 1
+            if z == len(heard) and f1 < len(lp) and not lp[f1].argmax(): f1 += 1
+        w = lp[f0:f1]
+        if len(w) < 4:
+            return None
+        fit = lambda opts: max(_fit(w, [ids[c] for c in heard[a:hs] + o + heard[he:z]]) for o in opts)
+        r, x = fit(right), fit(wrong)
+        return None if max(r, x) == -np.inf else x - r > margin
+    return weigh
+
+
 def _is_echo(note, exp):
     """The bounce of a qalqalah letter at a stop is sometimes written as that letter again: not a mistake."""
     if note.get("rule") not in ("added", "letter"):
@@ -1242,10 +1377,11 @@ def _check_words(words, heard, probs, times, strict=False, jali_only=False, mid=
     if pre:
         heard, probs, times = pre + heard, [1.0] * len(pre) + list(probs), times[:1] * len(pre) + times
     imam.ONSET = 0 if strict else 3
-    ref = imam.recited(words, heard, riwaya="hafs")
+    ref = imam.recited(words, heard, riwaya="hafs", times=times)
     try:
         res = imam.listen(ref, heard, heard_probs=list(probs), heard_times=times,
-                          min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",))
+                          min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",),
+                          weigh=None if jali_only else _weigher(heard, times, 1.0 if strict else 3.0))
     except (IndexError, KeyError, ValueError):   # a recording that stops part-way, or that is not this text, can leave the aligner without a match
         raise ValueError("Couldn’t line this recording up with the text. Recite from the first word, with nothing cut off, and try again.")
     if jali_only:   # text that is not from the Qur'an: only clear mistakes (a wrong, missing or added letter or vowel) count
@@ -1526,7 +1662,8 @@ if (typeof module !== "undefined") module.exports = MEL;
 
 </script>
 <script type="text/plain" id="js-hear">
-// Port of tajweed-v2 inference.hear(): audio (Float32Array, 16 kHz mono) -> [heard, probs, times]
+// Port of tajweed-v2 inference.hear(): audio (Float32Array, 16 kHz mono) -> [heard, probs, times, lp, ft]
+// lp = the log-probability of every sound in every frame (T x V, row by row), ft = the time of each frame: the rules weigh doubtful sounds with them
 async function HEAR(ort, session, phonemes, audio, riwayaIndex) {
   const LEAD = 6400;
   const a = new Float32Array(audio.length + 2 * LEAD); a.set(audio, LEAD);
@@ -1547,7 +1684,7 @@ async function HEAR(ort, session, phonemes, audio, riwayaIndex) {
     prev = bi;
   }
   times.push(last >= 0 ? (last + 1) * step - lead : 0);
-  return [out.join(""), probs, times];
+  return [out.join(""), probs, times, d, Array.from({ length: T }, (_, t) => (t + 0.5) * step - lead)];
 }
 // Long recordings: the model hears at most 30 s, so cut at the quietest moment of each window and join the results.
 async function HEARLONG(ort, session, phonemes, audio, riwayaIndex, onPart) {
@@ -1563,15 +1700,20 @@ async function HEARLONG(ort, session, phonemes, audio, riwayaIndex, onPart) {
     cuts.push(best);
   }
   cuts.push(audio.length);
-  let out = "", probs = [], times = [], end = 0;
+  let out = "", probs = [], times = [], end = 0, ft = []; const lps = [];
   for (let k = 0; k + 1 < cuts.length; k++) {
     if (onPart) onPart(k + 1, cuts.length - 1);
-    const off = cuts[k] / SR, [h, p, t] = await HEAR(ort, session, phonemes, audio.subarray(cuts[k], cuts[k + 1]), riwayaIndex);
+    const off = cuts[k] / SR, [h, p, t, d, f] = await HEAR(ort, session, phonemes, audio.subarray(cuts[k], cuts[k + 1]), riwayaIndex);
+    /* the silence added around each part overlaps its neighbours: only the frames of the part itself, so the times keep rising */
+    const V = d.length / f.length, z = (cuts[k + 1] - cuts[k]) / SR; let a = k ? f.findIndex(x => x >= 0) : 0, b = f.length;
+    if (k + 2 < cuts.length) while (b > a && f[b - 1] >= z) b--;
+    lps.push(d.subarray(a * V, b * V)); for (let i = a; i < b; i++) ft.push(f[i] + off);
     if (!h) continue;
     out += h; probs = probs.concat(p); times = times.concat(t.slice(0, -1).map(x => x + off)); end = t[t.length - 1] + off;
   }
   times.push(end);
-  return [out, probs, times];
+  const lp = new Float32Array(lps.reduce((n, x) => n + x.length, 0)); let n = 0; for (const x of lps) { lp.set(x, n); n += x.length; }
+  return [out, probs, times, lp, ft];
 }
 if (typeof module !== "undefined") module.exports = HEAR;
 
@@ -1590,6 +1732,12 @@ const PYFILES = [["pyodide.asm.wasm", 10105545], ["python_stdlib.zip", 2360737],
   ["pydantic_core-2.27.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 1390305], ["typing_extensions-4.11.0-py3-none-any.whl", 34698], ["annotated_types-0.6.0-py3-none-any.whl", 10719]];
 keepFiles(KEPT, [PYO, ORTD]);
 let session = null, py = null, phonemes = null, check = null, readyP = null;
+/* listen, and give the rules the whole picture of this recording (set_lp in checker-glue.py): judge it before the next LISTEN */
+async function LISTEN(...a) {
+  const r = await HEARLONG(ort, session, phonemes, ...a), lp = py.toPy(r[3]), ft = py.toPy(r[4]), ph = py.toPy(phonemes);
+  self.setLpPy(lp, ft, ph); for (const x of [lp, ft, ph]) x.destroy();
+  return r;
+}
 /* ONE "listen again" routine for every checker: each word marked wrong is heard again together with the word before and the word after it — never alone,
    because how a word sounds depends on its neighbours (a joined lām, a dropped hamzat al-waṣl, a merged nūn) — on its own short stretch.
    If that listen says the word was right it is shown as "unsure". list: [{words, win(i0, i1, heard, probs, times) → {heard, expected, words}}] */
@@ -1604,7 +1752,7 @@ async function relisten(list, audio, flags) {
     if (e0 - s0 < 0.5) continue;
     post({ type: "stage", text: "Listening again to word " + (q + 1) + " of " + todo.length + "…", ...flags });
     try {
-      const [h, p, t] = await HEARLONG(ort, session, phonemes, audio.subarray(Math.floor(s0 * SR), Math.floor(e0 * SR)), 0);
+      const [h, p, t] = await LISTEN(audio.subarray(Math.floor(s0 * SR), Math.floor(e0 * SR)), 0);
       if (h.length < 3) continue;
       const y = it.win(i0, i1, h, p, t), mid = y && y.words && y.words[i - i0];
       if (mid) { W[i].win = { h: y.heard, e: y.expected, ok: !!mid.ok, n: mid.notes }; if (mid.ok) W[i].maybe = 1; }
@@ -1642,7 +1790,7 @@ import sys, zipfile
 for n in ${JSON.stringify(WHEELS.map(w => w[0]))}: zipfile.ZipFile("/tmp/" + n + ".whl").extractall("/app")
 sys.path.insert(0, "/app")
 ` + src.glue);
-  check = py.globals.get("check");
+  check = py.globals.get("check"); self.setLpPy = py.globals.get("set_lp");
   if (src.lexUrl) { try { const r = await _fetch(src.lexUrl); if (r.ok) py.globals.get("pt_lex")(await r.text()); } catch (e) {} }
   self.ptPrepPy = py.globals.get("pt_prep"); self.ptFollowPy = py.globals.get("pt_follow"); self.ptCheckPy = py.globals.get("pt_check");
   self.alignPy = py.globals.get("align"); self.followPy = py.globals.get("follow"); self.judgeManyPy = py.globals.get("judge_many"); self.expPy = py.globals.get("expected_ph"); self.winPy = py.globals.get("check_window"); self.fracPy = py.globals.get("fractions");
@@ -1652,14 +1800,14 @@ sys.path.insert(0, "/app")
 /* “part i of n” of a long recording; flags = which screen shows it (none = āyah by āyah) */
 const parts = flags => (i, n) => post({ type: "stage", text: "", part: [i, n], ...flags });
 async function hearIt(m, flags) {
-  const r = await HEARLONG(ort, session, phonemes, m.audio, 0, flags && parts(flags));
+  const r = await LISTEN(m.audio, 0, flags && parts(flags));
   if (r[0].length < 3) throw new Error("No recitation heard. Hold the phone closer and try again.");
   return r;
 }
 /* the live follower: judge(heard, probs, times) in Python, with the time each step took (dev metrics) */
 async function followIt(m, judge) {
   const T0 = performance.now();
-  const [heard, probs, times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+  const [heard, probs, times] = await LISTEN(m.audio, 0);
   const T1 = performance.now();
   const r = heard.length < 2 ? { words: [], covered: 0 } : JSON.parse(judge(heard, py.toPy(probs), py.toPy(times)));
   r.tm = { model: Math.round(T1 - T0), py: Math.round(performance.now() - T1) };
@@ -1672,12 +1820,12 @@ const ASK = {
   follow: m => followIt(m, (h, p, t) => self.followPy(m.surah, m.ayah, m.start, h, p, t, !!m.strict)),
   ptfollow: m => followIt(m, (h, p, t) => self.ptFollowPy(m.text, m.start, h, p, t)),
   async align(m) {
-    const [heard, , times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+    const [heard, , times] = await LISTEN(m.audio, 0);
     return JSON.parse(self.alignPy(m.surah, m.ayah, heard, py.toPy(times)));
   },
   /* DEV: what the model heard on a whole recording, next to the expected sounds */
   async devheard(m) {
-    const [heard, , times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+    const [heard, , times] = await LISTEN(m.audio, 0);
     let exp = []; try { exp = JSON.parse(self.expPy(m.surah, m.first, m.last)); } catch (e) {}
     return { heard: String(heard), times: Array.from(times).map(x => Math.round(x * 100) / 100), exp };
   },
@@ -1703,7 +1851,7 @@ const ASK = {
     return r;
   },
   async judgeMany(m) {
-    const [heard, probs, times] = await HEARLONG(ort, session, phonemes, m.audio, 0, parts({ hz: 1 }));
+    const [heard, probs, times] = await LISTEN(m.audio, 0, parts({ hz: 1 }));
     const r = heard.length < 3 ? [] : JSON.parse(self.judgeManyPy(m.surah, m.first, m.last, m.partial, heard, py.toPy(probs), py.toPy(times), !!m.strict));
     /* second look: hear each complete āyah again on its own stretch of the recording — the way single-āyah practice does —
        so sounds at the start and end of an āyah aren't misjudged by a cut made inside one long pass; keep the kinder of the two verdicts */
@@ -1716,7 +1864,7 @@ const ASK = {
       if (a1 - a0 < 0.6) continue;
       post({ type: "stage", text: "Double-checking āyah " + x.ayah + "…", hz: 1 });
       try {
-        const [h, p, t] = await HEARLONG(ort, session, phonemes, m.audio.subarray(Math.floor(a0 * SR), Math.floor(a1 * SR)), 0);
+        const [h, p, t] = await LISTEN(m.audio.subarray(Math.floor(a0 * SR), Math.floor(a1 * SR)), 0);
         if (h.length < 3) continue;
         const y = JSON.parse(check(m.surah, x.ayah, h, py.toPy(p), py.toPy(t), !!m.strict));
         if (y && y.words && y.words.length === x.words.length && (y.score || 0) > (x.score || 0)) {
@@ -2065,7 +2213,7 @@ self.onmessage = async ({ data: m }) => {
 if (typeof module !== "undefined") module.exports = { tokInit, encode, setIndex, search, kwTerms }; /* for tests in Node */
 </script>
 <script type="application/json" id="surahs">[[1,"Al-Fatihah","الفاتحة","The Opening",7,"Makkah","The opening of the Quran and of every unit of prayer: praise of Allah, His mercy and sovereignty, and a plea for guidance."],[2,"Al-Baqarah","البقرة","The Cow",286,"Madinah","The longest surah, named after the cow the Children of Israel were told to sacrifice; it covers faith, law, fasting, Hajj and contains Ayat al-Kursi."],[3,"Aal-i-Imran","آل عمران","The Family of Imran",200,"Madinah","Named after the family of Maryam; speaks of Isa (Jesus), the battles of Badr and Uhud, and steadfastness in faith."],[4,"An-Nisa","النساء","The Women",176,"Madinah","Sets out rights of women and orphans, inheritance, family law and justice in the young Muslim community of Madinah."],[5,"Al-Ma'idah","المائدة","The Table Spread",120,"Madinah","Named after the table of food the disciples of Isa asked for; covers covenants, lawful food, and the completion of the religion."],[6,"Al-An'am","الأنعام","The Cattle",165,"Makkah","A Makkan surah arguing for pure tawhid, refuting idol worship and pagan customs about livestock; tells of Ibrahim's search for the truth."],[7,"Al-A'raf","الأعراف","The Heights",206,"Makkah","Named after the heights between Paradise and Hell; recounts the stories of Adam, Nuh, Hud, Salih, Lut, Shu'ayb and Musa."],[8,"Al-Anfal","الأنفال","The Spoils of War",75,"Madinah","Revealed after the Battle of Badr; teaches about victory, the spoils of war, and reliance on Allah."],[9,"At-Tawbah","التوبة","The Repentance",129,"Madinah","The only surah without the Basmalah; deals with treaties with the idolaters, the Tabuk expedition and the hypocrites."],[10,"Yunus","يونس","Jonah",109,"Makkah","Named after the prophet Yunus, whose people believed and were spared; affirms revelation and the resurrection."],[11,"Hud","هود","Hud",123,"Makkah","Named after the prophet sent to 'Ad; tells of earlier prophets and the fate of those who rejected them."],[12,"Yusuf","يوسف","Joseph",111,"Makkah","The full story of the prophet Yusuf, called 'the best of stories', revealed to console the Prophet ﷺ in a time of grief."],[13,"Ar-Ra'd","الرعد","The Thunder",43,"Madinah","Named after the thunder that glorifies Allah; reflects on signs in creation and the truth of revelation."],[14,"Ibrahim","ابراهيم","Abraham",52,"Makkah","Includes Ibrahim's prayer for Makkah and his descendants, and the parable of the good word as a good tree."],[15,"Al-Hijr","الحجر","The Rocky Tract",99,"Makkah","Named after the home of the people of Thamud; Allah promises to preserve the Quran."],[16,"An-Nahl","النحل","The Bee",128,"Makkah","Named after the bee that Allah inspires; a surah of blessings in nature and the call to gratitude."],[17,"Al-Isra","الإسراء","The Night Journey",111,"Makkah","Opens with the Prophet's night journey from Makkah to Jerusalem; includes core moral commandments."],[18,"Al-Kahf","الكهف","The Cave",110,"Makkah","Tells of the youths of the cave, the owner of two gardens, Musa and al-Khidr, and Dhul-Qarnayn; commonly recited on Fridays."],[19,"Maryam","مريم","Mary",98,"Makkah","The only surah named after a woman; tells of Zakariyya, Yahya, Maryam and the birth of Isa."],[20,"Ta-Ha","طه","Ta-Ha",135,"Makkah","Named after its opening letters; tells the story of Musa at length. Its recitation is linked to Umar ibn al-Khattab's acceptance of Islam."],[21,"Al-Anbiya","الأنبياء","The Prophets",112,"Makkah","Mentions many prophets together to show they all brought the same message of tawhid."],[22,"Al-Hajj","الحج","The Pilgrimage",78,"Madinah","Speaks of the Hajj established by Ibrahim, the Day of Judgement, and permission to defend against oppression."],[23,"Al-Mu'minun","المؤمنون","The Believers",118,"Makkah","Opens with the qualities of successful believers, such as humility in prayer."],[24,"An-Nur","النور","The Light",64,"Madinah","Contains the Verse of Light and laws on modesty, family life and false accusation, revealed after the slander against Aishah."],[25,"Al-Furqan","الفرقان","The Criterion",77,"Makkah","Names the Quran as the criterion between truth and falsehood; ends with the qualities of the servants of the Most Merciful."],[26,"Ash-Shu'ara","الشعراء","The Poets",227,"Makkah","Tells of Musa, Ibrahim, Nuh and other prophets, and distinguishes revelation from poetry."],[27,"An-Naml","النمل","The Ant",93,"Makkah","Named after the ant that spoke in the story of Sulayman; also tells of the Queen of Sheba."],[28,"Al-Qasas","القصص","The Stories",88,"Makkah","Gives the life of Musa from infancy, and the story of the arrogant rich man Qarun."],[29,"Al-'Ankabut","العنكبوت","The Spider",69,"Makkah","Compares relying on other than Allah to the frail house of a spider; speaks of trials of faith."],[30,"Ar-Rum","الروم","The Romans",60,"Makkah","Foretold the Romans' victory over the Persians after their defeat, which came true within a few years."],[31,"Luqman","لقمان","Luqman",34,"Makkah","Contains the wise advice of Luqman to his son."],[32,"As-Sajdah","السجدة","The Prostration",30,"Makkah","Named after the prostration of the believers; the Prophet ﷺ often recited it in Friday's dawn prayer."],[33,"Al-Ahzab","الأحزاب","The Confederates",73,"Madinah","Revealed around the Battle of the Trench; addresses the Prophet's household and the believers' conduct."],[34,"Saba","سبإ","Sheba",54,"Makkah","Tells of Dawud, Sulayman and the people of Saba' who lost their gardens through ingratitude."],[35,"Fatir","فاطر","The Originator",45,"Makkah","Praises Allah as the Originator of the heavens and earth, who sends angels as messengers."],[36,"Ya-Sin","يس","Ya-Sin",83,"Makkah","Named after its opening letters; speaks of the messengers to a town, signs in creation and the resurrection."],[37,"As-Saffat","الصافات","Those Who Set the Ranks",182,"Makkah","Opens with the angels in ranks; includes Ibrahim's willingness to sacrifice his son."],[38,"Sad","ص","Sad",88,"Makkah","Named after its opening letter; tells of Dawud, Sulayman and Ayyub, and Iblis' refusal to bow to Adam."],[39,"Az-Zumar","الزمر","The Groups",75,"Makkah","Describes the groups led to Paradise and to Hell, and calls to sincere devotion."],[40,"Ghafir","غافر","The Forgiver",85,"Makkah","Named after Allah as Forgiver of sins; tells of a believer in Pharaoh's court who hid his faith."],[41,"Fussilat","فصلت","Explained in Detail",54,"Makkah","Describes the Quran as explained in detail; it was recited to the Quraysh leader Utbah, who was moved by it."],[42,"Ash-Shura","الشورى","The Consultation",53,"Makkah","Praises believers who settle their affairs by mutual consultation."],[43,"Az-Zukhruf","الزخرف","The Gold Ornaments",89,"Makkah","Warns against valuing wealth and ornaments over truth."],[44,"Ad-Dukhan","الدخان","The Smoke",59,"Makkah","Warns of a day when the sky brings visible smoke; mentions the blessed night of revelation."],[45,"Al-Jathiyah","الجاثية","The Kneeling",37,"Makkah","Describes every nation kneeling on the Day of Judgement."],[46,"Al-Ahqaf","الأحقاف","The Wind-Curved Sand Dunes",35,"Makkah","Named after the land of 'Ad; tells of a group of jinn who listened to the Quran and believed."],[47,"Muhammad","محمد","Muhammad",38,"Madinah","Named after the Prophet ﷺ; speaks of fighting oppression and the reward of believers."],[48,"Al-Fath","الفتح","The Victory",29,"Madinah","Revealed after the Treaty of Hudaybiyyah, which it calls a clear victory."],[49,"Al-Hujurat","الحجرات","The Private Rooms",18,"Madinah","Teaches manners: respect for the Prophet ﷺ, checking news, and avoiding mockery, suspicion and backbiting."],[50,"Qaf","ق","Qaf",45,"Makkah","Named after its opening letter; describes death, resurrection and Allah being nearer than one's jugular vein."],[51,"Adh-Dhariyat","الذاريات","The Winnowing Winds",60,"Makkah","Opens with oaths by the winds; states that jinn and humans were created to worship Allah."],[52,"At-Tur","الطور","The Mount",49,"Makkah","Opens with an oath by Mount Sinai; describes the Hereafter."],[53,"An-Najm","النجم","The Star",62,"Makkah","Describes the Prophet's vision of Jibril; at its end the Prophet ﷺ prostrated and those present prostrated with him."],[54,"Al-Qamar","القمر","The Moon",55,"Makkah","Mentions the splitting of the moon and repeats that the Quran is made easy to remember."],[55,"Ar-Rahman","الرحمن","The Most Merciful",78,"Madinah","Lists Allah's blessings with the refrain 'Which of the favours of your Lord will you deny?'."],[56,"Al-Waqi'ah","الواقعة","The Inevitable Event",96,"Makkah","Describes the Day of Judgement and the three groups people will be sorted into."],[57,"Al-Hadid","الحديد","The Iron",29,"Madinah","Named after iron, sent down with great strength; urges spending in Allah's cause."],[58,"Al-Mujadila","المجادلة","The Pleading Woman",22,"Madinah","Opens with Allah hearing the woman who pleaded with the Prophet ﷺ about her husband."],[59,"Al-Hashr","الحشر","The Gathering",24,"Madinah","Speaks of the exile of the Banu Nadir; ends with many of Allah's beautiful names."],[60,"Al-Mumtahanah","الممتحنة","The Woman Tested",13,"Madinah","About loyalties, and testing the faith of women who migrated to Madinah."],[61,"As-Saff","الصف","The Ranks",14,"Madinah","Praises those who strive in ranks like a solid structure; Isa's glad tidings of Ahmad."],[62,"Al-Jumu'ah","الجمعة","Friday",11,"Madinah","Commands the believers to hasten to the Friday prayer."],[63,"Al-Munafiqun","المنافقون","The Hypocrites",11,"Madinah","Exposes the hypocrites of Madinah and their claims."],[64,"At-Taghabun","التغابن","Mutual Loss and Gain",18,"Madinah","Describes the Day when people's gains and losses are revealed."],[65,"At-Talaq","الطلاق","The Divorce",12,"Madinah","Sets out the rules of divorce and promises a way out to those who fear Allah."],[66,"At-Tahrim","التحريم","The Prohibition",12,"Madinah","About an event in the Prophet's household; gives examples of righteous and unrighteous women."],[67,"Al-Mulk","الملك","The Sovereignty",30,"Makkah","Praises Allah's dominion; the Prophet ﷺ described it as a surah that intercedes for its reciter."],[68,"Al-Qalam","القلم","The Pen",52,"Makkah","Opens with an oath by the pen; praises the Prophet's great character and tells of the owners of the garden."],[69,"Al-Haqqah","الحاقة","The Inevitable Reality",52,"Makkah","Describes the Day of Judgement and the fate of past nations."],[70,"Al-Ma'arij","المعارج","The Ascending Stairways",44,"Makkah","Describes the angels ascending to Allah and the qualities of the patient worshipper."],[71,"Nuh","نوح","Noah",28,"Makkah","Nuh's long call to his people, by night and day, openly and in private."],[72,"Al-Jinn","الجن","The Jinn",28,"Makkah","Tells of a group of jinn who heard the Quran and believed."],[73,"Al-Muzzammil","المزمل","The Enwrapped One",20,"Makkah","An early surah calling the Prophet ﷺ to night prayer and slow, measured recitation (tartil)."],[74,"Al-Muddaththir","المدثر","The Cloaked One",56,"Makkah","Among the earliest revelations, commanding the Prophet ﷺ to rise and warn."],[75,"Al-Qiyamah","القيامة","The Resurrection",40,"Makkah","Affirms the resurrection; tells the Prophet ﷺ not to hurry his tongue with the revelation."],[76,"Al-Insan","الانسان","Man",31,"Madinah","Describes the creation of man and the rewards of the righteous who feed the needy."],[77,"Al-Mursalat","المرسلات","Those Sent Forth",50,"Makkah","Repeats 'Woe that Day to the deniers' while describing the Day of Judgement."],[78,"An-Naba","النبإ","The Great News",40,"Makkah","Opens Juz 'Amma; answers those who questioned the great news of the resurrection."],[79,"An-Nazi'at","النازعات","Those Who Pull Out",46,"Makkah","Opens with angels taking souls; tells of Musa and Pharaoh."],[80,"'Abasa","عبس","He Frowned",42,"Makkah","Revealed when the Prophet ﷺ turned from a blind man, Abdullah ibn Umm Maktum, to address Quraysh leaders."],[81,"At-Takwir","التكوير","The Folding Up",29,"Makkah","Describes the sun folded up and other events of the Last Day."],[82,"Al-Infitar","الإنفطار","The Cleaving",19,"Makkah","Describes the sky splitting apart and the angels who record deeds."],[83,"Al-Mutaffifin","المطففين","The Defrauders",36,"Makkah","Warns those who cheat in weights and measures."],[84,"Al-Inshiqaq","الإنشقاق","The Splitting Open",25,"Makkah","Describes the sky splitting and people receiving their records."],[85,"Al-Buruj","البروج","The Constellations",22,"Makkah","Tells of the People of the Ditch, who persecuted believers."],[86,"At-Tariq","الطارق","The Night-Comer",17,"Makkah","Opens with an oath by the piercing star; affirms that every soul has a guardian."],[87,"Al-A'la","الأعلى","The Most High",19,"Makkah","Glorifies the Most High; the Prophet ﷺ often recited it in the Friday and Eid prayers."],[88,"Al-Ghashiyah","الغاشية","The Overwhelming",26,"Makkah","Describes the Overwhelming Event and invites reflection on camels, sky and mountains."],[89,"Al-Fajr","الفجر","The Dawn",30,"Makkah","Opens with oaths by the dawn and ten nights; ends with the soul at peace."],[90,"Al-Balad","البلد","The City",20,"Makkah","Swears by Makkah; describes the steep path of freeing slaves and feeding the hungry."],[91,"Ash-Shams","الشمس","The Sun",15,"Makkah","Contains a series of oaths; success belongs to whoever purifies the soul. Tells of Thamud and the she-camel."],[92,"Al-Layl","الليل","The Night",21,"Makkah","Contrasts the generous, God-fearing person with the miser."],[93,"Ad-Duha","الضحى","The Morning Brightness",11,"Makkah","Revealed after a pause in revelation to reassure the Prophet ﷺ that his Lord had not forsaken him."],[94,"Ash-Sharh","الشرح","The Opening Up",8,"Makkah","Reassures the Prophet ﷺ: with hardship comes ease."],[95,"At-Tin","التين","The Fig",8,"Makkah","Swears by the fig, the olive and Makkah; man was created in the best form."],[96,"Al-'Alaq","العلق","The Clinging Clot",19,"Makkah","Its first five verses were the very first revelation, in the Cave of Hira: 'Read in the name of your Lord'."],[97,"Al-Qadr","القدر","The Power",5,"Makkah","About Laylat al-Qadr, the night the Quran was sent down, better than a thousand months."],[98,"Al-Bayyinah","البينة","The Clear Proof",8,"Madinah","Describes the clear proof brought by the Messenger and the best of creation."],[99,"Az-Zalzalah","الزلزلة","The Earthquake",8,"Madinah","The earth will report what was done on it; every atom's weight of good or evil will be seen."],[100,"Al-'Adiyat","العاديات","The Chargers",11,"Makkah","Swears by charging war-horses; man is ungrateful to his Lord."],[101,"Al-Qari'ah","القارعة","The Striking Calamity",11,"Makkah","Describes the Day when people are like scattered moths and deeds are weighed."],[102,"At-Takathur","التكاثر","The Rivalry in Increase",8,"Makkah","Warns that competing for more distracts people until they reach the graves."],[103,"Al-'Asr","العصر","The Time",3,"Makkah","In three verses: mankind is in loss, except those who believe, do good, and urge truth and patience."],[104,"Al-Humazah","الهمزة","The Slanderer",9,"Makkah","Warns the backbiter who hoards wealth."],[105,"Al-Fil","الفيل","The Elephant",5,"Makkah","Tells of Abrahah's army with elephants destroyed while marching on the Ka'bah, in the year the Prophet ﷺ was born."],[106,"Quraysh","قريش","Quraysh",4,"Makkah","Reminds Quraysh of their safe trade journeys and calls them to worship the Lord of the Ka'bah."],[107,"Al-Ma'un","الماعون","Small Kindnesses",7,"Makkah","Condemns those who neglect orphans, prayer and small acts of help."],[108,"Al-Kawthar","الكوثر","Abundance",3,"Makkah","The shortest surah, giving the Prophet ﷺ al-Kawthar, a river in Paradise."],[109,"Al-Kafirun","الكافرون","The Disbelievers",6,"Makkah","Declares 'To you your religion and to me mine' when Quraysh proposed a compromise in worship."],[110,"An-Nasr","النصر","The Help",3,"Madinah","Foretells the conquest of Makkah and people entering Islam in crowds; understood as a sign of the Prophet's approaching death."],[111,"Al-Masad","المسد","The Palm Fibre",5,"Makkah","About Abu Lahab, the Prophet's uncle and fierce opponent, and his wife."],[112,"Al-Ikhlas","الإخلاص","Sincerity",4,"Makkah","The pure statement of Allah's oneness; the Prophet ﷺ said it equals a third of the Quran."],[113,"Al-Falaq","الفلق","The Daybreak",5,"Makkah","Seeking refuge with the Lord of daybreak from external evils; one of the two surahs of protection."],[114,"An-Nas","الناس","Mankind",6,"Makkah","Seeking refuge with the Lord of mankind from the whispering of Satan; the last surah of the Quran."]]</script>
-<script src="js/app.js?v=20261230085500"></script>
+<script src="js/app.js?v=20261230085525"></script>
 <script>
 /* update check: compares this page's version with the live copy on the server */
 (function(){
