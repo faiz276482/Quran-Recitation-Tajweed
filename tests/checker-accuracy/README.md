@@ -31,6 +31,19 @@ Other ways to run it (some sets, Strict off, High, an older commit, `--save`): t
 
 People's whole-recording “right” lets small tajweed slips pass, so the last row is not all false alarms.
 
+## Rule by rule, `qdat` learners, 2026-12-30 (Standard, one pass; Python copy of the pipeline, not the browser)
+
+| What people heard | Marked before | Marked after |
+|---|---|---|
+| No qalqalah on the last ب (58) | 0 | 46 (Strict off 44) |
+| Qalqalah there (100) | 0 | 0 |
+| Clear nūn in أنت (47) | 17 | 43 (Strict off 41) |
+| Clear nūn held with a nasal sound (46) | 2 | 2 (the model hears ikhfāʾ) |
+| Ikhfāʾ right (65) | 0 | 0 |
+| Ghunnah of إنّك left out (28) / a little short (12) / right (118) | 27 / 3 / 1 | 27 / 1 / 1 |
+
+Words of the three qaris marked wrong: 7, 3, 45 before and after (Strict). `right` in `set.json` does NOT count a missing qalqalah on the last word, so the words now marked for it (rightly, per `people`) lower “same verdict as people”: judge it by `people`.
+
 ## Credits
 
 `clips/` are unchanged copies (only packed as FLAC, new file names, no personal details) from:

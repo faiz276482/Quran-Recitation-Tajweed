@@ -1,4 +1,7 @@
-# imam.py from https://github.com/HisnLabs/tajweed (Apache-2.0, Copyright HisnLabs). Unmodified.
+# imam.py from https://github.com/HisnLabs/tajweed (Apache-2.0, Copyright HisnLabs). Modified for Quran Tajweed Reader:
+# _run clamps its range; the qalqalah is read from the script (quran-transcript 0.7 no longer tags it where this file
+# looked, so it was never checked); `weigh` lets the sound itself decide a doubtful ghunnah, ikhfa, iqlab or qalqalah;
+# a stop needs a pause (`recited`).
 # The "imam": turns what the model heard (Quran phonetic script + sifat) into per-word tajweed remarks, the way a
 # teacher would correct a student: «لَنَآ: المد المنفصل حركتان بدل أربع», «ٱلْغُيُوبِ: القلقلة غير ظاهرة».
 #
@@ -146,6 +149,7 @@ def expected(words, moshaf=None, riwaya='hafs'):
         if i not in ruled:
             if c == 'ں': units.append(Unit(i, j, 'ikhfa', w, golden=n, char=c))
             elif c == '۾': units.append(Unit(i, j, 'iqlab', w, golden=n, char=c))
+            elif c == 'ڇ': units.append(Unit(i, j, 'qalqalah', w, char=c))
             elif c in NASAL and n >= 3:  # ننننَ / ممممِ : nun / mim with shadda, or a nun merged into ن / م
                 prev_w = word_at(i - 1) if i else w
                 kind = 'idgham_ghunnah' if (prev_w != w and vanishing[prev_w]) else 'ghunnah'
@@ -179,10 +183,14 @@ def _join(parts):
                parts[0][0].riwaya if parts else 'hafs')
 
 
-def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs'):
+PAUSE = 0.45  # seconds between two sounds at a stop: 0.6 and more in real recitations, 0.14 - 0.38 where a clear nun was taken for one
+
+
+def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs', times=None):
     """The passage as the reciter actually delivered it: where they stopped (waqf: the word takes its pausal form,
     tanween → alif or silence, ة → ه, silat al-ha' dropped...) and where they started again (ibtida: often a few words
     back). Each breath is judged against its own reference, so a correct stop is not taken for a mistake.
+    times (as in listen): a stop without a pause is not a stop (a clear nun in مِن شَرِّ is a mistake, not a waqf on مِن).
     Greedy search: split a breath wherever it brings the expected script clearly closer to what was heard."""
     heard = heard.replace(' ', '')
     cache = {}
@@ -190,6 +198,14 @@ def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs'):
         if (a, b) not in cache: cache[(a, b)] = expected(words[a:b], moshaf, riwaya)
         return cache[(a, b)]
     def cost(phr): return Levenshtein.distance(''.join(ref(a, b).phonemes for a, b in phr), heard)
+    def paused(phr, k):
+        ph, at = '', None
+        for a, b in phr:
+            ph += ref(a, b).phonemes
+            if b == k and at is None: at = len(ph)
+        j = _boundaries(ph, heard)[at]
+        return not 0 < j < len(heard) or max(times[x] - times[x - 1] for x in (j - 1, j, j + 1) if 0 < x < len(heard)) >= PAUSE
+    joined = set()  # words said on without a pause before them
     phr = [(0, len(words))]
     best = cost(phr)
     while True:
@@ -197,10 +213,12 @@ def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs'):
         for i, (a, b) in enumerate(phr):
             for k in range(a + 1, b):              # stop after word k-1 ...
                 for j in range(max(a + 1, k - back), k + 1):  # ... start again from word j (j < k: repeat)
-                    cands.append(phr[:i] + [(a, k), (j, b)] + phr[i + 1:])
+                    if j == k and k in joined: continue
+                    cands.append((phr[:i] + [(a, k), (j, b)] + phr[i + 1:], k if j == k else None))
         if not cands: break
-        c, new = min((cost(x), x) for x in cands)
+        c, new, k = min(((cost(x), x, k) for x, k in cands), key=lambda x: x[:2])
         if c > best - margin: break                # a split must explain at least `margin` sounds better
+        if times and k is not None and not paused(new, k): joined.add(k); continue
         best, phr = c, new
     return _join([(ref(a, b), a) for a, b in phr])
 
@@ -224,6 +242,13 @@ def _run(heard, a, b, c):
     while s > 0 and heard[s - 1] == c: s -= 1
     while e < len(heard) and heard[e] == c: e += 1
     return e - s, s, e
+
+
+def _own(heard, s, e, chars):
+    """heard[s:e] grown over the neighbouring sounds that belong to the same rule"""
+    while s > 0 and heard[s - 1] in chars: s -= 1
+    while e < len(heard) and heard[e] in chars: e += 1
+    return s, e
 
 
 def _dur(heard, times, s, e):
@@ -301,7 +326,7 @@ SIFA_LETTERS = set('رلا')
 
 
 def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=None, min_prob=0.7, min_prob_jali=None,
-           heard_times=None, tempo=None):
+           heard_times=None, tempo=None, weigh=None):
     """heard_probs: the model's confidence for each heard symbol: a remark about sounds it is not sure of
     (< min_prob) is left out: better say nothing than correct a reciter who was right. A clear mistake (another letter,
     vowel or sound) asks for more: min_prob_jali (default: min_prob).
@@ -310,6 +335,9 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
     heard_times: the time (s) of each heard symbol, plus the end of the last one (tajweed.hear): long madds are then
     measured in seconds. tempo: a list kept by the caller for the whole session (the natural madds heard so far), for a
     phrase with too few natural madds of its own.
+    weigh(hs, he, right, wrong): is heard[hs:he], by the sound itself, one of the `wrong` readings rather than a `right`
+    one? True / False, None = cannot tell. Asked only where the model did not write the rule as expected; its written
+    script holds just its first guess for each sound.
     → one entry per word: {'word', 'index', 'ok', 'notes': [{'rule', 'severity', 'expected', 'heard', 'msg': {lang: text}}],
        'madd': [{'rule', 'heard': 2|4|6, 'name': {lang: text}}]}  (every madd other than the natural one, as heard)"""
     heard = heard.replace(' ', '')
@@ -321,7 +349,7 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
     span = [(0, 0)]  # the heard symbols the current remark is about
 
     def unsure(hs, he, thr=None):
-        if not heard_probs: return False
+        if not heard_probs or (weigh and (hs, he) == (0, 0)): return False
         seg = heard_probs[max(0, hs - 1):min(len(heard_probs), he + 1)]
         return bool(seg) and min(seg) < (thr if thr is not None else min_prob)
     jali_thr = min_prob_jali if min_prob_jali is not None else min_prob
@@ -330,6 +358,12 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
         if unsure(*span[0]): return
         notes[w].append({'rule': rule, 'severity': sev, 'expected': exp, 'heard': got, 'pos': pos[0],
                          'msg': {l: _msg(kind, l, **{a: v[l] if isinstance(v, dict) else v for a, v in k.items()}) for l in langs}})
+
+    def sounds(hs, he, right, wrong): return weigh(hs, he, right, wrong) if weigh else None
+
+    def fine(w, rule, exp, got, kind, **k):  # with `weigh` the sound was asked: the written script's own doubt no longer counts
+        if weigh: span[0] = (0, 0)
+        add(w, rule, 'khafi', exp, got, kind, **k)
 
     def more_nun(u, hs, he):  # the heard script has a nun the expected one has not (the nun was not merged)
         return heard[max(0, hs - 2):he].count('ن') > ref.phonemes[max(0, u.s - 2):u.e].count('ن')
@@ -365,21 +399,28 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
                 notes[u.word].append({'rule': u.rule, 'severity': 'khafi', 'expected': sorted(allowed), 'heard': n, 'pos': u.s,
                                       'msg': {l: _msg('madd_long' if long_ else 'madd_short', l, **for_l[l]) for l in langs}})
         elif u.kind == 'qalqalah':
-            if 'ڇ' not in heard[max(0, hs - 1):he + 1]:
+            hs, he = _own(heard, hs, he, 'ڇ')
+            if 'ڇ' not in heard[hs:he] and sounds(hs, he, ['ڇ'], ['']) is not False:
                 letter = ref.phonemes[u.s - 1] if u.s else ''
-                add(u.word, 'qalqalah', 'khafi', 'ڇ', '', 'qalqalah_missing', letter=letter)
+                fine(u.word, 'qalqalah', 'ڇ', '', 'qalqalah_missing', letter=letter)
         elif u.kind == 'ikhfa':
             n, _, _ = _run(heard, hs, max(he, hs + 1), 'ں')
-            if n == 0 and 'ن' in heard[hs:he + 1]: add(u.word, 'ikhfa', 'khafi', u.golden, 0, 'ikhfa_izhar')
+            hs, he = _own(heard, hs, he, 'نں')
+            v = sounds(hs, he, ['ں' * k for k in (2, 3, 4)], ['ن' * k for k in (1, 2, 3)]) if n == 0 else False
+            if v or (v is None and 'ن' in heard[hs:he + 1]): fine(u.word, 'ikhfa', u.golden, 0, 'ikhfa_izhar')
             elif n and n < u.golden - 1: add(u.word, 'ikhfa', 'khafi', u.golden, n, 'ikhfa_short')
         elif u.kind == 'iqlab':
-            if '۾' not in heard[max(0, hs - 1):he + 1]: add(u.word, 'iqlab', 'khafi', u.golden, 0, 'iqlab_missed')
+            hs, he = _own(heard, hs, he, 'نم۾')
+            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['ن' * k for k in (1, 2, 3)]) is not False:
+                fine(u.word, 'iqlab', u.golden, 0, 'iqlab_missed')
         elif u.kind in ('ghunnah', 'idgham_ghunnah'):
             n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
             if u.kind == 'idgham_ghunnah' and u.char != 'ن' and more_nun(u, hs, he):
                 add(u.word, 'idgham', 'khafi', u.golden, n, 'idgham_missed', letter=u.char)
-            elif n < u.golden:  # human transcripts write a ghunnah left out as نننَ (3) against ننننَ (4)
-                add(u.word, u.kind, 'khafi', u.golden, n, 'ghunnah_short' if u.kind == 'ghunnah' else 'idgham_ghunnah_short')
+            elif n < u.golden and sounds(*_own(heard, hs, he, u.char), [u.char * k for k in (u.golden, u.golden + 1)],
+                                         [u.char * k for k in range(1, u.golden)]) is not False:
+                # human transcripts write a ghunnah left out as نننَ (3) against ننننَ (4)
+                fine(u.word, u.kind, u.golden, n, 'ghunnah_short' if u.kind == 'ghunnah' else 'idgham_ghunnah_short')
         elif u.kind in ('shadda', 'idgham'):
             n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
             if u.kind == 'idgham' and more_nun(u, hs, he):
