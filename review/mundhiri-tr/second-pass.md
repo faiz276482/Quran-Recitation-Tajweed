@@ -27,8 +27,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 019 | 999-1039 | 1001 (“suffice Me with four rak‘ahs”), 1006, 1010, 1013, 1022 (Urdu wording), 1025, 1026, 1031, 1033 (added word put in brackets) |
 | 020 | 1040-1093 | 1040 (“that is, worn away” missing), 1044 (“led astray from Friday”), 1091, 1093 (“Listen!” missing) |
 | 021 | 1094-1146 | 1098 (brackets), 1130 (“Listen!” missing), 1140 (Urdu “what”, not “who”), 1144 (note) |
+| 022 | 1147-1191 | 1155 (“and she set him free”), 1163 (“on the Day of Resurrection” missing in the Urdu), 1168, 1182 (“Listen!” missing) |
+| 023 | 1192-1243 | 1199, 1205 (Urdu and English agree now; note), 1209, 1224, 1241, 1243 (Urdu “self”, not “heart”), 1212 (“Listen!” missing), 1225 |
+| 024 | 1244-1290 | 1249 (“Listen!” missing), 1252, 1254, 1284 (“judged by his intention”), 1285 (two fingers), 1286 (“gave her”, not “gave us”) |
+| 025 | 1291-1343 | 1292, 1293, 1295 (literal Urdu), 1297 (“and”, not “or”), 1335 (“let him off”), 1337, 1338 (Urdu had “it is narrated”) |
+| 026 | 1344-1400 | 1346 (two fingers), 1359 (added word taken out), 1363 (brackets), 1364, 1366, 1370 (the gold “was sent”) |
 
-**Not read yet: batches 022-107.**
+**Not read yet: batches 027-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -39,6 +44,7 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - Names: batches 001-005 wrote Hurayrah, ad-Darda, Husayn …; the other 102 write Hurairah, al-Darda, Husain. Now one spelling everywhere (also Quraish, al-Baihaqi).
 - **Literal Urdu (owner, 2026-12-30):** “the Face of Allah” is اللہ کا چہرہ everywhere, as the later batches already had it. Changed: 1, 9, 10, 32, 53, 57, 58, 59, 177, 375, 376, 414, 560, 1159, 3431, 3438. Also made literal: 8 (“for your faces”), 27 (“his eyes overcame him”), 149 (“send blessings on him”). The English of 3431 and 3438 still says “for the sake of Allah” where the Arabic has “for the Face of Allah”.
 - “Wonders at” (عجب / يعجب, said of Allah) is literal in both languages in 384, 589, 936, 2145, 3905; it was “is pleased with”.
+- The emphatic أما (“Listen!”) was missing in both languages in 471, 899, 964, 967, 1154, 1262, 1290, 1368: added; from batch 027 on it is checked with each batch.
 - Notes added: 1360, 1416. 3640: the same Urdu word as in 1.
 
 ## For the scholar (new)
@@ -52,3 +58,5 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 837: the man who “takes the Quran and then casts it aside” (yarfuduhu): leaves it, or rejects it?
 - 876: “the witr is haqq”: a right that is due, a duty, or true? 870 says that it is not binding.
 - 896: “his shirk” or “his snare” (the word has no vowels in this print).
+- 1158: “Qatadah, from Abu Qatadah, from Abu Shaikh”: is “from Abu Qatadah” a misprint?
+- 1370: did the Prophet ﷺ send the gold to ‘Ali, or “was it sent”? The passive stands.
