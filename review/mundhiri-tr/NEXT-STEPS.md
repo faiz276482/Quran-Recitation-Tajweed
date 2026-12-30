@@ -5,9 +5,9 @@ Work on branch `hadith-adab-mufrad` (PR #57). Never push to `main`; the owner me
 
 ## Where it stands (2026-12-30)
 
-- First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, not checked a second time yet.
+- First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, being checked a second time (section 2).
 - `origin/main` (PR #58, 15.4.0) is merged into this branch; this PR's release note is **15.5.0**, above it.
-- Next: section 2 (the owner starts it), then 3 and 4. Nothing of them has been started.
+- Section 2 is **started** (owner, 2026-12-30): `second-pass.md` says which batch is next. Then 3 and 4, not started.
 - If main gets another release before this PR is merged: merge `origin/main` in again and give this PR the next free version.
 
 ## 1. First pass (done), and how to correct an entry
@@ -18,9 +18,9 @@ Change the entry in its `NNN.txt` (`grep -l '^#4567$' review/mundhiri-tr/*.txt` 
 Rules: translate from this Arabic only; no Arabic of a hadith or verse typed by hand; no text, note or translation of al-Albānī's
 books (only his number, short grade and link are kept); printed verse numbers are often reversed, give the right one and say so in `N:`.
 
-## 2. Second pass (the owner starts it; not before he says so)
+## 2. Second pass (started 2026-12-30)
 
-Read every entry again against the Arabic; log in `second-pass.md`. Known: add a note to 1360 and 1416 (very short Arabic).
+Read every entry again against the Arabic; log in `second-pass.md`, which also names the scripts (`show.py`, `fix.py`, `check.py`) and the next batch.
 
 ## 3. Smart search
 
@@ -69,7 +69,7 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Our own notes that have no source yet: 817, 819, 2955.
 - Attributes of Allah (literal): 384, 589, 935, 936; 2145 "is pleased with" beside 3905 "marvelled" (make the same).
 - 1018 (tawassul); 1155-1158 (women's gold); 1546-1550, 3103, 3825 (15th Sha'ban); 1482, 1483, 1493.
-- Very short Arabic, note to add in the second pass: 1360, 1416.
+- Very short Arabic, note added: 1360, 1416.
 - To look at again: 1193, 1251, 1252, 1254, 1296, 1406, 1426, 1507, 1511, 1528, 1586-1589, 1650, 1660, 1677, 1705, 1760, 1819-1821, 1839, 1859, 1865, 1867, 1874, 1878, 1965, 1995, 2055, 2105, 2117, 2129, 2130, 2136, 2138, 2144, 2150, 2154, 2183, 2197, 2207, 2226, 2230-2232, 2255, 2262, 2263, 2286, 2299, 2313, 2326, 2342-2348, 2351, 2407, 2424, 2425, 2440 and 2810, 2455, 2458, 2471, 2475, 2479, 2486, 2503, 2527, 2528, 2548, 2573, 2574, 2577, 2580, 2654, 2655, 2661, 2664-2666, 2684, 2707, 2715, 2742, 2816, 2834, 2842, 2845-2854, 2907, 2949, 2968, 2982-2985, 2998, 3001.
 - Jihad chapter (from 2041, 2055): one line at its head from a named scholar.
 - Slavery: 2893-2918, 3438-3463. A wife's obedience: 2908, 2909, 2969-2993 (named scholar and gradings).

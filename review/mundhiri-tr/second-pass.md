@@ -1,0 +1,28 @@
+# at-Targhīb wa-t-Tarhīb: second pass (AI, every entry read against the Arabic)
+
+Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `python3 fix.py corrections.txt` puts corrections in; `python3 check.py` looks for what a program can see.
+
+## Read entry by entry
+
+| Batch | Entries | Changed (meaning or missing words) |
+|---|---|---|
+| 001 | 1-39 | 1 (Urdu “seal” could be read as “dower”), 16, 30 (ﷺ missing in the English), 25 (the name Ma‘n read as the word “man”) |
+| 002 | 40-71 | 59 (it is the heaven that was covered with greatness, not the angel), 61 (added word put in brackets), 70 (“Listen!” missing) |
+| 003 | 72-130 | 72, 77, 112, 115 (added words put in brackets), 75, 79, 95 (note), 107 |
+| 004 | 131-201 | 138, 186, 143 and 157 (Urdu wording), 152, 164, 177 (al-Mundhirī's “that is, its scent” was missing) |
+
+**Next: batch 005 (from 202).**
+
+## Checked by program in all 5,772 entries
+
+- “It is narrated” (رُوي, al-Mundhirī's sign of a weak chain) stands in English and Urdu for all 715 entries that have it. It stood wrongly in 75, 138, 186, 289, 290: corrected.
+- The signs ﷺ and “may Allah be pleased with …”: the same in the Arabic, English and Urdu (corrected 16, 30, 3062; left as they are, read and found right: 356, 1796, 2437.2, 3404, 3917, 4624).
+- Numbers 3, 40, 50, 60, 70, 100, 1,000: none missing or changed.
+- “Listen!” (ألا) was missing in the English of 875, 1659, 2008, 3457, 3859, 3953, 4273, 4278, 4495, 4673, 4675, 5111: added.
+- Names: batches 001-005 wrote Hurayrah, ad-Darda, Husayn …; the other 102 write Hurairah, al-Darda, Husain. Now one spelling everywhere (also Quraish, al-Baihaqi).
+- Notes added: 1360, 1416. 3640: the same Urdu word as in 1.
+
+## For the scholar (new)
+
+- 95: “fighters” (غزاة) may be a misprint for “bare”; compare with another edition.
+- The whole book: Urdu writes اللہ کی رضا where the Arabic has “the Face of Allah” (1, 9, 10, 32, 53, 57, 58, 59, 177 …); the English keeps “Face”. Which one should the Urdu have?
