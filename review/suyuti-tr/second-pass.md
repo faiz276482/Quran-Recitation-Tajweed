@@ -11,3 +11,12 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 552, 572, 640, 646, 718, 818, 885, 901, 964, 1067, 1070, 1072, 1085, 1124, 1154, 1211, 1366, 1387.
 - **Wording of the note on a sensitive saying:** 543, 545, 674, 734, 791, 801, 803, 812, 832, 833, 836, 919, 920, 935, 944, 953, 961, 981, 982, 1143, 1186, 1197, 1281, 1334, 1397, 1401.
 - **ﷺ left out inside the exact words of the adhan or a duʿāʾ (rule 4):** 1240, 1243, 1299, 1310, 1319, 1343.
+
+## 011–016
+
+- **Translated by the sense, not as printed (the note says so); keep or go back to the print:** 1421, 1463, 1498, 1651, 1691, 1967, 2120, 2243.
+- **Text or print:** 1457, 1476, 1532, 1644, 1650, 1723, 1870, 1885, 1894 (1895 stands inside its source line, so 1895 has no Urdu), 1907, 1928, 1949, 1969, 1981, 1983, 2105, 2117, 2167, 2188, 2254, 2265.
+- **Meaning not certain:** 1546, 1590, 1642, 1741, 1791, 1793, 1801, 1828.
+- **Narrator names:** 1512, 1578 (no note yet), 1732 (no note yet), 1757 (no note yet), 1764, 1805, 2029, 2108, 2129, 2184, 2200.
+- **No sign because it is not certain that they were Companions:** 1509, 1534, 1601, 1648, 1673, 1679, 1719, 1721, 1739, 1740, 1753, 1801, 1812, 1817, 1818, 1889, 1896, 1912, 2002, 2015, 2059, 2087, 2140, 2153, 2170, 2231, 2276, 2279. Has a sign, check it: 1983, 2093.
+- **Only a neutral caution, a sourced explanation would help:** 1475, 1476, 1536, 1636, 1641, 1659, 1695, 1697, 1724, 1754, 1764, 1769, 1844, 1848, 1859, 1890, 1891, 1898, 1904, 1922, 1933, 1934, 1971, 1978, 1983, 2053, 2057, 2064, 2074, 2179, 2183, 2202, 2203, 2208, 2222, 2248, 2250, 2261, 2267, 2287. No note yet: 1433, 1434 (compare 935).

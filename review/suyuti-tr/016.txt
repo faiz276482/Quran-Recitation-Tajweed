@@ -1,0 +1,497 @@
+#2138
+E: “The best worship is waiting for relief.” From Anas ~h.
+U: “سب سے افضل عبادت کشادگی کا انتظار ہے۔” انس ~h سے روایت ہے۔
+#2139
+E: “The best worship in rank with Allah on the Day of Resurrection is (that of) those who remember Allah much.” From Abu Said ~h.
+U: “قیامت کے دن اللہ کے نزدیک درجے میں سب سے افضل عبادت اللہ کا کثرت سے ذکر کرنے والوں (کی) ہے۔” ابو سعید ~h سے روایت ہے۔
+#2140
+E: “The best worship is reciting the Quran.” From Usaid ibn Jabir and from Anas ~h.
+U: “سب سے افضل عبادت قرآن پڑھنا ہے۔” اسید بن جابر سے اور انس ~h سے روایت ہے۔
+#2141
+E: “The best knowledge is ‘There is no god but Allah’, and the best supplication is asking for forgiveness.” From Ibn Umar ~t.
+U: “سب سے افضل علم لا الٰہ الا اللہ ہے، اور سب سے افضل دعا استغفار ہے۔” ابن عمر ~t سے روایت ہے۔
+#2142
+E: “The best of work is jihad in the way of Allah and faith in Allah.” From Abu Dharr ~h.
+U: “سب سے افضل عمل اللہ کی راہ میں جہاد اور اللہ پر ایمان ہے۔” ابو ذر ~h سے روایت ہے۔
+#2143
+E: “The best of work is prayer at its appointed time, then dutifulness to parents, then that people are safe from your tongue.” From Ibn Masud ~h.
+U: “سب سے افضل عمل نماز ہے اس کے مقررہ وقت پر، پھر والدین کے ساتھ نیکی، پھر یہ کہ لوگ تمہاری زبان سے محفوظ رہیں۔” ابن مسعود ~h سے روایت ہے۔
+#2144
+E: “The best of work is prayer at its time, and jihad in the way of Allah.” From Ibn Masud ~h.
+U: “سب سے افضل عمل نماز ہے اس کے وقت پر، اور اللہ کی راہ میں جہاد۔” ابن مسعود ~h سے روایت ہے۔
+#2145
+E: “The best of work is the truthful intention.” From Ibn Abbas ~t.
+U: “سب سے افضل عمل سچی نیت ہے۔” ابن عباس ~t سے روایت ہے۔
+#2146
+E: “The best of work is faith in Allah and jihad in the way of Allah.” From Abu Dharr ~h.
+U: “سب سے افضل عمل اللہ پر ایمان اور اللہ کی راہ میں جہاد ہے۔” ابو ذر ~h سے روایت ہے۔
+#2147
+E: “The visit to the sick with the best reward is getting up quickly from beside the sick person.” From Jabir ~h.
+U: “اجر میں سب سے افضل عیادت بیمار کے پاس سے جلدی اٹھ جانا ہے۔” جابر ~h سے روایت ہے۔
+#2148
+E: “The best of those who go to battle in the way of Allah is the one who serves them, then the one who brings them the news; and the one with the most special rank with Allah among them is the one who fasts.” From Abu Hurairah ~h.
+U: “اللہ کی راہ میں غزوہ کرنے والوں میں سب سے افضل ان کا خادم ہے، پھر وہ جو ان کے پاس خبریں لاتا ہے؛ اور ان میں اللہ کے نزدیک سب سے خاص مرتبے والا روزہ دار ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#2149
+E: “The best of virtues is that you keep ties with the one who cut you off, give to the one who denied you, and overlook the one who wronged you.” From Muadh ibn Anas ~h.
+U: “سب سے افضل فضیلت یہ ہے کہ تم اس سے جوڑو جس نے تم سے توڑا، اسے دو جس نے تمہیں محروم رکھا، اور اس سے درگزر کرو جس نے تم پر ظلم کیا۔” معاذ بن انس ~h سے روایت ہے۔
+#2150
+E: “The best of the Quran is ‘Praise be to Allah, Lord of the worlds’.” From Anas ~h.
+U: “قرآن میں سب سے افضل ‘سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے’ ہے۔” انس ~h سے روایت ہے۔
+N: These are the first words of Surah al-Fatihah after the basmalah.
+#2151
+E: “The best of the Quran is Surah al-Baqarah, and the greatest verse in it is the Verse of the Footstool (Ayat al-Kursi). Shaytan goes out of the house when he hears Surah al-Baqarah being recited in it.” From al-Hasan, without naming a Companion (mursal).
+U: “قرآن میں سب سے افضل سورۃ البقرہ ہے، اور اس میں سب سے عظیم آیت آیت الکرسی ہے۔ بے شک شیطان اس گھر سے نکل جاتا ہے جس میں وہ سورۃ البقرہ پڑھی جاتی سنتا ہے۔” حسن سے مرسل روایت ہے۔
+#2152
+E: “The best earning is an honest sale, and a man’s work with his hand.” From Abu Burdah ibn Niyar ~h.
+U: “سب سے افضل کمائی نیک (دیانت دارانہ) خرید و فروخت ہے، اور آدمی کا اپنے ہاتھ سے کام کرنا۔” ابو بردہ بن نیار ~h سے روایت ہے۔
+#2153
+E: “The best speech is ‘Glory be to Allah’, ‘Praise be to Allah’, ‘There is no god but Allah’ and ‘Allah is the Greatest’.” From a man.
+U: “سب سے افضل کلام سبحان اللہ، الحمد للہ، لا الٰہ الا اللہ اور اللہ اکبر ہے۔” ایک آدمی سے روایت ہے۔
+#2154
+E: “The best of the night is the inner middle part of the night.” From al-Hasan, without naming a Companion (mursal).
+U: “بے شک رات میں سب سے افضل رات کا بیچ کا درمیانی حصہ ہے۔” حسن سے مرسل روایت ہے۔
+#2155
+E: “The best of the believers are those of them with the best character.” From Ibn Umar ~t.
+U: “مومنوں میں سب سے افضل وہ ہے جو ان میں اخلاق میں سب سے اچھا ہو۔” ابن عمر ~t سے روایت ہے۔
+#2156
+E: “The best of the believers in Islam is the one from whose tongue and hand the Muslims are safe; the best of the believers in faith are those of them with the best character; the best of the emigrants is the one who leaves what Allah Most High has forbidden; and the best jihad is (that of) the one who strives against himself for the Being of Allah, Mighty and Majestic.” From Ibn Amr ~t.
+U: “اسلام میں مومنوں میں سب سے افضل وہ ہے جس کی زبان اور ہاتھ سے مسلمان محفوظ رہیں؛ ایمان میں مومنوں میں سب سے افضل وہ ہے جو ان میں اخلاق میں سب سے اچھا ہو؛ مہاجرین میں سب سے افضل وہ ہے جس نے وہ چھوڑ دیا جس سے اللہ تعالیٰ نے منع کیا؛ اور سب سے افضل جہاد اس کا ہے جس نے اللہ عز و جل کی ذات کے لیے اپنے نفس سے جہاد کیا۔” ابن عمرو ~t سے روایت ہے۔
+#2157
+E: “The best of the believers in faith is the one who is given when he asks, and does without when he is not given.” From Ibn Amr ~t.
+U: “ایمان میں مومنوں میں سب سے افضل وہ ہے کہ جب مانگے تو اسے دیا جائے، اور جب نہ دیا جائے تو بے نیاز رہے۔” ابن عمرو ~t سے روایت ہے۔
+#2158
+E: “The best of the believers is a man who is easy in selling, easy in buying, easy in paying and easy in asking to be paid.” From Abu Said ~h.
+U: “مومنوں میں سب سے افضل وہ آدمی ہے جو بیچنے میں نرم، خریدنے میں نرم، ادا کرنے میں نرم اور تقاضا کرنے میں نرم ہو۔” ابو سعید ~h سے روایت ہے۔
+#2159
+E: “The best death is being killed in the way of Allah, then that you die keeping guard on the frontier, then that you die on the hajj or the umrah; and if you are able, do not die as a desert dweller or as a merchant.” From Abu Yazid al-Ghawthi, without naming a Companion (mursal).
+U: “سب سے افضل موت اللہ کی راہ میں قتل ہونا ہے، پھر یہ کہ تم سرحد پر پہرہ دیتے ہوئے مرو، پھر یہ کہ تم حج یا عمرہ کرتے ہوئے مرو؛ اور اگر تم سے ہو سکے تو نہ صحرا نشین ہو کر مرو اور نہ تاجر ہو کر۔” ابو یزید غوثی سے مرسل روایت ہے۔
+#2160
+E: “The best of people are two men: a man who goes to battle in the way of Allah until he comes down at a place that troubles the enemy; and a man at the side of the desert who establishes the five prayers, gives the due of his wealth, and worships his Lord until the certain thing comes to him.” From Abu Hurairah ~h.
+U: “لوگوں میں سب سے افضل دو آدمی ہیں: ایک وہ آدمی جس نے اللہ کی راہ میں غزوہ کیا یہاں تک کہ ایسی جگہ اترے جو دشمن کو بری لگے؛ اور ایک وہ آدمی جو صحرا کے کنارے پانچ نمازیں قائم کرتا ہے، اپنے مال کا حق ادا کرتا ہے، اور اپنے رب کی عبادت کرتا ہے یہاں تک کہ اسے یقینی چیز آ جائے۔” ابوہریرہ ~h سے روایت ہے۔
+N: “The certain thing” (yaqin) means death, as in al-Hijr 15:99.
+#2161
+E: “The best of people is a man who gives what he is able.” From Ibn Umar ~t.
+U: “لوگوں میں سب سے افضل وہ آدمی ہے جو اپنی طاقت بھر دیتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#2162
+E: “The best of people with Allah on the Day of Resurrection is the believer who was given a long life.” From Jabir ~h.
+U: “قیامت کے دن اللہ کے نزدیک لوگوں میں سب سے افضل لمبی عمر پانے والا مومن ہے۔” جابر ~h سے روایت ہے۔
+#2163
+E: “The best of people in the mosque is the imam, then the caller to prayer, then those on the right of the imam.” From Ali ~h.
+U: “مسجد میں لوگوں میں سب سے افضل امام ہے، پھر مؤذن، پھر جو امام کے دائیں طرف ہو۔” علی ~h سے روایت ہے۔
+#2164
+E: “The best of people is a believer between two noble ones.” From Kab ibn Malik ~h.
+U: “لوگوں میں سب سے افضل وہ مومن ہے جو دو معزز (اشخاص) کے درمیان ہو۔” کعب بن مالک ~h سے روایت ہے۔
+N: The text does not say who the two are; the words can mean his two parents.
+#2165
+E: “The best of people is a believer with little wealth.” From Abu Hurairah ~h.
+U: “لوگوں میں سب سے افضل کم مال والا مومن ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#2166
+E: “The best of people is a believer who strives in the way of Allah with his life and his wealth, then a believer in one of the mountain valleys who fears Allah and spares people his evil.” From Abu Said ~h.
+U: “لوگوں میں سب سے افضل وہ مومن ہے جو اللہ کی راہ میں اپنی جان اور اپنے مال سے جہاد کرتا ہے، پھر وہ مومن جو گھاٹیوں میں سے کسی گھاٹی میں اللہ سے ڈرتا ہے اور لوگوں کو اپنی برائی سے بچائے رکھتا ہے۔” ابو سعید ~h سے روایت ہے۔
+#2167
+E: “The better of the two emigrations is the parting emigration. The parting emigration is that you stay firm with the Messenger of Allah ﷺ, and the emigration of the desert is that you go back to your desert. And you must listen and obey in your hardship and your ease, in what you dislike and what you like, and (even) when others are preferred over you.” From Wathilah ~h.
+U: “دونوں ہجرتوں میں سے افضل جدا کر دینے والی ہجرت ہے۔ جدا کر دینے والی ہجرت یہ ہے کہ تم رسول اللہ ﷺ کے ساتھ ثابت قدم رہو، اور صحرا کی ہجرت یہ ہے کہ تم اپنے صحرا کی طرف لوٹ جاؤ۔ اور تم پر سننا اور ماننا لازم ہے، اپنی تنگی میں اور اپنی آسانی میں، اپنی ناپسند میں اور اپنی پسند میں، اور (اس وقت بھی) جب دوسروں کو تم پر ترجیح دی جائے۔” واثلہ ~h سے روایت ہے۔
+N: The word taken as “parting” is printed banah; battah, “final”, which differs only in its dots, may be meant.
+#2168
+E: “The best of my ummah are those who act on the allowances.” From Umar ~h.
+U: “میری امت میں سب سے افضل وہ ہیں جو رخصتوں پر عمل کرتے ہیں۔” عمر ~h سے روایت ہے۔
+N: Allowances (rukhsah): what Allah has made easy in hardship, such as breaking the fast on a journey.
+#2169
+E: “The best days of this world are the days of the ten.” From Jabir ~h.
+U: “دنیا کے دنوں میں سب سے افضل دس کے دن ہیں۔” جابر ~h سے روایت ہے۔
+N: The text does not say which ten days are meant.
+#2170
+E: “The best of the surahs of the Quran is al-Baqarah, and the best of the verses of the Quran is the Verse of the Footstool (Ayat al-Kursi).” From Rabiah al-Jurashi.
+U: “قرآن کی سورتوں میں سب سے افضل البقرہ ہے، اور قرآن کی آیتوں میں سب سے افضل آیت الکرسی ہے۔” ربیعہ جرشی سے روایت ہے۔
+#2171
+E: “The best of your prayer is in your houses, except the prescribed one.” From Zaid ibn Thabit ~h.
+U: “تمہاری سب سے افضل نماز تمہارے گھروں میں ہے، سوائے فرض نماز کے۔” زید بن ثابت ~h سے روایت ہے۔
+#2172
+E: “The best food of this world and the Hereafter is meat.” From Rabiah ibn Kab ~h.
+U: “دنیا اور آخرت کا سب سے افضل کھانا گوشت ہے۔” ربیعہ بن کعب ~h سے روایت ہے۔
+#2173
+E: “The best worship of my ummah is the recitation of the Quran.” From al-Numan ibn Bashir ~h.
+U: “میری امت کی سب سے افضل عبادت قرآن کی تلاوت ہے۔” نعمان بن بشیر ~h سے روایت ہے۔
+#2174
+E: “The best worship of my ummah is reading the Quran by looking (at it).” From Ubadah ibn al-Samit ~h.
+U: “میری امت کی سب سے افضل عبادت قرآن کو دیکھ کر پڑھنا ہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+#2175
+E: “The best that a man earns is his child, and every honest sale.” From Abu Burdah ibn Niyar ~h.
+U: “آدمی کی سب سے افضل کمائی اس کی اولاد ہے، اور ہر نیک (دیانت دارانہ) خرید و فروخت۔” ابو بردہ بن نیار ~h سے روایت ہے۔
+#2176
+E: “The best of you are those who, when they are seen, Allah Most High is remembered at the sight of them.” From Anas ~h.
+U: “تم میں سب سے افضل وہ ہیں کہ جب انہیں دیکھا جائے تو انہیں دیکھنے سے اللہ تعالیٰ یاد آئے۔” انس ~h سے روایت ہے۔
+#2177
+E: “The best with which you change white hair is henna and katam.” From Abu Dharr ~h.
+U: “سب سے افضل چیز جس سے تم سفید بالوں کو بدلو مہندی اور کتم ہے۔” ابو ذر ~h سے روایت ہے۔
+N: Katam is a plant used for a dark hair dye.
+#2178
+E: “The best of the women of the people of Paradise are Khadijah daughter of Khuwailid, Fatimah daughter of Muhammad ﷺ, Maryam daughter of Imran, and Asiyah daughter of Muzahim, the wife of Firaun.” From Ibn Abbas ~t.
+U: “جنت والوں کی عورتوں میں سب سے افضل خدیجہ بنت خویلد، فاطمہ بنت محمد ﷺ، مریم بنت عمران، اور فرعون کی بیوی آسیہ بنت مزاحم ہیں۔” ابن عباس ~t سے روایت ہے۔
+#2179
+E: “The one who cups and the one who is cupped have broken their fast.” From Thawban ~h; and it is mutawatir (handed down by a great many).
+U: “پچھنے لگانے والے اور پچھنے لگوانے والے نے روزہ توڑ دیا۔” ثوبان ~h سے روایت ہے؛ اور یہ متواتر ہے۔
+N: Ask a scholar before acting on it.
+#2180
+E: “May those who fast break their fast with you, may the righteous eat your food, and may the angels pray for you.” From Ibn az-Zubayr ~t.
+U: “روزہ دار تمہارے ہاں افطار کریں، نیک لوگ تمہارا کھانا کھائیں، اور فرشتے تمہارے لیے دعا کریں۔” ابن زبیر ~t سے روایت ہے۔
+N: The Arabic verbs are in the past form, which is also used for a supplication, as taken here.
+#2181
+E: “Do good to the one who is worthy of it and to the one who is not worthy of it. If you reach those worthy of it, you have reached those worthy of it; and if you do not reach those worthy of it, you are yourselves worthy of it.” From Muhammad ibn Ali, without naming a Companion (mursal).
+U: “بھلائی کرو اس کے ساتھ جو اس کا اہل ہے اور اس کے ساتھ بھی جو اس کا اہل نہیں۔ اگر تم نے اس کے اہل کو پا لیا تو اس کے اہل کو پا لیا، اور اگر تم نے اس کے اہل کو نہ پایا تو تم خود اس کے اہل ہو۔” محمد بن علی سے مرسل روایت ہے۔
+#2182
+E: “Fie on the bathhouse! A screen that does not cover and water that does not purify. It is not lawful for a man to enter it except with a cloth. Command the Muslims not to put their women in the way of temptation. ‘Men are in charge of women.’ Teach them, and command them to glorify Allah.” From Aishah ~e.
+U: “حمام پر اف ہے! ایسا پردہ جو چھپاتا نہیں اور ایسا پانی جو پاک نہیں کرتا۔ کسی آدمی کے لیے حلال نہیں کہ اس میں کپڑا باندھے بغیر داخل ہو۔ مسلمانوں کو حکم دو کہ اپنی عورتوں کو فتنے میں نہ ڈالیں۔ ‘مرد عورتوں پر نگران ہیں’۔ انہیں سکھاؤ اور انہیں تسبیح کا حکم دو۔” عائشہ ~e سے روایت ہے۔
+N: It is about public bathhouses. The words “Men are in charge of women” are from an-Nisa 4:34.
+#2183
+E: “Why did you not have a ruqyah done for him? A third of the deaths of my ummah are from the (evil) eye.” From Anas ~h.
+U: “تم نے اس کے لیے دم کیوں نہ کروایا؟ کیونکہ میری امت کی ایک تہائی موتیں نظر (بد) سے ہیں۔” انس ~h سے روایت ہے۔
+N: Ruqyah: words recited over a sick person. This is not medical advice; see the grading.
+#2184
+E: “You have succeeded, O Qudaim, if you die and have not been a commander, nor a scribe, nor an overseer.” From al-Miqdad ibn Madikarib ~h.
+U: “اے قدیم! تم کامیاب ہو گئے اگر تم اس حال میں مرو کہ نہ امیر رہے ہو، نہ کاتب اور نہ عریف (نگران)۔” مقداد بن معدیکرب ~h سے روایت ہے۔
+N: The name is given as printed; al-Miqdam ibn Madikarib seems to be meant, since Qudaim is a short, kindly form of Miqdam.
+#2185
+E: “The one who has been given understanding has succeeded.” From Qurrah ibn Hubairah ~h.
+U: “وہ کامیاب ہوا جسے عقل دی گئی۔” قرہ بن ہبیرہ ~h سے روایت ہے۔
+#2186
+E: “The one whose silence is reflection and whose looking is taking a lesson has succeeded. The one who finds much asking of forgiveness in his record has succeeded.” From Abu al-Darda ~h.
+U: “وہ کامیاب ہوا جس کی خاموشی غور و فکر ہو اور جس کا دیکھنا عبرت ہو۔ وہ کامیاب ہوا جس نے اپنے نامۂ اعمال میں کثرت سے استغفار پایا۔” ابو درداء ~h سے روایت ہے۔
+#2187
+E: “The one who was guided to Islam, whose living was just enough, and who was content with it, has succeeded.” From Fadalah ibn Ubaid ~h.
+U: “وہ کامیاب ہوا جسے اسلام کی ہدایت دی گئی، جس کی گزران بس کافی تھی، اور اس نے اس پر قناعت کی۔” فضالہ بن عبید ~h سے روایت ہے۔
+#2188
+E: “Carrying out one of the fixed punishments of Allah is better than (rain for) forty nights in the lands of Allah.” From Ibn Umar ~t.
+U: “اللہ کی حدوں میں سے ایک حد قائم کرنا اللہ کے ملکوں میں چالیس راتوں (کی بارش) سے بہتر ہے۔” ابن عمر ~t سے روایت ہے۔
+N: The word “rain” is not printed; it seems to be meant. Fixed punishments belong to a court, never to private persons.
+#2189
+E: “Accept the garden and divorce her with one divorce.” From Ibn Abbas ~t.
+U: “باغ قبول کر لو اور اسے ایک طلاق دے دو۔” ابن عباس ~t سے روایت ہے۔
+N: “Her” is the man’s wife: he is to take a garden and end the marriage with one divorce.
+#2190
+E: “A man came walking in two cloaks of his. He had let his lower garment hang down, and was looking at his sides and strutting, when Allah made the earth swallow him; and he keeps sinking in it until the Day of Resurrection.” From al-Abbas ibn Abd al-Muttalib ~h.
+U: “ایک آدمی اپنی دو چادروں میں چلتا ہوا آیا۔ اس نے اپنا تہبند لٹکایا ہوا تھا، اپنے دونوں پہلوؤں کو دیکھتا اور اتراتا ہوا چل رہا تھا کہ اللہ نے اسے زمین میں دھنسا دیا؛ پس وہ قیامت کے دن تک اس میں دھنستا جا رہا ہے۔” عباس بن عبدالمطلب ~h سے روایت ہے۔
+#2191
+E: “Accept a gift of honour; and the best gift of honour is perfume: the lightest of them to carry and the most pleasant of them in smell.” From Zainab bint Jahsh ~e.
+U: “عزت کا تحفہ قبول کرو؛ اور سب سے افضل تحفہ خوشبو ہے: اٹھانے میں سب سے ہلکی اور مہک میں سب سے عمدہ۔” زینب بنت جحش ~e سے روایت ہے۔
+#2192
+E: “Come from the front or come from behind, but keep away from the back passage and from menstruation.” From Ibn Abbas ~t.
+U: “آگے سے آؤ یا پیچھے سے آؤ، مگر پچھلے راستے اور حیض سے بچو۔” ابن عباس ~t سے روایت ہے۔
+N: It is about a husband coming to his wife.
+#2193
+E: “Follow the two who come after me, Abu Bakr and Umar.” From Hudhaifah ~h.
+U: “ان دونوں کی پیروی کرو جو میرے بعد ہوں گے، ابوبکر اور عمر۔” حذیفہ ~h سے روایت ہے۔
+#2194
+E: “Follow the two who come after me, Abu Bakr and Umar, for they are the outstretched rope of Allah; and whoever holds to them has held to the firmest handhold, which does not break.” From Abu al-Darda ~h.
+U: “ان دونوں کی پیروی کرو جو میرے بعد ہوں گے، ابوبکر اور عمر، کیونکہ وہ دونوں اللہ کی پھیلائی ہوئی رسی ہیں؛ اور جس نے ان دونوں کو تھاما اس نے وہ مضبوط کڑا تھام لیا جو ٹوٹنے والا نہیں۔” ابو درداء ~h سے روایت ہے۔
+N: The words about the firmest handhold are also in al-Baqarah 2:256.
+#2195
+E: “Follow the two who come after me, Abu Bakr and Umar; be guided by the guidance of Ammar; and what Ibn Masud tells you, accept it.” From Hudhaifah ~h.
+U: “ان دونوں کی پیروی کرو جو میرے بعد ہوں گے، ابوبکر اور عمر؛ عمار کے طریقے سے ہدایت لو؛ اور ابن مسعود جو تم سے بیان کریں اسے قبول کرو۔” حذیفہ ~h سے روایت ہے۔
+#2196
+E: “Follow the two of my Companions who come after me, Abu Bakr and Umar; be guided by the guidance of Ammar; and hold to the charge of Ibn Masud.” From Ibn Masud ~h, from Hudhaifah ~h and from Anas ~h.
+U: “میرے صحابہ میں سے ان دونوں کی پیروی کرو جو میرے بعد ہوں گے، ابوبکر اور عمر؛ عمار کے طریقے سے ہدایت لو؛ اور ابن مسعود کے عہد کو تھامے رکھو۔” ابن مسعود ~h سے، حذیفہ ~h سے اور انس ~h سے روایت ہے۔
+#2197
+E: “The Hour has come near, and it only grows nearer to them.” From Ibn Masud ~h.
+U: “قیامت قریب آ گئی، اور وہ ان سے صرف اور قریب ہی ہوتی جاتی ہے۔” ابن مسعود ~h سے روایت ہے۔
+#2198
+E: “The Hour has come near, and people only grow greedier for this world, and only grow farther from Allah.” From Ibn Masud ~h.
+U: “قیامت قریب آ گئی، اور لوگ دنیا پر صرف حرص ہی میں بڑھتے ہیں، اور اللہ سے صرف دوری ہی میں بڑھتے ہیں۔” ابن مسعود ~h سے روایت ہے۔
+#2199
+E: “Kill the two black ones in the prayer: the snake and the scorpion.” From Abu Hurairah ~h.
+U: “نماز میں دونوں کالوں کو مار دو: سانپ اور بچھو۔” ابوہریرہ ~h سے روایت ہے۔
+#2200
+E: “Kill the snakes, the small and the large of them, the black and the white of them; for whoever of my ummah kills one, it will be a ransom for him from the Fire, and whomever one kills is a martyr.” From Sawa bint Nabhan ~e.
+U: “سانپوں کو مارو، ان کے چھوٹے اور بڑے کو، ان کے کالے اور سفید کو؛ کیونکہ میری امت میں سے جس نے اسے مارا وہ اس کے لیے آگ سے فدیہ ہو گا، اور جسے اس نے مار ڈالا وہ شہید ہو گا۔” سواء بنت نبہان ~e سے روایت ہے۔
+N: The name is given as printed; Sarra bint Nabhan seems to be meant.
+#2201
+E: “Kill the snakes, for we have not made peace with them since we went to war with them.” From Ibn Umar ~t.
+U: “سانپوں کو مارو، کیونکہ جب سے ہماری ان سے جنگ ہوئی ہم نے ان سے صلح نہیں کی۔” ابن عمر ~t سے روایت ہے۔
+#2202
+E: “Kill the snakes, all of them; and whoever fears their revenge is not of us.” From Ibn Masud ~h, from Jarir ~h and from Uthman ibn Abi al-As ~h.
+U: “سب سانپوں کو مارو؛ اور جو ان کے بدلے سے ڈرے وہ ہم میں سے نہیں۔” ابن مسعود ~h سے، جریر ~h سے اور عثمان بن ابی العاص ~h سے روایت ہے۔
+N: “Not of us” is a warning against the belief that a killed snake is avenged; it does not mean that such a person is not a Muslim.
+#2203
+E: “Kill the snakes and the dogs, and kill the one with two stripes and the one with the short tail, for these two seek out the eyesight and make the unborn child fall.” From Ibn Umar ~t.
+U: “سانپوں اور کتوں کو مارو، اور دو دھاریوں والے اور دم کٹے (سانپ) کو مارو، کیونکہ یہ دونوں نگاہ کو ڈھونڈتے ہیں اور حمل گرا دیتے ہیں۔” ابن عمر ~t سے روایت ہے۔
+N: The two are kinds of snake. Do not kill dogs because of this text: ask a scholar.
+#2204
+E: “Kill the snake and the scorpion, even if you are in the prayer.” From Ibn Abbas ~t.
+U: “سانپ اور بچھو کو مار دو، چاہے تم نماز میں ہو۔” ابن عباس ~t سے روایت ہے۔
+#2205
+E: “Kill the gecko, even if it is inside the Kabah.” From Ibn Abbas ~t.
+U: “چھپکلی کو مار دو، چاہے وہ کعبہ کے اندر ہو۔” ابن عباس ~t سے روایت ہے۔
+#2206
+E: “Kill the one with two stripes, for it seeks out the eyesight and harms the unborn child.” From Aishah ~e.
+U: “دو دھاریوں والے (سانپ) کو مارو، کیونکہ وہ نگاہ کو ڈھونڈتا ہے اور حمل کو نقصان پہنچاتا ہے۔” عائشہ ~e سے روایت ہے۔
+N: It is a kind of snake; see 2203.
+#2207
+E: “Kill the one with two stripes and the one with the short tail, for these two blot out the eyesight and make the unborn child fall.” From Ibn Umar ~t.
+U: “دو دھاریوں والے اور دم کٹے (سانپ) کو مارو، کیونکہ یہ دونوں نگاہ مٹا دیتے ہیں اور حمل گرا دیتے ہیں۔” ابن عمر ~t سے روایت ہے۔
+N: See the note at 2206.
+#2208
+E: “Kill the old men of those who associate others with Allah, and spare their young.” From Samurah ~h.
+U: “مشرکوں کے بڑی عمر والوں کو قتل کرو، اور ان کے کم عمروں کو باقی رکھو۔” سمرہ ~h سے روایت ہے۔
+N: See the grading. The text does not give the occasion; it is no leave for anyone to kill. Ask a scholar before drawing anything from it.
+#2209
+E: “Recite the Quran with sadness, for it came down with sadness.” From Buraidah ~h.
+U: “قرآن غم کے ساتھ پڑھو، کیونکہ وہ غم کے ساتھ نازل ہوا۔” بریدہ ~h سے روایت ہے۔
+#2210
+E: “Recite the Quran in every state, except when you are junub.” From Ali ~h.
+U: “قرآن ہر حال میں پڑھو، سوائے اس کے کہ تم جنبی ہو۔” علی ~h سے روایت ہے۔
+N: Junub: in need of the full bath.
+#2211
+E: “Recite the Quran in forty (days).” From Ibn Umar ~t.
+U: “قرآن چالیس (دن) میں پڑھو۔” ابن عمر ~t سے روایت ہے۔
+#2212
+E: “Recite the Quran in three (days) if you are able.” From Sad ibn al-Mundhir ~h.
+U: “اگر تم سے ہو سکے تو قرآن تین (دن) میں پڑھو۔” سعد بن منذر ~h سے روایت ہے۔
+#2213
+E: “Recite the Quran in five (days).” From Ibn Umar ~t.
+U: “قرآن پانچ (دن) میں پڑھو۔” ابن عمر ~t سے روایت ہے۔
+#2214
+E: “Recite the Quran in every month; recite it in twenty-five (days); recite it in fifteen; recite it in ten; recite it in seven. The one who recites it in less than three does not understand it.” From Ibn Amr ~t.
+U: “قرآن ہر مہینے میں پڑھو؛ اسے پچیس (دن) میں پڑھو؛ اسے پندرہ میں پڑھو؛ اسے دس میں پڑھو؛ اسے سات میں پڑھو۔ جو اسے تین سے کم میں پڑھے وہ اسے نہیں سمجھتا۔” ابن عمرو ~t سے روایت ہے۔
+#2215
+E: “Recite the Quran in every month; recite it in twenty nights; recite it in ten; recite it in seven, and do not do more than that.” From Ibn Umar ~t.
+U: “قرآن ہر مہینے میں پڑھو؛ اسے بیس راتوں میں پڑھو؛ اسے دس میں پڑھو؛ اسے سات میں پڑھو، اور اس سے زیادہ نہ کرو۔” ابن عمر ~t سے روایت ہے۔
+#2216
+E: “Recite the Quran as long as it holds you back (from wrong); for when it does not hold you back you are not reciting it.” From Ibn Umar ~t.
+U: “قرآن پڑھو جب تک وہ تمہیں (برائی سے) روکے؛ جب وہ تمہیں نہ روکے تو تم اسے پڑھ نہیں رہے۔” ابن عمر ~t سے روایت ہے۔
+#2217
+E: “Recite the surahs of seeking refuge at the end of every prayer.” From Uqbah ibn Amir ~h.
+U: “ہر نماز کے آخر میں معوذات (پناہ مانگنے والی سورتیں) پڑھو۔” عقبہ بن عامر ~h سے روایت ہے۔
+#2218
+E: “Recite ‘Say: O you who disbelieve’ when you go to sleep, for it is a declaration of freedom from shirk.” From Anas ~h.
+U: “سوتے وقت ‘کہہ دو: اے کافرو!’ پڑھو، کیونکہ یہ شرک سے بیزاری (کا اعلان) ہے۔” انس ~h سے روایت ہے۔
+N: It is Surah al-Kafirun (109). Shirk: associating others with Allah.
+#2219
+E: “Recite the two surahs of seeking refuge, for you will not recite the like of them.” From Uqbah ibn Amir ~h.
+U: “معوذتین (پناہ مانگنے والی دو سورتیں) پڑھو، کیونکہ تم ان جیسی (کوئی سورت) ہرگز نہ پڑھو گے۔” عقبہ بن عامر ~h سے روایت ہے۔
+N: They are al-Falaq (113) and an-Nas (114).
+#2220
+E: “Jibril, peace be upon him, taught me to recite the Quran in one harf. I went back to him, and I kept asking him for more and he gave me more, until he came to seven harfs.” From Ibn Abbas ~t.
+U: “جبریل علیہ السلام نے مجھے قرآن ایک حرف پر پڑھایا۔ میں نے ان سے پھر کہا، اور میں ان سے زیادہ مانگتا رہا اور وہ مجھے زیادہ دیتے رہے، یہاں تک کہ سات حروف تک پہنچ گئے۔” ابن عباس ~t سے روایت ہے۔
+N: For “harf” see the note at 133.
+#2221
+E: “Recite the Quran with the tunes of the Arabs and their voices, and beware of the tunes of the people of the two Books and of the people of sin; for after me there will come a people who will quaver the Quran with the quavering of singing, of monks and of wailing. It will not go past their throats. Their hearts, and the hearts of those who admire what they do, are led astray.” From Hudhaifah ~h.
+U: “قرآن عربوں کے لہجوں اور ان کی آوازوں میں پڑھو، اور دونوں کتابوں والوں اور فاسقوں کے لہجوں سے بچو؛ کیونکہ میرے بعد ایسے لوگ آئیں گے جو قرآن کو گانے، رہبانیت اور نوحے کی طرح آواز گھما گھما کر پڑھیں گے۔ وہ ان کے گلوں سے آگے نہیں بڑھے گا۔ ان کے دل، اور ان کے دل جنہیں ان کا حال اچھا لگے، فتنے میں پڑے ہوئے ہوں گے۔” حذیفہ ~h سے روایت ہے۔
+#2222
+E: “Recite the Quran in seven harfs; whichever you recite you are right. And do not dispute about it, for disputing about it is disbelief.” From Amr ibn al-As ~h.
+U: “قرآن سات حروف پر پڑھو؛ ان میں سے جو بھی پڑھو گے درست ہو گے۔ اور اس کے بارے میں جھگڑا نہ کرو، کیونکہ اس کے بارے میں جھگڑا کرنا کفر ہے۔” عمرو بن عاص ~h سے روایت ہے۔
+N: For “harf” see the note at 133. Do not call a particular person a disbeliever because of this text; ask a scholar.
+#2223
+E: “Recite the Quran, for Allah Most High does not punish a heart that has taken in the Quran.” From Abu Umamah ~h.
+U: “قرآن پڑھو، کیونکہ اللہ تعالیٰ اس دل کو عذاب نہیں دیتا جس نے قرآن کو محفوظ کیا۔” ابو امامہ ~h سے روایت ہے۔
+#2224
+E: “Recite the Quran, for you are rewarded for it. I do not say that ‘Alif Lam Mim’ is one letter; but Alif is ten, Lam is ten and Mim is ten, and that is thirty.” From Ibn Masud ~h.
+U: “قرآن پڑھو، کیونکہ تمہیں اس پر اجر دیا جاتا ہے۔ سنو! میں یہ نہیں کہتا کہ ‘الف لام میم’ ایک حرف ہے؛ بلکہ الف پر دس، لام پر دس اور میم پر دس، تو یہ تیس ہیں۔” ابن مسعود ~h سے روایت ہے۔
+#2225
+E: “Recite the Quran, for it will come on the Day of Resurrection as an intercessor for its companions. Recite the two bright ones, al-Baqarah and Al Imran, for they will come on the Day of Resurrection as if they were two clouds or two shades, or as if they were two flocks of birds with wings outspread, pleading for their companions. Recite Surah al-Baqarah, for taking it is a blessing and leaving it is a regret, and the sorcerers have no power over it.” From Abu Umamah ~h.
+U: “قرآن پڑھو، کیونکہ وہ قیامت کے دن اپنے ساتھیوں کے لیے سفارشی بن کر آئے گا۔ دو روشن (سورتیں) البقرہ اور آل عمران پڑھو، کیونکہ وہ دونوں قیامت کے دن اس طرح آئیں گی گویا وہ دو بادل ہیں یا دو سائبان، یا گویا وہ پر پھیلائے پرندوں کے دو غول ہیں، اپنے ساتھیوں کی طرف سے جھگڑیں گی۔ سورۃ البقرہ پڑھو، کیونکہ اسے لینا برکت ہے اور اسے چھوڑنا حسرت ہے، اور جادوگر اس پر قابو نہیں پا سکتے۔” ابو امامہ ~h سے روایت ہے۔
+#2226
+E: “Recite the Quran as long as your hearts are in agreement over it; and when you differ about it, get up.” From Jundub ~h.
+U: “قرآن پڑھو جب تک تمہارے دل اس پر متفق رہیں؛ پھر جب تم اس میں اختلاف کرو تو اٹھ جاؤ۔” جندب ~h سے روایت ہے۔
+#2227
+E: “Recite the Quran and seek Allah Most High by it, before there comes a people who will set it straight as an arrow is set straight: they hurry it and do not wait for it.” From Jabir ~h.
+U: “قرآن پڑھو اور اس کے ذریعے اللہ تعالیٰ کو چاہو، اس سے پہلے کہ ایسے لوگ آئیں جو اسے اس طرح سیدھا کریں گے جس طرح تیر سیدھا کیا جاتا ہے: وہ اس میں جلدی کریں گے اور اس کے لیے انتظار نہیں کریں گے۔” جابر ~h سے روایت ہے۔
+N: It can mean that they want its reward at once, in this world, and do not wait for it in the Hereafter.
+#2228
+E: “Recite the Quran and act by it. Do not turn away from it, do not go to excess in it, do not eat by it, and do not seek to gain more by it.” From Abdur-Rahman ibn Shibl ~h.
+U: “قرآن پڑھو اور اس پر عمل کرو۔ اس سے بے رخی نہ کرو، اس میں حد سے نہ بڑھو، اس کے ذریعے نہ کھاؤ، اور اس کے ذریعے زیادہ (مال) نہ چاہو۔” عبدالرحمٰن بن شبل ~h سے روایت ہے۔
+N: “Do not eat by it” means: do not make it a means of getting wealth.
+#2229
+E: “Recite the Quran and ask Allah by it, before there comes a people who will recite the Quran and ask people by it.” From Imran ibn Husain ~h.
+U: “قرآن پڑھو اور اس کے ذریعے اللہ سے مانگو، اس سے پہلے کہ ایسے لوگ آئیں جو قرآن پڑھیں گے پھر اس کے ذریعے لوگوں سے مانگیں گے۔” عمران بن حصین ~h سے روایت ہے۔
+#2230
+E: “Recite Surah al-Baqarah in your houses, for Shaytan does not enter a house in which Surah al-Baqarah is recited.” From Ibn Masud ~h.
+U: “اپنے گھروں میں سورۃ البقرہ پڑھو، کیونکہ شیطان اس گھر میں داخل نہیں ہوتا جس میں سورۃ البقرہ پڑھی جائے۔” ابن مسعود ~h سے روایت ہے۔
+#2231
+E: “Recite Surah al-Baqarah in your houses and do not make them graves. Whoever recites Surah al-Baqarah will be crowned with a crown in Paradise.” From al-Salsal ibn al-Dalhamas.
+U: “اپنے گھروں میں سورۃ البقرہ پڑھو اور انہیں قبریں نہ بناؤ۔ جس نے سورۃ البقرہ پڑھی اسے جنت میں تاج پہنایا جائے گا۔” صلصال بن دلہمس سے روایت ہے۔
+#2232
+E: “Recite Surah Hud on Friday.” From Kab, without naming a Companion (mursal).
+U: “جمعہ کے دن سورۃ ہود پڑھو۔” کعب سے مرسل روایت ہے۔
+#2233
+E: “Give those of my ummah whom you meet after me the greeting of peace from me, the first and then the next, until the Day of Resurrection.” From Abu Said ~h.
+U: “میرے بعد میری امت میں سے جن سے تم ملو انہیں (میرا) سلام پہنچاؤ، پہلے کو پھر اس کے بعد والے کو، قیامت کے دن تک۔” ابو سعید ~h سے روایت ہے۔
+#2234
+E: “Recite Ya Sin over your dead.” From Maqil ibn Yasar ~h.
+U: “اپنے مردوں پر یٰسین پڑھو۔” معقل بن یسار ~h سے روایت ہے۔
+N: “Your dead” can also mean those who are dying, as in 406.
+#2235
+E: “Recite as you have been taught, for those who were before you were only destroyed by their differing with their prophets.” From Ibn Masud ~h.
+U: “جس طرح تمہیں سکھایا گیا اسی طرح پڑھو، کیونکہ تم سے پہلے والوں کو تو ان کے اپنے نبیوں سے اختلاف ہی نے ہلاک کیا۔” ابن مسعود ~h سے روایت ہے۔
+#2236
+E: “Recite these two verses that are at the end of Surah al-Baqarah, for my Lord gave them to me from beneath the Throne.” From Uqbah ibn Amir ~h.
+U: “یہ دو آیتیں پڑھو جو سورۃ البقرہ کے آخر میں ہیں، کیونکہ میرے رب نے یہ مجھے عرش کے نیچے سے دیں۔” عقبہ بن عامر ~h سے روایت ہے۔
+#2237
+E: “The deed nearest to Allah, Mighty and Majestic, is jihad in the way of Allah, and nothing comes near to it.” From Fadalah ibn Ubaid ~h.
+U: “اللہ عز و جل کے سب سے قریب عمل اللہ کی راہ میں جہاد ہے، اور کوئی چیز اس کے قریب نہیں پہنچتی۔” فضالہ بن عبید ~h سے روایت ہے۔
+#2238
+E: “The nearest of you to me in seat on the Day of Resurrection are those of you with the best character.” From Ali ~h.
+U: “قیامت کے دن بیٹھنے میں تم میں سب سے زیادہ میرے قریب وہ ہے جو تم میں اخلاق میں سب سے اچھا ہو۔” علی ~h سے روایت ہے۔
+#2239
+E: “The nearest that the Lord is to the servant is in the last middle part of the night. If you are able to be one of those who remember Allah at that hour, be so.” From Amr ibn Abasah ~h.
+U: “رب بندے کے سب سے زیادہ قریب رات کے آخری درمیانی حصے میں ہوتا ہے۔ اگر تم سے ہو سکے کہ ان میں سے ہو جاؤ جو اس گھڑی اللہ کا ذکر کرتے ہیں تو ہو جاؤ۔” عمرو بن عبسہ ~h سے روایت ہے۔
+#2240
+E: “The nearest that the servant is to Allah is while he is in prostration.” From Ibn Masud ~h.
+U: “بندہ اللہ کے سب سے زیادہ قریب اس وقت ہوتا ہے جب وہ سجدے میں ہو۔” ابن مسعود ~h سے روایت ہے۔
+#2241
+E: “The nearest that the servant is to his Lord is while he is in prostration, so supplicate much.” From Abu Hurairah ~h.
+U: “بندہ اپنے رب کے سب سے زیادہ قریب اس وقت ہوتا ہے جب وہ سجدے میں ہو، پس کثرت سے دعا کرو۔” ابوہریرہ ~h سے روایت ہے۔
+#2242
+E: “Leave the birds in their places.” From Umm Kurz ~e.
+U: “پرندوں کو ان کی جگہوں پر رہنے دو۔” ام کرز ~e سے روایت ہے۔
+N: “Their places” can also be read as “their eggs”.
+#2243
+E: “Fear and hope have sworn that they will not come together in anyone in this world so that he then smells the smell of the Fire, and that they will not part in anyone in this world so that he then smells the smell of Paradise.” From Wathilah ~h.
+U: “خوف اور امید نے قسم کھائی ہے کہ ایسا نہ ہو گا کہ وہ دنیا میں کسی میں اکٹھے ہوں اور پھر وہ آگ کی بو سونگھے، اور ایسا نہ ہو گا کہ وہ دنیا میں کسی میں جدا ہوں اور پھر وہ جنت کی خوشبو سونگھے۔” واثلہ ~h سے روایت ہے۔
+N: The print writes the narrator’s name with one letter changed, as “Wailah”.
+#2244
+E: “Divide the wealth between those who have fixed shares according to the Book of Allah; and what the fixed shares leave goes to the nearest male man.” From Ibn Abbas ~t.
+U: “مال کو مقررہ حصوں والوں کے درمیان اللہ کی کتاب کے مطابق تقسیم کرو؛ پھر جو مقررہ حصے چھوڑ دیں وہ سب سے قریبی مرد کا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: It is about dividing an inheritance.
+#2245
+E: “Cut short your belching, for the people who eat their fill most in this world are those who are hungriest in the Hereafter.” From Abu Juhaifah ~h.
+U: “اپنی ڈکار کم کرو، کیونکہ جو لوگ دنیا میں سب سے زیادہ پیٹ بھر کر کھاتے ہیں وہ آخرت میں سب سے زیادہ بھوکے ہوں گے۔” ابو جحیفہ ~h سے روایت ہے۔
+#2246
+E: “Judge between them, for Allah is with the judge as long as he is not unjust on purpose.” From Maqil ibn Yasar ~h.
+U: “ان کے درمیان فیصلہ کرو، کیونکہ اللہ قاضی کے ساتھ ہے جب تک وہ جان بوجھ کر ناانصافی نہ کرے۔” معقل بن یسار ~h سے روایت ہے۔
+#2247
+E: “Pay Allah (what is owed to Him), for Allah has more right to be paid in full.” From Ibn Abbas ~t.
+U: “اللہ کا (قرض) ادا کرو، کیونکہ اللہ پورا ادا کیے جانے کا زیادہ حق دار ہے۔” ابن عباس ~t سے روایت ہے۔
+#2248
+E: “Cut (the hand of the thief) for a quarter of a dinar, and do not cut for what is less than that.” From Aishah ~e.
+U: “چوتھائی دینار پر (چور کا ہاتھ) کاٹو، اور جو اس سے کم ہو اس میں نہ کاٹو۔” عائشہ ~e سے روایت ہے۔
+N: Punishments belong to a court, never to private persons.
+#2249
+E: “The slowest animal of the people is that of their commander.” From Muawiyah ibn Qurrah, without naming a Companion (mursal).
+U: “لوگوں میں سب سے آہستہ چلنے والا جانور ان کے امیر کا ہوتا ہے۔” معاویہ بن قرہ سے مرسل روایت ہے۔
+N: The first word means the one with the shortest, slowest steps. It can be taken as advice to a commander to ride at the pace of the weakest.
+#2250
+E: “The least menstruation is three (days) and the most of it is ten.” From Abu Umamah ~h.
+U: “حیض کم سے کم تین (دن) ہے اور زیادہ سے زیادہ دس۔” ابو امامہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it. This is not medical advice.
+#2251
+E: “The fewest of my ummah are those of seventy (years).” From Abu Hurairah ~h.
+U: “میری امت میں سب سے کم ستر (سال) والے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#2252
+E: “The fewest of my ummah are those who reach seventy.” From Ibn Umar ~t.
+U: “میری امت میں سب سے کم وہ ہیں جو ستر کو پہنچتے ہیں۔” ابن عمر ~t سے روایت ہے۔
+#2253
+E: “The rarest that will be found in my ummah at the end of time is a lawful dirham and a brother who can be trusted.” From Ibn Umar ~t.
+U: “آخری زمانے میں میری امت میں سب سے کم پائی جانے والی چیز حلال درہم اور ایسا بھائی ہے جس پر بھروسہ کیا جائے۔” ابن عمر ~t سے روایت ہے۔
+#2254
+E: “Have few sins, and death will be light for you; and have little of this world, and you will live free.” From Ibn Umar ~t.
+U: “گناہ کم کرو، موت تم پر آسان ہو گی؛ اور دنیا کم رکھو، آزاد جیو گے۔” ابن عمر ~t سے روایت ہے۔
+N: The words for “have little of this world” are close to those for “have few debts”; it is translated as printed.
+#2255
+E: “Go out little after the feet have become still, for Allah Most High has creatures that He spreads over the earth at that hour.” From Jabir ~h.
+U: “قدموں کی آہٹ تھم جانے کے بعد کم نکلا کرو، کیونکہ اللہ تعالیٰ کے کچھ جاندار ہیں جنہیں وہ اس گھڑی زمین میں پھیلاتا ہے۔” جابر ~h سے روایت ہے۔
+N: “After the feet have become still” means late in the night, when people no longer walk about.
+#2256
+E: “Go in little to the rich, for that makes it more likely that you do not look down on the favours of Allah, Mighty and Majestic.” From Abdullah ibn al-Shikhkhir ~h.
+U: “مالداروں کے پاس کم جایا کرو، کیونکہ یہ اس کے زیادہ لائق ہے کہ تم اللہ عز و جل کی نعمتوں کو حقیر نہ جانو۔” عبداللہ بن شخیر ~h سے روایت ہے۔
+#2257
+E: “Make few excuses.” From Aishah ~e.
+U: “(اے عورت!) عذر کم کیا کرو۔” عائشہ ~e سے روایت ہے۔
+#2258
+E: “Establish the prayer, give the zakah, fast Ramadan, make the hajj to the House and the umrah, be dutiful to your parents, keep your ties of kin, honour the guest, command what is right, forbid what is wrong, and move with the truth wherever it moves.” From Ibn Abbas ~t.
+U: “نماز قائم کرو، زکوٰۃ دو، رمضان کے روزے رکھو، بیت اللہ کا حج کرو اور عمرہ کرو، اپنے والدین کے ساتھ نیکی کرو، اپنی رشتے داری جوڑو، مہمان کی مہمان نوازی کرو، نیکی کا حکم دو، برائی سے روکو، اور حق کے ساتھ چلو جہاں کہیں وہ چلے۔” ابن عباس ~t سے روایت ہے۔
+#2259
+E: “Pardon the generous person his slip, for Allah takes hold of his hand whenever he stumbles.” From Ibn Abbas ~t.
+U: “سخی کی لغزش معاف کرو، کیونکہ جب بھی وہ ٹھوکر کھاتا ہے اللہ اس کا ہاتھ پکڑنے والا ہے۔” ابن عباس ~t سے روایت ہے۔
+#2260
+E: “Pardon the respected people their stumbles, except (in) the fixed punishments.” From Aishah ~e.
+U: “باوقار لوگوں کی لغزشیں معاف کرو، سوائے حدوں کے۔” عائشہ ~e سے روایت ہے۔
+#2261
+E: “Carry out the fixed punishments on those your right hands possess.” From Ali ~h.
+U: “جن کے مالک تمہارے دائیں ہاتھ ہیں ان پر حدیں قائم کرو۔” علی ~h سے روایت ہے۔
+N: “Those your right hands possess” are slaves. See the grading. It is no leave for private persons to punish anyone; ask a scholar.
+#2262
+E: “Do the bowing and the prostrating properly; for by Allah, I see you from behind my back when you bow and when you prostrate.” From Anas ~h.
+U: “رکوع اور سجدہ ٹھیک طرح کرو؛ کیونکہ اللہ کی قسم! میں تمہیں اپنی پیٹھ کے پیچھے سے دیکھتا ہوں جب تم رکوع کرتے ہو اور جب تم سجدہ کرتے ہو۔” انس ~h سے روایت ہے۔
+#2263
+E: “Make the rows straight, for you only stand in rows as the angels stand in rows. Bring the shoulders in line, fill the gaps, be soft to the hands of your brothers, and leave no openings for Shaytan. Whoever joins a row, Allah joins him; and whoever cuts a row, Allah, Mighty and Majestic, cuts him off.” From Ibn Umar ~t.
+U: “صفیں سیدھی کرو، کیونکہ تم فرشتوں کی صفوں کی طرح صف باندھتے ہو۔ کندھے برابر کرو، خالی جگہیں بند کرو، اپنے بھائیوں کے ہاتھوں میں نرم ہو جاؤ، اور شیطان کے لیے کھلی جگہیں نہ چھوڑو۔ جس نے صف کو جوڑا اللہ اسے جوڑے گا، اور جس نے صف کو کاٹا اللہ عز و جل اسے کاٹ دے گا۔” ابن عمر ~t سے روایت ہے۔
+#2264
+E: “Make the rows straight in the prayer, for making the row straight is part of the beauty of the prayer.” From Abu Hurairah ~h.
+U: “نماز میں صفیں سیدھی کرو، کیونکہ صف سیدھی کرنا نماز کے حسن میں سے ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#2265
+E: “Make the rows straight, bring the shoulders in line, and listen in silence; for the reward of the silent one who does not hear is like the reward of the silent one who hears.” From Zaid ibn Aslam, without naming a Companion (mursal), from Uthman ibn Affan ~h.
+U: “صفیں سیدھی کرو، کندھے برابر کرو، اور خاموش رہو؛ کیونکہ اس خاموش رہنے والے کا اجر جسے سنائی نہیں دیتا اس خاموش رہنے والے کے اجر کی طرح ہے جسے سنائی دیتا ہے۔” زید بن اسلم سے مرسل روایت ہے، عثمان بن عفان ~h سے۔
+N: The source line says “mursal” and yet names Uthman; an “and” may have been lost between the two.
+#2266
+E: “Establish the prayer, give the zakah, make the hajj and the umrah, and be upright, and (others) will be made upright by you.” From Samurah ~h.
+U: “نماز قائم کرو، زکوٰۃ دو، حج کرو، عمرہ کرو، اور سیدھے رہو، تمہارے ذریعے (دوسرے) سیدھے ہو جائیں گے۔” سمرہ ~h سے روایت ہے۔
+#2267
+E: “Carry out the fixed punishments of Allah Most High on the distant and the near, and let no blame of a blamer hold you back concerning Allah.” From Ubadah ibn al-Samit ~h.
+U: “اللہ تعالیٰ کی حدیں دور والے اور قریب والے پر قائم کرو، اور اللہ کے معاملے میں کسی ملامت کرنے والے کی ملامت تمہیں نہ پکڑے۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: See the note at 2248.
+#2268
+E: “Make your rows straight; for by Allah, either you will make your rows straight, or Allah will set your hearts at odds.” From al-Numan ibn Bashir ~h.
+U: “اپنی صفیں سیدھی کرو؛ کیونکہ اللہ کی قسم! یا تو تم ضرور اپنی صفیں سیدھی کرو گے یا اللہ ضرور تمہارے دلوں میں اختلاف ڈال دے گا۔” نعمان بن بشیر ~h سے روایت ہے۔
+#2269
+E: “Make your rows straight, so that the devils do not come in between you as if they were the young of the hadhaf.” It was said, “O Messenger of Allah, what are the young of the hadhaf?” It was said, “Black, hairless ones in the land of Yemen.” From al-Bara ~h.
+U: “اپنی صفیں سیدھی کرو، شیطان تمہارے درمیان نہ گھسیں گویا وہ حذف کے بچے ہیں۔” کہا گیا: “اے اللہ کے رسول! حذف کے بچے کیا ہیں؟” کہا گیا: “یمن کی زمین میں کالے، بغیر بالوں والے۔” براء ~h سے روایت ہے۔
+N: Hadhaf is a word for a kind of small sheep or goat.
+#2270
+E: “Make your rows straight and stand close together, for I see you from behind my back.” From Anas ~h.
+U: “اپنی صفیں سیدھی کرو اور مل کر کھڑے ہو، کیونکہ میں تمہیں اپنی پیٹھ کے پیچھے سے دیکھتا ہوں۔” انس ~h سے روایت ہے۔
+#2271
+E: “Make your rows straight and stand close together; for by Him in Whose Hand is my soul, I see the devils between your rows as if they were dust-coloured sheep.” From Anas ~h.
+U: “اپنی صفیں سیدھی کرو اور مل کر کھڑے ہو؛ کیونکہ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! میں شیطانوں کو تمہاری صفوں کے درمیان دیکھتا ہوں گویا وہ خاکی رنگ کی بکریاں ہیں۔” انس ~h سے روایت ہے۔
+#2272
+E: “The greatest of the great sins are associating others with Allah, killing a soul, undutifulness to parents, and false witness.” From Anas ~h.
+U: “بڑے گناہوں میں سب سے بڑے اللہ کے ساتھ شریک ٹھہرانا، جان کو قتل کرنا، والدین کی نافرمانی اور جھوٹی گواہی ہیں۔” انس ~h سے روایت ہے۔
+#2273
+E: “The greatest of the great sins are associating others with Allah, undutifulness to parents, holding back spare water, and holding back the stud male.” From Buraidah ~h.
+U: “بڑے گناہوں میں سب سے بڑے اللہ کے ساتھ شرک، والدین کی نافرمانی، زائد پانی کو روکنا اور نر (جانور) کو روکنا ہیں۔” بریدہ ~h سے روایت ہے۔
+N: “Holding back the stud male” means refusing to lend it to others for their females.
+#2274
+E: “The greatest of the great sins is love of this world.” From Ibn Masud ~h.
+U: “بڑے گناہوں میں سب سے بڑا دنیا کی محبت ہے۔” ابن مسعود ~h سے روایت ہے۔
+#2275
+E: “The greatest of the great sins is thinking badly of Allah.” From Ibn Umar ~t.
+U: “بڑے گناہوں میں سب سے بڑا اللہ کے بارے میں برا گمان رکھنا ہے۔” ابن عمر ~t سے روایت ہے۔
+#2276
+E: “The greatest of my ummah are those who were not given (so much) that they became insolent, and were not kept (so) short that they begged.” From al-Jadh al-Ansari.
+U: “میری امت میں سب سے بڑے وہ ہیں جنہیں (اتنا) نہیں دیا گیا کہ وہ اترانے لگیں، اور جن پر (اتنی) تنگی نہیں کی گئی کہ وہ مانگنے لگیں۔” جذع انصاری سے روایت ہے۔
+#2277
+E: “Write; for by Him in Whose Hand is my soul, nothing comes out of it but truth.” From Ibn Amr ~t.
+U: “لکھو؛ کیونکہ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! اس سے حق کے سوا کچھ نہیں نکلتا۔” ابن عمرو ~t سے روایت ہے۔
+N: The text does not name “it”; it seems to be the mouth of the Prophet ﷺ, who is speaking.
+#2278
+E: “Write knowledge down before the scholars go; the going of knowledge is only the death of the scholars.” From Hudhaifah ~h.
+U: “علماء کے جانے سے پہلے علم لکھ لو؛ علم کا جانا تو علماء کی موت ہی ہے۔” حذیفہ ~h سے روایت ہے۔
+#2279
+E: “Use the scented antimony on your eyes, for it clears the sight and makes the hair grow.” From Abu al-Numan al-Ansari.
+U: “خوشبو والا اثمد سرمہ لگاؤ، کیونکہ وہ نگاہ کو صاف کرتا ہے اور بال اگاتا ہے۔” ابو نعمان انصاری سے روایت ہے۔
+N: The Arabic name is ithmid, a stone ground for use on the eyes. This is not medical advice.
+#2280
+E: “Use antimony on your eyes, for it clears the sight and makes the hair grow.” From Ibn Abbas ~t.
+U: “اثمد کا سرمہ لگاؤ، کیونکہ وہ نگاہ کو صاف کرتا ہے اور بال اگاتا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: See the note at 2279.
+#2281
+E: “Keep the proposal hidden. Then do wudu and do your wudu well, then pray what Allah has written for you, then praise your Lord and glorify Him, then say: O Allah, You have power and I have no power, You know and I do not know, and You are the Knower of the unseen. If You see in so-and-so,” and he names her by her name, “good for me in my religion, my worldly life and my Hereafter, then decree her for me; and if someone other than her is better for me than she is in my religion, my worldly life and my Hereafter, then decree her for me.” From Abu Ayyub ~h.
+U: “منگنی کو چھپاؤ۔ پھر وضو کرو اور اپنا وضو اچھی طرح کرو، پھر جو اللہ نے تمہارے لیے لکھا ہے نماز پڑھو، پھر اپنے رب کی حمد کرو اور بزرگی بیان کرو، پھر کہو: اے اللہ! تو قدرت رکھتا ہے اور میں قدرت نہیں رکھتا، تو جانتا ہے اور میں نہیں جانتا، اور تو غیبوں کا خوب جاننے والا ہے۔ پس اگر تو فلاں عورت میں” (اس کا نام لے) “میرے لیے میرے دین، میری دنیا اور میری آخرت میں بھلائی دیکھتا ہے تو اسے میرے لیے مقدر کر دے؛ اور اگر اس کے سوا کوئی اور میرے دین، میری دنیا اور میری آخرت میں میرے لیے اس سے بہتر ہو تو اسے میرے لیے مقدر کر دے۔” ابو ایوب ~h سے روایت ہے۔
+#2282
+E: “Supplicate much for well-being.” From Ibn Abbas ~t.
+U: “عافیت کی دعا کثرت سے کرو۔” ابن عباس ~t سے روایت ہے۔
+#2283
+E: “Pray much in your house, and the good of your house will be much; and give the greeting of peace to whomever you meet of my ummah, and your good deeds will be many.” From Ibn Abbas ~t.
+U: “اپنے گھر میں کثرت سے نماز پڑھو، تمہارے گھر کی بھلائی زیادہ ہو گی؛ اور میری امت میں سے جس سے ملو اسے سلام کرو، تمہاری نیکیاں زیادہ ہوں گی۔” ابن عباس ~t سے روایت ہے۔
+#2284
+E: “The people with the most sins on the Day of Resurrection are those of them who talk most about what does not concern them.” From Abu Hurairah ~h, from Abdullah ibn Abi Awfa ~h, and from Salman ~h as his own words.
+U: “قیامت کے دن لوگوں میں سب سے زیادہ گناہوں والے وہ ہوں گے جو ان میں بے مقصد باتیں سب سے زیادہ کرتے تھے۔” ابوہریرہ ~h سے، عبداللہ بن ابی اوفیٰ ~h سے روایت ہے، اور سلمان ~h سے موقوف۔
+#2285
+E: “The people who eat their fill most in this world are those with the longest hunger in the Hereafter.” From Salman ~h.
+U: “جو لوگ دنیا میں سب سے زیادہ پیٹ بھر کر کھاتے ہیں آخرت میں ان کی بھوک سب سے لمبی ہو گی۔” سلمان ~h سے روایت ہے۔
+#2286
+E: “Say often: Glory be to the King, the Most Holy, the Lord of the angels and the Spirit. You have covered the heavens and the earth with might and power.” From al-Bara ~h.
+U: “کثرت سے کہو: پاک ہے بادشاہ، نہایت پاکیزہ، فرشتوں اور روح کا رب۔ تو نے آسمانوں اور زمین کو عزت اور جبروت سے ڈھانپ دیا۔” براء ~h سے روایت ہے۔
+#2287
+E: “Most of the people of Paradise are the simple-minded.” From Anas ~h.
+U: “جنت والوں میں اکثر بھولے بھالے لوگ ہیں۔” انس ~h سے روایت ہے۔
+N: See the grading. The word can mean foolish, or simple-hearted and without guile; it is no praise of ignorance.
