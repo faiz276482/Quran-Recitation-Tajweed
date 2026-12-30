@@ -52,7 +52,7 @@ PREP = "(()=>{" + rms + "\n" + app[i:app.index("async function send(blob)", i)].
 RUN = """async ({x,loose})=>{const get=async f=>toPCM16k(await (await fetch((f.endsWith('.mp3')?'/__qari/':'/__clips/')+f)).blob());let a=await get(x.of||x.f);
  if(x.cut){const by=x.by_of?(await get(x.by_of)).slice(...x.by_cut):new Float32Array(0),z=a.slice(x.cut[1]),o=new Float32Array(x.cut[0]+by.length+z.length);o.set(a.slice(0,x.cut[0]));o.set(by,x.cut[0]);o.set(z,x.cut[0]+by.length);a=o}
  const m={surah:x.s,ayah:x.a,audio:a,strict:!loose},r=await ask(x.i1!=null?{...m,type:'winCheck',i0:x.i0,i1:x.i1,k:x.i0}:{...m,type:'check',passes:2});
- return r.words.map(w=>[w.ok?1:w.maybe?2:0,w.heard||''])}"""      # 1 right, 2 unsure (gold), 0 wrong (red); and the sounds the checker heard
+ return r.words.map(w=>[w.ok?1:w.maybe?2:0,w.heard||'',w.notes||[]])}"""      # 1 right, 2 unsure (gold), 0 wrong (red); the sounds the checker heard; its remarks
 page = open(site + "/index.html", encoding="utf8").read(); part = lambda i: re.search(r'<script[^>]*id="' + i + r'"[^>]*>([\s\S]*?)</script>', page)[1]
 key = hashlib.sha256("\n".join([part(i) for i in ("phonemes", "py-imam", "py-lev", "py-fuzzy", "py-glue", "js-mel", "js-hear", "js-worker")] + [PREP, RUN, str(A.loose), str(A.high)]).encode()).hexdigest()[:16]
 KEPT = f"{CACHE}/runs/{key}.json"; os.makedirs(CACHE + "/runs", exist_ok=True); SIG = lambda x: hashlib.sha256(json.dumps(x, sort_keys=True).encode()).hexdigest()[:12]
@@ -76,6 +76,11 @@ if todo:
         b.close()
     keep()
 
+# rule by rule: the learners' āyah (5:109) holds a munfaṣil, a ghunnah, an ikhfāʾ and a qalqalah, and `people` say how each was said
+RULES = [("munfaṣil held 2 or less", 3, "munfasil", lambda t: run(t, "ا") <= 2, lambda t: run(t, "ا") >= 4), ("ghunnah left out", 4, "ghunnah", lambda t: run(t, "ن") <= 2, lambda t: run(t, "ن") >= 4),
+         ("ikhfāʾ: a clear nūn", 5, "ikhfa", lambda t: "ں" not in t and run(t, "ن") == 1, lambda t: "ں" in t), ("no qalqalah", 7, "qalqalah", lambda t: "ڇ" not in t, lambda t: "ڇ" in t)]
+run = lambda t, c: max([len(m) for m in re.findall(c + "+", t)] or [0])
+REMARKS = {f: [w[2] for w in r] for f, r in R.items() if r}; R = {f: r and [w[:2] for w in r] for f, r in R.items()}
 pc = lambda a, b: f"{100 * a / b:.1f} %" if b else "–"
 print("\nACCURACY (" + ("Strict off" if A.loose else "Strict") + ", " + ("High" if A.high else "Standard") + (", " + A.against if A.against else "") + ")")
 for s in want:
@@ -86,6 +91,16 @@ for s in want:
     elif s == "qdat":
         c = Counter((t, int(w[0] == 1)) for x, r in X if len(r) == len(x["right"]) for t, w in zip(x["right"], r)); n = sum(c.values())
         print(f"  {s}: same verdict as people {pc(c[1, 1] + c[0, 0], n)} of {n} words; right words marked wrong {pc(c[1, 0], c[1, 0] + c[1, 1])}; mistakes found {pc(c[0, 0], c[0, 0] + c[0, 1])}")
+        c = Counter()      # `right` in set.json lets a munfaṣil of 2 and a missing qalqalah pass; the app teaches 4–5 counts and the bounce
+        for x, r in X:
+            p = x["people"].split(" "); t = list(x["right"])
+            if len(p) == 8 == len(r):
+                for name, i, word, wrong, right in RULES: t[i] = 0 if name[0] in "mn" and wrong(p[i]) else t[i]
+            if len(t) == len(r): c.update((a, int(w[0] == 1)) for a, w in zip(t, r))
+        print(f"    by the rules the app teaches: same verdict {pc(c[1, 1] + c[0, 0], sum(c.values()))}; right words marked wrong {pc(c[1, 0], c[1, 0] + c[1, 1])}; mistakes found {pc(c[0, 0], c[0, 0] + c[0, 1])}")
+        for name, i, word, wrong, right in RULES:
+            Y = [(x["people"].split(" "), REMARKS[x["f"]]) for x, r in X]; Y = [(p[i], any(word in n for n in m[i])) for p, m in Y if len(p) == 8 == len(m)]; A_, B_ = [m for p, m in Y if wrong(p)], [m for p, m in Y if right(p)]
+            print(f"    {name}: marked {sum(A_)} of {len(A_)}; said right but marked {sum(B_)} of {len(B_)}")
     else: print(f"  {s}: {len(X)} recordings, {len(W)} words: right {pc(sum(w[0] == 1 for w in W), len(W))}, unsure {sum(w[0] == 2 for w in W)}, wrong {sum(w[0] == 0 for w in W)}")
 E = json.load(open(J("expected.json"), encoding="utf8")) if os.path.exists(J("expected.json")) else {}
 if A.save:

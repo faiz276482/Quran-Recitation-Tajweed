@@ -1,7 +1,8 @@
 # imam.py from https://github.com/HisnLabs/tajweed (Apache-2.0, Copyright HisnLabs). Modified for Quran Tajweed Reader:
 # _run clamps its range; the qalqalah is read from the script (quran-transcript 0.7 no longer tags it where this file
 # looked, so it was never checked); `weigh` lets the sound itself decide a doubtful ghunnah, ikhfa, iqlab or qalqalah;
-# a stop needs a pause (`recited`).
+# a stop needs a pause, and with one it needs no other proof (`recited`); the long madds are taken from the library's
+# rule list (`LONG_MADD`), the tags this file looked for being gone; a mim hidden before ب is not called iqlab.
 # The "imam": turns what the model heard (Quran phonetic script + sifat) into per-word tajweed remarks, the way a
 # teacher would correct a student: «لَنَآ: المد المنفصل حركتان بدل أربع», «ٱلْغُيُوبِ: القلقلة غير ظاهرة».
 #
@@ -54,6 +55,9 @@ WARSH_ALLOWED = {'NormalMaddRule': {2}, 'MonfaselMaddRule': {4, 5, 6}, 'Mottasel
 TIME_SIX, TIME_FIVE = 8.3, 7.0
 # the phonetizer is Hafs-only: Warsh's text (warsh.phrase) with the longest lengths it writes (munfasil 5 ≈ Warsh's 6)
 WARSH_MOSHAF = dict(madd_monfasel_len=5, madd_mottasel_len=6, madd_mottasel_waqf=6, madd_aared_len=4)
+# the madds a learner must hold longer than 2 counts: library rule → (class above, what to say). Munfasil 4-5 as the app teaches it (2 is a way of
+# Hafs too, not of the Shatibiyya). The model writes 4 at most, so only a madd held about 2 is marked, never 4 against 5 or 6.
+LONG_MADD = {'MONFASEL_MADD': ('MonfaselMaddRule', '4–5'), 'MOTTASEL_MADD': ('MottaselMaddRule', '4–5'), 'LAZIM_MADD': ('LazemMaddRule', '6')}
 WORDS = {'ar': {2: 'حركتان', 3: 'ثلاث حركات', 4: 'أربع حركات', 5: 'خمس حركات', 6: 'ست حركات'},
          'en': 'counts', 'fr': 'temps'}
 
@@ -92,13 +96,13 @@ def expected(words, moshaf=None, riwaya='hafs'):
     text = ' '.join(words)
     warsh = riwaya == 'warsh'
     o = quran_phonetizer(text, moshaf or default_moshaf(**(WARSH_MOSHAF if warsh else {})), remove_spaces=True)
-    ph, mp = o.phonemes, o.mappings
+    ph, mp = o.phonemes.rstrip('ۢ'), o.mappings  # the small mim of an iqlab at a stop (مِنۢ) is a sign, not a sound
     # word spans: union of the spans of its letters; letters that vanish (hamzat wasl, the nun of an idgham) give
     # an empty span and are skipped
     spans, pos = [], 0
     for w in words:
         ps = [m.pos for m in mp[pos:pos + len(w)] if m.pos[1] > m.pos[0]]
-        spans.append((min(p[0] for p in ps), max(p[1] for p in ps)) if ps else (spans[-1][1] if spans else 0,) * 2)
+        spans.append((min(p[0] for p in ps), min(len(ph), max(p[1] for p in ps))) if ps else (spans[-1][1] if spans else 0,) * 2)
         pos += len(w) + 1
     word_at = lambda i: next((k for k, (a, b) in enumerate(spans) if a <= i < b), len(spans) - 1)
     # did the word end with a nun / tanween that disappears into the next word (idgham)?
@@ -141,6 +145,17 @@ def expected(words, moshaf=None, riwaya='hafs'):
                 units.append(Unit(i, i + 1, 'madd', word_at(i), golden=4, allowed=WARSH_ALLOWED['LeenHamzaMadd'],
                                   rule='LeenHamzaMadd', char=ph[i]))
                 ruled.add(i)
+    hidden_mim = set()
+    for k, ms in enumerate(mp.ph_to_taj_rule_metas):
+        for r in ms:
+            if r.rule_type.name == 'IKHFAA_MEEM': hidden_mim.update((k - 1, k, k + 1))
+            elif r.rule_type.name in LONG_MADD and not warsh:
+                a = next((x for x in range(k, min(k + 3, len(ph))) if ph[x] in LONG), None)
+                if a is None: continue
+                b = a
+                while b < len(ph) and ph[b] == ph[a]: b += 1
+                if b - a >= 4:
+                    units.append(Unit(a, b, 'long', word_at(a), golden=b - a, rule=r.rule_type.name, char=ph[a])); ruled.update(range(a, b))
     i = 0
     while i < len(ph):  # untagged rules, read from the script itself
         j = i
@@ -148,7 +163,7 @@ def expected(words, moshaf=None, riwaya='hafs'):
         c, n, w = ph[i], j - i, word_at(i)
         if i not in ruled:
             if c == 'ں': units.append(Unit(i, j, 'ikhfa', w, golden=n, char=c))
-            elif c == '۾': units.append(Unit(i, j, 'iqlab', w, golden=n, char=c))
+            elif c == '۾': units.append(Unit(i, j, 'ikhfa_mim' if i in hidden_mim else 'iqlab', w, golden=n, char=c))
             elif c == 'ڇ': units.append(Unit(i, j, 'qalqalah', w, char=c))
             elif c in NASAL and n >= 3:  # ننننَ / ممممِ : nun / mim with shadda, or a nun merged into ن / م
                 prev_w = word_at(i - 1) if i else w
@@ -190,7 +205,8 @@ def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs', times=No
     """The passage as the reciter actually delivered it: where they stopped (waqf: the word takes its pausal form,
     tanween → alif or silence, ة → ه, silat al-ha' dropped...) and where they started again (ibtida: often a few words
     back). Each breath is judged against its own reference, so a correct stop is not taken for a mistake.
-    times (as in listen): a stop without a pause is not a stop (a clear nun in مِن شَرِّ is a mistake, not a waqf on مِن).
+    times (as in listen): a stop without a pause is not a stop (a clear nun in مِن شَرِّ is a mistake, not a waqf on مِن);
+    where there is a pause, one sound better is enough (a right waqf often changes only one: the bounce of ٱلْحَقّْ).
     Greedy search: split a breath wherever it brings the expected script clearly closer to what was heard."""
     heard = heard.replace(' ', '')
     cache = {}
@@ -198,28 +214,32 @@ def recited(words, heard, moshaf=None, back=4, margin=3, riwaya='hafs', times=No
         if (a, b) not in cache: cache[(a, b)] = expected(words[a:b], moshaf, riwaya)
         return cache[(a, b)]
     def cost(phr): return Levenshtein.distance(''.join(ref(a, b).phonemes for a, b in phr), heard)
-    def paused(phr, k):
-        ph, at = '', None
-        for a, b in phr:
-            ph += ref(a, b).phonemes
-            if b == k and at is None: at = len(ph)
-        j = _boundaries(ph, heard)[at]
-        return not 0 < j < len(heard) or max(times[x] - times[x - 1] for x in (j - 1, j, j + 1) if 0 < x < len(heard)) >= PAUSE
-    joined = set()  # words said on without a pause before them
+    gap = lambda j, d=1: not 0 < j < len(heard) or max(times[x] - times[x - 1] for x in range(j - d, j + d + 1) if 0 < x < len(heard)) >= PAUSE
+    def pauses(phr):  # the words with a pause near them, as the breaths stand now (a stop itself may shift the match by a few sounds)
+        b, at, out = _boundaries(''.join(ref(a, z).phonemes for a, z in phr), heard), 0, set()
+        for a, z in phr:
+            r = ref(a, z)
+            for w in range(a + 1, z):
+                if gap(b[at + r.spans[w - a - 1][1]], 4): out.add((a, w))
+            at += len(r.phonemes)
+        return out
+    def paused(phr, k):  # and exactly there, once the text is split at word k
+        ph = [ref(a, z).phonemes for a, z in phr]
+        return gap(_boundaries(''.join(ph), heard)[sum(len(p) for p, (a, z) in zip(ph, phr) if z <= k)])
     phr = [(0, len(words))]
     best = cost(phr)
-    while True:
-        cands = []
+    while best:
+        cands, quiet = [], pauses(phr) if times else None
         for i, (a, b) in enumerate(phr):
             for k in range(a + 1, b):              # stop after word k-1 ...
                 for j in range(max(a + 1, k - back), k + 1):  # ... start again from word j (j < k: repeat)
-                    if j == k and k in joined: continue
-                    cands.append((phr[:i] + [(a, k), (j, b)] + phr[i + 1:], k if j == k else None))
-        if not cands: break
-        c, new, k = min(((cost(x), x, k) for x, k in cands), key=lambda x: x[:2])
-        if c > best - margin: break                # a split must explain at least `margin` sounds better
-        if times and k is not None and not paused(new, k): joined.add(k); continue
-        best, phr = c, new
+                    if j == k and quiet is not None and (a, k) not in quiet: continue
+                    need = 1 if j == k and quiet is not None else margin  # what a split must explain better, in sounds
+                    if need <= best: cands.append((phr[:i] + [(a, k), (j, b)] + phr[i + 1:], need, k if need < margin else None))
+        cands = sorted((c, x, k or 0) for c, x, need, k in ((cost(x), x, need, k) for x, need, k in cands) if c <= best - need)
+        new = next(((c, x) for c, x, k in cands if not k or paused(x, k)), None)
+        if not new: break
+        best, phr = new
     return _join([(ref(a, b), a) for a, b in phr])
 
 
@@ -293,6 +313,12 @@ def _msg(kind, lang, **k):
         'ikhfa_izhar': {'ar': 'إخفاء: أظهرتَ النون، والصواب إخفاؤها مع الغنة', 'en': 'ikhfaʾ: the nun was pronounced clearly; hide it with ghunnah',
                         'fr': 'ikhfaʾ : le noun a été prononcé clairement ; il faut le cacher avec la ghunna'},
         'ikhfa_short': {'ar': 'إخفاء: الغنة قصيرة', 'en': 'ikhfaʾ: the ghunnah is too short', 'fr': 'ikhfaʾ : la ghunna est trop courte'},
+        'long_short': {'ar': '{name}: أطِل المد {want} حركات', 'en': '{name} too short: hold it {want} counts', 'fr': '{name} trop court : tiens-le {want} temps'},
+        'mim_clear': {'ar': 'إخفاء شفوي: أظهرتَ الميم، والصواب إخفاؤها مع الغنة قبل ب', 'en': 'ikhfaʾ shafawi: the mim was pronounced clearly; hide it with ghunnah before ب',
+                      'fr': 'ikhfaʾ chafawi : le mim a été prononcé clairement ; il faut le cacher avec ghunna devant ب'},
+        'izhar_hidden': {'ar': 'إظهار: أخفيتَ {letter}، والصواب إظهارها', 'en': 'izhar: {letter} was hidden; say it clearly here', 'fr': 'izhar : {letter} a été caché ; prononce-le clairement'},
+        'lam_said': {'ar': 'لام شمسية: لا تُنطق اللام، والشدة على {letter}', 'en': 'lam shamsiyyah: the l is silent; go straight to {letter} with its shadda',
+                     'fr': 'lam chamsiyya : le l ne se prononce pas ; passe directement à {letter} avec sa chadda'},
         'iqlab_missed': {'ar': 'إقلاب: تُقلب النون ميمًا مخفاة مع الغنة', 'en': 'iqlab: the nun becomes a hidden mim with ghunnah before ب',
                          'fr': 'iqlab : le noun devient un mim caché avec ghunna devant ب'},
         'idgham_missed': {'ar': 'إدغام: أظهرتَ النون، والصواب إدغامها في {letter}', 'en': 'idgham: the nun was pronounced; merge it into {letter}',
@@ -368,7 +394,7 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
     def more_nun(u, hs, he):  # the heard script has a nun the expected one has not (the nun was not merged)
         return heard[max(0, hs - 2):he].count('ن') > ref.phonemes[max(0, u.s - 2):u.e].count('ن')
 
-    madd_seen = {}
+    madd_seen, lam = {}, set()
     madd_heard = [[] for _ in ref.words]
     unit = _tempo(ref, heard, b, heard_times, tempo)
     for u in ref.units:
@@ -409,9 +435,20 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
             v = sounds(hs, he, ['ں' * k for k in (2, 3, 4)], ['ن' * k for k in (1, 2, 3)]) if n == 0 else False
             if v or (v is None and 'ن' in heard[hs:he + 1]): fine(u.word, 'ikhfa', u.golden, 0, 'ikhfa_izhar')
             elif n and n < u.golden - 1: add(u.word, 'ikhfa', 'khafi', u.golden, n, 'ikhfa_short')
+        elif u.kind == 'long':
+            hs, he = _own(heard, hs, he, u.char)
+            n, (cls, want) = heard[hs:he].count(u.char), LONG_MADD[u.rule]
+            if n >= 3:
+                if u.rule != 'LAZIM_MADD': madd_heard[u.word].append({'rule': cls, 'heard': want, 'name': {l: name_l(MADD[cls], l) for l in langs}})
+            elif sounds(hs, he, [u.char * k for k in (3, 4, 5)], [u.char * k for k in (0, 1, 2)]) is not False:
+                fine(u.word, cls, want, n, 'long_short', name={l: name_l(MADD[cls], l) for l in langs}, want=want)
+        elif u.kind == 'ikhfa_mim':
+            hs, he = _own(heard, hs, he, 'م۾')
+            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['م', 'مم']) is not False:
+                fine(u.word, 'ikhfa', u.golden, 0, 'mim_clear')
         elif u.kind == 'iqlab':
             hs, he = _own(heard, hs, he, 'نم۾')
-            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['ن' * k for k in (1, 2, 3)]) is not False:
+            if '۾' not in heard[hs:he] and sounds(hs, he, ['۾' * k for k in (2, 3, 4)], ['ن', 'نن', 'ننن', 'م']) is not False:
                 fine(u.word, 'iqlab', u.golden, 0, 'iqlab_missed')
         elif u.kind in ('ghunnah', 'idgham_ghunnah'):
             n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
@@ -422,9 +459,11 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
                 # human transcripts write a ghunnah left out as نننَ (3) against ننننَ (4)
                 fine(u.word, u.kind, u.golden, n, 'ghunnah_short' if u.kind == 'ghunnah' else 'idgham_ghunnah_short')
         elif u.kind in ('shadda', 'idgham'):
-            n, _, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
+            n, rs, _ = _run(heard, max(0, hs - 1), min(len(heard), he + 1), u.char)
             if u.kind == 'idgham' and more_nun(u, hs, he):
                 add(u.word, 'idgham', 'khafi', 2, n, 'idgham_missed', letter=u.char)
+            elif n == 1 and rs and heard[rs - 1] == 'ل' != u.char and 'ٱل' in ref.words[u.word]:
+                add(u.word, 'lam', 'jali', 2, 1, 'lam_said', letter=u.char); lam.add(u.word)
             elif n == 1:
                 add(u.word, 'shadda', 'jali', 2, 1, 'shadda_missing', letter=u.char)
 
@@ -448,6 +487,9 @@ def listen(ref, heard, heard_sifat=None, langs=('ar', 'en', 'fr'), heard_probs=N
             L = {'ar': 0, 'en': 1, 'fr': 2}
             notes[w].append({'rule': 'vowel', 'severity': 'jali', 'expected': exp, 'heard': got, 'pos': i1,
                              'msg': {l: _msg('vowel', l, want=VOWEL_NAME[e_core][L[l]], heard=VOWEL_NAME[g_core][L[l]]) for l in langs}})
+        elif tag == 'replace' and w in lam and set(got) == {'ل'}: continue  # said above
+        elif tag == 'replace' and (e_core, ''.join(set(got))) in (('ن', 'ں'), ('م', '۾')):
+            add(w, 'izhar', 'jali', exp, got, 'izhar_hidden', letter=e_core)
         elif tag == 'replace':
             add(w, 'letter', 'jali', exp, got, 'letter', want=exp, heard=got)
         elif tag == 'delete':

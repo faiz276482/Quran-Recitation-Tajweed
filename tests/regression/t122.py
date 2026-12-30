@@ -44,7 +44,8 @@ def hear(said, wrote=None, at=0, sure=.98):
     h = said if not wrote else said[:at] + wrote + said[at + 1:]
     return h, [.95] * len(h), [(i * 4 + 2) * .02 for i in range(len(h))] + [n * .02]
 def notes(s, a, r): return " ".join(n for w in json.loads(G["check"](s, a, *r, True))["words"] for n in w["notes"])
-CASES = [("qalqalah", 113, 2, "\u0687", ""), ("ikhfa", 113, 2, "\u06ba" * 3, "\u0646"), ("iqlab", 105, 4, "\u06fe" * 3, "\u0646"), ("ghunnah", 114, 4, "\u0646" * 4, "\u0646")]
+CASES = [("qalqalah", 113, 2, "\u0687", ""), ("ikhfa", 113, 2, "\u06ba" * 3, "\u0646"), ("iqlab", 2, 18, "\u06fe" * 3, "\u0646"), ("ikhfaʾ shafawi", 105, 4, "\u06fe" * 3, "\u0645"), ("ghunnah", 114, 4, "\u0646" * 4, "\u0646"),
+         ("separated madd", 109, 2, "\u0627" * 4, "\u0627" * 2), ("joined madd", 110, 1, "\u0627" * 4, "\u0627" * 2), ("necessary madd", 80, 33, "\u0627" * 6, "\u0627" * 2)]
 for name, s, a, right, wrong in CASES:
     x = exp(G["_words"](s, a)); m = x.replace(right, wrong, 1)
     assert right in x
@@ -55,3 +56,18 @@ n = sum(exp(G["_words"](s, a)).count("\u0687") for s, a in ((112, 1), (112, 3), 
 src = open(os.path.join(W, "checker-worker.js"), encoding="utf8").read(); ok(src.count("HEARLONG(") == 1 and "setLpPy(" in src, "the worker hands the full picture over after every listen")
 m = exp(["\u0645\u0650\u0646"]) + exp(G["_words"](113, 2)[1:]); r = hear(m); k = 3; ok("ikhfa" in notes(113, 2, r), "a clear nun between two words, no pause: a mistake, not a stop")
 r = (r[0], r[1], [x + (.6 if i >= k else 0) for i, x in enumerate(r[2])]); G["LP"] = None; ok("ikhfa" not in notes(113, 2, r), "the same with a pause of 0.6 s: a stop, not a mistake")
+# stops: with a pause, every right stop at a stop sign is right (one changed sound is enough: the bounce of a qalqalah, h for t); the words around it too
+def stop(s, a, k, z):
+    ws = G["_words"](s, a)[:z]; A, B = exp(ws[:k]), exp(ws[k:]); h, p, t = hear(A + B); t = [x + (.7 if i >= len(A) else 0) for i, x in enumerate(t)]
+    g = G["LP"]; G["LP"] = (g[0], g[1] + .7 * (g[1] >= (len(A) - .5) * .08 + .02), g[2]); return [w["word"] for w in json.loads(G["_check_words"](ws, h, p, t, True))["words"] if not w["ok"]]
+S = [(2, 26, 12, 18), (2, 61, 8, 14), (6, 66, 4, 7), (2, 252, 6, 9), (24, 35, 11, 14), (4, 24, 7, 12)]; r = [stop(*x) for x in S]; ok(not any(r), f"right stops inside an āyah: nothing marked {r}")
+bad = [w for s in range(2, 60) for a in range(1, 12) for w in (G["_words"](s, a) if (s, a) != () and a <= G["Aya"](s, 1).get().num_ayat_in_sura else []) if "\u06e2" in exp([w])]; ok(not bad, f"the small mīm of an iqlāb is never a sound to be heard {bad[:3]}")
+ws = G["_words"](1, 7); k = next(i for i, w in enumerate(ws) if w.endswith("\u0651\u0622\u0644\u0651\u0650\u064a\u0646\u064e") or "\u0636" in w and "\u0644\u0651" in w); x = exp(ws); r = hear(x); w = json.loads(G["check"](1, 7, *r, True))["words"]; ok(all(y["ok"] for y in w), "al-Fātiḥah 7 said right: nothing marked")
+x = exp(G["_words"](91, 1)); m = x.replace("\u0634" * 2, "\u0644\u0634", 1); ok(m != x and "lam shamsiyyah" in notes(91, 1, hear(m)), "the l of al- said before a sun letter: named as that")
+x = exp(G["_words"](1, 7)); m = x.replace("\u0646\u0639", "\u06ba" * 3 + "\u0639", 1); ok(m != x and "izhar" in notes(1, 7, hear(m)), "a nūn hidden where it must be clear: said in words, not with a sign")
+n = 0; bad = []
+for s, a in [(1, a) for a in range(1, 8)] + [(s, a) for s in range(93, 115) for a in range(1, 6)]:
+    try: ws = G["_words"](s, a)
+    except Exception: continue
+    n += 1; r = json.loads(G["check"](s, a, *hear(exp(ws)), True))["words"]; bad += [(s, a, w["word"]) for w in r if not w["ok"]]
+ok(n > 90 and not bad, f"{n} āyāt said right: nothing marked {bad[:3]}")

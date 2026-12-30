@@ -32,29 +32,23 @@ Other ways to run it (some sets, Strict off, High, an older commit, `--save`): t
 
 People's whole-recording “right” lets small tajweed slips pass, so the last row is not all false alarms.
 
-### 2026-12-30 (v15.3.1), Strict, Standard
+### 2026-12-30, Strict, Standard: v15.3.0 → qalqalah, ikhfāʾ → long madds and stops (v15.4.0)
 
-| | Before | Now |
-|---|---|---|
-| Learners: mistakes found / right words marked wrong / same verdict as people | 57.2 % / 13.6 % / 83.1 % | 66.2 % / 13.8 % / 83.9 % |
-| al-ʿAfāsī / al-Ḥuṣarī / al-Qaḥṭānī: words right | 97.5 / 98.0 / 87.8 % | 97.5 / 98.0 / 88.1 % |
-| Planted mistakes marked on the exact word | 85 of 88 | 85 of 88 |
-| Readers judged right: words red or amber | 52.7 % | 53.7 % |
+| | 15.3.0 | step 1 | 15.4.0 |
+|---|---|---|---|
+| Learners, by the rules the app teaches: mistakes found | 56.4 % | 63.2 % | **76.1 %** |
+| … right words marked wrong | 10.0 % | 10.0 % | 10.2 % |
+| … same verdict | 83.8 % | 85.1 % | **87.3 %** |
+| Learners, by `right` in set.json: found / wrongly marked / same verdict | 57.2 / 13.6 / 83.1 % | 66.2 / 13.8 / 83.9 % | 66.2 / 16.7 / 81.4 % |
+| al-ʿAfāsī / al-Ḥuṣarī / al-Qaḥṭānī: words right | 97.5 / 98.0 / 87.8 % | 97.5 / 98.0 / 88.1 % | 98.1 / 98.5 / 88.7 % |
+| Planted mistakes marked on the exact word | 85 of 88 | 85 of 88 | 86 of 88 |
+| Readers judged right as a whole: words right | 134 of 283 | 131 | 126 |
 
-Learners: 14 clear nūns that passed are now marked (all real), 3 missing qalqalahs too (real by `people`, counted as false alarms by `right`), one slightly short ghunnah now passes. Strict off was not run again.
+`right` counts a munfaṣil held 2 and a missing qalqalah as right; the app teaches 4–5 counts and the bounce, so “by the rules the app teaches” turns those two into mistakes (from `people`). Strict off and High were not run.
 
-## Rule by rule, `qdat` learners, 2026-12-30 (Standard, one pass; Python copy of the pipeline, not the browser)
+Rule by rule (what people heard → marked now): munfaṣil held 2 or less 34 of 39 (held 4 or more: 0 of 102) · ghunnah left out 27 of 28 (right: 1 of 118) · clear nūn for ikhfāʾ 43 of 47 (right: 0 of 65) · no qalqalah 48 of 58 (right: 0 of 100). A clear nūn held with a nasal sound (46) is still heard as ikhfāʾ. Every learner reads 5:109, so muttaṣil, lāzim, iqlāb and idghām are tested only on qaris (nothing marked wrongly) and on made-up sounds.
 
-| What people heard | Marked before | Marked after |
-|---|---|---|
-| No qalqalah on the last ب (58) | 0 | 46 (Strict off 44) |
-| Qalqalah there (100) | 0 | 0 |
-| Clear nūn in أنت (47) | 17 | 43 (Strict off 41) |
-| Clear nūn held with a nasal sound (46) | 2 | 2 (the model hears ikhfāʾ) |
-| Ikhfāʾ right (65) | 0 | 0 |
-| Ghunnah of إنّك left out (28) / a little short (12) / right (118) | 27 / 3 / 1 | 27 / 1 / 1 |
-
-Words of the three qaris marked wrong: 7, 3, 45 before and after (Strict). `right` in `set.json` does NOT count a missing qalqalah on the last word, so the words now marked for it (rightly, per `people`) lower “same verdict as people”: judge it by `people`.
+The whole Qurʾān with made-up sounds (one-time study): all 6,236 āyāt read right = nothing marked; the usual mistake of each rule, up to 1,400 places each = all marked; 2,200 right stops at a stop sign = nothing marked (before: about 1 in 10).
 
 ## Credits
 
