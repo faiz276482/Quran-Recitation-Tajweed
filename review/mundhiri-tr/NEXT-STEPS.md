@@ -1,0 +1,30 @@
+# at-Targhīb wa-t-Tarhīb: what is left, and how to carry on
+
+For whoever works on this next (another session or person). Read `CLAUDE.md` first, then `README.md` in this folder.
+Work on branch `hadith-adab-mufrad` (PR #57). Never push to `main`; the owner merges with the word “merge”.
+
+## 1. First pass: finish the translation
+
+1. `python3 review/mundhiri-tr/next.py 2600` prints the next untranslated Arabic and how many are done.
+2. Write the next `NNN.txt` (same format: `#number`, `E:`, `U:`, optional `N:`). Look at the last two files for the style and signs.
+   `expand.py <draft> <NNN.txt>` replaces the short forms `@L@ @S@ @T@ @F@ @H@` of often repeated dhikr, so they stay the same everywhere.
+3. `sh review/mundhiri-tr/push.sh "at-Targhib wa-t-Tarhib: translation, batch N (from-to)"` builds, commits and pushes to the PR branch.
+4. After a few batches run `t162`.
+
+Rules: translate from this Arabic only; no Arabic of a hadith or verse typed by hand; no text, note or translation of al-Albānī's
+books (only his number, short grade and link are kept); printed verse numbers are often reversed, give the right one and say so in `N:`.
+
+## 2. Second pass (the owner starts it; not before he says so)
+
+Read every entry again against the Arabic; log in `second-pass.md`. Known: add a note to 1360 and 1416 (very short Arabic).
+
+## 3. Smart search
+
+Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `--add`, new `HSS_V` folder), measure, note the numbers in
+`review/smart-hadith-search.md`. `t160` expects adab last in the index: update it.
+
+## 4. Finish the PR
+
+- Take out “still being written” (`own-books.js`, `releases.js`, Sources in `src/index.html`, README); drop `--part` in `push.sh`.
+- Write the list for a scholar (like `review/adab-ai-translation.md`): all entries with an `N:` line and the points told to the owner.
+- Update CLAUDE.md and ROADMAP.md; build; run t101 t106 t107 t109 t152 t160 t161 t162; push; wait for “merge”.
