@@ -48,3 +48,4 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 1. Merge `origin/main` into this branch (never push to main). Main already has another feature released as 15.4.0.
 2. This PR's release note becomes **15.5.0** (not 15.4.0), at the top of `RELEASES`, above main's 15.4.0.
 3. Rebuild, run the tests of what the merge touched, push to PR #57. No merge of the PR without his word "merge".
+- Batches 85-86: 4687-4696 (dogs; 4696 says the puppy was killed, 4693 and 4695 that it was put out); 4698 (cursing those who imitate the other sex: named scholar); 4702-4705 (a woman travelling without a mahram: named scholar); 4710-4720 (bells: what it means for ringtones and doorbells); 4708, 4740, 4762, 4769-4771 (attributes, literal); 4764 (stoning: note says only courts); 4794 (grief: our note); verse numbers corrected 4731 (7:54), 4743 (6:158), 4752 (83:14), 4782 (11:114), 4785 (42:20), 4795 (5:105); names 4707.
