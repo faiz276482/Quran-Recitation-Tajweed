@@ -270,3 +270,13 @@ The Quran references in the notes were looked up in the app's data by the transl
 - **Only a neutral caution, a sourced explanation would help:** 12516, 12528, 12538, 12539, 12547, 12554, 12557, 12559, 12594, 12596, 12598, 12605–12607, 12613, 12619, 12622, 12630–12632, 12644, 12659, 12665, 12666, 12711, 12719, 12735, 12738, 12743, 12747, 12751, 12780, 12801, 12825, 12832, 12838, 12849, 12854, 12857, 12864, 12882, 12885, 12889, 12893, 12894, 12906, 12929, 12956, 12968, 12970, 12974, 12986, 12987, 13050, 13051, 13053, 13069, 13102, 13108, 13112, 13117, 13120, 13123, 13154, 13164, 13173, 13174, 13176–13178, 13188, 13189, 13193, 13194, 13196, 13210, 13219, 13220, 13223, 13225, 13226, 13242–13245.
 - **Pairs that seem to differ (check that the notes point to each other):** 12547 / 13131, 12572 / 12655, 12606 / 12607, 12621 / 12622, 12634 / 13024, 12679 / 12986, 12722 / 13219, 12801 / 13031, 13177 / 10251, 13242 / 13243.
 - **Honorifics:** 12997 (left out inside the exact words of the testimony said after wudu).
+
+## 106
+
+- **Translated by the meant word, not as printed (the note says so; keep or change):** 14499 (“guard” for “remained”; “where is what” for “wherever”).
+- **Text or print:** 14496 (one waw too many, noted), 14516 (“He will say, ‘Then call’” is singular in the print although the keepers are speaking; no note yet), 14531 (“ranks” for arad, “horn” can mean a group), 14536 (the narrator is printed only as “Ubayy”).
+- **Meaning not certain:** 14498, 14501 (who sends the force of Kalb and who overcomes whom; the pronouns are left as they stand), 14530 (“take (safety) for themselves”), 14542 (“the affair of your own people”), 14546, 14563.
+- **Word meanings and background in the notes to source or cut:** 14497, 14501, 14507, 14515, 14516, 14522, 14523, 14529, 14538, 14541, 14543, 14547, 14550, 14551, 14557, 14558.
+- **No sign because it is not certain that they were Companions:** 14562 (“from a man”).
+- **Only a neutral caution, a sourced explanation would help:** 14501, 14508, 14519, 14529, 14530, 14532, 14533, 14534, 14542, 14548, 14556, 14568. No note yet: 14511, 14521, 14524–14527 (Allah's descending; elsewhere the note says that such words are left as they stand, without asking how), 14525 (“His two Hands”), 14562.
+- **Source line:** 14568 (the closing line of the book is translated too; the note says that it is not part of the hadith).
