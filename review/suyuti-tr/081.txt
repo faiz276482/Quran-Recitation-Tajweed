@@ -123,7 +123,7 @@ N: It is a stern warning. Do not call a particular person a disbeliever because 
 #11059
 E: “Tell your sister to ride, to cover her head and to fast three days, for Allah has no need of your sister’s punishing herself.” From Uqbah ibn Amir ~h and from Ibn Abbas ~t.
 U: “اپنی بہن سے کہو کہ سوار ہو جائے، سر ڈھانپ لے اور تین دن روزے رکھے، کیونکہ اللہ تمہاری بہن کے اپنے آپ کو عذاب دینے سے بے نیاز ہے۔” عقبہ بن عامر ~h سے اور ابن عباس ~t سے روایت ہے۔
-N: The text does not say what she was doing; walking on foot with her head bare, because of a vow, seems to be meant.
+N: The text does not say what she was doing; some hardship that she had taken on herself seems to be meant.
 #11060
 E: “A man passed by a branch of a tree lying on the road and said: ‘By Allah, I will move this away from the Muslims so that it does not hurt them.’ So he was made to enter Paradise.” From Abu Hurairah ~h.
 U: “ایک آدمی راستے پر پڑی ہوئی درخت کی ایک ٹہنی کے پاس سے گزرا تو کہا: ‘اللہ کی قسم! میں اسے مسلمانوں (کے راستے) سے ضرور ہٹاؤں گا تاکہ یہ انہیں تکلیف نہ دے۔’ تو اسے جنت میں داخل کر دیا گیا۔” ابوہریرہ ~h سے روایت ہے۔
@@ -158,7 +158,7 @@ U: “نیکی کا حکم دو اور برائی سے روکو، اس سے پہ
 #11069
 E: “Tell him to speak, to take shade, to sit down and to complete his fast.” From Ibn Abbas ~t.
 U: “اس سے کہو کہ بات کرے، سایے میں آئے، بیٹھ جائے اور اپنا روزہ پورا کرے۔” ابن عباس ~t سے روایت ہے۔
-N: The text does not say who “he” is; a man who had vowed to do without these things seems to be meant.
+N: The text does not say who “he” is; it seems to be a man who kept himself from speech, shade and sitting while he fasted.
 #11070
 E: “Tell her (what is right). If there is good in her, she will do it. And do not beat your wife as you beat your slave woman.” From Laqit ibn Sabirah ~h.
 U: “اسے (نصیحت کا) حکم دو، اگر اس میں بھلائی ہوئی تو وہ کرے گی۔ اور اپنی بیوی کو اس طرح نہ مارو جس طرح تم اپنی لونڈی کو مارتے ہو۔” لقیط بن صبرہ ~h سے روایت ہے۔
@@ -447,7 +447,7 @@ U: “مشک تمہاری بہترین خوشبوؤں میں سے ہے۔” اب
 #11156
 E: “Among the best of the groups of people for them is a man who holds the reins of his horse in the way of Allah and flies on its back: whenever he hears a cry of alarm that startles him, he flies towards it, seeking to be killed and (seeking) death in the places where it is to be expected; and a man with a few sheep on the top of one of these heights or in the bottom of one of these valleys, who keeps up the prayer, gives the zakah and worships his Lord until the certain (death) comes to him; he has nothing to do with people except in good.” From Abu Hurairah ~h.
 U: “لوگوں کے گروہوں میں سے ان کے لیے بہترین میں سے وہ آدمی ہے جو اللہ کی راہ میں اپنے گھوڑے کی لگام تھامے ہوئے ہو، اس کی پیٹھ پر اڑتا ہو؛ جب بھی کوئی خوف کی آواز سنے جو اسے گھبرا دے تو اس کی طرف اڑ کر جائے، شہید ہونا اور موت کو اس کی متوقع جگہوں میں تلاش کرتا ہو؛ اور وہ آدمی جو تھوڑی سی بکریوں کے ساتھ ان چوٹیوں میں سے کسی چوٹی کے سرے پر یا ان وادیوں میں سے کسی وادی کے بیچ میں ہو، نماز قائم کرے، زکوٰۃ دے اور اپنے رب کی عبادت کرے یہاں تک کہ اسے یقینی چیز (موت) آ جائے؛ لوگوں سے اس کا واسطہ صرف بھلائی میں ہو۔” ابوہریرہ ~h سے روایت ہے۔
-N: The print has maashir, “groups”; maash, “way of living”, which differs by one letter, seems to be meant.
+N: The print has maashir, “groups”; maash, “way of living”, which differs by one letter and stands in al-Mundhiri’s book in this app, seems to be meant.
 #11157
 E: “It is part of the happiness of the son of Adam that he asks Allah to choose for him (istikharah), and part of the happiness of the son of Adam that he is content with what Allah has decreed. It is part of the misery of the son of Adam that he gives up asking Allah to choose for him, and part of the misery of the son of Adam that he is displeased with what Allah has decreed for him.” From Sad ~h.
 U: “ابن آدم کی خوش بختی میں سے اس کا اللہ سے خیر طلب کرنا (استخارہ) ہے، اور ابن آدم کی خوش بختی میں سے اس کا اللہ کے فیصلے پر راضی ہونا ہے۔ اور ابن آدم کی بدبختی میں سے اس کا اللہ سے خیر طلب کرنا چھوڑ دینا ہے، اور ابن آدم کی بدبختی میں سے اس کا اپنے لیے اللہ کے فیصلے پر ناراض ہونا ہے۔” سعد ~h سے روایت ہے۔

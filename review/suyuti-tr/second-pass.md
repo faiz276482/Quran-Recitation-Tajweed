@@ -212,3 +212,21 @@ The translator looked up the Quran references in the notes in the app's data; fo
 - **No sign because it is not certain that they were Companions:** 10385, 10399, 10413, 10443, 10464, 10489, 10491, 10532, 10541, 10548, 10595, 10605, 10627, 10629, 10672, 10682, 10720, 10724, 10771, 10786, 10794, 10799, 10818, 10877, 10905, 10926, 10975, 11002. Has a sign, check it: 10367, 10469 (~p), 10601, 10616, 10643, 10685, 10712, 10887.
 - **Only a neutral caution, a sourced explanation would help:** 10383, 10390, 10421, 10438, 10449, 10450, 10478, 10492, 10498, 10503, 10508, 10545, 10553, 10559, 10579, 10581, 10583, 10590, 10611, 10621, 10634, 10649, 10735, 10746, 10750, 10759, 10785, 10787, 10797, 10811, 10817, 10867, 10879, 10894, 10895, 10925, 10938, 10952, 10955, 10957, 10980, 11014. No note yet: 10362, 10647, 10864, 11007; and no “not medical advice” at 10522, 10523.
 - **Honorifics:** 10813, 10971 (left out inside the exact words of a duʿāʾ or the shahādah).
+
+## 081–085
+
+Every Quran reference in the notes (written N:N or with the name of the surah) is to be checked by program.
+
+- **Text or print:** 11034, 11064, 11156, 11404, 11411, 11574, 11633, 11652 (translated as printed, the note says what seems meant), 11403, 11469 (words missing in the print), 11521 (a dot missing, read by the sense), 11481 (odd wording kept), 11611 (odd wording kept, no note yet), 11164 (the mark [شع] in the source line left out).
+- **Meaning not certain:** 11048 (no note yet), 11066, 11084, 11108, 11121, 11134, 11151, 11179, 11220, 11231, 11255, 11271, 11285, 11353, 11378, 11381, 11407, 11422, 11432, 11443, 11448, 11449, 11503, 11599, 11622, 11628, 11630, 11681, 11700, 11763, 11770.
+- **Word meanings and background in the notes to source or cut:** 11061, 11142, 11316, 11378, 11407, 11424, 11608; 11103 (a rare word translated without a note).
+- **Rests on al-Mundhirī's book in the app's data:** 11156, 11403, 11442, 11462; 11413 (the sign and “safe in himself”, no note about it).
+- **Narrator names:** 11134, 11244 (inside the text), 11462, 11552, 11604, 11630, 11706.
+- **No sign because it is not certain that they were Companions:** 11112, 11119, 11123, 11134, 11197, 11255, 11353, 11366, 11407, 11422, 11425, 11442, 11462, 11534, 11552, 11586, 11599, 11604, 11625, 11628, 11630, 11696. Has a sign, check it: 11204, 11293, 11413, 11573, 11597, 11720, 11754.
+- **Only a neutral caution, a sourced explanation would help:**
+  - Killing, injury, courts: 11206, 11213, 11342, 11396, 11404, 11419, 11433–11435, 11571, 11599, 11672, 11743.
+  - Disbelief, “not of us”, hypocrisy, repentance: 11058, 11207, 11208, 11210, 11211, 11270, 11287, 11305, 11307, 11330, 11345, 11383, 11415, 11440, 11477, 11539, 11590, 11606, 11608, 11610, 11613, 11620, 11643, 11665, 11671, 11678, 11708, 11709, 11727, 11728, 11734, 11740, 11745.
+  - Women, children, peoples, language, body: 11039, 11065, 11066, 11070, 11098, 11126, 11131, 11160, 11161, 11196, 11263, 11273, 11284, 11569, 11744.
+  - Rules and belief: 11043, 11092, 11101, 11109, 11141, 11166, 11202, 11205, 11250, 11289, 11290, 11299, 11313, 11392, 11409, 11454, 11476, 11482, 11494, 11511, 11525, 11575, 11589, 11619, 11693, 11697, 11714, 11741.
+  - Remedies: 11096, 11256–11259, 11331, 11429, 11492, 11500, 11505, 11557, 11602, 11621, 11680.
+- **Honorifics:** 11646, 11649, 11650, 11672 (left out inside the exact words of the testimony).

@@ -284,7 +284,7 @@ N: Words are missing in the print after “in the heaven”. In al-Mundhiri’s 
 #11404
 E: “Whoever takes (of the fruit) with his mouth, being in need and not taking any to hide away, there is nothing on him. Whoever goes out with any of it, on him is a fine of twice its value and the punishment. Whoever steals any of it after the drying floor has taken it in, and it reaches the price of the shield, on him is the cutting (of the hand). And whoever steals less than that, on him is a fine of twice its value and the punishment.” From Ibn Amr ~t.
 U: “جس نے ضرورت مند ہوتے ہوئے (پھل میں سے) اپنے منہ سے لیا اور چھپا کر نہ لے گیا، اس پر کچھ نہیں۔ جو اس میں سے کچھ لے کر نکلا اس پر اس کا دگنا تاوان اور سزا ہے۔ جس نے اس میں سے کچھ چرایا اس کے بعد کہ کھلیان نے اسے ٹھکانا دے دیا ہو اور وہ ڈھال کی قیمت کو پہنچ گیا ہو، اس پر (ہاتھ) کاٹنا ہے۔ اور جس نے اس سے کم چرایا اس پر اس کا دگنا تاوان اور سزا ہے۔” ابن عمرو ~t سے روایت ہے۔
-N: The text does not name what is taken; fruit still on the tree seems to be meant. The word for “to hide away” (printed khubah, a hidden thing) may be a misprint for khubnah, what is carried off in a fold of the garment. Such matters are for a court only.
+N: The text does not name what is taken; fruit still on the tree seems to be meant. The word for “to hide away” (printed khibah, a hidden thing) may be a misprint for khubnah, what is carried off in a fold of the garment. Such matters are for a court only.
 #11405
 E: “Whoever does something that has a set punishment and his punishment is hastened in this world, Allah is too just to repeat the punishment on His servant in the Hereafter. And whoever does something that has a set punishment and Allah covers it for him, Allah is too generous to go back on something that He has pardoned.” From Ali ~h.
 U: “جس نے کوئی ایسا (گناہ) کیا جس پر حد ہے اور اس کی سزا دنیا میں جلدی دے دی گئی، تو اللہ اس سے زیادہ عادل ہے کہ آخرت میں اپنے بندے کو دوبارہ سزا دے۔ اور جس نے کوئی ایسا (گناہ) کیا جس پر حد ہے اور اللہ نے اس پر پردہ ڈال دیا، تو اللہ اس سے زیادہ کریم ہے کہ جس چیز کو معاف کر چکا ہو اس کی طرف لوٹے۔” علی ~h سے روایت ہے۔
@@ -308,7 +308,7 @@ U: “جسے کوئی فکر، غم، بیماری یا سختی پہنچے او
 #11411
 E: “Whoever is struck by poverty and brings it to people, his poverty is not ended; and whoever brings it to Allah, Allah will soon give him freedom from need, either by a later death or by an early wealth.” From Ibn Masud ~h.
 U: “جسے فاقہ پہنچا اور اس نے اسے لوگوں کے سامنے رکھا، اس کا فاقہ دور نہیں کیا جاتا؛ اور جس نے اسے اللہ کے سامنے رکھا، قریب ہے کہ اللہ اسے بے نیازی دے، یا دیر سے آنے والی موت سے یا جلد آنے والی مال داری سے۔” ابن مسعود ~h سے روایت ہے۔
-N: The print has ajil with the meaning “later” for the death; the same sound with another first letter means “early”, and one of the two may be meant in both places.
+N: The print has “later” (ajil with a long alif) for the death and “early” (ajil with ayn) for the wealth. The two words sound nearly alike, and “early” may be meant in both places.
 #11412
 E: “Whoever wakes up in the morning obeying Allah about his parents, two gates of Paradise are open for him in the morning; and if it is one (parent), then one.” From Ibn Abbas ~t.
 U: “جس نے اس حال میں صبح کی کہ وہ اپنے والدین کے بارے میں اللہ کا فرمانبردار ہو، اس کے لیے جنت کے دو دروازے کھلے ہوتے ہیں؛ اور اگر (والدین میں سے) ایک ہو تو ایک۔” ابن عباس ~t سے روایت ہے۔
