@@ -56,3 +56,22 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 3440, 3448, 3538, 3601, 3649, 3668, 3778, 3781, 3785, 3788. Has a sign, check it: 3378, 3438, 3449, 3451, 3475, 3647, 3683, 3736 (Ammar ibn Yasir, see 017–019).
 - **Only a neutral caution, a sourced explanation would help:** 3377, 3390, 3392, 3405, 3412, 3421, 3426, 3445, 3456, 3469, 3477, 3515, 3519, 3524, 3529, 3530, 3545, 3562, 3590, 3617, 3684, 3691, 3701, 3702, 3716, 3723, 3748, 3749, 3750, 3780, 3783, 3791.
 - **ﷺ left out inside the exact words of the tashahhud (rule 4):** 3502.
+
+## 029–031
+
+- **Translated by the sense, not as printed (the note says so):** 4126.
+- **Text or print:** 3884, 3885, 3911, 3974, 3996 (stray fragments in the source line), 3997, 4007, 4048.
+- **Meaning not certain:** 3803, 3804, 3822, 3838, 3842, 3850, 3858, 3863, 3867, 3875, 3895, 3900, 3901, 3902, 3907, 3933, 3944, 3949, 3952, 3958, 3965, 3966, 3984, 4005, 4020, 4044, 4054, 4061, 4070, 4078, 4085, 4120, 4123. Word meanings in the notes not looked up: 3797, 3929, 3930, 3942, 3954, 3988, 4026, 4030, 4057, 4078.
+- **Names of Allah:** 4094, 4098, 4099 give a plain meaning for each Name; decide whether the Arabic Names should stand beside it. The Urdu of al-Rashid does not match the English.
+- **Narrator names:** 3855, 3869, 4036.
+- **No sign because it is not certain that they were Companions:** 3794, 3808, 3855, 3869, 3948, 3952, 3991, 4023, 4036, 4044, 4061, 4091. Has a sign, check it: 3813, 3917, 3976, 4123.
+- **Only a neutral caution, a sourced explanation would help:** 3794, 3808, 3825, 3839, 3866, 3867, 3868, 3869, 3872, 3873, 3906, 3907, 3909, 3915, 3918, 3922, 3947, 3976, 3985, 3993, 3994, 4015, 4016, 4021, 4022, 4026, 4028, 4029, 4030, 4045, 4054, 4065, 4102, 4104, 4111, 4115.
+
+## 032–034
+
+- **Translated by the sense, not as printed (the note says so):** 4163, 4291 (no note), 4292, 4307, 4316, 4499 (no note).
+- **Text or print:** 4160, 4184, 4221, 4224, 4291, 4316, 4367, 4404, 4418, 4453, 4471, 4472 (4474 stands inside its source line, translated in the same entry), 4499, 4507, 4510.
+- **Meaning not certain:** 4140, 4146, 4173, 4175, 4180, 4192, 4205, 4215, 4236, 4261, 4280, 4338, 4355, 4365, 4416, 4422, 4426, 4455, 4456, 4459, 4482, 4484, 4492, 4498, 4508. Word meanings in the notes not looked up: 4254, 4257, 4330, 4344, 4363, 4389, 4427, 4477, 4478, 4524.
+- **Narrator names:** 4142, 4256, 4329, 4337, 4414 (no note yet), 4466, 4488, 4490.
+- **No sign because it is not certain that they were Companions:** 4142, 4158, 4175, 4209, 4256, 4329, 4357, 4363, 4443, 4478, 4490, 4521. Has a sign, check it: 4135, 4149, 4178, 4180, 4204 and 4415 (Ammar ibn Yasir, see 017–019), 4237, 4305, 4338, 4377, 4488, 4501.
+- **Only a neutral caution, a sourced explanation would help:** 4132, 4144, 4153, 4154, 4158, 4164 (no note yet), 4167, 4208, 4213, 4221, 4240, 4244, 4246, 4274, 4275, 4295, 4306, 4309, 4310, 4311, 4334, 4349, 4360, 4361, 4365, 4370, 4375, 4379, 4381, 4396, 4397, 4398, 4400, 4401, 4403, 4426, 4435, 4438, 4450, 4464, 4477, 4483, 4491, 4494, 4497, 4498, 4519.
