@@ -280,3 +280,7 @@ The Quran references in the notes were looked up in the app's data by the transl
 - **No sign because it is not certain that they were Companions:** 14562 (“from a man”).
 - **Only a neutral caution, a sourced explanation would help:** 14501, 14508, 14519, 14529, 14530, 14532, 14533, 14534, 14542, 14548, 14556, 14568. No note yet: 14511, 14521, 14524–14527 (Allah's descending; elsewhere the note says that such words are left as they stand, without asking how), 14525 (“His two Hands”), 14562.
 - **Source line:** 14568 (the closing line of the book is translated too; the note says that it is not part of the hadith).
+
+## 101–104
+
+Not looked through yet: the translator's list of doubtful entries is missing, so read every note here. 14172 first (very long against the Arabic that was counted).
