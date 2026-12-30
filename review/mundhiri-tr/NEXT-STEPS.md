@@ -63,3 +63,18 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Batch 103: 5557, 5583.2/5584 (text broken in the print: compare with another edition); 5578 (the earth on a fish: our note "not to be taken as established", needs a named scholar); 5586-5587 (wine, "dies a disbeliever"); 5593-5594 (al-Jabbar = a king: al-Mundhiri's own explanation, scholars differ); 5597 (honorific of one man for Abdullah ibn Amr as in the Arabic); 5603 (a named man); verse numbers corrected 5541, 5550, 5553, 5554, 5556, 5557, 5559, 5562, 5569, 5576, 5578, 5582, 5583.2, 5584, 5588-5590, 5598, 5602.
 - Batch 104: 5621/5621.2 (one hadith cut in two in the edition; see the grading); 5607 (Abu Talib); 5629 ("white, curly-haired"); 5635 (as 5442: make the two texts agree); 5636-5637 (seeing Allah, literal); descriptions of the houris 5621.2-5650: keep the wording modest; verse numbers corrected 5611, 5612, 5615, 5616, 5621, 5621.2, 5635, 5637, 5642.
 - Batch 105: 5659 (see the grading); 5668 beside 5690 (the name); 5674 ("its people" / "its root"); 5676 (words left out in the print); 5672 (amusements of the world); 5675.2 and 5676.2 stand twice in the edition; verse numbers corrected 5657, 5659, 5669, 5673, 5679, 5695, 5703.
+- Batches 106-107: 5707, 5714, 5720, 5725, 5729, 5741 (see the gradings; descriptions of the houris); 5728, 5739-5750 (seeing Allah, His face, the Kursi, His hands: literal); 5741, 5747-5748 (very long: check every line); 5749 repeats 5637; verse numbers corrected 5705, 5710, 5712, 5713, 5720, 5732, 5744, 5746, 5748, 5751, 5752, 5761, 5762.
+
+## Points for a scholar from the earlier batches (1-72)
+
+- Unclear or misprinted Arabic: 109, 261, 270, 410, 532, 569, 570, 582, 651, 706, 736, 845, 899 and 1138 (order), 931, 971, 990, 1017 beside 314, 1072, 1108, 1146, 1157, 1163, 3042, 3148, 3169, 3174, 3264, 3273, 3319, 3341, 3367, 3430, 3480, 3577, 3606, 3631, 3763 (rest in 3640), 3880; names 261 and 674, 294 and 933, 531, 695, 740.
+- Our own notes that have no source yet: 817, 819, 2955.
+- Attributes of Allah (literal): 384, 589, 935, 936; 2145 "is pleased with" beside 3905 "marvelled" (make the same).
+- 1018 (tawassul); 1155-1158 (women's gold); 1546-1550, 3103, 3825 (15th Sha'ban); 1482, 1483, 1493.
+- Very short Arabic, note to add in the second pass: 1360, 1416.
+- To look at again: 1193, 1251, 1252, 1254, 1296, 1406, 1426, 1507, 1511, 1528, 1586-1589, 1650, 1660, 1677, 1705, 1760, 1819-1821, 1839, 1859, 1865, 1867, 1874, 1878, 1965, 1995, 2055, 2105, 2117, 2129, 2130, 2136, 2138, 2144, 2150, 2154, 2183, 2197, 2207, 2226, 2230-2232, 2255, 2262, 2263, 2286, 2299, 2313, 2326, 2342-2348, 2351, 2407, 2424, 2425, 2440 and 2810, 2455, 2458, 2471, 2475, 2479, 2486, 2503, 2527, 2528, 2548, 2573, 2574, 2577, 2580, 2654, 2655, 2661, 2664-2666, 2684, 2707, 2715, 2742, 2816, 2834, 2842, 2845-2854, 2907, 2949, 2968, 2982-2985, 2998, 3001.
+- Jihad chapter (from 2041, 2055): one line at its head from a named scholar.
+- Slavery: 2893-2918, 3438-3463. A wife's obedience: 2908, 2909, 2969-2993 (named scholar and gradings).
+- 3088-3105 (garment below the ankles); 3059, 3061, 3076, 3131; 3227 (knife), 3246, 3279; 3313-3316, 3318, 3415, 3416 (leaders from Quraysh, "shade of Allah"); 3402, 3405, 3411, 3412, 3431, 3594, 3597, 3666, 3669; 3477, 3480-3485 (rulers); 3575 (Harut and Marut); 3593, 3628, 3686-3691, 3752-3754, 3786, 3789, 3848 (Ya'qub, as 4830), 3905, 3908-3910.
+- **3591-3592, 3604-3605, 3655-3658 (killing, burning): must not go live without a named scholar's explanation.**
+- **3697-3704 (taking one's own life): help note is there; put the app's helpline buttons (`duHelp`) at the top of that chapter.**
