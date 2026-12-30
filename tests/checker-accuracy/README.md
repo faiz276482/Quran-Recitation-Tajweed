@@ -2,6 +2,7 @@
 
 Real recordings through the app's own checker. **Never part of the regression suite and never run by itself** (owner, 2026-12-27): it needs internet, about 80 MB and about 10 minutes.
 When the checker itself is changed (`src/workers/`, its model, how a recording is prepared or sent), **offer** it to the owner and run it when he says yes.
+Every result is kept as it comes (`~/.cache/checker-accuracy/runs/`), so `--save` after a run takes seconds and a stopped run goes on (owner, 2026-12-30); `--fresh` listens to everything again.
 
 ```sh
 sh scripts/build.sh && python3 tests/checker-accuracy/run.py     # compare with expected.json and print the accuracy
@@ -30,6 +31,17 @@ Other ways to run it (some sets, Strict off, High, an older commit, `--save`): t
 | Readers judged right: words marked wrong | 51 % | 37 % |
 
 People's whole-recording “right” lets small tajweed slips pass, so the last row is not all false alarms.
+
+### 2026-12-30 (v15.3.1), Strict, Standard
+
+| | Before | Now |
+|---|---|---|
+| Learners: mistakes found / right words marked wrong / same verdict as people | 57.2 % / 13.6 % / 83.1 % | 66.2 % / 13.8 % / 83.9 % |
+| al-ʿAfāsī / al-Ḥuṣarī / al-Qaḥṭānī: words right | 97.5 / 98.0 / 87.8 % | 97.5 / 98.0 / 88.1 % |
+| Planted mistakes marked on the exact word | 85 of 88 | 85 of 88 |
+| Readers judged right: words red or amber | 52.7 % | 53.7 % |
+
+Learners: 14 clear nūns that passed are now marked (all real), 3 missing qalqalahs too (real by `people`, counted as false alarms by `right`), one slightly short ghunnah now passes. Strict off was not run again.
 
 ## Rule by rule, `qdat` learners, 2026-12-30 (Standard, one pass; Python copy of the pipeline, not the browser)
 
