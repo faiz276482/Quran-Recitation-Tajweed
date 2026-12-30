@@ -77,8 +77,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 069 | 3723-3778 | 3723 (Urdu), 3735 (“mubiqat, meaning” was left out), 3762 (“remove him far off”, not “crush him”), 3774 (“Listen!” missing) |
 | 070 | 3779-3838 | 3787, 3796, 3816 (Urdu), 3803 (“Listen!” missing); notes: 3835, 3837 |
 | 071 | 3839-3895 | 3842 (“the first to open the gate”), 3848 (“better than you” was left out), 3873 (Urdu), 3884 (“Listen!” missing) |
+| 072 | 3896-3946 | 3898, 3898.2 (Urdu), 3901.3 (“of mine” is not in the Arabic), 3905 (“show him”), 3917 (“willingly”); note: 3909 |
+| 073 | 3947-4015 | 3947 (“Listen!” missing), 3973 (Urdu), 3975 (an added clause taken out), 3978 (“affairs”), 4000 (shortened words written out); note: 3994 |
+| 074 | 4016-4094 | 4056, 4069, 4079 (Urdu) |
+| 075 | 4095-4151 | 4134, 4135 (Urdu), 4141 (“(death)” added, as in the Urdu) |
+| 076 | 4152-4209 | 4163 (“Listen!” missing; “makes you successors”), 4164, 4204 (Urdu), 4167 (“Face”), 4191 (“companions”; brackets), 4196 (“puts off”, not “leaves”; note); note: 4159 |
 
-**Not read yet: batches 072-107.**
+**Not read yet: batches 077-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -131,3 +136,5 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 3495: “You believe”, as printed; the answers after it say “he …”. 3436, 1420, 4509: Allah “thanked him”; the Urdu says قدر کی.
 - 3626: “for adornment”, as printed twice; is “for adultery” the right word? 3690: is “leads to ruin” right for a verb that means to forsake?
 - 3835, 3837: an orphan “from among Muslims”, or “of two Muslim parents”? 3842: “the first to open the gate”, or “the first for whom it is opened”?
+- 3909: “claims it”, for a verb that is literally “settles / pays”? 3940: Ibn Umar's word is given as “You are mistaken”, not “you lied”.
+- 4159: “hurt him” (the first time), for a word that looks misprinted? 4163: “makes”, “has made” or “will make” you successors? 4196: who “went back”?
