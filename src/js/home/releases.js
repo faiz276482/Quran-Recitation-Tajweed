@@ -3,10 +3,10 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.7.0",d:"2026-12-31",pr:60,t:"🗓️ Your year, Ḥajj savings and My week",up:{"#planner":["#planner-hajj","#planner-week"]},i:[
+ {v:"15.7.0",d:"2026-12-31",pr:60,t:"🗓️ Your year, Ḥajj and ʿUmrah savings, and My week",up:{"#planner":["#planner-hajj","#planner-umrah","#planner-week"]},i:[
   "Deen & Duniya has a third tab, Year: what is coming up (Ramaḍān, the ʿĪds, the days of Ḥajj, your zakat dates and yearly tasks), your goals, and the twelve months with their Hijri months.",
-  "Ḥajj savings: choose the year and the cost, note what you put aside, and see how much a month gets you there. A reminder is optional. It is only a note on your phone; the app holds no money.",
-  "The hadith and the scholars’ answers on saving for Ḥajj, debts, loans and zakāh on savings stand on the same page.",
+  "Ḥajj savings and ʿUmrah savings, each with its own goal: choose when and how much, note what you put aside, and see how much a month gets you there. A reminder is optional. It is only a note on your phone; the app holds no money.",
+  "The hadith and the scholars’ answers on Ḥajj and ʿUmrah, debts, loans and zakāh on savings stand on the same page.",
   "My week, on the Day page and in the Year: your prayers and the Deen and Duniya tasks you ticked, side by side. It is not a score."]},
  {v:"15.6.0",d:"2026-12-30",pr:59,t:"📜 Tafsīr Aḥsan al-Bayān",i:[
   "New: Tafsīr Aḥsan al-Bayān by Hafiz Salahuddin Yusuf, in Urdu. It is now the first tafsīr under “History & scholars’ notes”, followed by al-Mukhtaṣar / as-Saʿdī and Ibn Kathīr.",

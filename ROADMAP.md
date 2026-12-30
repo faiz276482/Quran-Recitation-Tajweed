@@ -7,7 +7,7 @@ A feature moves from **Ideas** to **Planned** when the owner says yes. What is f
 ## Planned
 
 - [ ] **The whole app in Urdu:** buttons, settings, guides and notes, and a mixed mode with Urdu and English together.
-- [x] ~~**Planner, step 2:** year view, a Hajj saving goal, a simple weekly balance~~ (15.7.0)
+- [x] ~~**Planner, step 2:** year view, a Hajj saving goal (and one for ʿUmrah), a simple weekly balance~~ (15.7.0)
 - [ ] **A small Android app around the web app**, so that alarms and reminders come on time while the app is closed. A web app cannot do this.
 - [ ] **A few ready looks to choose from**, for example Classic, Modern, Large and simple. Named by style, never by age. To be discussed first.
 

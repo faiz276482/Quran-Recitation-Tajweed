@@ -39,9 +39,9 @@ mindmap
       hadith-search
         5 tests
       dua
-        25 tests
+        26 tests
       guides
-        9 tests
+        10 tests
       bookmarks
         4 tests
     Prayer
@@ -98,8 +98,8 @@ mindmap
 | hadith | t46 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t60 t61 t62 t63 t64 t65 t66 t67 t68 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t83 t84 t85 t86 t95 t96 t97 t98 t99 t101 t106 t115 t119 t121 t130 t131 t132 t135 t136 t139 t140 t146 t148 t149 t153 t154 t155 t162 |
 | hadith-search | t106 t107 t113 t121 t133 |
 | quran-search | t107 t113 t118 t121 |
-| guides | t108 t120 t128 t132 t135 t146 t147 t148 t152 |
-| dua | t38 t72 t108 t112 t120 t123 t128 t131 t132 t136 t137 t139 t140 t142 t146 t148 t149 t150 t152 t153 t154 t155 t156 t157 t159 |
+| guides | t108 t120 t128 t132 t135 t146 t147 t148 t152 t162 |
+| dua | t38 t72 t108 t112 t120 t123 t128 t131 t132 t136 t137 t139 t140 t142 t146 t148 t149 t150 t152 t153 t154 t155 t156 t157 t159 t162 |
 | namaz | t38 t100 t112 t119 t128 t131 t132 t133 t137 t139 t140 t146 t149 t150 t159 |
 | attendance | t38 t100 t112 t119 t128 t131 t132 t133 t134 t135 t137 t139 t162 |
 | mosque-finder | t115 t117 t119 t131 t133 t135 t160 |
