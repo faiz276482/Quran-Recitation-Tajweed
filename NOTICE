@@ -36,7 +36,10 @@ Notably:
     al-Adab al-Mufrad with al-Albānī's gradings. The files static/data/hadith-lib/adab.json and adab-tr.json (its AI-written English and Urdu), with their
     copies in site/, are adaptations of it: they are NOT under this project's Apache-2.0 licence but under CC BY-NC-SA 4.0
     (licence text: licenses/OpenITI-CC-BY-NC-SA-4.0.txt), so not for commercial use; what was changed is listed in
-    scripts/make_hadith_adab.py,
+    scripts/make_hadith_adab.py; and the Arabic text of al-Mundhirī's at-Targhīb wa-t-Tarhīb (0656IbnCabdQawiMundhiri.TarghibWaTarhib): the files
+    static/data/hadith-lib/mundhiri.json and mundhiri-tr.json, their copies in site/ and review/mundhiri-tr/ are adaptations under the same
+    CC BY-NC-SA 4.0 (scripts/make_hadith_mundhiri.py). static/data/hadith-alb/ holds only numbers, short grades and page numbers of al-Albānī's books,
+    never their text,
     adhan-js by Batoul Apps (MIT), tz-lookup by PhotoStructure (CC0; only in server/), StPageFlip / page-flip by Nodlik (MIT; licence text:
     licenses/StPageFlip-MIT.txt), Open-Meteo geocoding / GeoNames (CC BY 4.0),
     Overture Maps Foundation places data, filtered to masjids (Meta, Microsoft and others: CDLA-Permissive-2.0,
