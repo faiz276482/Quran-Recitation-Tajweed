@@ -85,3 +85,14 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 4531, 4584, 4600, 4626, 4628, 4629, 4683, 4823, 4846, 4847, 4848. Has a sign, check it: 4536, 4583, 4596, 4616, 4624, 4731, 4826.
 - **Only a neutral caution, a sourced explanation would help:** 4531, 4536, 4540, 4548, 4553, 4557, 4562, 4593, 4599, 4600, 4601, 4605, 4609, 4614, 4615, 4619, 4630, 4673, 4688, 4694, 4698, 4703, 4712, 4717, 4729, 4737, 4744, 4749, 4771, 4782, 4790, 4791, 4795, 4799, 4800, 4801, 4803, 4808, 4811, 4829, 4855, 4857. No note yet: 4598, 4606, 4655, 4724, 4765, 4853.
 - **ﷺ left out inside the exact words of a duʿāʾ (rule 4):** 4767, 4777.
+
+## 038–040
+
+- **Translated by the sense, not as printed (the note says so):** 4979, 4986, 5105, 5136, 5215, 5235, 5260 (a narrator's name).
+- **Text or print:** 4866, 4884, 4941, 4971, 4987, 5079, 5136, 5181, 5213 (its second half stands inside the source line, all translated).
+- **Meaning not certain:** 4870, 4871, 4872, 4885, 4891, 4901, 4916, 4922, 4932, 4954, 4956, 4961, 5000, 5003, 5024, 5031, 5044, 5062, 5070, 5107, 5118, 5125, 5154, 5155, 5185, 5197, 5236. Word meanings and small background in the notes not looked up: 4875, 4879, 4886, 4887, 4897, 5017, 5020, 5078, 5087, 5104, 5113, 5137, 5145, 5164, 5176, 5191, 5207, 5217, 5265.
+- **Narrator names:** 4863, 5016, 5069, 5123, 5127, 5154, 5166, 5244, 5260; no note yet: 5005 (Ibn Masud as printed), 5023 (Abdullah ibn Yazid as printed).
+- **No sign because it is not certain that they were Companions:** 4863, 4882, 4964, 4982, 4999, 5057, 5067, 5069, 5123, 5127, 5154, 5166, 5236, 5242, 5244, 5246. Has a sign, check it: 4902, 4903, 5016, 5023, 5071, 5112, 5172, 5174, 5179.
+- **Only a neutral caution, a sourced explanation would help:** 4861, 4898, 4906, 4910, 4912, 4915, 4919, 4920, 4921, 4923, 4942, 4943, 4946, 4949, 4950, 4953, 4958, 4959, 4966, 4967, 4996, 5006, 5008, 5009, 5010, 5011, 5012, 5013, 5060, 5062, 5075, 5101, 5118, 5126, 5130, 5152, 5157, 5159, 5170, 5171, 5175, 5189, 5190, 5199, 5200, 5214, 5227, 5231, 5238, 5242, 5247, 5254.
+
+**All batches:** the Quran references in the notes were written from memory; check them by program against the app's Quran data.
