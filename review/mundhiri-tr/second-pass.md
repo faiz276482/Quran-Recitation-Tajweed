@@ -106,8 +106,11 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 098 | 5395-5428 | 5395 (“they”, not “you”), 5396, 5398, 5428 (Urdu), 5400 (“the good breeze”, as printed; note), 5406 (“man of the grave”), 5415 (“in it”), 5419, 5426 (“Listen!” missing) |
 | 099 | 5429-5458 | 5442 (“canopies”; “by Allah” is not in the Arabic; Urdu; note), 5448 (“recompense and reward”), 5450, 5452 (Urdu), 5451 (“by your work”), 5455 (“retaliation”) |
 | 100 | 5459-5477 | 5459 (“retaliation”), 5460 (“nothing with them”), 5462 (left-out words), 5464, 5466, 5477 (Urdu), 5465 (Urdu; note), 5467 (“He will say”) |
+| 101 | 5478-5506 | 5482, 5495.2, 5498 (left-out words), 5486, 5489, 5506 (Urdu; “the one born blind”), 5495 (“holding review among the creation”), 5501 (“upon my soul”; note), 5503 (“These prophets”; Urdu) |
+| 102 | 5507-5538 | 5507, 5525 (Urdu), 5510 (“foreleg”; “neither endure nor bear”; “three lies”, literal, with the note on the scholars' explanation; Urdu), 5518 (“Listen!” missing), 5520 (“long” is not in the Arabic), 5533 (left-out words), 5534 (“plants”; Urdu); notes: 5508, 5513 |
+| 103 | 5539-5605 | 5539, 5574, 5588, 5589, 5598 (Urdu), 5554 (“Listen!” missing; “a tree”), 5562 (“vertebrae”), 5575 (“al-miqma”), 5578 (“butcher's block”; note), 5604 (left-out words; note); note: 5564 |
 
-**Not read yet: batches 101-107.**
+**Not read yet: batches 104-107.**
 
 The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
@@ -175,3 +178,5 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 5243: is the narrator Abdullah ibn Hakim, as printed, or ibn Ukaim? 5305: “lays him in it”, or “covers him”? 5333: “is hurried to it”, or “hurries to it”?
 - 5400: “the good breeze”, as printed, or “the good souls”? 5442: “will appear”, or “will take a form”, said of the Lord? 5466: “a lower form”, or “the nearest form”?
 - 5460, 5286: a name of Allah is “the Judge” in English and “the Requiter” in Urdu; which one?
+- 5510: “three lies” of Ibrahim, peace be upon him, is literal, and the note gives the scholars' explanation; is this wording acceptable? 5501: what does “everything fell upon my soul” mean?
+- 5495: “holding review among the creation”? 5513: “what is Rabiah beside Mudar?”, or “is not Rabiah of Mudar?” 5564: “He will fill it”, or “it will be filled”? 5604: “boils with the qumqum”?
