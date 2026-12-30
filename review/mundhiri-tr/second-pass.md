@@ -72,8 +72,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 064 | 3435-3490 | 3438 (“for the Face of Allah”; “Listen!”), 3449 (brackets), 3454, 3455, 3457 (“right hands own”, Urdu), 3460 (“a lash”), 3465, 3470 (“Listen!” missing), 3477 (Urdu), 3478 (“dirt”; note) |
 | 065 | 3491-3544 | 3492, 3532 (Urdu), 3495 (“You believe”), 3523 (“threaten”), 3533 (“is jealous”), 3534 (“Listen!” missing) |
 | 066 | 3545-3598 | 3555 (brackets), 3571 (Urdu), 3577 (“Listen!” missing) |
+| 067 | 3599-3657 | 3607, 3608 (brackets), 3626 (“for adornment”, as printed; note), 3639 (Urdu), 3641 (“Listen!” missing), 3642 (“whose youth stays safe”) |
+| 068 | 3658-3722 | 3658, 3690, 3694, 3696, 3697, 3698, 3698.2, 3716 (Urdu; note on 3690), 3692, 3693 (brackets), 3701 (“slaughtered himself”), 3703 (“Listen!” missing) |
+| 069 | 3723-3778 | 3723 (Urdu), 3735 (“mubiqat, meaning” was left out), 3762 (“remove him far off”, not “crush him”), 3774 (“Listen!” missing) |
+| 070 | 3779-3838 | 3787, 3796, 3816 (Urdu), 3803 (“Listen!” missing); notes: 3835, 3837 |
+| 071 | 3839-3895 | 3842 (“the first to open the gate”), 3848 (“better than you” was left out), 3873 (Urdu), 3884 (“Listen!” missing) |
 
-**Not read yet: batches 067-107.**
+**Not read yet: batches 072-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -124,3 +129,5 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 3303: “every Muslim relative”, as printed here; was an “and” (“relative and Muslim”) dropped in printing?
 - 3389, 3390, 3392: “come to my Basin”, or “come to me at the Basin”? 3478: “joint”, for a word that means a mark or a branding iron.
 - 3495: “You believe”, as printed; the answers after it say “he …”. 3436, 1420, 4509: Allah “thanked him”; the Urdu says قدر کی.
+- 3626: “for adornment”, as printed twice; is “for adultery” the right word? 3690: is “leads to ruin” right for a verb that means to forsake?
+- 3835, 3837: an orphan “from among Muslims”, or “of two Muslim parents”? 3842: “the first to open the gate”, or “the first for whom it is opened”?
