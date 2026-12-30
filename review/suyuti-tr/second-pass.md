@@ -134,3 +134,15 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Narrator names:** 6599, 6601, 6718, 6749, 6979, 6992.
 - **No sign because it is not certain that they were Companions:** 6571, 6624, 6637, 6672, 6699, 6729, 6749, 6802, 6805, 6809, 6820, 6842, 6857, 6863, 6881, 6903, 6910, 6932, 6945, 6971. Has a sign, check it: 6591, 6603, 6670, 6674, 6727, 6808, 6829, 6843, 6943, 6946.
 - **Only a neutral caution, a sourced explanation would help:** 6577, 6625, 6641, 6650, 6679, 6709, 6736, 6753, 6757, 6762, 6785, 6792, 6798, 6802, 6803, 6820, 6823, 6830, 6831, 6834, 6843, 6855, 6856, 6857, 6858, 6863, 6867, 6868, 6877 (no note yet), 6904, 6905, 6910, 6913, 6917, 6931, 6941, 6942, 6944, 6945, 6948, 6949, 6954, 6956, 6980, 6987, 6998, 7000.
+
+## 053–055
+
+- **Translated by the meant word, not as printed (the note says so; keep or change):** 7016 (missing words filled in brackets), 7045, 7070, 7311, 7442.
+- **Text or print:** 7014 (no note yet), 7051, 7121 (a letter missing, no note yet), 7123, 7125, 7203, 7246 (no note yet), 7253, 7419. One hadith cut in two: 7447/7448. Printed twice: 7389/7424.
+- **Meaning not certain:** 7009, 7046, 7079, 7101, 7104, 7114 (no note yet), 7123, 7142, 7150, 7152, 7163, 7174, 7189, 7199, 7285, 7291, 7326, 7334, 7383, 7441, 7449.
+- **Word meanings and background in the notes to source or cut:** 7020, 7021, 7039, 7093, 7105, 7120, 7212, 7257, 7268, 7280, 7285, 7292, 7298, 7319, 7400, 7451.
+- **Quran references in the notes to check by program:** 7055, 7115, 7117, 7122, 7133, 7138, 7194, 7201, 7324, 7325, 7330, 7380, 7384, 7394, 7446.
+- **Narrator names:** 7036 (no note yet), 7070, 7183 (no note yet), 7210, 7228, 7296, 7317, 7351, 7367, 7416.
+- **No sign because it is not certain that they were Companions:** 7034, 7036, 7052, 7070, 7100, 7104, 7113, 7154, 7155, 7183, 7184, 7210, 7219, 7228, 7259, 7261, 7283, 7317, 7347, 7351, 7367, 7382, 7392, 7400, 7416, 7442. Has a sign, check it: 7120, 7163, 7205, 7279, 7285, 7329, 7339, 7380, 7383.
+- **Only a neutral caution, a sourced explanation would help:** 7052, 7055, 7063, 7068, 7069, 7070, 7076, 7077, 7101, 7103, 7129, 7131, 7134, 7137, 7156, 7160, 7177, 7178, 7182, 7208, 7234, 7241, 7251, 7252, 7268, 7269, 7271, 7272, 7276, 7368, 7371, 7380, 7381, 7387, 7404, 7443, 7445, 7446. No note yet, but could be misunderstood: 7013–7018, 7036, 7073, 7270, 7319, 7320, 7339, 7347, 7359, 7372, 7396.
+- **Honorifics:** 7246 (left out inside the exact words of a duʿāʾ), 7214 (added after “Ahmad”).
