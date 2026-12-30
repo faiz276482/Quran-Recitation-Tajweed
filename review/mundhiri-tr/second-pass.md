@@ -10,8 +10,9 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 002 | 40-71 | 59 (it is the heaven that was covered with greatness, not the angel), 61 (added word put in brackets), 70 (“Listen!” missing) |
 | 003 | 72-130 | 72, 77, 112, 115 (added words put in brackets), 75, 79, 95 (note), 107 |
 | 004 | 131-201 | 138, 186, 143 and 157 (Urdu wording), 152, 164, 177 (al-Mundhirī's “that is, its scent” was missing) |
+| 005 | 202-259 | 204, 207, 228 (added words put in brackets); 204, 207, 226, 238 (Musa, Isa, Jibril, Dawud, Maryam, as in the other batches) |
 
-**Next: batch 005 (from 202).**
+**Next: batch 006 (from 260).**
 
 ## Checked by program in all 5,772 entries
 
