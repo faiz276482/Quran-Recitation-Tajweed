@@ -62,8 +62,18 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 054 | 2821-2881 | 2824-2827, 2835, 2845, 2847, 2853-2856, 2858, 2863, 2875 (literal Urdu), 2841 (“and”, not “then”), 2861 (“good news of the Fire”), 2878 (“Listen!” missing); note: 2876 |
 | 055 | 2882-2949 | 2899 (brackets), 2905 (“disbelieved (been ungrateful)”), 2908, 2921, 2924 (Urdu), 2939 (the man jostles the pig; the author's spelling remark missing); note: 2928 |
 | 056 | 2950-3006 | 2953 (“Listen!” missing), 2959, 2982, 2988, 2992 (Urdu), 2967 (“other than it”; note), 2977 (“tamer than ever”), 2998, 2999, 3004, 3006 (brackets; note on 2999) |
+| 057 | 3007-3066 | 3011, 3014, 3041, 3057 (literal Urdu), 3052 (explanation in brackets); note: 3062 |
+| 058 | 3067-3131 | 3079 (Urdu), 3080 (“Listen!” missing), 3110 (“incline”, not “lead astray”) |
+| 059 | 3132-3196 | 3142, 3157 (Urdu), 3151 (“great”, not “thick”), 3162, 3166 (brackets); note: 3149 |
+| 060 | 3197-3272 | 3199, 3244 (“Listen!” missing), 3213 (“in (drinking from) a vessel”) |
+| 061 | 3273-3327 | 3284, 3287 (brackets), 3289 (“Listen!” missing; note), 3290, 3299, 3317 (Urdu), 3303 (“Muslim relative”), 3311 (“Listen”) |
+| 062 | 3328-3387 | 3344 (“being my neighbour”), 3345 (“from a group”), 3378 (“parables”) |
+| 063 | 3388-3434 | 3389, 3392 (“to me” is not in the Arabic), 3391, 3431 (“Listen!” missing; “for the Face of Allah”), 3411, 3412 (“in the heaven”), 3417, 3430 (Urdu) |
+| 064 | 3435-3490 | 3438 (“for the Face of Allah”; “Listen!”), 3449 (brackets), 3454, 3455, 3457 (“right hands own”, Urdu), 3460 (“a lash”), 3465, 3470 (“Listen!” missing), 3477 (Urdu), 3478 (“dirt”; note) |
+| 065 | 3491-3544 | 3492, 3532 (Urdu), 3495 (“You believe”), 3523 (“threaten”), 3533 (“is jealous”), 3534 (“Listen!” missing) |
+| 066 | 3545-3598 | 3555 (brackets), 3571 (Urdu), 3577 (“Listen!” missing) |
 
-**Not read yet: batches 057-107.**
+**Not read yet: batches 067-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -110,3 +120,7 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 2748, 2824-2826: is فاجرانہ (جھوٹی) قسم right for al-yamīn al-fājirah? 2799: “count it out for him”, or “promise him”?
 - 2876 (and 522): on whose thighs did Jibril put his hands? 2905: kufr of a slave who runs away: “disbelieved (been ungrateful)”.
 - 2928: “its two horns”: of what? 2967: “other than it”, or “and someone else said”? 2999: is the word for “much” wealth a misprint?
+- 3052: “small (water) creatures of Paradise (that go where they wish)” for the children. 3110: “who incline (others) and themselves incline” is literal; what is meant?
+- 3303: “every Muslim relative”, as printed here; was an “and” (“relative and Muslim”) dropped in printing?
+- 3389, 3390, 3392: “come to my Basin”, or “come to me at the Basin”? 3478: “joint”, for a word that means a mark or a branding iron.
+- 3495: “You believe”, as printed; the answers after it say “he …”. 3436, 1420, 4509: Allah “thanked him”; the Urdu says قدر کی.

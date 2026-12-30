@@ -5,7 +5,7 @@ U: ابو ہریرہ ~h سے روایت ہے کہ رسول اللہ ﷺ نے ف�
 E: Ali ibn Abi Talib ~h narrated that the Messenger of Allah ﷺ said: “Keep to antimony (ithmid), for it makes the hair grow, takes away what irritates the eye and clears the sight.”
 U: علی بن ابی طالب ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “اثمد کو اختیار کرو، کیونکہ یہ بال اگانے والا، آنکھ کی گندگی دور کرنے والا اور نظر کو صاف کرنے والا ہے۔”
 #3199
-E: Aishah ~e said: The Prophet ﷺ was eating his food with six of his Companions when a desert Arab came and ate it in two mouthfuls. The Messenger of Allah ﷺ said, “If he had mentioned Allah’s name it would have been enough for you.”
+E: Aishah ~e said: The Prophet ﷺ was eating his food with six of his Companions when a desert Arab came and ate it in two mouthfuls. The Messenger of Allah ﷺ said, “Listen! If he had mentioned Allah’s name it would have been enough for you.”
 U: عائشہ ~e سے روایت ہے، انہوں نے کہا: نبی ﷺ اپنے چھ صحابہ کے ساتھ کھانا کھا رہے تھے کہ ایک دیہاتی آیا اور اسے دو لقموں میں کھا گیا۔ رسول اللہ ﷺ نے فرمایا: “سنو! اگر وہ اللہ کا نام لیتا تو یہ تمہیں کافی ہو جاتا۔”
 #3200
 E: It is narrated from Salman al-Farisi ~h that the Prophet ﷺ said: “Whoever would be glad for the devil to find with him no food, no place for a midday rest and no place for the night, let him give the greeting when he enters his house and mention Allah’s name over his food.”
@@ -47,7 +47,7 @@ U: انہی (ابو سعید) ~h سے روایت ہے، انہوں نے کہا: 
 E: Ibn Abbas ~t narrated that the Prophet ﷺ forbade breathing into a vessel or blowing into it.
 U: ابن عباس ~t سے روایت ہے کہ نبی ﷺ نے برتن میں سانس لینے یا اس میں پھونکنے سے منع فرمایا۔
 #3213
-E: Anas ibn Malik ~h narrated that the Prophet ﷺ used to breathe three times over a vessel and say, “It is more wholesome and quenches better.”
+E: Anas ibn Malik ~h narrated that the Prophet ﷺ used to breathe three times in (drinking from) a vessel and say, “It is more wholesome and quenches better.”
 U: انس بن مالک ~h سے روایت ہے کہ نبی ﷺ برتن (سے پینے) میں تین سانس لیتے تھے اور فرماتے: “یہ زیادہ خوش گوار اور زیادہ سیراب کرنے والا ہے۔”
 N: Read together with nos. 3210 and 3212: the breaths are taken with the vessel away from the mouth.
 #3214
@@ -143,7 +143,7 @@ U: عبد اللہ بن مسعود ~h سے روایت ہے، انہوں نے ک�
 E: Ali ~h narrated that the Messenger of Allah ﷺ said, “Are you better today, or when a bowl of bread and meat is brought to one of you in the morning and another in the evening, he goes out in one suit in the morning and in another in the evening, and you cover your houses like the Kabah?” We said, “Rather, we shall be better on that day; we shall be free for worship.” He said, “Rather, you are better today.”
 U: علی ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “تم آج بہتر ہو یا جب تم میں سے کسی کے پاس صبح کو روٹی اور گوشت کا ایک بڑا پیالہ لایا جائے گا اور شام کو دوسرا، صبح ایک جوڑے میں نکلے گا اور شام کو دوسرے میں، اور تم اپنے گھروں پر کعبہ کی طرح پردے ڈالو گے؟” ہم نے کہا: بلکہ ہم اس دن بہتر ہوں گے، عبادت کے لیے فارغ ہوں گے۔ فرمایا: “بلکہ تم آج بہتر ہو۔”
 #3244
-E: It is narrated from Ibn Bujair, who was one of the Companions of the Prophet ﷺ, ~h that he said: Hunger struck the Prophet ﷺ one day. He took a stone and put it on his belly, then said: “How many a soul that is fed and at ease in this world will be hungry and naked on the Day of Resurrection! How many a one honours himself while he is debasing himself! How many a one debases himself while he is honouring himself!”
+E: It is narrated from Ibn Bujair, who was one of the Companions of the Prophet ﷺ, ~h that he said: Hunger struck the Prophet ﷺ one day. He took a stone and put it on his belly, then said: “Listen! How many a soul that is fed and at ease in this world will be hungry and naked on the Day of Resurrection! Listen! How many a one honours himself while he is debasing himself! Listen! How many a one debases himself while he is honouring himself!”
 U: ابن بجیر، جو نبی ﷺ کے صحابہ میں سے تھے، ~h سے مروی ہے، انہوں نے کہا: ایک دن نبی ﷺ کو بھوک لگی تو آپ نے ایک پتھر لے کر اپنے پیٹ پر رکھا، پھر فرمایا: “سنو! کتنی ہی جانیں جو دنیا میں کھاتی پیتی اور نعمتوں میں ہیں قیامت کے دن بھوکی اور ننگی ہوں گی۔ سنو! کتنے ہی اپنے نفس کی عزت کرنے والے ہیں جبکہ وہ اسے ذلیل کر رہے ہیں۔ سنو! کتنے ہی اپنے نفس کو ذلیل کرنے والے ہیں جبکہ وہ اسے عزت دے رہے ہیں۔”
 #3245
 E: Al-Lajlaj ~h said: I have not filled my belly with food since I entered Islam with the Messenger of Allah ﷺ. I eat what is enough for me and drink what is enough for me, meaning my sustenance.
