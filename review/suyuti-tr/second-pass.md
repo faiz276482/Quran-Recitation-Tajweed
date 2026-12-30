@@ -69,9 +69,19 @@ Check each against the app's data or an opened page, or cut it down to what the 
 
 ## 032–034
 
-- **Translated by the sense, not as printed (the note says so):** 4163, 4291 (no note), 4292, 4307, 4316, 4499 (no note).
+- **Translated by the sense, not as printed (the note says so):** 4163, 4291, 4292, 4307, 4316, 4499.
 - **Text or print:** 4160, 4184, 4221, 4224, 4291, 4316, 4367, 4404, 4418, 4453, 4471, 4472 (4474 stands inside its source line, translated in the same entry), 4499, 4507, 4510.
 - **Meaning not certain:** 4140, 4146, 4173, 4175, 4180, 4192, 4205, 4215, 4236, 4261, 4280, 4338, 4355, 4365, 4416, 4422, 4426, 4455, 4456, 4459, 4482, 4484, 4492, 4498, 4508. Word meanings in the notes not looked up: 4254, 4257, 4330, 4344, 4363, 4389, 4427, 4477, 4478, 4524.
 - **Narrator names:** 4142, 4256, 4329, 4337, 4414 (no note yet), 4466, 4488, 4490.
 - **No sign because it is not certain that they were Companions:** 4142, 4158, 4175, 4209, 4256, 4329, 4357, 4363, 4443, 4478, 4490, 4521. Has a sign, check it: 4135, 4149, 4178, 4180, 4204 and 4415 (Ammar ibn Yasir, see 017–019), 4237, 4305, 4338, 4377, 4488, 4501.
 - **Only a neutral caution, a sourced explanation would help:** 4132, 4144, 4153, 4154, 4158, 4164 (no note yet), 4167, 4208, 4213, 4221, 4240, 4244, 4246, 4274, 4275, 4295, 4306, 4309, 4310, 4311, 4334, 4349, 4360, 4361, 4365, 4370, 4375, 4379, 4381, 4396, 4397, 4398, 4400, 4401, 4403, 4426, 4435, 4438, 4450, 4464, 4477, 4483, 4491, 4494, 4497, 4498, 4519.
+
+## 035–037
+
+- **Translated by the sense, not as printed (the note says so):** 4588, 4828.
+- **Text or print:** 4568, 4580, 4591, 4620, 4634, 4741, 4758, 4803, 4805 (no note yet), 4830, 4848. 4648 and 4704 are the same hadith printed twice.
+- **Meaning not certain:** 4532, 4545 (last words), 4550, 4560, 4587, 4600, 4602, 4608, 4609, 4616, 4617, 4631, 4636, 4642, 4645, 4649, 4726, 4727, 4745, 4749, 4752, 4756, 4776, 4800, 4801, 4807, 4812, 4835, 4841, 4847. Word meanings in the notes not looked up: 4554, 4636, 4690, 4691, 4720, 4738, 4739, 4752, 4769, 4795, 4797, 4811, 4817, 4823.
+- **Narrator names:** 4596, 4626, 4823, 4846, 4847.
+- **No sign because it is not certain that they were Companions:** 4531, 4584, 4600, 4626, 4628, 4629, 4683, 4823, 4846, 4847, 4848. Has a sign, check it: 4536, 4583, 4596, 4616, 4624, 4731, 4826.
+- **Only a neutral caution, a sourced explanation would help:** 4531, 4536, 4540, 4548, 4553, 4557, 4562, 4593, 4599, 4600, 4601, 4605, 4609, 4614, 4615, 4619, 4630, 4673, 4688, 4694, 4698, 4703, 4712, 4717, 4729, 4737, 4744, 4749, 4771, 4782, 4790, 4791, 4795, 4799, 4800, 4801, 4803, 4808, 4811, 4829, 4855, 4857. No note yet: 4598, 4606, 4655, 4724, 4765, 4853.
+- **ﷺ left out inside the exact words of a duʿāʾ (rule 4):** 4767, 4777.
