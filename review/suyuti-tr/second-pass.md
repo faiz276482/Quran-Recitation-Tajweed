@@ -20,3 +20,12 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Narrator names:** 1512, 1578 (no note yet), 1732 (no note yet), 1757 (no note yet), 1764, 1805, 2029, 2108, 2129, 2184, 2200.
 - **No sign because it is not certain that they were Companions:** 1509, 1534, 1601, 1648, 1673, 1679, 1719, 1721, 1739, 1740, 1753, 1801, 1812, 1817, 1818, 1889, 1896, 1912, 2002, 2015, 2059, 2087, 2140, 2153, 2170, 2231, 2276, 2279. Has a sign, check it: 1983, 2093.
 - **Only a neutral caution, a sourced explanation would help:** 1475, 1476, 1536, 1636, 1641, 1659, 1695, 1697, 1724, 1754, 1764, 1769, 1844, 1848, 1859, 1890, 1891, 1898, 1904, 1922, 1933, 1934, 1971, 1978, 1983, 2053, 2057, 2064, 2074, 2179, 2183, 2202, 2203, 2208, 2222, 2248, 2250, 2261, 2267, 2287. No note yet: 1433, 1434 (compare 935).
+
+## 017–019
+
+- **Text or print:** 2394, 2403, 2412, 2474, 2488 and 2606 (a second hadith printed inside the source line, translated in the same entry), 2497 with 2498 (one hadith cut in two), 2527 (no note yet), 2536, 2578, 2584.
+- **Meaning not certain:** 2294, 2343, 2344, 2353, 2360, 2442, 2463, 2530, 2539, 2565, 2569, 2577, 2605. Plain word meanings in the notes not looked up: 2343, 2356, 2392, 2589, 2594.
+- **Narrator names:** 2337, 2378, 2491, 2541, 2562, 2585; no note yet: 2376, 2402, 2559, 2609.
+- **No sign because it is not certain that they were Companions:** 2336, 2337, 2370, 2371, 2376, 2378, 2402, 2411, 2419, 2519, 2528, 2535, 2541, 2552, 2559, 2585, 2611. Has a sign, check it: 2338, 2413, 2482, 2491, 2506. Ammar ibn Yasir has `~h` in some batches and `~t` in others: make it one.
+- **Only a neutral caution, a sourced explanation would help:** 2295, 2296, 2300, 2330, 2376, 2402, 2413, 2467, 2489, 2499, 2513, 2519, 2535, 2552, 2555, 2558, 2563, 2566, 2584, 2585, 2588, 2600, 2604, 2605, 2607, 2610, 2611. No note yet: 2363.
+- **ﷺ left out inside the exact words of a duʿāʾ (rule 4):** 2412, 2438, 2442, 2445, 2446, 2464, 2467, 2502, 2503.
