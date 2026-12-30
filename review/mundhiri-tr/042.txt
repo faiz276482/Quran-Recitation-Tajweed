@@ -77,8 +77,8 @@ U: ابن عمر ~t سے روایت ہے کہ رسول اللہ ﷺ نے فرم�
 E: Abdullah ibn Masud ~h narrated that the Messenger of Allah ﷺ said: “How bad it is for one of them to say, ‘I forgot such and such a verse.’ Rather he was made to forget. Keep the Quran in mind, for it gets away from the breasts of men faster than camels from their ropes.”
 U: عبد اللہ بن مسعود ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “ان میں سے کسی کا یہ کہنا کتنا برا ہے کہ میں فلاں فلاں آیت بھول گیا۔ بلکہ وہ بھلا دیا گیا۔ قرآن کو یاد کرتے رہو، کیونکہ یہ لوگوں کے سینوں سے اس سے زیادہ تیزی سے نکلتا ہے جتنی تیزی سے اونٹ اپنی رسیوں سے۔”
 #2229
-E: Abu Musa al-Ashari ~h narrated that the Prophet ﷺ said: “Look after the Quran, for by Him in Whose hand is the soul of Muhammad, it slips away faster than camels in their ropes.”
-U: ابو موسیٰ اشعری ~h سے روایت ہے کہ نبی ﷺ نے فرمایا: “قرآن کی دیکھ بھال کرتے رہو، کیونکہ اس کی قسم جس کے ہاتھ میں محمد کی جان ہے! یہ اپنی رسیوں میں بندھے اونٹوں سے زیادہ تیزی سے نکل جانے والا ہے۔”
+E: Abu Musa al-Ashari ~h narrated that the Prophet ﷺ said: “Look after the Quran, for by Him in Whose hand is the soul of Muhammad ﷺ, it slips away faster than camels in their ropes.”
+U: ابو موسیٰ اشعری ~h سے روایت ہے کہ نبی ﷺ نے فرمایا: “قرآن کی دیکھ بھال کرتے رہو، کیونکہ اس کی قسم جس کے ہاتھ میں محمد ﷺ کی جان ہے! یہ اپنی رسیوں میں بندھے اونٹوں سے زیادہ تیزی سے نکل جانے والا ہے۔”
 #2230
 E: Abu Hurairah ~h narrated that the Prophet ﷺ said: “Allah has not listened to anything as He has listened to a prophet with a beautiful voice, reciting the Quran melodiously and aloud.”
 U: ابو ہریرہ ~h سے روایت ہے کہ نبی ﷺ نے فرمایا: “اللہ نے کسی چیز کو ایسے نہیں سنا جیسے اچھی آواز والے نبی کو سنا جو قرآن خوش الحانی سے، بلند آواز سے پڑھتا ہے۔”

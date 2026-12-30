@@ -7,6 +7,6 @@ Next batch: `python3 review/mundhiri-tr/next.py [words]` prints the Arabic of th
 Rules: keep the Companion's name; no word that is not in the Arabic (a needed one in brackets); an unclear or ambiguous word gets an `N:` note;
 **the Urdu is literal (owner, 2026-12-30)**: what the Arabic says, not its explanation (وجه الله = اللہ کا چہرہ, never اللہ کی رضا); an explanation goes in brackets or in `N:`;
 Quran words are translated as part of the text; after every mention of the Prophet (نبی) comes `ﷺ` in both languages, also in added brackets and where the Arabic has none
-(owner, 2026-12-30); the app shows it as "(peace and blessings be upon him)" in English and ﷺ in Urdu. Not after "O Prophet", not for other prophets, not inside a Quran verse
-or the exact words of a duʿāʾ or testimony.
+(owner, 2026-12-30); the app shows it as "(peace and blessings be upon him)" in English and ﷺ in Urdu. The same after his name Muhammad / محمد, also in testimonies,
+blessings and oaths. Not after "O Prophet" / "O Muhammad", not for other prophets, not inside a Quran verse, and "Prophet" not in the exact words of a duʿāʾ.
 Then a second pass reads every entry against the Arabic: `second-pass.md` lists what was read and changed.

@@ -87,8 +87,15 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 079 | 4323-4384 | 4334, 4353 (left-out words; note on 4353), 4341, 4356 (Urdu), 4352, 4353 (“the worst of places”), 4362, 4382 (“Listen!” missing), 4384 (brackets; note) |
 | 080 | 4385-4434 | 4391, 4426, 4432 (Urdu), 4434 (left-out words; “the dearest”; “his (the Messenger's) leaving us behind”, not Allah's); note: 4415 |
 | 081 | 4435-4503 | 4450, 4453, 4490, 4496 (Urdu), 4461, 4467, 4494 (“Listen!” missing), 4499, 4501 (as printed; note on 4499), 4502 (Urdu; note); note: 4488 |
+| 082 | 4504-4555 | 4505, 4544, 4550 (Urdu), 4508, 4531 (left-out words on the spelling), 4515 (“placed”; “tried to” is not in the Arabic) |
+| 083 | 4556-4611 | 4556 (brackets), 4558, 4585, 4595, 4602 (Urdu), 4562, 4580, 4584 (“Listen!” missing), 4579 (“sitting companions”), 4590 (“gives in marriage”), 4591, 4605 (“tithe-taker”, as in 1173; 3607 and 3608 too); note: 4576 |
+| 084 | 4612-4676 | 4612, 4620, 4623, 4625, 4627 (Urdu; note on 4627), 4619, 4647, 4648, 4656 (brackets); note: 4644 |
+| 085 | 4677-4749 | 4683, 4686, 4698 (Urdu), 4684, 4685, 4727, 4728, 4748 (brackets), 4708 (“towards him”, Urdu), 4724 (“marrow”), 4735, 4736 (“father”) |
+| 086 | 4750-4795 | 4754 (“death rattle”), 4756 (“guardian angels”), 4757, 4767 (Urdu), 4781 (quotation marks), 4782 (“dallied”, “touching”), 4795 (“Listen!” missing; “stinginess”); note: 4780 |
 
-**Not read yet: batches 082-107.**
+**Not read yet: batches 087-107.**
+
+The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
 ## Checked by program in all 5,772 entries
 
@@ -146,3 +153,5 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 4232, 4308, 4309: “proof”, for a printed word that means “running out”? 4353: “each by itself”, or “for all its sharpness”?
 - 4434, near the end: “his leaving us behind” is taken as the Messenger's ﷺ act. 4488: “the most ruined of them”, or “he has ruined them”?
 - 4499: “my soul”, as printed, or “perhaps you”? 4502 and 3478: the same word is “marked part” in one and “joint” in the other.
+- 4604: “hangs something on himself”, or “attaches himself to something”? 4780: did he say it for six days, or say “Six days; then understand”?
+- 4769: “as My servant thinks of Me”; the Urdu is word for word.
