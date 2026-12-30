@@ -123,3 +123,14 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Narrator names:** 6236, 6273, 6328, 6329, 6419, 6443.
 - **No sign because it is not certain that they were Companions:** 6122, 6167, 6180, 6273, 6286, 6328, 6329, 6340, 6343, 6360, 6402, 6419, 6423, 6428, 6457, 6464, 6493. Has a sign, check it: 6123, 6166, 6220, 6287, 6335, 6482.
 - **Only a neutral caution, a sourced explanation would help:** 6144, 6145, 6167, 6168, 6169, 6178, 6181, 6233, 6236, 6238, 6247, 6251, 6252, 6254, 6257, 6258, 6261, 6266, 6270, 6321, 6341, 6344, 6348, 6350, 6356, 6365, 6367, 6369, 6371, 6375, 6381, 6383, 6392, 6394, 6396, 6402, 6403, 6416, 6418, 6419, 6420, 6421, 6422, 6423, 6424, 6427, 6444, 6447, 6449, 6460, 6463, 6479, 6490, 6506, 6507, 6525, 6562.
+
+## 050–052
+
+- **Not translated as printed (the note says so; keep or change):** 6620 (unreadable word before “rivers” left out), 6834, 7001. Translated as printed, the note says what seems meant: 6564, 6620 (“answered”), 6817, 6897.
+- **Text or print:** 6586, 6716 (small slips, no note), 6979 (mursal beside a Companion's name). One hadith cut in two: 6583/6584, 6646/6647, 6795/6796.
+- **Meaning not certain:** 6566, 6594, 6600, 6626, 6627, 6632, 6641, 6670, 6677, 6705, 6709, 6720, 6780, 6785, 6793, 6804, 6808, 6824, 6828, 6836, 6848, 6849, 6876, 6899, 6907, 6912, 6929, 6953, 6971, 6980, 6990, 6996.
+- **Word meanings and names in the notes to source or cut:** 6565, 6571, 6578, 6580, 6581, 6696, 6697, 6704, 6736, 6757, 6868, 6927, 6934, 6940, 6945, 6959, 6993, 6997, 7004.
+- **Quran references in the notes to check by program:** 6567, 6594, 6599, 6644, 6670, 6690, 6703, 6732, 6765, 6786, 6787, 6812, 6859, 6980, 6986, 6988, 6992, 6993, 6994, 6995.
+- **Narrator names:** 6599, 6601, 6718, 6749, 6979, 6992.
+- **No sign because it is not certain that they were Companions:** 6571, 6624, 6637, 6672, 6699, 6729, 6749, 6802, 6805, 6809, 6820, 6842, 6857, 6863, 6881, 6903, 6910, 6932, 6945, 6971. Has a sign, check it: 6591, 6603, 6670, 6674, 6727, 6808, 6829, 6843, 6943, 6946.
+- **Only a neutral caution, a sourced explanation would help:** 6577, 6625, 6641, 6650, 6679, 6709, 6736, 6753, 6757, 6762, 6785, 6792, 6798, 6802, 6803, 6820, 6823, 6830, 6831, 6834, 6843, 6855, 6856, 6857, 6858, 6863, 6867, 6868, 6877 (no note yet), 6904, 6905, 6910, 6913, 6917, 6931, 6941, 6942, 6944, 6945, 6948, 6949, 6954, 6956, 6980, 6987, 6998, 7000.
