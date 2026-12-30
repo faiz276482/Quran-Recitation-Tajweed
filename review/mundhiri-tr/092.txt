@@ -29,8 +29,8 @@ U: براء ~h سے روایت ہے، انہوں نے کہا: ہم ایک جنا
 E: It is narrated from Anas ~h that the Messenger of Allah ﷺ said: “Four things are of wretchedness: dryness of the eye, hardness of the heart, long hopes, and greed for this world.”
 U: انس ~h سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “چار چیزیں بدبختی میں سے ہیں: آنکھ کی خشکی، دل کی سختی، لمبی امیدیں اور دنیا کی حرص۔”
 #5061
-E: Abdullah ibn Umar ~t (the narrator said: I know only that he raised it to the Prophet) said: “The first of this community are set right by doing without this world and by certainty, and the last of it are ruined by miserliness and (long) hopes.”
-U: عبد اللہ بن عمر ~t سے روایت ہے (راوی نے کہا: میں یہی جانتا ہوں کہ انہوں نے اسے نبی تک پہنچایا)، فرمایا: “اس امت کے پہلوں کی درستی دنیا سے بے رغبتی اور یقین سے ہے، اور اس کے آخری لوگوں کی ہلاکت بخل اور (لمبی) امیدوں سے ہے۔”
+E: Abdullah ibn Umar ~t (the narrator said: I know only that he raised it to the Prophet ﷺ) said: “The first of this community are set right by doing without this world and by certainty, and the last of it are ruined by miserliness and (long) hopes.”
+U: عبد اللہ بن عمر ~t سے روایت ہے (راوی نے کہا: میں یہی جانتا ہوں کہ انہوں نے اسے نبی ﷺ تک پہنچایا)، فرمایا: “اس امت کے پہلوں کی درستی دنیا سے بے رغبتی اور یقین سے ہے، اور اس کے آخری لوگوں کی ہلاکت بخل اور (لمبی) امیدوں سے ہے۔”
 #5062
 E: It is narrated from Umm al-Walid bint Umar that she said: The Messenger of Allah ﷺ looked out one evening and said, “O people, are you not ashamed?” They said, “Of what, O Messenger of Allah?” He said, “You gather what you will not eat, you build what you will not live in, and you hope for what you will not reach. Are you not ashamed of that?”
 U: ام ولید بنت عمر سے مروی ہے، انہوں نے کہا: رسول اللہ ﷺ نے ایک شام جھانک کر فرمایا: “اے لوگو! کیا تمہیں حیا نہیں آتی؟” کہا: کس بات سے، اے اللہ کے رسول؟ فرمایا: “تم وہ جمع کرتے ہو جو کھاؤ گے نہیں، وہ بناتے ہو جسے آباد نہیں کرو گے، اور وہ امید رکھتے ہو جسے پاؤ گے نہیں۔ کیا تمہیں اس سے حیا نہیں آتی؟”
@@ -117,7 +117,7 @@ N: The word for “sweetens” comes from the word for honey.
 E: Abu Hurairah ~h narrated that the Messenger of Allah ﷺ said: “Allah has left no excuse to a man whose end He put off until he reached sixty years.”
 U: ابو ہریرہ ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “اللہ نے اس آدمی کے لیے کوئی عذر نہیں چھوڑا جس کی اجل مؤخر کی یہاں تک کہ وہ ساٹھ سال کو پہنچ گیا۔”
 #5089
-E: Sahl narrated, raised (to the Prophet): “Whoever of my community is given a life of seventy years, Allah has left him no excuse in regard to his age.”
+E: Sahl narrated, raised (to the Prophet ﷺ): “Whoever of my community is given a life of seventy years, Allah has left him no excuse in regard to his age.”
 U: سہل سے مرفوعاً روایت ہے: “میری امت میں سے جسے ستر سال کی عمر دی گئی، اللہ نے عمر کے معاملے میں اس کے لیے کوئی عذر نہیں چھوڑا۔”
 #5090
 E: Abu Hurairah ~h narrated that the Messenger of Allah ﷺ said: “Shall I tell you of the best of you?” They said, “Yes.” He said, “The best of you are those of the longest lives and the best deeds.”

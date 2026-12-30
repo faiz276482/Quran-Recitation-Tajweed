@@ -161,11 +161,11 @@ U: ابو الدرداء ~h سے روایت ہے کہ رسول اللہ ﷺ نے
 E: Al-Irbad ibn Sariyah ~h narrated that the Messenger of Allah ﷺ said: “Every deed is cut off from the one who did it when he dies, except the one who keeps guard in the way of Allah: his deeds are made to grow for him, and his provision goes on for him until the Day of Resurrection.”
 U: عرباض بن ساریہ ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “ہر عمل اپنے کرنے والے سے کٹ جاتا ہے جب وہ مر جائے، سوائے اللہ کی راہ میں پہرہ دینے والے کے: اس کا عمل اس کے لیے بڑھایا جاتا ہے، اور قیامت کے دن تک اس کا رزق جاری رہتا ہے۔”
 #1901
-E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
-U: ام الدرداء ~e سے، حدیث کو (نبی تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
+E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet ﷺ): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
+U: ام الدرداء ~e سے، حدیث کو (نبی ﷺ تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
 #1901.2
-E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
-U: ام الدرداء ~e سے، حدیث کو (نبی تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
+E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet ﷺ): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
+U: ام الدرداء ~e سے، حدیث کو (نبی ﷺ تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
 #1902
 E: Abu Hurairah ~h narrated that the Messenger of Allah ﷺ said: “Whoever dies keeping guard in the way of Allah, the reward of the righteous deeds that he used to do goes on for him, his provision goes on for him, he is safe from the one who tries (people in the grave), and Allah will raise him on the Day of Resurrection safe from the Greatest Terror.”
 U: ابو ہریرہ ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “جو اللہ کی راہ میں پہرہ دیتے ہوئے مرا، اس کے نیک عمل کا اجر جو وہ کیا کرتا تھا اس کے لیے جاری رکھا جاتا ہے، اس کا رزق جاری رکھا جاتا ہے، وہ (قبر میں) آزمانے والے سے محفوظ رہتا ہے، اور اللہ قیامت کے دن اسے سب سے بڑی گھبراہٹ سے امن میں اٹھائے گا۔”
@@ -185,5 +185,5 @@ U: مجاہد ابو ہریرہ ~h سے روایت کرتے ہیں کہ وہ پ�
 E: Uthman ibn Affan ~h said: I heard the Messenger of Allah ﷺ say: “A day of keeping guard in the way of Allah is better than a thousand days in other places.”
 U: عثمان بن عفان ~h سے روایت ہے، انہوں نے کہا: میں نے رسول اللہ ﷺ کو فرماتے سنا: “اللہ کی راہ میں ایک دن پہرہ دینا دوسری جگہوں کے ہزار دنوں سے بہتر ہے۔”
 #1909
-E: Ibn Hibban narrated it in his Sahih, and al-Hakim, who added: “So let every man look to himself.” This addition was put in from the words of Uthman and is not raised to the Prophet; it came made clear so in the narration of al-Tirmidhi. Al-Hakim said: It is authentic on the conditions of al-Bukhari.
-U: ابن حبان نے اسے اپنی صحیح میں روایت کیا، اور حاکم نے بھی، جنہوں نے اضافہ کیا: “پس ہر آدمی اپنے لیے خود دیکھ لے۔” یہ اضافہ عثمان کے کلام سے داخل ہوا ہے، نبی تک مرفوع نہیں؛ ترمذی کی روایت میں یہ اسی طرح واضح آیا ہے۔ حاکم نے کہا: یہ بخاری کی شرط پر صحیح ہے۔
+E: Ibn Hibban narrated it in his Sahih, and al-Hakim, who added: “So let every man look to himself.” This addition was put in from the words of Uthman and is not raised to the Prophet ﷺ; it came made clear so in the narration of al-Tirmidhi. Al-Hakim said: It is authentic on the conditions of al-Bukhari.
+U: ابن حبان نے اسے اپنی صحیح میں روایت کیا، اور حاکم نے بھی، جنہوں نے اضافہ کیا: “پس ہر آدمی اپنے لیے خود دیکھ لے۔” یہ اضافہ عثمان کے کلام سے داخل ہوا ہے، نبی ﷺ تک مرفوع نہیں؛ ترمذی کی روایت میں یہ اسی طرح واضح آیا ہے۔ حاکم نے کہا: یہ بخاری کی شرط پر صحیح ہے۔

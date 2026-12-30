@@ -63,8 +63,8 @@ U: معاذ ~h سے مروی ہے، وہ رسول اللہ ﷺ سے (روایت 
 E: Sahl ibn Muadh narrated from his father ~h that the Messenger of Allah ﷺ said: “Whoever recites a thousand verses in the way of Allah, Allah writes him with the prophets, the truthful, the martyrs and the righteous.”
 U: سہل بن معاذ اپنے والد ~h سے روایت کرتے ہیں کہ رسول اللہ ﷺ نے فرمایا: “جس نے اللہ کی راہ میں ہزار آیتیں پڑھیں، اللہ اسے نبیوں، صدیقوں، شہیدوں اور صالحین کے ساتھ لکھ دیتا ہے۔”
 #1981
-E: It is narrated from Anas ~h, raising it to the Prophet: “A prayer in my mosque equals ten thousand prayers, a prayer in the Sacred Mosque equals a hundred thousand prayers, and prayer in the land of keeping guard is as two thousand thousand prayers.”
-U: انس ~h سے، نبی تک پہنچاتے ہوئے، مروی ہے: “میری مسجد میں ایک نماز دس ہزار نمازوں کے برابر ہے، مسجد حرام میں ایک نماز ایک لاکھ نمازوں کے برابر ہے، اور پہرے کی سرزمین میں نماز بیس لاکھ نمازوں کے برابر ہے۔”
+E: It is narrated from Anas ~h, raising it to the Prophet ﷺ: “A prayer in my mosque equals ten thousand prayers, a prayer in the Sacred Mosque equals a hundred thousand prayers, and prayer in the land of keeping guard is as two thousand thousand prayers.”
+U: انس ~h سے، نبی ﷺ تک پہنچاتے ہوئے، مروی ہے: “میری مسجد میں ایک نماز دس ہزار نمازوں کے برابر ہے، مسجد حرام میں ایک نماز ایک لاکھ نمازوں کے برابر ہے، اور پہرے کی سرزمین میں نماز بیس لاکھ نمازوں کے برابر ہے۔”
 #1982
 E: Al-Baihaqi narrated from Abu Umamah ~h that the Messenger of Allah ﷺ said: “The prayer of one who keeps guard equals five hundred prayers, and a dinar or dirham that he spends is better than seven hundred dinars spent on something else.” And Allah knows best.
 U: بیہقی نے ابو امامہ ~h سے روایت کیا کہ رسول اللہ ﷺ نے فرمایا: “پہرہ دینے والے کی نماز پانچ سو نمازوں کے برابر ہے، اور اس کا ایک دینار یا درہم خرچ کرنا کسی اور چیز میں سات سو دینار خرچ کرنے سے افضل ہے۔” اور اللہ بہتر جانتا ہے۔
@@ -157,8 +157,8 @@ U: بیہقی کی ایک روایت میں ہے، انہوں نے کہا: می�
 E: Salamah ibn al-Akwa ~h said: The Prophet ﷺ passed by some people who were competing at shooting. He said, “Shoot, children of Ismail, for your father was an archer. Shoot, and I am with the children of so-and-so.” One of the two sides held back their hands. The Messenger of Allah ﷺ said, “Why do you not shoot?” They said, “How can we shoot when you are with them?” The Prophet ﷺ said, “Shoot, and I am with all of you.”
 U: سلمہ بن اکوع ~h سے روایت ہے، انہوں نے کہا: نبی ﷺ کچھ لوگوں کے پاس سے گزرے جو تیر اندازی کا مقابلہ کر رہے تھے۔ فرمایا: “اسماعیل کے بیٹو! تیر چلاؤ، کیونکہ تمہارے باپ تیر انداز تھے۔ تیر چلاؤ، اور میں بنو فلاں کے ساتھ ہوں۔” دونوں فریقوں میں سے ایک نے اپنے ہاتھ روک لیے۔ رسول اللہ ﷺ نے فرمایا: “تمہیں کیا ہوا، تیر کیوں نہیں چلاتے؟” انہوں نے کہا: ہم کیسے چلائیں جبکہ آپ ان کے ساتھ ہیں؟ نبی ﷺ نے فرمایا: “تیر چلاؤ، میں تم سب کے ساتھ ہوں۔”
 #2012
-E: Sad ibn Abi Waqqas ~h narrated, raising it to the Prophet: “Keep to shooting, for it is the best of,” or “among the best of, your play.”
-U: سعد بن ابی وقاص ~h سے، نبی تک پہنچاتے ہوئے، روایت ہے: “تیر اندازی کو لازم پکڑو، کیونکہ یہ تمہارا بہترین” یا “بہترین کھیلوں میں سے ہے۔”
+E: Sad ibn Abi Waqqas ~h narrated, raising it to the Prophet ﷺ: “Keep to shooting, for it is the best of,” or “among the best of, your play.”
+U: سعد بن ابی وقاص ~h سے، نبی ﷺ تک پہنچاتے ہوئے، روایت ہے: “تیر اندازی کو لازم پکڑو، کیونکہ یہ تمہارا بہترین” یا “بہترین کھیلوں میں سے ہے۔”
 #2013
 E: It is narrated from Abu al-Darda ~h that the Prophet ﷺ said: “Whoever walks between the two targets has a good deed for every step.”
 U: ابو الدرداء ~h سے مروی ہے کہ نبی ﷺ نے فرمایا: “جو (تیر اندازی کے) دو نشانوں کے درمیان چلا اس کے لیے ہر قدم کے بدلے ایک نیکی ہے۔”

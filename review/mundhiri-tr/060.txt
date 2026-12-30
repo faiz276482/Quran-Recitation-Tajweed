@@ -81,7 +81,7 @@ U: ام ہانی بنت ابی طالب ~e سے روایت ہے، انہوں ن�
 E: Abu Asid ~h narrated that the Messenger of Allah ﷺ said: “Eat olive oil and rub it on, for it is from a blessed tree.”
 U: ابو اسید ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “زیتون کا تیل کھاؤ اور اسے لگاؤ، کیونکہ یہ ایک مبارک درخت سے ہے۔”
 #3224
-E: It is narrated from Abu Hurairah ~h, raised (to the Prophet): “Eat olive oil and rub it on, for it is good and blessed.”
+E: It is narrated from Abu Hurairah ~h, raised (to the Prophet ﷺ): “Eat olive oil and rub it on, for it is good and blessed.”
 U: ابو ہریرہ ~h سے مرفوعاً مروی ہے: “زیتون کا تیل کھاؤ اور اسے لگاؤ، کیونکہ یہ پاکیزہ اور مبارک ہے۔”
 #3225
 E: Umar ibn al-Khattab ~h narrated that the Messenger of Allah ﷺ said: “Eat olive oil and rub it on, for it is from a blessed tree.”
@@ -127,8 +127,8 @@ U: ابن عباس ~t سے روایت ہے کہ رسول اللہ ﷺ نے فر�
 E: It is narrated from Atiyyah ibn Amir al-Juhani, who said: I heard Salman ~h when he was pressed to eat some food, and he said: It is enough for me that I heard the Messenger of Allah ﷺ say: “Those of the people who are most filled in this world will be the longest hungry on the Day of Resurrection.”
 U: عطیہ بن عامر جہنی سے مروی ہے، انہوں نے کہا: میں نے سلمان ~h کو سنا جبکہ انہیں کھانا کھانے پر مجبور کیا گیا، کہا: مجھے یہی کافی ہے کہ میں نے رسول اللہ ﷺ کو فرماتے سنا: “دنیا میں سب سے زیادہ سیر ہونے والے لوگ قیامت کے دن سب سے لمبی بھوک والے ہوں گے۔”
 #3239
-E: It is narrated from Aishah ~e that she said: The first affliction to arise in this nation after its Prophet was fullness of the belly. When the people’s bellies were filled, their bodies grew fat, their hearts grew weak and their desires ran wild.
-U: عائشہ ~e سے مروی ہے، انہوں نے کہا: اس امت میں اس کے نبی کے بعد سب سے پہلی آزمائش جو پیدا ہوئی وہ پیٹ بھر کر کھانا ہے۔ جب لوگوں کے پیٹ بھر گئے تو ان کے بدن موٹے ہو گئے، ان کے دل کمزور ہو گئے اور ان کی خواہشیں بے قابو ہو گئیں۔
+E: It is narrated from Aishah ~e that she said: The first affliction to arise in this nation after its Prophet ﷺ was fullness of the belly. When the people’s bellies were filled, their bodies grew fat, their hearts grew weak and their desires ran wild.
+U: عائشہ ~e سے مروی ہے، انہوں نے کہا: اس امت میں اس کے نبی ﷺ کے بعد سب سے پہلی آزمائش جو پیدا ہوئی وہ پیٹ بھر کر کھانا ہے۔ جب لوگوں کے پیٹ بھر گئے تو ان کے بدن موٹے ہو گئے، ان کے دل کمزور ہو گئے اور ان کی خواہشیں بے قابو ہو گئیں۔
 #3240
 E: Jadah ~h narrated that the Prophet ﷺ saw a man with a large belly. He pointed with his finger and said, “If this were in something else, it would be better for you.”
 U: جعدہ ~h سے روایت ہے کہ نبی ﷺ نے ایک بڑے پیٹ والے آدمی کو دیکھا تو اپنی انگلی سے اشارہ کر کے فرمایا: “اگر یہ (کھانا) اس کے سوا کہیں اور ہوتا تو تمہارے لیے بہتر ہوتا۔”

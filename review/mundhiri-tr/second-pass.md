@@ -82,8 +82,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 074 | 4016-4094 | 4056, 4069, 4079 (Urdu) |
 | 075 | 4095-4151 | 4134, 4135 (Urdu), 4141 (“(death)” added, as in the Urdu) |
 | 076 | 4152-4209 | 4163 (“Listen!” missing; “makes you successors”), 4164, 4204 (Urdu), 4167 (“Face”), 4191 (“companions”; brackets), 4196 (“puts off”, not “leaves”; note); note: 4159 |
+| 077 | 4210-4276 | 4234 (“servant … or any woman”), 4250, 4264, 4269 (Urdu), 4270 (“self”, not “heart”); note: 4232 |
+| 078 | 4277-4322 | 4303, 4305 (Urdu); notes: 4308, 4309 |
+| 079 | 4323-4384 | 4334, 4353 (left-out words; note on 4353), 4341, 4356 (Urdu), 4352, 4353 (“the worst of places”), 4362, 4382 (“Listen!” missing), 4384 (brackets; note) |
+| 080 | 4385-4434 | 4391, 4426, 4432 (Urdu), 4434 (left-out words; “the dearest”; “his (the Messenger's) leaving us behind”, not Allah's); note: 4415 |
+| 081 | 4435-4503 | 4450, 4453, 4490, 4496 (Urdu), 4461, 4467, 4494 (“Listen!” missing), 4499, 4501 (as printed; note on 4499), 4502 (Urdu; note); note: 4488 |
 
-**Not read yet: batches 077-107.**
+**Not read yet: batches 082-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -138,3 +143,6 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 3835, 3837: an orphan “from among Muslims”, or “of two Muslim parents”? 3842: “the first to open the gate”, or “the first for whom it is opened”?
 - 3909: “claims it”, for a verb that is literally “settles / pays”? 3940: Ibn Umar's word is given as “You are mistaken”, not “you lied”.
 - 4159: “hurt him” (the first time), for a word that looks misprinted? 4163: “makes”, “has made” or “will make” you successors? 4196: who “went back”?
+- 4232, 4308, 4309: “proof”, for a printed word that means “running out”? 4353: “each by itself”, or “for all its sharpness”?
+- 4434, near the end: “his leaving us behind” is taken as the Messenger's ﷺ act. 4488: “the most ruined of them”, or “he has ruined them”?
+- 4499: “my soul”, as printed, or “perhaps you”? 4502 and 3478: the same word is “marked part” in one and “joint” in the other.

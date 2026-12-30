@@ -11,7 +11,8 @@ for n, t in T.items():
     a, e, u = H[n], t["E"], t["U"]
     se, su = (collections.Counter(re.findall(r"~[htep]", x)) for x in (e, u))
     if se != su: out["signs"].append((n, dict(se), dict(su)))
-    if abs(e.count("ﷺ") - u.count("ﷺ")) > 0: out["saw"].append((n, a.count("صلى الله عليه وسلم"), e.count("ﷺ"), u.count("ﷺ")))
+    es = e.count("ﷺ") - ("مرفوع" in u and bool(re.search(r"to the Prophet ﷺ", e)))  # Urdu may say مرفوعاً without naming him
+    if u.count("ﷺ") not in (es, e.count("ﷺ")): out["saw"].append((n, a.count("صلى الله عليه وسلم"), e.count("ﷺ"), u.count("ﷺ")))
     if sum(se.values()) != len(re.findall(r"رضي الله (?:تعالى )?عن", a)): out["radiya"].append((n, len(re.findall(r"رضي الله (?:تعالى )?عن", a)), sum(se.values())))
     ref = lambda x: sorted(re.findall(r"\d+:\d+", x))
     if ref(e) != ref(u): out["verse"].append((n, ref(e), ref(u)))

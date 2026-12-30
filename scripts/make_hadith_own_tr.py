@@ -9,7 +9,7 @@ import json, os, sys
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "static", "data", "hadith-lib")
 def long(t, ur):
     """short signs of the batch files written out: ﷺ, and ~h ~e ~t ~p = may Allah be pleased with him / her / them both / them"""
-    for k, e, u in (("ﷺ", "(may Allah bless him and grant him peace)", "صلی اللہ علیہ وسلم"), ("~h", "(may Allah be pleased with him)", "رضی اللہ عنہ"), ("~e", "(may Allah be pleased with her)", "رضی اللہ عنہا"),
+    for k, e, u in (("ﷺ", "(peace and blessings be upon him)", "ﷺ"), ("~h", "(may Allah be pleased with him)", "رضی اللہ عنہ"), ("~e", "(may Allah be pleased with her)", "رضی اللہ عنہا"),
                     ("~t", "(may Allah be pleased with them both)", "رضی اللہ عنہما"), ("~p", "(may Allah be pleased with them)", "رضی اللہ عنہم")): t = t.replace(k, u if ur else e)
     assert "~" not in t, t
     return t

@@ -107,5 +107,5 @@ U: ابو ہریرہ ~h سے روایت ہے، انہوں نے کہا: رسول 
 E: Bahz ibn Hakim narrated from his father, from his grandfather ~h, who said: I heard the Messenger of Allah ﷺ say: “You will be gathered on foot and riding, and dragged on your faces.”
 U: بہز بن حکیم اپنے والد سے، وہ اپنے دادا ~h سے روایت کرتے ہیں، انہوں نے کہا: میں نے رسول اللہ ﷺ کو فرماتے سنا: “تم پیدل اور سوار جمع کیے جاؤ گے، اور اپنے چہروں کے بل گھسیٹے جاؤ گے۔”
 #5428
-E: Abu Dharr ~h said: The truthful one, who is told the truth, told me that people will be gathered in three groups: a group riding, fed and clothed; a group whom the angels drag on their faces and whom the Fire gathers; and a group who walk and run.
-U: ابو ذر ~h نے کہا: سچے اور سچا قرار دیے گئے (نبی) نے مجھے بتایا کہ لوگ تین گروہوں میں جمع کیے جائیں گے: ایک گروہ سوار، کھاتا پیتا اور لباس پہنے ہوئے؛ ایک گروہ جسے فرشتے ان کے چہروں کے بل گھسیٹیں گے اور آگ انہیں جمع کرے گی؛ اور ایک گروہ جو چلیں گے اور دوڑیں گے۔
+E: Abu Dharr ~h said: The truthful one, who is told the truth (the Prophet ﷺ), told me that people will be gathered in three groups: a group riding, fed and clothed; a group whom the angels drag on their faces and whom the Fire gathers; and a group who walk and run.
+U: ابو ذر ~h نے کہا: سچے اور سچا قرار دیے گئے (نبی ﷺ) نے مجھے بتایا کہ لوگ تین گروہوں میں جمع کیے جائیں گے: ایک گروہ سوار، کھاتا پیتا اور لباس پہنے ہوئے؛ ایک گروہ جسے فرشتے ان کے چہروں کے بل گھسیٹیں گے اور آگ انہیں جمع کرے گی؛ اور ایک گروہ جو چلیں گے اور دوڑیں گے۔
