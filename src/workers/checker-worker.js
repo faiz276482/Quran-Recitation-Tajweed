@@ -11,6 +11,12 @@ const PYFILES = [["pyodide.asm.wasm", 10105545], ["python_stdlib.zip", 2360737],
   ["pydantic_core-2.27.2-cp312-cp312-pyodide_2024_0_wasm32.whl", 1390305], ["typing_extensions-4.11.0-py3-none-any.whl", 34698], ["annotated_types-0.6.0-py3-none-any.whl", 10719]];
 keepFiles(KEPT, [PYO, ORTD]);
 let session = null, py = null, phonemes = null, check = null, readyP = null;
+/* listen, and give the rules the whole picture of this recording (set_lp in checker-glue.py): judge it before the next LISTEN */
+async function LISTEN(...a) {
+  const r = await HEARLONG(ort, session, phonemes, ...a), lp = py.toPy(r[3]), ft = py.toPy(r[4]), ph = py.toPy(phonemes);
+  self.setLpPy(lp, ft, ph); for (const x of [lp, ft, ph]) x.destroy();
+  return r;
+}
 /* ONE "listen again" routine for every checker: each word marked wrong is heard again together with the word before and the word after it — never alone,
    because how a word sounds depends on its neighbours (a joined lām, a dropped hamzat al-waṣl, a merged nūn) — on its own short stretch.
    If that listen says the word was right it is shown as "unsure". list: [{words, win(i0, i1, heard, probs, times) → {heard, expected, words}}] */
@@ -25,7 +31,7 @@ async function relisten(list, audio, flags) {
     if (e0 - s0 < 0.5) continue;
     post({ type: "stage", text: "Listening again to word " + (q + 1) + " of " + todo.length + "…", ...flags });
     try {
-      const [h, p, t] = await HEARLONG(ort, session, phonemes, audio.subarray(Math.floor(s0 * SR), Math.floor(e0 * SR)), 0);
+      const [h, p, t] = await LISTEN(audio.subarray(Math.floor(s0 * SR), Math.floor(e0 * SR)), 0);
       if (h.length < 3) continue;
       const y = it.win(i0, i1, h, p, t), mid = y && y.words && y.words[i - i0];
       if (mid) { W[i].win = { h: y.heard, e: y.expected, ok: !!mid.ok, n: mid.notes }; if (mid.ok) W[i].maybe = 1; }
@@ -63,7 +69,7 @@ import sys, zipfile
 for n in ${JSON.stringify(WHEELS.map(w => w[0]))}: zipfile.ZipFile("/tmp/" + n + ".whl").extractall("/app")
 sys.path.insert(0, "/app")
 ` + src.glue);
-  check = py.globals.get("check");
+  check = py.globals.get("check"); self.setLpPy = py.globals.get("set_lp");
   if (src.lexUrl) { try { const r = await _fetch(src.lexUrl); if (r.ok) py.globals.get("pt_lex")(await r.text()); } catch (e) {} }
   self.ptPrepPy = py.globals.get("pt_prep"); self.ptFollowPy = py.globals.get("pt_follow"); self.ptCheckPy = py.globals.get("pt_check");
   self.alignPy = py.globals.get("align"); self.followPy = py.globals.get("follow"); self.judgeManyPy = py.globals.get("judge_many"); self.expPy = py.globals.get("expected_ph"); self.winPy = py.globals.get("check_window"); self.fracPy = py.globals.get("fractions");
@@ -73,14 +79,14 @@ sys.path.insert(0, "/app")
 /* “part i of n” of a long recording; flags = which screen shows it (none = āyah by āyah) */
 const parts = flags => (i, n) => post({ type: "stage", text: "", part: [i, n], ...flags });
 async function hearIt(m, flags) {
-  const r = await HEARLONG(ort, session, phonemes, m.audio, 0, flags && parts(flags));
+  const r = await LISTEN(m.audio, 0, flags && parts(flags));
   if (r[0].length < 3) throw new Error("No recitation heard. Hold the phone closer and try again.");
   return r;
 }
 /* the live follower: judge(heard, probs, times) in Python, with the time each step took (dev metrics) */
 async function followIt(m, judge) {
   const T0 = performance.now();
-  const [heard, probs, times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+  const [heard, probs, times] = await LISTEN(m.audio, 0);
   const T1 = performance.now();
   const r = heard.length < 2 ? { words: [], covered: 0 } : JSON.parse(judge(heard, py.toPy(probs), py.toPy(times)));
   r.tm = { model: Math.round(T1 - T0), py: Math.round(performance.now() - T1) };
@@ -93,12 +99,12 @@ const ASK = {
   follow: m => followIt(m, (h, p, t) => self.followPy(m.surah, m.ayah, m.start, h, p, t, !!m.strict)),
   ptfollow: m => followIt(m, (h, p, t) => self.ptFollowPy(m.text, m.start, h, p, t)),
   async align(m) {
-    const [heard, , times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+    const [heard, , times] = await LISTEN(m.audio, 0);
     return JSON.parse(self.alignPy(m.surah, m.ayah, heard, py.toPy(times)));
   },
   /* DEV: what the model heard on a whole recording, next to the expected sounds */
   async devheard(m) {
-    const [heard, , times] = await HEARLONG(ort, session, phonemes, m.audio, 0);
+    const [heard, , times] = await LISTEN(m.audio, 0);
     let exp = []; try { exp = JSON.parse(self.expPy(m.surah, m.first, m.last)); } catch (e) {}
     return { heard: String(heard), times: Array.from(times).map(x => Math.round(x * 100) / 100), exp };
   },
@@ -124,7 +130,7 @@ const ASK = {
     return r;
   },
   async judgeMany(m) {
-    const [heard, probs, times] = await HEARLONG(ort, session, phonemes, m.audio, 0, parts({ hz: 1 }));
+    const [heard, probs, times] = await LISTEN(m.audio, 0, parts({ hz: 1 }));
     const r = heard.length < 3 ? [] : JSON.parse(self.judgeManyPy(m.surah, m.first, m.last, m.partial, heard, py.toPy(probs), py.toPy(times), !!m.strict));
     /* second look: hear each complete āyah again on its own stretch of the recording — the way single-āyah practice does —
        so sounds at the start and end of an āyah aren't misjudged by a cut made inside one long pass; keep the kinder of the two verdicts */
@@ -137,7 +143,7 @@ const ASK = {
       if (a1 - a0 < 0.6) continue;
       post({ type: "stage", text: "Double-checking āyah " + x.ayah + "…", hz: 1 });
       try {
-        const [h, p, t] = await HEARLONG(ort, session, phonemes, m.audio.subarray(Math.floor(a0 * SR), Math.floor(a1 * SR)), 0);
+        const [h, p, t] = await LISTEN(m.audio.subarray(Math.floor(a0 * SR), Math.floor(a1 * SR)), 0);
         if (h.length < 3) continue;
         const y = JSON.parse(check(m.surah, x.ayah, h, py.toPy(p), py.toPy(t), !!m.strict));
         if (y && y.words && y.words.length === x.words.length && (y.score || 0) > (x.score || 0)) {

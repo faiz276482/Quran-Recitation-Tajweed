@@ -3,6 +3,14 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.4.0",d:"2026-12-30",pr:58,t:"🎙 The checker follows more of the tajweed rules",i:[
+  "The checker now marks a long madd held too short: 4–5 counts before a hamza (munfaṣil and muttaṣil), 6 counts for madd lāzim. It was never checked before.",
+  "Fixed: a missing qalqalah was never marked. The checker now marks a ق ط ب ج د that should bounce and does not.",
+  "Fixed: a nūn said clearly where it should be hidden (ikhfāʾ) was often passed as right, above all between two words. Most of these are now marked.",
+  "Fixed: a right stop in the middle of an āyah, with its bounce or its h, was sometimes marked wrong.",
+  "Clearer words for a mistake: a mīm hidden before ب, a nūn that must be clear, and the silent l of al-.",
+  "The tajweed notes now name every word a rule stands on, also in long āyāt, and the rules inside the opening letters of a sūrah. 40 long madds that had no colour have it now.",
+  "It is still a learning aid and can be wrong: tap a word to compare with the qari, and confirm with your teacher."]},
  {v:"15.3.0",d:"2026-12-29",pr:56,t:"🌙 The life of the Prophet ﷺ, and Islamic medicine",up:{"#dua-s-guides":["#dua-s-seerah","#dua-s-medicine"]},i:[
   "New guide in All Islamic guides: the life of the Prophet ﷺ in order, from his birth to his passing, in 26 chapters. The battles each have their own chapter, with an overview first. Every chapter opens with its story, and small numbers in it lead to the points with their sources.",
   "New guide in All Islamic guides: Islamic medicine. Healing is from Allah, seeking treatment, patience, visiting the sick, honey, black seed, cupping, Zamzam, fever, epidemics, ruqyah, the evil eye and more, in 19 chapters.",

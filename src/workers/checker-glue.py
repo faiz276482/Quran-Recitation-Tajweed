@@ -31,6 +31,58 @@ QALQALAH = set("قطبجد")
 HARAKAT = set("\u064e\u064f\u0650")
 
 
+LP = None   # what the model thought of EVERY sound at every moment of the last recording: (log-probabilities [frame, sound], time of each frame)
+
+
+def set_lp(lp, frame_times, sounds):
+    """Called by the worker after each listen, before the judging: the written script keeps only the first guess."""
+    global LP
+    import numpy as np
+    t = np.asarray(frame_times, dtype="float64")
+    LP = (np.asarray(lp, dtype="float32").reshape(len(t), -1), t, {c: i + 1 for i, c in enumerate(sounds)}) if len(t) else None
+
+
+def _fit(lp, ids):
+    """log P(these sounds, in this order | this stretch of the recording): CTC forward pass (0 = no sound)"""
+    import numpy as np
+    L = np.zeros(2 * len(ids) + 1, dtype=int); L[1::2] = ids
+    skip = np.zeros(len(L), bool); skip[2:] = (L[2:] != 0) & (L[2:] != L[:-2])
+    a = np.full(len(L), -np.inf); a[:2] = lp[0, L[:2]]
+    for f in lp[1:]:
+        b = a.copy()
+        b[1:] = np.logaddexp(b[1:], a[:-1])
+        b[2:] = np.where(skip[2:], np.logaddexp(b[2:], a[:-2]), b[2:])
+        a = b + f[L]
+    return float(np.logaddexp.reduce(a[-2:]))
+
+
+def _weigher(heard, times, margin, ctx=4):
+    """For imam.listen: which reading of a rule fits the sound better, the right one or the mistake? Both are scored on the
+    same short stretch with the same neighbours (`ctx` sounds each side). `margin`: how much better (natural log) the
+    mistake must fit before it is called a mistake; anything less is left alone."""
+    if LP is None:
+        return None
+    import numpy as np
+    lp, ft, ids = LP
+
+    def weigh(hs, he, right, wrong):
+        a, z = max(0, hs - ctx), min(len(heard), he + ctx)
+        if z <= a:
+            return None
+        f0 = int(np.searchsorted(ft, (times[a - 1] + times[a]) / 2 if a else times[a]))
+        f1 = int(np.searchsorted(ft, (times[z - 1] + times[z]) / 2 if z < len(heard) else times[z] - 1e-6))
+        for _ in range(12):   # at the edge of the recording (or of this ayah): the silence around it, never another sound
+            if a == 0 and 0 < f0 and not lp[f0 - 1].argmax(): f0 -= 1
+            if z == len(heard) and f1 < len(lp) and not lp[f1].argmax(): f1 += 1
+        w = lp[f0:f1]
+        if len(w) < 4:
+            return None
+        fit = lambda opts: max(_fit(w, [ids[c] for c in heard[a:hs] + o + heard[he:z]]) for o in opts)
+        r, x = fit(right), fit(wrong)
+        return None if max(r, x) == -np.inf else x - r > margin
+    return weigh
+
+
 def _is_echo(note, exp):
     """The bounce of a qalqalah letter at a stop is sometimes written as that letter again: not a mistake."""
     if note.get("rule") not in ("added", "letter"):
@@ -193,10 +245,11 @@ def _check_words(words, heard, probs, times, strict=False, jali_only=False, mid=
     if pre:
         heard, probs, times = pre + heard, [1.0] * len(pre) + list(probs), times[:1] * len(pre) + times
     imam.ONSET = 0 if strict else 3
-    ref = imam.recited(words, heard, riwaya="hafs")
+    ref = imam.recited(words, heard, riwaya="hafs", times=times)
     try:
         res = imam.listen(ref, heard, heard_probs=list(probs), heard_times=times,
-                          min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",))
+                          min_prob=0.2 if strict else 0.3, min_prob_jali=0.35 if strict else 0.7, langs=("en",),
+                          weigh=None if jali_only else _weigher(heard, times, 1.0 if strict else 3.0))
     except (IndexError, KeyError, ValueError):   # a recording that stops part-way, or that is not this text, can leave the aligner without a match
         raise ValueError("Couldn’t line this recording up with the text. Recite from the first word, with nothing cut off, and try again.")
     if jali_only:   # text that is not from the Qur'an: only clear mistakes (a wrong, missing or added letter or vowel) count
