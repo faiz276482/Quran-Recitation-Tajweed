@@ -28,3 +28,11 @@ Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `-
 - Take out “still being written” (`own-books.js`, `releases.js`, Sources in `src/index.html`, README); drop `--part` in `push.sh`.
 - Write the list for a scholar (like `review/adab-ai-translation.md`): all entries with an `N:` line and the points told to the owner.
 - Update CLAUDE.md and ROADMAP.md; build; run t101 t106 t107 t109 t152 t160 t161 t162; push; wait for “merge”.
+
+## Points for a scholar from batches 73-75
+
+- 3949, 3951 and 4017, 3999: see the grading and the N: notes.
+- 4034 (a woman who had two husbands): see the grading.
+- 4108-4109 (standing up for someone): needs a named scholar's explanation.
+- 4122: misprint in the Arabic ("evil" for "secret"), noted.
+- 4126 (not greeting first, the narrow part of the road) and 4128-4133 (looking into a house): the notes name no scholar yet; a named, opened source is needed before they go live.
