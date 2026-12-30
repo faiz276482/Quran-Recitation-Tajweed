@@ -12,8 +12,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 004 | 131-201 | 138, 186, 143 and 157 (Urdu wording), 152, 164, 177 (al-Mundhirī's “that is, its scent” was missing) |
 | 005 | 202-259 | 204, 207, 228 (added words put in brackets); 204, 207, 226, 238 (Musa, Isa, Jibril, Dawud, Maryam, as in the other batches) |
 | 006 | 260-307 | 264 (the question is put to the man in the coffin, not said about him; Urdu), 295, 296, 298, 300, 302 (literal Urdu) |
+| 017 | 915-962 | 925 (brackets), 931 (the Quran informs his family, not him), 933 (Urdu: “the inner part” of the night missing), 959 (order of morning and evening), 962 (Urdu “before You” missing; note) |
+| 018 | 963-998 | 963 (“and”, not “or”), 985 (note), 993 (“and please him” missing) |
+| 019 | 999-1039 | 1001 (“suffice Me with four rak‘ahs”), 1006, 1010, 1013, 1022 (Urdu wording), 1025, 1026, 1031, 1033 (added word put in brackets) |
+| 020 | 1040-1093 | 1040 (“that is, worn away” missing), 1044 (“led astray from Friday”), 1091, 1093 (“Listen!” missing) |
+| 021 | 1094-1146 | 1098 (brackets), 1130 (“Listen!” missing), 1140 (Urdu “what”, not “who”), 1144 (note) |
 
-**Next: batch 007 (from 308).**
+**Not read yet: batches 007-016, 022-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -28,3 +33,6 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 ## For the scholar (new)
 
 - 95: “fighters” (غزاة) may be a misprint for “bare”; compare with another edition.
+- 1001: the Arabic says “suffice Me at the beginning of the day with four rak‘ahs”; it now stands so in both languages. Does it need a note?
+- 1044: “Allah led those before us astray from Friday” (أضل): is the wording right as it stands?
+- 1144: the narrator: ‘Umar or Ibn ‘Umar?
