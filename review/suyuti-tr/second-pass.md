@@ -146,3 +146,16 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 7034, 7036, 7052, 7070, 7100, 7104, 7113, 7154, 7155, 7183, 7184, 7210, 7219, 7228, 7259, 7261, 7283, 7317, 7347, 7351, 7367, 7382, 7392, 7400, 7416, 7442. Has a sign, check it: 7120, 7163, 7205, 7279, 7285, 7329, 7339, 7380, 7383.
 - **Only a neutral caution, a sourced explanation would help:** 7052, 7055, 7063, 7068, 7069, 7070, 7076, 7077, 7101, 7103, 7129, 7131, 7134, 7137, 7156, 7160, 7177, 7178, 7182, 7208, 7234, 7241, 7251, 7252, 7268, 7269, 7271, 7272, 7276, 7368, 7371, 7380, 7381, 7387, 7404, 7443, 7445, 7446. No note yet, but could be misunderstood: 7013–7018, 7036, 7073, 7270, 7319, 7320, 7339, 7347, 7359, 7372, 7396.
 - **Honorifics:** 7246 (left out inside the exact words of a duʿāʾ), 7214 (added after “Ahmad”).
+
+## 056–058, 064–065
+
+Read the long ones first: 7751, 8585, 8767. Every Quran reference in the notes (written N:N) is to be checked by program.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 7901 (an extra false clause left out), 7597, 7635, 7675, 7795, 7849, 8591.
+- **Text or print:** 7461, 7602, 7631, 7656, 7705, 7725, 7792, 7840, 7843, 8762 (translated as printed), 7623, 7673, 8851 (breaks off). A second hadith inside the source line, translated in the same entry: 8662, 8793. The count and the list do not agree: 7694, 7798, 8868.
+- **Meaning not certain:** 7465, 7485, 7536, 7553, 7565, 7582, 7583, 7610, 7622, 7629, 7655, 7674, 7685, 7706, 7708, 7716, 7720, 7737, 7786, 7796, 7807, 7809, 7820, 7860, 7902, 8586, 8589, 8615, 8617, 8623, 8624, 8632, 8639, 8671, 8726, 8735, 8759, 8760, 8767, 8774, 8806, 8826, 8841, 8846, 8855.
+- **Word meanings and background in the notes to source or cut:** 7467, 7482, 7484, 7502, 7564, 7583, 7668, 7669, 7671, 7679, 7696, 7697, 7712, 7734, 7739, 7746, 7783, 7827, 7843, 7864, 7872, 7878, 8587, 8597, 8613, 8660, 8681, 8747, 8772, 8821, 8864.
+- **Narrator names:** 7465, 7585, 7669, 7772, 7860, 7898, 8600, 8653, 8834; no note yet: 8604, 8827.
+- **No sign because it is not certain that they were Companions:** 7461, 7465, 7508, 7539, 7545, 7555, 7585, 7611, 7685, 7711, 7714, 7725, 7734, 7762, 7818, 7840, 7904, 8574, 8604, 8639, 8670 (Abu Usaid; earlier batches differ), 8687, 8827, 8834. Has a sign, check it: 7481, 7494 (Ammar), 7581, 7649, 7661, 7662, 7663, 7667, 7691, 7772, 7788, 7807, 7860, 7898, 8587, 8632, 8638 (Ammar), 8659, 8661 (Hudhaifah has ~t here, both signs elsewhere), 8739, 8786, 8835, 8868.
+- **Only a neutral caution, a sourced explanation would help:** 7459, 7470, 7482, 7483, 7487, 7488, 7489, 7510, 7530, 7556, 7559, 7569, 7593, 7599, 7600, 7601, 7603, 7611, 7614, 7616, 7619, 7636, 7637, 7638, 7647, 7652, 7662, 7663, 7666, 7672, 7689, 7690, 7693, 7698, 7709, 7711, 7715, 7717, 7718, 7719, 7721, 7722, 7727, 7728, 7735, 7742, 7777, 7780, 7781, 7786, 7790, 7791, 7799, 7805, 7863, 7864, 7865, 7870, 7888, 7899, 8585, 8586, 8611, 8624, 8636, 8643, 8644, 8645, 8657, 8703, 8718, 8720, 8732, 8736, 8738, 8744, 8752, 8754, 8760, 8763, 8775, 8790, 8797, 8816, 8819, 8824, 8826, 8840. No note yet: 7561, 7562 (its note explains words only), 7660, 7867, 7871, 7873, 7877, 7889.
+- **Honorifics:** 7462, 7769 (left out inside the exact words of a duʿāʾ).

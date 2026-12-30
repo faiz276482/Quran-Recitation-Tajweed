@@ -53,9 +53,9 @@ E: “The sacrifices are until the new moon of Muharram for whoever wishes to de
 U: “قربانیاں محرم کے چاند تک ہیں اس کے لیے جو اس میں دیر کرنا چاہے۔” ابو سلمہ اور سلیمان بن یسار سے روایت ہے، اس طور پر کہ یہ بات انہیں پہنچی۔
 N: “Reached them” means that they do not name the person they had it from. See the grading; ask a scholar about the days of sacrifice before acting on it.
 #7471
-E: “Laughter is of two kinds: a laughter that Allah loves and a laughter that Allah detests. As for the laughter that Allah loves, a man smiles in his brother’s face because it is long since he met him and out of longing to see him. As for the laughter for which Allah Most High detests, a man speaks a harsh and false word so as to laugh or to make others laugh; by it he falls into Hell for seventy autumns.” From al-Hasan, without naming a Companion (mursal).
+E: “Laughter is of two kinds: a laughter that Allah loves and a laughter that Allah detests. As for the laughter that Allah loves, a man smiles in his brother’s face because he has newly met him and out of longing to see him. As for the laughter for which Allah Most High detests, a man speaks a harsh and false word so as to laugh or to make others laugh; by it he falls into Hell for seventy autumns.” From al-Hasan, without naming a Companion (mursal).
 U: “ہنسی دو طرح کی ہے: ایک ہنسی جسے اللہ پسند کرتا ہے اور ایک ہنسی جس سے اللہ سخت نفرت کرتا ہے۔ وہ ہنسی جسے اللہ پسند کرتا ہے یہ ہے کہ آدمی اپنے بھائی کے سامنے مسکرائے، اس سے نئی ملاقات ہونے اور اسے دیکھنے کے شوق کی وجہ سے۔ اور وہ ہنسی جس پر اللہ تعالیٰ سخت نفرت کرتا ہے یہ ہے کہ آدمی سختی اور باطل کی بات بولے تاکہ ہنسے یا ہنسائے؛ وہ اس کی وجہ سے جہنم میں ستر خزاں تک گرتا جاتا ہے۔” حسن سے مرسل روایت ہے۔
-N: “Because it is long since he met him” is literally “a newness of time with him”. “Seventy autumns” means seventy years.
+N: “Because he has newly met him” is literally “a newness of time with him”. “Seventy autumns” means seventy years.
 #7472
 E: “Laughter in the mosque is darkness in the grave.” From Anas ~h.
 U: “مسجد میں ہنسنا قبر میں اندھیرا ہے۔” انس ~h سے روایت ہے۔
@@ -101,7 +101,7 @@ U: “ہر انسان کا پرندہ اس کی گردن میں ہے۔” جاب
 N: The same word stands in al-Isra 17:13. “Bird” is an Arabic expression for a person’s lot or deeds.
 #7485
 E: “A group of my ummah will be swallowed up by the earth. They will be sent against a man; he will come to Makkah, and Allah Most High will protect him from them and make the earth swallow them up. The place where they fall will be one and the places they come out from will be different. Among them is one who is forced, so he comes against his will.” From Umm Salamah ~e.
-U: “میری امت کا ایک گروہ زمین میں دھنسا دیا جائے گا۔ وہ ایک آدمی کی طرف بھیجے جائیں گے؛ وہ مکہ آئے گا تو اللہ تعالیٰ اسے ان سے بچا لے گا اور انہیں دھنسا دے گا۔ ان کے گرنے کی جگہ ایک ہو گی اور ان کے نکلنے کی جگہیں الگ الگ۔ ان میں وہ بھی ہو گا جسے مجبور کیا جائے گا تو وہ مجبورا آئے گا۔” ام سلمہ ~e سے روایت ہے۔
+U: “میری امت کا ایک گروہ زمین میں دھنسا دیا جائے گا۔ وہ ایک آدمی کی طرف بھیجے جائیں گے؛ وہ مکہ آئے گا تو اللہ تعالیٰ اسے ان سے بچا لے گا اور انہیں دھنسا دے گا۔ ان کے گرنے کی جگہ ایک ہو گی اور ان کے نکلنے کی جگہیں الگ الگ۔ ان میں وہ بھی ہو گا جسے مجبور کیا جائے گا تو وہ ناپسند کرتے ہوئے آئے گا۔” ام سلمہ ~e سے روایت ہے۔
 N: “The places they come out from” seems to mean how they are raised again, each by his own intention.
 #7486
 E: “Obeying the ruler is a duty on the Muslim man as long as he does not command disobedience to Allah. When he commands disobedience to Allah, there is no obedience to him.” From Abu Hurairah ~h.

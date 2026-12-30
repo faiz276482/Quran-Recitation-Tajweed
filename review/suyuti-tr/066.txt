@@ -1,0 +1,491 @@
+#8872
+E: “Kohl is (put on) an odd number (of times).” From Anas ~h.
+U: “سرمہ طاق (بار لگانا) ہے۔” انس ~h سے روایت ہے۔
+#8873
+E: “Lying is all sin, except that by which a Muslim is benefited or by which (harm) is driven away from the religion.” From Thawban ~h.
+U: “جھوٹ سارا کا سارا گناہ ہے، سوائے اس کے جس سے کسی مسلمان کو فائدہ پہنچایا جائے یا جس سے دین کا دفاع کیا جائے۔” ثوبان ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#8874
+E: “Lying blackens the face, and tale-bearing is the punishment of the grave.” From Abu Barzah ~h.
+U: “جھوٹ چہرے کو سیاہ کر دیتا ہے، اور چغل خوری قبر کا عذاب ہے۔” ابو برزہ ~h سے روایت ہے۔
+#8875
+E: “The Kursi is of pearl and the Pen is of pearl. The length of the Pen is seven hundred years, and the length of the Kursi is as far as those who know do not know.” From Muhammad ibn al-Hanafiyyah, without naming a Companion (mursal).
+U: “کرسی موتی ہے اور قلم موتی ہے۔ قلم کی لمبائی سات سو سال ہے، اور کرسی کی لمبائی وہاں تک ہے جسے جاننے والے نہیں جانتے۔” محمد بن حنفیہ سے مرسل روایت ہے۔
+N: The Kursi is the Footstool named in the Verse of the Kursi (2:255).
+#8876
+E: “Nobility is taqwa, honour is humility, and certainty is riches.” From Yahya ibn Abi Kathir, without naming a Companion (mursal).
+U: “بزرگی تقویٰ ہے، شرف تواضع ہے، اور یقین مالداری ہے۔” یحییٰ بن ابی کثیر سے مرسل روایت ہے۔
+#8877
+E: “The noble one, son of the noble one, son of the noble one, son of the noble one: Yusuf, son of Yaqub, son of Ishaq, son of Ibrahim, peace be upon them.” From Ibn Umar ~t and from Abu Hurairah ~h.
+U: “کریم، کریم کے بیٹے، کریم کے بیٹے، کریم کے بیٹے: یوسف بن یعقوب بن اسحاق بن ابراہیم علیہم السلام ہیں۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
+#8878
+E: “Showing the teeth (in a smile) does not break the prayer; what breaks it is loud laughter.” From Jabir ~h.
+U: “(مسکراہٹ میں) دانت ظاہر ہونا نماز نہیں توڑتا، بلکہ اسے قہقہہ توڑتا ہے۔” جابر ~h سے روایت ہے۔
+#8879
+E: “The pure black dog is a shaytan.” From Aishah ~e.
+U: “خالص کالا کتا شیطان ہے۔” عائشہ ~e سے روایت ہے۔
+#8880
+E: “The word of wisdom is the lost property of the believer; wherever he finds it, he pulls it to himself.” From Abu Hurairah ~h.
+U: “حکمت کی بات مومن کی گم شدہ چیز ہے؛ جہاں اسے پاتا ہے اپنی طرف کھینچ لیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#8881
+E: “The word of wisdom is the lost property of the believer; so wherever he finds it, he has the most right to it.” From Abu Hurairah ~h and from Ali ~h.
+U: “حکمت کی بات مومن کی گم شدہ چیز ہے؛ تو جہاں اسے پائے وہی اس کا زیادہ حق دار ہے۔” ابوہریرہ ~h سے اور علی ~h سے روایت ہے۔
+#8882
+E: “Truffles are from the manna that Allah Most High sent down to the Children of Israel, and their water is a healing for the eye.” From Said ibn Zaid ~h.
+U: “کھمبی اس من میں سے ہے جو اللہ تعالیٰ نے بنی اسرائیل پر اتارا، اور اس کا پانی آنکھ کے لیے شفا ہے۔” سعید بن زید ~h سے روایت ہے۔
+N: This is not medical advice; ask a doctor before putting anything in the eye.
+#8883
+E: “Truffles are from the manna, and the manna is from Paradise, and their water is a healing for the eye.” From Abu Said ~h.
+U: “کھمبی من میں سے ہے، اور من جنت سے ہے، اور اس کا پانی آنکھ کے لیے شفا ہے۔” ابو سعید ~h سے روایت ہے۔
+N: This is not medical advice; ask a doctor before putting anything in the eye.
+#8884
+E: “Truffles are from the manna, and their water is a healing for the eye.” From Said ibn Zaid ~h, from Abu Said and Jabir ~t, and from Ibn Abbas ~t and Aishah ~e.
+U: “کھمبی من میں سے ہے، اور اس کا پانی آنکھ کے لیے شفا ہے۔” سعید بن زید ~h سے، ابو سعید اور جابر ~t سے، اور ابن عباس ~t اور عائشہ ~e سے روایت ہے۔
+N: This is not medical advice; ask a doctor before putting anything in the eye.
+#8885
+E: “The ungrateful one (al-kanud) is he who eats alone, withholds his giving and beats his slave.” From Abu Umamah ~h.
+U: “کنود (ناشکرا) وہ ہے جو اکیلا کھائے، اپنی عطا روکے اور اپنے غلام کو مارے۔” ابو امامہ ~h سے روایت ہے۔
+N: The word al-kanud stands in the Quran at 100:6.
+#8886
+E: “Al-Kawthar is a river that Allah has given me in Paradise. Its earth is musk; (it is) whiter than milk and sweeter than honey. Birds come to it whose necks are like the necks of slaughter camels; those who eat them are in more delight than they.” From Anas ~h.
+U: “کوثر ایک نہر ہے جو اللہ نے مجھے جنت میں عطا کی ہے۔ اس کی مٹی مشک ہے، (وہ) دودھ سے زیادہ سفید اور شہد سے زیادہ میٹھی ہے۔ اس پر ایسے پرندے آتے ہیں جن کی گردنیں ذبح کے اونٹوں کی گردنوں جیسی ہیں؛ انہیں کھانے والے ان سے زیادہ نعمت میں ہیں۔” انس ~h سے روایت ہے۔
+#8887
+E: “Al-Kawthar is a river in Paradise. Its two banks are of gold and it runs over pearls and rubies. Its earth is more pleasant in scent than musk, its water is sweeter than honey and whiter than snow.” From Ibn Umar ~t.
+U: “کوثر جنت میں ایک نہر ہے۔ اس کے دونوں کنارے سونے کے ہیں اور وہ موتیوں اور یاقوت پر بہتی ہے۔ اس کی مٹی مشک سے زیادہ خوشبودار ہے، اس کا پانی شہد سے زیادہ میٹھا اور برف سے زیادہ سفید ہے۔” ابن عمر ~t سے روایت ہے۔
+#8888
+E: “The wise one is he who takes his soul to account and works for what is after death; and the weak one is he who lets his soul follow its desire and (then) wishes from Allah vain wishes.” From Shaddad ibn Aws ~h.
+U: “عقل مند وہ ہے جو اپنے نفس کا محاسبہ کرے اور موت کے بعد کے لیے عمل کرے؛ اور عاجز وہ ہے جو اپنے نفس کو اس کی خواہش کے پیچھے لگائے اور اللہ سے (خالی) آرزوئیں کرے۔” شداد بن اوس ~h سے روایت ہے۔
+#8889
+E: “The wise one is he who works for what is after death; and the naked one is he who is naked of the religion. O Allah, there is no life but the life of the Hereafter.” From Anas ~h.
+U: “عقل مند وہ ہے جو موت کے بعد کے لیے عمل کرے؛ اور ننگا وہ ہے جو دین سے ننگا ہو۔ اے اللہ! زندگی تو آخرت ہی کی زندگی ہے۔” انس ~h سے روایت ہے۔
+#8890
+E: The last words of the Prophet ﷺ were: “The prayer, the prayer! Fear Allah concerning those whom your right hands possess.” From Ali ~h.
+U: نبی ﷺ کا آخری کلام یہ تھا: “نماز، نماز! اور ان کے بارے میں اللہ سے ڈرو جن کے مالک تمہارے دائیں ہاتھ ہیں۔” علی ~h سے روایت ہے۔
+N: “Those whom your right hands possess” are the slaves. The next two hadith (8891, 8892) give other last words.
+#8891
+E: The last thing he ﷺ spoke was that he said: “May Allah fight the Jews and the Christians: they took the graves of their prophets as places of worship. Two religions shall not remain in the land of the Arabs.” From Abu Ubaidah ibn al-Jarrah ~h.
+U: آپ ﷺ نے جو آخری بات کی وہ یہ تھی کہ فرمایا: “اللہ یہود و نصاریٰ سے لڑے (انہیں ہلاک کرے)! انہوں نے اپنے نبیوں کی قبروں کو مسجدیں بنا لیا۔ عرب کی زمین میں دو دین ہرگز باقی نہ رہیں۔” ابو عبیدہ بن جراح ~h سے روایت ہے۔
+N: The words themselves give the reason: worship at the graves of prophets. This is no leave for anyone to harm people of another religion; ask a scholar about it.
+#8892
+E: The last thing he ﷺ spoke was: “The majesty of my exalted Lord! I have conveyed (the message).” Then he passed away. From Anas ~h.
+U: آپ ﷺ نے جو آخری بات کی وہ یہ تھی: “میرے بلند رب کا جلال! میں نے پہنچا دیا۔” پھر آپ وفات پا گئے۔ انس ~h سے روایت ہے۔
+#8893
+E: The most hateful of traits to him ﷺ was lying. From Aishah ~e.
+U: آپ ﷺ کو عادتوں میں سب سے زیادہ ناپسند جھوٹ تھا۔ عائشہ ~e سے روایت ہے۔
+#8894
+E: He ﷺ was white, as if he had been fashioned from silver, with wavy hair. From Abu Hurairah ~h.
+U: آپ ﷺ گورے تھے گویا چاندی سے ڈھالے گئے ہوں، بال ہلکے خم دار تھے۔ ابوہریرہ ~h سے روایت ہے۔
+#8895
+E: He ﷺ was white with a tinge of red, with a large head, a bright forehead, clear space between the eyebrows and long eyelashes. From Ali ~h.
+U: آپ ﷺ گورے، سرخی ملے ہوئے، بڑے سر والے، روشن پیشانی والے، کشادہ ابرو والے اور لمبی پلکوں والے تھے۔ علی ~h سے روایت ہے۔
+#8896
+E: He ﷺ was white, his whiteness tinged with red; the pupils of his eyes were black and his eyelashes were long. From Ali ~h.
+U: آپ ﷺ گورے تھے، آپ کی سفیدی میں سرخی ملی ہوئی تھی؛ آپ کی آنکھوں کی پتلیاں سیاہ اور پلکیں لمبی تھیں۔ علی ~h سے روایت ہے۔
+#8897
+E: He ﷺ was white, handsome and of medium build. From Abu al-Tufail ~h.
+U: آپ ﷺ گورے، خوبصورت اور میانہ (قد و جسم والے) تھے۔ ابو الطفیل ~h سے روایت ہے۔
+#8898
+E: The most beloved of colours to him ﷺ was green. From Anas ~h.
+U: آپ ﷺ کو رنگوں میں سب سے زیادہ پسند سبز تھا۔ انس ~h سے روایت ہے۔
+#8899
+E: The most beloved of dates to him ﷺ was the ajwah. From Ibn Abbas ~t.
+U: آپ ﷺ کو کھجوروں میں سب سے زیادہ پسند عجوہ تھی۔ ابن عباس ~t سے روایت ہے۔
+#8900
+E: The most beloved of clothes to him ﷺ was the hibarah. From Anas ~h.
+U: آپ ﷺ کو کپڑوں میں سب سے زیادہ پسند حبرہ تھا۔ انس ~h سے روایت ہے۔
+N: The hibarah is a striped cloth of Yemen.
+#8901
+E: The most beloved of clothes to him ﷺ was the long shirt (qamis). From Umm Salamah ~e.
+U: آپ ﷺ کو کپڑوں میں سب سے زیادہ پسند قمیص تھی۔ ام سلمہ ~e سے روایت ہے۔
+#8902
+E: The most beloved of religion to him ﷺ was that which the one who does it keeps up. From Aishah ~e.
+U: آپ ﷺ کو دین (کے کاموں) میں سب سے زیادہ پسند وہ تھا جس پر اس کا کرنے والا ہمیشگی کرے۔ عائشہ ~e سے روایت ہے۔
+#8903
+E: The most beloved of sweet-smelling plants to him ﷺ was the henna blossom. From Anas ~h.
+U: آپ ﷺ کو خوشبودار پودوں میں سب سے زیادہ پسند مہندی کا پھول تھا۔ انس ~h سے روایت ہے۔
+#8904
+E: The most beloved part of the sheep to him ﷺ was its front part. From Mujahid, without naming a Companion (mursal).
+U: آپ ﷺ کو بکری میں سب سے زیادہ پسند اس کا اگلا حصہ تھا۔ مجاہد سے مرسل روایت ہے۔
+#8905
+E: The most beloved of drinks to him ﷺ was the sweet, cool one. From Aishah ~e.
+U: آپ ﷺ کو پینے کی چیزوں میں سب سے زیادہ پسند میٹھی ٹھنڈی چیز تھی۔ عائشہ ~e سے روایت ہے۔
+#8906
+E: The most beloved of drinks to him ﷺ was honey. From Aishah ~e.
+U: آپ ﷺ کو پینے کی چیزوں میں سب سے زیادہ پسند شہد تھا۔ عائشہ ~e سے روایت ہے۔
+#8907
+E: The most beloved of drinks to him ﷺ was milk. From Ibn Abbas ~t.
+U: آپ ﷺ کو پینے کی چیزوں میں سب سے زیادہ پسند دودھ تھا۔ ابن عباس ~t سے روایت ہے۔
+#8908
+E: The most beloved of months to him ﷺ to fast in was Shaban. From Aishah ~e.
+U: آپ ﷺ کو روزہ رکھنے کے لیے مہینوں میں سب سے زیادہ پسند شعبان تھا۔ عائشہ ~e سے روایت ہے۔
+#8909
+E: The most beloved to him ﷺ of what bread is dipped in was vinegar. From Ibn Abbas ~t.
+U: آپ ﷺ کو (روٹی ڈبونے کے) سالنوں میں سب سے زیادہ پسند سرکہ تھا۔ ابن عباس ~t سے روایت ہے۔
+#8910
+E: The most beloved of dyes to him ﷺ was yellow. From Ibn Abi Awfa ~h.
+U: آپ ﷺ کو رنگنے کے رنگوں میں سب سے زیادہ پسند زرد تھا۔ ابن ابی اوفیٰ ~h سے روایت ہے۔
+#8911
+E: The most beloved of food to him ﷺ was tharid of bread and tharid of hais. From Ibn Abbas ~t.
+U: آپ ﷺ کو کھانوں میں سب سے زیادہ پسند روٹی کا ثرید اور حیس کا ثرید تھا۔ ابن عباس ~t سے روایت ہے۔
+N: Tharid is bread broken into broth; hais is a dish of dates, butter and dried curd or flour.
+#8912
+E: The most beloved to him ﷺ of bones with meat on them was the foreleg of the sheep. From Ibn Masud ~h.
+U: آپ ﷺ کو گوشت والی ہڈیوں میں سب سے زیادہ پسند بکری کی دستی تھی۔ ابن مسعود ~h سے روایت ہے۔
+#8913
+E: The most beloved of deeds to him ﷺ was that which is kept up, even if it is little. From Aishah and Umm Salamah ~p.
+U: آپ ﷺ کو عمل میں سب سے زیادہ پسند وہ تھا جس پر ہمیشگی کی جائے، اگرچہ تھوڑا ہو۔ عائشہ اور ام سلمہ ~p سے روایت ہے۔
+#8914
+E: The most beloved of fruits to him ﷺ were fresh dates and melon. From Aishah ~e and from Abu Hurairah ~h.
+U: آپ ﷺ کو پھلوں میں سب سے زیادہ پسند تازہ کھجور اور خربوزہ تھا۔ عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔
+#8915
+E: The most beloved of meat to him ﷺ was the shoulder. From Ibn Abbas ~t.
+U: آپ ﷺ کو گوشت میں سب سے زیادہ پسند شانہ تھا۔ ابن عباس ~t سے روایت ہے۔
+#8916
+E: What he ﷺ most loved to screen himself with when relieving himself was a raised place or a cluster of palm trees. From Abdullah ibn Jafar ~t.
+U: آپ ﷺ کو قضائے حاجت کے وقت جس چیز سے پردہ کرنا سب سے زیادہ پسند تھا وہ کوئی اونچی جگہ یا کھجوروں کا جھنڈ تھا۔ عبداللہ بن جعفر ~t سے روایت ہے۔
+#8917
+E: He ﷺ had the most beautiful feet of (all) people. From Abdullah ibn Buraidah, without naming a Companion (mursal).
+U: آپ ﷺ کے قدم انسانوں میں سب سے زیادہ خوبصورت تھے۔ عبداللہ بن بریدہ سے مرسل روایت ہے۔
+#8918
+E: He ﷺ was the best of people in character. From Anas ~h.
+U: آپ ﷺ اخلاق میں لوگوں میں سب سے اچھے تھے۔ انس ~h سے روایت ہے۔
+#8919
+E: He ﷺ was the best of people in looks and the most beautiful. He was of medium height, leaning to tallness, wide between the shoulders, smooth of cheeks, with very black hair, dark-lidded eyes and long eyelashes. When he stepped with his foot he stepped with all of it; it had no hollow (under the sole). When he put his upper garment off his shoulders, it was as if he were a bar of silver; and when he laughed, he shone. From Abu Hurairah ~h.
+U: آپ ﷺ صورت میں لوگوں میں سب سے اچھے اور سب سے خوبصورت تھے۔ آپ میانہ قد تھے، کچھ لمبائی کی طرف مائل، دونوں کندھوں کے درمیان کشادہ، ہموار رخساروں والے، نہایت سیاہ بالوں والے، سرمگیں آنکھوں والے اور لمبی پلکوں والے تھے۔ جب اپنے قدم سے چلتے تو پورا قدم رکھتے، اس میں (تلوے کا) خلا نہ تھا۔ جب اپنی چادر اپنے کندھوں سے اتارتے تو گویا چاندی کی ڈلی ہوتے؛ اور جب ہنستے تو چمکتے تھے۔ ابوہریرہ ~h سے روایت ہے۔
+N: The word for “the shoulders” (mankibain) is printed with a letter missing.
+#8920
+E: He ﷺ was the best of people, the most generous of people and the bravest of people. From Anas ~h.
+U: آپ ﷺ لوگوں میں سب سے اچھے، لوگوں میں سب سے زیادہ سخی اور لوگوں میں سب سے زیادہ بہادر تھے۔ انس ~h سے روایت ہے۔
+#8921
+E: He ﷺ was the most beautiful of people in face and the best of them in character. He was neither excessively tall nor short. From al-Bara ~h.
+U: آپ ﷺ چہرے میں لوگوں میں سب سے خوبصورت اور اخلاق میں سب سے اچھے تھے۔ نہ بہت زیادہ لمبے تھے اور نہ چھوٹے۔ براء ~h سے روایت ہے۔
+#8922
+E: He ﷺ was the lightest of people in prayer when leading people, and the longest of people in prayer when by himself. From Abu Waqid ~h.
+U: آپ ﷺ لوگوں کو نماز پڑھانے میں سب سے ہلکی نماز والے، اور اپنی (اکیلی) نماز میں سب سے لمبی نماز والے تھے۔ ابو واقد ~h سے روایت ہے۔
+#8923
+E: He ﷺ was the lightest of people in prayer, while it was complete. From Anas ~h.
+U: آپ ﷺ لوگوں میں سب سے ہلکی نماز والے تھے، پوری نماز کے ساتھ۔ انس ~h سے روایت ہے۔
+#8924
+E: When he ﷺ came to the door of some people, he did not face the door straight on, but (stood) at its right corner or the left, and said: “Peace be upon you, peace be upon you.” From Abdullah ibn Busr ~h.
+U: آپ ﷺ جب کسی قوم کے دروازے پر آتے تو دروازے کے بالکل سامنے نہ ہوتے، بلکہ اس کے دائیں یا بائیں کونے پر ہوتے اور فرماتے: “السلام علیکم، السلام علیکم۔” عبداللہ بن بسر ~h سے روایت ہے۔
+#8925
+E: When he ﷺ came to a sick person, or one was brought to him, he said: “Take away the harm, Lord of the people. Heal, for You are the Healer; there is no healing but Your healing, a healing that leaves no sickness.” From Aishah ~e.
+U: آپ ﷺ جب کسی بیمار کے پاس آتے یا وہ آپ کے پاس لایا جاتا تو فرماتے: “اے لوگوں کے رب! تکلیف دور کر دے۔ شفا دے، اور تو ہی شفا دینے والا ہے؛ تیری شفا کے سوا کوئی شفا نہیں، ایسی شفا جو کوئی بیماری نہ چھوڑے۔” عائشہ ~e سے روایت ہے۔
+#8926
+E: When a matter that pleased him came to him ﷺ, he said: “Praise be to Allah, by Whose favour good things are completed.” And when a matter that he disliked came to him, he said: “Praise be to Allah in every condition.” From Aishah ~e.
+U: آپ ﷺ کے پاس جب کوئی ایسی بات آتی جو آپ کو خوش کرتی تو فرماتے: “سب تعریف اللہ کے لیے ہے جس کی نعمت سے نیک کام پورے ہوتے ہیں۔” اور جب کوئی ایسی بات آتی جو آپ کو ناپسند ہوتی تو فرماتے: “ہر حال میں سب تعریف اللہ کے لیے ہے۔” عائشہ ~e سے روایت ہے۔
+#8927
+E: When a man came to him ﷺ who had a name that he did not like, he changed it. From Utbah ibn Abd ~h.
+U: آپ ﷺ کے پاس جب ایسا آدمی آتا جس کا نام آپ کو پسند نہ ہوتا تو آپ اسے بدل دیتے۔ عتبہ بن عبد ~h سے روایت ہے۔
+#8928
+E: When the fay came to him ﷺ, he divided it on the same day: he gave the one with a family two shares and gave the Arabs one share. From Awf ibn Malik ~h.
+U: آپ ﷺ کے پاس جب فے آتا تو اسی دن اسے تقسیم کر دیتے: گھر والے کو دو حصے دیتے اور عربوں کو ایک حصہ دیتے۔ عوف بن مالک ~h سے روایت ہے۔
+N: Fay is property that comes from an enemy without fighting. The print has al-arab, “the Arabs”; al-azab, “the unmarried man”, which differs by one dot, seems to be meant.
+#8929
+E: When a man came to him ﷺ and he saw joy in his face, he took his hand. From Ikrimah, without naming a Companion (mursal).
+U: آپ ﷺ کے پاس جب کوئی آدمی آتا اور آپ اس کے چہرے میں خوشی دیکھتے تو اس کا ہاتھ پکڑ لیتے۔ عکرمہ سے مرسل روایت ہے۔
+#8930
+E: When people came to him ﷺ with their charity (zakah), he said: “O Allah, send blessings on the family of so-and-so.” From Ibn Abi Awfa ~h.
+U: آپ ﷺ کے پاس جب کوئی قوم اپنا صدقہ (زکوٰۃ) لے کر آتی تو فرماتے: “اے اللہ! فلاں کی آل پر رحمت بھیج۔” ابن ابی اوفیٰ ~h سے روایت ہے۔
+#8931
+E: When captives were brought to him ﷺ, he gave the people of one household all together, for he disliked to separate them. From Ibn Masud ~h.
+U: آپ ﷺ کے پاس جب قیدی لائے جاتے تو ایک گھر والوں کو سب کو اکٹھا دیتے، کیونکہ آپ ان کے درمیان جدائی ڈالنا ناپسند کرتے تھے۔ ابن مسعود ~h سے روایت ہے۔
+#8932
+E: When a man was brought to him ﷺ who had been present at Badr and at the Tree, he said the takbir over him nine times. When one was brought who had been present at Badr and not at the Tree, or at the Tree and not at Badr, he said the takbir over him seven times. And when one was brought who had been present neither at Badr nor at the Tree, he said the takbir over him four times. From Jabir ~h.
+U: آپ ﷺ کے پاس جب ایسا آدمی لایا جاتا جو بدر اور درخت (کی بیعت) میں حاضر تھا تو اس پر نو تکبیریں کہتے۔ جب ایسا لایا جاتا جو بدر میں حاضر تھا اور درخت (کی بیعت) میں حاضر نہ تھا، یا درخت (کی بیعت) میں حاضر تھا اور بدر میں حاضر نہ تھا، تو اس پر سات تکبیریں کہتے۔ اور جب ایسا لایا جاتا جو نہ بدر میں حاضر تھا اور نہ درخت (کی بیعت) میں، تو اس پر چار تکبیریں کہتے۔ جابر ~h سے روایت ہے۔
+N: It is about the funeral prayer. “The Tree” is the pledge under the tree (Quran 48:18).
+#8933
+E: When the first of the fruit was brought to him ﷺ, he put it on his eyes, then on his lips, and said: “O Allah, as You have shown us its first, show us its last.” Then he gave it to one of the children who were with him. From Abu Hurairah ~h, from Ibn Abbas ~t and from Anas ~h.
+U: آپ ﷺ کے پاس جب پھل کا پہلا دانہ لایا جاتا تو اسے اپنی آنکھوں پر رکھتے، پھر اپنے ہونٹوں پر، اور فرماتے: “اے اللہ! جس طرح تو نے ہمیں اس کا پہلا دکھایا، ہمیں اس کا آخری بھی دکھا۔” پھر وہ بچوں میں سے جو آپ کے پاس ہوتا اسے دے دیتے۔ ابوہریرہ ~h سے، ابن عباس ~t سے اور انس ~h سے روایت ہے۔
+#8934
+E: When food was brought to him ﷺ, he ate from what was next to him; and when dates were brought to him, his hand moved about. From Aishah ~e.
+U: آپ ﷺ کے پاس جب کھانا لایا جاتا تو اپنے قریب سے کھاتے؛ اور جب کھجوریں لائی جاتیں تو آپ کا ہاتھ (برتن میں) گھومتا تھا۔ عائشہ ~e سے روایت ہے۔
+#8935
+E: When food was brought to him ﷺ, he asked about it: “Is it a gift or charity?” If it was said that it was charity, he said to his Companions, “Eat,” and did not eat; and if it was said that it was a gift, he put out his hand and ate with them. From Abu Hurairah ~h.
+U: آپ ﷺ کے پاس جب کھانا لایا جاتا تو اس کے بارے میں پوچھتے: “یہ ہدیہ ہے یا صدقہ؟” اگر کہا جاتا کہ صدقہ ہے تو اپنے صحابہ سے فرماتے: “کھاؤ”، اور خود نہ کھاتے؛ اور اگر کہا جاتا کہ ہدیہ ہے تو اپنا ہاتھ بڑھاتے اور ان کے ساتھ کھاتے۔ ابوہریرہ ~h سے روایت ہے۔
+#8936
+E: When milk was brought to him ﷺ, he said: “A blessing.” From Aishah ~e.
+U: آپ ﷺ کے پاس جب دودھ لایا جاتا تو فرماتے: “برکت ہے۔” عائشہ ~e سے روایت ہے۔
+#8937
+E: When the vessel of scented oil was brought to him ﷺ, he licked some of it, then rubbed himself with it. From Salim ibn Abd ibn Umar and al-Qasim ibn Muhammad, without naming a Companion (mursal).
+U: آپ ﷺ کے پاس جب خوشبودار تیل کی شیشی لائی جاتی تو اس میں سے چاٹتے، پھر تیل لگاتے۔ سالم بن عبد بن عمر اور قاسم بن محمد سے مرسل روایت ہے۔
+N: The first narrator's name is printed “Salim ibn Abd ibn Umar”; Salim ibn Abdullah ibn Umar seems to be meant.
+#8938
+E: When he ﷺ looked at the women unveiled, he sat back on his heels and kissed. From Abu Usaid al-Saidi ~h.
+U: آپ ﷺ جب عورتوں کو بے پردہ دیکھتے تو ایڑیوں پر بیٹھتے اور بوسہ دیتے۔ ابو اسید ساعدی ~h سے روایت ہے۔
+N: The verb (ijtala) is used of a husband looking at his bride when she is unveiled for him, so his own wives are meant.
+#8939
+E: When he ﷺ swore his strongest oath, he said: “No, by Him in Whose Hand is the soul of Abu al-Qasim!” From Abu Said ~h.
+U: آپ ﷺ جب قسم میں زور دیتے تو فرماتے: “نہیں، اس ذات کی قسم جس کے ہاتھ میں ابو القاسم کی جان ہے!” ابو سعید ~h سے روایت ہے۔
+N: Abu al-Qasim is the Prophet ﷺ himself.
+#8940
+E: When fever took one of his family, he ﷺ ordered broth, and it was made; then he told them to sip from it. And he used to say: “It strengthens the heart of the grieving and clears (the pain) from the heart of the sick, as one of you women clears the dirt from her face with water.” From Aishah ~e.
+U: آپ ﷺ کے گھر والوں کو جب بخار آتا تو آپ حسا (پتلا دلیہ) بنانے کا حکم دیتے، وہ بنایا جاتا، پھر آپ انہیں حکم دیتے تو وہ اسے گھونٹ گھونٹ پیتے۔ اور آپ فرماتے تھے: “یہ غمگین کے دل کو مضبوط کرتا ہے اور بیمار کے دل سے (تکلیف) یوں ہٹاتا ہے جیسے تم میں سے کوئی عورت پانی سے اپنے چہرے کا میل ہٹاتی ہے۔” عائشہ ~e سے روایت ہے۔
+N: The broth (hasa) is a thin soup of flour, water and fat. This is not medical advice.
+#8941
+E: When he ﷺ lay down in his bed, he put his right hand under his right cheek. From Hafsah ~e.
+U: آپ ﷺ جب اپنے بستر پر لیٹتے تو اپنا دایاں ہاتھ اپنے دائیں رخسار کے نیچے رکھتے۔ حفصہ ~e سے روایت ہے۔
+#8942
+E: When he ﷺ lay down in his bed, he recited “Say: O disbelievers” until he finished it. From Ubadah ibn Akhdar.
+U: آپ ﷺ جب اپنے بستر پر لیٹتے تو ‘کہہ دو: اے کافرو’ پڑھتے یہاں تک کہ اسے ختم کر لیتے۔ عبادہ بن اخضر سے روایت ہے۔
+N: The surah is al-Kafirun (109).
+#8943
+E: When he ﷺ lay down in his bed at night, he said: “In the name of Allah I have laid down my side. O Allah, forgive me my sin, drive away my shaytan, release my pledge, make my scale heavy and place me in the highest assembly.” From Abu al-Azhar ~h.
+U: آپ ﷺ جب رات کو اپنے بستر پر لیٹتے تو فرماتے: “اللہ کے نام سے میں نے اپنا پہلو رکھا۔ اے اللہ! میرا گناہ بخش دے، میرے شیطان کو دھتکار دے، میری گروی چھڑا دے، میرا ترازو بھاری کر دے اور مجھے سب سے اونچی مجلس میں کر دے۔” ابو الازہر ~h سے روایت ہے۔
+N: “Release my pledge” is to be set free from what the soul is held for (see Quran 74:38). “The highest assembly” is that of the angels.
+#8944
+E: When he ﷺ lay down in his bed at night, he put his hand under his cheek and then said: “In Your name, O Allah, I live, and in Your name I die.” And when he woke up, he said: “Praise be to Allah, Who has given us life after He caused us to die, and to Him is the rising.” From al-Bara ~h, from Hudhaifah ~h and from Abu Dharr ~h.
+U: آپ ﷺ جب رات کو اپنے بستر پر لیٹتے تو اپنا ہاتھ اپنے رخسار کے نیچے رکھتے، پھر فرماتے: “اے اللہ! تیرے نام سے میں جیتا ہوں اور تیرے نام سے مرتا ہوں۔” اور جب جاگتے تو فرماتے: “سب تعریف اللہ کے لیے ہے جس نے ہمیں موت دینے کے بعد زندہ کیا، اور اسی کی طرف اٹھ کر جانا ہے۔” براء ~h سے، حذیفہ ~h سے اور ابو ذر ~h سے روایت ہے۔
+#8945
+E: When he ﷺ oiled himself, he poured (the oil) into his left palm, then began with his eyebrows, then his eyes, then his head. From Aishah ~e.
+U: آپ ﷺ جب تیل لگاتے تو اپنی بائیں ہتھیلی میں ڈالتے، پھر اپنی بھنووں سے شروع کرتے، پھر اپنی آنکھوں، پھر اپنے سر پر لگاتے۔ عائشہ ~e سے روایت ہے۔
+#8946
+E: When he ﷺ wanted to relieve himself, he went far off. From Bilal ibn al-Harith ~h and from Abd al-Rahman ibn Abi Furad ~h.
+U: آپ ﷺ جب قضائے حاجت کا ارادہ کرتے تو دور جاتے۔ بلال بن حارث ~h سے اور عبدالرحمن بن ابی فراد ~h سے روایت ہے۔
+N: The second name is printed “Ibn Abi Furad”; Ibn Abi Qurad, which differs by one dot, seems to be meant.
+#8947
+E: When he ﷺ wanted to relieve himself, he did not raise his garment until he was near the ground. From Anas ~h, from Ibn Umar ~t and from Jabir ~h.
+U: آپ ﷺ جب قضائے حاجت کا ارادہ کرتے تو اپنا کپڑا نہ اٹھاتے یہاں تک کہ زمین کے قریب ہو جاتے۔ انس ~h سے، ابن عمر ~t سے اور جابر ~h سے روایت ہے۔
+#8948
+E: When he ﷺ wanted (to do) something, he said: “O Allah, give me what is good and choose for me.” From Abu Bakr ~h.
+U: آپ ﷺ جب کسی کام کا ارادہ کرتے تو فرماتے: “اے اللہ! میرے لیے بھلائی کر اور میرے لیے چن دے۔” ابو بکر ~h سے روایت ہے۔
+#8949
+E: When he ﷺ wanted to touch one of his wives skin to skin while she was menstruating, he told her to put on a waist-cloth, then he touched her. From Maimunah ~e.
+U: آپ ﷺ جب اپنی بیویوں میں سے کسی سے حیض کی حالت میں جسم سے جسم لگانا چاہتے تو اسے ازار باندھنے کا حکم دیتے، پھر اس سے جسم لگاتے۔ میمونہ ~e سے روایت ہے۔
+N: The word is mubasharah, the touching of skin on skin; intercourse is not what the word means here, as the waist-cloth shows.
+#8950
+E: When he ﷺ wanted to urinate and came to hard ground, he took a stick and dug with it in the ground until he had loosened some of the soil, then he urinated in it. From Talhah ibn Abi Qattan, without naming a Companion (mursal).
+U: آپ ﷺ جب پیشاب کرنا چاہتے اور سخت زمین پر آتے تو ایک لکڑی لیتے اور اس سے زمین کو کریدتے یہاں تک کہ کچھ مٹی نرم کر لیتے، پھر اس میں پیشاب کرتے۔ طلحہ بن ابی قتان سے مرسل روایت ہے۔
+N: The narrator's name is given as printed; “ibn Abi Qanan” may be meant.
+#8951
+E: When he ﷺ wanted to honour a man with a gift, he gave him Zamzam water to drink. From Ibn Abbas ~t.
+U: آپ ﷺ جب کسی آدمی کو تحفہ دینا چاہتے تو اسے زمزم کا پانی پلاتے۔ ابن عباس ~t سے روایت ہے۔
+#8952
+E: When he ﷺ wanted to enter ihram, he scented himself with the best scent he could find. From Aishah ~e.
+U: آپ ﷺ جب احرام باندھنا چاہتے تو جو سب سے اچھی خوشبو پاتے وہ لگاتے۔ عائشہ ~e سے روایت ہے۔
+#8953
+E: When he ﷺ wanted to pray against someone or to pray for someone, he made the qunut after the bowing. From Abu Hurairah ~h.
+U: آپ ﷺ جب کسی کے خلاف دعا کرنا یا کسی کے لیے دعا کرنا چاہتے تو رکوع کے بعد قنوت پڑھتے۔ ابوہریرہ ~h سے روایت ہے۔
+N: Qunut: the supplication made standing in the prayer.
+#8954
+E: When he ﷺ wanted to sleep, he put his right hand under his cheek, then said: “O Allah, guard me from Your punishment on the day You raise Your servants,” three times. From Hafsah ~e.
+U: آپ ﷺ جب سونا چاہتے تو اپنا دایاں ہاتھ اپنے رخسار کے نیچے رکھتے، پھر تین بار فرماتے: “اے اللہ! مجھے اپنے عذاب سے بچا جس دن تو اپنے بندوں کو اٹھائے گا۔” حفصہ ~e سے روایت ہے۔
+#8955
+E: When he ﷺ wanted to give one of his women in marriage, he came to her from behind the curtain and said to her: “My dear daughter, so-and-so has asked to marry you. If you dislike him, say ‘No’, for no one is shy to say ‘No’; and if you wish it, then your silence is consent.” From Umar ~h.
+U: آپ ﷺ جب اپنی عورتوں میں سے کسی کا نکاح کرنا چاہتے تو پردے کے پیچھے سے اس کے پاس آتے اور اس سے فرماتے: “پیاری بیٹی! فلاں نے تمہارا رشتہ مانگا ہے۔ اگر تم اسے ناپسند کرو تو ‘نہیں’ کہہ دو، کیونکہ ‘نہیں’ کہنے سے کوئی نہیں شرماتا؛ اور اگر تم چاہو تو تمہاری خاموشی اقرار ہے۔” عمر ~h سے روایت ہے۔
+N: “His women” are the women of his family, not his wives. The print has “O prophetess” (nabiyyah), a misprint of dots for “my dear daughter” (bunayyah), which is translated here.
+#8956
+E: When he ﷺ wanted to bid the army farewell, he said: “I entrust to Allah your religion, your trust and the last of your deeds.” From Abdullah ibn Yazid al-Khatmi ~h.
+U: آپ ﷺ جب لشکر کو رخصت کرنا چاہتے تو فرماتے: “میں تمہارا دین، تمہاری امانت اور تمہارے آخری اعمال اللہ کے سپرد کرتا ہوں۔” عبداللہ بن یزید خطمی ~h سے روایت ہے۔
+#8957
+E: When he ﷺ wanted to make itikaf, he prayed the dawn prayer, then entered his place of itikaf. From Aishah ~e.
+U: آپ ﷺ جب اعتکاف کرنا چاہتے تو فجر کی نماز پڑھتے، پھر اپنی اعتکاف کی جگہ میں داخل ہوتے۔ عائشہ ~e سے روایت ہے۔
+N: Itikaf: staying in the mosque for worship.
+#8958
+E: When he ﷺ wanted to sleep while he was junub, he did wudu as he did for the prayer; and when he wanted to eat or drink while he was junub, he washed his hands, then ate and drank. From Aishah ~e.
+U: آپ ﷺ جب جنابت کی حالت میں سونا چاہتے تو نماز والا وضو کرتے؛ اور جب جنابت کی حالت میں کھانا یا پینا چاہتے تو اپنے دونوں ہاتھ دھوتے، پھر کھاتے اور پیتے۔ عائشہ ~e سے روایت ہے۔
+N: Junub: in need of the full bath after marital relations.
+#8959
+E: When he ﷺ wanted to sleep while he was junub, he washed his private part and did wudu as for the prayer. From Aishah ~e.
+U: آپ ﷺ جب جنابت کی حالت میں سونا چاہتے تو اپنی شرم گاہ دھوتے اور نماز کے لیے (جیسا) وضو کرتے۔ عائشہ ~e سے روایت ہے۔
+N: Junub: see the note at 8958.
+#8960
+E: When he ﷺ wanted to travel, he drew lots between his wives, and whichever of them had her lot come out, he took her out with him. From Aishah ~e.
+U: آپ ﷺ جب سفر کا ارادہ کرتے تو اپنی بیویوں کے درمیان قرعہ ڈالتے، پھر ان میں سے جس کا قرعہ نکلتا اسے اپنے ساتھ لے جاتے۔ عائشہ ~e سے روایت ہے۔
+#8961
+E: When he ﷺ wanted to travel, he said: “O Allah, by You I attack, by You I move, and by You I travel.” From Ali ~h.
+U: آپ ﷺ جب سفر کا ارادہ کرتے تو فرماتے: “اے اللہ! تیری ہی مدد سے میں حملہ کرتا ہوں، تیری ہی مدد سے حرکت کرتا ہوں اور تیری ہی مدد سے چلتا ہوں۔” علی ~h سے روایت ہے۔
+#8962
+E: When he ﷺ meant to go on an expedition, he hinted at another one. From Kab ibn Malik ~h.
+U: آپ ﷺ جب کسی غزوے کا ارادہ کرتے تو کسی اور (جگہ) کا اشارہ دے کر اسے چھپاتے۔ کعب بن مالک ~h سے روایت ہے۔
+#8963
+E: When he ﷺ wanted something from (a wife who was) menstruating, he put a cloth over her private part. From one of the Mothers of the Believers ~e.
+U: آپ ﷺ جب حیض والی (بیوی) سے کچھ چاہتے تو اس کی شرم گاہ پر کپڑا ڈال دیتے۔ امہات المومنین میں سے کسی ایک ~e سے روایت ہے۔
+#8964
+E: When he ﷺ got a new garment, he named it by its name, a shirt or a turban or an upper garment, then said: “O Allah, praise is Yours; You have clothed me with it. I ask You for its good and the good of what it was made for, and I seek refuge in You from its evil and the evil of what it was made for.” From Abu Said ~h.
+U: آپ ﷺ جب نیا کپڑا پہنتے تو اس کا نام لیتے، قمیص یا عمامہ یا چادر، پھر فرماتے: “اے اللہ! تیرے ہی لیے تعریف ہے، تو نے مجھے یہ پہنایا۔ میں تجھ سے اس کی بھلائی اور اس چیز کی بھلائی مانگتا ہوں جس کے لیے یہ بنایا گیا، اور اس کی برائی اور اس چیز کی برائی سے تیری پناہ مانگتا ہوں جس کے لیے یہ بنایا گیا۔” ابو سعید ~h سے روایت ہے۔
+#8965
+E: When he ﷺ got a new garment, he wore it on Friday. From Anas ~h.
+U: آپ ﷺ جب نیا کپڑا بنواتے تو اسے جمعہ کے دن پہنتے۔ انس ~h سے روایت ہے۔
+#8966
+E: When he ﷺ found the news slow in coming, he quoted the line of Tarafah: “And one whom you gave no provisions will bring you the news.” From Aishah ~e.
+U: آپ ﷺ جب خبر آنے میں دیر محسوس کرتے تو طرفہ کا مصرع پڑھتے: “اور تمہارے پاس خبریں وہ لائے گا جسے تم نے زاد راہ نہیں دیا۔” عائشہ ~e سے روایت ہے۔
+N: Tarafah was a poet of the time before Islam.
+#8967
+E: When he ﷺ prayed for rain, he said: “O Allah, give water to Your servants and Your animals, spread Your mercy, and give life to Your dead land.” From Ibn Amr ~t.
+U: آپ ﷺ جب بارش کی دعا کرتے تو فرماتے: “اے اللہ! اپنے بندوں اور اپنے جانوروں کو پانی پلا، اپنی رحمت پھیلا اور اپنے مردہ شہر کو زندہ کر۔” ابن عمرو ~t سے روایت ہے۔
+#8968
+E: When he ﷺ prayed for rain, he said: “O Allah, send down in our land its blessing, its beauty and its rest, and provide for us, for You are the best of providers.” From Samurah ~h.
+U: آپ ﷺ جب بارش کی دعا کرتے تو فرماتے: “اے اللہ! ہماری زمین میں اس کی برکت، اس کی زینت اور اس کا سکون اتار، اور ہمیں رزق دے، اور تو سب سے بہتر رزق دینے والا ہے۔” سمرہ ~h سے روایت ہے۔
+#8969
+E: When he ﷺ opened the prayer, he said: “Glory be to You, O Allah, and with Your praise; blessed is Your name, exalted is Your majesty, and there is no god other than You.” From Aishah ~e, from Abu Said ~h, from Ibn Masud ~h and from Wathilah ~h.
+U: آپ ﷺ جب نماز شروع کرتے تو فرماتے: “اے اللہ! تو پاک ہے اور تیری ہی تعریف ہے، تیرا نام برکت والا ہے، تیری بزرگی بلند ہے، اور تیرے سوا کوئی معبود نہیں۔” عائشہ ~e سے، ابو سعید ~h سے، ابن مسعود ~h سے اور واثلہ ~h سے روایت ہے۔
+#8970
+E: When he ﷺ touched the Corner, he kissed it and put his right cheek on it. From Ibn Abbas ~t.
+U: آپ ﷺ جب رکن کا استلام کرتے تو اسے بوسہ دیتے اور اپنا دایاں رخسار اس پر رکھتے۔ ابن عباس ~t سے روایت ہے۔
+N: “The Corner” (al-rukn) is a corner of the Kabah; the text does not say which.
+#8971
+E: When he ﷺ had cleaned his teeth, he gave the tooth-stick to the eldest; and when he had drunk, he gave to the one on his right. From Abdullah ibn Kab.
+U: آپ ﷺ جب مسواک کر لیتے تو مسواک سب سے بڑے کو دیتے؛ اور جب پی لیتے تو اسے دیتے جو آپ کے دائیں ہوتا۔ عبداللہ بن کعب سے روایت ہے۔
+#8972
+E: When the cold was severe, he ﷺ prayed early; and when the heat was severe, he waited with the prayer until it was cooler. From Anas ~h.
+U: جب سردی سخت ہوتی تو آپ ﷺ نماز جلدی پڑھتے؛ اور جب گرمی سخت ہوتی تو نماز ٹھنڈے وقت میں پڑھتے۔ انس ~h سے روایت ہے۔
+#8973
+E: When the north wind blew hard, he ﷺ said: “O Allah, I seek refuge in You from the evil of what You have sent in it.” From Uthman ibn Abi al-As ~h.
+U: جب شمالی ہوا تیز چلتی تو آپ ﷺ فرماتے: “اے اللہ! میں اس چیز کی برائی سے تیری پناہ مانگتا ہوں جو تو نے اس میں بھیجی۔” عثمان بن ابی العاص ~h سے روایت ہے۔
+#8974
+E: When the wind blew hard, he ﷺ said: “O Allah, (make it) laden, not barren.” From Salamah ibn al-Akwa ~h.
+U: جب ہوا تیز چلتی تو آپ ﷺ فرماتے: “اے اللہ! (اسے) بار آور (بنا)، بانجھ نہیں۔” سلمہ بن اکوع ~h سے روایت ہے۔
+N: “Laden” is a wind that carries water; “barren” is one that brings no good.
+#8975
+E: When someone complained of his head, he ﷺ said: “Go and have yourself cupped.” And when he complained of his leg, he said: “Go and dye it with henna.” From Salma ~e, the wife of Abu Rafi ~h.
+U: جب کوئی اپنے سر کی تکلیف بتاتا تو آپ ﷺ فرماتے: “جاؤ، پچھنے لگواؤ۔” اور جب اپنے پاؤں کی تکلیف بتاتا تو فرماتے: “جاؤ، اس پر مہندی لگاؤ۔” سلمیٰ ~e سے روایت ہے، جو ابو رافع ~h کی بیوی ہیں۔
+N: This is not medical advice.
+#8976
+E: When he ﷺ was ill, he put a handful of black seed in his mouth and drank water and honey on it. From Anas ~h.
+U: آپ ﷺ جب بیمار ہوتے تو ایک مٹھی کلونجی پھانک لیتے اور اس پر پانی اور شہد پیتے۔ انس ~h سے روایت ہے۔
+N: This is not medical advice.
+#8977
+E: When he ﷺ was ill, Jibril, peace be upon him, recited over him and said: “In the name of Allah, may He cure you; from every disease may He heal you; and from the evil of an envier when he envies, and the evil of everyone with an (evil) eye.” From Aishah ~e.
+U: آپ ﷺ جب بیمار ہوتے تو جبریل علیہ السلام آپ پر دم کرتے اور کہتے: “اللہ کے نام سے، وہ آپ کو ٹھیک کرے؛ ہر بیماری سے آپ کو شفا دے؛ اور حسد کرنے والے کی برائی سے جب وہ حسد کرے، اور ہر (بری) آنکھ والے کی برائی سے۔” عائشہ ~e سے روایت ہے۔
+#8978
+E: When he ﷺ was ill, he blew on himself with the surahs of refuge and wiped himself with his hand. From Aishah ~e.
+U: آپ ﷺ جب بیمار ہوتے تو پناہ مانگنے والی سورتیں پڑھ کر اپنے آپ پر پھونکتے اور اپنا ہاتھ اپنے (جسم) پر پھیرتے۔ عائشہ ~e سے روایت ہے۔
+N: The surahs of refuge (al-muawwidhat) are the last ones of the Quran, 113 and 114 (and 112 with them).
+#8979
+E: When he ﷺ feared that he would forget something needed, he tied a thread on his little finger or on his ring. From Ibn Umar ~t.
+U: آپ ﷺ کو جب کسی ضرورت کے بھول جانے کا ڈر ہوتا تو اپنی چھنگلی میں یا اپنی انگوٹھی میں دھاگا باندھ لیتے۔ ابن عمر ~t سے روایت ہے۔
+#8980
+E: When hardship struck him ﷺ and he supplicated, he raised his hands until the whiteness of his armpits was seen. From al-Bara ~h.
+U: آپ ﷺ پر جب کوئی سختی آتی اور آپ دعا کرتے تو اپنے دونوں ہاتھ اٹھاتے یہاں تک کہ آپ کی بغلوں کی سفیدی نظر آتی۔ براء ~h سے روایت ہے۔
+#8981
+E: When he ﷺ or one of his Companions had sore eyes, he supplicated with these words: “O Allah, give me enjoyment of my sight and make it the inheritor of me; show me my revenge in the enemy, and help me against the one who wrongs me.” From Anas ~h.
+U: آپ ﷺ کو یا آپ کے صحابہ میں سے کسی کو جب آنکھوں کی تکلیف ہوتی تو ان کلمات سے دعا کرتے: “اے اللہ! مجھے میری نگاہ سے فائدہ دے اور اسے میرا وارث بنا، دشمن میں مجھے میرا بدلہ دکھا، اور جو مجھ پر ظلم کرے اس کے خلاف میری مدد کر۔” انس ~h سے روایت ہے۔
+N: “Make it the inheritor of me” asks that the sight last as long as life. This is not medical advice.
+#8982
+E: When sorrow or distress struck him ﷺ, he said: “The Lord is enough for me against the servants; the Creator is enough for me against the created; the Provider is enough for me against those provided for. He Who is enough for me is enough for me. Allah is enough for me, and the best One to rely on. Allah is enough for me; there is no god but He; on Him I rely, and He is the Lord of the mighty Throne.” By way of al-Khalil ibn Murrah, from the jurist of the people of Jordan (al-Urdunn), as something that had reached him.
+U: آپ ﷺ کو جب کوئی غم یا پریشانی پہنچتی تو فرماتے: “بندوں کے مقابلے میں مجھے رب کافی ہے؛ مخلوق کے مقابلے میں مجھے خالق کافی ہے؛ رزق پانے والوں کے مقابلے میں مجھے رزق دینے والا کافی ہے۔ مجھے وہ کافی ہے جو میرے لیے کافی ہے۔ مجھے اللہ کافی ہے اور وہ بہترین کارساز ہے۔ مجھے اللہ کافی ہے، اس کے سوا کوئی معبود نہیں، اسی پر میں نے بھروسا کیا اور وہ عظیم عرش کا رب ہے۔” خلیل بن مرہ کے طریق سے، اہل اردن کے فقیہ سے روایت ہے، کہ انہیں یہ بات پہنچی۔
+N: The jurist is not named here, and no Companion is named.
+#8983
+E: In the morning and in the evening he ﷺ said: “We have come to the morning on the natural religion of Islam, the word of sincerity, the religion of our Prophet Muhammad and the way of our father Ibrahim, upright, a Muslim; and he was not of those who associate others with Allah.” From Abd al-Rahman ibn Abi Abza ~h.
+U: آپ ﷺ جب صبح کرتے اور جب شام کرتے تو فرماتے: “ہم نے صبح کی اسلام کی فطرت پر، اخلاص کے کلمے پر، ہمارے نبی محمد کے دین پر اور ہمارے باپ ابراہیم کی ملت پر، جو یکسو مسلمان تھے، اور وہ مشرکوں میں سے نہ تھے۔” عبدالرحمن بن ابی ابزیٰ ~h سے روایت ہے۔
+N: The narrator is printed “Ibn Abi Abza”; Ibn Abza seems to be meant.
+#8984
+E: In the morning and in the evening he ﷺ supplicated with these words: “O Allah, I ask You for sudden good and I seek refuge in You from sudden evil; for the servant does not know what will come upon him suddenly when he comes to the morning and when he comes to the evening.” From Anas ~h.
+U: آپ ﷺ جب صبح کرتے اور جب شام کرتے تو یہ دعائیں مانگتے: “اے اللہ! میں تجھ سے اچانک آنے والی بھلائی مانگتا ہوں اور اچانک آنے والی برائی سے تیری پناہ مانگتا ہوں؛ کیونکہ بندہ نہیں جانتا کہ جب وہ صبح کرے اور جب شام کرے تو اچانک اس پر کیا آ جائے۔” انس ~h سے روایت ہے۔
+#8985
+E: When he ﷺ applied the lime paste, he saw to his pubic area and his private part with his own hand. From Ibrahim and from Habib ibn Abi Thabit, without naming a Companion (mursal).
+U: آپ ﷺ جب نورہ (بال صاف کرنے کا چونا) لگاتے تو اپنے زیر ناف اور اپنی شرم گاہ پر خود اپنے ہاتھ سے لگاتے۔ ابراہیم سے اور حبیب بن ابی ثابت سے مرسل روایت ہے۔
+N: The lime paste (nurah) is used to remove hair.
+#8986
+E: When he ﷺ applied (the hair-removing paste), he began with his private area and coated it with the lime paste, and his family (coated) the rest of his body. From Umm Salamah ~e.
+U: آپ ﷺ جب (بال صاف کرنے کا لیپ) لگاتے تو اپنے ستر سے شروع کرتے اور اس پر نورہ (خود) لگاتے، اور آپ کے باقی جسم پر آپ کے گھر والے لگاتے۔ ام سلمہ ~e سے روایت ہے۔
+#8987
+E: When he ﷺ learned that one of the people of his house had told a lie, he kept turning away from him until he showed repentance. From Aishah ~e.
+U: آپ ﷺ کو جب معلوم ہوتا کہ آپ کے گھر والوں میں سے کسی نے کوئی جھوٹ بولا ہے تو آپ اس سے منہ پھیرے رہتے یہاں تک کہ وہ توبہ کر لیتا۔ عائشہ ~e سے روایت ہے۔
+#8988
+E: When he ﷺ put on a turban, he let his turban hang down between his shoulders. From Ibn Umar ~t.
+U: آپ ﷺ جب عمامہ باندھتے تو اپنا عمامہ اپنے دونوں کندھوں کے درمیان لٹکاتے۔ ابن عمر ~t سے روایت ہے۔
+#8989
+E: When he ﷺ was sorrowful, he took his beard in his hand and looked at it. From Abu Hurairah ~h.
+U: آپ ﷺ جب غمگین ہوتے تو اپنی داڑھی اپنے ہاتھ میں لے کر اس میں دیکھتے۔ ابوہریرہ ~h سے روایت ہے۔
+#8990
+E: When he ﷺ broke the fast with some people, he said: “May those who fast break their fast with you, may the righteous eat your food, and may the angels come down to you.” From Anas ~h.
+U: آپ ﷺ جب کسی قوم کے پاس افطار کرتے تو فرماتے: “تمہارے پاس روزہ دار افطار کریں، نیک لوگ تمہارا کھانا کھائیں، اور فرشتے تم پر اتریں۔” انس ~h سے روایت ہے۔
+#8991
+E: When he ﷺ broke the fast with some people, he said: “May those who fast break their fast with you, and may the angels send blessings on you.” From Ibn az-Zubayr ~t.
+U: آپ ﷺ جب کسی قوم کے پاس افطار کرتے تو فرماتے: “تمہارے پاس روزہ دار افطار کریں، اور فرشتے تم پر رحمت کی دعا بھیجیں۔” ابن زبیر ~t سے روایت ہے۔
+#8992
+E: When he ﷺ broke the fast, he said: “Praise be to Allah, Who helped me so that I fasted, and provided for me so that I broke the fast.” From Muadh ~h.
+U: آپ ﷺ جب افطار کرتے تو فرماتے: “سب تعریف اللہ کے لیے ہے جس نے میری مدد کی تو میں نے روزہ رکھا، اور مجھے رزق دیا تو میں نے افطار کیا۔” معاذ ~h سے روایت ہے۔
+#8993
+E: When he ﷺ broke the fast, he said: “O Allah, for You I have fasted, and with Your provision I have broken the fast.” From Muadh ibn Zuhrah, without naming a Companion (mursal).
+U: آپ ﷺ جب افطار کرتے تو فرماتے: “اے اللہ! میں نے تیرے ہی لیے روزہ رکھا اور تیرے ہی رزق پر افطار کیا۔” معاذ بن زہرہ سے مرسل روایت ہے۔
+#8994
+E: When he ﷺ broke the fast, he said: “O Allah, for You I have fasted, and with Your provision I have broken the fast; so accept it from me. You are the All-Hearing, the All-Knowing.” From Ibn Abbas ~t.
+U: آپ ﷺ جب افطار کرتے تو فرماتے: “اے اللہ! میں نے تیرے ہی لیے روزہ رکھا اور تیرے ہی رزق پر افطار کیا، تو مجھ سے قبول کر لے؛ بے شک تو ہی سننے والا، جاننے والا ہے۔” ابن عباس ~t سے روایت ہے۔
+#8995
+E: When he ﷺ broke the fast, he said: “The thirst has gone, the veins are moist, and the reward is confirmed, if Allah wills.” From Ibn Umar ~t.
+U: آپ ﷺ جب افطار کرتے تو فرماتے: “پیاس چلی گئی، رگیں تر ہو گئیں اور اجر ثابت ہو گیا، اگر اللہ نے چاہا۔” ابن عمر ~t سے روایت ہے۔
+#8996
+E: When he ﷺ applied kohl, he applied it an odd number of times; and when he cleaned himself with stones, he did it an odd number of times. From Uqbah ibn Amir ~h.
+U: آپ ﷺ جب سرمہ لگاتے تو طاق بار لگاتے؛ اور جب (استنجے کے لیے) پتھر استعمال کرتے تو طاق استعمال کرتے۔ عقبہ بن عامر ~h سے روایت ہے۔
+#8997
+E: When he ﷺ ate or drank, he said: “Praise be to Allah, Who gave food and drink, made it easy to swallow, and made a way out for it.” From Abu Ayyub ~h.
+U: آپ ﷺ جب کھاتے یا پیتے تو فرماتے: “سب تعریف اللہ کے لیے ہے جس نے کھلایا اور پلایا، اسے حلق سے آسانی سے اتارا اور اس کے نکلنے کا راستہ بنایا۔” ابو ایوب ~h سے روایت ہے۔
+#8998
+E: When he ﷺ ate food, he licked his three fingers. From Anas ~h.
+U: آپ ﷺ جب کھانا کھاتے تو اپنی تینوں انگلیاں چاٹتے۔ انس ~h سے روایت ہے۔
+#8999
+E: When he ﷺ ate, his fingers did not go beyond what was in front of him. From Jafar ibn Abi al-Hakam, without naming a Companion (mursal); Abu Nuaim gave it from him, from al-Hakam ibn Rafi ibn Sayyar; and it is from al-Hakam ibn Amr al-Ghifari ~h.
+U: آپ ﷺ جب کھاتے تو آپ کی انگلیاں آپ کے سامنے (کی جگہ) سے آگے نہ بڑھتیں۔ جعفر بن ابی الحکم سے مرسل روایت ہے؛ ابو نعیم نے اسے ان سے، حکم بن رافع بن سیار سے روایت کیا؛ اور حکم بن عمرو غفاری ~h سے بھی روایت ہے۔
+#9000
+E: When the two circumcised parts had met, he ﷺ took the full bath. From Aishah ~e.
+U: جب دونوں ختنے کی جگہیں مل جاتیں تو آپ ﷺ غسل کرتے۔ عائشہ ~e سے روایت ہے۔
+N: It is about marital intercourse.
+#9001
+E: When he ﷺ gave his lineage, he did not go beyond Maadd ibn Adnan ibn Udad in his lineage; then he stopped and said: “The genealogists have lied. Allah Most High said: ‘and many generations between that.’” From Ibn Abbas ~t.
+U: آپ ﷺ جب اپنا نسب بیان کرتے تو اپنے نسب میں معد بن عدنان بن ادد سے آگے نہ بڑھتے؛ پھر رک جاتے اور فرماتے: “نسب بیان کرنے والوں نے جھوٹ کہا۔ اللہ تعالیٰ نے فرمایا: ‘اور ان کے درمیان بہت سی نسلیں’۔” ابن عباس ~t سے روایت ہے۔
+N: The verse is 25:38.
+#9002
+E: When the revelation was sent down to him ﷺ, a sound like the humming of bees was heard by his face. From Umar ~h.
+U: آپ ﷺ پر جب وحی اتاری جاتی تو آپ کے چہرے کے پاس شہد کی مکھیوں کی بھنبھناہٹ جیسی آواز سنی جاتی۔ عمر ~h سے روایت ہے۔
+#9003
+E: When the revelation was sent down to him ﷺ, he was distressed by it and his face lost its colour. From Ubadah ibn al-Samit ~h.
+U: آپ ﷺ پر جب وحی اتاری جاتی تو آپ اس سے تکلیف میں ہو جاتے اور آپ کے چہرے کا رنگ بدل جاتا۔ عبادہ بن صامت ~h سے روایت ہے۔
+#9004
+E: When the revelation was sent down to him ﷺ, he bowed his head and his Companions bowed their heads; and when it left him, he raised his head. From Ubadah ibn al-Samit ~h.
+U: آپ ﷺ پر جب وحی اتاری جاتی تو آپ اپنا سر جھکا لیتے اور آپ کے صحابہ اپنے سر جھکا لیتے؛ پھر جب وہ آپ سے ہٹ جاتی تو آپ اپنا سر اٹھا لیتے۔ عبادہ بن صامت ~h سے روایت ہے۔
+#9005
+E: When he ﷺ finished (the prayer), he turned round. From Yazid ibn al-Aswad ~h.
+U: آپ ﷺ جب (نماز سے) فارغ ہوتے تو رخ پھیر لیتے۔ یزید بن اسود ~h سے روایت ہے۔
+#9006
+E: When he ﷺ finished his prayer, he asked forgiveness three times, then said: “O Allah, You are Peace and from You is peace; blessed are You, O Possessor of majesty and honour.” From Thawban ~h.
+U: آپ ﷺ جب اپنی نماز سے فارغ ہوتے تو تین بار استغفار کرتے، پھر فرماتے: “اے اللہ! تو سلام ہے اور تجھی سے سلامتی ہے؛ تو برکت والا ہے، اے جلال اور عزت والے!” ثوبان ~h سے روایت ہے۔
+#9007
+E: When the sun or the moon was eclipsed, he ﷺ prayed until it became clear. From al-Numan ibn Bashir ~h.
+U: جب سورج یا چاند کو گرہن لگتا تو آپ ﷺ نماز پڑھتے یہاں تک کہ وہ روشن ہو جاتا۔ نعمان بن بشیر ~h سے روایت ہے۔
+#9008
+E: When he ﷺ went to his bed, he said: “Praise be to Allah, Who gave us food and drink, sufficed us and gave us shelter; for how many there are who have no one to suffice them and no one to shelter them!” From Anas ~h.
+U: آپ ﷺ جب اپنے بستر پر آتے تو فرماتے: “سب تعریف اللہ کے لیے ہے جس نے ہمیں کھلایا، ہمیں پلایا، ہماری کفایت کی اور ہمیں ٹھکانا دیا؛ کتنے ہی لوگ ہیں جن کی نہ کوئی کفایت کرنے والا ہے اور نہ انہیں ٹھکانا دینے والا۔” انس ~h سے روایت ہے۔
+#9009
+E: When revelation was given to him ﷺ, he was overpowered by it for a while, like the state of a drunken man. From Ikrimah, without naming a Companion (mursal).
+U: آپ ﷺ پر جب وحی کی جاتی تو آپ پر اس سے کچھ دیر نڈھالی طاری ہو جاتی، جیسے نشے والے کی حالت ہوتی ہے۔ عکرمہ سے مرسل روایت ہے۔
+N: It compares only the outward heaviness of the body under the revelation. See the grading.
+#9010
+E: When he ﷺ was worried, he touched his beard a great deal. From Aishah ~e and from Abu Hurairah ~h. When a matter worried him ﷺ, he raised his head to the sky and said: “Glory be to Allah, the Mighty.” And when he strove hard in supplication, he said: “O Living One, O Sustainer!” From Abu Hurairah ~h.
+U: آپ ﷺ جب فکر مند ہوتے تو اپنی داڑھی کو بہت چھوتے۔ عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔ آپ ﷺ کو جب کوئی معاملہ فکر مند کرتا تو اپنا سر آسمان کی طرف اٹھاتے اور فرماتے: “پاک ہے اللہ جو عظمت والا ہے۔” اور جب دعا میں خوب کوشش کرتے تو فرماتے: “اے زندہ، اے قائم رکھنے والے!” ابوہریرہ ~h سے روایت ہے۔
+N: The second saying is a hadith of its own, printed inside the source line of the first.
+#9011
+E: When people gave him ﷺ the pledge, he prompted them (to say): “In what I am able.” From Anas ~h.
+U: جب لوگ آپ ﷺ سے بیعت کرتے تو آپ انہیں (یہ کہنے کی) تلقین کرتے: “جتنی میری طاقت ہے۔” انس ~h سے روایت ہے۔
+#9012
+E: When he ﷺ sent one of his Companions on some matter of his, he said: “Give good news and do not drive people away; make things easy and do not make them hard.” From Abu Musa ~h.
+U: آپ ﷺ جب اپنے صحابہ میں سے کسی کو اپنے کسی کام پر بھیجتے تو فرماتے: “خوش خبری دو اور متنفر نہ کرو، آسانی کرو اور مشکل نہ بناؤ۔” ابو موسیٰ ~h سے روایت ہے۔
+#9013
+E: When he ﷺ sent a commander, he said: “Make the sermon short and the talk little, for some talk is magic.” From Abu Umamah ~h.
+U: آپ ﷺ جب کوئی امیر بھیجتے تو فرماتے: “خطبہ مختصر کرو اور بات کم کرو، کیونکہ کچھ باتیں جادو ہوتی ہیں۔” ابو امامہ ~h سے روایت ہے۔
+#9014
+E: When he ﷺ sent a small troop or an army, he sent them at the beginning of the day. From Sakhr ~h.
+U: آپ ﷺ جب کوئی دستہ یا لشکر بھیجتے تو انہیں دن کے شروع میں بھیجتے۔ صخر ~h سے روایت ہے۔
+#9015
+E: When something reached him ﷺ about a man, he did not say, “What is the matter with so-and-so that he says …?” but he said, “What is the matter with some people that they say such and such?” From Aishah ~e.
+U: آپ ﷺ کو جب کسی آدمی کے بارے میں کوئی بات پہنچتی تو یہ نہ فرماتے: “فلاں کو کیا ہوا کہ وہ کہتا ہے؟” بلکہ فرماتے: “کچھ لوگوں کو کیا ہوا کہ وہ ایسا ایسا کہتے ہیں؟” عائشہ ~e سے روایت ہے۔
+#9016
+E: When he ﷺ turned over (in bed) at night, he said: “There is no god but Allah, the One, the Subduer, Lord of the heavens and the earth and what is between them, the Mighty, the Ever-Forgiving.” From Aishah ~e.
+U: آپ ﷺ جب رات کو کروٹ بدلتے تو فرماتے: “اللہ کے سوا کوئی معبود نہیں، جو ایک ہے، سب پر غالب ہے، آسمانوں اور زمین اور جو کچھ ان کے درمیان ہے سب کا رب ہے، زبردست ہے، بہت بخشنے والا ہے۔” عائشہ ~e سے روایت ہے۔
+#9017
+E: When he ﷺ woke up at night, he said: “Lord, forgive, have mercy, and guide to the straightest way.” From Umm Salamah ~e.
+U: آپ ﷺ جب رات کو جاگ جاتے تو فرماتے: “اے رب! بخش دے، رحم کر اور سب سے سیدھے راستے کی ہدایت دے۔” ام سلمہ ~e سے روایت ہے۔
+#9018
+E: When he ﷺ had eaten the midday meal, he did not eat the evening meal; and when he had eaten the evening meal, he did not eat the midday meal. From Abu Said ~h.
+U: آپ ﷺ جب دن کا کھانا کھاتے تو رات کا کھانا نہ کھاتے؛ اور جب رات کا کھانا کھاتے تو دن کا کھانا نہ کھاتے۔ ابو سعید ~h سے روایت ہے۔
+#9019
+E: When he ﷺ spoke a word, he repeated it three times so that it was understood from him; and when he came to some people and greeted them with peace, he greeted them three times. From Anas ~h.
+U: آپ ﷺ جب کوئی بات کہتے تو اسے تین بار دہراتے تاکہ وہ آپ سے سمجھ لی جائے؛ اور جب کسی قوم کے پاس آتے اور انہیں سلام کرتے تو تین بار سلام کرتے۔ انس ~h سے روایت ہے۔
+#9020
+E: When he ﷺ prayed in the night (tahajjud), he gave the salam after every two rakahs. From Abu Ayyub ~h.
+U: آپ ﷺ جب تہجد پڑھتے تو ہر دو رکعتوں کے درمیان سلام پھیرتے۔ ابو ایوب ~h سے روایت ہے۔
+#9021
+E: When he ﷺ did wudu, he took a handful of water, brought it in under his chin and ran it through his beard with his fingers, and said: “So has my Lord commanded me.” From Anas ~h.
+U: آپ ﷺ جب وضو کرتے تو ایک چلو پانی لیتے، اسے اپنی ٹھوڑی کے نیچے داخل کرتے اور اس سے اپنی داڑھی کا خلال کرتے، اور فرماتے: “میرے رب نے مجھے ایسا ہی حکم دیا ہے۔” انس ~h سے روایت ہے۔
