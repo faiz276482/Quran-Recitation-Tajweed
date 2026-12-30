@@ -5,9 +5,9 @@ Work on branch `hadith-adab-mufrad` (PR #57). Never push to `main`; the owner me
 
 ## Where it stands (2026-12-30)
 
-- First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, being checked a second time (section 2).
+- First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, and checked a second time (section 2).
 - `origin/main` (PR #58, 15.4.0) is merged into this branch; this PR's release note is **15.5.0**, above it.
-- Section 2 is **started** (owner, 2026-12-30): `second-pass.md` says which batch is next. Then 3 and 4, not started.
+- Section 2 is **done** (2026-12-30). Next: 3, then 4, not started.
 - If main gets another release before this PR is merged: merge `origin/main` in again and give this PR the next free version.
 
 ## 1. First pass (done), and how to correct an entry
@@ -18,9 +18,10 @@ Change the entry in its `NNN.txt` (`grep -l '^#4567$' review/mundhiri-tr/*.txt` 
 Rules: translate from this Arabic only; no Arabic of a hadith or verse typed by hand; no text, note or translation of al-Albānī's
 books (only his number, short grade and link are kept); printed verse numbers are often reversed, give the right one and say so in `N:`.
 
-## 2. Second pass (started 2026-12-30)
+## 2. Second pass (done 2026-12-30)
 
-Read every entry again against the Arabic; log in `second-pass.md`, which also names the scripts (`show.py`, `fix.py`, `check.py`) and the next batch.
+Every entry was read again against the Arabic by AI; what was changed, and the points for a scholar, are in `second-pass.md`, which also names the scripts (`show.py`, `fix.py`, `check.py`).
+The rule on literal Urdu came while batch 006 was being read, so the Urdu of 1-259 was read without it: one more look at those would do no harm.
 
 ## 3. Smart search
 

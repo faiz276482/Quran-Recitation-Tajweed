@@ -109,8 +109,12 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 101 | 5478-5506 | 5482, 5495.2, 5498 (left-out words), 5486, 5489, 5506 (Urdu; “the one born blind”), 5495 (“holding review among the creation”), 5501 (“upon my soul”; note), 5503 (“These prophets”; Urdu) |
 | 102 | 5507-5538 | 5507, 5525 (Urdu), 5510 (“foreleg”; “neither endure nor bear”; “three lies”, literal, with the note on the scholars' explanation; Urdu), 5518 (“Listen!” missing), 5520 (“long” is not in the Arabic), 5533 (left-out words), 5534 (“plants”; Urdu); notes: 5508, 5513 |
 | 103 | 5539-5605 | 5539, 5574, 5588, 5589, 5598 (Urdu), 5554 (“Listen!” missing; “a tree”), 5562 (“vertebrae”), 5575 (“al-miqma”), 5578 (“butcher's block”; note), 5604 (left-out words; note); note: 5564 |
+| 104 | 5606-5644 | 5612 (“confirm”, “refute”), 5615, 5621.2, 5631, 5635 (Urdu), 5640, 5643 (brackets) |
+| 105 | 5645-5703 | 5650 (“sheikh”), 5653, 5657, 5685-5687 (Urdu), 5654 (“Listen!” missing; “fair”; note), 5688 (brackets), 5703 (“mattresses”); note: 5661 |
+| 106 | 5704-5738 | 5704 (“mattresses”), 5710 (“made it clear”), 5711, 5712, 5732, 5737 (Urdu), 5714 (literal wording), 5720 (“Listen!” missing), 5734 (“whitish camels”; note) |
+| 107 | 5739-5766 | 5741 (“made due to you”; the angels shook hands), 5745 (“Gardens”), 5746 (Urdu), 5748 (a left-out sentence; note) |
 
-**Not read yet: batches 104-107.**
+**All 107 batches (5,772 entries) are read (2026-12-30).**
 
 The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
@@ -180,3 +184,4 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 5460, 5286: a name of Allah is “the Judge” in English and “the Requiter” in Urdu; which one?
 - 5510: “three lies” of Ibrahim, peace be upon him, is literal, and the note gives the scholars' explanation; is this wording acceptable? 5501: what does “everything fell upon my soul” mean?
 - 5495: “holding review among the creation”? 5513: “what is Rabiah beside Mudar?”, or “is not Rabiah of Mudar?” 5564: “He will fill it”, or “it will be filled”? 5604: “boils with the qumqum”?
+- 5654: “has no equal”, for a word that is printed “has no barrier”? 5734: the color of the camels. 5714: is the literal wording fitting? 5748: two unclear words (“clouds” of musk, “gives way”).
