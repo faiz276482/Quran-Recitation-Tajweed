@@ -97,8 +97,14 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 089 | 4894-4952 | 4905, 4916 (Urdu), 4920 (“after you have turned aside”, as printed; note), 4943 (“Listen!” missing) |
 | 090 | 4953-5000 | 4955, 4984, 4991 (Urdu), 4968 (“green” is not in the Arabic), 4969, 4990 (“Listen!” missing; “command”), 4995 (“Surely you are better”), 5000 (“soul”, not “heart”) |
 | 091 | 5001-5050 | 5005, 5026, 5036, 5040 (Urdu), 5011 (“with nothing mixed in it”), 5012 (“in myself”), 5037 (brackets) |
+| 092 | 5051-5105 | 5051, 5077 (“Listen!” missing; “you are ignorant indeed”), 5054 (“going towards”), 5068 (Urdu), 5104 (brackets) |
+| 093 | 5106-5159 | 5106, 5115 (Urdu), 5132 (“Listen!” missing), 5146 (the end was wrong; note); notes: 5148, 5153 |
+| 094 | 5160-5222 | 5160, 5203 (Urdu), 5161 (left-out words), 5200 (“sat with him”), 5204 (“due from Me”), 5209 (“female servant”) |
+| 095 | 5223-5283 | 5240 (“For” was left out), 5244, 5264 (“Listen!” missing), 5253 (“bade him”), 5277 (Urdu) |
+| 096 | 5284-5336 | 5303 (Urdu), 5333 (“is hurried to it”); note: 5305 |
+| 097 | 5337-5394 | 5338, 5393 (Urdu), 5347, 5394 (“rebuking”), 5367 (“Listen!” missing) |
 
-**Not read yet: batches 092-107.**
+**Not read yet: batches 098-107.**
 
 The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
@@ -162,3 +168,5 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 4769: “as My servant thinks of Me”; the Urdu is word for word.
 - 4852: are “my friends with me” the Prophet's ﷺ words about himself, or Allah's words? 4916: “bears no ill will”, or “is not treacherous”?
 - 4920: “after you have turned aside”, as printed, or “after me, if you turn aside”? 4995: “Surely you are better today”, or “No, you are better today”?
+- 5146: is “it” (at the end) the calamity? 5148: “what one relies on”, or “pickaxe”? 5153: “barren”, as printed, or “standing firm”? 5203: is “dealing” right?
+- 5243: is the narrator Abdullah ibn Hakim, as printed, or ibn Ukaim? 5305: “lays him in it”, or “covers him”? 5333: “is hurried to it”, or “hurries to it”?

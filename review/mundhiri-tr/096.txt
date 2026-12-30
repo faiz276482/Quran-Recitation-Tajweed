@@ -79,13 +79,14 @@ U: ان کی ایک روایت میں ہے، رسول اللہ ﷺ نے فرما
 N: The printed Arabic breaks off here; the rest is missing in this edition.
 #5303
 E: It is narrated from Fatimah bint al-Husain, from her father ~h, that the Messenger of Allah ﷺ said: “Whoever was struck by a calamity, remembers his calamity and says again, ‘We belong to Allah and to Him we return,’ though it was long ago, Allah writes for him the like of the reward of the day he was struck.”
-U: فاطمہ بنت حسین اپنے والد ~h سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “جسے کوئی مصیبت پہنچی تھی، پھر اسے اپنی مصیبت یاد آئی اور اس نے نئے سرے سے کہا: ‘ہم اللہ ہی کے ہیں اور اسی کی طرف لوٹنے والے ہیں’، چاہے اس کا زمانہ گزر چکا ہو، اللہ اس کے لیے ویسا ہی اجر لکھتا ہے جیسا مصیبت پہنچنے کے دن تھا۔”
+U: فاطمہ بنت حسین سے ان کے والد ~h کے واسطے سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “جسے کوئی مصیبت پہنچی تھی، پھر اسے اپنی مصیبت یاد آئی اور اس نے نئے سرے سے کہا: ‘ہم اللہ ہی کے ہیں اور اسی کی طرف لوٹنے والے ہیں’، چاہے اس کا زمانہ گزر چکا ہو، اللہ اس کے لیے ویسا ہی اجر لکھتا ہے جیسا مصیبت پہنچنے کے دن تھا۔”
 #5304
 E: Abu Musa ~h narrated that the Messenger of Allah ﷺ said: “When a servant’s child dies Allah Most High says to His angels, ‘Have you taken the child of My servant?’ They say, ‘Yes.’ He says, ‘Have you taken the fruit of his heart?’ They say, ‘Yes.’ He says, ‘What did My servant say?’ They say, ‘He praised You and said: We belong to Allah and to Him we return.’ Allah Most High says, ‘Build for My servant a house in Paradise and name it the House of Praise.’”
 U: ابو موسیٰ ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “جب بندے کا بچہ مر جاتا ہے تو اللہ تعالیٰ اپنے فرشتوں سے فرماتا ہے: کیا تم نے میرے بندے کے بچے کو لے لیا؟ کہتے ہیں: ہاں۔ فرماتا ہے: کیا تم نے اس کے دل کا پھل لے لیا؟ کہتے ہیں: ہاں۔ فرماتا ہے: میرے بندے نے کیا کہا؟ کہتے ہیں: اس نے تیری حمد کی اور کہا: ہم اللہ ہی کے ہیں اور اسی کی طرف لوٹنے والے ہیں۔ اللہ تعالیٰ فرماتا ہے: میرے بندے کے لیے جنت میں ایک گھر بناؤ اور اس کا نام بیت الحمد رکھو۔”
 #5305
 E: Rafi ~h narrated that the Messenger of Allah ﷺ said: “Whoever washes one who has died and hides (what he sees), Allah forgives him forty great sins. And whoever digs a grave for his brother until he lays him in it, it is as if he gave him a home to live in until he is raised.”
 U: رافع ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “جس نے میت کو غسل دیا اور (جو دیکھا) چھپایا اللہ اس کے چالیس بڑے گناہ بخش دیتا ہے۔ اور جس نے اپنے بھائی کے لیے قبر کھودی یہاں تک کہ اسے اس میں لٹا دیا، گویا اس نے اسے اٹھائے جانے تک رہنے کا گھر دیا۔”
+N: The word translated “lays him in it” is unclear in the printed Arabic; it may be a misprint for a similar word meaning “covers him”.
 #5306
 E: It is narrated from Abu Umamah ~h that the Messenger of Allah ﷺ said: “Whoever washes one who has died and hides (what he sees), Allah purifies him of his sins, and if he shrouds him Allah clothes him in fine silk.”
 U: ابو امامہ ~h سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “جس نے میت کو غسل دیا اور (جو دیکھا) چھپایا اللہ اسے اس کے گناہوں سے پاک کر دیتا ہے، اور اگر اسے کفن دیا تو اللہ اسے باریک ریشم پہناتا ہے۔”
@@ -168,7 +169,7 @@ U: ابو ہریرہ ~h سے روایت ہے کہ نبی ﷺ نے فرمایا: 
 E: Uyainah ibn Abd al-Rahman narrated from his father that he was at the funeral of Uthman ibn Abi al-As ~h. We were walking gently when Abu Bakrah ~h caught up with us, raised his voice and said: I have seen us when we were with the Messenger of Allah ﷺ, walking briskly.
 U: عیینہ بن عبد الرحمن اپنے والد سے روایت کرتے ہیں کہ وہ عثمان بن ابی العاص ~h کے جنازے میں تھے۔ ہم آہستہ چل رہے تھے کہ ابو بکرہ ~h ہم سے آ ملے، اپنی آواز بلند کی اور کہا: میں نے ہمیں رسول اللہ ﷺ کے ساتھ دیکھا ہے کہ ہم تیز تیز چلتے تھے۔
 #5333
-E: Ibn Masud ~h said: We asked our Prophet ﷺ about walking with a funeral, and he said, “Less than a trot. If he was good he hurries to it, and if he was other than that, then away with the people of the Fire.”
+E: Ibn Masud ~h said: We asked our Prophet ﷺ about walking with a funeral, and he said, “Less than a trot. If he was good he is hurried to it, and if he was other than that, then away with the people of the Fire.”
 U: ابن مسعود ~h سے روایت ہے، انہوں نے کہا: ہم نے اپنے نبی ﷺ سے جنازے کے ساتھ چلنے کے بارے میں پوچھا تو فرمایا: “دوڑ سے کم۔ اگر وہ بھلا ہے تو جلدی اس (بھلائی) کی طرف پہنچا دیا جائے، اور اگر اس کے سوا ہے تو آگ والوں کے لیے دوری ہو۔”
 #5334
 E: Uthman ibn Affan ~h said: When the Prophet ﷺ had finished burying one who had died he would stand by him and say, “Ask forgiveness for your brother and ask that he be made firm, for he is being asked now.”
