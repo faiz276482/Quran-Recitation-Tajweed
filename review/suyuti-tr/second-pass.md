@@ -46,3 +46,13 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Narrator names:** 3039, 3164, 3180, 3262 (no note yet), 3285.
 - **No sign because it is not certain that they were Companions:** 3035, 3063, 3065, 3089, 3090, 3100, 3101, 3118, 3127, 3142, 3146, 3164, 3173, 3180, 3234, 3246, 3250, 3263, 3269, 3321, 3347, 3355, 3368, 3372. Has a sign, check it: 3039, 3044, 3074 and 3238 (Ammar ibn Yasir, see 017–019), 3105, 3117, 3130, 3186, 3214, 3215, 3224, 3227, 3233, 3266, 3285, 3315, 3357.
 - **Only a neutral caution, a sourced explanation would help:** 3081, 3084, 3104, 3127, 3173, 3177, 3182, 3212, 3217, 3219, 3222, 3225, 3237, 3238, 3248, 3262, 3264, 3269, 3273, 3276, 3279, 3297, 3314, 3315, 3329, 3335, 3347, 3348, 3351, 3371, 3372.
+
+## 026–028
+
+- **Translated by the sense, not as printed (the note says so):** 3462, 3615.
+- **Text or print:** 3419, 3440, 3544 (no note yet), 3579, 3595, 3649, 3664, 3670 (no note yet), 3696, 3698, 3699, 3700, 3747, 3757.
+- **Meaning not certain:** 3380, 3413, 3416, 3423, 3433, 3443, 3451, 3476, 3507, 3541, 3550, 3554, 3557, 3571, 3576, 3610, 3613, 3638, 3645, 3668, 3673, 3681, 3688, 3714, 3719, 3723, 3740, 3753, 3754, 3765, 3769, 3770, 3775. Word meanings in the notes not looked up: 3375, 3385, 3407, 3554, 3735, 3774, 3784, 3792.
+- **Narrator names:** 3475, 3787.
+- **No sign because it is not certain that they were Companions:** 3440, 3448, 3538, 3601, 3649, 3668, 3778, 3781, 3785, 3788. Has a sign, check it: 3378, 3438, 3449, 3451, 3475, 3647, 3683, 3736 (Ammar ibn Yasir, see 017–019).
+- **Only a neutral caution, a sourced explanation would help:** 3377, 3390, 3392, 3405, 3412, 3421, 3426, 3445, 3456, 3469, 3477, 3515, 3519, 3524, 3529, 3530, 3545, 3562, 3590, 3617, 3684, 3691, 3701, 3702, 3716, 3723, 3748, 3749, 3750, 3780, 3783, 3791.
+- **ﷺ left out inside the exact words of the tashahhud (rule 4):** 3502.

@@ -7,7 +7,7 @@ U: “اللہ تعالیٰ قیامت کے دن فرمائے گا: اے ابن 
 N: The hadith itself explains the words: it is the servant who was ill, hungry and thirsty.
 #3658
 E: “Allah Most High writes for the sick person the best of what he used to do in his health, as long as he is in his bonds (of illness); and for the traveller the best of what he used to do when he was at home.” From Abu Musa ~h.
-U: “اللہ تعالیٰ بیمار کے لیے، جب تک وہ اپنی (بیماری کی) بندش میں رہے، اس سے افضل عمل لکھتا ہے جو وہ اپنی تندرستی میں کیا کرتا تھا؛ اور مسافر کے لیے اس سے افضل عمل جو وہ اپنے گھر رہتے ہوئے کیا کرتا تھا۔” ابو موسیٰ ~h سے روایت ہے۔
+U: “اللہ تعالیٰ بیمار کے لیے، جب تک وہ اپنی (بیماری کی) بندش میں رہے، وہ سب سے افضل عمل لکھتا ہے جو وہ اپنی تندرستی میں کیا کرتا تھا؛ اور مسافر کے لیے وہ سب سے افضل عمل جو وہ اپنے گھر رہتے ہوئے کیا کرتا تھا۔” ابو موسیٰ ~h سے روایت ہے۔
 #3659
 E: “Allah dislikes raising the voice in sneezing and yawning.” From Ibn az-Zubayr ~t.
 U: “اللہ چھینک اور جمائی میں آواز بلند کرنے کو ناپسند کرتا ہے۔” ابن زبیر ~t سے روایت ہے۔
@@ -58,7 +58,7 @@ E: “Allah Most High charges you to be good to women, for they are your mothers
 U: “اللہ تعالیٰ تمہیں عورتوں کے ساتھ بھلائی کی وصیت کرتا ہے، کیونکہ وہ تمہاری مائیں، تمہاری بیٹیاں اور تمہاری خالائیں ہیں۔ اہل کتاب میں سے ایک آدمی عورت سے نکاح کرتا ہے جبکہ اس کے ہاتھ ایک دھاگے سے بھی نہیں لگے ہوتے، پھر بھی ان دونوں میں سے کوئی اپنے ساتھی سے منہ نہیں موڑتا۔” مقدام ~h سے روایت ہے۔
 N: “Her hands do not hold on to a thread” seems to mean that she is very poor or very young; the text does not explain it.
 #3674
-E: “Allah charges you to be good to your mothers,” three times. “Allah Most High charges you to be good to your fathers,” twice. “Allah Most High charges you to be good to the nearest, then the nearest.” From al-Miqdam ~h.
+E: “Allah charges you concerning your mothers,” three times. “Allah Most High charges you concerning your fathers,” twice. “Allah Most High charges you concerning the nearest, then the nearest.” From al-Miqdam ~h.
 U: “اللہ تمہیں تمہاری ماؤں کے بارے میں وصیت کرتا ہے”، تین بار۔ “اللہ تعالیٰ تمہیں تمہارے باپوں کے بارے میں وصیت کرتا ہے”، دو بار۔ “اللہ تعالیٰ تمہیں سب سے قریبی، پھر اس کے بعد کے قریبی کے بارے میں وصیت کرتا ہے۔” مقدام ~h سے روایت ہے۔
 #3675
 E: “Allah puts in charge of the one who visits the sick person, from the hour in which he sets out to him, seventy thousand angels who send blessings on him until the same hour of the next day.” From Abu Hurairah ~h.
@@ -140,7 +140,7 @@ N: “By Allah” is as printed; for the sake of Allah is meant.
 #3697
 E: “Those who talk with full mouths are in the Fire.” From Abu Umamah ~h.
 U: “باچھیں کھول کر (بناوٹ سے) بولنے والے آگ میں ہیں۔” ابو امامہ ~h سے روایت ہے۔
-N: It means those who twist their mouths to show off their speech; it is not about a way of speaking that one cannot help.
+N: It seems to mean those who twist their mouths to show off their speech; it is not about a way of speaking that one cannot help.
 #3698
 E: “Gatherings are three: one that is safe, one that gains, and one that is noisy.” From Abu Said ~h.
 U: “مجلسیں تین ہیں: سلامت رہنے والی، غنیمت پانے والی، اور شور مچانے والی۔” ابو سعید ~h سے روایت ہے۔
@@ -155,7 +155,7 @@ U: “اللہ کی راہ میں پہرا دینے والے کا اجر اس آ
 N: The words about the peg are not clear in the print; they seem to picture a man who stands fixed in one place in worship.
 #3701
 E: “When a woman comes forward, she comes forward in the form of a devil. So when one of you sees a woman and she pleases him, let him go to his wife, for what is with her is like what is with the other.” From Jabir ~h.
-U: “عورت جب سامنے آتی ہے تو شیطان کی صورت میں سامنے آتی ہے۔ پس جب تم میں سے کوئی کسی عورت کو دیکھے اور وہ اسے اچھی لگے تو وہ اپنی بیوی کے پاس جائے، کیونکہ جو اس کے پاس ہے وہ ویسا ہی ہے جو اس کے پاس ہے۔” جابر ~h سے روایت ہے۔
+U: “عورت جب سامنے آتی ہے تو شیطان کی صورت میں سامنے آتی ہے۔ پس جب تم میں سے کوئی کسی عورت کو دیکھے اور وہ اسے اچھی لگے تو وہ اپنی بیوی کے پاس جائے، کیونکہ جو اس (بیوی) کے پاس ہے وہ ویسا ہی ہے جیسا اس (عورت) کے پاس ہے۔” جابر ~h سے روایت ہے۔
 N: It is a warning to the man about his own desire; the end of 3702 shows this. It does not call women devils.
 #3702
 E: “A woman comes forward in the form of a devil and goes away in the form of a devil. So when one of you sees a woman who pleases him, let him go to his wife, for that drives back what is in his soul.” From Jabir ~h.
