@@ -37,8 +37,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 029 | 1494-1553 | 1511 (“repentance”, as in the other places), 1538, 1549 (“puts off the people of spite”) |
 | 030 | 1554-1606 | 1558, 1598 (Urdu wording) |
 | 031 | 1607-1683 | 1645, 1649 (chain in the Urdu), 1652 (both words for wheat), 1656, 1657 (brackets), 1660, 1662, 1664 (added words taken out of the Urdu), 1677 (“stronger”, not “sharper”) |
+| 032 | 1684-1734 | 1692, 1709 (Urdu: words missing), 1704, 1724 (“Listen!” missing), 1714, 1722 (brackets), 1725 (“my son”, not “his son”), 1728, 1734 (one finger, one ear, as printed) |
+| 033 | 1735-1794 | 1766 (“accepts his intercession”), 1776 (“his back” missing in the Urdu), 1778, 1783, 1793, 1794; notes: 1760, 1767 |
+| 034 | 1795-1848 | 1800, 1801 (Urdu “hearing” and “sight”); notes: 1802, 1803, 1805.2, 1813 |
+| 035 | 1849-1909 | 1883 (Urdu “corner”), 1884 (“Listen!” missing), 1901, 1901.2 (brackets); notes: 1891, 1892, 1894 |
+| 036 | 1910-1959 | 1928 (“over them”), 1930, 1943, 1947 (“tabadhdhukh” missing), 1949 (“killed”, not “fought”), 1953 |
 
-**Not read yet: batches 032-107.**
+**Not read yet: batches 037-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -68,3 +73,8 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 1417: “buy a new waterskin there” (biha): there, or for it?
 - 1511 (and the other places with صرف): “repentance”; other explanations exist.
 - 1420, 3436, 4509: “Allah thanked him” in English, اللہ نے اس کی قدر کی in Urdu (شكر الله له): keep both?
+- 1734: one finger in one ear, as printed. 1949: “killed” or “fought” (the word has no vowels)?
+- 1760: fawada, of the Hand of the Most Merciful: “touches”, or “deals with / meets”? 1767: does the Stone bear witness “for” or “against”?
+- 1802: “the people of the gathering”, or those at Muzdalifah? 1803, 1805.2: is the printed verb (yatawaffahu) a misprint? 1813: is “at a dome” one?
+- 1883: is Uhud a “corner” or a “pillar” of Paradise?
+- 1891, 1892, 1894: sarf and ‘adl as “obligatory or voluntary deed”; 1893 lists other meanings, and 1511 has “repentance”: one wording for all?

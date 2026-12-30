@@ -104,9 +104,9 @@ E: Ibn Majah narrated it by the narration of Muhammad ibn Ishaq, from Abdullah i
 U: ابن ماجہ نے اسے محمد بن اسحاق کی روایت سے، انہوں نے عبد اللہ بن مکنف سے، انہوں نے انس سے روایت کیا، اور یہ کمزور (واہی) سند ہے، کہ رسول اللہ ﷺ نے فرمایا: “کوہ احد ہم سے محبت کرتا ہے اور ہم اس سے محبت کرتے ہیں۔ وہ جنت کے دروازوں میں سے ایک دروازے پر ہے، اور (کوہ) عیر آگ کے دروازوں میں سے ایک دروازے پر ہے۔”
 #1883
 E: It is narrated from Sahl ibn Sad ~t that the Messenger of Allah ﷺ said: “Uhud is one of the corners of Paradise.”
-U: سہل بن سعد ~t سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “احد جنت کے ستونوں میں سے ایک ستون ہے۔”
+U: سہل بن سعد ~t سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “احد جنت کے کونوں میں سے ایک کونا ہے۔”
 #1884
-E: Salamah ibn al-Akwa ~h said: I used to shoot wild animals, hunting them, and give their meat to the Messenger of Allah ﷺ. The Messenger of Allah ﷺ said: “If you were hunting them at al-Aqiq I would go along with you when you went and meet you when you came, for I love al-Aqiq.”
+E: Salamah ibn al-Akwa ~h said: I used to shoot wild animals, hunting them, and give their meat to the Messenger of Allah ﷺ. The Messenger of Allah ﷺ said: “Listen! If you were hunting them at al-Aqiq I would go along with you when you went and meet you when you came, for I love al-Aqiq.”
 U: سلمہ بن اکوع ~h سے روایت ہے، انہوں نے کہا: میں جنگلی جانوروں کو تیر مار کر شکار کرتا اور ان کا گوشت رسول اللہ ﷺ کو تحفے میں دیتا تھا۔ رسول اللہ ﷺ نے فرمایا: “سنو! اگر تم ان کا شکار عقیق میں کرتے تو جب تم جاتے میں تمہیں رخصت کرنے جاتا اور جب آتے تو تمہارا استقبال کرتا، کیونکہ مجھے عقیق سے محبت ہے۔”
 #1885
 E: Aishah ~e narrated that the Prophet ﷺ said: “One came to me while I was at al-Aqiq and said, ‘You are in a blessed valley.’”
@@ -130,15 +130,18 @@ U: ابن حبان نے اسے اپنی صحیح میں مختصر روایت ک
 #1891
 E: Ubadah ibn al-Samit ~h narrated that the Messenger of Allah ﷺ said: “O Allah, whoever wrongs the people of Madinah and frightens them, frighten him. Upon him is the curse of Allah, the angels and all people, and no obligatory or voluntary deed is accepted from him.”
 U: عبادہ بن صامت ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “اے اللہ! جس نے مدینہ والوں پر ظلم کیا اور انہیں ڈرایا تو اسے ڈرا۔ اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے، اور اس سے نہ کوئی فرض قبول کیا جائے گا نہ نفل۔”
+N: “Obligatory or voluntary deed” renders sarf and adl; other meanings of the two words are given under no. 1893.
 #1892
 E: Al-Nasai and al-Tabarani narrated from al-Saib ibn Khallad ~h that the Messenger of Allah ﷺ said: “O Allah, whoever wrongs the people of Madinah and frightens them, frighten him. Upon him is the curse of Allah, the angels and all people. Allah will accept from him no obligatory or voluntary deed.”
 U: نسائی اور طبرانی نے سائب بن خلاد ~h سے روایت کیا کہ رسول اللہ ﷺ نے فرمایا: “اے اللہ! جس نے مدینہ والوں پر ظلم کیا اور انہیں ڈرایا تو اسے ڈرا۔ اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے۔ اللہ اس سے نہ کوئی فرض قبول کرے گا نہ نفل۔”
+N: “Obligatory or voluntary deed” renders sarf and adl; other meanings of the two words are given under no. 1893.
 #1893
 E: In a narration of al-Tabarani he said: “Whoever frightens the people of Madinah, Allah will frighten him on the Day of Resurrection, be angry with him and accept from him no sarf nor adl.” (The author says:) “Sarf” is the obligatory deed and “adl” the voluntary one; Sufyan al-Thawri said so. It is said that sarf is the voluntary deed and adl the obligatory. It is said that sarf is repentance and adl a ransom; Makhul said so. It is said that sarf is what one earns and adl a ransom, that sarf is weight and adl measure, and other things.
 U: طبرانی کی ایک روایت میں ہے، فرمایا: “جس نے مدینہ والوں کو ڈرایا اللہ قیامت کے دن اسے ڈرائے گا، اس پر غضب ناک ہو گا اور اس سے نہ صرف قبول کرے گا نہ عدل۔” (مصنف کہتے ہیں:) “صرف” فرض ہے اور “عدل” نفل، یہ سفیان ثوری نے کہا۔ اور کہا گیا: صرف نفل ہے اور عدل فرض۔ اور کہا گیا: صرف توبہ ہے اور عدل فدیہ، یہ مکحول نے کہا۔ اور کہا گیا: صرف کمائی ہے اور عدل فدیہ، اور کہا گیا: صرف تول ہے اور عدل ناپ، اور اس کے علاوہ بھی کہا گیا۔
 #1894
 E: It is narrated from Abdullah ibn Amr ~t that the Messenger of Allah ﷺ said: “Whoever harms the people of Madinah, Allah will harm him. Upon him is the curse of Allah, the angels and all people, and no obligatory or voluntary deed is accepted from him.”
 U: عبد اللہ بن عمرو ~t سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “جس نے مدینہ والوں کو تکلیف دی اللہ اسے تکلیف دے گا۔ اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے، اور اس سے نہ کوئی فرض قبول کیا جائے گا نہ نفل۔”
+N: “Obligatory or voluntary deed” renders sarf and adl; other meanings of the two words are given under no. 1893.
 #1895
 E: Sad ibn Abi Waqqas ~h narrated that the Messenger of Allah ﷺ said: “O Allah, protect them from whoever comes upon them with violence,” meaning the people of Madinah, “and no one wants evil for it but Allah will melt him as salt melts in water.”
 U: سعد بن ابی وقاص ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “اے اللہ! جو ان پر سختی کے ساتھ اچانک چڑھ آئے اس سے انہیں کافی ہو جا”، یعنی مدینہ والوں کو، “اور جو کوئی اس کی برائی چاہے گا اللہ اسے ایسے پگھلائے گا جیسے نمک پانی میں گھلتا ہے۔”
@@ -158,10 +161,10 @@ U: ابو الدرداء ~h سے روایت ہے کہ رسول اللہ ﷺ نے
 E: Al-Irbad ibn Sariyah ~h narrated that the Messenger of Allah ﷺ said: “Every deed is cut off from the one who did it when he dies, except the one who keeps guard in the way of Allah: his deeds are made to grow for him, and his provision goes on for him until the Day of Resurrection.”
 U: عرباض بن ساریہ ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “ہر عمل اپنے کرنے والے سے کٹ جاتا ہے جب وہ مر جائے، سوائے اللہ کی راہ میں پہرہ دینے والے کے: اس کا عمل اس کے لیے بڑھایا جاتا ہے، اور قیامت کے دن تک اس کا رزق جاری رہتا ہے۔”
 #1901
-E: Umm al-Darda ~e narrated, raising the hadith to the Prophet: “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
+E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
 U: ام الدرداء ~e سے، حدیث کو (نبی تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
 #1901.2
-E: Umm al-Darda ~e narrated, raising the hadith to the Prophet: “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
+E: Umm al-Darda ~e narrated, raising the hadith (to the Prophet): “Whoever keeps guard on any of the coasts of the Muslims for three days, it counts for him as a year of keeping guard.”
 U: ام الدرداء ~e سے، حدیث کو (نبی تک) پہنچاتے ہوئے، روایت ہے: “جس نے مسلمانوں کے ساحلوں میں سے کسی پر تین دن پہرہ دیا، یہ اس کے لیے ایک سال کے پہرے کے برابر کافی ہے۔”
 #1902
 E: Abu Hurairah ~h narrated that the Messenger of Allah ﷺ said: “Whoever dies keeping guard in the way of Allah, the reward of the righteous deeds that he used to do goes on for him, his provision goes on for him, he is safe from the one who tries (people in the grave), and Allah will raise him on the Day of Resurrection safe from the Greatest Terror.”
