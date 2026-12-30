@@ -47,8 +47,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 039 | 2069-2110 | 2071, 2078, 2080 (brackets), 2079, 2080 (“But”, “Rather” missing), 2081 (“He will be true to you”), 2085, 2088, 2099, 2102 (Urdu); note: 2108 |
 | 040 | 2111-2149 | 2113 (“gave way”; note), 2116, 2121, 2123, 2140, 2142, 2147 (literal Urdu), 2127 (“Listen!” missing), 2132 (repetition missing), 2133, 2134, 2136, 2143 (Urdu hūr ‘īn, “wives”, 72), 2138 (“cowardice”), 2145 (“wonders at”), 2149 (“as for me” missing) |
 | 041 | 2150-2203 | 2154, 2155, 2179.2, 2197, 2200, 2201, 2203 (literal Urdu) |
+| 042 | 2204-2250 | 2204, 2222, 2236, 2238 (literal Urdu), 2208, 2250 (“Listen!” missing), 2225 (English and Urdu differed; note), 2226 (“until” the night of Friday; the last words are said to Abu al-Hasan) |
+| 043 | 2251-2299 | 2257 (“answer”, not “obey”), 2274 (“Listen!”; “to him” missing in the Urdu), 2279 (“Allah is more”), 2280, 2292, 2299 (Urdu) |
+| 044 | 2300-2355 | 2301 (Urdu), 2317, 2323 (“Listen!” missing), 2325 (“in the morning or in the evening”) |
+| 045 | 2356-2404 | 2388 (Urdu: “taken by night”, not mi‘rāj) |
+| 046 | 2405-2450 | 2419, 2450 (brackets), 2423 (“the pleasure of His Self”), 2424, 2424.2 (a statement, not a question), 2437.2 (“the dictating author” missing), 2439 (“gates”), 2442, 2442.2 (“struck”, not “nudged”), 2443 |
 
-**Not read yet: batches 042-107.**
+**Not read yet: batches 047-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -87,3 +92,6 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 2117: “cut” is printed for the feathers, “stained” stands in the text. 2137: are the two camels “shading” their young, or is it a misprint for “lost”?
 - 2162: “Is being killed only in the way of Allah?”: is “(martyrdom)” the right subject? 2175: who is speaking? 2197: “listened to a servant”, said of Allah: check the wording.
 - al-Mundhirī's remarks on how a name is spelled are shortened (e.g. 2001, 2010, 2053): enough?
+- 2225: ajdham: hand cut off, or leprous? Both are given.
+- 2273, 2276, 2451, 2536: aṣ-Ṣamad is “the Eternal” in English, بے نیاز in Urdu: one meaning for both?
+- 2354: the narrator is printed as ‘Amr without his father's name: ‘Umar? 2424: a statement or a question?
