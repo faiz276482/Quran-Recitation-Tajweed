@@ -1,6 +1,6 @@
 /* 🗓️ Deen & Duniya planner, the working part (owner, 2026-12-25; screens: planner-page.js). Owner's rule: the day is planned around the five prayers, not the prayers around the day.
    localStorage "planner" = {n: next id, t: [task], d: {day: {task id: 1 done | 2 let go, f: 1 = the fast of that day}}, f: {mt, wd, yr, nt} (Monday + Thursday fasts, white days, ʿArafah + ʿĀshūrāʾ, reminder the evening before), sg: sunnah suggestions on (sunnah.js), no: {fast: day until which “Not now” holds},
-     m: {id, n, la, lo} | null (whose jamāʿat times are used), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
+     m: the old masjid choice, now mfHome() ("mf-home"), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
    task = {i, n: name, k: "d" deen | "w" duniya, p: part of the day (DP_P), a, z: "HH:MM" or "" (a clock time beats p), r: once | week | month | year | hyear, w: weekdays, s: first day, e: last day or "",
      c: "g" = Google Calendar was opened for it, a day = it was in the calendar file saved on that day, "" = neither (the app cannot see the calendar, it only reminds: dpCalTell); the planner's own c = {mt, wd, yr}: the same for the fasts,
      zk, zi: a zakat date (zakat-dates.js), x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
@@ -29,9 +29,9 @@ function dpFast(X,ds,d=dpD(ds),H=hjOf(d)){if(H.m===9||H.m===10&&H.d===1||H.m===1
   if(X.f.mt&&(w===1||w===4))o.push(DP_WD[w]);if(X.f.wd&&H.d>=13&&H.d<=15)o.push("White day");return o.join(" · ")}
 
 /* — the times of a day, in minutes after midnight on the place's clock. S = where each part starts, B = where it is free (after the jamāʿat, if a masjid is chosen) — */
-function dpMasjid(X){if(!X.m)return null;const own=mfJam()[X.m.id];if(own&&own.t)return own.t;const R=jtRec(X.m);if(!R)return null;const t={};
+function dpMasjid(){const h=mfHome();if(!h)return null;const own=mfJam()[h.id];if(own&&own.t)return own.t;const R=jtRec(h);if(!R)return null;const t={};
   for(const [k] of MF_P){const x=jtOne(R,k);if(x.c&&!x.no)t[k]=k==="maghrib"?x.c[0]:jtHM(x.c[0])}return t}
-function dpTimes(X,ds){const d=dpD(ds),P=nzPlace(),t=nzTimes(d),J=dpMasjid(X)||{},m={};for(const [k] of DP_P)if(k!=="pre")m[k]=mfMin(t[k],P.tz);if(m.isha<m.maghrib)m.isha=1439;
+function dpTimes(X,ds){const d=dpD(ds),P=nzPlace(),t=nzTimes(d),J=dpMasjid()||{},m={};for(const [k] of DP_P)if(k!=="pre")m[k]=mfMin(t[k],P.tz);if(m.isha<m.maghrib)m.isha=1439;
   const S=DP_P.map(([k])=>k==="pre"?0:m[k]),B=S.slice(),j=[];
   DP_P.forEach(([k],p)=>{if(k==="pre"||k==="sunrise")return;const v=k==="maghrib"?(typeof J.maghrib==="number"?m.maghrib+J.maghrib:null):mfHM(k==="dhuhr"&&d.getDay()===5&&J.jumuah||J[k]);
     if(v!=null&&v>=S[p]&&v<(S[p+1]||1440)){j[p]=v;B[p]=v}});   /* a jamāʿat outside its prayer's time = an old time of another season: not used */

@@ -3,6 +3,15 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.6.0",d:"2026-12-30",pr:59,t:"📜 Tafsīr Aḥsan al-Bayān",i:[
+  "New: Tafsīr Aḥsan al-Bayān by Hafiz Salahuddin Yusuf, in Urdu. It is now the first tafsīr under “History & scholars’ notes”, followed by al-Mukhtaṣar / as-Saʿdī and Ibn Kathīr.",
+  "Its text was compared āyah by āyah with a second copy, and copying mistakes were corrected. Where this tafsīr has no note on an āyah, the app says so and offers the next one.",
+  "If you read in English, al-Mukhtaṣar still opens first, because Aḥsan al-Bayān is in Urdu.",
+  "The Urdu Ibn Kathīr now links to the printed edition reviewed by Hafiz Zubair ʿAlī Zaʾī (book scans)."]},
+ {v:"15.5.0",d:"2026-12-30",pr:59,t:"🕌 Your own masjid",up:{"#mosque-finder":[],"#planner":[]},i:[
+  "Mosque Finder: tap ⋯ on a masjid’s card and choose “Make this my masjid”. It then stands first in the list.",
+  "The Deen & Duniya planner plans your day around the jamāʿat times of your masjid, and shows its name at the top of the day. Only confirmed times, or times you noted yourself, are used.",
+  "You can also choose it in the planner’s ⚙. It is one choice for both, and a masjid you had already chosen in the planner is kept."]},
  {v:"15.4.0",d:"2026-12-30",pr:58,t:"🎙 The checker follows more of the tajweed rules",i:[
   "The checker now marks a long madd held too short: 4–5 counts before a hamza (munfaṣil and muttaṣil), 6 counts for madd lāzim. It was never checked before.",
   "Fixed: a missing qalqalah was never marked. The checker now marks a ق ط ب ج د that should bounce and does not.",

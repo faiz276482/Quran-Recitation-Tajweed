@@ -1696,16 +1696,21 @@ async function renderHadith(){arPrewarm();
     if(LS){$("hdPick").onclick=O.pick;longList(B.querySelector(".hdlist"),{...O,jump:!H_KEEP&&at>0})}else railCards(B.querySelector(".hdrail"),O);
   }catch(e){if(tok!==hTok)return;B.innerHTML=head+`<p>Couldn’t load this chapter — check your connection. <button id="hdRetry">Retry</button></p>`}
 }
-/* “History & scholars’ notes” under each āyah: occasion of revelation (al-Wāḥidī) and tafsīr (Ibn Kathīr, al-Mukhtaṣar / as-Saʿdī),
-   loaded only when opened, from the spa5k/tafsir_api dataset (texts as published on quran.com) */
+/* “History & scholars’ notes” under each āyah. Order (owner, 2026-12-30): Aḥsan al-Bayān first, then al-Mukhtaṣar / as-Saʿdī, then Ibn Kathīr; and the
+   occasion of revelation (al-Wāḥidī). Loaded only when opened: Aḥsan al-Bayān (Urdu only) from the app's own /data/tafsir-ahsan/N.json
+   (scripts/make_tafsir_ahsan.py), the others from the spa5k/tafsir_api dataset (texts as published on quran.com) */
 const TF_BASES=["https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/","https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir/"];
 const TF_CACHE=new Map();
 function tfSources(ur=LANG==="ur"){return [
+  {k:"ahsan",title:"Tafsīr Aḥsan al-Bayān",by:"Hafiz Salahuddin Yusuf (d. 1441 AH), in Urdu",slug:"ahsan",l:"ur",one:1},
   {k:"short",title:ur?"Tafsīr as-Saʿdī":"Al-Mukhtaṣar — short explanation",by:ur?"ʿAbd ar-Raḥmān as-Saʿdī (d. 1376 AH), Urdu translation":"Tafsir Center for Quranic Studies (Riyadh)",slug:ur?"ur-tafsir-as-saadi-urdu":"en-tafsir-al-mukhtasar",l:ur?"ur":"en"},
-  {k:"ik",title:"Tafsīr Ibn Kathīr",by:ur?"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), Urdu translation":"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), abridged English",slug:ur?"ur-tafseer-ibn-e-kaseer":"en-tafisr-ibn-kathir",l:ur?"ur":"en"},
-  {k:"nuzul",title:"Occasion of revelation (Asbāb an-Nuzūl)",by:"al-Wāḥidī (d. 468 AH), English",slug:"en-asbab-al-nuzul-by-al-wahidi",l:"en",
+  {k:"ik",title:"Tafsīr Ibn Kathīr",by:ur?"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), Urdu translation":"al-Ḥāfiẓ Ibn Kathīr (d. 774 AH), abridged English",slug:ur?"ur-tafseer-ibn-e-kaseer":"en-tafisr-ibn-kathir",l:ur?"ur":"en",
+   more:ur?`<a href="https://kitabosunnat.com/kutub-library/tafseer-ibne-kaseer-takhreej-shuda-1" target="_blank" rel="noopener noreferrer">The edition with its hadith traced by Kamran Tahir and reviewed by Hafiz Zubair ʿAlī Zaʾī</a> (book scans in Urdu, on kitabosunnat.com)`:""},
+  {k:"nuzul",title:"Occasion of revelation (Asbāb an-Nuzūl)",by:"al-Wāḥidī (d. 468 AH), English",slug:"en-asbab-al-nuzul-by-al-wahidi",l:"en",one:1,
    note:"Al-Wāḥidī collected the reports about why āyāt were revealed but did not grade them — some of their chains are weak, so check a report (e.g. with its hadith reference) before relying on it."}]}
-async function tfGet(slug,s,a){const key=slug+"/"+s+"/"+a;if(TF_CACHE.has(key))return TF_CACHE.get(key);
+/* the notes of one sūrah of Aḥsan al-Bayān, one text per āyah ("" = the book has none) */
+function tfAhsan(s){const key="ahsan/"+s;if(!TF_CACHE.has(key)){const p=fetch(`/data/tafsir-ahsan/${s}.json`).then(r=>{if(!r.ok)throw new Error("offline");return r.json()});TF_CACHE.set(key,p);p.catch(()=>TF_CACHE.delete(key))}return TF_CACHE.get(key)}
+async function tfGet(slug,s,a){if(slug==="ahsan")return (await tfAhsan(s))[a-1]||"";const key=slug+"/"+s+"/"+a;if(TF_CACHE.has(key))return TF_CACHE.get(key);
   const p=(async()=>{let missing=0;
     for(const b of TF_BASES){try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
       const r=await fetch(b+key+".json",{signal:ctl.signal});clearTimeout(tm);if(r.status===404){missing++;continue}if(!r.ok)continue;
@@ -1714,17 +1719,17 @@ async function tfGet(slug,s,a){const key=slug+"/"+s+"/"+a;if(TF_CACHE.has(key))r
   TF_CACHE.set(key,p);p.catch(()=>TF_CACHE.delete(key));return p}
 function tfHTML(i){return `<button type="button" class="tfs" data-tfi="${i}"><span aria-hidden="true">📜</span><span>History &amp; scholars’ notes</span></button>`}
 function tfFmt(t,l){const rtl=l!=="en";return t.split(/\n{1,}/).map(p=>p.trim()).filter(Boolean).slice(0,400).map(p=>`<p${rtl?` dir="rtl" lang="${l}" class="${l==="ur"?"tfur":"tfar"}"`:""}>${escH(p)}</p>`).join("")}
-/* the sheet: which book, which language, the scholar's words (owner's drawing, 2026-12-26). It opens on the book read last; nothing loads before */
-const TF={k:"short"};
+/* the sheet: which book, which language, the scholar's words (owner's drawing, 2026-12-26). It opens on the book read last, at first on Aḥsan al-Bayān (al-Mukhtaṣar for who reads in English); nothing loads before */
+const TF={k:""};
 function tfSheet(i){const s=SUR,a=i+1,el=csOpen(SURAHS[s-1][1]+" "+s+":"+a,`<p class="small">Explanations by scholars, not part of the Quran.</p><div class="cset tfp"></div><div class="lkbox tfo"></div>`);let ur=LANG==="ur",run=0;
-  const draw=async()=>{const L=tfSources(ur),x=L.find(z=>z.k===TF.k)||L[0],me=++run,o=el.querySelector(".tfo");
-    el.querySelector(".tfp").innerHTML=csGrp("tfk",[["short",ur?"as-Saʿdī":"Mukhtaṣar"],["ik","Ibn Kathīr"],["nuzul","Why revealed"]],x.k)+(x.k==="nuzul"?"":csGrp("tfl",[["en","English"],["ur","اردو","ur"]],ur?"ur":"en"));
+  const draw=async()=>{const L=tfSources(ur),x=L.find(z=>z.k===(TF.k||(LANG==="ur"?"ahsan":"short"))),me=++run,o=el.querySelector(".tfo");
+    el.querySelector(".tfp").innerHTML=csGrp("tfk",[["ahsan","Aḥsan al-Bayān"],["short",ur?"as-Saʿdī":"Mukhtaṣar"],["ik","Ibn Kathīr"],["nuzul","Why revealed"]],x.k)+(x.one?"":csGrp("tfl",[["en","English"],["ur","اردو","ur"]],ur?"ur":"en"));
     const head=`<b class="tft">${x.title}</b><p class="small">${x.by}</p>`;o.innerHTML=head+ldLine("Loading the tafsīr…");
     try{const t=await tfGet(x.slug,s,a);if(me!==run||!o.isConnected)return;
-      o.innerHTML=head+(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>`);try{quranLinks(o)}catch(_){}}
+      o.innerHTML=head+(x.note&&t?`<p class="small tfnote">⚠️ ${x.note}</p>`:"")+(t?tfFmt(t,x.l):`<p class="small">${x.k==="ahsan"?"This tafsīr has no note on this āyah.":x.k==="nuzul"?"No occasion of revelation is recorded for this āyah in al-Wāḥidī’s book.":"Nothing for this āyah in this tafsīr — it is usually explained together with the āyāt just before it."}</p>${x.k==="ahsan"?`<button type="button" class="lksec tfnext">Read ${ur?"as-Saʿdī":"al-Mukhtaṣar"}</button>`:""}`)+(x.more?`<p class="small">${x.more}</p>`:"");try{quranLinks(o)}catch(_){}}
     catch(e){if(me===run&&o.isConnected)o.innerHTML=head+`<p class="small">Couldn’t load — check your connection.</p><button type="button" class="lksec tfretry">Try again</button>`}};
   el.addEventListener("click",e=>{const g=e.target.closest("[data-csg] button");if(g){const w=g.parentNode.dataset.csg;if(w==="tfk")TF.k=g.dataset.v;else ur=g.dataset.v==="ur";draw();return}
-    if(e.target.closest(".tfretry"))draw();else if(e.target.closest(".tfo a[href^='#']"))el.remove()});
+    if(e.target.closest(".tfretry"))draw();else if(e.target.closest(".tfnext")){TF.k="short";draw()}else if(e.target.closest(".tfo a[href^='#']"))el.remove()});
   draw()}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("button.tfs");if(b)tfSheet(+b.dataset.tfi)});
 /* reading highlight: marks the text being read (Quran, its translation, hadith, hadith translation) without touching the text itself —
@@ -3744,6 +3749,15 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.6.0",d:"2026-12-30",pr:59,t:"📜 Tafsīr Aḥsan al-Bayān",i:[
+  "New: Tafsīr Aḥsan al-Bayān by Hafiz Salahuddin Yusuf, in Urdu. It is now the first tafsīr under “History & scholars’ notes”, followed by al-Mukhtaṣar / as-Saʿdī and Ibn Kathīr.",
+  "Its text was compared āyah by āyah with a second copy, and copying mistakes were corrected. Where this tafsīr has no note on an āyah, the app says so and offers the next one.",
+  "If you read in English, al-Mukhtaṣar still opens first, because Aḥsan al-Bayān is in Urdu.",
+  "The Urdu Ibn Kathīr now links to the printed edition reviewed by Hafiz Zubair ʿAlī Zaʾī (book scans)."]},
+ {v:"15.5.0",d:"2026-12-30",pr:59,t:"🕌 Your own masjid",up:{"#mosque-finder":[],"#planner":[]},i:[
+  "Mosque Finder: tap ⋯ on a masjid’s card and choose “Make this my masjid”. It then stands first in the list.",
+  "The Deen & Duniya planner plans your day around the jamāʿat times of your masjid, and shows its name at the top of the day. Only confirmed times, or times you noted yourself, are used.",
+  "You can also choose it in the planner’s ⚙. It is one choice for both, and a masjid you had already chosen in the planner is kept."]},
  {v:"15.4.0",d:"2026-12-30",pr:58,t:"🎙 The checker follows more of the tajweed rules",i:[
   "The checker now marks a long madd held too short: 4–5 counts before a hamza (munfaṣil and muttaṣil), 6 counts for madd lāzim. It was never checked before.",
   "Fixed: a missing qalqalah was never marked. The checker now marks a ق ط ب ج د that should bounce and does not.",
@@ -4423,6 +4437,10 @@ const MF_P=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Magh
 function mfOn(){return location.hash==="#mosque-finder"}
 function mfKm(){const r=+store.get("mf-km");return MF_KM.includes(r)?r:3}
 function mfJam(){const J=store.get("mf-jam");return J&&typeof J==="object"&&!Array.isArray(J)?J:{}}
+/* the user's own (primary) masjid, "mf-home": the planner plans around its jamāʿat times and Mosque Finder shows it first. {} = none; before this key the planner kept its own choice */
+function mfHome(){const h=store.get("mf-home")||(store.get("planner")||{}).m;return h&&typeof h.id==="string"&&Number.isFinite(h.la)&&Number.isFinite(h.lo)?h:null}
+function mfSetHome(m){store.set("mf-home",m?{id:m.id,n:m.n||"",la:m.la,lo:m.lo,ad:m.ad||""}:{});const X=store.get("planner");if(X&&X.m){X.m=null;store.set("planner",X)}try{ntArm()}catch(e){}}
+function mfIsHome(m,h=mfHome()){return !!h&&(h.id===m.id||mfSame(h,m))}
 function mfDist(a,b,c,d){const x=Math.sin(qRad(c-a)/2)**2+Math.cos(qRad(a))*Math.cos(qRad(c))*Math.sin(qRad(d-b)/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)))}
 function mfDir(a,b,c,d){const y=Math.sin(qRad(d-b))*Math.cos(qRad(c)),x=Math.cos(qRad(a))*Math.sin(qRad(c))-Math.sin(qRad(a))*Math.cos(qRad(c))*Math.cos(qRad(d-b));return QDIRS[Math.round(((Math.atan2(y,x)*180/Math.PI+360)%360)/45)%8]}
 function mfKmT(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d.toFixed(1)+" km"}
@@ -4489,22 +4507,25 @@ function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDi
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
   if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
-function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
+function mfCard(m,P){const mine=mfIsHome(m),r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
-   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
+   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un||mine?`<p class="mftg">${mine?'<span class="my">🕌 My masjid</span>':""}${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
    <div class="mfb"><button type="button" class="lksec" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"Jamāʿat times":"＋ Jamāʿat times":r?"Edit times":"＋ Jamāʿat times"}</button><a class="play lkgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">${icn("nav",17)} Go there</a><button type="button" class="lkic mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">${icn("more")}</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
   const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,e,t,s)=>lkRow({h,e,t,s,at:'target="_blank" rel="noopener noreferrer"'});
-  csOpen(mfNm(m),`<div class="lkbox mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"🐞","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const mine=mfIsHome(m),el=csOpen(mfNm(m),`<div class="lkbox mfl">${lkRow({e:"🕌",t:mine?"Remove as my masjid":"Make this my masjid",s:mine?"The planner will stop using its jamāʿat times":"Shown first here; the planner plans around its jamāʿat times",at:"data-mfhome"})}${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"🐞","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`);
+  el.querySelector("[data-mfhome]").onclick=()=>{mfSetHome(mine?null:m);el.remove();mfDraw();audNote(mine?"Removed as your masjid.":"✓ This is now your masjid.")}}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
-function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
+function mfFind(id){const r=mfJam()[id],h=mfHome();return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:h&&h.id===id?h:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const mine=Object.keys(J).map(mfFind).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>!J[m.id]&&!Object.values(J).some(r=>mfSame(r,m)));
-  $("mfMine").innerHTML=mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"";
+  const h=mfHome(),home=h&&((MF.L||[]).find(m=>m.id===h.id)||(MF.L||[]).find(m=>mfSame(h,m))||mfFind(h.id)||h),other=m=>!home||!mfIsHome(m,h)&&m.id!==home.id;
+  const mine=Object.keys(J).map(mfFind).filter(other).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>other(m)&&!J[m.id]&&!Object.values(J).some(r=>mfSame(r,m)));
+  $("mfMine").innerHTML=(home?`<h2 class="hjh">My masjid</h2>${mfCard(home,P)}`:"")+(mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"");
   if(!MF.L)return;   /* still loading, or the “Try again” message: leave it */
   const gm=`https://www.google.com/maps/search/masjid/@${P.lat.toFixed(4)},${P.lon.toFixed(4)},14z`;
   B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>${all.length?jtLine():""}
+   ${home||!all.length?"":`<p class="small">🕌 To choose your own masjid, tap ⋯ on its card.</p>`}
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
    <div class="lkbox mfmi">${lkRow({e:"➕",t:"A masjid is missing",s:"Tell us its name and place; no account is needed",at:"data-mfnew"})}${lkRow({h:gm,e:"🗺️",t:"Search Google Maps",at:'target="_blank" rel="noopener noreferrer"'})}</div>
@@ -4872,7 +4893,7 @@ function dpEvHTML(a,links){return `<div class="dpsev dpev"><p><b>🌱 ${a.why}</
 function dpEv(a){const el=csOpen(a.n,dpEvHTML(a,1));el.classList.add("dpsh");el.querySelectorAll(".dpev").forEach(refLinks)}
 /* 🗓️ Deen & Duniya planner, the working part (owner, 2026-12-25; screens: planner-page.js). Owner's rule: the day is planned around the five prayers, not the prayers around the day.
    localStorage "planner" = {n: next id, t: [task], d: {day: {task id: 1 done | 2 let go, f: 1 = the fast of that day}}, f: {mt, wd, yr, nt} (Monday + Thursday fasts, white days, ʿArafah + ʿĀshūrāʾ, reminder the evening before), sg: sunnah suggestions on (sunnah.js), no: {fast: day until which “Not now” holds},
-     m: {id, n, la, lo} | null (whose jamāʿat times are used), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
+     m: the old masjid choice, now mfHome() ("mf-home"), kh / hz: part of the day of the khatm and hifz lines (-1 = hidden), ask: day the leftovers were last offered}.
    task = {i, n: name, k: "d" deen | "w" duniya, p: part of the day (DP_P), a, z: "HH:MM" or "" (a clock time beats p), r: once | week | month | year | hyear, w: weekdays, s: first day, e: last day or "",
      c: "g" = Google Calendar was opened for it, a day = it was in the calendar file saved on that day, "" = neither (the app cannot see the calendar, it only reminds: dpCalTell); the planner's own c = {mt, wd, yr}: the same for the fasts,
      zk, zi: a zakat date (zakat-dates.js), x: skipped days, u: id of the sunnah act it came from (DP_SUN), r2: reminder: -1 none, else minutes before}. Days are the calendar days of the user's place (nzPlace). A long task is cut at each prayer (dpDay). */
@@ -4901,9 +4922,9 @@ function dpFast(X,ds,d=dpD(ds),H=hjOf(d)){if(H.m===9||H.m===10&&H.d===1||H.m===1
   if(X.f.mt&&(w===1||w===4))o.push(DP_WD[w]);if(X.f.wd&&H.d>=13&&H.d<=15)o.push("White day");return o.join(" · ")}
 
 /* — the times of a day, in minutes after midnight on the place's clock. S = where each part starts, B = where it is free (after the jamāʿat, if a masjid is chosen) — */
-function dpMasjid(X){if(!X.m)return null;const own=mfJam()[X.m.id];if(own&&own.t)return own.t;const R=jtRec(X.m);if(!R)return null;const t={};
+function dpMasjid(){const h=mfHome();if(!h)return null;const own=mfJam()[h.id];if(own&&own.t)return own.t;const R=jtRec(h);if(!R)return null;const t={};
   for(const [k] of MF_P){const x=jtOne(R,k);if(x.c&&!x.no)t[k]=k==="maghrib"?x.c[0]:jtHM(x.c[0])}return t}
-function dpTimes(X,ds){const d=dpD(ds),P=nzPlace(),t=nzTimes(d),J=dpMasjid(X)||{},m={};for(const [k] of DP_P)if(k!=="pre")m[k]=mfMin(t[k],P.tz);if(m.isha<m.maghrib)m.isha=1439;
+function dpTimes(X,ds){const d=dpD(ds),P=nzPlace(),t=nzTimes(d),J=dpMasjid()||{},m={};for(const [k] of DP_P)if(k!=="pre")m[k]=mfMin(t[k],P.tz);if(m.isha<m.maghrib)m.isha=1439;
   const S=DP_P.map(([k])=>k==="pre"?0:m[k]),B=S.slice(),j=[];
   DP_P.forEach(([k],p)=>{if(k==="pre"||k==="sunrise")return;const v=k==="maghrib"?(typeof J.maghrib==="number"?m.maghrib+J.maghrib:null):mfHM(k==="dhuhr"&&d.getDay()===5&&J.jumuah||J[k]);
     if(v!=null&&v>=S[p]&&v<(S[p+1]||1440)){j[p]=v;B[p]=v}});   /* a jamāʿat outside its prayer's time = an old time of another season: not used */
@@ -5054,6 +5075,7 @@ function dpDayHTML(){const X=dpGet(),ds=DP.day,td=dpToday(),D=dpDay(X,ds),T=D.T,
   const pre=dpAuto(X,0,ds)+D.L[0].map(x=>dpLine(X,x,ds)).join("");
   return `<div class="dpnav"><button type="button" class="lkic dpr dpbk" data-dp="prev" aria-label="Previous day"></button><div><b>${escH(dpSay(ds))}</b><small>${dpHj(D.H)}</small>${ds===td?"":`<button type="button" class="bm" data-dp="today">Go to today</button>`}</div><button type="button" class="lkic dpr dpfw" data-dp="next" aria-label="Next day"></button></div></div>
    <p class="dpay dpev">“…prayer has been decreed upon the believers a decree of specified times.” an-Nisāʾ 4:103</p>
+   ${(h=>`<p class="small dpmj">🕌 ${h?`My masjid: <b>${escH(mfNm(h))}</b>${dpMasjid()&&Object.keys(dpMasjid()).length?"":" · no confirmed jamāʿat times yet"} · <a class="seclink" href="#mosque-finder">Open</a>`:`<a class="seclink" href="#mosque-finder">Choose your masjid</a> to plan around its jamāʿat times`}</p>`)(mfHome())}
    ${left?lkRow({e:"🕘",t:`${left} task${left===1?"":"s"} left from before`,s:"Today, done, or let go?",cls:"lkc",at:'data-dp="left"'}):""}
    ${(f=>f?`<div class="dpnote dpfa"><span class="dpn"><b>🌙 Sunnah fast tomorrow: ${f.n}</b><small>${DP_FAST[f.k].why} <button type="button" class="bm" data-dpfw="${f.k}">Hadith</button></small></span><span class="dpfb"><button type="button" class="dpb" data-dpfa="${f.k}">＋ Plan it</button><button type="button" class="bm" data-dpfn="${f.k}">Not now</button></span></div>`:"")(ds===td?dpFastFor(X,dpAdd(td,1),1):null)}
    ${D.fast?`<div class="dpnote"><button type="button" class="dpx" data-dpf="${ds}" aria-pressed="${D.fastOn}" aria-label="Fasted: ${escH(D.fast)}"${ds>td?" disabled":""}><i>${D.fastOn?"✓":""}</i></button><span class="dpn"><b>Fast: ${escH(D.fast)}</b><small>${nzT(T.t.fajr)} to ${nzT(T.t.maghrib)}</small></span></div>`:""}
@@ -5126,7 +5148,7 @@ function dpFSave(cal){const F=DP.F,say=t=>{$("dpFM").textContent=t;$("dpFM").scr
 /* a reminder needs the phone's permission once */
 async function dpAllow(){if(ntCfg().on&&ntOK()||!ntSupported())return true;const ok=await ntEnable();if(!ok)audNote("Notifications are blocked: allow them for this app in your browser or phone settings.");return ok}
 document.addEventListener("input",e=>{if(e.target.id==="dpN"&&DP.F)DP.F.n=e.target.value});
-document.addEventListener("change",async e=>{const F=DP.F,g=e.target,id=g.id;if(id==="dpMj"){const X=dpGet();X.m=(DP.ml||[]).find(m=>m.id===g.value)||null;dpSave(X);dpDraw();return}
+document.addEventListener("change",async e=>{const F=DP.F,g=e.target,id=g.id;if(id==="dpMj"){mfSetHome((DP.ml||[]).find(m=>m.id===g.value)||null);dpSave(dpGet());dpDraw();return}
   if(id==="dpSg"){const X=dpGet();X.sg=g.checked?1:0;dpSave(X);dpDraw();return}
   if(id==="dpKh"||id==="dpHz"){const X=dpGet();X[id==="dpKh"?"kh":"hz"]=+g.value;dpSave(X);dpDraw();return}
   if(!F||!$("dpF"))return;
@@ -5165,19 +5187,19 @@ function dpCal(t,ds){const X=dpGet(),task=t&&typeof t==="object",moves=task&&!t.
     mark(Y=>{const td=dpToday();for(const q of Y.t)if(r.i.includes(q.i)&&q.c!=="g")q.c=td;if(!task)for(const k in DP_FAST)if(Y.f[k]&&Y.c[k]!=="g")Y.c[k]=td});audNote(`Saved: ${r.n} calendar entr${r.n===1?"y":"ies"}.`)}}
 
 /* — ⚙ — */
-function dpSet(){const X=dpGet(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
-  csOpen("Planner settings",`${csBox("",csRow("Jamāʿat times of",`<select id="dpMj"><option value="">No masjid</option>${X.m?`<option value="${escH(X.m.id)}" selected>${escH(X.m.n)}</option>`:""}</select>`))}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
+function dpSet(){const X=dpGet(),h=mfHome(),C=ntCfg(),P=(id,cur)=>`<select id="${id}">${DP_P.map(([,l],p)=>`<option value="${p}"${p===cur?" selected":""}>${l}</option>`).join("")}<option value="-1"${cur<0?" selected":""}>Do not show</option></select>`;
+  csOpen("Planner settings",`${csBox("",csRow("My masjid",`<select id="dpMj"><option value="">No masjid</option>${h?`<option value="${escH(h.id)}" selected>${escH(mfNm(h))}</option>`:""}</select>`))}<p class="small" id="dpMs">Looking for masjids with times near you…</p>
    ${csBox("",csRow("Khatm reading",P("dpKh",X.kh)),csRow("Hifz revision",P("dpHz",X.hz)))}<p class="small">They show for today, when you have a <a class="seclink" href="#khatm" data-csx>khatm plan</a> or a <a class="seclink" href="#hifz-plan" data-csx>hifz plan</a>.</p>
    ${csBox("",`<label class="csr"><span>🌱 Suggest sunnah acts</span><input type="checkbox" id="dpSg"${X.sg?" checked":""}></label>`)}
    ${lkRow({e:"🗓️",t:"Put everything in my calendar",cls:"lkc",at:'data-dp="calall"'})}${lkRow({e:"🔔",t:"Reminders",s:"On this phone: "+(C.on&&ntOK()?"on":"off"),cls:"lkc",at:"data-ntopen"})}
    <p class="small">Set a reminder in each task. The planner stays on this phone and goes into your Backup.</p>`).classList.add("dpsh");dpMasjids()}
 /* the masjids within 10 km that have times: noted by the user or confirmed by worshippers */
-async function dpMasjids(){const P=nzPlace(),X=dpGet(),J=mfJam(),say=t=>{const e=$("dpMs");if(e)e.textContent=t};let L=[];
+async function dpMasjids(){const P=nzPlace(),h=mfHome(),J=mfJam(),say=t=>{const e=$("dpMs");if(e)e.textContent=t};let L=[];
   try{await jtSync()}catch(e){}
   try{L=(await mfFetch(P,10)).filter(m=>jtRec(m)&&MF_P.some(([k])=>jtOne(jtRec(m),k).c)&&mfDist(P.lat,P.lon,m.la,m.lo)<=10)}catch(e){}
-  for(const id in J)if(!L.some(m=>m.id===id))L.push({id,n:J[id].n,la:J[id].la,lo:J[id].lo});if(X.m&&!L.some(m=>m.id===X.m.id))L.push(X.m);
+  for(const id in J)if(!L.some(m=>m.id===id))L.push({id,n:J[id].n,la:J[id].la,lo:J[id].lo});if(h&&!L.some(m=>m.id===h.id))L.push(h);
   L.sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo));DP.ml=L.map(m=>({id:m.id,n:mfNm(m),la:m.la,lo:m.lo}));const s=$("dpMj");if(!s)return;
-  s.innerHTML=`<option value="">No masjid</option>`+DP.ml.map(m=>`<option value="${escH(m.id)}"${X.m&&X.m.id===m.id?" selected":""}>${escH(m.n)}</option>`).join("");
+  s.innerHTML=`<option value="">No masjid</option>`+DP.ml.map(m=>`<option value="${escH(m.id)}"${h&&h.id===m.id?" selected":""}>${escH(m.n)}</option>`).join("");
   say(L.length?"Your day then starts after the jamāʿat. Only confirmed times, or your own notes, are used.":"No masjid near you has confirmed times yet. Add them in Mosque Finder.")}
 
 document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.target.closest(s);let b;
@@ -6557,7 +6579,7 @@ const ST_DL=[
 const ST_MINE=[["bm","🔖","Āyah and muṣḥaf page bookmarks",k=>k==="bookmarks"||k==="mus-bm"],["hbm","📜","Hadith bookmarks and notes",k=>k==="hadith-bookmarks"],["col","📁","Quran collections",k=>k==="collections"],
  ["stars","🔖","Bookmarked sūrahs",k=>k==="stars"],["fav","🤲","Favourite duʿāʾ and sections",k=>k==="dua-fav"],["prog","🎯","Practice scores and reading places",k=>k==="fatiha-best"||k==="fatiha-cur"||k==="last-read"||/^(best|cur)-\d+$/.test(k)],
  ["kh","📖","Khatm plan",k=>k==="khatm"],["rv","🧠","Hifz revision plan",k=>k==="hifz-rev"],["pl","🗓️","Deen & Duniya planner",k=>k==="planner"],["ih","⚖️","Inheritance calculator",k=>k==="virasat"],["gdr","📚","Guide cards you read",k=>k==="gd-read"],["owed","🕋","Prayers and fasts to make up",k=>k==="owed"],["att","🕌","Prayer attendance",k=>k==="nz-att"],["tsb","📿","Tasbīḥ counts",k=>k==="tsb"],["zk","🪙","Zakat entries",k=>k==="zk2"||k==="zk"],["hss","🕘","Hadith search history",k=>k==="hss-hist"],["qss","🕘","Qurʾān search history",k=>k==="qss-hist"],
- ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
+ ["jam","🕌","Jamāʿat times you noted",k=>k==="mf-jam"],["mymj","🕌","My masjid",k=>k==="mf-home"],["jt","👥","Shared jamāʿat times (saved copy)",k=>k==="jt"],["place","📍","Place, reminders and weather",k=>/^(nz-place|qibla-loc|nt-|wx-)/.test(k)],["set","⚙️","Settings (everything else)",()=>true]];
 async function stScan(){const out=[];await mfNear();   /* which masjid files belong to the user's place */
   for(const c of await caches.keys()){let ca;try{ca=await caches.open(c)}catch(e){continue}
     for(const r of await ca.keys()){let sz=0;try{const m=await ca.match(r);if(m){const cl=+m.headers.get("content-length");sz=m.type==="opaque"?0:(await m.blob()).size||cl||0}}catch(e){}

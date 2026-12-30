@@ -119,6 +119,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 ### Tafsīr & history (under each āyah)
 
+- **Tafsīr Aḥsan al-Bayān** (Urdu) by Hafiz Salahuddin Yusuf, the first tafsīr shown: text from [eQuranLibrary](http://equranlibrary.com/tafseer/ahsanulbayan/1/1), checked āyah by āyah against the copy on [tohed.com](https://tohed.com/tafsir/ahsan/1/1/) (`scripts/make_tafsir_ahsan.py`).
 - From [spa5k/tafsir_api](https://github.com/spa5k/tafsir_api) (MIT; texts as published on quran.com), loaded only when you open a section: **Tafsīr Ibn Kathīr** (abridged English / Urdu), **al-Mukhtaṣar** (Tafsir Center for Quranic Studies, English), **Tafsīr as-Saʿdī** (Urdu), and **Asbāb an-Nuzūl** by al-Wāḥidī (English). Al-Wāḥidī’s reports are ungraded and some are weak — the app says so where they appear.
 
 ### Smart hadith search
@@ -196,7 +197,7 @@ Everything this app shows or uses, and where it comes from. The Quran text is co
 
 - **Left out on purpose:** popular practices without an authentic basis — Yā-Sīn as “the heart of the Quran”, al-Wāqiʿah every night against poverty, Ad-Dukhān on Friday night, the end of al-Ḥashr morning and evening, and the “five surahs after the five prayers” list.
 
-- **Tafsīr:** only tafsīrs that explain the Quran by the Quran, authentic hadith and the sayings of the Ṣaḥābah — the method of the Salaf followed by Ahl al-Ḥadīth — were included (Ibn Kathīr, as-Saʿdī, al-Mukhtaṣar), plus al-Wāḥidī for occasions of revelation, with a warning on his ungraded reports. Left out of the same dataset on purpose, because of differences in creed or method: Fī Ẓilāl al-Qurʾān (Sayyid Quṭb), Bayān ul-Qurʾān (Dr Isrār Aḥmad), Maʿārif ul-Qurʾān (Mufti Muḥammad Shafīʿ), Tazkīr ul-Qurʾān (Waḥīduddīn Khān) and the Sufi commentaries of al-Qushayrī, at-Tustarī, Kashf al-Asrār and al-Kāshānī.
+- **Tafsīr:** only tafsīrs that explain the Quran by the Quran, authentic hadith and the sayings of the Ṣaḥābah — the method of the Salaf followed by Ahl al-Ḥadīth — were included (Aḥsan al-Bayān, as-Saʿdī, al-Mukhtaṣar, Ibn Kathīr), plus al-Wāḥidī for occasions of revelation, with a warning on his ungraded reports. Left out of the same dataset on purpose, because of differences in creed or method: Fī Ẓilāl al-Qurʾān (Sayyid Quṭb), Bayān ul-Qurʾān (Dr Isrār Aḥmad), Maʿārif ul-Qurʾān (Mufti Muḥammad Shafīʿ), Tazkīr ul-Qurʾān (Waḥīduddīn Khān) and the Sufi commentaries of al-Qushayrī, at-Tustarī, Kashf al-Asrār and al-Kāshānī.
 
 - **Tajweed colour-coding** is a teaching aid; the scholars at [IslamQA (no. 95430)](https://islamqa.info/en/answers/95430) found nothing wrong with colour-coded tajweed, while stressing that it does not replace learning from a teacher.
 
