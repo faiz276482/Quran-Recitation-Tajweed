@@ -32,8 +32,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 024 | 1244-1290 | 1249 (“Listen!” missing), 1252, 1254, 1284 (“judged by his intention”), 1285 (two fingers), 1286 (“gave her”, not “gave us”) |
 | 025 | 1291-1343 | 1292, 1293, 1295 (literal Urdu), 1297 (“and”, not “or”), 1335 (“let him off”), 1337, 1338 (Urdu had “it is narrated”) |
 | 026 | 1344-1400 | 1346 (two fingers), 1359 (added word taken out), 1363 (brackets), 1364, 1366, 1370 (the gold “was sent”) |
+| 027 | 1401-1450 | 1406 (“Listen!”), 1413, 1415, 1417, 1418 (“comes to me”), 1423, 1440 (literal wording), 1441 (“in which he rejoices” missing), 1447 (“the rest of his deeds”, not all) |
+| 028 | 1451-1493 | 1482 (“behind the veil” missing), 1483 (Urdu), 1493 (“Here I am”; Urdu “every land”) |
+| 029 | 1494-1553 | 1511 (“repentance”, as in the other places), 1538, 1549 (“puts off the people of spite”) |
+| 030 | 1554-1606 | 1558, 1598 (Urdu wording) |
+| 031 | 1607-1683 | 1645, 1649 (chain in the Urdu), 1652 (both words for wheat), 1656, 1657 (brackets), 1660, 1662, 1664 (added words taken out of the Urdu), 1677 (“stronger”, not “sharper”) |
 
-**Not read yet: batches 027-107.**
+**Not read yet: batches 032-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -60,3 +65,6 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 896: “his shirk” or “his snare” (the word has no vowels in this print).
 - 1158: “Qatadah, from Abu Qatadah, from Abu Shaikh”: is “from Abu Qatadah” a misprint?
 - 1370: did the Prophet ﷺ send the gold to ‘Ali, or “was it sent”? The passive stands.
+- 1417: “buy a new waterskin there” (biha): there, or for it?
+- 1511 (and the other places with صرف): “repentance”; other explanations exist.
+- 1420, 3436, 4509: “Allah thanked him” in English, اللہ نے اس کی قدر کی in Urdu (شكر الله له): keep both?
