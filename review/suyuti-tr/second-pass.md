@@ -114,3 +114,12 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **No sign because it is not certain that they were Companions:** 5682, 5701, 5801, 5813, 5865, 5932, 5933, 5991, 5999, 6070, 6086, 6099. Has a sign, check it: 5695, 5704, 5747, 5752, 5755, 5773, 5835 (Ammar ibn Yasir, see 017–019), 5944, 5956, 5987, 6008, 6013, 6114.
 - **Only a neutral caution, a sourced explanation would help:** 5671, 5676, 5683, 5690, 5704, 5713, 5729, 5734, 5735, 5736, 5745, 5748, 5752, 5753, 5757, 5760, 5770, 5771, 5777, 5779, 5783, 5785, 5804, 5806, 5843, 5849, 5853, 5854, 5855, 5856, 5889, 5909, 5912, 5913, 5923, 5924, 5928, 5929, 5933, 5952, 5963, 5968, 5989, 6012, 6017, 6037, 6047, 6049, 6050, 6055, 6064, 6066, 6076, 6077, 6103. No note yet: 5997, 6063, 6094, 6095.
 - **“Peace be upon him” after the second mention of Adam:** 6046 has none, 6050 has it in “children of Adam”: make it one rule.
+
+## 047–049
+
+- **Translated by the sense, not as printed (the note says so):** 6531.
+- **Text or print:** 6134 and 6534 (further hadith inside the source line, translated in the same entry; the third in 6534 is no. 6536), 6165, 6222, 6238, 6313, 6316, 6366, 6369, 6440 (no note yet), 6442, 6462.
+- **Meaning not certain:** 6212, 6237, 6273, 6286 (no note yet), 6354, 6357, 6372, 6377, 6450, 6514, 6519, 6558 (no note yet). Background in the notes to source or cut: 6130, 6183, 6255, 6270, 6314, 6436, 6473, 6528, 6534, 6560.
+- **Narrator names:** 6236, 6273, 6328, 6329, 6419, 6443.
+- **No sign because it is not certain that they were Companions:** 6122, 6167, 6180, 6273, 6286, 6328, 6329, 6340, 6343, 6360, 6402, 6419, 6423, 6428, 6457, 6464, 6493. Has a sign, check it: 6123, 6166, 6220, 6287, 6335, 6482.
+- **Only a neutral caution, a sourced explanation would help:** 6144, 6145, 6167, 6168, 6169, 6178, 6181, 6233, 6236, 6238, 6247, 6251, 6252, 6254, 6257, 6258, 6261, 6266, 6270, 6321, 6341, 6344, 6348, 6350, 6356, 6365, 6367, 6369, 6371, 6375, 6381, 6383, 6392, 6394, 6396, 6402, 6403, 6416, 6418, 6419, 6420, 6421, 6422, 6423, 6424, 6427, 6444, 6447, 6449, 6460, 6463, 6479, 6490, 6506, 6507, 6525, 6562.
