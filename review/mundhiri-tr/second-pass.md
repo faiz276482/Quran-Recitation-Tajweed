@@ -57,8 +57,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 049 | 2545-2603 | 2549, 2550 (Urdu: “last” added, “depth” missing), 2561 (the narrator's “or” missing), 2577, 2584 (Urdu), 2596 (“nose in dust” literal in English) |
 | 050 | 2604-2664 | 2604, 2620, 2630, 2632, 2633, 2645 (literal Urdu), 2610 (brackets), 2637 (“Listen!” missing), 2638 (“or anyone on the earth”) |
 | 051 | 2665-2723 | 2671 (the doubled verb missing; note), 2681, 2706 (“Listen!”, not “know that”), 2689 (Urdu); note: 2715 |
+| 052 | 2724-2782 | 2724 (brackets), 2738 (“or upon us” missing), 2748, 2751, 2756, 2757, 2770, 2781 (literal Urdu), 2778 (“I asked … we said”); note: 2777 |
+| 053 | 2783-2820 | 2789 (“or settlement” missing), 2792, 2796, 2797, 2802 (Urdu), 2799 (English and Urdu differed; note), 2817 (“swears over the wealth”), 2819 (note), 2820 (brackets); note: 2795 |
+| 054 | 2821-2881 | 2824-2827, 2835, 2845, 2847, 2853-2856, 2858, 2863, 2875 (literal Urdu), 2841 (“and”, not “then”), 2861 (“good news of the Fire”), 2878 (“Listen!” missing); note: 2876 |
+| 055 | 2882-2949 | 2899 (brackets), 2905 (“disbelieved (been ungrateful)”), 2908, 2921, 2924 (Urdu), 2939 (the man jostles the pig; the author's spelling remark missing); note: 2928 |
+| 056 | 2950-3006 | 2953 (“Listen!” missing), 2959, 2982, 2988, 2992 (Urdu), 2967 (“other than it”; note), 2977 (“tamer than ever”), 2998, 2999, 3004, 3006 (brackets; note on 2999) |
 
-**Not read yet: batches 052-107.**
+**Not read yet: batches 057-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -102,3 +107,6 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 2354: the narrator is printed as ‘Amr without his father's name: ‘Umar? 2424: a statement or a question?
 - 2498: “One” (wāḥid): a misprint for wājid? 2562: “gardens of the nobles” (al-ashrāf): or the place al-Aswāf?
 - 2671: which reading of the doubled word comes first, “submit” or “be safe”? 2715: “and pick and choose”, or “and do not choose”?
+- 2748, 2824-2826: is فاجرانہ (جھوٹی) قسم right for al-yamīn al-fājirah? 2799: “count it out for him”, or “promise him”?
+- 2876 (and 522): on whose thighs did Jibril put his hands? 2905: kufr of a slave who runs away: “disbelieved (been ungrateful)”.
+- 2928: “its two horns”: of what? 2967: “other than it”, or “and someone else said”? 2999: is the word for “much” wealth a misprint?
