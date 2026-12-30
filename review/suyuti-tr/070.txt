@@ -335,9 +335,9 @@ U: آپ ﷺ بکری کی سات چیزیں ناپسند کرتے تھے: پتہ
 E: He ﷺ used to dislike a secret marriage, until a hand drum was beaten. From Abu Hasan al-Mazini.
 U: آپ ﷺ خفیہ نکاح ناپسند کرتے تھے، یہاں تک کہ دف بجایا جائے۔ ابو حسن مازنی سے روایت ہے۔
 #9574
-E: He ﷺ used to dress his daughters in red veils of raw silk and fine silk. From Ibn Umar ~t.
-U: آپ ﷺ اپنی بیٹیوں کو خام ریشم اور باریک ریشم کی سرخ اوڑھنیاں پہناتے تھے۔ ابن عمر ~t سے روایت ہے۔
-N: The word before “silk” (h-m-r) is printed without vowels: it can be read as “veils” (khumur, with a dot) or, as printed, as “red ones”.
+E: He ﷺ used to dress his daughters in red (clothes) of raw silk and fine silk. From Ibn Umar ~t.
+U: آپ ﷺ اپنی بیٹیوں کو خام ریشم اور باریک ریشم کے سرخ (کپڑے) پہناتے تھے۔ ابن عمر ~t سے روایت ہے۔
+N: The print has “red ones” (humr); “veils” (khumur), which differs by one dot, may be meant.
 #9575
 E: He ﷺ used to wear caps under turbans and without turbans, and wear turbans without caps. He used to wear Yemeni caps, the white quilted ones, and he wore those with ears in war. Sometimes he took off his cap and made it a screen in front of him while he prayed. And it was of his ways to give names to his weapons, his animals and his belongings. From Ibn Abbas ~t.
 U: آپ ﷺ عماموں کے نیچے ٹوپیاں پہنتے تھے اور عماموں کے بغیر بھی، اور ٹوپیوں کے بغیر عمامے بھی پہنتے تھے۔ آپ یمنی ٹوپیاں پہنتے تھے، جو سفید اور سلی ہوئی (تہہ دار) ہوتی ہیں، اور جنگ میں کانوں والی پہنتے تھے۔ کبھی اپنی ٹوپی اتار کر نماز پڑھتے ہوئے اسے اپنے سامنے سترہ بنا لیتے۔ اور آپ کی عادت میں سے تھا کہ اپنے ہتھیاروں، اپنے جانوروں اور اپنے سامان کے نام رکھتے تھے۔ ابن عباس ~t سے روایت ہے۔
@@ -405,7 +405,7 @@ E: He ﷺ used to slaughter his sacrifice at the place of prayer. From Ibn Umar 
 U: آپ ﷺ اپنی قربانی عیدگاہ میں ذبح کرتے تھے۔ ابن عمر ~t سے روایت ہے۔
 #9595
 E: He ﷺ used to come down from the pulpit on Friday, and a man would speak to him about something he needed, and he spoke with him; then he went forward to his place of prayer and prayed. From Anas ~h.
-U: آپ ﷺ جمعہ کے دن منبر سے اترتے تو کوئی آدمی اپنی ضرورت کے بارے میں آپ سے بات کرتا اور آپ اس سے بات کرتے؛ پھر آپ اپنی نماز کی جگہ کی طرف بڑھتے اور نماز پڑھاتے۔ انس ~h سے روایت ہے۔
+U: آپ ﷺ جمعہ کے دن منبر سے اترتے تو کوئی آدمی اپنی ضرورت کے بارے میں آپ سے بات کرتا اور آپ اس سے بات کرتے؛ پھر آپ اپنی نماز کی جگہ کی طرف بڑھتے اور نماز پڑھتے۔ انس ~h سے روایت ہے۔
 #9596
 E: He ﷺ used to turn away from the prayer to his right. From Anas ~h.
 U: آپ ﷺ نماز سے (فارغ ہو کر) اپنی دائیں طرف پھرتے تھے۔ انس ~h سے روایت ہے۔

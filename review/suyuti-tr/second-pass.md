@@ -172,3 +172,17 @@ Every Quran reference in the notes (written N:N) is to be checked by program.
 - **No sign because it is not certain that they were Companions:** 7971, 7973, 8002, 8040, 8052, 8099, 8103, 8115, 8162, 8164, 8199, 8217, 8254, 8271, 8288, 8295, 8299, 8368, 8369, 8384, 8418, 8437, 8451, 8457, 8499, 8531, 8538, 8549. Has a sign, check it: 7974, 7988, 8048, 8131, 8240, 8371, 8413, 8463, 8465, 8491, 8506.
 - **Only a neutral caution, a sourced explanation would help:** 7911, 7916, 7939, 7944, 7947, 7961, 7962, 7969, 7971, 7999, 8015, 8016, 8017, 8020, 8080, 8104, 8127, 8132, 8138, 8161, 8170, 8175, 8178, 8184, 8190, 8197, 8216, 8240, 8245, 8266, 8271, 8296–8301, 8309, 8354, 8388, 8400, 8401, 8408, 8450, 8486, 8494, 8495, 8498, 8499, 8523, 8544, 8545, 8550, 8556, 8564, 8565. No note yet: 7930, 7932, 8430, 8444.
 - **Honorifics:** 8502–8505 (left out inside the exact words of the durūd).
+
+## 066–070
+
+The verses quoted or named in the notes were checked against the app's Quran data by the translator's program; the plain N:N references are still to be checked.
+
+- **Translated by the sense, not as printed (the note says so; keep or change):** 8955 (“O prophetess” is printed, “my dear daughter” is meant).
+- **Text or print:** 8928, 9223, 9446, 9574 (translated as printed), 8919, 9090, 9191, 9268, 9272, 9291 (small slips with a note), 8924, 9053, 9316 (small slips, no note about them). Further hadith inside the source line, translated in the same entry: 9010, 9207, 9231, 9268, 9300, 9311, 9317, 9323 (two), 9482, 9511.
+- **Meaning not certain:** 8938, 8968, 9050, 9080, 9109, 9131, 9213, 9232, 9263, 9271, 9272 (vowels of rare names), 9377, 9480, 9499, 9556, 9564, 9571, 9590, 9614, 9617.
+- **Word meanings and background in the notes to source or cut:** 8900, 8911, 8940, 9069, 9247, 9258, 9350, 9421, 9451, 9527, 9542, 9583.
+- **Narrator names:** 8937, 8946, 8950, 8983, 9058, 9096, 9133, 9199, 9316, 9340, 9354, 9519; no note yet: 8942, 8999, 9120, 9430.
+- **No sign because it is not certain that they were Companions:** 8942, 8971, 8999, 9022, 9036, 9047, 9086, 9096, 9098, 9104, 9160, 9166, 9170, 9177, 9193, 9199, 9284, 9307, 9316, 9340, 9354, 9363, 9367, 9368, 9416, 9430, 9450, 9461, 9564, 9573. Has a sign, check it: 8943, 8946, 8983, 9029, 9060, 9419, 9477, 9513, 9515, 9519, 9529, 9547, 9561.
+- **Only a neutral caution, a sourced explanation would help:** 8873, 8891, 9009, 9047, 9063, 9101, 9215, 9320, 9347, 9367, 9373, 9395 with 9357, 9433, 9441, 9461, 9471 with 9312, 9495, 9525, 9536, 9590, 9592, 9593 with 8958, 9600.2. No note yet: 9229, 9566.
+- **Pairs that seem to differ:** 9253 / 8919, 9282 / 9252, 9570 / 9511.
+- **Honorifics:** 8983, 9075, 9076, 9155, 9218 (left out inside the exact words of a duʿāʾ).
