@@ -1344,7 +1344,7 @@ const HB_ENFIX={"malik":{"58":["He related to me from Malik, from al-Ala ibn Abd
 const hDorA=h=>{const q=(h.text||"").trim()?dorarQuery(h.text):"";return q?` · <a href="${dorarURL(q)}" target="_blank" rel="noopener">🔎 Search on Dorar ↗</a>`:""};
 const hGradeLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the grade: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" hadith grade darajah")}" target="_blank" rel="noopener">on Google ↗</a>${hDorA(h)}</p>`;
 const hTextLinks=(b,h)=>`<p class="small hdgs" style="margin:2px 0 8px">🌐 Check the text: <a href="${googleURL(hLabel(b,h.hadithnumber,h.arabicnumber)+" sunnah.com")}" target="_blank" rel="noopener">this hadith on Google ↗</a>${hDorA(h)}</p>`;
-function hMissing(b,h,ex,ux,showEn,showUr,badEn,ai){const noAr=!(h.text||"").trim(),mEn=showEn&&!ex,mUr=showUr&&!ux;if(!noAr&&!mEn&&!mUr&&!ai)return "";
+function hMissing(b,h,ex,ux,showEn,showUr,badEn,ai){if(HB_OWN[b]&&!h.ai)return `<p class="small hdnoar">No English or Urdu for this one yet.</p>`;const noAr=!(h.text||"").trim(),mEn=showEn&&!ex,mUr=showUr&&!ux;if(!noAr&&!mEn&&!mUr&&!ai)return "";
   const L=[noAr&&"Arabic",mEn&&!badEn&&"English",mUr&&"Urdu"].filter(Boolean),all=noAr&&(!showEn||mEn)&&(!showUr||mUr);
   let note=!L.length?"":all?"This entry has no text in the source dataset (hadith-api).":`The source dataset (hadith-api) has no ${L.join(" / ")} text for this entry.`;
   if(badEn)note=(note?note+" ":"")+"The English in the source dataset (hadith-api) for this entry belongs to a different passage, so it is hidden here.";
