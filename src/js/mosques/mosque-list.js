@@ -8,6 +8,10 @@ const MF_P=[["fajr","Fajr"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Magh
 function mfOn(){return location.hash==="#mosque-finder"}
 function mfKm(){const r=+store.get("mf-km");return MF_KM.includes(r)?r:3}
 function mfJam(){const J=store.get("mf-jam");return J&&typeof J==="object"&&!Array.isArray(J)?J:{}}
+/* the user's own (primary) masjid, "mf-home": the planner plans around its jamāʿat times and Mosque Finder shows it first. {} = none; before this key the planner kept its own choice */
+function mfHome(){const h=store.get("mf-home")||(store.get("planner")||{}).m;return h&&typeof h.id==="string"&&Number.isFinite(h.la)&&Number.isFinite(h.lo)?h:null}
+function mfSetHome(m){store.set("mf-home",m?{id:m.id,n:m.n||"",la:m.la,lo:m.lo,ad:m.ad||""}:{});const X=store.get("planner");if(X&&X.m){X.m=null;store.set("planner",X)}try{ntArm()}catch(e){}}
+function mfIsHome(m,h=mfHome()){return !!h&&(h.id===m.id||mfSame(h,m))}
 function mfDist(a,b,c,d){const x=Math.sin(qRad(c-a)/2)**2+Math.cos(qRad(a))*Math.cos(qRad(c))*Math.sin(qRad(d-b)/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(x)))}
 function mfDir(a,b,c,d){const y=Math.sin(qRad(d-b))*Math.cos(qRad(c)),x=Math.cos(qRad(a))*Math.sin(qRad(c))-Math.sin(qRad(a))*Math.cos(qRad(c))*Math.cos(qRad(d-b));return QDIRS[Math.round(((Math.atan2(y,x)*180/Math.PI+360)%360)/45)%8]}
 function mfKmT(d){return d<1?Math.max(10,Math.round(d*100)*10)+" m":d.toFixed(1)+" km"}

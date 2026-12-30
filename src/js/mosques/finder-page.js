@@ -49,22 +49,25 @@ function mfShow(id){const P=nzPlace(),m=mfFind(id);if(!m||!P)return;const d=mfDi
   if(pin())return;const km=MF_KM.find(k=>k>=d);if(!km){window.open(mfGm(m),"_blank","noopener");return}
   if(km>mfKm()){store.set("mf-km",km);pressed(document.querySelectorAll("[data-mfkm]"),y=>+y.dataset.mfkm===km)}
   MF.n=1e4;mfDraw();pin()}
-function mfCard(m,P){const r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
+function mfCard(m,P){const mine=mfIsHome(m),r=mfJam()[m.id],d=mfDist(P.lat,P.lon,m.la,m.lo),id=escH(m.id);
   return `<article class="panel mfc" data-mf="${id}"><div class="mfh"><div><b class="mfn" dir="auto">${escH(mfNm(m))}</b>${m.n2?`<div class="small" dir="auto">${escH(m.n2)}</div>`:""}</div><b class="mfd">${mfKmT(d)}</b></div>
-   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un?`<p class="mftg">${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
+   <p class="small mfa"><span>${mfDir(P.lat,P.lon,m.la,m.lo)}</span>${m.ad?` · <bdi>${escH(m.ad)}</bdi>`:""}</p>${m.eid||m.un||mine?`<p class="mftg">${mine?'<span class="my">🕌 My masjid</span>':""}${m.eid?"<span>ʿĪdgāh</span>":""}${m.un?`<span class="un">Location not confirmed</span>`:""}</p>`:""}${jtHTML(m,!!r)}${r?mfJamHTML(r):""}
    <div class="mfb"><button type="button" class="lksec" data-${jtU()?"jts":"mfe"}="${id}">${jtU()?jtRec(m)?"Jamāʿat times":"＋ Jamāʿat times":r?"Edit times":"＋ Jamāʿat times"}</button><a class="play lkgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.la},${m.lo}" target="_blank" rel="noopener noreferrer">${icn("nav",17)} Go there</a><button type="button" class="lkic mfmo" data-mfm="${id}" aria-label="More for ${escH(mfNm(m))}">${icn("more")}</button></div></article>`}
 /* ⋯ on a card: the links that are needed less often */
 function mfMenu(id){const m=mfFind(id),P=nzPlace();if(!m||!P)return;
   const q=[m.n||"masjid",m.ad||(P.city?P.name:tzCity(P.tz)),"jamaat iqamah time"].filter(Boolean).join(" "),row=(h,e,t,s)=>lkRow({h,e,t,s,at:'target="_blank" rel="noopener noreferrer"'});
-  csOpen(mfNm(m),`<div class="lkbox mfl">${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"🐞","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`)}
+  const mine=mfIsHome(m),el=csOpen(mfNm(m),`<div class="lkbox mfl">${lkRow({e:"🕌",t:mine?"Remove as my masjid":"Make this my masjid",s:mine?"The planner will stop using its jamāʿat times":"Shown first here; the planner plans around its jamāʿat times",at:"data-mfhome"})}${row(googleURL(q),"🔎","Search its times online","Some masjids post their jamāʿat times")}${row(mfGm(m),"🗺️","Check on Google Maps","Photos and the exact spot")}${row(mfRep(m),"🐞","Report a mistake","Wrong name or place, closed, or not a masjid. No account needed.")}${row(mfRepGh(m),"🐙","Report on GitHub","The same report, filled in. Public, and needs a GitHub account.")}</div>`);
+  el.querySelector("[data-mfhome]").onclick=()=>{mfSetHome(mine?null:m);el.remove();mfDraw();audNote(mine?"Removed as your masjid.":"✓ This is now your masjid.")}}
 function mfSame(r,m){return r.n===m.n&&mfDist(r.la,r.lo,m.la,m.lo)<.05}
-function mfFind(id){const r=mfJam()[id];return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:null)}
+function mfFind(id){const r=mfJam()[id],h=mfHome();return (MF.L||[]).find(m=>m.id===id)||(r?{id,n:r.n,la:r.la,lo:r.lo}:h&&h.id===id?h:null)}
 function mfDraw(){const B=$("mfList"),P=nzPlace();if(!B||!P)return;const J=mfJam(),km=mfKm(),all=(MF.L||[]).map(m=>[mfDist(P.lat,P.lon,m.la,m.lo),m]).filter(x=>x[0]<=km).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-  const mine=Object.keys(J).map(mfFind).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>!J[m.id]&&!Object.values(J).some(r=>mfSame(r,m)));
-  $("mfMine").innerHTML=mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"";
+  const h=mfHome(),home=h&&((MF.L||[]).find(m=>m.id===h.id)||(MF.L||[]).find(m=>mfSame(h,m))||mfFind(h.id)||h),other=m=>!home||!mfIsHome(m,h)&&m.id!==home.id;
+  const mine=Object.keys(J).map(mfFind).filter(other).sort((a,b)=>mfDist(P.lat,P.lon,a.la,a.lo)-mfDist(P.lat,P.lon,b.la,b.lo)),rest=all.filter(m=>other(m)&&!J[m.id]&&!Object.values(J).some(r=>mfSame(r,m)));
+  $("mfMine").innerHTML=(home?`<h2 class="hjh">My masjid</h2>${mfCard(home,P)}`:"")+(mine.length?`<h2 class="hjh">Masjids with your jamāʿat times</h2>${mine.map(m=>mfCard(m,P)).join("")}`:"");
   if(!MF.L)return;   /* still loading, or the “Try again” message: leave it */
   const gm=`https://www.google.com/maps/search/masjid/@${P.lat.toFixed(4)},${P.lon.toFixed(4)},14z`;
   B.innerHTML=`<h2 class="hjh" id="mfCnt">${all.length?`${all.length} masjid${all.length===1?"":"s"} within ${km} km`:`No masjid in the list within ${km} km`}</h2>${all.length?jtLine():""}
+   ${home||!all.length?"":`<p class="small">🕌 To choose your own masjid, tap ⋯ on its card.</p>`}
    ${all.length?"":`<p>Try a wider distance above, or search Google Maps below.</p>`}${rest.slice(0,MF.n).map(m=>mfCard(m,P)).join("")}
    ${rest.length>MF.n?`<button type="button" class="play" id="mfMore" style="width:100%">Show ${Math.min(MF_PAGE,rest.length-MF.n)} more</button>`:""}
    <div class="lkbox mfmi">${lkRow({e:"➕",t:"A masjid is missing",s:"Tell us its name and place; no account is needed",at:"data-mfnew"})}${lkRow({h:gm,e:"🗺️",t:"Search Google Maps",at:'target="_blank" rel="noopener noreferrer"'})}</div>
