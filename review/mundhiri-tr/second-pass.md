@@ -103,8 +103,11 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 095 | 5223-5283 | 5240 (“For” was left out), 5244, 5264 (“Listen!” missing), 5253 (“bade him”), 5277 (Urdu) |
 | 096 | 5284-5336 | 5303 (Urdu), 5333 (“is hurried to it”); note: 5305 |
 | 097 | 5337-5394 | 5338, 5393 (Urdu), 5347, 5394 (“rebuking”), 5367 (“Listen!” missing) |
+| 098 | 5395-5428 | 5395 (“they”, not “you”), 5396, 5398, 5428 (Urdu), 5400 (“the good breeze”, as printed; note), 5406 (“man of the grave”), 5415 (“in it”), 5419, 5426 (“Listen!” missing) |
+| 099 | 5429-5458 | 5442 (“canopies”; “by Allah” is not in the Arabic; Urdu; note), 5448 (“recompense and reward”), 5450, 5452 (Urdu), 5451 (“by your work”), 5455 (“retaliation”) |
+| 100 | 5459-5477 | 5459 (“retaliation”), 5460 (“nothing with them”), 5462 (left-out words), 5464, 5466, 5477 (Urdu), 5465 (Urdu; note), 5467 (“He will say”) |
 
-**Not read yet: batches 098-107.**
+**Not read yet: batches 101-107.**
 
 The sign ﷺ after every mention of the Prophet and of his name Muhammad, in both languages (owner, 2026-12-30): added by program from a list that was read; the rule is in `README.md`.
 
@@ -170,3 +173,5 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 4920: “after you have turned aside”, as printed, or “after me, if you turn aside”? 4995: “Surely you are better today”, or “No, you are better today”?
 - 5146: is “it” (at the end) the calamity? 5148: “what one relies on”, or “pickaxe”? 5153: “barren”, as printed, or “standing firm”? 5203: is “dealing” right?
 - 5243: is the narrator Abdullah ibn Hakim, as printed, or ibn Ukaim? 5305: “lays him in it”, or “covers him”? 5333: “is hurried to it”, or “hurries to it”?
+- 5400: “the good breeze”, as printed, or “the good souls”? 5442: “will appear”, or “will take a form”, said of the Lord? 5466: “a lower form”, or “the nearest form”?
+- 5460, 5286: a name of Allah is “the Judge” in English and “the Requiter” in Urdu; which one?
