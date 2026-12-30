@@ -517,6 +517,37 @@ const HBOOKS={
       [57, "Anger", 1317, 1322]
     ]
   },
+  "mundhiri": {
+    "name": "At-Targhib wat-Tarhib",
+    "count": 5770,
+    "secs": [
+      [1, "Sincerity, and following the Sunnah", 1, 99],
+      [2, "Knowledge", 100, 238],
+      [3, "Purification", 239, 357],
+      [4, "Prayer", 358, 838],
+      [5, "Voluntary prayers", 839, 1024],
+      [6, "Friday", 1025, 1101],
+      [7, "Charity", 1102, 1440],
+      [8, "Fasting", 1441, 1654],
+      [9, "The two ʿĪds and the sacrifice", 1655, 1677],
+      [10, "Hajj", 1678, 1895],
+      [11, "Jihad", 1896, 2183],
+      [12, "Reciting the Quran", 2185, 2285],
+      [13, "Dhikr and duʿāʾ", 2286, 2601],
+      [14, "Trade and earning", 2602, 2922],
+      [15, "Marriage", 2923, 3083],
+      [16, "Clothing and adornment", 3084, 3198],
+      [17, "Food", 3199, 3279],
+      [18, "Judgement and authority", 3280, 3475],
+      [19, "Limits, and enjoining good", 3476, 3739],
+      [20, "Kindness to parents and family ties", 3740, 3987],
+      [21, "Good manners", 3987.2, 4739],
+      [22, "Repentance and zuhd", 4740, 5132],
+      [23, "Funerals, illness and death", 5133, 5407],
+      [24, "The Resurrection", 5407.2, 5518],
+      [25, "Paradise and the Fire", 5519, 5766]
+    ]
+  },
   "nawawi": {
     "name": "Forty Hadith of an-Nawawi",
     "count": 42,

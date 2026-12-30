@@ -2,7 +2,7 @@
    files: Cache Storage) are measured file by file and can be downloaded or deleted; your own data (localStorage) can be deleted
    per kind; the Backup panel is the home screen's; Reset clears everything (needs internet: the app downloads itself again). */
 var ST={dl:{},scan:null};   /* var: hssSt reads ST.dl */
-const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn|hadith-lib)\//;
+const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn|hadith-alb|hadith-lib)\//;
 const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?Math.round(b/1024)+" KB":b+" bytes";
 /* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it.
    Every group (owner's rule 2026-12-21, checked by t107 for all groups, so a NEW group must follow it too):

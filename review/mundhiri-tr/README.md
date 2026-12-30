@@ -1,0 +1,9 @@
+# at-Targhīb wa-t-Tarhīb: AI translation in progress
+
+Batches `NNN.txt` of `#number`, `E:`, `U:`, `N:` lines, written by AI from the Arabic in `static/data/hadith-lib/mundhiri.json` only (never from al-Albānī's text or a
+published translation). `python3 scripts/make_hadith_own_tr.py mundhiri review/mundhiri-tr/*.txt --part` puts them into the app's file.
+Next batch: `python3 review/mundhiri-tr/next.py [words]` prints the Arabic of the first hadith without a translation.
+
+Rules: keep the Companion's name; no word that is not in the Arabic (a needed one in brackets); an unclear or ambiguous word gets an `N:` note;
+Quran words are translated as part of the text; "may Allah bless him and grant him peace" / صلی اللہ علیہ وسلم written out.
+Then a second pass reads every entry against the Arabic: `second-pass.md` lists what was read and changed.

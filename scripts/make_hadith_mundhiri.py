@@ -9,10 +9,10 @@ Grades: al-Albānī went through this very book and divided it into a Ṣaḥī�
 machine that runs this, to find which hadith is which (wording in order AND the same Companion), and what is kept is his NUMBER and his grade in a word
 or three. Never write his text or notes from here, never commit the folder. Without --grades the grades of the present file are kept.
 
-Output {"src", "books": [[title, first number]…], "babs": [chapter headings], "h": [[number, bab, text, [[grade key, his words, 0, volume, his number]], sources]]}
+Output {"src", "books": [[title, first number]…], "babs": [chapter headings], "h": [[number, bab, text, [[grade key, his words, 1 if parts have other grades, volume, his number]], sources]]}
   number   553.2 = a second report the edition prints under 553
   text     the hadith; sources = al-Mundhirī's words after it (who relates it, what a rare word means), one line each
-  volume   0 Ṣaḥīḥ at-Targhīb, 1 Ḍaʿīf at-Targhīb
+  volume   0 Ṣaḥīḥ at-Targhīb, 1 Ḍaʿīf at-Targhīb (then also the page at shamela.ws/book/179/)
 """
 import collections, json, os, re, sys, urllib.request
 from difflib import SequenceMatcher
@@ -102,7 +102,8 @@ def parse(raw):
         for a, b in zip(cut, cut[1:] + [None]): X.append({**h, "p": h["p"][a:b], "n": h["n"] if a == 0 else None})
     Y = []
     for h in X:                      # a line without number that does not begin like a report goes on with the one before
-        if h["n"] is None and Y and not re.match(START.pattern.replace("|و?رواه", ""), h["p"][0]) and Y[-1]["bab"] == h["bab"]: Y[-1]["p"] += h["p"]
+        if h["n"] is None and Y and re.match(r"رواه |فسألته ", h["p"][0]): Y[-1]["p"] += h["p"]
+        elif h["n"] is None and Y and not re.match(START.pattern.replace("|و?رواه", ""), h["p"][0]) and Y[-1]["bab"] == h["bab"]: Y[-1]["p"] += h["p"]
         else: Y.append(h)
     X = Y
     # numbers: a lost one is given back when the count around it leaves exactly that place
@@ -144,23 +145,32 @@ def gkey(g):
     return k
 
 
+PT = {}   # (volume, number) -> his grades, when he gives more than one
+PG = {}   # (volume, number) -> page at shamela.ws
+
+
 def grades(X, d):
     import make_hadith_albani as A
     dig = A.DIG; W = []; inv = collections.defaultdict(list)
     for i, h in enumerate(X):
         w = A.words(h["t"] + " " + h["s"]); W.append(w)
         for s in {tuple(w[j:j + 3]) for j in range(len(w) - 2)}: inv[s].append(i)
-    st = collections.Counter(); C = []; Q = {}
+    st = collections.Counter(); C = []; Q = {}; PG.clear()
     for v, f in ((0, "targhib"), (1, "daif")):
-        t, _ = A.pages(d, f)
+        t, at = A.pages(d, f)
         m = list(re.finditer(r"(?:^|\n)\s*([٠-٩]+)\s*-\s*\(([٠-٩]+)\)\s*\[([^\]]+)\]", t)); last = 0
         for a, b in zip(m, m[1:] + [None]):
             n = int(a[1].translate(dig))
             if not last - 3 <= n <= last + 15: continue
             last = n; g = re.sub(r"\s+", " ", A.E.MK.sub("", a[3])).strip().replace("صعيف", "ضعيف"); st[v, "entries"] += 1
             if not gkey(g): st[v, "no plain grade: " + g[:30]] += 1; continue
-            q = A.words(t[a.end():b.start() if b else len(t)][:6000])
-            Q[v, n] = (q, g)
+            # he can grade one sentence apart, in brackets inside the hadith: then the grade is not for every word
+            s = t[a.end():b.start() if b else len(t)]
+            q = [re.sub(r"\s+", " ", A.E.MK.sub("", x)).strip() for x in re.findall(r"\[((?:صحيح|حسن|ضعيف|منكر|موضوع|شاذ)(?: (?:جدا|لغيره|صحيح|موقوف|مرسل|مقطوع|جداً))*)\]", A.E.MK.sub("", s))]
+            for x in q:
+                if x not in PT.get((v, n), [g]): PT.setdefault((v, n), [g]).append(x)
+            q = A.words(s[:6000])
+            Q[v, n] = (q, g); PG[v, n] = [x for o, x in at if o <= a.start(1)][-1]
             c = collections.Counter()
             for s in {tuple(q[j:j + 3]) for j in range(len(q) - 2)}:
                 L = inv.get(s, ())
@@ -201,6 +211,7 @@ def grades(X, d):
             usedH[i] = (T[0][1], T[0][2], T[0][3], -T[0][0]); usedA.add(T[0][1:3]); st[T[0][1], "given at the second look"] += 1
     for v in (0, 1): st[v, "given"] = sum(1 for x in usedH.values() if x[0] == v)
     for k in sorted(st, key=str): print("  ", k, st[k])
+    print("   more than one grade:", sum(1 for x in usedH.values() if x[:2] in PT))
     return usedH
 
 
@@ -208,7 +219,7 @@ def main():
     c = sys.argv[1]; f = os.path.join(c, "openiti-mundhiri.txt")
     if not os.path.exists(f): open(f, "wb").write(urllib.request.urlopen(URL, timeout=200).read())
     X, babs, books = parse(open(f, encoding="utf-8").read())
-    if "--grades" in sys.argv: G = {str(X[i]["n"]): [[gkey(g), g, 0, v, n]] for i, (v, n, g, r) in grades(X, sys.argv[sys.argv.index("--grades") + 1]).items()}
+    if "--grades" in sys.argv: G = {str(X[i]["n"]): [[gkey(g), "، ".join(PT.get((v, n), [g])), 1 if (v, n) in PT else 0, v, n] + ([PG[v, n]] if v else [])] for i, (v, n, g, r) in grades(X, sys.argv[sys.argv.index("--grades") + 1]).items()}
     else: G = {str(h[0]): h[3] for h in json.load(open(OUT, encoding="utf-8"))["h"]}
     out = [[h["n"], h["bab"], h["t"], G.get(str(h["n"]), []), h["s"]] for h in X]
     assert [x[0] for x in out] == sorted(x[0] for x in out) and len({x[0] for x in out}) == len(out)

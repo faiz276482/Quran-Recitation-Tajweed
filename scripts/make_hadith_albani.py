@@ -98,6 +98,7 @@ def targhib(d):
         if not last - 3 <= n <= last + 15: continue
         last = n
         s = t[a.end():b.start() if b else len(t)]
+        if re.search(r"\[(?:صحيح|حسن|ضعيف|منكر|موضوع|شاذ)", E.MK.sub("", s)): continue    # parts of it have other grades: too much for one short line
         k = re.search(r"\n\s*(?:و?رواه|رَوَاه|رَواه|أخرجه)", s)
         if not k: continue
         head, tail = s[:k.start()], s[k.start():]
