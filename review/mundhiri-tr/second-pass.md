@@ -42,8 +42,13 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 | 034 | 1795-1848 | 1800, 1801 (Urdu “hearing” and “sight”); notes: 1802, 1803, 1805.2, 1813 |
 | 035 | 1849-1909 | 1883 (Urdu “corner”), 1884 (“Listen!” missing), 1901, 1901.2 (brackets); notes: 1891, 1892, 1894 |
 | 036 | 1910-1959 | 1928 (“over them”), 1930, 1943, 1947 (“tabadhdhukh” missing), 1949 (“killed”, not “fought”), 1953 |
+| 037 | 1960-2022 | 1961 (brackets), 1963, 2007 (words missing in the Urdu), 1991 (“charged us”), 2000, 2006, 2019 (“Listen!” missing) |
+| 038 | 2024-2068 | 2026, 2041 (drew back his head-cover), 2042 (“wondered”), 2045 (“did you not see”), 2064, 2068 (translated as printed; note) |
+| 039 | 2069-2110 | 2071, 2078, 2080 (brackets), 2079, 2080 (“But”, “Rather” missing), 2081 (“He will be true to you”), 2085, 2088, 2099, 2102 (Urdu); note: 2108 |
+| 040 | 2111-2149 | 2113 (“gave way”; note), 2116, 2121, 2123, 2140, 2142, 2147 (literal Urdu), 2127 (“Listen!” missing), 2132 (repetition missing), 2133, 2134, 2136, 2143 (Urdu hūr ‘īn, “wives”, 72), 2138 (“cowardice”), 2145 (“wonders at”), 2149 (“as for me” missing) |
+| 041 | 2150-2203 | 2154, 2155, 2179.2, 2197, 2200, 2201, 2203 (literal Urdu) |
 
-**Not read yet: batches 037-107.**
+**Not read yet: batches 042-107.**
 
 ## Checked by program in all 5,772 entries
 
@@ -78,3 +83,7 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - 1802: “the people of the gathering”, or those at Muzdalifah? 1803, 1805.2: is the printed verb (yatawaffahu) a misprint? 1813: is “at a dome” one?
 - 1883: is Uhud a “corner” or a “pillar” of Paradise?
 - 1891, 1892, 1894: sarf and ‘adl as “obligatory or voluntary deed”; 1893 lists other meanings, and 1511 has “repentance”: one wording for all?
+- 2021: has a narrator dropped out (the same sixteen arrows are Abu Najih's in 2016)? 2068: is the second wording a misprint for “are seldom turned back”?
+- 2117: “cut” is printed for the feathers, “stained” stands in the text. 2137: are the two camels “shading” their young, or is it a misprint for “lost”?
+- 2162: “Is being killed only in the way of Allah?”: is “(martyrdom)” the right subject? 2175: who is speaking? 2197: “listened to a servant”, said of Allah: check the wording.
+- al-Mundhirī's remarks on how a name is spelled are shortened (e.g. 2001, 2010, 2053): enough?
