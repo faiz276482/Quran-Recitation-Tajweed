@@ -21,9 +21,9 @@ Started 2026-12-30. `python3 show.py 005` prints a batch with its Arabic; `pytho
 - Numbers 3, 40, 50, 60, 70, 100, 1,000: none missing or changed.
 - “Listen!” (ألا) was missing in the English of 875, 1659, 2008, 3457, 3859, 3953, 4273, 4278, 4495, 4673, 4675, 5111: added.
 - Names: batches 001-005 wrote Hurayrah, ad-Darda, Husayn …; the other 102 write Hurairah, al-Darda, Husain. Now one spelling everywhere (also Quraish, al-Baihaqi).
+- **Literal Urdu (owner, 2026-12-30):** “the Face of Allah” is اللہ کا چہرہ everywhere, as the later batches already had it. Changed: 1, 9, 10, 32, 53, 57, 58, 59, 177, 375, 376, 414, 560, 1159, 3431, 3438. Also made literal: 8 (“for your faces”), 27 (“his eyes overcame him”), 149 (“send blessings on him”). The English of 3431 and 3438 still says “for the sake of Allah” where the Arabic has “for the Face of Allah”.
 - Notes added: 1360, 1416. 3640: the same Urdu word as in 1.
 
 ## For the scholar (new)
 
 - 95: “fighters” (غزاة) may be a misprint for “bare”; compare with another edition.
-- The whole book: Urdu writes اللہ کی رضا where the Arabic has “the Face of Allah” (1, 9, 10, 32, 53, 57, 58, 59, 177 …); the English keeps “Face”. Which one should the Urdu have?
