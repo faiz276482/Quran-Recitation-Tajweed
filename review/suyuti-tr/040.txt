@@ -4,7 +4,7 @@ U: “بسم اللہ الرحمٰن الرحیم۔ اللہ کے بندے او�
 N: The verse is Al Imran 3:64. The Arisiyyin are explained as the peasants, his subjects.
 #5138
 E: “In the Name of Allah, the All-Merciful, the Ever-Merciful. This is what al-Adda ibn Khalid ibn Hawdhah has bought from Muhammad ﷺ, the Messenger of Allah ﷺ. He bought from him a male slave or a female slave, with no illness, no harm (hidden) and no vice: the sale of a Muslim to a Muslim.” From al-Adda ibn Khalid ~h.
-U: “بسم اللہ الرحمٰن الرحیم۔ یہ وہ ہے جو عداء بن خالد بن ہوذہ نے اللہ کے رسول ﷺ محمد ﷺ سے خریدا۔ اس نے آپ سے ایک غلام یا لونڈی خریدی، اس شرط پر کہ نہ کوئی بیماری ہو، نہ کوئی (چھپا ہوا) نقصان اور نہ کوئی خباثت: مسلمان کی مسلمان سے خرید و فروخت۔” عداء بن خالد ~h سے روایت ہے۔
+U: “بسم اللہ الرحمٰن الرحیم۔ یہ وہ ہے جو عداء بن خالد بن ہوذہ نے اللہ کے رسول ﷺ محمد ﷺ سے خریدا۔ انہوں نے آپ ﷺ سے ایک غلام یا لونڈی خریدی، اس شرط پر کہ نہ کوئی بیماری ہو، نہ کوئی (چھپا ہوا) نقصان اور نہ کوئی خباثت: مسلمان کی مسلمان سے خرید و فروخت۔” عداء بن خالد ~h سے روایت ہے۔
 N: “A male slave or a female slave” seems to be the narrator’s doubt.
 #5139
 E: “The good news of this world is the good dream.” From Abu al-Darda ~h.
@@ -108,7 +108,7 @@ N: “Keep moist” means keep alive, as water keeps a plant. The name Suwaid ib
 E: “Banu Hashim and Banu al-Muttalib are one thing.” From Jubair ibn Mutim ~h.
 U: “بنو ہاشم اور بنو مطلب ایک ہی چیز ہیں۔” جبیر بن مطعم ~h سے روایت ہے۔
 #5168
-E: “Islam is built on five: the witness that there is no god but Allah and that Muhammad is the Messenger of Allah ﷺ, establishing the prayer, giving the zakah, the hajj to the House, and the fast of Ramadan.” From Ibn Umar ~t.
+E: “Islam is built on five: the witness that there is no god but Allah and that Muhammad is the Messenger of Allah, establishing the prayer, giving the zakah, the hajj to the House, and the fast of Ramadan.” From Ibn Umar ~t.
 U: “اسلام کی بنیاد پانچ چیزوں پر رکھی گئی ہے: یہ گواہی کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں، نماز قائم کرنا، زکوٰۃ دینا، بیت اللہ کا حج اور رمضان کا روزہ۔” ابن عمر ~t سے روایت ہے۔
 #5169
 E: “My ummah has been blessed in its early mornings.” From Abu Hurairah ~h and from Ibn Umar ~t.
@@ -278,7 +278,7 @@ U: “اس دوران کہ میں سو رہا تھا، ایک گروہ (نظر �
 N: “The like of stray camels” means very few. The text names no one; it is no ground for speaking ill of any Companion.
 #5215
 E: “While I was asleep, I saw myself going round the Kabah, and there was a man of brown skin with straight hair, between two men, his head dripping with water. I said, ‘Who is this?’ They said, ‘This is the son of Maryam.’ Then I turned to look, and there was a red, stout man with curly hair, blind in one eye, as if his eye were a floating grape. I said, ‘Who is this?’ They said, ‘Al-Dajjal.’ The nearest of people to him in likeness is Ibn Qatan.” From Ibn Umar ~t.
-U: “اس دوران کہ میں سو رہا تھا، میں نے اپنے آپ کو کعبہ کا طواف کرتے دیکھا، تو کیا دیکھتا ہوں کہ گندمی رنگ کا، سیدھے بالوں والا ایک آدمی دو آدمیوں کے درمیان ہے، اس کے سر سے پانی ٹپک رہا ہے۔ میں نے کہا: یہ کون ہے؟ انہوں نے کہا: یہ ابن مریم ہیں۔ پھر میں مڑ کر دیکھنے لگا تو ایک سرخ رنگ کا، بھاری جسم والا، گھنگریالے بالوں والا، ایک آنکھ سے کانا آدمی تھا، گویا اس کی آنکھ ابھرا ہوا انگور ہے۔ میں نے کہا: یہ کون ہے؟ انہوں نے کہا: دجال۔ لوگوں میں اس سے سب سے زیادہ مشابہ ابن قطن ہے۔” ابن عمر ~t سے روایت ہے۔
+U: “اس دوران کہ میں سو رہا تھا، میں نے اپنے آپ کو کعبہ کا طواف کرتے دیکھا، تو کیا دیکھتا ہوں کہ گندمی رنگ کے، سیدھے بالوں والے ایک آدمی دو آدمیوں کے درمیان ہیں، ان کے سر سے پانی ٹپک رہا ہے۔ میں نے کہا: یہ کون ہیں؟ انہوں نے کہا: یہ ابن مریم ہیں۔ پھر میں مڑ کر دیکھنے لگا تو ایک سرخ رنگ کا، بھاری جسم والا، گھنگریالے بالوں والا، ایک آنکھ سے کانا آدمی تھا، گویا اس کی آنکھ ابھرا ہوا انگور ہے۔ میں نے کہا: یہ کون ہے؟ انہوں نے کہا: دجال۔ لوگوں میں اس سے سب سے زیادہ مشابہ ابن قطن ہے۔” ابن عمر ~t سے روایت ہے۔
 N: The son of Maryam is Isa, peace be upon him. “Dripping with” is not certain: the printed word (yunazzif, “cleans”) gives no fitting sense; yantif, “drips”, which differs only by a dot, is translated.
 #5216
 E: “While I was asleep, I saw myself at a well with a bucket at it. I drew from it as much as Allah willed. Then Ibn Abi Quhafah took it and drew with it one full bucket or two, and there was weakness in his drawing; and may Allah forgive him his weakness. Then it turned into a great bucket, and Ibn al-Khattab took it. I have never seen a master among people draw as Umar drew, until the people had their camels drink their fill and lie down.” From Abu Hurairah ~h.

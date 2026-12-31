@@ -175,7 +175,7 @@ U: “استنجا تین پتھروں سے ہے جن میں کوئی لید (گ
 E: “Islam is establishing the prayer, giving the zakah, the hajj to the House, fasting the month of Ramadan, and bathing from the state of major impurity (janabah).” From Ibn Umar ~t.
 U: “اسلام نماز قائم کرنا، زکوٰۃ دینا، بیت اللہ کا حج، رمضان کے مہینے کا روزہ اور جنابت سے غسل کرنا ہے۔” ابن عمر ~t سے روایت ہے۔
 #5038
-E: “Islam is that you bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah ﷺ, that you establish the prayer, give the zakah, fast Ramadan, and make the hajj to the House if you are able to find a way to it.” From Umar ~h.
+E: “Islam is that you bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah, that you establish the prayer, give the zakah, fast Ramadan, and make the hajj to the House if you are able to find a way to it.” From Umar ~h.
 U: “اسلام یہ ہے کہ تم گواہی دو کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں، نماز قائم کرو، زکوٰۃ دو، رمضان کے روزے رکھو، اور بیت اللہ کا حج کرو اگر تم اس کی طرف راستے کی طاقت رکھو۔” عمر ~h سے روایت ہے۔
 #5039
 E: “Islam is that you worship Allah and associate nothing with Him, establish the prayer, pay the obligatory zakah, fast Ramadan, and make the hajj to the House.” From Abu Hurairah ~h; and from Abu Hurairah and Abu Dharr ~t together.
