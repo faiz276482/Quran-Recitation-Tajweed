@@ -81,7 +81,7 @@ U: “دنیا سے بے رغبت ہو جاؤ، اللہ تم سے محبت کر
 N: “This” seems to mean the things of this world.
 #1714
 E: “Usamah is the dearest of people to me.” From Ibn Umar ~t.
-U: “اسامہ مجھے لوگوں میں سب سے زیادہ محبوب ہے۔” ابن عمر ~t سے روایت ہے۔
+U: “اسامہ مجھے لوگوں میں سب سے زیادہ محبوب ہیں۔” ابن عمر ~t سے روایت ہے۔
 #1715
 E: “Doing wudu fully is half of faith; ‘Praise be to Allah’ fills the scales; ‘Glory be to Allah’ and ‘Allah is the Greatest’ fill the heavens and the earth; prayer is a light, zakah is a proof, patience is a brightness, and the Quran is an argument for you or against you. All people go out in the morning, and each sells himself: he either frees himself or destroys himself.” From Abu Malik al-Ashari ~h.
 U: “وضو پورا کرنا آدھا ایمان ہے؛ الحمد للہ ترازو کو بھر دیتا ہے؛ سبحان اللہ اور اللہ اکبر (کہنا) آسمانوں اور زمین کو بھر دیتا ہے؛ نماز نور ہے، زکوٰۃ دلیل ہے، صبر روشنی ہے، اور قرآن تمہارے حق میں یا تمہارے خلاف حجت ہے۔ سب لوگ صبح کو نکلتے ہیں، پھر اپنی جان کا سودا کرتے ہیں: کوئی اسے آزاد کرا لیتا ہے یا اسے ہلاک کر دیتا ہے۔” ابو مالک اشعری ~h سے روایت ہے۔
@@ -236,7 +236,7 @@ U: “اپنے بھائی کے لیے بخشش مانگو اور اس کے لی�
 N: It is about the questioning in the grave.
 #1761
 E: “Ask forgiveness for Maiz ibn Malik. He repented with such a repentance that, if it were divided among a whole community, it would be enough for them.” From Buraidah ~h.
-U: “ماعز بن مالک کے لیے بخشش مانگو۔ اس نے ایسی توبہ کی کہ اگر وہ ایک امت میں تقسیم کی جائے تو ان سب کو کافی ہو جائے۔” بریدہ ~h سے روایت ہے۔
+U: “ماعز بن مالک کے لیے بخشش مانگو۔ انہوں نے ایسی توبہ کی کہ اگر وہ ایک امت میں تقسیم کی جائے تو ان سب کو کافی ہو جائے۔” بریدہ ~h سے روایت ہے۔
 #1762
 E: “Be free of need by the richness of Allah.” From Abu Hurairah ~h.
 U: “اللہ کی (دی ہوئی) بے نیازی سے بے نیاز ہو جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
