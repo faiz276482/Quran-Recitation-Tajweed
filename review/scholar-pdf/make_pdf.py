@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make questions-for-a-scholar.pdf: every book of the app whose translation was written by AI, with the doubtful places as questions.
     python3 review/scholar-pdf/make_pdf.py <folder with <book>.json = hadith-api's editions/ara-<book>.min.json>     (needs Playwright + Chromium, PyMuPDF)
-The questions on at-Targhib are in questions.txt, the al-Adab list in ../adab-ai-translation.md, the others are the translator's own notes that speak of a doubt.
+The questions on at-Targhib are in questions.txt, the al-Adab list in ../adab-ai-translation.md, those on al-Jami as-Saghir in ../suyuti-tr/second-pass.md (only hadith al-Albani graded sahih or hasan), the others are the translator's own notes that speak of a doubt.
 Every answer box is a field to type in, named like its question (A3); read_answers.py reads a returned PDF.
 All hadith Arabic comes from the data by program, none is typed here."""
 import html, json, os, re, sys
@@ -20,6 +20,7 @@ DOUBT = re.compile(r"uncertain|unclear|ambig|not certain|not clear|exact sense|c
 
 M = {str(r[0]): r for r in rd(LIB + "mundhiri.json")["h"]}; MT = rd(LIB + "mundhiri-tr.json")
 A = {str(r[0]): r for r in rd(LIB + "adab.json")["h"]}; AT = rd(LIB + "adab-tr.json")
+S = {str(r[0]): r for r in rd(LIB + "suyuti.json")["h"]}; ST = rd(LIB + "suyuti-tr.json")
 UR = {b: rd(os.path.join(ROOT, "static/data/hadith-ai-ur", b + ".json")) for b, *_ in BOOKS}
 s = open(os.path.join(ROOT, "src/data/hadith-english-fixes.js"), encoding="utf-8").read()
 EN = json.JSONDecoder().raw_decode(s[s.index("{", s.index("HB_ENFIX")):])[0]
@@ -41,6 +42,7 @@ def own(name, rows, tr, n):
 
 mund = lambda n: own("at-Targhīb", M, MT, n)
 adab = lambda n: own("al-Adab al-Mufrad", A, AT, n)
+suy = lambda n: own("al-Jāmiʿ aṣ-Ṣaghīr", S, ST, n)
 
 
 def box(i, en, ur, cls=""):  # drawn as a link, so that its place in the PDF is known; the link then becomes the field
@@ -54,13 +56,14 @@ def q(i, en, ur, body, te="", tu=""):
 
 
 also = lambda en, ur, L: f'<p class="more">{en} · <span class="ur">{ur}</span> {", ".join(L)}</p>' if L else ""
-PA, PB, PC, PD, TOC = [], [], [], [], []
+PA, PB, PC, PD, PE, TOC = [], [], [], [], [], []
 for l in open(os.path.join(HERE, "questions.txt"), encoding="utf-8"):
     f = [x.strip() for x in l.split("|")]
     if f[0] == "A":
         i = f"A{len(PA) + 1}"; rest = [n for n in f[1].split() if n not in f[2].split()]
         assert all(n in M and n in MT for n in rest), rest
         PA.append(q(i, f[5], f[6], "".join(map(mund, f[2].split())) + also("The same question for", "یہی سوال ان کے لیے بھی:", rest), f[3], f[4])); TOC.append((i, f[3], f[4]))
+    elif f[0] == "E": PE.append(q(f"E{len(PE) + 1}", f[2], f[3], "".join(map(suy, f[1].split()))))
     elif f[0] == "B": PB.append(q(f"B{len(PB) + 1}", f[2], f[3], "".join(map(mund, f[1].split()))))
 
 ASK = ("Is the translation right? See the translator’s note, if there is one.", "کیا ترجمہ درست ہے؟ اگر مترجم کا نوٹ ہو تو اسے بھی دیکھیں۔")
@@ -69,6 +72,19 @@ OTHER = {"2": ("The narrator here is Ibn ʿUmar; other books usually name Ibn ʿ
          "635": ("The numbers in this report add up to 97, not 100. Is a word missing?", "اس روایت کے عدد مل کر 97 بنتے ہیں، 100 نہیں۔ کیا کوئی لفظ رہ گیا ہے؟"), "283": NAME, "904": NAME, "1060": NAME}
 first = re.search(r"^40, 46, .*$", open(os.path.join(HERE, "..", "adab-ai-translation.md"), encoding="utf-8").read(), re.M).group(0)
 for n in sorted(set(re.findall(r"\d+", first)) | set(OTHER), key=int): PC.append(q(f"C{len(PC) + 1}", *OTHER.get(n, ASK), adab(n)))
+
+# al-Jami as-Saghir: the points the second reading left open; numbers struck through (~~) are settled
+OPEN, REST = [], []
+for l in open(os.path.join(HERE, "..", "suyuti-tr", "second-pass.md"), encoding="utf-8"):
+    m = re.match(r"- \*\*(.+?)\*\*:?(.*)", l)
+    L = OPEN if m and (m[1].startswith(("Text or print", "Translated by", "Not translated"))) else REST if m and m[1].startswith("Meaning not certain") else None
+    if L is not None: L += re.findall(r"(?<![~.\d])\d{1,5}(?:\.\d)?(?![\d~])", m[2])
+use = lambda n: n in S and S[n][3] and S[n][3][0][0] in ("Sahih", "Hasan") and len(ST[n]) > 2 and ST[n][2]
+OPEN = sorted({n for n in OPEN if use(n)}, key=float); REST = sorted({n for n in REST if use(n)} - set(OPEN), key=float)
+for n in OPEN: PE.append(q(f"E{len(PE) + 1}", *ASK, suy(n)))
+nE = len(PE) + 1
+PE.append(q(f"E{nE}", "In these the translator was not certain of a meaning; the note in the app says what. If you have time, please look at some of them in the app.",
+            "ان میں مترجم کو کسی معنی پر یقین نہ تھا؛ ایپ میں نوٹ یہ بتاتا ہے۔ اگر وقت ہو تو ان میں سے کچھ ایپ میں دیکھ لیں۔", f'<p class="more">{", ".join(REST)}</p>'))
 
 nD = 0
 for b, name, nameur in BOOKS:
@@ -90,7 +106,9 @@ PARTS = [("A", "Rulings and explanations", "احکام اور وضاحت", f"{le
           f"الفاظ کے بارے میں {len(PB)} سوال۔ عربی ویسی ہی ہے جیسی ہمارے ماخذ میں ہے، وہاں بھی جہاں ہمیں چھپائی کی غلطی کا شبہ ہے۔", PB),
          ("C", "al-Adab al-Mufrad", "الادب المفرد", f"{len(PC)} reports whose Arabic was unclear to the translator or can be read in two ways.", f"{len(PC)} روایتیں جن کی عربی مترجم پر واضح نہ تھی یا دو طرح پڑھی جا سکتی ہے۔", PC),
          ("D", "The six books and the Muwaṭṭaʾ", "کتب ستہ اور موطا", f"{nD} places where the translator’s note speaks of a doubt. In these books the AI translated only hadith that had no Urdu, or a wrong or missing English, in our source.",
-          f"{nD} مقام جہاں مترجم کے نوٹ میں شبہ ظاہر کیا گیا ہے۔ ان کتابوں میں AI نے صرف وہی حدیثیں ترجمہ کیں جن کا اردو ترجمہ ہمارے ماخذ میں نہیں تھا، یا انگریزی غلط یا غائب تھی۔", PD)]
+          f"{nD} مقام جہاں مترجم کے نوٹ میں شبہ ظاہر کیا گیا ہے۔ ان کتابوں میں AI نے صرف وہی حدیثیں ترجمہ کیں جن کا اردو ترجمہ ہمارے ماخذ میں نہیں تھا، یا انگریزی غلط یا غائب تھی۔", PD),
+         ("E", "al-Jāmiʿ aṣ-Ṣaghīr with its additions", "الجامع الصغیر اور اس کے اضافے", f"{nE} questions on as-Suyūṭī’s collection: places where the print looks wrong or was not followed word for word, only in hadith that al-Albānī graded ṣaḥīḥ or ḥasan (E1 is the one exception). The subjects of Part A come in this book too; may your explanations there stand here as well?",
+          f"امام سیوطی کے مجموعے پر {nE} سوال: وہ مقام جہاں چھپائی غلط لگتی ہے یا لفظ بہ لفظ ترجمہ نہیں کیا گیا، صرف ان حدیثوں میں جنہیں البانی نے صحیح یا حسن کہا ہے (سوائے E1 کے)۔ حصہ A کے موضوع اس کتاب میں بھی آتے ہیں؛ کیا وہاں کی وضاحت یہاں بھی لکھی جا سکتی ہے؟", PE)]
 
 
 def part(k, en, ur, den, dur, body):
@@ -98,20 +116,20 @@ def part(k, en, ur, den, dur, body):
 
 
 row = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"
-table = row("at-Targhīb wa-t-Tarhīb (al-Mundhirī)", f"{len(MT):,}", f"{len(MT):,}") + row("al-Adab al-Mufrad (al-Bukhārī)", f"{len(AT):,}", f"{len(AT):,}") + "".join(row(n, f"{len(UR[b]):,}", len(EN.get(b, {})) or "–") for b, n, _ in BOOKS)
+table = row("at-Targhīb wa-t-Tarhīb (al-Mundhirī)", f"{len(MT):,}", f"{len(MT):,}") + row("al-Adab al-Mufrad (al-Bukhārī)", f"{len(AT):,}", f"{len(AT):,}") + row("al-Jāmiʿ aṣ-Ṣaghīr with its additions (as-Suyūṭī)", f"{len(ST):,}", f"{len(ST):,}") + "".join(row(n, f"{len(UR[b]):,}", len(EN.get(b, {})) or "–") for b, n, _ in BOOKS)
 toc = ""
 for k, en, ur, *_ in PARTS:
     toc += f'<li><a href="#{k}"><b>Part {k}</b> · {en}</a><span class="ur">{ur}</span></li>'
     if k == "A": toc += "".join(f'<li class="s"><a href="#{i}">{i} · {esc(a)}</a><span class="ur">{esc(u)}</span></li>' for i, a, u in TOC)
 intro = f'''<h1>Questions for a scholar<br><span class="ur">عالم کی خدمت میں سوالات</span></h1><p class="sub">Quran Tajweed Reader · {date.today().isoformat()}</p>
 <div class="two lead"><div><p>as-salāmu ʿalaykum wa raḥmatullāh. Quran Tajweed Reader is a free app for reading the Quran and hadith. Some hadith had no translation that we were allowed to use, so <b>an AI translated them from the Arabic</b>. In the app they stand under a clear “AI” label, closed until the reader opens them. <b>No scholar has checked them yet.</b> We ask for your help with the places below.</p>
-<p><b>How to answer:</b> type in the box under each question, in any language, save the PDF and send it back. If your phone cannot type in the boxes, open it in Adobe Acrobat Reader (free), or send a message with the question’s number, for example “A3: …”. Any part helps; if your time is short, please begin with Part A.</p><p>In Parts C and D the translator’s notes are in English only.</p></div>
+<p><b>How to answer:</b> type in the box under each question, in any language, save the PDF and send it back. If your phone cannot type in the boxes, open it in Adobe Acrobat Reader (free), or send a message with the question’s number, for example “A3: …”. Any part helps; if your time is short, please begin with Part A.</p><p>In Parts C, D and E the translator’s notes are in English only.</p></div>
 <div class="ur" dir="rtl"><p>السلام علیکم ورحمۃ اللہ۔ Quran Tajweed Reader قرآن اور حدیث پڑھنے کی ایک مفت ایپ ہے۔ کچھ حدیثوں کا ایسا ترجمہ نہیں ملا جسے استعمال کرنے کی ہمیں اجازت ہو، اس لیے <b>ان کا ترجمہ عربی سے AI (مصنوعی ذہانت) نے کیا ہے</b>۔ ایپ میں ان پر “AI” صاف لکھا ہے، اور پڑھنے والا خود کھولے تب ہی نظر آتے ہیں۔ <b>ابھی تک کسی عالم نے انہیں نہیں دیکھا۔</b> نیچے کے مقامات پر آپ کی مدد درکار ہے۔</p>
-<p><b>جواب کا طریقہ:</b> ہر سوال کے نیچے کے خانے میں کسی بھی زبان میں لکھیں، PDF محفوظ کریں اور واپس بھیج دیں۔ اگر فون پر خانے میں لکھا نہ جا سکے تو Adobe Acrobat Reader (مفت) میں کھولیں، یا سوال کے نمبر کے ساتھ پیغام بھیج دیں، جیسے “A3: …”۔ جتنا ہو سکے کافی ہے؛ وقت کم ہو تو حصہ A سے شروع کریں۔</p><p>حصہ C اور D میں مترجم کے نوٹ صرف انگریزی میں ہیں۔</p></div></div>
+<p><b>جواب کا طریقہ:</b> ہر سوال کے نیچے کے خانے میں کسی بھی زبان میں لکھیں، PDF محفوظ کریں اور واپس بھیج دیں۔ اگر فون پر خانے میں لکھا نہ جا سکے تو Adobe Acrobat Reader (مفت) میں کھولیں، یا سوال کے نمبر کے ساتھ پیغام بھیج دیں، جیسے “A3: …”۔ جتنا ہو سکے کافی ہے؛ وقت کم ہو تو حصہ A سے شروع کریں۔</p><p>حصہ C، D اور E میں مترجم کے نوٹ صرف انگریزی میں ہیں۔</p></div></div>
 <h3>What the AI translated · <span class="ur">AI نے کیا ترجمہ کیا</span></h3><table><tr><th>Book</th><th>Hadith in Urdu</th><th>Hadith in English</th></tr>{table}</table>
 {box("name", "Your name, and whether we may name you in the app", "آپ کا نام، اور کیا ہم ایپ میں آپ کا نام لکھ سکتے ہیں؟", "one")}
 <h3 class="new">Contents · <span class="ur">فہرست</span></h3><ul class="toc">{toc}</ul>{box("general", "General comments", "عمومی تبصرہ")}
-<p class="cr">Arabic of at-Targhīb and al-Adab al-Mufrad: OpenITI, CC BY-NC-SA 4.0 (these parts keep that licence). Arabic and gradings of the other books: fawazahmed0/hadith-api. Of al-Albānī’s work on the first two books only the short grade is given.</p>'''
+<p class="cr">Arabic of at-Targhīb, al-Adab al-Mufrad and al-Jāmiʿ aṣ-Ṣaghīr: OpenITI, CC BY-NC-SA 4.0 (these parts keep that licence). Arabic and gradings of the other books: fawazahmed0/hadith-api. Of al-Albānī’s work on these three books only the short grade is given.</p>'''
 CSS = open(os.path.join(ROOT, "src/css/font-quran.css"), encoding="utf-8").read() + '''
 @page{size:A4;margin:14mm 13mm 16mm}body{font:10.5pt/1.5 "Helvetica Neue",Arial,sans-serif;color:#1c2420;margin:0}
 h1{font-size:23pt;line-height:1.5;color:#0c5a41;margin:0}h1 .ur{font-size:21pt}.sub{color:#5b6a63;margin:2pt 0 8pt}.new{break-before:page}
@@ -129,7 +147,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); g = b.new_page(); g.set_content(doc, wait_until="load"); g.evaluate("document.fonts.ready.then(() => 1)")
     g.pdf(path=out, prefer_css_page_size=True, print_background=True, display_header_footer=True, header_template="<span></span>", footer_template=foot, outline=False, tagged=False)
     b.close()
-pdf = fitz.open(out); want = len(PA) + len(PB) + len(PC) + nD + 2; got = []
+pdf = fitz.open(out); want = len(PA) + len(PB) + len(PC) + nD + nE + 2; got = []
 for page in pdf:
     for l in [x for x in page.get_links() if "field.invalid/" in x.get("uri", "")]:
         w = fitz.Widget(); w.field_name = l["uri"].split("/")[-1]; w.field_type = fitz.PDF_WIDGET_TYPE_TEXT; w.rect = l["from"] + (2, 2, -2, -2)
@@ -137,4 +155,4 @@ for page in pdf:
         page.delete_link(l); page.add_widget(w); got.append(w.field_name)
 assert len(got) == len(set(got)) == want, (len(got), len(set(got)), want)
 pdf.save(out + ".new", garbage=3, deflate=True); pdf.close(); os.replace(out + ".new", out)
-print(f"A {len(PA)} · B {len(PB)} · C {len(PC)} · D {nD} · {os.path.getsize(out) / 1e6:.1f} MB")
+print(f"A {len(PA)} · B {len(PB)} · C {len(PC)} · D {nD} · E {nE} · {os.path.getsize(out) / 1e6:.1f} MB")

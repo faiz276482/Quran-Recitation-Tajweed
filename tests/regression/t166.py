@@ -29,7 +29,7 @@ with sync_playwright() as p:
         ok(c.locator(".hdar").text_content()==h[2],f"{k}: the text is the data's, letter by letter")
         a=c.locator(".hdalb a");q=h[3][0] if h[3] else None
         ok((a.count()==0 and "Not graded" in t) if not q else (f"{'Ḍaʿīf' if q[3] else 'Ṣaḥīḥ'} at-Targhīb {q[4]}" in t and a.first.get_attribute("href")==(f"https://shamela.ws/book/179/{q[5]}" if q[3] else f"https://en.tohed.com/hadith/sahih-al-targhib-wat-tarhib/{q[4]}/") and "His grade differs" not in t),f"{k}: his number, grade and link, or a clear “Not graded”")
-        ok(c.locator("[data-ptpractice]").count()==0,f"{k}: no vowel marks, so no Practise")
+        ok(c.locator("[data-ptpractice]").count()==0 and c.locator("[data-hsay=ar]").count()==1,f"{k}: no vowel marks: play, but no Practise")
     go(f"hadith-mundhiri-1313");ok("not for every word" in card("mundhiri",1313).inner_text(),"1313: says that his grade is not for every word")
     go("hadith-mundhiri-5766");c=card("mundhiri",5766);s=c.locator("details.hdsrcs");ok(s.count()==1 and s.get_attribute("open") is None,"al-Mundhirī's notes are folded")
     ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),"nothing wider than the phone")
