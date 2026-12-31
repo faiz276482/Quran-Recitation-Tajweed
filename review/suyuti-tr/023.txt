@@ -299,7 +299,7 @@ U: “شیطان صبح کو اپنے جھنڈے لے کر بازاروں کی �
 #3109
 E: “An old man controls himself.” From Ibn Amr ~t.
 U: “بوڑھا آدمی اپنے آپ پر قابو رکھتا ہے۔” ابن عمرو ~t سے روایت ہے۔
-N: The text does not say in what matter.
+N: It is about kissing one’s wife while fasting: in the fuller report a young man is told not to, and an old man is allowed.
 #3110
 E: “When Shaytan hears the call to the prayer he turns away, breaking wind, until he does not hear its sound. When it falls silent he comes back and whispers. When he hears the iqamah he goes until he does not hear its sound. When it falls silent he comes back and whispers.” From Abu Hurairah ~h.
 U: “شیطان جب نماز کی اذان سنتا ہے تو گوز مارتا ہوا پلٹ جاتا ہے یہاں تک کہ اس کی آواز نہیں سنتا۔ جب وہ خاموش ہو جاتا ہے تو لوٹ آتا ہے اور وسوسہ ڈالتا ہے۔ پھر جب اقامت سنتا ہے تو چلا جاتا ہے یہاں تک کہ اس کی آواز نہیں سنتا۔ جب وہ خاموش ہو جاتا ہے تو لوٹ آتا ہے اور وسوسہ ڈالتا ہے۔” ابوہریرہ ~h سے روایت ہے۔

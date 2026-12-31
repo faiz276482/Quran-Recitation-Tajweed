@@ -187,7 +187,7 @@ N: “Your companion” is the Prophet ﷺ himself.
 #10085
 E: “If you were scooping it up from Buthan, you would not have given more.” From Abu Hadrad ~h.
 U: “اگر تم اسے بطحان سے چلو بھر بھر کر لے رہے ہوتے تو (بھی) اس سے زیادہ نہ دیتے۔” ابو حدرد ~h سے روایت ہے۔
-N: Buthan is a valley of al-Madinah. The text does not say what was given; a very high bridal gift seems to be meant.
+N: Buthan is a valley of al-Madinah. In the fuller report it is about a bridal gift of two hundred dirhams.
 #10086
 E: “If I had not embraced it, it would have yearned until the Day of Resurrection.” From Anas ~h and Ibn Abbas ~t.
 U: “اگر میں اسے گلے نہ لگاتا تو یہ قیامت کے دن تک روتا (تڑپتا) رہتا۔” انس ~h اور ابن عباس ~t سے روایت ہے۔

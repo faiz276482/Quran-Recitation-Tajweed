@@ -6,12 +6,14 @@
 
 The second reading is complete. The points below were not settled by it: they need a source or the judgement of a scholar. Strike a line through when it is settled.
 
+Numbers struck through were settled by comparing our translation with a published translation of the same hadith in al-Albānī’s series (tohed.com), read on one machine only; the notes are in our own words.
+
 **005–010, in general:** several notes state background (what scholars hold, what other books have, who a narrator really is, an occasion) written from general knowledge and not looked up.
 Check each against the app's data or an opened page, or cut it down to what the text itself shows. From 011 on such notes are not written.
 
 - **Text or print:** 573, 634, 681 (translated “more sinful”, the print has “more complete”), 965, 973, 993, 1106, 1132, 1137, 1230, 1339, 1383.
 - **Meaning not certain:** 557, 619, 814, 822 (no note yet), 848, 906.
-- **Narrator names:** 551, 567, 580, 634, 658, 697, 765, 793, 800, 819, 888, 969, 1062, 1080, 1158, 1225, 1228, 1264 (no note yet).
+- **Narrator names:** 551, 567, 580, 634, 658, 697, 765, ~~793~~, 800, 819, 888, 969, 1062, 1080, 1158, 1225, 1228, 1264 (no note yet).
 - **No sign because it is not certain that they were Companions:** 552, 572, 640, 646, 718, 818, 885, 901, 964, 1067, 1070, 1072, 1085, 1124, 1154, 1211, 1366, 1387.
 - **Wording of the note on a sensitive saying:** 543, 545, 674, 734, 791, 801, 803, 812, 832, 833, 836, 919, 920, 935, 944, 953, 961, 981, 982, 1143, 1186, 1197, 1281, 1334, 1397, 1401.
 - **ﷺ left out inside the exact words of the adhan or a duʿāʾ (rule 4):** 1240, 1243, 1299, 1310, 1319, 1343.
@@ -39,14 +41,14 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Translated by the sense, not as printed (the note says so):** 2899.
 - **Text or print:** 2618, 2645, 2669, 2754, 2777 (2779 stands inside its source line, translated in the same entry), 2854, 2902, 2926, 2949.
 - **Meaning not certain:** 2622, 2637, 2640, 2711, 2743, 2750, 2817, 2822, 2851, 2853, 2874, 2893, 2904, 2995. Word meanings in the notes not looked up: 2615, 2641, 2674, 2707, 2739, 2748, 2759, 2847, 2914, 2960, 2984.
-- **Narrator names:** 2837; no note yet: 2659 (Abu Bakr as printed; Abu Hurairah may be meant), 2699, 2739, 2792, 2924, 2957.
+- **Narrator names:** ~~2837~~; no note yet: 2659 (Abu Bakr as printed; Abu Hurairah may be meant), 2699, 2739, 2792, 2924, 2957.
 - **No sign because it is not certain that they were Companions:** 2614, 2665, 2673, 2674, 2684, 2739, 2747, 2750, 2885, 2935, 2956, 2957, 2974, 2979, 2990, 3005. Has a sign, check it: 1476, 2699, 2703, 2729, 2791, 2844, 2921, 2932, 2975, 3009.
 - **Only a neutral caution, a sourced explanation would help:** 2613, 2617, 2618, 2619, 2620, 2633, 2668, 2690, 2693, 2711, 2713, 2720, 2727, 2729, 2732, 2764, 2765, 2766, 2772, 2780, 2784, 2786, 2804, 2805, 2806, 2822, 2841, 2843, 2844, 2864, 2880, 2907, 2912, 2938, 2941, 2954, 2963, 2971, 2972, 2982, 2986, 2991, 3004, 3006, 3007, 3009, 3010, 3014. No note yet: 2869.
 
 ## 023–025
 
 - **Text or print:** 3018, 3082, 3112, 3113, 3211, 3244, 3290, 3308, 3309, 3324, 3341, 3359.
-- **Meaning not certain:** 3028, 3045, 3065, 3109, 3130, 3196, 3206, 3214, 3246, 3247, 3255, 3266, 3284, 3307, 3316, 3318 (last sentence), 3322, 3353, 3360, 3371. Word meanings in the notes not looked up: 3078, 3085, 3092, 3139, 3163, 3174, 3191, 3224, 3265, 3266, 3319, 3333, 3364.
+- **Meaning not certain:** 3028, 3045, 3065, ~~3109~~, 3130, 3196, 3206, 3214, 3246, 3247, 3255, 3266, 3284, 3307, 3316, 3318 (last sentence), 3322, 3353, 3360, 3371. Word meanings in the notes not looked up: 3078, 3085, 3092, 3139, 3163, 3174, 3191, 3224, 3265, 3266, 3319, 3333, 3364.
 - **Narrator names:** 3039, 3164, 3180, 3262 (no note yet), 3285.
 - **No sign because it is not certain that they were Companions:** 3035, 3063, 3065, 3089, 3090, 3100, 3101, 3118, 3127, 3142, 3146, 3164, 3173, 3180, 3234, 3246, 3250, 3263, 3269, 3321, 3347, 3355, 3368, 3372. Has a sign, check it: 3039, 3044, 3074 and 3238 (Ammar ibn Yasir, see 017–019), 3105, 3117, 3130, 3186, 3214, 3215, 3224, 3227, 3233, 3266, 3285, 3315, 3357.
 - **Only a neutral caution, a sourced explanation would help:** 3081, 3084, 3104, 3127, 3173, 3177, 3182, 3212, 3217, 3219, 3222, 3225, 3237, 3238, 3248, 3262, 3264, 3269, 3273, 3276, 3279, 3297, 3314, 3315, 3329, 3335, 3347, 3348, 3351, 3371, 3372.
@@ -75,9 +77,9 @@ Check each against the app's data or an opened page, or cut it down to what the 
 
 - **Translated by the sense, not as printed (the note says so):** 4163, 4291, 4292, 4307, 4316, 4499.
 - **Text or print:** 4160, 4184, 4221, 4224, 4291, 4316, 4367, 4404, 4418, 4453, 4471, 4472 (4474 stands inside its source line, translated in the same entry), 4499, 4507, 4510.
-- **Meaning not certain:** 4140, 4146, 4173, 4175, 4180, 4192, 4205, 4215, 4236, 4261, 4280, 4338, 4355, 4365, 4416, 4422, 4426, 4455, 4456, 4459, 4482, 4484, 4492, 4498, 4508. Word meanings in the notes not looked up: 4254, 4257, 4330, 4344, 4363, 4389, 4427, 4477, 4478, 4524.
-- **Narrator names:** 4142, 4256, 4329, 4337, 4414 (no note yet), 4466, 4488, 4490.
-- **No sign because it is not certain that they were Companions:** 4142, 4158, 4175, 4209, 4256, 4329, 4357, 4363, 4443, 4478, 4490, 4521. Has a sign, check it: 4135, 4149, 4178, 4180, 4204 and 4415 (Ammar ibn Yasir, see 017–019), 4237, 4305, 4338, 4377, 4488, 4501.
+- **Meaning not certain:** 4140, 4146, 4173, 4175, 4180, 4192, 4205, 4215, 4236, 4261, 4280, 4338, 4355, 4365, 4416, 4422, 4426, 4455, 4456, 4459, 4482, 4484, 4492, 4498, 4508. Word meanings in the notes not looked up: 4254, 4257, 4330, 4344, 4363, 4389, 4427, 4477, ~~4478~~, 4524.
+- **Narrator names:** 4142, 4256, 4329, 4337, 4414 (no note yet), 4466, 4488, ~~4490~~.
+- **No sign because it is not certain that they were Companions:** 4142, 4158, 4175, 4209, 4256, 4329, 4357, 4363, 4443, ~~4478~~, ~~4490~~, 4521. Has a sign, check it: 4135, 4149, 4178, 4180, 4204 and 4415 (Ammar ibn Yasir, see 017–019), 4237, 4305, 4338, 4377, 4488, 4501.
 - **Only a neutral caution, a sourced explanation would help:** 4132, 4144, 4153, 4154, 4158, 4164 (no note yet), 4167, 4208, 4213, 4221, 4240, 4244, 4246, 4274, 4275, 4295, 4306, 4309, 4310, 4311, 4334, 4349, 4360, 4361, 4365, 4370, 4375, 4379, 4381, 4396, 4397, 4398, 4400, 4401, 4403, 4426, 4435, 4438, 4450, 4464, 4477, 4483, 4491, 4494, 4497, 4498, 4519.
 
 ## 035–037
@@ -95,8 +97,8 @@ Check each against the app's data or an opened page, or cut it down to what the 
 - **Translated by the sense, not as printed (the note says so):** 4979, 4986, 5105, 5136, 5215, 5235, 5260 (a narrator's name).
 - **Text or print:** 4866, 4884, 4941, 4971, 4987, 5079, 5136, 5181, 5213 (its second half stands inside the source line, all translated).
 - **Meaning not certain:** 4870, 4871, 4872, 4885, 4891, 4901, 4916, 4922, 4932, 4954, 4956, 4961, 5000, 5003, 5024, 5031, 5044, 5062, 5070, 5107, 5118, 5125, 5154, 5155, 5185, 5197, 5236. Word meanings and small background in the notes not looked up: 4875, 4879, 4886, 4887, 4897, 5017, 5020, 5078, 5087, 5104, 5113, 5137, 5145, 5164, 5176, 5191, 5207, 5217, 5265.
-- **Narrator names:** 4863, 5016, 5069, 5123, 5127, 5154, 5166, 5244, 5260; no note yet: 5005 (Ibn Masud as printed), 5023 (Abdullah ibn Yazid as printed).
-- **No sign because it is not certain that they were Companions:** 4863, 4882, 4964, 4982, 4999, 5057, 5067, 5069, 5123, 5127, 5154, 5166, 5236, 5242, 5244, 5246. Has a sign, check it: 4902, 4903, 5016, 5023, 5071, 5112, 5172, 5174, 5179.
+- **Narrator names:** 4863, 5016, 5069, 5123, 5127, 5154, ~~5166~~, 5244, 5260; no note yet: 5005 (Ibn Masud as printed), 5023 (Abdullah ibn Yazid as printed).
+- **No sign because it is not certain that they were Companions:** 4863, 4882, 4964, 4982, 4999, 5057, 5067, 5069, 5123, 5127, 5154, ~~5166~~, 5236, 5242, 5244, 5246. Has a sign, check it: 4902, 4903, 5016, 5023, 5071, 5112, 5172, 5174, 5179.
 - **Only a neutral caution, a sourced explanation would help:** 4861, 4898, 4906, 4910, 4912, 4915, 4919, 4920, 4921, 4923, 4942, 4943, 4946, 4949, 4950, 4953, 4958, 4959, 4966, 4967, 4996, 5006, 5008, 5009, 5010, 5011, 5012, 5013, 5060, 5062, 5075, 5101, 5118, 5126, 5130, 5152, 5157, 5159, 5170, 5171, 5175, 5189, 5190, 5199, 5200, 5214, 5227, 5231, 5238, 5242, 5247, 5254.
 
 ## 041–043
@@ -111,7 +113,7 @@ Check each against the app's data or an opened page, or cut it down to what the 
 ## 044–046
 
 - **Text or print:** 5674, 5715 (no note yet), 5758, 5815, 5861, 5920, 5930, 5937, 5942, 5998 (its end stands inside the source line, all translated), 6033, 6034 (no note yet), 6088, 6098, 6101.
-- **Meaning not certain:** 5672, 5694, 5699, 5705, 5721, 5737, 5749, 5764, 5777, 5791, 5796, 5802, 5811, 5812, 5835, 5838, 5845, 5862, 5885, 5886, 5897, 5899, 5925, 5926, 5927, 5928, 5935, 5943, 5947, 5955, 5986, 5999, 6000, 6005, 6018, 6031, 6032, 6035, 6042, 6043, 6045, 6046, 6112, 6116. Word meanings in the notes not looked up: 5669, 5680, 5687, 5691, 5706, 5722, 5731, 5739, 5784, 5880, 5901, 5911, 5922, 5969, 5970, 5971, 6008, 6018, 6048.
+- **Meaning not certain:** 5672, 5694, 5699, 5705, 5721, 5737, 5749, 5764, 5777, 5791, 5796, 5802, 5811, 5812, 5835, 5838, 5845, 5862, 5885, 5886, 5897, 5899, 5925, 5926, 5927, 5928, 5935, 5943, 5947, 5955, 5986, 5999, 6000, 6005, ~~6018~~, 6031, 6032, 6035, 6042, 6043, 6045, 6046, 6112, 6116. Word meanings in the notes not looked up: 5669, 5680, 5687, 5691, 5706, 5722, 5731, 5739, 5784, 5880, 5901, 5911, 5922, 5969, 5970, 5971, 6008, ~~6018~~, 6048.
 - **Narrator names:** 5932, 6070; no note yet: 5682, 5813, 5870.
 - **No sign because it is not certain that they were Companions:** 5682, 5701, 5801, 5813, 5865, 5932, 5933, 5991, 5999, 6070, 6086, 6099. Has a sign, check it: 5695, 5704, 5747, 5752, 5755, 5773, 5835 (Ammar ibn Yasir, see 017–019), 5944, 5956, 5987, 6008, 6013, 6114.
 - **Only a neutral caution, a sourced explanation would help:** 5671, 5676, 5683, 5690, 5704, 5713, 5729, 5734, 5735, 5736, 5745, 5748, 5752, 5753, 5757, 5760, 5770, 5771, 5777, 5779, 5783, 5785, 5804, 5806, 5843, 5849, 5853, 5854, 5855, 5856, 5889, 5909, 5912, 5913, 5923, 5924, 5928, 5929, 5933, 5952, 5963, 5968, 5989, 6012, 6017, 6037, 6047, 6049, 6050, 6055, 6064, 6066, 6076, 6077, 6103. No note yet: 5997, 6063, 6094, 6095.
@@ -120,8 +122,8 @@ Check each against the app's data or an opened page, or cut it down to what the 
 ## 047–049
 
 - **Translated by the sense, not as printed (the note says so):** 6531.
-- **Text or print:** 6134 and 6534 (further hadith inside the source line, translated in the same entry; the third in 6534 is no. 6536), 6165, 6222, 6238, 6313, 6316, 6366, 6369, 6440 (no note yet), 6442, 6462.
-- **Meaning not certain:** 6212, 6237, 6273, 6286 (no note yet), 6354, 6357, 6372, 6377, 6450, 6514, 6519, 6558 (no note yet). Background in the notes to source or cut: 6130, 6183, 6255, 6270, 6314, 6436, 6473, 6528, 6534, 6560.
+- **Text or print:** 6134 and 6534 (further hadith inside the source line, translated in the same entry; the third in 6534 is no. 6536), 6165, 6222, 6238, 6313, 6316, 6366, 6369, 6440 (no note yet), 6442, ~~6462~~.
+- **Meaning not certain:** 6212, 6237, 6273, 6286 (no note yet), 6354, 6357, 6372, 6377, 6450, 6514, 6519, 6558 (no note yet). Background in the notes to source or cut: 6130, 6183, 6255, 6270, 6314, ~~6436~~, 6473, 6528, 6534, 6560.
 - **Narrator names:** 6236, 6273, 6328, 6329, 6419, 6443.
 - **No sign because it is not certain that they were Companions:** 6122, 6167, 6180, 6273, 6286, 6328, 6329, 6340, 6343, 6360, 6402, 6419, 6423, 6428, 6457, 6464, 6493. Has a sign, check it: 6123, 6166, 6220, 6287, 6335, 6482.
 - **Only a neutral caution, a sourced explanation would help:** 6144, 6145, 6167, 6168, 6169, 6178, 6181, 6233, 6236, 6238, 6247, 6251, 6252, 6254, 6257, 6258, 6261, 6266, 6270, 6321, 6341, 6344, 6348, 6350, 6356, 6365, 6367, 6369, 6371, 6375, 6381, 6383, 6392, 6394, 6396, 6402, 6403, 6416, 6418, 6419, 6420, 6421, 6422, 6423, 6424, 6427, 6444, 6447, 6449, 6460, 6463, 6479, 6490, 6506, 6507, 6525, 6562.
@@ -166,7 +168,7 @@ Read the long ones first: 7751, 8585, 8767. Every Quran reference in the notes (
 
 Every Quran reference in the notes (written N:N) is to be checked by program.
 
-- **Translated by the sense, not as printed (the note says so; keep or change):** 8153, 8192, 8195, 8243, 8399 and 8400 (“kissing” and “fighting” have changed places in the print). Printed twice, translated once: 7928, 8006.
+- **Translated by the sense, not as printed (the note says so; keep or change):** 8153, ~~8192~~, 8195, 8243, 8399 and 8400 (“kissing” and “fighting” have changed places in the print). Printed twice, translated once: 7928, 8006.
 - **Text or print:** 7918, 7978, 8061, 8098, 8198, 8255, 8485, 8558 (translated as printed), 8279, 8445, 8453 (word not certain), 7953 (a source line inside the text), 8390 (a second hadith inside the source line), 8131 (as-Suyūṭī's remark on 8130, not a hadith), 8422 (the camel numbers 61 to 90 missing). Small slips without a note: 7949, 8102, 8211, 8328, 8374.
 - **Meaning not certain:** 7911, 7942, 7944, 7955, 7962, 8017, 8052, 8076, 8087, 8106, 8115, 8123, 8245, 8249, 8253, 8264, 8268, 8286, 8295, 8335, 8363, 8407, 8423, 8439, 8479, 8497, 8499, 8514, 8532, 8536.
 - **Word meanings and background in the notes to source or cut:** 7924, 7934, 7947, 7950, 7960, 8001, 8014, 8019, 8033, 8078, 8089, 8121, 8166, 8199, 8206, 8224, 8225, 8247, 8263, 8425, 8456, 8534.
@@ -195,9 +197,9 @@ Every Quran reference in the notes (written N:N) is to be checked by program.
 
 - **Translated by the sense, not as printed (the note says so; keep or change):** 9661, 9681, 9778, 9806, 9933, 9985 (a doubled word translated once).
 - **Text or print:** 9663, 9707, 9914, 9980, 10019, 10043, 10088 (note there), 9664 (a second hadith inside the source line, translated in the same entry), 9785 (an addition in the source line, translated), 10122 (a stray word in the source line, no note).
-- **Meaning not certain:** 9638, 9689, 9706, 9731, 9734, 9787, 9790, 9815, 9816, 9827, 9830, 9845, 9869, 9894, 9951, 9961, 9966, 9974, 9976, 10012, 10040, 10085, 10177, 10200, 10214, 10217, 10237, 10254, 10280, 10293, 10306.
-- **The note guesses the occasion or what “it” is, to source or cut:** 9646, 9865, 9891, 9898, 9962, 9963, 9964, 9966, 10013, 10029, 10048, 10049, 10080, 10085, 10086, 10088, 10144, 10173, 10231, 10252, 10314, 10328.
-- **Narrator names:** 9762, 9835, 9884, 9974, 10323; no note yet: 9774. 10061 has no narrator in the source line.
+- **Meaning not certain:** 9638, 9689, 9706, 9731, 9734, 9787, 9790, 9815, 9816, 9827, 9830, 9845, 9869, 9894, 9951, 9961, 9966, 9974, 9976, 10012, 10040, ~~10085~~, 10177, 10200, 10214, 10217, 10237, 10254, 10280, 10293, 10306.
+- **The note guesses the occasion or what “it” is, to source or cut:** 9646, 9865, 9891, 9898, 9962, 9963, 9964, 9966, 10013, 10029, 10048, 10049, 10080, ~~10085~~, 10086, 10088, 10144, 10173, 10231, ~~10252~~, 10314, 10328.
+- **Narrator names:** 9762, 9835, 9884, 9974, 10323; no note yet: ~~9774~~. 10061 has no narrator in the source line.
 - **No sign because it is not certain that they were Companions:** 9670, 9672, 9701, 9710, 9760, 9762, 9786, 9827, 9835, 9869, 9884, 9898, 9949, 9955, 9961, 9977, 10032, 10040, 10065, 10097, 10143, 10159, 10166, 10178, 10183, 10193, 10212, 10249, 10277, 10291, 10323. Has a sign, check it: 9811, 9812, 9877, 9891, 9941, 9990, 10014, 10028, 10060, 10064, 10306.
 - **Only a neutral caution, a sourced explanation would help:** 9623, 9624, 9648, 9679, 9684, 9726, 9736, 9737, 9744, 9745, 9750, 9754, 9776, 9792, 9793, 9795, 9819, 9820, 9855, 9873, 9883, 9904, 9907, 9915, 9916, 9920, 9935, 9936, 9944, 9953, 9978, 9989, 10015, 10029, 10030, 10038, 10041, 10044, 10064, 10065, 10077–10079, 10100, 10112–10114, 10128–10131, 10133, 10138, 10140, 10147, 10158, 10186, 10188, 10206, 10208, 10216, 10218, 10219, 10230, 10245, 10250, 10259, 10264, 10279, 10281, 10285–10292, 10297, 10303, 10308–10328, 10330, 10331. No note yet: 9682, 9741–9743, 10165.
 - **Honorifics:** Harut and Marut are angels (9726, Quran 2:102), so rule 4 holds: “peace be upon them” now stands in 002 (212), 003 and 071 alike.
@@ -208,10 +210,10 @@ The translator looked up the Quran references in the notes in the app's data; fo
 
 - **Translated by the sense, not as printed (the note says so; keep or change):** 10518 (“embroidery” for “kinship”; 13184 has the same misprint and must be treated the same way), 10523 (its beginning), 10788, 10944, 10966 (a missing “not” or “only” added in brackets).
 - **Text or print:** 10361, 10432, 10693, 10862, 10896, 10953 (translated as printed); no note about it yet: 10433, 10445, 10800 (“or else it boasts” is printed).
-- **Meaning not certain:** 10422, 10460, 10476, 10539, 10627, 10656, 10662, 10672, 10703 (no note yet), 10709, 10748, 10796, 10903 (no note yet), 10926, 10968, 10969, 10995. The text does not say who or what is meant: 10391, 10431, 10515, 10516, 10520, 10629, 10981, 10982.
+- **Meaning not certain:** 10422, 10460, 10476, 10539, 10627, 10656, 10662, 10672, 10703 (no note yet), 10709, 10748, 10796, 10903 (no note yet), 10926, 10968, 10969, 10995. The text does not say who or what is meant: 10391, ~~10431~~, 10515, 10516, 10520, 10629, 10981, 10982.
 - **Word meanings and background in the notes to source or cut:** 10342, 10354, 10361, 10364, 10394, 10395, 10422, 10472, 10619, 10624, 10641, 10748, 10751, 10782.
-- **Narrator names:** 10340, 10601, 10605, 10786, 10799; no note yet: 10385, 10399, 10532, 10720, 10975.
-- **No sign because it is not certain that they were Companions:** 10385, 10399, 10413, 10443, 10464, 10489, 10491, 10532, 10541, 10548, 10595, 10605, 10627, 10629, 10672, 10682, 10720, 10724, 10771, 10786, 10794, 10799, 10818, 10877, 10905, 10926, 10975, 11002. Has a sign, check it: 10367, 10469 (~p), 10601, 10616, 10643, 10685, 10712, 10887.
+- **Narrator names:** 10340, 10601, 10605, 10786, 10799; no note yet: 10385, 10399, ~~10532~~, 10720, 10975.
+- **No sign because it is not certain that they were Companions:** 10385, 10399, 10413, 10443, 10464, 10489, 10491, ~~10532~~, 10541, 10548, 10595, 10605, 10627, 10629, 10672, 10682, 10720, 10724, 10771, 10786, 10794, 10799, 10818, 10877, 10905, 10926, 10975, 11002. Has a sign, check it: 10367, 10469 (~p), 10601, 10616, 10643, 10685, 10712, 10887.
 - **Only a neutral caution, a sourced explanation would help:** 10383, 10390, 10421, 10438, 10449, 10450, 10478, 10492, 10498, 10503, 10508, 10545, 10553, 10559, 10579, 10581, 10583, 10590, 10611, 10621, 10634, 10649, 10735, 10746, 10750, 10759, 10785, 10787, 10797, 10811, 10817, 10867, 10879, 10894, 10895, 10925, 10938, 10952, 10955, 10957, 10980, 11014. No note yet: 10362, 10647, 10864, 11007; and no “not medical advice” at 10522, 10523.
 - **Honorifics:** 10813, 10971 (left out inside the exact words of a duʿāʾ or the shahādah).
 
@@ -219,7 +221,7 @@ The translator looked up the Quran references in the notes in the app's data; fo
 
 Every Quran reference in the notes (written N:N or with the name of the surah) is to be checked by program.
 
-- **Text or print:** 11034, 11064, 11156, 11404, 11411, 11574, 11633, 11652 (translated as printed, the note says what seems meant), 11403, 11469 (words missing in the print), 11521 (a dot missing, read by the sense), 11481 (odd wording kept), 11611 (odd wording kept, no note yet), 11164 (the mark [شع] in the source line left out).
+- **Text or print:** 11034, 11064, 11156, 11404, ~~11411~~, 11574, 11633, 11652 (translated as printed, the note says what seems meant), 11403, 11469 (words missing in the print), 11521 (a dot missing, read by the sense), 11481 (odd wording kept), 11611 (odd wording kept, no note yet), 11164 (the mark [شع] in the source line left out).
 - **Meaning not certain:** 11048 (no note yet), 11066, 11084, 11108, 11121, 11134, 11151, 11179, 11220, 11231, 11255, 11271, 11285, 11353, 11378, 11381, 11407, 11422, 11432, 11443, 11448, 11449, 11503, 11599, 11622, 11628, 11630, 11681, 11700, 11763, 11770.
 - **Word meanings and background in the notes to source or cut:** 11061, 11142, 11316, 11378, 11407, 11424, 11608; 11103 (a rare word translated without a note).
 - **Rests on al-Mundhirī's book in the app's data:** 11156, 11403, 11442, 11462; 11413 (the sign and “safe in himself”, no note about it).
@@ -240,8 +242,8 @@ Every Quran reference in the notes (written N:N or with the name of the surah) i
 - **Translated by the sense, not as printed (the note says so; keep or change):** 11931 (“onto the Fire” is printed), 12429.
 - **Text or print:** 11836, 11890, 11965/11966 (differ in one word), 12038, 12102 (the verses are printed with slips), 12202/12205, 12300, 12336, 12349, 12355, 12362, 12437.
 - **Meaning not certain:** 11777, 11788, 11791, 11796, 11798, 11814, 11829, 11858, 11869, 11894, 11914, 11915, 11932, 11942, 11955, 11980, 12009, 12018, 12025, 12033, 12042, 12043, 12061, 12064, 12069, 12079, 12092, 12093, 12117, 12141, 12145, 12151, 12159, 12160, 12166, 12201, 12228, 12237, 12268, 12282, 12290, 12291, 12316, 12320, 12322, 12331, 12352, 12364, 12390, 12411, 12413, 12421, 12454, 12456, 12459, 12462, 12466, 12469, 12470, 12487.
-- **Narrator names:** 11896, 12023, 12084, 12119, 12171, 12172, 12195, 12279, 12283, 12397, 12419.
-- **No sign because it is not certain that they were Companions:** 11777, 11792, 11811, 11825, 11828, 11853, 11854, 11876, 11896, 11922, 11959, 11982, 12013, 12014, 12039, 12103, 12128, 12140, 12171, 12183, 12191, 12194, 12238, 12239, 12263, 12279 (several; Abu Kabshah has ~h elsewhere), 12285, 12318, 12320, 12331, 12358, 12419. Has a sign, check it: 11798, 11852, 11869, 11889, 11896, 12003, 12023, 12067, 12084, 12098, 12139, 12172, 12197, 12283, 12309.
+- **Narrator names:** 11896, 12023, 12084, 12119, 12171, 12172, 12195, 12279, 12283, 12397, ~~12419~~.
+- **No sign because it is not certain that they were Companions:** 11777, 11792, 11811, 11825, 11828, 11853, 11854, 11876, 11896, 11922, 11959, 11982, 12013, 12014, 12039, 12103, 12128, 12140, 12171, 12183, 12191, 12194, 12238, 12239, 12263, 12279 (several; Abu Kabshah has ~h elsewhere), 12285, 12318, 12320, 12331, 12358, ~~12419~~. Has a sign, check it: 11798, 11852, 11869, 11889, 11896, 12003, 12023, 12067, 12084, 12098, 12139, 12172, 12197, 12283, 12309.
 - **Only a neutral caution, a sourced explanation would help:** 11793, 11809, 11820, 11821, 11823, 11829, 11830, 11845, 11846, 11870, 11896, 11897, 11900, 11902, 11903, 11906, 11965, 11966, 11972, 11998, 12009, 12035, 12036, 12041, 12055, 12059, 12062, 12065, 12093, 12132, 12133, 12141, 12145–12150, 12155, 12160, 12173, 12201, 12206, 12212, 12229, 12262, 12263, 12267, 12268, 12277, 12283, 12284, 12290, 12291, 12301, 12302, 12304, 12308, 12315, 12322, 12330, 12339, 12342–12345, 12355, 12358, 12360, 12364, 12390, 12396, 12398–12402, 12405, 12406, 12410, 12412, 12413, 12418, 12421, 12446, 12449, 12462–12464, 12480, 12481.
 - **Honorifics:** 11862, 12095, 12096, 12097, 12100, 12103, 12107, 12108, 12398 (left out inside the exact words of a duʿāʾ or the durūd); 12465 (added, not in the Arabic).
 
@@ -265,7 +267,7 @@ The Quran references in the notes were looked up in the app's data by the transl
 
 - **Translated by the meant word, not as printed (the note says so; keep or change):** 12650, 12744, 12899, 13032, 13095 (“debt” for “this world”), 13184 (“embroidery” for “kinship”, as at 10518). 13054: “until he counted” is used in both places. 12886: “and” added between two narrators.
 - **Text or print:** 12521, 12736, 12818, 12888, 12902, 13011, 13040, 13072, 13118 (translated as printed, the note says what may be meant), 13097 (Muzainah twice), 13173 (“he said”), 13122 (joined letters, no note yet). 12736 needs a careful look: “Looking at me is worship”; a name may have dropped out after “at”. 13057: the second half of the hadith is printed inside the source line; all of it is translated. 13077: a second hadith inside the source line, translated in the same entry. 12744: stray characters in the source line, no note.
-- **Meaning not certain:** 12502, 12506, 12508, 12568, 12586, 12647, 12653, 12691, 12699, 12715 (no note yet), 12760, 12793, 12794, 12833, 12841 (no note yet), 12859, 12871, 12910, 12928, 12933, 12938, 12961, 12984, 13022, 13025, 13026, 13036, 13037, 13039, 13066, 13106, 13152, 13183, 13191, 13197, 13203, 13218. The note guesses the occasion or what is meant: 12674, 12771, 12820, 12981, 13007, 13033, 13041, 13062, 13070, 13079, 13080, 13091, 13098, 13129, 13138, 13151, 13152, 13171, 13187, 13200.
+- **Meaning not certain:** 12502, 12506, 12508, 12568, 12586, 12647, 12653, 12691, 12699, 12715 (no note yet), 12760, 12793, 12794, 12833, 12841 (no note yet), 12859, 12871, 12910, 12928, 12933, 12938, 12961, 12984, 13022, 13025, 13026, 13036, 13037, 13039, 13066, 13106, ~~13152~~, 13183, 13191, 13197, 13203, 13218. The note guesses the occasion or what is meant: 12674, 12771, 12820, 12981, 13007, 13033, 13041, 13062, 13070, 13079, 13080, 13091, 13098, 13129, 13138, 13151, ~~13152~~, 13171, 13187, 13200.
 - **Word meanings and background to source or cut:** 12562, 12601 (in the text), 12617, 12796, 12869, 12898, 12929, 12973, 13012, 13136.
 - **Narrator names:** 12565, 12673, 12916, 12939, 12968; no note yet: 12652 (Ibn Masud as printed; Abu Masud may be meant), 12880 (Khadij as printed), 13185 (Abdullah ibn Jubair). 12602: al-Hasan and al-Husain are taken as the sons of Ali.
 - **No sign because it is not certain that they were Companions:** 12567, 12579, 12585, 12588, 12613, 12668, 12722, 12730, 12751, 12770, 12882, 12884, 12894, 12916, 12939, 12968, 12975, 13020, 13071, 13079, 13179, 13185, 13197, 13201, 13231. Has a sign, check it: 12560, 12575, 12627, 12647, 12750, 12775, 12980, 12990, 13000, 13042, 13131, 13143, 13150, 13220.
@@ -276,9 +278,9 @@ The Quran references in the notes were looked up in the app's data by the transl
 ## 105
 
 - **Translated by the meant word, not as printed (the note says so; keep or change):** 14466 (“is angry”), 14479 (“guards” for “remained”, as at 14499). 14489: “I would surely draw near” is printed; translated “I draw near”, no note.
-- **Meaning not certain:** 14444 (who says the last sentence), 14447, 14460, 14478, 14484 (“for you” or “against you”), 14486.
-- **Background in the notes, written without a source; to source or cut:** 14446, 14453, 14456–14460, 14465, 14466, 14474, 14477–14480, 14489, 14491, 14494, 14495.
-- **No sign because it is not certain that they were Companions:** 14435, 14456 (Yazid ibn Abd al-Muzani; elsewhere in this book he narrates from his father), 14466 (“from a man”), Maslamah in 14453. Has a sign, check it: 14495 (Busr ibn Jahhash).
+- **Meaning not certain:** 14444 (who says the last sentence), 14447, ~~14460~~, 14478, 14484 (“for you” or “against you”), 14486.
+- **Background in the notes, written without a source; to source or cut:** 14446, 14453, ~~14456~~–~~14460~~, 14465, 14466, 14474, 14477–14480, 14489, 14491, 14494, 14495.
+- **No sign because it is not certain that they were Companions:** 14435, ~~14456~~ (Yazid ibn Abd al-Muzani; elsewhere in this book he narrates from his father), 14466 (“from a man”), Maslamah in 14453. Has a sign, check it: 14495 (Busr ibn Jahhash).
 - **Only a neutral caution, a sourced explanation would help:** 14446, 14448, 14449, 14473, 14476–14480, 14482, 14488, 14489, 14492, 14493 (“Your two hands”, no note on it).
 - The Quran references of 14440–14495 were looked up in the app's data.
 

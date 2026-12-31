@@ -247,7 +247,7 @@ N: Ask a scholar about taking back a gift.
 #12419
 E: “Whoever shuns his brother for a year, it is like shedding his blood.” From Hadrad.
 U: “جس نے اپنے بھائی کو ایک سال چھوڑے رکھا، یہ اس کا خون بہانے کی طرح ہے۔” حدرد سے روایت ہے۔
-N: The narrator’s name is given as printed; Abu Hadrad may be meant, compare 13042.
+N: The narrator’s name is given as printed; elsewhere he is called Abu Khirash al-Sulami.
 #12420
 E: “Who is this who curses his camel? Get down from it, and do not come with us with one that has been cursed. Do not pray against yourselves, do not pray against your children and do not pray against your property, lest you meet an hour from Allah in which a gift is asked for, and He answers you.” From Jabir ~h.
 U: “یہ کون ہے جو اپنے اونٹ پر لعنت کر رہا ہے؟ اس سے اتر جاؤ، اور لعنت کیے ہوئے (جانور) کے ساتھ ہمارے ساتھ نہ چلو۔ نہ اپنے خلاف بددعا کرو، نہ اپنی اولاد کے خلاف بددعا کرو، اور نہ اپنے مالوں کے خلاف بددعا کرو، کہیں ایسا نہ ہو کہ تم اللہ کی طرف سے وہ گھڑی پا لو جس میں عطا مانگی جاتی ہے اور وہ تمہاری (دعا) قبول کر لے۔” جابر ~h سے روایت ہے۔

@@ -163,6 +163,7 @@ U: “چاندی کسی ایسی چیز پر خرچ نہیں کی گئی جو ا
 #10532
 E: “What your heart finds wrong, leave it.” From Abd al-Rahman ibn Muawiyah ibn Khadij.
 U: “جسے تمہارا دل برا جانے اسے چھوڑ دو۔” عبدالرحمٰن بن معاویہ بن خدیج سے روایت ہے۔
+N: Elsewhere the narrator is Abdullah ibn Muawiyah ibn Khudaij.
 #10533
 E: “What makes the blood flow, with the name of Allah mentioned over it, eat it; but not (what is killed with) a tooth or a claw. I shall tell you about that: the tooth is a bone, and the claw is the knives of the Abyssinians.” From Rafi ibn Khadij ~h.
 U: “جو چیز خون بہا دے اور اس پر اللہ کا نام لیا جائے تو اسے کھاؤ؛ دانت اور ناخن (سے ذبح کیا ہوا) نہیں۔ اور میں تمہیں اس کے بارے میں بتاؤں گا: دانت تو ہڈی ہے، اور ناخن حبشہ والوں کی چھریاں ہیں۔” رافع بن خدیج ~h سے روایت ہے۔

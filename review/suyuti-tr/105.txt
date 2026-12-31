@@ -255,7 +255,7 @@ U: “جب تم میں سے کوئی سوتا ہے تو شیطان اس کے س�
 #14456
 E: “An aqiqah is made for the boy, and his head is not touched with blood.” From Yazid ibn Abd al-Muzani.
 U: “لڑکے کی طرف سے عقیقہ کیا جائے، اور اس کے سر کو خون نہ لگایا جائے۔” یزید بن عبد مزنی سے روایت ہے۔
-N: The aqiqah is the animal slaughtered for a newborn child.
+N: Elsewhere Yazid narrates it from his father, Abd. The aqiqah is the animal slaughtered for a newborn child.
 #14457
 E: “One of you goes to a burning coal of fire and puts it in his hand!” From Ibn Abbas ~t.
 U: “تم میں سے ایک آگ کے انگارے کی طرف بڑھتا ہے اور اسے اپنے ہاتھ میں ڈال لیتا ہے!” ابن عباس ~t سے روایت ہے۔
@@ -271,7 +271,7 @@ N: The Prophet ﷺ said it to condemn the one who does this; it gives no leave t
 #14460
 E: “Shaytan goes to one of you and frightens him; then in the morning he goes and tells the people (of it).” From Abu Hurairah ~h.
 U: “شیطان تم میں سے کسی کے پاس جا کر اسے ڈراتا ہے؛ پھر وہ صبح کو جا کر لوگوں کو (اس کی) خبر دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
-N: A bad dream seems to be meant.
+N: In the fuller report a man had told a dream in which his head was cut off.
 #14461
 E: “One seeking refuge will seek refuge at the House, and an army will be sent against him. When they are in a desert plain of the land, they will be swallowed up by the earth.” It was said, “O Messenger of Allah ﷺ, what about the one who was unwilling?” He said, “He will be swallowed up with them, but he will be raised on the Day of Resurrection according to his intention.” From Umm Salamah ~e.
 U: “ایک پناہ لینے والا بیت اللہ میں پناہ لے گا، تو اس کی طرف ایک لشکر بھیجا جائے گا۔ جب وہ زمین کے ایک کھلے میدان میں ہوں گے تو انہیں زمین میں دھنسا دیا جائے گا۔” کہا گیا: “اے اللہ کے رسول ﷺ! اس کا کیا ہو گا جو مجبور تھا؟” فرمایا: “وہ بھی ان کے ساتھ دھنسا دیا جائے گا، لیکن قیامت کے دن اپنی نیت پر اٹھایا جائے گا۔” ام سلمہ ~e سے روایت ہے۔

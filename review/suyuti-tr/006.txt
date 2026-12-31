@@ -333,7 +333,7 @@ N: “Firm orders” is explained as rulers ordering people to far and hard camp
 #793
 E: “When you make a sale, say, ‘No cheating’; then in every article that you have bought you have the choice for three nights: if you are pleased, keep it, and if you are displeased, give it back to its owner.” From Muhammad ibn Yahya ibn Hammad, without naming a Companion (mursal).
 U: “جب تم سودا کرو تو کہو: کوئی دھوکا نہیں؛ پھر ہر سامان میں جو تم نے خریدا تمہیں تین راتوں تک اختیار ہے: اگر پسند ہو تو رکھ لو، اور اگر ناپسند ہو تو اسے اس کے مالک کو لوٹا دو۔” محمد بن یحییٰ بن حماد سے مرسل روایت ہے۔
-N: The name Hammad is as printed; the narrator is probably Muhammad ibn Yahya ibn Habban.
+N: The name Hammad is as printed; elsewhere the narrator is Muhammad ibn Yahya ibn Habban.
 #794
 E: “When Shaban is half over, do not fast until it is Ramadan.” From Abu Hurairah ~h.
 U: “جب شعبان آدھا ہو جائے تو روزہ نہ رکھو یہاں تک کہ رمضان ہو جائے۔” ابوہریرہ ~h سے روایت ہے۔

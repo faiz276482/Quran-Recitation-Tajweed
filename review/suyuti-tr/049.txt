@@ -56,7 +56,7 @@ N: “Here, and here” means that both sides hand over on the spot.
 #6436
 E: “The dinar is a treasure, the dirham is a treasure, and the qirat is a treasure.” From Abu Hurairah ~h.
 U: “دینار خزانہ ہے، درہم خزانہ ہے، اور قیراط خزانہ ہے۔” ابوہریرہ ~h سے روایت ہے۔
-N: A qirat is a small coin or weight, a part of a dinar. “Treasure” (kanz) is also the word for hoarded wealth.
+N: A qirat is a small coin or weight; in the fuller report it is explained as half a dirham. “Treasure” (kanz) is also the word for hoarded wealth.
 #6438
 E: “The one who remembers Allah alone is like (one who goes out to) single combat against the disbelievers from among the rows, alone.” From Ibn Abbas ~t.
 U: “تنہائی میں اللہ کا ذکر کرنے والا ایسا ہے جیسے صفوں کے درمیان سے اکیلے کافروں کے مقابلے کے لیے نکلنا۔” ابن عباس ~t سے روایت ہے۔
@@ -144,7 +144,7 @@ U: “مجھے نماز میں یاد آیا کہ ہمارے پاس کچھ کچ�
 #6462
 E: “The protection of the Muslims is one. If a wrongdoing one wrongs them, do not break it, for every betrayer has a banner by which he will be known on the Day of Resurrection.” From Aishah ~e.
 U: “مسلمانوں کی امان ایک ہے۔ پس اگر کوئی ظلم کرنے والی ان پر ظلم کرے تو اسے نہ توڑو، کیونکہ ہر عہد شکن کے لیے ایک جھنڈا ہو گا جس سے وہ قیامت کے دن پہچانا جائے گا۔” عائشہ ~e سے روایت ہے۔
-N: “Wrongs” is as printed (jarat); ajarat, “grants protection”, may be meant: if any one of them grants protection, do not break it.
+N: “Wrongs” is as printed (jarat); ajarat, “grants protection”, seems to be meant: if any one of them grants protection, do not break it.
 #6463
 E: “The sin of the scholar is one sin, and the sin of the ignorant is two sins.” From Ibn Abbas ~t.
 U: “عالم کا گناہ ایک گناہ ہے، اور جاہل کا گناہ دو گناہ ہیں۔” ابن عباس ~t سے روایت ہے۔

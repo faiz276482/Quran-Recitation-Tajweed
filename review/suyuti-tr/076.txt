@@ -323,7 +323,7 @@ U: “کوئی لوگ کسی مجلس میں جمع نہیں ہوتے، پھر �
 #10431
 E: “I find nothing for him from this campaign of his, in this world and the Hereafter, but the dinars that he named.” From Yala ibn Munyah ~h.
 U: “میں اس کے لیے اس کے اس غزوے میں، دنیا اور آخرت میں، اس کے ان دیناروں کے سوا کچھ نہیں پاتا جو اس نے مقرر کیے تھے۔” یعلیٰ بن منیہ ~h سے روایت ہے۔
-N: It seems to be about a man who went out only for a wage in dinars that he had named.
+N: In the fuller report it is about a man hired for the campaign for three dinars.
 #10432
 E: “I would not like that Uhud were turned into gold for me and a dinar of it stayed with me longer than three (nights), except a dinar that they have set aside for a debt.” From Abu Dharr ~h.
 U: “میں پسند نہیں کرتا کہ احد میرے لیے سونا بنا دیا جائے اور اس میں سے ایک دینار بھی میرے پاس تین (راتوں) سے زیادہ رہے، سوائے اس دینار کے جسے انہوں نے کسی قرض کے لیے رکھ چھوڑا ہو۔” ابو ذر ~h سے روایت ہے۔
