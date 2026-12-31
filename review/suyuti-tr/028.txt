@@ -273,8 +273,8 @@ E: “The angels do not come to the one in a state of major impurity nor to the 
 U: “فرشتے نہ جنبی کے پاس حاضر ہوتے ہیں اور نہ خلوق ملے ہوئے کے پاس، یہاں تک کہ وہ دونوں غسل کر لیں۔” ابن عباس ~t سے روایت ہے۔
 N: Khaluq is a perfume made with saffron.
 #3736
-E: “The angels do not come with good to the funeral of the disbeliever, nor to the one smeared with saffron, nor to the one in a state of major impurity.” From Ammar ibn Yasir ~t.
-U: “فرشتے نہ کافر کے جنازے پر بھلائی کے ساتھ حاضر ہوتے ہیں، نہ زعفران ملے ہوئے کے پاس، اور نہ جنبی کے پاس۔” عمار بن یاسر ~t سے روایت ہے۔
+E: “The angels do not come with good to the funeral of the disbeliever, nor to the one smeared with saffron, nor to the one in a state of major impurity.” From Ammar ibn Yasir ~h.
+U: “فرشتے نہ کافر کے جنازے پر بھلائی کے ساتھ حاضر ہوتے ہیں، نہ زعفران ملے ہوئے کے پاس، اور نہ جنبی کے پاس۔” عمار بن یاسر ~h سے روایت ہے۔
 #3737
 E: “The angels do not enter a house in which there are statues or an image.” From Abu Said ~h.
 U: “فرشتے اس گھر میں داخل نہیں ہوتے جس میں مورتیاں یا تصویر ہو۔” ابو سعید ~h سے روایت ہے۔

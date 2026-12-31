@@ -1,6 +1,6 @@
 # al-Jāmiʿ aṣ-Ṣaghīr: second reading
 
-**Read a second time, every entry beside the Arabic:** 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 020, 019, 021, 022, 023, 024, 025, 026, 027, 028, 029.
+**Read a second time, every entry beside the Arabic:** 001, 002, 003, 004, 005, 006, 007, 008, 009, 010, 011, 012, 013, 014, 015, 016, 017, 018, 020, 019, 021, 022, 023, 024, 025, 026, 027, 028, 029, 030.
 
 **All batches:** the Quran references in the notes were first written from memory. Checked by program: surah name, number and length agree everywhere. Whether the verse fits is checked with each batch.
 
