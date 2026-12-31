@@ -369,7 +369,7 @@ U: “فرض (نماز) مسجد میں ہے اور نفل گھر میں۔” ع
 #8281
 E: “Silver for silver, gold for gold, barley for barley and wheat for wheat, like for like.” From Abu Hurairah ~h.
 U: “چاندی چاندی کے بدلے، سونا سونے کے بدلے، جو جو کے بدلے اور گندم گندم کے بدلے، برابر برابر۔” ابوہریرہ ~h سے روایت ہے۔
-N: It is about exchanging a thing for its own kind: more on one side is riba.
+N: It is about exchanging a thing for its own kind: more on one side is usury.
 #8282
 E: “Merit is in that you keep ties with the one who cuts you off, give to the one who withheld from you, and pardon the one who wronged you.” From Ata, without naming a Companion (mursal).
 U: “فضیلت اس میں ہے کہ تم اس سے جوڑو جو تم سے توڑے، اسے دو جو تمہیں محروم رکھے، اور اسے معاف کرو جو تم پر ظلم کرے۔” عطاء سے مرسل روایت ہے۔

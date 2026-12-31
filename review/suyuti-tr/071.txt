@@ -329,13 +329,13 @@ E: “Perhaps it will be lightened for the two of them as long as the two do not
 U: “شاید ان دونوں سے (عذاب) ہلکا کیا جائے جب تک یہ دونوں خشک نہ ہوں۔” ابن عباس ~t سے روایت ہے۔
 N: The text does not say who the first two are, nor what the two things are that dry up.
 #9716
-E: “Allah has cursed the one who consumes riba, the one who gives it, the one who writes it down, and the one who withholds the sadaqah (zakah).” From Ali ~h.
+E: “Allah has cursed the one who consumes usury, the one who gives it, the one who writes it down, and the one who withholds the sadaqah (zakah).” From Ali ~h.
 U: “اللہ نے سود کھانے والے، سود کھلانے والے، اسے لکھنے والے اور صدقہ (زکوٰۃ) روکنے والے پر لعنت کی ہے۔” علی ~h سے روایت ہے۔
 #9717
-E: “Allah has cursed the one who consumes riba, the one who gives it, the one who is a witness to it, and the one who writes it down.” From Ibn Masud ~h.
+E: “Allah has cursed the one who consumes usury, the one who gives it, the one who is a witness to it, and the one who writes it down.” From Ibn Masud ~h.
 U: “اللہ نے سود کھانے والے، سود کھلانے والے، اس کے گواہ اور اسے لکھنے والے پر لعنت کی ہے۔” ابن مسعود ~h سے روایت ہے۔
 #9718
-E: “Allah has cursed the one who consumes riba, the one who gives it, its two witnesses and the one who writes it down. They are all the same in it.” From Jabir ~h.
+E: “Allah has cursed the one who consumes usury, the one who gives it, its two witnesses and the one who writes it down. They are all the same in it.” From Jabir ~h.
 U: “اللہ نے سود کھانے والے، سود کھلانے والے، اس کے دونوں گواہوں اور اسے لکھنے والے پر لعنت کی ہے۔ وہ سب اس میں برابر ہیں۔” جابر ~h سے روایت ہے۔
 #9719
 E: “Allah has cursed wine, the one who drinks it, the one who pours it, the one who sells it, the one who buys it, the one who presses it, the one who has it pressed, the one who carries it, the one to whom it is carried, and the one who consumes its price.” From Ibn Umar ~t.
@@ -351,7 +351,7 @@ U: “اللہ نے فیصلے میں رشوت دینے والے اور رشوت
 E: “Allah has cursed the one who gives a bribe, the one who takes a bribe, and the go-between who walks between the two.” From Thawban ~h.
 U: “اللہ نے رشوت دینے والے، رشوت لینے والے، اور اس دلال پر لعنت کی ہے جو ان دونوں کے درمیان چلتا ہے۔” ثوبان ~h سے روایت ہے۔
 #9723
-E: “Allah has cursed riba, the one who consumes it, the one who gives it, the one who writes it down and the one who is a witness to it, while they know; the woman who joins (false) hair and the one who asks for it to be joined; the woman who tattoos and the one who asks to be tattooed; and the woman who plucks (facial hair) and the one who asks for it to be plucked.” From Ibn Masud ~h.
+E: “Allah has cursed usury, the one who consumes it, the one who gives it, the one who writes it down and the one who is a witness to it, while they know; the woman who joins (false) hair and the one who asks for it to be joined; the woman who tattoos and the one who asks to be tattooed; and the woman who plucks (facial hair) and the one who asks for it to be plucked.” From Ibn Masud ~h.
 U: “اللہ نے سود پر، اسے کھانے والے، کھلانے والے، لکھنے والے اور اس کے گواہ پر لعنت کی ہے جب کہ وہ جانتے ہوں؛ اور (دوسرے) بال جوڑنے والی اور جڑوانے والی پر؛ گودنے والی اور گدوانے والی پر؛ اور (چہرے کے) بال نوچنے والی اور نچوانے والی پر۔” ابن مسعود ~h سے روایت ہے۔
 #9724
 E: “Allah has cursed the man who dresses in the way a woman dresses, and the woman who dresses in the way a man dresses.” From Abu Hurairah ~h.
@@ -499,11 +499,11 @@ U: “مجھ پر دس آیتیں نازل کی گئی ہیں، جس نے انہ
 N: The opening verses of Surah al-Muminun (23) are meant.
 #9766
 E: “A verse has been sent down to me that is dearer to me than the whole world: ‘We have opened for you’, up to His word ‘great’.” From Anas ~h.
-U: “مجھ پر ایک آیت نازل کی گئی ہے جو مجھے ساری دنیا سے زیادہ پسند ہے: ‘بے شک ہم نے آپ کو فتح دی’، اس کے فرمان ‘عظیم’ تک۔” انس ~h سے روایت ہے۔
+U: “مجھ پر ایک آیت نازل کی گئی ہے جو مجھے ساری دنیا سے زیادہ پسند ہے: ‘بے شک ہم نے تمہیں فتح دی’، اس کے فرمان ‘عظیم’ تک۔” انس ~h سے روایت ہے۔
 N: The opening of Surah al-Fath (48) is meant.
 #9767
 E: “A surah has been sent down to me tonight that is dearer to me than (all) that the sun has risen on: ‘We have opened for you a clear opening (victory).’” From Umar ~h.
-U: “آج رات مجھ پر ایک سورت نازل کی گئی ہے جو مجھے ان سب چیزوں سے زیادہ پسند ہے جن پر سورج نکلا: ‘بے شک ہم نے آپ کو کھلی فتح دی’۔” عمر ~h سے روایت ہے۔
+U: “آج رات مجھ پر ایک سورت نازل کی گئی ہے جو مجھے ان سب چیزوں سے زیادہ پسند ہے جن پر سورج نکلا: ‘بے شک ہم نے تمہیں کھلی فتح دی’۔” عمر ~h سے روایت ہے۔
 N: Surah al-Fath (48) is meant.
 #9768
 E: “Abu Musa has been given one of the flutes of the family of Dawud, peace be upon him.” From Anas ~h.

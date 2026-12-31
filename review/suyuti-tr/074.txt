@@ -329,7 +329,7 @@ E: “Were it not that I would make it hard for my ummah, I would have made the 
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو ان پر ہر نماز کے وقت مسواک فرض کر دیتا جیسے میں نے ان پر وضو فرض کیا۔” عباس بن عبدالمطلب ~h سے روایت ہے۔
 #10127
 E: “Were it not that I would make it hard for my ummah, I would have made the siwak obligatory for them with wudu, and I would have delayed the last Isha to the middle of the night.” From Abu Hurairah ~h.
-U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو ان پر وضو کے ساتھ مسواک فرض کر دیتا، اور عشاء کی آخری نماز کو آدھی رات تک مؤخر کرتا۔” ابوہریرہ ~h سے روایت ہے۔
+U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو ان پر وضو کے ساتھ مسواک فرض کر دیتا، اور آخری عشاء (کی نماز) کو آدھی رات تک مؤخر کرتا۔” ابوہریرہ ~h سے روایت ہے۔
 #10128
 E: “Were it not that messengers are not killed, I would have struck off the necks of you both.” From Nuaim ibn Masud al-Ashjai ~h.
 U: “اگر یہ نہ ہوتا کہ قاصدوں کو قتل نہیں کیا جاتا تو میں تم دونوں کی گردنیں مار دیتا۔” نعیم بن مسعود اشجعی ~h سے روایت ہے۔
@@ -412,7 +412,7 @@ U: “قیامت کے دن انصاف کرنے والے قاضی پر ضرور �
 E: “There will surely come upon the people a time when a person will not care by what he took the wealth, whether from lawful or from unlawful.” From Abu Hurairah ~h.
 U: “لوگوں پر ضرور ایک ایسا زمانہ آئے گا کہ آدمی پروا نہیں کرے گا کہ اس نے مال کس ذریعے سے لیا، حلال سے یا حرام سے۔” ابوہریرہ ~h سے روایت ہے۔
 #10150
-E: “There will surely come upon the people a time when none of them will be left who has not consumed riba; and if he does not consume it, some of its dust will reach him.” From Abu Hurairah ~h.
+E: “There will surely come upon the people a time when none of them will be left who has not consumed usury; and if he does not consume it, some of its dust will reach him.” From Abu Hurairah ~h.
 U: “لوگوں پر ضرور ایک ایسا زمانہ آئے گا کہ ان میں سے کوئی باقی نہیں رہے گا مگر اس نے سود کھایا ہو گا؛ اور اگر اس نے نہ کھایا تو اس کا کچھ غبار اسے پہنچے گا۔” ابوہریرہ ~h سے روایت ہے۔
 #10151
 E: “There will surely come upon the people a time in which a man will go round with sadaqah of gold and then find no one to take it from him; and one man will be seen followed by forty women who take shelter with him, because of the fewness of men and the great number of women.” From Abu Musa ~h.

@@ -9,7 +9,7 @@ U: “میرے پاس براق لایا گیا۔ وہ ایک سفید لمبا �
 E: “The keys of the world were brought to me on a piebald horse; Jibril, peace be upon him, brought them to me, and on it was a covering of fine silk.” From Jabir ~h.
 U: “دنیا کی کنجیاں ایک چتکبرے گھوڑے پر میرے پاس لائی گئیں؛ جبریل علیہ السلام انہیں میرے پاس لائے، اس پر باریک ریشم کی ایک چادر تھی۔” جابر ~h سے روایت ہے۔
 #258
-E: “On the night I was taken on the Night Journey I came to people whose bellies were like houses, with snakes in them that could be seen from outside their bellies. I said, ‘Who are these, O Jibril?’ He said, ‘These are the consumers of riba.’” From Abu Hurairah ~h.
+E: “On the night I was taken on the Night Journey I came to people whose bellies were like houses, with snakes in them that could be seen from outside their bellies. I said, ‘Who are these, O Jibril?’ He said, ‘These are the consumers of usury.’” From Abu Hurairah ~h.
 U: “جس رات مجھے سیر کرائی گئی میں ایسے لوگوں کے پاس آیا جن کے پیٹ گھروں جیسے تھے، ان میں سانپ تھے جو ان کے پیٹوں کے باہر سے دکھائی دیتے تھے۔ میں نے کہا: اے جبریل! یہ کون ہیں؟ انہوں نے کہا: یہ سود کھانے والے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
 #259
 E: “On the night I was taken on the Night Journey I came to people whose lips were being cut with scissors of fire; whenever they were cut they became whole again. I said, ‘O Jibril, who are these?’ He said, ‘The preachers of your ummah who say what they do not do, and recite the Book of Allah and do not act by it.’” From Anas ~h.
@@ -86,10 +86,10 @@ U: “تکبر سے بچو، کیونکہ بندہ تکبر کرتا رہتا ہ
 E: “Avoid wine, for it is the key to every evil.” From Ibn Abbas ~t.
 U: “شراب سے بچو، کیونکہ وہ ہر برائی کی کنجی ہے۔” ابن عباس ~t سے روایت ہے۔
 #283
-E: “Avoid the seven that destroy: associating others with Allah, sorcery, killing the soul that Allah has made forbidden except by right, consuming riba, consuming the wealth of the orphan, turning away on the day of battle, and accusing chaste, believing, unsuspecting women.” From Abu Hurairah ~h.
+E: “Avoid the seven that destroy: associating others with Allah, sorcery, killing the soul that Allah has made forbidden except by right, consuming usury, consuming the wealth of the orphan, turning away on the day of battle, and accusing chaste, believing, unsuspecting women.” From Abu Hurairah ~h.
 U: “سات ہلاک کرنے والی چیزوں سے بچو: اللہ کے ساتھ شرک، جادو، اس جان کا قتل جسے اللہ نے حرام کیا سوائے حق کے، سود کھانا، یتیم کا مال کھانا، لڑائی کے دن پیٹھ پھیرنا، اور پاک دامن، مومن، بے خبر عورتوں پر تہمت لگانا۔” ابوہریرہ ~h سے روایت ہے۔
 #284
-E: “Avoid the seven major sins: associating others with Allah, killing a soul, fleeing from battle, consuming the wealth of the orphan, consuming riba, accusing a chaste woman, and going back to live as a desert Arab after the emigration.” From Sahl ibn Abi Hathmah ~h.
+E: “Avoid the seven major sins: associating others with Allah, killing a soul, fleeing from battle, consuming the wealth of the orphan, consuming usury, accusing a chaste woman, and going back to live as a desert Arab after the emigration.” From Sahl ibn Abi Hathmah ~h.
 U: “سات بڑے گناہوں سے بچو: اللہ کے ساتھ شرک، کسی جان کا قتل، لڑائی سے بھاگنا، یتیم کا مال کھانا، سود کھانا، پاک دامن عورت پر تہمت لگانا، اور ہجرت کے بعد دوبارہ اعرابی بن جانا۔” سہل بن ابی حثمہ ~h سے روایت ہے۔
 #285
 E: “Avoid the major sins, aim for what is right, and be of good cheer.” From Qatadah.

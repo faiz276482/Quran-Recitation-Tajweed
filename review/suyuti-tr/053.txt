@@ -40,7 +40,7 @@ U: “حاکم زمین میں اللہ کا سایہ ہے، کمزور اس ک�
 E: “The ruler is the shade of Allah on the earth; every wronged one of His servants takes refuge with him. If he is just, the reward is his, and thanks are due from the people under him. If he is unjust, or unfair, or does wrong, the burden is on him, and patience is due from the people under him. When the rulers are unjust, the sky is without rain; when the zakah is withheld, the livestock perish; when zina appears, poverty and want appear; and when the covenant of protection is broken, the disbelievers are given the upper hand.” From Ibn Umar ~t.
 U: “حاکم زمین میں اللہ کا سایہ ہے، اس کے بندوں میں سے ہر مظلوم اس کی پناہ لیتا ہے۔ پس اگر وہ عدل کرے تو اس کے لیے اجر ہے اور رعایا پر شکر ہے۔ اور اگر وہ ظلم کرے یا ناانصافی کرے یا زیادتی کرے تو اس پر بوجھ ہے اور رعایا پر صبر ہے۔ جب حاکم ظلم کرتے ہیں تو آسمان سے بارش رک جاتی ہے؛ جب زکوٰۃ روکی جاتی ہے تو مویشی ہلاک ہو جاتے ہیں؛ جب زنا ظاہر ہوتا ہے تو فقر اور محتاجی ظاہر ہوتی ہے؛ اور جب (امان کا) عہد توڑا جاتا ہے تو کافروں کو غلبہ دے دیا جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
 #7020
-E: “Paying in advance for the young of the unborn young is riba.” From Ibn Abbas ~t.
+E: “Paying in advance for the young of the unborn young is usury.” From Ibn Abbas ~t.
 U: “حمل کے حمل کے لیے پیشگی قیمت دینا سود ہے۔” ابن عباس ~t سے روایت ہے۔
 N: It is about buying the young that an animal, itself not yet born, will one day bear.
 #7021
