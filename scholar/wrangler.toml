@@ -1,6 +1,6 @@
 name = "scholar-review"
 main = "src/worker.js"
-compatibility_date = "2026-11-01"
+compatibility_date = "2026-05-01"
 workers_dev = true
 preview_urls = false      # no extra public addresses: they would use the live database
 

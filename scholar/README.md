@@ -1,0 +1,53 @@
+# Questions for a scholar: the page
+
+A small web page where invited scholars check the app's AI translations, one book at a time. For every hadith they mark
+**Correct**, **Needs improvement** or **Wrong** and may write a comment. The same questions, with the same numbers, stand in
+`review/scholar-pdf/questions-for-a-scholar.pdf`.
+
+- Each scholar has a personal link, made by the owner on `/owner`. No account, no password.
+- Answers are saved at once and are still there after a refresh or on another phone (same link). Without internet they wait in the browser and are sent later.
+- Answers are shared: a question someone has answered is closed for the others and shows the mark and the name. They can open it, read it and add their own view. Nobody can change another scholar's answer.
+- Without a valid link the questions can be read, but nothing can be marked and no answers are shown.
+
+It is separate from the app and from `server/` (jamāʿat times): its own Cloudflare Worker, `scholar-review`, with its own D1 database. It is not part of `site/`.
+
+## What is stored
+
+| Stored | Why |
+|---|---|
+| The name the owner typed, whether the scholar allows the app to name them | shown to the other scholars; the app names a scholar only with their consent |
+| Each answer: question, mark, comment, time | the review itself |
+| Counters of one day: changes per scholar, wrong owner passwords per network (scrambled) | against misuse |
+
+No contact details, no location, no request logs. The links are worked out from `SECRET` and are not stored.
+Whoever has a link can answer in that name: if one gets out, press **New link** on `/owner`, and the old one stops working.
+
+## First setup
+
+From this folder, signed in to the owner's Cloudflare account:
+
+```sh
+npm install
+npx wrangler d1 create scholar-review          # put the database_id it prints into wrangler.toml
+npx wrangler d1 execute scholar-review --remote --file schema.sql
+npx wrangler deploy
+npx wrangler secret put SECRET                 # a long random text; changing it later ends every link
+npx wrangler secret put ADMIN_KEY              # the owner's password for /owner, at least 12 characters
+```
+
+The two secrets never go into the repository or a chat. Later changes: `npx wrangler deploy`.
+
+## The questions
+
+`public/data/*.json` is written by the same script as the PDF (from the repository's main folder):
+
+```sh
+python3 review/scholar-pdf/make_pdf.py <hadith-api folder> --page scholar/public/data
+```
+
+**Do not run it again once a scholar has answered:** answers belong to question numbers, and the numbers could move.
+
+## Tests
+
+`npm test` attacks the real service with a fresh local database. `python3 test/page.py` (Playwright) plays two scholars and the owner on a phone-sized screen.
+Neither touches the live service. **Never put test data in the live database.**

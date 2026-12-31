@@ -1,0 +1,53 @@
+"""The scholars' page with the real service and a fresh local database: python3 scholar/test/page.py   (needs Playwright; SHOTS=<folder> keeps pictures)"""
+import json,os,signal,subprocess,sys,tempfile,time,urllib.request
+from playwright.sync_api import sync_playwright
+D=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..");PORT=8794;U=f"http://127.0.0.1:{PORT}";ST=tempfile.mkdtemp(prefix="scholar-");SH=os.environ.get("SHOTS");P=F=0
+def ok(c,m):
+    global P,F
+    P+=bool(c);F+=not c;print("PASS" if c else "FAIL",m,flush=True)
+env={k:v for k,v in os.environ.items() if not k.lower().endswith("_proxy")}|{"CI":"1","WRANGLER_SEND_METRICS":"false"}
+subprocess.run(["npx","wrangler","d1","execute","scholar-review","--local","--persist-to",ST,"--file","schema.sql","-y"],cwd=D,env=env,check=True,capture_output=True)
+W=subprocess.Popen(["npx","wrangler","dev","--local","--persist-to",ST,"--port",str(PORT),"--ip","127.0.0.1","--var","SECRET:test-secret-long-enough","--var","ADMIN_KEY:owner-password-1"],cwd=D,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+def own(**o): return json.load(urllib.request.urlopen(urllib.request.Request(U+"/api/owner",data=json.dumps({"key":"owner-password-1",**o}).encode(),method="POST")))
+try:
+    for _ in range(80):
+        try: urllib.request.urlopen(U+"/owner");break
+        except Exception: time.sleep(.5)
+    errs=[]
+    with sync_playwright() as p:
+        b=p.chromium.launch()
+        def ctx(w=390):
+            x=b.new_context(viewport={"width":w,"height":844});g=x.new_page();g.on("pageerror",lambda e:errs.append(str(e)));g.on("console",lambda m:m.type=="error" and "ERR_INTERNET" not in m.text and "Failed to load" not in m.text and errs.append(m.text));return x,g
+        def shot(g,n): SH and g.screenshot(path=f"{SH}/{n}.png")
+        # the owner makes two links
+        x,g=ctx();g.goto(U+"/owner");g.fill("#k","owner-password-1");g.click("button");g.wait_for_selector("#nm")
+        for n in ("Shaykh A","Shaykh B"): g.fill("#nm",n);g.click("#n button");g.locator("#app",has_text=n).wait_for()
+        shot(g,"owner");L=own(do="home")["L"];ok([l["name"] for l in L]==["Shaykh A","Shaykh B"],"owner page: two links made");x.close()
+        xa,a=ctx();a.goto(U+"/#k="+L[0]["k"]);a.wait_for_selector(".books li");ok(a.locator(".books li").count()==9 and "Shaykh A" in a.inner_text("#page") and "0 of 549" in a.inner_text("#page"),"A opens the link: nine books, nothing answered")
+        ok(L[0]["k"] not in a.url,"the key is not left in the address");shot(a,"home")
+        a.click("a[href='#adab']");a.wait_for_selector("#q-C1[open]");ok(a.locator("#q-C1 .marks button").count()==3,"al-Adab: C1 is open, with three marks");shot(a,"book")
+        a.click("#q-C1 [data-m=fix]");a.fill("[id='c-C1']","Better: Ibn ʿAmr");a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(a.locator("#q-C1").get_attribute("open") is not None,"what one is writing in stays open")
+        a.click("#q-C2 [data-m=ok]");a.wait_for_timeout(1500);a.reload();a.wait_for_selector("#q-C1");a.click("#q-C1 summary");ok(a.input_value("[id='c-C1']")=="Better: Ibn ʿAmr" and a.get_attribute("#q-C1 [data-m=fix]","aria-pressed")=="true","after a refresh the mark and the comment are there")
+        xb,g=ctx();g.goto(U+"/#k="+L[1]["k"]);g.wait_for_selector(".books li");ok("2 of 105" in g.inner_text("a[href='#adab']"),"B sees on the first screen that two are answered")
+        g.click("a[href='#adab']");g.wait_for_selector("#q-C3[open]");ok(g.locator("#q-C1").get_attribute("open") is None and "Shaykh A" in g.inner_text("#q-C1 summary") and "Needs improvement" in g.inner_text("#q-C1 summary"),"B: C1 is closed, answered by Shaykh A");shot(g,"other")
+        g.click("#q-C1 summary");ok("Better: Ibn ʿAmr" in g.inner_text("#q-C1 .said"),"B opens it and reads A's comment");g.click("#q-C1 [data-m=ok]");g.fill("[id='c-C1']","<img src=x onerror=alert(1)>");g.wait_for_timeout(1600);shot(g,"both")
+        g.select_option("#filter","split");g.wait_for_timeout(300);ok(g.locator("details.q").count()==1 and g.locator("#q-C1").count()==1,"filter “Scholars differ”: C1 only");g.select_option("#filter","all")
+        a.evaluate("window.dispatchEvent(new Event('online'))");a.wait_for_selector("#q-C1 .said");ok("<img" in a.inner_text("#q-C1 .said") and a.locator("#q-C1 .said img").count()==0 and a.input_value("[id='c-C1']")=="Better: Ibn ʿAmr","A gets B's answer while the page is open; text stays text, A's own field untouched")
+        # no internet
+        xa.set_offline(True);a.click("#q-C3 [data-m=wrong]");a.locator("#state",has_text="No connection").wait_for(timeout=30000);ok("1 answer waits" in a.inner_text("#state"),"without internet: says that one answer waits on the phone")
+        xa.set_offline(False);a.reload();a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(any(r["q"]=="C3" and r["m"]=="wrong" for r in own(do="all")["L"]),"internet back: it is sent")
+        a.fill("#find","40");a.wait_for_timeout(500);ok(a.locator("details.q").count()==1 and "40" in a.inner_text("details.q summary"),"search by hadith number");a.fill("#find","");a.wait_for_timeout(500)
+        a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_timeout(400);t=a.evaluate("document.querySelector('#q-C4').getBoundingClientRect().top");ok(40<t<160,f"Next: goes to the first question nobody answered ({t:.0f})")
+        # several hadith in one question, and the ones with the same question
+        a.goto(U+"/#mundhiri");a.wait_for_selector("#q-A2");ok(a.locator("#q-A2 .marks").count()==4,"A2 shows four hadith, each with its marks");a.click("#q-A2 [data-m=ok] >> nth=0");a.wait_for_timeout(300);ok(a.locator("#q-A2 summary").first.inner_text().count("Begun")==1,"one of four marked: begun, not answered")
+        a.locator("#q-A2 details.more > summary").first.click();a.locator("#q-A2 details.more details.more > summary").first.click();a.locator("#q-A2 details.more details.more .marks").first.wait_for(timeout=5000);ok(a.locator("#q-A2 details.more details.more .ar").count()==1,"the other hadith of the question can be opened too");shot(a,"topic")
+        a.goto(U+"/#suyuti");a.fill("#find","E206");a.wait_for_selector("#q-E206");a.wait_for_timeout(300);ok("368 more" in a.inner_text("#q-E206"),"E206: 368 hadith to look at");a.fill("#find","");a.wait_for_timeout(500)
+        for _ in range(60): a.evaluate("scrollTo(0,document.body.scrollHeight)");a.wait_for_timeout(60)
+        ok(a.locator("details.q").count()==206,"a long book: all 206 come while scrolling")
+        for w in (360,390,1200):
+            a.set_viewport_size({"width":w,"height":844});ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.marks button')].every(b=>b.scrollWidth<=b.clientWidth)"),f"nothing is wider than the screen or its button ({w})")
+        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state"),"without a link: says so");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
+        b.close()
+    ok(not errs,f"no page errors {errs[:3]}")
+finally: os.killpg(W.pid,signal.SIGTERM)
+print(f"pass {P} fail {F}");sys.exit(1 if F else 0)

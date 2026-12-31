@@ -106,7 +106,7 @@ function card(q) {
   const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, (q.te ? "" : "Hadith ") + sum), chip));
   const fill = () => { if (d.children.length > 1) return;
     d.append(el("div.body", {}, el("div.two", {}, el("p", {}, el("b", {}, q.en)), ur(q.ur)), many && shown.length ? el("p.dim", {}, "Mark each hadith, and answer the question at the end.") : "",
-      ...shown.map(h => hadith(q, h, many)), many && shown.length ? el("h3", {}, "Your answer to " + q.i) : "", answerBox(q.i, !many || !shown.length === false && !q.te && shown.length > 0),
+      ...shown.map(h => hadith(q, h, many)), many && shown.length ? el("h3", {}, "Your answer to " + q.i) : "", answerBox(q.i, !many),
       more.length ? later(`${more.length} more hadith with the same question`, () => more.map(h => later(DATA.name + " " + h.n, () => [hadith(q, h, true)]))) : "")) };
   d.addEventListener("toggle", () => { if (d.open) fill() });
   if (!done(s)) { fill(); d.open = true }   /* answered ones, by anybody, start closed */
