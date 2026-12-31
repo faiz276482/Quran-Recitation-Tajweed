@@ -55,7 +55,7 @@ E: “A man’s look at his brother with longing is better than a year’s seclu
 U: “آدمی کا اپنے بھائی کو شوق سے دیکھنا میری اس مسجد میں ایک سال کے اعتکاف سے بہتر ہے۔” ابن عمرو ~t سے روایت ہے۔
 N: See the grading.
 #12666
-E: “A pair of sandals in which I strive (in jihad) is better than that I free a child of unlawful intercourse.” From Maimunah bint Sad ~e.
+E: “A pair of sandals in which I strive (in jihad) is better than that I free a child of zina.” From Maimunah bint Sad ~e.
 U: “جوتوں کا جوڑا جس میں میں جہاد کروں اس سے بہتر ہے کہ میں زنا کی اولاد کو آزاد کروں۔” میمونہ بنت سعد ~e سے روایت ہے۔
 N: It compares two deeds; it is not to be used to blame a child for what the parents did. The Quran says that no soul bears the burden of another (al-Anam 6:164). See the grading.
 #12667
@@ -78,11 +78,11 @@ E: “What a good man Abu Bakr is! What a good man Umar is! What a good man Abu 
 U: “ابوبکر کیا اچھے آدمی ہیں! عمر کیا اچھے آدمی ہیں! ابو عبیدہ بن جراح کیا اچھے آدمی ہیں! اسید بن حضیر کیا اچھے آدمی ہیں! ثابت بن قیس بن شماس کیا اچھے آدمی ہیں! معاذ بن جبل کیا اچھے آدمی ہیں! معاذ بن عمرو بن جموح کیا اچھے آدمی ہیں! سہیل بن بیضاء کیا اچھے آدمی ہیں!” ابوہریرہ ~h سے روایت ہے۔
 #12673
 E: “What a good man Khudhaim al-Asadi is, were it not for the length of his hair and the hanging down of his waist-cloth!” From Sahl ibn al-Hanzaliyyah ~h.
-U: “خذیم اسدی کیا اچھا آدمی ہے، اگر اس کے بالوں کی لمبائی اور اس کے تہبند کا لٹکنا نہ ہوتا!” سہل بن حنظلیہ ~h سے روایت ہے۔
+U: “خذیم اسدی کیا اچھے آدمی ہیں، اگر ان کے بالوں کی لمبائی اور ان کے تہبند کا لٹکنا نہ ہوتا!” سہل بن حنظلیہ ~h سے روایت ہے۔
 N: The name is printed Khudhaim; Khuraim, which differs by the dots and one letter, may be meant.
 #12674
 E: “What a good man Abdullah is, if only he prayed in the night!” From Hafsah ~e.
-U: “عبداللہ کیا اچھا آدمی ہے، کاش وہ رات کو نماز پڑھتا!” حفصہ ~e سے روایت ہے۔
+U: “عبداللہ کیا اچھے آدمی ہیں، کاش وہ رات کو نماز پڑھتے!” حفصہ ~e سے روایت ہے۔
 N: The text does not say which Abdullah; Hafsah’s brother, Abdullah ibn Umar, seems to be meant.
 #12675
 E: “What a good meal before the fast (suhur) dates are!” From Jabir ~h.
@@ -119,7 +119,7 @@ E: “What a good weapon of the believer patience and supplication are!” From 
 U: “صبر اور دعا مومن کا کیا اچھا ہتھیار ہیں!” ابن عباس ~t سے روایت ہے۔
 #12685
 E: “What a good servant of Allah Khalid ibn al-Walid is, a sword of the swords of Allah!” From Abu Hurairah ~h.
-U: “خالد بن ولید اللہ کا کیا اچھا بندہ ہے، اللہ کی تلواروں میں سے ایک تلوار!” ابوہریرہ ~h سے روایت ہے۔
+U: “خالد بن ولید اللہ کے کیا اچھے بندے ہیں، اللہ کی تلواروں میں سے ایک تلوار!” ابوہریرہ ~h سے روایت ہے۔
 #12686
 E: “How good it is for the slave that he dies having worshipped his Lord well and been sincere to his master! How good it is for him!” From Abu Hurairah ~h.
 U: “غلام کے لیے کیا ہی اچھا ہے کہ وہ اس حال میں فوت ہو کہ اپنے رب کی اچھی عبادت کرتا ہو اور اپنے آقا کا خیر خواہ ہو! اس کے لیے کیا ہی اچھا ہے!” ابوہریرہ ~h سے روایت ہے۔

@@ -325,7 +325,7 @@ U: “اللہ اس آدمی کی طرف نہیں دیکھتا جس نے اپن�
 E: “Allah does not look at one who drags his garment in vanity.” From Ibn Umar ~t.
 U: “اللہ اس کی طرف نہیں دیکھتا جو تکبر سے اپنا کپڑا گھسیٹے۔” ابن عمر ~t سے روایت ہے۔
 #14090
-E: “On the Day of Resurrection Allah does not look at one who drags his waist cloth in arrogance.” From Abu Hurairah ~h.
+E: “On the Day of Resurrection Allah does not look at one who drags his waist-cloth in arrogance.” From Abu Hurairah ~h.
 U: “اللہ قیامت کے دن اس کی طرف نہیں دیکھے گا جو اترا کر اپنا تہبند گھسیٹے۔” ابوہریرہ ~h سے روایت ہے۔
 #14091
 E: “Let no one depart until the last thing he does is the tawaf of the House.” From Ibn Abbas ~t and from Ibn Umar ~t.

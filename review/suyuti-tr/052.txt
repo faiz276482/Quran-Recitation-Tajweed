@@ -501,7 +501,7 @@ E: “The secret is better than the public, and the public is better for one who
 U: “پوشیدہ (عمل) علانیہ سے افضل ہے، اور علانیہ اس کے لیے افضل ہے جو چاہتا ہو کہ اس کی پیروی کی جائے۔” ابن عمر ~t سے روایت ہے۔
 N: It is about good deeds done as an example to others, not for show.
 #7004
-E: “Trousers are for one who does not find a waist cloth, and leather socks are for one who does not find sandals.” From Ibn Abbas ~t.
+E: “Trousers are for one who does not find a waist-cloth, and leather socks are for one who does not find sandals.” From Ibn Abbas ~t.
 U: “پاجامہ اس کے لیے ہے جسے تہبند نہ ملے، اور موزہ اس کے لیے ہے جسے جوتے نہ ملیں۔” ابن عباس ~t سے روایت ہے۔
 N: It seems to be about the clothing of a pilgrim in ihram.
 #7005
