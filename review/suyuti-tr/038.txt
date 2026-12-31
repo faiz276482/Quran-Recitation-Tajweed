@@ -102,7 +102,7 @@ N: The text does not name them; garlic and onion seem to be meant. “Kill with 
 #4888
 E: “The days of al-Tashriq are days of eating, drinking and remembering Allah.” From Nubaishah ~h.
 U: “ایام تشریق کھانے، پینے اور اللہ کے ذکر کے دن ہیں۔” نبیشہ ~h سے روایت ہے۔
-N: The days of al-Tashriq are the 11th, 12th and 13th of Dhul-Hijjah.
+N: The days of al-Tashriq are the 11th, 12th and 13th of Dhu al-Hijjah.
 #4889
 E: “The days of Mina are days of eating and drinking.” From Abu Hurairah ~h.
 U: “منیٰ کے دن کھانے اور پینے کے دن ہیں۔” ابوہریرہ ~h سے روایت ہے۔

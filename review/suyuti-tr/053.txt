@@ -344,7 +344,7 @@ U: “ماہ رمضان آسمان اور زمین کے درمیان لٹکا ہ
 E: “The month of Ramadan wipes out what is before it until the coming month of Ramadan.” From Abu Hurairah ~h.
 U: “ماہ رمضان اپنے آگے کے (گناہ) آنے والے ماہ رمضان تک مٹا دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #7111
-E: “Two months do not fall short, the two months of festival: Ramadan and Dhul-Hijjah.” From Abu Bakrah ~h.
+E: “Two months do not fall short, the two months of festival: Ramadan and Dhu al-Hijjah.” From Abu Bakrah ~h.
 U: “دو مہینے کم نہیں ہوتے، عید کے دو مہینے: رمضان اور ذوالحجہ۔” ابو بکرہ ~h سے روایت ہے۔
 N: The text does not say in what way they do not fall short; a month can have twenty-nine days (see 7168).
 #7112

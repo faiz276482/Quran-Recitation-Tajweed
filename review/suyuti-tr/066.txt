@@ -313,7 +313,7 @@ U: آپ ﷺ جب خبر آنے میں دیر محسوس کرتے تو طرفہ �
 N: Tarafah was a poet of the time before Islam.
 #8967
 E: When he ﷺ prayed for rain, he said: “O Allah, give water to Your servants and Your animals, spread Your mercy, and give life to Your dead land.” From Ibn Amr ~t.
-U: آپ ﷺ جب بارش کی دعا کرتے تو فرماتے: “اے اللہ! اپنے بندوں اور اپنے جانوروں کو پانی پلا، اپنی رحمت پھیلا اور اپنے مردہ شہر کو زندہ کر۔” ابن عمرو ~t سے روایت ہے۔
+U: آپ ﷺ جب بارش کی دعا کرتے تو فرماتے: “اے اللہ! اپنے بندوں اور اپنے جانوروں کو پانی پلا، اپنی رحمت پھیلا اور اپنی مردہ زمین کو زندہ کر۔” ابن عمرو ~t سے روایت ہے۔
 #8968
 E: When he ﷺ prayed for rain, he said: “O Allah, send down in our land its blessing, its beauty and its rest, and provide for us, for You are the best of providers.” From Samurah ~h.
 U: آپ ﷺ جب بارش کی دعا کرتے تو فرماتے: “اے اللہ! ہماری زمین میں اس کی برکت، اس کی زینت اور اس کا سکون اتار، اور ہمیں رزق دے، اور تو سب سے بہتر رزق دینے والا ہے۔” سمرہ ~h سے روایت ہے۔
@@ -393,8 +393,8 @@ U: آپ ﷺ جب غمگین ہوتے تو اپنی داڑھی اپنے ہاتھ 
 E: When he ﷺ broke the fast with some people, he said: “May those who fast break their fast with you, may the righteous eat your food, and may the angels come down to you.” From Anas ~h.
 U: آپ ﷺ جب کسی قوم کے پاس افطار کرتے تو فرماتے: “تمہارے پاس روزہ دار افطار کریں، نیک لوگ تمہارا کھانا کھائیں، اور فرشتے تم پر اتریں۔” انس ~h سے روایت ہے۔
 #8991
-E: When he ﷺ broke the fast with some people, he said: “May those who fast break their fast with you, and may the angels send blessings on you.” From Ibn al-Zubair ~t.
-U: آپ ﷺ جب کسی قوم کے پاس افطار کرتے تو فرماتے: “تمہارے پاس روزہ دار افطار کریں، اور فرشتے تم پر رحمت کی دعا بھیجیں۔” ابن زبیر ~t سے روایت ہے۔
+E: When he ﷺ broke the fast with some people, he said: “May those who fast break their fast with you, and may the angels pray for you.” From Ibn al-Zubair ~t.
+U: آپ ﷺ جب کسی قوم کے پاس افطار کرتے تو فرماتے: “تمہارے پاس روزہ دار افطار کریں، اور فرشتے تمہارے لیے دعا کریں۔” ابن زبیر ~t سے روایت ہے۔
 #8992
 E: When he ﷺ broke the fast, he said: “Praise be to Allah, Who helped me so that I fasted, and provided for me so that I broke the fast.” From Muadh ~h.
 U: آپ ﷺ جب افطار کرتے تو فرماتے: “سب تعریف اللہ کے لیے ہے جس نے میری مدد کی تو میں نے روزہ رکھا، اور مجھے رزق دیا تو میں نے افطار کیا۔” معاذ ~h سے روایت ہے۔

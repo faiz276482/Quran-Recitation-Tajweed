@@ -415,7 +415,7 @@ N: The month of patience is Ramadan; see 7261.
 #7280
 E: “Fasting the day of al-Tarwiyah is an expiation for a year, and fasting the day of Arafah is an expiation for two years.” From Ibn Abbas ~t.
 U: “یوم ترویہ کا روزہ ایک سال کا کفارہ ہے، اور یوم عرفہ کا روزہ دو سال کا کفارہ ہے۔” ابن عباس ~t سے روایت ہے۔
-N: The day of al-Tarwiyah is the eighth of Dhul-Hijjah, and the day of Arafah the ninth.
+N: The day of al-Tarwiyah is the eighth of Dhu al-Hijjah, and the day of Arafah the ninth.
 #7281
 E: “Fasting the day of Arafah is an expiation for the past year and the coming year.” From Abu Said ~h.
 U: “یوم عرفہ کا روزہ گزرے ہوئے سال اور آنے والے سال کا کفارہ ہے۔” ابو سعید ~h سے روایت ہے۔
