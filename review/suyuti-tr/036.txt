@@ -186,8 +186,8 @@ U: “شہید کے خون میں سے جو سب سے پہلے بہتا ہے ا�
 E: “The first mosque placed on the earth was the Sacred Mosque, then the Farthest Mosque (al-Aqsa), and between them were forty years. Then wherever the prayer reaches you afterwards, pray, for the merit is in it.” From Abu Dharr ~h.
 U: “زمین میں سب سے پہلی مسجد جو رکھی گئی مسجد حرام ہے، پھر مسجد اقصیٰ، اور ان دونوں کے درمیان چالیس سال ہیں۔ پھر اس کے بعد جہاں بھی تمہیں نماز پا لے نماز پڑھ لو، کیونکہ فضیلت اسی میں ہے۔” ابو ذر ~h سے روایت ہے۔
 #4687
-E: “The first of my ummah for whom I shall intercede are the people of al-Madinah, the people of Makkah and the people of al-Taif.” From Abdullah ibn Jafar ~h.
-U: “میری امت میں سے سب سے پہلے جن کی میں شفاعت کروں گا مدینہ والے، مکہ والے اور طائف والے ہیں۔” عبداللہ بن جعفر ~h سے روایت ہے۔
+E: “The first of my ummah for whom I shall intercede are the people of al-Madinah, the people of Makkah and the people of al-Taif.” From Abdullah ibn Jafar ~t.
+U: “میری امت میں سے سب سے پہلے جن کی میں شفاعت کروں گا مدینہ والے، مکہ والے اور طائف والے ہیں۔” عبداللہ بن جعفر ~t سے روایت ہے۔
 #4688
 E: “The first of my ummah for whom I shall intercede on the Day of Resurrection are the people of my household, then the nearest and the next nearest of Quraish, then the Ansar, then those of Yemen who believed in me and followed me, then the rest of the Arabs, then the non-Arabs; and the one for whom I intercede first is better.” From Ibn Umar ~t.
 U: “قیامت کے دن میری امت میں سے سب سے پہلے جن کی میں شفاعت کروں گا میرے اہل بیت ہیں، پھر قریش میں سے جو سب سے قریب ہو پھر جو اس کے بعد قریب ہو، پھر انصار، پھر یمن میں سے جو مجھ پر ایمان لائے اور میری پیروی کی، پھر باقی عرب، پھر عجم؛ اور جس کی میں پہلے شفاعت کروں وہ افضل ہے۔” ابن عمر ~t سے روایت ہے۔
@@ -335,7 +335,7 @@ E: “Shall I not tell you of what will bring you into Paradise? Striking with t
 U: “کیا میں تمہیں وہ نہ بتاؤں جو تمہیں جنت میں داخل کرے گا؟ تلوار سے مارنا، مہمان کا کھانا، نماز کے وقتوں کا اہتمام، ٹھنڈی رات میں وضو پورا کرنا، اور کھانے کی محبت کے باوجود کھانا کھلانا۔” ابوہریرہ ~h سے روایت ہے۔
 N: Fighting in the way of Allah seems to be meant by the first; it is not a matter for private persons to start. “Despite love for it” can also mean “for love of Him”.
 #4730
-E: “Shall I not tell you something about the Dajjal that no prophet before me told his people? He is one-eyed, and he will come with a likeness of Paradise and the Fire; and the one he says is Paradise is the Fire. I warn you as Nuh, peace be upon him, warned his people of him.” From Abu Hurairah ~h.
+E: “Shall I not tell you something about al-Dajjal that no prophet before me told his people? He is one-eyed, and he will come with a likeness of Paradise and the Fire; and the one he says is Paradise is the Fire. I warn you as Nuh, peace be upon him, warned his people of him.” From Abu Hurairah ~h.
 U: “کیا میں تمہیں دجال کے بارے میں ایسی بات نہ بتاؤں جو مجھ سے پہلے کسی نبی نے اپنی قوم کو نہیں بتائی؟ وہ کانا ہے، اور وہ اپنے ساتھ جنت اور آگ کی شبیہ لے کر آئے گا؛ پس جسے وہ جنت کہے گا وہ آگ ہو گی۔ اور میں تمہیں ڈراتا ہوں جس طرح نوح علیہ السلام نے اپنی قوم کو اس سے ڈرایا۔” ابوہریرہ ~h سے روایت ہے۔
 #4731
 E: “Shall I not tell you of the best surah in the Quran? ‘Praise be to Allah, Lord of the worlds.’” From Abdullah ibn Jabir al-Bayadi ~h.

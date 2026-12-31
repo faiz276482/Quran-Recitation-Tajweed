@@ -26,7 +26,7 @@ U: “کوئی قوم نہیں جس میں کوئی نیک آدمی ہو، پھ�
 #10904
 E: “It is not from all the water that the child comes; and when Allah wants to create a thing, nothing prevents Him.” From Abu Said ~h.
 U: “بچہ سارے پانی سے نہیں ہوتا؛ اور جب اللہ کسی چیز کو پیدا کرنا چاہے تو اسے کوئی چیز نہیں روک سکتی۔” ابو سعید ~h سے روایت ہے۔
-N: The water is a man's seed. Compare 10695, about withdrawing.
+N: The water is a man’s seed. Compare 10695, about withdrawing.
 #10905
 E: “There is no night and no day but the sky rains in it; Allah turns it wherever He wills.” From al-Muttalib ibn Hantab.
 U: “کوئی رات اور کوئی دن نہیں مگر آسمان اس میں بارش برساتا ہے؛ اللہ اسے جہاں چاہتا ہے پھیر دیتا ہے۔” مطلب بن حنطب سے روایت ہے۔
@@ -93,7 +93,7 @@ N: The first words are those of al-Baqarah 2:156.
 #10925
 E: “No Muslim is done a wrong and fights and is killed but he has been killed as a martyr.” From Ibn Amr ~t.
 U: “کوئی مسلمان نہیں جس پر کوئی ظلم کیا جائے، پھر وہ لڑے اور قتل کر دیا جائے مگر وہ شہید قتل ہوا۔” ابن عمرو ~t سے روایت ہے۔
-N: It is about one who defends himself; it is no call to take the law into one's own hands.
+N: It is about one who defends himself; it is no call to take the law into one’s own hands.
 #10926
 E: “No Muslim does a sin but the angel holds it back for three hours. If he asks forgiveness for his sin, (the angel) does not set it down against him, and he will not be punished on the Day of Resurrection.” From Umm Ismah.
 U: “کوئی مسلمان نہیں جو کوئی گناہ کرے مگر فرشتہ تین گھڑیاں اسے روکے رکھتا ہے۔ اگر وہ اپنے گناہ سے بخشش مانگ لے تو (فرشتہ) اسے اس پر قائم نہیں کرتا، اور قیامت کے دن اسے عذاب نہیں دیا جائے گا۔” ام عصمہ سے روایت ہے۔
@@ -182,7 +182,7 @@ N: It is about loud wailing with praise of the dead, not about tears. The text d
 #10953
 E: “There is no prophet but he has warned his ummah of the one-eyed great liar. Listen: he is one-eyed, and your Lord is not one-eyed. It is written between his eyes.” From Anas ~h.
 U: “کوئی نبی نہیں مگر اس نے اپنی امت کو کانے، بہت جھوٹے سے ڈرایا۔ سنو! وہ کانا ہے، اور تمہارا رب کانا نہیں ہے۔ اس کی دونوں آنکھوں کے درمیان لکھا ہوا ہے۔” انس ~h سے روایت ہے۔
-N: The Dajjal is meant. The print stops before the word that is written, “disbeliever”; compare 10554.
+N: Al-Dajjal is meant. The print stops before the word that is written, “disbeliever”; compare 10554.
 #10954
 E: “There is no prophet but he has two ministers of the people of heaven and two ministers of the people of the earth. As for my two ministers of the people of heaven, they are Jibril and Mikail, peace be upon them; and as for my two ministers of the people of the earth, they are Abu Bakr and Umar.” From Abu Said ~h.
 U: “کوئی نبی نہیں مگر اس کے دو وزیر آسمان والوں میں سے اور دو وزیر زمین والوں میں سے ہوتے ہیں۔ آسمان والوں میں سے میرے دو وزیر جبریل اور میکائیل علیہما السلام ہیں؛ اور زمین والوں میں سے میرے دو وزیر ابوبکر اور عمر ہیں۔” ابو سعید ~h سے روایت ہے۔

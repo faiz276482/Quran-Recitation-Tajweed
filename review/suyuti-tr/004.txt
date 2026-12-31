@@ -61,7 +61,7 @@ U: “اس کی حفاظت کرو جو تمہارے دونوں جبڑوں کے �
 #412
 E: “Keep the friendship of your father; do not cut it off, or Allah will put out your light.” From Ibn Umar ~t.
 U: “اپنے والد کی دوستی کی حفاظت کرو، اسے نہ توڑو، ورنہ اللہ تمہارا نور بجھا دے گا۔” ابن عمر ~t سے روایت ہے۔
-N: It means the friendship with those whom one's father loved.
+N: It means the friendship with those whom one’s father loved.
 #413
 E: “Keep (my right) in my Companions, then those who follow them, then those who follow them. Then lying will spread, until a man bears witness without being asked to bear witness, and swears without being asked to swear.” From Umar ~h.
 U: “میرے صحابہ کے بارے میں میرا خیال رکھو، پھر جو ان کے بعد ہیں، پھر جو ان کے بعد ہیں۔ پھر جھوٹ پھیل جائے گا یہاں تک کہ آدمی گواہی دے گا حالانکہ اس سے گواہی نہیں مانگی جائے گی، اور قسم کھائے گا حالانکہ اس سے قسم نہیں مانگی جائے گی۔” عمر ~h سے روایت ہے۔
@@ -161,7 +161,7 @@ U: “ابراہیم علیہ السلام نے ایک سو بیس سال کی �
 #443
 E: “Choose four of them and part from the rest of them.” From al-Harith ibn Zaid al-Asadi ~h.
 U: “ان میں سے چار چن لو اور باقی سے جدا ہو جاؤ۔” حارث بن زید اسدی ~h سے روایت ہے۔
-N: It was said to a man who had more than four wives when he accepted Islam. Abu Dawud has the narrator's name as al-Harith ibn Qais.
+N: It was said to a man who had more than four wives when he accepted Islam. Abu Dawud has the narrator’s name as al-Harith ibn Qais.
 #444
 E: “The Muslim jinn and the jinn who associate others with Allah brought their dispute before me and asked me to settle them. I settled the Muslims in the high land and settled those who associate others with Allah in the low land.” From Bilal ibn al-Harith al-Muzani ~h.
 U: “مسلمان جن اور مشرک جن میرے پاس جھگڑا لائے اور مجھ سے کہا کہ میں انہیں بساؤں۔ تو میں نے مسلمانوں کو اونچی زمین میں بسایا اور مشرکوں کو نیچی زمین میں بسایا۔” بلال بن حارث مزنی ~h سے روایت ہے۔
@@ -188,7 +188,7 @@ U: “جھنڈا زید نے لیا تو وہ شہید ہوئے؛ پھر جعف�
 N: It is about the battle of Mutah: they would not wish to leave what Allah has given them.
 #451
 E: “Allah, Mighty and Majestic, took the covenant from me as He took from the prophets their covenant. Isa ibn Maryam, peace be upon him, gave the good news of me. And my mother saw in her dream that a lamp came out from between her feet by which the palaces of Syria (al-Sham) were lit up.” The narrator is not named here.
-U: “اللہ عز و جل نے مجھ سے عہد لیا جس طرح نبیوں سے ان کا عہد لیا۔ عیسیٰ بن مریم علیہ السلام نے میری خوش خبری دی۔ اور میری والدہ نے اپنے خواب میں دیکھا کہ ان کے دونوں پاؤں کے درمیان سے ایک چراغ نکلا جس سے شام کے محل روشن ہو گئے۔” یہاں راوی کا نام نہیں دیا گیا۔
+U: “اللہ عز و جل نے مجھ سے عہد لیا جس طرح نبیوں سے ان کا عہد لیا۔ عیسیٰ ابن مریم علیہ السلام نے میری خوش خبری دی۔ اور میری والدہ نے اپنے خواب میں دیکھا کہ ان کے دونوں پاؤں کے درمیان سے ایک چراغ نکلا جس سے شام کے محل روشن ہو گئے۔” یہاں راوی کا نام نہیں دیا گیا۔
 N: The name Abu Maryam al-Ghassani, printed at the end of the next hadith (452), seems to belong here.
 #452
 E: “Jibril, peace be upon him, told me that cupping is the most useful thing with which people treat themselves.” From Abu Hurairah ~h, from Abu Maryam al-Ghassani ~h.

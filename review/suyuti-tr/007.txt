@@ -331,7 +331,7 @@ U: “جب آدمی کوئی بات کہے پھر ادھر ادھر دیکھے �
 N: Looking around shows that he does not want others to hear it, so it is to be kept secret.
 #942
 E: “When you speak to people about their Lord, do not speak to them of what terrifies them and is hard on them.” From al-Miqdam ibn Madikarib ~h.
-U: “جب تم لوگوں سے ان کے رب کے بارے میں بات کرو تو ان سے ایسی بات نہ کرو جو انہیں گھبرا دے اور ان پر گراں گزرے۔” مقدام بن معدیکرب ~h سے روایت ہے۔
+U: “جب تم لوگوں سے ان کے رب کے بارے میں بات کرو تو ان سے ایسی بات نہ کرو جو انہیں گھبرا دے اور ان پر گراں گزرے۔” مقدام بن معدی کرب ~h سے روایت ہے۔
 #943
 E: “When the People of the Book tell you something, say: ‘We believe in Allah, His angels, His books and His messengers.’” From Amir ibn Rabiah ~h.
 U: “جب اہل کتاب تم سے کوئی بات بیان کریں تو کہو: ہم اللہ پر، اس کے فرشتوں پر، اس کی کتابوں پر اور اس کے رسولوں پر ایمان لائے۔” عامر بن ربیعہ ~h سے روایت ہے۔

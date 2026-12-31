@@ -90,7 +90,7 @@ U: “تم سے پہلی امتوں کی بیماری تمہاری طرف سرک
 E: “The place of the House was effaced, so neither Hud nor Salih, peace be upon them, made the hajj to it, until Allah settled Ibrahim, peace be upon him, in it.” From Aishah ~e.
 U: “بیت (اللہ) کی جگہ مٹ گئی تھی، پس نہ ہود نے اس کا حج کیا اور نہ صالح علیہما السلام نے، یہاں تک کہ اللہ نے اسے ابراہیم علیہ السلام کے لیے مقرر کر دیا۔” عائشہ ~e سے روایت ہے۔
 #6298
-E: “Dihyah al-Kalbi resembles Jibril, peace be upon him; Urwah ibn Masud al-Thaqafi resembles Isa ibn Maryam, peace be upon him; and Abd al-Uzza resembles the Dajjal.” From al-Shabi, without naming a Companion (mursal).
+E: “Dihyah al-Kalbi resembles Jibril, peace be upon him; Urwah ibn Masud al-Thaqafi resembles Isa ibn Maryam, peace be upon him; and Abd al-Uzza resembles al-Dajjal.” From al-Shabi, without naming a Companion (mursal).
 U: “دحیہ کلبی جبریل علیہ السلام کے مشابہ ہیں؛ عروہ بن مسعود ثقفی عیسیٰ ابن مریم علیہ السلام کے مشابہ ہیں؛ اور عبدالعزیٰ دجال کے مشابہ ہے۔” شعبی سے مرسل روایت ہے۔
 #6299
 E: “I entered Paradise last night and looked in it, and there was Jafar flying with the angels, and there was Hamzah reclining on a couch.” From Ibn Abbas ~t.
@@ -357,23 +357,23 @@ E: “The gourd enlarges the brain and increases the mind.” From Anas ~h.
 U: “کدو دماغ کو بڑا کرتا ہے اور عقل میں اضافہ کرتا ہے۔” انس ~h سے روایت ہے۔
 N: See the grading. This is not medical advice.
 #6376
-E: “The Dajjal is blind in the left eye and has thick hair. With him are a garden and a fire: his fire is a garden and his garden is a fire.” From Hudhaifah ~h.
+E: “Al-Dajjal is blind in the left eye and has thick hair. With him are a garden and a fire: his fire is a garden and his garden is a fire.” From Hudhaifah ~h.
 U: “دجال بائیں آنکھ سے کانا، گھنے بالوں والا ہے۔ اس کے ساتھ ایک جنت اور ایک آگ ہو گی: اس کی آگ جنت ہے اور اس کی جنت آگ ہے۔” حذیفہ ~h سے روایت ہے۔
 #6377
-E: “The Dajjal: his mother gives birth to him while she is cast in her grave; and when she has given birth to him, women conceive those who do much wrong.” From Abu Hurairah ~h.
+E: “Al-Dajjal: his mother gives birth to him while she is cast in her grave; and when she has given birth to him, women conceive those who do much wrong.” From Abu Hurairah ~h.
 U: “دجال کو اس کی ماں اس حال میں جنے گی کہ وہ اپنی قبر میں پھینکی ہوئی ہو گی؛ پھر جب وہ اسے جن دے گی تو عورتیں بہت خطا کرنے والوں کو پیٹ میں اٹھائیں گی۔” ابوہریرہ ~h سے روایت ہے۔
 N: The meaning of the last words is not certain. See the grading.
 #6378
-E: “The Dajjal: his eye is green.” From Ubayy ~h.
+E: “Al-Dajjal: his eye is green.” From Ubayy ~h.
 U: “دجال: اس کی آنکھ سبز ہے۔” ابی ~h سے روایت ہے۔
 #6379
-E: “The Dajjal has an eye wiped flat; between his eyes is written ‘disbeliever’, and every Muslim will read it.” From Anas ~h.
+E: “Al-Dajjal has an eye wiped flat; between his eyes is written ‘disbeliever’, and every Muslim will read it.” From Anas ~h.
 U: “دجال کی آنکھ مٹی ہوئی ہے؛ اس کی دونوں آنکھوں کے درمیان ‘کافر’ لکھا ہوا ہے، جسے ہر مسلمان پڑھے گا۔” انس ~h سے روایت ہے۔
 #6380
-E: “No child is born to the Dajjal, and he enters neither al-Madinah nor Makkah.” From Abu Said ~h.
+E: “No child is born to al-Dajjal, and he enters neither al-Madinah nor Makkah.” From Abu Said ~h.
 U: “دجال کی کوئی اولاد نہیں ہوتی، اور وہ نہ مدینہ میں داخل ہو گا اور نہ مکہ میں۔” ابو سعید ~h سے روایت ہے۔
 #6381
-E: “The Dajjal will come out of a land in the east called Khurasan. Peoples will follow him whose faces are like hammered shields.” From Abu Bakr ~h.
+E: “Al-Dajjal will come out of a land in the east called Khurasan. Peoples will follow him whose faces are like hammered shields.” From Abu Bakr ~h.
 U: “دجال مشرق کی ایک زمین سے نکلے گا جسے خراسان کہا جاتا ہے۔ ایسی قومیں اس کی پیروی کریں گی جن کے چہرے گویا کوٹی ہوئی ڈھالیں ہیں۔” ابوبکر ~h سے روایت ہے۔
 N: It is no ground for judging anyone by his land or his face.
 #6382

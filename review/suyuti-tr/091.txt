@@ -388,7 +388,7 @@ U: “مکر اور دھوکا آگ میں ہیں۔” قیس بن سعد ~h س�
 E: “Scheming, deceit and betrayal are in the Fire.” From al-Hasan, without naming a Companion (mursal).
 U: “مکر، دھوکا اور خیانت آگ میں ہیں۔” حسن سے مرسل روایت ہے۔
 #12611
-E: “The great battle, the conquest of Constantinople and the coming out of the Dajjal are within seven months.” From Muadh ~h.
+E: “The great battle, the conquest of Constantinople and the coming out of al-Dajjal are within seven months.” From Muadh ~h.
 U: “بڑی جنگ، قسطنطنیہ کی فتح اور دجال کا نکلنا سات مہینوں میں ہو گا۔” معاذ ~h سے روایت ہے۔
 #12612
 E: “Kingship is among Quraish, judging among the Ansar, the adhan among the Abyssinians, and trust among al-Azd.” From Abu Hurairah ~h.

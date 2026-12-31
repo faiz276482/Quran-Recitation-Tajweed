@@ -11,7 +11,7 @@ U: “یہاں سے فتنے آئے”، اور آپ ﷺ نے مشرق کی طر
 N: Rabiah and Mudar are two large groups of Arab tribes. No one person is to be judged by his people or his land.
 #11174
 E: “From us is the one behind whom Isa ibn Maryam, peace be upon him, will pray.” From Abu Said ~h.
-U: “ہم میں سے ہے وہ جس کے پیچھے عیسیٰ بن مریم علیہ السلام نماز پڑھیں گے۔” ابو سعید ~h سے روایت ہے۔
+U: “ہم میں سے ہے وہ جس کے پیچھے عیسیٰ ابن مریم علیہ السلام نماز پڑھیں گے۔” ابو سعید ~h سے روایت ہے۔
 N: The text does not name the man; it is taken from a book about the Mahdi, as the source line shows.
 #11175
 E: “Whoever is given wealth by Allah and does not pay its zakah, his wealth will be made to appear to him on the Day of Resurrection as a bald male snake with two black spots, which will be put round his neck on the Day of Resurrection. Then it will take hold of the two corners of his jaws and say: ‘I am your wealth, I am your treasure.’” From Abu Hurairah ~h.
@@ -507,4 +507,4 @@ E: “Whoever catches one rakah of a prayer has caught it.” From Abu Hurairah 
 U: “جس نے کسی نماز میں سے ایک رکعت پا لی اس نے اسے پا لیا۔” ابوہریرہ ~h سے روایت ہے۔
 #11320
 E: “Whoever of you reaches Isa ibn Maryam, peace be upon him, let him give him the greeting of salam from me.” From Anas ~h.
-U: “تم میں سے جو عیسیٰ بن مریم علیہ السلام کو پائے وہ انہیں میری طرف سے سلام پہنچائے۔” انس ~h سے روایت ہے۔
+U: “تم میں سے جو عیسیٰ ابن مریم علیہ السلام کو پائے وہ انہیں میری طرف سے سلام پہنچائے۔” انس ~h سے روایت ہے۔

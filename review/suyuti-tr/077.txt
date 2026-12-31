@@ -6,7 +6,7 @@ E: “The green (sky) has not shaded, nor has the dusty (earth) carried, anyone 
 U: “نہ سبز (آسمان) نے سایہ کیا اور نہ غبار آلود (زمین) نے اٹھایا کسی ایسے زبان والے کو جو ابو ذر سے زیادہ سچا ہو۔” ابن عمرو ~t سے روایت ہے۔
 #10485
 E: “The green (sky) has not shaded, nor has the dusty (earth) carried, anyone with a tongue more truthful or more faithful than Abu Dharr, the like of Isa ibn Maryam, peace be upon him.” From Abu Dharr ~h.
-U: “نہ سبز (آسمان) نے سایہ کیا اور نہ غبار آلود (زمین) نے اٹھایا کسی ایسے زبان والے کو جو ابو ذر سے زیادہ سچا اور زیادہ وفادار ہو، جو عیسیٰ بن مریم علیہ السلام کے مشابہ ہیں۔” ابو ذر ~h سے روایت ہے۔
+U: “نہ سبز (آسمان) نے سایہ کیا اور نہ غبار آلود (زمین) نے اٹھایا کسی ایسے زبان والے کو جو ابو ذر سے زیادہ سچا اور زیادہ وفادار ہو، جو عیسیٰ ابن مریم علیہ السلام کے مشابہ ہیں۔” ابو ذر ~h سے روایت ہے۔
 #10486
 E: “I do not think that so-and-so and so-and-so know anything of our religion.” From Aishah ~e.
 U: “میں نہیں سمجھتا کہ فلاں اور فلاں ہمارے دین میں سے کچھ جانتے ہیں۔” عائشہ ~e سے روایت ہے۔
@@ -227,11 +227,11 @@ N: Joining (wisal) is fasting on without eating at sunset.
 E: “He has not been dutiful to his father who looks at him sharply in anger.” From Aishah ~e.
 U: “اس نے اپنے باپ سے نیکی نہیں کی جس نے غصے سے اس کی طرف تیز نگاہ کی۔” عائشہ ~e سے روایت ہے۔
 #10553
-E: “Allah has not sent any prophet but he warned his ummah of the Dajjal. Nuh, peace be upon him, warned of him, and so did the prophets after him. He will come out among you; and whatever of his matter is hidden from you, it is not hidden from you that your Lord is not one-eyed, while he is blind in the right eye, as if his eye were a floating grape. Listen: Allah has forbidden you your blood and your wealth, as this day of yours is sacred, in this land of yours, in this month of yours. Listen: have I delivered (the message)? O Allah, bear witness,” three times. “Woe to you, look: do not go back after me to being disbelievers, striking one another’s necks.” From Ibn Umar ~t.
+E: “Allah has not sent any prophet but he warned his ummah of al-Dajjal. Nuh, peace be upon him, warned of him, and so did the prophets after him. He will come out among you; and whatever of his matter is hidden from you, it is not hidden from you that your Lord is not one-eyed, while he is blind in the right eye, as if his eye were a floating grape. Listen: Allah has forbidden you your blood and your wealth, as this day of yours is sacred, in this land of yours, in this month of yours. Listen: have I delivered (the message)? O Allah, bear witness,” three times. “Woe to you, look: do not go back after me to being disbelievers, striking one another’s necks.” From Ibn Umar ~t.
 U: “اللہ نے کوئی نبی نہیں بھیجا مگر اس نے اپنی امت کو دجال سے ڈرایا۔ نوح علیہ السلام نے اس سے ڈرایا اور ان کے بعد نبیوں نے بھی۔ وہ تم میں نکلے گا؛ پھر اس کے حال میں سے جو کچھ بھی تم سے چھپا رہے، یہ تو تم سے چھپا نہیں کہ تمہارا رب کانا نہیں ہے، اور وہ دائیں آنکھ سے کانا ہے، گویا اس کی آنکھ ابھرا ہوا انگور ہے۔ سنو! اللہ نے تم پر تمہارے خون اور تمہارے مال حرام کیے ہیں، جیسے تمہارا یہ دن، تمہارے اس شہر میں، تمہارے اس مہینے میں حرمت والا ہے۔ سنو! کیا میں نے پہنچا دیا؟ اے اللہ! گواہ رہ”، تین بار۔ “تم پر افسوس! دیکھو، میرے بعد کافر ہو کر نہ لوٹ جانا کہ تم ایک دوسرے کی گردنیں مارنے لگو۔” ابن عمر ~t سے روایت ہے۔
 N: The end is a strong warning against Muslims killing one another; do not judge by it that a person is a disbeliever.
 #10554
-E: “Allah has not sent any prophet but he warned his ummah of the Dajjal, the one-eyed, the great liar. Listen: he is one-eyed, and your Lord is not one-eyed. Between his eyes is written ‘disbeliever’, which every believer will read.” From Anas ~h.
+E: “Allah has not sent any prophet but he warned his ummah of al-Dajjal, the one-eyed, the great liar. Listen: he is one-eyed, and your Lord is not one-eyed. Between his eyes is written ‘disbeliever’, which every believer will read.” From Anas ~h.
 U: “اللہ نے کوئی نبی نہیں بھیجا مگر اس نے اپنی امت کو کانے، بہت جھوٹے دجال سے ڈرایا۔ سنو! وہ کانا ہے، اور تمہارا رب کانا نہیں ہے۔ اس کی دونوں آنکھوں کے درمیان ‘کافر’ لکھا ہوا ہے، جسے ہر مومن پڑھ لے گا۔” انس ~h سے روایت ہے۔
 #10555
 E: “Allah has not sent any prophet, nor made anyone a successor (caliph), but he had two inner circles: an inner circle that tells him to do right and urges him to it, and an inner circle that tells him to do evil and urges him to it. The one who is protected is the one whom Allah protects.” From Abu Said ~h.
@@ -271,7 +271,7 @@ U: “میرے گھر اور میرے منبر کے درمیان کی جگہ ج�
 E: “What is between my house and my pulpit is a garden of the gardens of Paradise, and my pulpit is upon my Pool.” From Abu Hurairah ~h.
 U: “میرے گھر اور میرے منبر کے درمیان کی جگہ جنت کے باغوں میں سے ایک باغ ہے، اور میرا منبر میرے حوض پر ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #10566
-E: “Between the creation of Adam, peace be upon him, and the coming of the Hour there is no matter greater than the Dajjal.” From Hisham ibn Amir ~h.
+E: “Between the creation of Adam, peace be upon him, and the coming of the Hour there is no matter greater than al-Dajjal.” From Hisham ibn Amir ~h.
 U: “آدم علیہ السلام کی پیدائش سے قیامت قائم ہونے تک دجال سے بڑا کوئی معاملہ نہیں۔” ہشام بن عامر ~h سے روایت ہے۔
 #10567
 E: “What is between the two lava fields of al-Madinah is sacred.” From Abu Hurairah ~h.
@@ -289,7 +289,7 @@ N: The second place can be read Amman (in Jordan) or Uman (Oman).
 #10571
 E: “What do you want me to command? Do you want me to command him to leave his hand in your mouth for you to bite as a stallion bites? Give him your hand so that he bites it, then pull it away!” From Imran ibn Husain ~h.
 U: “تم مجھ سے کیا حکم چاہتے ہو؟ کیا تم چاہتے ہو کہ میں اسے حکم دوں کہ وہ اپنا ہاتھ تمہارے منہ میں چھوڑ دے اور تم اسے اس طرح چباؤ جس طرح نر اونٹ چباتا ہے؟ اپنا ہاتھ دو تاکہ وہ اسے کاٹے، پھر تم اسے کھینچ لو!” عمران بن حصین ~h سے روایت ہے۔
-N: It is said to a man who had bitten another's hand. The last words are a rebuke, not a command to bite.
+N: It is said to a man who had bitten another’s hand. The last words are a rebuke, not a command to bite.
 #10572
 E: “No people sit together in a gathering and do not listen to one another but the blessing is taken away from that gathering.” From Muhammad ibn Kab al-Qurazi, without naming a Companion (mursal).
 U: “کوئی لوگ کسی مجلس میں مل کر نہیں بیٹھتے اور ایک دوسرے کی بات خاموشی سے نہیں سنتے مگر اس مجلس سے برکت کھینچ لی جاتی ہے۔” محمد بن کعب قرظی سے مرسل روایت ہے۔
@@ -320,7 +320,7 @@ E: “What you see of what you dislike, that is what you are repaid with; the go
 U: “جو ناپسندیدہ چیزیں تم دیکھتے ہو وہی وہ ہے جس سے تمہیں بدلہ دیا جاتا ہے؛ بھلائی والوں کے لیے بھلائی آخرت تک مؤخر کی جاتی ہے۔” ابو اسماء رحبی سے مرسل روایت ہے۔
 #10581
 E: “What do you want from Ali? What do you want from Ali? What do you want from Ali? Ali is from me and I am from him, and he is the wali of every believer after me.” From Imran ibn Husain ~h.
-U: “تم علی سے کیا چاہتے ہو؟ تم علی سے کیا چاہتے ہو؟ تم علی سے کیا چاہتے ہو؟ علی مجھ سے ہے اور میں اس سے ہوں، اور وہ میرے بعد ہر مومن کا ولی ہے۔” عمران بن حصین ~h سے روایت ہے۔
+U: “تم علی سے کیا چاہتے ہو؟ تم علی سے کیا چاہتے ہو؟ تم علی سے کیا چاہتے ہو؟ علی مجھ سے ہیں اور میں ان سے ہوں، اور وہ میرے بعد ہر مومن کے ولی ہیں۔” عمران بن حصین ~h سے روایت ہے۔
 N: Wali has several meanings, such as friend, helper and one in charge. The text does not say which is meant; ask a scholar.
 #10582
 E: “The sun does not rise high but everything of the creation of Allah that there is glorifies Allah with His praise, except what there is of the devils and the dull ones of the children of Adam.” From Amr ibn Abasah ~h.
@@ -429,7 +429,7 @@ U: “اللہ کی راہ کا غبار کسی آدمی کے دل میں نہی
 #10614
 E: “Charity (zakah) does not mix with any wealth but it destroys it.” From Aishah ~e.
 U: “صدقہ (زکوٰۃ) کسی مال میں نہیں ملتا مگر اسے ہلاک کر دیتا ہے۔” عائشہ ~e سے روایت ہے۔
-N: Zakah that is due and is kept back in one's own wealth seems to be meant.
+N: Zakah that is due and is kept back in one’s own wealth seems to be meant.
 #10615
 E: “No man goes out of his house seeking knowledge but Allah makes a way to Paradise easy for him.” From Aishah ~e.
 U: “کوئی آدمی علم کی تلاش میں اپنے گھر سے نہیں نکلتا مگر اللہ اس کے لیے جنت کی طرف ایک راستہ آسان کر دیتا ہے۔” عائشہ ~e سے روایت ہے۔

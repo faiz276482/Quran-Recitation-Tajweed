@@ -16,7 +16,7 @@ U: “میں حکمت کا گھر ہوں اور علی اس کا دروازہ ہ
 N: See the grading.
 #2767
 E: “I am the supplication of Ibrahim, peace be upon him, and the last to give the good news of me was Isa ibn Maryam, peace be upon him.” From Ubadah ibn al-Samit ~h.
-U: “میں ابراہیم علیہ السلام کی دعا ہوں، اور آخری شخص جس نے میری خوش خبری دی عیسیٰ بن مریم علیہ السلام تھے۔” عبادہ بن صامت ~h سے روایت ہے۔
+U: “میں ابراہیم علیہ السلام کی دعا ہوں، اور آخری شخص جس نے میری خوش خبری دی عیسیٰ ابن مریم علیہ السلام تھے۔” عبادہ بن صامت ~h سے روایت ہے۔
 #2768
 E: “I am the messenger to those whom I find alive and to those who will be born after me.” From al-Hasan, without naming a Companion (mursal).
 U: “میں اس کا رسول ہوں جسے میں زندہ پاؤں اور اس کا بھی جو میرے بعد پیدا ہو گا۔” حسن سے مرسل روایت ہے۔
@@ -344,7 +344,7 @@ E: “Abu Bakr interprets dreams; and the righteous dream is a share of propheth
 U: “ابوبکر خواب کی تعبیر بتاتے ہیں؛ اور نیک خواب نبوت کا ایک حصہ ہے۔” سمرہ ~h سے روایت ہے۔
 #2861
 E: “Abu Dharr rivals Isa ibn Maryam, peace be upon him, in his worship.” From Ibn Masud ~h.
-U: “ابو ذر اپنی عبادت میں عیسیٰ بن مریم علیہ السلام سے مقابلہ کرتے ہیں۔” ابن مسعود ~h سے روایت ہے۔
+U: “ابو ذر اپنی عبادت میں عیسیٰ ابن مریم علیہ السلام سے مقابلہ کرتے ہیں۔” ابن مسعود ~h سے روایت ہے۔
 #2862
 E: “The most miserly of people is the one who is miserly with the greeting of peace, and the most helpless of people is the one who is too helpless to make supplication.” From Abu Hurairah ~h.
 U: “لوگوں میں سب سے بڑا بخیل وہ ہے جو سلام میں بخل کرے، اور لوگوں میں سب سے عاجز وہ ہے جو دعا سے عاجز ہو۔” ابوہریرہ ~h سے روایت ہے۔

@@ -149,7 +149,7 @@ U: “تم نے اس کے لیے دم کیوں نہ کروایا؟ کیونکہ 
 N: Ruqyah: words recited over a sick person. This is not medical advice; see the grading.
 #2184
 E: “You have succeeded, O Qudaim, if you die and have not been a commander, nor a scribe, nor an overseer.” From al-Miqdad ibn Madikarib ~h.
-U: “اے قدیم! تم کامیاب ہو گئے اگر تم اس حال میں مرو کہ نہ امیر رہے ہو، نہ کاتب اور نہ عریف (نگران)۔” مقداد بن معدیکرب ~h سے روایت ہے۔
+U: “اے قدیم! تم کامیاب ہو گئے اگر تم اس حال میں مرو کہ نہ امیر رہے ہو، نہ کاتب اور نہ عریف (نگران)۔” مقداد بن معدی کرب ~h سے روایت ہے۔
 N: The name is given as printed; al-Miqdam ibn Madikarib seems to be meant, since Qudaim is a short, kindly form of Miqdam.
 #2185
 E: “The one who has been given understanding has succeeded.” From Qurrah ibn Hubairah ~h.

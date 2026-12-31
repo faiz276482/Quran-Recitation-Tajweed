@@ -18,7 +18,7 @@ N: The first word is printed as “remained” (baqiya), which gives no sense; �
 E: “The disbeliever is clothed with two boards of fire in his grave.” From al-Bara ~h.
 U: “کافر کو اس کی قبر میں آگ کی دو تختیاں پہنائی جاتی ہیں۔” براء ~h سے روایت ہے۔
 #14501
-E: “There will be a disagreement at the death of a caliph. Then a man of the people of al-Madinah will go out, fleeing to Makkah. The people of Makkah will come to him and bring him out though he is unwilling, and they will pledge allegiance to him between the Corner and the Station (of Ibrahim, peace be upon him). A force will be sent against him from Syria (al-Sham), and they will be swallowed up by the earth in the desert (al-Baida) between Makkah and al-Madinah. When the people see that, the abdal of Syria and the bands of the people of Iraq will come to him and pledge allegiance to him. Then a man of Quraysh will arise whose maternal uncles are of (the tribe of) Kalb. He will send a force against them, and they will overcome it; that is the force of Kalb. Loss is for the one who is not present at the spoils of Kalb. He will divide the wealth and act among the people by the Sunnah of their Prophet ﷺ, and Islam will lay its neck upon the earth. He will remain seven years, then he will die and the Muslims will pray over him.” From Umm Salamah ~e.
+E: “There will be a disagreement at the death of a caliph. Then a man of the people of al-Madinah will go out, fleeing to Makkah. The people of Makkah will come to him and bring him out though he is unwilling, and they will pledge allegiance to him between the Corner and the Station (of Ibrahim, peace be upon him). A force will be sent against him from Syria (al-Sham), and they will be swallowed up by the earth in the desert (al-Baida) between Makkah and al-Madinah. When the people see that, the abdal of Syria and the bands of the people of Iraq will come to him and pledge allegiance to him. Then a man of Quraish will arise whose maternal uncles are of (the tribe of) Kalb. He will send a force against them, and they will overcome it; that is the force of Kalb. Loss is for the one who is not present at the spoils of Kalb. He will divide the wealth and act among the people by the Sunnah of their Prophet ﷺ, and Islam will lay its neck upon the earth. He will remain seven years, then he will die and the Muslims will pray over him.” From Umm Salamah ~e.
 U: “ایک خلیفہ کی موت کے وقت اختلاف ہو گا، تو مدینہ والوں میں سے ایک آدمی بھاگتا ہوا مکہ کی طرف نکلے گا۔ مکہ والے اس کے پاس آئیں گے اور اسے نکالیں گے حالانکہ وہ ناپسند کرتا ہو گا، پھر رکن اور مقام (ابراہیم علیہ السلام) کے درمیان اس کی بیعت کریں گے۔ شام سے اس کی طرف ایک لشکر بھیجا جائے گا تو مکہ اور مدینہ کے درمیان بیداء میں انہیں زمین میں دھنسا دیا جائے گا۔ جب لوگ یہ دیکھیں گے تو شام کے ابدال اور عراق والوں کی جماعتیں اس کے پاس آئیں گی اور اس کی بیعت کریں گی۔ پھر قریش کا ایک آدمی اٹھے گا جس کے ماموں (قبیلہ) کلب کے ہوں گے۔ وہ ان کی طرف ایک لشکر بھیجے گا تو یہ ان پر غالب آ جائیں گے، اور یہ کلب کا لشکر ہے۔ اور محرومی اس کے لیے ہے جو کلب کی غنیمت میں حاضر نہ ہو۔ پھر وہ مال تقسیم کرے گا اور لوگوں میں ان کے نبی ﷺ کی سنت کے مطابق عمل کرے گا، اور اسلام اپنی گردن زمین پر ڈال دے گا۔ وہ سات سال رہے گا، پھر وفات پائے گا اور مسلمان اس کی نماز جنازہ پڑھیں گے۔” ام سلمہ ~e سے روایت ہے۔
 N: “Lay its neck upon the earth” is the picture of a camel at rest: Islam is settled and firm. The word abdal means “substitutes”; the text does not explain who they are. See the grading.
 #14502
@@ -57,7 +57,7 @@ U: “اس امت میں چار فتنے ہوں گے؛ ان کے آخر میں �
 E: “At the end of this ummah there will be swallowing up by the earth, transformation (into other shapes) and pelting (with stones).” It was said, “O Messenger of Allah ﷺ, will we be destroyed while the righteous are among us?” He said, “Yes, when wickedness becomes widespread.” From Aishah ~e.
 U: “اس امت کے آخر میں زمین میں دھنسنا، صورتوں کا بگڑنا اور (پتھروں کا) برسنا ہو گا۔” کہا گیا: “اے اللہ کے رسول ﷺ! کیا ہم ہلاک کیے جائیں گے حالانکہ ہم میں نیک لوگ ہوں گے؟” فرمایا: “ہاں، جب خباثت ظاہر ہو جائے۔” عائشہ ~e سے روایت ہے۔
 #14513
-E: “After me there will be twelve rulers, all of them from Quraysh.” From Jabir ibn Samurah ~h.
+E: “After me there will be twelve rulers, all of them from Quraish.” From Jabir ibn Samurah ~h.
 U: “میرے بعد بارہ امیر ہوں گے، وہ سب قریش میں سے ہوں گے۔” جابر بن سمرہ ~h سے روایت ہے۔
 #14514
 E: “The one making umrah says the talbiyah until he touches the (Black) Stone.” From Ibn Abbas ~t.
@@ -71,14 +71,14 @@ E: “Hunger will be cast upon the people of the Fire, and it will equal the pun
 U: “آگ والوں پر بھوک ڈالی جائے گی تو وہ اس عذاب کے برابر ہو گی جس میں وہ ہوں گے۔ وہ کھانے کی فریاد کریں گے تو گلے میں اٹکنے والے کھانے سے ان کی فریاد پوری کی جائے گی۔ پھر انہیں یاد آئے گا کہ وہ دنیا میں گلے میں اٹکی چیز کو پینے کی چیز سے اتارتے تھے، تو وہ پینے کی چیز کی فریاد کریں گے، تو انہیں لوہے کے آنکڑوں سے کھولتا ہوا پانی دیا جائے گا۔ جب وہ ان کے چہروں کے قریب ہو گا تو ان کے چہروں کو بھون دے گا، اور جب ان کے پیٹوں میں داخل ہو گا تو جو ان کے پیٹوں میں ہے اسے کاٹ دے گا۔ وہ کہیں گے: جہنم کے داروغوں کو پکارو۔ وہ (داروغے) کہیں گے: کیا تمہارے رسول تمہارے پاس کھلی نشانیاں لے کر نہیں آتے تھے؟ وہ کہیں گے: کیوں نہیں۔ وہ کہے گا: تو پکارو، اور کافروں کی پکار گمراہی ہی میں ہے۔ وہ کہیں گے: مالک کو پکارو۔ وہ کہیں گے: اے مالک! تمہارا رب ہمارا کام تمام کر دے۔ وہ انہیں جواب دے گا: تم (یہیں) ٹھہرنے والے ہو۔ وہ کہیں گے: اپنے رب کو پکارو، کیونکہ تمہارے رب سے بہتر کوئی نہیں۔ وہ کہیں گے: اے ہمارے رب! ہم پر ہماری بدبختی غالب آ گئی اور ہم گمراہ لوگ تھے۔ اے ہمارے رب! ہمیں اس سے نکال دے، پھر اگر ہم دوبارہ کریں تو ہم ظالم ہیں۔ وہ انہیں جواب دے گا: اسی میں دھتکارے ہوئے پڑے رہو اور مجھ سے بات نہ کرو۔ اس وقت وہ ہر بھلائی سے مایوس ہو جائیں گے، اور اس وقت وہ چیخنے، حسرت اور ہلاکت (پکارنے) میں لگ جائیں گے۔” ابو درداء ~h سے روایت ہے۔
 N: Malik is the angel who keeps Hell. The last answer is Allah’s. The words are close to Ghafir 40:50, al-Zukhruf 43:77 and al-Muminun 23:106-108.
 #14517
-E: “Isa, peace be upon him, will be given his argument, in His word: ‘And when Allah said: O Isa son of Maryam, did you say to people: Take me and my mother as two gods besides Allah?’ Then Allah gave him (the answer): ‘Glory be to You! It is not for me to say what I have no right to’, the whole verse.” From Abu Hurairah ~h.
+E: “Isa, peace be upon him, will be given his argument, in His word: ‘And when Allah said: O Isa ibn Maryam, did you say to people: Take me and my mother as two gods besides Allah?’ Then Allah gave him (the answer): ‘Glory be to You! It is not for me to say what I have no right to’, the whole verse.” From Abu Hurairah ~h.
 U: “عیسیٰ علیہ السلام کو ان کی حجت سکھائی جائے گی، اس کے فرمان میں: ‘اور جب اللہ نے کہا: اے عیسیٰ ابن مریم! کیا تو نے لوگوں سے کہا تھا کہ اللہ کے سوا مجھے اور میری ماں کو دو معبود بنا لو؟’ تو اللہ نے انہیں (یہ جواب) سکھایا: ‘تو پاک ہے! میرے لیے جائز نہیں کہ میں وہ کہوں جس کا مجھے کوئی حق نہیں’، پوری آیت۔” ابوہریرہ ~h سے روایت ہے۔
 N: The verse is al-Maidah 5:116.
 #14518
 E: “A man from the people of my household will rule, whose name agrees with my name. If only one day were left of this world, Allah would make that day long until he rules.” From Ibn Masud and Abu Hurairah ~t.
 U: “میرے اہل بیت میں سے ایک آدمی حکمران ہو گا جس کا نام میرے نام کے موافق ہو گا۔ اگر دنیا کا صرف ایک دن باقی رہ جائے تو اللہ اس دن کو لمبا کر دے گا یہاں تک کہ وہ حکمران ہو۔” ابن مسعود اور ابوہریرہ ~t سے روایت ہے۔
 #14519
-E: “The father and mother of the Dajjal will stay thirty years with no child born to them. Then a boy will be born to them, one-eyed, the most harmful thing and the least in benefit. His eyes sleep and his heart does not sleep. His father is tall and lean of flesh, as if his nose were a beak; and his mother is a huge woman with long breasts.” From Abu Bakrah ~h.
+E: “The father and mother of al-Dajjal will stay thirty years with no child born to them. Then a boy will be born to them, one-eyed, the most harmful thing and the least in benefit. His eyes sleep and his heart does not sleep. His father is tall and lean of flesh, as if his nose were a beak; and his mother is a huge woman with long breasts.” From Abu Bakrah ~h.
 U: “دجال کا باپ اور اس کی ماں تیس سال اس حال میں رہیں گے کہ ان کے ہاں کوئی بچہ پیدا نہ ہو گا۔ پھر ان کے ہاں ایک لڑکا پیدا ہو گا، کانا، سب سے زیادہ نقصان دہ اور سب سے کم فائدے والا۔ اس کی آنکھیں سوئیں گی اور اس کا دل نہیں سوئے گا۔ اس کا باپ لمبا، کم گوشت والا ہو گا، گویا اس کی ناک چونچ ہے؛ اور اس کی ماں بھاری بھرکم، لمبے پستانوں والی عورت ہو گی۔” ابو بکرہ ~h سے روایت ہے۔
 N: See the grading.
 #14520
@@ -108,7 +108,7 @@ U: “اللہ ہر رات آسمان دنیا کی طرف نازل ہوتا ہ�
 E: “Our Lord, Blessed and Most High, descends every night to the lowest heaven when the last third of the night remains, and He says: ‘Who calls on Me, so that I answer him? Who asks Me, so that I give to him? Who asks Me for forgiveness, so that I forgive him?’” From Abu Hurairah ~h.
 U: “ہمارا رب تبارک و تعالیٰ ہر رات آسمان دنیا کی طرف نازل ہوتا ہے جب رات کی آخری تہائی باقی رہ جاتی ہے، اور فرماتا ہے: کون مجھے پکارتا ہے کہ میں اسے قبول کروں؟ کون مجھ سے مانگتا ہے کہ میں اسے دوں؟ کون مجھ سے بخشش مانگتا ہے کہ میں اسے بخش دوں؟” ابوہریرہ ~h سے روایت ہے۔
 #14528
-E: “Isa son of Maryam, peace be upon him, will descend at the white minaret in the east of Damascus.” From Aws ibn Aws ~h.
+E: “Isa ibn Maryam, peace be upon him, will descend at the white minaret in the east of Damascus.” From Aws ibn Aws ~h.
 U: “عیسیٰ ابن مریم علیہ السلام دمشق کے مشرق میں سفید مینار کے پاس نازل ہوں گے۔” اوس بن اوس ~h سے روایت ہے۔
 #14529
 E: “Every day some mithqals of the blessing of Paradise come down into the Euphrates.” From Ibn Masud ~h.
@@ -119,7 +119,7 @@ E: “People of my ummah will settle in a low land they call al-Basrah, by a riv
 U: “میری امت کے کچھ لوگ ایک نشیبی زمین میں اتریں گے جسے وہ بصرہ کہیں گے، ایک دریا کے پاس جسے دجلہ کہا جاتا ہے، جس پر ایک پل ہو گا۔ اس کے رہنے والے بہت ہوں گے اور وہ مسلمانوں کے شہروں میں سے ہو گا۔ پھر جب آخری زمانہ ہو گا تو بنو قنطوراء آئیں گے، چوڑے چہروں اور چھوٹی آنکھوں والے لوگ، یہاں تک کہ وہ دریا کے کنارے پر اتریں گے۔ تو اس کے رہنے والے تین گروہوں میں بٹ جائیں گے: ایک گروہ گایوں کی دمیں اور بیابان اختیار کرے گا اور وہ ہلاک ہوئے؛ ایک گروہ اپنی جانوں کے لیے (امان) لے گا اور انہوں نے کفر کیا؛ اور ایک گروہ اپنی اولاد کو اپنی پیٹھوں کے پیچھے رکھے گا اور ان سے لڑے گا، اور وہی شہید ہیں۔” ابو بکرہ ~h سے روایت ہے۔
 N: “Take to the tails of cattle” means going away with their herds. No one is to be judged by his people or his looks.
 #14531
-E: “A generation will arise who recite the Quran while it does not go beyond their collarbones. Whenever a horn comes out it will be cut off, whenever a horn comes out it will be cut off, until the Dajjal comes out in their ranks.” From Ibn Umar ~t.
+E: “A generation will arise who recite the Quran while it does not go beyond their collarbones. Whenever a horn comes out it will be cut off, whenever a horn comes out it will be cut off, until al-Dajjal comes out in their ranks.” From Ibn Umar ~t.
 U: “ایک نئی نسل اٹھے گی جو قرآن پڑھے گی، وہ ان کی ہنسلیوں سے آگے نہیں بڑھے گا۔ جب بھی کوئی سینگ نکلے گا کاٹ دیا جائے گا، جب بھی کوئی سینگ نکلے گا کاٹ دیا جائے گا، یہاں تک کہ ان کی صفوں میں دجال نکلے گا۔” ابن عمر ~t سے روایت ہے۔
 N: “Horn” (qarn) can also mean a generation or a group: whenever a group of them appears it is cut off. The word given as “ranks” (arad) is not clear; it can mean sides or large bodies of people.
 #14532
@@ -210,9 +210,9 @@ U: “ابن آدم بوڑھا ہو جاتا ہے اور دو چیزیں اس ک
 E: “The son of Adam grows old, and two things grow young in him: greed for wealth and greed for (long) life.” From Anas ~h.
 U: “ابن آدم بوڑھا ہوتا ہے اور اس میں دو چیزیں جوان ہوتی ہیں: مال کی حرص اور عمر کی حرص۔” انس ~h سے روایت ہے۔
 #14556
-E: “This clan of Quraysh will destroy the people.” They said, “Then what do you command us?” He said, “If only the people kept away from them.” From Abu Hurairah ~h.
+E: “This clan of Quraish will destroy the people.” They said, “Then what do you command us?” He said, “If only the people kept away from them.” From Abu Hurairah ~h.
 U: “قریش کا یہ قبیلہ لوگوں کو ہلاک کرے گا۔” لوگوں نے کہا: “پھر آپ ہمیں کیا حکم دیتے ہیں؟” فرمایا: “کاش لوگ ان سے الگ رہتے۔” ابوہریرہ ~h سے روایت ہے۔
-N: The text does not say who of Quraysh is meant; it is no ground for blaming the whole of Quraysh. Ask a scholar.
+N: The text does not say who of Quraish is meant; it is no ground for blaming the whole of Quraish. Ask a scholar.
 #14557
 E: “The people of al-Madinah enter ihram from Dhu al-Hulaifah, the people of Syria (al-Sham) enter ihram from al-Juhfah, the people of Najd enter ihram from Qarn, and the people of Yemen enter ihram from Yalamlam.” From Ibn Umar ~t.
 U: “مدینہ والے ذوالحلیفہ سے احرام باندھیں، شام والے جحفہ سے احرام باندھیں، نجد والے قرن سے احرام باندھیں، اور یمن والے یلملم سے احرام باندھیں۔” ابن عمر ~t سے روایت ہے۔

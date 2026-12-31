@@ -369,7 +369,7 @@ U: “بندہ جس حال پر مرتا ہے اس میں سب سے بہتر ی�
 E: “The best mosques of women are the innermost part of their houses.” From Umm Salamah ~e.
 U: “عورتوں کی سب سے بہتر مسجدیں ان کے گھروں کا اندرونی حصہ ہیں۔” ام سلمہ ~e سے روایت ہے۔
 #6232
-E: “The best of the women of the worlds are four: Maryam bint Imran, Khadijah bint Khuwailid, Fatimah bint Muhammad ﷺ, and Asiyah the wife of Firawn.” From Anas ~h.
+E: “The best of the women of the worlds are four: Maryam bint Imran, Khadijah bint Khuwailid, Fatimah bint Muhammad ﷺ, and Asiyah the wife of Pharaoh.” From Anas ~h.
 U: “جہانوں کی عورتوں میں سب سے بہتر چار ہیں: مریم بنت عمران، خدیجہ بنت خویلد، فاطمہ بنت محمد ﷺ، اور فرعون کی بیوی آسیہ۔” انس ~h سے روایت ہے۔
 #6233
 E: “The best of the women of my ummah are those with the brightest faces and the least dowries.” From Aishah ~e.
@@ -391,7 +391,7 @@ U: “اس کی عورتوں میں سب سے بہتر مریم بنت عمرا�
 N: The text does not say what “its” stands for; it can be the world, or the time of each of the two.
 #6238
 E: “The best of this ummah are its first and its last. Among the first of it is the Messenger of Allah ﷺ, and among the last of it is Isa ibn Maryam, peace be upon him. Between them is a crooked way: it is not of you, and you are not of them.” From Urwah ibn Ruwaim, without naming a Companion (mursal).
-U: “اس امت میں سب سے بہتر اس کے پہلے اور اس کے آخری ہیں۔ اس کے پہلوں میں اللہ کے رسول ﷺ ہیں، اور اس کے آخریوں میں عیسیٰ بن مریم علیہ السلام ہیں۔ اور اس کے درمیان ایک ٹیڑھا راستہ ہے: وہ تم سے نہیں اور تم ان سے نہیں۔” عروہ بن رویم سے مرسل روایت ہے۔
+U: “اس امت میں سب سے بہتر اس کے پہلے اور اس کے آخری ہیں۔ اس کے پہلوں میں اللہ کے رسول ﷺ ہیں، اور اس کے آخریوں میں عیسیٰ ابن مریم علیہ السلام ہیں۔ اور اس کے درمیان ایک ٹیڑھا راستہ ہے: وہ تم سے نہیں اور تم ان سے نہیں۔” عروہ بن رویم سے مرسل روایت ہے۔
 N: “Not of you” is as printed (minka); minni, “of me”, which differs by one letter, seems to be meant: “it is not of me and I am not of them” (compare 6101). Do not judge a particular person by it.
 #6239
 E: “The best of them is the one of them with the easiest dowry.” From Ibn Abbas ~t.

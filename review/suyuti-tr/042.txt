@@ -342,7 +342,7 @@ U: “تین باتوں پر میں قسم کھاتا ہوں: اللہ تعال�
 E: “Three things I fear for my ummah: asking for rain by the stars, the injustice of the ruler, and denying the decree.” From Jabir ibn Samurah ~h.
 U: “تین چیزوں کا مجھے اپنی امت پر خوف ہے: ستاروں کے ذریعے بارش مانگنا، بادشاہ کا ظلم، اور تقدیر کو جھٹلانا۔” جابر بن سمرہ ~h سے روایت ہے۔
 #5522
-E: “Three things: when they come out, no soul will benefit from its faith if it had not believed before or earned good in its faith: the rising of the sun from its setting place, the Dajjal, and the Beast of the earth.” From Abu Hurairah ~h.
+E: “Three things: when they come out, no soul will benefit from its faith if it had not believed before or earned good in its faith: the rising of the sun from its setting place, al-Dajjal, and the Beast of the earth.” From Abu Hurairah ~h.
 U: “تین چیزیں ہیں کہ جب وہ نکل آئیں گی تو کسی جان کو اس کا ایمان فائدہ نہ دے گا جو پہلے ایمان نہ لائی ہو یا جس نے اپنے ایمان میں کوئی بھلائی نہ کمائی ہو: سورج کا اپنے ڈوبنے کی جگہ سے نکلنا، دجال، اور زمین کا جانور (دابہ)۔” ابوہریرہ ~h سے روایت ہے۔
 N: The words on faith are those of al-Anam 6:158.
 #5523
@@ -427,7 +427,7 @@ U: “تین باتیں ایمان کے اخلاق میں سے ہیں: وہ کہ
 E: “Three things are of the character of prophethood: hastening the breaking of the fast, delaying the pre-dawn meal, and putting the right (hand) on the left in the prayer.” From Abu al-Darda ~h.
 U: “تین باتیں نبوت کے اخلاق میں سے ہیں: افطار میں جلدی کرنا، سحری میں تاخیر کرنا، اور نماز میں دایاں (ہاتھ) بائیں پر رکھنا۔” ابو درداء ~h سے روایت ہے۔
 #5548
-E: “Three things are of the root of faith: holding back from the one who says ‘There is no god but Allah’, not calling him a disbeliever for a sin nor putting him out of Islam for a deed; jihad, which goes on from when Allah sent me until the last of my ummah fights the Dajjal, and which neither the injustice of an unjust one nor the justice of a just one makes void; and belief in the decrees.” From Anas ~h.
+E: “Three things are of the root of faith: holding back from the one who says ‘There is no god but Allah’, not calling him a disbeliever for a sin nor putting him out of Islam for a deed; jihad, which goes on from when Allah sent me until the last of my ummah fights al-Dajjal, and which neither the injustice of an unjust one nor the justice of a just one makes void; and belief in the decrees.” From Anas ~h.
 U: “تین باتیں ایمان کی جڑ میں سے ہیں: جو لا الٰہ الا اللہ کہے اس سے ہاتھ روکنا، نہ اسے کسی گناہ کی وجہ سے کافر کہنا اور نہ اسے کسی عمل کی وجہ سے اسلام سے نکالنا؛ جہاد، جو جاری ہے جب سے اللہ نے مجھے بھیجا یہاں تک کہ میری امت کا آخری حصہ دجال سے لڑے گا، اسے نہ کسی ظالم کا ظلم باطل کرتا ہے اور نہ کسی عادل کا عدل؛ اور تقدیروں پر ایمان۔” انس ~h سے روایت ہے۔
 N: Jihad belongs to the ruler and has its rules; it is not a matter for private persons to start.
 #5549

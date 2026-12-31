@@ -26,7 +26,7 @@ U: آپ ﷺ چھوٹی چٹائی پر نماز پڑھتے تھے۔ میمونہ
 #9480
 E: He ﷺ used to pray for blessing on a man whom he saw serving his companions. From Ali ibn Abi Rabah, without naming a Companion (mursal).
 U: آپ ﷺ اس آدمی کے لیے رحمت کی دعا کرتے تھے جسے اپنے ساتھیوں کی خدمت کرتے دیکھتے۔ علی بن ابی رباح سے مرسل روایت ہے۔
-N: “His companions” can be the man's own or the Prophet's ﷺ. The verb (yusalli ala) is also used of the funeral prayer.
+N: “His companions” can be the man’s own or the Prophet’s ﷺ. The verb (yusalli ala) is also used of the funeral prayer.
 #9481
 E: He ﷺ used to pray on a carpet. From Ibn Abbas ~t.
 U: آپ ﷺ بچھونے پر نماز پڑھتے تھے۔ ابن عباس ~t سے روایت ہے۔
@@ -277,7 +277,7 @@ U: آپ ﷺ نماز میں جمائی لینا ناپسند کرتے تھے۔ �
 #9556
 E: Of horses he ﷺ used to dislike the shikal. From Abu Hurairah ~h.
 U: آپ ﷺ گھوڑوں میں شکال کو ناپسند کرتے تھے۔ ابوہریرہ ~h سے روایت ہے۔
-N: Shikal is a pattern of white on some of a horse's legs and not on the others; the text does not say which legs.
+N: Shikal is a pattern of white on some of a horse’s legs and not on the others; the text does not say which legs.
 #9557
 E: He ﷺ used to dislike a violent sneeze in the mosque. From Abu Hurairah ~h.
 U: آپ ﷺ مسجد میں زور کی چھینک ناپسند کرتے تھے۔ ابوہریرہ ~h سے روایت ہے۔

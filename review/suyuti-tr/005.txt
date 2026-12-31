@@ -82,7 +82,7 @@ E: “When you scent the dead person with incense, scent him three times.” Fro
 U: “جب تم میت کو (خوشبو کی) دھونی دو تو تین بار دھونی دو۔” جابر ~h سے روایت ہے۔
 #567
 E: “When one of you loves his brother, let him tell him that he loves him.” From al-Miqdam ibn Madikarib ~h; from Anas ~h; and from a man of the Companions ~h.
-U: “جب تم میں سے کوئی اپنے بھائی سے محبت کرے تو اسے بتا دے کہ وہ اس سے محبت کرتا ہے۔” مقدام بن معدیکرب ~h سے؛ انس ~h سے؛ اور صحابہ میں سے ایک آدمی ~h سے روایت ہے۔
+U: “جب تم میں سے کوئی اپنے بھائی سے محبت کرے تو اسے بتا دے کہ وہ اس سے محبت کرتا ہے۔” مقدام بن معدی کرب ~h سے؛ انس ~h سے؛ اور صحابہ میں سے ایک آدمی ~h سے روایت ہے۔
 N: The print has the first narrator as al-Miqdad ibn Madikarib; the name is al-Miqdam.
 #568
 E: “When one of you loves his brother for the sake of Allah, let him tell him, for that keeps the closeness longer and makes the affection firmer.” From Mujahid, without naming a Companion (mursal).

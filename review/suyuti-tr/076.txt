@@ -65,10 +65,10 @@ U: “تمہارے مردوں کو امانت دار لوگ غسل دیں۔” �
 E: “Trials like pieces of the dark night will surely cover my ummah after me. In them a man will be a believer in the morning and a disbeliever in the evening. Some people will sell their religion for a little of the goods of this world.” From Ibn Umar ~t.
 U: “میرے بعد میری امت پر ضرور اندھیری رات کے ٹکڑوں جیسے فتنے چھا جائیں گے۔ ان میں آدمی صبح کو مومن ہو گا اور شام کو کافر۔ کچھ لوگ اپنا دین دنیا کے تھوڑے سے سامان کے بدلے بیچ دیں گے۔” ابن عمر ~t سے روایت ہے۔
 #10353
-E: “The people will surely flee from the Dajjal into the mountains.” From Umm Sharik ~e.
+E: “The people will surely flee from al-Dajjal into the mountains.” From Umm Sharik ~e.
 U: “لوگ ضرور دجال سے پہاڑوں میں بھاگیں گے۔” ام شریک ~e سے روایت ہے۔
 #10354
-E: “The son of Maryam, peace be upon him, will surely kill the Dajjal at the gate of Ludd.” From Mujammi ibn Jariyah ~h.
+E: “The son of Maryam, peace be upon him, will surely kill al-Dajjal at the gate of Ludd.” From Mujammi ibn Jariyah ~h.
 U: “ابن مریم علیہ السلام ضرور دجال کو لد کے دروازے پر قتل کریں گے۔” مجمع بن جاریہ ~h سے روایت ہے۔
 N: Ludd (Lod) is a town in Palestine.
 #10355
@@ -183,7 +183,7 @@ E: “It is surely near that a man will wish that he had fallen from the Pleiade
 U: “ضرور قریب ہے کہ ایک آدمی تمنا کرے کہ وہ ثریا سے گر پڑتا اور لوگوں کے معاملات میں سے کسی چیز کا والی نہ بنا ہوتا۔” ابوہریرہ ~h سے روایت ہے۔
 #10389
 E: “Isa ibn Maryam, peace be upon him, will surely come down as a judge and a just imam. He will surely travel road after road, making hajj or umrah, and he will surely come to my grave until he greets me, and I shall surely answer him.” From Abu Hurairah ~h.
-U: “عیسیٰ بن مریم علیہ السلام ضرور فیصلہ کرنے والے اور انصاف والے امام بن کر اتریں گے۔ وہ ضرور راستہ راستہ چلیں گے، حج یا عمرہ کرتے ہوئے، اور ضرور میری قبر پر آئیں گے یہاں تک کہ مجھے سلام کریں گے، اور میں ضرور انہیں جواب دوں گا۔” ابوہریرہ ~h سے روایت ہے۔
+U: “عیسیٰ ابن مریم علیہ السلام ضرور فیصلہ کرنے والے اور انصاف والے امام بن کر اتریں گے۔ وہ ضرور راستہ راستہ چلیں گے، حج یا عمرہ کرتے ہوئے، اور ضرور میری قبر پر آئیں گے یہاں تک کہ مجھے سلام کریں گے، اور میں ضرور انہیں جواب دوں گا۔” ابوہریرہ ~h سے روایت ہے۔
 #10390
 E: “The putting off (of a debt) by one who is able to pay makes his honour and his punishment lawful.” From al-Sharid ibn Suwaid ~h.
 U: “ادا کرنے کی طاقت رکھنے والے کا (قرض میں) ٹال مٹول کرنا اس کی عزت اور اس کی سزا کو حلال کر دیتا ہے۔” شرید بن سوید ~h سے روایت ہے۔
@@ -191,7 +191,7 @@ N: “His honour” means that he may be spoken of for it. The text does not say
 #10391
 E: “One winding, not two windings.” From Umm Salamah ~e.
 U: “ایک لپیٹ، دو لپیٹیں نہیں۔” ام سلمہ ~e سے روایت ہے۔
-N: The text does not say what is wound; the winding of a woman's head covering seems to be meant.
+N: The text does not say what is wound; the winding of a woman’s head covering seems to be meant.
 #10392
 E: “Clothing makes riches show, oil takes away wretchedness, and by good treatment of the slave Allah humbles the enemy.” From Aishah ~e.
 U: “لباس مال داری ظاہر کرتا ہے، تیل خستہ حالی دور کرتا ہے، اور غلام کے ساتھ اچھا سلوک کرنا، اس کے ذریعے اللہ دشمن کو رسوا کرتا ہے۔” عائشہ ~e سے روایت ہے۔
@@ -225,7 +225,7 @@ U: “جو وتر پڑھے بغیر نہیں سوتا وہ محتاط ہے۔” 
 #10401
 E: “The one who strangles himself will strangle himself in the Fire, and the one who stabs himself will stab himself in the Fire.” From Abu Hurairah ~h.
 U: “جو اپنا گلا گھونٹتا ہے وہ آگ میں اسے گھونٹے گا، اور جو اپنے آپ کو نیزہ مارتا ہے وہ آگ میں اپنے آپ کو نیزہ مارے گا۔” ابوہریرہ ~h سے روایت ہے۔
-N: A warning against taking one's own life. Whoever has such thoughts should speak to someone and get help at once.
+N: A warning against taking one’s own life. Whoever has such thoughts should speak to someone and get help at once.
 #10402
 E: “The one who begs without need is like the one who picks up live coals.” From Hubshi ibn Junadah ~h.
 U: “جو حاجت کے بغیر مانگتا ہے وہ اس کی طرح ہے جو انگارے چنتا ہے۔” حبشی بن جنادہ ~h سے روایت ہے۔
@@ -408,7 +408,7 @@ E: “Allah does not give a servant leave to supplicate until He has given him l
 U: “اللہ کسی بندے کو دعا کی اجازت نہیں دیتا یہاں تک کہ اسے قبولیت کی اجازت دے چکا ہوتا ہے۔” انس ~h سے روایت ہے۔
 #10457
 E: “Allah has not listened to a servant in anything better than two rakahs or more than two rakahs. Piety is scattered over the head of the servant as long as he is in prayer; and a servant does not draw near to Allah, Mighty and Majestic, by anything better than what came forth from Him.” From Abu Umamah ~h.
-U: “اللہ نے کسی بندے کی کسی چیز کو اتنی توجہ سے نہیں سنا جو دو رکعتوں یا دو رکعتوں سے زیادہ سے افضل ہو۔ اور نیکی بندے کے سر پر بکھیری جاتی ہے جب تک وہ نماز میں ہوتا ہے؛ اور کوئی بندہ اللہ عز و جل کا قرب اس سے افضل چیز کے ذریعے حاصل نہیں کرتا جو اس سے نکلی۔” ابو امامہ ~h سے روایت ہے۔
+U: “اللہ نے کسی بندے کی کوئی ایسی چیز نہیں سنی جو دو رکعتوں یا دو رکعتوں سے زیادہ (نماز) سے افضل ہو۔ اور نیکی بندے کے سر پر بکھیری جاتی ہے جب تک وہ نماز میں ہوتا ہے؛ اور کوئی بندہ اللہ عز و جل کا قرب اس سے افضل چیز کے ذریعے حاصل نہیں کرتا جو اس سے نکلی۔” ابو امامہ ~h سے روایت ہے۔
 N: “What came forth from Him” seems to mean the Quran. “Listened to” (adhina) can also mean “gave leave to”.
 #10458
 E: “I do not know whether Tubba was a prophet or not; I do not know whether Dhu al-Qarnain was a prophet or not; and I do not know whether the fixed punishments are expiations for those who receive them or not.” From Abu Hurairah ~h.
@@ -448,7 +448,7 @@ U: “اس نے تکبر نہیں کیا جس کے ساتھ اس کے خادم �
 E: “No servant keeps a secret but Allah clothes him in its cloak: if it is good, then good; and if it is evil, then evil.” From Jundub al-Bajali ~h.
 U: “کوئی بندہ کوئی راز نہیں چھپاتا مگر اللہ اسے اس کی چادر پہنا دیتا ہے: اگر اچھا ہو تو اچھی، اور اگر برا ہو تو بری۔” جندب بجلی ~h سے روایت ہے۔
 #10469
-E: “However much you let it grow light for the Fajr prayer, it is greater for the reward.” From men of the Ansar ~p.
+E: “However much you let it grow light for the morning prayer, it is greater for the reward.” From men of the Ansar ~p.
 U: “تم صبح کی نماز کو جتنا روشن کرو، وہ اجر کے لیے زیادہ بڑا ہے۔” انصار کے کچھ آدمیوں ~p سے روایت ہے۔
 #10470
 E: “What is below the two ankles of the waist-wrap is in the Fire.” From Abu Hurairah ~h.

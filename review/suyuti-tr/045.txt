@@ -419,7 +419,7 @@ E: “Al-Hasan and al-Husain are the masters of the young men of the people of P
 U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں۔” ابو سعید ~h سے، عمر ~h سے، علی ~h سے، جابر ~h سے، ابوہریرہ ~h سے، اسامہ بن زید ~h سے، براء ~h سے اور ابن مسعود ~h سے روایت ہے۔
 #5940
 E: “Al-Hasan and al-Husain are the masters of the young men of the people of Paradise, except for the two cousins, Isa ibn Maryam and Yahya ibn Zakariyya, peace be upon them. And Fatimah is the mistress of the women of the people of Paradise, except for what is of Maryam bint Imran.” From Abu Said ~h.
-U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں، سوائے دو خالہ زاد بھائیوں عیسیٰ بن مریم اور یحییٰ بن زکریا علیہما السلام کے۔ اور فاطمہ جنت والوں کی عورتوں کی سردار ہیں، سوائے اس کے جو مریم بنت عمران کا (مقام) ہے۔” ابو سعید ~h سے روایت ہے۔
+U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں، سوائے دو خالہ زاد بھائیوں عیسیٰ ابن مریم اور یحییٰ بن زکریا علیہما السلام کے۔ اور فاطمہ جنت والوں کی عورتوں کی سردار ہیں، سوائے اس کے جو مریم بنت عمران کا (مقام) ہے۔” ابو سعید ~h سے روایت ہے۔
 #5941
 E: “Al-Hasan and al-Husain are the masters of the young men of the people of Paradise, and their father is better than they are.” From Ibn Umar ~t, from Qurrah ~h, from Malik ibn al-Huwairith ~h and from Ibn Masud ~h.
 U: “حسن اور حسین جنت والوں کے جوانوں کے سردار ہیں، اور ان کے والد ان دونوں سے بہتر ہیں۔” ابن عمر ~t سے، قرہ ~h سے، مالک بن حویرث ~h سے اور ابن مسعود ~h سے روایت ہے۔

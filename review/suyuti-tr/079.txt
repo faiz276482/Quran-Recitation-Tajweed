@@ -44,7 +44,7 @@ U: “کوئی گھر والے نہیں جن کے پاس ایک بکری ہو م
 #10796
 E: “No household keep joining but Allah Most High makes provision flow to them, and they are in the shelter of Allah Most High.” From Ibn Abbas ~t.
 U: “کوئی گھر والے نہیں جو ملاتے رہیں مگر اللہ تعالیٰ ان پر رزق جاری کر دیتا ہے، اور وہ اللہ تعالیٰ کی پناہ میں ہوتے ہیں۔” ابن عباس ~t سے روایت ہے۔
-N: The text does not say what they join: it can mean keeping the ties of kin, or joining one day's fast to the next.
+N: The text does not say what they join: it can mean keeping the ties of kin, or joining one day’s fast to the next.
 #10797
 E: “There is no household to whom a yoke of oxen comes in the morning but they are abased.” From Abu Umamah ~h.
 U: “کوئی گھر والے نہیں جن کے پاس صبح کو بیلوں کی جوڑی آئے مگر وہ ذلیل ہو جاتے ہیں۔” ابو امامہ ~h سے روایت ہے۔

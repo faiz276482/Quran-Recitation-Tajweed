@@ -301,16 +301,16 @@ N: The second name is given as printed; it looks misprinted (Ayyash is written a
 E: “Look for the hour that is hoped for on the day of Friday after Asr, until the setting of the sun.” From Anas ~h.
 U: “جمعہ کے دن جس گھڑی کی امید کی جاتی ہے اسے عصر کے بعد سورج کے غائب ہونے تک تلاش کرو۔” انس ~h سے روایت ہے۔
 #2380
-E: “Look for the Night of al-Qadr on the last night of Ramadan.” From Muawiyah ~h.
+E: “Look for the Night of Decree on the last night of Ramadan.” From Muawiyah ~h.
 U: “شب قدر کو رمضان کی آخری رات میں تلاش کرو۔” معاویہ ~h سے روایت ہے۔
 #2381
-E: “Look for the Night of al-Qadr on the twenty-fourth.” From Ibn Abbas ~t.
+E: “Look for the Night of Decree on the twenty-fourth.” From Ibn Abbas ~t.
 U: “شب قدر کو چوبیسویں (رات) میں تلاش کرو۔” ابن عباس ~t سے روایت ہے۔
 #2382
-E: “Look for the Night of al-Qadr in the last ten (nights) of Ramadan, on an odd one; for I had seen it, then I was made to forget it.” From Jabir ibn Samurah ~h.
+E: “Look for the Night of Decree in the last ten (nights) of Ramadan, on an odd one; for I had seen it, then I was made to forget it.” From Jabir ibn Samurah ~h.
 U: “شب قدر کو رمضان کے آخری عشرے کی طاق (رات) میں تلاش کرو؛ کیونکہ میں نے اسے دیکھا تھا، پھر وہ مجھے بھلا دی گئی۔” جابر بن سمرہ ~h سے روایت ہے۔
 #2383
-E: “Look for the Night of al-Qadr on the night of the twenty-seventh.” From Muawiyah ~h.
+E: “Look for the Night of Decree on the night of the twenty-seventh.” From Muawiyah ~h.
 U: “شب قدر کو ستائیسویں رات میں تلاش کرو۔” معاویہ ~h سے روایت ہے۔
 #2384
 E: “Look (for something), even if it is a ring of iron.” From Sahl ibn Sad ~h.
@@ -319,7 +319,7 @@ N: The text does not say what it is for.
 #2385
 E: “Look for it in the last ten; and if one of you is weak or unable, let him not be overcome in the remaining seven.” From Ibn Umar ~t.
 U: “اسے آخری عشرے میں تلاش کرو؛ اور اگر تم میں سے کوئی کمزور یا عاجز ہو جائے تو باقی سات (راتوں) میں ہرگز مغلوب نہ ہو۔” ابن عمر ~t سے روایت ہے۔
-N: “It” is the Night of al-Qadr; also in 2386 to 2389.
+N: “It” is the Night of Decree; also in 2386 to 2389.
 #2386
 E: “Look for it in the last ten, for it is on an odd one: on the twenty-first, or the twenty-third, or the twenty-fifth, or the twenty-seventh, or the twenty-ninth, or the last night. Whoever stands (in prayer) on it with faith and hoping for reward, his past sins and his later ones are forgiven him.” From Ubadah ibn al-Samit ~h.
 U: “اسے آخری عشرے میں تلاش کرو، کیونکہ وہ طاق (رات) میں ہے: اکیسویں یا تئیسویں یا پچیسویں یا ستائیسویں یا انتیسویں یا آخری رات میں۔ جس نے ایمان کے ساتھ اور ثواب کی نیت سے اس میں قیام کیا اس کے پچھلے اور بعد کے گناہ بخش دیے گئے۔” عبادہ بن صامت ~h سے روایت ہے۔

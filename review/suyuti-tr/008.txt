@@ -237,7 +237,7 @@ U: “جب تم جنازہ دیکھو تو کھڑے ہو جاؤ؛ اور جو ا
 #1062
 E: “When you see the funeral, stand up for it until it leaves you behind or is put down.” From Ammar ibn Rabiah ~h.
 U: “جب تم جنازہ دیکھو تو اس کے لیے کھڑے ہو جاؤ یہاں تک کہ وہ تمہیں پیچھے چھوڑ دے یا رکھ دیا جائے۔” عمار بن ربیعہ ~h سے روایت ہے۔
-N: The narrator's name is most likely Amir ibn Rabiah, as at no. 1043; the source line prints Ammar.
+N: The narrator’s name is most likely Amir ibn Rabiah, as at no. 1043; the source line prints Ammar.
 #1063
 E: “When you see a fire burning, say ‘Allah is the Greatest’, for saying it puts it out.” From Ibn Amr ~t.
 U: “جب تم آگ لگی دیکھو تو اللہ اکبر کہو، کیونکہ تکبیر اسے بجھا دیتی ہے۔” ابن عمرو ~t سے روایت ہے۔

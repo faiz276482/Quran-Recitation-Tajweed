@@ -243,7 +243,7 @@ E: “Gold and silk are lawful for the females of my ummah and forbidden to its 
 U: “سونا اور ریشم میری امت کی عورتوں کے لیے حلال اور اس کے مردوں پر حرام ہے۔” زید بن ارقم ~h سے اور واثلہ ~h سے روایت ہے۔
 #6492
 E: “Isa ibn Maryam, peace be upon him, saw a man stealing and said to him, ‘Have you stolen?’ He said, ‘No indeed, by Him besides Whom there is no god.’ So Isa said, ‘I believe in Allah, and I say that my eye has lied.’” From Abu Hurairah ~h.
-U: “عیسیٰ بن مریم علیہ السلام نے ایک آدمی کو چوری کرتے دیکھا تو اس سے کہا: کیا تم نے چوری کی؟ اس نے کہا: ہرگز نہیں، اس ذات کی قسم جس کے سوا کوئی معبود نہیں۔ تو عیسیٰ نے کہا: میں اللہ پر ایمان لایا اور میں نے اپنی آنکھ کو جھٹلایا۔” ابوہریرہ ~h سے روایت ہے۔
+U: “عیسیٰ ابن مریم علیہ السلام نے ایک آدمی کو چوری کرتے دیکھا تو اس سے کہا: کیا تم نے چوری کی؟ اس نے کہا: ہرگز نہیں، اس ذات کی قسم جس کے سوا کوئی معبود نہیں۔ تو عیسیٰ نے کہا: میں اللہ پر ایمان لایا اور میں نے اپنی آنکھ کو جھٹلایا۔” ابوہریرہ ~h سے روایت ہے۔
 #6493
 E: “When my mother gave birth to me she saw a light shine out from her by which the palaces of Busra were lit up.” From Abu al-Ajfa.
 U: “جب میری والدہ نے مجھے جنا تو انہوں نے دیکھا کہ ان سے ایک نور چمکا جس سے بصریٰ کے محل روشن ہو گئے۔” ابو العجفاء سے روایت ہے۔
@@ -389,7 +389,7 @@ N: The second and the third saying are hadith of their own, printed inside the s
 E: “On the night I was taken on the night journey I saw written on the door of Paradise: ‘Charity is (rewarded) with ten times its like, and a loan with eighteen.’ I said, ‘O Jibril, why is a loan better than charity?’ He said, ‘Because one who begs asks while he has (something), but one who borrows borrows only out of need.’” From Anas ~h.
 U: “جس رات مجھے سیر کرائی گئی میں نے جنت کے دروازے پر لکھا دیکھا: صدقہ اپنے جیسے دس کے برابر ہے اور قرض اٹھارہ کے برابر۔ میں نے کہا: اے جبریل! قرض صدقے سے افضل کیوں ہے؟ انہوں نے کہا: کیونکہ مانگنے والا مانگتا ہے حالانکہ اس کے پاس (کچھ) ہوتا ہے، اور قرض لینے والا صرف ضرورت سے قرض لیتا ہے۔” انس ~h سے روایت ہے۔
 #6538
-E: “On the night I was taken on the night journey I saw Musa, peace be upon him, a brown man, tall, curly-haired, as if he were one of the men of Shanuah. And I saw Isa, peace be upon him, a man of middle build, (inclining) to red and white, with straight hair on his head. And I saw Malik, the keeper of the Fire, and the Dajjal.” From Ibn Abbas ~t.
+E: “On the night I was taken on the night journey I saw Musa, peace be upon him, a brown man, tall, curly-haired, as if he were one of the men of Shanuah. And I saw Isa, peace be upon him, a man of middle build, (inclining) to red and white, with straight hair on his head. And I saw Malik, the keeper of the Fire, and al-Dajjal.” From Ibn Abbas ~t.
 U: “جس رات مجھے سیر کرائی گئی میں نے موسیٰ علیہ السلام کو دیکھا، گندمی رنگ کے لمبے آدمی، گھنگھریالے بالوں والے، گویا وہ شنوءہ کے مردوں میں سے ہوں۔ اور میں نے عیسیٰ علیہ السلام کو دیکھا، درمیانے قد کے آدمی، سرخی اور سفیدی کی طرف (مائل)، سر کے بال سیدھے۔ اور میں نے آگ کے داروغہ مالک کو اور دجال کو دیکھا۔” ابن عباس ~t سے روایت ہے۔
 N: Shanuah is the name of a tribe.
 #6539

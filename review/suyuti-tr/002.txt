@@ -35,7 +35,7 @@ U: “جبریل علیہ السلام میرے پاس آئے اور کہا: ا�
 #147
 E: “Jibril, peace be upon him, came to me and said, ‘O Muhammad, say.’ I said, ‘And what shall I say?’ He said, ‘Say: I seek refuge in the perfect words of Allah, which neither a righteous nor a wicked one can pass beyond, from the evil of what He created, made and brought into being; from the evil of what comes down from the sky, and from the evil of what goes up into it; from the evil of what He made in the earth and brought into being, and from the evil of what comes out of it; from the evil of the trials of the night and the day; and from the evil of everyone who comes by night, except one who comes with good, O Most Merciful.’” From Abd al-Rahman ibn Hanish ~h.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: اے محمد! کہیں۔ میں نے کہا: اور کیا کہوں؟ انہوں نے کہا: کہیں: میں اللہ کے پورے کلمات کی پناہ لیتا ہوں جن سے نہ کوئی نیک آگے بڑھ سکتا ہے اور نہ کوئی بدکار، اس کے شر سے جو اس نے پیدا کیا، پھیلایا اور وجود میں لایا؛ اس کے شر سے جو آسمان سے اترتا ہے، اور اس کے شر سے جو اس میں چڑھتا ہے؛ اس کے شر سے جو اس نے زمین میں پھیلایا اور وجود میں لایا، اور اس کے شر سے جو اس سے نکلتا ہے؛ رات اور دن کے فتنوں کے شر سے؛ اور ہر رات کو آنے والے کے شر سے، سوائے اس کے جو خیر لے کر آئے، اے رحمٰن!” عبدالرحمٰن بن حنیش ~h سے روایت ہے۔
-N: The narrator's father is written Khanbash in other books.
+N: The narrator’s father is written Khanbash in other books.
 #148
 E: “Jibril, peace be upon him, came to me and said, ‘O Muhammad, be loud with the talbiyah and make blood flow by slaughtering the camels.’” From Ibn Umar ~t.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: اے محمد! تلبیہ کے ساتھ خوب آواز بلند کرنے والے اور اونٹ نحر کر کے خوب خون بہانے والے بنیں۔” ابن عمر ~t سے روایت ہے۔
@@ -64,7 +64,7 @@ U: “جبریل علیہ السلام اللہ تبارک و تعالیٰ کے 
 #156
 E: “Jibril and Mikail, peace be upon them, came to me. Jibril sat on my right and Mikail on my left. Jibril said, ‘O Muhammad, recite the Quran in one harf.’ Mikail said, ‘Ask him for more.’ I said, ‘Give me more.’ He said, ‘Recite it in two harfs.’ Mikail said, ‘Ask him for more.’ I said, ‘Give me more.’ He said, ‘Recite it in three harfs.’ Mikail said, ‘Ask him for more.’ I said, ‘Give me more,’ and so on until he reached seven harfs. He said, ‘Recite it in seven harfs, each of them healing and sufficient.’” From Ubayy ibn Kab ~h, from Abu Bakrah ~h and from Ubadah ibn al-Samit ~h.
 U: “جبریل اور میکائیل علیہما السلام میرے پاس آئے۔ جبریل میرے دائیں اور میکائیل میرے بائیں بیٹھے۔ جبریل نے کہا: اے محمد! قرآن ایک حرف پر پڑھیں۔ میکائیل نے کہا: ان سے زیادہ مانگیں۔ میں نے کہا: مجھے زیادہ دیں۔ انہوں نے کہا: اسے دو حرفوں پر پڑھیں۔ میکائیل نے کہا: ان سے زیادہ مانگیں۔ میں نے کہا: مجھے زیادہ دیں۔ انہوں نے کہا: اسے تین حرفوں پر پڑھیں۔ میکائیل نے کہا: ان سے زیادہ مانگیں۔ میں نے کہا: مجھے زیادہ دیں، اسی طرح یہاں تک کہ وہ سات حرفوں تک پہنچے۔ انہوں نے کہا: اسے سات حرفوں پر پڑھیں، ان میں سے ہر ایک شافی اور کافی ہے۔” ابی بن کعب ~h سے، ابو بکرہ ~h سے اور عبادہ بن صامت ~h سے روایت ہے۔
-N: The source line prints “Abu Bakrah ibn al-Durais”; Ibn al-Durais is read here as the name of a source, not of the narrator's father. For “harf” see the note at 133.
+N: The source line prints “Abu Bakrah ibn al-Durais”; Ibn al-Durais is read here as the name of a source, not of the narrator’s father. For “harf” see the note at 133.
 #157
 E: “An angel came to me with a message from Allah, Mighty and Majestic. Then he raised his foot and set it above the sky, while the other was on the earth, and he had not raised it.” From Abu Hurairah ~h.
 U: “ایک فرشتہ اللہ عز و جل کی طرف سے ایک پیغام لے کر میرے پاس آیا۔ پھر اس نے اپنا پاؤں اٹھایا اور اسے آسمان کے اوپر رکھا، جبکہ دوسرا زمین پر تھا جسے اس نے نہیں اٹھایا۔” ابوہریرہ ~h سے روایت ہے۔
@@ -214,7 +214,7 @@ U: “اپنی تنگی اور اپنی آسانی میں اللہ سے ڈرو۔
 #202
 E: “Fear Allah in what you know.” From Zaid ibn Salamah al-Jufi ~h.
 U: “جو تم جانتے ہو اس میں اللہ سے ڈرو۔” زید بن سلمہ جعفی ~h سے روایت ہے۔
-N: Al-Tirmidhi has the narrator's name as Yazid ibn Salamah.
+N: Al-Tirmidhi has the narrator’s name as Yazid ibn Salamah.
 #203
 E: “Fear Allah, establish the prayer, give the zakah, make the hajj to the House, make the umrah, be good to your parents, keep the ties of your kin, host the guest, command what is right, forbid what is wrong, and move with the truth wherever it moves.” From Mukhawwal al-Sulami ~h.
 U: “اللہ سے ڈرو، نماز قائم کرو، زکوٰۃ دو، بیت اللہ کا حج کرو، عمرہ کرو، اپنے والدین سے نیکی کرو، اپنی رشتے داری جوڑو، مہمان کی مہمانی کرو، نیکی کا حکم دو، برائی سے روکو، اور حق جدھر پھرے اس کے ساتھ پھرو۔” مخول سلمی ~h سے روایت ہے۔
@@ -337,8 +337,8 @@ U: “مظلوم کی بددعا سے بچو، اگرچہ وہ کافر ہو، �
 E: “Beware of the slip of the scholar, and wait for his return.” From Kathir ibn Abdullah ibn Amr ibn Awf, from his father, from his grandfather ~h.
 U: “عالم کی لغزش سے بچو، اور اس کے لوٹ آنے کا انتظار کرو۔” کثیر بن عبداللہ بن عمرو بن عوف سے روایت ہے، وہ اپنے والد سے، وہ اپنے دادا ~h سے۔
 #242
-E: “Beware of the one with leprosy as the beast of prey is bewared of: when he goes down into a valley, go down into another.” From Abdullah ibn Jafar ~h.
-U: “جذام والے سے اس طرح بچو جس طرح درندے سے بچا جاتا ہے: جب وہ کسی وادی میں اترے تو تم دوسری میں اترو۔” عبداللہ بن جعفر ~h سے روایت ہے۔
+E: “Beware of the one with leprosy as the beast of prey is bewared of: when he goes down into a valley, go down into another.” From Abdullah ibn Jafar ~t.
+U: “جذام والے سے اس طرح بچو جس طرح درندے سے بچا جاتا ہے: جب وہ کسی وادی میں اترے تو تم دوسری میں اترو۔” عبداللہ بن جعفر ~t سے روایت ہے۔
 N: See the note at 230.
 #243
 E: “Beware of the insight of the believer, for he sees by the light of Allah, Mighty and Majestic.” From Abu Said ~h, from Abu Umamah ~h and from Ibn Umar ~t.
