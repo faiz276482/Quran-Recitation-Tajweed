@@ -481,8 +481,8 @@ U: “جو اللہ کی راہ میں (سرحد پر) پہرہ دیتے ہوئ�
 E: “Whoever dies while keeping guard at the frontier in the way of Allah, Allah makes him safe from the trial of the grave.” From Abu Umamah ~h.
 U: “جو اللہ کی راہ میں (سرحد پر) پہرہ دیتے ہوئے مرا، اللہ اسے قبر کے فتنے سے امن دیتا ہے۔” ابو امامہ ~h سے روایت ہے۔
 #12339
-E: “Whoever of my ummah dies doing the deed of the people of Lut, Allah moves him to them so that he is gathered with them.” From Anas ~h.
-U: “میری امت میں سے جو قوم لوط کا عمل کرتے ہوئے مرا، اللہ اسے ان کی طرف منتقل کر دیتا ہے یہاں تک کہ اس کا حشر انہی کے ساتھ ہو۔” انس ~h سے روایت ہے۔
+E: “Whoever of my ummah dies doing the deed of the people of Lut, peace be upon him, Allah moves him to them so that he is gathered with them.” From Anas ~h.
+U: “میری امت میں سے جو قوم لوط علیہ السلام کا عمل کرتے ہوئے مرا، اللہ اسے ان کی طرف منتقل کر دیتا ہے یہاں تک کہ اس کا حشر انہی کے ساتھ ہو۔” انس ~h سے روایت ہے۔
 N: See the grading. Lut, peace be upon him, was a prophet; “his people” are those he warned. The door of repentance is open.
 #12340
 E: “Whoever dies of the people of Paradise, young or old, they are brought back in Paradise as people of thirty (years), and they never go beyond that; and so it is with the people of the Fire.” From Abu Said ~h.
