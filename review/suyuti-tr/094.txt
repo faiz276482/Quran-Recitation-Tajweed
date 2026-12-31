@@ -225,13 +225,13 @@ E: “This is Quzah, and it is the place of standing; all of Jam (Muzdalifah) is
 U: “یہ قزح ہے، اور یہ ٹھہرنے کی جگہ ہے؛ جمع (مزدلفہ) سارا ٹھہرنے کی جگہ ہے۔ یہ قربانی کی جگہ ہے، اور منیٰ سارا قربانی کی جگہ ہے۔” علی ~h سے روایت ہے۔
 #13014
 E: “This is one of those who have fulfilled their vow,” meaning Talhah ~h. From Talhah ~h.
-U: “یہ ان میں سے ہے جنہوں نے اپنی نذر پوری کر دی”، یعنی طلحہ ~h۔ طلحہ ~h سے روایت ہے۔
+U: “یہ ان میں سے ہیں جنہوں نے اپنی نذر پوری کر دی”، یعنی طلحہ ~h۔ طلحہ ~h سے روایت ہے۔
 N: The words point to al-Ahzab 33:23.
 #13015
-E: “This one is of me,” meaning al-Hasan, “and Husain is of Ali.” From al-Miqdam ibn Madikarib ~h.
-U: “یہ مجھ سے ہے”، یعنی حسن، “اور حسین علی سے ہے۔” مقدام بن معدی کرب ~h سے روایت ہے۔
+E: “This one is of me,” meaning al-Hasan ~h, “and Husain is of Ali.” From al-Miqdam ibn Madikarib ~h.
+U: “یہ مجھ سے ہے”، یعنی حسن ~h، “اور حسین علی سے ہے۔” مقدام بن معدی کرب ~h سے روایت ہے۔
 #13016
-E: “This is the place of the waist-cloth; if you refuse, then lower; and if you refuse, then the waist-cloth has no right to what is below the ankles.” From Hudhaifah ~h.
+E: “This is the place of the waist-wrap; if you refuse, then lower; and if you refuse, then the waist-wrap has no right to what is below the ankles.” From Hudhaifah ~h.
 U: “یہ تہبند کی جگہ ہے؛ اگر تم نہ مانو تو (کچھ) نیچے؛ پھر اگر تم نہ مانو تو ٹخنوں سے نیچے تہبند کا کوئی حق نہیں۔” حذیفہ ~h سے روایت ہے۔
 N: The words go with a gesture; the text does not say which place was shown.
 #13017
@@ -293,7 +293,7 @@ N: The print seems to have “and is free for them” (fa-yafrughu); “and is a
 #13033
 E: “This and this are equal,” meaning the little finger and the thumb. From Ibn Abbas ~t.
 U: “یہ اور یہ برابر ہیں”، یعنی چھنگلی اور انگوٹھا۔ ابن عباس ~t سے روایت ہے۔
-N: It is about the blood-money for an injury to a finger.
+N: It is about the blood money for an injury to a finger.
 #13034
 E: “Hashim and al-Muttalib are like these two. May Allah curse whoever divides them! They brought us up when we were young and carried us when we were old.” From Zaid ibn Ali, without naming a Companion (mursal).
 U: “ہاشم اور مطلب ان دو کی طرح ہیں۔ اللہ اس پر لعنت کرے جو ان میں جدائی ڈالے! انہوں نے ہمیں بچپن میں پالا اور بڑے ہونے پر ہمارا بوجھ اٹھایا۔” زید بن علی سے مرسل روایت ہے۔
@@ -430,7 +430,7 @@ U: “تم نے اس کی کھال کیوں نہ لے لی، پھر اسے رن�
 N: It is about an animal that had died without being slaughtered.
 #13071
 E: “Why did you not leave him? Perhaps he would repent and Allah would accept his repentance,” meaning Maiz ~h. From Nuaim ibn Hazzal.
-U: “تم نے اسے کیوں نہ چھوڑ دیا؟ شاید وہ توبہ کرتا اور اللہ اس کی توبہ قبول کر لیتا”، یعنی ماعز ~h۔ نعیم بن ہزال سے روایت ہے۔
+U: “تم نے انہیں کیوں نہ چھوڑ دیا؟ شاید وہ توبہ کرتے اور اللہ ان کی توبہ قبول کر لیتا”، یعنی ماعز ~h۔ نعیم بن ہزال سے روایت ہے۔
 #13072
 E: “Come to the blessed nourishment,” meaning the meal before the fast (suhur). From al-Irbad ~h.
 U: “مبارک غذا کی طرف آؤ”، یعنی سحری۔ عرباض ~h سے روایت ہے۔

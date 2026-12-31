@@ -177,11 +177,11 @@ U: “جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو و
 E: “Whoever believes in Allah and the Last Day, let him not harm his neighbour; and take my charge to be good to women.” From Abu Hurairah ~h.
 U: “جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو وہ اپنے پڑوسی کو تکلیف نہ دے؛ اور عورتوں کے بارے میں بھلائی کی وصیت قبول کرو۔” ابوہریرہ ~h سے روایت ہے۔
 #12251
-E: “Whoever believes in Allah and the Last Day, let him not enter the bathhouse except with a waist-cloth.” From Jabir ~h.
+E: “Whoever believes in Allah and the Last Day, let him not enter the bathhouse except with a waist-wrap.” From Jabir ~h.
 U: “جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو وہ تہبند کے بغیر حمام میں داخل نہ ہو۔” جابر ~h سے روایت ہے۔
 N: Public bathhouses are meant.
 #12252
-E: “Whoever believes in Allah and the Last Day, let him not enter the bathhouse without a waist-cloth; whoever believes in Allah and the Last Day, let him not have his wife enter the bathhouse; and whoever believes in Allah and the Last Day, let him not sit at a table on which wine is passed round.” From Jabir ~h.
+E: “Whoever believes in Allah and the Last Day, let him not enter the bathhouse without a waist-wrap; whoever believes in Allah and the Last Day, let him not have his wife enter the bathhouse; and whoever believes in Allah and the Last Day, let him not sit at a table on which wine is passed round.” From Jabir ~h.
 U: “جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو وہ تہبند کے بغیر حمام میں داخل نہ ہو؛ جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو وہ اپنی بیوی کو حمام میں داخل نہ کرے؛ اور جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو وہ ایسے دسترخوان پر نہ بیٹھے جس پر شراب کا دور چلتا ہو۔” جابر ~h سے روایت ہے۔
 N: Public bathhouses are meant.
 #12253
@@ -400,7 +400,7 @@ E: “Whoever does not find sandals, let him wear leather socks and cut them bel
 U: “جسے جوتے نہ ملیں وہ موزے پہن لے اور انہیں ٹخنوں سے نیچے تک کاٹ دے۔” ابن عمر ~t سے روایت ہے۔
 N: It is about one in ihram; compare 12316, which does not speak of cutting. Ask a scholar.
 #12316
-E: “Whoever does not find sandals, let him wear leather socks; and whoever does not find a waist-cloth, let him wear trousers: (that is) the one in ihram.” From Jabir ~h and from Ibn Abbas ~t.
+E: “Whoever does not find sandals, let him wear leather socks; and whoever does not find a waist-wrap, let him wear trousers: (that is) the one in ihram.” From Jabir ~h and from Ibn Abbas ~t.
 U: “جسے جوتے نہ ملیں وہ موزے پہن لے؛ اور جسے تہبند نہ ملے وہ شلوار پہن لے: (یعنی) احرام والا۔” جابر ~h سے اور ابن عباس ~t سے روایت ہے۔
 #12317
 E: “Whoever does not resolve on the fast before Fajr, there is no fast for him.” From Hafsah ~e.

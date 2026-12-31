@@ -14,7 +14,7 @@ U: “کرسی موتی ہے اور قلم موتی ہے۔ قلم کی لمبا�
 N: The Kursi is the Footstool named in the Verse of the Kursi (2:255).
 #8876
 E: “Nobility is taqwa, honour is humility, and certainty is riches.” From Yahya ibn Abi Kathir, without naming a Companion (mursal).
-U: “بزرگی تقویٰ ہے، شرف تواضع ہے، اور یقین مالداری ہے۔” یحییٰ بن ابی کثیر سے مرسل روایت ہے۔
+U: “بزرگی تقویٰ ہے، شرف تواضع ہے، اور یقین مال داری ہے۔” یحییٰ بن ابی کثیر سے مرسل روایت ہے۔
 #8877
 E: “The noble one, son of the noble one, son of the noble one, son of the noble one: Yusuf, son of Yaqub, son of Ishaq, son of Ibrahim, peace be upon them.” From Ibn Umar ~t and from Abu Hurairah ~h.
 U: “کریم، کریم کے بیٹے، کریم کے بیٹے، کریم کے بیٹے: یوسف بن یعقوب بن اسحاق بن ابراہیم علیہم السلام ہیں۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
@@ -250,9 +250,9 @@ U: آپ ﷺ جب قضائے حاجت کا ارادہ کرتے تو اپنا کپ
 E: When he ﷺ wanted (to do) something, he said: “O Allah, give me what is good and choose for me.” From Abu Bakr ~h.
 U: آپ ﷺ جب کسی کام کا ارادہ کرتے تو فرماتے: “اے اللہ! میرے لیے بھلائی کر اور میرے لیے چن دے۔” ابوبکر ~h سے روایت ہے۔
 #8949
-E: When he ﷺ wanted to touch one of his wives skin to skin while she was menstruating, he told her to put on a waist-cloth, then he touched her. From Maimunah ~e.
+E: When he ﷺ wanted to touch one of his wives skin to skin while she was menstruating, he told her to put on a waist-wrap, then he touched her. From Maimunah ~e.
 U: آپ ﷺ جب اپنی بیویوں میں سے کسی سے حیض کی حالت میں جسم سے جسم لگانا چاہتے تو اسے ازار باندھنے کا حکم دیتے، پھر اس سے جسم لگاتے۔ میمونہ ~e سے روایت ہے۔
-N: The word is mubasharah, the touching of skin on skin; intercourse is not what the word means here, as the waist-cloth shows.
+N: The word is mubasharah, the touching of skin on skin; intercourse is not what the word means here, as the waist-wrap shows.
 #8950
 E: When he ﷺ wanted to urinate and came to hard ground, he took a stick and dug with it in the ground until he had loosened some of the soil, then he urinated in it. From Talhah ibn Abi Qattan, without naming a Companion (mursal).
 U: آپ ﷺ جب پیشاب کرنا چاہتے اور سخت زمین پر آتے تو ایک لکڑی لیتے اور اس سے زمین کو کریدتے یہاں تک کہ کچھ مٹی نرم کر لیتے، پھر اس میں پیشاب کرتے۔ طلحہ بن ابی قتان سے مرسل روایت ہے۔

@@ -148,7 +148,7 @@ E: “Make the marriage widely known and announce it.” From Habbar ibn al-Aswa
 U: “نکاح کا چرچا کرو اور اس کا اعلان کرو۔” ہبار بن اسود ~h سے روایت ہے۔
 #1885
 E: “The trial of hardship struck you and you were patient. What I fear most for you is the trial of ease from the side of the women, when they put on bracelets of gold, wear the bindings of Syria (al-Sham) and the dyed cloth of Yemen, weary the rich man, and burden the poor man with what he does not find.” From Muadh ibn Jabal ~h.
-U: “تمہیں تنگی کا فتنہ پہنچا تو تم نے صبر کیا۔ اور مجھے تم پر سب سے زیادہ خوف عورتوں کی طرف سے خوشحالی کے فتنے کا ہے، جب وہ سونے کے کنگن پہنیں گی، شام کے بندھن اور یمن کے رنگین کپڑے پہنیں گی، مالدار کو تھکا دیں گی اور فقیر پر اس کا بوجھ ڈالیں گی جو وہ نہیں پاتا۔” معاذ بن جبل ~h سے روایت ہے۔
+U: “تمہیں تنگی کا فتنہ پہنچا تو تم نے صبر کیا۔ اور مجھے تم پر سب سے زیادہ خوف عورتوں کی طرف سے خوشحالی کے فتنے کا ہے، جب وہ سونے کے کنگن پہنیں گی، شام کے بندھن اور یمن کے رنگین کپڑے پہنیں گی، مال دار کو تھکا دیں گی اور فقیر پر اس کا بوجھ ڈالیں گی جو وہ نہیں پاتا۔” معاذ بن جبل ~h سے روایت ہے۔
 N: The word for “bindings” is printed rabt; rait, “sheets” or “wraps”, which differs only in its dots, seems to be meant.
 #1886
 E: “The fingers of the two hands and (the toes of) the two feet are equal.” From Ibn Abbas ~t.
@@ -305,7 +305,7 @@ E: “Seek the Night of Decree in the last ten of Ramadan.” From Ibn Abbas ~t.
 U: “شب قدر کو رمضان کی آخری دس (راتوں) میں تلاش کرو۔” ابن عباس ~t سے روایت ہے۔
 #1933
 E: “I looked into Paradise and saw that most of its people were the poor, and I looked into the Fire and saw that most of its people were the rich and the women.” From Ibn Amr ~t.
-U: “میں نے جنت میں جھانکا تو دیکھا کہ اس کے اکثر لوگ فقیر ہیں، اور میں نے آگ میں جھانکا تو دیکھا کہ اس کے اکثر لوگ مالدار اور عورتیں ہیں۔” ابن عمرو ~t سے روایت ہے۔
+U: “میں نے جنت میں جھانکا تو دیکھا کہ اس کے اکثر لوگ فقیر ہیں، اور میں نے آگ میں جھانکا تو دیکھا کہ اس کے اکثر لوگ مال دار اور عورتیں ہیں۔” ابن عمرو ~t سے روایت ہے۔
 N: The text does not give the reason. It is no judgement on any one person.
 #1934
 E: “I looked into Paradise and saw that most of its people were the poor, and I looked into the Fire and saw that most of its people were the women.” From Ibn Abbas ~t and from Imran ibn Husain ~h.

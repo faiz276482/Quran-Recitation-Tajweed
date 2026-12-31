@@ -430,7 +430,7 @@ E: “Whoever enters the House enters into a good deed and comes out of a bad de
 U: “جو گھر میں داخل ہوا وہ نیکی میں داخل ہوا، اور برائی سے بخشا ہوا نکلا۔” ابن عباس ~t سے روایت ہے۔
 N: “The House” is the Kabah.
 #11748
-E: “Whoever enters the bathhouse without a waist-cloth is cursed by the two angels.” From Anas ~h.
+E: “Whoever enters the bathhouse without a waist-wrap is cursed by the two angels.” From Anas ~h.
 U: “جو تہبند کے بغیر حمام میں داخل ہوا، اس پر دونوں فرشتے لعنت کرتے ہیں۔” انس ~h سے روایت ہے۔
 N: “The two angels” seem to be the two who write down a person’s deeds.
 #11749

@@ -241,7 +241,7 @@ U: “مضر کو گالی نہ دو، کیونکہ وہ اسلام لا چکا 
 N: Mudar is the forefather after whom a large group of Arab tribes is named.
 #13468
 E: “Do not insult Waraqah ibn Nawfal, for I have seen that he has one garden or two gardens.” From Aishah ~e.
-U: “ورقہ بن نوفل کو گالی نہ دو، کیونکہ میں نے اس کے لیے ایک باغ یا دو باغ دیکھے ہیں۔” عائشہ ~e سے روایت ہے۔
+U: “ورقہ بن نوفل کو گالی نہ دو، کیونکہ میں نے ان کے لیے ایک باغ یا دو باغ دیکھے ہیں۔” عائشہ ~e سے روایت ہے۔
 N: The word for “garden” (jannah) is also the word for Paradise.
 #13469
 E: “Do not insult the fever, for it takes away the sins of the children of Adam as the bellows takes away the dross of iron.” From Jabir ~h.
@@ -454,7 +454,7 @@ U: “رات کو عورتوں کے پاس (اچانک) نہ آؤ۔” ابن ع
 N: Coming home from a journey by night without word seems to be meant.
 #13528
 E: “Do not praise me beyond bounds as the Christians praised the son of Maryam, peace be upon him, beyond bounds. I am only a servant; so say, ‘the servant of Allah and His Messenger ﷺ’.” From Umar ~h.
-U: “میری تعریف میں حد سے نہ بڑھو جیسے عیسائی ابن مریم علیہ السلام کی تعریف میں حد سے بڑھے۔ میں تو صرف ایک بندہ ہوں؛ پس کہو: اللہ کا بندہ اور اس کا رسول ﷺ۔” عمر ~h سے روایت ہے۔
+U: “میری تعریف میں حد سے نہ بڑھو جیسے عیسائی ابن مریم علیہ السلام کی تعریف میں حد سے بڑھے۔ میں تو صرف ایک بندہ ہوں؛ پس کہو: اللہ کے بندے اور اس کے رسول ﷺ۔” عمر ~h سے روایت ہے۔
 #13529
 E: “Do not feed the poor with what you do not eat.” From Aishah ~e.
 U: “مسکینوں کو وہ نہ کھلاؤ جو تم (خود) نہیں کھاتے۔” عائشہ ~e سے روایت ہے۔

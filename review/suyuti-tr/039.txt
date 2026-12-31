@@ -60,7 +60,7 @@ U: “نشانیاں ایک دھاگے میں پروئے ہوئے موتی ہی�
 N: The signs of the Hour seem to be meant.
 #5005
 E: “The two verses from the end of surah al-Baqarah: whoever recites them in a night, they are enough for him.” From Ibn Masud ~h.
-U: “سورہ بقرہ کے آخر کی دو آیتیں: جس نے انہیں ایک رات میں پڑھا وہ اس کے لیے کافی ہو گئیں۔” ابن مسعود ~h سے روایت ہے۔
+U: “سورۃ البقرہ کے آخر کی دو آیتیں: جس نے انہیں ایک رات میں پڑھا وہ اس کے لیے کافی ہو گئیں۔” ابن مسعود ~h سے روایت ہے۔
 #5006
 E: “The leaders are from Quraish: their righteous ones are the commanders of their righteous ones, and their wicked ones are the commanders of their wicked ones. If Quraish put over you as commander an Abyssinian slave with his nose cut off, listen to him and obey, as long as one of you is not made to choose between his Islam and the striking of his neck. If he is made to choose between his Islam and the striking of his neck, let him put forward his neck.” From Ali ~h.
 U: “امام قریش میں سے ہیں: ان کے نیک ان کے نیکوں کے امیر ہیں اور ان کے فاجر ان کے فاجروں کے امیر ہیں۔ اگر قریش تم پر کسی کٹی ناک والے حبشی غلام کو امیر بنا دیں تو اس کی سنو اور اطاعت کرو، جب تک تم میں سے کسی کو اس کے اسلام اور اس کی گردن مارے جانے کے درمیان اختیار نہ دیا جائے۔ پھر اگر اسے اس کے اسلام اور اس کی گردن مارے جانے کے درمیان اختیار دیا جائے تو وہ اپنی گردن آگے کر دے۔” علی ~h سے روایت ہے۔
@@ -142,14 +142,14 @@ U: “پوری زمین مسجد ہے سوائے قبرستان اور حمام 
 E: “The souls are troops gathered together: those of them that know one another come together, and those of them that do not know one another differ.” From Aishah ~e, from Abu Hurairah ~h and from Ibn Masud ~h.
 U: “روحیں اکٹھے کیے ہوئے لشکر ہیں: ان میں سے جو ایک دوسرے کو پہچانتی ہیں وہ باہم مل جاتی ہیں، اور جو ایک دوسرے کو نہیں پہچانتیں وہ باہم اختلاف کرتی ہیں۔” عائشہ ~e سے، ابوہریرہ ~h سے اور ابن مسعود ~h سے روایت ہے۔
 #5028
-E: “The waist-cloth reaches to the middle of the shin or to the ankles; there is no good in what is lower than that.” From Anas ~h.
+E: “The waist-wrap reaches to the middle of the shin or to the ankles; there is no good in what is lower than that.” From Anas ~h.
 U: “تہبند آدھی پنڈلی تک یا ٹخنوں تک ہے؛ اس سے نیچے میں کوئی بھلائی نہیں۔” انس ~h سے روایت ہے۔
 #5029
 E: “The Azd are the lions of Allah on the earth. People want to bring them low, and Allah refuses but to raise them. A time will surely come upon people when a man will say, ‘If only my father had been of the Azd! If only my mother had been of the Azd!’” From Anas ~h.
 U: “ازد زمین میں اللہ کے شیر ہیں۔ لوگ انہیں نیچا کرنا چاہتے ہیں اور اللہ انہیں بلند کرنے کے سوا ہر بات سے انکار کرتا ہے۔ لوگوں پر ضرور ایسا زمانہ آئے گا کہ آدمی کہے گا: کاش میرا باپ ازدی ہوتا! کاش میری ماں ازدی ہوتی!” انس ~h سے روایت ہے۔
 N: Al-Azd is an Arab tribe.
 #5030
-E: “Letting clothes hang down (isbal) is in the waist-cloth, the shirt and the turban. Whoever drags any of it out of pride, Allah will not look at him on the Day of Resurrection.” From Ibn Umar ~t.
+E: “Letting clothes hang down (isbal) is in the waist-wrap, the shirt and the turban. Whoever drags any of it out of pride, Allah will not look at him on the Day of Resurrection.” From Ibn Umar ~t.
 U: “کپڑا لٹکانا (اسبال) تہبند، قمیص اور عمامے میں ہے۔ جس نے ان میں سے کچھ تکبر سے گھسیٹا، اللہ قیامت کے دن اس کی طرف نہیں دیکھے گا۔” ابن عمر ~t سے روایت ہے۔
 #5031
 E: “Asking leave (to enter) is three times: at the first you listen, at the second you put things in order, and at the third you give leave or send back.” From Abu Hurairah ~h.

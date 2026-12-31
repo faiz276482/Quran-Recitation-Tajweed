@@ -345,11 +345,11 @@ U: “افسوس ان چوزوں پر، محمد ﷺ کے گھرانے کے چو
 N: “Chicks” means the young children. The text does not name the caliph.
 #13193
 E: “Alas for Ammar! The rebellious party will kill him. He calls them to Paradise and they call him to the Fire.” From Abu Said ~h.
-U: “عمار پر افسوس! اسے باغی گروہ قتل کرے گا۔ وہ انہیں جنت کی طرف بلائے گا اور وہ اسے آگ کی طرف بلائیں گے۔” ابو سعید ~h سے روایت ہے۔
+U: “عمار پر افسوس! انہیں باغی گروہ قتل کرے گا۔ وہ ان (لوگوں) کو جنت کی طرف بلائیں گے اور وہ انہیں آگ کی طرف بلائیں گے۔” ابو سعید ~h سے روایت ہے۔
 N: The text does not name the party. Do not use it to speak ill of any Companion; ask a scholar.
 #13194
 E: “Woe to you! When Umar dies, then if you are able to die, die.” From Ismah ibn Malik ~h.
-U: “تم پر افسوس! جب عمر مر جائے تو اگر تم مر سکو تو مر جانا۔” عصمہ بن مالک ~h سے روایت ہے۔
+U: “تم پر افسوس! جب عمر مر جائیں تو اگر تم مر سکو تو مر جانا۔” عصمہ بن مالک ~h سے روایت ہے۔
 N: See the grading. It speaks of the trials that would follow; it is no permission to seek death.
 #13195
 E: “Woe to you! The matter of the emigration is hard. Do you have camels whose zakah you pay? Then do (good) deeds from beyond the seas, for Allah will not leave out anything of your deeds.” From Abu Said ~h.

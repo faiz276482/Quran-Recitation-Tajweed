@@ -187,7 +187,7 @@ E: “Do ghusl on Friday, even if (it costs) a dinar for a cup (of water).” Fr
 U: “جمعہ کے دن غسل کرو، چاہے (پانی کا) ایک پیالہ ایک دینار میں ہو۔” انس ~h سے روایت ہے، اور ابوہریرہ ~h سے موقوف۔
 #2047
 E: “Make use of five before five: your life before your death, your health before your illness, your free time before you are busy, your youth before your old age, and your wealth before your poverty.” From Ibn Abbas ~t, and from Amr ibn Maimun, without naming a Companion (mursal).
-U: “پانچ (چیزوں) کو پانچ سے پہلے غنیمت جانو: اپنی زندگی کو اپنی موت سے پہلے، اپنی صحت کو اپنی بیماری سے پہلے، اپنی فراغت کو اپنی مشغولیت سے پہلے، اپنی جوانی کو اپنے بڑھاپے سے پہلے، اور اپنی مالداری کو اپنے فقر سے پہلے۔” ابن عباس ~t سے، اور عمرو بن میمون سے مرسل روایت ہے۔
+U: “پانچ (چیزوں) کو پانچ سے پہلے غنیمت جانو: اپنی زندگی کو اپنی موت سے پہلے، اپنی صحت کو اپنی بیماری سے پہلے، اپنی فراغت کو اپنی مشغولیت سے پہلے، اپنی جوانی کو اپنے بڑھاپے سے پہلے، اور اپنی مال داری کو اپنے فقر سے پہلے۔” ابن عباس ~t سے، اور عمرو بن میمون سے مرسل روایت ہے۔
 #2048
 E: “Make use of supplication at (the time of) softness (of heart), for it is a mercy.” From Ubayy ~h.
 U: “(دل کی) نرمی کے وقت دعا کو غنیمت جانو، کیونکہ وہ رحمت ہے۔” ابی ~h سے روایت ہے۔
@@ -412,7 +412,7 @@ U: “سب سے افضل صدقہ یہ ہے کہ تم کسی بھوکے جگر �
 N: “A hungry liver” means any living being that is hungry.
 #2117
 E: “The best sadaqah is that you give sadaqah while you are healthy and tight-fisted, feeling sure of wealth and fearing poverty. Do not put it off until, when (the soul) reaches the throat, you say, ‘For so-and-so this much, and for so-and-so this much,’ when indeed it already belongs to so-and-so.” From Abu Hurairah ~h.
-U: “سب سے افضل صدقہ یہ ہے کہ تم اس حال میں صدقہ کرو کہ تم تندرست اور مال کے حریص ہو، مالداری سے مطمئن ہو اور فقر سے ڈرتے ہو۔ دیر نہ کرو یہاں تک کہ جب (جان) حلق تک پہنچ جائے تو تم کہو: فلاں کے لیے اتنا اور فلاں کے لیے اتنا، سن لو! اب تو وہ فلاں کا ہو چکا۔” ابوہریرہ ~h سے روایت ہے۔
+U: “سب سے افضل صدقہ یہ ہے کہ تم اس حال میں صدقہ کرو کہ تم تندرست اور مال کے حریص ہو، مال داری سے مطمئن ہو اور فقر سے ڈرتے ہو۔ دیر نہ کرو یہاں تک کہ جب (جان) حلق تک پہنچ جائے تو تم کہو: فلاں کے لیے اتنا اور فلاں کے لیے اتنا، سن لو! اب تو وہ فلاں کا ہو چکا۔” ابوہریرہ ~h سے روایت ہے۔
 N: “Feeling sure of” is as printed (tamanu); “hoping for” (tamulu), which differs by one letter, seems to be meant.
 #2118
 E: “The best sadaqah is that a Muslim person learns some knowledge and then teaches it to his Muslim brother.” From Abu Hurairah ~h.

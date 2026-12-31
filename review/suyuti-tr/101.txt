@@ -325,7 +325,7 @@ U: “اللہ اس آدمی کی طرف نہیں دیکھتا جس نے اپن�
 E: “Allah does not look at one who drags his garment in vanity.” From Ibn Umar ~t.
 U: “اللہ اس کی طرف نہیں دیکھتا جو تکبر سے اپنا کپڑا گھسیٹے۔” ابن عمر ~t سے روایت ہے۔
 #14090
-E: “On the Day of Resurrection Allah does not look at one who drags his waist-cloth in arrogance.” From Abu Hurairah ~h.
+E: “On the Day of Resurrection Allah does not look at one who drags his waist-wrap in arrogance.” From Abu Hurairah ~h.
 U: “اللہ قیامت کے دن اس کی طرف نہیں دیکھے گا جو اترا کر اپنا تہبند گھسیٹے۔” ابوہریرہ ~h سے روایت ہے۔
 #14091
 E: “Let no one depart until the last thing he does is the tawaf of the House.” From Ibn Abbas ~t and from Ibn Umar ~t.
@@ -370,7 +370,7 @@ U: “اے ابو ثعلبہ! جو کچھ تمہاری کمان، تمہارا �
 N: It is about hunting. The first word, printed without vowel marks, can be read as “eat” or as “all”. Ask a scholar about the conditions.
 #14102
 E: “O Abu Dharr, do you think that having much wealth is being rich? Being rich is only the richness of the heart, and poverty is the poverty of the heart. Whoever has richness in his heart, what he meets of this world does not harm him; and whoever has poverty in his heart, however much he is given in this world does not make him rich, and it is only the greed of his soul that harms him.” From Abu Dharr ~h.
-U: “اے ابو ذر! کیا تم سمجھتے ہو کہ مال کی کثرت ہی مالداری ہے؟ مالداری تو صرف دل کی مالداری ہے، اور فقیری دل کی فقیری ہے۔ جس کے دل میں مالداری ہو اسے دنیا کی جو چیز بھی پیش آئے نقصان نہیں دیتی؛ اور جس کے دل میں فقیری ہو اسے دنیا میں جتنا بھی زیادہ دیا جائے وہ اسے مالدار نہیں کرتا، اور اسے تو بس اس کے نفس کا بخل و حرص نقصان دیتا ہے۔” ابو ذر ~h سے روایت ہے۔
+U: “اے ابو ذر! کیا تم سمجھتے ہو کہ مال کی کثرت ہی مال داری ہے؟ مال داری تو صرف دل کی مال داری ہے، اور فقیری دل کی فقیری ہے۔ جس کے دل میں مال داری ہو اسے دنیا کی جو چیز بھی پیش آئے نقصان نہیں دیتی؛ اور جس کے دل میں فقیری ہو اسے دنیا میں جتنا بھی زیادہ دیا جائے وہ اسے مال دار نہیں کرتا، اور اسے تو بس اس کے نفس کا بخل و حرص نقصان دیتا ہے۔” ابو ذر ~h سے روایت ہے۔
 #14103
 E: “O Abu Dharr, when you fast three days of the month, fast the thirteenth, the fourteenth and the fifteenth.” From Abu Dharr ~h.
 U: “اے ابو ذر! جب تم مہینے کے تین روزے رکھو تو تیرہ، چودہ اور پندرہ تاریخ کے روزے رکھو۔” ابو ذر ~h سے روایت ہے۔
@@ -440,7 +440,7 @@ U: “اے ابوہریرہ! جو کچھ تمہیں پیش آنے والا ہے 
 N: “Limit yourself” is translated as printed; the word (ikhtasir) may be a misprint, and the text does not say what is to be left. Ask a scholar about its meaning.
 #14122
 E: “O Abu Hurairah, be scrupulous and you will be one of the most worshipping of people; be content with what Allah has allotted to you and you will be one of the richest of people; love for the Muslims and the believers what you love for yourself and the people of your house, and dislike for them what you dislike for yourself and the people of your house, and you will be a believer; and be a good neighbour to whoever is your neighbour and you will be a Muslim. And beware of much laughter, for much laughter is the ruin of the heart.” From Abu Hurairah ~h.
-U: “اے ابوہریرہ! پرہیزگار بنو تو لوگوں میں سب سے زیادہ عبادت کرنے والوں میں سے ہو جاؤ گے؛ جو اللہ نے تمہاری قسمت میں رکھا ہے اس پر راضی رہو تو سب سے زیادہ مالدار لوگوں میں سے ہو جاؤ گے؛ مسلمانوں اور مومنوں کے لیے وہی پسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے پسند کرتے ہو، اور ان کے لیے وہی ناپسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے ناپسند کرتے ہو، تو مومن ہو جاؤ گے؛ اور جس کے پڑوسی بنو اس کے ساتھ اچھا پڑوس نبھاؤ تو مسلمان ہو جاؤ گے۔ اور زیادہ ہنسنے سے بچو، کیونکہ زیادہ ہنسنا دل کا بگاڑ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+U: “اے ابوہریرہ! پرہیزگار بنو تو لوگوں میں سب سے زیادہ عبادت کرنے والوں میں سے ہو جاؤ گے؛ جو اللہ نے تمہاری قسمت میں رکھا ہے اس پر راضی رہو تو سب سے زیادہ مال دار لوگوں میں سے ہو جاؤ گے؛ مسلمانوں اور مومنوں کے لیے وہی پسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے پسند کرتے ہو، اور ان کے لیے وہی ناپسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے ناپسند کرتے ہو، تو مومن ہو جاؤ گے؛ اور جس کے پڑوسی بنو اس کے ساتھ اچھا پڑوس نبھاؤ تو مسلمان ہو جاؤ گے۔ اور زیادہ ہنسنے سے بچو، کیونکہ زیادہ ہنسنا دل کا بگاڑ ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #14123
 E: “O son of Adam, that you give away the surplus is better for you, and that you hold it back is worse for you; and you are not blamed for having (just) enough. Begin with those you support; and the upper hand is better than the lower hand.” From Abu Umamah ~h.
 U: “اے ابن آدم! تمہارا زائد (مال) خرچ کرنا تمہارے لیے بہتر ہے، اور اسے روک رکھنا تمہارے لیے برا ہے؛ اور ضرورت بھر (رکھنے) پر تمہیں ملامت نہیں۔ ان سے شروع کرو جن کی کفالت تم کرتے ہو؛ اور اوپر والا ہاتھ نیچے والے ہاتھ سے بہتر ہے۔” ابو امامہ ~h سے روایت ہے۔

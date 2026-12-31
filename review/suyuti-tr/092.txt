@@ -77,7 +77,7 @@ U: “ازد اور اشعری کیا اچھا قبیلہ ہیں! وہ لڑائ�
 E: “What a good man Abu Bakr is! What a good man Umar is! What a good man Abu Ubaidah ibn al-Jarrah is! What a good man Usaid ibn Hudair is! What a good man Thabit ibn Qais ibn Shammas is! What a good man Muadh ibn Jabal is! What a good man Muadh ibn Amr ibn al-Jamuh is! What a good man Suhail ibn Baida is!” From Abu Hurairah ~h.
 U: “ابوبکر کیا اچھے آدمی ہیں! عمر کیا اچھے آدمی ہیں! ابو عبیدہ بن جراح کیا اچھے آدمی ہیں! اسید بن حضیر کیا اچھے آدمی ہیں! ثابت بن قیس بن شماس کیا اچھے آدمی ہیں! معاذ بن جبل کیا اچھے آدمی ہیں! معاذ بن عمرو بن جموح کیا اچھے آدمی ہیں! سہیل بن بیضاء کیا اچھے آدمی ہیں!” ابوہریرہ ~h سے روایت ہے۔
 #12673
-E: “What a good man Khudhaim al-Asadi is, were it not for the length of his hair and the hanging down of his waist-cloth!” From Sahl ibn al-Hanzaliyyah ~h.
+E: “What a good man Khudhaim al-Asadi is, were it not for the length of his hair and the hanging down of his waist-wrap!” From Sahl ibn al-Hanzaliyyah ~h.
 U: “خذیم اسدی کیا اچھے آدمی ہیں، اگر ان کے بالوں کی لمبائی اور ان کے تہبند کا لٹکنا نہ ہوتا!” سہل بن حنظلیہ ~h سے روایت ہے۔
 N: The name is printed Khudhaim; Khuraim, which differs by the dots and one letter, may be meant.
 #12674
@@ -325,7 +325,7 @@ U: رسول اللہ ﷺ نے منع فرمایا کہ عورت اپنا سر م
 E: He ﷺ forbade that walls be covered with curtains. From Ali ibn al-Husain, without naming a Companion (mursal).
 U: آپ ﷺ نے منع فرمایا کہ دیواروں کو پردوں سے ڈھانپا جائے۔ علی بن حسین سے مرسل روایت ہے۔
 #12747
-E: He ﷺ forbade that those who associate others with Allah be shaken by the hand, or be called by a respectful name (kunya), or be welcomed. From Jabir ~h.
+E: He ﷺ forbade that those who associate others with Allah be shaken by the hand, or be called by a respectful name (kunyah), or be welcomed. From Jabir ~h.
 U: آپ ﷺ نے منع فرمایا کہ مشرکوں سے مصافحہ کیا جائے، یا انہیں کنیت سے پکارا جائے، یا انہیں خوش آمدید کہا جائے۔ جابر ~h سے روایت ہے۔
 N: See the grading. The Quran allows kindness and justice to those who do not fight the Muslims (al-Mumtahanah 60:8); ask a scholar before acting on it.
 #12748
@@ -401,14 +401,14 @@ U: آپ ﷺ نے منع فرمایا کہ آدمی نماز میں اس طرح �
 E: He ﷺ forbade that anyone sit between the sunshine and the shade, and he said, “(It is) the seat of Shaytan.” From a man.
 U: آپ ﷺ نے منع فرمایا کہ دھوپ اور سائے کے درمیان بیٹھا جائے، اور فرمایا: “(یہ) شیطان کی بیٹھک ہے۔” ایک آدمی سے روایت ہے۔
 #12771
-E: He ﷺ forbade that anyone join his name and his kunya (in one person). From Abu Hurairah ~h.
+E: He ﷺ forbade that anyone join his name and his kunyah (in one person). From Abu Hurairah ~h.
 U: آپ ﷺ نے منع فرمایا کہ کوئی آپ کا نام اور آپ کی کنیت (ایک شخص میں) جمع کرے۔ ابوہریرہ ~h سے روایت ہے۔
-N: “His” seems to be the Prophet’s ﷺ own name, Muhammad ﷺ, and his kunya, Abu al-Qasim.
+N: “His” seems to be the Prophet’s ﷺ own name, Muhammad ﷺ, and his kunyah, Abu al-Qasim.
 #12772
 E: He ﷺ forbade that any of the children of Adam be castrated. From Ibn Masud ~h.
 U: آپ ﷺ نے منع فرمایا کہ بنی آدم میں سے کسی کو خصی کیا جائے۔ ابن مسعود ~h سے روایت ہے۔
 #12773
-E: He ﷺ forbade that anyone enter the water except with a waist-cloth. From Jabir ~h.
+E: He ﷺ forbade that anyone enter the water except with a waist-wrap. From Jabir ~h.
 U: آپ ﷺ نے منع فرمایا کہ تہبند کے بغیر پانی میں داخل ہوا جائے۔ جابر ~h سے روایت ہے۔
 #12774
 E: He ﷺ forbade that anyone travel with the Quran to the land of the enemy. From Ibn Umar ~t.

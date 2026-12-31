@@ -145,7 +145,7 @@ U: “جانوروں میں کوئی حرج نہیں، ایک کے بدلے دو
 N: It is about exchanging them; “hand to hand” means that both sides hand over at once.
 #13287
 E: “There is no harm in wealth for the one who fears Allah; and health, for the one who fears Allah, is better than wealth; and a cheerful heart is one of the blessings.” From Yasar ibn Ubaid.
-U: “جو (اللہ سے) ڈرے اس کے لیے مالداری میں کوئی حرج نہیں؛ اور جو ڈرے اس کے لیے صحت مالداری سے بہتر ہے؛ اور دل کا خوش ہونا نعمتوں میں سے ہے۔” یسار بن عبید سے روایت ہے۔
+U: “جو (اللہ سے) ڈرے اس کے لیے مال داری میں کوئی حرج نہیں؛ اور جو ڈرے اس کے لیے صحت مال داری سے بہتر ہے؛ اور دل کا خوش ہونا نعمتوں میں سے ہے۔” یسار بن عبید سے روایت ہے۔
 #13288
 E: “There is no harm in wheat for barley, two for one, hand to hand.” From Ubadah ~h.
 U: “گندم کے بدلے جو میں کوئی حرج نہیں، دو کے بدلے ایک، ہاتھوں ہاتھ۔” عبادہ ~h سے روایت ہے۔
@@ -348,7 +348,7 @@ E: “Do not make your houses graves, and do not make my grave a place of festiv
 U: “اپنے گھروں کو قبریں نہ بناؤ، اور میری قبر کو عید (میلے کی جگہ) نہ بناؤ؛ اور مجھ پر درود بھیجو، کیونکہ تمہارا درود مجھے پہنچتا ہے تم جہاں بھی ہو۔” ابوہریرہ ~h سے روایت ہے۔
 #13347
 E: “Do not make your houses graveyards. Shaytan flees from the house in which Surah al-Baqarah is recited.” From Abu Hurairah ~h.
-U: “اپنے گھروں کو قبرستان نہ بناؤ۔ بے شک شیطان اس گھر سے بھاگتا ہے جس میں سورہ بقرہ پڑھی جائے۔” ابوہریرہ ~h سے روایت ہے۔
+U: “اپنے گھروں کو قبرستان نہ بناؤ۔ بے شک شیطان اس گھر سے بھاگتا ہے جس میں سورۃ البقرہ پڑھی جائے۔” ابوہریرہ ~h سے روایت ہے۔
 #13348
 E: “Do not put on the male relatives who share the blood money (aqilah) anything from the statement of one who confesses.” From Ubadah ~h.
 U: “اقرار کرنے والے کے قول میں سے کوئی چیز عاقلہ (دیت میں شریک رشتے داروں) پر نہ ڈالو۔” عبادہ ~h سے روایت ہے۔
@@ -444,19 +444,19 @@ E: “Do not swear by your fathers, nor by your mothers, nor by the rivals (set 
 U: “نہ اپنے باپ دادا کی قسم کھاؤ، نہ اپنی ماؤں کی، اور نہ (اللہ کے) ٹھہرائے ہوئے شریکوں کی۔ اللہ کے سوا کسی کی قسم نہ کھاؤ، اور قسم نہ کھاؤ مگر اس حال میں کہ تم سچے ہو۔” ابوہریرہ ~h سے روایت ہے۔
 #13374
 E: “Charity is not lawful for one who is rich, except for three: (one) in the way of Allah, or the traveller, or a poor neighbour who is given charity and gives (it) to you as a gift or invites you.” From Abu Said ~h.
-U: “مالدار کے لیے صدقہ حلال نہیں سوائے تین کے: (جو) اللہ کی راہ میں (ہو)، یا مسافر، یا وہ غریب پڑوسی جسے صدقہ دیا جائے پھر وہ تمہیں ہدیہ دے یا تمہاری دعوت کرے۔” ابو سعید ~h سے روایت ہے۔
+U: “مال دار کے لیے صدقہ حلال نہیں سوائے تین کے: (جو) اللہ کی راہ میں (ہو)، یا مسافر، یا وہ غریب پڑوسی جسے صدقہ دیا جائے پھر وہ تمہیں ہدیہ دے یا تمہاری دعوت کرے۔” ابو سعید ~h سے روایت ہے۔
 #13375
 E: “Charity is not lawful for one who is rich, except for five: one who fights in the way of Allah, or one who works in collecting it, or one in debt, or a man who bought it with his wealth, or a man who had a poor neighbour, and he gave charity to a poor person, and the poor person gave it to the rich one as a gift.” From Abu Said ~h.
-U: “مالدار کے لیے صدقہ حلال نہیں سوائے پانچ کے: اللہ کی راہ میں لڑنے والا، یا اس (صدقے) پر کام کرنے والا، یا قرض دار، یا وہ آدمی جس نے اسے اپنے مال سے خرید لیا، یا وہ آدمی جس کا کوئی مسکین پڑوسی تھا، پھر اس نے مسکین پر صدقہ کیا اور مسکین نے وہ مالدار کو ہدیہ کر دیا۔” ابو سعید ~h سے روایت ہے۔
+U: “مال دار کے لیے صدقہ حلال نہیں سوائے پانچ کے: اللہ کی راہ میں لڑنے والا، یا اس (صدقے) پر کام کرنے والا، یا قرض دار، یا وہ آدمی جس نے اسے اپنے مال سے خرید لیا، یا وہ آدمی جس کا کوئی مسکین پڑوسی تھا، پھر اس نے مسکین پر صدقہ کیا اور مسکین نے وہ مال دار کو ہدیہ کر دیا۔” ابو سعید ~h سے روایت ہے۔
 #13376
 E: “Charity is not lawful for one who is rich, nor for one who has strength and is sound of body.” From Ibn Umar ~t and from Abu Hurairah ~h.
-U: “صدقہ نہ مالدار کے لیے حلال ہے اور نہ قوت والے تندرست کے لیے۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
+U: “صدقہ نہ مال دار کے لیے حلال ہے اور نہ قوت والے تندرست کے لیے۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
 #13377
 E: “Plunder is not lawful, nor any beast of prey that has a fang; and the animal tied up as a target (mujaththamah) is not lawful.” From Abu Thalabah ~h.
 U: “لوٹ کا مال حلال نہیں، اور نہ درندوں میں سے کوئی کچلی والا؛ اور وہ جانور حلال نہیں جسے باندھ کر نشانہ بنایا گیا ہو (مجثمہ)۔” ابو ثعلبہ ~h سے روایت ہے۔
 #13378
 E: “She is not lawful for the first until the other has had relations with her.” From Ibn Umar ~t.
-U: “وہ پہلے (شوہر) کے لیے حلال نہیں یہاں تک کہ دوسرا اس سے ہمبستری کرے۔” ابن عمر ~t سے روایت ہے۔
+U: “وہ پہلے (شوہر) کے لیے حلال نہیں یہاں تک کہ دوسرا اس سے ہم بستری کرے۔” ابن عمر ~t سے روایت ہے۔
 N: It seems to be about a woman whose husband has divorced her finally, and who then marries another man; compare al-Baqarah 2:230. Ask a scholar in such a case.
 #13379
 E: “Do not single out the night of Friday from among the nights for standing in prayer, and do not single out the day of Friday from among the days for fasting, unless it falls in a fast that one of you keeps.” From Abu Hurairah ~h.

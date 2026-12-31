@@ -92,7 +92,7 @@ E: “By the intercession of a man of my ummah more people than Banu Tamim will 
 U: “میری امت کے ایک آدمی کی شفاعت سے بنو تمیم سے زیادہ لوگ جنت میں داخل ہوں گے۔” عبداللہ بن ابی الجدعاء سے روایت ہے۔
 #14407
 E: “The poor of the believers will enter Paradise before its rich by forty autumns.” From Jabir ~h.
-U: “مومنوں کے فقیر اس (جنت) کے مالداروں سے چالیس خزاں (سال) پہلے جنت میں داخل ہوں گے۔” جابر ~h سے روایت ہے۔
+U: “مومنوں کے فقیر اس (جنت) کے مال داروں سے چالیس خزاں (سال) پہلے جنت میں داخل ہوں گے۔” جابر ~h سے روایت ہے۔
 N: “Autumns” means years.
 #14408
 E: “A troop of my ummah will enter Paradise, seventy thousand of them, their faces shining as the moon shines on the night when it is full.” From Abu Hurairah ~h.
@@ -115,10 +115,10 @@ E: “The angel enters upon the drop after it has settled in the womb for forty 
 U: “نطفے کے رحم میں چالیس رات ٹھہر جانے کے بعد فرشتہ اس کے پاس داخل ہوتا ہے۔ وہ کہتا ہے: اے میرے رب! کیا؟ بدبخت یا نیک بخت؟ مرد یا عورت؟ تو اللہ فرماتا ہے، پھر یہ دونوں لکھ دیے جاتے ہیں۔ اور اس کا عمل، اس کے نشان، اس کی مصیبت، اس کا رزق اور اس کی مدت لکھی جاتی ہے۔ پھر صحیفہ لپیٹ دیا جاتا ہے، تو جو اس میں ہے نہ اس پر کچھ بڑھایا جاتا ہے اور نہ گھٹایا جاتا ہے۔” حذیفہ بن اسید ~h سے روایت ہے۔
 #14414
 E: “The poor of the Muslims will enter Paradise before their rich by half a day, and that is five hundred years.” From Abu Hurairah ~h.
-U: “مسلمانوں کے فقیر اپنے مالداروں سے آدھا دن پہلے جنت میں داخل ہوں گے، اور وہ پانچ سو سال ہے۔” ابوہریرہ ~h سے روایت ہے۔
+U: “مسلمانوں کے فقیر اپنے مال داروں سے آدھا دن پہلے جنت میں داخل ہوں گے، اور وہ پانچ سو سال ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #14415
 E: “The poor of the Muslims will enter Paradise before the rich by forty autumns.” From Jabir ~h.
-U: “مسلمانوں کے فقیر مالداروں سے چالیس خزاں (سال) پہلے جنت میں داخل ہوں گے۔” جابر ~h سے روایت ہے۔
+U: “مسلمانوں کے فقیر مال داروں سے چالیس خزاں (سال) پہلے جنت میں داخل ہوں گے۔” جابر ~h سے روایت ہے۔
 N: “Autumns” means years. The number differs from 14414; the text does not explain it.
 #14416
 E: “Islam will wear away as the pattern of a garment wears away, until it is not known what fasting is, nor prayer, nor rites, nor charity. The Book of Allah will be taken away by night, in a night, and not a verse of it will be left on the earth. Some groups of people will be left, the very old man and the old woman, saying, ‘We found our fathers upon this word: they said “There is no god but Allah”, and so we say it.’” From Hudhaifah ~h.

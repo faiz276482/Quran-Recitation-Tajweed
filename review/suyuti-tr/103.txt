@@ -6,7 +6,7 @@ E: “O Sad, I give to a man while another is dearer to me than he, for fear tha
 U: “اے سعد! میں ایک آدمی کو دیتا ہوں حالانکہ دوسرا مجھے اس سے زیادہ پیارا ہوتا ہے، اس ڈر سے کہ اللہ اسے آگ میں اس کے چہرے کے بل نہ گرا دے۔” سعد ~h سے روایت ہے۔
 N: Someone whose faith is still weak seems to be meant.
 #14219
-E: “O Sufyan, do not let your waist-cloth hang down, for Allah does not love those who let (their garments) hang down.” From al-Mughirah ibn Shubah ~h.
+E: “O Sufyan, do not let your waist-wrap hang down, for Allah does not love those who let (their garments) hang down.” From al-Mughirah ibn Shubah ~h.
 U: “اے سفیان! اپنا تہبند نہ لٹکاؤ، کیونکہ اللہ (کپڑا) لٹکانے والوں کو پسند نہیں کرتا۔” مغیرہ بن شعبہ ~h سے روایت ہے۔
 N: Compare 14089, which speaks of dragging the garment in vanity.
 #14220
@@ -257,7 +257,7 @@ E: “O Muadh, by Allah, I love you. I enjoin upon you, O Muadh: never leave off
 U: “اے معاذ! اللہ کی قسم! میں تم سے محبت کرتا ہوں۔ اے معاذ! میں تمہیں وصیت کرتا ہوں: ہر نماز کے آخر میں یہ کہنا ہرگز نہ چھوڑنا: اے اللہ! اپنے ذکر، اپنے شکر اور اپنی اچھی عبادت پر میری مدد فرما۔” معاذ بن جبل ~h سے روایت ہے۔
 #14288
 E: “O company of the Ansar, did I not find you astray, and Allah guided you by me; and you were divided, and Allah joined you together by me; and you were poor, and Allah made you rich by me? Are you not content that the people go away with sheep and camels, and you go to your dwellings with the Prophet ﷺ? Were it not for the emigration, I would have been a man of the Ansar. If the people went along a valley and a mountain pass, I would go along the valley of the Ansar and their mountain pass. The Ansar are the garment next to the skin, and the (other) people are the outer garment. After me you will meet with others being preferred (over you), so be patient until you meet me at the Pool.” From Abdullah ibn Zaid ibn Asim ~h.
-U: “اے انصار کی جماعت! کیا میں نے تمہیں گمراہ نہ پایا، پھر اللہ نے میرے ذریعے تمہیں ہدایت دی؛ اور تم بکھرے ہوئے تھے، پھر اللہ نے میرے ذریعے تمہیں جوڑ دیا؛ اور تم محتاج تھے، پھر اللہ نے میرے ذریعے تمہیں مالدار کر دیا؟ کیا تم اس پر راضی نہیں کہ لوگ بکریاں اور اونٹ لے جائیں اور تم نبی ﷺ کو اپنے ٹھکانوں پر لے جاؤ؟ اگر ہجرت نہ ہوتی تو میں انصار میں سے ایک آدمی ہوتا۔ اور اگر لوگ ایک وادی اور گھاٹی میں چلیں تو میں انصار کی وادی اور ان کی گھاٹی میں چلوں گا۔ انصار بدن سے لگا ہوا کپڑا ہیں اور (دوسرے) لوگ اوپر کا کپڑا ہیں۔ تم میرے بعد دیکھو گے کہ دوسروں کو (تم پر) ترجیح دی جاتی ہے، پس صبر کرنا یہاں تک کہ حوض پر مجھ سے آ ملو۔” عبداللہ بن زید بن عاصم ~h سے روایت ہے۔
+U: “اے انصار کی جماعت! کیا میں نے تمہیں گمراہ نہ پایا، پھر اللہ نے میرے ذریعے تمہیں ہدایت دی؛ اور تم بکھرے ہوئے تھے، پھر اللہ نے میرے ذریعے تمہیں جوڑ دیا؛ اور تم محتاج تھے، پھر اللہ نے میرے ذریعے تمہیں مال دار کر دیا؟ کیا تم اس پر راضی نہیں کہ لوگ بکریاں اور اونٹ لے جائیں اور تم نبی ﷺ کو اپنے ٹھکانوں پر لے جاؤ؟ اگر ہجرت نہ ہوتی تو میں انصار میں سے ایک آدمی ہوتا۔ اور اگر لوگ ایک وادی اور گھاٹی میں چلیں تو میں انصار کی وادی اور ان کی گھاٹی میں چلوں گا۔ انصار بدن سے لگا ہوا کپڑا ہیں اور (دوسرے) لوگ اوپر کا کپڑا ہیں۔ تم میرے بعد دیکھو گے کہ دوسروں کو (تم پر) ترجیح دی جاتی ہے، پس صبر کرنا یہاں تک کہ حوض پر مجھ سے آ ملو۔” عبداللہ بن زید بن عاصم ~h سے روایت ہے۔
 #14289
 E: “O company of the Ansar, hold on to your wealth and do not give it away for life (umra); for whoever gives something to someone for his life, it is his in his life and his death.” From Jabir ~h.
 U: “اے انصار کی جماعت! اپنے مال اپنے پاس روکے رکھو، انہیں عمریٰ (عمر بھر کے لیے ہبہ) کے طور پر نہ دو؛ کیونکہ جس نے کسی کو عمر بھر کے لیے کوئی چیز دی تو وہ اس کی زندگی اور موت میں اسی کی ہے۔” جابر ~h سے روایت ہے۔
@@ -286,7 +286,7 @@ E: “O company of young men, whoever of you is able to marry, let him marry, fo
 U: “اے نوجوانوں کی جماعت! تم میں سے جو نکاح کی طاقت رکھتا ہو وہ نکاح کر لے، کیونکہ یہ نظر کو زیادہ نیچا رکھنے والا اور شرم گاہ کی زیادہ حفاظت کرنے والا ہے؛ اور جو طاقت نہ رکھے وہ روزے کو لازم پکڑے، کیونکہ وہ اس کے لیے (شہوت) توڑنے والا ہے۔” ابن مسعود ~h سے روایت ہے۔
 #14297
 E: “O company of the poor, shall I not give you good news? The poor of the believers enter Paradise before their rich by half a day: five hundred years.” From Ibn Umar ~t.
-U: “اے فقیروں کی جماعت! کیا میں تمہیں خوش خبری نہ دوں؟ مومنوں کے فقیر اپنے مالداروں سے آدھا دن پہلے جنت میں داخل ہوں گے: پانچ سو سال۔” ابن عمر ~t سے روایت ہے۔
+U: “اے فقیروں کی جماعت! کیا میں تمہیں خوش خبری نہ دوں؟ مومنوں کے فقیر اپنے مال داروں سے آدھا دن پہلے جنت میں داخل ہوں گے: پانچ سو سال۔” ابن عمر ~t سے روایت ہے۔
 #14298
 E: “O company of the Muslims, there is no prayer for one who does not make his back straight in the bowing and the prostration.” From Ali ibn Shaiban ~h.
 U: “اے مسلمانوں کی جماعت! اس کی کوئی نماز نہیں جو رکوع اور سجدے میں اپنی پیٹھ سیدھی نہ کرے۔” علی بن شیبان ~h سے روایت ہے۔
@@ -355,7 +355,7 @@ E: “Shaytan comes to one of you and says, ‘Who created such a thing? Who cre
 U: “شیطان تم میں سے کسی کے پاس آتا ہے اور کہتا ہے: فلاں چیز کو کس نے پیدا کیا؟ فلاں چیز کو کس نے پیدا کیا؟ یہاں تک کہ کہتا ہے: تمہارے رب کو کس نے پیدا کیا؟ جب وہ اس تک پہنچے تو (آدمی) اللہ کی پناہ مانگے اور رک جائے۔” ابوہریرہ ~h سے روایت ہے۔
 #14317
 E: “The Quran will come, and its people who used to act by it in this world, with Surah al-Baqarah and Al Imran going before it. The two will come as if they were two shades with (a light) between them, or as if they were two black clouds, or as if they were two canopies of birds with wings outspread, pleading for their companion.” From al-Nawwas ibn Saman ~h.
-U: “قرآن آئے گا اور اس کے وہ لوگ جو دنیا میں اس پر عمل کرتے تھے، اس کے آگے آگے سورہ بقرہ اور آل عمران ہوں گی۔ یہ دونوں یوں آئیں گی گویا وہ دو سائے ہیں جن کے درمیان (روشنی) ہے، یا گویا وہ دو سیاہ بادل ہیں، یا گویا وہ پر پھیلائے ہوئے پرندوں کے دو سائبان ہیں، اپنے ساتھی کی طرف سے جھگڑتی ہوں گی۔” نواس بن سمعان ~h سے روایت ہے۔
+U: “قرآن آئے گا اور اس کے وہ لوگ جو دنیا میں اس پر عمل کرتے تھے، اس کے آگے آگے سورۃ البقرہ اور آل عمران ہوں گی۔ یہ دونوں یوں آئیں گی گویا وہ دو سائے ہیں جن کے درمیان (روشنی) ہے، یا گویا وہ دو سیاہ بادل ہیں، یا گویا وہ پر پھیلائے ہوئے پرندوں کے دو سائبان ہیں، اپنے ساتھی کی طرف سے جھگڑتی ہوں گی۔” نواس بن سمعان ~h سے روایت ہے۔
 N: The word for what is between the two is printed so that it gives no good sense here (saraf); a word for “light” or “gap” seems to be meant.
 #14318
 E: “The (false) Messiah will come from the direction of the east, and his aim is al-Madinah, until he stops behind Uhud. Then the angels will turn his face towards Syria (al-Sham), and there he will perish.” From Abu Hurairah ~h.
