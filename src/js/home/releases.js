@@ -7,7 +7,7 @@ const RELEASES=[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
-  "Search all books finds its hadith too, in Arabic, English and Urdu. The search index is new, so phones that use this search download it once more (about 51 MB).",
+  "Search all books finds its hadith too, in Arabic, English and Urdu. The search index is new, so phones that use this search download it once more (about 57 MB).",
   "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
   "Second new book: at-Targhīb wa-t-Tarhīb by al-Mundhirī, over 5,700 hadith that encourage good and warn against evil. It also holds weak and fabricated reports, so look at the grade first: most hadith show al-Albānī's grade and his number, with a link to read his entry online. The rest say that they are not graded here.",
   "at-Targhīb wa-t-Tarhīb has a 🤖 English and Urdu translation, written by AI from the Arabic and read a second time by AI. No scholar has checked it yet.",
@@ -15,6 +15,7 @@ const RELEASES=[
   "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
   "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
   "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",

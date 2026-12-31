@@ -45,6 +45,11 @@ with sync_playwright() as p:
     ok(has(r,1,["Tirmidhi 1956"]),"Arabic, another form of the word (ابتسام / تبسمك): Tirmidhi 1956 first (not the Bismillāh letter Ibn Mājah 1800)")
     r=run(pg,"مسکرانا صدقہ ہے")
     ok(has(r,5,["Tirmidhi 1956","Tirmidhi 1970"]),"Urdu: smiling is charity in the top 5")
+    # aṣ-Ṣaḥīḥah box: numbers and links only (owner, 2026-12-31). The query is the hadith of Tirmidhi 1956, which is no. 572 there
+    x=pg.query_selector("#hssSah"); x and x.evaluate("e=>e.open=true"); L=[a.get_attribute("href") for a in pg.query_selector_all("#hssSah li:first-child a")]
+    ok(x is not None and pg.inner_text("#hssSah li:first-child b")=="No. 572" and len(L)==3 and re.match(r"https://en\.tohed\.com/hadith/silsilah-sahihah/\d+/$",L[0]) and re.match(r"https://tohed\.com/hadith/silsilah-sahihah/\d+/$",L[1]) and L[2].startswith("https://shamela.ws/book/9442/"),"📗 aṣ-Ṣaḥīḥah box: no. 572 first, with links to English, Urdu and Arabic "+str(L))
+    ok(x is not None and len(pg.query_selector_all("#hssSah li"))<=6 and "holds only the number and the links" in pg.inner_text("#hssSah"),"…at most six numbers, and it says that the app holds no text of the book")
+    run(pg,"Cauliflower cures cancer"); ok(pg.query_selector("#hssSah") is None,"…no guessed numbers when a word is in no hadith at all")
     pg.fill("#hssQ","dene wala haath lene wale haath se behtar hai"); pg.wait_for_function("document.querySelector('#hssRu .hssru')",timeout=60000)
     ok(pg.inner_text("#hssRu .hssru")=="دینے والا ہاتھ لینے والے ہاتھ سے بہتر ہے","🔤 Roman Urdu shown in Urdu script while typing: "+pg.inner_text("#hssRu .hssru"))
     r=run(pg,"dene wala haath lene wale haath se behtar hai")

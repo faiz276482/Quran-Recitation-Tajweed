@@ -61,7 +61,7 @@ async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);
-    S.res=m.res;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
+    S.res=m.res;S.sah=m.sah;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
     S.say(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+o.tell(m,S.miss.map(w=>"“"+w+"”").join(", "),S.miss.length>1?"s":""):"Nothing found.");
     await srMore(S,10)}
   catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}

@@ -525,6 +525,9 @@ def main():
                "books": [[b, len(C[b])] for b in BOOKS], "langs": ["ar", "en", "ur"]},
               open(os.path.join(out, "index.json"), "w"), indent=1)
     import shutil
+    if prev:  # aṣ-Ṣaḥīḥah (scripts/make_hadith_sah.py) does not depend on the books: carried over
+        for f in os.listdir(os.path.join(OUT, prev[-1])):
+            if f.startswith("sah.") or f.startswith("sah_"): shutil.copy(os.path.join(OUT, prev[-1], f), out)
     for d in os.listdir(OUT):
         if d != v and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
     print("done", len(rows), "hadith. Now set HSS_V=\"%s\" in src/js/search/hadith-search.js" % v)

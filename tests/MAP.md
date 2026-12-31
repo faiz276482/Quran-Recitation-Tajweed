@@ -35,7 +35,7 @@ mindmap
         18 tests
     Hadith and duas
       hadith
-        60 tests
+        61 tests
       hadith-search
         6 tests
       dua
@@ -95,7 +95,7 @@ mindmap
 | tajweed-checker | t118 t121 t123 t128 t142 t151 t156 |
 | swipe-cards | t123 t136 t137 t140 t141 t142 t149 t150 t154 t156 |
 | theme | t133 t139 t141 t152 t153 t156 t158 t159 t162 |
-| hadith | t46 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t60 t61 t62 t63 t64 t65 t66 t67 t68 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t83 t84 t85 t86 t95 t96 t97 t98 t99 t101 t106 t115 t119 t121 t130 t131 t132 t135 t136 t139 t140 t146 t148 t149 t153 t154 t155 t162 t164 |
+| hadith | t46 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t60 t61 t62 t63 t64 t65 t66 t67 t68 t72 t73 t74 t75 t76 t77 t78 t79 t80 t81 t83 t84 t85 t86 t95 t96 t97 t98 t99 t101 t106 t115 t119 t121 t130 t131 t132 t135 t136 t139 t140 t146 t148 t149 t153 t154 t155 t162 t163 t164 |
 | hadith-search | t106 t107 t113 t121 t133 t164 |
 | quran-search | t107 t113 t118 t121 |
 | guides | t108 t120 t128 t132 t135 t146 t147 t148 t152 t162 |

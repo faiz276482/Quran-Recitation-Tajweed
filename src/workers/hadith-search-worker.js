@@ -253,13 +253,16 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
 }
 self.onmessage = async ({ data: m }) => {
   try {
-    if (m.type === "index") { setIndex(m); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "index") { setIndex(m); if (m.sah) setIndex({ name: "s", ...m.sah }); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "kwm") { useIx("h"); KWM = IXS.h.KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "init") { if (!readyP) readyP = init(); await readyP; post({ type: "ready", id: m.id, net: fromNet }); return; }   // id: the page waits for this reply
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
       const v = await embed(m.q); useIx(m.ix);
-      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1);
+      /* “s” = aṣ-Ṣaḥīḥah: vectors only, no words. n = the place in sah.json, which holds the number and the links (scripts/make_hadith_sah.py) */
+      let sah; if (m.sah && IXS.s) { useIx("s"); sah = search(v, 5, null, "").res.map(x => [x.n, x.s]); }
+      post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar, sah });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: errText(e) }); }
 };

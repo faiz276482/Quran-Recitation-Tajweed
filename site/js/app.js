@@ -1307,7 +1307,7 @@ function dorarBox(q,editable){return `<div class="drbox"><p class="small">Search
   <div class="lkbox cset"><label class="csr"><span>Only the scholars we follow<small>al-Albānī, Ibn Bāz, Ibn ʿUthaymīn, Muqbil, Aḥmad Shākir, and the classical imams (Ibn Taymiyyah, Ibn al-Qayyim, adh-Dhahabī, Ibn Ḥajar, Ibn Kathīr)</small></span><input type="checkbox" class="lksw drOnly"></label></div>
   <div class="drOut"></div></div>`}
 /* 🔎 al-Albānī's own books (Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ, aṣ-Ṣaḥīḥah): LOOK-UP ONLY (owner, 2026-12-29). Their texts are rights-reserved, so the app
-   holds nothing of them. Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
+   holds none of them (aṣ-Ṣaḥīḥah: numbers, links and meaning vectors for smart search, hssSah). Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
    st=w (every word), and what comes back is shown once and never stored (the service worker leaves /api/ alone). Dorar must stay named and linked beside
    the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t165 */
 const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
@@ -1326,14 +1326,14 @@ const ALBQ={};   /* the words typed in this visit, so they stand there again aft
 let albTok=0;
 function renderAlb(k,B){const A=ALB[k];albTok++;
   B.innerHTML=`${lkHead(A.t,{b:"#hadith",bt:"the hadith library",s:"Look-up on Dorar, not a book in the app"})}
-  <p class="small" style="margin:0 0 8px">The text of this book is protected, so the app doesn’t hold it and “Search all books” doesn’t cover it. Type Arabic words of a hadith, and Dorar.net lists what it has from this book, with al-Albānī’s number and grade. It needs internet, nothing is saved, and Dorar may not have every hadith of the book.${A.n?"":" Some of his words here judge one chain of narrators, not the whole hadith."}</p>
+  <p class="small" style="margin:0 0 8px">The text of this book is protected, so the app doesn’t hold it${A.n?" and “Search all books” doesn’t cover it":". “Search all books” can only show numbers and links that may fit"}. Type Arabic words of a hadith, and Dorar.net lists what it has from this book, with al-Albānī’s number and grade. It needs internet, nothing is saved, and Dorar may not have every hadith of the book.${A.n?"":" Some of his words here judge one chain of narrators, not the whole hadith."}</p>
   <div class="drbox"><textarea id="albQ" class="drQ" rows="2" dir="rtl" lang="ar" aria-label="Arabic words to look up" placeholder="كلمات من الحديث">${escH(ALBQ[k]||"")}</textarea><button type="button" class="lkgo lkfull" id="albGo" data-k="${k}">${icn("search",18)} Look up</button><div id="albR" aria-live="polite"></div></div>
   ${A.n?`<p class="lklab">You know the number?</p><div class="row2 hdgo"><input type="number" id="albN" inputmode="numeric" min="1" max="${A.n}" placeholder="1 to ${A.n}" aria-label="Hadith number in this book"><button type="button" id="albNGo" class="lksec" data-k="${k}">Show links</button></div><p class="small" id="albNR" aria-live="polite"></p>`:""}
   <p class="small">Read the whole book with a translation on tohed.com: ${albTr(A)}${A.n?"":". It is ordered by subject there, so its numbers are not al-Albānī’s."}</p>`}
 async function albRun(k,page){const A=ALB[k],R=$("albR"),q=$("albQ").value.replace(/\s+/g," ").trim(),tok=++albTok;
   if(!/[\u0621-\u064A]{2}/.test(q)){R.innerHTML=`<p class="small">Type one or more Arabic words.</p>`;return}
   ALBQ[k]=q;page=page||1;
-  if(navigator.onLine===false){R.innerHTML=`<p class="small">You are offline. This look-up needs internet, because the app holds nothing of this book.</p>`;return}
+  if(navigator.onLine===false){R.innerHTML=`<p class="small">You are offline. This look-up needs internet, because the app holds no text of this book.</p>`;return}
   const more=$("albMore");if(page>1&&more)more.remove();else R.innerHTML="";
   const ld=document.createElement("div");ld.innerHTML=ldLine("Asking Dorar…");R.append(ld);
   try{const all=dorarParse(await dorarGet(arPlain(q),`&st=w&s[]=${A.id}&page=${page}`)),L=all.filter(x=>x.book.trim()===A.src&&x.mohdith.includes("الألباني")&&x.grade&&x.text);if(tok!==albTok||!R.isConnected)return;
@@ -1535,7 +1535,7 @@ async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);
-    S.res=m.res;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
+    S.res=m.res;S.sah=m.sah;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
     S.say(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+o.tell(m,S.miss.map(w=>"“"+w+"”").join(", "),S.miss.length>1?"s":""):"Nothing found.");
     await srMore(S,10)}
   catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}
@@ -1555,12 +1555,12 @@ async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;co
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261230a",HSS_IXMB=51,HSS_MODMB=165,HSS_KWMMB=7;
+const HSS_V="20261231a",HSS_IXMB=57,HSS_MODMB=165,HSS_KWMMB=7;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
   p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
-  files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json"],pack:F=>({chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
+  files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json","sah.json","sah_ar.bin","sah_en.bin","sah_ur.bin","sah_len.bin"],pack:F=>({sah:{ids:{s:(HSS.sahj=F.sah_json).map((x,i)=>i)},n:F.sah_json.length,len:F.sah_len_bin,bins:{ar:F.sah_ar_bin,en:F.sah_en_bin,ur:F.sah_ur_bin}},chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),
   say:(t,s)=>hssSt(t,s),run:()=>hssRun(),bk:b=>HB_LABEL[b]||b,card:async(r,pre)=>{const c=await hssCard(r,pre);return {...c,html:c.html+hssAlso(r)}},
-  after(R,fail){if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}};
+  after(R,fail){if(fail&&!navigator.onLine&&!$("hssOff"))R.insertAdjacentHTML("afterbegin",hssOffHTML());if(!$("hssSah"))R.insertAdjacentHTML("afterbegin",hssSah());R.querySelectorAll(".hdtr[data-ai],.hdai").forEach(quranLinks)}};
 function hssWorker(){if(HSS.w)return HSS.w;
   const w=workerOf("js-hsearch");
   w.onmessage=({data:m})=>{if(m.type==="progress"){HSS.mdl=m.got<m.total;if(m.total)dlShow("smart search model",m);if(!HSS.mdl&&!HSS.ixl)dlHide();if(m.cached)return;if(HSS.jov||QSS.jov)barSet($("jovBar"),m.got,HSS.mdl?m.total:0);
@@ -1593,13 +1593,22 @@ function hssHTML(){return `<div class="panel hss" id="hssD">
   <p class="small" id="hssSt" role="status" aria-live="polite">${HSS.res?"":hssNote()}</p>
   <div><div class="hssx"><button class="hzexpT" id="hssExpT" aria-expanded="false" aria-controls="hssExp" title="Experimental — tap for info">🧪 Experimental <span class="djI" style="display:inline-grid;place-items:center">ⓘ</span></button></div>
   <p class="hzexp hide" id="hssExp">Smart search is experimental. An open-source model (<a href="#sources">multilingual-e5-small</a>) runs on your own phone: it turns your words into a “meaning” and compares it with every hadith in this app (its Arabic, English and Urdu), together with a plain keyword match, so a word you remember counts too; Roman Urdu (“muskurana sadqa hai”) is turned into Urdu script first, using only words found in this app’s Urdu hadith (shown under the box, and you can switch it off); Arabic words are also matched by their root letters, and words are linked across Arabic, English and Urdu using this app’s own translations (so “smiling” also finds the Arabic word for it). It only <b>ranks hadith already in this app</b>: it writes nothing, and every result is the app’s normal hadith card with its chain, gradings and warnings. The same hadith found in other books or through other chains is listed under it (📚 “also in”) — only when the wording of the hadith itself is largely the same, not just the topic — and each of those opens as its own card with its own grading. Each result shows a 🎯 match score: how close it is to what you typed (meaning and shared words), not how authentic it is — the grading tells that. The chain of narrators is left out only when comparing meanings; names in it can still be found by keyword. The app’s 🤖 AI-written translations (where the source has none, or a wrong one) are searched too: they were reviewed against the Arabic by a second AI pass, but they are not a scholar’s translation, so a hadith found through one shows it behind its 🤖 label. The hadith-api English already found to belong to another hadith is not searched. It can <b>miss a hadith or rank it low</b> (most often with vague Urdu, or a word in a form the hadith doesn’t use) and can put an unrelated hadith first when it shares words with what you typed: try other words or another language, and always read the wording and the grading before quoting a hadith — when unsure, check it on Dorar or ask a scholar. The 🎯 score only says how close a hadith’s topic is to your words — not that a hadith says exactly what you typed (in a test with 100 made-up hadith-like sayings, a quarter found a hadith on the same topic scored 50 % or more), and never how authentic it is: it is the lower of a meaning part and a words part (a hadith must both say something close and use your key words), it weighs your specific words more than common ones, lists which of them are in the hadith, stays at “Related” or below when you type a word no hadith in the app has, and shows 📜 when your words stand in the hadith word for word (its wording, not just its meaning). “Ignore narrator names (stricter)” (being tested) counts only words in the hadith itself for “In it” and the 🎯 score: the chain of narrators is cut off by a rule, not by hand, so a name inside the hadith’s own story still counts, and a few chains are not cut. Your searches are kept in 🕘 Search history on this phone only (✎ edit one, ✕ delete one, or Clear history). The first search downloads the model (about ${HSS_MODMB} MB, from Hugging Face) and the index (about ${HSS_IXMB} MB) once; then searching works offline, but a result’s text shows offline only if that hadith is saved for offline use.</p></div><div id="hssR"></div>`}
+/* aṣ-Ṣaḥīḥah (rights-reserved): the app holds no text of it, only each entry's number, links and meaning vectors (sah.json, scripts/make_hadith_sah.py;
+   owner, 2026-12-31). So a search can only say WHICH entries may fit: first those with the same wording as one of the first ten results (“Close topic” or better), then the
+   closest by meaning from HSS_SAHMIN up (none when a word of the search is in no hadith at all). No 🎯 and no text here; the user reads the entry on tohed.com or Shamela. */
+const HSS_SAHMIN=0.07;
+function hssSah(){const J=HSS.sahj;if(!J||!HSS.sah||!HSS.res)return "";
+  const top=new Set(HSS.res.slice(0,10).filter(r=>hssPct(r.s,r.c)[0]>=50).flatMap(r=>[r,...(r.also||[])]).map(r=>r.b+"/"+r.n)),same=J.filter(x=>x[3]&&top.has(x[3].join("/"))),
+    L=[...new Set([...same,...HSS.sah.filter(x=>x[1]>=HSS_SAHMIN&&!(HSS.miss||[]).length).map(x=>J[x[0]])])].slice(0,6);if(!L.length)return "";
+  const a=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t} ↗</a>`;
+  return `<details class="hsshist lkbox" id="hssSah"><summary class="lkr"><span class="lki" aria-hidden="true">📗</span><span><b>Perhaps also in aṣ-Ṣaḥīḥah</b><small>${L.length} number${L.length>1?"s":""} in al-Albānī’s series, with links</small></span></summary><ul class="hsshl">${L.map(x=>`<li><span><b>No. ${x[0]}</b>${same.includes(x)?` <span class="small" style="white-space:normal">nearly the same wording as ${escH(hLabel(...x[3]))}</span>`:""}<br>${x[2]?`${albTr(ALB.sahihah,x[2])} · `:""}${a(ALB_BK[2][1](x[0],x[1]),"Arabic")}</span></li>`).join("")}</ul><p class="small">The text of this book is protected, so the app holds only the number and the links. These come near your words by meaning and can be wrong: read the entry itself. English and Urdu open on tohed.com, which has its own order, so the number in its address is another one. The Arabic opens on Shamela.</p></details>`}
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
 function hssMount(){if(!$("hssQ"))return;
   $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});
   $("hssBooks").addEventListener("change",e=>{HSS.books=e.target.checked;store.set("hss-books",HSS.books)});
   return srMount(HSS)}
 function hssRun(){const strict=!!HSS.strict;return srRun(HSS,{aria:"Searching hadith",empty:"Type a few words you remember of the hadith first.",sub:"Comparing with every hadith in the app.",fail:"Smart search failed: ",
-  ask:async(q,only)=>{if(strict)await hssKwm();return hssAsk({type:"search",q,k:60,only,strict,books:!!HSS.books})},
+  ask:async(q,only)=>{if(strict)await hssKwm();return hssAsk({type:"search",q,k:60,only,strict,books:!!HSS.books,sah:!only})},
   tell:(m,ms,s)=>(strict?"Ignoring narrator names. ":"")+(strict&&m.nar&&m.nar.length?`Left out as narrator names (found only in chains of narrators): ${m.nar.map(w=>"“"+w+"”").join(", ")}. `:"")
     +(ms?`No hadith in this app has the word${s} ${ms} (check the spelling), so the results only come near your words and none says exactly that. `:"")+"Closest first (by meaning, then shared words). 🎯 shows how close the topic is, not whether a hadith says your exact words: read the hadith before quoting it. These are possible matches, not a verdict: check the wording and the grading of each one. The same hadith found in other books is listed under it (📚)."})}
 /* results are the app's own hadith cards (hCard), loaded through the same chapter files as the reader, so corrections, gradings and warnings all show */
@@ -3841,7 +3850,7 @@ const RELEASES=[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
-  "Search all books finds its hadith too, in Arabic, English and Urdu. The search index is new, so phones that use this search download it once more (about 51 MB).",
+  "Search all books finds its hadith too, in Arabic, English and Urdu. The search index is new, so phones that use this search download it once more (about 57 MB).",
   "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
   "Second new book: at-Targhīb wa-t-Tarhīb by al-Mundhirī, over 5,700 hadith that encourage good and warn against evil. It also holds weak and fabricated reports, so look at the grade first: most hadith show al-Albānī's grade and his number, with a link to read his entry online. The rest say that they are not graded here.",
   "at-Targhīb wa-t-Tarhīb has a 🤖 English and Urdu translation, written by AI from the Arabic and read a second time by AI. No scholar has checked it yet.",
@@ -3849,6 +3858,7 @@ const RELEASES=[
   "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
   "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
   "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",
