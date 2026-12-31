@@ -105,6 +105,10 @@ with sync_playwright() as p:
     ok(pg.inner_text("#hssRu").strip()=="","English is left as typed (no Urdu line)")
     r=run(pg,"حیا ایمان کا حصہ ہے")
     ok(has(r,10,["Bukhari 9","Bukhari 24","Abu Dawud 4676"]),"Urdu: modesty-is-part-of-faith hadith in the top 10")
+    for q,w,t in [("vahan ki bimari",["Abu Dawud 4297"],"vahan with a v = wahn, love of this world"),("mashqooq cheezon se bacho",["Bukhari 52"],"mashqooq finds the doubtful matters"),("riyakari",["Ibn Majah 4207","Ibn Mājah 4207"],"riyakari = showing off")]:
+        r=run(pg,q); ok(has(r,3,w),"Roman Urdu: "+t+" "+str([x[:40] for x in r[:3]]))
+    pg.fill("#hssQ","wahan ki bimari"); pg.wait_for_function("document.querySelector('#hssRu').innerText.includes('بیماری')",timeout=60000)
+    ok("وہاں" in pg.inner_text("#hssRu") and "وہن" not in pg.inner_text("#hssRu"),"wahan with a w stays “there”")
     r=run(pg,"went to the graveyard and said I would love to see our brothers")
     ok(has(r,5,["Muwatta 58","Muwaṭṭaʾ 58","Malik 58"]),"reviewed 🤖 AI English is searched: Muwaṭṭaʾ 58 in the top 5 "+str([x[:40] for x in r[:3]]))
     ok("AI-written translations" in pg.inner_text("#hssExp") if pg.query_selector("#hssExp") else False,"🧪 note says the reviewed AI translations are searched")

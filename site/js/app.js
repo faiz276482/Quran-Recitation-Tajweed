@@ -1451,6 +1451,13 @@ function ruBest(w,idx){let [b,s]=ruBest1(w,idx);const l=w.toLowerCase();
   return [b,s]}
 /* everyday words too short to tell apart by their letters (us could be اوس, kab could be کعب) */
 const RU_FIX={wo:"وہ",woh:"وہ",vo:"وہ",voh:"وہ",us:"اس",is:"اس",un:"ان",in:"ان",kis:"کس",kab:"کب",maa:"ماں",khuda:"خدا",wudu:"وضو",tarah:"طرح",phir:"پھر"};
+/* "vahan" with a v is wahn, the love of this world and the dislike of death (Abū Dāwūd 4297), when all other words read as one of these
+   ("vahan ki bimari"; دار = "dar", fear, as the letters are read). In other sentences, and always as "wahan", it is there (وہاں). Only where
+   the word list has it, so never in the Qurʾān search (owner, 2027-01-01) */
+const RU_WAHN=/^vahan+$/i,RU_WAHNW=new Set("کیا ہے ہیں کی کا کے میں سے اور کو چیز وجہ کہتے بیماری مرض مطلب حدیث امت دل دلوں دنیا محبت موت نفرت دار خوف کمزوری مسلمان مسلمانوں".split(" "));
+function ruWahn(ws,idx){return ws.some(w=>RU_WAHN.test(w))&&ruBest1("vahn",idx)[0]==="وہن"&&ws.every(w=>RU_WAHN.test(w)||RU_WAHNW.has(ruBest(w,idx)[0]))}
+/* words no hadith has, as they read in Urdu → {word: [Urdu word, score]} (low = good); no = as in ruConvert */
+function ruRead(ws,idx,no){const wahn=ruWahn(ws,idx);return Object.fromEntries(ws.map(w=>[w,RU_FIX[w]?[RU_FIX[w],-1]:no&&no.has(w)?ruBest1(w,idx):wahn&&RU_WAHN.test(w)?["وہن",-1]:ruBest(w,idx)]))}
 /* "usne", "iske", "maine" are two Urdu words (اس نے) */
 const RU_PRO=/^(us|is|jis|kis|un|in|jin|h[au]m|tum|mai?n?|me|aap|unho|inho|jinho)n?(ne|ko|ka|ke|kay|ki|se|me|mein|par)$/i;
 function ruSplit(w){const m=w.match(RU_PRO);if(!m)return w;const p=m[1].toLowerCase(),q=m[2];
@@ -1460,12 +1467,12 @@ function ruSplit(w){const m=w.match(RU_PRO);if(!m)return w;const p=m[1].toLowerC
 /* word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better */
 /* no = words the user wants read exactly as typed; fix, if given, gets [typed, read as, the other reading or null] for each
    word whose spelling was corrected (the "read as" hint under the search box) */
-function ruConvert(text,idx,no,fix){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/;let i=0;
+function ruConvert(text,idx,no,fix){const ws=text.split(/\s+/).filter(Boolean).map(ruSplit).join(" ").split(" ").filter(Boolean),out=[],L=/^[A-Za-z]+$/,wahn=ruWahn(ws,idx);let i=0;
   while(i<ws.length){
     if(i+1<ws.length&&L.test(ws[i])&&L.test(ws[i+1])){const [j,sj]=ruBest(ws[i]+ws[i+1],idx),[,sa]=ruBest(ws[i],idx),[,sb]=ruBest(ws[i+1],idx);
       if(j&&sj<0.1&&ruRkey(ws[i]+ws[i+1]).length>=4&&sj<(sa+sb)/2+0.1){out.push(j);i+=2;continue}}
     const l=ws[i].toLowerCase();let w=RU_FIX[l];
-    if(!w){const a=ruBest(ws[i],idx)[0],b=ruBest1(ws[i],idx)[0],asTyped=no&&no.has(l);w=asTyped?b:a;
+    if(!w){const a=wahn&&RU_WAHN.test(l)?"وہن":ruBest(ws[i],idx)[0],b=ruBest1(ws[i],idx)[0],asTyped=no&&no.has(l);w=asTyped?b:a;
       if(fix&&a!==b&&!fix.some(x=>x[0]===l))fix.push(asTyped?[l,b,a]:[l,a,b])}
     out.push(w||ws[i]);i++}
   return out.join(" ")}
@@ -1606,7 +1613,7 @@ function hssSah(){const J=HSS.sahj;if(!J||!HSS.sah||!HSS.res)return "";
 /* words typed in Latin letters that no hadith has may be Roman Urdu the page did not take for it ("kutte ko pani"): how each reads in
    Urdu, for the worker, which decides (hadith-search-order.js). Not when the user chose “search my words as typed” */
 async function hssRead(q){if(HSS.ruOff||!/[A-Za-z]{3}/.test(q))return;const m=await hssAsk({type:"unknown",q});if(m.type==="error")throw new Error(m.text);if(!m.words.length)return;
-  const ix=await srRu(HSS);if(!ix)return;return Object.fromEntries(m.words.map(w=>[w,RU_FIX[w]?[RU_FIX[w],-1]:(HSS.ruNo&&HSS.ruNo.has(w)?ruBest1:ruBest)(w,ix)]))}
+  const ix=await srRu(HSS);if(!ix)return;return ruRead(m.words,ix,HSS.ruNo)}
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
 function hssMount(){if(!$("hssQ"))return;
   $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});

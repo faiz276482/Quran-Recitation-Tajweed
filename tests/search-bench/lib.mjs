@@ -15,7 +15,7 @@ export async function emb(W,q){if(!C)C=fs.existsSync(CF)?JSON.parse(fs.readFileS
     C[q]=Array.from(await W.embed(q),x=>+x.toFixed(6));dirty++}
   return Float32Array.from(C[q])}
 export const saveEmb=()=>dirty&&fs.writeFileSync(CF,JSON.stringify(C));
-export function roman(wt){const s=fs.readFileSync(wt+'/src/js/search/roman-urdu.js','utf8');const F=new Function('t',s+';const idx=ruIndex(t);return {idx,conv:q=>ruConvert(q,idx),is:ruIsRoman,best:w=>ruBest(w,idx),read:L=>Object.fromEntries(L.map(w=>[w,RU_FIX[w]?[RU_FIX[w],-1]:ruBest(w,idx)]))'+(s.includes('function ruHints')?',hints:q=>ruHints(q,idx)':'')+'}');return F(fs.readFileSync(wt+'/static/data/hadith-emb/'+ver(wt)+'/ur-words.txt','utf8'))}
+export function roman(wt){const s=fs.readFileSync(wt+'/src/js/search/roman-urdu.js','utf8');const F=new Function('t',s+';const idx=ruIndex(t);return {idx,conv:q=>ruConvert(q,idx),is:ruIsRoman,best:w=>ruBest(w,idx),read:L=>ruRead(L,idx)'+(s.includes('function ruHints')?',hints:q=>ruHints(q,idx)':'')+'}');return F(fs.readFileSync(wt+'/static/data/hadith-emb/'+ver(wt)+'/ur-words.txt','utf8'))}
 let T=null;export function texts(b,n){if(!T){T={};for(const f of fs.readdirSync(BENCH+'/ed')){const m=f.match(/^(ara|eng|urd)-(\w+)\.json$/);if(!m)continue;for(const h of JSON.parse(fs.readFileSync(BENCH+'/ed/'+f)).hadiths){const k=m[2]+':'+(+h.hadithnumber);(T[k]=T[k]||{})[m[1]]=h.text}}}
   if(['adab','mundhiri','suyuti'].includes(b)&&!T[b]){T[b]=1;const L=new URL('../../static/data/hadith-lib/'+b,import.meta.url).pathname,tr=JSON.parse(fs.readFileSync(L+'-tr.json'));for(const h of JSON.parse(fs.readFileSync(L+'.json')).h){const t=tr[h[0]]||[];T[b+':'+h[0]]={ara:h[2],eng:t[0],urd:t[1]}}}
   const x=T[b+':'+n]||{};return [x.ara,x.eng,x.urd]}

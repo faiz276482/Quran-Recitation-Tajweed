@@ -141,6 +141,9 @@ def best(w, idx):
 # everyday words too short to tell apart by their letters (us could be اوس, kab could be کعب)
 FIX = {"wo": "وہ", "woh": "وہ", "vo": "وہ", "voh": "وہ", "us": "اس", "is": "اس", "un": "ان", "in": "ان", "kis": "کس", "kab": "کب",
        "maa": "ماں", "khuda": "خدا", "wudu": "وضو", "tarah": "طرح", "phir": "پھر"}
+# "vahan" with a v = wahn (وہن) when all other words read as one of these; see roman-urdu.js
+WAHN = re.compile(r"^vahan+$", re.I); WAHNW = set("کیا ہے ہیں کی کا کے میں سے اور کو چیز وجہ کہتے بیماری مرض مطلب حدیث امت دل دلوں دنیا محبت موت نفرت دار خوف کمزوری مسلمان مسلمانوں".split())
+def is_wahn(ws, idx): return any(map(WAHN.match, ws)) and best1("vahn", idx)[0] == "وہن" and all(WAHN.match(w) or best(w, idx)[0] in WAHNW for w in ws)
 # "usne", "iske", "maine" are two Urdu words (اس نے)
 PRO = re.compile(r"^(us|is|jis|kis|un|in|jin|h[au]m|tum|mai?n?|me|aap|unho|inho|jinho)n?(ne|ko|ka|ke|kay|ki|se|me|mein|par)$", re.I)
 
@@ -156,14 +159,14 @@ def split_pro(w):
 
 def convert(text, idx):
     """word by word; two typed words that are one Urdu word ("daro madar" = دارومدار) are joined when that fits better"""
-    ws, out, i = " ".join(map(split_pro, text.split())).split(), [], 0
+    ws, out, i = " ".join(map(split_pro, text.split())).split(), [], 0; wahn = is_wahn(ws, idx)
     while i < len(ws):
         if i + 1 < len(ws) and re.fullmatch(r"[A-Za-z]+", ws[i]) and re.fullmatch(r"[A-Za-z]+", ws[i + 1]):
             j, sj = best(ws[i] + ws[i + 1], idx)
             a, sa = best(ws[i], idx); b, sb = best(ws[i + 1], idx)
             if j and sj < 0.1 and len(rkey(ws[i] + ws[i + 1])) >= 4 and sj < (sa + sb) / 2 + 0.1:
                 out.append(j); i += 2; continue
-        w = FIX.get(ws[i].lower()) or best(ws[i], idx)[0]; out.append(w or ws[i]); i += 1
+        w = FIX.get(ws[i].lower()) or ("وہن" if wahn and WAHN.match(ws[i]) else None) or best(ws[i], idx)[0]; out.append(w or ws[i]); i += 1
     return " ".join(out)
 
 
@@ -171,5 +174,5 @@ if __name__ == "__main__" and "--test" in sys.argv:
     idx = load_words(os.path.join(sys.argv[-1], "ur-words.txt"))
     T = ["dene wala haath lene wale haath se behtar hai", "DENA WALA HAATH", "muskurana sadqa hai", "haya imaan ka hissa hai",
          "billi ki wajah se aurat jahannum mein gayi", "namaz se pehle wuzu karo", "kuttay ko pani pilaya to bakhsh diya",
-         "jo shakhs Allah aur akhirat par imaan rakhta hai", "padosi ko takleef na do", "bada gunah", "jo khamosh raha usne nijaad paya", "sood aur zakat", "gussa na karo", "maine usko uska haq diya", "Allah raat ke aakhri hisse mein aasman duniya par utarta hai"]
+         "jo shakhs Allah aur akhirat par imaan rakhta hai", "padosi ko takleef na do", "bada gunah", "jo khamosh raha usne nijaad paya", "sood aur zakat", "vahan ki bimari", "wahan ki bimari", "jo vahan mare", "mashqooq cheezon se bacho", "gussa na karo", "maine usko uska haq diya", "Allah raat ke aakhri hisse mein aasman duniya par utarta hai"]
     for t in T: print(t, "→", convert(t, idx))

@@ -73,6 +73,12 @@ function hoWords(q) { const seen = new Set(), u = [];
 const hoKnown = ts => ts.some(t => KW.map.has(t));
 /* typed words in Latin letters that no hadith has: the page looks up how they read in Urdu (roman-urdu.js) and sends that as rd */
 const hoUnknown = q => hoWords(q).filter(([w, ts]) => hoLatin(w) && !hoKnown(ts)).map(([w]) => w.toLowerCase());
+/* the first word of a line is what people type, the others what the translations say: typing the first searches them all, not the other way round.
+   Try every new line first: one for ریاکاری made its searches worse (review/smart-hadith-search.md) */
+const HO_SAME = ["مشکوک مشتبہ مشتبہہ مشتبہات شبہات مشبہات"].map(l => l.split(" ").map(w => kwTerms(w)[0]));
+/* وہن (wahn) typed in Urdu or Latin letters is searched as "wahn": without marks it looks like the Arabic for "and they", in 43 hadith */
+const HO_WAHN = kwTerms("وہن")[0];
+const hoSame = ({ w, ts }) => ts[0] === HO_WAHN && (w === "وہن" || hoLatin(w)) ? kwTerms("wahn") : [...new Set([...ts, ...HO_SAME.filter(l => ts.includes(l[0])).flat()])];
 /* words no hadith has are read as the closest word it has, or, typed in Latin letters, as Urdu (rd = {word: [Urdu word, score]}, low = good) */
 function hoUnits(q, rd) {
   const { map } = KW, u = hoWords(q), lat = u.filter(([w]) => hoLatin(w)), ur = new Map();
@@ -89,7 +95,8 @@ function hoUnits(q, rd) {
 /* per hadith the share of the typed words it has, by how telling they are: the word itself 1, only its root 0.6, only a linked word 1.6 × its strength */
 function hoShare(units) {
   const { map, b } = KW, N = IX.N, sc = new Float32Array(N), t = new Float32Array(N); let tot = 0;
-  for (const { ts } of units) {
+  for (const u of units) {
+    const ts = hoSame(u);
     const have = ts.filter(x => map.has(x)), plain = have.filter(x => x[0] !== "~"), hit = [], k = have.length ? Math.max(...(plain.length ? plain : have).map(x => hoIdf(map.get(x)[1]))) : hoIdf(0); tot += k;
     const set = (x, v, best) => eachPos(b, map.get(x)[0], i => { if (!t[i]) hit.push(i); if (!best || v > t[i]) t[i] = v; });
     for (const [x, s] of hoLinks(ts)) set(x, HO.link * s, true);

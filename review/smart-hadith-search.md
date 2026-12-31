@@ -326,6 +326,15 @@ with two meanings (سحر = magic or the time before dawn, حيه = snake or ali
 part was better); vectors with their common directions turned down (a gain, but every phone would download the index again); words counting less in long texts; other weights for links,
 roots, length and the order of words (all within noise).
 
+**Three words the owner reported (2027-01-01):**
+
+- **“vahan”** with a v is wahn (وہن, love of this world and dislike of death, Abū Dāwūd 4297) when every other word of the search fits it (`RU_WAHNW`: “vahan ki bimari”,
+  “vahan kya hai”); “wahan”, and “vahan” in any other sentence, stays “there”. The ✎ hint offers the other reading. وہن is searched as “wahn”, because without vowel marks it looks like
+  the Arabic for “and they”. Now first: vahan, vahn, wahn, vahan kya hai, vahan ki bimari. “ummat me vahan ki bimari”: 4th.
+- **“mashqooq”** (مشکوک) also searches مشتبہ and شبہات, the words the translations use (`HO_SAME`; one way only, or “mushtaba” alone gets worse). al-Bukhārī 52 now leads for “mashqooq cheezon se bacho”; before it was 8th or missing.
+- **“riyakari”** was already understood (Ibn Mājah 4207 first) and is unchanged. A line of its own in `HO_SAME` with ریا and دکھاوا was tried and dropped: those words, written without marks, also stand
+  in hadith about other things, so “dikhawe ki namaz” and “riyakari kya hai” got a worse first card. “riyakari ka gunah” stays weak.
+
 **Known limits:** long hadith in Urdu are the one kind that did not gain (first 35 → 30 of 67). The result of every new search is in `review/hadith-search-results-order.json`:
 `[set, search, hadith meant or topic, place before, place now (0 = not in the first ten), first card now]`. `final …` = the 540 above. They are used up: a next change needs new ones.
 

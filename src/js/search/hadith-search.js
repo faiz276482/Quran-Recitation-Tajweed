@@ -52,7 +52,7 @@ function hssSah(){const J=HSS.sahj;if(!J||!HSS.sah||!HSS.res)return "";
 /* words typed in Latin letters that no hadith has may be Roman Urdu the page did not take for it ("kutte ko pani"): how each reads in
    Urdu, for the worker, which decides (hadith-search-order.js). Not when the user chose “search my words as typed” */
 async function hssRead(q){if(HSS.ruOff||!/[A-Za-z]{3}/.test(q))return;const m=await hssAsk({type:"unknown",q});if(m.type==="error")throw new Error(m.text);if(!m.words.length)return;
-  const ix=await srRu(HSS);if(!ix)return;return Object.fromEntries(m.words.map(w=>[w,RU_FIX[w]?[RU_FIX[w],-1]:(HSS.ruNo&&HSS.ruNo.has(w)?ruBest1:ruBest)(w,ix)]))}
+  const ix=await srRu(HSS);if(!ix)return;return ruRead(m.words,ix,HSS.ruNo)}
 /* called by renderHadith on the library page: restores the last search (also after a bookmark / language change re-renders) */
 function hssMount(){if(!$("hssQ"))return;
   $("hssStrict").addEventListener("change",e=>{HSS.strict=e.target.checked;store.set("hss-strict",HSS.strict)});
