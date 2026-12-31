@@ -284,3 +284,7 @@ The Quran references in the notes were looked up in the app's data by the transl
 ## 101–104
 
 Not looked through yet: the translator's list of doubtful entries is missing, so read every note here. 14172 first (very long against the Arabic that was counted).
+
+## 99 Names (4094, 4098, 4099; owner, 2026-12-31)
+
+Each Name stands with its meaning. The Urdu-script Names were made by program from the Arabic, the Latin ones by hand. The note says that the list is graded weak and names those that the app's “Names of Allah” page (89 Names from the Quran and sound hadith) does not have. No sound or good hadith with a list was found on the web. Check: the Latin Names, the meanings, the list in each note. hadith-api gives Ibn Majah 3861 (the source of 4094) as Sahih by al-Albani while 4094 has Daif: his verdict seems to be sound without the list.
