@@ -1,37 +1,30 @@
-# al-Adab al-Mufrad (own-books.js): the library's first book that is not from hadith-api
+"""🕌 My masjid: chosen in Mosque Finder (⋯), first in its list, used by the planner; the planner's old choice is kept; one choice for both. Needs adhan-js (jsDelivr)."""
+import os,json,datetime as D
 from playwright.sync_api import sync_playwright
-import json,os
-EXE=os.environ.get("CHROME_EXE") or None   # None = Playwright's own Chromium
-ok=lambda c,m:print(("PASS " if c else "FAIL ")+m)
-DATA=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","data","hadith-lib","adab.json"),encoding="utf-8"))
-H={x[0]:x for x in DATA["h"]}
-TR=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","data","hadith-lib","adab-tr.json"),encoding="utf-8"))
-ok(set(TR)=={f"{n:g}" for n in H} and all(v[0].strip() and v[1].strip() for v in TR.values()),"every report has an English and an Urdu translation")
-ok(len(DATA["h"])==1343 and sorted({int(n) for n in H})==list(range(1,1323)) and all(x[3] and x[2].strip() for x in DATA["h"]),"data: 1 to 1322 without a gap, each with its text and a grade")
-E=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","data","hadith-emb");V=[d for d in os.listdir(E) if os.path.isdir(os.path.join(E,d))]
-IDS=json.load(open(os.path.join(E,V[0],"ids.json")));N=sum(map(len,IDS.values()))
-ok(len(V)==1 and list(IDS)[-1]=="adab" and IDS["adab"]==[x[0] for x in DATA["h"]] and all(os.path.getsize(os.path.join(E,V[0],l+".bin"))==N*384 for l in ("ar","en","ur")),"search index: the book stands last, every report in it")
+EXE=os.environ.get("CHROME_EXE") or None; U="http://localhost:8099/"
+def ok(c,t): print(("PASS " if c else "FAIL ")+t)
+KOL={"name":"Kolkata, India","lat":22.5626,"lon":88.363,"tz":"Asia/Kolkata"}
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=EXE);g=b.new_page(viewport={"width":390,"height":844});errs=[];net=[]
-    g.on("pageerror",lambda e:errs.append(str(e)));g.on("request",lambda r:net.append(r.url))
-    g.add_init_script("window.__sh=null;navigator.share=d=>{window.__sh=d;return Promise.resolve()}")
-    card=lambda n:g.locator(f"article.hd:has([data-hbm='adab|{n}'])").first
-    def go(h):g.goto("http://localhost:8099/#"+h);g.wait_for_timeout(1200)
-    go("hadith");ok("al-Adab al-Mufrad" in g.inner_text("#hdBody") and not any("hadith-lib" in u for u in net),"listed in the library, its file not loaded yet")
-    go("hadith-adab");ok(g.locator("#hdBody ul.list li").count()==57 and "OpenITI" in g.inner_text("#hdBody"),"57 chapters and its own credit")
-    ok(g.locator("#hdW").count()==0,"no search box of its own: Search all books has it")
-    ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),"nothing wider than the phone")
-    for n in [273,290,288,320,341.2,895,1322]:
-        go(f"hadith-adab-{n:g}");c=card(f"{n:g}");c.wait_for(timeout=9000);t=c.inner_text();w=H[n][3][0]
-        ok(c.locator(".hdar").text_content()==H[n][2],f"{n:g}: the text is the data's, letter by letter")
-        ok((w[1] in t) if " " in w[1] else c.locator("p.hdsn").count()==0,f"{n:g}: his words stand there when they say more than the tag")
-        ok(("not for every word" in t)==bool(w[2]),f"{n:g}: a grade of a part is marked")
-        ok(c.locator("[data-ptpractice],.hdar ~ .hdplay [data-hsay]").count()==0 and "hadith-api" not in t and c.locator(".hdown a").count()==2,f"{n:g}: Arabic not read aloud, two links to a published translation")
-        ok(c.locator("details.hdaid:not([open])").count()==2 and [c.locator(f".hdtr[data-tl={l}]").text_content() for l in ("en","ur")]==TR[f"{n:g}"][:2],f"{n:g}: 🤖 English and Urdu, closed until tapped")
-    go("hadith-adab-290");card(290).locator("[data-hshare]").click();g.locator("#csSheet [data-shgo]").click();g.wait_for_timeout(800);s=g.evaluate("window.__sh")["text"]
-    ok(H[290][2][:60] in s and H[290][3][0][1] in s and "OpenITI" in s and "hadith-api" not in s,"share: text, grade in his words, where it is from")
-    go("hadith-adab-273");card(273).locator("[data-hbm]").click();go("hadith-bookmarks");ok("Adab al-Mufrad 273" in g.inner_text("#hdBody"),"bookmark")
-    go("hadith-search");ok(g.locator("#hssB option[value=adab]").count()==1,"smart search offers the book")
-    h=g.evaluate("""()=>{const p=document.createElement('p');p.textContent='al-Adab al-Mufrad 716, Ṣaḥīḥ al-Adab al-Mufrad 551, al-Adab al-Mufrad 2000';document.body.append(p);refLinks(p);return [...p.querySelectorAll('a')].map(a=>a.getAttribute('href'))}""")
-    ok(h==["#hadith-adab-716"],f"a citation opens it; another numbering or a number it does not have does not {h}")
-    er=[e for e in errs];er and print(er);ok(not er,"no page errors");b.close()
+    b=p.chromium.launch(executable_path=EXE); errs=[]
+    def ctx(h,seed=None):
+        c=b.new_context(viewport={"width":390,"height":844},service_workers="block",timezone_id="Asia/Kolkata")
+        c.route(lambda u:not u.startswith(U) and "adhan" not in u,lambda r:r.abort())
+        S={"nz-place":KOL,**(seed or {})}
+        c.add_init_script("if(!localStorage.getItem('_s')){localStorage.setItem('_s','1');const S="+json.dumps(S)+";for(const k in S)localStorage.setItem(k,JSON.stringify(S[k]))}")
+        g=c.new_page(); g.on("pageerror",lambda e:errs.append(str(e))); g.clock.install(time=D.datetime.fromisoformat("2026-12-28T09:00:00+05:30")); g.goto(U+h); return g
+    ls=lambda g,k:g.evaluate("k=>JSON.parse(localStorage.getItem(k))",k)
+    def go(g,h,sel): g.evaluate("h=>location.hash=h",h); g.wait_for_selector(sel,timeout=20000); g.wait_for_timeout(300)
+    J={"m1":{"n":"My Masjid","la":22.553,"lo":88.366,"tz":"Asia/Kolkata","at":1798000000000,"t":{"dhuhr":"12:15"}}}
+    g=ctx("#planner",{"mf-jam":J}); g.wait_for_selector(".dpp",timeout=20000)
+    ok("Choose your masjid" in g.inner_text("#dpBody") and "Jamāʿat 12:15" not in g.inner_text("#dpBody"),"planner: none chosen, says how")
+    go(g,"#mosque-finder","#mfList .mfc"); ok("tap ⋯ on its card" in g.inner_text("#mfList") and not g.query_selector(".mftg .my"),"Mosque Finder: hint, no masjid yet")
+    i=g.get_attribute("#mfList .mfc >> nth=2","data-mf"); n=g.locator(".mfc").count(); g.locator(f"[data-mfm='{i}']").click(); g.click("[data-mfhome]"); g.wait_for_timeout(200)
+    ok(ls(g,"mf-home")["id"]==i and g.get_attribute(".mfc >> nth=0","data-mf")==i and g.locator(f"[data-mf='{i}']").count()==1 and g.locator(".mftg .my").count()==1 and "My masjid" in g.inner_text("#mfMine"),"chosen: first, once, tagged"); g.screenshot(path="/tmp/mj-finder.png")
+    go(g,"#planner",".dpmj"); ok("no confirmed jamāʿat times yet" in g.inner_text(".dpmj"),"planner names it and says it has no times")
+    go(g,"#mosque-finder","#mfMine .mfc"); g.locator("[data-mfm='m1']").click(); g.click("[data-mfhome]"); go(g,"#planner",".dpmj")
+    ok("My Masjid" in g.inner_text(".dpmj") and "no confirmed" not in g.inner_text(".dpmj") and "Jamāʿat 12:15" in g.inner_text("#dpBody"),"another one with noted times: the day uses them"); g.screenshot(path="/tmp/mj-planner.png")
+    g.click("[data-dp=set]"); g.wait_for_function("document.querySelectorAll('#dpMj option').length>1"); ok(g.input_value("#dpMj")=="m1","⚙ of the planner shows the same choice"); g.select_option("#dpMj",""); g.keyboard.press("Escape"); ok("Choose your masjid" in g.inner_text(".dpmj") and "Jamāʿat 12:15" not in g.inner_text("#dpBody"),"taken away there")
+    go(g,"#mosque-finder","#mfList .mfc"); ok(not g.query_selector(".mftg .my"),"and gone in Mosque Finder too"); g.context.close()
+    g=ctx("#planner",{"mf-jam":J,"planner":{"n":1,"t":[],"d":{},"m":{"id":"m1","n":"My Masjid","la":22.553,"lo":88.366}}}); g.wait_for_selector(".dpmj",timeout=20000); ok("Jamāʿat 12:15" in g.inner_text("#dpBody"),"a choice made before the update is kept")
+    go(g,"#mosque-finder","#mfMine .mfc"); g.locator("[data-mfm='m1']").first.click(); ok("Remove as my masjid" in g.inner_text("#csSheet"),"⋯ offers to remove it"); g.click("[data-mfhome]"); g.wait_for_timeout(200); ok(not g.query_selector(".mftg .my") and ls(g,"planner")["m"] is None,"removed, the old choice does not come back"); g.context.close()
+    ok(not errs,"no page errors "+str(errs[:3]))

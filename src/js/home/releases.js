@@ -3,7 +3,7 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.5.0",d:"2026-12-30",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
+ {v:"15.9.0",d:"2026-12-31",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
@@ -16,6 +16,24 @@ const RELEASES=[
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
   "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
+ {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
+  "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",
+  "“Debts come first”, with its hadith and scholars, now shows while you set a goal, not only after saving it.",
+  "Fixed: the list of months (or later years) was drawn as a very large box. It now opens as the app’s usual list."]},
+ {v:"15.7.0",d:"2026-12-31",pr:60,t:"🗓️ Your year, Ḥajj and ʿUmrah savings, and My week",up:{"#planner":["#planner-hajj","#planner-umrah","#planner-week"]},i:[
+  "Deen & Duniya has a third tab, Year: what is coming up (Ramaḍān, the ʿĪds, the days of Ḥajj, your zakat dates and yearly tasks), your goals, and the twelve months with their Hijri months.",
+  "Ḥajj savings and ʿUmrah savings, each with its own goal: choose when and how much, note what you put aside, and see how much a month gets you there. A reminder is optional. It is only a note on your phone; the app holds no money.",
+  "The hadith and the scholars’ answers on Ḥajj and ʿUmrah, debts, loans and zakāh on savings stand on the same page.",
+  "My week, on the Day page and in the Year: your prayers and the Deen and Duniya tasks you ticked, side by side. It is not a score."]},
+ {v:"15.6.0",d:"2026-12-30",pr:59,t:"📜 Tafsīr Aḥsan al-Bayān",i:[
+  "New: Tafsīr Aḥsan al-Bayān by Hafiz Salahuddin Yusuf, in Urdu. It is now the first tafsīr under “History & scholars’ notes”, followed by al-Mukhtaṣar / as-Saʿdī and Ibn Kathīr.",
+  "Its text was compared āyah by āyah with a second copy, and copying mistakes were corrected. Where this tafsīr has no note on an āyah, the app says so and offers the next one.",
+  "If you read in English, al-Mukhtaṣar still opens first, because Aḥsan al-Bayān is in Urdu.",
+  "The Urdu Ibn Kathīr now links to the printed edition reviewed by Hafiz Zubair ʿAlī Zaʾī (book scans)."]},
+ {v:"15.5.0",d:"2026-12-30",pr:59,t:"🕌 Your own masjid",up:{"#mosque-finder":[],"#planner":[]},i:[
+  "Mosque Finder: tap ⋯ on a masjid’s card and choose “Make this my masjid”. It then stands first in the list.",
+  "The Deen & Duniya planner plans your day around the jamāʿat times of your masjid, and shows its name at the top of the day. Only confirmed times, or times you noted yourself, are used.",
+  "You can also choose it in the planner’s ⚙. It is one choice for both, and a masjid you had already chosen in the planner is kept."]},
  {v:"15.4.0",d:"2026-12-30",pr:58,t:"🎙 The checker follows more of the tajweed rules",i:[
   "The checker now marks a long madd held too short: 4–5 counts before a hamza (munfaṣil and muttaṣil), 6 counts for madd lāzim. It was never checked before.",
   "Fixed: a missing qalqalah was never marked. The checker now marks a ق ط ب ج د that should bounce and does not.",

@@ -1,7 +1,7 @@
 /* 🔎 al-Albānī's own books (Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ, aṣ-Ṣaḥīḥah): LOOK-UP ONLY (owner, 2026-12-29). Their texts are rights-reserved, so the app
    holds nothing of them. Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
    st=w (every word), and what comes back is shown once and never stored (the service worker leaves /api/ alone). Dorar must stay named and linked beside
-   the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t161 */
+   the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t165 */
 const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
  jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
  sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};

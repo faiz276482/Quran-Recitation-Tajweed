@@ -6,14 +6,14 @@ Work on branch `hadith-adab-mufrad` (PR #57). Never push to `main`; the owner me
 ## Where it stands (2026-12-30)
 
 - First pass: **done**, all 5,772 entries (`001.txt` … `107.txt`), written by AI, and checked a second time (section 2).
-- `origin/main` (PR #58, 15.4.0) is merged into this branch; this PR's release note is **15.5.0**, above it.
+- `origin/main` (PR #61, 15.8.0) is merged into this branch; this PR's release note is **15.9.0**, above it.
 - Section 2 is **done** (2026-12-30). Next: 3, then 4, not started.
 - If main gets another release before this PR is merged: merge `origin/main` in again and give this PR the next free version.
 
 ## 1. First pass (done), and how to correct an entry
 
 Change the entry in its `NNN.txt` (`grep -l '^#4567$' review/mundhiri-tr/*.txt` finds the file), keep the signs, then
-`sh review/mundhiri-tr/push.sh "at-Targhib wa-t-Tarhib: second check, N-M"` builds, commits and pushes to the PR branch. Run `t162` after a few pushes.
+`sh review/mundhiri-tr/push.sh "at-Targhib wa-t-Tarhib: second check, N-M"` builds, commits and pushes to the PR branch. Run `t166` after a few pushes.
 
 Rules: translate from this Arabic only; no Arabic of a hadith or verse typed by hand; no text, note or translation of al-Albānī's
 books (only his number, short grade and link are kept); printed verse numbers are often reversed, give the right one and say so in `N:`.
@@ -26,13 +26,13 @@ The rule on literal Urdu came while batch 006 was being read, so the Urdu of 1-2
 ## 3. Smart search
 
 Add `mundhiri` to the index (`BOOKS` / `OWN` in `scripts/make_hadith_emb.py`, `--add`, new `HSS_V` folder), measure, note the numbers in
-`review/smart-hadith-search.md`. `t160` expects adab last in the index: update it.
+`review/smart-hadith-search.md`. `t164` expects adab last in the index: update it.
 
 ## 4. Finish the PR
 
 - Take out “still being written” (`own-books.js`, `releases.js`, Sources in `src/index.html`, README); drop `--part` in `push.sh`.
 - Write the list for a scholar (like `review/adab-ai-translation.md`): all entries with an `N:` line and the points told to the owner.
-- Update CLAUDE.md and ROADMAP.md; build; run t101 t106 t107 t109 t152 t160 t161 t162; push; wait for “merge”.
+- Update CLAUDE.md and ROADMAP.md; build; run t101 t106 t107 t109 t152 t164 t165 t166; push; wait for “merge”.
 
 ## Points for a scholar from batches 73-107
 

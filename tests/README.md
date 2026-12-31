@@ -35,6 +35,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t126`: Continue reading, the khatm plan (every plan type, missed days, finish date passed, undo, reminder text), ✓ Read up to here in all three views, Muṣḥaf → 📖 Meaning and back
 - `t127`: audio with the page hidden (a whole sūrah, a whole collection), lock screen, sleep timer, ⤓ Save audio and the other-qari question
 - `t128`: qaḍāʾ prayers, missed fasts, hifz revision plan (gaps, results from the checker, words to practise)
+- `t162`: 🗓️ planner, step 2: the Year tab, Ḥajj and ʿUmrah savings and their reminders, My week
 - `t133`: 🗓️ Deen & Duniya planner: tasks around the prayers, repeats, leftovers, month, fasts, reminders, Google Calendar link and file
 - `t132`: every in-app link goes back to where it came from (place and opened sections)
 - `t130`: 🎓 scholars' search: only the allowed sites, by language; `t131`: room for the Netlify badge on every page and sheet
@@ -43,9 +44,9 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t157`: one sound at a time (what is started by hand ends the Quran duʿāʾ and Play all); Play all waits at the voice question; the phone's Back closes the practise settings before practise
 - `t158`: Read along in the Quran shows the tajweed colours, on the same words as the memory check; Live stays plain; results keep the colours; every āyah of the Qurʾān is cut into the same words
 - `t159`: Namaz and Zakat among All Islamic guides: opened directly, ← back there, a share button on that tab only, the Cards / List switch clear of the line above it
-- `t162`: al-Albānī’s number, grade and link on cards of the other books; at-Targhīb wa-t-Tarhīb: text letter by letter, grades, parts graded apart, notes, share
-- `t161`: look-up in al-Albānī’s three books on Dorar (stubbed): one book only, his words, more results, offline, no answer, nothing stored
-- `t160`: al-Adab al-Mufrad: listed, 🤖 English and Urdu behind a tap with notes, loaded only when opened, grades with his own words, second reports, in the search index, share, bookmark, citations that open it
+- `t166`: al-Albānī’s number, grade and link on cards of the other books; at-Targhīb wa-t-Tarhīb: text letter by letter, grades, parts graded apart, notes, share
+- `t165`: look-up in al-Albānī’s three books on Dorar (stubbed): one book only, his words, more results, offline, no answer, nothing stored
+- `t164`: al-Adab al-Mufrad: listed, 🤖 English and Urdu behind a tap with notes, loaded only when opened, grades with his own words, second reports, in the search index, share, bookmark, citations that open it
 - `t156`: practise, From memory: the next word stays hidden until it is heard or Hint is tapped (its dashed line stays sharp), Hint before Recite too, Read along unchanged; light and dark
 - `t155`: what is read stays in sight inside a card that scrolls by itself (al-Baqarah 285–286, the Quls, a long hadith, the practise page), cards and list
 - Do not run the whole suite after every change (CLAUDE.md): run the scripts for what you touched.

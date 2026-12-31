@@ -41,6 +41,8 @@ Notably:
     CC BY-NC-SA 4.0 (scripts/make_hadith_mundhiri.py); and as-Suyūṭī's al-Jāmiʿ aṣ-Ṣaghīr with its additions (0911Suyuti.FathKabir.JK009274): the files
     static/data/hadith-lib/suyuti.json and suyuti-tr.json, their copies in site/ and review/suyuti-tr/, same licence (scripts/make_hadith_suyuti.py). static/data/hadith-alb/ holds only numbers, short grades and page numbers of al-Albānī's books,
     never their text,
+    Tafsir Ahsan al-Bayan by Hafiz Salahuddin Yusuf (Urdu; text from equranlibrary.com, checked against tohed.com;
+    copyright of its author / publishers, licence not stated),
     adhan-js by Batoul Apps (MIT), tz-lookup by PhotoStructure (CC0; only in server/), StPageFlip / page-flip by Nodlik (MIT; licence text:
     licenses/StPageFlip-MIT.txt), Open-Meteo geocoding / GeoNames (CC BY 4.0),
     Overture Maps Foundation places data, filtered to masjids (Meta, Microsoft and others: CDLA-Permissive-2.0,
