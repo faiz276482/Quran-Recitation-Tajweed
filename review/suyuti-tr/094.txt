@@ -96,7 +96,7 @@ N: See the grading. The source line does not say which Ishaq this is.
 E: He ﷺ forbade killing four creatures: the ant, the bee, the hoopoe and the shrike (surad). From Ibn Abbas ~t.
 U: آپ ﷺ نے چار جانوروں کو مارنے سے منع فرمایا: چیونٹی، شہد کی مکھی، ہدہد اور لٹورا (صرد)۔ ابن عباس ~t سے روایت ہے۔
 #12977
-E: He ﷺ forbade killing swallows. From Abdur-Rahman ibn Muawiyah al-Muradi, without naming a Companion (mursal).
+E: He ﷺ forbade killing swallows. From Abd al-Rahman ibn Muawiyah al-Muradi, without naming a Companion (mursal).
 U: آپ ﷺ نے ابابیلوں کو مارنے سے منع فرمایا۔ عبدالرحمٰن بن معاویہ مرادی سے مرسل روایت ہے۔
 #12978
 E: He ﷺ forbade killing (anyone) tied up. From Abu Ayyub ~h.
@@ -105,7 +105,7 @@ U: آپ ﷺ نے باندھ کر قتل کرنے سے منع فرمایا۔ اب
 E: He ﷺ forbade killing the shrike (surad), the frog, the ant and the hoopoe. From Abu Hurairah ~h.
 U: آپ ﷺ نے لٹورے (صرد)، مینڈک، چیونٹی اور ہدہد کو مارنے سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
 #12980
-E: He ﷺ forbade killing the frog for medicine. From Abdur-Rahman ibn Uthman al-Taimi ~h.
+E: He ﷺ forbade killing the frog for medicine. From Abd al-Rahman ibn Uthman al-Taimi ~h.
 U: آپ ﷺ نے دوا کے لیے مینڈک کو مارنے سے منع فرمایا۔ عبدالرحمٰن بن عثمان تیمی ~h سے روایت ہے۔
 #12981
 E: He ﷺ forbade killing women and children. From Ibn Umar ~t.
@@ -140,7 +140,7 @@ U: آپ ﷺ نے دو لباسوں سے منع فرمایا: وہ جو اپنی 
 E: He ﷺ forbade the milk of the animal that feeds on filth (jallalah). From Ibn Abbas ~t.
 U: آپ ﷺ نے گندگی کھانے والے جانور (جلالہ) کے دودھ سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
 #12990
-E: He ﷺ forbade picking up what a pilgrim has lost. From Abdur-Rahman ibn Uthman al-Taimi ~h.
+E: He ﷺ forbade picking up what a pilgrim has lost. From Abd al-Rahman ibn Uthman al-Taimi ~h.
 U: آپ ﷺ نے حاجی کی گری پڑی چیز اٹھانے سے منع فرمایا۔ عبدالرحمٰن بن عثمان تیمی ~h سے روایت ہے۔
 #12991
 E: He ﷺ forbade (entering) women from behind (in the anus). From Jabir ~h.
@@ -149,7 +149,7 @@ U: آپ ﷺ نے عورتوں کی دبر (میں ہم بستری) سے منع �
 E: He ﷺ forbade plucking out grey hairs. From Ibn Amr ~t.
 U: آپ ﷺ نے سفید بال اکھیڑنے سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
 #12993
-E: He ﷺ forbade pecking like the crow, spreading out (the forearms) like a beast of prey, and that a man keep to one place in the mosque as the camel keeps to its place. From Abdur-Rahman ibn Shibl ~h.
+E: He ﷺ forbade pecking like the crow, spreading out (the forearms) like a beast of prey, and that a man keep to one place in the mosque as the camel keeps to its place. From Abd al-Rahman ibn Shibl ~h.
 U: آپ ﷺ نے کوے کی طرح ٹھونگ مارنے، درندے کی طرح (بازو) بچھانے، اور اس سے منع فرمایا کہ آدمی مسجد میں ایک جگہ (اپنے لیے) مقرر کر لے جس طرح اونٹ مقرر کر لیتا ہے۔ عبدالرحمٰن بن شبل ~h سے روایت ہے۔
 N: It is about the prayer: pecking is a hurried prostration.
 #12994

@@ -30,7 +30,7 @@ E: “When the collector of zakah comes to you, let him not go away from you exc
 U: “جب تمہارے پاس زکوٰۃ وصول کرنے والا آئے تو وہ تمہارے پاس سے راضی ہو کر ہی لوٹے۔” جریر ~h سے روایت ہے۔
 #551
 E: “When the noble one of a people comes to you, honour him.” From Ibn Umar ~t; from Jarir ~h; from Abu Hurairah ~h; from Muadh and Abu Qatadah ~t; from Jabir ~h; from Ibn Abbas ~t and from Abdullah ibn Hamzah; from Anas ~h and from Adi ibn Hatim ~h; and from Abu Rashid Abd al-Rahman ibn Abd ~h, with the words “the honoured one of his people”.
-U: “جب تمہارے پاس کسی قوم کا معزز آدمی آئے تو اس کی عزت کرو۔” ابن عمر ~t سے؛ جریر ~h سے؛ ابوہریرہ ~h سے؛ معاذ اور ابو قتادہ ~t سے؛ جابر ~h سے؛ ابن عباس ~t سے اور عبداللہ بن حمزہ سے؛ انس ~h سے اور عدی بن حاتم ~h سے؛ اور ابو راشد عبدالرحمن بن عبد ~h سے، ان الفاظ کے ساتھ: “اپنی قوم کا شریف آدمی”۔
+U: “جب تمہارے پاس کسی قوم کا معزز آدمی آئے تو اس کی عزت کرو۔” ابن عمر ~t سے؛ جریر ~h سے؛ ابوہریرہ ~h سے؛ معاذ اور ابو قتادہ ~t سے؛ جابر ~h سے؛ ابن عباس ~t سے اور عبداللہ بن حمزہ سے؛ انس ~h سے اور عدی بن حاتم ~h سے؛ اور ابو راشد عبدالرحمٰن بن عبد ~h سے، ان الفاظ کے ساتھ: “اپنی قوم کا شریف آدمی”۔
 N: The name Abdullah ibn Hamzah is given as printed; it may be a misprint.
 #552
 E: “When someone whose character and religion please you comes to you, marry him (to your daughters). If you do not, there will be trial on the earth and wide corruption.” From Abu Hurairah ~h; from Ibn Umar ~t; and from Abu Hatim al-Muzani, who has no other (hadith) than this.
@@ -374,7 +374,7 @@ E: “When you want to spit, do not spit to your right but to your left, if it i
 U: “جب تم تھوکنا چاہو تو اپنے دائیں نہ تھوکو بلکہ اپنے بائیں، اگر وہ خالی ہو؛ اور اگر خالی نہ ہو تو اپنے پاؤں کے نیچے۔” طارق بن عبداللہ ~h سے روایت ہے۔
 #656
 E: “When you want to mention the faults of someone else, mention the faults of your own self.” From Ibn Abbas ~t.
-U: “جب تم کسی دوسرے کے عیب ذکر کرنا چاہو تو اپنے نفس کے عیب یاد کرو۔” ابن عباس ~t سے روایت ہے۔
+U: “جب تم کسی دوسرے کے عیب ذکر کرنا چاہو تو اپنے نفس کے عیب ذکر کرو۔” ابن عباس ~t سے روایت ہے۔
 #657
 E: “When you want to go to battle, buy a horse with a blaze on its face and white on its legs, free (of white) on the right foreleg; then you will be safe and win spoils.” From Uqbah ibn Amir ~h.
 U: “جب تم جہاد کے لیے نکلنا چاہو تو ایسا گھوڑا خریدو جس کی پیشانی سفید ہو، پاؤں سفید ہوں اور دایاں اگلا پاؤں (سفیدی سے) خالی ہو؛ تو تم سلامت رہو گے اور غنیمت پاؤ گے۔” عقبہ بن عامر ~h سے روایت ہے۔

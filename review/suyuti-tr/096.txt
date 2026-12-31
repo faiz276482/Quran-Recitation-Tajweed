@@ -369,7 +369,7 @@ U: “جھوٹ اور بھوک کو ہرگز جمع نہ کرو۔” اسماء 
 N: Saying that one is not hungry when one is seems to be meant.
 #13353
 E: “Do not join my name and my kunyah.” From Abd al-Rahman ibn Abi Amrah.
-U: “میرے نام اور میری کنیت کو جمع نہ کرو۔” عبدالرحمن بن ابی عمرہ سے روایت ہے۔
+U: “میرے نام اور میری کنیت کو جمع نہ کرو۔” عبدالرحمٰن بن ابی عمرہ سے روایت ہے۔
 N: The kunyah is the name with “Abu” (father of). Giving one person both names is meant.
 #13354
 E: “Do not join fresh dates and unripe dates, nor raisins and dried dates, as a steeped drink (nabidh).” From Jabir ~h.
@@ -438,7 +438,7 @@ U: “اپنے باپ دادا کی قسم نہ کھاؤ۔ جو اللہ کی ق
 N: “Is not of Allah” seems to mean that he has no part with Allah in this.
 #13372
 E: “Do not swear by your fathers, nor by the false gods.” From Abd al-Rahman ibn Samurah ~h.
-U: “نہ اپنے باپ دادا کی قسم کھاؤ اور نہ طاغوتوں (جھوٹے معبودوں) کی۔” عبدالرحمن بن سمرہ ~h سے روایت ہے۔
+U: “نہ اپنے باپ دادا کی قسم کھاؤ اور نہ طاغوتوں (جھوٹے معبودوں) کی۔” عبدالرحمٰن بن سمرہ ~h سے روایت ہے۔
 #13373
 E: “Do not swear by your fathers, nor by your mothers, nor by the rivals (set up beside Allah). Do not swear except by Allah, and do not swear except when you are telling the truth.” From Abu Hurairah ~h.
 U: “نہ اپنے باپ دادا کی قسم کھاؤ، نہ اپنی ماؤں کی، اور نہ (اللہ کے) ٹھہرائے ہوئے شریکوں کی۔ اللہ کے سوا کسی کی قسم نہ کھاؤ، اور قسم نہ کھاؤ مگر اس حال میں کہ تم سچے ہو۔” ابوہریرہ ~h سے روایت ہے۔

@@ -130,7 +130,7 @@ E: “The sun has not risen on a man better than Umar.” From Abu Bakr ~h.
 U: “سورج عمر سے بہتر کسی آدمی پر طلوع نہیں ہوا۔” ابوبکر ~h سے روایت ہے۔
 #10672
 E: “Allah has not purified a hand on which there is a ring of iron.” From Muslim ibn Abd al-Rahman.
-U: “اللہ نے اس ہاتھ کو پاک نہیں کیا جس میں لوہے کی انگوٹھی ہو۔” مسلم بن عبدالرحمن سے روایت ہے۔
+U: “اللہ نے اس ہاتھ کو پاک نہیں کیا جس میں لوہے کی انگوٹھی ہو۔” مسلم بن عبدالرحمٰن سے روایت ہے۔
 N: It can also be read as a wish: “May Allah not purify a hand …” See the grading.
 #10673
 E: “No people of innovation (bidah) ever came to the fore but Allah made His proof plain among them on the tongue of whomever He willed of His creation.” From Ibn Abbas ~t.
@@ -300,7 +300,7 @@ E: “There has not been, and there will not be until the Day of Resurrection, a
 U: “نہ کوئی مومن ہوا اور نہ قیامت کے دن تک ہو گا مگر اس کا ایک پڑوسی ہو گا جو اسے تکلیف دے گا۔” علی ~h سے روایت ہے۔
 #10724
 E: “There was never a prophethood but a caliphate followed it; there was never a caliphate but kingship followed it; and there was never a charity (zakah) but it became a tax.” From Abd al-Rahman ibn Sahl.
-U: “کبھی کوئی نبوت نہیں ہوئی مگر اس کے بعد خلافت آئی؛ کبھی کوئی خلافت نہیں ہوئی مگر اس کے بعد بادشاہت آئی؛ اور کبھی کوئی صدقہ (زکوٰۃ) نہیں ہوا مگر وہ محصول بن گیا۔” عبدالرحمن بن سہل سے روایت ہے۔
+U: “کبھی کوئی نبوت نہیں ہوئی مگر اس کے بعد خلافت آئی؛ کبھی کوئی خلافت نہیں ہوئی مگر اس کے بعد بادشاہت آئی؛ اور کبھی کوئی صدقہ (زکوٰۃ) نہیں ہوا مگر وہ محصول بن گیا۔” عبدالرحمٰن بن سہل سے روایت ہے۔
 #10725
 E: “There was never a prophethood but killing and crucifying came after it.” From Talhah ~h.
 U: “کبھی کوئی نبوت نہیں ہوئی مگر اس کے بعد قتل اور سولی ہوئی۔” طلحہ ~h سے روایت ہے۔

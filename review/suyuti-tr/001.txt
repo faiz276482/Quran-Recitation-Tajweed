@@ -205,7 +205,7 @@ U: “اس سے شروع کرو جس سے اللہ نے شروع کیا۔” ج�
 E: “Let the food cool, for there is no blessing in what is hot.” From Ibn Umar ~t, from Jabir ~h and from Asma ~e, from Abu Yahya, from Abu Hurairah ~h, and from Anas ~h.
 U: “کھانے کو ٹھنڈا کر لو، کیونکہ گرم میں برکت نہیں۔” ابن عمر ~t سے، جابر ~h سے اور اسماء ~e سے، ابو یحییٰ سے، ابوہریرہ ~h سے، اور انس ~h سے روایت ہے۔
 #64
-E: “Pray Zuhr when it is cooler.” From Ibn Umar ~t and from Abdur-Rahman ibn Harithah ~h.
+E: “Pray Zuhr when it is cooler.” From Ibn Umar ~t and from Abd al-Rahman ibn Harithah ~h.
 U: “ظہر کو ٹھنڈے وقت میں پڑھو۔” ابن عمر ~t سے اور عبدالرحمٰن بن حارثہ ~h سے روایت ہے۔
 #65
 E: “Pray Zuhr when it is cooler, for the intensity of the heat is from the blast of Jahannam.” From Abu Said, Safwan ibn Makhramah, Abu Musa, Ibn Masud, Jabir and al-Mughirah ibn Shubah ~p.
@@ -326,7 +326,7 @@ U: “ابوبکر لوگوں میں سب سے بہتر ہیں، مگر یہ ک�
 E: “Abu Bakr is my companion and my comfort in the cave. Close every small door in the mosque except the small door of Abu Bakr.” From Ibn Abbas ~t.
 U: “ابوبکر غار میں میرے ساتھی اور میرے مونس ہیں۔ ابوبکر کی کھڑکی کے سوا مسجد کی ہر کھڑکی بند کر دو۔” ابن عباس ~t سے روایت ہے۔
 #103
-E: “Abu Bakr is in Paradise, Umar is in Paradise, Uthman is in Paradise, Ali is in Paradise, Talhah is in Paradise, al-Zubair is in Paradise, Abdur-Rahman ibn Awf is in Paradise, Sad ibn Abi Waqqas is in Paradise, Said ibn Zaid is in Paradise, and Abu Ubaidah ibn al-Jarrah is in Paradise.” From Said ibn Zaid ~h and from Abdur-Rahman ibn Awf ~h.
+E: “Abu Bakr is in Paradise, Umar is in Paradise, Uthman is in Paradise, Ali is in Paradise, Talhah is in Paradise, al-Zubair is in Paradise, Abd al-Rahman ibn Awf is in Paradise, Sad ibn Abi Waqqas is in Paradise, Said ibn Zaid is in Paradise, and Abu Ubaidah ibn al-Jarrah is in Paradise.” From Said ibn Zaid ~h and from Abd al-Rahman ibn Awf ~h.
 U: “ابوبکر جنت میں ہیں، عمر جنت میں ہیں، عثمان جنت میں ہیں، علی جنت میں ہیں، طلحہ جنت میں ہیں، زبیر جنت میں ہیں، عبدالرحمٰن بن عوف جنت میں ہیں، سعد بن ابی وقاص جنت میں ہیں، سعید بن زید جنت میں ہیں، اور ابو عبیدہ بن جراح جنت میں ہیں۔” سعید بن زید ~h سے اور عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #104
 E: “Abu Bakr is of me and I am of him, and Abu Bakr is my brother in this world and the Hereafter.” From Aishah ~e.

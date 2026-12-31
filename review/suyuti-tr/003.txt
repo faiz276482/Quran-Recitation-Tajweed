@@ -182,10 +182,10 @@ N: “They” are the devils.
 E: “The most beloved of religions to Allah Most High is the upright, easy way.” From Ibn Abbas ~t.
 U: “دینوں میں اللہ تعالیٰ کو سب سے زیادہ محبوب یکسوئی والا آسان دین ہے۔” ابن عباس ~t سے روایت ہے۔
 #313
-E: “The most beloved of names to Allah are Abdullah and Abdur-Rahman.” From Ibn Umar ~t.
+E: “The most beloved of names to Allah are Abdullah and Abd al-Rahman.” From Ibn Umar ~t.
 U: “ناموں میں اللہ کو سب سے زیادہ محبوب عبداللہ اور عبدالرحمٰن ہیں۔” ابن عمر ~t سے روایت ہے۔
 #314
-E: “The most beloved of names to Allah are Abdullah, Abdur-Rahman and al-Harith.” From Anas ~h.
+E: “The most beloved of names to Allah are Abdullah, Abd al-Rahman and al-Harith.” From Anas ~h.
 U: “ناموں میں اللہ کو سب سے زیادہ محبوب عبداللہ، عبدالرحمٰن اور حارث ہیں۔” انس ~h سے روایت ہے۔
 #315
 E: “The most beloved of names to Allah are those that show servitude to Him, and the truest of names are Hammam and Harith.” From Ibn Masud ~h.

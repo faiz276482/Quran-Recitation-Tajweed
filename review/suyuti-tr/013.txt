@@ -426,8 +426,8 @@ E: “Aslam: may Allah keep it safe; and Ghifar: may Allah forgive it. By Allah,
 U: “اسلم: اللہ اسے سلامت رکھے؛ اور غفار: اللہ اسے بخش دے۔ سنو! اللہ کی قسم، یہ میں نے نہیں کہا بلکہ اللہ نے کہا ہے۔” سلمہ بن اکوع ~h سے اور ابوہریرہ ~h سے روایت ہے۔
 N: They are two tribes; the prayers play on their names: safety for Aslam, forgiveness for Ghifar.
 #1817
-E: “Aslam: may Allah keep it safe; Ghifar: may Allah forgive it; and Tujib: they answered Allah.” From Abdur-Rahman ibn Sandar.
-U: “اسلم: اللہ اسے سلامت رکھے؛ غفار: اللہ اسے بخش دے؛ اور تجیب: انہوں نے اللہ کی پکار کا جواب دیا۔” عبدالرحمن بن سندر سے روایت ہے۔
+E: “Aslam: may Allah keep it safe; Ghifar: may Allah forgive it; and Tujib: they answered Allah.” From Abd al-Rahman ibn Sandar.
+U: “اسلم: اللہ اسے سلامت رکھے؛ غفار: اللہ اسے بخش دے؛ اور تجیب: انہوں نے اللہ کی پکار کا جواب دیا۔” عبدالرحمٰن بن سندر سے روایت ہے۔
 N: They are three tribes; the words play on their names.
 #1818
 E: “Aslam: may Allah keep them safe from every harm except death, for there is no being safe from it; and Ghifar: may Allah forgive it. And no tribe is better than the Ansar.” From Umar ibn Yazid al-Kabi.

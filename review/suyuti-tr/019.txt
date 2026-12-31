@@ -57,7 +57,7 @@ U: “کیا تم نہیں جانتے کہ تم اور تمہارا مال تم�
 N: Ask a scholar before drawing from it a rule about the wealth of children.
 #2559
 E: “Do you not know that an angel calls out in the heaven, saying: O Allah, give one who spends something in its place, and give one who holds back ruin to his wealth?” From Abd al-Rahman ibn Sabrah.
-U: “کیا تم نہیں جانتے کہ ایک فرشتہ آسمان میں پکارتا ہے، کہتا ہے: اے اللہ! خرچ کرنے والے کے مال کا بدل دے، اور روکنے والے کے مال کو تلف کر؟” عبدالرحمن بن سبرہ سے روایت ہے۔
+U: “کیا تم نہیں جانتے کہ ایک فرشتہ آسمان میں پکارتا ہے، کہتا ہے: اے اللہ! خرچ کرنے والے کے مال کا بدل دے، اور روکنے والے کے مال کو تلف کر؟” عبدالرحمٰن بن سبرہ سے روایت ہے۔
 #2560
 E: “Could this one not find something to settle his (hair on his) head with? Could this one not find something to wash his clothes with?” From Jabir ~h.
 U: “کیا اسے کوئی چیز نہیں ملتی تھی جس سے وہ اپنے سر (کے بالوں) کو بٹھا لیتا؟ کیا اسے کوئی چیز نہیں ملتی تھی جس سے وہ اپنے کپڑے دھو لیتا؟” جابر ~h سے روایت ہے۔

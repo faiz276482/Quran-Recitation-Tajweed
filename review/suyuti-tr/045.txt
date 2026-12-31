@@ -312,7 +312,7 @@ E: “The hajj is the way of Allah; what is spent in it is multiplied seven hund
 U: “حج اللہ کی راہ ہے؛ اس میں خرچ سات سو گنا بڑھایا جاتا ہے۔” انس ~h سے روایت ہے۔
 #5911
 E: “The hajj is Arafah. Whoever comes before the break of dawn on the night of Jam has caught the hajj. The days of Mina are three; whoever hastens (away) in two days, there is no sin on him, and whoever delays, there is no sin on him.” From Abd al-Rahman ibn Yamar ~h.
-U: “حج عرفہ ہے۔ جو جمع کی رات کو طلوع فجر سے پہلے آ گیا اس نے حج پا لیا۔ منیٰ کے دن تین ہیں؛ جس نے دو دنوں میں جلدی کی اس پر کوئی گناہ نہیں، اور جس نے تاخیر کی اس پر کوئی گناہ نہیں۔” عبدالرحمن بن یعمر ~h سے روایت ہے۔
+U: “حج عرفہ ہے۔ جو جمع کی رات کو طلوع فجر سے پہلے آ گیا اس نے حج پا لیا۔ منیٰ کے دن تین ہیں؛ جس نے دو دنوں میں جلدی کی اس پر کوئی گناہ نہیں، اور جس نے تاخیر کی اس پر کوئی گناہ نہیں۔” عبدالرحمٰن بن یعمر ~h سے روایت ہے۔
 N: Jam is a name of al-Muzdalifah. The last words are from al-Baqarah 2:203.
 #5912
 E: “The hajj is before marrying.” From Abu Hurairah ~h.
@@ -393,7 +393,7 @@ U: “حریص وہ ہے جو کمائی ناجائز طریقے سے طلب ک�
 N: The narrator’s name is as printed; Wathilah seems to be meant.
 #5933
 E: “Prudence is thinking ill.” From Ali ~h and from Abd al-Rahman ibn Aidh.
-U: “احتیاط بدگمانی ہے۔” علی ~h سے اور عبدالرحمن بن عائذ سے روایت ہے۔
+U: “احتیاط بدگمانی ہے۔” علی ~h سے اور عبدالرحمٰن بن عائذ سے روایت ہے۔
 N: See the grading. It seems to be about being careful; it does not make suspicion of people lawful: see al-Hujurat 49:12.
 #5934
 E: “Standing is wealth, and nobility is fear of Allah.” From Samurah ~h.

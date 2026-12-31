@@ -68,7 +68,7 @@ U: “ایک غلام جس نے اللہ کی اطاعت کی اور اپنے م
 N: “Seventy autumns” means seventy years.
 #7625
 E: “Abd al-Rahman ibn Awf is called the trustworthy one in the heaven.” From Ali ~h.
-U: “عبدالرحمن بن عوف کا نام آسمان میں امین ہے۔” علی ~h سے روایت ہے۔
+U: “عبدالرحمٰن بن عوف کا نام آسمان میں امین ہے۔” علی ~h سے روایت ہے۔
 #7626
 E: “Abdullah ibn Salam is the tenth of ten in Paradise.” From Muadh ~h.
 U: “عبداللہ بن سلام جنت میں دس میں سے دسویں ہیں۔” معاذ ~h سے روایت ہے۔
@@ -321,7 +321,7 @@ U: “حجاز میں دس گھر شام میں بیس گھروں سے زیاد�
 N: See the grading.
 #7696
 E: “Ten are in Paradise: the Prophet ﷺ is in Paradise, Abu Bakr is in Paradise, Umar is in Paradise, Uthman is in Paradise, Ali is in Paradise, Talhah is in Paradise, al-Zubair ibn al-Awwam is in Paradise, Sad ibn Malik is in Paradise, Abd al-Rahman ibn Awf is in Paradise, and Said ibn Zaid is in Paradise.” From Said ibn Zaid ~h.
-U: “دس جنت میں ہیں: نبی ﷺ جنت میں ہیں، ابوبکر جنت میں ہیں، عمر جنت میں ہیں، عثمان جنت میں ہیں، علی جنت میں ہیں، طلحہ جنت میں ہیں، زبیر بن عوام جنت میں ہیں، سعد بن مالک جنت میں ہیں، عبدالرحمن بن عوف جنت میں ہیں، اور سعید بن زید جنت میں ہیں۔” سعید بن زید ~h سے روایت ہے۔
+U: “دس جنت میں ہیں: نبی ﷺ جنت میں ہیں، ابوبکر جنت میں ہیں، عمر جنت میں ہیں، عثمان جنت میں ہیں، علی جنت میں ہیں، طلحہ جنت میں ہیں، زبیر بن عوام جنت میں ہیں، سعد بن مالک جنت میں ہیں، عبدالرحمٰن بن عوف جنت میں ہیں، اور سعید بن زید جنت میں ہیں۔” سعید بن زید ~h سے روایت ہے۔
 N: Sad ibn Malik is Sad ibn Abi Waqqas.
 #7697
 E: “A band of the Muslims will conquer the white house, the house of Kisra.” From Jabir ibn Samurah ~h.

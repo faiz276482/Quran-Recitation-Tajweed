@@ -44,8 +44,8 @@ E: “When it is the night of the middle of Shaban, Allah forgives more sins tha
 U: “جب شعبان کے نصف کی رات ہوتی ہے تو اللہ (قبیلہ) کلب کی بکریوں کے بالوں کی تعداد سے زیادہ گناہ بخش دیتا ہے۔” عائشہ ~e سے روایت ہے۔
 N: Kalb is the name of an Arab tribe.
 #1421
-E: “When there is rain and a downpour, pray at your dwellings.” From Abdur-Rahman ibn Samurah ~h.
-U: “جب بارش اور زور کی جھڑی ہو تو اپنے ٹھکانوں میں نماز پڑھو۔” عبدالرحمن بن سمرہ ~h سے روایت ہے۔
+E: “When there is rain and a downpour, pray at your dwellings.” From Abd al-Rahman ibn Samurah ~h.
+U: “جب بارش اور زور کی جھڑی ہو تو اپنے ٹھکانوں میں نماز پڑھو۔” عبدالرحمٰن بن سمرہ ~h سے روایت ہے۔
 N: The second word is read as wabil, a downpour; as printed, the letters can also be read as “rain and camels”.
 #1422
 E: “When there are three, let two not talk in private without the third.” From Ibn Umar ~t.
@@ -107,8 +107,8 @@ E: “When it is the Day of Resurrection, a caller calls, ‘Listen! Let the opp
 U: “جب قیامت کا دن ہو گا تو ایک پکارنے والا پکارے گا: سنو! اللہ کے مخالف کھڑے ہو جائیں، اور وہ قدریہ ہیں۔” عمر ~h سے روایت ہے۔
 N: Qadariyyah is the name of those who denied the decree (qadar).
 #1440
-E: “When it is the Day of Resurrection, a caller calls, ‘Let no one of this ummah raise his book before Abu Bakr and Umar.’” From Abdur-Rahman ibn Awf ~h.
-U: “جب قیامت کا دن ہو گا تو ایک پکارنے والا پکارے گا: اس امت میں سے کوئی ابوبکر اور عمر سے پہلے اپنی کتاب ہرگز نہ اٹھائے۔” عبدالرحمن بن عوف ~h سے روایت ہے۔
+E: “When it is the Day of Resurrection, a caller calls, ‘Let no one of this ummah raise his book before Abu Bakr and Umar.’” From Abd al-Rahman ibn Awf ~h.
+U: “جب قیامت کا دن ہو گا تو ایک پکارنے والا پکارے گا: اس امت میں سے کوئی ابوبکر اور عمر سے پہلے اپنی کتاب ہرگز نہ اٹھائے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #1441
 E: “When it is the Day of Resurrection, a caller calls from within the Throne, ‘O people, lower your eyes until Fatimah has passed to Paradise.’” From Abu Hurairah ~h.
 U: “جب قیامت کا دن ہو گا تو عرش کے اندر سے ایک پکارنے والا پکارے گا: اے لوگو! اپنی نگاہیں نیچی کر لو یہاں تک کہ فاطمہ جنت کی طرف گزر جائے۔” ابوہریرہ ~h سے روایت ہے۔
@@ -196,8 +196,8 @@ U: “جب تم تین ہو تو دو آدمی دوسرے کو چھوڑ کر س�
 E: “When you are on a journey, make your stay at the stopping places short.” From Ibn Abbas ~t.
 U: “جب تم سفر میں ہو تو منزلوں میں کم ٹھہرو۔” ابن عباس ~t سے روایت ہے۔
 #1467
-E: “When one of you puts on a garment, let him say, ‘Praise be to Allah, Who has clothed me with that by which I cover my nakedness and adorn myself in my life.’” From Abdur-Rahman ibn Abi Laila, without naming a Companion (mursal).
-U: “جب تم میں سے کوئی کپڑا پہنے تو کہے: سب تعریف اللہ کے لیے ہے جس نے مجھے وہ پہنایا جس سے میں اپنا ستر ڈھانپتا ہوں اور اپنی زندگی میں زینت کرتا ہوں۔” عبدالرحمن بن ابی لیلیٰ سے مرسل روایت ہے۔
+E: “When one of you puts on a garment, let him say, ‘Praise be to Allah, Who has clothed me with that by which I cover my nakedness and adorn myself in my life.’” From Abd al-Rahman ibn Abi Laila, without naming a Companion (mursal).
+U: “جب تم میں سے کوئی کپڑا پہنے تو کہے: سب تعریف اللہ کے لیے ہے جس نے مجھے وہ پہنایا جس سے میں اپنا ستر ڈھانپتا ہوں اور اپنی زندگی میں زینت کرتا ہوں۔” عبدالرحمٰن بن ابی لیلیٰ سے مرسل روایت ہے۔
 #1468
 E: “When you dress and when you do wudu, begin with your right sides.” From Abu Hurairah ~h.
 U: “جب تم لباس پہنو اور جب تم وضو کرو تو اپنے دائیں اعضاء سے شروع کرو۔” ابوہریرہ ~h سے روایت ہے۔

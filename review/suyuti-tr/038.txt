@@ -151,7 +151,7 @@ U: “جو شخص مر جائے اور اس کے پاس کسی دوسرے شخص
 N: It is about goods sold and not fully paid for: the seller shares with the other creditors. Compare 4937, 4938 and 4950, and ask a scholar.
 #4902
 E: “Whichever Muslim man frees a Muslim man, he is his ransom from the Fire: for every bone of him, a bone of his is repaid. Whichever Muslim woman frees a Muslim woman, she is her ransom from the Fire: for every bone of her, a bone of hers is repaid. And whichever Muslim man frees two Muslim women, they are his ransom from the Fire: for every two bones of theirs, a bone of his is repaid.” From Abd al-Rahman ibn Awf ~h, from Murrah ibn Kab ~h and from Abu Umamah ~h.
-U: “جس مسلمان مرد نے کسی مسلمان مرد کو آزاد کیا تو وہ آگ سے اس کی رہائی ہے: اس کی ہر ہڈی کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔ جس مسلمان عورت نے کسی مسلمان عورت کو آزاد کیا تو وہ آگ سے اس کی رہائی ہے: اس کی ہر ہڈی کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔ اور جس مسلمان مرد نے دو مسلمان عورتوں کو آزاد کیا تو وہ دونوں آگ سے اس کی رہائی ہیں: ان کی ہر دو ہڈیوں کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔” عبدالرحمن بن عوف ~h سے، مرہ بن کعب ~h سے اور ابو امامہ ~h سے روایت ہے۔
+U: “جس مسلمان مرد نے کسی مسلمان مرد کو آزاد کیا تو وہ آگ سے اس کی رہائی ہے: اس کی ہر ہڈی کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔ جس مسلمان عورت نے کسی مسلمان عورت کو آزاد کیا تو وہ آگ سے اس کی رہائی ہے: اس کی ہر ہڈی کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔ اور جس مسلمان مرد نے دو مسلمان عورتوں کو آزاد کیا تو وہ دونوں آگ سے اس کی رہائی ہیں: ان کی ہر دو ہڈیوں کے بدلے اس کی ایک ہڈی کا بدلہ دیا جائے گا۔” عبدالرحمٰن بن عوف ~h سے، مرہ بن کعب ~h سے اور ابو امامہ ~h سے روایت ہے۔
 #4903
 E: “Whichever man of the Muslims swears a false oath at this pulpit of mine will have a black spot of hypocrisy in his heart that nothing will change until the Day of Resurrection.” From Thalabah al-Ansari ~h.
 U: “مسلمانوں میں سے جس شخص نے میرے اس منبر کے پاس جھوٹی قسم کھائی، اس کے دل میں نفاق کا ایک سیاہ نقطہ ہو گا جسے قیامت کے دن تک کوئی چیز نہیں بدلے گی۔” ثعلبہ انصاری ~h سے روایت ہے۔
@@ -237,7 +237,7 @@ E: “Whichever caller calls to misguidance and is followed, on him is the like 
 U: “جس بلانے والے نے گمراہی کی طرف بلایا اور اس کی پیروی کی گئی تو اس پر ان کے بوجھوں جیسا بوجھ ہے جنہوں نے اس کی پیروی کی، اور ان کے بوجھوں میں سے کچھ کم نہیں ہو گا۔ اور جس بلانے والے نے ہدایت کی طرف بلایا اور اس کی پیروی کی گئی تو اس کے لیے ان کے اجروں جیسا اجر ہے جنہوں نے اس کی پیروی کی، اور ان کے اجروں میں سے کچھ کم نہیں ہو گا۔” انس ~h سے روایت ہے۔
 #4926
 E: “Whichever shepherd is given a flock to look after and does not surround it with trustworthiness and sincere care, the mercy of Allah Most High, which embraces everything, is too narrow for him.” From Abd al-Rahman ibn Samurah ~h.
-U: “جس نگہبان کو کسی رعیت کی نگہبانی سونپی گئی اور اس نے امانت اور خیر خواہی کے ساتھ اس کی حفاظت نہ کی، اس پر اللہ تعالیٰ کی وہ رحمت تنگ ہو گئی جو ہر چیز پر وسیع ہے۔” عبدالرحمن بن سمرہ ~h سے روایت ہے۔
+U: “جس نگہبان کو کسی رعیت کی نگہبانی سونپی گئی اور اس نے امانت اور خیر خواہی کے ساتھ اس کی حفاظت نہ کی، اس پر اللہ تعالیٰ کی وہ رحمت تنگ ہو گئی جو ہر چیز پر وسیع ہے۔” عبدالرحمٰن بن سمرہ ~h سے روایت ہے۔
 N: “Shepherd” and “flock” mean anyone in charge and those under him.
 #4927
 E: “Whichever shepherd deceives his flock is in the Fire.” From Maqil ibn Yasar ~h.
@@ -278,7 +278,7 @@ E: “Whichever man sells goods and then finds his goods, the very same, with a 
 U: “جس آدمی نے سامان بیچا پھر اپنا سامان بعینہ ایک آدمی کے پاس پایا جو مفلس (دیوالیہ) ہو چکا تھا، اور اس نے اس کی قیمت میں سے کچھ وصول نہیں کیا تھا، تو وہ اسی کا ہے؛ اور اگر اس نے اس کی قیمت میں سے کچھ وصول کر لیا تھا تو وہ قرض خواہوں میں برابر ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #4938
 E: “Whichever man sells goods, and the one who bought them becomes bankrupt, and the one who sold them has not received any of their price, and he finds his goods, the very same, he has the most right to them. And if the buyer dies, the owner of the goods is equal to the (other) creditors.” From Abu Bakr ibn Abd al-Rahman ibn al-Harith ibn Hisham, without naming a Companion (mursal).
-U: “جس آدمی نے سامان بیچا، پھر جس نے اسے خریدا تھا وہ مفلس (دیوالیہ) ہو گیا، اور بیچنے والے نے اس کی قیمت میں سے کچھ وصول نہیں کیا تھا، پھر اس نے اپنا سامان بعینہ پا لیا تو وہی اس کا سب سے زیادہ حق دار ہے۔ اور اگر خریدار مر جائے تو سامان والا (دوسرے) قرض خواہوں کے برابر ہے۔” ابوبکر بن عبدالرحمن بن حارث بن ہشام سے مرسل روایت ہے۔
+U: “جس آدمی نے سامان بیچا، پھر جس نے اسے خریدا تھا وہ مفلس (دیوالیہ) ہو گیا، اور بیچنے والے نے اس کی قیمت میں سے کچھ وصول نہیں کیا تھا، پھر اس نے اپنا سامان بعینہ پا لیا تو وہی اس کا سب سے زیادہ حق دار ہے۔ اور اگر خریدار مر جائے تو سامان والا (دوسرے) قرض خواہوں کے برابر ہے۔” ابوبکر بن عبدالرحمٰن بن حارث بن ہشام سے مرسل روایت ہے۔
 #4939
 E: “Whichever man takes on a debt while he is resolved not to pay it back to him will meet Allah as a thief.” From Suhaib ~h.
 U: “جس آدمی نے قرض لیا حالانکہ اس کا پکا ارادہ ہے کہ وہ اسے ادا نہیں کرے گا، وہ اللہ سے چور ہو کر ملے گا۔” صہیب ~h سے روایت ہے۔

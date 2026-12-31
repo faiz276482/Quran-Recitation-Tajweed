@@ -177,7 +177,7 @@ E: “There is no janabah on water, no janabah on the earth, and no janabah on a
 U: “پانی پر کوئی جنابت نہیں، نہ زمین پر کوئی جنابت ہے، اور نہ کپڑے پر کوئی جنابت ہے۔” جابر ~h سے روایت ہے۔
 N: See the note at 10234.
 #10236
-E: “There is no cutting (of the hand) for the one who snatches.” From Abdur-Rahman ibn Awf ~h.
+E: “There is no cutting (of the hand) for the one who snatches.” From Abd al-Rahman ibn Awf ~h.
 U: “جھپٹ کر لینے والے پر (ہاتھ) کاٹنا نہیں۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 N: It does not make snatching lawful. Such punishments belong to a court.
 #10237

@@ -15,7 +15,7 @@ E: “The best of my brothers is Ali, and the best of my paternal uncles is Hamz
 U: “میرے بھائیوں میں سب سے بہتر علی ہیں، اور میرے چچاؤں میں سب سے بہتر حمزہ ہیں۔” عباس بن ربیعہ سے روایت ہے۔
 #6123
 E: “The best of your names are Abdullah, Abd al-Rahman and al-Harith.” From Abu Sabrah ~h.
-U: “تمہارے ناموں میں سب سے بہتر عبداللہ، عبدالرحمن اور حارث ہیں۔” ابو سبرہ ~h سے روایت ہے۔
+U: “تمہارے ناموں میں سب سے بہتر عبداللہ، عبدالرحمٰن اور حارث ہیں۔” ابو سبرہ ~h سے روایت ہے۔
 #6124
 E: “The best of what is eaten with bread is meat, and it is the master of what is eaten with bread.” From Anas ~h.
 U: “سالنوں میں سب سے بہتر گوشت ہے، اور وہ سالنوں کا سردار ہے۔” انس ~h سے روایت ہے۔
@@ -293,7 +293,7 @@ E: “The best of you is the best of you to my family after me.” From Abu Hura
 U: “تم میں سب سے بہتر وہ ہے جو میرے بعد میرے گھر والوں کے لیے تم میں سب سے بہتر ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #6209
 E: “The best of you is the best of you to the slaves.” From Abd al-Rahman ibn Awf ~h.
-U: “تم میں سب سے بہتر وہ ہے جو غلاموں کے لیے تم میں سب سے بہتر ہے۔” عبدالرحمن بن عوف ~h سے روایت ہے۔
+U: “تم میں سب سے بہتر وہ ہے جو غلاموں کے لیے تم میں سب سے بہتر ہے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #6210
 E: “The best of you is the best of you to women.” From Ibn Abbas ~t.
 U: “تم میں سب سے بہتر وہ ہے جو عورتوں کے لیے تم میں سب سے بہتر ہے۔” ابن عباس ~t سے روایت ہے۔

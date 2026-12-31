@@ -82,8 +82,8 @@ U: “جب تم اذان سنو تو ویسا ہی کہو جیسا مؤذن کہ
 E: “When you hear the call, get up, for it is a firm command from Allah.” From Uthman ~h.
 U: “جب تم اذان سنو تو اٹھ کھڑے ہو، کیونکہ یہ اللہ کی طرف سے پکا حکم ہے۔” عثمان ~h سے روایت ہے۔
 #1164
-E: “When you hear of the plague in a land, do not go in to it; and when it breaks out while you are in a land, do not go out fleeing from it.” From Usamah ibn Zaid ~h, from Abdur-Rahman ibn Awf ~h and from Ibn Abbas ~t.
-U: “جب تم کسی زمین میں طاعون کا سنو تو وہاں نہ جاؤ؛ اور جب وہ پھیل جائے اور تم اس زمین میں ہو تو اس سے بھاگتے ہوئے نہ نکلو۔” اسامہ بن زید ~h سے، عبدالرحمن بن عوف ~h سے اور ابن عباس ~t سے روایت ہے۔
+E: “When you hear of the plague in a land, do not go in to it; and when it breaks out while you are in a land, do not go out fleeing from it.” From Usamah ibn Zaid ~h, from Abd al-Rahman ibn Awf ~h and from Ibn Abbas ~t.
+U: “جب تم کسی زمین میں طاعون کا سنو تو وہاں نہ جاؤ؛ اور جب وہ پھیل جائے اور تم اس زمین میں ہو تو اس سے بھاگتے ہوئے نہ نکلو۔” اسامہ بن زید ~h سے، عبدالرحمٰن بن عوف ~h سے اور ابن عباس ~t سے روایت ہے۔
 #1165
 E: “When you hear of the plague in a land, do not go in to it; and when it breaks out while you are in a land, do not go out of it fleeing from it.” From Usamah ibn Zaid ~h.
 U: “جب تم کسی زمین میں طاعون کا سنو تو وہاں نہ جاؤ؛ اور جب وہ پھیل جائے اور تم اس زمین میں ہو تو اس سے بھاگتے ہوئے وہاں سے نہ نکلو۔” اسامہ بن زید ~h سے روایت ہے۔
@@ -117,7 +117,7 @@ U: “جب تم بچے کا نام محمد رکھو تو اس کی عزت کر�
 #1173
 E: “When you give names, give names of servanthood (to Allah).” From Abu Zuhair al-Thaqafi ~h.
 U: “جب تم نام رکھو تو (اللہ کی) بندگی والے نام رکھو۔” ابو زہیر ثقفی ~h سے روایت ہے۔
-N: That is names such as Abdullah and Abdur-Rahman.
+N: That is names such as Abdullah and Abd al-Rahman.
 #1174
 E: “When you say the name (of Allah), say ‘Allah is the Greatest’,” meaning over the animal being slaughtered. From Anas ~h.
 U: “جب تم بسم اللہ کہو تو اللہ اکبر (بھی) کہو”، یعنی ذبیحے پر۔ انس ~h سے روایت ہے۔
@@ -125,8 +125,8 @@ U: “جب تم بسم اللہ کہو تو اللہ اکبر (بھی) کہو”
 E: “When you name (a child) Muhammad, do not beat him and do not deprive him.” From Abu Rafi ~h.
 U: “جب تم (بچے کا) نام محمد رکھو تو نہ اسے مارو اور نہ اسے محروم رکھو۔” ابو رافع ~h سے روایت ہے۔
 #1176
-E: “When one of you forgets in his prayer and does not know whether he prayed one or two (rakahs), let him build on one. If he does not know whether he prayed three or four, let him build on three; and let him do two prostrations before he gives the greeting of peace.” From Abdur-Rahman ibn Awf ~h.
-U: “جب تم میں سے کوئی اپنی نماز میں بھول جائے اور نہ جانے کہ ایک (رکعت) پڑھی یا دو تو ایک پر بنا کرے۔ اور اگر نہ جانے کہ تین پڑھیں یا چار تو تین پر بنا کرے؛ اور سلام پھیرنے سے پہلے دو سجدے کرے۔” عبدالرحمن بن عوف ~h سے روایت ہے۔
+E: “When one of you forgets in his prayer and does not know whether he prayed one or two (rakahs), let him build on one. If he does not know whether he prayed three or four, let him build on three; and let him do two prostrations before he gives the greeting of peace.” From Abd al-Rahman ibn Awf ~h.
+U: “جب تم میں سے کوئی اپنی نماز میں بھول جائے اور نہ جانے کہ ایک (رکعت) پڑھی یا دو تو ایک پر بنا کرے۔ اور اگر نہ جانے کہ تین پڑھیں یا چار تو تین پر بنا کرے؛ اور سلام پھیرنے سے پہلے دو سجدے کرے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #1177
 E: “When the imam forgets and has stood up fully, the two prostrations of forgetting are due on him; and when he has not stood up fully, there is no (prostration of) forgetting on him.” From al-Mughirah ~h.
 U: “جب امام بھول جائے اور پورا سیدھا کھڑا ہو جائے تو اس پر سہو کے دو سجدے ہیں؛ اور جب پورا سیدھا کھڑا نہ ہوا ہو تو اس پر سہو نہیں۔” مغیرہ ~h سے روایت ہے۔
@@ -163,8 +163,8 @@ E: “When they drink wine, flog them; then if they drink it, flog them; then if
 U: “جب وہ شراب پییں تو انہیں کوڑے مارو؛ پھر اگر اسے پییں تو انہیں کوڑے مارو؛ پھر اگر اسے پییں تو انہیں قتل کر دو۔” معاویہ ~h سے روایت ہے۔
 N: See the note at 1143.
 #1187
-E: “When one of you doubts between two and one, let him count it as one; when he doubts between two and three, let him count it as two; and when he doubts between three and four, let him count it as three, so that the uncertainty is in what is extra. Then let him complete what is left of his prayer, then do two prostrations while he is sitting, before he gives the greeting of peace.” From Abdur-Rahman ibn Awf ~h.
-U: “جب تم میں سے کسی کو دو اور ایک میں شک ہو تو اسے ایک شمار کرے؛ جب دو اور تین میں شک ہو تو اسے دو شمار کرے؛ اور جب تین اور چار میں شک ہو تو اسے تین شمار کرے، تاکہ وہم زیادتی میں ہو۔ پھر اپنی باقی نماز پوری کرے، پھر سلام پھیرنے سے پہلے بیٹھے ہوئے دو سجدے کرے۔” عبدالرحمن بن عوف ~h سے روایت ہے۔
+E: “When one of you doubts between two and one, let him count it as one; when he doubts between two and three, let him count it as two; and when he doubts between three and four, let him count it as three, so that the uncertainty is in what is extra. Then let him complete what is left of his prayer, then do two prostrations while he is sitting, before he gives the greeting of peace.” From Abd al-Rahman ibn Awf ~h.
+U: “جب تم میں سے کسی کو دو اور ایک میں شک ہو تو اسے ایک شمار کرے؛ جب دو اور تین میں شک ہو تو اسے دو شمار کرے؛ اور جب تین اور چار میں شک ہو تو اسے تین شمار کرے، تاکہ وہم زیادتی میں ہو۔ پھر اپنی باقی نماز پوری کرے، پھر سلام پھیرنے سے پہلے بیٹھے ہوئے دو سجدے کرے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #1188
 E: “When one of you doubts in his prayer and does not know whether he prayed two or three, let him throw the doubt away and build on what is certain.” From Anas ~h.
 U: “جب تم میں سے کسی کو اپنی نماز میں شک ہو اور وہ نہ جانے کہ دو پڑھیں یا تین تو شک کو پھینک دے اور یقین پر بنا کرے۔” انس ~h سے روایت ہے۔
@@ -288,9 +288,9 @@ E: “When a woman prays her five, fasts her month, guards her private part and 
 U: “جب عورت اپنی پانچ (نمازیں) پڑھے، اپنے مہینے کے روزے رکھے، اپنی شرم گاہ کو بچائے اور اپنے شوہر کی اطاعت کرے تو اس سے کہا جاتا ہے: جنت کے دروازوں میں سے جس سے چاہو جنت میں داخل ہو جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
 N: By other hadith there is no obeying anyone in disobedience to Allah.
 #1225
-E: “When a woman prays her five, fasts her month, keeps her private part and obeys her husband, she enters Paradise.” From Anas ~h, from Abdur-Rahman al-Zuhri ~h and from Abdur-Rahman ibn Hasanah ~h.
-U: “جب عورت اپنی پانچ (نمازیں) پڑھے، اپنے مہینے کے روزے رکھے، اپنی شرم گاہ کی حفاظت کرے اور اپنے شوہر کی اطاعت کرے تو وہ جنت میں داخل ہو گی۔” انس ~h سے، عبدالرحمن زہری ~h سے اور عبدالرحمن بن حسنہ ~h سے روایت ہے۔
-N: See the note at 1224. Abdur-Rahman al-Zuhri is taken here as Abdur-Rahman ibn Awf.
+E: “When a woman prays her five, fasts her month, keeps her private part and obeys her husband, she enters Paradise.” From Anas ~h, from Abd al-Rahman al-Zuhri ~h and from Abd al-Rahman ibn Hasanah ~h.
+U: “جب عورت اپنی پانچ (نمازیں) پڑھے، اپنے مہینے کے روزے رکھے، اپنی شرم گاہ کی حفاظت کرے اور اپنے شوہر کی اطاعت کرے تو وہ جنت میں داخل ہو گی۔” انس ~h سے، عبدالرحمٰن زہری ~h سے اور عبدالرحمٰن بن حسنہ ~h سے روایت ہے۔
+N: See the note at 1224. Abd al-Rahman al-Zuhri is taken here as Abd al-Rahman ibn Awf.
 #1226
 E: “When they pray over a funeral and speak good (of the dead), the Lord says, ‘I let their witness stand in what they know, and I forgive him what they do not know.’” From al-Rubayyi bint Muawwidh ~e.
 U: “جب وہ کسی جنازے پر نماز پڑھیں اور (میت کی) اچھی تعریف کریں تو رب فرماتا ہے: میں نے ان کی گواہی نافذ کی اس میں جو وہ جانتے ہیں، اور میں اسے وہ بخشتا ہوں جو وہ نہیں جانتے۔” ربیع بنت معوذ ~e سے روایت ہے۔
@@ -415,7 +415,7 @@ N: “Do not make sure of it” means: do not take the suspicion as true or go l
 E: “When zina and interest appear in a town, they have made the punishment of Allah lawful upon themselves.” From Ibn Abbas ~t.
 U: “جب کسی بستی میں زنا اور سود ظاہر ہو جائیں تو انہوں نے اپنے اوپر اللہ کا عذاب حلال کر لیا۔” ابن عباس ~t سے روایت ہے۔
 #1262
-E: “When evil appears in the earth, Allah sends down His might upon the people of the earth. Even if there are righteous people among them, what strikes the people strikes them; then they return to the mercy of Allah and His forgiveness.” From Umm Salamah ~e.
+E: “When evil appears in the earth, Allah sends down His punishment upon the people of the earth. Even if there are righteous people among them, what strikes the people strikes them; then they return to the mercy of Allah and His forgiveness.” From Umm Salamah ~e.
 U: “جب زمین میں برائی ظاہر ہو جائے تو اللہ زمین والوں پر اپنا عذاب اتارتا ہے۔ اگرچہ ان میں نیک لوگ ہوں، انہیں (بھی) وہ پہنچتا ہے جو لوگوں کو پہنچتا ہے؛ پھر وہ اللہ کی رحمت اور اس کی بخشش کی طرف لوٹ جاتے ہیں۔” ام سلمہ ~e سے روایت ہے۔
 N: It is the righteous who return to His mercy and forgiveness.
 #1263
@@ -423,7 +423,7 @@ E: “When innovations appear and the last of this ummah curses its first, let w
 U: “جب بدعتیں ظاہر ہو جائیں اور اس امت کے پچھلے اس کے پہلوں پر لعنت کریں تو جس کے پاس علم ہو وہ اسے پھیلائے؛ کیونکہ اس دن علم چھپانے والا اس شخص جیسا ہو گا جو وہ چھپائے جو اللہ نے محمد ﷺ پر اتارا۔” معاذ ~h سے روایت ہے۔
 #1264
 E: “When the snake appears in the dwelling, say to it, ‘We ask you by the covenant of Nuh and by the covenant of Sulaiman ibn Dawud, peace be upon them, that you do not harm us.’ If it comes back, kill it.” From Ibn Abi Laila.
-U: “جب گھر میں سانپ ظاہر ہو تو اس سے کہو: ہم تجھ سے نوح اور سلیمان بن داؤد علیہم السلام کے عہد کے واسطے سے کہتے ہیں کہ تو ہمیں تکلیف نہ دے۔ پھر اگر وہ لوٹ آئے تو اسے مار ڈالو۔” ابن ابی لیلیٰ سے روایت ہے۔
+U: “جب گھر میں سانپ ظاہر ہو تو اس سے کہو: ہم تجھ سے نوح اور سلیمان بن داؤد علیہم السلام کے عہد کے واسطے سے سوال کرتے ہیں کہ تو ہمیں تکلیف نہ دے۔ پھر اگر وہ لوٹ آئے تو اسے مار ڈالو۔” ابن ابی لیلیٰ سے روایت ہے۔
 #1265
 E: “When indecency appears, there is the earthquake; when the rulers are unjust, the rain becomes little; and when the people under covenant are betrayed, the enemy prevails.” From Ibn Umar ~t.
 U: “جب بے حیائی ظاہر ہو جائے تو زلزلہ آتا ہے؛ جب حاکم ظلم کریں تو بارش کم ہو جاتی ہے؛ اور جب اہل ذمہ سے بدعہدی کی جائے تو دشمن غالب آ جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
@@ -435,8 +435,8 @@ N: It means: if he eats there, the food is all he gets for his visit, instead of
 E: “When one of you visits a sick person, let him say, ‘O Allah, heal Your servant, that he may wound an enemy for You or walk to a prayer for You.’” From Ibn Umar ~t.
 U: “جب تم میں سے کوئی کسی مریض کی عیادت کرے تو کہے: اے اللہ! اپنے بندے کو شفا دے کہ وہ تیرے لیے کسی دشمن کو زخمی کرے یا تیرے لیے نماز کی طرف چلے۔” ابن عمر ~t سے روایت ہے۔
 #1268
-E: “When a man visits his Muslim brother who is sick, he walks among the gathered fruits of Paradise until he sits down; and when he sits down, mercy covers him. If it is morning, seventy thousand angels send blessings on him until he reaches the evening; and if it is evening, seventy thousand angels send blessings on him until he reaches the morning.” From Ali ~h.
-U: “جب آدمی اپنے مسلمان بھائی کی عیادت کرتا ہے تو وہ جنت کے چنے ہوئے پھلوں میں چلتا ہے یہاں تک کہ بیٹھ جائے؛ اور جب بیٹھ جاتا ہے تو رحمت اسے ڈھانپ لیتی ہے۔ اگر صبح ہو تو ستر ہزار فرشتے شام تک اس پر درود بھیجتے ہیں؛ اور اگر شام ہو تو ستر ہزار فرشتے صبح تک اس پر درود بھیجتے ہیں۔” علی ~h سے روایت ہے۔
+E: “When a man visits his Muslim brother who is sick, he walks among the gathered fruits of Paradise until he sits down; and when he sits down, mercy covers him. If it is morning, seventy thousand angels pray for him until he reaches the evening; and if it is evening, seventy thousand angels pray for him until he reaches the morning.” From Ali ~h.
+U: “جب آدمی اپنے مسلمان بھائی کی عیادت کرتا ہے تو وہ جنت کے چنے ہوئے پھلوں میں چلتا ہے یہاں تک کہ بیٹھ جائے؛ اور جب بیٹھ جاتا ہے تو رحمت اسے ڈھانپ لیتی ہے۔ اگر صبح ہو تو ستر ہزار فرشتے شام تک اس کے لیے دعا کرتے ہیں؛ اور اگر شام ہو تو ستر ہزار فرشتے صبح تک اس کے لیے دعا کرتے ہیں۔” علی ~h سے روایت ہے۔
 #1269
 E: “When a blight is sent down from the sky, it is turned away from those who fill the mosques.” From Anas ~h.
 U: “جب آسمان سے کوئی آفت اتاری جاتی ہے تو وہ مسجدیں آباد کرنے والوں سے پھیر دی جاتی ہے۔” انس ~h سے روایت ہے۔

@@ -8,7 +8,7 @@ U: “جبریل علیہ السلام میرے پاس آئے اور مجھ سے
 E: “Jibril, peace be upon him, came to me and said, ‘I had come to you last night, and nothing kept me from entering the house in which you were except that there were images on the door, and in the house there was a thin curtain with images on it, and in the house there was a dog. So command that the head of the image that is in the house be cut off, so that it becomes like the shape of a tree; command that the curtain be cut and made into two cushions, thrown down and trodden on; and command that the dog be put out.’” From Abu Hurairah ~h.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: میں گزشتہ رات آپ کے پاس آیا تھا، اور جس گھر میں آپ تھے اس میں داخل ہونے سے مجھے کسی چیز نے نہیں روکا سوائے اس کے کہ دروازے پر تصویریں تھیں، اور گھر میں ایک باریک پردہ تھا جس میں تصویریں تھیں، اور گھر میں ایک کتا تھا۔ پس حکم دیں کہ گھر میں جو تصویر ہے اس کا سر کاٹ دیا جائے تاکہ وہ درخت کی شکل جیسی ہو جائے؛ اور پردے کے بارے میں حکم دیں کہ اسے کاٹ کر دو تکیے بنا دیے جائیں جو نیچے ڈالے جائیں اور روندے جائیں؛ اور کتے کے بارے میں حکم دیں کہ اسے نکال دیا جائے۔” ابوہریرہ ~h سے روایت ہے۔
 #139
-E: “Jibril, peace be upon him, came to me and said, ‘Command Ibn Awf to host the guest, feed the poor person, give to the one who asks, and begin with those he supports; for if he does that, it is a purification of what he is in.’” From Abdur-Rahman ibn Awf ~h.
+E: “Jibril, peace be upon him, came to me and said, ‘Command Ibn Awf to host the guest, feed the poor person, give to the one who asks, and begin with those he supports; for if he does that, it is a purification of what he is in.’” From Abd al-Rahman ibn Awf ~h.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: ابن عوف کو حکم دیں کہ مہمان کی مہمانی کرے، مسکین کو کھانا کھلائے، مانگنے والے کو دے، اور ان سے شروع کرے جن کی وہ کفالت کرتا ہے؛ کیونکہ جب وہ ایسا کرے گا تو یہ اس (مال) کی پاکیزگی ہو گی جس میں وہ ہے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 N: “What he is in” means his wealth. The Arabic ends with “Ibn Sad”: the name of a source, printed inside the hadith by mistake and left out here.
 #140
@@ -33,7 +33,7 @@ U: “جبریل علیہ السلام میرے پاس آئے اور کہا: ا�
 E: “Jibril, peace be upon him, came to me and said, ‘O Muhammad, live as long as you wish, for you will die; love whom you wish, for you will part from him; and do what you wish, for you will be repaid for it. And know that the honour of the believer is his standing (in prayer) at night, and his might is his being in no need of people.’” From Sahl ibn Sad ~h, from Jabir ~h and from Ali ~h.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: اے محمد! جتنا چاہیں جی لیں، آپ کو مرنا ہے؛ جس سے چاہیں محبت کریں، آپ اس سے جدا ہونے والے ہیں؛ اور جو چاہیں عمل کریں، آپ کو اس کا بدلہ دیا جائے گا۔ اور جان لیں کہ مومن کا شرف رات کو اس کا (نماز میں) کھڑا ہونا ہے، اور اس کی عزت لوگوں سے اس کا بے نیاز ہونا ہے۔” سہل بن سعد ~h سے، جابر ~h سے اور علی ~h سے روایت ہے۔
 #147
-E: “Jibril, peace be upon him, came to me and said, ‘O Muhammad, say.’ I said, ‘And what shall I say?’ He said, ‘Say: I seek refuge in the perfect words of Allah, which neither a righteous nor a wicked one can pass beyond, from the evil of what He created, made and brought into being; from the evil of what comes down from the sky, and from the evil of what goes up into it; from the evil of what He made in the earth and brought into being, and from the evil of what comes out of it; from the evil of the trials of the night and the day; and from the evil of everyone who comes by night, except one who comes with good, O Most Merciful.’” From Abdur-Rahman ibn Hanish ~h.
+E: “Jibril, peace be upon him, came to me and said, ‘O Muhammad, say.’ I said, ‘And what shall I say?’ He said, ‘Say: I seek refuge in the perfect words of Allah, which neither a righteous nor a wicked one can pass beyond, from the evil of what He created, made and brought into being; from the evil of what comes down from the sky, and from the evil of what goes up into it; from the evil of what He made in the earth and brought into being, and from the evil of what comes out of it; from the evil of the trials of the night and the day; and from the evil of everyone who comes by night, except one who comes with good, O Most Merciful.’” From Abd al-Rahman ibn Hanish ~h.
 U: “جبریل علیہ السلام میرے پاس آئے اور کہا: اے محمد! کہیں۔ میں نے کہا: اور کیا کہوں؟ انہوں نے کہا: کہیں: میں اللہ کے پورے کلمات کی پناہ لیتا ہوں جن سے نہ کوئی نیک آگے بڑھ سکتا ہے اور نہ کوئی بدکار، اس کے شر سے جو اس نے پیدا کیا، پھیلایا اور وجود میں لایا؛ اس کے شر سے جو آسمان سے اترتا ہے، اور اس کے شر سے جو اس میں چڑھتا ہے؛ اس کے شر سے جو اس نے زمین میں پھیلایا اور وجود میں لایا، اور اس کے شر سے جو اس سے نکلتا ہے؛ رات اور دن کے فتنوں کے شر سے؛ اور ہر رات کو آنے والے کے شر سے، سوائے اس کے جو خیر لے کر آئے، اے رحمٰن!” عبدالرحمٰن بن حنیش ~h سے روایت ہے۔
 N: The narrator's father is written Khanbash in other books.
 #148
@@ -75,9 +75,9 @@ U: “ایک فرشتہ میرے پاس آیا اور مجھے سلام کیا۔
 E: “Follow the scholars, for they are the lamps of this world and the lights of the Hereafter.” From Anas ~h.
 U: “علماء کی پیروی کرو، کیونکہ وہ دنیا کے چراغ اور آخرت کی قندیلیں ہیں۔” انس ~h سے روایت ہے۔
 #160
-E: “Al-Azd have come to you: the most beautiful of people in face, the sweetest in mouth, and the truest in meeting (the enemy).” From Abdur-Rahman.
+E: “Al-Azd have come to you: the most beautiful of people in face, the sweetest in mouth, and the truest in meeting (the enemy).” From Abd al-Rahman.
 U: “تمہارے پاس ازد آئے ہیں: لوگوں میں سب سے خوبصورت چہروں والے، سب سے شیریں منہ والے، اور (دشمن سے) مقابلے میں سب سے سچے۔” عبدالرحمٰن سے روایت ہے۔
-N: The source line does not say which Abdur-Rahman this is.
+N: The source line does not say which Abd al-Rahman this is.
 #161
 E: “Al-Quraia has come to you: a trial in which there will be something like an egg.” From Ibn Amr ~t.
 U: “تمہارے پاس قریعاء آ گئی: ایک فتنہ جس میں انڈے جیسی چیز ہو گی۔” ابن عمرو ~t سے روایت ہے۔

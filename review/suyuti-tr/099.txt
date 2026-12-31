@@ -344,7 +344,7 @@ E: “There is no marriage except with a guardian and two witnesses.” From Abu
 U: “ولی اور دو گواہوں کے بغیر کوئی نکاح نہیں۔” ابو موسیٰ ~h سے روایت ہے۔
 #13791
 E: “We are not inherited from; what we leave is charity.” From Umar, Uthman, Sad, Talhah, al-Zubair and Abd al-Rahman ibn Awf ~p, from Aishah ~e and from Abu Hurairah ~h.
-U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔” عمر، عثمان، سعد، طلحہ، زبیر اور عبدالرحمن بن عوف ~p سے، عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔
+U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔” عمر، عثمان، سعد، طلحہ، زبیر اور عبدالرحمٰن بن عوف ~p سے، عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔
 #13792
 E: “We are not inherited from; what we leave is charity. The family of Muhammad ﷺ only eat from this wealth.” From Abu Bakr ~h.
 U: “ہمارا کوئی وارث نہیں ہوتا؛ ہم جو چھوڑیں وہ صدقہ ہے۔ محمد ﷺ کے گھر والے تو اس مال میں سے صرف کھاتے ہیں۔” ابو بکر ~h سے روایت ہے۔

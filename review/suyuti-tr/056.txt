@@ -527,7 +527,7 @@ U: “سواری کے جانور پر اس کے خرچ کے بدلے سواری 
 N: It is about an animal given as security for a debt.
 #7605
 E: “The one who visits the sick is among the picked fruits of Paradise; and when he sits with him, mercy covers him.” From Abd al-Rahman ibn Awf ~h.
-U: “بیمار کی عیادت کرنے والا جنت کے چنے ہوئے پھلوں میں ہے؛ پھر جب وہ اس کے پاس بیٹھتا ہے تو رحمت اسے ڈھانپ لیتی ہے۔” عبدالرحمن بن عوف ~h سے روایت ہے۔
+U: “بیمار کی عیادت کرنے والا جنت کے چنے ہوئے پھلوں میں ہے؛ پھر جب وہ اس کے پاس بیٹھتا ہے تو رحمت اسے ڈھانپ لیتی ہے۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #7606
 E: “The one who visits the sick wades into mercy; and when he sits with him, mercy covers him. It is part of the completeness of visiting the sick that one of you puts his hand on his face or on his hand and asks him how he is; and the completeness of your greeting among you is shaking hands.” From Abu Umamah ~h.
 U: “بیمار کی عیادت کرنے والا رحمت میں داخل ہوتا جاتا ہے؛ پھر جب وہ اس کے پاس بیٹھتا ہے تو رحمت اسے ڈھانپ لیتی ہے۔ اور بیمار کی عیادت کا پورا ہونا یہ ہے کہ تم میں سے کوئی اپنا ہاتھ اس کے چہرے پر یا اس کے ہاتھ پر رکھے اور اس سے پوچھے کہ وہ کیسا ہے؛ اور تمہارے آپس کے سلام کا پورا ہونا مصافحہ ہے۔” ابو امامہ ~h سے روایت ہے۔

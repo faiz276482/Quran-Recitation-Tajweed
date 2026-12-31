@@ -301,8 +301,8 @@ E: “When you see a red pillar from the direction of the east in the month of R
 U: “جب تم ماہ رمضان میں مشرق کی طرف سے ایک سرخ ستون دیکھو تو اپنے سال بھر کا کھانا جمع کر لو، کیونکہ وہ بھوک کا سال ہے۔” عبادہ بن صامت ~h سے روایت ہے۔
 N: See the grading.
 #1080
-E: “When you see any of them,” meaning the snakes, “in your dwellings, say, ‘I remind you of the covenant that Nuh, peace be upon him, took from you; I remind you of the covenant that Sulaiman, peace be upon him, took from you, that you do not harm us.’ If they come back, kill them.” From Abdur-Rahman ibn Abi Laila.
-U: “جب تم ان میں سے”، یعنی سانپوں میں سے، “کوئی اپنے گھروں میں دیکھو تو کہو: میں تمہیں اس عہد کا واسطہ دیتا ہوں جو نوح علیہ السلام نے تم سے لیا، میں تمہیں اس عہد کا واسطہ دیتا ہوں جو سلیمان علیہ السلام نے تم سے لیا، کہ تم ہمیں تکلیف نہ دو۔ پھر اگر وہ لوٹ آئیں تو انہیں مار ڈالو۔” عبدالرحمن بن ابی لیلیٰ سے روایت ہے۔
+E: “When you see any of them,” meaning the snakes, “in your dwellings, say, ‘I remind you of the covenant that Nuh, peace be upon him, took from you; I remind you of the covenant that Sulaiman, peace be upon him, took from you, that you do not harm us.’ If they come back, kill them.” From Abd al-Rahman ibn Abi Laila.
+U: “جب تم ان میں سے”، یعنی سانپوں میں سے، “کوئی اپنے گھروں میں دیکھو تو کہو: میں تمہیں اس عہد کا واسطہ دیتا ہوں جو نوح علیہ السلام نے تم سے لیا، میں تمہیں اس عہد کا واسطہ دیتا ہوں جو سلیمان علیہ السلام نے تم سے لیا، کہ تم ہمیں تکلیف نہ دو۔ پھر اگر وہ لوٹ آئیں تو انہیں مار ڈالو۔” عبدالرحمٰن بن ابی لیلیٰ سے روایت ہے۔
 N: He was not a Companion; his father was, and the source line does not name him.
 #1081
 E: “When you see someone selling or buying in the mosque, say, ‘May Allah not make your trade profit!’ And when you see someone calling out in it for a lost thing, say, ‘May Allah not return your lost thing to you!’” From Abu Hurairah ~h.

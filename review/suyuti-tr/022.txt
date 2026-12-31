@@ -49,7 +49,7 @@ E: “The most God-fearing of you and the one of you who knows Allah best is I.�
 U: “تم میں سب سے زیادہ تقویٰ والا اور اللہ کو سب سے زیادہ جاننے والا میں ہوں۔” عائشہ ~e سے روایت ہے۔
 #2884
 E: “The most beloved of your names with Allah are Abdullah and Abd al-Rahman.” From Ibn Umar ~t.
-U: “تمہارے ناموں میں اللہ کے نزدیک سب سے محبوب عبداللہ اور عبدالرحمن ہیں۔” ابن عمر ~t سے روایت ہے۔
+U: “تمہارے ناموں میں اللہ کے نزدیک سب سے محبوب عبداللہ اور عبدالرحمٰن ہیں۔” ابن عمر ~t سے روایت ہے۔
 #2885
 E: “The most beloved to Allah of the animals of sacrifice are the most costly and the fattest of them.” From a man.
 U: “قربانی کے جانوروں میں اللہ کو سب سے محبوب وہ ہیں جو سب سے مہنگے اور سب سے موٹے ہوں۔” ایک آدمی سے روایت ہے۔
@@ -451,7 +451,7 @@ U: “نیکی کا حکم دینے اور برائی سے روکنے کو چھ�
 N: It is a severe warning. See the grading; do not declare a Muslim an unbeliever because of it.
 #3007
 E: “The traders are the wicked.” From Abd al-Rahman ibn Shibl ~h and from Muawiyah ~h.
-U: “تاجر ہی بدکار ہیں۔” عبدالرحمن بن شبل ~h سے اور معاویہ ~h سے روایت ہے۔
+U: “تاجر ہی بدکار ہیں۔” عبدالرحمٰن بن شبل ~h سے اور معاویہ ~h سے روایت ہے۔
 N: It is a warning to those who deal wrongly, not a judgement on every trader: 2943 praises the honest ones.
 #3008
 E: “Repentance washes away the sin, and good deeds take away evil deeds. When the servant remembers his Lord in ease, He saves him in affliction. That is because Allah says: ‘I never bring together for My servant two safeties, and I do not bring together for him two fears. If he feels safe from Me in this world, he will fear Me on the day when I gather My servants; and if he fears Me in this world, I shall make him safe on the day when I gather My servants in the Enclosure of Holiness. His safety will last for him, and I shall not wipe him out among those whom I wipe out.’” From Shaddad ibn Aws ~h.

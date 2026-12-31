@@ -321,7 +321,7 @@ U: “مسواک کے ساتھ نماز کی بغیر مسواک کی نماز �
 E: “The superiority of prayer in the Sacred Mosque (al-Masjid al-Haram) over any other is a hundred thousand prayers, in my mosque a thousand prayers, and in the mosque of Bait al-Maqdis five hundred prayers.” From Abu al-Darda ~h.
 U: “مسجد حرام میں نماز کی اس کے سوا (جگہوں) پر فضیلت ایک لاکھ نمازیں ہے، میری مسجد میں ایک ہزار نمازیں، اور بیت المقدس کی مسجد میں پانچ سو نمازیں۔” ابو درداء ~h سے روایت ہے۔
 #8151
-E: “The superiority of the scholar over the worshipper is seventy ranks; between every two ranks is as (the distance) between the sky and the earth.” From Abdur-Rahman ibn Awf ~h.
+E: “The superiority of the scholar over the worshipper is seventy ranks; between every two ranks is as (the distance) between the sky and the earth.” From Abd al-Rahman ibn Awf ~h.
 U: “عالم کی عبادت گزار پر فضیلت ستر درجے ہے؛ ہر دو درجوں کے درمیان (اتنا فاصلہ ہے) جتنا آسمان اور زمین کے درمیان۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
 #8152
 E: “The superiority of the scholar over the worshipper is like the superiority of the moon on the night of the full moon over the rest of the stars.” From Muadh ~h.

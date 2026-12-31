@@ -79,7 +79,7 @@ E: “A servant has failed and lost in whose heart Allah Most High has not put m
 U: “وہ بندہ ناکام اور خسارے میں رہا جس کے دل میں اللہ تعالیٰ نے انسانوں کے لیے رحم نہیں رکھا۔” عمرو بن حبیب سے روایت ہے۔
 #5992
 E: “Khalid ibn al-Walid is the sword of Allah and the sword of His Messenger ﷺ; Hamzah is the lion of Allah and the lion of His Messenger ﷺ; Abu Ubaidah ibn al-Jarrah is the trusted one of Allah and the trusted one of His Messenger ﷺ; Hudhaifah ibn al-Yaman is one of the chosen ones of the All-Merciful; and Abd al-Rahman ibn Awf is one of the merchants of the All-Merciful, Mighty and Majestic.” From Ibn Abbas ~t.
-U: “خالد بن ولید اللہ کی تلوار اور اس کے رسول ﷺ کی تلوار ہیں؛ حمزہ اللہ کے شیر اور اس کے رسول ﷺ کے شیر ہیں؛ ابو عبیدہ بن جراح اللہ کے امین اور اس کے رسول ﷺ کے امین ہیں؛ حذیفہ بن یمان رحمٰن کے چنے ہوئے لوگوں میں سے ہیں؛ اور عبدالرحمن بن عوف رحمٰن عز و جل کے تاجروں میں سے ہیں۔” ابن عباس ~t سے روایت ہے۔
+U: “خالد بن ولید اللہ کی تلوار اور اس کے رسول ﷺ کی تلوار ہیں؛ حمزہ اللہ کے شیر اور اس کے رسول ﷺ کے شیر ہیں؛ ابو عبیدہ بن جراح اللہ کے امین اور اس کے رسول ﷺ کے امین ہیں؛ حذیفہ بن یمان رحمٰن کے چنے ہوئے لوگوں میں سے ہیں؛ اور عبدالرحمٰن بن عوف رحمٰن عز و جل کے تاجروں میں سے ہیں۔” ابن عباس ~t سے روایت ہے۔
 #5993
 E: “Khalid ibn al-Walid is a sword of the swords of Allah.” From Abdullah ibn Jafar ~t.
 U: “خالد بن ولید اللہ کی تلواروں میں سے ایک تلوار ہیں۔” عبداللہ بن جعفر ~t سے روایت ہے۔
@@ -442,7 +442,7 @@ U: “میری امت کے بہترین لوگ اس کے تیز مزاج ہیں�
 N: “Grow cutting” is as printed (adibu); ghadibu, “are angry”, which differs by a dot, seems to be meant. “Sharp” is quick-tempered. See the grading; it is no excuse for wronging anyone.
 #6099
 E: “The best of my ummah are those who, when they are seen, Allah is remembered. And the worst of my ummah are those who go about carrying tales, who part those who love one another, who seek hardship for the innocent.” From Abd al-Rahman ibn Ghanm and from Ubadah ibn al-Samit ~h.
-U: “میری امت کے بہترین لوگ وہ ہیں کہ جب انہیں دیکھا جائے تو اللہ یاد آئے۔ اور میری امت کے بدترین لوگ وہ ہیں جو چغلیاں لیے پھرتے ہیں، محبت کرنے والوں کے درمیان جدائی ڈالتے ہیں، بے قصوروں کے لیے مشقت چاہتے ہیں۔” عبدالرحمن بن غنم سے اور عبادہ بن صامت ~h سے روایت ہے۔
+U: “میری امت کے بہترین لوگ وہ ہیں کہ جب انہیں دیکھا جائے تو اللہ یاد آئے۔ اور میری امت کے بدترین لوگ وہ ہیں جو چغلیاں لیے پھرتے ہیں، محبت کرنے والوں کے درمیان جدائی ڈالتے ہیں، بے قصوروں کے لیے مشقت چاہتے ہیں۔” عبدالرحمٰن بن غنم سے اور عبادہ بن صامت ~h سے روایت ہے۔
 #6100
 E: “The best of my ummah are those who bear witness that there is no god but Allah and that I am the Messenger of Allah ﷺ, who are glad when they do good and ask forgiveness when they do wrong. And the worst of my ummah are those who were born in luxury and fed on it, whose only craving is kinds of food and clothes, and who show off in their speech.” From Urwah ibn Ruwaim, without naming a Companion (mursal).
 U: “میری امت کے بہترین لوگ وہ ہیں جو گواہی دیتے ہیں کہ اللہ کے سوا کوئی معبود نہیں اور میں اللہ کا رسول ﷺ ہوں، جو نیکی کریں تو خوش ہوتے ہیں اور برائی کریں تو بخشش مانگتے ہیں۔ اور میری امت کے بدترین لوگ وہ ہیں جو ناز و نعمت میں پیدا ہوئے اور اسی میں پلے، جن کی خواہش صرف طرح طرح کے کھانے اور کپڑے ہیں، اور جو بات چیت میں منہ پھلا کر بولتے ہیں۔” عروہ بن رویم سے مرسل روایت ہے۔
