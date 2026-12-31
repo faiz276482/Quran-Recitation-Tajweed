@@ -9,7 +9,13 @@ const OFFL=Object.assign({ur:HTR.ur},store.get("hadith-off")||{});   /* which ha
 const HOFF_REV="20261230";
 /* jsDelivr refuses a few big editions (403 “package size exceeded”: e.g. eng-abudawud section 3); the reader then uses GitHub raw, so saving offline does the same and either URL counts as saved */
 const offAlt=u=>u.replace(OFF_BASE,"https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/").replace(".min.json",".json");
-const offHSize=()=>OFFL.ur?"about 115 MB":"about 72 MB";
+/* MB on the phone: hadith-api's books = [Arabic, English, Urdu] (all sections together), the app's own files by name; the small ones together are OFF_MB.rest.
+   t169 compares the app's own files with this list: measure again when a book is added (owner, 2027-01-01: the card still said 115 MB) */
+const OFF_MB={abudawud:[6.3,3.4,5.1],bukhari:[9,4.6,9.2],ibnmajah:[4.7,2.5,3.6],malik:[1.9,1.4,1.3],muslim:[8,3.8,7],nasai:[6.2,3.2,3.8],tirmidhi:[6.3,2.5,5],nawawi:[.05,.03],qudsi:[.05,.04],dehlawi:[.01,.01],
+  own:{"hadith-lib/adab":.7,"hadith-lib/adab-tr":1.6,"hadith-lib/mundhiri":3.7,"hadith-lib/mundhiri-tr":6,"hadith-lib/suyuti":3.3,"hadith-lib/suyuti-tr":8.3,"hadith-extra/bukhari":.9,"hadith-ai-ur/bukhari":.9,"hadith-ai-ur/nasai":1.5,"hadith-ai-ur/malik":.2},rest:.05};
+const offMB=u=>{const m=u.match(/editions\/(ara|eng|urd)-(\w+)\//);if(m)return OFF_MB[m[2]][["ara","eng","urd"].indexOf(m[1])]/HBOOKS[m[2]].secs.length;const k=u.replace(/^\/data\/|\.json$/g,"");return OFF_MB.own[k]||OFF_MB.rest};
+const offSum=L=>"about "+Math.max(1,Math.round(L.reduce((s,u)=>s+offMB(u),0)))+" MB",offHSize=()=>offSum([...offHadithURLs(),...offPatchURLs()]);
+const offLeft=st=>[...st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))),...st.pt.filter(u=>!st.dk.has(u))];
 async function offStat(){try{const [d,h]=await Promise.all([caches.open("data-v1"),caches.open("hadith-v1")]);
   const dk=(await d.keys()).map(r=>new URL(r.url).pathname),hk=new Set((await h.keys()).map(r=>r.url));
   if(store.get("hadith-off")==null&&!OFFL.set){OFFL.set=true;OFFL.ur=[...hk].some(x=>x.includes("/urd-"))?true:hk.size?false:HTR.ur}   /* someone who saved hadith before keeps what they saved: Urdu only if they already have it */
@@ -21,8 +27,8 @@ async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classL
   el.textContent=(st.sur>=114?"Quran text: all 114 surahs saved":`Quran text: ${st.sur} of 114 surahs saved`)+(OFF.h=" · "+(all?"Hadith: all saved":`Hadith: ${have} of ${tot} files saved`))+(msg?" — "+msg:"");
   if(!OFF.q)$("offT").textContent=st.sur>=114?"Quran and duʿāʾ are saved; hadith if you want":`Quran: ${st.sur} of 114 surahs saved`;
   if($("offUr")){$("offUr").checked=!!OFFL.ur;$("offUr").disabled=OFF.busy}const rsv=all&&st.stale&&!OFF.busy;$("offl").classList.toggle("offnew",rsv);$("offBg").classList.toggle("hide",!rsv);$("offRS").classList.toggle("hide",!st.had||OFF.busy);if(rsv)el.textContent+=" · resync available: the saved hadith may be out of date";
-  if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+offHSize()+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
-  $("offH").textContent=all?"✓ Hadith saved":have?"Continue saving hadith":"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
+  if($("offHS"))$("offHS").textContent="📚 Hadith for offline · "+(all?"✓ saved, "+offHSize():st.had?offSum(offLeft(st))+" left to save":offHSize())+(OFFL.ur?" (Arabic, English, Urdu)":" (Arabic, English)");
+  $("offH").textContent=all?"✓ Hadith saved":st.had?"Continue saving hadith · "+offSum(offLeft(st)):"Save hadith for offline · "+offHSize();$("offH").disabled=all||OFF.busy;$("offH").classList.toggle("hide",OFF.busy);
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
 /* nobody waits for this one, so its 119 files make no “Loading…” pill (it flickered once per file on the first launch); the Offline card on Home says how far it is */
 async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
@@ -35,7 +41,7 @@ async function offHadith(resync){if(OFF.busy)return;
   if(!navigator.serviceWorker||!navigator.serviceWorker.controller){offRefresh("reload the page once so the app finishes installing, then try again");return}
   if(!navigator.onLine){offRefresh("you are offline — try again when you have internet");return}
   keepData();
-  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):st.urls.filter(u=>!st.hk.has(u)&&!st.hk.has(offAlt(u))).concat(st.pt.filter(u=>!st.dk.has(u))),total=q.length,rs=resync?(u=>({quiet:1,cache:u.startsWith("/")?"reload":"no-cache"})):()=>({quiet:1});let done=0,fail=0,bytes=0;offRefresh();
+  const st=await offStat();if(!st)return;OFF.busy=true;OFF.cancel=false;const q=resync?st.urls.filter(u=>st.hk.has(u)||st.hk.has(offAlt(u))).concat(st.pt):offLeft(st),total=q.length,rs=resync?(u=>({quiet:1,cache:u.startsWith("/")?"reload":"no-cache"})):()=>({quiet:1});let done=0,fail=0,bytes=0;offRefresh();
   const run=async()=>{while(q.length&&!OFF.cancel){const u=q.shift();
     try{let r=await fetch(u,rs(u)).catch(()=>null);if(!r||!r.ok){if(u.startsWith("/"))throw 0;r=await fetch(offAlt(u),rs(u));if(!r.ok)throw 0}bytes+=(await r.arrayBuffer()).byteLength;done++}catch(e){fail++;if(!navigator.onLine)OFF.cancel=true}
     OFF.done=done+fail;OFF.total=total;barSet($("offBar"),OFF.done,total);ldSay($("offS"),`${resync?"Resyncing":"Saving"} hadith… ${done} of ${total} files · ${(bytes/1048576).toFixed(0)} MB`)}};
@@ -47,3 +53,4 @@ document.addEventListener("click",e=>{if(e.target.closest("#offRS"))offHadith(tr
   else if(e.target.closest("#offX")){colAsk("Remove the saved hadith?","They will load from the internet again.","Remove",()=>caches.delete("hadith-v1").then(()=>{delete OFFL.rev;store.set("hadith-off",OFFL);offRefresh()}))}});
 addEventListener("online",()=>{offQuran()});try{matchMedia("(display-mode: standalone)").addEventListener("change",()=>{offRefresh();offQuran()})}catch(e){}
 setTimeout(()=>{offRefresh();if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(()=>{if(!(navigator.connection&&navigator.connection.saveData))offQuran()},4000))},3000);
+if(navigator.webdriver)window.offTest={ur:v=>{OFFL.ur=v},urls:offHadithURLs,patch:offPatchURLs,mb:offMB,draw:offRefresh};   /* t169 */

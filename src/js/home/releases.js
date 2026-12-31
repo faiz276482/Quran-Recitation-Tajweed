@@ -17,7 +17,8 @@ const RELEASES=[
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
   "“Search al-Albānī's books”, at the end of the hadith library, searches three of his own books live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
-  "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
+  "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith.",
+  "Hadith for offline now holds the three new books too, about 24 MB more. The card shows how much is left to save, and “✓ saved” when everything is on the phone; before, it always said 115 MB."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
   "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",
   "“Debts come first”, with its hadith and scholars, now shows while you set a goal, not only after saving it.",
