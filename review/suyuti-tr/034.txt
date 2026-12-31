@@ -48,10 +48,10 @@ U: “جمعہ کا نام صرف اس لیے رکھا گیا کہ اس میں �
 N: The word for “was gathered” (jumia) has the same root as Jumuah.
 #4414
 E: “Fatimah is only a part of me: what hurts her hurts me, and what wearies her wearies me.” From al-Zubayr ~h.
-U: “فاطمہ تو میرے جسم کا ٹکڑا ہے: جو اسے تکلیف دے وہ مجھے تکلیف دیتا ہے، اور جو اسے تھکائے وہ مجھے تھکاتا ہے۔” زبیر ~h سے روایت ہے۔
+U: “فاطمہ تو میرا ہی ایک ٹکڑا ہیں: جو انہیں تکلیف دے وہ مجھے تکلیف دیتا ہے، اور جو انہیں تھکائے وہ مجھے تھکاتا ہے۔” زبیر ~h سے روایت ہے۔
 #4415
-E: “It would have been enough for you only to strike the ground with your hands and wipe your face and your hands with them.” From Ammar ~t.
-U: “تمہیں تو بس یہی کافی تھا کہ تم اپنے دونوں ہاتھ زمین پر مارتے، پھر ان سے اپنے چہرے اور اپنے دونوں ہاتھوں کا مسح کرتے۔” عمار ~t سے روایت ہے۔
+E: “It would have been enough for you only to strike the ground with your hands and wipe your face and your hands with them.” From Ammar ~h.
+U: “تمہیں تو بس یہی کافی تھا کہ تم اپنے دونوں ہاتھ زمین پر مارتے، پھر ان سے اپنے چہرے اور اپنے دونوں ہاتھوں کا مسح کرتے۔” عمار ~h سے روایت ہے۔
 N: It is about tayammum, the dry ablution. “Hands” at the end is literally “palms”.
 #4416
 E: “We had forbidden you to eat their meat beyond three (days) only so that there would be enough for you all. Allah has brought plenty, so eat, store up and seek reward. These days are days of eating, drinking and remembering Allah.” From Nubaishah ~h.
@@ -307,7 +307,7 @@ U: “اس شخص کی نسل سے ایسے لوگ نکلیں گے جو اللہ
 N: The text does not name the man. It gives no one leave to kill or to call a person a disbeliever; compare 4221.
 #4492
 E: “She is the beloved of your father, by the Lord of the Kabah,” meaning Aishah. From Aishah ~e.
-U: “رب کعبہ کی قسم! وہ تمہارے والد کی محبوبہ ہے”، یعنی عائشہ۔ عائشہ ~e سے روایت ہے۔
+U: “رب کعبہ کی قسم! وہ تمہارے والد کی محبوبہ ہیں”، یعنی عائشہ۔ عائشہ ~e سے روایت ہے۔
 N: The text does not say to whom it was said; a daughter of the Prophet ﷺ seems to be meant, and “your father” is he ﷺ himself.
 #4493
 E: “It is a sacred place, safe; it is a sacred place, safe,” meaning al-Madinah. From Sahl ibn Hunaif ~h.
