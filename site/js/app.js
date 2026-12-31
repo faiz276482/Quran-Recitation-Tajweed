@@ -3868,7 +3868,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.9.0",d:"2026-12-31",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
+ {v:"15.9.0",d:"2027-01-01",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
