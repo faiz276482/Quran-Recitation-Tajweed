@@ -505,7 +505,7 @@ N: The wasq and the sa are old measures for grain and dates.
 E: “Al-Wasilah is a rank with Allah above which there is no rank; so ask Allah to give me al-Wasilah.” From Abu Said ~h.
 U: “وسیلہ اللہ کے ہاں ایک درجہ ہے جس کے اوپر کوئی درجہ نہیں؛ پس اللہ سے مانگو کہ وہ مجھے وسیلہ عطا فرمائے۔” ابو سعید ~h سے روایت ہے۔
 #13238
-E: “Wudu is half of faith, and the tooth-stick (siwak) is half of wudu.” From Hassan ibn Atiyyah, without naming a Companion (mursal).
+E: “Wudu is half of faith, and the siwak is half of wudu.” From Hassan ibn Atiyyah, without naming a Companion (mursal).
 U: “وضو آدھا ایمان ہے، اور مسواک آدھا وضو ہے۔” حسان بن عطیہ سے مرسل روایت ہے۔
 #13239
 E: “Wudu before food is one good deed, and after food two good deeds.” From Aishah ~e.

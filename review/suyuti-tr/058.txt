@@ -53,7 +53,7 @@ E: “Hold to good speech and giving food freely.” From Hani ibn Buraid ~h.
 U: “اچھی بات اور کھانا کھلانے کو لازم پکڑو۔” ہانی بن برید ~h سے روایت ہے۔
 N: “Buraid” is as printed; Hani ibn Yazid, as in 7775, seems to be meant.
 #7773
-E: “Hold to the two units of the dawn, for in them is excellence.” From Ibn Umar ~t.
+E: “Hold to the two rakahs of the dawn, for in them is excellence.” From Ibn Umar ~t.
 U: “فجر کی دو رکعتوں کو لازم پکڑو، کیونکہ ان میں فضیلت ہے۔” ابن عمر ~t سے روایت ہے۔
 #7774
 E: “Hold to ‘Glory be to Allah, and praise be to Allah, and there is no god but Allah, and Allah is the Greatest’, for they bring down sins as the tree brings down its leaves.” From Abu al-Darda ~h.
@@ -181,10 +181,10 @@ E: “Take senna and sannut, for in them is a healing for every disease except a
 U: “سنا اور سنوت کو لازم پکڑو، کیونکہ ان دونوں میں ہر بیماری کی شفا ہے سوائے سام کے، اور وہ موت ہے۔” عبداللہ بن ام حرام ~h سے روایت ہے۔
 N: The meaning of sannut is not certain; honey, dill and cumin are possible. This is not medical advice.
 #7808
-E: “Use the tooth-stick, for it makes the mouth pleasant and pleases the Lord.” From Ibn Umar ~t.
+E: “Use the siwak, for it makes the mouth pleasant and pleases the Lord.” From Ibn Umar ~t.
 U: “مسواک کو لازم پکڑو، کیونکہ وہ منہ کو پاکیزہ کرنے والی اور رب کو راضی کرنے والی ہے۔” ابن عمر ~t سے روایت ہے۔
 #7809
-E: “Use the tooth-stick, for how good a thing is the tooth-stick! It takes away the decay of the teeth, pulls out phlegm, clears the sight, strengthens the gums, takes away the bad smell of the mouth, puts the stomach right, increases the ranks of Paradise, is praised by the angels, pleases the Lord and angers Shaytan.” From Anas ~h.
+E: “Use the siwak, for how good a thing is the siwak! It takes away the decay of the teeth, pulls out phlegm, clears the sight, strengthens the gums, takes away the bad smell of the mouth, puts the stomach right, increases the ranks of Paradise, is praised by the angels, pleases the Lord and angers Shaytan.” From Anas ~h.
 U: “مسواک کو لازم پکڑو، مسواک کیا ہی اچھی چیز ہے! وہ دانتوں کی خرابی لے جاتی ہے، بلغم کھینچ نکالتی ہے، نظر صاف کرتی ہے، مسوڑھے مضبوط کرتی ہے، منہ کی بدبو لے جاتی ہے، معدہ درست کرتی ہے، جنت کے درجوں میں اضافہ کرتی ہے، فرشتے اس کی تعریف کرتے ہیں، وہ رب کو راضی کرتی ہے اور شیطان کو ناراض کرتی ہے۔” انس ~h سے روایت ہے۔
 N: “Is praised by the angels” can also be read “praises the angels”, as printed without vowel marks. This is not medical advice. See the grading.
 #7810
@@ -281,10 +281,10 @@ U: “اپنے رب کے ذکر کو لازم پکڑو، اور اپنی نما�
 E: “Hold to the concession of Allah which He has granted you.” From Jabir ~h.
 U: “اللہ کی اس رخصت کو لازم پکڑو جو اس نے تمہیں دی ہے۔” جابر ~h سے روایت ہے۔
 #7836
-E: “Hold to the two units of the forenoon, for in them are great gifts.” From Anas ~h.
+E: “Hold to the two rakahs of the forenoon, for in them are great gifts.” From Anas ~h.
 U: “چاشت کی دو رکعتوں کو لازم پکڑو، کیونکہ ان میں بڑی عطائیں ہیں۔” انس ~h سے روایت ہے۔
 #7837
-E: “Hold to the two units of the dawn, for in them are great gifts.” From Anas ~h.
+E: “Hold to the two rakahs of the dawn, for in them are great gifts.” From Anas ~h.
 U: “فجر کی دو رکعتوں کو لازم پکڑو، کیونکہ ان میں بڑی عطائیں ہیں۔” انس ~h سے روایت ہے۔
 #7838
 E: “Take the oil of the olive: eat it and rub yourselves with it, for it is of use against piles.” From Uqbah ibn Amir ~h.
@@ -299,7 +299,7 @@ E: “Take to the reward of women, for their mouths are more pleasant, their wom
 U: “عورتوں کے ثواب کو لازم پکڑو، کیونکہ ان کے منہ زیادہ پاکیزہ، ان کے رحم زیادہ جننے والے اور ان کی شرم گاہیں زیادہ گرم ہیں۔” بشر بن عاصم سے روایت ہے، وہ اپنے والد سے، وہ اپنے دادا سے۔
 N: “Reward” (thawab) is as printed; “the young ones” (shawabb), written almost alike, seems to be meant: young women as wives. It is no ground for contempt of older women.
 #7841
-E: “Hold to the night prayer, even if it is one unit.” From Ibn Abbas ~t.
+E: “Hold to the night prayer, even if it is one rakah.” From Ibn Abbas ~t.
 U: “رات کی نماز کو لازم پکڑو، اگرچہ ایک ہی رکعت ہو۔” ابن عباس ~t سے روایت ہے۔
 #7842
 E: “Wash the back passage, for it is a remover of piles.” From Ibn Umar ~t.
@@ -394,7 +394,7 @@ E: “Ali is the case that holds my knowledge.” From Ibn Abbas ~t.
 U: “علی میرے علم کا صندوق ہیں۔” ابن عباس ~t سے روایت ہے۔
 N: See the grading.
 #7867
-E: “Ali is with the Quran and the Quran is with Ali; the two will not part until they come to me at the Basin.” From Umm Salamah ~e.
+E: “Ali is with the Quran and the Quran is with Ali; the two will not part until they come to me at the Pool.” From Umm Salamah ~e.
 U: “علی قرآن کے ساتھ ہیں اور قرآن علی کے ساتھ ہے؛ یہ دونوں ہرگز جدا نہ ہوں گے یہاں تک کہ حوض پر میرے پاس آئیں۔” ام سلمہ ~e سے روایت ہے۔
 #7868
 E: “Ali is to me in the rank of my head to my body.” From al-Bara ~h and from Ibn Abbas ~t.
@@ -405,18 +405,18 @@ E: “Ali is to me in the rank of Harun to Musa, peace be upon them both, except
 U: “علی کا مجھ سے وہ درجہ ہے جو ہارون کا موسیٰ علیہما السلام سے تھا، سوائے اس کے کہ میرے بعد کوئی نبی نہیں۔” ابو سعید ~h سے روایت ہے۔
 #7870
 E: “Ali is of me and I am of Ali, and none delivers on my behalf but me or Ali.” From Hubshi ibn Junadah ~h.
-U: “علی مجھ سے ہیں اور میں علی سے ہوں، اور میری طرف سے میرے یا علی کے سوا کوئی ادا نہ کرے۔” حبشی بن جنادہ ~h سے روایت ہے۔
+U: “علی مجھ سے ہیں اور میں علی سے ہوں، اور میری طرف سے میرے یا علی کے سوا کوئی ادا نہیں کرتا۔” حبشی بن جنادہ ~h سے روایت ہے۔
 N: The text does not say what is to be delivered. Ask a scholar about its meaning.
 #7871
 E: “Ali shines in Paradise as the stars of the morning shine for the people of this world.” From Anas ~h.
-U: “علی جنت میں اس طرح چمکیں گے جیسے دنیا والوں کے لیے صبح کے ستارے۔” انس ~h سے روایت ہے۔
+U: “علی جنت میں اس طرح چمکتے ہیں جیسے دنیا والوں کے لیے صبح کے ستارے۔” انس ~h سے روایت ہے۔
 #7872
 E: “Ali is the chief of the believers, and wealth is the chief of the hypocrites.” From Ali ~h.
 U: “علی مومنوں کے سردار ہیں، اور مال منافقوں کا سردار ہے۔” علی ~h سے روایت ہے۔
 N: The word for “chief” (yasub) is literally the leader of the bees. See the grading.
 #7873
 E: “Ali settles my debt.” From Anas ~h.
-U: “علی میرا قرض ادا کریں گے۔” انس ~h سے روایت ہے۔
+U: “علی میرا قرض ادا کرتے ہیں۔” انس ~h سے روایت ہے۔
 #7874
 E: “I did it on purpose, Umar.” From Buraidah ~h.
 U: “میں نے جان بوجھ کر ایسا کیا، اے عمر۔” بریدہ ~h سے روایت ہے۔
@@ -439,7 +439,7 @@ E: “The flourishing of Bait al-Maqdis is the ruin of Yathrib; the ruin of Yath
 U: “بیت المقدس کی آبادی یثرب کی ویرانی ہے؛ یثرب کی ویرانی بڑی جنگ کا نکلنا ہے؛ بڑی جنگ کا نکلنا قسطنطنیہ کی فتح ہے؛ اور قسطنطنیہ کی فتح دجال کا نکلنا ہے۔” معاذ ~h سے روایت ہے۔
 N: Each seems to be a sign that the next is coming; the text names no time. Yathrib is al-Madinah.
 #7880
-E: “An umrah in Ramadan equals a hajj.” From Jabir ~h, from Ibn Abbas ~t, from Umm Maqil ~e, from Wahb ibn Khanbash ~h and from Ibn al-Zubayr ~t.
+E: “An umrah in Ramadan equals a hajj.” From Jabir ~h, from Ibn Abbas ~t, from Umm Maqil ~e, from Wahb ibn Khanbash ~h and from Ibn al-Zubair ~t.
 U: “رمضان میں عمرہ حج کے برابر ہے۔” جابر ~h سے، ابن عباس ~t سے، ام معقل ~e سے، وہب بن خنبش ~h سے اور ابن زبیر ~t سے روایت ہے۔
 N: It does not take the place of the obligatory hajj.
 #7881

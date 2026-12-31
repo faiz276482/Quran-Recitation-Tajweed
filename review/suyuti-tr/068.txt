@@ -401,7 +401,7 @@ N: The text does not say more about the sheep.
 E: He ﷺ did not take bad omens, but he took good omens. From Buraidah ~h.
 U: آپ ﷺ بدشگونی نہیں لیتے تھے، بلکہ نیک فال لیتے تھے۔ بریدہ ~h سے روایت ہے۔
 #9295
-E: He ﷺ did not wake up at night without passing the tooth-stick over his mouth. From Ibn Umar ~t.
+E: He ﷺ did not wake up at night without passing the siwak over his mouth. From Ibn Umar ~t.
 U: آپ ﷺ رات کو جب بھی جاگتے تو مسواک اپنے منہ پر پھیرتے۔ ابن عمر ~t سے روایت ہے۔
 #9296
 E: He ﷺ did not do wudu after the full bath. From Aishah ~e.
@@ -447,7 +447,7 @@ N: Compare 9162.
 E: He ﷺ did not refuse perfume. From Anas ~h.
 U: آپ ﷺ خوشبو رد نہیں کرتے تھے۔ انس ~h سے روایت ہے۔
 #9309
-E: He ﷺ did not sleep by night or by day and wake up without using the tooth-stick. From Aishah ~e.
+E: He ﷺ did not sleep by night or by day and wake up without using the siwak. From Aishah ~e.
 U: آپ ﷺ رات کو یا دن کو جب بھی سو کر جاگتے تو مسواک کرتے۔ عائشہ ~e سے روایت ہے۔
 #9310
 E: He ﷺ did not pray (more rakahs) after the obligatory prayer in the place where he had prayed the obligatory one. From Ibn Umar ~t.

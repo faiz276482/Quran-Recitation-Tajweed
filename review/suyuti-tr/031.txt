@@ -252,9 +252,9 @@ N: “Pointed at with the fingers” seems to mean: famous for his worship. “D
 E: “Everything has an honour, and the honour of sitting places is that in which one faces the qiblah.” From Ibn Abbas ~t.
 U: “ہر چیز کا ایک شرف ہے، اور مجلسوں کا شرف وہ ہے جس میں قبلے کی طرف رخ کیا جائے۔” ابن عباس ~t سے روایت ہے۔
 #4072
-E: “Everything has a heart, and the heart of the Quran is Ya Sin. Whoever recites Ya Sin, Allah writes for him, for its recitation, the recitation of the Quran ten times.” From Anas ~h.
+E: “Everything has a heart, and the heart of the Quran is Ya-Sin. Whoever recites Ya-Sin, Allah writes for him, for its recitation, the recitation of the Quran ten times.” From Anas ~h.
 U: “ہر چیز کا ایک دل ہوتا ہے، اور قرآن کا دل یٰس ہے۔ جس نے یٰس پڑھی اللہ اس کے پڑھنے کے بدلے اس کے لیے دس بار قرآن پڑھنا لکھتا ہے۔” انس ~h سے روایت ہے۔
-N: Ya Sin is surah 36.
+N: Ya-Sin is surah 36.
 #4073
 E: “Everything has its sweepings, and the sweepings of the mosque are ‘No, by Allah’ and ‘Yes, by Allah’.” From Abu Hurairah ~h.
 U: “ہر چیز کا ایک کوڑا ہوتا ہے، اور مسجد کا کوڑا ‘نہیں، اللہ کی قسم’ اور ‘کیوں نہیں، اللہ کی قسم’ ہے۔” ابوہریرہ ~h سے روایت ہے۔
@@ -280,7 +280,7 @@ N: “Insight” (firasah) is seeing from outward signs what a person is like.
 E: “Every prophet has a trustworthy one, and my trustworthy one is Abu Ubaidah ibn al-Jarrah.” From Umar ~h.
 U: “ہر نبی کا ایک امین ہوتا ہے، اور میرے امین ابو عبیدہ بن جراح ہیں۔” عمر ~h سے روایت ہے۔
 #4080
-E: “Every prophet has a disciple, and my disciple is al-Zubayr.” From Jabir ~h and from Ali ~h.
+E: “Every prophet has a disciple, and my disciple is al-Zubair.” From Jabir ~h and from Ali ~h.
 U: “ہر نبی کا ایک حواری ہوتا ہے، اور میرے حواری زبیر ہیں۔” جابر ~h سے اور علی ~h سے روایت ہے۔
 N: The word (hawari) is the one the Quran uses for the disciples of Isa, peace be upon him: a close helper.
 #4081

@@ -29,7 +29,7 @@ E: “Free the captive, answer the one who invites, feed the hungry and visit th
 U: “قیدی کو چھڑاؤ، دعوت دینے والے کی دعوت قبول کرو، بھوکے کو کھانا کھلاؤ اور بیمار کی عیادت کرو۔” ابو موسیٰ ~h سے روایت ہے۔
 #8189
 E: “The sea was split for the Children of Israel on the day of Ashura.” From Anas ~h.
-U: “عاشورا کے دن بنی اسرائیل کے لیے سمندر پھاڑا گیا۔” انس ~h سے روایت ہے۔
+U: “عاشوراء کے دن بنی اسرائیل کے لیے سمندر پھاڑا گیا۔” انس ~h سے روایت ہے۔
 #8190
 E: “Then who infected the first?” From Abu Hurairah ~h.
 U: “پھر پہلے کو کس نے بیماری لگائی؟” ابوہریرہ ~h سے روایت ہے۔

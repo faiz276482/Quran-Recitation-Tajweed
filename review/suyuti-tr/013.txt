@@ -98,7 +98,7 @@ U: “وضو پورا کرو۔” ابن عمرو ~t سے روایت ہے۔
 E: “Fall back (, you women), for it is not for you to walk in the middle of the road; keep to the edges of the road.” From Usaid al-Ansari.
 U: “(اے عورتو!) پیچھے ہٹ جاؤ، کیونکہ تمہارے لیے نہیں کہ تم راستے کے بیچ میں چلو؛ راستے کے کناروں کو لازم پکڑو۔” اسید انصاری سے روایت ہے۔
 #1720
-E: “Clean your teeth, clean your teeth! Do not come to me with yellow teeth. Were it not that I would make it hard for my ummah, I would have made the tooth-stick an obligation on them at every prayer.” From Ibn Abbas ~t.
+E: “Clean your teeth, clean your teeth! Do not come to me with yellow teeth. Were it not that I would make it hard for my ummah, I would have made the siwak an obligation on them at every prayer.” From Ibn Abbas ~t.
 U: “مسواک کرو، مسواک کرو! میرے پاس پیلے دانت لے کر نہ آؤ۔ اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو میں ان پر ہر نماز کے وقت مسواک فرض کر دیتا۔” ابن عباس ~t سے روایت ہے۔
 #1721
 E: “Clean your teeth! Why do you come in to me with yellow teeth?” From Tammam.
@@ -241,9 +241,9 @@ U: “ماعز بن مالک کے لیے بخشش مانگو۔ انہوں نے �
 E: “Be free of need by the richness of Allah.” From Abu Hurairah ~h.
 U: “اللہ کی (دی ہوئی) بے نیازی سے بے نیاز ہو جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
 #1763
-E: “Do without people, even if it is for the rubbing of a tooth-stick.” From Ibn Abbas ~t.
+E: “Do without people, even if it is for the rubbing of a siwak.” From Ibn Abbas ~t.
 U: “لوگوں سے بے نیاز رہو، خواہ مسواک رگڑنے (جتنی بات) میں ہو۔” ابن عباس ~t سے روایت ہے۔
-N: The word can also mean the bits that come off a tooth-stick: ask people not even for the smallest thing.
+N: The word can also mean the bits that come off a siwak: ask people not even for the smallest thing.
 #1764
 E: “Ask your own self for a ruling, even if those who give rulings have given you a ruling.” From Wahibah.
 U: “اپنے جی سے فتویٰ لو، اگرچہ فتویٰ دینے والے تمہیں فتویٰ دے چکے ہوں۔” واہبہ سے روایت ہے۔

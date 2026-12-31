@@ -133,7 +133,7 @@ E: “The one who cups and the one who is cupped have broken their fast.” From
 U: “پچھنے لگانے والے اور پچھنے لگوانے والے نے روزہ توڑ دیا۔” ثوبان ~h سے روایت ہے؛ اور یہ متواتر ہے۔
 N: Ask a scholar before acting on it.
 #2180
-E: “May those who fast break their fast with you, may the righteous eat your food, and may the angels pray for you.” From Ibn al-Zubayr ~t.
+E: “May those who fast break their fast with you, may the righteous eat your food, and may the angels pray for you.” From Ibn al-Zubair ~t.
 U: “روزہ دار تمہارے ہاں افطار کریں، نیک لوگ تمہارا کھانا کھائیں، اور فرشتے تمہارے لیے دعا کریں۔” ابن زبیر ~t سے روایت ہے۔
 N: The Arabic verbs are in the past form, which is also used for a supplication, as taken here.
 #2181
@@ -316,7 +316,7 @@ U: “جمعہ کے دن سورۃ ہود پڑھو۔” کعب سے مرسل رو
 E: “Give those of my ummah whom you meet after me the greeting of peace from me, the first and then the next, until the Day of Resurrection.” From Abu Said ~h.
 U: “میرے بعد میری امت میں سے جن سے تم ملو انہیں (میرا) سلام پہنچاؤ، پہلے کو پھر اس کے بعد والے کو، قیامت کے دن تک۔” ابو سعید ~h سے روایت ہے۔
 #2234
-E: “Recite Ya Sin over your dead.” From Maqil ibn Yasar ~h.
+E: “Recite Ya-Sin over your dead.” From Maqil ibn Yasar ~h.
 U: “اپنے مردوں پر یٰسین پڑھو۔” معقل بن یسار ~h سے روایت ہے۔
 N: “Your dead” can also mean those who are dying, as in 406.
 #2235

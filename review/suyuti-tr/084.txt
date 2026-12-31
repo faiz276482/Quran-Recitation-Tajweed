@@ -55,7 +55,7 @@ U: “جس نے ظلم کرتے ہوئے کوئی زمین ہتھیا لی، و�
 #11486
 E: “Whoever cuts off the right of a Muslim person by his oath, Allah has made the Fire certain for him and forbidden Paradise to him, even if it is a twig of arak.” From Abu Umamah al-Harithi ~h.
 U: “جس نے اپنی قسم کے ذریعے کسی مسلمان شخص کا حق مار لیا، اللہ نے اس کے لیے آگ واجب کر دی اور اس پر جنت حرام کر دی، اگرچہ وہ پیلو کی ایک ٹہنی ہو۔” ابو امامہ حارثی ~h سے روایت ہے۔
-N: The arak is the tree from which the tooth-stick is taken.
+N: The arak is the tree from which the siwak is taken.
 #11487
 E: “Whoever keeps a dog, except a dog for livestock or one trained for hunting, two qirats are taken off his deeds every day.” From Ibn Umar ~t.
 U: “جس نے کتا پالا، سوائے مویشیوں کے کتے یا شکاری کتے کے، اس کے عمل میں سے ہر روز دو قیراط کم ہوتے ہیں۔” ابن عمر ~t سے روایت ہے۔
@@ -75,7 +75,7 @@ E: “Whoever lends silver twice, it is like giving it once in charity.” From 
 U: “جس نے دو مرتبہ چاندی قرض دی، وہ ایک مرتبہ صدقہ کرنے کے برابر ہے۔” ابن مسعود ~h سے روایت ہے۔
 #11492
 E: “Whoever puts antimony (ithmid) in his eyes on the day of Ashura will never have sore eyes.” From Ibn Abbas ~t.
-U: “جس نے عاشورا کے دن اثمد کا سرمہ لگایا، اس کی آنکھیں کبھی نہیں دکھیں گی۔” ابن عباس ~t سے روایت ہے۔
+U: “جس نے عاشوراء کے دن اثمد کا سرمہ لگایا، اس کی آنکھیں کبھی نہیں دکھیں گی۔” ابن عباس ~t سے روایت ہے۔
 N: This is not medical advice; ask a doctor before putting anything in the eye. See the grading.
 #11493
 E: “Whoever puts on kohl, let him do so an odd number of times; whoever does so has done well, and whoever does not, there is no blame. Whoever cleans himself with stones, let him do so an odd number of times; whoever does so has done well, and whoever does not, there is no blame. Whoever eats, let him spit out what he picks from between his teeth, and let him swallow what he turns with his tongue; whoever does so has done well, and whoever does not, there is no blame. Whoever goes to relieve himself, let him screen himself; and if he finds nothing but to gather a heap of sand, let him turn his back to it, for Shaytan plays with the seats of the children of Adam; whoever does so has done well, and whoever does not, there is no blame.” From Abu Hurairah ~h.

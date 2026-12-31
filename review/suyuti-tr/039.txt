@@ -191,7 +191,7 @@ U: “اسلام علانیہ ہے اور ایمان دل میں ہے۔” ان�
 E: “Islam is clean, so be clean, for none enters Paradise but the clean.” From Aishah ~e.
 U: “اسلام صاف ستھرا ہے، پس صاف ستھرے رہو، کیونکہ جنت میں صاف ستھرا ہی داخل ہو گا۔” عائشہ ~e سے روایت ہے۔
 #5043
-E: “Islam cuts off what was before it.” From al-Zubayr ~h and from Jubair ibn Mutim ~h.
+E: “Islam cuts off what was before it.” From al-Zubair ~h and from Jubair ibn Mutim ~h.
 U: “اسلام اس کو کاٹ (مٹا) دیتا ہے جو اس سے پہلے تھا۔” زبیر ~h سے اور جبیر بن مطعم ~h سے روایت ہے۔
 N: It is about the sins from before accepting Islam.
 #5044
@@ -370,7 +370,7 @@ U: “ایمان کی ساٹھ سے کچھ اوپر شاخیں ہیں، اور �
 E: “Faith is chaste, (keeping away) from what is forbidden; chaste, (keeping away) from what is greedily wanted.” From Muhammad ibn al-Nadr al-Harithi, without naming a Companion (mursal).
 U: “ایمان حرام چیزوں سے پاک دامن ہے، لالچ کی چیزوں سے پاک دامن ہے۔” محمد بن نضر حارثی سے مرسل روایت ہے۔
 #5095
-E: “Faith is the shackle on treacherous killing; a believer does not kill by treachery.” From Abu Hurairah ~h; and from al-Zubayr ~h and from Muawiyah ~h.
+E: “Faith is the shackle on treacherous killing; a believer does not kill by treachery.” From Abu Hurairah ~h; and from al-Zubair ~h and from Muawiyah ~h.
 U: “ایمان دھوکے سے قتل کرنے کی بیڑی ہے؛ مومن دھوکے سے قتل نہیں کرتا۔” ابوہریرہ ~h سے؛ اور زبیر ~h سے اور معاویہ ~h سے روایت ہے۔
 #5096
 E: “Faith is knowing with the heart, saying with the tongue, and acting with the limbs.” From Ali ~h.
@@ -504,7 +504,7 @@ U: “اپنا کھانا ٹھنڈا کر لو، تمہارے لیے اس میں
 E: “Be good to your fathers, and your sons will be good to you; be chaste, and your women will be chaste.” From Ibn Umar ~t.
 U: “اپنے باپوں کے ساتھ نیکی کرو، تمہارے بیٹے تمہارے ساتھ نیکی کریں گے؛ پاک دامن رہو، تمہاری عورتیں پاک دامن رہیں گی۔” ابن عمر ~t سے روایت ہے۔
 #5133
-E: “Be good to your fathers, and your sons will be good to you; be chaste towards women, and your women will be chaste. And whoever is asked for pardon and does not accept it will not come to me at the Basin.” From Jabir ~h.
+E: “Be good to your fathers, and your sons will be good to you; be chaste towards women, and your women will be chaste. And whoever is asked for pardon and does not accept it will not come to me at the Pool.” From Jabir ~h.
 U: “اپنے باپوں کے ساتھ نیکی کرو، تمہارے بیٹے تمہارے ساتھ نیکی کریں گے؛ عورتوں سے پاک دامن رہو، تمہاری عورتیں پاک دامن رہیں گی۔ اور جس سے معذرت کی گئی اور اس نے قبول نہ کی وہ ہرگز حوض پر میرے پاس نہیں آئے گا۔” جابر ~h سے روایت ہے۔
 #5134
 E: “The blessing of food is the washing (wudu) before it and the washing (wudu) after it.” From Salman ~h.

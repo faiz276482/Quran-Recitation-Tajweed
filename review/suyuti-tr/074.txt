@@ -132,7 +132,7 @@ E: “If anything were to outrun the decree, the eye would outrun it; and when y
 U: “اگر کوئی چیز تقدیر سے آگے نکل جاتی تو نظر اس سے آگے نکل جاتی؛ اور جب تم سے غسل کرنے کو کہا جائے تو غسل کرو۔” ابن عباس ~t سے روایت ہے۔
 N: “The eye” means the evil eye; the one who may have caused it seems to be the one asked to wash. This is not medical advice and no reason to accuse anyone.
 #10071
-E: “If the son of Adam had a valley of wealth, he would seek a second one besides it; and if he had two valleys, he would seek a third besides the two. Nothing fills the belly of the son of Adam but earth; and Allah turns in forgiveness to whoever repents.” From Anas ~h; from Ibn Abbas ~t; from Ibn al-Zubayr ~t; from Abu Hurairah ~h; from Abu Waqid ~h; and from Buraidah ~h.
+E: “If the son of Adam had a valley of wealth, he would seek a second one besides it; and if he had two valleys, he would seek a third besides the two. Nothing fills the belly of the son of Adam but earth; and Allah turns in forgiveness to whoever repents.” From Anas ~h; from Ibn Abbas ~t; from Ibn al-Zubair ~t; from Abu Hurairah ~h; from Abu Waqid ~h; and from Buraidah ~h.
 U: “اگر ابن آدم کے پاس مال کی ایک وادی ہو تو وہ اس کے ساتھ دوسری چاہے؛ اور اگر اس کے پاس دو وادیاں ہوں تو وہ ان کے ساتھ تیسری چاہے۔ ابن آدم کا پیٹ مٹی کے سوا کوئی چیز نہیں بھرتی؛ اور جو توبہ کرے اللہ اس کی توبہ قبول کرتا ہے۔” انس ~h سے؛ ابن عباس ~t سے؛ ابن زبیر ~t سے؛ ابوہریرہ ~h سے؛ ابو واقد ~h سے؛ اور بریدہ ~h سے روایت ہے۔
 N: “Earth” is the earth of the grave.
 #10072
@@ -178,7 +178,7 @@ E: “If I were to take a close friend (khalil), I would take the son of Abu Quh
 U: “اگر میں کسی کو خلیل (گہرا دوست) بنانے والا ہوتا تو ابو قحافہ کے بیٹے کو خلیل بناتا؛ لیکن تمہارے ساتھی اللہ کے خلیل ہیں۔” ابن مسعود ~h سے روایت ہے۔
 N: The son of Abu Quhafah is Abu Bakr. “Your companion” is the Prophet ﷺ himself.
 #10083
-E: “If I were to take from my ummah a close friend (khalil) besides my Lord, I would take Abu Bakr as a close friend; but he is my brother and my companion.” From Ibn al-Zubayr ~t and from Ibn Abbas ~t.
+E: “If I were to take from my ummah a close friend (khalil) besides my Lord, I would take Abu Bakr as a close friend; but he is my brother and my companion.” From Ibn al-Zubair ~t and from Ibn Abbas ~t.
 U: “اگر میں اپنے رب کے سوا اپنی امت میں سے کسی کو خلیل (گہرا دوست) بنانے والا ہوتا تو ابوبکر کو خلیل بناتا؛ لیکن وہ میرے بھائی اور میرے ساتھی ہیں۔” ابن زبیر ~t سے اور ابن عباس ~t سے روایت ہے۔
 #10084
 E: “If I were to take a close friend (khalil) from the people of the earth, I would take Abu Bakr as a close friend; but he is my brother and my companion, and Allah has taken your companion as a close friend.” From Ibn Masud ~h.
@@ -276,7 +276,7 @@ E: “Were it not that I fear it may be from the sadaqah, I would have eaten it.
 U: “اگر مجھے یہ ڈر نہ ہوتا کہ یہ صدقے میں سے ہے تو میں اسے کھا لیتا۔” انس ~h سے روایت ہے۔
 N: The text does not say what it was.
 #10111
-E: “Were it not for retaliation, I would have hurt you with this tooth-stick.” From Umm Salamah ~e.
+E: “Were it not for retaliation, I would have hurt you with this siwak.” From Umm Salamah ~e.
 U: “اگر قصاص نہ ہوتا تو میں تمہیں اس مسواک سے تکلیف پہنچاتا۔” ام سلمہ ~e سے روایت ہے۔
 N: The text does not say to whom it was said. Compare 10146.
 #10112
@@ -298,37 +298,37 @@ U: “اگر ہجرت نہ ہوتی تو میں انصار میں سے ایک آ
 E: “Were it not for the emigration, I would have been a man of the Ansar; and if the people took a valley or a mountain pass, I would be with the Ansar.” From Ubayy ~h.
 U: “اگر ہجرت نہ ہوتی تو میں انصار میں سے ایک آدمی ہوتا؛ اور اگر لوگ کسی وادی یا گھاٹی میں چلیں تو میں انصار کے ساتھ ہوں گا۔” ابی ~h سے روایت ہے۔
 #10117
-E: “Were it not that I would make it hard for the believers, I would have commanded them to delay al-Isha and to use the tooth-stick at every prayer.” From Abu Hurairah ~h.
+E: “Were it not that I would make it hard for the believers, I would have commanded them to delay al-Isha and to use the siwak at every prayer.” From Abu Hurairah ~h.
 U: “اگر یہ نہ ہوتا کہ میں مومنوں پر مشقت ڈال دوں گا تو انہیں عشاء میں تاخیر کرنے اور ہر نماز کے وقت مسواک کرنے کا حکم دیتا۔” ابوہریرہ ~h سے روایت ہے۔
 #10118
 E: “Were it not that I would make it hard for my ummah, I would have commanded them to delay al-Isha to a third of the night or half of it.” From Abu Hurairah ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں حکم دیتا کہ وہ عشاء کو تہائی رات یا آدھی رات تک مؤخر کریں۔” ابوہریرہ ~h سے روایت ہے۔
 #10119
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the tooth-stick in the last hours of the night.” From Ibn Amr ~t.
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the siwak in the last hours of the night.” From Ibn Amr ~t.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں حکم دیتا کہ وہ سحر کے وقتوں میں مسواک کریں۔” ابن عمرو ~t سے روایت ہے۔
 #10120
 E: “Were it not that I would make it hard for my ummah, I would have commanded them to pray it like this.” Al-Isha at the middle of the night is meant. From Ibn Abbas ~t; and from Ibn Umar ~t and Aishah ~e.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں حکم دیتا کہ وہ اسے اس طرح (اس وقت) پڑھیں۔” یعنی عشاء آدھی رات کو۔ ابن عباس ~t سے؛ اور ابن عمر ~t اور عائشہ ~e سے روایت ہے۔
 #10121
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the tooth-stick at every prayer.” From Abu Hurairah ~h and from Zaid ibn Khalid al-Juhani ~h.
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the siwak at every prayer.” From Abu Hurairah ~h and from Zaid ibn Khalid al-Juhani ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں ہر نماز کے وقت مسواک کرنے کا حکم دیتا۔” ابوہریرہ ~h سے اور زید بن خالد جہنی ~h سے روایت ہے۔
 #10122
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the tooth-stick at every prayer, and I would have delayed al-Isha to a third of the night.” From Zaid ibn Khalid al-Juhani ~h.
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the siwak at every prayer, and I would have delayed al-Isha to a third of the night.” From Zaid ibn Khalid al-Juhani ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں ہر نماز کے وقت مسواک کرنے کا حکم دیتا، اور عشاء کو تہائی رات تک مؤخر کرتا۔” زید بن خالد جہنی ~h سے روایت ہے۔
 #10123
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the tooth-stick with every wudu.” From Abu Hurairah ~h and from Ali ~h.
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the siwak with every wudu.” From Abu Hurairah ~h and from Ali ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں ہر وضو کے ساتھ مسواک کرنے کا حکم دیتا۔” ابوہریرہ ~h سے اور علی ~h سے روایت ہے۔
 #10124
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the tooth-stick and perfume at every prayer.” From Makhul, without naming a Companion (mursal).
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to use the siwak and perfume at every prayer.” From Makhul, without naming a Companion (mursal).
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں ہر نماز کے وقت مسواک اور خوشبو کا حکم دیتا۔” مکحول سے مرسل روایت ہے۔
 #10125
-E: “Were it not that I would make it hard for my ummah, I would have commanded them to do wudu at every prayer, and with every wudu to use a tooth-stick.” From Abu Hurairah ~h.
+E: “Were it not that I would make it hard for my ummah, I would have commanded them to do wudu at every prayer, and with every wudu to use a siwak.” From Abu Hurairah ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو انہیں ہر نماز کے وقت وضو کا اور ہر وضو کے ساتھ مسواک کا حکم دیتا۔” ابوہریرہ ~h سے روایت ہے۔
 #10126
-E: “Were it not that I would make it hard for my ummah, I would have made the tooth-stick obligatory for them at every prayer, as I made wudu obligatory for them.” From al-Abbas ibn Abd al-Muttalib ~h.
+E: “Were it not that I would make it hard for my ummah, I would have made the siwak obligatory for them at every prayer, as I made wudu obligatory for them.” From al-Abbas ibn Abd al-Muttalib ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو ان پر ہر نماز کے وقت مسواک فرض کر دیتا جیسے میں نے ان پر وضو فرض کیا۔” عباس بن عبدالمطلب ~h سے روایت ہے۔
 #10127
-E: “Were it not that I would make it hard for my ummah, I would have made the tooth-stick obligatory for them with wudu, and I would have delayed the last Isha to the middle of the night.” From Abu Hurairah ~h.
+E: “Were it not that I would make it hard for my ummah, I would have made the siwak obligatory for them with wudu, and I would have delayed the last Isha to the middle of the night.” From Abu Hurairah ~h.
 U: “اگر یہ نہ ہوتا کہ میں اپنی امت پر مشقت ڈال دوں گا تو ان پر وضو کے ساتھ مسواک فرض کر دیتا، اور عشاء کی آخری نماز کو آدھی رات تک مؤخر کرتا۔” ابوہریرہ ~h سے روایت ہے۔
 #10128
 E: “Were it not that messengers are not killed, I would have struck off the necks of you both.” From Nuaim ibn Masud al-Ashjai ~h.
@@ -358,7 +358,7 @@ N: It is about Hamzah after he had been killed. It is no leave to leave the dead
 E: “Were it not that you would not bury one another, I would have called on Allah to let you hear the punishment of the grave.” From Anas ~h.
 U: “اگر یہ (ڈر) نہ ہوتا کہ تم ایک دوسرے کو دفن نہیں کرو گے تو میں اللہ سے دعا کرتا کہ وہ تمہیں قبر کا عذاب سنا دے۔” انس ~h سے روایت ہے۔
 #10135
-E: “Were it not that you would be too weak, I would have commanded you to use the tooth-stick at every prayer.” From Ibn Abbas ~t.
+E: “Were it not that you would be too weak, I would have commanded you to use the siwak at every prayer.” From Ibn Abbas ~t.
 U: “اگر یہ نہ ہوتا کہ تم کمزور پڑ جاؤ گے تو میں تمہیں ہر نماز کے وقت مسواک کرنے کا حکم دیتا۔” ابن عباس ~t سے روایت ہے۔
 #10136
 E: “Were it not that your people are new from the time of ignorance, I would have pulled down the Kabah and made two doors for it.” From Aishah ~e.
@@ -398,7 +398,7 @@ E: “Were it not for the filth of the time of ignorance that touched the Stone,
 U: “اگر حجر (اسود) کو جاہلیت کی نجاستوں نے نہ چھوا ہوتا تو جو بھی آفت زدہ اسے چھوتا شفا پا جاتا؛ اور زمین پر اس کے سوا جنت کی کوئی چیز نہیں۔” ابن عمرو ~t سے روایت ہے۔
 N: The Black Stone of the Kabah is meant. This is not medical advice.
 #10146
-E: “Were it not for fear of retaliation on the Day of Resurrection, I would have hurt you with this tooth-stick.” From Umm Salamah ~e.
+E: “Were it not for fear of retaliation on the Day of Resurrection, I would have hurt you with this siwak.” From Umm Salamah ~e.
 U: “اگر قیامت کے دن قصاص کا خوف نہ ہوتا تو میں تمہیں اس مسواک سے تکلیف پہنچاتا۔” ام سلمہ ~e سے روایت ہے۔
 N: The text does not say to whom it was said.
 #10147

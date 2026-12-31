@@ -42,7 +42,7 @@ N: The interpreting of dreams seems to be meant.
 #2623
 E: “I was commanded to use the siwak until I feared that I would become toothless.” From Anas ~h.
 U: “مجھے مسواک کا حکم دیا گیا یہاں تک کہ مجھے ڈر ہوا کہ میرے دانت گر جائیں گے۔” انس ~h سے روایت ہے۔
-N: The siwak is the tooth-stick.
+N: The siwak is the siwak.
 #2624
 E: “I was commanded to use the siwak until I feared that it would be written (as a duty) upon me.” From Wathilah ~h.
 U: “مجھے مسواک کا حکم دیا گیا یہاں تک کہ مجھے ڈر ہوا کہ وہ مجھ پر لکھ (کر فرض کر) دی جائے گی۔” واثلہ ~h سے روایت ہے۔

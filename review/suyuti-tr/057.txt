@@ -22,15 +22,15 @@ U: “عاریت، جو ادا کی جائے گی۔” ابن عباس ~t سے �
 N: It is about something borrowed for use.
 #7613
 E: “Ashura is the feast of a prophet who was before you, so you fast it.” From Abu Hurairah ~h.
-U: “عاشورا ایک نبی کی عید ہے جو تم سے پہلے تھے، پس تم اس کا روزہ رکھو۔” ابوہریرہ ~h سے روایت ہے۔
+U: “عاشوراء ایک نبی کی عید ہے جو تم سے پہلے تھے، پس تم اس کا روزہ رکھو۔” ابوہریرہ ~h سے روایت ہے۔
 N: The text does not name the prophet.
 #7614
 E: “Ashura is the ninth day.” From Ibn Abbas ~t.
-U: “عاشورا نواں دن ہے۔” ابن عباس ~t سے روایت ہے۔
+U: “عاشوراء نواں دن ہے۔” ابن عباس ~t سے روایت ہے۔
 N: Of the month of Muharram. Compare 7615, which says the tenth. See the grading.
 #7615
 E: “Ashura is the tenth day.” From Abu Hurairah ~h.
-U: “عاشورا دسواں دن ہے۔” ابوہریرہ ~h سے روایت ہے۔
+U: “عاشوراء دسواں دن ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: Of the month of Muharram.
 #7616
 E: “Punish your slaves according to the measure of their minds.” From Aishah ~e.
@@ -88,7 +88,7 @@ E: “Uthman ibn Affan is my close friend (wali) in this world and my close frie
 U: “عثمان بن عفان دنیا میں میرے ولی ہیں اور آخرت میں میرے ولی ہیں۔” جابر ~h سے روایت ہے۔
 #7631
 E: “Uthman is a boy before whom the angels feel shy.” From Abu Hurairah ~h.
-U: “عثمان ایک لڑکا ہے جس سے فرشتے حیا کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+U: “عثمان ایک لڑکے ہیں جن سے فرشتے حیا کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
 N: “Boy” (sabi) is as printed; a word that is written almost alike, “modest” (hayi), seems to be meant.
 #7632
 E: “Uthman is in Paradise.” From Jabir ~h.
@@ -113,7 +113,7 @@ E: “I wonder at people who are driven to Paradise in chains while they are unw
 U: “مجھے ان لوگوں پر تعجب ہے جو زنجیروں میں جنت کی طرف ہانکے جاتے ہیں حالانکہ وہ ناپسند کرتے ہیں۔” ابو امامہ ~h سے اور ابوہریرہ ~h سے روایت ہے۔
 N: The text does not say who these people are; it is no leave to force anyone into Islam (al-Baqarah 2:256).
 #7638
-E: “I wonder at the patience of my brother Yusuf, peace be upon him, and his nobility, and Allah forgives him, when he was sent to so as to be asked about the dream. Had it been me, I would not have done it until I came out. And I wonder at his patience and his nobility, and Allah forgives him: they came to him so that he should come out, and he did not come out until he had told them of his excuse. Had it been me, I would have hurried to the door. And but for the word, he would not have stayed in the prison, when he sought relief from other than Allah, Mighty and Majestic.” From Ibn Abbas ~t.
+E: “I wonder at the patience of my brother Yusuf, peace be upon him, and his nobility, may Allah forgive him, when he was sent to so as to be asked about the dream. Had it been me, I would not have done it until I came out. And I wonder at his patience and his nobility, may Allah forgive him: they came to him so that he should come out, and he did not come out until he had told them of his excuse. Had it been me, I would have hurried to the door. And but for the word, he would not have stayed in the prison, when he sought relief from other than Allah, Mighty and Majestic.” From Ibn Abbas ~t.
 U: “مجھے اپنے بھائی یوسف علیہ السلام کے صبر اور ان کی بزرگی پر تعجب ہے، اور اللہ انہیں بخشے، جب ان کی طرف بھیجا گیا کہ ان سے خواب کے بارے میں پوچھا جائے۔ اگر میں ہوتا تو یہ نہ کرتا یہاں تک کہ باہر نکل آتا۔ اور مجھے ان کے صبر اور ان کی بزرگی پر تعجب ہے، اور اللہ انہیں بخشے: ان کے پاس آئے کہ وہ باہر نکلیں تو وہ نہ نکلے یہاں تک کہ انہیں اپنے عذر کی خبر دی۔ اگر میں ہوتا تو دروازے کی طرف جلدی کرتا۔ اور اگر وہ بات نہ ہوتی تو وہ قید خانے میں نہ ٹھہرتے، جب کہ وہ اللہ عز و جل کے سوا کسی کے پاس سے کشادگی چاہتے تھے۔” ابن عباس ~t سے روایت ہے۔
 N: The story is in Surah Yusuf (12:42-50); “the word” seems to be what he said to his fellow prisoner in 12:42. See the grading; it is no ground for speaking ill of a prophet.
 #7639
@@ -168,7 +168,7 @@ N: See the grading; ask a scholar about the times of prayer before acting on it.
 E: “The promise of the believer is a debt, and the promise of the believer is like taking by the hand.” From Ali ~h.
 U: “مومن کا وعدہ قرض ہے، اور مومن کا وعدہ ہاتھ پکڑنے کی طرح ہے۔” علی ~h سے روایت ہے۔
 #7654
-E: “The number of the vessels of the Basin is like the number of the stars of the sky.” From Anas ~h.
+E: “The number of the vessels of the Pool is like the number of the stars of the sky.” From Anas ~h.
 U: “حوض کے برتنوں کی گنتی آسمان کے ستاروں کی گنتی کی طرح ہے۔” انس ~h سے روایت ہے۔
 #7655
 E: “Count the verses in the obligatory and the voluntary (prayer).” From Wathilah ~h.
@@ -258,7 +258,7 @@ U: “میری امت اپنے اعمال کے ساتھ میرے سامنے پی
 N: “Buried” speaks of a floor of earth; it means that it was not cleaned away.
 #7679
 E: “The prophets were shown to me. Musa, peace be upon him, was a lean man, as if he were one of the men of Shanuah. I saw Isa ibn Maryam, peace be upon him, and the nearest to him in likeness of those I have seen is Urwah ibn Masud. I saw Ibrahim, peace be upon him, and the nearest to him in likeness of those I have seen is your companion,” meaning himself ﷺ. “And I saw Jibril, peace be upon him, and the nearest to him in likeness of those I have seen is Dihyah.” From Jabir ~h.
-U: “انبیاء میرے سامنے پیش کیے گئے۔ تو موسیٰ علیہ السلام ہلکے بدن کے آدمی تھے، گویا وہ شنوءہ کے مردوں میں سے ہوں۔ اور میں نے عیسیٰ ابن مریم علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ عروہ بن مسعود ہیں۔ اور میں نے ابراہیم علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ تمہارا ساتھی ہے”، یعنی آپ ﷺ خود۔ “اور میں نے جبریل علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ دحیہ ہیں۔” جابر ~h سے روایت ہے۔
+U: “انبیاء میرے سامنے پیش کیے گئے۔ تو موسیٰ علیہ السلام ہلکے بدن کے آدمی تھے، گویا وہ شنوءہ کے مردوں میں سے ہوں۔ اور میں نے عیسیٰ ابن مریم علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ عروہ بن مسعود ہیں۔ اور میں نے ابراہیم علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ تمہارے ساتھی ہیں”، یعنی آپ ﷺ خود۔ “اور میں نے جبریل علیہ السلام کو دیکھا، تو جنہیں میں نے دیکھا ہے ان میں ان سے سب سے زیادہ مشابہ دحیہ ہیں۔” جابر ~h سے روایت ہے۔
 N: Shanuah is the name of a tribe.
 #7680
 E: “The first three who enter Paradise were shown to me: a martyr, a chaste man who keeps from asking, and a slave who worshipped Allah Most High well and was sincere to his masters.” From Abu Hurairah ~h.
@@ -312,7 +312,7 @@ E: “There are ten traits which the people of Lut, peace be upon him, did and f
 U: “دس خصلتیں ہیں جو لوط علیہ السلام کی قوم نے کیں، انہی کی وجہ سے وہ ہلاک کیے گئے، اور میری امت ان میں ایک خصلت بڑھائے گی: مردوں کا ایک دوسرے کے پاس آنا، ان کا غلیل سے گولیاں مارنا اور کنکریاں پھینکنا، ان کا کبوتروں سے کھیلنا، دف بجانا، شراب پینا، داڑھی کاٹنا، لمبی مونچھ، سیٹی بجانا اور تالی بجانا، اور ریشم پہننا۔ اور میری امت ان میں ایک خصلت بڑھائے گی: عورتوں کا ایک دوسرے کے پاس آنا۔” حسن سے مرسل روایت ہے۔
 N: “Coming to” means a sexual act. See the grading; it gives no one leave to harm or accuse anyone, and a scholar must be asked about the single things in the list.
 #7694
-E: “Ten things are of the natural way (fitrah): trimming the moustache, letting the beard be, the tooth-stick, drawing water into the nose, cutting the nails, washing the finger joints, plucking the armpit, shaving the private hair, and the using of water sparingly.” From Aishah ~e.
+E: “Ten things are of the natural way (fitrah): trimming the moustache, letting the beard be, the siwak, drawing water into the nose, cutting the nails, washing the finger joints, plucking the armpit, shaving the private hair, and the using of water sparingly.” From Aishah ~e.
 U: “دس چیزیں فطرت میں سے ہیں: مونچھ کترنا، داڑھی چھوڑ دینا، مسواک، ناک میں پانی چڑھانا، ناخن کاٹنا، انگلیوں کے جوڑ دھونا، بغل کے بال اکھیڑنا، زیر ناف بال مونڈنا، اور پانی کم کرنا۔” عائشہ ~e سے روایت ہے۔
 N: The text says ten and lists nine. The last words, literally “lessening the water”, seem to mean washing with water after relieving oneself.
 #7695
@@ -342,11 +342,11 @@ U: “اجر کی بڑائی مصیبت کی بڑائی کے ساتھ ہے؛ ا�
 E: “Be chaste, and your women will be chaste.” From Ibn Abbas ~t.
 U: “پاک دامن رہو، تمہاری عورتیں پاک دامن رہیں گی۔” ابن عباس ~t سے روایت ہے۔
 #7702
-E: “Be chaste, and your women will be chaste. Be good to your fathers, and your children will be good to you. And whoever excuses himself to his Muslim brother for something that reached him about him, and he does not accept his excuse, he will not come to me at the Basin.” From Aishah ~e.
+E: “Be chaste, and your women will be chaste. Be good to your fathers, and your children will be good to you. And whoever excuses himself to his Muslim brother for something that reached him about him, and he does not accept his excuse, he will not come to me at the Pool.” From Aishah ~e.
 U: “پاک دامن رہو، تمہاری عورتیں پاک دامن رہیں گی۔ اپنے باپ دادا سے نیکی کرو، تمہارے بیٹے تم سے نیکی کریں گے۔ اور جس نے اپنے مسلمان بھائی سے اس بات کی معذرت کی جو اسے اس کی طرف سے پہنچی، پھر اس نے اس کا عذر قبول نہ کیا تو وہ حوض پر میرے پاس نہیں آئے گا۔” عائشہ ~e سے روایت ہے۔
-N: The one who will not come to the Basin is the one who refuses the excuse, as 7703 shows.
+N: The one who will not come to the Pool is the one who refuses the excuse, as 7703 shows.
 #7703
-E: “Keep chaste from other people’s women, and your women will be chaste. Be good to your fathers, and your children will be good to you. And whoever has his brother come to him clearing himself, let him accept that from him, whether he is in the right or in the wrong. If he does not do so, he will not come to me at the Basin.” From Abu Hurairah ~h.
+E: “Keep chaste from other people’s women, and your women will be chaste. Be good to your fathers, and your children will be good to you. And whoever has his brother come to him clearing himself, let him accept that from him, whether he is in the right or in the wrong. If he does not do so, he will not come to me at the Pool.” From Abu Hurairah ~h.
 U: “لوگوں کی عورتوں سے پاک دامن رہو، تمہاری عورتیں پاک دامن رہیں گی۔ اپنے باپ دادا سے نیکی کرو، تمہارے بیٹے تم سے نیکی کریں گے۔ اور جس کے پاس اس کا بھائی اپنی صفائی دیتے ہوئے آئے وہ اس سے یہ قبول کرے، خواہ وہ حق پر ہو یا باطل پر۔ اگر اس نے ایسا نہ کیا تو وہ حوض پر میرے پاس نہیں آئے گا۔” ابوہریرہ ~h سے روایت ہے۔
 #7704
 E: “Allah’s pardon is greater than your sins.” From Aishah ~e.
@@ -517,7 +517,7 @@ N: The clan shares in paying the blood money that one of its people owes. The wo
 E: “Upon every Muslim man, in every seven days, is the bath of one day, and that is Friday.” From Jabir ~h.
 U: “ہر مسلمان آدمی پر ہر سات دنوں میں ایک دن کا غسل ہے، اور وہ جمعہ کا دن ہے۔” جابر ~h سے روایت ہے۔
 #7748
-E: “Upon every joint of the son of Adam is a charity every day; and the two units of the forenoon prayer suffice for all of that.” From Ibn Abbas ~t.
+E: “Upon every joint of the son of Adam is a charity every day; and the two rakahs of the forenoon prayer suffice for all of that.” From Ibn Abbas ~t.
 U: “ابن آدم کے ہر جوڑ پر ہر دن ایک صدقہ ہے؛ اور چاشت کی دو رکعتیں ان سب کی طرف سے کافی ہو جاتی ہیں۔” ابن عباس ~t سے روایت ہے۔
 #7749
 E: “Upon everyone who has reached puberty is going to the Friday prayer, and upon everyone who goes to the Friday prayer is the bath.” From Hafsah ~e.

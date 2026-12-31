@@ -491,7 +491,7 @@ N: The narrator’s name is given as printed; Imran ibn Husain seems to be meant
 E: “I have been commanded to be brief in speech, for brevity in speech is what is good.” From Amr ibn al-As ~h.
 U: “مجھے حکم دیا گیا ہے کہ بات میں اختصار کروں، کیونکہ بات میں اختصار ہی بہتر ہے۔” عمرو بن عاص ~h سے روایت ہے۔
 #9764
-E: “I have been commanded to use the tooth-stick so much that I feared for my teeth.” From Ibn Abbas ~t.
+E: “I have been commanded to use the siwak so much that I feared for my teeth.” From Ibn Abbas ~t.
 U: “مجھے مسواک کا (اتنا) حکم دیا گیا کہ مجھے اپنے دانتوں کا خوف ہوا۔” ابن عباس ~t سے روایت ہے۔
 #9765
 E: “Ten verses have been sent down to me; whoever keeps them enters Paradise: ‘The believers have succeeded’, and the verses (that follow).” From Umar ~h.

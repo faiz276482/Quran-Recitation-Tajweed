@@ -125,10 +125,10 @@ U: “تم میں سے کوئی دو (آدمیوں) کے درمیان غصے ک�
 E: “Let no one milk the animals of a man without his leave. Would any of you love that someone comes to his upper room, his store is broken open and his food is carried off? The udders of their animals only store up their food for them. So let no one milk the animals of anyone except with his leave.” From Ibn Umar ~t.
 U: “کوئی کسی آدمی کے مویشیوں کا دودھ اس کی اجازت کے بغیر ہرگز نہ دوہے۔ کیا تم میں سے کوئی پسند کرتا ہے کہ اس کے بالا خانے میں آیا جائے، پھر اس کا گودام توڑا جائے اور اس کا کھانا اٹھا لیا جائے؟ ان کے مویشیوں کے تھن تو ان کے لیے ان کے کھانے جمع رکھتے ہیں۔ پس کوئی کسی کے مویشیوں کا دودھ ہرگز نہ دوہے مگر اس کی اجازت سے۔” ابن عمر ~t سے روایت ہے۔
 #13886
-E: “No one swears a sinful oath at my pulpit, even about a fresh tooth-stick, but the Fire becomes due to him.” From Abu Hurairah ~h.
+E: “No one swears a sinful oath at my pulpit, even about a fresh siwak, but the Fire becomes due to him.” From Abu Hurairah ~h.
 U: “کوئی میرے منبر کے پاس گناہ والی (جھوٹی) قسم نہیں کھاتا، اگرچہ ایک تازہ مسواک پر ہو، مگر اس کے لیے آگ واجب ہو جاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #13887
-E: “No one swears a sinful oath at this pulpit of mine, even about a green tooth-stick, but he takes his seat in the Fire.” From Jabir ~h.
+E: “No one swears a sinful oath at this pulpit of mine, even about a green siwak, but he takes his seat in the Fire.” From Jabir ~h.
 U: “کوئی میرے اس منبر کے پاس گناہ والی (جھوٹی) قسم نہیں کھاتا، اگرچہ ایک ہری مسواک پر ہو، مگر وہ اپنا ٹھکانا آگ میں بنا لیتا ہے۔” جابر ~h سے روایت ہے۔
 #13888
 E: “Eating the meat of horses, mules and donkeys is not lawful.” From Khalid ibn al-Walid ~h.

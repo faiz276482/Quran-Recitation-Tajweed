@@ -196,7 +196,7 @@ N: The Arabic mixes the persons and the ways of dying, as translated. The words 
 #3950
 E: “The month of Ramadan hangs between the sky and the earth; it is not raised except by the zakah of the breaking of the fast.” From Jarir ~h.
 U: “رمضان کا مہینہ آسمان اور زمین کے درمیان لٹکا رہتا ہے؛ وہ زکوٰۃ فطر کے بغیر اٹھایا نہیں جاتا۔” جریر ~h سے روایت ہے۔
-N: The zakah meant is the one paid at the end of Ramadan (zakat al-fitr).
+N: The zakah meant is the one paid at the end of Ramadan (zakah al-fitr).
 #3951
 E: “The one to whom a debt is owed has authority over his companion until he pays it.” From Ibn Abbas ~t.
 U: “قرض والے کو اپنے ساتھی پر اختیار ہوتا ہے یہاں تک کہ وہ اسے ادا کر دے۔” ابن عباس ~t سے روایت ہے۔
@@ -229,7 +229,7 @@ E: “Putting right what is between people is greater than the general run of pr
 U: “آپس کے تعلقات درست کرنا عام نماز اور روزے سے بڑا ہے۔” علی ~h سے روایت ہے۔
 N: The word for “the general run” (ammah) can also mean “most” or “all”. It is no ground for leaving the obligatory prayer or fast.
 #3959
-E: “The game of Wajj and its thorn trees are forbidden, made sacred for Allah.” From al-Zubayr ~h.
+E: “The game of Wajj and its thorn trees are forbidden, made sacred for Allah.” From al-Zubair ~h.
 U: “وج کا شکار اور اس کے کانٹے دار درخت حرام ہیں، اللہ کے لیے حرام کیے گئے ہیں۔” زبیر ~h سے روایت ہے۔
 N: Wajj is the name of a place.
 #3960
@@ -243,7 +243,7 @@ E: “The length of a man’s prayer and the shortness of his sermon are a sign 
 U: “آدمی کی نماز کا لمبا ہونا اور اس کے خطبے کا چھوٹا ہونا اس کی سمجھ کی نشانی ہے۔ پس نماز لمبی کرو اور خطبہ چھوٹا کرو؛ اور بے شک کچھ بیان جادو ہوتا ہے۔” عمار بن یاسر ~h سے روایت ہے۔
 #3963
 E: “Ashura is one of the days of Allah; whoever wills fasts it, and whoever wills leaves it.” From Ibn Umar ~t.
-U: “عاشورا اللہ کے دنوں میں سے ایک دن ہے؛ پس جو چاہے اس کا روزہ رکھے اور جو چاہے اسے چھوڑ دے۔” ابن عمر ~t سے روایت ہے۔
+U: “عاشوراء اللہ کے دنوں میں سے ایک دن ہے؛ پس جو چاہے اس کا روزہ رکھے اور جو چاہے اسے چھوڑ دے۔” ابن عمر ~t سے روایت ہے۔
 #3964
 E: “Most of the punishment of the grave is from urine, so keep yourselves clean from it.” From Ibn Abbas ~t.
 U: “قبر کا عام عذاب پیشاب کی وجہ سے ہے، پس اس سے پاک رہو۔” ابن عباس ~t سے روایت ہے۔

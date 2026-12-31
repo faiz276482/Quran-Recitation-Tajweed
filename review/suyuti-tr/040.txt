@@ -418,7 +418,7 @@ E: “Affliction is tied to speech. If a man were to shame a man for having been
 U: “بلا گفتگو کے ساتھ لگی ہوئی ہے۔ اگر کوئی آدمی کسی آدمی کو کتیا کا دودھ پینے کا عیب لگائے تو وہ خود اس کا دودھ پیے گا۔” ابن مسعود ~h سے روایت ہے۔
 N: It is a warning against shaming others. See the grading.
 #5255
-E: “The lands are the lands of Allah, and the servants are the servants of Allah. So wherever you find good, stay.” From al-Zubayr ~h.
+E: “The lands are the lands of Allah, and the servants are the servants of Allah. So wherever you find good, stay.” From al-Zubair ~h.
 U: “شہر اللہ کے شہر ہیں اور بندے اللہ کے بندے ہیں۔ پس جہاں تمہیں بھلائی ملے وہیں ٹھہر جاؤ۔” زبیر ~h سے روایت ہے۔
 #5256
 E: “The house in which the Quran is recited appears to the people of heaven as the stars appear to the people of the earth.” From Aishah ~e.

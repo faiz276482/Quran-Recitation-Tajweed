@@ -8,7 +8,7 @@ U: آپ ﷺ چاشت کی نماز چار (رکعتیں) پڑھتے اور جت�
 E: He ﷺ used to pray six rakahs in the forenoon (duha). From Anas ~h.
 U: آپ ﷺ چاشت کی نماز چھ رکعتیں پڑھتے تھے۔ انس ~h سے روایت ہے۔
 #9475
-E: He ﷺ used to pray at night two rakahs by two, then leave off and use the tooth-stick. From Ibn Abbas ~t.
+E: He ﷺ used to pray at night two rakahs by two, then leave off and use the siwak. From Ibn Abbas ~t.
 U: آپ ﷺ رات کو دو دو رکعتیں پڑھتے، پھر فارغ ہو کر مسواک کرتے تھے۔ ابن عباس ~t سے روایت ہے۔
 #9476
 E: He ﷺ used to pray after the afternoon prayer and forbid it (to others); and he used to join fasts and forbid joining them. From Aishah ~e.
@@ -54,11 +54,11 @@ E: He ﷺ used to fast on Monday and Thursday. From Abu Hurairah ~h.
 U: آپ ﷺ پیر اور جمعرات کا روزہ رکھتے تھے۔ ابوہریرہ ~h سے روایت ہے۔
 #9489
 E: He ﷺ used to fast nine (days) of Dhu al-Hijjah, the day of Ashura, and three days of every month: the first Monday of the month, the Thursday, and the Monday of the next week. From Hafsah ~e.
-U: آپ ﷺ ذی الحجہ کے نو (دن)، عاشورا کے دن اور ہر مہینے کے تین دن روزہ رکھتے تھے: مہینے کا پہلا پیر، جمعرات اور دوسرے ہفتے کا پیر۔ حفصہ ~e سے روایت ہے۔
+U: آپ ﷺ ذی الحجہ کے نو (دن)، عاشوراء کے دن اور ہر مہینے کے تین دن روزہ رکھتے تھے: مہینے کا پہلا پیر، جمعرات اور دوسرے ہفتے کا پیر۔ حفصہ ~e سے روایت ہے۔
 N: Ashura is the 10th of Muharram.
 #9490
 E: He ﷺ used to fast on Ashura and order it. From Ali ~h.
-U: آپ ﷺ عاشورا کا روزہ رکھتے اور اس کا حکم دیتے تھے۔ علی ~h سے روایت ہے۔
+U: آپ ﷺ عاشوراء کا روزہ رکھتے اور اس کا حکم دیتے تھے۔ علی ~h سے روایت ہے۔
 #9491
 E: He ﷺ used to fast in one month on Saturday, Sunday and Monday, and in the other month on Tuesday, Wednesday and Thursday. From Aishah ~e.
 U: آپ ﷺ ایک مہینے میں ہفتے، اتوار اور پیر کا روزہ رکھتے، اور دوسرے مہینے میں منگل، بدھ اور جمعرات کا۔ عائشہ ~e سے روایت ہے۔

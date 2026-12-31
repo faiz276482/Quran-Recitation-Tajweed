@@ -382,10 +382,10 @@ E: “Of jealousy there is some that Allah loves and some that Allah dislikes. W
 U: “غیرت میں سے ایک وہ ہے جسے اللہ پسند کرتا ہے اور ایک وہ ہے جسے اللہ ناپسند کرتا ہے۔ جسے وہ پسند کرتا ہے وہ شک (کی وجہ) میں غیرت ہے، اور جسے وہ ناپسند کرتا ہے وہ بغیر شک (کی وجہ) کے غیرت ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: It is no leave to spy on anyone or to harm anyone.
 #11136
-E: “Part of the natural way (fitrah) is rinsing the mouth, drawing water into the nose, the tooth-stick and trimming the moustache.” From Ibn Umar ~t.
+E: “Part of the natural way (fitrah) is rinsing the mouth, drawing water into the nose, the siwak and trimming the moustache.” From Ibn Umar ~t.
 U: “فطرت میں سے ہے کلی کرنا، ناک میں پانی ڈالنا، مسواک اور مونچھیں کترنا۔” ابن عمر ~t سے روایت ہے۔
 #11137
-E: “Part of the natural way (fitrah) is rinsing the mouth, drawing water into the nose, the tooth-stick, trimming the moustache, cutting the nails, plucking the armpit hair, shaving the private hair, washing the finger joints, sprinkling water and circumcision.” From Ammar ibn Yasir ~h.
+E: “Part of the natural way (fitrah) is rinsing the mouth, drawing water into the nose, the siwak, trimming the moustache, cutting the nails, plucking the armpit hair, shaving the private hair, washing the finger joints, sprinkling water and circumcision.” From Ammar ibn Yasir ~h.
 U: “فطرت میں سے ہے کلی کرنا، ناک میں پانی ڈالنا، مسواک، مونچھیں کترنا، ناخن کاٹنا، بغل کے بال اکھیڑنا، زیر ناف بال مونڈنا، انگلیوں کے جوڑ دھونا، پانی چھڑکنا اور ختنہ کرنا۔” عمار بن یاسر ~h سے روایت ہے۔
 #11138
 E: “Part of the natural way (fitrah) is shaving the private hair, cutting the nails and trimming the moustache.” From Ibn Umar ~t.
@@ -439,7 +439,7 @@ U: “جس وقت سے تم میں سے کوئی اپنے گھر سے اپنی �
 E: “Among your caliphs will be a caliph who scoops out wealth in handfuls and does not count it.” From Abu Said ~h.
 U: “تمہارے خلیفوں میں سے ایک خلیفہ ہو گا جو لپ بھر بھر کر مال دے گا، اسے گنے گا نہیں۔” ابو سعید ~h سے روایت ہے۔
 #11154
-E: “The tooth-stick is among the best traits of the fasting person.” From Aishah ~e.
+E: “The siwak is among the best traits of the fasting person.” From Aishah ~e.
 U: “مسواک روزہ دار کی بہترین خصلتوں میں سے ہے۔” عائشہ ~e سے روایت ہے۔
 #11155
 E: “Musk is among the best of your perfumes.” From Abu Said ~h.
@@ -462,7 +462,7 @@ E: “The lightness of his beard is part of a person’s happiness.” From Ibn 
 U: “آدمی کی داڑھی کا ہلکا ہونا اس کی خوش بختی میں سے ہے۔” ابن عباس ~t سے روایت ہے۔
 N: See the grading. The text does not explain itself; ask a scholar before drawing a rule from it.
 #11161
-E: “Among the ways of the messengers are forbearance, modesty, cupping, the tooth-stick, using perfume and having many wives.” From Ibn Abbas ~t.
+E: “Among the ways of the messengers are forbearance, modesty, cupping, the siwak, using perfume and having many wives.” From Ibn Abbas ~t.
 U: “رسولوں کی سنتوں میں سے ہیں: بردباری، حیا، پچھنے لگوانا، مسواک، خوشبو لگانا اور بیویوں کی کثرت۔” ابن عباس ~t سے روایت ہے۔
 N: See the grading. For Muslims the Quran sets a limit of four wives and the condition of justice (al-Nisa 4:3).
 #11162

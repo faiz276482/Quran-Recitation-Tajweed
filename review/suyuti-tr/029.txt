@@ -4,7 +4,7 @@ U: “وہ جھوٹی گناہ کی قسم جس کے ذریعے آدمی مسل�
 N: The word for “womb” (rahim) also means the tie of kin. Do not judge a childless person by this text.
 #3795
 E: “Today is the day of Ashura. Whoever has eaten, let him eat nothing for the rest of his day; and whoever has not eaten or drunk, let him fast.” From Salamah ibn al-Akwa ~h.
-U: “آج عاشورا کا دن ہے۔ پس جس نے کھا لیا ہو وہ اپنے باقی دن میں کچھ نہ کھائے، اور جس نے نہ کھایا ہو یا نہ پیا ہو وہ روزہ رکھے۔” سلمہ بن اکوع ~h سے روایت ہے۔
+U: “آج عاشوراء کا دن ہے۔ پس جس نے کھا لیا ہو وہ اپنے باقی دن میں کچھ نہ کھائے، اور جس نے نہ کھایا ہو یا نہ پیا ہو وہ روزہ رکھے۔” سلمہ بن اکوع ~h سے روایت ہے۔
 #3796
 E: “When one of the Jews greets you, he only says, ‘As-samu alaikum.’ So say, ‘Wa alaikum (and upon you).’” From Ibn Umar ~t.
 U: “یہودیوں میں سے جب کوئی تمہیں سلام کرتا ہے تو وہ صرف ‘السام علیکم’ کہتا ہے، پس تم کہو: ‘وعلیکم’ (اور تم پر)۔” ابن عمر ~t سے روایت ہے۔
@@ -230,7 +230,7 @@ E: “The one of the people of the Fire with the lightest punishment on the Day 
 U: “قیامت کے دن آگ والوں میں سب سے ہلکے عذاب والا وہ آدمی ہے جس کے دونوں پاؤں کے تلووں میں دو انگارے رکھے جائیں گے، جن سے اس کا دماغ اس طرح ابلے گا جیسے دیگ کیتلی کے ساتھ ابلتی ہے۔” نعمان بن بشیر ~h سے روایت ہے۔
 N: The word for “kettle” (qumqum) is a vessel with a narrow neck; how the cauldron boils “with” it is not made clear.
 #3864
-E: “The door of provision is open from the Throne to the bottom of the inside of the earth. Allah provides for every servant according to his desire and his ambition.” From al-Zubayr ~h.
+E: “The door of provision is open from the Throne to the bottom of the inside of the earth. Allah provides for every servant according to his desire and his ambition.” From al-Zubair ~h.
 U: “رزق کا دروازہ عرش سے لے کر زمین کے پیٹ کی تہ تک کھلا ہوا ہے۔ اللہ ہر بندے کو اس کی خواہش اور اس کی ہمت کے مطابق رزق دیتا ہے۔” زبیر ~h سے روایت ہے۔
 #3865
 E: “In Madinah are people such that you have made no journey, spent no spending and crossed no valley but they were with you in it, while they were in Madinah; the excuse held them back.” From Anas ~h and from Jabir ~h.

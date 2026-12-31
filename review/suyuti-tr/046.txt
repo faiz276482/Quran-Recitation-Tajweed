@@ -399,7 +399,7 @@ U: “پانچ چیزیں مسلمان کے مسلمان پر حق میں سے �
 E: “Five are of the ways of the messengers: modesty, forbearance, cupping, using perfume, and marriage.” From Ibn Abbas ~t.
 U: “پانچ چیزیں رسولوں کی سنتوں میں سے ہیں: حیا، بردباری، پچھنے لگوانا، خوشبو لگانا، اور نکاح۔” ابن عباس ~t سے روایت ہے۔
 #6086
-E: “Five are of the ways of the messengers: modesty, forbearance, cupping, the tooth-stick, and using perfume.” From Husain al-Khatmi.
+E: “Five are of the ways of the messengers: modesty, forbearance, cupping, the siwak, and using perfume.” From Husain al-Khatmi.
 U: “پانچ چیزیں رسولوں کی سنتوں میں سے ہیں: حیا، بردباری، پچھنے لگوانا، مسواک، اور خوشبو لگانا۔” حصین خطمی سے روایت ہے۔
 #6087
 E: “Five: whoever does them in one day, Allah writes him down among the people of Paradise: whoever fasts on Friday, goes to the Friday prayer, visits a sick person, attends a funeral, and frees a slave.” From Abu Said ~h.

@@ -134,7 +134,7 @@ U: “جس نے کسی مومن سے دنیا کی تکلیفوں میں سے ا
 E: “Whoever is questioned closely in the reckoning is punished.” From Aishah ~e.
 U: “جس سے حساب میں پوچھ گچھ کی گئی، اسے عذاب دیا گیا۔” عائشہ ~e سے روایت ہے۔
 #12389
-E: “Whoever is questioned closely in the reckoning is ruined.” From Ibn al-Zubayr ~t.
+E: “Whoever is questioned closely in the reckoning is ruined.” From Ibn al-Zubair ~t.
 U: “جس سے محاسبے میں پوچھ گچھ کی گئی، وہ ہلاک ہوا۔” ابن زبیر ~t سے روایت ہے۔
 #12390
 E: “Whoever is wailed over is punished by the wailing over him.” From al-Mughirah ~h.

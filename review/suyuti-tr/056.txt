@@ -20,13 +20,13 @@ U: “اپنا دایاں ہاتھ اپنے دل پر رکھو اور کہو: ا
 N: It is said to a woman. “Your hurt” is as printed; the hurt that comes by Allah’s decree seems to be meant. This is a supplication, not medical advice.
 #7462
 E: “Put your hand on it, then say three times, ‘In the name of Allah. O Allah, take away from me the evil of what I find, by the supplication of Your prophet, the good, the blessed, the one of firm rank with You. In the name of Allah.’” From Asma bint Abi Bakr ~e.
-U: “اپنا ہاتھ اس پر رکھو، پھر تین بار کہو: اللہ کے نام سے۔ اے اللہ! جو میں پاتی ہوں اس کا شر مجھ سے دور کر دے، اپنے نبی کی دعا سے جو پاک، برکت والا اور تیرے ہاں مرتبے والا ہے۔ اللہ کے نام سے۔” اسماء بنت ابی بکر ~e سے روایت ہے۔
+U: “اپنا ہاتھ اس پر رکھو، پھر تین بار کہو: اللہ کے نام سے۔ اے اللہ! جو میں پاتی ہوں اس کا شر مجھ سے دور کر دے، اپنے نبی کی دعا سے جو پاک، برکت والے اور تیرے ہاں مرتبے والے ہیں۔ اللہ کے نام سے۔” اسماء بنت ابی بکر ~e سے روایت ہے۔
 N: It is said to a woman. This is a supplication, not medical advice. See the grading.
 #7463
 E: “Sad was pressed in the grave with a pressing, so I prayed to Allah to remove it from him.” From Ibn Umar ~t.
 U: “سعد کو قبر میں ایک بار دبایا گیا، تو میں نے اللہ سے دعا کی کہ وہ اسے ان سے دور کر دے۔” ابن عمر ~t سے روایت ہے۔
 #7464
-E: “Allah has made His creation answerable for four things: the prayer, zakat, the fast of Ramadan and washing from major impurity. They are the secrets of which Allah Most High said: ‘The Day the secrets are put to the test.’” From Abu al-Darda ~h.
+E: “Allah has made His creation answerable for four things: the prayer, zakah, the fast of Ramadan and washing from major impurity. They are the secrets of which Allah Most High said: ‘The Day the secrets are put to the test.’” From Abu al-Darda ~h.
 U: “اللہ نے اپنی مخلوق کو چار چیزوں کا ذمہ دار بنایا: نماز، زکوٰۃ، رمضان کا روزہ اور جنابت کا غسل۔ اور یہی وہ پوشیدہ باتیں ہیں جن کے بارے میں اللہ تعالیٰ نے فرمایا: ‘جس دن پوشیدہ باتیں جانچی جائیں گی’۔” ابو درداء ~h سے روایت ہے۔
 N: The verse is al-Tariq 86:9.
 #7465
@@ -135,7 +135,7 @@ U: “اللہ کے لیے علم کا طالب اللہ کے نزدیک الل�
 E: “The seeker of knowledge for Allah is like the one who goes out morning and evening in the way of Allah, Mighty and Majestic.” From Ammar ~h and from Anas ~h.
 U: “اللہ کے لیے علم کا طالب اس کی طرح ہے جو صبح و شام اللہ عز و جل کی راہ میں نکلتا ہے۔” عمار ~h سے اور انس ~h سے روایت ہے۔
 #7495
-E: “The generations of my ummah are five generations, each of them forty years. My generation and the generation of my Companions are the people of knowledge and faith. Those who follow them, up to eighty, are the people of goodness and godfearing. Those who follow them, up to a hundred and twenty, are the people of showing mercy to one another and keeping ties. Those who follow them, up to a hundred and sixty, are the people of cutting ties and turning their backs on one another. And those who follow them, up to two hundred, are the people of killing and wars.” From Anas ~h.
+E: “The generations of my ummah are five generations, each of them forty years. My generation and the generation of my Companions are the people of knowledge and faith. Those who follow them, up to eighty, are the people of goodness and fear of Allah. Those who follow them, up to a hundred and twenty, are the people of showing mercy to one another and keeping ties. Those who follow them, up to a hundred and sixty, are the people of cutting ties and turning their backs on one another. And those who follow them, up to two hundred, are the people of killing and wars.” From Anas ~h.
 U: “میری امت کے طبقے پانچ ہیں، ہر طبقہ چالیس سال کا ہے۔ میرا طبقہ اور میرے صحابہ کا طبقہ علم اور ایمان والے ہیں۔ جو ان کے بعد ہیں، اسی تک، وہ نیکی اور تقویٰ والے ہیں۔ جو ان کے بعد ہیں، ایک سو بیس تک، وہ آپس میں رحم کرنے اور تعلق جوڑنے والے ہیں۔ جو ان کے بعد ہیں، ایک سو ساٹھ تک، وہ تعلق توڑنے اور ایک دوسرے سے پیٹھ پھیرنے والے ہیں۔ اور جو ان کے بعد ہیں، دو سو تک، وہ قتل اور جنگوں والے ہیں۔” انس ~h سے روایت ہے۔
 N: The numbers are years. The word for “killing” (harj) can also mean turmoil. See the grading.
 #7496
@@ -269,7 +269,7 @@ U: “مخلصوں کے لیے خوش خبری ہے۔ وہ ہدایت کے چر�
 E: “Blessed is he who reached me and believed in me, and blessed is he who did not reach me and then believed in me.” From Abu Hurairah ~h.
 U: “خوش خبری ہے اس کے لیے جس نے مجھے پایا اور مجھ پر ایمان لایا، اور خوش خبری ہے اس کے لیے جس نے مجھے نہیں پایا پھر مجھ پر ایمان لایا۔” ابوہریرہ ~h سے روایت ہے۔
 #7534
-E: “Blessed is he whom Allah Most High settles in one of the two brides, Asqalan or Gaza.” From Ibn al-Zubayr ~t.
+E: “Blessed is he whom Allah Most High settles in one of the two brides, Asqalan or Gaza.” From Ibn al-Zubair ~t.
 U: “خوش خبری ہے اس کے لیے جسے اللہ تعالیٰ دو دلہنوں میں سے ایک میں بسائے، عسقلان یا غزہ۔” ابن زبیر ~t سے روایت ہے۔
 N: The two towns are called brides as a praise of them. See the grading.
 #7535
@@ -359,8 +359,8 @@ E: “Purify your courtyards, for the Jews do not purify their courtyards.” Fr
 U: “اپنے صحن پاک رکھو، کیونکہ یہود اپنے صحن پاک نہیں رکھتے۔” سعد ~h سے روایت ہے۔
 N: It calls Muslims to cleanliness; it is no judgement on any person or people of today.
 #7560
-E: “Purify these bodies, may Allah purify you; for no servant spends the night in purity but an angel spends the night with him in his inner garment. He does not turn over at any hour of the night but he says, ‘O Allah, forgive Your servant, for he went to sleep in purity.’” From Ibn Umar ~t.
-U: “ان جسموں کو پاک رکھو، اللہ تمہیں پاک کرے؛ کیونکہ کوئی بندہ پاک ہو کر رات نہیں گزارتا مگر اس کے ساتھ اس کے اندر کے کپڑے میں ایک فرشتہ رات گزارتا ہے۔ وہ رات کی کسی گھڑی کروٹ نہیں لیتا مگر وہ کہتا ہے: اے اللہ! اپنے بندے کو بخش دے، کیونکہ اس نے پاک ہو کر رات گزاری ہے۔” ابن عمر ~t سے روایت ہے۔
+E: “Purify these bodies, may Allah purify you; for no servant spends the night in purity but an angel spends the night with him in his inner garment. He does not turn over at any hour of the night but he (the angel) says, ‘O Allah, forgive Your servant, for he went to sleep in purity.’” From Ibn Umar ~t.
+U: “ان جسموں کو پاک رکھو، اللہ تمہیں پاک کرے؛ کیونکہ کوئی بندہ پاک ہو کر رات نہیں گزارتا مگر اس کے ساتھ اس کے اندر کے کپڑے میں ایک فرشتہ رات گزارتا ہے۔ وہ رات کی کسی گھڑی کروٹ نہیں لیتا مگر وہ (فرشتہ) کہتا ہے: اے اللہ! اپنے بندے کو بخش دے، کیونکہ اس نے پاک ہو کر رات گزاری ہے۔” ابن عمر ~t سے روایت ہے۔
 #7561
 E: “The divorce of the slave woman is two divorces, and her waiting period is two menstruations.” From Aishah ~e and from Ibn Umar ~t.
 U: “لونڈی کی طلاق دو طلاقیں ہیں، اور اس کی عدت دو حیض ہیں۔” عائشہ ~e سے اور ابن عمر ~t سے روایت ہے۔
@@ -384,7 +384,7 @@ E: “Folding a garment is its rest.” From Jabir ~h.
 U: “کپڑے کو تہہ کرنا اس کا آرام ہے۔” جابر ~h سے روایت ہے۔
 N: See the grading.
 #7567
-E: “Make your mouths pleasant with the tooth-stick, for they are the paths of the Quran.” From Samurah ~h.
+E: “Make your mouths pleasant with the siwak, for they are the paths of the Quran.” From Samurah ~h.
 U: “اپنے منہ مسواک سے پاکیزہ کرو، کیونکہ وہ قرآن کے راستے ہیں۔” سمرہ ~h سے روایت ہے۔
 #7568
 E: “Make your mouths pleasant, for your mouths are the path of the Quran.” From Wadin, without naming a Companion (mursal), and from Wadin from one of the Companions ~h.
@@ -476,7 +476,7 @@ E: “The flood is death.” From Aishah ~e.
 U: “طوفان موت ہے۔” عائشہ ~e سے روایت ہے۔
 N: The word for “flood” (tufan) is in the Quran, for example in al-Araf 7:133; the text does not say which verse is meant.
 #7592
-E: “The purifications are four: trimming the moustache, shaving the private hair, cutting the nails, and the tooth-stick.” From Abu al-Darda ~h.
+E: “The purifications are four: trimming the moustache, shaving the private hair, cutting the nails, and the siwak.” From Abu al-Darda ~h.
 U: “پاکیزگیاں چار ہیں: مونچھ کترنا، زیر ناف بال مونڈنا، ناخن کاٹنا، اور مسواک۔” ابو درداء ~h سے روایت ہے۔
 #7593
 E: “The purification is three times, three times, obligatory; and the wiping of the head is once.” From Ali ~h.
@@ -510,7 +510,7 @@ E: “The back of the believer is protected, except by its right.” From Ismah 
 U: “مومن کی پیٹھ محفوظ ہے، سوائے اس کے حق کے۔” عصمہ بن مالک ~h سے روایت ہے۔
 N: It means that no one may beat a believer without a right laid down by the law. It gives no one leave to punish on his own.
 #7601
-E: “The prayer was visible to them, so they accepted it; and the zakat was hidden, so they withheld it. Those are the hypocrites.” From Ibn Umar ~t.
+E: “The prayer was visible to them, so they accepted it; and the zakah was hidden, so they withheld it. Those are the hypocrites.” From Ibn Umar ~t.
 U: “نماز ان کے لیے ظاہر ہوئی تو انہوں نے اسے قبول کیا؛ اور زکوٰۃ چھپی رہی تو انہوں نے اسے روک لیا۔ وہی منافق ہیں۔” ابن عمر ~t سے روایت ہے۔
 N: Do not call a particular person a hypocrite because of this text.
 #7602

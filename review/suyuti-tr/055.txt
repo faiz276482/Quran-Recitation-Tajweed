@@ -234,11 +234,11 @@ U: “صحیح طریقے پر صدقہ، بھلائی کرنا، والدین �
 E: “Charities in the mornings take away afflictions.” From Anas ~h.
 U: “صبحوں کے صدقے آفتوں کو دور کر دیتے ہیں۔” انس ~h سے روایت ہے۔
 #7380
-E: “The truthful ones (siddiqun) are three: Habib the carpenter, the believer of the people of Ya Sin, who said, ‘O my people, follow the messengers’; Hizqil, the believer of the family of Pharaoh, who said, ‘Will you kill a man because he says: My Lord is Allah?’; and Ali ibn Abi Talib, and he is the best of them.” From Abu Laila ~h.
+E: “The truthful ones (siddiqun) are three: Habib the carpenter, the believer of the people of Ya-Sin, who said, ‘O my people, follow the messengers’; Hizqil, the believer of the family of Pharaoh, who said, ‘Will you kill a man because he says: My Lord is Allah?’; and Ali ibn Abi Talib, and he is the best of them.” From Abu Laila ~h.
 U: “صدیق تین ہیں: حبیب نجار، آل یٰسین کے مومن، جنہوں نے کہا: ‘اے میری قوم! رسولوں کی پیروی کرو’؛ حزقیل، آل فرعون کے مومن، جنہوں نے کہا: ‘کیا تم ایک آدمی کو اس لیے قتل کرتے ہو کہ وہ کہتا ہے میرا رب اللہ ہے؟’؛ اور علی بن ابی طالب، اور وہ ان میں سب سے افضل ہیں۔” ابو لیلیٰ ~h سے روایت ہے۔
 N: The verses are Ya-Sin 36:20 and Ghafir 40:28. See the grading; compare 7194.
 #7381
-E: “The truthful ones (siddiqun) are three: Hizqil, the believer of the family of Pharaoh; Habib the carpenter, the man of the people of Ya Sin; and Ali ibn Abi Talib.” From Ibn Abbas ~t.
+E: “The truthful ones (siddiqun) are three: Hizqil, the believer of the family of Pharaoh; Habib the carpenter, the man of the people of Ya-Sin; and Ali ibn Abi Talib.” From Ibn Abbas ~t.
 U: “صدیق تین ہیں: حزقیل، آل فرعون کے مومن؛ حبیب نجار، آل یٰسین والے؛ اور علی بن ابی طالب۔” ابن عباس ~t سے روایت ہے۔
 N: See the note at 7380.
 #7382
@@ -484,9 +484,9 @@ E: “The molar tooth of the disbeliever on the Day of Resurrection will be like
 U: “قیامت کے دن کافر کی داڑھ احد کی مانند، اس کی ران بیضاء کی مانند، اور آگ میں اس کے بیٹھنے کی جگہ تین (دن) کی مسافت، ربذہ جتنی ہو گی۔” ابوہریرہ ~h سے روایت ہے۔
 N: See the note at 7451.
 #7453
-E: “Put your forefinger on your molar tooth, then recite the end of Ya Sin.” From Ibn Abbas ~t.
+E: “Put your forefinger on your molar tooth, then recite the end of Ya-Sin.” From Ibn Abbas ~t.
 U: “اپنی شہادت کی انگلی اپنی داڑھ پر رکھو، پھر یٰسین کا آخر پڑھو۔” ابن عباس ~t سے روایت ہے۔
-N: It seems to be about toothache. This is not medical advice; see the grading. The surah is Ya Sin (36).
+N: It seems to be about toothache. This is not medical advice; see the grading. The surah is Ya-Sin (36).
 #7454
 E: “Put the pen on your ear, for it reminds the one who dictates better.” From Zaid ibn Thabit ~h.
 U: “قلم اپنے کان پر رکھو، کیونکہ یہ لکھوانے والے کو زیادہ یاد دلاتا ہے۔” زید بن ثابت ~h سے روایت ہے۔

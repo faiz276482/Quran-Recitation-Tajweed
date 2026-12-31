@@ -160,7 +160,7 @@ U: “جو کسی مجلس سے اٹھے اس پر حق ہے کہ انہیں س�
 E: “The right of the eldest of the brothers over the younger of them is like the right of the father over his child.” From Said ibn al-As.
 U: “بھائیوں میں سے بڑے کا حق ان کے چھوٹے پر ایسا ہے جیسا باپ کا حق اس کی اولاد پر۔” سعید بن عاص سے روایت ہے۔
 #5866
-E: “The duty of every Muslim is the tooth-stick, washing on Friday, and to put on some of the perfume of his family if there is any.” From Thawban ~h.
+E: “The duty of every Muslim is the siwak, washing on Friday, and to put on some of the perfume of his family if there is any.” From Thawban ~h.
 U: “ہر مسلمان کا حق مسواک، جمعہ کے دن کا غسل، اور یہ ہے کہ وہ اپنے گھر والوں کی خوشبو میں سے لگائے اگر ہو۔” ثوبان ~h سے روایت ہے۔
 #5867
 E: “It is a right of Allah over every Muslim that he washes one day in every seven days, washing in it his head and his body.” From Abu Hurairah ~h.

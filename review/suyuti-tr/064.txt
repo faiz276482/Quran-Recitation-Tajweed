@@ -25,7 +25,7 @@ E: “Zakariyya, peace be upon him, was a carpenter.” From Abu Hurairah ~h.
 U: “زکریا علیہ السلام بڑھئی تھے۔” ابوہریرہ ~h سے روایت ہے۔
 #8580
 E: “Ashura was a day that the people of the time of ignorance used to fast. So whoever of you likes to fast it, let him fast it; and whoever dislikes it, let him leave it.” From Ibn Umar ~t.
-U: “عاشورا ایسا دن تھا جس کا جاہلیت والے روزہ رکھا کرتے تھے۔ پس تم میں سے جو اس کا روزہ رکھنا پسند کرے وہ رکھے، اور جو اسے ناپسند کرے وہ اسے چھوڑ دے۔” ابن عمر ~t سے روایت ہے۔
+U: “عاشوراء ایسا دن تھا جس کا جاہلیت والے روزہ رکھا کرتے تھے۔ پس تم میں سے جو اس کا روزہ رکھنا پسند کرے وہ رکھے، اور جو اسے ناپسند کرے وہ اسے چھوڑ دے۔” ابن عمر ~t سے روایت ہے۔
 #8581
 E: “There was a branch of a tree on the road that hurt people. A man took it away, and he was let into Paradise.” From Abu Hurairah ~h.
 U: “راستے پر ایک درخت کی شاخ تھی جو لوگوں کو تکلیف دیتی تھی۔ ایک آدمی نے اسے ہٹا دیا تو اسے جنت میں داخل کر دیا گیا۔” ابوہریرہ ~h سے روایت ہے۔
@@ -247,7 +247,7 @@ U: “اس کے بخل کے لیے یہی کافی ہے کہ کسی آدمی ک�
 E: “For the snake one blow of the whip is enough for you, whether you hit it or miss it.” From Abu Hurairah ~h.
 U: “سانپ کے لیے کوڑے کی ایک ضرب تمہیں کافی ہے، تم اسے لگا دو یا چوک جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
 #8643
-E: “Ten of this ummah have disbelieved in Allah the Mighty: the one who steals from the spoils, the sorcerer, the man without jealousy for his family (dayyuth), the one who enters a woman in her back passage, the drinker of wine, the one who withholds zakat, the one who found the means and died without making the hajj, the one who runs about in trials, the one who sells weapons to the people at war (with the Muslims), and the one who marries a close relative forbidden to him.” From al-Bara ~h.
+E: “Ten of this ummah have disbelieved in Allah the Mighty: the one who steals from the spoils, the sorcerer, the man without jealousy for his family (dayyuth), the one who enters a woman in her back passage, the drinker of wine, the one who withholds zakah, the one who found the means and died without making the hajj, the one who runs about in trials, the one who sells weapons to the people at war (with the Muslims), and the one who marries a close relative forbidden to him.” From al-Bara ~h.
 U: “اس امت کے دس (لوگوں) نے اللہ عظیم کے ساتھ کفر کیا: مال غنیمت میں خیانت کرنے والا، جادوگر، دیوث، عورت کے پچھلے مقام میں ہم بستری کرنے والا، شراب پینے والا، زکوٰۃ روکنے والا، وہ جس نے گنجائش پائی اور حج کیے بغیر مر گیا، فتنوں میں دوڑ دھوپ کرنے والا، (مسلمانوں سے) جنگ کرنے والوں کو ہتھیار بیچنے والا، اور وہ جس نے اپنی محرم سے نکاح کیا۔” براء ~h سے روایت ہے۔
 N: See the grading. Do not call a particular person a disbeliever because of this text, and it gives no one leave to harm anyone; ask a scholar.
 #8644
@@ -519,4 +519,4 @@ N: Compare al-Nisa 4:48 and 4:93, and for the one who repents al-Furqan 25:68-70
 #8721
 E: “Every owner of wealth has more right to his wealth; he does with it what he wishes.” From Ibn al-Munkadir, without naming a Companion (mursal).
 U: “ہر مال والا اپنے مال کا زیادہ حق دار ہے، وہ اس میں جو چاہے کرے۔” ابن منکدر سے مرسل روایت ہے۔
-N: It is no leave to spend on what is forbidden, nor to keep back zakat or the rights of others.
+N: It is no leave to spend on what is forbidden, nor to keep back zakah or the rights of others.
