@@ -1,5 +1,5 @@
 {
- "v": "20261231a",
+ "v": "20261231c",
  "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78 (onnx/model_quantized.onnx)",
  "dim": 384,
  "maxlen": 256,
@@ -47,12 +47,19 @@
   [
    "adab",
    1343
+  ],
+  [
+   "mundhiri",
+   5772
+  ],
+  [
+   "suyuti",
+   14563
   ]
  ],
  "langs": [
   "ar",
   "en",
   "ur"
- ],
- "sah": "sah.json, sah_*.bin: a\u1e63-\u1e62a\u1e25\u012b\u1e25ah, numbers, links and vectors only (scripts/make_hadith_sah.py)"
+ ]
 }

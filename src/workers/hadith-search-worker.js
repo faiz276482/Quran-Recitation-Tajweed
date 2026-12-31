@@ -181,10 +181,11 @@ function setIndex(m) {
   /* chain.bin: entries that only give another chain for the hadith before them (“bi-hādhā l-isnād mithlahu”) → that hadith */
   CHP = new Map(); CHK = new Map(); if (m.chain) { const p = new Int32Array(m.chain); for (let x = 0; x < p.length; x += 2) { CHP.set(p[x], p[x + 1]); if (!CHK.has(p[x + 1])) CHK.set(p[x + 1], []); CHK.get(p[x + 1]).push(p[x]); } }
   /* owner's rule for the main card of a group: al-Bukhārī 0, Muslim 1, Abū Dāwūd 2 and at-Tirmidhī 3 only when graded ṣaḥīḥ
-     (sahih.json: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ, built by make_hadith_emb.py), every other copy 9 */
+     (sahih.json: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ, built by make_hadith_emb.py), every other copy 9; the two
+     collections that only quote other books (at-Targhīb wa-t-Tarhīb, al-Jāmiʿ aṣ-Ṣaghīr) 10 */
   const sh = m.sahih || {}, ss = { abudawud: new Set(sh.abudawud || []), tirmidhi: new Set(sh.tirmidhi || []) };
   TIER = new Uint8Array(N).fill(9); for (let i = 0; i < N; i++) { const [b, n] = who[i];
-    TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : 9; }
+    TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : b === "mundhiri" || b === "suyuti" ? 10 : 9; }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
   AT = m.artxt ? m.artxt.split("\n") : null;   // Qurʾān index only: each āyah's Arabic skeleton (ar.txt), for exact / word-for-word matches
   KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT };
@@ -203,6 +204,9 @@ function arSkel(t) {
     .replace(/[^\u0621-\u064A\s]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
 }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
+/* a collection that only quotes other books (TIER 10) stands a little lower when its hadith is in no book with its own chain: its short
+   texts, many of them weak, would else come before the hadith that is meant (measured: review/smart-hadith-search.md) */
+const QUO_PEN = 0.03;
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
 function search(v, k, only, q, strict, books, kww = 0.1) {
   const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
@@ -212,8 +216,9 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
     s *= nr[i]; if (s > best[i]) best[i] = s;
   }
   const kw = KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
+  const quo = i => TIER && TIER[i] === 10; // a collection that only quotes other books
   const mean = new Float32Array(N); // the meaning part alone (for the 🎯 score's meaning side)
-  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i]; }
+  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i] - (quo(i) ? QUO_PEN : 0); }
   /* a chain-only entry has no matn of its own: it is never ranked by itself (it could only match through narrator names) and is
      listed under its hadith as “another chain” */
   const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
@@ -232,12 +237,15 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
   /* group repeats: the same hadith in other books / chains (same.bin: alike in meaning AND in the matn's wording, built by
      scripts/make_hadith_emb.py) goes under the best-ranked copy as "also in", so one hadith does not fill the first places;
      a copy joins only if it is paired with the copy shown; nothing is dropped */
+  /* collections come after the books with chains: they join a group (also through one of its other copies), never lead one that has an original */
   const groups = [], cand = idx.slice(0, Math.max(400, k * 6));
-  for (const i of cand) {
+  for (const i of [...cand.filter(i => !quo(i)), ...cand.filter(quo)]) {
     const s = SAME.get(i);
-    let g = s ? groups.find(G => s.has(G.h)) : null;
+    let g = s ? groups.find(G => s.has(G.h)) || (quo(i) && groups.find(G => G.also.some(j => !quo(j) && s.has(j)))) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
+  /* a group stands where its closest copy stands */
+  if (TIER) { const at = new Map(cand.map((i, x) => [i, x])), pl = G => Math.min(at.get(G.h), ...G.also.map(i => at.get(i))); groups.sort((a, b) => pl(a) - pl(b)); }
   /* “Bukhārī and Muslim first” (option, off by default): a group keeps its place (its closest copy), but its main card and the
      order of “also in” follow the books: al-Bukhārī, Muslim, then a ṣaḥīḥ Abū Dāwūd, then a ṣaḥīḥ at-Tirmidhī, then the rest;
      inside each, the closest wording first. Off: closest copy first, as before */

@@ -12,7 +12,7 @@ no text, and every result is the normal `hCard` with its chain, gradings and war
 |---|---|---|
 | Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB (~165 MB with the model runner), downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
 | Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
-| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261231b`, ~62 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
+| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261231c`, ~93 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
 | Roman Urdu | `ru*` functions in `src/js/search/roman-urdu.js` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |
 | UI | own page `#hadith-search` (`renderHadith` branch, `hssHTML` / `hssMount` / `hssRun` / `hssCard` / `hssMore`); library page shows one link row `hssLinkHTML` | shared full-screen card `#jov` with ■ Stop searching (`jovStopBtn`), 🧪 Experimental note `#hssExp`. |
 | Tests | `tests/regression/t106.py` (49 checks) | downloads the model; slow. |
@@ -203,6 +203,37 @@ words from the middle of another book's text) and 300 weak hadith of al-Jāmiʿ 
 
 So meaning alone is weak in English and Urdu, and the box says that its numbers can be wrong. The measurement leaves out the “same wording” way, which
 does not depend on the score. When a word of the search is in no hadith at all, only the “same wording” numbers are shown.
+
+## at-Targhīb wa-t-Tarhīb and al-Jāmiʿ aṣ-Ṣaghīr in the index (2026-12-31, index `20261231c`)
+
+5,772 + 14,563 hadith more: 57,552. Built with `--add adab,mundhiri,suyuti` (al-Adab again because 14 of its texts had changed); the ten hadith-api books keep
+their vectors byte for byte. First download about 83 MB (was 57), the list for “Ignore narrator names” 9 MB (was 7).
+
+Both books only quote other books, without chains, and hold many weak hadith. Put in as they are, they took first places: 849 instead of 933 of the 1,511
+English searches. What was done:
+
+- **Cut:** the Companion named before or after the words (`quoted()`) is left out of the meaning vectors and of the text length.
+- **Pairs:** a quotation that stands word for word in another entry, and is at least 40 % of what is said there, is the same hadith however short it is
+  (4,311 more pairs; 36 read, all right).
+- **Groups:** the books with chains make the groups; a quotation joins one, and never is its main card. A group stands where its closest copy stands.
+- **Handicap:** a quotation whose hadith is in none of the other books ranks 0.03 lower (`QUO_PEN`). 0.02 found 3 more of the 54 new searches in the first ten, but let
+  31 instead of 13 weak hadith come first in the 2,449 old ones.
+
+| Set | n | First | First 3 | First 10 |
+|---|---|---|---|---|
+| English, before | 1,511 | 933 | 1,234 | 1,408 |
+| English, after | 1,511 | 919 | 1,234 | 1,407 |
+| Roman Urdu, before | 105 | 62 | 85 | 101 |
+| Roman Urdu, after | 105 | 56 | 81 | 101 |
+| Half-remembered wording, before | 304 | 126 | 165 | 183 |
+| Half-remembered wording, after | 304 | 122 | 163 | 181 |
+| al-Adab, before | 298 | 75 | 120 | 164 |
+| al-Adab, after | 298 | 85 | 127 | 168 |
+| at-Targhīb, new searches | 27 | 8 | 17 | 19 |
+| al-Jāmiʿ aṣ-Ṣaghīr, new searches | 27 | 13 | 15 | 18 |
+
+The searches of the first rows were run on both versions with the same code (the RU row counts the 50 twice, as `sets.py` and `typo.py` both write them). Made-up sayings (165) with a first result of 50 % or more: 57 before, 67 after:
+more hadith, more near ones. The new searches (`review/hadith-search-set-collections.json`) were written by AI from the hadith text before any result was seen; a small set.
 
 ## Ideas tried and dropped
 

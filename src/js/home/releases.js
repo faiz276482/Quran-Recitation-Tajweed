@@ -7,7 +7,7 @@ const RELEASES=[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
   "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
-  "Search all books finds its hadith too, in Arabic, English and Urdu. The search index is new, so phones that use this search download it once more (about 57 MB).",
+  "Search all books finds the hadith of all three new books, in Arabic, English and Urdu. When the same hadith is also in al-Bukhārī, Muslim or another book with its own chains, that card comes first and the new book is listed under it. Look at the grade: many hadith in the new books are weak. The search index is new, so phones that use this search download it once more (about 83 MB).",
   "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
   "Second new book: at-Targhīb wa-t-Tarhīb by al-Mundhirī, over 5,700 hadith that encourage good and warn against evil. It also holds weak and fabricated reports, so look at the grade first: most hadith show al-Albānī's grade and his number, with a link to read his entry online. The rest say that they are not graded here.",
   "at-Targhīb wa-t-Tarhīb has a 🤖 English and Urdu translation, written by AI from the Arabic and read a second time by AI. No scholar has checked it yet.",
