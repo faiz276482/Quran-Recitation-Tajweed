@@ -4,7 +4,7 @@
 
 **All batches:** the Quran references in the notes were first written from memory. Checked by program: surah name, number and length agree everywhere. Whether the verse fits is checked with each batch.
 
-What the second reader must look at first, besides reading every entry against the Arabic. Strike a line through when it is settled.
+The second reading is complete. The points below were not settled by it: they need a source or the judgement of a scholar. Strike a line through when it is settled.
 
 **005–010, in general:** several notes state background (what scholars hold, what other books have, who a narrator really is, an occasion) written from general knowledge and not looked up.
 Check each against the app's data or an opened page, or cut it down to what the text itself shows. From 011 on such notes are not written.

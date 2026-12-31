@@ -1,4 +1,4 @@
-# al-Jāmiʿ aṣ-Ṣaghīr with its additions: AI translation (all 106 batches written; second reading: second-pass.md)
+# al-Jāmiʿ aṣ-Ṣaghīr with its additions: AI translation (all 106 batches written and read a second time beside the Arabic; points left for a scholar: second-pass.md)
 
 Batches `NNN.txt` of `#number`, `E:`, `U:`, `N:` lines (one line each, `N:` only when needed), written by AI from the Arabic in
 `static/data/hadith-lib/suyuti.json` only: never from al-Albānī's text, never from a published translation.
