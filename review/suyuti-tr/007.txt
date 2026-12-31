@@ -129,8 +129,8 @@ U: “جب تم میں سے کوئی وضو کرے تو اپنی ناک میں �
 E: “When one of you does wudu, let him not wash the bottom of his feet with his right hand.” From Abu Hurairah ~h; it is one of those for which al-Dailami left a blank.
 U: “جب تم میں سے کوئی وضو کرے تو اپنے پاؤں کا نچلا حصہ اپنے دائیں ہاتھ سے نہ دھوئے۔” ابوہریرہ ~h سے روایت ہے؛ اور یہ ان میں سے ہے جن کی جگہ دیلمی نے خالی چھوڑی۔
 #881
-E: “When one of you does wudu in his house and then comes to the mosque, he is in prayer until he returns; so let him not do like this,” and he interlaced his fingers. From Abu Hurairah ~h.
-U: “جب تم میں سے کوئی اپنے گھر میں وضو کرے پھر مسجد آئے تو وہ لوٹنے تک نماز میں ہے؛ پس وہ ایسا نہ کرے”، اور آپ نے اپنی انگلیاں ایک دوسرے میں ڈالیں۔ ابوہریرہ ~h سے روایت ہے۔
+E: “When one of you does wudu in his house and then comes to the mosque, he is in prayer until he returns; so let him not do like this,” and he ﷺ interlaced his fingers. From Abu Hurairah ~h.
+U: “جب تم میں سے کوئی اپنے گھر میں وضو کرے پھر مسجد آئے تو وہ لوٹنے تک نماز میں ہے؛ پس وہ ایسا نہ کرے”، اور آپ ﷺ نے اپنی انگلیاں ایک دوسرے میں ڈالیں۔ ابوہریرہ ~h سے روایت ہے۔
 #882
 E: “When one of you does wudu for the prayer, let him not interlace his fingers.” From Abu Hurairah ~h.
 U: “جب تم میں سے کوئی نماز کے لیے وضو کرے تو اپنی انگلیاں ایک دوسرے میں نہ ڈالے۔” ابوہریرہ ~h سے روایت ہے۔
@@ -426,7 +426,7 @@ E: “When a woman goes out to the mosque, let her wash off the perfume as she w
 U: “جب عورت مسجد کے لیے نکلے تو خوشبو سے اس طرح غسل کرے جس طرح جنابت سے غسل کرتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #971
 E: “When the soul of the believing servant comes out, two angels receive it and take it up.” And he mentioned the goodness of its scent. “And the people of heaven say, ‘A good soul has come from the direction of the earth. May Allah send prayers on you and on a body that you used to live in.’ It is taken to its Lord, then He says, ‘Take it to the end of the term.’ And the disbeliever, when his soul comes out,” and he mentioned its stench, “the people of heaven say, ‘A foul soul has come from the direction of the earth.’ And it is said, ‘Take it to the end of the term.’” From Abu Hurairah ~h.
-U: “جب مومن بندے کی روح نکلتی ہے تو دو فرشتے اس سے ملتے ہیں اور اسے اوپر لے جاتے ہیں۔” پھر آپ نے اس کی خوشبو کی عمدگی کا ذکر کیا۔ “اور آسمان والے کہتے ہیں: ایک پاکیزہ روح زمین کی طرف سے آئی ہے۔ اللہ تجھ پر اور اس جسم پر رحمت بھیجے جسے تو آباد رکھتی تھی۔ پھر اسے اس کے رب کی طرف لے جایا جاتا ہے، پھر وہ فرماتا ہے: اسے آخری مدت تک کے لیے لے جاؤ۔ اور کافر کی روح جب نکلتی ہے”، پھر آپ نے اس کی بدبو کا ذکر کیا، “تو آسمان والے کہتے ہیں: ایک ناپاک روح زمین کی طرف سے آئی ہے۔ اور کہا جاتا ہے: اسے آخری مدت تک کے لیے لے جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
+U: “جب مومن بندے کی روح نکلتی ہے تو دو فرشتے اس سے ملتے ہیں اور اسے اوپر لے جاتے ہیں۔” پھر آپ ﷺ نے اس کی خوشبو کی عمدگی کا ذکر کیا۔ “اور آسمان والے کہتے ہیں: ایک پاکیزہ روح زمین کی طرف سے آئی ہے۔ اللہ تجھ پر اور اس جسم پر رحمت بھیجے جسے تو آباد رکھتی تھی۔ پھر اسے اس کے رب کی طرف لے جایا جاتا ہے، پھر وہ فرماتا ہے: اسے آخری مدت تک کے لیے لے جاؤ۔ اور کافر کی روح جب نکلتی ہے”، پھر آپ ﷺ نے اس کی بدبو کا ذکر کیا، “تو آسمان والے کہتے ہیں: ایک ناپاک روح زمین کی طرف سے آئی ہے۔ اور کہا جاتا ہے: اسے آخری مدت تک کے لیے لے جاؤ۔” ابوہریرہ ~h سے روایت ہے۔
 N: “The end of the term” is explained as the time until the Resurrection.
 #972
 E: “When you go out of your houses at night, close their doors.” From Wahshi ~h.

@@ -1,6 +1,6 @@
 #8180
-E: “The disgrace of this world is lighter than the disgrace of the Hereafter.” From al-Fadl ~h.
-U: “دنیا کی رسوائی آخرت کی رسوائی سے ہلکی ہے۔” فضل ~h سے روایت ہے۔
+E: “The disgrace of this world is lighter than the disgrace of the Hereafter.” From al-Fadl ~t.
+U: “دنیا کی رسوائی آخرت کی رسوائی سے ہلکی ہے۔” فضل ~t سے روایت ہے۔
 #8181
 E: “Your (Eid) al-Fitr is the day you end the fast, your (Eid) al-Adha is the day you make the sacrifice, and Arafah is the day you stand at Arafah.” From Ata, without naming a Companion (mursal).
 U: “تمہاری (عید) الفطر وہ دن ہے جب تم روزہ ختم کرو، تمہاری (عید) الاضحیٰ وہ دن ہے جب تم قربانی کرو، اور عرفہ وہ دن ہے جب تم عرفہ میں ٹھہرو۔” عطاء سے مرسل روایت ہے۔
@@ -435,7 +435,7 @@ U: “اپنے مال کی حفاظت میں لڑو یہاں تک کہ اپنا 
 N: It is about defending oneself against a robber. Ask a scholar before acting on it, and keep to the law.
 #8300
 E: “The one who kills Ammar and the one who strips him are in the Fire.” From Amr ibn al-As ~h and from his son ~h.
-U: “عمار کا قاتل اور اس کا سامان چھیننے والا آگ میں ہیں۔” عمرو بن عاص ~h سے اور ان کے بیٹے ~h سے روایت ہے۔
+U: “عمار کا قاتل اور ان کا سامان چھیننے والا آگ میں ہیں۔” عمرو بن عاص ~h سے اور ان کے بیٹے ~h سے روایت ہے۔
 N: The text names no one but Ammar. Do not apply it to a particular person or group; ask a scholar.
 #8301
 E: “Fight them until they bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah. When they do that, they have protected their blood and their wealth from you, except by its right, and their reckoning is with Allah.” From Abu Hurairah ~h.
@@ -515,7 +515,7 @@ E: “Allah Most High said, ‘I have prepared for My righteous servants what no
 U: “اللہ تعالیٰ نے فرمایا: میں نے اپنے نیک بندوں کے لیے وہ کچھ تیار کیا ہے جو نہ کسی آنکھ نے دیکھا، نہ کسی کان نے سنا، اور نہ کسی انسان کے دل میں اس کا خیال آیا۔” ابوہریرہ ~h سے روایت ہے۔
 #8323
 E: “Allah Most High said, ‘I have made five prayers an obligation on your ummah, and I have made a covenant with Myself that whoever keeps them at their times, I shall admit him to Paradise; and whoever does not keep them has no covenant with Me.’” From Abu Qatadah ~h.
-U: “اللہ تعالیٰ نے فرمایا: میں نے آپ کی امت پر پانچ نمازیں فرض کیں، اور میں نے اپنے پاس ایک عہد کیا کہ جو ان کے وقتوں پر ان کی حفاظت کرے گا میں اسے جنت میں داخل کروں گا؛ اور جو ان کی حفاظت نہیں کرے گا اس کے لیے میرے پاس کوئی عہد نہیں۔” ابو قتادہ ~h سے روایت ہے۔
+U: “اللہ تعالیٰ نے فرمایا: میں نے تمہاری امت پر پانچ نمازیں فرض کیں، اور میں نے اپنے پاس ایک عہد کیا کہ جو ان کے وقتوں پر ان کی حفاظت کرے گا میں اسے جنت میں داخل کروں گا؛ اور جو ان کی حفاظت نہیں کرے گا اس کے لیے میرے پاس کوئی عہد نہیں۔” ابو قتادہ ~h سے روایت ہے۔
 #8324
 E: “Allah Most High said, ‘Fasting is a shield with which the servant shields himself from the Fire. It is for Me, and I reward it.’” From Jabir ~h.
 U: “اللہ تعالیٰ نے فرمایا: روزہ ایک ڈھال ہے جس سے بندہ آگ سے بچاؤ کرتا ہے۔ وہ میرے لیے ہے اور میں ہی اس کا بدلہ دوں گا۔” جابر ~h سے روایت ہے۔

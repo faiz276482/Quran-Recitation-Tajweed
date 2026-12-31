@@ -149,11 +149,11 @@ U: “اپنی نمازوں میں سے کچھ اپنے گھروں میں پڑھ
 E: “Give lashes for a little wine and for much, for the first of it is forbidden and the last of it is forbidden.” From Aishah ~e.
 U: “شراب تھوڑی ہو یا زیادہ اس پر کوڑے مارو، کیونکہ اس کا پہلا بھی حرام ہے اور اس کا آخری بھی حرام ہے۔” عائشہ ~e سے روایت ہے۔
 #303
-E: “Sit down; you have caused harm and come late.” He said it to the one who stepped over (people) on Friday. From Abdullah ibn Busr ~h and from Jabir ~h.
-U: “بیٹھ جاؤ، تم نے تکلیف دی اور دیر سے آئے۔” یہ آپ نے اس سے فرمایا جو جمعہ کے دن (لوگوں کو) پھلانگ رہا تھا۔ عبداللہ بن بسر ~h سے اور جابر ~h سے روایت ہے۔
+E: “Sit down; you have caused harm and come late.” He ﷺ said it to the one who stepped over (people) on Friday. From Abdullah ibn Busr ~h and from Jabir ~h.
+U: “بیٹھ جاؤ، تم نے تکلیف دی اور دیر سے آئے۔” یہ آپ ﷺ نے اس سے فرمایا جو جمعہ کے دن (لوگوں کو) پھلانگ رہا تھا۔ عبداللہ بن بسر ~h سے اور جابر ~h سے روایت ہے۔
 #304
-E: “Sit up, O Abu Turab.” He said it to Ali ~h. From Sahl ibn Sad ~h.
-U: “بیٹھ جاؤ، اے ابو تراب!” یہ آپ نے علی ~h سے فرمایا۔ سہل بن سعد ~h سے روایت ہے۔
+E: “Sit up, O Abu Turab.” He ﷺ said it to Ali ~h. From Sahl ibn Sad ~h.
+U: “بیٹھ جاؤ، اے ابو تراب!” یہ آپ ﷺ نے علی ~h سے فرمایا۔ سہل بن سعد ~h سے روایت ہے۔
 N: Abu Turab means “father of dust”: he had been lying on the ground and dust was on him.
 #305
 E: “Sit down, O maternal uncle, for the maternal uncle is a father.” From Aishah ~e.

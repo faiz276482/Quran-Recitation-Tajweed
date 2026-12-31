@@ -302,8 +302,8 @@ U: “اگر ایک آدمی کی گود میں درہم ہوں جنہیں وہ 
 E: “If a man were dragged on his face from the day he was born until the day he died of old age, for the good pleasure of Allah Most High, he would think it little on the Day of Resurrection.” From Utbah ibn Abd ~h.
 U: “اگر کوئی آدمی اپنی پیدائش کے دن سے بوڑھا ہو کر مرنے کے دن تک اللہ تعالیٰ کی رضا میں اپنے چہرے کے بل گھسیٹا جائے تو قیامت کے دن وہ اسے حقیر جانے گا۔” عتبہ بن عبد ~h سے روایت ہے۔
 #9997
-E: “If a piece of lead like this,” and he pointed to the skull, “were sent from the sky to the earth, which is a journey of five hundred years, it would reach the earth before the night. And if it were sent from the head of the chain, it would travel forty autumns, night and day, before it reached its root,” or “its bottom.” From Ibn Amr ~t.
-U: “اگر سیسے کا ایک ٹکڑا اس جیسا”، اور آپ نے کھوپڑی کی طرف اشارہ کیا، “آسمان سے زمین کی طرف چھوڑا جائے، اور یہ پانچ سو سال کی مسافت ہے، تو وہ رات سے پہلے زمین پر پہنچ جائے۔ اور اگر وہ زنجیر کے سرے سے چھوڑا جائے تو چالیس خزاں (سال) رات دن چلتا رہے اس سے پہلے کہ اس کی جڑ”، یا “اس کی تہہ تک پہنچے۔” ابن عمرو ~t سے روایت ہے۔
+E: “If a piece of lead like this,” and he ﷺ pointed to the skull, “were sent from the sky to the earth, which is a journey of five hundred years, it would reach the earth before the night. And if it were sent from the head of the chain, it would travel forty autumns, night and day, before it reached its root,” or “its bottom.” From Ibn Amr ~t.
+U: “اگر سیسے کا ایک ٹکڑا اس جیسا”، اور آپ ﷺ نے کھوپڑی کی طرف اشارہ کیا، “آسمان سے زمین کی طرف چھوڑا جائے، اور یہ پانچ سو سال کی مسافت ہے، تو وہ رات سے پہلے زمین پر پہنچ جائے۔ اور اگر وہ زنجیر کے سرے سے چھوڑا جائے تو چالیس خزاں (سال) رات دن چلتا رہے اس سے پہلے کہ اس کی جڑ”، یا “اس کی تہہ تک پہنچے۔” ابن عمرو ~t سے روایت ہے۔
 N: The chain seems to be the one of the Fire, named in the Quran, 69:32. “Or” is the doubt of a narrator.
 #9998
 E: “If one of the sparks of Jahannam were in the east, whoever is in the west would feel its heat.” From Anas ~h.
