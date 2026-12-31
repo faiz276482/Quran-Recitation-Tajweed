@@ -15,7 +15,7 @@ U: “اے ابوہریرہ! میں تمہیں چار خصلتوں کی وصیت
 N: “Do not blame” is as printed (talum); talhu, “do not be distracted”, which looks much like it, may be meant.
 #4635
 E: “I enjoin upon you (good treatment of) my Companions, then those who follow them. Then lying will spread, until a man swears without being asked to swear and the witness bears witness without being asked to bear witness. No man is alone with a woman but Shaytan is the third of them. Keep to the community and beware of splitting; for Shaytan is with the one alone, and he is farther from two. Whoever wants the midst of Paradise, let him hold to the community. Whoever is pleased by his good deed and grieved by his bad deed, that is the believer.” From Umar ~h.
-U: “میں تمہیں اپنے صحابہ کے بارے میں وصیت کرتا ہوں، پھر جو ان کے بعد ہیں۔ پھر جھوٹ پھیل جائے گا یہاں تک کہ آدمی قسم کھائے گا حالانکہ اس سے قسم نہیں مانگی جائے گی، اور گواہ گواہی دے گا حالانکہ اس سے گواہی نہیں مانگی جائے گی۔ سنو! کوئی مرد کسی عورت کے ساتھ ہرگز تنہا نہ ہو، مگر ان دونوں کا تیسرا شیطان ہوتا ہے۔ جماعت کو لازم پکڑو اور تفرقے سے بچو؛ کیونکہ شیطان اکیلے کے ساتھ ہے، اور وہ دو سے زیادہ دور ہے۔ جو جنت کا درمیان چاہے وہ جماعت کو لازم پکڑے۔ جسے اس کی نیکی خوش کرے اور اس کی برائی غمگین کرے، وہی مومن ہے۔” عمر ~h سے روایت ہے۔
+U: “میں تمہیں اپنے صحابہ کے بارے میں وصیت کرتا ہوں، پھر جو ان کے بعد ہیں۔ پھر جھوٹ پھیل جائے گا یہاں تک کہ آدمی قسم کھائے گا حالانکہ اس سے قسم نہیں مانگی جائے گی، اور گواہ گواہی دے گا حالانکہ اس سے گواہی نہیں مانگی جائے گی۔ سنو! کوئی مرد کسی عورت کے ساتھ تنہا نہیں ہوتا مگر ان دونوں کا تیسرا شیطان ہوتا ہے۔ جماعت کو لازم پکڑو اور تفرقے سے بچو؛ کیونکہ شیطان اکیلے کے ساتھ ہے، اور وہ دو سے زیادہ دور ہے۔ جو جنت کا درمیان چاہے وہ جماعت کو لازم پکڑے۔ جسے اس کی نیکی خوش کرے اور اس کی برائی غمگین کرے، وہی مومن ہے۔” عمر ~h سے روایت ہے۔
 #4636
 E: “I enjoin upon you (good treatment of) the Ansar, for they are my stomach and my bag. They have done what was upon them, and what is due to them remains. So accept from the one of them who does good, and pardon the one of them who does wrong.” From Anas ~h.
 U: “میں تمہیں انصار کے بارے میں وصیت کرتا ہوں، کیونکہ وہ میری اوجھڑی اور میری تھیلی ہیں۔ جو ان پر تھا وہ ادا کر چکے، اور جو ان کا ہے وہ باقی ہے۔ پس ان میں سے نیکی کرنے والے سے قبول کرو، اور ان میں سے برائی کرنے والے سے درگزر کرو۔” انس ~h سے روایت ہے۔
@@ -97,7 +97,7 @@ E: “The beginning of the time is the good pleasure of Allah, the middle of the
 U: “وقت کا اول اللہ کی رضامندی ہے، وقت کا درمیان اللہ کی رحمت ہے، اور وقت کا آخر اللہ کی معافی ہے۔” ابو محذورہ ~h سے روایت ہے۔
 N: The time of the prayer seems to be meant.
 #4659
-E: “The first spot placed on the earth was the place of the House; then the earth was spread out from it. And the first mountain that Allah Most High placed on the face of the earth was Abu Qubais; then the mountains were spread out from it.” From Ibn Abbas ~t.
+E: “The first spot placed on the earth was the place of the House; then the earth was spread out from it. And the first mountain that Allah Most High placed on the earth was Abu Qubais; then the mountains were spread out from it.” From Ibn Abbas ~t.
 U: “زمین میں سب سے پہلا ٹکڑا جو رکھا گیا بیت (اللہ) کی جگہ ہے، پھر اس سے زمین پھیلائی گئی۔ اور سب سے پہلا پہاڑ جو اللہ تعالیٰ نے زمین پر رکھا ابو قبیس ہے، پھر اس سے پہاڑ پھیلائے گئے۔” ابن عباس ~t سے روایت ہے۔
 N: The House is the Kabah; Abu Qubais is a mountain in Makkah.
 #4660
@@ -146,8 +146,8 @@ E: “The first thing that my Lord forbade me, after the worship of idols, was d
 U: “بتوں کی عبادت کے بعد سب سے پہلی چیز جس سے میرے رب نے مجھے منع کیا شراب پینا اور آدمیوں سے جھگڑنا ہے۔” ابو درداء ~h سے اور معاذ ~h سے روایت ہے۔
 N: To be forbidden a thing does not mean having done it. See the grading.
 #4674
-E: “The first of their deeds for which people will be called to account on the Day of Resurrection is the prayer. Our Lord, Mighty and Majestic, will say to His angels, while He knows best: ‘Look at My servant’s prayer: has he completed it or left it lacking?’ If it is complete, it will be written for him complete. If he has left something of it lacking, He will say, ‘Look: does My servant have any voluntary prayer?’ If he has some voluntary prayer, He will say, ‘Complete My servant’s obligatory prayer from his voluntary prayer.’ Then the deeds will be taken in that way.” From Abu Hurairah ~h.
-U: “قیامت کے دن لوگوں سے ان کے اعمال میں سے سب سے پہلے جس کا حساب لیا جائے گا نماز ہے۔ ہمارا رب عز و جل اپنے فرشتوں سے فرمائے گا، حالانکہ وہ زیادہ جانتا ہے: میرے بندے کی نماز دیکھو، اس نے اسے پورا کیا یا اس میں کمی کی؟ پھر اگر وہ پوری ہوئی تو اس کے لیے پوری لکھی جائے گی۔ اور اگر اس نے اس میں سے کچھ کم کیا ہو گا تو فرمائے گا: دیکھو، کیا میرے بندے کی کوئی نفل (نماز) ہے؟ اگر اس کی کوئی نفل ہوئی تو فرمائے گا: میرے بندے کا فرض اس کی نفل سے پورا کر دو۔ پھر اعمال اسی طرح لیے جائیں گے۔” ابوہریرہ ~h سے روایت ہے۔
+E: “The first of their deeds for which people will be called to account on the Day of Resurrection is the prayer. Our Lord, Mighty and Majestic, will say to His angels, while He knows best: ‘Look at My servant’s prayer: has he completed it or left it lacking?’ If it is complete, it will be written for him complete. If he has left something of it lacking, He will say, ‘Look: does My servant have any voluntary prayer?’ If he has some voluntary prayer, He will say, ‘Complete for My servant his obligatory prayer (from it).’ Then the deeds will be taken in that way.” From Abu Hurairah ~h.
+U: “قیامت کے دن لوگوں سے ان کے اعمال میں سے سب سے پہلے جس کا حساب لیا جائے گا نماز ہے۔ ہمارا رب عز و جل اپنے فرشتوں سے فرمائے گا، حالانکہ وہ زیادہ جانتا ہے: میرے بندے کی نماز دیکھو، اس نے اسے پورا کیا یا اس میں کمی کی؟ پھر اگر وہ پوری ہوئی تو اس کے لیے پوری لکھی جائے گی۔ اور اگر اس نے اس میں سے کچھ کم کیا ہو گا تو فرمائے گا: دیکھو، کیا میرے بندے کی کوئی نفل (نماز) ہے؟ اگر اس کی کوئی نفل ہوئی تو فرمائے گا: میرے بندے کے لیے اس کا فرض (اس سے) پورا کر دو۔ پھر اعمال اسی طرح لیے جائیں گے۔” ابوہریرہ ~h سے روایت ہے۔
 #4675
 E: “The first thing for which the servant will be called to account is the prayer, and the first thing to be judged between people is about blood.” From Ibn Masud ~h.
 U: “سب سے پہلی چیز جس کا بندے سے حساب لیا جائے گا نماز ہے، اور سب سے پہلی چیز جس کا لوگوں کے درمیان فیصلہ کیا جائے گا خون کے بارے میں ہے۔” ابن مسعود ~h سے روایت ہے۔
@@ -233,7 +233,7 @@ E: “The first of the creatures to be clothed will be Ibrahim, peace be upon hi
 U: “مخلوق میں سب سے پہلے جنہیں لباس پہنایا جائے گا ابراہیم علیہ السلام ہیں۔” عائشہ ~e سے روایت ہے۔
 #4700
 E: “The first of my family to join me will be you, O Fatimah, and the first of my wives to join me will be Zainab; and she is the one of you with the longest hand.” From Wathilah ~h.
-U: “میرے گھر والوں میں سے سب سے پہلے جو مجھ سے ملے گی وہ تم ہو، اے فاطمہ! اور میری بیویوں میں سے سب سے پہلے جو مجھ سے ملے گی زینب ہے؛ اور وہ تم میں سب سے لمبی ہتھیلی والی ہے۔” واثلہ ~h سے روایت ہے۔
+U: “میرے گھر والوں میں سے سب سے پہلے جو مجھ سے ملیں گی وہ تم ہو، اے فاطمہ! اور میری بیویوں میں سے سب سے پہلے جو مجھ سے ملیں گی زینب ہیں؛ اور وہ تم میں سب سے لمبی ہتھیلی والی ہیں۔” واثلہ ~h سے روایت ہے۔
 N: “To join me” means to die after him. A “long hand” is also a way of saying that someone gives much.
 #4701
 E: “The first prophet who was sent was Nuh, peace be upon him.” From Anas ~h.
@@ -315,7 +315,7 @@ U: “سب سے ہلکا سود ایسا ہے جیسے کوئی اپنی ماں 
 N: “Marries” here means lying with her. The harsh likeness is to show how bad riba is.
 #4724
 E: “The one of the people of the Fire with the lightest punishment is Abu Talib; he wears two sandals of fire from which his brain boils.” From Ibn Abbas ~t.
-U: “آگ والوں میں سب سے ہلکے عذاب والا ابو طالب ہے؛ وہ آگ کے دو جوتے پہنے ہوئے ہے جن سے اس کا دماغ کھولتا ہے۔” ابن عباس ~t سے روایت ہے۔
+U: “آگ والوں میں سب سے ہلکے عذاب والا ابو طالب ہیں؛ وہ آگ کے دو جوتے پہنے ہوئے ہیں جن سے ان کا دماغ کھولتا ہے۔” ابن عباس ~t سے روایت ہے۔
 #4725
 E: “The one of the people of the Fire with the lightest punishment on the Day of Resurrection will be a man in the hollows of whose feet two live coals are put, from which his brain boils.” From Ibn Abbas ~t.
 U: “قیامت کے دن آگ والوں میں سب سے ہلکے عذاب والا وہ آدمی ہو گا جس کے دونوں تلووں کے گڑھوں میں دو انگارے رکھے جائیں گے جن سے اس کا دماغ کھولے گا۔” ابن عباس ~t سے روایت ہے۔
