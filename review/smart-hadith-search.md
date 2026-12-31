@@ -245,6 +245,11 @@ Of the 34 searches that lost the first place between the first and the last row,
 The searches of the first rows were run on both versions with the same code (the RU row counts the 50 twice, as `sets.py` and `typo.py` both write them). Made-up sayings (165) with a first result of 50 % or more: 57 before, 68 after:
 more hadith, more near ones. The new searches (`review/hadith-search-set-collections.json`) were written by AI from the hadith text before any result was seen; a small set.
 
+**100 more searches** (same day, random hadith of the two books, written before any result was seen; the set file now holds 154): first 46, first 3 65, first 10 76.
+Meant hadith graded ṣaḥīḥ or ḥasan: 56 of 65 in the first 10; weak or ungraded: 20 of 35. 5 of the 24 misses show the same saying under another number in the first 3.
+With the book chosen under “Search in”: 83 % in the first 10. Checked on 576 lists of results: no quotation leads a group that has an original, no hadith
+stands twice in a list, “Bukhārī and Muslim first” is kept. Weakest: vague searches in which no telling word of the hadith is used.
+
 ## Ideas tried and dropped
 
 - Grouping repeats by meaning only — about half the pairs were different hadith; now meaning AND wording.

@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.goto("http://localhost:8099/#home"); pg.wait_for_timeout(1500); pg.evaluate("localStorage.removeItem('hadith-tr')")
     dor=lambda c:c.locator("a[href^='https://dorar.net/hadith/search']").count()
     c=card(pg,"nasai","36")
-    ok(c.locator(".hdwarn").count()==1,"nasai 36 visible warning"); ok("Check the grade" in c.inner_text(),"nasai 36 grade links"); ok(dor(c)>=1,"nasai 36 Dorar link")
+    ok(c.locator(".hdwarn",has_text="Check this grade").count()==1,"nasai 36 visible warning"); ok("Check the grade" in c.inner_text(),"nasai 36 grade links"); ok(dor(c)>=1,"nasai 36 Dorar link")
     print("  ",c.locator(".hdwarn").first.inner_text()[:100])
     c=card(pg,"nasai","37")
     ok(c.locator(".hdwarn").count()==0,"nasai 37 no visible warning"); ok(c.locator("details.hdgrd a[href*='dorar.net']").count()==1,"nasai 37 links in All gradings")

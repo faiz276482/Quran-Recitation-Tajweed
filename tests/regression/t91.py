@@ -14,14 +14,15 @@ with sync_playwright() as p:
     pg.reload();pg.wait_for_timeout(3500)
     pg.wait_for_timeout(500)
     def show(tag):
-        print(tag,'|',pg.evaluate("document.getElementById('offS').textContent"),'| badge hidden:',pg.evaluate("document.getElementById('offBg').classList.contains('hide')"),'| card offnew:',pg.evaluate("document.getElementById('offl').classList.contains('offnew')"),'| RS hidden:',pg.evaluate("document.getElementById('offRS').classList.contains('hide')"))
+        print(tag,'|',pg.evaluate("document.getElementById('offS').textContent").replace(' — resynced ✓',''),'| badge hidden:',pg.evaluate("document.getElementById('offBg').classList.contains('hide')"),'| card offnew:',pg.evaluate("document.getElementById('offl').classList.contains('offnew')"),'| RS hidden:',pg.evaluate("document.getElementById('offRS').classList.contains('hide')"))
     show('A all saved, no rev')
     pg.screenshot(path=os.path.join(tempfile.gettempdir(),'t91a.png'),clip={'x':0,'y':0,'width':390,'height':844})
     # count network requests on resync, cancel after a few
     reqs=[]
     pg.on('request',lambda r:reqs.append((r.url[:90],)) if ('hadith' in r.url or '/data/' in r.url) else None)
     pg.evaluate("document.getElementById('offl').open=document.getElementById('offD').open=true")
-    pg.click('#offRS');pg.wait_for_function("/resynced|could not|stopped/.test(document.getElementById('offS').textContent)",timeout=280000)
+    pg.click('#offRS');print('C ends with:',pg.wait_for_function("(document.getElementById('offS').textContent.match(/resynced|could not|stopped/)||[''])[0]",timeout=280000).json_value())
+    pg.wait_for_function("/all 114 surahs/.test(document.getElementById('offl').textContent)",timeout=120000)   # the Quran is saved beside it: either may finish first
     pg.wait_for_timeout(1500)
     show('C after full resync');print('stored:',pg.evaluate("localStorage.getItem('hadith-off')"))
     pg.screenshot(path=os.path.join(tempfile.gettempdir(),'t91c.png'))
