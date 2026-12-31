@@ -162,7 +162,7 @@ U: “آدمی کی بزرگی اس کا دین ہے، اس کی مروت اس �
 #8617
 E: “The earnings of slave women are forbidden.” From Anas ~h.
 U: “لونڈیوں کی کمائی حرام ہے۔” انس ~h سے روایت ہے۔
-N: What they earn by unlawful intercourse seems to be meant; compare an-Nur 24:33.
+N: What they earn by unlawful intercourse seems to be meant; compare al-Nur 24:33.
 #8618
 E: “Breaking the bone of the dead is like breaking the bone of the living in sin.” From Umm Salamah ~e.
 U: “مردے کی ہڈی توڑنا گناہ میں زندہ کی ہڈی توڑنے کی طرح ہے۔” ام سلمہ ~e سے روایت ہے۔
@@ -325,7 +325,7 @@ N: This is not medical advice about diseases that spread.
 #8664
 E: “Eat of the wealth of your orphan without being wasteful, without squandering, without gathering wealth from it, and without protecting your wealth by his.” From Ibn Amr ~t.
 U: “اپنے یتیم کے مال میں سے کھاؤ، نہ فضول خرچی کرتے ہوئے، نہ اڑاتے ہوئے، نہ (اس سے) مال جمع کرتے ہوئے، اور نہ اس کے مال سے اپنا مال بچاتے ہوئے۔” ابن عمرو ~t سے روایت ہے۔
-N: A poor guardian seems to be meant: see an-Nisa 4:6, which says who may eat of it.
+N: A poor guardian seems to be meant: see al-Nisa 4:6, which says who may eat of it.
 #8665
 E: “Eat unripe dates with dried dates, eat the old with the new; for when Shaytan sees it he becomes angry and says, ‘The son of Adam has lived until he has eaten the old with the new!’” From Aishah ~e.
 U: “کچی کھجور کو خشک کھجور کے ساتھ کھاؤ، پرانی کو نئی کے ساتھ کھاؤ؛ کیونکہ شیطان جب اسے دیکھتا ہے تو غصے ہوتا ہے اور کہتا ہے: ابن آدم زندہ رہا یہاں تک کہ اس نے پرانی کو نئی کے ساتھ کھا لیا!” عائشہ ~e سے روایت ہے۔
@@ -348,7 +348,7 @@ U: “زیتون کا تیل کھاؤ اور اسے لگاؤ، کیونکہ وہ
 #8670
 E: “Eat olive oil and rub yourselves with it, for it is from a blessed tree.” From Umar ~h and from Abu Usaid.
 U: “زیتون کا تیل کھاؤ اور اسے لگاؤ، کیونکہ وہ ایک برکت والے درخت سے ہے۔” عمر ~h سے اور ابو اسید سے روایت ہے۔
-N: For the blessed tree see an-Nur 24:35.
+N: For the blessed tree see al-Nur 24:35.
 #8671
 E: “Eat quince on an empty stomach, for it takes away the heat of the chest.” From Anas ~h.
 U: “نہار منہ بہی کھاؤ، کیونکہ وہ سینے کی جلن لے جاتا ہے۔” انس ~h سے روایت ہے۔
@@ -515,7 +515,7 @@ U: “ہر دعا پردے میں ہے یہاں تک کہ نبی ﷺ پر درو
 #8720
 E: “Every sin, it may be that Allah forgives it, except one who dies associating others with Allah or who kills a believer on purpose.” From Abu al-Darda ~h and from Muawiyah ~h.
 U: “ہر گناہ، امید ہے کہ اللہ اسے بخش دے، سوائے اس کے جو شرک کرتے ہوئے مرا یا جس نے جان بوجھ کر کسی مومن کو قتل کیا۔” ابو درداء ~h سے اور معاویہ ~h سے روایت ہے۔
-N: Compare an-Nisa 4:48 and 4:93, and for the one who repents al-Furqan 25:68-70; ask a scholar about its meaning.
+N: Compare al-Nisa 4:48 and 4:93, and for the one who repents al-Furqan 25:68-70; ask a scholar about its meaning.
 #8721
 E: “Every owner of wealth has more right to his wealth; he does with it what he wishes.” From Ibn al-Munkadir, without naming a Companion (mursal).
 U: “ہر مال والا اپنے مال کا زیادہ حق دار ہے، وہ اس میں جو چاہے کرے۔” ابن منکدر سے مرسل روایت ہے۔

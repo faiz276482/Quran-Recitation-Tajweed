@@ -435,7 +435,7 @@ U: “جنت والوں کی عورتوں کی سردار چار ہیں: مری�
 #6986
 E: “Those who travel (al-saihun) are those who fast.” From Abu Hurairah ~h.
 U: “سائحون (سیاحت کرنے والے) روزہ رکھنے والے ہی ہیں۔” ابوہریرہ ~h سے روایت ہے۔
-N: Al-saihun is a word of the Quran, in the praise of the believers (at-Tawbah 9:112).
+N: Al-saihun is a word of the Quran, in the praise of the believers (al-Tawbah 9:112).
 #6987
 E: “(The harm done by) the grazing animal is without compensation, the mine is without compensation, and on buried treasure (rikaz) a fifth is due.” From Jabir ~h.
 U: “چرنے والے جانور (سے پہنچا ہوا نقصان) رائیگاں ہے، کان (سے پہنچا ہوا نقصان) رائیگاں ہے، اور رکاز (دفن شدہ خزانے) میں پانچواں حصہ ہے۔” جابر ~h سے روایت ہے۔

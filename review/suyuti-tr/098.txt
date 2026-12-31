@@ -204,7 +204,7 @@ U: “قیامت قائم نہیں ہو گی یہاں تک کہ ستر جھوٹ�
 #13606
 E: “The Hour will not come until the Corner and the Quran are raised up.” From Ibn Umar ~t.
 U: “قیامت قائم نہیں ہو گی یہاں تک کہ رکن اور قرآن اٹھا لیے جائیں گے۔” ابن عمر ~t سے روایت ہے۔
-N: The Corner seems to be the corner of the Kaabah with the Black Stone.
+N: The Corner seems to be the corner of the Kabah with the Black Stone.
 #13607
 E: “The Hour will not come until the Muslims fight the Turks, a people whose faces are like shields covered with layers of leather, who wear hair and walk in hair.” From Abu Hurairah ~h.
 U: “قیامت قائم نہیں ہو گی یہاں تک کہ مسلمان ترکوں سے لڑیں گے، ایسی قوم جن کے چہرے تہہ در تہہ چمڑا چڑھی ڈھالوں جیسے ہوں گے، وہ بال پہنیں گے اور بالوں (کے جوتوں) میں چلیں گے۔” ابوہریرہ ~h سے روایت ہے۔
@@ -395,7 +395,7 @@ U: “سفید بال نہ اکھیڑو۔ کوئی مسلمان ایسا نہی�
 #13662
 E: “The armies will not stop raiding this House until an army of them is swallowed by the earth.” From Abu Hurairah ~h.
 U: “لشکر اس گھر پر چڑھائی سے باز نہیں آئیں گے یہاں تک کہ ان میں سے ایک لشکر زمین میں دھنسا دیا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
-N: The House is the Kaabah.
+N: The House is the Kabah.
 #13663
 E: “The people will not stop raiding this House until an army raids it; and when they are at al-Baida, or at a bare stretch of the earth, the first of them and the last of them are swallowed up, and the middle of them is not saved.” It was said, “And if there is among them one who is unwilling?” He said, “Allah will raise them according to what is in their souls.” From Safiyyah ~e.
 U: “لوگ اس گھر پر چڑھائی سے باز نہیں آئیں گے یہاں تک کہ ایک لشکر چڑھائی کرے گا؛ جب وہ بیداء میں، یا زمین کے ایک چٹیل میدان میں ہوں گے، تو ان کے پہلے اور ان کے آخری دھنسا دیے جائیں گے، اور ان کے درمیان والے بھی نہیں بچیں گے۔” کہا گیا: “اگر ان میں کوئی ایسا ہو جو ناخوش ہو؟” فرمایا: “اللہ انہیں اس پر اٹھائے گا جو ان کے دلوں میں ہے۔” صفیہ ~e سے روایت ہے۔

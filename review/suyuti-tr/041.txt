@@ -142,7 +142,7 @@ U: “روزہ دار مہمان کا تحفہ یہ ہے کہ اس کی داڑھ
 #5312
 E: “The gift to the believer is death.” From Ibn Amr ~t.
 U: “مومن کا تحفہ موت ہے۔” ابن عمرو ~t سے روایت ہے۔
-N: It gives no leave to wish for death or to bring it about; the Quran says “do not kill yourselves” (an-Nisa 4:29).
+N: It gives no leave to wish for death or to bring it about; the Quran says “do not kill yourselves” (al-Nisa 4:29).
 #5313
 E: “The gift to the believer in this world is poverty.” From Muadh ~h.
 U: “دنیا میں مومن کا تحفہ فقر ہے۔” معاذ ~h سے روایت ہے۔
@@ -177,11 +177,11 @@ U: “مدینہ قیامت کے دن سے چالیس سال پہلے ویران
 #5322
 E: “The Beast will come out and brand the people on their noses. Then they will live among you, until a man buys an animal and it is said, ‘From whom did you buy it?’, and he says, ‘From the man branded on the nose.’” From Abu Umamah ~h.
 U: “جانور (دابہ) نکلے گا اور لوگوں کی ناکوں پر نشان لگائے گا۔ پھر وہ تم میں زندگی گزاریں گے، یہاں تک کہ آدمی کوئی جانور خریدے گا تو کہا جائے گا: تم نے کس سے خریدا؟ وہ کہے گا: ناک پر نشان والے آدمی سے۔” ابو امامہ ~h سے روایت ہے۔
-N: The Beast of the earth is a sign before the Hour (an-Naml 27:82). The word for “they will live” is printed in the feminine plural; the branded people seem to be meant.
+N: The Beast of the earth is a sign before the Hour (al-Naml 27:82). The word for “they will live” is printed in the feminine plural; the branded people seem to be meant.
 #5323
 E: “The Beast will come out with the ring of Sulaiman and the staff of Musa, peace be upon them. It will brighten the face of the believer with the staff and seal the nose of the disbeliever with the ring, until the people of one table gather, and this one says, ‘O believer’, and that one says, ‘O disbeliever.’” From Abu Hurairah ~h.
 U: “جانور (دابہ) نکلے گا اور اس کے ساتھ سلیمان علیہ السلام کی انگوٹھی اور موسیٰ علیہ السلام کا عصا ہو گا۔ وہ عصا سے مومن کا چہرہ روشن کرے گا اور انگوٹھی سے کافر کی ناک پر مہر لگائے گا، یہاں تک کہ ایک دسترخوان والے جمع ہوں گے تو یہ کہے گا: اے مومن! اور وہ کہے گا: اے کافر!” ابوہریرہ ~h سے روایت ہے۔
-N: The Beast of the earth is a sign before the Hour (an-Naml 27:82).
+N: The Beast of the earth is a sign before the Hour (al-Naml 27:82).
 #5324
 E: “Clean between your teeth, for it is cleanliness; cleanliness calls to faith, and faith is with its owner in Paradise.” From Ibn Masud ~h.
 U: “خلال کرو، کیونکہ یہ صفائی ہے؛ اور صفائی ایمان کی طرف بلاتی ہے، اور ایمان اپنے ساتھی کے ساتھ جنت میں ہو گا۔” ابن مسعود ~h سے روایت ہے۔
@@ -195,7 +195,7 @@ U: “اپنے نطفوں کے لیے (اچھا) انتخاب کرو: برابر
 #5327
 E: “Choose well for your seed, and keep away from this blackness, for it is a disfigured colour.” From Anas ~h.
 U: “اپنے نطفوں کے لیے (اچھا) انتخاب کرو، اور اس سیاہی سے بچو، کیونکہ یہ بگڑا ہوا رنگ ہے۔” انس ~h سے روایت ہے۔
-N: See the grading. No one is to be looked down on for a colour: the Quran calls the differences of colours a sign of Allah (ar-Rum 30:22) and says that the most honoured is the most God-fearing (al-Hujurat 49:13).
+N: See the grading. No one is to be looked down on for a colour: the Quran calls the differences of colours a sign of Allah (al-Rum 30:22) and says that the most honoured is the most God-fearing (al-Hujurat 49:13).
 #5328
 E: “Make up for griefs and worries by charities; Allah Most High will remove your harm and help you against your enemy.” From Abu Hurairah ~h.
 U: “غموں اور فکروں کا تدارک صدقوں سے کرو؛ اللہ تعالیٰ تمہاری تکلیف دور کرے گا اور تمہارے دشمن پر تمہاری مدد کرے گا۔” ابوہریرہ ~h سے روایت ہے۔
@@ -286,7 +286,7 @@ U: “نیک اصل میں نکاح کرو، کیونکہ (نسب کی) رگ چ�
 #5353
 E: “Marry and do not divorce, for the Throne shakes at divorce.” From Ali ~h.
 U: “نکاح کرو اور طلاق نہ دو، کیونکہ طلاق سے عرش ہل جاتا ہے۔” علی ~h سے روایت ہے۔
-N: See the grading. Divorce has its rules in the Quran (al-Baqarah 2:229–232, at-Talaq 65:1); ask a scholar.
+N: See the grading. Divorce has its rules in the Quran (al-Baqarah 2:229–232, al-Talaq 65:1); ask a scholar.
 #5354
 E: “Marry and do not divorce, for Allah does not love the men who are tasters nor the women who are tasters.” From Abu Musa ~h.
 U: “نکاح کرو اور طلاق نہ دو، کیونکہ اللہ نہ چکھنے والے مردوں کو پسند کرتا ہے اور نہ چکھنے والی عورتوں کو۔” ابو موسیٰ ~h سے روایت ہے۔
@@ -499,7 +499,7 @@ U: “آسمان کے دروازے پانچ (چیزوں) کے لیے کھولے 
 #5417
 E: “The gates of heaven are opened at the middle of the night, and a caller calls: ‘Is there one who supplicates, that he may be answered? Is there one who asks, that he may be given? Is there one in distress, that it may be removed from him?’ And no Muslim is left who makes a supplication but Allah Most High answers him, except a woman who goes about in zina with her private part, or a tax-taker.” From Uthman ibn Abi al-As ~h.
 U: “آدھی رات کو آسمان کے دروازے کھولے جاتے ہیں، پھر ایک پکارنے والا پکارتا ہے: کیا کوئی دعا کرنے والا ہے کہ اس کی دعا قبول کی جائے؟ کیا کوئی مانگنے والا ہے کہ اسے دیا جائے؟ کیا کوئی مصیبت زدہ ہے کہ اس کی مصیبت دور کی جائے؟ پھر کوئی مسلمان باقی نہیں رہتا جو کوئی دعا کرے مگر اللہ تعالیٰ اس کی دعا قبول کرتا ہے، سوائے اس زانیہ کے جو اپنی شرم گاہ کے ساتھ (زنا کے لیے) دوڑتی پھرے، یا محصول لینے والے کے۔” عثمان بن ابی العاص ~h سے روایت ہے۔
-N: The tax-taker (ashshar) took a tenth of people’s goods. The door of repentance is open to every sinner (az-Zumar 39:53).
+N: The tax-taker (ashshar) took a tenth of people’s goods. The door of repentance is open to every sinner (al-Zumar 39:53).
 #5418
 E: “The gates of heaven are opened and supplication is answered at four times: when the rows meet in the way of Allah, when the rain comes down, when the prayer is begun, and when the Kabah is seen.” From Abu Umamah ~h.
 U: “آسمان کے دروازے کھولے جاتے ہیں اور دعا قبول کی جاتی ہے چار موقعوں پر: اللہ کے راستے میں صفوں کے ملنے کے وقت، بارش اترنے کے وقت، نماز کی اقامت کے وقت، اور کعبہ دیکھنے کے وقت۔” ابو امامہ ~h سے روایت ہے۔

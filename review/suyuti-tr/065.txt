@@ -110,7 +110,7 @@ U: “قیامت کے دن ہر آنکھ رونے والی ہو گی، سوائ�
 #8752
 E: “Every eye commits adultery; and when a woman puts on perfume and passes by a gathering, she is an adulteress.” From Abu Musa ~h.
 U: “ہر آنکھ زنا کرنے والی ہے؛ اور عورت جب خوشبو لگائے پھر مجلس کے پاس سے گزرے تو وہ زانیہ ہے۔” ابو موسیٰ ~h سے روایت ہے۔
-N: For the adultery of the eye compare 8610. It gives no one leave to accuse a woman or to harm her (compare an-Nur 24:4); ask a scholar about its meaning.
+N: For the adultery of the eye compare 8610. It gives no one leave to accuse a woman or to harm her (compare al-Nur 24:4); ask a scholar about its meaning.
 #8753
 E: “Every boy is held in pledge by his aqiqah: it is slaughtered for him on his seventh day, his head is shaved and he is named.” From Samurah ~h.
 U: “ہر لڑکا اپنے عقیقے کے بدلے رہن ہے: اس کے ساتویں دن اس کی طرف سے ذبح کیا جائے، اس کا سر مونڈا جائے اور اس کا نام رکھا جائے۔” سمرہ ~h سے روایت ہے۔
@@ -153,7 +153,7 @@ N: Do not judge a particular person by it. See the grading.
 #8764
 E: “All wealth whose zakat has been paid is not a hoard, even if it is buried under the ground; and all wealth whose zakat is not paid is a hoard, even if it is in the open.” From Ibn Umar ~t.
 U: “ہر مال جس کی زکوٰۃ ادا کر دی گئی وہ خزانہ نہیں، اگرچہ زمین کے نیچے دفن ہو؛ اور ہر مال جس کی زکوٰۃ ادا نہ کی جائے وہ خزانہ ہے، اگرچہ ظاہر ہو۔” ابن عمر ~t سے روایت ہے۔
-N: For the warning against hoarding see at-Tawbah 9:34.
+N: For the warning against hoarding see al-Tawbah 9:34.
 #8765
 E: “All the wealth of the Prophet ﷺ is charity, except what he gave his family to eat and to wear. We are not inherited from.” From al-Zubair ~h.
 U: “نبی ﷺ کا سارا مال صدقہ ہے، سوائے اس کے جو آپ نے اپنے گھر والوں کو کھلایا اور پہنایا۔ بے شک ہمارا کوئی وارث نہیں ہوتا۔” زبیر ~h سے روایت ہے۔
@@ -296,7 +296,7 @@ U: “دو کلمے ہیں، زبان پر ہلکے، ترازو میں بھار
 #8806
 E: “Two words that Pharaoh said: ‘I know of no god for you other than me,’ to his word, ‘I am your lord, the most high.’ Between the two were forty years; then Allah seized him with the punishment of the last and the first.” From Ibn Abbas ~t.
 U: “دو باتیں ہیں جو فرعون نے کہیں: ‘میں تمہارے لیے اپنے سوا کوئی معبود نہیں جانتا’، اس کے اس قول تک: ‘میں تمہارا سب سے بلند رب ہوں’۔ ان دونوں کے درمیان چالیس سال تھے؛ پھر اللہ نے اسے پچھلی اور پہلی (بات) کی سزا میں پکڑا۔” ابن عباس ~t سے روایت ہے۔
-N: The verses are al-Qasas 28:38 and an-Naziat 79:24-25. “The last and the first” can also be the Hereafter and this world.
+N: The verses are al-Qasas 28:38 and al-Naziat 79:24-25. “The last and the first” can also be the Hereafter and this world.
 #8807
 E: “How many a one with tangled hair, covered in dust, with two worn-out garments, to whom no one pays heed, if he swore by Allah, Allah would fulfil it! Among them is al-Bara ibn Malik.” From Anas ~h.
 U: “کتنے ہی بکھرے بالوں والے، غبار آلود، دو پرانے کپڑوں والے ہیں جن کی پروا نہیں کی جاتی، اگر وہ اللہ پر قسم کھا لیں تو وہ اسے پورا کر دے۔ ان میں سے براء بن مالک ہیں۔” انس ~h سے روایت ہے۔
@@ -340,7 +340,7 @@ N: “It” is the end of the road that was taken.
 #8819
 E: “As nothing benefits together with associating others with Allah, so nothing harms together with faith.” From Umar ~h and from Ibn Amr ~t.
 U: “جس طرح شرک کے ساتھ کوئی چیز فائدہ نہیں دیتی اسی طرح ایمان کے ساتھ کوئی چیز نقصان نہیں دیتی۔” عمر ~h سے اور ابن عمرو ~t سے روایت ہے۔
-N: It is no permission to sin: many verses and hadith warn believers of punishment for sins (compare an-Nisa 4:10). See the grading; ask a scholar about its meaning.
+N: It is no permission to sin: many verses and hadith warn believers of punishment for sins (compare al-Nisa 4:10). See the grading; ask a scholar about its meaning.
 #8820
 E: “As the reward is multiplied for us, so trial is multiplied upon us.” From Aishah ~e.
 U: “جس طرح ہمارے لیے اجر کئی گنا کیا جاتا ہے اسی طرح ہم پر آزمائش کئی گنا کی جاتی ہے۔” عائشہ ~e سے روایت ہے۔

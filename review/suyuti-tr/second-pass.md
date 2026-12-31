@@ -292,7 +292,14 @@ The Quran references in the notes were looked up in the app's data by the transl
 
 ## 101–104
 
-Not looked through yet: the translator's list of doubtful entries is missing, so read every note here. 14172 first (very long against the Arabic that was counted).
+All notes read, and about 65 entries compared with the Arabic word by word; nothing had to be changed. The Quran references of the notes were looked up in the app's data, and the hadith numbers they point to are the right ones.
+
+- **Text or print:** 14172 (the second half of the hadith is printed inside the source line; all of it is translated), 14064, 14121, 14138, 14165, 14166, 14171, 14190, 14191, 14202, 14205, 14254, 14282, 14286, 14312, 14317, 14329, 14330, 14332, 14347, 14356, 14357, 14381 (translated as printed or by the meant word; the note says which).
+- **Meaning not certain:** 14005, 14009, 14092, 14099, 14101, 14110, 14114, 14206, 14290, 14321, 14357, 14358, 14380. The note guesses the occasion or who is meant: 14012–14014, 14054, 14059, 14135, 14151, 14158, 14216, 14218, 14238, 14242, 14277, 14280, 14334, 14360, 14371.
+- **Word meanings and background to source or cut:** 14000, 14002, 14021, 14029, 14040, 14061, 14105, 14131, 14134, 14178, 14212, 14223, 14249, 14258, 14267, 14273, 14353, 14355, 14359.
+- **Only a neutral caution, a sourced explanation would help:** 14003, 14011, 14017, 14022, 14024, 14026–14031, 14037, 14073, 14094, 14096, 14109, 14133, 14137, 14152, 14163, 14164, 14175, 14178, 14186, 14187, 14224, 14225, 14301–14303, 14308, 14332, 14343, 14345, 14356, 14367, 14380.
+- **No sign because it is not certain that they were Companions:** 14312 (Nuaim ibn Hazzal).
+- **Pairs to read together:** 14003 / 14096, 14008 / 14071, 14166 / 13767, 14303 / 424, 14367 / 14073.
 
 ## 99 Names (4094, 4098, 4099; owner, 2026-12-31)
 

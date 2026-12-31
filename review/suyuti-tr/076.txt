@@ -338,7 +338,7 @@ U: “میں پسند نہیں کرتا کہ کسی آدمی کو سلام کر�
 #10435
 E: “I would not like to have this world and what is in it in exchange for this verse: ‘O My servants who have gone to excess against themselves’, to the end of the verse.” From Thawban ~h.
 U: “میں پسند نہیں کرتا کہ اس آیت کے بدلے میرے لیے دنیا اور جو کچھ اس میں ہے وہ ہو: ‘اے میرے بندو جنہوں نے اپنی جانوں پر زیادتی کی’، آیت کے آخر تک۔” ثوبان ~h سے روایت ہے۔
-N: The verse is az-Zumar 39:53.
+N: The verse is al-Zumar 39:53.
 #10436
 E: “I would not like to have mimicked a person, even if I were to have such and such.” From Aishah ~e.
 U: “میں پسند نہیں کرتا کہ میں نے کسی انسان کی نقل اتاری ہو، اگرچہ میرے لیے اتنا اور اتنا ہو۔” عائشہ ~e سے روایت ہے۔
@@ -413,11 +413,11 @@ N: “What came forth from Him” seems to mean the Quran. “Listened to” (ad
 #10458
 E: “I do not know whether Tubba was a prophet or not; I do not know whether Dhu al-Qarnain was a prophet or not; and I do not know whether the fixed punishments are expiations for those who receive them or not.” From Abu Hurairah ~h.
 U: “میں نہیں جانتا کہ تبع نبی تھے یا نہیں؛ میں نہیں جانتا کہ ذوالقرنین نبی تھے یا نہیں؛ اور میں نہیں جانتا کہ حدیں ان لوگوں کے لیے کفارہ ہیں یا نہیں جن پر وہ لگیں۔” ابوہریرہ ~h سے روایت ہے۔
-N: Tubba is named in the Quran at ad-Dukhan 44:37 and Qaf 50:14, Dhu al-Qarnain at al-Kahf 18:83-98.
+N: Tubba is named in the Quran at al-Dukhan 44:37 and Qaf 50:14, Dhu al-Qarnain at al-Kahf 18:83-98.
 #10459
 E: “I do not know whether Tubba was a prophet or not; I do not know whether Uzair was a prophet or not; and I do not know whether the fixed punishments are expiations for those who receive them or not.” From Abu Hurairah ~h.
 U: “میں نہیں جانتا کہ تبع نبی تھے یا نہیں؛ میں نہیں جانتا کہ عزیر نبی تھے یا نہیں؛ اور میں نہیں جانتا کہ حدیں ان لوگوں کے لیے کفارہ ہیں یا نہیں جن پر وہ لگیں۔” ابوہریرہ ~h سے روایت ہے۔
-N: Uzair is named in the Quran at at-Tawbah 9:30.
+N: Uzair is named in the Quran at al-Tawbah 9:30.
 #10460
 E: “I see the matter only as quicker than that.” From Ibn Amr ~t.
 U: “میں معاملے کو اس سے زیادہ جلد ہی دیکھتا ہوں۔” ابن عمرو ~t سے روایت ہے۔

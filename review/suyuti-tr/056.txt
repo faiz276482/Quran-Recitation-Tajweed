@@ -28,7 +28,7 @@ U: “سعد کو قبر میں ایک بار دبایا گیا، تو میں ن
 #7464
 E: “Allah has made His creation answerable for four things: the prayer, zakat, the fast of Ramadan and washing from major impurity. They are the secrets of which Allah Most High said: ‘The Day the secrets are put to the test.’” From Abu al-Darda ~h.
 U: “اللہ نے اپنی مخلوق کو چار چیزوں کا ذمہ دار بنایا: نماز، زکوٰۃ، رمضان کا روزہ اور جنابت کا غسل۔ اور یہی وہ پوشیدہ باتیں ہیں جن کے بارے میں اللہ تعالیٰ نے فرمایا: ‘جس دن پوشیدہ باتیں جانچی جائیں گی’۔” ابو درداء ~h سے روایت ہے۔
-N: The verse is at-Tariq 86:9.
+N: The verse is al-Tariq 86:9.
 #7465
 E: “The stray animals of the Muslim are the burning of the Fire.” From ash-Shikhkhir.
 U: “مسلمان کے بھٹکے ہوئے جانور آگ کا جلانا ہیں۔” شخیر سے روایت ہے۔
@@ -302,7 +302,7 @@ U: “خوش خبری ہے اس کے لیے جس نے مجھے دیکھا اور
 #7543
 E: “Blessed is he who saw me and believed in me, and blessed is he who saw one who saw me, and he who saw one who saw one who saw me, and believed in me. Blessed are they, and theirs is a good place of return.” From Abdullah ibn Busr ~h.
 U: “خوش خبری ہے اس کے لیے جس نے مجھے دیکھا اور مجھ پر ایمان لایا، اور خوش خبری ہے اس کے لیے جس نے اسے دیکھا جس نے مجھے دیکھا، اور اس کے لیے جس نے اسے دیکھا جس نے اسے دیکھا جس نے مجھے دیکھا، اور مجھ پر ایمان لایا۔ ان کے لیے خوش خبری اور لوٹنے کی اچھی جگہ ہے۔” عبداللہ بن بسر ~h سے روایت ہے۔
-N: The last words are like those of ar-Rad 13:29.
+N: The last words are like those of al-Rad 13:29.
 #7544
 E: “Blessed is he who saw me, and he who saw one who saw me, and he who saw one who saw one who saw me.” From Abu Said ~h and from Wathilah ~h.
 U: “خوش خبری ہے اس کے لیے جس نے مجھے دیکھا، اور اس کے لیے جس نے اسے دیکھا جس نے مجھے دیکھا، اور اس کے لیے جس نے اسے دیکھا جس نے اسے دیکھا جس نے مجھے دیکھا۔” ابو سعید ~h سے اور واثلہ ~h سے روایت ہے۔
@@ -516,7 +516,7 @@ N: Do not call a particular person a hypocrite because of this text.
 #7602
 E: “Wrongdoing is of three kinds: a wrong that Allah does not forgive, a wrong that He forgives, and a wrong that He does not leave. As for the wrong that Allah does not forgive, it is associating others with Allah; Allah said: ‘Associating others with Allah is indeed a great wrong.’ As for the wrong that Allah forgives, it is the servants’ wronging themselves in what is between them and their Lord. And as for the wrong that Allah does not leave, it is the servants’ wronging one another, until He turns (the right) over to some of them from others.” From Anas ~h.
 U: “ظلم تین ہیں: ایک ظلم جسے اللہ نہیں بخشتا، ایک ظلم جسے وہ بخشتا ہے، اور ایک ظلم جسے وہ نہیں چھوڑتا۔ وہ ظلم جسے اللہ نہیں بخشتا شرک ہے؛ اللہ نے فرمایا: ‘بے شک شرک بہت بڑا ظلم ہے’۔ اور وہ ظلم جسے اللہ بخشتا ہے بندوں کا اپنی جانوں پر ظلم ہے، اس میں جو ان کے اور ان کے رب کے درمیان ہے۔ اور وہ ظلم جسے اللہ نہیں چھوڑتا بندوں کا ایک دوسرے پر ظلم ہے، یہاں تک کہ وہ ان میں سے بعض کو بعض سے (حق) پھیر دے۔” انس ~h سے روایت ہے۔
-N: The verse is Luqman 31:13. Shirk is not forgiven to one who dies upon it without repenting (compare az-Zumar 39:53, an-Nisa 4:48). “Turns over” is as printed; a word that differs by one letter, “takes the due”, may be meant.
+N: The verse is Luqman 31:13. Shirk is not forgiven to one who dies upon it without repenting (compare al-Zumar 39:53, al-Nisa 4:48). “Turns over” is as printed; a word that differs by one letter, “takes the due”, may be meant.
 #7603
 E: “The wrongdoers and their helpers are in the Fire.” From Hudhaifah ~h.
 U: “ظالم اور ان کے مددگار آگ میں ہیں۔” حذیفہ ~h سے روایت ہے۔

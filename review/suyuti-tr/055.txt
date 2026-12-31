@@ -236,7 +236,7 @@ U: “صبحوں کے صدقے آفتوں کو دور کر دیتے ہیں۔” 
 #7380
 E: “The truthful ones (siddiqun) are three: Habib the carpenter, the believer of the people of Ya Sin, who said, ‘O my people, follow the messengers’; Hizqil, the believer of the family of Pharaoh, who said, ‘Will you kill a man because he says: My Lord is Allah?’; and Ali ibn Abi Talib, and he is the best of them.” From Abu Laila ~h.
 U: “صدیق تین ہیں: حبیب نجار، آل یٰسین کا مومن، جس نے کہا: ‘اے میری قوم! رسولوں کی پیروی کرو’؛ حزقیل، آل فرعون کا مومن، جس نے کہا: ‘کیا تم ایک آدمی کو اس لیے قتل کرتے ہو کہ وہ کہتا ہے میرا رب اللہ ہے؟’؛ اور علی بن ابی طالب، اور وہ ان میں سب سے افضل ہیں۔” ابو لیلیٰ ~h سے روایت ہے۔
-N: The verses are Ya Sin 36:20 and Ghafir 40:28. See the grading; compare 7194.
+N: The verses are Ya-Sin 36:20 and Ghafir 40:28. See the grading; compare 7194.
 #7381
 E: “The truthful ones (siddiqun) are three: Hizqil, the believer of the family of Pharaoh; Habib the carpenter, the man of the people of Ya Sin; and Ali ibn Abi Talib.” From Ibn Abbas ~t.
 U: “صدیق تین ہیں: حزقیل، آل فرعون کا مومن؛ حبیب نجار، آل یٰسین والا؛ اور علی بن ابی طالب۔” ابن عباس ~t سے روایت ہے۔

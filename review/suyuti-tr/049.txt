@@ -180,7 +180,7 @@ U: “ہجرت والے اس میں جو کچھ (اجر) تھا لے گئے۔”
 #6473
 E: “Al-Uzza has gone, so there is no Uzza after today.” From Qatadah, without naming a Companion (mursal).
 U: “عزیٰ چلی گئی، پس آج کے بعد کوئی عزیٰ نہیں۔” قتادہ سے مرسل روایت ہے۔
-N: Al-Uzza was an idol of the Arabs (an-Najm 53:19).
+N: Al-Uzza was an idol of the Arabs (al-Najm 53:19).
 #6474
 E: “Prophethood has gone, so there is no prophethood after me, except the bearers of good news: the good dream that a man sees or that is seen for him.” From Hudhaifah ibn Asid ~h.
 U: “نبوت چلی گئی، پس میرے بعد کوئی نبوت نہیں، سوائے خوش خبریوں کے: نیک خواب جو آدمی دیکھے یا اس کے لیے دیکھا جائے۔” حذیفہ بن اسید ~h سے روایت ہے۔
@@ -201,7 +201,7 @@ U: “مکھیاں سب آگ میں ہیں، سوائے شہد کی مکھی ک�
 #6479
 E: “The one who was to be sacrificed is Ishaq, peace be upon him.” From Ibn Masud ~h, from al-Abbas ibn Abd al-Muttalib ~h and from Abu Hurairah ~h.
 U: “ذبیح (جنہیں ذبح کیا جانا تھا) اسحاق علیہ السلام ہیں۔” ابن مسعود ~h سے، عباس بن عبدالمطلب ~h سے اور ابوہریرہ ~h سے روایت ہے۔
-N: See the grading; ask a scholar. The Quran tells of the sacrifice in as-Saffat 37:101–107 without naming the son there.
+N: See the grading; ask a scholar. The Quran tells of the sacrifice in al-Saffat 37:101–107 without naming the son there.
 #6480
 E: “The remembrance that the guardian angels do not hear exceeds the remembrance that the guardian angels hear by seventy times.” From Aishah ~e.
 U: “وہ ذکر جسے محافظ فرشتے نہیں سنتے اس ذکر سے جسے محافظ فرشتے سنتے ہیں ستر گنا بڑھ کر ہے۔” عائشہ ~e سے روایت ہے۔

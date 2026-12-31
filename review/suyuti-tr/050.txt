@@ -472,7 +472,7 @@ U: “جن سواروں کے ساتھ گھنٹی ہو فرشتے ان کے سا�
 #6703
 E: “The two rakahs before the Fajr prayer are ‘the setting of the stars’, and the two rakahs after Maghrib are ‘after the prostrations’.” From Ibn Abbas ~t.
 U: “فجر کی نماز سے پہلے کی دو رکعتیں ‘ستاروں کے پیٹھ پھیرنے (کے وقت)’ ہیں، اور مغرب کے بعد کی دو رکعتیں ‘سجدوں کے بعد’ ہیں۔” ابن عباس ~t سے روایت ہے۔
-N: The words are from at-Tur 52:49 and Qaf 50:40; compare 484.
+N: The words are from al-Tur 52:49 and Qaf 50:40; compare 484.
 #6704
 E: “The Corner and the Station are two rubies of the rubies of Paradise.” From Anas ~h.
 U: “رکن اور مقام جنت کے یاقوتوں میں سے دو یاقوت ہیں۔” انس ~h سے روایت ہے۔

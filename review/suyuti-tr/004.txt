@@ -204,7 +204,7 @@ U: “تقدیر کے بارے میں کلام آخری زمانے میں میر
 #455
 E: “Stand back from me, O Umar. I was given a choice and I chose. It was said to me: ‘Ask forgiveness for them or do not ask forgiveness for them; if you ask forgiveness for them seventy times, Allah will not forgive them.’ If I knew that they would be forgiven if I went beyond seventy, I would go beyond.” From Umar ~h.
 U: “اے عمر! مجھ سے ہٹ جاؤ۔ مجھے اختیار دیا گیا تو میں نے چن لیا۔ مجھ سے کہا گیا: ‘ان کے لیے بخشش مانگو یا نہ مانگو؛ اگر تم ان کے لیے ستر بار بخشش مانگو تو بھی اللہ انہیں ہرگز نہیں بخشے گا’۔ اگر میں جانتا کہ ستر سے زیادہ کرنے پر انہیں بخش دیا جائے گا تو میں زیادہ کرتا۔” عمر ~h سے روایت ہے۔
-N: It was said at the funeral of Abdullah ibn Ubayy. The verse is at-Tawbah 9:80.
+N: It was said at the funeral of Abdullah ibn Ubayy. The verse is al-Tawbah 9:80.
 #456
 E: “Set the loads further back, for the forelegs are locked and the hind legs are bound.” From al-Zuhri in Abu Dawud’s Marasil; al-Bazzar and others gave it a full chain, from Said ibn al-Musayyib, from Abu Hurairah ~h, with similar words.
 U: “بوجھ پیچھے کی طرف رکھو، کیونکہ (جانوروں کے) اگلے پاؤں جکڑے ہوئے اور پچھلے پاؤں بندھے ہوئے ہوتے ہیں۔” ابو داؤد کی مراسیل میں زہری سے روایت ہے؛ اور بزار وغیرہ نے اسے متصل سند سے، سعید بن مسیب سے، انہوں نے ابوہریرہ ~h سے، اسی طرح روایت کیا۔
@@ -298,7 +298,7 @@ N: An Arab proverb about being careful with a companion on a journey.
 #484
 E: “‘The setting of the stars’ is the two rakahs before Fajr, and ‘after the prostrations’ is the two rakahs after Maghrib.” From Ibn Abbas ~t.
 U: “‘ستاروں کے پیٹھ پھیرنے (کے وقت)’ سے مراد فجر سے پہلے کی دو رکعتیں ہیں، اور ‘سجدوں کے بعد’ سے مراد مغرب کے بعد کی دو رکعتیں ہیں۔” ابن عباس ~t سے روایت ہے۔
-N: The words are from at-Tur 52:49 and Qaf 50:40.
+N: The words are from al-Tur 52:49 and Qaf 50:40.
 #485
 E: “My Lord taught me manners, and He taught me well.” From Ibn Masud ~h.
 U: “میرے رب نے مجھے ادب سکھایا اور بہت اچھا ادب سکھایا۔” ابن مسعود ~h سے روایت ہے۔

@@ -142,7 +142,7 @@ U: “بھلائی کرو اس کے ساتھ جو اس کا اہل ہے اور �
 #2182
 E: “Fie on the bathhouse! A screen that does not cover and water that does not purify. It is not lawful for a man to enter it except with a cloth. Command the Muslims not to put their women in the way of temptation. ‘Men are in charge of women.’ Teach them, and command them to glorify Allah.” From Aishah ~e.
 U: “حمام پر اف ہے! ایسا پردہ جو چھپاتا نہیں اور ایسا پانی جو پاک نہیں کرتا۔ کسی آدمی کے لیے حلال نہیں کہ اس میں کپڑا باندھے بغیر داخل ہو۔ مسلمانوں کو حکم دو کہ اپنی عورتوں کو فتنے میں نہ ڈالیں۔ ‘مرد عورتوں پر نگران ہیں’۔ انہیں سکھاؤ اور انہیں تسبیح کا حکم دو۔” عائشہ ~e سے روایت ہے۔
-N: It is about public bathhouses. The words “Men are in charge of women” are from an-Nisa 4:34.
+N: It is about public bathhouses. The words “Men are in charge of women” are from al-Nisa 4:34.
 #2183
 E: “Why did you not have a ruqyah done for him? A third of the deaths of my ummah are from the (evil) eye.” From Anas ~h.
 U: “تم نے اس کے لیے دم کیوں نہ کروایا؟ کیونکہ میری امت کی ایک تہائی موتیں نظر (بد) سے ہیں۔” انس ~h سے روایت ہے۔

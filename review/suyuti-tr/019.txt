@@ -151,7 +151,7 @@ N: The narrator is given as printed; Abu Said seems meant. “The ground, the gr
 #2586
 E: “To proceed. Allah sent down in His Book ‘O people, fear your Lord Who created you from one soul’ to the end of the verse, and ‘O you who believe, fear Allah, and let a soul look at what it has sent ahead for tomorrow’ up to His words ‘are the successful’. Give charity before you are not (able to) give charity. Let a man give charity from his dinar, let a man give charity from his dirham, let a man give charity from his wheat, let a man give charity from his dates, from his barley. Do not look down on anything of charity, even if it is half a date.” From Jarir ~h.
 U: “اما بعد! بے شک اللہ نے اپنی کتاب میں نازل کیا: ‘اے لوگو! اپنے رب سے ڈرو جس نے تمہیں ایک جان سے پیدا کیا’ آیت کے آخر تک، اور ‘اے ایمان والو! اللہ سے ڈرو، اور چاہیے کہ ہر جان دیکھے کہ اس نے کل کے لیے کیا آگے بھیجا ہے’ اس کے فرمان ‘وہی کامیاب ہیں’ تک۔ صدقہ کرو اس سے پہلے کہ تم صدقہ نہ کر سکو۔ آدمی اپنے دینار میں سے صدقہ کرے، آدمی اپنے درہم میں سے صدقہ کرے، آدمی اپنی گندم میں سے صدقہ کرے، آدمی اپنی کھجوروں میں سے، اپنے جو میں سے صدقہ کرے۔ صدقے میں سے کسی چیز کو حقیر نہ سمجھو، خواہ کھجور کا آدھا ٹکڑا ہو۔” جریر ~h سے روایت ہے۔
-N: The verses are an-Nisa 4:1 and al-Hashr 59:18-20.
+N: The verses are al-Nisa 4:1 and al-Hashr 59:18-20.
 #2587
 E: “To proceed. Your state tonight was not hidden from me, but I feared that the night prayer would be made an obligation on you and you would be unable to do it.” From Aishah ~e.
 U: “اما بعد! بے شک آج رات تمہارا حال مجھ سے چھپا نہیں تھا، لیکن مجھے ڈر ہوا کہ رات کی نماز تم پر فرض کر دی جائے پھر تم اس سے عاجز رہ جاؤ۔” عائشہ ~e سے روایت ہے۔
@@ -213,7 +213,7 @@ N: Jarba and Adhruh are names of places.
 #2604
 E: “Safety for my ummah from drowning, when they travel on the sea, is that they say, ‘In the name of Allah be its sailing and its anchoring’, the verse, and ‘They did not measure Allah with His true measure’, the verse.” From al-Husain ~h.
 U: “میری امت کے لیے ڈوبنے سے امان یہ ہے کہ جب وہ سمندر میں سوار ہوں تو کہیں: ‘اللہ کے نام سے ہے اس کا چلنا اور اس کا ٹھہرنا’ (پوری) آیت، اور ‘اور انہوں نے اللہ کی قدر نہ کی جیسا اس کی قدر کا حق ہے’ (پوری) آیت۔” حسین ~h سے روایت ہے۔
-N: The first verse is Hud 11:41. The second begins like both al-Anam 6:91 and az-Zumar 39:67; the text does not say which. See the grading; it is no reason to leave out safety at sea.
+N: The first verse is Hud 11:41. The second begins like both al-Anam 6:91 and al-Zumar 39:67; the text does not say which. See the grading; it is no reason to leave out safety at sea.
 #2605
 E: “Safety for the people of the earth from drowning is the bow, and safety for the people of the earth from disagreement is loyalty to Quraish. Quraish are the people of Allah; when a tribe of the Arabs opposes them, they become the party of Iblis.” From Ibn Abbas ~t.
 U: “زمین والوں کے لیے ڈوبنے سے امان قوس (کمان) ہے، اور زمین والوں کے لیے اختلاف سے امان قریش سے دوستی ہے۔ قریش اللہ والے ہیں؛ جب عربوں کا کوئی قبیلہ ان کی مخالفت کرے تو وہ ابلیس کا گروہ ہو جاتے ہیں۔” ابن عباس ~t سے روایت ہے۔

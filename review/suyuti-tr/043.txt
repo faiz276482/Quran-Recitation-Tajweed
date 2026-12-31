@@ -106,7 +106,7 @@ U: “تین چیزوں سے نہ روکا جائے: پانی، گھاس اور 
 #5594
 E: “Three things clear the sight: looking at greenery, at running water and at a beautiful face.” From Ali ~h, from Ibn Amr ~t, from Aishah ~e and from Abu Said ~h.
 U: “تین چیزیں نگاہ کو روشن کرتی ہیں: سبزے کو دیکھنا، بہتے پانی کو دیکھنا اور خوبصورت چہرے کو دیکھنا۔” علی ~h سے، ابن عمرو ~t سے، عائشہ ~e سے اور ابو سعید ~h سے روایت ہے۔
-N: See the grading. The Quran commands believing men and women to lower their gaze (an-Nur 24:30–31). This is not medical advice.
+N: See the grading. The Quran commands believing men and women to lower their gaze (al-Nur 24:30–31). This is not medical advice.
 #5595
 E: “Three enter Paradise without a reckoning: a man who washed his clothes and found nothing to wear in their place; a man on whose hearth two pots were never set up; and a man who called for a drink and was not asked, ‘Which of them do you want?’” From Abu Said ~h.
 U: “تین (آدمی) بغیر حساب کے جنت میں داخل ہوں گے: وہ آدمی جس نے اپنے کپڑے دھوئے تو ان کی جگہ (پہننے کو) کچھ نہ پایا؛ وہ آدمی جس کے چولہے پر دو ہانڈیاں نہیں چڑھائی گئیں؛ اور وہ آدمی جس نے پینے کی چیز منگوائی تو اس سے نہیں کہا گیا کہ تم کون سی چاہتے ہو۔” ابو سعید ~h سے روایت ہے۔
@@ -166,7 +166,7 @@ U: “تین (آدمی) اللہ عز و جل کے سائے میں ہوں گے �
 #5611
 E: “Three: Allah has forbidden Paradise to them: the one addicted to wine, the one cruel to his parents, and the dayyuth who puts up with filth (indecency) in his family.” From Ibn Umar ~t.
 U: “تین (آدمی) ہیں جن پر اللہ نے جنت حرام کر دی: شراب کا عادی، (والدین کا) نافرمان، اور وہ دیوث جو اپنے گھر والوں میں گندگی (بے حیائی) کو برقرار رہنے دیتا ہے۔” ابن عمر ~t سے روایت ہے۔
-N: The door of repentance is open to every sinner (az-Zumar 39:53).
+N: The door of repentance is open to every sinner (al-Zumar 39:53).
 #5612
 E: “Three are all under the guarantee of Allah. A man who went out to fight in the way of Allah is under the guarantee of Allah until He takes him and admits him to Paradise, or brings him back with the reward or spoils that he gained. A man who went to the mosque is under the guarantee of Allah until He takes him and admits him to Paradise, or brings him back with the reward that he gained. And a man who entered his house with a greeting of peace is under the guarantee of Allah.” From Abu Umamah ~h.
 U: “تین (آدمی) سب کے سب اللہ کی ضمانت میں ہیں۔ وہ آدمی جو اللہ کے راستے میں لڑنے نکلا، وہ اللہ کی ضمانت میں ہے یہاں تک کہ وہ اسے وفات دے کر جنت میں داخل کرے، یا اسے اس اجر یا غنیمت کے ساتھ لوٹائے جو اس نے پائی۔ وہ آدمی جو مسجد گیا، وہ اللہ کی ضمانت میں ہے یہاں تک کہ وہ اسے وفات دے کر جنت میں داخل کرے، یا اسے اس اجر کے ساتھ لوٹائے جو اس نے پایا۔ اور وہ آدمی جو اپنے گھر میں سلام کے ساتھ داخل ہوا، وہ اللہ کی ضمانت میں ہے۔” ابو امامہ ~h سے روایت ہے۔
@@ -252,15 +252,15 @@ U: “تین (آدمی) آگ سے نہیں روکے جائیں گے: احسان 
 #5636
 E: “Three will never enter Paradise: the dayyuth, the mannish one among women, and the one addicted to wine.” From Ammar ibn Yasir ~h.
 U: “تین کبھی جنت میں داخل نہ ہوں گے: دیوث، عورتوں میں سے مرد بننے والی، اور شراب کا عادی۔” عمار بن یاسر ~h سے روایت ہے۔
-N: A dayyuth is a man who puts up with indecency in his family (5611). It is a strong warning; the door of repentance is open (az-Zumar 39:53). Ask a scholar how “never” is understood.
+N: A dayyuth is a man who puts up with indecency in his family (5611). It is a strong warning; the door of repentance is open (al-Zumar 39:53). Ask a scholar how “never” is understood.
 #5637
 E: “Three will not enter Paradise: the one cruel to his parents, the dayyuth, and the mannish one among women.” From Ibn Umar ~t.
 U: “تین جنت میں داخل نہ ہوں گے: اپنے والدین کا نافرمان، دیوث، اور عورتوں میں سے مرد بننے والی۔” ابن عمر ~t سے روایت ہے۔
-N: A dayyuth is a man who puts up with indecency in his family (5611). The door of repentance is open (az-Zumar 39:53).
+N: A dayyuth is a man who puts up with indecency in his family (5611). The door of repentance is open (al-Zumar 39:53).
 #5638
 E: “Three will not enter Paradise: the one addicted to wine, the one who cuts the ties of kin, and the one who believes in sorcery. And whoever dies while he is addicted to wine, Allah will give him to drink from the river of al-Ghutah: a river that flows from the private parts of prostitutes; the smell of their private parts hurts the people of the Fire.” From Abu Musa ~h.
 U: “تین (آدمی) جنت میں داخل نہ ہوں گے: شراب کا عادی، رشتے داری توڑنے والا، اور جادو کی تصدیق کرنے والا۔ اور جو اس حال میں مرا کہ وہ شراب کا عادی تھا اللہ اسے غوطہ کی نہر سے پلائے گا: وہ نہر جو بدکار عورتوں کی شرم گاہوں سے بہتی ہے؛ ان کی شرم گاہوں کی بو آگ والوں کو تکلیف دیتی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
-N: The door of repentance is open (az-Zumar 39:53). “Believes in sorcery” seems to mean trusting in it; that sorcery exists stands in the Quran (al-Baqarah 2:102).
+N: The door of repentance is open (al-Zumar 39:53). “Believes in sorcery” seems to mean trusting in it; that sorcery exists stands in the Quran (al-Baqarah 2:102).
 #5639
 E: “Three: Allah does not turn back their supplication: the one who remembers Allah much, the wronged one, and the fair ruler.” From Abu Hurairah ~h.
 U: “تین (آدمی) ہیں جن کی دعا اللہ رد نہیں کرتا: اللہ کا بہت ذکر کرنے والا، مظلوم، اور انصاف کرنے والا حاکم۔” ابوہریرہ ~h سے روایت ہے۔
@@ -305,7 +305,7 @@ N: “Tomorrow” means on the Day of Resurrection.
 #5651
 E: “Three: Allah will not look at them on the Day of Resurrection: the one cruel to his parents, the mannish woman who makes herself like men, and the dayyuth. And three will not enter Paradise: the one cruel to his parents, the one addicted to wine, and the one who reminds others of what he gave.” From Ibn Amr ~t.
 U: “تین ہیں جن کی طرف اللہ قیامت کے دن نہیں دیکھے گا: (والدین کا) نافرمان، مرد بننے والی عورت جو مردوں کی مشابہت کرے، اور دیوث۔ اور تین جنت میں داخل نہ ہوں گے: اپنے والدین کا نافرمان، شراب کا عادی، اور جو دے کر احسان جتائے۔” ابن عمرو ~t سے روایت ہے۔
-N: A dayyuth is a man who puts up with indecency in his family (5611). The door of repentance is open (az-Zumar 39:53).
+N: A dayyuth is a man who puts up with indecency in his family (5611). The door of repentance is open (al-Zumar 39:53).
 #5652
 E: “Three: Allah will not look at them on the Day of Resurrection: the one who reminds others of his gift, the one who lets his lower garment hang down out of conceit, and the one addicted to wine.” From Ibn Amr ~t.
 U: “تین (آدمی) ہیں جن کی طرف اللہ قیامت کے دن نہیں دیکھے گا: اپنا عطیہ جتانے والا، تکبر سے اپنی ازار لٹکانے والا، اور شراب کا عادی۔” ابن عمرو ~t سے روایت ہے۔
@@ -342,7 +342,7 @@ U: “تین ہیں جن سے اللہ محبت کرتا ہے اور تین ہی
 #5662
 E: “Three call on Allah, Mighty and Majestic, and are not answered: a man who had a wife of bad character and did not divorce her; a man who was owed wealth by a man and did not take witnesses against him; and a man who gave his wealth to a foolish person, while Allah Most High has said, ‘And do not give the foolish your wealth.’” From Abu Musa ~h.
 U: “تین (آدمی) اللہ عز و جل سے دعا کرتے ہیں تو ان کی دعا قبول نہیں کی جاتی: وہ آدمی جس کے نکاح میں برے اخلاق والی عورت تھی اور اس نے اسے طلاق نہ دی؛ وہ آدمی جس کا کسی آدمی پر مال تھا اور اس نے اس پر گواہ نہ بنایا؛ اور وہ آدمی جس نے کسی نادان کو اپنا مال دے دیا، حالانکہ اللہ تعالیٰ نے فرمایا: ‘اور نادانوں کو اپنے مال نہ دو’۔” ابو موسیٰ ~h سے روایت ہے۔
-N: The verse is an-Nisa 4:5. The supplication meant seems to be the one about the matter he himself neglected. Ask a scholar before a divorce because of it.
+N: The verse is al-Nisa 4:5. The supplication meant seems to be the one about the matter he himself neglected. Ask a scholar before a divorce because of it.
 #5663
 E: “Three: Allah laughs to them: the man when he gets up at night to pray, the people when they line up for the prayer, and the people when they line up for battle.” From Abu Said ~h.
 U: “تین ہیں جن کی طرف اللہ ہنستا ہے: آدمی جب وہ رات کو نماز پڑھنے اٹھے، لوگ جب وہ نماز کے لیے صف بنائیں، اور لوگ جب وہ لڑائی کے لیے صف بنائیں۔” ابو سعید ~h سے روایت ہے۔

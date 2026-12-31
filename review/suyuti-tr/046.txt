@@ -148,7 +148,7 @@ N: “Take hold of the hands” means to hold them back from doing wrong.
 #6012
 E: “Take from me, take from me: Allah has made a way for them. The unmarried with the unmarried: a hundred lashes and banishment for a year. The married with the married: a hundred lashes and stoning.” From Ubadah ibn al-Samit ~h.
 U: “مجھ سے لے لو، مجھ سے لے لو: اللہ نے ان (عورتوں) کے لیے راستہ بنا دیا ہے۔ کنوارا کنواری کے ساتھ: سو کوڑے اور ایک سال کی جلا وطنی۔ شادی شدہ شادی شدہ کے ساتھ: سو کوڑے اور سنگساری۔” عبادہ بن صامت ~h سے روایت ہے۔
-N: It is about zina; “a way for them” takes up the words of an-Nisa 4:15. Punishments belong to a court, never to private persons.
+N: It is about zina; “a way for them” takes up the words of al-Nisa 4:15. Punishments belong to a court, never to private persons.
 #6013
 E: “Take fresh water for the head.” From Jariyah ibn Zafar ~h.
 U: “سر کے لیے نیا پانی لو۔” جاریہ بن ظفر ~h سے روایت ہے۔
@@ -267,7 +267,7 @@ N: “Them” means the snakes. “Alike” seems to mean as enemies of each oth
 #6046
 E: “Allah created Adam, peace be upon him, in His image, and his height was sixty cubits. Then He said, ‘Go and greet that group,’ and they were a group of angels sitting, ‘and listen to how they greet you, for it is your greeting and the greeting of your offspring.’ He went and said, ‘Peace be upon you.’ They said, ‘Peace be upon you, and the mercy of Allah’; they added to it ‘and the mercy of Allah’. So everyone who enters Paradise is in the form of Adam, his height sixty cubits. And the creation has kept growing smaller after him until now.” From Abu Hurairah ~h.
 U: “اللہ نے آدم علیہ السلام کو اپنی صورت پر پیدا کیا، اور ان کا قد ساٹھ ہاتھ تھا۔ پھر فرمایا: جاؤ اور اس جماعت کو سلام کرو، اور وہ بیٹھے ہوئے فرشتوں کی ایک جماعت تھی، اور سنو کہ وہ تمہیں کیا جواب دیتے ہیں، کیونکہ وہی تمہارا سلام اور تمہاری اولاد کا سلام ہے۔ وہ گئے اور کہا: السلام علیکم۔ انہوں نے کہا: السلام علیک و رحمۃ اللہ؛ تو انہوں نے ‘و رحمۃ اللہ’ کا اضافہ کیا۔ پس جو بھی جنت میں داخل ہو گا وہ آدم کی صورت پر ہو گا، اس کا قد ساٹھ ہاتھ ہو گا۔ اور ان کے بعد مخلوق اب تک گھٹتی چلی آئی ہے۔” ابوہریرہ ~h سے روایت ہے۔
-N: “His image” can also be read “his image”, that is Adam’s own; the Arabic does not show which. Nothing is like Allah: see ash-Shura 42:11, and ask a scholar about its meaning.
+N: “His image” can also be read “his image”, that is Adam’s own; the Arabic does not show which. Nothing is like Allah: see al-Shura 42:11, and ask a scholar about its meaning.
 #6047
 E: “Allah created Adam, peace be upon him, and struck his right shoulder and brought out white offspring as if they were milk. Then He struck his left shoulder and black offspring came out as if they were charcoal. He said, ‘These are in Paradise, and I do not mind; and these are in the Fire, and I do not mind.’” From Abu al-Darda ~h.
 U: “اللہ نے آدم علیہ السلام کو پیدا کیا، پھر ان کے دائیں کندھے پر مارا تو سفید اولاد نکالی گویا وہ دودھ ہوں۔ پھر ان کے بائیں کندھے پر مارا تو سیاہ اولاد نکلی گویا وہ کوئلے ہوں۔ فرمایا: یہ جنت میں ہیں اور مجھے پروا نہیں؛ اور یہ آگ میں ہیں اور مجھے پروا نہیں۔” ابو درداء ~h سے روایت ہے۔
@@ -369,7 +369,7 @@ U: “پانچ راتیں ہیں جن میں دعا رد نہیں کی جاتی:
 #6076
 E: “Five have no expiation: associating others with Allah, killing a soul without right, slandering a believer, fleeing from the battle, and a binding oath by which one cuts off wealth without right.” From Abu Hurairah ~h.
 U: “پانچ (گناہ) ہیں جن کا کوئی کفارہ نہیں: اللہ کے ساتھ شرک کرنا، ناحق جان قتل کرنا، مومن پر بہتان لگانا، لڑائی سے بھاگنا، اور وہ پکی قسم جس سے آدمی ناحق مال ہتھیا لے۔” ابوہریرہ ~h سے روایت ہے۔
-N: No fixed expiation, as there is for some sins; it does not say that repentance is closed: see az-Zumar 39:53.
+N: No fixed expiation, as there is for some sins; it does not say that repentance is closed: see al-Zumar 39:53.
 #6077
 E: “Five are of faith; whoever has nothing of them in him has no faith: submitting to the command of Allah, being content with the decree of Allah, handing matters over to Allah, relying on Allah, and patience at the first blow.” From Ibn Umar ~t.
 U: “پانچ چیزیں ایمان میں سے ہیں، جس میں ان میں سے کچھ نہ ہو اس کا کوئی ایمان نہیں: اللہ کے حکم کے آگے سر جھکانا، اللہ کے فیصلے پر راضی رہنا، (اپنے کام) اللہ کے سپرد کرنا، اللہ پر توکل کرنا، اور پہلے صدمے کے وقت صبر کرنا۔” ابن عمر ~t سے روایت ہے۔

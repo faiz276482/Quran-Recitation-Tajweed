@@ -9,7 +9,7 @@ N: The surah is al-Ikhlas (112).
 #12200
 E: “Whoever of you recites ‘By the fig and the olive’ and comes to its end, ‘Is not Allah the best of judges?’, let him say, ‘Yes indeed, and I am one of the witnesses to that.’ Whoever recites ‘I swear by the Day of Resurrection’ and comes to ‘Is not that One able to give life to the dead?’, let him say, ‘Yes indeed.’ And whoever recites ‘By those sent forth’ and reaches ‘In what statement after it will they believe?’, let him say, ‘We believe in Allah.’” From Abu Hurairah ~h.
 U: “تم میں سے جو ‘قسم ہے انجیر اور زیتون کی’ پڑھے اور اس کے آخر ‘کیا اللہ سب حاکموں سے بڑا حاکم نہیں؟’ تک پہنچے، وہ کہے: کیوں نہیں، اور میں اس پر گواہوں میں سے ہوں۔ جو ‘میں قسم کھاتا ہوں قیامت کے دن کی’ پڑھے اور ‘کیا وہ اس پر قادر نہیں کہ مردوں کو زندہ کرے؟’ تک پہنچے، وہ کہے: کیوں نہیں۔ اور جو ‘قسم ہے بھیجی جانے والیوں کی’ پڑھے اور ‘پھر اس کے بعد وہ کس بات پر ایمان لائیں گے؟’ تک پہنچے، وہ کہے: ہم اللہ پر ایمان لائے۔” ابوہریرہ ~h سے روایت ہے۔
-N: The verses are at-Tin 95:8, al-Qiyamah 75:40 and al-Mursalat 77:50.
+N: The verses are al-Tin 95:8, al-Qiyamah 75:40 and al-Mursalat 77:50.
 #12201
 E: “Whoever recites Ya-Sin seeking the Face of Allah, Allah forgives him his past sins; so recite it beside your dead.” From Maqil ibn Yasar ~h.
 U: “جس نے اللہ کا چہرہ چاہتے ہوئے یٰس پڑھی، اللہ اس کے پچھلے گناہ بخش دیتا ہے؛ پس اسے اپنے مردوں کے پاس پڑھو۔” معقل بن یسار ~h سے روایت ہے۔
@@ -394,7 +394,7 @@ U: “جس نے رات میں روزے کی نیت نہ کی، اس کا کوئ�
 #12314
 E: “Whoever leaves neither a child nor a parent, his heirs are kalalah.” From Abu Salamah ibn Abd al-Rahman, without naming a Companion (mursal).
 U: “جس نے نہ اولاد چھوڑی اور نہ والد، اس کے وارث کلالہ ہیں۔” ابو سلمہ بن عبدالرحمٰن سے مرسل روایت ہے۔
-N: Kalalah is a word of the Quran about inheritance (an-Nisa 4:12 and 4:176).
+N: Kalalah is a word of the Quran about inheritance (al-Nisa 4:12 and 4:176).
 #12315
 E: “Whoever does not find sandals, let him wear leather socks and cut them below the ankles.” From Ibn Umar ~t.
 U: “جسے جوتے نہ ملیں وہ موزے پہن لے اور انہیں ٹخنوں سے نیچے تک کاٹ دے۔” ابن عمر ~t سے روایت ہے۔
