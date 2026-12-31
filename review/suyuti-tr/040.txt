@@ -109,7 +109,7 @@ E: “Banu Hashim and Banu al-Muttalib are one thing.” From Jubair ibn Mutim ~
 U: “بنو ہاشم اور بنو مطلب ایک ہی چیز ہیں۔” جبیر بن مطعم ~h سے روایت ہے۔
 #5168
 E: “Islam is built on five: the witness that there is no god but Allah and that Muhammad is the Messenger of Allah ﷺ, establishing the prayer, giving the zakah, the hajj to the House, and the fast of Ramadan.” From Ibn Umar ~t.
-U: “اسلام کی بنیاد پانچ چیزوں پر رکھی گئی ہے: یہ گواہی کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ہیں، نماز قائم کرنا، زکوٰۃ دینا، بیت اللہ کا حج اور رمضان کا روزہ۔” ابن عمر ~t سے روایت ہے۔
+U: “اسلام کی بنیاد پانچ چیزوں پر رکھی گئی ہے: یہ گواہی کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں، نماز قائم کرنا، زکوٰۃ دینا، بیت اللہ کا حج اور رمضان کا روزہ۔” ابن عمر ~t سے روایت ہے۔
 #5169
 E: “My ummah has been blessed in its early mornings.” From Abu Hurairah ~h and from Ibn Umar ~t.
 U: “میری امت کے لیے اس کی صبحوں میں برکت دی گئی ہے۔” ابوہریرہ ~h سے اور ابن عمر ~t سے روایت ہے۔

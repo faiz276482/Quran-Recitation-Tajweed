@@ -185,7 +185,7 @@ E: “Among the greatest jihad is a word of justice before an unjust ruler.” F
 U: “سب سے بڑے جہاد میں سے ہے ظالم حاکم کے سامنے انصاف کی بات (کہنا)۔” ابو سعید ~h سے روایت ہے۔
 #4184
 E: “Among the greatest lies is that a man claims to belong to someone other than his father, or makes his eyes see what they did not see, or says of the Messenger of Allah ﷺ what he did not say.” From Wathilah ~h.
-U: “سب سے بڑے جھوٹوں میں سے ہے کہ آدمی اپنے باپ کے سوا کسی اور کی طرف اپنی نسبت کرے، یا اپنی آنکھوں کو وہ دکھائے جو انہوں نے نہیں دیکھا، یا رسول اللہ ﷺ پر وہ بات کہے جو آپ نے نہیں فرمائی۔” واثلہ ~h سے روایت ہے۔
+U: “سب سے بڑے جھوٹوں میں سے ہے کہ آدمی اپنے باپ کے سوا کسی اور کی طرف اپنی نسبت کرے، یا اپنی آنکھوں کو وہ دکھائے جو انہوں نے نہیں دیکھا، یا رسول اللہ ﷺ پر وہ بات کہے جو آپ ﷺ نے نہیں فرمائی۔” واثلہ ~h سے روایت ہے۔
 N: “Makes his eyes see” means claiming a dream he did not have; compare 4185. The last “or” is “and” in the print.
 #4185
 E: “Among the worst of lies is that a man makes his eye see in a dream what it did not see.” From Ibn Umar ~t.

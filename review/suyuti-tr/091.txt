@@ -283,8 +283,8 @@ E: “The Muslim is the brother of the Muslim: water and trees are enough for th
 U: “مسلمان مسلمان کا بھائی ہے: پانی اور درخت ان دونوں کے لیے کافی ہیں، اور وہ فتنے میں ڈالنے والے کے خلاف ایک دوسرے کی مدد کرتے ہیں۔” علیبہ کی دو بیٹیوں صفیہ اور دحیبہ سے روایت ہے۔
 N: “The tempter” (fattan) seems to be Shaytan; read as a plural (futtan) it is “those who tempt”.
 #12580
-E: “When the Muslim is asked in the grave, he bears witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah ﷺ. That is His word, Most High: ‘Allah makes firm those who believe with the firm word in the life of this world and in the Hereafter.’” From al-Bara ~h.
-U: “مسلمان سے جب قبر میں سوال کیا جاتا ہے تو وہ گواہی دیتا ہے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد ﷺ اللہ کے رسول ﷺ ہیں۔ یہی اللہ تعالیٰ کا فرمان ہے: ‘اللہ ایمان والوں کو مضبوط بات کے ساتھ دنیا کی زندگی میں اور آخرت میں ثابت قدم رکھتا ہے’۔” براء ~h سے روایت ہے۔
+E: “When the Muslim is asked in the grave, he bears witness that there is no god but Allah and that Muhammad is the Messenger of Allah. That is His word, Most High: ‘Allah makes firm those who believe with the firm word in the life of this world and in the Hereafter.’” From al-Bara ~h.
+U: “مسلمان سے جب قبر میں سوال کیا جاتا ہے تو وہ گواہی دیتا ہے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد اللہ کے رسول ہیں۔ یہی اللہ تعالیٰ کا فرمان ہے: ‘اللہ ایمان والوں کو مضبوط بات کے ساتھ دنیا کی زندگی میں اور آخرت میں ثابت قدم رکھتا ہے’۔” براء ~h سے روایت ہے۔
 N: The verse is Ibrahim 14:27.
 #12581
 E: “The Muslim is the mirror of the Muslim; so when he sees something on him, let him take it away.” From Abu Hurairah ~h.

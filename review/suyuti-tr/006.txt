@@ -197,8 +197,8 @@ U: “جب تم میں سے کوئی اپنے بھائی کو قرض دے اور
 E: “When the skin of the servant shivers from the fear of Allah, his sins fall from him as the leaves fall from the decayed tree.” From al-Abbas ~h.
 U: “جب اللہ کے خوف سے بندے کی جلد کانپ اٹھتی ہے تو اس کی خطائیں اس سے اس طرح جھڑ جاتی ہیں جس طرح بوسیدہ درخت سے اس کے پتے جھڑتے ہیں۔” عباس ~h سے روایت ہے۔
 #752
-E: “When the believer is made to sit up in his grave, he is come to, and then he bears witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah. That is His word: ‘Allah makes firm those who believe with the firm word.’” From al-Bara ~h.
-U: “جب مومن کو اس کی قبر میں بٹھایا جاتا ہے تو اس کے پاس (فرشتے) آتے ہیں، پھر وہ گواہی دیتا ہے کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ہیں۔ یہی اس کا فرمان ہے: ‘اللہ ایمان والوں کو مضبوط بات کے ساتھ ثابت قدم رکھتا ہے’۔” براء ~h سے روایت ہے۔
+E: “When the believer is made to sit up in his grave, he is come to, and then he bears witness that there is no god but Allah and that Muhammad is the Messenger of Allah. That is His word: ‘Allah makes firm those who believe with the firm word.’” From al-Bara ~h.
+U: “جب مومن کو اس کی قبر میں بٹھایا جاتا ہے تو اس کے پاس (فرشتے) آتے ہیں، پھر وہ گواہی دیتا ہے کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں۔ یہی اس کا فرمان ہے: ‘اللہ ایمان والوں کو مضبوط بات کے ساتھ ثابت قدم رکھتا ہے’۔” براء ~h سے روایت ہے۔
 N: The verse is Ibrahim 14:27.
 #753
 E: “When a man eats little, his inside is filled with light.” From Abu Hurairah ~h.

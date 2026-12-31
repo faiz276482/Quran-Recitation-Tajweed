@@ -310,8 +310,8 @@ E: “For every step you have a degree.” From Jabir ~h.
 U: “تمہارے لیے ہر قدم کے بدلے ایک درجہ ہے۔” جابر ~h سے روایت ہے۔
 N: The text does not say which steps are meant.
 #4089
-E: “Islam has waymarks and signs like the lighthouse of the road. Its head and its sum is the testimony that there is no god but Allah and that Muhammad ﷺ is His servant and His Messenger, establishing the prayer, giving the zakah, and completing the ablution.” From Abu al-Darda ~h.
-U: “اسلام کے راستے کے نشان اور علامتیں ہیں جیسے راستے کا مینار۔ اور اس کا سر اور اس کا مجموعہ یہ گواہی ہے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد ﷺ اس کے بندے اور اس کے رسول ہیں، اور نماز قائم کرنا، زکوٰۃ دینا اور وضو پورا کرنا۔” ابو درداء ~h سے روایت ہے۔
+E: “Islam has waymarks and signs like the lighthouse of the road. Its head and its sum is the testimony that there is no god but Allah and that Muhammad is His servant and His Messenger, establishing the prayer, giving the zakah, and completing the ablution.” From Abu al-Darda ~h.
+U: “اسلام کے راستے کے نشان اور علامتیں ہیں جیسے راستے کا مینار۔ اور اس کا سر اور اس کا مجموعہ یہ گواہی ہے کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد اس کے بندے اور اس کے رسول ہیں، اور نماز قائم کرنا، زکوٰۃ دینا اور وضو پورا کرنا۔” ابو درداء ~h سے روایت ہے۔
 #4090
 E: “Islam has waymarks and a lighthouse like the lighthouse of the road.” From Abu Hurairah ~h.
 U: “اسلام کے راستے کے نشان اور مینار ہیں جیسے راستے کا مینار۔” ابوہریرہ ~h سے روایت ہے۔

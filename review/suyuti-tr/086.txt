@@ -465,11 +465,11 @@ N: A qirat is a measure; here it is a share of reward.
 E: “Whoever bears witness that there is no god but Allah enters Paradise.” From Ibn Umar ~t.
 U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں، وہ جنت میں داخل ہو گا۔” ابن عمر ~t سے روایت ہے۔
 #11911
-E: “Whoever bears witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah, Allah forbids the Fire to him.” From Ubadah ~h.
-U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد ﷺ اللہ کے رسول ہیں، اللہ اس پر آگ حرام کر دیتا ہے۔” عبادہ ~h سے روایت ہے۔
+E: “Whoever bears witness that there is no god but Allah and that Muhammad is the Messenger of Allah, Allah forbids the Fire to him.” From Ubadah ~h.
+U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں اور یہ کہ محمد اللہ کے رسول ہیں، اللہ اس پر آگ حرام کر دیتا ہے۔” عبادہ ~h سے روایت ہے۔
 #11912
-E: “Whoever bears witness that there is no god but Allah alone, Who has no partner, that Muhammad ﷺ is His servant and His Messenger, that Isa, peace be upon him, is His servant and His Messenger, the son of His maidservant, His word that He cast to Maryam, and a spirit from Him, that Paradise is true, that the Fire is true and that the raising of the dead is true, Allah lets him into Paradise, whatever his deeds were, by whichever of the eight gates of Paradise he wishes.” From Ubadah ibn al-Samit ~h.
-U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور یہ کہ محمد ﷺ اس کے بندے اور اس کے رسول ہیں، اور یہ کہ عیسیٰ علیہ السلام اس کے بندے اور اس کے رسول ہیں، اس کی بندی کے بیٹے، اس کا کلمہ جو اس نے مریم کی طرف ڈالا، اور اس کی طرف سے ایک روح، اور یہ کہ جنت حق ہے، آگ حق ہے اور دوبارہ اٹھایا جانا حق ہے، اللہ اسے جنت میں داخل کرے گا، اس کا عمل جو بھی ہو، جنت کے آٹھ دروازوں میں سے جس سے وہ چاہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+E: “Whoever bears witness that there is no god but Allah alone, Who has no partner, that Muhammad is His servant and His Messenger, that Isa, peace be upon him, is His servant and His Messenger, the son of His maidservant, His word that He cast to Maryam, and a spirit from Him, that Paradise is true, that the Fire is true and that the raising of the dead is true, Allah lets him into Paradise, whatever his deeds were, by whichever of the eight gates of Paradise he wishes.” From Ubadah ibn al-Samit ~h.
+U: “جس نے گواہی دی کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور یہ کہ محمد اس کے بندے اور اس کے رسول ہیں، اور یہ کہ عیسیٰ علیہ السلام اس کے بندے اور اس کے رسول ہیں، اس کی بندی کے بیٹے، اس کا کلمہ جو اس نے مریم کی طرف ڈالا، اور اس کی طرف سے ایک روح، اور یہ کہ جنت حق ہے، آگ حق ہے اور دوبارہ اٹھایا جانا حق ہے، اللہ اسے جنت میں داخل کرے گا، اس کا عمل جو بھی ہو، جنت کے آٹھ دروازوں میں سے جس سے وہ چاہے۔” عبادہ بن صامت ~h سے روایت ہے۔
 #11913
 E: “Whoever gives a testimony by which the property of a Muslim person is made free to take, or blood is shed by it, has made the Fire certain (for himself).” From Ibn Abbas ~t.
 U: “جس نے ایسی گواہی دی جس سے کسی مسلمان آدمی کا مال حلال کر لیا جائے یا اس سے خون بہایا جائے، اس نے (اپنے لیے) آگ واجب کر لی۔” ابن عباس ~t سے روایت ہے۔

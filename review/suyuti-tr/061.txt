@@ -438,8 +438,8 @@ E: “The one who kills Ammar and the one who strips him are in the Fire.” Fro
 U: “عمار کا قاتل اور اس کا سامان چھیننے والا آگ میں ہیں۔” عمرو بن عاص ~h سے اور ان کے بیٹے ~h سے روایت ہے۔
 N: The text names no one but Ammar. Do not apply it to a particular person or group; ask a scholar.
 #8301
-E: “Fight them until they bear witness that there is no god but Allah and that Muhammad ﷺ is the Messenger of Allah. When they do that, they have protected their blood and their wealth from you, except by its right, and their reckoning is with Allah.” From Abu Hurairah ~h.
-U: “ان سے لڑو یہاں تک کہ وہ گواہی دیں کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ہیں۔ جب وہ ایسا کریں تو انہوں نے تم سے اپنے خون اور اپنے مال بچا لیے، سوائے ان کے حق کے، اور ان کا حساب اللہ پر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+E: “Fight them until they bear witness that there is no god but Allah and that Muhammad is the Messenger of Allah. When they do that, they have protected their blood and their wealth from you, except by its right, and their reckoning is with Allah.” From Abu Hurairah ~h.
+U: “ان سے لڑو یہاں تک کہ وہ گواہی دیں کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں۔ جب وہ ایسا کریں تو انہوں نے تم سے اپنے خون اور اپنے مال بچا لیے، سوائے ان کے حق کے، اور ان کا حساب اللہ پر ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: The Arabic speaks to one man, and the text does not name the enemy. It gives no private person leave to fight or kill; ask a scholar about its meaning.
 #8302
 E: “The reciter of ‘(The Hour) has drawn near’: it is called in the Torah ‘the one that makes white’ (al-Mubayyidah); it makes the face of its companion white on the day when faces turn black.” From Ibn Abbas ~t.
