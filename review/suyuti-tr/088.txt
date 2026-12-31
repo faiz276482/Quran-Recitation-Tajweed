@@ -298,14 +298,14 @@ E: “Whoever puts something of his rites earlier or puts it later, there is not
 U: “جس نے اپنے مناسک میں سے کوئی چیز آگے کر دی یا اسے پیچھے کر دیا، اس پر کچھ نہیں۔” ابن عباس ~t سے روایت ہے۔
 N: The rites of the hajj seem to be meant. Ask a scholar which rites it covers.
 #12161
-E: “Whoever accuses one of the people under protection of adultery (falsely), the punishment will be carried out on him on the Day of Resurrection with whips of fire.” From Wathilah ~h.
+E: “Whoever accuses one of the people under protection of zina (falsely), the punishment will be carried out on him on the Day of Resurrection with whips of fire.” From Wathilah ~h.
 U: “جس نے کسی ذمی پر (زنا کی) تہمت لگائی، قیامت کے دن اسے آگ کے کوڑوں سے حد لگائی جائے گی۔” واثلہ ~h سے روایت ہے۔
 N: The people under protection are non-Muslims living under a covenant with the Muslims.
 #12162
-E: “Whoever accuses the one he owns of adultery, the punishment will be carried out on him on the Day of Resurrection, unless it is as he said.” From Abu Hurairah ~h.
+E: “Whoever accuses the one he owns of zina, the punishment will be carried out on him on the Day of Resurrection, unless it is as he said.” From Abu Hurairah ~h.
 U: “جس نے اپنے مملوک پر زنا کی تہمت لگائی، قیامت کے دن اس پر حد قائم کی جائے گی، سوائے اس کے کہ بات ویسی ہی ہو جیسی اس نے کہی۔” ابوہریرہ ~h سے روایت ہے۔
 #12163
-E: “Whoever accuses the one he owns (of adultery), while he is innocent of what he said, will be flogged with the set punishment on the Day of Resurrection, unless it is as he said.” From Abu Hurairah ~h.
+E: “Whoever accuses the one he owns (of zina), while he is innocent of what he said, will be flogged with the set punishment on the Day of Resurrection, unless it is as he said.” From Abu Hurairah ~h.
 U: “جس نے اپنے مملوک پر (زنا کی) تہمت لگائی جبکہ وہ اس کی کہی ہوئی بات سے بری ہے، قیامت کے دن اسے حد کے کوڑے مارے جائیں گے، سوائے اس کے کہ بات ویسی ہی ہو جیسی اس نے کہی۔” ابوہریرہ ~h سے روایت ہے۔
 #12164
 E: “Whoever recites the Verse of the Kursi after every obligatory prayer, nothing keeps him from entering Paradise but that he dies.” From Abu Umamah ~h.
@@ -419,7 +419,7 @@ U: “جس نے ‘کہہ دو: وہ اللہ ایک ہے’ پڑھی، اس ن�
 #12196
 E: “Whoever recites ‘Say: He is Allah, One’ a hundred times, Allah forgives him the sin of fifty years, as long as he keeps away from four things: blood, property, private parts and drinks.” From Anas ~h.
 U: “جس نے سو بار ‘کہہ دو: وہ اللہ ایک ہے’ پڑھی، اللہ اس کی پچاس سال کی خطا بخش دیتا ہے، جب تک وہ چار چیزوں سے بچا رہے: خون، مال، شرم گاہیں، اور مشروبات۔” انس ~h سے روایت ہے۔
-N: It means shedding blood, taking others’ property, adultery and drinks that make drunk.
+N: It means shedding blood, taking others’ property, zina and drinks that make drunk.
 #12197
 E: “Whoever recites ‘Say: He is Allah, One’ a hundred times, in the prayer or outside it, Allah writes for him freedom from the Fire.” From Fairuz al-Dailami ~h.
 U: “جس نے نماز میں یا اس کے علاوہ سو بار ‘کہہ دو: وہ اللہ ایک ہے’ پڑھی، اللہ اس کے لیے آگ سے نجات لکھ دیتا ہے۔” فیروز دیلمی ~h سے روایت ہے۔

@@ -170,7 +170,7 @@ E: “Whoever denies a verse of the Quran, striking his neck has become lawful. 
 U: “جس نے قرآن کی کسی آیت کا انکار کیا، اس کی گردن مارنا حلال ہو گیا۔ اور جس نے کہا: ‘اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور محمد اس کے بندے اور اس کے رسول ہیں،’ اس کے خلاف کسی کے لیے کوئی راستہ نہیں، سوائے اس کے کہ وہ حد والا کوئی کام کرے اور وہ (حد) اس پر قائم کی جائے۔” ابن عباس ~t سے روایت ہے۔
 N: It gives no one leave to harm or kill anyone, nor to declare a person a disbeliever. Such matters are for a court; ask a scholar. See the grading.
 #11673
-E: “Whoever trails his waist-wrapper, wanting nothing by that but pride, Allah will not look at him on the Day of Resurrection.” From Ibn Umar ~t.
+E: “Whoever trails his waist-wrap, wanting nothing by that but pride, Allah will not look at him on the Day of Resurrection.” From Ibn Umar ~t.
 U: “جس نے اپنا تہبند گھسیٹا اور اس سے صرف تکبر چاہا، اللہ قیامت کے دن اس کی طرف نہیں دیکھے گا۔” ابن عمر ~t سے روایت ہے۔
 #11674
 E: “Whoever trails his garment out of pride, Allah will not look at him on the Day of Resurrection.” From Ibn Umar ~t.
@@ -281,8 +281,8 @@ U: “جس نے میری امت کے لیے سنت کی چالیس حدیثیں 
 E: “Whoever preserves for my ummah forty hadith of my sunnah, I will bring him into my intercession on the Day of Resurrection.” From Abu Said ~h.
 U: “جس نے میری امت کے لیے میری سنت کی چالیس حدیثیں محفوظ کیں، میں قیامت کے دن اسے اپنی شفاعت میں داخل کروں گا۔” ابو سعید ~h سے روایت ہے۔
 #11706
-E: “Whoever guards his tongue, his hearing and his sight on the day of Arafah is forgiven from Arafah to Arafah.” From al-Fadl ~h and from Abu Hurairah ~h.
-U: “جس نے عرفہ کے دن اپنی زبان، اپنے کان اور اپنی آنکھ کی حفاظت کی، اسے عرفہ سے عرفہ تک بخش دیا جاتا ہے۔” فضل ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+E: “Whoever guards his tongue, his hearing and his sight on the day of Arafah is forgiven from Arafah to Arafah.” From al-Fadl ~t and from Abu Hurairah ~h.
+U: “جس نے عرفہ کے دن اپنی زبان، اپنے کان اور اپنی آنکھ کی حفاظت کی، اسے عرفہ سے عرفہ تک بخش دیا جاتا ہے۔” فضل ~t سے اور ابوہریرہ ~h سے روایت ہے۔
 N: The source line is printed so that it could also mean “from al-Fadl, from Abu Hurairah”.
 #11707
 E: “Whoever guards what is between his two jaws and (between) his two legs enters Paradise.” From Abu Musa ~h.

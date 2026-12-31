@@ -187,16 +187,16 @@ U: “معاذ کو چھوڑ دو، کیونکہ اللہ فرشتوں کے سا
 E: “Leave ‘it was said’ and ‘he said’, much asking, and wasting wealth.” From Ibn Masud ~h.
 U: “قیل و قال (کہا گیا اور اس نے کہا)، کثرت سے سوال کرنا اور مال ضائع کرنا چھوڑ دو۔” ابن مسعود ~h سے روایت ہے۔
 #6327
-E: “Leave what makes you doubt for what does not make you doubt.” From Anas ~h, from al-Hasan ibn Ali ~h, from Wabisah ibn Mabad ~h and from Ibn Umar ~t.
-U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے۔” انس ~h سے، حسن بن علی ~h سے، وابصہ بن معبد ~h سے اور ابن عمر ~t سے روایت ہے۔
+E: “Leave what makes you doubt for what does not make you doubt.” From Anas ~h, from al-Hasan ibn Ali ~t, from Wabisah ibn Mabad ~h and from Ibn Umar ~t.
+U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے۔” انس ~h سے، حسن بن علی ~t سے، وابصہ بن معبد ~h سے اور ابن عمر ~t سے روایت ہے۔
 #6328
 E: “Leave what makes you doubt for what does not make you doubt; for truthfulness is calm and lying is doubt.” From al-Hasan.
 U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ سچائی اطمینان ہے اور جھوٹ شک ہے۔” حسن سے روایت ہے۔
-N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~h, named at 6327, seems to be meant.
+N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~t, named at 6327, seems to be meant.
 #6329
 E: “Leave what makes you doubt for what does not make you doubt; for truthfulness saves.” From al-Hasan.
 U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ سچائی نجات دیتی ہے۔” حسن سے روایت ہے۔
-N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~h, named at 6327, seems to be meant.
+N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~t, named at 6327, seems to be meant.
 #6330
 E: “Leave what makes you doubt for what does not make you doubt; for you will not feel the loss of a thing that you left for Allah.” From Ibn Umar ~t.
 U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ جو چیز تم نے اللہ کے لیے چھوڑی اس کا کھونا تم ہرگز محسوس نہیں کرو گے۔” ابن عمر ~t سے روایت ہے۔

@@ -502,5 +502,5 @@ U: “چوری میں لوگوں میں سب سے برا وہ ہے جو اپنی
 E: “The one I have seen who is most like Jibril, peace be upon him, is Dihyah al-Kalbi.” From Ibn Shihab.
 U: “جنہیں میں نے دیکھا ہے ان میں جبریل علیہ السلام سے سب سے زیادہ مشابہ دحیہ کلبی ہیں۔” ابن شہاب سے روایت ہے۔
 #1838
-E: “The anger of Allah is severe against those who commit adultery.” From Anas ~h.
+E: “The anger of Allah is severe against those who commit zina.” From Anas ~h.
 U: “زنا کرنے والوں پر اللہ کا غضب سخت ہو گیا۔” انس ~h سے روایت ہے۔

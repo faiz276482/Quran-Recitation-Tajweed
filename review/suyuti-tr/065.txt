@@ -33,7 +33,7 @@ U: “ہر چیز تقدیر سے ہے، یہاں تک کہ عاجزی اور ہ
 E: “Everything has a veil between it and Allah Most High, except the testimony that there is no god but Allah and a father’s supplication for his child.” From Anas ~h.
 U: “ہر چیز اور اللہ تعالیٰ کے درمیان پردہ ہے، سوائے لا الٰہ الا اللہ کی گواہی اور والد کی اپنی اولاد کے لیے دعا کے۔” انس ~h سے روایت ہے۔
 #8732
-E: “Every part of the waist-wrapper that goes below the ankles is in the Fire.” From Ibn Abbas ~t.
+E: “Every part of the waist-wrap that goes below the ankles is in the Fire.” From Ibn Abbas ~t.
 U: “تہبند میں سے ہر وہ چیز جو ٹخنوں سے نیچے جائے آگ میں ہے۔” ابن عباس ~t سے روایت ہے۔
 N: Do not judge a particular person by it; ask a scholar about its meaning.
 #8733
@@ -499,7 +499,7 @@ E: “The major sins are: associating others with Allah, ill-treatment of parent
 U: “کبیرہ گناہ یہ ہیں: اللہ کے ساتھ شریک ٹھہرانا، والدین کی نافرمانی، جان کو قتل کرنا، اور (گناہ میں) ڈبونے والی قسم۔” ابن عمرو ~t سے روایت ہے۔
 N: The oath that plunges is a false oath sworn on purpose.
 #8865
-E: “The major sins are: associating others with Allah, accusing a chaste woman of adultery, killing a believing soul, fleeing on the day of the advancing army, consuming the orphan’s wealth, ill-treatment of Muslim parents, and deviating from what is right at the House, your direction of prayer, living and dead.” From Ibn Amr ~t.
+E: “The major sins are: associating others with Allah, accusing a chaste woman of zina, killing a believing soul, fleeing on the day of the advancing army, consuming the orphan’s wealth, ill-treatment of Muslim parents, and deviating from what is right at the House, your direction of prayer, living and dead.” From Ibn Amr ~t.
 U: “کبیرہ گناہ یہ ہیں: اللہ کے ساتھ شریک ٹھہرانا، پاک دامن عورت پر تہمت لگانا، مومن جان کو قتل کرنا، لشکر کے مقابلے کے دن بھاگنا، یتیم کا مال کھانا، مسلمان والدین کی نافرمانی، اور بیت (اللہ) میں کج روی کرنا، جو تمہارا قبلہ ہے، زندگی میں بھی اور موت میں بھی۔” ابن عمرو ~t سے روایت ہے۔
 N: Kindness is owed to parents who are not Muslims too: see Luqman 31:15.
 #8866
@@ -509,11 +509,11 @@ U: “کبیرہ گناہ یہ ہیں: اللہ کے ساتھ شرک، اللہ 
 E: “The major sins are: associating others with Allah, killing a soul, and ill-treatment of parents. Shall I not tell you of the greatest of the major sins? False speech.” From Anas ~h.
 U: “کبیرہ گناہ یہ ہیں: اللہ کے ساتھ شرک، جان کو قتل کرنا، اور والدین کی نافرمانی۔ کیا میں تمہیں سب سے بڑا کبیرہ گناہ نہ بتاؤں؟ جھوٹی بات۔” انس ~h سے روایت ہے۔
 #8868
-E: “The major sins are nine. The greatest of them is associating others with Allah; and killing a soul without right, consuming usury, consuming the orphan’s wealth, accusing a chaste woman of adultery, fleeing on the day of the advancing army, ill-treatment of parents, and holding lawful (what is forbidden at) the Sacred House, your direction of prayer, living and dead.” From Umair ~h.
+E: “The major sins are nine. The greatest of them is associating others with Allah; and killing a soul without right, consuming usury, consuming the orphan’s wealth, accusing a chaste woman of zina, fleeing on the day of the advancing army, ill-treatment of parents, and holding lawful (what is forbidden at) the Sacred House, your direction of prayer, living and dead.” From Umair ~h.
 U: “کبیرہ گناہ نو ہیں۔ ان میں سب سے بڑا اللہ کے ساتھ شریک ٹھہرانا ہے؛ اور جان کو ناحق قتل کرنا، سود کھانا، یتیم کا مال کھانا، پاک دامن عورت پر تہمت لگانا، لشکر کے مقابلے کے دن بھاگنا، والدین کی نافرمانی، اور بیت الحرام (کی حرمت) کو حلال سمجھنا، جو تمہارا قبلہ ہے، زندگی میں بھی اور موت میں بھی۔” عمیر ~h سے روایت ہے۔
 N: The text says nine and names eight.
 #8869
-E: “The major sins are seven: associating others with Allah, killing the soul that Allah has forbidden except by right, accusing a chaste woman of adultery, fleeing from the advancing army, consuming usury, consuming the orphan’s wealth, and going back to desert life after emigrating.” From Abu Said ~h.
+E: “The major sins are seven: associating others with Allah, killing the soul that Allah has forbidden except by right, accusing a chaste woman of zina, fleeing from the advancing army, consuming usury, consuming the orphan’s wealth, and going back to desert life after emigrating.” From Abu Said ~h.
 U: “کبیرہ گناہ سات ہیں: اللہ کے ساتھ شریک ٹھہرانا، اس جان کو قتل کرنا جسے اللہ نے حرام کیا سوائے حق کے، پاک دامن عورت پر تہمت لگانا، لشکر کے مقابلے سے بھاگنا، سود کھانا، یتیم کا مال کھانا، اور ہجرت کے بعد بدوی زندگی کی طرف لوٹنا۔” ابو سعید ~h سے روایت ہے۔
 #8870
 E: “The elder, the elder (first).” From Sahl ibn Abi Hathmah ~h.

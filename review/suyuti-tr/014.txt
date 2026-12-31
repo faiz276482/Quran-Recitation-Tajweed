@@ -235,8 +235,8 @@ U: “آسمان چرچرایا، اور اس کا حق ہے کہ چرچرائے
 E: “Obey every commander, pray behind every imam, and do not insult any of my Companions.” From Muadh ibn Jabal ~h.
 U: “ہر امیر کی اطاعت کرو، ہر امام کے پیچھے نماز پڑھو، اور میرے صحابہ میں سے کسی کو ہرگز برا نہ کہو۔” معاذ بن جبل ~h سے روایت ہے۔
 #1911
-E: “Feed (people) food and speak good words.” From al-Hasan ibn Ali ~h.
-U: “کھانا کھلاؤ اور اچھی بات کرو۔” حسن بن علی ~h سے روایت ہے۔
+E: “Feed (people) food and speak good words.” From al-Hasan ibn Ali ~t.
+U: “کھانا کھلاؤ اور اچھی بات کرو۔” حسن بن علی ~t سے روایت ہے۔
 #1912
 E: “Feed (people) food and spread the greeting of peace, and you will inherit the Gardens.” From Abdullah ibn al-Harith.
 U: “کھانا کھلاؤ اور سلام پھیلاؤ، تم جنتوں کے وارث بنائے جاؤ گے۔” عبداللہ بن حارث سے روایت ہے۔
@@ -407,8 +407,8 @@ N: Ibrahim here is the son of the Prophet ﷺ, not the prophet Ibrahim, peace be
 E: “Set free a slave on his behalf; for every limb of the slave Allah will set free a limb of his from the Fire.” From Wathilah ~h.
 U: “اس کی طرف سے ایک گردن (غلام) آزاد کرو؛ اللہ اس کے ہر عضو کے بدلے اس کا ایک عضو آگ سے آزاد کر دے گا۔” واثلہ ~h سے روایت ہے۔
 #1965
-E: “Itikaf for ten (days) in Ramadan is like two hajj and two umrah.” From al-Husain ibn Ali ~h.
-U: “رمضان میں دس (دن) کا اعتکاف دو حج اور دو عمروں کی طرح ہے۔” حسین بن علی ~h سے روایت ہے۔
+E: “Itikaf for ten (days) in Ramadan is like two hajj and two umrah.” From al-Husain ibn Ali ~t.
+U: “رمضان میں دس (دن) کا اعتکاف دو حج اور دو عمروں کی طرح ہے۔” حسین بن علی ~t سے روایت ہے۔
 N: Itikaf: staying in the mosque for worship.
 #1966
 E: “Delay this prayer until the dark of the night, for by it you have been favoured over the other nations, and no nation before you prayed it.” From Muadh ibn Jabal ~h.

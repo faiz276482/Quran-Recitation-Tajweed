@@ -29,8 +29,8 @@ U: “بندہ گناہ کرتا ہے پھر اس کی وجہ سے جنت میں
 E: “The servant commits a sin, and when he remembers it, it grieves him; and when Allah looks at him and sees that it has grieved him, He forgives him what he did before he begins to make up for it, without prayer or fasting.” From Abu Hurairah ~h.
 U: “بندہ گناہ کرتا ہے، پھر جب اسے یاد کرتا ہے تو وہ اسے غمگین کر دیتا ہے؛ اور جب اللہ اس کی طرف دیکھتا ہے کہ اس (گناہ) نے اسے غمگین کر دیا ہے تو جو اس نے کیا اسے بخش دیتا ہے، اس سے پہلے کہ وہ اس کا کفارہ شروع کرے، نماز اور روزے کے بغیر۔” ابوہریرہ ~h سے روایت ہے۔
 #3171
-E: “Self-admiration brings to nothing the deeds of seventy years.” From al-Husain ibn Ali ~h.
-U: “خود پسندی ستر سال کے عمل ضائع کر دیتی ہے۔” حسین بن علی ~h سے روایت ہے۔
+E: “Self-admiration brings to nothing the deeds of seventy years.” From al-Husain ibn Ali ~t.
+U: “خود پسندی ستر سال کے عمل ضائع کر دیتی ہے۔” حسین بن علی ~t سے روایت ہے۔
 #3172
 E: “A promise is a gift.” From al-Hasan, without naming a Companion (mursal).
 U: “وعدہ عطیہ ہے۔” حسن سے مرسل روایت ہے۔

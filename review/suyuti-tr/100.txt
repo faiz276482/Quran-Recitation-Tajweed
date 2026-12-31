@@ -142,15 +142,15 @@ N: The word mawla is used for both sides of the tie between a freed slave and th
 E: “The price of a dog is not lawful, nor the fee of a soothsayer, nor the wage of a prostitute.” From Abu Hurairah ~h.
 U: “کتے کی قیمت حلال نہیں، نہ کاہن کا نذرانہ، اور نہ زانیہ کی اجرت۔” ابوہریرہ ~h سے روایت ہے۔
 #13891
-E: “The blood of a Muslim person is not lawful except for one of three: a man who commits adultery after marriage, or turns back (from Islam) after accepting Islam, or kills a soul without right and is killed for it.” From Uthman ~h and from Aishah ~e.
+E: “The blood of a Muslim person is not lawful except for one of three: a man who commits zina after marriage, or turns back (from Islam) after accepting Islam, or kills a soul without right and is killed for it.” From Uthman ~h and from Aishah ~e.
 U: “کسی مسلمان آدمی کا خون حلال نہیں مگر تین میں سے ایک سے: وہ آدمی جس نے شادی کے بعد زنا کیا، یا اسلام کے بعد مرتد ہوا، یا کسی جان کو ناحق قتل کیا تو اس کے بدلے اسے قتل کیا جائے۔” عثمان ~h سے اور عائشہ ~e سے روایت ہے۔
 N: This belongs to a court alone, never to private persons.
 #13892
-E: “The blood of a Muslim person who bears witness that there is no god but Allah and that Muhammad is the Messenger of Allah is not lawful except for one of three: a man who commits adultery after marriage, for he is stoned; a man who goes out making war on Allah and His Messenger ﷺ, for he is killed or crucified or banished from the land; or one who kills a soul and is killed for it.” From Aishah ~e.
+E: “The blood of a Muslim person who bears witness that there is no god but Allah and that Muhammad is the Messenger of Allah is not lawful except for one of three: a man who commits zina after marriage, for he is stoned; a man who goes out making war on Allah and His Messenger ﷺ, for he is killed or crucified or banished from the land; or one who kills a soul and is killed for it.” From Aishah ~e.
 U: “کسی مسلمان آدمی کا خون، جو گواہی دیتا ہو کہ اللہ کے سوا کوئی معبود نہیں اور محمد اللہ کے رسول ہیں، حلال نہیں مگر تین میں سے ایک سے: وہ آدمی جس نے شادی کے بعد زنا کیا، تو اسے رجم کیا جائے؛ وہ آدمی جو اللہ اور اس کے رسول ﷺ سے جنگ کرتا ہوا نکلا، تو اسے قتل کیا جائے یا سولی دی جائے یا زمین سے نکال دیا جائے؛ یا وہ جو کسی جان کو قتل کرے تو اس کے بدلے قتل کیا جائے۔” عائشہ ~e سے روایت ہے۔
 N: This belongs to a court alone, never to private persons. On the second compare al-Maidah 5:33.
 #13893
-E: “The blood of a Muslim person who bears witness that there is no god but Allah and that I am the Messenger of Allah ﷺ is not lawful except for one of three: the married person who commits adultery, a life for a life, and the one who leaves his religion and parts from the community.” From Ibn Masud ~h.
+E: “The blood of a Muslim person who bears witness that there is no god but Allah and that I am the Messenger of Allah ﷺ is not lawful except for one of three: the married person who commits zina, a life for a life, and the one who leaves his religion and parts from the community.” From Ibn Masud ~h.
 U: “کسی مسلمان آدمی کا خون، جو گواہی دیتا ہو کہ اللہ کے سوا کوئی معبود نہیں اور میں اللہ کا رسول ﷺ ہوں، حلال نہیں مگر تین میں سے ایک سے: شادی شدہ زانی، جان کے بدلے جان، اور اپنا دین چھوڑنے والا، جماعت سے جدا ہونے والا۔” ابن مسعود ~h سے روایت ہے۔
 N: This belongs to a court alone, never to private persons.
 #13894
@@ -415,15 +415,15 @@ E: “The matter will only grow harder, this world will only turn away more, and
 U: “معاملہ سخت ہی ہوتا جائے گا، دنیا پیٹھ ہی پھیرتی جائے گی، اور لوگ بخل و حرص ہی میں بڑھتے جائیں گے۔ قیامت قائم نہیں ہو گی مگر بدترین لوگوں پر؛ اور کوئی مہدی نہیں سوائے عیسیٰ ابن مریم علیہ السلام کے۔” انس ~h سے روایت ہے۔
 N: Compare 13409, about a man of the Prophet’s ﷺ house. See the grading; ask a scholar about the last words.
 #13970
-E: “The adulterer is not a believer at the time when he commits adultery, the thief is not a believer at the time when he steals, and (the drinker) is not a believer at the time when he drinks wine; and repentance is still offered afterwards.” From Abu Hurairah ~h.
+E: “The adulterer is not a believer at the time when he commits zina, the thief is not a believer at the time when he steals, and (the drinker) is not a believer at the time when he drinks wine; and repentance is still offered afterwards.” From Abu Hurairah ~h.
 U: “زانی جس وقت زنا کرتا ہے مومن نہیں ہوتا، چور جس وقت چوری کرتا ہے مومن نہیں ہوتا، اور (پینے والا) جس وقت شراب پیتا ہے مومن نہیں ہوتا؛ اور توبہ اس کے بعد بھی پیش کی ہوئی ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: It is a stern warning. Do not call a particular person a disbeliever because of it.
 #13971
-E: “The adulterer is not a believer at the time when he commits adultery; (the drinker) is not a believer at the time when he drinks wine; the thief is not a believer at the time when he steals; and one who plunders something of value, for which the people raise their eyes to him, is not a believer at the time when he plunders it.” From Abu Hurairah ~h. Ahmad and Muslim add: “and none of you is a believer at the time when he steals from the spoils; so beware, beware!”
+E: “The adulterer is not a believer at the time when he commits zina; (the drinker) is not a believer at the time when he drinks wine; the thief is not a believer at the time when he steals; and one who plunders something of value, for which the people raise their eyes to him, is not a believer at the time when he plunders it.” From Abu Hurairah ~h. Ahmad and Muslim add: “and none of you is a believer at the time when he steals from the spoils; so beware, beware!”
 U: “زانی جس وقت زنا کرتا ہے مومن نہیں ہوتا؛ (پینے والا) جس وقت شراب پیتا ہے مومن نہیں ہوتا؛ چور جس وقت چوری کرتا ہے مومن نہیں ہوتا؛ اور کوئی قیمتی چیز لوٹنے والا، جس کی وجہ سے لوگ اس کی طرف اپنی نگاہیں اٹھاتے ہیں، جس وقت اسے لوٹتا ہے مومن نہیں ہوتا۔” ابوہریرہ ~h سے روایت ہے۔ احمد اور مسلم نے یہ بڑھایا: “اور تم میں سے کوئی جس وقت مال غنیمت میں خیانت کرتا ہے مومن نہیں ہوتا؛ پس بچو، بچو!”
 N: See the note at 13970.
 #13972
-E: “The servant is not a believer at the time when he commits adultery, he is not a believer at the time when he steals, he is not a believer at the time when he drinks wine, and he does not kill while he is a believer.” From Ibn Abbas ~t.
+E: “The servant is not a believer at the time when he commits zina, he is not a believer at the time when he steals, he is not a believer at the time when he drinks wine, and he does not kill while he is a believer.” From Ibn Abbas ~t.
 U: “بندہ جس وقت زنا کرتا ہے مومن نہیں ہوتا، جس وقت چوری کرتا ہے مومن نہیں ہوتا، جس وقت شراب پیتا ہے مومن نہیں ہوتا، اور وہ مومن ہوتے ہوئے قتل نہیں کرتا۔” ابن عباس ~t سے روایت ہے۔
 N: See the note at 13970.
 #13973

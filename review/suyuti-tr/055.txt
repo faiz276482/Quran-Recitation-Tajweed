@@ -209,8 +209,8 @@ E: “The Rock, the Rock of Jerusalem (Bait al-Maqdis), is on a palm tree, and t
 U: “چٹان، بیت المقدس کی چٹان، ایک کھجور کے درخت پر ہے، اور وہ کھجور کا درخت جنت کی نہروں میں سے ایک نہر پر ہے۔ اور کھجور کے درخت کے نیچے آسیہ بنت مزاحم، فرعون کی بیوی، اور مریم بنت عمران ہیں، جو قیامت کے دن تک جنت والوں کے ہار پروتی ہیں۔” عبادہ بن صامت ~h سے روایت ہے۔
 N: See the grading.
 #7372
-E: “After me, truth is with Umar wherever he is.” From al-Fadl ~h.
-U: “میرے بعد سچ عمر کے ساتھ ہے، وہ جہاں بھی ہوں۔” فضل ~h سے روایت ہے۔
+E: “After me, truth is with Umar wherever he is.” From al-Fadl ~t.
+U: “میرے بعد سچ عمر کے ساتھ ہے، وہ جہاں بھی ہوں۔” فضل ~t سے روایت ہے۔
 #7373
 E: “Charity shuts seventy doors of evil.” From Rafi ibn Khadij ~h.
 U: “صدقہ برائی کے ستر دروازے بند کرتا ہے۔” رافع بن خدیج ~h سے روایت ہے۔

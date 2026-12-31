@@ -133,12 +133,12 @@ E: “You will be gathered barefoot, naked and uncircumcised.” From Aishah ~e 
 U: “تم ننگے پاؤں، ننگے بدن، بے ختنہ جمع کیے جاؤ گے۔” عائشہ ~e سے اور ابن عباس ~t سے روایت ہے۔
 N: It is about the Day of Resurrection.
 #5310
-E: “The gift to the one who is fasting is oil and the mahjar.” From al-Hasan ibn Ali ~h.
-U: “روزہ دار کا تحفہ تیل اور محجر ہے۔” حسن بن علی ~h سے روایت ہے۔
+E: “The gift to the one who is fasting is oil and the mahjar.” From al-Hasan ibn Ali ~t.
+U: “روزہ دار کا تحفہ تیل اور محجر ہے۔” حسن بن علی ~t سے روایت ہے۔
 N: “Mahjar” is as printed and gives no clear sense here; mijmar, an incense burner, which differs by one letter and a dot, seems to be meant (compare 5311).
 #5311
-E: “The gift to the fasting visitor is that his beard be perfumed, his clothes be scented with incense and he be sprinkled with scented powder; and the gift to the fasting woman visitor is that her hair be combed, her clothes be scented with incense and she be sprinkled with scented powder.” From al-Hasan ibn Ali ~h.
-U: “روزہ دار مہمان کا تحفہ یہ ہے کہ اس کی داڑھی کو خوشبو لگائی جائے، اس کے کپڑوں کو دھونی دی جائے اور اس پر خوشبو دار سفوف چھڑکا جائے؛ اور روزہ دار مہمان عورت کا تحفہ یہ ہے کہ اس کے سر میں کنگھی کی جائے، اس کے کپڑوں کو دھونی دی جائے اور اس پر خوشبو دار سفوف چھڑکا جائے۔” حسن بن علی ~h سے روایت ہے۔
+E: “The gift to the fasting visitor is that his beard be perfumed, his clothes be scented with incense and he be sprinkled with scented powder; and the gift to the fasting woman visitor is that her hair be combed, her clothes be scented with incense and she be sprinkled with scented powder.” From al-Hasan ibn Ali ~t.
+U: “روزہ دار مہمان کا تحفہ یہ ہے کہ اس کی داڑھی کو خوشبو لگائی جائے، اس کے کپڑوں کو دھونی دی جائے اور اس پر خوشبو دار سفوف چھڑکا جائے؛ اور روزہ دار مہمان عورت کا تحفہ یہ ہے کہ اس کے سر میں کنگھی کی جائے، اس کے کپڑوں کو دھونی دی جائے اور اس پر خوشبو دار سفوف چھڑکا جائے۔” حسن بن علی ~t سے روایت ہے۔
 #5312
 E: “The gift to the believer is death.” From Ibn Amr ~t.
 U: “مومن کا تحفہ موت ہے۔” ابن عمرو ~t سے روایت ہے۔

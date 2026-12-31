@@ -125,7 +125,7 @@ E: “Allah made Makkah sacred, and people did not make it sacred. So it is not 
 U: “مکہ کو اللہ نے حرمت والا بنایا ہے، اسے لوگوں نے حرمت والا نہیں بنایا۔ پس کسی ایسے شخص کے لیے جو اللہ اور آخرت کے دن پر ایمان رکھتا ہو حلال نہیں کہ اس میں خون بہائے یا اس میں درخت کاٹے۔ اگر کوئی اس میں رسول اللہ ﷺ کے لڑنے کی وجہ سے رخصت چاہے تو کہو: اللہ نے اپنے رسول ﷺ کو اجازت دی تھی اور تمہیں اجازت نہیں دی۔ اور مجھے صرف دن کی ایک گھڑی کے لیے اجازت دی گئی؛ پھر آج اس کی حرمت اسی طرح لوٹ آئی جیسے کل اس کی حرمت تھی۔ اور جو حاضر ہے وہ غیر حاضر کو پہنچا دے۔” ابو شریح ~h سے روایت ہے۔
 #4166
 E: “An angel came to me and said, ‘Your Lord says to you: Are you not pleased that no one of your ummah sends blessings upon you but I send blessings upon him ten times, and no one sends peace upon you but I send peace upon him ten times?’ I said, ‘Yes, I am.’” From Abu Talhah ~h.
-U: “میرے پاس ایک فرشتہ آیا اور کہا: آپ کا رب آپ سے کہتا ہے: کیا تم اس پر راضی نہیں کہ تمہاری امت میں سے جو بھی تم پر درود بھیجے میں اس پر دس بار رحمت بھیجوں، اور جو بھی تم پر سلام بھیجے میں اس پر دس بار سلام بھیجوں؟ میں نے کہا: کیوں نہیں۔” ابو طلحہ ~h سے روایت ہے۔
+U: “میرے پاس ایک فرشتہ آیا اور کہا: آپ کا رب آپ سے فرماتا ہے: کیا تم اس پر راضی نہیں کہ تمہاری امت میں سے جو بھی تم پر درود بھیجے میں اس پر دس بار رحمت بھیجوں، اور جو بھی تم پر سلام بھیجے میں اس پر دس بار سلام بھیجوں؟ میں نے کہا: کیوں نہیں۔” ابو طلحہ ~h سے روایت ہے۔
 #4167
 E: “An angel is put in charge of the Quran. Whoever recites something of it and does not recite it straight, the angel sets it straight and raises it up.” From Anas ~h.
 U: “ایک فرشتہ قرآن پر مقرر ہے۔ جو اس میں سے کچھ پڑھے اور اسے درست نہ پڑھے تو فرشتہ اسے درست کر دیتا ہے اور اسے اوپر اٹھا لے جاتا ہے۔” انس ~h سے روایت ہے۔
@@ -167,7 +167,7 @@ U: “قیامت کی نشانیوں میں سے ہے کہ تم ایسی قوم 
 E: “Among the signs of the Hour is that the people of the mosque will push (the leading of the prayer) from one to another and find no imam to lead them in prayer.” From Salamah bint al-Hurr ~e.
 U: “قیامت کی نشانیوں میں سے ہے کہ مسجد والے (امامت کو) ایک دوسرے پر ڈالیں گے، انہیں کوئی امام نہ ملے گا جو انہیں نماز پڑھائے۔” سلامہ بنت حر ~e سے روایت ہے۔
 #4179
-E: “Among the signs of the Hour is that knowledge will be taken up, ignorance will appear, adultery will spread, wine will be drunk, men will go and women will remain, until for fifty women there will be one man in charge.” From Anas ~h.
+E: “Among the signs of the Hour is that knowledge will be taken up, ignorance will appear, zina will spread, wine will be drunk, men will go and women will remain, until for fifty women there will be one man in charge.” From Anas ~h.
 U: “قیامت کی نشانیوں میں سے ہے کہ علم اٹھا لیا جائے گا، جہالت ظاہر ہو گی، زنا پھیل جائے گا، شراب پی جائے گی، مرد چلے جائیں گے اور عورتیں باقی رہ جائیں گی، یہاں تک کہ پچاس عورتوں کا ایک نگران ہو گا۔” انس ~h سے روایت ہے۔
 #4180
 E: “Among the signs of the Hour is that knowledge will be sought from the lesser ones.” From Abu Umayyah al-Jumahi ~h.
@@ -332,8 +332,8 @@ N: It is a warning, not a leave to do wrong.
 E: “Among what reaches the believer of his work and his good deeds after his death are: knowledge he spread, a righteous child he left, a copy of the Quran he left as inheritance, a mosque he built, a house he built for the traveller, a river he made to flow, or a charity he gave out of his wealth while he was healthy and alive: (it reaches him) after his death.” From Abu Hurairah ~h.
 U: “مومن کو اس کی موت کے بعد اس کے عمل اور اس کی نیکیوں میں سے جو پہنچتا ہے اس میں ہیں: وہ علم جو اس نے پھیلایا، وہ نیک اولاد جو اس نے چھوڑی، وہ مصحف جو اس نے وراثت میں چھوڑا، یا وہ مسجد جو اس نے بنائی، یا وہ گھر جو اس نے مسافر کے لیے بنایا، یا وہ نہر جو اس نے جاری کی، یا وہ صدقہ جو اس نے اپنی صحت اور زندگی میں اپنے مال سے نکالا: (یہ) اس کی موت کے بعد (اسے پہنچتا ہے)۔” ابوہریرہ ~h سے روایت ہے۔
 #4229
-E: “Among what makes forgiveness certain is that you bring joy to your Muslim brother.” From al-Hasan ibn Ali ~h.
-U: “بخشش واجب کرنے والی چیزوں میں سے ہے تمہارا اپنے مسلمان بھائی کو خوشی پہنچانا۔” حسن بن علی ~h سے روایت ہے۔
+E: “Among what makes forgiveness certain is that you bring joy to your Muslim brother.” From al-Hasan ibn Ali ~t.
+U: “بخشش واجب کرنے والی چیزوں میں سے ہے تمہارا اپنے مسلمان بھائی کو خوشی پہنچانا۔” حسن بن علی ~t سے روایت ہے۔
 #4230
 E: “Among what makes forgiveness certain is feeding the hungry Muslim.” From Jabir ~h.
 U: “بخشش واجب کرنے والی چیزوں میں سے ہے بھوکے مسلمان کو کھانا کھلانا۔” جابر ~h سے روایت ہے۔

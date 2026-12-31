@@ -259,8 +259,8 @@ U: “ستارے آسمان کے لیے امان ہیں؛ جب ستارے چلے
 E: “Phlegm in the mosque is a sin, and its expiation is to bury it.” From Anas ~h.
 U: “مسجد میں بلغم (تھوکنا) گناہ ہے، اور اس کا کفارہ اسے دفن کرنا ہے۔” انس ~h سے روایت ہے۔
 #12728
-E: “Date palms and trees are a blessing for their owners and for their offspring after them, if they are thankful to Allah.” From al-Hasan ibn Ali ~h.
-U: “کھجور کے درخت اور (دوسرے) درخت اپنے مالکوں کے لیے اور ان کے بعد ان کی نسل کے لیے برکت ہیں، جب وہ اللہ کے شکر گزار ہوں۔” حسن بن علی ~h سے روایت ہے۔
+E: “Date palms and trees are a blessing for their owners and for their offspring after them, if they are thankful to Allah.” From al-Hasan ibn Ali ~t.
+U: “کھجور کے درخت اور (دوسرے) درخت اپنے مالکوں کے لیے اور ان کے بعد ان کی نسل کے لیے برکت ہیں، جب وہ اللہ کے شکر گزار ہوں۔” حسن بن علی ~t سے روایت ہے۔
 #12729
 E: “Regret is repentance.” From Ibn Masud ~h and from Anas ~h.
 U: “ندامت توبہ ہے۔” ابن مسعود ~h سے اور انس ~h سے روایت ہے۔

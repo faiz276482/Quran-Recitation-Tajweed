@@ -15,8 +15,8 @@ U: “جس کے پاس میرا ذکر کیا جائے وہ مجھ پر درود
 E: “Whoever loses his sight in this world, Allah makes a light for him on the Day of Resurrection, if he was righteous.” From Ibn Masud ~h.
 U: “جس کی بینائی دنیا میں چلی گئی، اللہ قیامت کے دن اس کے لیے نور بنائے گا، اگر وہ نیک تھا۔” ابن مسعود ~h سے روایت ہے۔
 #11776
-E: “Whoever goes out for a need of his Muslim brother and his need is fulfilled, a hajj and an umrah are written for him; and if it is not fulfilled, an umrah is written for him.” From al-Hasan ibn Ali ~h.
-U: “جو اپنے مسلمان بھائی کی حاجت کے لیے گیا اور اس کی حاجت پوری ہو گئی، اس کے لیے ایک حج اور ایک عمرہ لکھا جاتا ہے؛ اور اگر پوری نہ ہوئی تو اس کے لیے ایک عمرہ لکھا جاتا ہے۔” حسن بن علی ~h سے روایت ہے۔
+E: “Whoever goes out for a need of his Muslim brother and his need is fulfilled, a hajj and an umrah are written for him; and if it is not fulfilled, an umrah is written for him.” From al-Hasan ibn Ali ~t.
+U: “جو اپنے مسلمان بھائی کی حاجت کے لیے گیا اور اس کی حاجت پوری ہو گئی، اس کے لیے ایک حج اور ایک عمرہ لکھا جاتا ہے؛ اور اگر پوری نہ ہوئی تو اس کے لیے ایک عمرہ لکھا جاتا ہے۔” حسن بن علی ~t سے روایت ہے۔
 #11777
 E: “Whoever sees a snake and does not kill it for fear that it will be avenged is not of us.” From Ibn Abi Laila.
 U: “جس نے سانپ دیکھا اور اس کے بدلہ لینے کے خوف سے اسے نہ مارا، وہ ہم میں سے نہیں۔” ابن ابی لیلیٰ سے روایت ہے۔
@@ -182,18 +182,18 @@ U: “جس نے کسی زمین میں اس کے مالکوں کی اجازت ک
 E: “Whoever sows a crop and birds or any creature seeking food eat of it, it is a sadaqah for him.” From Khallad ibn al-Saib.
 U: “جس نے کوئی کھیتی بوئی اور اس میں سے پرندوں یا روزی ڈھونڈنے والے کسی جاندار نے کھایا، وہ اس کے لیے صدقہ ہے۔” خلاد بن سائب سے روایت ہے۔
 #11826
-E: “Whoever accuses a slave woman of adultery without having seen her commit it, Allah will flog him on the Day of Resurrection with a whip of fire.” From Abu Dharr ~h.
+E: “Whoever accuses a slave woman of zina without having seen her commit it, Allah will flog him on the Day of Resurrection with a whip of fire.” From Abu Dharr ~h.
 U: “جس نے کسی لونڈی پر زنا کی تہمت لگائی جبکہ اس نے اسے زنا کرتے نہیں دیکھا، اللہ قیامت کے دن اسے آگ کے کوڑے سے مارے گا۔” ابو ذر ~h سے روایت ہے۔
 #11827
-E: “Whoever commits adultery or drinks wine, Allah pulls faith out of him as a person pulls the shirt off over his head.” From Abu Hurairah ~h.
+E: “Whoever commits zina or drinks wine, Allah pulls faith out of him as a person pulls the shirt off over his head.” From Abu Hurairah ~h.
 U: “جس نے زنا کیا یا شراب پی، اللہ اس سے ایمان اس طرح کھینچ لیتا ہے جس طرح انسان اپنے سر سے قمیص اتارتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: A stern warning; do not call a particular person a disbeliever because of it. The next hadith (11828) speaks of repentance.
 #11828
-E: “Whoever commits adultery, faith goes out of him; and if he repents, Allah accepts his repentance.” From Sharik.
+E: “Whoever commits zina, faith goes out of him; and if he repents, Allah accepts his repentance.” From Sharik.
 U: “جس نے زنا کیا اس سے ایمان نکل جاتا ہے؛ پھر اگر وہ توبہ کرے تو اللہ اس کی توبہ قبول کرتا ہے۔” شریک سے روایت ہے۔
 N: A stern warning; do not call a particular person a disbeliever because of it.
 #11829
-E: “Whoever commits adultery, adultery is committed against him, even if with the walls of his house.” From Anas ~h.
+E: “Whoever commits zina, zina is committed against him, even if with the walls of his house.” From Anas ~h.
 U: “جس نے زنا کیا اس کے ساتھ زنا کیا جائے گا، خواہ اس کے گھر کی دیواروں سے ہی ہو۔” انس ~h سے روایت ہے۔
 N: See the grading. The meaning is not certain; suspect no one in a family because of it. No one bears the burden of another (al-Anam 6:164).
 #11830

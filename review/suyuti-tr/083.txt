@@ -40,8 +40,8 @@ N: The days of the month are meant. This is not medical advice; see the grading.
 E: “Whoever wants to make the hajj, let him make haste.” From Ibn Abbas ~t.
 U: “جو حج کا ارادہ کرے وہ جلدی کرے۔” ابن عباس ~t سے روایت ہے۔
 #11333
-E: “Whoever wants to make the hajj, let him make haste, for a person may fall ill, an animal may be lost, and a need may come up.” From al-Fadl ~h.
-U: “جو حج کا ارادہ کرے وہ جلدی کرے، کیونکہ کبھی بیمار ہونے والا بیمار ہو جاتا ہے، (سواری) گم ہو جاتی ہے اور کوئی ضرورت پیش آ جاتی ہے۔” فضل ~h سے روایت ہے۔
+E: “Whoever wants to make the hajj, let him make haste, for a person may fall ill, an animal may be lost, and a need may come up.” From al-Fadl ~t.
+U: “جو حج کا ارادہ کرے وہ جلدی کرے، کیونکہ کبھی بیمار ہونے والا بیمار ہو جاتا ہے، (سواری) گم ہو جاتی ہے اور کوئی ضرورت پیش آ جاتی ہے۔” فضل ~t سے روایت ہے۔
 #11334
 E: “Whoever wants to do something and takes counsel about it with a Muslim person, Allah guides him to the soundest of his affairs.” From Ibn Abbas ~t.
 U: “جس نے کسی کام کا ارادہ کیا اور اس میں کسی مسلمان شخص سے مشورہ کیا، اللہ اسے اس کے سب سے درست کام کی توفیق دیتا ہے۔” ابن عباس ~t سے روایت ہے۔
@@ -60,7 +60,7 @@ U: “جو اللہ سے پاک اور پاکیزہ حالت میں ملنا چ�
 N: “Free” means not slaves. See the grading.
 #11339
 E: “Whoever wants to sleep on his bed at night and sleeps on his right side, then recites ‘Say: He is Allah, One’ a hundred times, when it is the Day of Resurrection the Lord says to him: ‘My servant, enter Paradise on your right.’” From Anas ~h.
-U: “جو رات کو اپنے بستر پر سونا چاہے، پھر اپنی دائیں کروٹ پر سوئے، پھر سو مرتبہ قل ہو اللہ احد پڑھے، تو جب قیامت کا دن ہو گا رب اس سے کہے گا: ‘اے میرے بندے! اپنی دائیں طرف جنت میں داخل ہو جا۔’” انس ~h سے روایت ہے۔
+U: “جو رات کو اپنے بستر پر سونا چاہے، پھر اپنی دائیں کروٹ پر سوئے، پھر سو مرتبہ قل ہو اللہ احد پڑھے، تو جب قیامت کا دن ہو گا رب اس سے فرمائے گا: ‘اے میرے بندے! اپنی دائیں طرف جنت میں داخل ہو جا۔’” انس ~h سے روایت ہے۔
 N: The surah is al-Ikhlas (112).
 #11340
 E: “Whoever intends evil to the people of al-Madinah, Allah will melt him as salt melts in water.” From Abu Hurairah ~h and from Sad ~h.
@@ -73,8 +73,8 @@ E: “Whoever turns back from his religion, kill him.” From Ismah ibn Malik ~h
 U: “جو اپنے دین سے پھر جائے اسے قتل کر دو۔” عصمہ بن مالک ~h سے روایت ہے۔
 N: It gives no one leave to harm or kill anyone, nor to declare a person an apostate. Such matters are for a court; ask a scholar.
 #11343
-E: “Whoever sends money (to be spent) in the way of Allah and stays in his house has seven hundred dirhams for every dirham; and whoever goes to fight himself in the way of Allah and spends for that purpose has seven hundred thousand dirhams for every dirham.” From al-Hasan ibn Ali ~h, Abu al-Darda ~h, Abu Hurairah ~h, Abu Umamah ~h, Ibn Umar ~t, Ibn Amr ~t, Jabir ~h and Imran ibn al-Husain ~h.
-U: “جس نے اللہ کی راہ میں خرچ بھیجا اور خود اپنے گھر میں رہا، اس کے لیے ہر درہم کے بدلے سات سو درہم ہیں؛ اور جس نے خود اللہ کی راہ میں جنگ کی اور اس راہ میں خرچ کیا، اس کے لیے ہر درہم کے بدلے سات لاکھ درہم ہیں۔” حسن بن علی ~h، ابو درداء ~h، ابوہریرہ ~h، ابو امامہ ~h، ابن عمر ~t، ابن عمرو ~t، جابر ~h اور عمران بن حصین ~h سے روایت ہے۔
+E: “Whoever sends money (to be spent) in the way of Allah and stays in his house has seven hundred dirhams for every dirham; and whoever goes to fight himself in the way of Allah and spends for that purpose has seven hundred thousand dirhams for every dirham.” From al-Hasan ibn Ali ~t, Abu al-Darda ~h, Abu Hurairah ~h, Abu Umamah ~h, Ibn Umar ~t, Ibn Amr ~t, Jabir ~h and Imran ibn al-Husain ~h.
+U: “جس نے اللہ کی راہ میں خرچ بھیجا اور خود اپنے گھر میں رہا، اس کے لیے ہر درہم کے بدلے سات سو درہم ہیں؛ اور جس نے خود اللہ کی راہ میں جنگ کی اور اس راہ میں خرچ کیا، اس کے لیے ہر درہم کے بدلے سات لاکھ درہم ہیں۔” حسن بن علی ~t، ابو درداء ~h، ابوہریرہ ~h، ابو امامہ ~h، ابن عمر ~t، ابن عمرو ~t، جابر ~h اور عمران بن حصین ~h سے روایت ہے۔
 #11344
 E: “Whoever pleases people by displeasing Allah, Allah leaves him to the people; and whoever displeases people by pleasing Allah, Allah suffices him against the burden of the people.” From Aishah ~e.
 U: “جس نے اللہ کی ناراضی سے لوگوں کو راضی کیا، اللہ اسے لوگوں کے سپرد کر دیتا ہے؛ اور جس نے اللہ کی رضا سے لوگوں کو ناراض کیا، اللہ اسے لوگوں کے بوجھ سے کافی ہو جاتا ہے۔” عائشہ ~e سے روایت ہے۔
@@ -95,7 +95,7 @@ U: “جس کا علم بڑھا اور دنیا سے اس کی بے رغبتی �
 E: “Whoever does the wudu fully in severe cold has two shares of reward.” From Ali ~h.
 U: “جس نے سخت سردی میں پورا وضو کیا اس کے لیے اجر کے دو حصے ہیں۔” علی ~h سے روایت ہے۔
 #11350
-E: “Whoever lets his waist-wrapper hang down in his prayer out of pride has nothing from Allah, neither in what is lawful nor in what is forbidden.” From Ibn Masud ~h.
+E: “Whoever lets his waist-wrap hang down in his prayer out of pride has nothing from Allah, neither in what is lawful nor in what is forbidden.” From Ibn Masud ~h.
 U: “جس نے تکبر سے اپنی نماز میں اپنا تہبند لٹکایا، وہ اللہ کی طرف سے نہ حلال میں ہے نہ حرام میں۔” ابن مسعود ~h سے روایت ہے۔
 N: The last words are not explained in the text; they are a stern warning.
 #11351
@@ -186,7 +186,7 @@ E: “Whoever gains wealth, there is no zakah on him until a year has passed ove
 U: “جس نے کوئی مال حاصل کیا اس پر زکوٰۃ نہیں یہاں تک کہ اس (مال) پر ایک سال گزر جائے۔” ابن عمر ~t سے روایت ہے۔
 #11377
 E: “Whoever opens the beginning of his day with good and closes it with good, Allah says to His angels: ‘Do not write against him the sins that are in between.’” From Abdullah ibn Busr ~h.
-U: “جس نے اپنے دن کا آغاز بھلائی سے کیا اور اسے بھلائی پر ختم کیا، اللہ اپنے فرشتوں سے کہتا ہے: ‘اس کے درمیان کے گناہ اس پر نہ لکھو۔’” عبداللہ بن بسر ~h سے روایت ہے۔
+U: “جس نے اپنے دن کا آغاز بھلائی سے کیا اور اسے بھلائی پر ختم کیا، اللہ اپنے فرشتوں سے فرماتا ہے: ‘اس کے درمیان کے گناہ اس پر نہ لکھو۔’” عبداللہ بن بسر ~h سے روایت ہے۔
 #11378
 E: “Whoever claims as belonging to him something that is not of him, Allah strips him as leaves are stripped off.” From Sad ~h.
 U: “جس نے کسی ایسی چیز کو اپنے ساتھ ملایا جو اس میں سے نہیں، اللہ اسے ایسے جھاڑ دے گا جیسے پتے جھاڑے جاتے ہیں۔” سعد ~h سے روایت ہے۔
@@ -338,8 +338,8 @@ E: “Whoever suffers a killing or the loss of a limb has the choice between one
 U: “جسے خون (قتل) یا عضو کے نقصان کا صدمہ پہنچے، اسے تین میں سے ایک کا اختیار ہے: یا قصاص لے، یا دیت لے، یا معاف کر دے۔ اگر وہ چوتھی چیز چاہے تو اس کے ہاتھ پکڑ لو۔ پھر اگر اس نے ان میں سے کوئی کام کیا، اس کے بعد زیادتی کی اور قتل کیا، تو اس کے لیے آگ ہے جس میں وہ ہمیشہ ہمیشہ رہے گا۔” ابو شریح ~h سے روایت ہے۔
 N: Such matters are for a court; it gives no one leave to harm or kill anyone.
 #11420
-E: “Whoever has been struck by a misfortune, then remembers his misfortune and says anew ‘We belong to Allah and to Him we return’, even if it was long ago, Allah writes for him the like of the reward of the day he was struck.” From al-Husain ibn Ali ~h.
-U: “جسے کوئی مصیبت پہنچی، پھر اس نے اپنی مصیبت کو یاد کیا اور نئے سرے سے انا للہ و انا الیہ راجعون کہا، اگرچہ اسے لمبا زمانہ گزر چکا ہو، اللہ اس کے لیے اس دن کے اجر کے برابر اجر لکھتا ہے جس دن اسے (مصیبت) پہنچی تھی۔” حسین بن علی ~h سے روایت ہے۔
+E: “Whoever has been struck by a misfortune, then remembers his misfortune and says anew ‘We belong to Allah and to Him we return’, even if it was long ago, Allah writes for him the like of the reward of the day he was struck.” From al-Husain ibn Ali ~t.
+U: “جسے کوئی مصیبت پہنچی، پھر اس نے اپنی مصیبت کو یاد کیا اور نئے سرے سے انا للہ و انا الیہ راجعون کہا، اگرچہ اسے لمبا زمانہ گزر چکا ہو، اللہ اس کے لیے اس دن کے اجر کے برابر اجر لکھتا ہے جس دن اسے (مصیبت) پہنچی تھی۔” حسین بن علی ~t سے روایت ہے۔
 N: The words are from al-Baqarah 2:156.
 #11421
 E: “Whoever is struck by a misfortune in his wealth or his body, conceals it and does not complain of it to people, it is a right on Allah that He forgive him.” From Ibn Abbas ~t.
@@ -444,8 +444,8 @@ E: “Whoever holds a spear in the way of Allah, Allah holds him back from sins 
 U: “جس نے اللہ کی راہ میں نیزہ تھاما، اللہ قیامت کے دن اسے گناہوں سے روک لے گا۔” ابوہریرہ ~h سے روایت ہے۔
 N: The two verbs come from one root (aql: to tie, to hold). The text does not explain how he is held back from sins on that day.
 #11450
-E: “Whoever spends ten days in itikaf in Ramadan, it is like two hajjs and two umrahs.” From al-Husain ibn Ali ~h.
-U: “جس نے رمضان میں دس دن اعتکاف کیا، وہ دو حج اور دو عمروں کی طرح ہے۔” حسین بن علی ~h سے روایت ہے۔
+E: “Whoever spends ten days in itikaf in Ramadan, it is like two hajjs and two umrahs.” From al-Husain ibn Ali ~t.
+U: “جس نے رمضان میں دس دن اعتکاف کیا، وہ دو حج اور دو عمروں کی طرح ہے۔” حسین بن علی ~t سے روایت ہے۔
 N: Itikaf: staying in the mosque for worship.
 #11451
 E: “Whoever spends time in itikaf out of faith and hope for the reward, his past sins are forgiven him.” From Aishah ~e.

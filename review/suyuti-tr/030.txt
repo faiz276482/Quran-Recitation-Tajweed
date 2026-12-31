@@ -347,8 +347,8 @@ N: The narrator is not named here.
 E: “So-and-so gave me a she-camel as a gift, and I gave him six young she-camels for it, yet he kept on being displeased. I was about to accept no gift except from a Qurashi, an Ansari, a Thaqafi or a Dawsi.” From Abu Hurairah ~h.
 U: “فلاں نے مجھے ایک اونٹنی ہدیہ دی تو میں نے اسے اس کے بدلے چھ جوان اونٹنیاں دیں، پھر بھی وہ ناراض ہی رہا۔ میں نے ارادہ کیا تھا کہ کوئی ہدیہ قبول نہ کروں سوائے قریشی یا انصاری یا ثقفی یا دوسی کے۔” ابوہریرہ ~h سے روایت ہے۔
 #3993
-E: “On Friday there is an hour in which no one has himself cupped but he dies.” From al-Husain ibn Ali ~h.
-U: “جمعہ میں ایک گھڑی ہے جس میں کوئی پچھنے نہیں لگواتا مگر وہ مر جاتا ہے۔” حسین بن علی ~h سے روایت ہے۔
+E: “On Friday there is an hour in which no one has himself cupped but he dies.” From al-Husain ibn Ali ~t.
+U: “جمعہ میں ایک گھڑی ہے جس میں کوئی پچھنے نہیں لگواتا مگر وہ مر جاتا ہے۔” حسین بن علی ~t سے روایت ہے۔
 N: See the grading. This is not medical advice.
 #3994
 E: “On Friday there is an hour in which no one has himself cupped but an illness comes upon him from which he is not healed.” From Ibn Umar ~t.
