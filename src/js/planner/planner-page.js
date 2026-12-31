@@ -1,5 +1,5 @@
 /* 🗓️ Deen & Duniya planner, the screens (#planner): Day, Month, task form, leftovers, calendar, settings. The working part is planner.js. */
-const DP={day:"",tab:"day",mon:"",F:null};
+const DP={day:"",tab:"day",mon:"",yr:0,wk:"",all:0,F:null};
 const dpTag=k=>`<span class="dpk${k==="d"?" dpkd":""}">${k==="d"?"Deen":"Duniya"}</span>`,dpSay=(ds,o)=>dpD(ds).toLocaleDateString([],o||{weekday:"long",day:"numeric",month:"long"}),dpDur=n=>n>=60?Math.floor(n/60)+" h"+(n%60?" "+n%60+" min":""):n+" min";
 const dpHj=H=>H.y?`${H.d} ${HJ_MON[H.m-1]} ${H.y} AH`:"";
 function dpRep(t){const s=dpD(t.s);return t.r==="once"?"":t.r==="week"?t.w.length===7?"every day":t.w.slice().sort().join()==="1,2,3,4,5"?"Mon to Fri":t.w.slice().sort().map(d=>DP_WD[d].slice(0,3)).join(", "):t.r==="month"?`day ${s.getDate()} of each month`:t.r==="year"?"every "+s.toLocaleDateString([],{day:"numeric",month:"long"}):(h=>`every ${h.d} ${HJ_MON[h.m-1]}`)(hjOf(s))}
@@ -10,8 +10,8 @@ function renderPlanner(){const v=$("toolView");if(!DP.day||DP.day<dpToday()&&DP.
   nzLoad().then(a=>{NZ.a=a;if(location.hash!=="#planner"||!$("dpBody"))return;dpDraw();const s=jtSync();if(s)s.then(()=>dpDraw()).catch(()=>{});
     const X=dpGet();if(X.ask!==dpToday()&&dpLeft(X).length){X.ask=dpToday();dpSave(X);dpLeftOpen()}})
    .catch(()=>{const B=$("dpBody");if(!B)return;B.innerHTML=`<p>Couldn’t load prayer times. Check your connection. <button type="button" data-dp="retry">Retry</button></p>`})}
-function dpDraw(){const B=$("dpBody");if(!B||!NZ.a||!nzPlace())return;const m=DP.tab==="month";
-  B.innerHTML=`<div class="lkhx"><div class="vt" role="group" aria-label="View"><button type="button" data-dp="day" aria-pressed="${!m}">Day</button><button type="button" data-dp="month" aria-pressed="${m}">Month</button></div>${m?dpMonthHTML():dpDayHTML()}`;
+function dpDraw(){const B=$("dpBody");if(!B||!NZ.a||!nzPlace())return;const k=DP.tab,on=t=>`data-dp="${t}" aria-pressed="${k===t}"`;
+  B.innerHTML=`<div class="lkhx"><div class="vt" role="group" aria-label="View"><button type="button" ${on("day")}>Day</button><button type="button" ${on("month")}>Month</button><button type="button" ${on("year")}>Year</button></div>${k==="year"?dpYearHTML():k==="month"?dpMonthHTML():dpDayHTML()}`;
   B.querySelectorAll(".dpev").forEach(refLinks)}
 
 /* — Day — */
@@ -36,6 +36,7 @@ function dpDayHTML(){const X=dpGet(),ds=DP.day,td=dpToday(),D=dpDay(X,ds),T=D.T,
    ${(f=>f?`<div class="dpnote dpfa"><span class="dpn"><b>🌙 Sunnah fast tomorrow: ${f.n}</b><small>${DP_FAST[f.k].why} <button type="button" class="bm" data-dpfw="${f.k}">Hadith</button></small></span><span class="dpfb"><button type="button" class="dpb" data-dpfa="${f.k}">＋ Plan it</button><button type="button" class="bm" data-dpfn="${f.k}">Not now</button></span></div>`:"")(ds===td?dpFastFor(X,dpAdd(td,1),1):null)}
    ${D.fast?`<div class="dpnote"><button type="button" class="dpx" data-dpf="${ds}" aria-pressed="${D.fastOn}" aria-label="Fasted: ${escH(D.fast)}"${ds>td?" disabled":""}><i>${D.fastOn?"✓":""}</i></button><span class="dpn"><b>Fast: ${escH(D.fast)}</b><small>${nzT(T.t.fajr)} to ${nzT(T.t.maghrib)}</small></span></div>`:""}
    <div data-attbox="1"><p class="small pwm" aria-live="polite"></p>${pre?`<div class="dpl dppre">${group(0,"Before Fajr")}</div>`:""}${bars}</div>
+   ${dpWkRow("lkc")}
    ${dpWhy()}`}
 function dpWhy(){return lkFold({e:"ℹ️",t:"Why around the prayers?",s:"The evidence",cls:"dpev"},`<ul class="small">
    <li>Prayer has fixed times (an-Nisāʾ 4:103), and the deed dearest to Allah is the prayer at its time (al-Bukhārī 527).</li>
@@ -182,5 +183,5 @@ document.addEventListener("click",async e=>{const q=s=>e.target.closest&&e.targe
     if(k==="nt"&&!X.f.nt&&!await dpAllow())return;const Y=dpGet();const c=Y.f[k]&&Y.c[k];Y.f[k]=Y.f[k]?0:1;if(c)delete Y.c[k];if(!Y.f.mt&&!Y.f.wd&&!Y.f.yr)Y.f.nt=0;dpSave(Y);dpDraw();if(c){let ds=dpToday();for(let i=0;i<400&&!dpFast({f:{[k]:1}},ds);i++)ds=dpAdd(ds,1);dpCalTell({n:DP_FAST[k].n,r:"week",s:ds,c},ds,"del")}return}
   if(!(b=q("[data-dp]")))return;const k=b.dataset.dp;
   if(k==="retry"){renderPlanner();return}if(k==="set"){dpSet();return}if(k==="left"){dpLeftOpen();return}if(k==="calall"){dpCal(null);return}
-  if(k==="day"||k==="month"){DP.tab=k;DP.mon=""}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();
+  if(k==="day"||k==="month"||k==="year"){DP.tab=k;DP.mon="";DP.yr=DP.all=0}else if(k==="prev"||k==="next")DP.day=dpAdd(DP.day,k==="prev"?-1:1);else if(k==="today")DP.day=dpToday();
   else if(k==="mprev"||k==="mnext"){const [y,m]=DP.mon.split("-").map(Number);DP.mon=khDate(new Date(y,m-1+(k==="mnext"?1:-1),1,12)).slice(0,7)}dpDraw()});

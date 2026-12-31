@@ -1,0 +1,26 @@
+/* ⚖️ My week (#planner-week; owner, 2026-12-31): the prayers marked and the Deen and Duniya tasks ticked, side by side, Sunday to Saturday like the Month tab. Never a score and never a blame. It opens from the Day page and from Year → Goals. */
+const dpWk0=ds=>dpAdd(ds,-dpD(ds).getDay());
+/* v[i] = {ds, d, w: ticked Deen / Duniya tasks, n, due: prayers}. A fast that was ticked is Deen. Needs NZ.a for today's prayers */
+function dpWeek(X,s){const td=dpToday(),K=new Map(X.t.map(t=>[String(t.i),t.k])),o={v:[],d:0,w:0,n:0,due:0};
+  for(let i=0;i<7;i++){const ds=dpAdd(s,i),q={ds,d:0,w:0,n:0,due:0};if(ds<=td){for(const [id,v] of Object.entries(X.d[ds]||{})){if(v!==1)continue;const k=id==="f"?"d":K.get(id);if(k==="d")q.d++;else if(k)q.w++}
+      const r=attRow(ds),t=ds===td?attToday(r):{n:r.filter(attPr).length,due:5-attEx(r)};q.n=t.n;q.due=t.due}o.v.push(q);for(const k of ["d","w","n","due"])o[k]+=q[k]}return o}
+function dpWkRow(cls=""){let s="Deen and Duniya, side by side";try{const o=dpWeek(dpGet(),dpWk0(dpToday()));if(o.d+o.w)s=`Ticked so far: Deen ${o.d}, Duniya ${o.w}`}catch(e){}return lkRow({h:"#planner-week",e:"⚖️",t:"My week",s,cls,at:"data-norb"})}
+function renderWeek(){const v=$("toolView"),head=lkHead("My week",{b:"#planner",bt:"Deen & Duniya",s:"What you ticked, side by side"});
+  if(!nzPlace()){v.innerHTML=head+`<div id="wkBody"></div>`;nzNeedPlace($("wkBody"),()=>{if(location.hash==="#planner-week")renderWeek()});return}
+  v.innerHTML=head+`<div id="wkBody">${ldPage("Loading prayer times…")}</div>`;nzLoad().then(a=>{NZ.a=a;DP.wk=dpWk0(dpToday());wkDraw()}).catch(()=>{const B=$("wkBody");if(B)B.innerHTML=`<p>Couldn’t load prayer times. Check your connection. <button type="button" data-wk="0">Retry</button></p>`})}
+function wkDraw(){const B=$("wkBody");if(!B||!NZ.a)return;const td=dpToday(),s=DP.wk,e=dpAdd(s,6),o=dpWeek(dpGet(),s),top=Math.max(4,...o.v.map(q=>Math.max(q.d,q.w))),D={day:"numeric",month:"long"},H=hjOf(dpD(s)),h=hjOf(dpD(e)),
+    bar=(n,c)=>`<i class="${c}${n?"":" no"}" style="height:${n?Math.round(n*92/top):3}px"></i>`,big=(n,t)=>`<div><b>${n}</b><span>${t}</span></div>`;
+  B.innerHTML=`<div class="lkhx"><div class="dpnav"><button type="button" class="lkic dpr dpbk" data-wk="-7" aria-label="Previous week"></button><div><b>${escH(dpSay(s,D))} to ${escH(dpSay(e,D))}</b>${H.y?`<small>${H.d} ${H.m===h.m?"":HJ_MON[H.m-1]+" "}to ${h.d} ${HJ_MON[h.m-1]} ${h.y} AH</small>`:""}</div><button type="button" class="lkic dpr dpfw" data-wk="7" aria-label="Next week"${e>=td?" disabled":""}></button></div></div>
+   <div class="lkbox wkc"><div class="wkn">${big(`${o.n} / ${o.due}`,"Prayers")}${big(o.d,"Deen")}${big(o.w,"Duniya")}</div>
+    <div class="wkb">${o.v.map(q=>`<button type="button" data-wkd="${q.ds}"${q.ds===td?' aria-current="date"':""} aria-label="${escH(dpSay(q.ds))}: ${q.d} Deen, ${q.w} Duniya"><span>${bar(q.d,"wkd")}${bar(q.w,"wkw")}</span><b>${DP_WD[dpD(q.ds).getDay()].slice(0,2)}</b></button>`).join("")}</div>
+    <p class="wkk"><span><i class="wkd"></i>Deen</span><span><i class="wkw"></i>Duniya</span></p></div>
+   <p class="small">Tasks you ticked in the planner, each day; tap a day to open it. Prayers: the ones you marked, out of those whose time has come. This is no score: the app cannot see what Allah accepts, nor what you did without ticking it.</p>
+   <p class="lklab">Did each get its right this week?</p><div class="lkbox">${[["🤲","My Lord","Prayers, Quran, dhikr"],["🌿","Myself","Sleep, food, rest"],["🏠","My family","Time together"]].map(([m,t,x],i)=>`<div class="dpq"><span class="lki" aria-hidden="true">${m}</span><span class="dpn"><b>${t}</b><small>${x}</small></span><button type="button" class="dpb" data-wkp="${i}" aria-label="Plan something: ${t}">＋ Plan</button></div>`).join("")}</div>
+   ${lkFold({e:"ℹ️",t:"Where this comes from",s:"The evidence",cls:"dpev"},`<ul class="small"><li><b>Each its right:</b> Salmān, raḍiya llāhu ʿanhu, told Abū d-Dardāʾ, raḍiya llāhu ʿanhu, that his Lord, his own self and his family each have a right over him, and to give each its right. The Prophet ﷺ said: “Salmān has spoken the truth” (al-Bukhārī 1968).</li>
+    <li><b>Your body too:</b> the Prophet ﷺ told ʿAbdullāh ibn ʿAmr, raḍiya llāhu ʿanhumā, not to fast every day and pray all night, because his body, his wife and his guest have a right over him (al-Bukhārī 1975).</li>
+    <li><b>Duniya can be rewarded:</b> what a man spends on his family for Allah’s sake is charity for him (al-Bukhārī 55; Muslim 995).</li>
+    <li><b>A little, but always:</b> the deeds Allah loves most are the most constant, even if few (al-Bukhārī 6465).</li></ul><p class="small">Counting tasks by the week is only a way to plan. The app does not say it is a sunnah.</p>`)}`;refLinks(B)}
+document.addEventListener("click",e=>{if(!$("wkBody"))return;const b=e.target.closest&&e.target.closest("[data-wk],[data-wkd],[data-wkp]");if(!b)return;const D=b.dataset;
+  if(D.wk==="0")renderWeek();else if(D.wk){DP.wk=dpAdd(DP.wk,+D.wk);wkDraw()}
+  else if(D.wkd){DP.day=D.wkd;DP.seen=dpToday();DP.tab="day";location.hash="#planner"}
+  else{DP.day=dpToday();dpForm([{k:"d"},{n:"Go to bed early",p:6},{n:"Time with my family",p:5}][+D.wkp])}});
