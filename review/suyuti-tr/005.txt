@@ -465,7 +465,7 @@ E: “When a tame (animal) turns wild and cannot be held, what makes a wild one 
 U: “جب پالتو (جانور) وحشی ہو جائے اور قابو میں نہ آئے تو اسے وہی چیز حلال کرتی ہے جو وحشی کو حلال کرتی ہے۔” جابر ~h سے روایت ہے۔
 N: It means that it may be shot like game.
 #685
-E: “When a newborn boy cries out, the (funeral) prayer is prayed over him and he inherits.” From Jabir ~h.
+E: “When a (newborn) child cries out, the (funeral) prayer is prayed over it and it inherits.” From Jabir ~h.
 U: “جب بچہ (پیدا ہو کر) آواز نکالے تو اس پر نماز (جنازہ) پڑھی جائے گی اور وہ وارث ہو گا۔” جابر ~h سے روایت ہے۔
 #686
 E: “When the newborn cries out, he inherits.” From Abu Hurairah ~h.

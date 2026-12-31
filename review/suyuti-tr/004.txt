@@ -2,7 +2,7 @@
 E: “Do good when you are put in authority, and pardon those you own.” From Abu Said ~h.
 U: “جب تمہیں ذمہ داری دی جائے تو اچھا سلوک کرو، اور جن کے تم مالک ہو انہیں معاف کرو۔” ابو سعید ~h سے روایت ہے۔
 #394
-E: “Make the rows straight and good in the prayer.” From Abu Hurairah ~h.
+E: “Set up the rows well in the prayer.” From Abu Hurairah ~h.
 U: “نماز میں صفیں اچھی طرح قائم کرو۔” ابوہریرہ ~h سے روایت ہے۔
 #395
 E: “Make the voices beautiful in the Quran.” From Ibn Abbas ~t.
@@ -47,7 +47,7 @@ U: “کھودو، گہرا کرو اور کشادہ کرو؛ دو دو اور �
 N: It was said of the dead of Uhud. The print has one dot too many in the word “Dig”.
 #408
 E: “Guard your private parts except from your wife or those your right hand possesses.” It was said, “And when people are among one another?” He said, “If you are able that no one sees them, let no one see them.” It was said, “And when one of us is alone?” He said, “Allah has more right than people that one be shy of Him.” From Bahz ibn Hakim, from his father, from his grandfather ~h.
-U: “اپنی شرم گاہ کی حفاظت کرو سوائے اپنی بیوی یا اپنی لونڈی کے۔” کہا گیا: “جب لوگ آپس میں ایک دوسرے کے ساتھ ہوں؟” فرمایا: “اگر تم سے ہو سکے کہ کوئی اسے نہ دیکھے تو کوئی اسے ہرگز نہ دیکھے۔” کہا گیا: “جب ہم میں سے کوئی اکیلا ہو؟” فرمایا: “اللہ لوگوں سے زیادہ حق دار ہے کہ اس سے حیا کی جائے۔” بہز بن حکیم سے روایت ہے، وہ اپنے والد سے، وہ اپنے دادا ~h سے۔
+U: “اپنی شرم گاہ کی حفاظت کرو سوائے اپنی بیوی یا اس کے جس کا تمہارا دایاں ہاتھ مالک ہو۔” کہا گیا: “جب لوگ آپس میں ایک دوسرے کے ساتھ ہوں؟” فرمایا: “اگر تم سے ہو سکے کہ کوئی اسے نہ دیکھے تو کوئی اسے ہرگز نہ دیکھے۔” کہا گیا: “جب ہم میں سے کوئی اکیلا ہو؟” فرمایا: “اللہ لوگوں سے زیادہ حق دار ہے کہ اس سے حیا کی جائے۔” بہز بن حکیم سے روایت ہے، وہ اپنے والد سے، وہ اپنے دادا ~h سے۔
 #409
 E: “Guard your tongue.” From Malik ibn Yukhamir.
 U: “اپنی زبان کی حفاظت کرو۔” مالک بن یخامر سے روایت ہے۔
@@ -367,7 +367,7 @@ E: “Hand her over to her maternal aunt, for the maternal aunt is a mother.” 
 U: “اسے اس کی خالہ کے حوالے کرو، کیونکہ خالہ ماں ہے۔” علی ~h سے روایت ہے۔
 #506
 E: “Bury the slain where they fell.” From Jabir ~h.
-U: “شہیدوں کو ان کے گرنے کی جگہوں پر دفن کرو۔” جابر ~h سے روایت ہے۔
+U: “قتل ہونے والوں کو ان کے گرنے کی جگہوں پر دفن کرو۔” جابر ~h سے روایت ہے۔
 #507
 E: “Bury your blood, your hair and your nails, so that the sorcerers do not play with them.” From Jabir ~h.
 U: “اپنا خون، اپنے بال اور اپنے ناخن دفن کر دو، تاکہ جادوگر ان سے نہ کھیلیں۔” جابر ~h سے روایت ہے۔
@@ -445,6 +445,7 @@ U: “جب مسلمان اپنے علماء سے بغض رکھیں، اپنے ب
 #531
 E: “When a slave runs away to (the land of) shirk, his blood becomes lawful.” From Jarir ~h.
 U: “جب غلام شرک (کی زمین) کی طرف بھاگ جائے تو اس کا خون حلال ہو گیا۔” جریر ~h سے روایت ہے۔
+N: Punishments belong to a court, never to private persons.
 #532
 E: “When a slave runs away, no prayer of his is accepted.” From Jarir ~h.
 U: “جب غلام بھاگ جائے تو اس کی کوئی نماز قبول نہیں کی جاتی۔” جریر ~h سے روایت ہے۔
