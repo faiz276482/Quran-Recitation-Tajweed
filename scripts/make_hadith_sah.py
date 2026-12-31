@@ -11,6 +11,7 @@ which searches it is close to. Never write a text, a note or a translation of hi
 
 <work folder>: cover.json ({number: {txt, len, page: [page id, …], best: [[share, …, …, book, number, …]]}}),
 tohed-en.jsonl, tohed-ur.jsonl (one JSON object per page: n = page number there, h = the hadith part of the page).
+byalb.json (optional): {number: [page number, …]} as islamicurdubooks.com lists them, for numbers that the text alone leaves open.
 <model dir>: as for make_hadith_emb.py.
 
 Output, static/data/hadith-emb/<v>/: sah.json = [[number, Shamela page, tohed.com page or 0, [book, number] of the app or 0], …],
@@ -39,7 +40,7 @@ def pages(path):
     return out
 
 
-def match(cover, P):
+def match(cover, P, listed=None):
     """number → its page on tohed.com: the page prints the same Arabic, so three-word runs must agree both ways; the best one and
     clearly better than the next one with another text"""
     runs = lambda t: {t[i:i + 3] for i in range(len(t) - 2)} if len(t) > 2 else {t}
@@ -58,7 +59,14 @@ def match(cover, P):
         rival = next((s for s, n in L[1:] if not twin(n)), 0)
         if L[0][0] - rival >= .1: got[k] = min([L[0][1]] + [n for s, n in L[1:] if twin(n) and L[0][0] - s < .1])
     twice = {n for n, c in Counter(got.values()).items() if c > 1}
-    return {k: n for k, n in got.items() if n not in twice}
+    got = {k: n for k, n in got.items() if n not in twice}
+    # what the text left open: the page another list gives for his number, if at least 70 % of the shorter text's words are in the other
+    for k, L in (listed or {}).items():
+        if k in got or k not in cover: continue
+        a = set(norm(cover[k]["txt"]).split()); b = {n: set(norm(P[n][0]).split()) for n in L or () if n in P and P[n][0] and n not in got.values()}
+        s, n = max(((len(a & w) / max(1, min(len(a), len(w))), -n) for n, w in b.items()), default=(0, 0))
+        if s >= .7: got[k] = -n
+    return got
 
 
 def body(t, lang):
@@ -72,7 +80,8 @@ def main():
     C, mdir = sys.argv[1], sys.argv[2]
     cover = json.load(open(os.path.join(C, "cover.json"), encoding="utf-8"))
     P = {l: pages(os.path.join(C, f"tohed-{l}.jsonl")) for l in ("en", "ur")}
-    M = match(cover, {**P["ur"], **P["en"]})
+    f = os.path.join(C, "byalb.json"); listed = json.load(open(f)) if os.path.exists(f) else None
+    M = match(cover, {**P["ur"], **P["en"]}, listed)
     print("numbers", len(cover), "pages read", {l: len(p) for l, p in P.items()}, "matched", len(M))
     if "--match" in sys.argv: return
     import onnxruntime as ort

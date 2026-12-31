@@ -12,7 +12,7 @@ no text, and every result is the normal `hCard` with its chain, gradings and war
 |---|---|---|
 | Model | multilingual-e5-small (MIT, intfloat), int8 ONNX from Xenova, pinned revision `761b726dd34fb83930e26aab4e9ac3899aa1fa78` | ~135 MB (~165 MB with the model runner), downloaded once from Hugging Face, cached in Cache `hsearch-v1` (cache-first). Runs in the inline worker `js-hsearch` with onnxruntime-web 1.31.1 (same runtime as the checker). |
 | Tokenizer | JS port of the XLM-R sentencepiece Unigram tokenizer in the worker | per-character NFKC + exception table, base+mark composition, Metaspace Viterbi; 0 differences from Python `tokenizers` on 1,472 texts. |
-| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261231a`, ~62 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
+| Index | `static/data/hadith-emb/<HSS_V>/` (now `20261231b`, ~62 MB with all files) | built by `scripts/make_hadith_emb.py`. A NEW folder name for every change (the service worker caches `/data/` by pathname). `HSS_V` in `src/index.html` must match. |
 | Roman Urdu | `ru*` functions in `src/js/search/roman-urdu.js` = `scripts/roman_urdu.py` (keep both equal: `python3 scripts/roman_urdu.py --test <folder>`) | candidates come only from the app's own Urdu words (`ur-words.txt`). |
 | UI | own page `#hadith-search` (`renderHadith` branch, `hssHTML` / `hssMount` / `hssRun` / `hssCard` / `hssMore`); library page shows one link row `hssLinkHTML` | shared full-screen card `#jov` with ■ Stop searching (`jovStopBtn`), 🧪 Experimental note `#hssExp`. |
 | Tests | `tests/regression/t106.py` (49 checks) | downloads the model; slow. |
@@ -185,20 +185,21 @@ instruction for 143 random hadith of the old books, so it shows how hard this wo
 Together 55 % (al-Adab) and 59 % (old books) in the first 10. English is the new book's weak side. Part of it is counting: al-Adab repeats many hadith of
 al-Bukhārī and Muslim, and a result from there counts as a miss unless the index links the two. 36 easier searches, close to the text: 34 in the first 10.
 
-## aṣ-Ṣaḥīḥah: numbers and links only (2026-12-31, index `20261231a`)
+## aṣ-Ṣaḥīḥah: numbers and links only (2026-12-31, index `20261231b`)
 
-The series is rights-reserved, so the app holds no text of it. `sah.json` + `sah_*.bin` = 3,597 entries: number, page links, and meaning vectors. 2,915 of
-them have a page on tohed.com (English, Urdu); the others link only to the Arabic on Shamela, because no page there has the same Arabic for certain.
-888 have the same wording as a hadith of the app: when that hadith is among the first ten results, the number is shown whatever its score.
+The series is rights-reserved, so the app holds no text of it. `sah.json` + `sah_*.bin` = 3,670 entries: number, page links, and meaning vectors. 3,602 of
+them have a page on tohed.com (English, Urdu), found by the Arabic text; 298 of 299 links picked at random have the same number in the list of
+islamicurdubooks.com (which uses the same order), and in the last one the text shows that our page is the right one. 68 link only to the Arabic on Shamela,
+because no page has the same Arabic for certain. 1,096 have the same wording as a hadith of the app: when that hadith is among the first ten results, the number is shown whatever its score.
 
 Other numbers are shown by meaning alone, from `HSS_SAHMIN` = 0.07 up. Measured with 300 hadith a language that are in the series (searched by about ten
 words from the middle of another book's text) and 300 weak hadith of al-Jāmiʿ aṣ-Ṣaghīr that are probably not in it:
 
 | Search | Right one in the first 5 | Right one shown at 0.06 / 0.07 / 0.08 | Any number shown for the other hadith at 0.06 / 0.07 / 0.08 |
 |---|---|---|---|
-| Arabic | 67 % | 54 / 47 / 38 % | 39 / 8 / 3 % |
-| English | 30 % | 22 / 13 / 5 % | 80 / 48 / 19 % |
-| Urdu | 21 % | 13 / 8 / 3 % | 86 / 42 / 11 % |
+| Arabic | 64 % | 54 / 45 / 36 % | 38 / 9 / 5 % |
+| English | 28 % | 21 / 12 / 5 % | 78 / 42 / 17 % |
+| Urdu | 21 % | 10 / 5 / 2 % | 78 / 32 / 10 % |
 
 So meaning alone is weak in English and Urdu, and the box says that its numbers can be wrong. The measurement leaves out the “same wording” way, which
 does not depend on the score. When a word of the search is in no hadith at all, only the “same wording” numbers are shown.
