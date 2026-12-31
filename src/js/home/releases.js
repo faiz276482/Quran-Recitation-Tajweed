@@ -3,6 +3,10 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
+  "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",
+  "“Debts come first”, with its hadith and scholars, now shows while you set a goal, not only after saving it.",
+  "Fixed: the list of months (or later years) was drawn as a very large box. It now opens as the app’s usual list."]},
  {v:"15.7.0",d:"2026-12-31",pr:60,t:"🗓️ Your year, Ḥajj and ʿUmrah savings, and My week",up:{"#planner":["#planner-hajj","#planner-umrah","#planner-week"]},i:[
   "Deen & Duniya has a third tab, Year: what is coming up (Ramaḍān, the ʿĪds, the days of Ḥajj, your zakat dates and yearly tasks), your goals, and the twelve months with their Hijri months.",
   "Ḥajj savings and ʿUmrah savings, each with its own goal: choose when and how much, note what you put aside, and see how much a month gets you there. A reminder is optional. It is only a note on your phone; the app holds no money.",
