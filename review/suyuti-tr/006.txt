@@ -66,6 +66,7 @@ U: “جب تم جوتے خریدو تو عمدہ لو؛ اور جب تم کپڑ
 #711
 E: “When the Muslim servant falls ill, Allah Most High says to those who write, ‘Write for him the best of what he used to do when he was free (well), until I set him free.’” From Ibn Umar ~t.
 U: “جب مسلمان بندہ بیمار ہوتا ہے تو اللہ تعالیٰ لکھنے والوں سے فرماتا ہے: اس کے لیے اس کا بہترین عمل لکھو جو وہ اس وقت کرتا تھا جب آزاد (تندرست) تھا، یہاں تک کہ میں اسے آزاد کر دوں۔” ابن عمر ~t سے روایت ہے۔
+N: The narrator is given as printed; elsewhere it is Ibn Amr (Abdullah ibn Amr ibn al-As).
 #712
 E: “When the believer falls ill, it frees him of sins as the bellows frees iron of its dross.” From Aishah ~e.
 U: “جب مومن بیمار ہوتا ہے تو یہ (بیماری) اسے گناہوں سے اس طرح صاف کر دیتی ہے جس طرح بھٹی لوہے کا میل صاف کر دیتی ہے۔” عائشہ ~e سے روایت ہے۔

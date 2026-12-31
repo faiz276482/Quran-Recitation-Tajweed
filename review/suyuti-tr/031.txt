@@ -139,6 +139,7 @@ N: The print does not say which Abu Ubaidah is meant.
 #4037
 E: “The hearts of the children of Adam, all of them, are between two Fingers of the Fingers of the Most Merciful, like one heart; He turns it wherever He wills.” From Ibn Umar ~t.
 U: “آدم کی اولاد کے دل، سب کے سب، رحمٰن کی انگلیوں میں سے دو انگلیوں کے درمیان ایک دل کی طرح ہیں؛ وہ اسے جہاں چاہے پھیر دیتا ہے۔” ابن عمر ~t سے روایت ہے۔
+N: The narrator is given as printed; elsewhere it is Ibn Amr (Abdullah ibn Amr ibn al-As).
 #4038
 E: “Eating much is ill fortune.” From Aishah ~e.
 U: “زیادہ کھانا نحوست ہے۔” عائشہ ~e سے روایت ہے۔

@@ -243,6 +243,7 @@ N: Junub: in need of the full bath.
 #2211
 E: “Recite the Quran in forty (days).” From Ibn Umar ~t.
 U: “قرآن چالیس (دن) میں پڑھو۔” ابن عمر ~t سے روایت ہے۔
+N: The narrator is given as printed; elsewhere it is Ibn Amr (Abdullah ibn Amr ibn al-As).
 #2212
 E: “Recite the Quran in three (days) if you are able.” From Sad ibn al-Mundhir ~h.
 U: “اگر تم سے ہو سکے تو قرآن تین (دن) میں پڑھو۔” سعد بن منذر ~h سے روایت ہے۔
