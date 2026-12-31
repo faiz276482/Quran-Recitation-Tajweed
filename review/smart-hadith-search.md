@@ -250,6 +250,20 @@ Meant hadith graded ṣaḥīḥ or ḥasan: 56 of 65 in the first 10; weak or u
 With the book chosen under “Search in”: 83 % in the first 10. Checked on 576 lists of results: no quotation leads a group that has an original, no hadith
 stands twice in a list, “Bukhārī and Muslim first” is kept. Weakest: vague searches in which no telling word of the hadith is used.
 
+| The 100 searches | n | First | First 3 | First 10 |
+|---|---|---|---|---|
+| at-Targhīb, English | 20 | 9 | 15 | 15 |
+| at-Targhīb, Urdu | 14 | 11 | 13 | 13 |
+| at-Targhīb, Arabic | 10 | 5 | 6 | 6 |
+| at-Targhīb, Roman Urdu | 4 | 1 | 2 | 3 |
+| al-Jāmiʿ aṣ-Ṣaghīr, English | 25 | 7 | 11 | 18 |
+| al-Jāmiʿ aṣ-Ṣaghīr, Urdu | 13 | 5 | 9 | 11 |
+| al-Jāmiʿ aṣ-Ṣaghīr, Arabic | 10 | 7 | 8 | 8 |
+| al-Jāmiʿ aṣ-Ṣaghīr, Roman Urdu | 4 | 1 | 1 | 2 |
+| **All** | **100** | **46** | **65** | **76** |
+
+The result of each of the 154 searches is in `review/hadith-search-results-collections.json`: `[set, search, hadith meant, its place (0 = not found), first card shown]`. There is no “before”: the older index did not hold the two books.
+
 ## Ideas tried and dropped
 
 - Grouping repeats by meaning only — about half the pairs were different hadith; now meaning AND wording.
