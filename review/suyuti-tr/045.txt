@@ -173,7 +173,7 @@ E: “It is fitting for a man that he has sittings in which he is alone and reme
 U: “آدمی کے لائق ہے کہ اس کی کچھ مجلسیں ہوں جن میں وہ تنہا ہو، اپنے گناہ یاد کرے اور اللہ سے ان کی بخشش مانگے۔” مسروق سے مرسل روایت ہے۔
 #5870
 E: “The wise man of my ummah is Uwaimir.” From Shuraih ibn Ubaid, without naming a Companion (mursal).
-U: “میری امت کا حکیم عویمر ہے۔” شریح بن عبید سے مرسل روایت ہے۔
+U: “میری امت کے حکیم عویمر ہیں۔” شریح بن عبید سے مرسل روایت ہے۔
 N: The text does not say more about who Uwaimir is.
 #5871
 E: “Shaving the back of the neck, other than for cupping, is a Magian (custom).” From Umar ~h.
