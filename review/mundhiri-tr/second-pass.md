@@ -159,7 +159,7 @@ The sign ﷺ after every mention of the Prophet and of his name Muhammad, in bot
 - 2273, 2276, 2451, 2536: aṣ-Ṣamad is “the Eternal” in English, بے نیاز in Urdu: one meaning for both?
 - 2354: the narrator is printed as ‘Amr without his father's name: ‘Umar? 2424: a statement or a question?
 - 2498: “One” (wāḥid): a misprint for wājid? 2562: “gardens of the nobles” (al-ashrāf): or the place al-Aswāf?
-- 2671: which reading of the doubled word comes first, “submit” or “be safe”? 2715: “and pick and choose”, or “and do not choose”?
+- 2671: which reading of the doubled word comes first, “submit” or “be safe”? 2715: “and do not choose” (now in the text, as in al-Jāmiʿ aṣ-Ṣaghīr 14299), or “and pick and choose” (now in the note)?
 - 2748, 2824-2826: is فاجرانہ (جھوٹی) قسم right for al-yamīn al-fājirah? 2799: “count it out for him”, or “promise him”?
 - 2876 (and 522): on whose thighs did Jibril put his hands? 2905: kufr of a slave who runs away: “disbelieved (been ungrateful)”.
 - 2928: “its two horns”: of what? 2967: “other than it”, or “and someone else said”? 2999: is the word for “much” wealth a misprint?
