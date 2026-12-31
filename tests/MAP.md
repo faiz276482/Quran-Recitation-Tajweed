@@ -66,7 +66,7 @@ mindmap
         9 tests
     App
       home
-        46 tests
+        47 tests
       settings
         46 tests
       share
@@ -87,7 +87,7 @@ mindmap
 
 | Page (`--page`) | Tests |
 |---|---|
-| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 t145 t146 t148 t151 t152 t153 t154 t155 t157 t158 t159 |
+| home | t38 t47 t61 t65 t66 t67 t68 t69 t90 t91 t92 t100 t102 t107 t109 t112 t114 t115 t117 t119 t120 t121 t124 t126 t127 t128 t131 t132 t133 t134 t137 t138 t139 t140 t143 t145 t146 t148 t151 t152 t153 t154 t155 t157 t158 t159 t169 |
 | quran-list | t102 t103 t104 t105 t109 t113 t120 t128 t131 t132 t134 t135 t139 t146 t152 |
 | ayah | t102 t103 t104 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t131 t132 t135 t137 t139 t140 t141 t142 t143 t145 t148 t151 t152 t158 t161 t162 |
 | full-surah | t102 t103 t104 t110 t111 t114 t118 t120 t123 t124 t125 t126 t127 t135 t141 t142 t151 t158 |
@@ -136,7 +136,7 @@ Tests that use at least one function of the file beyond what every page runs at 
 | `js/app/look.js` | 92: most of them; --touched picks by function |
 | `js/app/nice-select.js` | 78: most of them; --touched picks by function |
 | `js/app/note-sheet.js` | 1: t102 |
-| `js/app/offline.js` | 6: t47 t69 t90 t91 t117 t145 |
+| `js/app/offline.js` | 7: t47 t69 t90 t91 t117 t145 t169 |
 | `js/app/reference-links.js` | 92: most of them; --touched picks by function |
 | `js/app/report-form.js` | 1: t143 |
 | `js/app/routes.js` | 42: most of them; --touched picks by function |
@@ -203,7 +203,7 @@ Tests that use at least one function of the file beyond what every page runs at 
 | `js/prayer/owed.js` | 15: t38 t100 t108 t112 t120 t128 t131 t132 t135 t137 t146 t148 t152 t153 t162 |
 | `js/prayer/place-and-day.js` | 21: t38 t88 t100 t112 t115 t117 t119 t126 t128 t131 t132 t133 t134 t135 t137 t139 t150 t152 t159 t160 t162 |
 | `js/prayer/prayer-times.js` | 26: t38 t87 t88 t100 t112 t115 t117 t119 t126 t128 t131 t132 t133 t134 t135 t137 t139 t140 t146 t149 t150 t152 t153 t159 t160 t162 |
-| `js/prayer/reminders.js` | 19: t47 t69 t90 t91 t107 t115 t117 t119 t121 t126 t127 t128 t131 t133 t135 t137 t139 t145 t162 |
+| `js/prayer/reminders.js` | 20: t47 t69 t90 t91 t107 t115 t117 t119 t121 t126 t127 t128 t131 t133 t135 t137 t139 t145 t162 t169 |
 | `js/reader/ayah-cards.js` | 34: t73 t79 t102 t103 t104 t109 t110 t111 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t135 t139 t140 t141 t142 t143 t145 t148 t151 t152 t158 t161 |
 | `js/reader/ayah-marks.js` | 35: t73 t79 t102 t103 t104 t105 t109 t110 t113 t114 t118 t119 t120 t121 t123 t124 t125 t126 t127 t128 t131 t132 t134 t135 t139 t140 t141 t142 t143 t145 t148 t151 t152 t158 t161 |
 | `js/reader/ayah-player.js` | 17: t102 t103 t104 t105 t110 t111 t114 t118 t119 t120 t121 t126 t127 t141 t142 t143 t151 |
