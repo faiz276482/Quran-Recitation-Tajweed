@@ -61,8 +61,8 @@ N: “Her hands do not hold on to a thread” seems to mean that she is very poo
 E: “Allah charges you concerning your mothers,” three times. “Allah Most High charges you concerning your fathers,” twice. “Allah Most High charges you concerning the nearest, then the nearest.” From al-Miqdam ~h.
 U: “اللہ تمہیں تمہاری ماؤں کے بارے میں وصیت کرتا ہے”، تین بار۔ “اللہ تعالیٰ تمہیں تمہارے باپوں کے بارے میں وصیت کرتا ہے”، دو بار۔ “اللہ تعالیٰ تمہیں سب سے قریبی، پھر اس کے بعد کے قریبی کے بارے میں وصیت کرتا ہے۔” مقدام ~h سے روایت ہے۔
 #3675
-E: “Allah puts in charge of the one who visits the sick person, from the hour in which he sets out to him, seventy thousand angels who send blessings on him until the same hour of the next day.” From Abu Hurairah ~h.
-U: “اللہ بیمار کی عیادت کرنے والے پر، اس گھڑی سے جس میں وہ اس کی طرف روانہ ہوتا ہے، ستر ہزار فرشتے مقرر کرتا ہے جو اگلے دن کی اسی گھڑی تک اس پر درود بھیجتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+E: “Allah puts in charge of the one who visits the sick person, from the hour in which he sets out to him, seventy thousand angels who pray for him until the same hour of the next day.” From Abu Hurairah ~h.
+U: “اللہ بیمار کی عیادت کرنے والے پر، اس گھڑی سے جس میں وہ اس کی طرف روانہ ہوتا ہے، ستر ہزار فرشتے مقرر کرتا ہے جو اگلے دن کی اسی گھڑی تک اس کے لیے دعا کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
 #3676
 E: “Water is pure and purifying; nothing makes it impure.” From Abu Said ~h.
 U: “پانی پاک اور پاک کرنے والا ہے، اسے کوئی چیز ناپاک نہیں کرتی۔” ابو سعید ~h سے روایت ہے۔
@@ -287,8 +287,8 @@ E: “The angels do not enter a house in which there is a dog or an image.” Fr
 U: “فرشتے اس گھر میں داخل نہیں ہوتے جس میں کتا یا تصویر ہو۔” علی ~h سے روایت ہے۔
 N: See the note at 2938.
 #3740
-E: “The angels keep sending blessings on one of you as long as his table is laid.” From Aishah ~e.
-U: “فرشتے تم میں سے ہر ایک پر درود بھیجتے رہتے ہیں جب تک اس کا دسترخوان بچھا رہتا ہے۔” عائشہ ~e سے روایت ہے۔
+E: “The angels keep praying for one of you as long as his table is laid.” From Aishah ~e.
+U: “فرشتے تم میں سے ہر ایک کے لیے دعا کرتے رہتے ہیں جب تک اس کا دسترخوان بچھا رہتا ہے۔” عائشہ ~e سے روایت ہے۔
 N: A table laid for guests seems to be meant.
 #3741
 E: “The angels do not descend on a people among whom there is one who cuts the ties of kin.” From Ibn Abi Awfa ~h.
