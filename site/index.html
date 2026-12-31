@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="NaFzPNnrtpqQb-Egiz9TtsTT8fXZD5fdVAxWFcZ9fXQ" />
-<meta name="app-version" content="20261231170154">
+<meta name="app-version" content="20261231200248">
 <title>Quran Tajweed Reader — Quran with Tajweed, Authentic Hadith, Duʿāʾ & Namaz Guide</title>
 <meta name="description" content="Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.">
 <meta name="keywords" content="Quran with tajweed, tajweed Quran online, Quran transliteration, Quran Urdu translation, Quran recitation check, hifz app, sahih hadith, Hisnul Muslim duas, morning evening adhkar, namaz method, prayer times, qibla, zakat calculator, Ramadan guide, Hajj Umrah guide, Ahl e Hadith">
@@ -36,7 +36,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Quran Tajweed Reader", "alternateName": ["Tajweed Reader", "Quran Tajweed Recitation", "Quran Recitation Tajweed", "Quran with tajweed app"], "url": "https://quran-recitation-tajweed.netlify.app/", "description": "Read the whole Quran with colour-coded tajweed, transliteration, English & Urdu meaning, qari audio and a recite-from-memory check. Authentic hadith with gradings, duʿāʾ & dhikr, Namaz guide & prayer times, Qibla, Zakat calculator, Ramaḍān, Ḥajj & ʿUmrah guides. Free, offline, no ads.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser, installable PWA)", "inLanguage": ["en", "ar", "ur"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["All 114 sūrahs with colour-coded tajweed", "English tajweed transliteration", "English and Urdu translation", "Choice of qāri audio", "Recite-from-memory check in the browser", "Six hadith books with gradings (al-Albānī, Zubair ʿAlī Zaʾī)", "Authentic duʿāʾ & dhikr with references", "Prayer times and step-by-step Namaz", "Qibla compass", "Zakat calculator", "Ramaḍān, ʿĪd, Ḥajj & ʿUmrah guides", "Bidʿah & Shirk guide", "Works offline"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Quran Tajweed Reader free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, has no ads and needs no account. It can be installed on a phone as an app and works offline after the first visit."}}, {"@type": "Question", "name": "Where does the Quran text come from?", "acceptedAnswer": {"@type": "Answer", "text": "The Madani (Uthmani) text is from the Tanzil Project, used unchanged; the Indo-Pak text is from QuranWBW. The Arabic is never typed by hand."}}, {"@type": "Question", "name": "Are the hadith and duʿāʾ authentic?", "acceptedAnswer": {"@type": "Answer", "text": "Every hadith shows its reference and gradings (al-Albānī, Zubair ʿAlī Zaʾī and others) from the hadith-api dataset. Weak or invented practices are listed separately with their gradings. The approach follows the Ahl al-Ḥadīth."}}, {"@type": "Question", "name": "Can it check my recitation?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The recite-from-memory mode listens to your recitation in the browser, transcribes it and highlights mistakes against the āyah. Recordings never leave your phone."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Source+Sans+3:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=20261231170154">
+<link rel="stylesheet" href="css/app.css?v=20261231200248">
 
 <script>
 /* Light or dark for the whole app (owner, 2026-12-26). Saved as "theme" = "light" / "dark"; nothing saved = the phone decides.
@@ -2137,6 +2137,7 @@ function setIndex(m) {
   LOW = new Set(); for (const b of ["mundhiri", "suyuti"]) if (sh[b]) { const ok = new Set(sh[b]); for (let i = 0; i < N; i++) if (who[i][0] === b && !ok.has(who[i][1])) LOW.add(i); }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
   AT = m.artxt ? m.artxt.split("\n") : null;   // Qurʾān index only: each āyah's Arabic skeleton (ar.txt), for exact / word-for-word matches
+  if (!m.name && KW) IX.ho = hoInit();   // the hadith index has an order of its own (hadith-search-order.js)
   KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, LOW, SAME, AT };
 }
 /* the worker keeps several indexes side by side (“h” = hadith, “q” = Qurʾān, same model and file format); each message names
@@ -2154,25 +2155,27 @@ function arSkel(t) {
 }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
 /* LOW = hadith of the two collections that al-Albānī did not grade ṣaḥīḥ or ḥasan as a whole (sahih.json lists those he did): they rank a
-   little lower, or their short texts come before the hadith that is meant (owner, 2026-12-31; measured: review/smart-hadith-search.md) */
-const QUO_PEN = 0.03;
+   little lower (HO.low), or their short texts come before the hadith that is meant (owner, 2026-12-31; measured: review/smart-hadith-search.md) */
 let LOW = new Set();
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
-function search(v, k, only, q, strict, books, kww = 0.1) {
-  const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
+function search(v, k, only, q, strict, books, kww = 0.1, rd) {
+  const D = 384, { L, who, N, pen } = IX, ho = q ? IX.ho : null, best = new Float32Array(N).fill(-2), all = ho && new Float32Array(N); // best = −2: no text
   for (const [, a, nr] of L) for (let i = 0; i < N; i++) {
     if (!nr[i]) continue;
     let s = 0; for (let d = 0, o = i * D; d < D; d++) s += v[d] * a[o + d];
-    s *= nr[i]; if (s > best[i]) best[i] = s;
+    s *= nr[i]; if (s > best[i]) best[i] = s; if (all) all[i] += s;
   }
-  const kw = KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
+  const units = ho && hoUnits(q, rd), share = ho && hoShare(units);
+  const kw = !ho && KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
   const quo = i => TIER && TIER[i] === 10; // a collection that only quotes other books
-  const mean = new Float32Array(N); // the meaning part alone (for the 🎯 score's meaning side)
-  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i] - (LOW.has(i) ? QUO_PEN : 0); }
+  const mean = new Float32Array(N), ord = new Float32Array(N); // mean = the meaning part alone (for the 🎯 score's meaning side), ord = what the results are ordered by
+  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i];
+    ord[i] = ho ? HO.close * all[i] / ho.langs[i] + share[i] + ho.fix[i] : best[i] + (kw ? kww * kw[i] : 0) - pen[i]; }
   /* a chain-only entry has no matn of its own: it is never ranked by itself (it could only match through narrator names) and is
      listed under its hadith as “another chain” */
-  const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
-  idx.sort((x, y) => best[y] - best[x]);
+  let idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
+  const most = Math.max(400, k * 6); if (ho && idx.length > most) { const x = Float32Array.from(idx, i => ord[i]).sort(), least = x[x.length - most]; idx = idx.filter(i => ord[i] >= least); } // only the first ones are used: no need to sort all
+  idx.sort((x, y) => ord[y] - ord[x]);
   /* Qurʾān: Arabic typed exactly as a whole āyah (ex 2) comes first, then āyāt that hold it word for word (ex 1, two words or
      more), each in closeness order; the rest after them (owner's rule 2026-12-21: a typed āyah must be found as it is) */
   const EX = new Map();
@@ -2188,46 +2191,157 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
      scripts/make_hadith_emb.py) goes under the best-ranked copy as "also in", so one hadith does not fill the first places;
      a copy joins only if it is paired with the copy shown; nothing is dropped */
   /* collections come after the books with chains: they join a group (also through one of its other copies), never lead one that has an original */
-  const groups = [], cand = idx.slice(0, Math.max(400, k * 6));
+  const groups = [], cand = idx.slice(0, most), sum = ho && cand.length ? hoAdd(cand, ord) : null, own = i => ord[i] - (LOW.has(i) ? HO.low : 0);
   for (const i of [...cand.filter(i => !quo(i)), ...cand.filter(quo)]) {
     const s = SAME.get(i);
     let g = s ? groups.find(G => s.has(G.h)) || (quo(i) && groups.find(G => G.also.some(j => !quo(j) && s.has(j)))) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
   /* a group stands where its closest copy stands */
-  if (TIER) { const at = new Map(cand.map((i, x) => [i, x])), pl = G => Math.min(at.get(G.h), ...G.also.map(i => at.get(i))); groups.sort((a, b) => pl(a) - pl(b)); }
+  if (TIER) { const at = new Map(cand.map((i, x) => [i, x])); for (const G of groups) G.at = Math.min(at.get(G.h), ...G.also.map(i => at.get(i))); groups.sort((a, b) => a.at - b.at); }
   /* “Bukhārī and Muslim first” (option, off by default): a group keeps its place (its closest copy), but its main card and the
      order of “also in” follow the books: al-Bukhārī, Muslim, then a ṣaḥīḥ Abū Dāwūd, then a ṣaḥīḥ at-Tirmidhī, then the rest;
-     inside each, the closest wording first. Off: closest copy first, as before */
-  if (books && TIER) for (const G of groups) { const all = [G.h, ...G.also];
-    if (all.length > 1) { all.sort((x, y) => TIER[x] - TIER[y] || best[y] - best[x]); G.h = all[0]; G.also = all.slice(1); } }
+     inside each, the closest wording first. Off: closest copy first, the collections last. Closest by its OWN score: the copies of a
+     hadith add up (hoAdd), so with that sum the one with the most copies would lead, not the one that holds the typed words */
+  if (TIER && (books || sum)) for (const G of groups) { const all = [G.h, ...G.also];
+    if (all.length > 1) { all.sort((x, y) => (books ? TIER[x] - TIER[y] : quo(x) - quo(y)) || own(y) - own(x)); G.h = all[0]; G.also = all.slice(1); } }
   const C = kwCover(q || "", strict && KWM ? KWM : KW), cw = i => { const [c, w] = kwShare(C, i); return { c: +c.toFixed(2), w }; };
   const sub = (i, s) => (CHK.get(i) || []).filter(j => !only || only.has(who[j][0])).map(j => ({ b: who[j][0], n: who[j][1], s, ch: 1, ...cw(i) }));
-  /* ordered by closeness (meaning + 0.1 × keywords − short-text penalty). Sorting by the 🎯 score instead was tried: on the
+  /* ordered by closeness (the hadith: hadith-search-order.js; the others: meaning + 0.1 × keywords − short-text penalty). Sorting by the 🎯 score instead was tried: on the
      548 test searches it found the meant hadith first less often (337 vs 354) and let a hadith sharing one rare word jump up. */
   const top = groups.slice(0, k);
-  return { miss: C.miss, nar: C.nar, res: top.map(G => { const sh = +(mean[G.h] - base).toFixed(4);
-    return { b: who[G.h][0], n: who[G.h][1], s: sh, ex: EX.get(G.h) || 0, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
+  /* o = the score of the group's closest copy: the page adds the order of the words to it (hssSort) */
+  return { miss: C.miss, nar: C.nar, read: units ? units.filter(u => u.as).map(u => u.w) : [], res: top.map(G => { const sh = +(mean[G.h] - base).toFixed(4);
+    return { b: who[G.h][0], n: who[G.h][1], s: sh, ...(sum ? { o: +sum.get(cand[G.at]).toFixed(4) } : {}), ex: EX.get(G.h) || 0, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
 }
 self.onmessage = async ({ data: m }) => {
   try {
     if (m.type === "index") { setIndex(m); if (m.sah) setIndex({ name: "s", ...m.sah }); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "unknown") { useIx("h"); post({ type: "unknown", id: m.id, words: hoUnknown(m.q) }); return; }
     if (m.type === "kwm") { useIx("h"); KWM = IXS.h.KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "init") { if (!readyP) readyP = init(); await readyP; post({ type: "ready", id: m.id, net: fromNet }); return; }   // id: the page waits for this reply
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
       const v = await embed(m.q); useIx(m.ix);
-      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1);
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1, m.rd);
       /* “s” = aṣ-Ṣaḥīḥah: vectors only, no words. n = the place in sah.json, which holds the number and the links (scripts/make_hadith_sah.py) */
       let sah; if (m.sah && IXS.s) { useIx("s"); sah = search(v, 5, null, "").res.map(x => [x.n, x.s]); }
-      post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar, sah });
+      post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar, read: r.read, sah });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: errText(e) }); }
 };
 if (typeof module !== "undefined") module.exports = { tokInit, encode, setIndex, search, kwTerms }; /* for tests in Node */
+/* The order of the ✨ smart hadith search, and only of that one: the Qurʾān search and aṣ-Ṣaḥīḥah keep the simple order of
+   hadith-search-worker.js (this file is part of the same worker, js-hsearch). It ranks hadith NUMBERS; no text is written.
+     score = 7 × closeness in meaning + share of the typed words found − short text − collection that only quotes − long text;
+     then a hadith and its copies in other books add up.
+   Round numbers, tried on 3,000 searches; the tests and what was tried and dropped: review/smart-hadith-search.md, “A better order”.
+   Everything here is worked out on the phone from the index files it already has. */
+const HO = { close: 7, hub: 0.6, root: 0.6, link: 1.6, short: 0.4, quote: 0.1, long: 0.1, low: 0.2, add: 20 };
+/* the average search as a meaning vector (384 numbers, one byte each): a text that is near every search says little about this one.
+   Made from the test searches with the model named in hadith-search-worker.js: a new model needs a new one */
+const HO_HUB = "Pe3YwFbhCypHLVEaZtTDJVrL2rsXCeRWPUbRHzi8sc85tzkwzt5FwdUsIVFQJbYo2++ZRhg8OLHDtq5UPuLuFVFcNy7U7scwA8cXEzayOdXdvcgzsEc2tV3ORzu+vLzHqT1hyzLHK8q5PDHRPLzpHj9DqOLRwjOwRNOst8THKh89K0IQEh1Na7zrCsy6OektPytX8G3FStw6K0a7mL8xMsCo0e/Cxi1K4s3eLM0t70a9bjQx4eC4wrq7sCwZAOA236XEQ9ZBRSzy2y8bQw6sRKk2PaO3OLfmK1C5FUPdJaDKJUfSzSrOyruN1af1KlSs3eMfrjzP3jHtOS684bHLIDtTqyE5+GtIPkDB+KHZuSE5t73cI1bM2l0iQjQ47NhQzentwjW7PhkUUdA34MxDMJkkEhITPkUvwuM+MtYEwLC+zuPAIR7Rxy0PO8TGPKn2wUjTtyYxuk3N0SndxS03gRJG0wq+ziMtuMUfNlA05Q0j2DtGvw0DxLs+0thHSBY6", HO_HUBMAX = 0.100246;
+/* once, when the hadith index is loaded: one fixed number per hadith, and which words stand in which hadith (for the links) */
+function hoInit() {
+  const { L, N, pen } = IX, { map, b } = KW, T = [...map.keys()], A = [...map.values()], nt = T.length, small = N < 65536 ? Uint16Array : Uint32Array;
+  /* the packed word lists of kw.bin, read once */
+  const off = new Uint32Array(nt + 1); for (let k = 0; k < nt; k++) off[k + 1] = off[k] + A[k][1];
+  const all = new small(off[nt]); for (let k = 0, w = 0; k < nt; k++) { let o = A[k][0], i = -1; while (b[o++] & 128); // skips the count
+    for (let c = A[k][1]; c > 0; c--) { let x = b[o++], g = x & 127, s = 7; while (x & 128) { x = b[o++]; g |= (x & 127) << s; s += 7; } i += g + 1; all[w++] = i; } }
+  /* closeness to the average search, the length in words, short texts, collections */
+  const hub = Int8Array.from(atob(HO_HUB), c => c.charCodeAt(0)), D = hub.length, near = new Float32Array(N), langs = new Uint8Array(N), words = new Uint32Array(N), fix = new Float32Array(N);
+  for (const [, a, nr] of L) for (let i = 0; i < N; i++) if (nr[i]) { let s = 0; for (let d = 0, o = i * D; d < D; d++) s += hub[d] * a[o + d]; near[i] += s * nr[i] * HO_HUBMAX / 127; langs[i]++; }
+  for (let j = 0; j < all.length; j++) words[all[j]]++;
+  for (let i = 0; i < N; i++) fix[i] = -HO.close * HO.hub * near[i] / (langs[i] || 1) - HO.short * pen[i] * 25 - (TIER[i] === 10 ? HO.quote : 0) - HO.long * Math.log(Math.max(words[i], 1) / 60);
+  /* each hadith once: a number for the first of its copies, none for the others and for entries that only give another chain */
+  const no = new Int32Array(N); let U = 0; for (const [i, s] of SAME) for (const j of s) if (i !== j) no[Math.max(i, j)] = -1; for (const i of CHP.keys()) no[i] = -1;
+  for (let i = 0; i < N; i++) if (!no[i]) no[i] = U++;
+  /* words that can be a link: in 3 or more different hadith, not in more than a quarter; and per hadith the list of them */
+  const cu = new Int32Array(nt), V = [], lat = [], len = new Uint32Array(U + 1);
+  for (let k = 0; k < nt; k++) { let c = 0; for (let j = off[k]; j < off[k + 1]; j++) if (no[all[j]] >= 0) c++; cu[k] = c; if (c >= 3 && c * 4 <= U) { V.push(k); lat.push(hoLatin(T[k])); } }
+  for (const k of V) for (let j = off[k]; j < off[k + 1]; j++) if (no[all[j]] >= 0) len[no[all[j]] + 1]++;
+  for (let i = 0; i < U; i++) len[i + 1] += len[i];
+  const at = len.slice(), of = new (V.length < 65536 ? Uint16Array : Uint32Array)(len[U]); V.forEach((k, v) => { for (let j = off[k]; j < off[k + 1]; j++) if (no[all[j]] >= 0) of[at[no[all[j]]]++] = v; });
+  /* words of 20 hadith or more, by script and length: where the closest spelling is looked for */
+  const by = new Map(); for (let k = 0; k < nt; k++) if (T[k][0] !== "~" && A[k][1] >= 20) { const g = (hoLatin(T[k]) ? "l" : "a") + T[k].length; if (!by.has(g)) by.set(g, []); by.get(g).push(k); }
+  return { fix, langs, T, A, U, no, cu, V, lat, len, of, by, ix: new Map(T.map((t, k) => [t, k])), n: new Uint16Array(V.length) };
+}
+const hoLatin = t => /^[a-z]/i.test(t), hoIdf = c => Math.log(1 + (IX.N - c + 0.5) / (c + 0.5));   // how telling a word is that c hadith have
+/* words linked to the terms of one typed word, across Arabic, English and Urdu: those that stand in the same hadith far more often
+   than by chance → [[term, strength 0…1]…], the six strongest of each term */
+function hoLinks(ts) {
+  const { T, A, U, no, cu, V, lat, len, of, ix, n } = IX.ho, own = new Set(ts.map(t => ix.get(t))), M = new Map();
+  for (const k of own) {
+    if (k === undefined || cu[k] < 3 || cu[k] > 12000) continue;
+    const u = cu[k], f = hoIdf(A[k][1]), la = hoLatin(T[k]), top = []; n.fill(0);
+    eachPos(KW.b, A[k][0], d => { const i = no[d]; if (i >= 0) for (let j = len[i], z = len[i + 1]; j < z; j++) n[of[j]]++; });
+    for (let v = 0; v < V.length; v++) { const x = n[v];
+      if (x < 3 || x * U < 4 * u * cu[V[v]] || (la && lat[v]) || own.has(V[v])) continue;
+      const p = (x - 0.5) / (u + 0.5); if (p >= 0.12) top.push([V[v], p * Math.min(1, hoIdf(A[V[v]][1]) / f)]); }
+    top.sort((a, b) => b[1] - a[1] || a[0] - b[0]); for (const [v, q] of top.slice(0, 6)) if (!(M.get(v) >= q)) M.set(v, q);
+  }
+  return [...M].map(([v, q]) => [T[v], q]);
+}
+/* one letter more, less or changed, or two neighbours swapped */
+function hoNear(a, b) { const n = a.length, m = b.length; let i = 0; while (i < n && i < m && a[i] === b[i]) i++;
+  if (n === m) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return n > m ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1); }
+/* the closest word: common words first, a changed letter costs more than a missing one, the first letter most → [score, word] */
+function hoClose(t) { const { T, A, by } = IX.ho, s = hoLatin(t) ? "l" : "a"; let bs = 0, bw = null;
+  for (const l of [-1, 0, 1]) for (const k of by.get(s + (t.length + l)) || []) { const v = T[k]; if (v === t || !hoNear(t, v)) continue;
+    let i = 0; while (i < t.length && i < v.length && t[i] === v[i]) i++;
+    const x = Math.log(A[k][1]) - (t.length === v.length && t.slice(i + 1) === v.slice(i + 1) ? 2.5 : 0) - (i ? 0 : 2); if (x > bs || (x === bs && bw && v > bw)) { bs = x; bw = v; } }
+  return [bs, bw]; }
+/* an Arabic or Urdu word without what is joined to it in front and behind */
+const HO_PRE = ["\u0644\u0644", "\u0628\u0627\u0644", "\u0643\u0627\u0644", "\u0627\u0644"], HO_SUF = ["\u0647\u0627", "\u0647\u0645", "\u0647\u0645\u0627", "\u0643\u0645", "\u0646\u0627", "\u0647\u0646", "\u0647", "\u0643", "\u064A", "\u0627", "\u0646\u064A"];
+function hoForms(w) { const o = new Set([w]);
+  if ("\u0648\u0641".includes(w[0]) && w.length > 4) o.add(w.slice(1));
+  for (const x of [...o]) { for (const p of HO_PRE) if (x.startsWith(p) && x.length - p.length >= 3) o.add(x.slice(p.length)); if ("\u0628\u0644\u0643\u0633".includes(x[0]) && x.length > 4) o.add(x.slice(1)); }
+  for (const x of [...o]) for (const s of HO_SUF) if (x.endsWith(s) && x.length - s.length >= 3) o.add(x.slice(0, -s.length));
+  o.delete(w); return [...o]; }
+/* the typed words, each once → [word, its terms] */
+function hoWords(q) { const seen = new Set(), u = [];
+  for (const w of q.match(/[A-Za-z]+|[\u0600-\u06FF]+/g) || []) { const ts = kwTerms(w); if (!ts.length || seen.has(ts[0])) continue; seen.add(ts[0]); u.push([w, ts]); }
+  return u; }
+const hoKnown = ts => ts.some(t => KW.map.has(t));
+/* typed words in Latin letters that no hadith has: the page looks up how they read in Urdu (roman-urdu.js) and sends that as rd */
+const hoUnknown = q => hoWords(q).filter(([w, ts]) => hoLatin(w) && !hoKnown(ts)).map(([w]) => w.toLowerCase());
+/* words no hadith has are read as the closest word it has, or, typed in Latin letters, as Urdu (rd = {word: [Urdu word, score]}, low = good) */
+function hoUnits(q, rd) {
+  const { map } = KW, u = hoWords(q), lat = u.filter(([w]) => hoLatin(w)), ur = new Map();
+  for (const [w, ts] of lat) { const r = rd && rd[w.toLowerCase()]; if (hoKnown(ts) || !r || !r[0] || r[1] > 0.2) continue; const t = kwTerms(r[0]).filter(t => map.has(t)); if (t.length) ur.set(w, t); }
+  const roman = ur.size >= 2 || (ur.size === 1 && lat.length <= 3);   // several such words = the search is Roman Urdu
+  return u.map(([w, ts]) => {
+    if (hoKnown(ts)) return { w, ts };
+    const [x, v] = ts[0].length >= 4 ? hoClose(ts[0]) : [0, null];
+    if (hoLatin(w)) return ur.has(w) && (roman || x < 4) ? { w, ts: ur.get(w), as: 1 } : x >= 1 ? { w, ts: [v], as: 1 } : { w, ts };
+    const f = hoForms(ts[0]).filter(t => map.has(t) && map.get(t)[1] >= 20).sort((a, b) => b.length - a.length || map.get(b)[1] - map.get(a)[1]);
+    return f.length ? { w, ts: [f[0]], as: 1 } : x >= 1 ? { w, ts: [v], as: 1 } : { w, ts };
+  });
+}
+/* per hadith the share of the typed words it has, by how telling they are: the word itself 1, only its root 0.6, only a linked word 1.6 × its strength */
+function hoShare(units) {
+  const { map, b } = KW, N = IX.N, sc = new Float32Array(N), t = new Float32Array(N); let tot = 0;
+  for (const { ts } of units) {
+    const have = ts.filter(x => map.has(x)), plain = have.filter(x => x[0] !== "~"), hit = [], k = have.length ? Math.max(...(plain.length ? plain : have).map(x => hoIdf(map.get(x)[1]))) : hoIdf(0); tot += k;
+    const set = (x, v, best) => eachPos(b, map.get(x)[0], i => { if (!t[i]) hit.push(i); if (!best || v > t[i]) t[i] = v; });
+    for (const [x, s] of hoLinks(ts)) set(x, HO.link * s, true);
+    for (const x of have) if (x[0] === "~") set(x, HO.root); for (const x of plain) set(x, 1);
+    for (const i of hit) { sc[i] += k * t[i]; t[i] = 0; }
+  }
+  if (tot) for (let i = 0; i < N; i++) sc[i] /= tot;
+  return sc;
+}
+/* the best ones (cand, closest first): the chances of a hadith and its copies in other books add up; those al-Albānī did not grade ṣaḥīḥ or
+   ḥasan rank a little lower (LOW). Puts cand in the new order and returns the score of each */
+function hoAdd(cand, ord) {
+  const top = ord[cand[0]], e = new Map(cand.map(i => [i, Math.exp(HO.add * (ord[i] - top))])), sum = new Map();
+  for (const i of cand) { let t = e.get(i); for (const j of SAME.get(i) || []) t += e.get(j) || 0; sum.set(i, Math.log(t) / HO.add + 0.003 * (ord[i] - top) - (LOW.has(i) ? HO.low : 0)); }
+  cand.sort((x, y) => sum.get(y) - sum.get(x)); return sum;
+}
 </script>
 <script type="application/json" id="surahs">[[1,"Al-Fatihah","الفاتحة","The Opening",7,"Makkah","The opening of the Quran and of every unit of prayer: praise of Allah, His mercy and sovereignty, and a plea for guidance."],[2,"Al-Baqarah","البقرة","The Cow",286,"Madinah","The longest surah, named after the cow the Children of Israel were told to sacrifice; it covers faith, law, fasting, Hajj and contains Ayat al-Kursi."],[3,"Aal-i-Imran","آل عمران","The Family of Imran",200,"Madinah","Named after the family of Maryam; speaks of Isa (Jesus), the battles of Badr and Uhud, and steadfastness in faith."],[4,"An-Nisa","النساء","The Women",176,"Madinah","Sets out rights of women and orphans, inheritance, family law and justice in the young Muslim community of Madinah."],[5,"Al-Ma'idah","المائدة","The Table Spread",120,"Madinah","Named after the table of food the disciples of Isa asked for; covers covenants, lawful food, and the completion of the religion."],[6,"Al-An'am","الأنعام","The Cattle",165,"Makkah","A Makkan surah arguing for pure tawhid, refuting idol worship and pagan customs about livestock; tells of Ibrahim's search for the truth."],[7,"Al-A'raf","الأعراف","The Heights",206,"Makkah","Named after the heights between Paradise and Hell; recounts the stories of Adam, Nuh, Hud, Salih, Lut, Shu'ayb and Musa."],[8,"Al-Anfal","الأنفال","The Spoils of War",75,"Madinah","Revealed after the Battle of Badr; teaches about victory, the spoils of war, and reliance on Allah."],[9,"At-Tawbah","التوبة","The Repentance",129,"Madinah","The only surah without the Basmalah; deals with treaties with the idolaters, the Tabuk expedition and the hypocrites."],[10,"Yunus","يونس","Jonah",109,"Makkah","Named after the prophet Yunus, whose people believed and were spared; affirms revelation and the resurrection."],[11,"Hud","هود","Hud",123,"Makkah","Named after the prophet sent to 'Ad; tells of earlier prophets and the fate of those who rejected them."],[12,"Yusuf","يوسف","Joseph",111,"Makkah","The full story of the prophet Yusuf, called 'the best of stories', revealed to console the Prophet ﷺ in a time of grief."],[13,"Ar-Ra'd","الرعد","The Thunder",43,"Madinah","Named after the thunder that glorifies Allah; reflects on signs in creation and the truth of revelation."],[14,"Ibrahim","ابراهيم","Abraham",52,"Makkah","Includes Ibrahim's prayer for Makkah and his descendants, and the parable of the good word as a good tree."],[15,"Al-Hijr","الحجر","The Rocky Tract",99,"Makkah","Named after the home of the people of Thamud; Allah promises to preserve the Quran."],[16,"An-Nahl","النحل","The Bee",128,"Makkah","Named after the bee that Allah inspires; a surah of blessings in nature and the call to gratitude."],[17,"Al-Isra","الإسراء","The Night Journey",111,"Makkah","Opens with the Prophet's night journey from Makkah to Jerusalem; includes core moral commandments."],[18,"Al-Kahf","الكهف","The Cave",110,"Makkah","Tells of the youths of the cave, the owner of two gardens, Musa and al-Khidr, and Dhul-Qarnayn; commonly recited on Fridays."],[19,"Maryam","مريم","Mary",98,"Makkah","The only surah named after a woman; tells of Zakariyya, Yahya, Maryam and the birth of Isa."],[20,"Ta-Ha","طه","Ta-Ha",135,"Makkah","Named after its opening letters; tells the story of Musa at length. Its recitation is linked to Umar ibn al-Khattab's acceptance of Islam."],[21,"Al-Anbiya","الأنبياء","The Prophets",112,"Makkah","Mentions many prophets together to show they all brought the same message of tawhid."],[22,"Al-Hajj","الحج","The Pilgrimage",78,"Madinah","Speaks of the Hajj established by Ibrahim, the Day of Judgement, and permission to defend against oppression."],[23,"Al-Mu'minun","المؤمنون","The Believers",118,"Makkah","Opens with the qualities of successful believers, such as humility in prayer."],[24,"An-Nur","النور","The Light",64,"Madinah","Contains the Verse of Light and laws on modesty, family life and false accusation, revealed after the slander against Aishah."],[25,"Al-Furqan","الفرقان","The Criterion",77,"Makkah","Names the Quran as the criterion between truth and falsehood; ends with the qualities of the servants of the Most Merciful."],[26,"Ash-Shu'ara","الشعراء","The Poets",227,"Makkah","Tells of Musa, Ibrahim, Nuh and other prophets, and distinguishes revelation from poetry."],[27,"An-Naml","النمل","The Ant",93,"Makkah","Named after the ant that spoke in the story of Sulayman; also tells of the Queen of Sheba."],[28,"Al-Qasas","القصص","The Stories",88,"Makkah","Gives the life of Musa from infancy, and the story of the arrogant rich man Qarun."],[29,"Al-'Ankabut","العنكبوت","The Spider",69,"Makkah","Compares relying on other than Allah to the frail house of a spider; speaks of trials of faith."],[30,"Ar-Rum","الروم","The Romans",60,"Makkah","Foretold the Romans' victory over the Persians after their defeat, which came true within a few years."],[31,"Luqman","لقمان","Luqman",34,"Makkah","Contains the wise advice of Luqman to his son."],[32,"As-Sajdah","السجدة","The Prostration",30,"Makkah","Named after the prostration of the believers; the Prophet ﷺ often recited it in Friday's dawn prayer."],[33,"Al-Ahzab","الأحزاب","The Confederates",73,"Madinah","Revealed around the Battle of the Trench; addresses the Prophet's household and the believers' conduct."],[34,"Saba","سبإ","Sheba",54,"Makkah","Tells of Dawud, Sulayman and the people of Saba' who lost their gardens through ingratitude."],[35,"Fatir","فاطر","The Originator",45,"Makkah","Praises Allah as the Originator of the heavens and earth, who sends angels as messengers."],[36,"Ya-Sin","يس","Ya-Sin",83,"Makkah","Named after its opening letters; speaks of the messengers to a town, signs in creation and the resurrection."],[37,"As-Saffat","الصافات","Those Who Set the Ranks",182,"Makkah","Opens with the angels in ranks; includes Ibrahim's willingness to sacrifice his son."],[38,"Sad","ص","Sad",88,"Makkah","Named after its opening letter; tells of Dawud, Sulayman and Ayyub, and Iblis' refusal to bow to Adam."],[39,"Az-Zumar","الزمر","The Groups",75,"Makkah","Describes the groups led to Paradise and to Hell, and calls to sincere devotion."],[40,"Ghafir","غافر","The Forgiver",85,"Makkah","Named after Allah as Forgiver of sins; tells of a believer in Pharaoh's court who hid his faith."],[41,"Fussilat","فصلت","Explained in Detail",54,"Makkah","Describes the Quran as explained in detail; it was recited to the Quraysh leader Utbah, who was moved by it."],[42,"Ash-Shura","الشورى","The Consultation",53,"Makkah","Praises believers who settle their affairs by mutual consultation."],[43,"Az-Zukhruf","الزخرف","The Gold Ornaments",89,"Makkah","Warns against valuing wealth and ornaments over truth."],[44,"Ad-Dukhan","الدخان","The Smoke",59,"Makkah","Warns of a day when the sky brings visible smoke; mentions the blessed night of revelation."],[45,"Al-Jathiyah","الجاثية","The Kneeling",37,"Makkah","Describes every nation kneeling on the Day of Judgement."],[46,"Al-Ahqaf","الأحقاف","The Wind-Curved Sand Dunes",35,"Makkah","Named after the land of 'Ad; tells of a group of jinn who listened to the Quran and believed."],[47,"Muhammad","محمد","Muhammad",38,"Madinah","Named after the Prophet ﷺ; speaks of fighting oppression and the reward of believers."],[48,"Al-Fath","الفتح","The Victory",29,"Madinah","Revealed after the Treaty of Hudaybiyyah, which it calls a clear victory."],[49,"Al-Hujurat","الحجرات","The Private Rooms",18,"Madinah","Teaches manners: respect for the Prophet ﷺ, checking news, and avoiding mockery, suspicion and backbiting."],[50,"Qaf","ق","Qaf",45,"Makkah","Named after its opening letter; describes death, resurrection and Allah being nearer than one's jugular vein."],[51,"Adh-Dhariyat","الذاريات","The Winnowing Winds",60,"Makkah","Opens with oaths by the winds; states that jinn and humans were created to worship Allah."],[52,"At-Tur","الطور","The Mount",49,"Makkah","Opens with an oath by Mount Sinai; describes the Hereafter."],[53,"An-Najm","النجم","The Star",62,"Makkah","Describes the Prophet's vision of Jibril; at its end the Prophet ﷺ prostrated and those present prostrated with him."],[54,"Al-Qamar","القمر","The Moon",55,"Makkah","Mentions the splitting of the moon and repeats that the Quran is made easy to remember."],[55,"Ar-Rahman","الرحمن","The Most Merciful",78,"Madinah","Lists Allah's blessings with the refrain 'Which of the favours of your Lord will you deny?'."],[56,"Al-Waqi'ah","الواقعة","The Inevitable Event",96,"Makkah","Describes the Day of Judgement and the three groups people will be sorted into."],[57,"Al-Hadid","الحديد","The Iron",29,"Madinah","Named after iron, sent down with great strength; urges spending in Allah's cause."],[58,"Al-Mujadila","المجادلة","The Pleading Woman",22,"Madinah","Opens with Allah hearing the woman who pleaded with the Prophet ﷺ about her husband."],[59,"Al-Hashr","الحشر","The Gathering",24,"Madinah","Speaks of the exile of the Banu Nadir; ends with many of Allah's beautiful names."],[60,"Al-Mumtahanah","الممتحنة","The Woman Tested",13,"Madinah","About loyalties, and testing the faith of women who migrated to Madinah."],[61,"As-Saff","الصف","The Ranks",14,"Madinah","Praises those who strive in ranks like a solid structure; Isa's glad tidings of Ahmad."],[62,"Al-Jumu'ah","الجمعة","Friday",11,"Madinah","Commands the believers to hasten to the Friday prayer."],[63,"Al-Munafiqun","المنافقون","The Hypocrites",11,"Madinah","Exposes the hypocrites of Madinah and their claims."],[64,"At-Taghabun","التغابن","Mutual Loss and Gain",18,"Madinah","Describes the Day when people's gains and losses are revealed."],[65,"At-Talaq","الطلاق","The Divorce",12,"Madinah","Sets out the rules of divorce and promises a way out to those who fear Allah."],[66,"At-Tahrim","التحريم","The Prohibition",12,"Madinah","About an event in the Prophet's household; gives examples of righteous and unrighteous women."],[67,"Al-Mulk","الملك","The Sovereignty",30,"Makkah","Praises Allah's dominion; the Prophet ﷺ described it as a surah that intercedes for its reciter."],[68,"Al-Qalam","القلم","The Pen",52,"Makkah","Opens with an oath by the pen; praises the Prophet's great character and tells of the owners of the garden."],[69,"Al-Haqqah","الحاقة","The Inevitable Reality",52,"Makkah","Describes the Day of Judgement and the fate of past nations."],[70,"Al-Ma'arij","المعارج","The Ascending Stairways",44,"Makkah","Describes the angels ascending to Allah and the qualities of the patient worshipper."],[71,"Nuh","نوح","Noah",28,"Makkah","Nuh's long call to his people, by night and day, openly and in private."],[72,"Al-Jinn","الجن","The Jinn",28,"Makkah","Tells of a group of jinn who heard the Quran and believed."],[73,"Al-Muzzammil","المزمل","The Enwrapped One",20,"Makkah","An early surah calling the Prophet ﷺ to night prayer and slow, measured recitation (tartil)."],[74,"Al-Muddaththir","المدثر","The Cloaked One",56,"Makkah","Among the earliest revelations, commanding the Prophet ﷺ to rise and warn."],[75,"Al-Qiyamah","القيامة","The Resurrection",40,"Makkah","Affirms the resurrection; tells the Prophet ﷺ not to hurry his tongue with the revelation."],[76,"Al-Insan","الانسان","Man",31,"Madinah","Describes the creation of man and the rewards of the righteous who feed the needy."],[77,"Al-Mursalat","المرسلات","Those Sent Forth",50,"Makkah","Repeats 'Woe that Day to the deniers' while describing the Day of Judgement."],[78,"An-Naba","النبإ","The Great News",40,"Makkah","Opens Juz 'Amma; answers those who questioned the great news of the resurrection."],[79,"An-Nazi'at","النازعات","Those Who Pull Out",46,"Makkah","Opens with angels taking souls; tells of Musa and Pharaoh."],[80,"'Abasa","عبس","He Frowned",42,"Makkah","Revealed when the Prophet ﷺ turned from a blind man, Abdullah ibn Umm Maktum, to address Quraysh leaders."],[81,"At-Takwir","التكوير","The Folding Up",29,"Makkah","Describes the sun folded up and other events of the Last Day."],[82,"Al-Infitar","الإنفطار","The Cleaving",19,"Makkah","Describes the sky splitting apart and the angels who record deeds."],[83,"Al-Mutaffifin","المطففين","The Defrauders",36,"Makkah","Warns those who cheat in weights and measures."],[84,"Al-Inshiqaq","الإنشقاق","The Splitting Open",25,"Makkah","Describes the sky splitting and people receiving their records."],[85,"Al-Buruj","البروج","The Constellations",22,"Makkah","Tells of the People of the Ditch, who persecuted believers."],[86,"At-Tariq","الطارق","The Night-Comer",17,"Makkah","Opens with an oath by the piercing star; affirms that every soul has a guardian."],[87,"Al-A'la","الأعلى","The Most High",19,"Makkah","Glorifies the Most High; the Prophet ﷺ often recited it in the Friday and Eid prayers."],[88,"Al-Ghashiyah","الغاشية","The Overwhelming",26,"Makkah","Describes the Overwhelming Event and invites reflection on camels, sky and mountains."],[89,"Al-Fajr","الفجر","The Dawn",30,"Makkah","Opens with oaths by the dawn and ten nights; ends with the soul at peace."],[90,"Al-Balad","البلد","The City",20,"Makkah","Swears by Makkah; describes the steep path of freeing slaves and feeding the hungry."],[91,"Ash-Shams","الشمس","The Sun",15,"Makkah","Contains a series of oaths; success belongs to whoever purifies the soul. Tells of Thamud and the she-camel."],[92,"Al-Layl","الليل","The Night",21,"Makkah","Contrasts the generous, God-fearing person with the miser."],[93,"Ad-Duha","الضحى","The Morning Brightness",11,"Makkah","Revealed after a pause in revelation to reassure the Prophet ﷺ that his Lord had not forsaken him."],[94,"Ash-Sharh","الشرح","The Opening Up",8,"Makkah","Reassures the Prophet ﷺ: with hardship comes ease."],[95,"At-Tin","التين","The Fig",8,"Makkah","Swears by the fig, the olive and Makkah; man was created in the best form."],[96,"Al-'Alaq","العلق","The Clinging Clot",19,"Makkah","Its first five verses were the very first revelation, in the Cave of Hira: 'Read in the name of your Lord'."],[97,"Al-Qadr","القدر","The Power",5,"Makkah","About Laylat al-Qadr, the night the Quran was sent down, better than a thousand months."],[98,"Al-Bayyinah","البينة","The Clear Proof",8,"Madinah","Describes the clear proof brought by the Messenger and the best of creation."],[99,"Az-Zalzalah","الزلزلة","The Earthquake",8,"Madinah","The earth will report what was done on it; every atom's weight of good or evil will be seen."],[100,"Al-'Adiyat","العاديات","The Chargers",11,"Makkah","Swears by charging war-horses; man is ungrateful to his Lord."],[101,"Al-Qari'ah","القارعة","The Striking Calamity",11,"Makkah","Describes the Day when people are like scattered moths and deeds are weighed."],[102,"At-Takathur","التكاثر","The Rivalry in Increase",8,"Makkah","Warns that competing for more distracts people until they reach the graves."],[103,"Al-'Asr","العصر","The Time",3,"Makkah","In three verses: mankind is in loss, except those who believe, do good, and urge truth and patience."],[104,"Al-Humazah","الهمزة","The Slanderer",9,"Makkah","Warns the backbiter who hoards wealth."],[105,"Al-Fil","الفيل","The Elephant",5,"Makkah","Tells of Abrahah's army with elephants destroyed while marching on the Ka'bah, in the year the Prophet ﷺ was born."],[106,"Quraysh","قريش","Quraysh",4,"Makkah","Reminds Quraysh of their safe trade journeys and calls them to worship the Lord of the Ka'bah."],[107,"Al-Ma'un","الماعون","Small Kindnesses",7,"Makkah","Condemns those who neglect orphans, prayer and small acts of help."],[108,"Al-Kawthar","الكوثر","Abundance",3,"Makkah","The shortest surah, giving the Prophet ﷺ al-Kawthar, a river in Paradise."],[109,"Al-Kafirun","الكافرون","The Disbelievers",6,"Makkah","Declares 'To you your religion and to me mine' when Quraysh proposed a compromise in worship."],[110,"An-Nasr","النصر","The Help",3,"Madinah","Foretells the conquest of Makkah and people entering Islam in crowds; understood as a sign of the Prophet's approaching death."],[111,"Al-Masad","المسد","The Palm Fibre",5,"Makkah","About Abu Lahab, the Prophet's uncle and fierce opponent, and his wife."],[112,"Al-Ikhlas","الإخلاص","Sincerity",4,"Makkah","The pure statement of Allah's oneness; the Prophet ﷺ said it equals a third of the Quran."],[113,"Al-Falaq","الفلق","The Daybreak",5,"Makkah","Seeking refuge with the Lord of daybreak from external evils; one of the two surahs of protection."],[114,"An-Nas","الناس","Mankind",6,"Makkah","Seeking refuge with the Lord of mankind from the whispering of Satan; the last surah of the Quran."]]</script>
-<script src="js/app.js?v=20261231170154"></script>
+<script src="js/app.js?v=20261231200248"></script>
 <script>
 /* update check: compares this page's version with the live copy on the server */
 (function(){

@@ -36,10 +36,12 @@ cards keep the full text. Tashkeel/marks are stripped on both sides (Arabic top-
 
 1. Roman Urdu is detected (`ruIsRoman`: everyday Roman-Urdu words) and converted to Urdu script (shown under the box; “search my words as typed” switches it off).
 2. Query → embedding (“query: ” prefix, mean pooling, L2).
-3. **Closeness** for every hadith = best cosine over its Arabic/English/Urdu − short-text penalty + 0.1 × keyword score
-   (idf-weighted share of the query's words, their Arabic roots `~…` and linked words in other languages).
+3. **Order** (`src/workers/hadith-search-order.js`, since 2027-01-01; see “A better order” below): 7 × closeness in meaning (average over the
+   hadith's languages, minus what it has in common with every search) + share of the typed words found (word 1, root 0.6, linked word 1.6 × its
+   strength; words no hadith has are read as the closest spelling or as Urdu) − short text − quoting collection − long text; then a hadith and its
+   copies in other books add up. The Qurʾān search and aṣ-Ṣaḥīḥah keep the old one: best cosine − short-text penalty + 0.1 × keyword score.
 4. Chain-only entries are never ranked alone; the same hadith in other books is grouped under the closest copy (📚 also in), chain-only entries under their hadith as “(another chain)”.
-5. Results are shown **in closeness order** (60 kept, 10 at a time).
+5. 60 results are kept and shown 10 at a time. Inside each ten the page adds 0.2 × the share of the typed words that stand in the hadith in the same order (`hssOrder`, `hssSort`).
 6. **🎯 score** = the LOWER of a meaning part and a words part:
    - meaning = (cosine − this search's median cosine) mapped 0 → 0 %, 0.05 → 100 %
    - words = 100 × ((c − 0.1)/0.6)^1.5, c = idf-weighted share of the typed words the hadith has (word, root or linked word)
@@ -216,8 +218,8 @@ English searches. What was done:
 - **Pairs:** a quotation that stands word for word in another entry, and is at least 40 % of what is said there, is the same hadith however short it is
   (4,311 more pairs; 36 read, all right).
 - **Groups:** the books with chains make the groups; a quotation joins one, and never is its main card. A group stands where its closest copy stands.
-- **Handicap (owner's rule):** only hadith of the two books that al-Albānī did not grade ṣaḥīḥ or ḥasan as a whole rank 0.03 lower (`QUO_PEN`, `LOW`; the good ones are
-  listed in `sahih.json`). A weak one comes first in 9 of the 2,449 old searches.
+- **Handicap (owner's rule):** only hadith of the two books that al-Albānī did not grade ṣaḥīḥ or ḥasan as a whole rank 0.03 lower (`LOW`; the good ones are
+  listed in `sahih.json`; since 2027-01-01 it is 0.2 on the new scale, `HO.low`). A weak one comes first in 9 of the 2,449 old searches.
 
 Variants (English searches: first / first 3 / first 10; new searches in the first ten, of 54; weak or ungraded one first, of 2,449):
 
@@ -263,6 +265,69 @@ stands twice in a list, “Bukhārī and Muslim first” is kept. Weakest: vague
 | **All** | **100** | **46** | **65** | **76** |
 
 The result of each of the 154 searches is in `review/hadith-search-results-collections.json`: `[set, search, hadith meant, its place (0 = not found), first card shown]`. There is no “before”: the older index did not hold the two books.
+
+## A better order (2027-01-01, same index `20261231d`, no new download)
+
+The two collections had cost first places (English 933 → 896 of 1,511). The new order, all of it worked out on the phone from files it already has:
+
+    score = 7 × closeness + words − 0.4 × short − 0.1 if a collection that only quotes − 0.1 × ln(words of the text / 60)
+    then: copies of the same hadith add up (their chances, e^(20 × score)); not graded ṣaḥīḥ or ḥasan − 0.2 (only the two collections)
+    then, inside each ten cards: + 0.2 × share of the typed words standing in the same order
+
+- **Closeness** = cosine averaged over the languages the hadith has, minus 0.6 × its closeness to the average search (`HO_HUB`, 384 numbers in the worker; it belongs to
+  the model, so a new model needs a new one).
+- **Links between the languages** are worked out during the search: words that stand in the same hadith at least four times as often as by chance. `links.json` is still
+  used for the 🎯 score and “In it”.
+- **Unknown words** are read as the closest word of the hadith (one letter off), an Arabic or Urdu word without its joined letters, or, in Latin letters, as the
+  Roman Urdu converter reads it. So “gheebat” or “kalonji” alone is understood. The word is still named as found in no hadith, and the 🎯 score stays at most 40.
+- **The card shown** is the closest copy by its own score, not by the added-up one: that is nearly the same for all copies, so the one with the most copies would lead and
+  not the one that holds the typed words (t106: “a believer is not stung twice”).
+- **The handicap** is 0.2 because of the very short searches: with 0.11 a hadith not graded good came first there 3 times of 219, before the change never; with 0.2 never again.
+  It costs a few places for the hadith of the two collections themselves (first 84 → 79 of 154, before the change 69).
+
+**The final test:** 540 searches written beforehand the way people type and never used for choosing a number, run with the app's own worker and page. The first run gave
+246 / 341 / 382 and, for long hadith, 53 / 67 / 84. After it the two points above (which copy is shown, the handicap) were corrected, for the reasons given there and not by these
+searches, and the test was run again; the table shows the order as it is in the app.
+first / first 3 / first 10:
+
+| Searches | n | Before | New |
+|---|---|---|---|
+| English | 148 | 80 / 104 / 126 | 92 / 119 / 133 |
+| Roman Urdu | 149 | 48 / 68 / 81 | 71 / 99 / 115 |
+| Urdu | 86 | 39 / 51 / 66 | 44 / 64 / 73 |
+| Arabic | 58 | 32 / 41 / 51 | 38 / 48 / 54 |
+| **All** | **441** | **199 / 264 / 324** | **245 / 330 / 375** |
+| Long hadith | 99 | 49 / 66 / 79 | 51 / 66 / 83 |
+
+For the 330 of them whose hadith is in the older books, the index without the two collections (`20261231b`) gave 149 / 202 / 244, today's 152 / 201 / 248, the new order 188 / 255 / 290.
+36 searches lost the first place and 84 won it. The 36 were read: in 25 the new first card says the same thing as the hadith meant, or a part of it.
+
+**The searches the numbers were chosen on** (so these flatter a little):
+
+| Searches | n | Before | New |
+|---|---|---|---|
+| Tests 1–3, English | 1,511 | 896 / 1,224 / 1,404 | 1,029 / 1,325 / 1,460 |
+| Roman Urdu | 193 | 95 / 154 / 179 | 110 / 156 / 186 |
+| Half-remembered wording | 298 | 116 / 154 / 180 | 151 / 186 / 200 |
+| al-Adab, without the hadith's own words | 298 | 80 / 128 / 167 | 130 / 191 / 234 |
+| Older books, the same way | 142 | 41 / 65 / 85 | 65 / 91 / 115 |
+| The two collections | 154 | 69 / 102 / 120 | 79 / 109 / 124 |
+| As people type, 4 languages | 295 | 126 / 175 / 212 | 161 / 218 / 249 |
+| Long hadith | 238 | 125 / 170 / 198 | 129 / 178 / 200 |
+
+Made-up sayings with a first result of 50 % or more: 63 of 165 (before 72). A hadith of the two collections not graded ṣaḥīḥ or ḥasan comes first 15 times (before 26).
+Time per search on the Mac: the same (167 ms, before 169); loading the index 0.4 s longer, once.
+
+**219 very short searches** (1 to 3 words, 60 topics) have no single right answer; the first cards were read side by side. Roman Urdu is far better (before, the first card was
+mostly about something else). English, Urdu and Arabic are about even: better for “evil eye”, “cutting family ties”, والدين, عسل; worse for “friday”, “paradise”, “witr”, كلب, and for Arabic words
+with two meanings (سحر = magic or the time before dawn, حيه = snake or alive).
+
+**Tried and dropped:** weights learned by regression (no better than the round numbers on searches not seen); extra vectors for the later parts of long hadith (5.6 MB more, no gain once the word
+part was better); vectors with their common directions turned down (a gain, but every phone would download the index again); words counting less in long texts; other weights for links,
+roots, length and the order of words (all within noise).
+
+**Known limits:** long hadith in Urdu are the one kind that did not gain (first 35 → 30 of 67). The result of every new search is in `review/hadith-search-results-order.json`:
+`[set, search, hadith meant or topic, place before, place now (0 = not in the first ten), first card now]`. `final …` = the 540 above. They are used up: a next change needs new ones.
 
 ## Ideas tried and dropped
 

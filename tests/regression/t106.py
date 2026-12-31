@@ -70,6 +70,13 @@ with sync_playwright() as p:
     ok(not bad,"everyday Roman Urdu words are read right "+str(bad))
     # the order rule itself: a word-for-word card passes only cards 25+ points lower, inside its own ten
     ok(pg.evaluate("srLift([{p:59},{p:80},{p:28},{p:90,lz:3},{p:50}]).map(x=>x.p).join()")=="59,80,90,28,50" and pg.evaluate("srLift([...Array(10).fill({p:1}),{p:90,lz:3}])[10].lz")==3,"📜 passes only much weaker results of its own ten")
+    # the hadith page's own order: the worker's score + 0.2 × the share of the typed words in the same order; a card without its text counts as the average of the others
+    ok(pg.evaluate("hssSort([{i:1,ok:1,o:1,or:0},{i:2,ok:1,o:.95,or:.5},{i:3,ok:0,o:.94},{i:4,ok:1,o:.5,or:1}]).map(x=>x.i).join()")=="2,3,1,4" and pg.evaluate("hssSort([...Array(10).fill({ok:1,o:1,or:0}),{ok:1,o:9,or:1,z:1}])[10].z")==1,"the words' order moves a hadith up, inside its own ten; a card that did not load is not sunk")
+    ok(abs(pg.evaluate("hssOrder('one two three',['x One, two! y three z'])")-2.95/3)<1e-6 and pg.evaluate("hssOrder('one two three',['three',null])")<.34,"typed words in the same order are counted, a skipped word costs a little")
+    # words no hadith has: Latin letters without everyday Roman Urdu words, and a small spelling mistake
+    r=run(pg,"gheebat"); ok(has(r,3,["Abu Dawud 4874","Abū Dāwūd 4874","Muslim 2589","Tirmidhi 1934"]) and "Urdu reading" in pg.inner_text("#hssSt"),"one Roman Urdu word is understood (gheebat = backbiting): "+str([x[:40] for x in r[:3]]))
+    r=run(pg,"kalonji"); ok(has(r,3,["Ibn Majah 3447","Ibn Mājah 3447","Bukhari 5687","Bukhari 5688"]),"…kalonji = black seed: "+str([x[:40] for x in r[:3]]))
+    r=run(pg,"backbitting is eating the flesh of your brother"); ok("backbitting" in pg.inner_text("#hssSt") and "closest word" in pg.inner_text("#hssSt") and "backbit" in pg.evaluate("[...document.querySelectorAll('#hssR .hd')].slice(0,3).map(x=>x.textContent).join(' ')").lower(),"a misspelt word is searched as the closest one, and the page says so")
     pg.fill("#hssQ","Amal ka daro madar niyato par hai"); pg.wait_for_function("(document.querySelector('#hssRu .hssru')||{}).textContent?.startsWith('اعمال')",timeout=60000)
     ok(pg.inner_text("#hssRu .hssru")=="اعمال کا دارومدار نیتوں پر ہے","Roman Urdu: two typed words that are one Urdu word are joined, and an untyped final ں is found: "+pg.inner_text("#hssRu .hssru"))
     r=run(pg,"Amal ka daro madar niyato par hai")
@@ -136,7 +143,7 @@ with sync_playwright() as p:
     ok(not pg.is_checked("#hssBooks"),"“Bukhārī and Muslim first” is off by default")
     r=run(pg,"Amal ka daromadar niyato par hai"); off0,offa=r[0].split(" · open")[0],also()
     pg.check("#hssBooks"); r=run(pg,"Amal ka daromadar niyato par hai"); a1=also()
-    ok(pg.evaluate("localStorage.getItem('hss-books')")=="true" and "Bukhari" in r[0].split(" · open")[0] and a1.startswith("Bukhari 1 ·") and a1.index("Muslim 1907")<a1.index("Nasāʾī 75"),"on: the intentions hadith opens on an al-Bukhārī copy, “also in” starts Bukhari 1, Muslim before an-Nasāʾī ("+r[0][:50]+" | "+a1[:80]+")")
+    ok(pg.evaluate("localStorage.getItem('hss-books')")=="true" and "Bukhari" in r[0].split(" · open")[0] and "Bukhari 1" in re.split(r" · ",r[0].split(" · open")[0]+" · "+a1) and a1.startswith("Bukhari ") and a1.rindex("Bukhari ")<a1.index("Muslim 1907")<a1.index("Nasāʾī 75"),"on: the intentions hadith opens on an al-Bukhārī copy, “also in” has the other al-Bukhārī copies first, then Muslim, then an-Nasāʾī ("+r[0][:50]+" | "+a1[:80]+")")
     ok(pg.query_selector("#hssR > details.hssalso .hssago") is not None and "Tap to read them" in pg.inner_text("#hssR > details.hssalso summary"),"the “also in” box has a Tap to read them button")
     pg.uncheck("#hssBooks"); r=run(pg,"Amal ka daromadar niyato par hai")
     ok(r[0].split(" · open")[0]==off0 and also()==offa,"off again: the same order as before ("+off0[-20:]+")")
