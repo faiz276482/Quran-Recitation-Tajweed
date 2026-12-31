@@ -62,7 +62,7 @@ U: “اللہ حمیر پر رحم کرے: ان کے منہ سلام ہیں، �
 N: Himyar is a people of Yemen. It seems to mean that they greet with peace and feed others.
 #6581
 E: “May Allah have mercy on Khurafah; he was a righteous man.” From Aishah ~e.
-U: “اللہ خرافہ پر رحم کرے؛ وہ ایک نیک آدمی تھا۔” عائشہ ~e سے روایت ہے۔
+U: “اللہ خرافہ پر رحم کرے؛ وہ ایک نیک آدمی تھے۔” عائشہ ~e سے روایت ہے۔
 N: Khurafah is the name of a man here; the same word also means a made-up tale.
 #6582
 E: “May Allah have mercy on a man whose wife washed him and who was shrouded in his worn clothes.” From Aishah ~e.
