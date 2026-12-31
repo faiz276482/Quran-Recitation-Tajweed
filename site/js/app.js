@@ -1310,12 +1310,13 @@ function dorarBox(q,editable){return `<div class="drbox"><p class="small">Search
    holds none of them (aṣ-Ṣaḥīḥah: numbers, links and meaning vectors for smart search, hssSah). Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
    st=w (every word), and what comes back is shown once and never stored (the service worker leaves /api/ alone). Dorar must stay named and linked beside
    the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t165 */
-const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
- jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
- sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};
+const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",d:"Only the authentic hadith of at-Targhīb wa-t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
+ jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",d:"Only the authentic hadith of al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
+ sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",d:"His own series of authentic hadith",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};
 const albU=(A,n)=>["en.",""].map(x=>`https://${x}tohed.com/hadith/${A.p}/${n?n+"/":""}`),
  albTr=(A,n)=>{const [e,u]=albU(A,n);return `<a href="${e}" target="_blank" rel="noopener">English ↗</a> · <a href="${u}" target="_blank" rel="noopener" lang="ur">اردو ↗</a>`};
-const albRows=()=>`<p class="lklab">al-Albānī’s books, look-up only</p><ul class="list">${Object.entries(ALB).map(([k,A])=>`<li class="on"><a href="#hadith-${k}"><span class="badge">🔎</span><span class="nm"><b>${A.t}</b><span>Not in the app: searched live on Dorar</span></span></a></li>`).join("")}</ul>`;
+/* one closed row in the library (owner, 2026-12-31): as three rows they looked like the full books of nearly the same name */
+const albRows=()=>lkFold({e:"🔎",t:"Search al-Albānī’s books",s:"Three books, live on Dorar · needs internet",at:'id="albF"'},`<ul class="list">${Object.entries(ALB).map(([k,A])=>`<li class="on"><a href="#hadith-${k}"><span class="nm"><b>${A.t}</b><span>${A.d}</span></span></a></li>`).join("")}</ul>`);
 /* “5/70” in aṣ-Ṣaḥīḥah = volume / page */
 const albNo=(A,n)=>/^\d+$/.test(n)?`No. ${n}`:/^\d+\/\d+$/.test(n)?`Volume ${n.replace("/",", page ")}`:escH(n);
 /* his words decide the colour; “it has a strong supporting report” is not a grade of this one */
@@ -1756,7 +1757,7 @@ async function renderHadith(){arPrewarm();
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
-  const BE=["📕","📗","📘","📙","📔","📒","📓","📖","🌿","🗂️"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${hUnit(k,HBOOKS[k].secs.length)}${HB_URDU.has(k)?"":HB_OWN[k]?" · graded · "+(HB_OWN[k].part?"🤖 English, Urdu in progress":"🤖 English, Urdu"):" · no Urdu"}</span></span></a></li>`;
+  const BE=["📕","📗","📘","📙","📔","📒","📓","📖","🌿","🗂️"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${hUnit(k,HBOOKS[k].secs.length)}${HB_URDU.has(k)?"":HB_OWN[k]?" · authentic and weak, graded · "+(HB_OWN[k].part?"🤖 English, Urdu in progress":"🤖 English, Urdu"):" · no Urdu"}</span></span></a></li>`;
   if(!b){B.innerHTML=`${HH}${HT(0)}
     ${hssLinkHTML()}
     ${(BK=>`<p class="lklab">The six books</p><ul class="list">${BK.slice(0,6).map(bl).join("")}</ul><p class="lklab">More</p><ul class="list">${BK.slice(6).map(bl).join("")}</ul>`)(Object.keys(HBOOKS))}
@@ -3857,7 +3858,7 @@ const RELEASES=[
   "Third new book: al-Jāmiʿ aṣ-Ṣaghīr by as-Suyūṭī with his additions, over 14,500 short hadith in the order of the alphabet. al-Albānī's Ṣaḥīḥ al-Jāmiʿ is made from this book. It also holds weak and fabricated reports, so nearly every hadith shows al-Albānī's grade and his number, with a link. The letters that name the source books are explained on each card.",
   "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
-  "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "“Search al-Albānī's books”, at the end of the hadith library, searches three of his own books live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[

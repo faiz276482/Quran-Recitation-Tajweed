@@ -14,7 +14,7 @@ const RELEASES=[
   "Third new book: al-Jāmiʿ aṣ-Ṣaghīr by as-Suyūṭī with his additions, over 14,500 short hadith in the order of the alphabet. al-Albānī's Ṣaḥīḥ al-Jāmiʿ is made from this book. It also holds weak and fabricated reports, so nearly every hadith shows al-Albānī's grade and his number, with a link. The letters that name the source books are explained on each card.",
   "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
-  "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "“Search al-Albānī's books”, at the end of the hadith library, searches three of his own books live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[

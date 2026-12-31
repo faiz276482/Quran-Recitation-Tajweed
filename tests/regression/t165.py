@@ -17,7 +17,9 @@ with sync_playwright() as p:
     c.route("**/api/dorar*",dorar);c.route("**/dorar.net/**",lambda r:r.abort())
     def go(h):g.goto("http://localhost:8099/#"+h);g.wait_for_timeout(900)
     def find(q):g.fill("#albQ",q);g.click("#albGo");g.wait_for_timeout(500);return g.inner_text("#albR")
-    go("hadith");ok("look-up only" in g.inner_text("#hdBody").lower(),"the library marks them as look-ups")
+    go("hadith");L=g.locator("#albF a[href^='#hadith-']");ok(L.count()==3 and not L.first.is_visible() and "live on Dorar" in g.inner_text("#albF summary"),"the library: one closed row for the three")
+    g.click("#albF summary");ok(all(x in g.inner_text("#albF") for x in ("Ṣaḥīḥ at-Targhīb wa t-Tarhīb","Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr","Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah","Only the authentic hadith of")),"opened: the names, and what each book is")
+    L.nth(1).click();g.wait_for_timeout(500);ok("Ṣaḥīḥ al-Jāmiʿ" in g.inner_text("#hdBody h2,#hdBody h1"),"a tap opens the look-up")
     for k,i in (("targhib","531"),("jami","3741"),("sahihah","561")):
         S["mode"]="ok";go("hadith-"+k);t=find("نص الحديث")
         ok(S["q"]["s[]"]==[i] and S["q"]["st"]==["w"] and g.locator("#albR .drr").count()==14,f"{k}: this book only, another scholar's row left out")

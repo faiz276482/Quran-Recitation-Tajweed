@@ -2,12 +2,13 @@
    holds none of them (aṣ-Ṣaḥīḥah: numbers, links and meaning vectors for smart search, hssSah). Arabic words go to Dorar's hadith API (dorarGet, the same relay as “Check on Dorar”) with its filter for ONE book (s[] = id) and
    st=w (every word), and what comes back is shown once and never stored (the service worker leaves /api/ alone). Dorar must stay named and linked beside
    the results, and no text without its grade. n = tohed.com uses al-Albānī's own number there; for aṣ-Ṣaḥīḥah it has another order, so no number link. Test: t165 */
-const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
- jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
- sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};
+const ALB={targhib:{t:"Ṣaḥīḥ at-Targhīb wa t-Tarhīb",d:"Only the authentic hadith of at-Targhīb wa-t-Tarhīb",id:531,src:"صحيح الترغيب",p:"sahih-al-targhib-wat-tarhib",n:3775},
+ jami:{t:"Ṣaḥīḥ al-Jāmiʿ aṣ-Ṣaghīr",d:"Only the authentic hadith of al-Jāmiʿ aṣ-Ṣaghīr",id:3741,src:"صحيح الجامع",p:"sahih-al-jami-al-saghir",n:8202},
+ sahihah:{t:"Silsilat al-Aḥādīth aṣ-Ṣaḥīḥah",d:"His own series of authentic hadith",id:561,src:"السلسلة الصحيحة",p:"silsilah-sahihah"}};
 const albU=(A,n)=>["en.",""].map(x=>`https://${x}tohed.com/hadith/${A.p}/${n?n+"/":""}`),
  albTr=(A,n)=>{const [e,u]=albU(A,n);return `<a href="${e}" target="_blank" rel="noopener">English ↗</a> · <a href="${u}" target="_blank" rel="noopener" lang="ur">اردو ↗</a>`};
-const albRows=()=>`<p class="lklab">al-Albānī’s books, look-up only</p><ul class="list">${Object.entries(ALB).map(([k,A])=>`<li class="on"><a href="#hadith-${k}"><span class="badge">🔎</span><span class="nm"><b>${A.t}</b><span>Not in the app: searched live on Dorar</span></span></a></li>`).join("")}</ul>`;
+/* one closed row in the library (owner, 2026-12-31): as three rows they looked like the full books of nearly the same name */
+const albRows=()=>lkFold({e:"🔎",t:"Search al-Albānī’s books",s:"Three books, live on Dorar · needs internet",at:'id="albF"'},`<ul class="list">${Object.entries(ALB).map(([k,A])=>`<li class="on"><a href="#hadith-${k}"><span class="nm"><b>${A.t}</b><span>${A.d}</span></span></a></li>`).join("")}</ul>`);
 /* “5/70” in aṣ-Ṣaḥīḥah = volume / page */
 const albNo=(A,n)=>/^\d+$/.test(n)?`No. ${n}`:/^\d+\/\d+$/.test(n)?`Volume ${n.replace("/",", page ")}`:escH(n);
 /* his words decide the colour; “it has a strong supporting report” is not a grade of this one */

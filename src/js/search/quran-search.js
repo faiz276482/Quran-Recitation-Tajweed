@@ -78,7 +78,7 @@ async function renderHadith(){arPrewarm();
   const m=location.hash.match(/^#hadith(?:-([a-z]+)(?:-(s?)([\d.]+))?)?$/),tok=++hTok;
   if(!m||(m[1]&&!HBOOKS[m[1]])){location.hash="#hadith";return}
   const b=m[1];if(!H_KEEP)scrollTo(0,0);
-  const BE=["📕","📗","📘","📙","📔","📒","📓","📖","🌿","🗂️"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${hUnit(k,HBOOKS[k].secs.length)}${HB_URDU.has(k)?"":HB_OWN[k]?" · graded · "+(HB_OWN[k].part?"🤖 English, Urdu in progress":"🤖 English, Urdu"):" · no Urdu"}</span></span></a></li>`;
+  const BE=["📕","📗","📘","📙","📔","📒","📓","📖","🌿","🗂️"],bl=(k,i)=>`<li class="on"><a href="#hadith-${k}"><span class="badge">${BE[Object.keys(HBOOKS).indexOf(k)]||"40"}</span><span class="nm"><b>${escH(HB_LABEL[k])}</b><span>${k==="muslim"?"Numbered 1–"+(MUSLIM_MAP.length-1):HBOOKS[k].count.toLocaleString()+" hadith"} · ${hUnit(k,HBOOKS[k].secs.length)}${HB_URDU.has(k)?"":HB_OWN[k]?" · authentic and weak, graded · "+(HB_OWN[k].part?"🤖 English, Urdu in progress":"🤖 English, Urdu"):" · no Urdu"}</span></span></a></li>`;
   if(!b){B.innerHTML=`${HH}${HT(0)}
     ${hssLinkHTML()}
     ${(BK=>`<p class="lklab">The six books</p><ul class="list">${BK.slice(0,6).map(bl).join("")}</ul><p class="lklab">More</p><ul class="list">${BK.slice(6).map(bl).join("")}</ul>`)(Object.keys(HBOOKS))}
