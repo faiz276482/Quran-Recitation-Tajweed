@@ -105,6 +105,7 @@ U: جابر ~h سے روایت ہے، انہوں نے کہا: میں نے رسو
 #3231
 E: It is narrated from Ibn Umar ~t that the Messenger of Allah ﷺ said: “Eat together and do not separate, for the food of one is enough for two, and the food of two is enough for eight.”
 U: ابن عمر ~t سے مروی ہے کہ رسول اللہ ﷺ نے فرمایا: “اکٹھے کھاؤ اور الگ الگ نہ ہو، کیونکہ ایک کا کھانا دو کو کافی ہے، اور دو کا کھانا آٹھ کو کافی ہے۔”
+N: The number eight is given as printed; in another report of this hadith from Ibn Umar the food of two is enough for four.
 #3232
 E: Jabir ~h narrated that the Messenger of Allah ﷺ said: “The food dearest to Allah is that over which the hands are many.”
 U: جابر ~h سے روایت ہے کہ رسول اللہ ﷺ نے فرمایا: “اللہ کو سب سے محبوب کھانا وہ ہے جس پر ہاتھ زیادہ ہوں۔”
