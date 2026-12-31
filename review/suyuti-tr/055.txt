@@ -92,7 +92,7 @@ E: “A prayer in this mosque of mine is better than a thousand prayers in the o
 U: “میری اس مسجد میں ایک نماز اس کے سوا دوسری مسجدوں کی ہزار نمازوں سے افضل ہے، سوائے مسجد حرام کے؛ کیونکہ میں آخری نبی ہوں اور میری مسجد آخری مسجد ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: “The last of the mosques” goes with “the last of the prophets”: the last mosque built by a prophet seems to be meant.
 #7335
-E: “A prayer in this mosque of mine is better than a thousand prayers in the other mosques, except the Sacred Mosque; and a prayer in the Sacred Mosque is better than a prayer in this mosque of mine by a hundred prayers.” From Ibn al-Zubayr ~t.
+E: “A prayer in this mosque of mine is better than a thousand prayers in the other mosques, except the Sacred Mosque; and a prayer in the Sacred Mosque is better than a prayer in this mosque of mine by a hundred prayers.” From Ibn al-Zubair ~t.
 U: “میری اس مسجد میں ایک نماز اس کے سوا دوسری مسجدوں کی ہزار نمازوں سے افضل ہے، سوائے مسجد حرام کے؛ اور مسجد حرام میں ایک نماز میری اس مسجد میں نماز سے سو نمازیں افضل ہے۔” ابن زبیر ~t سے روایت ہے۔
 #7336
 E: “A prayer in this mosque of mine is like a thousand prayers elsewhere, except the Sacred Mosque; fasting the month of Ramadan in al-Madinah is like fasting a thousand months elsewhere; and the Friday prayer in al-Madinah is like a thousand Friday prayers elsewhere.” From Ibn Umar ~t.
@@ -210,7 +210,7 @@ U: “چٹان، بیت المقدس کی چٹان، ایک کھجور کے در
 N: See the grading.
 #7372
 E: “After me, truth is with Umar wherever he is.” From al-Fadl ~h.
-U: “میرے بعد سچ عمر کے ساتھ ہے، وہ جہاں بھی ہو۔” فضل ~h سے روایت ہے۔
+U: “میرے بعد سچ عمر کے ساتھ ہے، وہ جہاں بھی ہوں۔” فضل ~h سے روایت ہے۔
 #7373
 E: “Charity shuts seventy doors of evil.” From Rafi ibn Khadij ~h.
 U: “صدقہ برائی کے ستر دروازے بند کرتا ہے۔” رافع بن خدیج ~h سے روایت ہے۔
@@ -235,11 +235,11 @@ E: “Charities in the mornings take away afflictions.” From Anas ~h.
 U: “صبحوں کے صدقے آفتوں کو دور کر دیتے ہیں۔” انس ~h سے روایت ہے۔
 #7380
 E: “The truthful ones (siddiqun) are three: Habib the carpenter, the believer of the people of Ya Sin, who said, ‘O my people, follow the messengers’; Hizqil, the believer of the family of Pharaoh, who said, ‘Will you kill a man because he says: My Lord is Allah?’; and Ali ibn Abi Talib, and he is the best of them.” From Abu Laila ~h.
-U: “صدیق تین ہیں: حبیب نجار، آل یٰسین کا مومن، جس نے کہا: ‘اے میری قوم! رسولوں کی پیروی کرو’؛ حزقیل، آل فرعون کا مومن، جس نے کہا: ‘کیا تم ایک آدمی کو اس لیے قتل کرتے ہو کہ وہ کہتا ہے میرا رب اللہ ہے؟’؛ اور علی بن ابی طالب، اور وہ ان میں سب سے افضل ہیں۔” ابو لیلیٰ ~h سے روایت ہے۔
+U: “صدیق تین ہیں: حبیب نجار، آل یٰسین کے مومن، جنہوں نے کہا: ‘اے میری قوم! رسولوں کی پیروی کرو’؛ حزقیل، آل فرعون کے مومن، جنہوں نے کہا: ‘کیا تم ایک آدمی کو اس لیے قتل کرتے ہو کہ وہ کہتا ہے میرا رب اللہ ہے؟’؛ اور علی بن ابی طالب، اور وہ ان میں سب سے افضل ہیں۔” ابو لیلیٰ ~h سے روایت ہے۔
 N: The verses are Ya-Sin 36:20 and Ghafir 40:28. See the grading; compare 7194.
 #7381
 E: “The truthful ones (siddiqun) are three: Hizqil, the believer of the family of Pharaoh; Habib the carpenter, the man of the people of Ya Sin; and Ali ibn Abi Talib.” From Ibn Abbas ~t.
-U: “صدیق تین ہیں: حزقیل، آل فرعون کا مومن؛ حبیب نجار، آل یٰسین والا؛ اور علی بن ابی طالب۔” ابن عباس ~t سے روایت ہے۔
+U: “صدیق تین ہیں: حزقیل، آل فرعون کے مومن؛ حبیب نجار، آل یٰسین والے؛ اور علی بن ابی طالب۔” ابن عباس ~t سے روایت ہے۔
 N: See the note at 7380.
 #7382
 E: “The wrestler, the complete wrestler, is the one who is angry, whose anger becomes severe, whose face becomes red and whose hair stands on end, and who then throws down his anger.” From a man.

@@ -507,12 +507,12 @@ U: “آج رات مجھ پر ایک سورت نازل کی گئی ہے جو م�
 N: Surah al-Fath (48) is meant.
 #9768
 E: “Abu Musa has been given one of the flutes of the family of Dawud, peace be upon him.” From Anas ~h.
-U: “ابو موسیٰ کو آل داود علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” انس ~h سے روایت ہے۔
+U: “ابو موسیٰ کو آل داؤد علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” انس ~h سے روایت ہے۔
 N: A beautiful voice is meant; compare 9769.
 #9769
 E: “Abu Musa has been given of the voices of the family of Dawud, peace be upon him.” From al-Bara ~h.
-U: “ابو موسیٰ کو آل داود علیہ السلام کی آوازوں میں سے (حصہ) دیا گیا ہے۔” براء ~h سے روایت ہے۔
+U: “ابو موسیٰ کو آل داؤد علیہ السلام کی آوازوں میں سے (حصہ) دیا گیا ہے۔” براء ~h سے روایت ہے۔
 #9770
 E: “This man has been given of the flutes of the family of Dawud, peace be upon him.” Abu Musa is meant. From Abu Hurairah ~h and from Aishah ~e.
-U: “اسے آل داود علیہ السلام کی بانسریوں میں سے (حصہ) دیا گیا ہے۔” یعنی ابو موسیٰ کو۔ ابوہریرہ ~h سے اور عائشہ ~e سے روایت ہے۔
+U: “اسے آل داؤد علیہ السلام کی بانسریوں میں سے (حصہ) دیا گیا ہے۔” یعنی ابو موسیٰ کو۔ ابوہریرہ ~h سے اور عائشہ ~e سے روایت ہے۔
 N: A beautiful voice is meant; compare 9769.

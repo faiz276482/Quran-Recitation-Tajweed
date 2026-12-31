@@ -13,7 +13,7 @@ U: “اگر تم اجل اور اس کی رفتار کو دیکھ لیتے تو
 N: The hope of a long life in this world is meant.
 #10037
 E: “If only you had seen me while I was listening to your recitation last night! You have been given one of the flutes of the family of Dawud, peace be upon him.” From Abu Musa ~h.
-U: “کاش تم مجھے دیکھتے جبکہ میں کل رات تمہاری قراءت سن رہا تھا! تمہیں آل داود علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+U: “کاش تم مجھے دیکھتے جبکہ میں کل رات تمہاری قراءت سن رہا تھا! تمہیں آل داؤد علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
 N: A beautiful voice is meant; compare 9769.
 #10038
 E: “If I were to stone anyone without clear proof, I would stone this woman.” From Ibn Abbas ~t.

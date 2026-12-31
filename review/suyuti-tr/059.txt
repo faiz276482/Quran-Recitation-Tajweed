@@ -427,7 +427,7 @@ U: “مدینہ کی گرد جذام سے شفا ہے۔” ثابت بن قیس
 N: This is not medical advice; leprosy needs a doctor. See the grading.
 #8031
 E: “The dust of al-Madinah heals leprosy.” From Abu Bakr ibn Muhammad ibn Salim, without naming a Companion (mursal).
-U: “مدینہ کی گرد جذام کو اچھا کر دیتی ہے۔” ابو بکر بن محمد بن سالم سے مرسل روایت ہے۔
+U: “مدینہ کی گرد جذام کو اچھا کر دیتی ہے۔” ابوبکر بن محمد بن سالم سے مرسل روایت ہے۔
 N: This is not medical advice; leprosy needs a doctor. See the grading.
 #8032
 E: “The dust of al-Madinah puts out leprosy.” From Ibrahim, as something that reached him (without a chain).

@@ -162,7 +162,7 @@ U: “ام القرآن اپنے سوا (دوسری سورتوں) کا بدل ہ
 N: The Mother of the Quran is Surah al-Fatihah.
 #2659
 E: “The Mother of the Quran is the seven oft-repeated and the mighty Quran.” From Abu Bakr ~h.
-U: “ام القرآن ہی سات بار بار دہرائی جانے والی (آیتیں) اور قرآن عظیم ہے۔” ابو بکر ~h سے روایت ہے۔
+U: “ام القرآن ہی سات بار بار دہرائی جانے والی (آیتیں) اور قرآن عظیم ہے۔” ابوبکر ~h سے روایت ہے۔
 N: The Mother of the Quran is Surah al-Fatihah; the words are from al-Hijr 15:87.
 #2660
 E: “The mother of the child is free, even if it is a miscarried one.” From Ibn Abbas ~t.

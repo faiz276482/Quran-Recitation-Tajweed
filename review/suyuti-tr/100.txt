@@ -266,11 +266,11 @@ U: “جنت میں داخل نہیں ہو گی مگر مسلمان جان؛ ک�
 N: Compare al-Tawbah 9:1-4 and 9:28.
 #13926
 E: “No deceiver, no miser and no one who throws his favours in people’s faces enters Paradise.” From Abu Bakr ~h.
-U: “جنت میں نہ دھوکے باز داخل ہو گا، نہ بخیل اور نہ احسان جتانے والا۔” ابو بکر ~h سے روایت ہے۔
+U: “جنت میں نہ دھوکے باز داخل ہو گا، نہ بخیل اور نہ احسان جتانے والا۔” ابوبکر ~h سے روایت ہے۔
 N: It is a stern warning; do not say it of a particular person.
 #13927
 E: “One who treats badly those he owns does not enter Paradise.” From Abu Bakr ~h.
-U: “جنت میں وہ داخل نہیں ہو گا جو اپنی ملکیت والوں (غلاموں) سے برا سلوک کرے۔” ابو بکر ~h سے روایت ہے۔
+U: “جنت میں وہ داخل نہیں ہو گا جو اپنی ملکیت والوں (غلاموں) سے برا سلوک کرے۔” ابوبکر ~h سے روایت ہے۔
 #13928
 E: “One who takes unjust tolls (maks) does not enter Paradise.” From Uqbah ibn Amir ~h.
 U: “(ظلم سے) محصول (مکس) لینے والا جنت میں داخل نہیں ہو گا۔” عقبہ بن عامر ~h سے روایت ہے۔

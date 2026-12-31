@@ -126,11 +126,11 @@ U: “دائیں والا بائیں والے پر امیر ہے۔ پس جب ب�
 N: The two angels who write a person’s deeds are meant.
 #7194
 E: “The righteous of the believers are Abu Bakr and Umar.” From Ibn Masud ~h.
-U: “مومنوں کے صالح ابو بکر اور عمر ہیں۔” ابن مسعود ~h سے روایت ہے۔
+U: “مومنوں کے صالح ابوبکر اور عمر ہیں۔” ابن مسعود ~h سے روایت ہے۔
 N: “The righteous of the believers” are words of al-Tahrim 66:4.
 #7195
 E: “Nuh, peace be upon him, fasted all the time except the day of al-Fitr and al-Adha; Dawud, peace be upon him, fasted half of the time; and Ibrahim, peace be upon him, fasted three days of every month: he fasted all the time and broke the fast all the time.” From Ibn Amr ~t.
-U: “نوح علیہ السلام نے فطر اور اضحیٰ کے دن کے سوا ہمیشہ روزے رکھے؛ داود علیہ السلام نے آدھا زمانہ روزے رکھے؛ اور ابراہیم علیہ السلام نے ہر مہینے کے تین دن روزے رکھے: انہوں نے ہمیشہ روزہ رکھا اور ہمیشہ افطار کیا۔” ابن عمرو ~t سے روایت ہے۔
+U: “نوح علیہ السلام نے فطر اور اضحیٰ کے دن کے سوا ہمیشہ روزے رکھے؛ داؤد علیہ السلام نے آدھا زمانہ روزے رکھے؛ اور ابراہیم علیہ السلام نے ہر مہینے کے تین دن روزے رکھے: انہوں نے ہمیشہ روزہ رکھا اور ہمیشہ افطار کیا۔” ابن عمرو ~t سے روایت ہے۔
 #7196
 E: “Nuh, peace be upon him, fasted all the time except the day of al-Fitr and the day of al-Adha.” From Ibn Amr ~t.
 U: “نوح علیہ السلام نے فطر کے دن اور اضحیٰ کے دن کے سوا ہمیشہ روزے رکھے۔” ابن عمرو ~t سے روایت ہے۔
@@ -195,7 +195,7 @@ E: “Make the loaves small and their number many, and you will be blessed in th
 U: “روٹی چھوٹی بناؤ اور اس کی تعداد زیادہ کرو، اس میں تمہارے لیے برکت دی جائے گی۔” عائشہ ~e سے روایت ہے۔
 #7214
 E: “My description is Ahmad ﷺ, the one who relies (on Allah); he is not rough and not harsh. He repays good with good and does not repay evil. His birthplace is Makkah and the place he emigrates to is Taibah. His ummah are those who praise much; they wear their lower garments to the middle (of their legs) and wash their limbs in wudu. Their gospels are in their chests. They make rows for the prayer as they make rows for fighting. Their offering by which they draw near to Me is their blood. They are monks by night and lions by day.” From Ibn Masud ~h.
-U: “میری صفت احمد ﷺ، (اللہ پر) توکل کرنے والا ہے؛ وہ نہ سخت مزاج ہے اور نہ سخت دل۔ وہ نیکی کا بدلہ نیکی سے دیتا ہے اور برائی کا بدلہ نہیں لیتا۔ اس کی پیدائش کی جگہ مکہ اور اس کی ہجرت کی جگہ طیبہ ہے۔ اس کی امت بہت حمد کرنے والی ہے؛ وہ اپنے (پنڈلیوں کے) نصف تک تہبند باندھتے ہیں اور اپنے ہاتھ پاؤں کا وضو کرتے ہیں۔ ان کی انجیلیں ان کے سینوں میں ہیں۔ وہ نماز کے لیے ایسے صف بناتے ہیں جیسے لڑائی کے لیے صف بناتے ہیں۔ ان کی قربانی، جس کے ذریعے وہ میرا قرب حاصل کرتے ہیں، ان کا خون ہے۔ وہ رات کو راہب اور دن کو شیر ہیں۔” ابن مسعود ~h سے روایت ہے۔
+U: “میری صفت (یہ) ہے: احمد ﷺ، (اللہ پر) توکل کرنے والے؛ وہ نہ سخت مزاج ہیں اور نہ سخت دل۔ وہ نیکی کا بدلہ نیکی سے دیتے ہیں اور برائی کا بدلہ نہیں لیتے۔ ان کی پیدائش کی جگہ مکہ اور ان کی ہجرت کی جگہ طیبہ ہے۔ ان کی امت بہت حمد کرنے والی ہے؛ وہ اپنے (پنڈلیوں کے) نصف تک تہبند باندھتے ہیں اور اپنے ہاتھ پاؤں کا وضو کرتے ہیں۔ ان کی انجیلیں ان کے سینوں میں ہیں۔ وہ نماز کے لیے ایسے صف بناتے ہیں جیسے لڑائی کے لیے صف بناتے ہیں۔ ان کی قربانی، جس کے ذریعے وہ میرا قرب حاصل کرتے ہیں، ان کا خون ہے۔ وہ رات کو راہب اور دن کو شیر ہیں۔” ابن مسعود ~h سے روایت ہے۔
 N: Taibah is a name of al-Madinah. “Near to Me” shows that the words are quoted as the speech of Allah. “Their gospels are in their chests” seems to mean that they know their Book by heart.
 #7215
 E: “Make rows as the angels make rows before their Lord: they make the rows straight and bring their shoulders together.” From Ibn Umar ~t.
@@ -339,7 +339,7 @@ U: “(اے عورت!) اگر تم بیت (اللہ) میں داخل ہونا چ
 N: The Hijr is the space inside the low curved wall beside the Kabah.
 #7258
 E: “Fast the best of fasting, the fasting of Dawud, peace be upon him: fasting a day and not fasting a day.” From Ibn Amr ~t.
-U: “سب سے افضل روزے رکھو، داود علیہ السلام کے روزے: ایک دن کا روزہ اور ایک دن کا افطار۔” ابن عمرو ~t سے روایت ہے۔
+U: “سب سے افضل روزے رکھو، داؤد علیہ السلام کے روزے: ایک دن کا روزہ اور ایک دن کا افطار۔” ابن عمرو ~t سے روایت ہے۔
 #7259
 E: “Fast Ramadan and that which follows it, and every Wednesday and Thursday; then you will have fasted all the time.” From Muslim al-Qurashi.
 U: “رمضان کے روزے رکھو اور جو اس کے بعد ہے، اور ہر بدھ اور جمعرات کے؛ تب تم نے ہمیشہ کے روزے رکھے۔” مسلم قرشی سے روایت ہے۔
@@ -353,7 +353,7 @@ U: “صبر کے مہینے، رمضان، کے روزے رکھو۔ صبر کے
 N: “And leave” means to stop fasting for a while.
 #7262
 E: “Fast the fasting of Dawud, peace be upon him, for it is the most balanced fasting with Allah: a day fasting and a day not fasting. And when he promised he did not break it, and when he met (the enemy) he did not flee.” From Ibn Amr ~t.
-U: “داود علیہ السلام کے روزے رکھو، کیونکہ وہ اللہ کے نزدیک سب سے معتدل روزے ہیں: ایک دن روزے سے اور ایک دن افطار سے۔ اور وہ جب وعدہ کرتے تو خلاف نہ کرتے، اور جب (دشمن سے) ملتے تو نہ بھاگتے۔” ابن عمرو ~t سے روایت ہے۔
+U: “داؤد علیہ السلام کے روزے رکھو، کیونکہ وہ اللہ کے نزدیک سب سے معتدل روزے ہیں: ایک دن روزے سے اور ایک دن افطار سے۔ اور وہ جب وعدہ کرتے تو خلاف نہ کرتے، اور جب (دشمن سے) ملتے تو نہ بھاگتے۔” ابن عمرو ~t سے روایت ہے۔
 #7263
 E: “The silence of the one who fasts is glorifying (Allah), his sleep is worship, his supplication is answered, and his deeds are multiplied.” From Ibn Amr ~t.
 U: “روزے دار کی خاموشی تسبیح ہے، اس کی نیند عبادت ہے، اس کی دعا قبول ہے، اور اس کا عمل کئی گنا ہے۔” ابن عمرو ~t سے روایت ہے۔

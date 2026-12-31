@@ -89,7 +89,7 @@ E: “Quraish are the rulers of the people in good and evil until the Day of Res
 U: “قریش قیامت کے دن تک خیر اور شر میں لوگوں کے حاکم ہیں۔” عمرو بن عاص ~h سے روایت ہے۔
 #8449
 E: “Quraish are the ones in charge of this matter: the righteous of the people follow the righteous of them, and the wicked of the people follow the wicked of them.” From Abu Bakr and Sad ~t.
-U: “قریش اس معاملے کے ذمہ دار ہیں: لوگوں کے نیک ان کے نیکوں کے پیچھے ہیں، اور لوگوں کے بدکار ان کے بدکاروں کے پیچھے ہیں۔” ابو بکر اور سعد ~t سے روایت ہے۔
+U: “قریش اس معاملے کے ذمہ دار ہیں: لوگوں کے نیک ان کے نیکوں کے پیچھے ہیں، اور لوگوں کے بدکار ان کے بدکاروں کے پیچھے ہیں۔” ابوبکر اور سعد ~t سے روایت ہے۔
 N: “This matter” means rule.
 #8450
 E: “It is an oath from Allah Most High: no miser will enter Paradise.” From Ibn Abbas ~t.
@@ -161,7 +161,7 @@ E: “Say, ‘O Allah, I am weak, so make me strong; I am lowly, so make me migh
 U: “کہو: اے اللہ! میں کمزور ہوں، پس مجھے قوت دے؛ میں پست ہوں، پس مجھے عزت دے؛ اور میں فقیر ہوں، پس مجھے رزق دے۔” بریدہ ~h سے روایت ہے۔
 #8470
 E: “Say, ‘O Allah, I have wronged myself with much wrong, and no one forgives sins but You; so forgive me with a forgiveness from You and have mercy on me. You are the Forgiving, the Ever-Merciful.’” From Ibn Umar ~t and from Abu Bakr ~h.
-U: “کہو: اے اللہ! میں نے اپنے آپ پر بہت ظلم کیا، اور تیرے سوا کوئی گناہوں کو نہیں بخشتا؛ پس مجھے اپنے پاس سے بخشش دے اور مجھ پر رحم کر۔ بے شک تو ہی بخشنے والا، رحم کرنے والا ہے۔” ابن عمر ~t سے اور ابو بکر ~h سے روایت ہے۔
+U: “کہو: اے اللہ! میں نے اپنے آپ پر بہت ظلم کیا، اور تیرے سوا کوئی گناہوں کو نہیں بخشتا؛ پس مجھے اپنے پاس سے بخشش دے اور مجھ پر رحم کر۔ بے شک تو ہی بخشنے والا، رحم کرنے والا ہے۔” ابن عمر ~t سے اور ابوبکر ~h سے روایت ہے۔
 #8471
 E: “Say, ‘O Allah, guide me and set me straight,’ and by ‘guidance’ think of your being guided on the road, and by ‘setting straight’ of the straightness of the arrow.” From Ali ~h.
 U: “کہو: اے اللہ! مجھے ہدایت دے اور مجھے سیدھا رکھ، اور ‘ہدایت’ سے اپنے راستے کی ہدایت کو یاد کرو، اور ‘سیدھا رکھنے’ سے تیر کی سیدھائی کو۔” علی ~h سے روایت ہے۔

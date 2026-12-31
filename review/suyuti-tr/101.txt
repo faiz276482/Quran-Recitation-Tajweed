@@ -301,7 +301,7 @@ U: “کسی بندے کے لیے مناسب نہیں کہ کہے: میں یون
 N: “I” can be the person who says it, or the Prophet ﷺ.
 #14082
 E: “It is not fitting for a people among whom is Abu Bakr that anyone other than him lead them in prayer.” From Aishah ~e.
-U: “جن لوگوں میں ابو بکر ہوں ان کے لیے مناسب نہیں کہ ان کے سوا کوئی اور ان کی امامت کرے۔” عائشہ ~e سے روایت ہے۔
+U: “جن لوگوں میں ابوبکر ہوں ان کے لیے مناسب نہیں کہ ان کے سوا کوئی اور ان کی امامت کرے۔” عائشہ ~e سے روایت ہے۔
 #14083
 E: “It is not fitting for a believer to humiliate himself: he exposes himself to a trial that he cannot bear.” From Hudhaifah ~h.
 U: “کسی مومن کے لیے مناسب نہیں کہ اپنے آپ کو ذلیل کرے: وہ ایسی آزمائش کے سامنے آتا ہے جس کی وہ طاقت نہیں رکھتا۔” حذیفہ ~h سے روایت ہے۔
@@ -355,14 +355,14 @@ E: “O family of Muhammad ﷺ, whoever of you makes the hajj, let him raise his
 U: “اے آل محمد ﷺ! تم میں سے جو حج کرے وہ اپنے حج میں عمرے کا تلبیہ پکارے۔” ام سلمہ ~e سے روایت ہے۔
 #14098
 E: “O Abu Bakr, every people has a festival, and this is our festival.” From Aishah ~e.
-U: “اے ابو بکر! ہر قوم کی ایک عید ہوتی ہے، اور یہ ہماری عید ہے۔” عائشہ ~e سے روایت ہے۔
+U: “اے ابوبکر! ہر قوم کی ایک عید ہوتی ہے، اور یہ ہماری عید ہے۔” عائشہ ~e سے روایت ہے۔
 #14099
 E: “O Abu Bakr, say: ‘O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, there is no god but You, Lord of everything and its Sovereign. I seek refuge in You from the evil of my soul, and from the evil of Shaytan and his shirk, and from committing an evil against my soul or bringing it upon a Muslim.’” From Ibn Amr ~t.
-U: “اے ابو بکر! کہو: اے اللہ! آسمانوں اور زمین کے پیدا کرنے والے، غیب اور حاضر کے جاننے والے، تیرے سوا کوئی معبود نہیں، ہر چیز کے رب اور اس کے مالک! میں تیری پناہ مانگتا ہوں اپنے نفس کی برائی سے، اور شیطان کی برائی اور اس کے شرک سے، اور اس سے کہ میں اپنے نفس پر کوئی برائی کماؤں یا اسے کسی مسلمان کی طرف کھینچ لاؤں۔” ابن عمرو ~t سے روایت ہے۔
+U: “اے ابوبکر! کہو: اے اللہ! آسمانوں اور زمین کے پیدا کرنے والے، غیب اور حاضر کے جاننے والے، تیرے سوا کوئی معبود نہیں، ہر چیز کے رب اور اس کے مالک! میں تیری پناہ مانگتا ہوں اپنے نفس کی برائی سے، اور شیطان کی برائی اور اس کے شرک سے، اور اس سے کہ میں اپنے نفس پر کوئی برائی کماؤں یا اسے کسی مسلمان کی طرف کھینچ لاؤں۔” ابن عمرو ~t سے روایت ہے۔
 N: “His shirk” is the associating of others with Allah to which he calls; without vowel marks the word can also be read as “his snare” (sharak).
 #14100
 E: “O Abu Bakr, what do you think of two of whom Allah is the third?” From Abu Bakr ~h.
-U: “اے ابو بکر! تمہارا ان دو کے بارے میں کیا گمان ہے جن کا تیسرا اللہ ہے؟” ابو بکر ~h سے روایت ہے۔
+U: “اے ابوبکر! تمہارا ان دو کے بارے میں کیا گمان ہے جن کا تیسرا اللہ ہے؟” ابوبکر ~h سے روایت ہے۔
 N: Compare al-Tawbah 9:40: Allah is with them.
 #14101
 E: “O Abu Thalabah, (eat) all that your bow, your trained dog and your hand bring back to you, slaughtered and not slaughtered.” From Abu Thalabah ~h.
@@ -432,7 +432,7 @@ E: “O Abu Umair, what has the little bird (nughair) done?” From Anas ~h.
 U: “اے ابو عمیر! ننھی چڑیا (نغیر) نے کیا کیا؟” انس ~h سے روایت ہے۔
 #14120
 E: “O Abu Musa, you have been given one of the flutes of the family of Dawud, peace be upon him.” From Abu Musa ~h.
-U: “اے ابو موسیٰ! تمہیں آل داود علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+U: “اے ابو موسیٰ! تمہیں آل داؤد علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
 N: A beautiful voice is meant; compare 9769.
 #14121
 E: “O Abu Hurairah, the pen has dried on what you are going to meet; so limit yourself to that, or leave (it).” From Abu Hurairah ~h.

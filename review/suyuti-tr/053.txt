@@ -19,7 +19,7 @@ E: “Calm is a gain, and leaving it is a loss.” From Abu Hurairah ~h.
 U: “سکون غنیمت ہے اور اسے چھوڑنا تاوان ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #7013
 E: “The just and humble ruler is the shade of Allah and His spear on the earth. The deeds of seventy truthful ones (siddiq) are raised up for him.” From Abu Bakr ~h.
-U: “عادل، تواضع کرنے والا حاکم زمین میں اللہ کا سایہ اور اس کا نیزہ ہے۔ اس کے لیے ستر صدیقوں کا عمل اٹھایا جاتا ہے۔” ابو بکر ~h سے روایت ہے۔
+U: “عادل، تواضع کرنے والا حاکم زمین میں اللہ کا سایہ اور اس کا نیزہ ہے۔ اس کے لیے ستر صدیقوں کا عمل اٹھایا جاتا ہے۔” ابوبکر ~h سے روایت ہے۔
 #7014
 E: “The ruler is the shade of the Most Merciful on the earth; every wronged one of His servants takes refuge with him. If he is just, the reward is his, and thanks are due from the people under him. If he is unjust or unfair and does wrong, the burden is on him, and patience is due from the people under him.” From Ibn Umar ~t.
 U: “حاکم زمین میں رحمٰن کا سایہ ہے، اس کے بندوں میں سے ہر مظلوم اس کی پناہ لیتا ہے۔ پس اگر وہ عدل کرے تو اس کے لیے اجر ہے اور رعایا پر شکر ہے۔ اور اگر وہ ظلم کرے یا ناانصافی کرے اور زیادتی کرے تو اس پر بوجھ ہے اور رعایا پر صبر ہے۔” ابن عمر ~t سے روایت ہے۔
@@ -80,7 +80,7 @@ U: “مسواک ہر بیماری سے شفا ہے سوائے سام کے، ا�
 N: This is not medical advice; see the grading.
 #7032
 E: “The siwak is a means of cleansing the mouth and a means of pleasing the Lord.” From Abu Bakr ~h, from Aishah ~e and from Abu Umamah ~h.
-U: “مسواک منہ کی پاکی کا ذریعہ اور رب کی رضا کا ذریعہ ہے۔” ابو بکر ~h سے، عائشہ ~e سے اور ابو امامہ ~h سے روایت ہے۔
+U: “مسواک منہ کی پاکی کا ذریعہ اور رب کی رضا کا ذریعہ ہے۔” ابوبکر ~h سے، عائشہ ~e سے اور ابو امامہ ~h سے روایت ہے۔
 #7033
 E: “The siwak is a means of cleansing the mouth, a means of pleasing the Lord, and a means of making the sight clear.” From Ibn Abbas ~t.
 U: “مسواک منہ کی پاکی کا ذریعہ، رب کی رضا کا ذریعہ اور نگاہ کو روشن کرنے کا ذریعہ ہے۔” ابن عباس ~t سے روایت ہے۔
@@ -374,7 +374,7 @@ U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا: �
 N: Surah Hud (11) and surahs like it are meant; see 7115.
 #7119
 E: “Hud and its sisters have turned my hair grey before the time of grey hair.” From Abu Bakr ~h.
-U: “ہود اور اس کی بہنوں نے مجھے بڑھاپے سے پہلے بوڑھا کر دیا۔” ابو بکر ~h سے روایت ہے۔
+U: “ہود اور اس کی بہنوں نے مجھے بڑھاپے سے پہلے بوڑھا کر دیا۔” ابوبکر ~h سے روایت ہے۔
 N: Surah Hud (11) and surahs like it are meant; see 7115.
 #7120
 E: “Hud and its sisters of the mufassal have turned my hair grey.” From Anas ~h and from Imran ~h.
@@ -386,7 +386,7 @@ U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا، 
 N: Surah Hud (11) and surahs like it are meant; see 7115.
 #7122
 E: “Hud, al-Waqiah, al-Mursalat, ‘About what do they ask one another’ and ‘When the sun is wound up’ have turned my hair grey.” From Ibn Abbas ~t, from Abu Bakr ~h and from Sad ~h.
-U: “ہود، واقعہ، مرسلات، ‘وہ آپس میں کس چیز کے بارے میں پوچھتے ہیں’ اور ‘جب سورج لپیٹ دیا جائے گا’ نے مجھے بوڑھا کر دیا۔” ابن عباس ~t سے، ابو بکر ~h سے اور سعد ~h سے روایت ہے۔
+U: “ہود، واقعہ، مرسلات، ‘وہ آپس میں کس چیز کے بارے میں پوچھتے ہیں’ اور ‘جب سورج لپیٹ دیا جائے گا’ نے مجھے بوڑھا کر دیا۔” ابن عباس ~t سے، ابوبکر ~h سے اور سعد ~h سے روایت ہے۔
 N: These are surahs 11, 56, 77, 78 (al-Naba) and 81.
 #7123
 E: “The devil of the rock pool: a man of Bajilah called al-Ashhab, or Ibn al-Ashhab, is wary of him, a herder of horses, a sign of evil among a wrongdoing people.” From Sad ~h.
@@ -394,7 +394,7 @@ U: “(پہاڑی) گڑھے کا شیطان: بجیلہ کا ایک آدمی، �
 N: “Is wary of him” is as printed (yahtadhiruhu); yahtadiruhu, “brings him down”, which differs by a dot, may be meant. The text does not say who is meant, and it is not clear to whom the last words belong.
 #7124
 E: “A devil following a she-devil,” meaning a pigeon. From Abu Hurairah ~h; and from Anas ~h, from Uthman ~h and from Aishah ~e.
-U: “ایک شیطان ایک شیطاننی کے پیچھے جا رہا ہے”، یعنی کبوتری۔ ابوہریرہ ~h سے؛ اور انس ~h سے، عثمان ~h سے اور عائشہ ~e سے روایت ہے۔
+U: “ایک شیطان ایک مادہ شیطان کے پیچھے جا رہا ہے”، یعنی کبوتری۔ ابوہریرہ ~h سے؛ اور انس ~h سے، عثمان ~h سے اور عائشہ ~e سے روایت ہے۔
 N: The first devil seems to be a person who was running after the pigeon; the text here does not tell the occasion.
 #7125
 E: “The sheep is a blessing, the well is a blessing, the oven is a blessing and the fire-stone is a blessing.” From Anas ~h.
@@ -453,7 +453,7 @@ E: “Shirk in my ummah is more hidden than the creeping of ants on a smooth roc
 U: “میری امت میں شرک چکنی چٹان پر چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔” ابن عباس ~t سے روایت ہے۔
 #7141
 E: “Shirk among you is more hidden than the creeping of ants. I shall show you something which, when you do it, takes away from you the small shirk and the great. You say: ‘O Allah, I seek refuge in You from associating anything with You while I know, and I ask Your forgiveness for what I do not know.’ You say it three times.” From Abu Bakr ~h.
-U: “تم میں شرک چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔ اور میں تمہیں ایسی چیز بتاؤں گا کہ جب تم اسے کرو تو وہ تم سے چھوٹا اور بڑا شرک دور کر دے۔ تم کہو: اے اللہ! میں اس سے تیری پناہ مانگتا ہوں کہ جانتے ہوئے تیرے ساتھ شرک کروں، اور جو میں نہیں جانتا اس کی تجھ سے بخشش مانگتا ہوں۔ یہ تین بار کہو۔” ابو بکر ~h سے روایت ہے۔
+U: “تم میں شرک چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔ اور میں تمہیں ایسی چیز بتاؤں گا کہ جب تم اسے کرو تو وہ تم سے چھوٹا اور بڑا شرک دور کر دے۔ تم کہو: اے اللہ! میں اس سے تیری پناہ مانگتا ہوں کہ جانتے ہوئے تیرے ساتھ شرک کروں، اور جو میں نہیں جانتا اس کی تجھ سے بخشش مانگتا ہوں۔ یہ تین بار کہو۔” ابوبکر ~h سے روایت ہے۔
 #7142
 E: “The runaway animal is returned.” From Abu Hurairah ~h.
 U: “بھاگنے والا (جانور) لوٹایا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
