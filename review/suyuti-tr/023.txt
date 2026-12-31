@@ -74,7 +74,7 @@ E: “The religion will draw back to the Hijaz as the snake draws back to its ho
 U: “دین حجاز کی طرف اس طرح سمٹ آئے گا جس طرح سانپ اپنے بل کی طرف سمٹ آتا ہے، اور دین حجاز میں اس طرح پناہ لے گا جس طرح پہاڑی بکری پہاڑ کی چوٹی پر پناہ لیتی ہے۔ دین اجنبی شروع ہوا اور اجنبی ہی لوٹے گا۔ پس خوش خبری ہے اجنبیوں کے لیے، جو میری سنت میں سے اسے درست کریں گے جسے میرے بعد لوگوں نے بگاڑ دیا۔” عمر بن عوف مزنی ~h سے روایت ہے۔
 N: The print has “Umar ibn Awf”; Amr ibn Awf, which differs by one letter, seems to be meant.
 #3040
-E: “The religion is ease, and no one struggles against the religion but it overcomes him. So aim straight, come near, be glad, and seek help in the early morning, the evening and something of the last part of the night.” From Abu Hurairah ~h.
+E: “The religion is ease, and no one struggles against the religion but it overcomes him. So aim straight, come near, be glad, and seek help in the early morning, the evening and something of the night.” From Abu Hurairah ~h.
 U: “دین آسانی ہے، اور جو کوئی دین سے زور آزمائی کرے گا وہ اس پر غالب آ جائے گا۔ پس سیدھے رہو، قریب رہو، خوش خبری لو، اور صبح کے وقت، شام کے وقت اور رات کے کچھ حصے سے مدد لو۔” ابوہریرہ ~h سے روایت ہے۔
 #3041
 E: “Debt will be taken from the one who owes it on the Day of Resurrection, except one who took on debt in three cases: a man whose strength is weak in the way of Allah, so he borrows to gain strength by it against the enemy of Allah and his enemy; a man in whose presence a Muslim dies and who finds nothing to shroud and bury him with except by a debt, and he dies without having paid it; and a man who feared for himself the unmarried state, so he marries to keep himself chaste by that, out of fear for his religion. Allah will pay for these on the Day of Resurrection.” From Ibn Amr ~t.
@@ -367,8 +367,8 @@ U: “شیطان تم میں سے کسی کے پاس اس کے ہر کام کے 
 E: “Shaytan sets his mind on one, and he sets his mind on two; but when they are three he does not set his mind on them.” From Abu Hurairah ~h.
 U: “شیطان ایک کا ارادہ کرتا ہے اور دو کا ارادہ کرتا ہے؛ پھر جب وہ تین ہوں تو ان کا ارادہ نہیں کرتا۔” ابوہریرہ ~h سے روایت ہے۔
 #3130
-E: “When people eat in the presence of the one who is fasting, the angels keep sending blessings on him until he finishes his food.” From Umm Umarah ~e.
-U: “جب روزے دار کے پاس کھایا جائے تو فرشتے اس پر رحمت کی دعا کرتے رہتے ہیں یہاں تک کہ وہ اپنے کھانے سے فارغ ہو جائے۔” ام عمارہ ~e سے روایت ہے۔
+E: “When people eat in the presence of the one who is fasting, the angels keep praying for him until he finishes his food.” From Umm Umarah ~e.
+U: “جب روزے دار کے پاس کھایا جائے تو فرشتے اس کے لیے دعا کرتے رہتے ہیں یہاں تک کہ وہ اپنے کھانے سے فارغ ہو جائے۔” ام عمارہ ~e سے روایت ہے۔
 N: “He finishes his food” seems to mean the one who is eating beside him.
 #3131
 E: “The righteous are dealt with severely. No mishap from a thorn or what is above that befalls a believer but a sin is taken off him for it and a rank is raised for him by it.” From Aishah ~e.

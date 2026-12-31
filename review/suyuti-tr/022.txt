@@ -63,7 +63,7 @@ U: “اللہ کے بندوں میں اللہ کو سب سے محبوب وہ ہ
 E: “The most beloved of Allah’s servants to Allah is the one to whom kindness has been made dear and to whom doing it has been made dear.” From Abu Said ~h.
 U: “اللہ کے بندوں میں اللہ کو سب سے محبوب وہ ہے جسے بھلائی محبوب کر دی گئی اور جسے اس کا کرنا محبوب کر دیا گیا۔” ابو سعید ~h سے روایت ہے۔
 #2889
-E: “The most beloved of you to me and the nearest of you to me is the one who meets me in the state in which he parted from me.” From Abu Dharr ~h.
+E: “The most beloved of you to me and the nearest of you to me is the one who joins me upon the same pledge upon which he parted from me.” From Abu Dharr ~h.
 U: “تم میں مجھے سب سے محبوب اور مجھ سے سب سے قریب وہ ہے جو مجھ سے اسی عہد پر آ ملے جس پر وہ مجھ سے جدا ہوا تھا۔” ابو ذر ~h سے روایت ہے۔
 #2890
 E: “The most beloved of you to me and the ones seated nearest to me in the Hereafter are the best of you in character; and the most hated of you to me and the farthest of you from me in the Hereafter are the worst of you in character: those who talk too much, who puff themselves up in speech and who speak with a full mouth.” From Abu Thalabah al-Khushani ~h.
@@ -147,7 +147,7 @@ E: “The brother of (the tribe of) Suda gave the call to prayer; and whoever gi
 U: “(قبیلہ) صداء کے بھائی نے اذان دی ہے؛ اور جو اذان دے وہی اقامت کہے۔” زیاد بن حارث صدائی ~h سے روایت ہے۔
 #2914
 E: “Your brother the Negus has died, so stand up and pray over him.” From Jabir ~h, from Imran ibn Husain ~h and from Mujammi ibn Jariyah ~h.
-U: “تمہارا بھائی نجاشی فوت ہو گیا ہے، پس کھڑے ہو اور اس پر نماز پڑھو۔” جابر ~h سے، عمران بن حصین ~h سے اور مجمع بن جاریہ ~h سے روایت ہے۔
+U: “تمہارے بھائی نجاشی فوت ہو گئے ہیں، پس کھڑے ہو اور ان پر نماز پڑھو۔” جابر ~h سے، عمران بن حصین ~h سے اور مجمع بن جاریہ ~h سے روایت ہے۔
 N: The Negus was the king of Abyssinia.
 #2915
 E: “Your brother is held back by his debt, so pay it for him.” From Sad ibn al-Atwal ~h.
