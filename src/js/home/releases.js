@@ -12,7 +12,7 @@ const RELEASES=[
   "Second new book: at-Targhīb wa-t-Tarhīb by al-Mundhirī, over 5,700 hadith that encourage good and warn against evil. It also holds weak and fabricated reports, so look at the grade first: most hadith show al-Albānī's grade and his number, with a link to read his entry online. The rest say that they are not graded here.",
   "at-Targhīb wa-t-Tarhīb has a 🤖 English and Urdu translation, written by AI from the Arabic and read a second time by AI. No scholar has checked it yet.",
   "Third new book: al-Jāmiʿ aṣ-Ṣaghīr by as-Suyūṭī with his additions, over 14,500 short hadith in the order of the alphabet. al-Albānī's Ṣaḥīḥ al-Jāmiʿ is made from this book. It also holds weak and fabricated reports, so nearly every hadith shows al-Albānī's grade and his number, with a link. The letters that name the source books are explained on each card.",
-  "The 🤖 English and Urdu of al-Jāmiʿ aṣ-Ṣaghīr are still being written. A hadith without them says so.",
+  "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
   "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
   "Three of al-Albānī's own books can now be searched live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
   "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},

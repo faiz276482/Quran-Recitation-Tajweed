@@ -271,6 +271,15 @@ The Quran references in the notes were looked up in the app's data by the transl
 - **Pairs that seem to differ (check that the notes point to each other):** 12547 / 13131, 12572 / 12655, 12606 / 12607, 12621 / 12622, 12634 / 13024, 12679 / 12986, 12722 / 13219, 12801 / 13031, 13177 / 10251, 13242 / 13243.
 - **Honorifics:** 12997 (left out inside the exact words of the testimony said after wudu).
 
+## 105
+
+- **Translated by the meant word, not as printed (the note says so; keep or change):** 14466 (“is angry”), 14479 (“guards” for “remained”, as at 14499). 14489: “I would surely draw near” is printed; translated “I draw near”, no note.
+- **Meaning not certain:** 14444 (who says the last sentence), 14447, 14460, 14478, 14484 (“for you” or “against you”), 14486.
+- **Background in the notes, written without a source; to source or cut:** 14446, 14453, 14456–14460, 14465, 14466, 14474, 14477–14480, 14489, 14491, 14494, 14495.
+- **No sign because it is not certain that they were Companions:** 14435, 14456 (Yazid ibn Abd al-Muzani; elsewhere in this book he narrates from his father), 14466 (“from a man”), Maslamah in 14453. Has a sign, check it: 14495 (Busr ibn Jahhash).
+- **Only a neutral caution, a sourced explanation would help:** 14446, 14448, 14449, 14473, 14476–14480, 14482, 14488, 14489, 14492, 14493 (“Your two hands”, no note on it).
+- The Quran references of 14440–14495 were looked up in the app's data.
+
 ## 106
 
 - **Translated by the meant word, not as printed (the note says so; keep or change):** 14499 (“guard” for “remained”; “where is what” for “wherever”).
