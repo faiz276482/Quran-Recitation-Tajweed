@@ -37,7 +37,7 @@ U: “دعا کثرت سے کرو، کیونکہ دعا پختہ فیصلے کو
 E: “Prostrate often, for there is no Muslim who makes one prostration to Allah Most High but Allah raises him by it one degree in Paradise and takes away one sin from him by it.” From Fatimah ~e.
 U: “سجدے کثرت سے کرو، کیونکہ کوئی مسلمان ایسا نہیں جو اللہ تعالیٰ کے لیے ایک سجدہ کرے مگر اللہ اس کے بدلے جنت میں اس کا ایک درجہ بلند کرتا ہے اور اس کے بدلے اس کی ایک خطا مٹا دیتا ہے۔” فاطمہ ~e سے روایت ہے۔
 #2299
-E: “Say often: ‘There is no power and no strength except by Allah’, for it is of the treasure of Paradise.” From Abu Ayyub ~h.
+E: “Say often: ‘There is no might and no power except by Allah’, for it is of the treasure of Paradise.” From Abu Ayyub ~h.
 U: “لا حول ولا قوۃ الا باللہ کثرت سے کہو، کیونکہ یہ جنت کے خزانے میں سے ہے۔” ابو ایوب ~h سے روایت ہے۔
 #2300
 E: “Most of those of my ummah who die, after the decree of Allah and His measure, (die) by the eye.” From Jabir ~h.
@@ -116,19 +116,19 @@ U: “اپنے گھروں میں قرآن کی تلاوت کثرت سے کرو،
 E: “Bear witness often that there is no god but Allah, before you are kept apart from it, and prompt your dying with it.” From Abu Hurairah ~h.
 U: “لا الٰہ الا اللہ کی گواہی کثرت سے دو، اس سے پہلے کہ تمہارے اور اس کے درمیان رکاوٹ ڈال دی جائے، اور اپنے مرنے والوں کو اس کی تلقین کرو۔” ابوہریرہ ~h سے روایت ہے۔
 #2324
-E: “Plant much in Paradise, for its water is sweet and its soil is good; so plant many of its plants: ‘There is no power and no strength except by Allah.’” From Ibn Umar ~t.
+E: “Plant much in Paradise, for its water is sweet and its soil is good; so plant many of its plants: ‘There is no might and no power except by Allah.’” From Ibn Umar ~t.
 U: “جنت میں کثرت سے پودے لگاؤ، کیونکہ اس کا پانی میٹھا اور اس کی مٹی اچھی ہے؛ پس اس کے پودے کثرت سے لگاؤ: لا حول ولا قوۃ الا باللہ۔” ابن عمر ~t سے روایت ہے۔
 #2325
 E: “Say often the two that go together: ‘Glory be to Allah, and with His praise.’” From Ali ~h.
 U: “دو ساتھ رہنے والے (کلمے) کثرت سے کہو: سبحان اللہ وبحمدہ۔” علی ~h سے روایت ہے۔
 #2326
-E: “Say often: ‘There is no power and no strength except by Allah’, for it wards off ninety-nine doors of harm, the least of which is worry.” From Jabir ~h.
+E: “Say often: ‘There is no might and no power except by Allah’, for it wards off ninety-nine doors of harm, the least of which is worry.” From Jabir ~h.
 U: “لا حول ولا قوۃ الا باللہ کثرت سے کہو، کیونکہ یہ تکلیف کے ننانوے دروازے دور کرتا ہے جن میں سب سے کم فکر ہے۔” جابر ~h سے روایت ہے۔
 #2327
-E: “Say often: ‘There is no power and no strength except by Allah’, for it is of the treasure of Paradise. Whoever says it often, Allah looks at him; and whomever Allah looks at has gained the good of this world and the Hereafter.” From Abu Bakrah ~h.
+E: “Say often: ‘There is no might and no power except by Allah’, for it is of the treasure of Paradise. Whoever says it often, Allah looks at him; and whomever Allah looks at has gained the good of this world and the Hereafter.” From Abu Bakrah ~h.
 U: “لا حول ولا قوۃ الا باللہ کثرت سے کہو، کیونکہ یہ جنت کے خزانے میں سے ہے۔ جو اسے کثرت سے کہے اللہ اس کی طرف دیکھتا ہے؛ اور جس کی طرف اللہ دیکھے اس نے دنیا اور آخرت کی بھلائی پا لی۔” ابو بکرہ ~h سے روایت ہے۔
 #2328
-E: “Say often: ‘There is no power and no strength except by Allah’, for it is one of the treasures of Paradise.” From Abu Hurairah ~h.
+E: “Say often: ‘There is no might and no power except by Allah’, for it is one of the treasures of Paradise.” From Abu Hurairah ~h.
 U: “لا حول ولا قوۃ الا باللہ کثرت سے کہو، کیونکہ یہ جنت کے خزانوں میں سے ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #2329
 E: “Use these sandals often, for a man remains a rider as long as he wears sandals.” From Jabir ~h.

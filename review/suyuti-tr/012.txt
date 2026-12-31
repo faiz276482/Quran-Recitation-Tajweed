@@ -25,7 +25,7 @@ E: “When the great battles take place, Allah will send out a troop of the non-
 U: “جب بڑی جنگیں واقع ہوں گی تو اللہ دمشق سے موالی کا ایک لشکر بھیجے گا؛ وہ عربوں میں سب سے عمدہ گھوڑوں والے اور سب سے اچھے ہتھیاروں والے ہوں گے۔ اللہ ان کے ذریعے اس دین کی مدد کرے گا۔” ابوہریرہ ~h سے روایت ہے۔
 N: Mawali means freed slaves or allies joined to an Arab tribe.
 #1560
-E: “When you fall into a deadly trouble, say, ‘In the name of Allah, the All-Merciful, the Very Merciful; there is no might and no power except with Allah, the Most High, the Almighty’; for by it Allah Most High turns away what He wills of the kinds of affliction.” From Ali ~h.
+E: “When you fall into a deadly trouble, say, ‘In the name of Allah, the All-Merciful, the Very Merciful; there is no might and no power except by Allah, the Most High, the Almighty’; for by it Allah Most High turns away what He wills of the kinds of affliction.” From Ali ~h.
 U: “جب تم کسی ہلاکت کی مشکل میں پڑ جاؤ تو کہو: بسم اللہ الرحمٰن الرحیم ولا حول ولا قوۃ الا باللہ العلی العظیم؛ کیونکہ اللہ تعالیٰ اس کے ذریعے بلا کی قسموں میں سے جسے چاہتا ہے پھیر دیتا ہے۔” علی ~h سے روایت ہے۔
 #1561
 E: “When a great thing happens or a dark wind rises, keep to saying ‘Allah is the Greatest’, for it clears away the black dust.” From Jabir ~h.
@@ -237,7 +237,7 @@ U: “چار لوگ ہیں جن کی طرف اللہ تعالیٰ قیامت ک�
 E: “Four of the animals are not to be killed: the ant, the bee, the hoopoe and the shrike.” From Ibn Abbas ~t.
 U: “جانوروں میں سے چار کو قتل نہ کیا جائے: چیونٹی، شہد کی مکھی، ہدہد اور لٹورا (صرد)۔” ابن عباس ~t سے روایت ہے۔
 #1623
-E: “Four things are of the treasure of Paradise: hiding charity, concealing a misfortune, keeping the ties of kin, and saying ‘There is no might and no power except with Allah’.” From Ali ~h.
+E: “Four things are of the treasure of Paradise: hiding charity, concealing a misfortune, keeping the ties of kin, and saying ‘There is no might and no power except by Allah’.” From Ali ~h.
 U: “چار چیزیں جنت کے خزانے میں سے ہیں: صدقہ چھپانا، مصیبت کو پوشیدہ رکھنا، رشتے داری جوڑنا، اور لا حول ولا قوۃ الا باللہ کہنا۔” علی ~h سے روایت ہے۔
 #1624
 E: “Four things: whoever has them in him is one of the Muslims, and Allah builds for him a house in Paradise wider than this world and what is in it: one whose affair is protected by ‘There is no god but Allah’; and when he commits a sin he says, ‘I ask forgiveness of Allah’; and when he is given a favour he says, ‘Praise be to Allah’; and when a misfortune strikes him he says, ‘We belong to Allah and to Him we return.’” From Abu Hurairah ~h.

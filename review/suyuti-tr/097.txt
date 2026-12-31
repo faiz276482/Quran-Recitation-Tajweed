@@ -54,7 +54,7 @@ E: “Do not go back after me to being disbelievers, striking the necks of one a
 U: “میرے بعد کافر بن کر نہ پلٹ جانا کہ تم ایک دوسرے کی گردنیں مارو۔ اور آدمی کو نہ اس کے باپ کے جرم میں پکڑا جائے اور نہ اس کے بھائی کے جرم میں۔” ابن عمر ~t سے روایت ہے۔
 N: See the note at 13410.
 #13412
-E: “Do not let your loose animals and your children out when the sun has set, until the blackness of nightfall has gone; for the shaytans are sent out when the sun has set, until the blackness of nightfall has gone.” From Jabir ~h.
+E: “Do not let your loose animals and your children out when the sun has set, until the blackness of nightfall has gone; for the devils are sent out when the sun has set, until the blackness of nightfall has gone.” From Jabir ~h.
 U: “جب سورج ڈوب جائے تو اپنے کھلے چرنے والے جانوروں اور اپنے بچوں کو (باہر) نہ چھوڑو یہاں تک کہ عشاء (شروع رات) کی سیاہی چلی جائے؛ کیونکہ شیطان سورج ڈوبنے پر بھیجے جاتے ہیں یہاں تک کہ عشاء کی سیاہی چلی جائے۔” جابر ~h سے روایت ہے۔
 N: The word for the animals is printed nawashi; fawashi, animals that go about loose, which is written almost the same, seems to be meant and is translated here.
 #13413
@@ -394,7 +394,7 @@ U: “سوئے ہوئے کے پیچھے نماز نہ پڑھو اور نہ با�
 E: “Do not pray a prayer twice in one day.” From Ibn Umar ~t.
 U: “ایک دن میں کوئی نماز دو بار نہ پڑھو۔” ابن عمر ~t سے روایت ہے۔
 #13512
-E: “Do not pray in the places where camels kneel down, for they are from the shaytans; and pray in the resting places of the sheep, for they are a blessing.” From al-Bara ~h.
+E: “Do not pray in the places where camels kneel down, for they are from the devils; and pray in the resting places of the sheep, for they are a blessing.” From al-Bara ~h.
 U: “اونٹوں کے بیٹھنے کی جگہوں میں نماز نہ پڑھو، کیونکہ وہ شیطانوں میں سے ہیں؛ اور بکریوں کے باڑوں میں نماز پڑھو، کیونکہ وہ برکت ہیں۔” براء ~h سے روایت ہے۔
 #13513
 E: “A woman is not to fast while her husband is present except with his leave, other than in Ramadan; and she is not to give leave (to enter) in his house while he is present except with his leave; and whatever she spends out of his earnings without his command, half of its reward is his.” From Abu Hurairah ~h.

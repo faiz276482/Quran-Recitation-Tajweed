@@ -73,7 +73,7 @@ E: “The father is not killed in retaliation for the child.” From Umar ~h.
 U: “والد سے اولاد کے بدلے قصاص نہیں لیا جائے گا۔” عمر ~h سے روایت ہے۔
 N: It is about retaliation when a father has killed his child; it does not make such a killing lawful. These are matters for a court.
 #14018
-E: “Allah does not accept the prayer of one of you when he has broken his wudu, until he makes wudu.” From Abu Hurairah ~h.
+E: “Allah does not accept the prayer of one of you when he has broken his wudu, until he does wudu.” From Abu Hurairah ~h.
 U: “جب تم میں سے کسی کا وضو ٹوٹ جائے تو اللہ اس کی نماز قبول نہیں کرتا یہاں تک کہ وہ وضو کرے۔” ابوہریرہ ~h سے روایت ہے۔
 #14019
 E: “Allah does not accept a prayer without purity, nor charity from what is stolen from the spoils.” From Ibn Umar ~t, from Anas ~h, from Abu Bakrah ~h and from the father of Abu al-Malih ~h.
@@ -144,7 +144,7 @@ U: “قاضی دو (آدمیوں) کے درمیان اس حال میں فیصل
 E: “Let no one give two judgements in one case, and let no one judge between two opponents while he is angry.” From Abu Bakrah ~h.
 U: “کوئی ایک مقدمے میں دو فیصلے ہرگز نہ کرے، اور کوئی دو جھگڑنے والوں کے درمیان اس حال میں ہرگز فیصلہ نہ کرے کہ وہ غصے میں ہو۔” ابو بکرہ ~h سے روایت ہے۔
 #14037
-E: “Nothing breaks the prayer; and push away as much as you can, for he is only a shaytan.” From Abu Said ~h.
+E: “Nothing breaks the prayer; and push away as much as you can, for he is only a devil.” From Abu Said ~h.
 U: “نماز کو کوئی چیز نہیں توڑتی؛ اور جہاں تک تم سے ہو سکے ہٹاؤ، کیونکہ وہ تو شیطان ہے۔” ابو سعید ~h سے روایت ہے۔
 N: It is about someone who passes in front of the one who prays. Ask a scholar how to act on it; it is no leave to hurt anyone.
 #14038
@@ -382,7 +382,7 @@ E: “O Abu Dharr, what do you think: if a severe hunger strikes the people, so 
 U: “اے ابو ذر! بتاؤ، اگر لوگوں کو سخت بھوک پہنچے، یہاں تک کہ تم اپنے بستر سے اٹھ کر اپنی مسجد تک نہ جا سکو، تو تم کیا کرو گے؟ (مانگنے سے) بچے رہو۔ اے ابو ذر! بتاؤ، اگر لوگوں کو سخت موت پہنچے، جس میں گھر ایک غلام کے بدلے ہو” یعنی قبر، “تو تم کیا کرو گے؟ صبر کرو۔ اے ابو ذر! بتاؤ، اگر لوگ ایک دوسرے کو قتل کریں یہاں تک کہ تیل کے پتھر (حجارۃ الزیت) خون میں ڈوب جائیں، تو تم کیا کرو گے؟ اپنے گھر میں بیٹھ جاؤ اور اپنے اوپر اپنا دروازہ بند کر لو۔” انہوں نے کہا: “اگر مجھے نہ چھوڑا جائے؟” فرمایا: “تو ان کے پاس چلے جاؤ جن کے ساتھ تم تھے، اور ان میں رہو۔” انہوں نے کہا: “کیا میں اپنا ہتھیار لے لوں؟” فرمایا: “تب تو تم اس میں ان کے شریک ہو جاؤ گے جس میں وہ ہیں۔ لیکن اگر تمہیں ڈر ہو کہ تلوار کی چمک تمہیں خوف زدہ کر دے گی تو اپنی چادر کا کنارہ اپنے چہرے پر ڈال لو، تاکہ وہ اپنا گناہ اور تمہارا گناہ لے کر لوٹے اور آگ والوں میں سے ہو جائے۔” ابو ذر ~h سے روایت ہے۔
 N: The Oil Stones (Hijarat al-Zait) is the name of a place. It is about Muslims killing one another. Ask a scholar before acting on it.
 #14106
-E: “O Abu Dharr, shall I not show you one of the treasures of Paradise? ‘There is no power and no strength except by Allah.’” From Abu Dharr ~h.
+E: “O Abu Dharr, shall I not show you one of the treasures of Paradise? ‘There is no might and no power except by Allah.’” From Abu Dharr ~h.
 U: “اے ابو ذر! کیا میں تمہیں جنت کے خزانوں میں سے ایک خزانہ نہ بتاؤں؟ لا حول ولا قوۃ الا باللہ۔” ابو ذر ~h سے روایت ہے۔
 #14107
 E: “O Abu Dharr, shall I not teach you words to say by which you catch up with those who went before you, and no one reaches you except one who takes up your deed? After every prayer you say ‘Allah is the Greatest’ thirty-three times, ‘Glory be to Allah’ thirty-three times and ‘Praise be to Allah’ thirty-three times, and you end with ‘There is no god but Allah alone, He has no partner; His is the kingdom and His is the praise, and He has power over everything.’ Whoever says that, his sins are forgiven him, even if they are like the foam of the sea.” From Abu Dharr ~h.
@@ -521,7 +521,7 @@ E: “O Umm Harithah, they are gardens within a garden, and your son has reached
 U: “اے ام حارثہ! وہ تو ایک جنت میں کئی جنتیں ہیں، اور تمہارے بیٹے نے فردوس اعلیٰ پا لی۔ اور فردوس جنت کا ٹیلا، اس کا درمیان اور اس کا سب سے بہتر حصہ ہے۔” انس ~h سے روایت ہے۔
 #14146
 E: “O Umm Harithah, it is not one garden, but they are many gardens; and Harithah is in the highest Firdaws.” From Anas ~h.
-U: “اے ام حارثہ! وہ ایک جنت نہیں بلکہ وہ بہت سی جنتیں ہیں؛ اور حارثہ فردوس اعلیٰ میں ہے۔” انس ~h سے روایت ہے۔
+U: “اے ام حارثہ! وہ ایک جنت نہیں بلکہ وہ بہت سی جنتیں ہیں؛ اور حارثہ فردوس اعلیٰ میں ہیں۔” انس ~h سے روایت ہے۔
 #14147
 E: “O Umm Salamah, there is no human being but that his heart is between two Fingers of the Fingers of Allah: whomever He wills He keeps straight, and whomever He wills He makes swerve.” From Umm Salamah ~e.
 U: “اے ام سلمہ! کوئی آدمی نہیں مگر اس کا دل اللہ کی انگلیوں میں سے دو انگلیوں کے درمیان ہے: جسے چاہے سیدھا رکھے اور جسے چاہے ٹیڑھا کر دے۔” ام سلمہ ~e سے روایت ہے۔

@@ -169,8 +169,8 @@ E: “It is not lawful for a woman to fast while her husband is present except w
 U: “عورت کے لیے حلال نہیں کہ روزہ رکھے جبکہ اس کا شوہر موجود ہو مگر اس کی اجازت سے، یا اس کے گھر میں (کسی کو آنے کی) اجازت دے مگر اس کی اجازت سے؛ اور وہ اس کے حکم کے بغیر جو کچھ خرچ کرے تو اس کا آدھا اسے ادا کیا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
 N: Compare 13513, which leaves out Ramadan and speaks of half of the reward. “Is paid to her” (ilaiha) is as printed; “to him” may be meant.
 #13898
-E: “It is not lawful for a woman who believes in Allah and the Last Day to mourn for a dead person for more than three nights, except for a husband; for him she mourns four months and ten (days).” From Umm Habibah and Zainab bint Jahsh ~p, from Hafsah and Aishah ~p, and from Umm Salamah ~e.
-U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ کسی میت پر تین راتوں سے زیادہ سوگ کرے، سوائے شوہر کے؛ اس پر وہ چار مہینے اور دس (دن) سوگ کرے گی۔” ام حبیبہ اور زینب بنت جحش ~p سے، حفصہ اور عائشہ ~p سے، اور ام سلمہ ~e سے روایت ہے۔
+E: “It is not lawful for a woman who believes in Allah and the Last Day to mourn for a dead person for more than three nights, except for a husband; for him she mourns four months and ten (days).” From Umm Habibah and Zainab bint Jahsh ~t, from Hafsah and Aishah ~t, and from Umm Salamah ~e.
+U: “جو عورت اللہ اور آخرت کے دن پر ایمان رکھتی ہو اس کے لیے حلال نہیں کہ کسی میت پر تین راتوں سے زیادہ سوگ کرے، سوائے شوہر کے؛ اس پر وہ چار مہینے اور دس (دن) سوگ کرے گی۔” ام حبیبہ اور زینب بنت جحش ~t سے، حفصہ اور عائشہ ~t سے، اور ام سلمہ ~e سے روایت ہے۔
 N: Compare al-Baqarah 2:234.
 #13899
 E: “It is not lawful for a woman who believes in Allah and the Last Day to mourn for more than three, except for a husband, four months and ten (days). She does not put kohl on her eyes, does not wear a dyed garment except a garment of asb, and does not touch perfume, except, when she becomes pure from her menstruation, a little of the costus of azfar.” From Umm Atiyyah ~e.

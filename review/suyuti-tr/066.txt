@@ -22,7 +22,7 @@ U: “کریم، کریم کے بیٹے، کریم کے بیٹے، کریم کے
 E: “Showing the teeth (in a smile) does not break the prayer; what breaks it is loud laughter.” From Jabir ~h.
 U: “(مسکراہٹ میں) دانت ظاہر ہونا نماز نہیں توڑتا، بلکہ اسے قہقہہ توڑتا ہے۔” جابر ~h سے روایت ہے۔
 #8879
-E: “The pure black dog is a shaytan.” From Aishah ~e.
+E: “The pure black dog is a devil.” From Aishah ~e.
 U: “خالص کالا کتا شیطان ہے۔” عائشہ ~e سے روایت ہے۔
 #8880
 E: “The word of wisdom is the lost property of the believer; wherever he finds it, he pulls it to himself.” From Abu Hurairah ~h.
@@ -132,8 +132,8 @@ N: Tharid is bread broken into broth; hais is a dish of dates, butter and dried 
 E: The most beloved to him ﷺ of bones with meat on them was the foreleg of the sheep. From Ibn Masud ~h.
 U: آپ ﷺ کو گوشت والی ہڈیوں میں سب سے زیادہ پسند بکری کی دستی تھی۔ ابن مسعود ~h سے روایت ہے۔
 #8913
-E: The most beloved of deeds to him ﷺ was that which is kept up, even if it is little. From Aishah and Umm Salamah ~p.
-U: آپ ﷺ کو عمل میں سب سے زیادہ پسند وہ تھا جس پر ہمیشگی کی جائے، اگرچہ تھوڑا ہو۔ عائشہ اور ام سلمہ ~p سے روایت ہے۔
+E: The most beloved of deeds to him ﷺ was that which is kept up, even if it is little. From Aishah and Umm Salamah ~t.
+U: آپ ﷺ کو عمل میں سب سے زیادہ پسند وہ تھا جس پر ہمیشگی کی جائے، اگرچہ تھوڑا ہو۔ عائشہ اور ام سلمہ ~t سے روایت ہے۔
 #8914
 E: The most beloved of fruits to him ﷺ were fresh dates and melon. From Aishah ~e and from Abu Hurairah ~h.
 U: آپ ﷺ کو پھلوں میں سب سے زیادہ پسند تازہ کھجور اور خربوزہ تھا۔ عائشہ ~e سے اور ابوہریرہ ~h سے روایت ہے۔

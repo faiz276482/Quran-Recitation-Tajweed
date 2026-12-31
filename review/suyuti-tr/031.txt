@@ -155,7 +155,7 @@ U: “ہر نماز اپنے سامنے کے گناہوں کو گرا دیتی �
 E: “Every prophet was given seven noble ones as companions, and I have been given fourteen: Ali, al-Hasan, al-Husain, Jafar, Hamzah, Abu Bakr, Umar, Musab ibn Umair, Bilal, Salman, Ammar, Abdullah ibn Masud, al-Miqdad and Hudhaifah ibn al-Yaman.” From Ali ~h.
 U: “ہر نبی کو سات شریف رفیق دیے گئے، اور مجھے چودہ دیے گئے ہیں: علی، حسن، حسین، جعفر، حمزہ، ابوبکر، عمر، مصعب بن عمیر، بلال، سلمان، عمار، عبداللہ بن مسعود، مقداد اور حذیفہ بن یمان۔” علی ~h سے روایت ہے۔
 #4043
-E: “Iblis has rebels among the shaytans to whom he says, ‘Go after the pilgrims and those who strive, and lead them astray from the way.’” From Ibn Abbas ~t.
+E: “Iblis has rebels among the devils to whom he says, ‘Go after the pilgrims and those who strive, and lead them astray from the way.’” From Ibn Abbas ~t.
 U: “ابلیس کے کچھ سرکش شیطان ہیں جن سے وہ کہتا ہے: حاجیوں اور مجاہدوں کے پیچھے لگ جاؤ اور انہیں راستے سے بھٹکا دو۔” ابن عباس ~t سے روایت ہے۔
 #4044
 E: “Your family has a right over you. Fast Ramadan and that which follows it, and every Wednesday and Thursday; then you will have fasted all the time and have broken the fast.” From Muslim al-Qurashi.

@@ -203,7 +203,7 @@ U: “قبر کے عذاب سے اللہ کی پناہ مانگو۔ انہیں �
 E: “Seek help by the food of the last part of the night for the fast of the day, and by the midday rest for standing (in prayer) at night.” From Ibn Abbas ~t.
 U: “سحری کے کھانے سے دن کے روزے پر مدد لو، اور دوپہر کے آرام سے رات کے قیام پر۔” ابن عباس ~t سے روایت ہے۔
 #1752
-E: “Seek help by ‘There is no might and no power except with Allah’, for it takes away seventy kinds of harm, the least of them worry.” From Jabir ~h.
+E: “Seek help by ‘There is no might and no power except by Allah’, for it takes away seventy kinds of harm, the least of them worry.” From Jabir ~h.
 U: “لا حول ولا قوۃ الا باللہ سے مدد لو، کیونکہ یہ نقصان کے ستر دروازے دور کرتا ہے، جن میں سب سے کم فکر ہے۔” جابر ~h سے روایت ہے۔
 N: The Arabic has “seventy doors”, that is, kinds.
 #1753
@@ -278,13 +278,13 @@ E: “Make many brothers, for every believer has an intercession on the Day of R
 U: “بھائی زیادہ بناؤ، کیونکہ ہر مومن کے لیے قیامت کے دن ایک شفاعت ہے۔” انس ~h سے روایت ہے۔
 N: “Brothers” means brothers in faith.
 #1774
-E: “Do many of the lasting good things: saying ‘Glory be to Allah’, ‘There is no god but Allah’, ‘Praise be to Allah’, ‘Allah is the Greatest’ and ‘There is no might and no power except with Allah’.” From Abu Said ~h.
+E: “Do many of the lasting good things: saying ‘Glory be to Allah’, ‘There is no god but Allah’, ‘Praise be to Allah’, ‘Allah is the Greatest’ and ‘There is no might and no power except by Allah’.” From Abu Said ~h.
 U: “باقی رہنے والی نیکیاں کثرت سے کرو: سبحان اللہ، لا الٰہ الا اللہ، الحمد للہ، اللہ اکبر اور لا حول ولا قوۃ الا باللہ کہنا۔” ابو سعید ~h سے روایت ہے۔
 #1775
 E: “Wear sandals much, for a man is still riding as long as he is wearing sandals.” From Jabir ~h, from Imran ibn Husain ~h and from Ibn Amr ~t.
 U: “جوتے کثرت سے پہنو، کیونکہ آدمی جب تک جوتے پہنے رہے سوار ہی رہتا ہے۔” جابر ~h سے، عمران بن حصین ~h سے اور ابن عمرو ~t سے روایت ہے۔
 #1776
-E: “Say ‘There is no might and no power except with Allah’ much, for it keeps off ninety-nine kinds of harm, the least of them worry.” From Jabir ~h.
+E: “Say ‘There is no might and no power except by Allah’ much, for it keeps off ninety-nine kinds of harm, the least of them worry.” From Jabir ~h.
 U: “لا حول ولا قوۃ الا باللہ کثرت سے کہو، کیونکہ یہ نقصان کے ننانوے دروازے دور کرتا ہے، جن میں سب سے کم فکر ہے۔” جابر ~h سے روایت ہے۔
 N: The Arabic has “ninety-nine doors”, that is, kinds.
 #1777

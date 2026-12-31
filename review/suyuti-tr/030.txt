@@ -183,7 +183,7 @@ U: “قیامت کے دن اللہ کے نزدیک مرتبے میں سب سے 
 E: “The worst of people in station with Allah on the Day of Resurrection is he whose evil people fear.” From Anas ~h.
 U: “قیامت کے دن اللہ کے نزدیک مرتبے میں سب سے برا آدمی وہ ہے جس کی برائی سے لوگ ڈریں۔” انس ~h سے روایت ہے۔
 #3947
-E: “Shihab is the name of a shaytan.” From Aishah ~e.
+E: “Shihab is the name of a devil.” From Aishah ~e.
 U: “شہاب ایک شیطان کا نام ہے۔” عائشہ ~e سے روایت ہے۔
 N: Shihab is also a man’s name; the word means a flame. See the grading; do not think ill of a person because of his name.
 #3948
