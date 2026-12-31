@@ -154,8 +154,8 @@ U: “جمعہ کا دن دنوں کا سردار اور اللہ کے نزدی�
 E: “Friday is a day of festival and remembrance. So do not make the day of your festival a day of fasting, but make it a day of not fasting and of remembrance, unless you join it with (other) days.” From Abu Hurairah ~h.
 U: “جمعہ کا دن عید اور ذکر کا دن ہے۔ پس اپنی عید کے دن کو روزے کا دن نہ بناؤ، بلکہ اسے افطار اور ذکر کا دن بناؤ، سوائے اس کے کہ تم اسے (دوسرے) دنوں کے ساتھ ملا لو۔” ابوہریرہ ~h سے روایت ہے۔
 #4298
-E: “We, the family of Muhammad ﷺ, charity is not lawful for us.” From al-Hasan ibn Ali ~t.
-U: “ہم آل محمد ﷺ ہیں، ہمارے لیے صدقہ حلال نہیں۔” حسن بن علی ~t سے روایت ہے۔
+E: “We, the family of Muhammad ﷺ, charity is not lawful for us.” From al-Hasan ibn Ali ~h.
+U: “ہم آل محمد ﷺ ہیں، ہمارے لیے صدقہ حلال نہیں۔” حسن بن علی ~h سے روایت ہے۔
 #4299
 E: “We, the family of Muhammad ﷺ, charity is not lawful for us; and the freed slave of a people is one of themselves.” From Abu Rafi ~h.
 U: “ہم آل محمد ﷺ ہیں، ہمارے لیے صدقہ حلال نہیں؛ اور کسی قوم کا آزاد کردہ غلام انہی میں سے ہے۔” ابو رافع ~h سے روایت ہے۔

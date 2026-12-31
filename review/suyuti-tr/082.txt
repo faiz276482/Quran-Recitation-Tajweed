@@ -161,8 +161,8 @@ U: “جس نے اللہ کی کتاب کی پیروی کی، وہ اسے گمر
 E: “Whoever has reached sixty years, Allah has left him no excuse as to his lifetime.” From Abu Hurairah ~h.
 U: “جس پر ساٹھ سال گزر گئے، اللہ نے عمر کے بارے میں اس کا کوئی عذر باقی نہ چھوڑا۔” ابوہریرہ ~h سے روایت ہے۔
 #11218
-E: “Whoever is brought a gift while some people are sitting with him, they are his partners in it.” From al-Hasan ibn Ali ~t.
-U: “جس کے پاس کوئی ہدیہ آئے اور اس کے پاس کچھ لوگ بیٹھے ہوں، وہ اس میں اس کے شریک ہیں۔” حسن بن علی ~t سے روایت ہے۔
+E: “Whoever is brought a gift while some people are sitting with him, they are his partners in it.” From al-Hasan ibn Ali ~h.
+U: “جس کے پاس کوئی ہدیہ آئے اور اس کے پاس کچھ لوگ بیٹھے ہوں، وہ اس میں اس کے شریک ہیں۔” حسن بن علی ~h سے روایت ہے۔
 #11219
 E: “Whoever keeps a dog, except a dog for crops or a dog for hunting, a qirat is taken off his reward every day.” From Abu Hurairah ~h and from Ibn Umar ~t.
 U: “جس نے کتا رکھا، سوائے کھیتی کے کتے یا شکار کے کتے کے، اس کے اجر میں سے ہر روز ایک قیراط کم ہوتا ہے۔” ابوہریرہ ~h سے اور ابن عمر ~t سے روایت ہے۔
@@ -201,8 +201,8 @@ E: “Whoever keeps away from four enters Paradise: blood, wealth, private parts
 U: “جو چار چیزوں سے بچا وہ جنت میں داخل ہوا: خون، مال، شرم گاہیں اور مشروبات۔” انس ~h سے روایت ہے۔
 N: What is forbidden of these four is meant.
 #11230
-E: “Whoever has relief for a Muslim brought about by Allah at his hands, Allah relieves him of the distress of this world and the Hereafter.” From al-Hasan ibn Ali ~t.
-U: “جس کے ہاتھوں اللہ کسی مسلمان کے لیے کشادگی جاری کرے، اللہ اس سے دنیا اور آخرت کی تکلیفیں دور کرتا ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “Whoever has relief for a Muslim brought about by Allah at his hands, Allah relieves him of the distress of this world and the Hereafter.” From al-Hasan ibn Ali ~h.
+U: “جس کے ہاتھوں اللہ کسی مسلمان کے لیے کشادگی جاری کرے، اللہ اس سے دنیا اور آخرت کی تکلیفیں دور کرتا ہے۔” حسن بن علی ~h سے روایت ہے۔
 #11231
 E: “Whoever honours the authority of Allah, Allah honours him on the Day of Resurrection.” From Abu Bakrah ~h.
 U: “جس نے اللہ کے سلطان (اقتدار) کی تعظیم کی، اللہ قیامت کے دن اسے عزت دے گا۔” ابو بکرہ ~h سے روایت ہے۔

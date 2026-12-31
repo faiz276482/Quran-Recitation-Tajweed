@@ -296,8 +296,8 @@ U: “اللہ تعالیٰ ہر غمگین دل سے محبت کرتا ہے۔�
 E: “Allah loves lofty traits of character and dislikes base ones.” From Sahl ibn Sad ~h.
 U: “اللہ بلند اخلاق کو پسند کرتا ہے اور گھٹیا اخلاق کو ناپسند کرتا ہے۔” سہل بن سعد ~h سے روایت ہے۔
 #3599
-E: “Allah Most High loves lofty and noble matters and dislikes base ones.” From al-Hasan ibn Ali ~t.
-U: “اللہ تعالیٰ بلند اور شریفانہ کاموں کو پسند کرتا ہے اور گھٹیا کاموں کو ناپسند کرتا ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “Allah Most High loves lofty and noble matters and dislikes base ones.” From al-Hasan ibn Ali ~h.
+U: “اللہ تعالیٰ بلند اور شریفانہ کاموں کو پسند کرتا ہے اور گھٹیا کاموں کو ناپسند کرتا ہے۔” حسن بن علی ~h سے روایت ہے۔
 #3600
 E: “Allah loves four of my Companions. He told me that He loves them and commanded me to love them: Ali, Abu Dharr, Salman al-Farisi and al-Miqdad ibn al-Aswad.” From Buraidah ~h.
 U: “اللہ میرے صحابہ میں سے چار سے محبت کرتا ہے۔ اس نے مجھے خبر دی کہ وہ ان سے محبت کرتا ہے اور مجھے حکم دیا کہ میں ان سے محبت کروں: علی، ابو ذر، سلمان فارسی اور مقداد بن اسود۔” بریدہ ~h سے روایت ہے۔

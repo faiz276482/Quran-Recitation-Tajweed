@@ -200,8 +200,8 @@ U: “نوح علیہ السلام نے کشتی میں اپنے ساتھ ہر �
 E: “The bearers of the Quran are the friends of Allah. Whoever takes them as enemies has taken Allah as an enemy, and whoever takes them as friends has taken Allah as a friend.” From Ibn Umar ~t.
 U: “قرآن کے حامل اللہ کے ولی ہیں۔ جس نے ان سے دشمنی کی اس نے اللہ سے دشمنی کی، اور جس نے ان سے دوستی کی اس نے اللہ سے دوستی کی۔” ابن عمر ~t سے روایت ہے۔
 #5879
-E: “The bearers of the Quran are the chiefs of the people of Paradise on the Day of Resurrection.” From al-Husain ibn Ali ~t.
-U: “قرآن کے حامل قیامت کے دن جنت والوں کے سردار ہیں۔” حسین بن علی ~t سے روایت ہے۔
+E: “The bearers of the Quran are the chiefs of the people of Paradise on the Day of Resurrection.” From al-Husain ibn Ali ~h.
+U: “قرآن کے حامل قیامت کے دن جنت والوں کے سردار ہیں۔” حسین بن علی ~h سے روایت ہے۔
 #5880
 E: “My disciple among the men is al-Zubair, and my disciple among the women is Aishah.” From Abu al-Khair Marthad ibn Abdullah, without naming a Companion (mursal).
 U: “مردوں میں سے میرے حواری زبیر ہیں، اور عورتوں میں سے میری حواری عائشہ ہیں۔” ابو الخیر مرثد بن عبداللہ سے مرسل روایت ہے۔
@@ -230,8 +230,8 @@ N: “You speak and you are spoken to” can also be read “you do new things a
 E: “My life is good for you, and my death is good for you.” From Anas ~h.
 U: “میری زندگی تمہارے لیے بہتر ہے، اور میری موت تمہارے لیے بہتر ہے۔” انس ~h سے روایت ہے۔
 #5888
-E: “Wherever you are, send blessings on me, for your blessings reach me.” From al-Hasan ibn Ali ~t.
-U: “تم جہاں بھی ہو مجھ پر درود بھیجو، کیونکہ تمہارا درود مجھے پہنچتا ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “Wherever you are, send blessings on me, for your blessings reach me.” From al-Hasan ibn Ali ~h.
+U: “تم جہاں بھی ہو مجھ پر درود بھیجو، کیونکہ تمہارا درود مجھے پہنچتا ہے۔” حسن بن علی ~h سے روایت ہے۔
 #5889
 E: “Wherever you pass by the grave of a disbeliever, give him the news of the Fire.” From Ibn Umar ~t and from Sad ~h.
 U: “تم جہاں بھی کسی کافر کی قبر کے پاس سے گزرو اسے آگ کی خبر دو۔” ابن عمر ~t سے اور سعد ~h سے روایت ہے۔

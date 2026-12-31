@@ -423,8 +423,8 @@ U: “جنت میں داخل ہونا اور آگ سے بچ جانا نعمت ک
 E: “It is part of the completeness of visiting the sick that one of you puts his hand on his forehead and asks him how he is; and the completeness of your greeting among you is shaking hands.” From Abu Umamah ~h.
 U: “مریض کی عیادت کے پورا ہونے میں سے ہے کہ تم میں سے کوئی اپنا ہاتھ اس کی پیشانی پر رکھے اور اس سے پوچھے کہ وہ کیسا ہے؛ اور تمہارے آپس کے سلام کا پورا ہونا مصافحہ ہے۔” ابو امامہ ~h سے روایت ہے۔
 #11149
-E: “It is part of the excellence of a person’s Islam that he leaves what does not concern him.” From Abu Hurairah ~h, from al-Husain ibn Ali ~t, from Abu Bakr ~h, from Abu Dharr ~h, from Ali ibn Abi Talib ~h, from Zaid ibn Thabit ~h and from al-Harith ibn Hisham ~h.
-U: “آدمی کے اسلام کی خوبی میں سے اس کا اس چیز کو چھوڑ دینا ہے جو اس سے متعلق نہیں۔” ابوہریرہ ~h سے، حسین بن علی ~t سے، ابوبکر ~h سے، ابو ذر ~h سے، علی بن ابی طالب ~h سے، زید بن ثابت ~h سے اور حارث بن ہشام ~h سے روایت ہے۔
+E: “It is part of the excellence of a person’s Islam that he leaves what does not concern him.” From Abu Hurairah ~h, from al-Husain ibn Ali ~h, from Abu Bakr ~h, from Abu Dharr ~h, from Ali ibn Abi Talib ~h, from Zaid ibn Thabit ~h and from al-Harith ibn Hisham ~h.
+U: “آدمی کے اسلام کی خوبی میں سے اس کا اس چیز کو چھوڑ دینا ہے جو اس سے متعلق نہیں۔” ابوہریرہ ~h سے، حسین بن علی ~h سے، ابوبکر ~h سے، ابو ذر ~h سے، علی بن ابی طالب ~h سے، زید بن ثابت ~h سے اور حارث بن ہشام ~h سے روایت ہے۔
 #11150
 E: “Keeping the row straight is part of the excellence of the prayer.” From Anas ~h.
 U: “صف کا سیدھا کرنا نماز کی خوبی میں سے ہے۔” انس ~h سے روایت ہے۔

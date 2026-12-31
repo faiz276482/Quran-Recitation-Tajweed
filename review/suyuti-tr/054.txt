@@ -304,8 +304,8 @@ U: “مجھ پر درود بھیجو اور دعا میں کوشش کرو، ا�
 E: “Pray in your houses and do not make them graves.” From Ibn Umar ~t.
 U: “اپنے گھروں میں نماز پڑھو اور انہیں قبریں نہ بناؤ۔” ابن عمر ~t سے روایت ہے۔
 #7248
-E: “Pray in your houses and do not make them graves; do not make my house a place of festival; and send blessings and peace on me, for your blessings reach me wherever you are.” From al-Hasan ibn Ali ~t.
-U: “اپنے گھروں میں نماز پڑھو اور انہیں قبریں نہ بناؤ؛ میرے گھر کو عید (میلے کی جگہ) نہ بناؤ؛ اور مجھ پر درود اور سلام بھیجو، کیونکہ تم جہاں بھی ہو تمہارا درود مجھے پہنچتا ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “Pray in your houses and do not make them graves; do not make my house a place of festival; and send blessings and peace on me, for your blessings reach me wherever you are.” From al-Hasan ibn Ali ~h.
+U: “اپنے گھروں میں نماز پڑھو اور انہیں قبریں نہ بناؤ؛ میرے گھر کو عید (میلے کی جگہ) نہ بناؤ؛ اور مجھ پر درود اور سلام بھیجو، کیونکہ تم جہاں بھی ہو تمہارا درود مجھے پہنچتا ہے۔” حسن بن علی ~h سے روایت ہے۔
 #7249
 E: “Pray in your houses, and do not leave the extra prayers in them.” From Anas ~h and Jabir ~h.
 U: “اپنے گھروں میں نماز پڑھو، اور ان میں نوافل نہ چھوڑو۔” انس ~h اور جابر ~h سے روایت ہے۔

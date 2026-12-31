@@ -332,8 +332,8 @@ N: It is a warning, not a leave to do wrong.
 E: “Among what reaches the believer of his work and his good deeds after his death are: knowledge he spread, a righteous child he left, a copy of the Quran he left as inheritance, a mosque he built, a house he built for the traveller, a river he made to flow, or a charity he gave out of his wealth while he was healthy and alive: (it reaches him) after his death.” From Abu Hurairah ~h.
 U: “مومن کو اس کی موت کے بعد اس کے عمل اور اس کی نیکیوں میں سے جو پہنچتا ہے اس میں ہیں: وہ علم جو اس نے پھیلایا، وہ نیک اولاد جو اس نے چھوڑی، وہ مصحف جو اس نے وراثت میں چھوڑا، یا وہ مسجد جو اس نے بنائی، یا وہ گھر جو اس نے مسافر کے لیے بنایا، یا وہ نہر جو اس نے جاری کی، یا وہ صدقہ جو اس نے اپنی صحت اور زندگی میں اپنے مال سے نکالا: (یہ) اس کی موت کے بعد (اسے پہنچتا ہے)۔” ابوہریرہ ~h سے روایت ہے۔
 #4229
-E: “Among what makes forgiveness certain is that you bring joy to your Muslim brother.” From al-Hasan ibn Ali ~t.
-U: “بخشش واجب کرنے والی چیزوں میں سے ہے تمہارا اپنے مسلمان بھائی کو خوشی پہنچانا۔” حسن بن علی ~t سے روایت ہے۔
+E: “Among what makes forgiveness certain is that you bring joy to your Muslim brother.” From al-Hasan ibn Ali ~h.
+U: “بخشش واجب کرنے والی چیزوں میں سے ہے تمہارا اپنے مسلمان بھائی کو خوشی پہنچانا۔” حسن بن علی ~h سے روایت ہے۔
 #4230
 E: “Among what makes forgiveness certain is feeding the hungry Muslim.” From Jabir ~h.
 U: “بخشش واجب کرنے والی چیزوں میں سے ہے بھوکے مسلمان کو کھانا کھلانا۔” جابر ~h سے روایت ہے۔

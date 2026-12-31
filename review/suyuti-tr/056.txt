@@ -195,8 +195,8 @@ E: “Seeking knowledge for an hour is better than standing a night (in prayer),
 U: “ایک گھڑی علم کی طلب ایک رات کے قیام سے بہتر ہے، اور ایک دن علم کی طلب تین مہینے کے روزوں سے بہتر ہے۔” ابن عباس ~t سے روایت ہے۔
 N: See the grading. It does not free anyone from the fast of Ramadan.
 #7512
-E: “Seeking knowledge is an obligation on every Muslim.” From Anas ~h, from al-Husain ibn Ali ~t, from Ibn Abbas ~t, from Ibn Umar ~t, from Ibn Masud ~h, from Ali ~h and from Abu Said ~h.
-U: “علم کی طلب ہر مسلمان پر فرض ہے۔” انس ~h سے، حسین بن علی ~t سے، ابن عباس ~t سے، ابن عمر ~t سے، ابن مسعود ~h سے، علی ~h سے اور ابو سعید ~h سے روایت ہے۔
+E: “Seeking knowledge is an obligation on every Muslim.” From Anas ~h, from al-Husain ibn Ali ~h, from Ibn Abbas ~t, from Ibn Umar ~t, from Ibn Masud ~h, from Ali ~h and from Abu Said ~h.
+U: “علم کی طلب ہر مسلمان پر فرض ہے۔” انس ~h سے، حسین بن علی ~h سے، ابن عباس ~t سے، ابن عمر ~t سے، ابن مسعود ~h سے، علی ~h سے اور ابو سعید ~h سے روایت ہے۔
 #7513
 E: “Seeking knowledge is an obligation on every Muslim, and Allah loves that the distressed be helped.” From Anas ~h.
 U: “علم کی طلب ہر مسلمان پر فرض ہے، اور اللہ پریشان حال کی مدد کرنے کو پسند کرتا ہے۔” انس ~h سے روایت ہے۔

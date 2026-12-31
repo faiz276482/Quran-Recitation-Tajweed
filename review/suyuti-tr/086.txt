@@ -15,8 +15,8 @@ U: “جس کے پاس میرا ذکر کیا جائے وہ مجھ پر درود
 E: “Whoever loses his sight in this world, Allah makes a light for him on the Day of Resurrection, if he was righteous.” From Ibn Masud ~h.
 U: “جس کی بینائی دنیا میں چلی گئی، اللہ قیامت کے دن اس کے لیے نور بنائے گا، اگر وہ نیک تھا۔” ابن مسعود ~h سے روایت ہے۔
 #11776
-E: “Whoever goes out for a need of his Muslim brother and his need is fulfilled, a hajj and an umrah are written for him; and if it is not fulfilled, an umrah is written for him.” From al-Hasan ibn Ali ~t.
-U: “جو اپنے مسلمان بھائی کی حاجت کے لیے گیا اور اس کی حاجت پوری ہو گئی، اس کے لیے ایک حج اور ایک عمرہ لکھا جاتا ہے؛ اور اگر پوری نہ ہوئی تو اس کے لیے ایک عمرہ لکھا جاتا ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “Whoever goes out for a need of his Muslim brother and his need is fulfilled, a hajj and an umrah are written for him; and if it is not fulfilled, an umrah is written for him.” From al-Hasan ibn Ali ~h.
+U: “جو اپنے مسلمان بھائی کی حاجت کے لیے گیا اور اس کی حاجت پوری ہو گئی، اس کے لیے ایک حج اور ایک عمرہ لکھا جاتا ہے؛ اور اگر پوری نہ ہوئی تو اس کے لیے ایک عمرہ لکھا جاتا ہے۔” حسن بن علی ~h سے روایت ہے۔
 #11777
 E: “Whoever sees a snake and does not kill it for fear that it will be avenged is not of us.” From Ibn Abi Laila.
 U: “جس نے سانپ دیکھا اور اس کے بدلہ لینے کے خوف سے اسے نہ مارا، وہ ہم میں سے نہیں۔” ابن ابی لیلیٰ سے روایت ہے۔

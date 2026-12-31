@@ -114,8 +114,8 @@ U: “تم میں سے ہر ایک کی پیدائش اس کی ماں کے پی�
 E: “The nobility of the people of this world, to which they go, is this wealth.” From Buraidah ~h.
 U: “دنیا والوں کی خاندانی بزرگی، جس کی طرف وہ جاتے ہیں، یہی مال ہے۔” بریدہ ~h سے روایت ہے۔
 #2905
-E: “The best of what is good is good character.” From al-Hasan ibn Ali ~t.
-U: “اچھائی میں سب سے اچھی چیز اچھا اخلاق ہے۔” حسن بن علی ~t سے روایت ہے۔
+E: “The best of what is good is good character.” From al-Hasan ibn Ali ~h.
+U: “اچھائی میں سب سے اچھی چیز اچھا اخلاق ہے۔” حسن بن علی ~h سے روایت ہے۔
 #2906
 E: “The best of people in recitation is the one who, when he recites the Quran, recites it with sorrow.” From Ibn Abbas ~t.
 U: “لوگوں میں قراءت میں سب سے اچھا وہ ہے جو جب قرآن پڑھے تو اس میں غمگین ہو۔” ابن عباس ~t سے روایت ہے۔
@@ -243,8 +243,8 @@ U: “تم میں سے جس کا غم دنیا میں سب سے لمبا ہو گ
 E: “The purest earning is the earning of the traders who, when they speak, do not lie; when they are trusted, do not betray; when they promise, do not break it; when they buy, do not find fault; when they sell, do not praise beyond measure; when they owe, do not put off paying; and when they are owed, do not press hard.” From Muadh ~h.
 U: “سب سے پاکیزہ کمائی ان تاجروں کی کمائی ہے جو بات کریں تو جھوٹ نہ بولیں، ان کے پاس امانت رکھی جائے تو خیانت نہ کریں، وعدہ کریں تو خلاف نہ کریں، خریدیں تو برائی نہ کریں، بیچیں تو حد سے زیادہ تعریف نہ کریں، ان پر (قرض) ہو تو ٹال مٹول نہ کریں، اور ان کا (کسی پر) ہو تو تنگی نہ کریں۔” معاذ ~h سے روایت ہے۔
 #2944
-E: “The best of your food is what the fire has touched.” From al-Hasan ibn Ali ~t.
-U: “تمہارے کھانوں میں سب سے پاکیزہ وہ ہے جسے آگ نے چھوا ہو۔” حسن بن علی ~t سے روایت ہے۔
+E: “The best of your food is what the fire has touched.” From al-Hasan ibn Ali ~h.
+U: “تمہارے کھانوں میں سب سے پاکیزہ وہ ہے جسے آگ نے چھوا ہو۔” حسن بن علی ~h سے روایت ہے۔
 N: It means cooked food.
 #2945
 E: “The purest of what you eat is from your own earning; and your children are from your earning.” From Aishah ~e.
@@ -385,8 +385,8 @@ N: The Asharis are a tribe of Yemen, that of Abu Musa al-Ashari.
 E: “Deeds are taken up on Monday and Thursday, so I love that my deeds be taken up while I am fasting.” From Abu Hurairah ~h and from Usamah ibn Zaid ~h.
 U: “اعمال پیر اور جمعرات کے دن اٹھائے جاتے ہیں، پس میں پسند کرتا ہوں کہ میرا عمل اس حال میں اٹھایا جائے کہ میں روزے سے ہوں۔” ابوہریرہ ~h سے اور اسامہ بن زید ~h سے روایت ہے۔
 #2986
-E: “The uncircumcised man is not left (so) in Islam until he is circumcised, even if he has reached eighty years.” From al-Hasan ibn Ali ~t.
-U: “جس کا ختنہ نہ ہوا ہو اسے اسلام میں نہیں چھوڑا جاتا یہاں تک کہ وہ ختنہ کرا لے، اگرچہ وہ اسی سال کا ہو چکا ہو۔” حسن بن علی ~t سے روایت ہے۔
+E: “The uncircumcised man is not left (so) in Islam until he is circumcised, even if he has reached eighty years.” From al-Hasan ibn Ali ~h.
+U: “جس کا ختنہ نہ ہوا ہو اسے اسلام میں نہیں چھوڑا جاتا یہاں تک کہ وہ ختنہ کرا لے، اگرچہ وہ اسی سال کا ہو چکا ہو۔” حسن بن علی ~h سے روایت ہے۔
 N: See the grading; ask a scholar and a doctor before acting on it.
 #2987
 E: “When the just ruler is laid in his grave, he is left on his right side; but if he was unjust, he is moved from his right side onto his left.” From Umar ibn Abd al-Aziz, as something that reached him (without a chain).
