@@ -1,0 +1,470 @@
+#6420
+E: “The white rooster is my friend, the friend of my friend, and the enemy of the enemy of Allah.” From Abu Zaid al-Ansari ~h.
+U: “سفید مرغ میرا دوست، میرے دوست کا دوست، اور اللہ کے دشمن کا دشمن ہے۔” ابو زید انصاری ~h سے روایت ہے۔
+N: See the grading.
+#6421
+E: “The white rooster is my friend, the friend of my friend, and the enemy of my enemy.” From Aishah ~e and from Anas ~h.
+U: “سفید مرغ میرا دوست، میرے دوست کا دوست، اور میرے دشمن کا دشمن ہے۔” عائشہ ~e سے اور انس ~h سے روایت ہے۔
+N: See the grading.
+#6422
+E: “The white rooster is my friend, the friend of my friend, and the enemy of my enemy. It guards the home of its owner and nine homes around it.” From Abu Zaid al-Ansari ~h.
+U: “سفید مرغ میرا دوست، میرے دوست کا دوست، اور میرے دشمن کا دشمن ہے۔ وہ اپنے مالک کے گھر کی اور اس کے آس پاس کے نو گھروں کی حفاظت کرتا ہے۔” ابو زید انصاری ~h سے روایت ہے۔
+N: See the grading.
+#6423
+E: “The white rooster is my friend and the enemy of the enemy of Allah. It guards the home of its owner and seven homes.” From Khalid ibn Madan.
+U: “سفید مرغ میرا دوست اور اللہ کے دشمن کا دشمن ہے۔ وہ اپنے مالک کے گھر کی اور سات گھروں کی حفاظت کرتا ہے۔” خالد بن معدان سے روایت ہے۔
+N: See the grading.
+#6424
+E: “The rooster calls to the prayer. Whoever keeps a white rooster is guarded from three: from the evil of every devil, sorcerer and soothsayer.” From Ibn Umar ~t.
+U: “مرغ نماز کے لیے اذان دیتا ہے۔ جس نے سفید مرغ رکھا وہ تین سے محفوظ رکھا گیا: ہر شیطان، جادوگر اور کاہن کے شر سے۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading.
+#6425
+E: “The religion is sincere goodwill (nasihah).” From Thawban ~h and from Ibn Umar ~t.
+U: “دین خیر خواہی ہے۔” ثوبان ~h سے اور ابن عمر ~t سے روایت ہے۔
+#6426
+E: “Debt is two debts. Whoever dies while he intends to pay it, I am his guardian; and whoever dies and does not intend to pay it, that is the one from whose good deeds it is taken: on that day there is no dinar and no dirham.” From Ibn Umar ~t.
+U: “قرض دو (طرح کے) قرض ہیں۔ جو اس حال میں مرا کہ اسے ادا کرنے کی نیت رکھتا تھا تو میں اس کا ولی ہوں؛ اور جو مرا اور اسے ادا کرنے کی نیت نہیں رکھتا تھا تو یہی وہ ہے جس کی نیکیوں میں سے لیا جائے گا: اس دن نہ کوئی دینار ہو گا اور نہ درہم۔” ابن عمر ~t سے روایت ہے۔
+#6427
+E: “Debt is the banner of Allah on the earth: when He wants to humble a servant, He puts it on his neck.” From Ibn Umar ~t.
+U: “قرض زمین میں اللہ کا جھنڈا ہے: جب وہ کسی بندے کو ذلیل کرنا چاہتا ہے تو اسے اس کی گردن میں ڈال دیتا ہے۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading; it is no ground for contempt of a person in debt.
+#6428
+E: “Debt is a blemish on religion.” From Malik ibn Yukhamir and from Muadh ~h.
+U: “قرض دین کا عیب ہے۔” مالک بن یخامر سے اور معاذ ~h سے روایت ہے۔
+#6429
+E: “Debt comes before the bequest, and there is no bequest for an heir.” From Ali ~h.
+U: “قرض وصیت سے پہلے ہے، اور وارث کے لیے کوئی وصیت نہیں۔” علی ~h سے روایت ہے۔
+#6430
+E: “Debt is a worry by night and a humiliation by day.” From Aishah ~e.
+U: “قرض رات کی فکر اور دن کی ذلت ہے۔” عائشہ ~e سے روایت ہے۔
+#6431
+E: “The religion is ease, and no one contends with the religion but it overcomes him.” From Abu Hurairah ~h.
+U: “دین آسانی ہے، اور جو کوئی بھی دین سے زور آزمائی کرے گا وہ اس پر غالب آ جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#6432
+E: “Debt takes away from religion and from honour.” From Aishah ~e.
+U: “قرض دین اور حسب (عزت) میں سے گھٹاتا ہے۔” عائشہ ~e سے روایت ہے۔
+#6433
+E: “A dinar for a dinar, a dirham for a dirham, a sa of wheat for a sa of wheat, a sa of barley for a sa of barley, and a sa of salt for a sa of salt: there is no excess between any of that.” From Abu Usaid al-Saidi ~h.
+U: “دینار دینار کے بدلے، درہم درہم کے بدلے، گندم کا ایک صاع گندم کے ایک صاع کے بدلے، جو کا ایک صاع جو کے ایک صاع کے بدلے، اور نمک کا ایک صاع نمک کے ایک صاع کے بدلے: ان میں سے کسی چیز میں کوئی زیادتی نہیں۔” ابو اسید ساعدی ~h سے روایت ہے۔
+#6434
+E: “A dinar for a dinar, with no excess between them; and a dirham for a dirham, with no excess between them.” From Abu Hurairah ~h.
+U: “دینار دینار کے بدلے، ان میں کوئی زیادتی نہیں؛ اور درہم درہم کے بدلے، ان میں کوئی زیادتی نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#6435
+E: “A dinar for a dinar, with no excess between them; and a dirham for a dirham, with no excess between them. Whoever needs silver, let him exchange gold for it; and whoever needs gold, let him exchange silver for it. And the exchange is: here, and here.” From Ali ~h.
+U: “دینار دینار کے بدلے، ان میں کوئی زیادتی نہیں؛ اور درہم درہم کے بدلے، ان میں کوئی زیادتی نہیں۔ جسے چاندی کی ضرورت ہو وہ اسے سونے سے بدل لے؛ اور جسے سونے کی ضرورت ہو وہ اسے چاندی سے بدل لے۔ اور تبادلہ ‘یہ لو اور یہ لو’ (ہاتھوں ہاتھ) ہے۔” علی ~h سے روایت ہے۔
+N: “Here, and here” means that both sides hand over on the spot.
+#6436
+E: “The dinar is a treasure, the dirham is a treasure, and the qirat is a treasure.” From Abu Hurairah ~h.
+U: “دینار خزانہ ہے، درہم خزانہ ہے، اور قیراط خزانہ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: A qirat is a small coin or weight; in the fuller report it is explained as half a dirham. “Treasure” (kanz) is also the word for hoarded wealth.
+#6438
+E: “The one who remembers Allah alone is like (one who goes out to) single combat against the disbelievers from among the rows, alone.” From Ibn Abbas ~t.
+U: “تنہائی میں اللہ کا ذکر کرنے والا ایسا ہے جیسے صفوں کے درمیان سے اکیلے کافروں کے مقابلے کے لیے نکلنا۔” ابن عباس ~t سے روایت ہے۔
+#6439
+E: “The one who remembers Allah among the heedless has the place of the one who stands firm among those who flee.” From Ibn Masud ~h.
+U: “غافلوں میں اللہ کا ذکر کرنے والا بھاگنے والوں میں ثابت قدم رہنے والے کے درجے میں ہے۔” ابن مسعود ~h سے روایت ہے۔
+#6440
+E: “The one who remembers Allah among the heedless is like the one who fights in defence of those who flee. The one who remembers Allah among the heedless is like the lamp in the dark house. The one who remembers Allah among the heedless is like the green tree in the midst of trees whose leaves have fallen from the frost. The one who remembers Allah among the heedless: Allah lets him know his seat in Paradise. And the one who remembers Allah among the heedless: Allah forgives him by the number of every one that speaks and every one that is dumb.” From Ibn Umar ~t.
+U: “غافلوں میں اللہ کا ذکر کرنے والا اس کی طرح ہے جو بھاگنے والوں کی طرف سے لڑے۔ غافلوں میں اللہ کا ذکر کرنے والا اندھیرے گھر میں چراغ کی طرح ہے۔ غافلوں میں اللہ کا ذکر کرنے والا اس سرسبز درخت کی طرح ہے جو ان درختوں کے بیچ میں ہو جن کے پتے پالے سے جھڑ چکے ہوں۔ غافلوں میں اللہ کا ذکر کرنے والے کو اللہ جنت میں اس کا ٹھکانا پہچنوا دیتا ہے۔ اور غافلوں میں اللہ کا ذکر کرنے والے کو اللہ ہر بولنے والے اور ہر بے زبان کی تعداد کے برابر بخشتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#6441
+E: “The one who remembers Allah in Ramadan is forgiven, and the one who asks of Allah in it is not disappointed.” From Umar ~h.
+U: “رمضان میں اللہ کا ذکر کرنے والا بخشا ہوا ہے، اور اس میں اللہ سے مانگنے والا نامراد نہیں ہوتا۔” عمر ~h سے روایت ہے۔
+#6442
+E: “Defend your aims with your wealth.” From Abu Hurairah ~h and from Aishah ~e.
+U: “اپنے مالوں سے اپنی غرضوں کا دفاع کرو۔” ابوہریرہ ~h سے اور عائشہ ~e سے روایت ہے۔
+N: “Aims” is as printed (aghrad); arad, “honour”, which differs by one dot, seems to be meant.
+#6443
+E: “The slaughtering of a man is that you declare him pure to his face.” From Ibrahim al-Tamimi, without naming a Companion (mursal).
+U: “آدمی کو ذبح کرنا یہ ہے کہ تم اس کے منہ پر اس کی پاکیزگی بیان کرو۔” ابراہیم تمیمی سے مرسل روایت ہے۔
+N: It means that praising a man to his face harms him. The narrator’s name is as printed; Ibrahim al-Taimi may be meant.
+#6444
+E: “What a Muslim slaughters is lawful, whether he mentions the name of Allah or does not mention it: if he mentioned (a name), he would mention only the name of Allah.” From al-Salt, without naming a Companion (mursal).
+U: “مسلمان کا ذبیحہ حلال ہے، اس نے اللہ کا نام لیا ہو یا نہ لیا ہو: اگر وہ (نام) لیتا تو اللہ ہی کا نام لیتا۔” صلت سے مرسل روایت ہے۔
+N: See the grading, and compare al-Anam 6:121; ask a scholar before acting on it.
+#6445
+E: “The children of the Muslims are in green birds in the trees of Paradise; their father Ibrahim, peace be upon him, takes care of them.” From Makhul, without naming a Companion (mursal).
+U: “مسلمانوں کے بچے جنت کے درختوں میں سبز چڑیوں میں ہیں؛ ان کے باپ ابراہیم علیہ السلام ان کی کفالت کرتے ہیں۔” مکحول سے مرسل روایت ہے۔
+N: It is about children who have died.
+#6446
+E: “The children of the Muslims: Ibrahim, peace be upon him, takes care of them.” From Abu Hurairah ~h.
+U: “مسلمانوں کے بچوں کی کفالت ابراہیم علیہ السلام کرتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about children who have died.
+#6447
+E: “The children of the Muslims on the Day of Resurrection are under the Throne, interceding and their intercession accepted: whoever has not reached twelve years. And whoever has reached thirteen years, against him and for him (it is counted).” From Abu Umamah ~h.
+U: “مسلمانوں کے بچے قیامت کے دن عرش کے نیچے ہوں گے، شفاعت کرنے والے اور ان کی شفاعت قبول کی جائے گی: جو بارہ سال کو نہ پہنچا ہو۔ اور جو تیرہ سال کو پہنچ گیا تو اس پر اور اس کے لیے (لکھا جائے گا)۔” ابو امامہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar at what age a person becomes accountable.
+#6448
+E: “Leave people to act, for Paradise is a hundred ranks, and between every two ranks is as between the heaven and the earth. Al-Firdaws is the highest of it in rank and the midmost of it; above it is the Throne of the Most Merciful, and from it the rivers of Paradise burst forth. So when you ask Allah, ask Him for al-Firdaws.” From Muadh ~h.
+U: “لوگوں کو عمل کرتے رہنے دو، کیونکہ جنت کے سو درجے ہیں، ہر دو درجوں کے درمیان اتنا (فاصلہ) ہے جتنا آسمان اور زمین کے درمیان۔ فردوس اس کا سب سے اونچا درجہ اور اس کا بیچ ہے؛ اس کے اوپر رحمٰن کا عرش ہے، اور اسی سے جنت کی نہریں پھوٹتی ہیں۔ پس جب تم اللہ سے مانگو تو اس سے فردوس مانگو۔” معاذ ~h سے روایت ہے۔
+#6449
+E: “Leave the beautiful barren woman and keep to the black fertile woman.” From Ibn Masud ~h.
+U: “خوبصورت بانجھ عورت کو چھوڑ دو اور بہت بچے جننے والی کالی عورت کو اختیار کرو۔” ابن مسعود ~h سے روایت ہے۔
+N: See the grading; it is no ground for contempt of anyone.
+#6450
+E: “Leave those of my ummah who have knowledge, who are spoken to: do not settle them in Paradise or in the Fire, until it is Allah Who judges about them on the Day of Resurrection.” From Ali ~h.
+U: “میری امت کے ان عارفوں کو جن سے بات کی جاتی ہے چھوڑ دو: انہیں نہ جنت میں اتارو اور نہ آگ میں، یہاں تک کہ اللہ ہی قیامت کے دن ان کے بارے میں فیصلہ کرے۔” علی ~h سے روایت ہے۔
+N: The word for “who are spoken to” (muhaddathin, those to whom inspiration comes) can also be read muhaddithin, “who relate”. See the grading.
+#6451
+E: “The summit of faith is four traits: patience with the judgement, contentment with the decree, sincerity in reliance, and surrender to the Lord.” From Abu al-Darda ~h.
+U: “ایمان کی چوٹی چار خصلتیں ہیں: فیصلے پر صبر، تقدیر پر رضا، توکل میں اخلاص، اور رب کے سامنے جھک جانا۔” ابو درداء ~h سے روایت ہے۔
+#6452
+E: “The top of the hump of Islam is jihad in the way of Allah; only the best of them attain it.” From Abu Umamah ~h.
+U: “اسلام کے کوہان کی چوٹی اللہ کی راہ میں جہاد ہے؛ اسے ان میں سے صرف سب سے افضل لوگ پاتے ہیں۔” ابو امامہ ~h سے روایت ہے۔
+#6453
+E: “Leave me as long as I leave you, for those before you perished only by their much asking and their differing with their prophets. So when I command you to do something, do of it what you are able; and when I forbid you something, leave it.” From Abu Hurairah ~h.
+U: “مجھے چھوڑے رکھو جب تک میں تمہیں چھوڑے رکھوں، کیونکہ تم سے پہلے لوگ صرف اپنے زیادہ سوالوں اور اپنے نبیوں سے اختلاف کی وجہ سے ہلاک ہوئے۔ پس جب میں تمہیں کسی چیز کا حکم دوں تو اس میں سے جتنا تم سے ہو سکے کرو؛ اور جب میں تمہیں کسی چیز سے روکوں تو اسے چھوڑ دو۔” ابوہریرہ ~h سے روایت ہے۔
+#6454
+E: “The slaughter of the unborn young, when it has grown hair, is the slaughter of its mother; but it is slaughtered so that the blood in it pours out.” From Ibn Umar ~t.
+U: “پیٹ کے بچے کا ذبح، جب اس کے بال اگ آئے ہوں، اس کی ماں کا ذبح ہے؛ لیکن اسے ذبح کیا جائے گا تاکہ اس میں جو خون ہے وہ بہہ جائے۔” ابن عمر ~t سے روایت ہے۔
+#6455
+E: “The slaughter of the unborn young is the slaughter of its mother.” From Jabir ~h, from Abu Said ~h, from Abu Ayyub ~h, from Abu Hurairah ~h, from Abu Umamah and Abu al-Darda ~t, and from Kab ibn Malik ~h.
+U: “پیٹ کے بچے کا ذبح اس کی ماں کا ذبح ہے۔” جابر ~h سے، ابو سعید ~h سے، ابو ایوب ~h سے، ابوہریرہ ~h سے، ابو امامہ اور ابو درداء ~t سے، اور کعب بن مالک ~h سے روایت ہے۔
+N: It is about the young found in an animal that has been slaughtered.
+#6456
+E: “The slaughter of the dead animal is its tanning.” From Aishah ~e.
+U: “مردار کا ذبح (یعنی پاک ہونا) اس کی دباغت ہے۔” عائشہ ~e سے روایت ہے۔
+N: It is about the skin, not the meat; compare 6457 and 6294.
+#6457
+E: “The slaughter of every skin is its tanning.” From Abdullah ibn al-Harith.
+U: “ہر کھال کا ذبح (یعنی پاک ہونا) اس کی دباغت ہے۔” عبداللہ بن حارث سے روایت ہے۔
+N: “Slaughter” (dhakah) stands here for what makes it pure.
+#6458
+E: “The remembrance of Allah is the healing of the hearts.” From Anas ~h.
+U: “اللہ کا ذکر دلوں کی شفا ہے۔” انس ~h سے روایت ہے۔
+#6459
+E: “Remembering the prophets is part of worship, remembering the righteous is an expiation, remembering death is charity, and remembering the grave brings you nearer to Paradise.” From Muadh ~h.
+U: “نبیوں کا ذکر عبادت میں سے ہے، نیک لوگوں کا ذکر کفارہ ہے، موت کا ذکر صدقہ ہے، اور قبر کا ذکر تمہیں جنت کے قریب کرتا ہے۔” معاذ ~h سے روایت ہے۔
+#6460
+E: “Remembering Ali is worship.” From Aishah ~e.
+U: “علی کا ذکر عبادت ہے۔” عائشہ ~e سے روایت ہے۔
+N: See the grading. All worship is for Allah alone.
+#6461
+E: “While I was in the prayer I remembered some raw gold that was with us, and I disliked that it should stay the night with us, so I ordered that it be shared out.” From Uqbah ibn al-Harith ~h.
+U: “مجھے نماز میں یاد آیا کہ ہمارے پاس کچھ کچا سونا ہے، تو مجھے ناپسند ہوا کہ وہ ہمارے پاس رات گزارے، پس میں نے اسے بانٹ دینے کا حکم دیا۔” عقبہ بن حارث ~h سے روایت ہے۔
+#6462
+E: “The protection of the Muslims is one. If a wrongdoing one wrongs them, do not break it, for every betrayer has a banner by which he will be known on the Day of Resurrection.” From Aishah ~e.
+U: “مسلمانوں کی امان ایک ہے۔ پس اگر کوئی ظلم کرنے والی ان پر ظلم کرے تو اسے نہ توڑو، کیونکہ ہر عہد شکن کے لیے ایک جھنڈا ہو گا جس سے وہ قیامت کے دن پہچانا جائے گا۔” عائشہ ~e سے روایت ہے۔
+N: “Wrongs” is as printed (jarat); ajarat, “grants protection”, seems to be meant: if any one of them grants protection, do not break it.
+#6463
+E: “The sin of the scholar is one sin, and the sin of the ignorant is two sins.” From Ibn Abbas ~t.
+U: “عالم کا گناہ ایک گناہ ہے، اور جاہل کا گناہ دو گناہ ہیں۔” ابن عباس ~t سے روایت ہے۔
+N: See the grading; ask a scholar about its meaning.
+#6464
+E: “A great sin for which people do not ask Allah’s forgiveness: love of this world.” From Muhammad ibn Umair ibn Utarid.
+U: “ایک بڑا گناہ جس کی لوگ اللہ سے بخشش نہیں مانگتے: دنیا کی محبت۔” محمد بن عمیر بن عطارد سے روایت ہے۔
+#6465
+E: “A sin that is not forgiven, a sin that is not left, and a sin that is forgiven. The one that is not forgiven is associating others with Allah. The one that is forgiven is the servant’s sin between him and Allah, Mighty and Majestic. And the one that is not left is the wronging of one another by the servants.” From Salman ~h.
+U: “ایک گناہ جو بخشا نہیں جاتا، ایک گناہ جو چھوڑا نہیں جاتا، اور ایک گناہ جو بخشا جاتا ہے۔ جو بخشا نہیں جاتا وہ اللہ کے ساتھ شرک ہے۔ جو بخشا جاتا ہے وہ بندے کا وہ گناہ ہے جو اس کے اور اللہ عز و جل کے درمیان ہے۔ اور جو چھوڑا نہیں جاتا وہ بندوں کا ایک دوسرے پر ظلم ہے۔” سلمان ~h سے روایت ہے۔
+#6466
+E: “A sin that is forgiven, a sin that is not forgiven, and a sin that is repaid. The sin that is not forgiven is associating others with Allah. The sin that is forgiven is your deed between you and your Lord. And the sin that is repaid is your wronging your brother.” From Abu Hurairah ~h.
+U: “ایک گناہ جو بخشا جاتا ہے، ایک گناہ جو بخشا نہیں جاتا، اور ایک گناہ جس کا بدلہ دیا جاتا ہے۔ وہ گناہ جو بخشا نہیں جاتا اللہ کے ساتھ شرک ہے۔ وہ گناہ جو بخشا جاتا ہے تمہارا وہ عمل ہے جو تمہارے اور تمہارے رب کے درمیان ہے۔ اور وہ گناہ جس کا بدلہ دیا جاتا ہے تمہارا اپنے بھائی پر ظلم ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6467
+E: “The one with two dirhams has a harder reckoning than the one with a dirham, and the one with two dinars has a harder reckoning than the one with a dinar.” From Abu Hurairah ~h, and from Abu Dharr ~h as his own words.
+U: “دو درہم والے کا حساب ایک درہم والے سے زیادہ سخت ہے، اور دو دینار والے کا حساب ایک دینار والے سے زیادہ سخت ہے۔” ابوہریرہ ~h سے، اور ابو ذر ~h سے موقوف روایت ہے۔
+#6468
+E: “The one with authority and the one with knowledge have the most right to the place of honour in the gathering.” From Abu Hurairah ~h.
+U: “اختیار والا اور علم والا مجلس کی عزت کی جگہ کے زیادہ حق دار ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#6469
+E: “The two-faced person in this world will come on the Day of Resurrection with two faces of fire.” From Sad ~h.
+U: “دنیا میں دو چہروں والا قیامت کے دن اس حال میں آئے گا کہ اس کے آگ کے دو چہرے ہوں گے۔” سعد ~h سے روایت ہے۔
+#6470
+E: “The loss of sight is forgiveness for sins, the loss of hearing is forgiveness for sins, and whatever is lacking from the body is in proportion to that.” From Ibn Masud ~h.
+U: “بینائی کا چلا جانا گناہوں کی بخشش ہے، سماعت کا چلا جانا گناہوں کی بخشش ہے، اور جسم میں سے جو کم ہو وہ اسی کے اندازے پر ہے۔” ابن مسعود ~h سے روایت ہے۔
+#6471
+E: “Those who did not fast have gone off today with the reward.” From Anas ~h.
+U: “آج روزہ نہ رکھنے والے اجر لے گئے۔” انس ~h سے روایت ہے۔
+N: The text does not say on what occasion; it does not free anyone from the fast of Ramadan.
+#6472
+E: “The people of the emigration have gone off with what is in it.” From Mujashi ibn Masud ~h.
+U: “ہجرت والے اس میں جو کچھ (اجر) تھا لے گئے۔” مجاشع بن مسعود ~h سے روایت ہے۔
+#6473
+E: “Al-Uzza has gone, so there is no Uzza after today.” From Qatadah, without naming a Companion (mursal).
+U: “عزیٰ چلی گئی، پس آج کے بعد کوئی عزیٰ نہیں۔” قتادہ سے مرسل روایت ہے۔
+N: Al-Uzza was an idol of the Arabs (al-Najm 53:19).
+#6474
+E: “Prophethood has gone, so there is no prophethood after me, except the bearers of good news: the good dream that a man sees or that is seen for him.” From Hudhaifah ibn Asid ~h.
+U: “نبوت چلی گئی، پس میرے بعد کوئی نبوت نہیں، سوائے خوش خبریوں کے: نیک خواب جو آدمی دیکھے یا اس کے لیے دیکھا جائے۔” حذیفہ بن اسید ~h سے روایت ہے۔
+#6475
+E: “Prophethood has gone and the bearers of good news remain.” From Umm Kurz ~e.
+U: “نبوت چلی گئی اور خوش خبریاں باقی رہ گئیں۔” ام کرز ~e سے روایت ہے۔
+N: The hadith before this one (6474) says what they are: good dreams.
+#6476
+E: “A woman’s trailing hem is a span.” From Umm Salamah ~e and from Ibn Umar ~t.
+U: “عورت کا (لٹکتا) دامن ایک بالشت ہے۔” ام سلمہ ~e سے اور ابن عمر ~t سے روایت ہے۔
+#6477
+E: “Your trailing hem is a forearm’s length.” From Abu Hurairah ~h.
+U: “تمہارا (لٹکتا) دامن ایک ہاتھ (ذراع) ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It seems to be said to a woman; compare 6476.
+#6478
+E: “Flies are all in the Fire, except the bee.” From Ibn Umar ~t, from Ibn Abbas ~t and from Ibn Masud ~h.
+U: “مکھیاں سب آگ میں ہیں، سوائے شہد کی مکھی کے۔” ابن عمر ~t سے، ابن عباس ~t سے اور ابن مسعود ~h سے روایت ہے۔
+#6479
+E: “The one who was to be sacrificed is Ishaq, peace be upon him.” From Ibn Masud ~h, from al-Abbas ibn Abd al-Muttalib ~h and from Abu Hurairah ~h.
+U: “ذبیح (جنہیں ذبح کیا جانا تھا) اسحاق علیہ السلام ہیں۔” ابن مسعود ~h سے، عباس بن عبدالمطلب ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar. The Quran tells of the sacrifice in al-Saffat 37:101–107 without naming the son there.
+#6480
+E: “The remembrance that the guardian angels do not hear exceeds the remembrance that the guardian angels hear by seventy times.” From Aishah ~e.
+U: “وہ ذکر جسے محافظ فرشتے نہیں سنتے اس ذکر سے جسے محافظ فرشتے سنتے ہیں ستر گنا بڑھ کر ہے۔” عائشہ ~e سے روایت ہے۔
+#6481
+E: “Remembrance (of Allah) is better than charity.” From Abu Hurairah ~h.
+U: “(اللہ کا) ذکر صدقے سے بہتر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6482
+E: “Remembrance (of Allah) is a favour from Allah, so give the thanks due for it.” From Nubait ibn Sharit ~h.
+U: “ذکر اللہ کی طرف سے ایک نعمت ہے، پس اس کا شکر ادا کرو۔” نبیط بن شریط ~h سے روایت ہے۔
+#6483
+E: “A sin is ill luck for one who did not do it: if he taunts him with it, he is tried by it; if he backbites him, he sins; and if he is content with it, he shares in it with him.” From Anas ~h.
+U: “گناہ اس کے لیے (بھی) نحوست ہے جس نے اسے نہیں کیا: اگر وہ اسے اس کا طعنہ دے تو خود اس میں مبتلا ہو گا؛ اگر اس کی غیبت کرے تو گناہ گار ہو گا؛ اور اگر اس پر راضی ہو تو اس میں اس کا شریک ہو گا۔” انس ~h سے روایت ہے۔
+#6484
+E: “Gold for gold, raw and coined; silver for silver, raw and coined; wheat for wheat, two mudds for two mudds; barley for barley, two mudds for two mudds; dates for dates, two mudds for two mudds; salt for salt, two mudds for two mudds. Whoever gives more or takes more has dealt in usury. There is no harm in selling gold for silver with the silver being the greater of the two, hand to hand; but on credit, no. And there is no harm in selling wheat for barley with the barley being the greater of the two, hand to hand; but on credit, no.” From Ubadah ibn al-Samit ~h.
+U: “سونا سونے کے بدلے، کچا ہو یا سکہ؛ چاندی چاندی کے بدلے، کچی ہو یا سکہ؛ گندم گندم کے بدلے، دو مد دو مد کے بدلے؛ جو جو کے بدلے، دو مد دو مد کے بدلے؛ کھجور کھجور کے بدلے، دو مد دو مد کے بدلے؛ نمک نمک کے بدلے، دو مد دو مد کے بدلے۔ جس نے زیادہ دیا یا زیادہ لیا اس نے سود کا معاملہ کیا۔ سونا چاندی کے بدلے بیچنے میں کوئی حرج نہیں جبکہ چاندی دونوں میں زیادہ ہو، ہاتھوں ہاتھ؛ رہا ادھار، تو نہیں۔ اور گندم جو کے بدلے بیچنے میں کوئی حرج نہیں جبکہ جو دونوں میں زیادہ ہوں، ہاتھوں ہاتھ؛ رہا ادھار، تو نہیں۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: A mudd is a measure of grain.
+#6485
+E: “Gold for gold, like for like; silver for silver, like for like; dates for dates, like for like; wheat for wheat, like for like; salt for salt, like for like; barley for barley, like for like. Whoever gives more or takes more has dealt in usury. Sell gold for silver as you wish, hand to hand; and sell barley for dates as you wish, hand to hand.” From Ubadah ibn al-Samit ~h.
+U: “سونا سونے کے بدلے، برابر برابر؛ چاندی چاندی کے بدلے، برابر برابر؛ کھجور کھجور کے بدلے، برابر برابر؛ گندم گندم کے بدلے، برابر برابر؛ نمک نمک کے بدلے، برابر برابر؛ جو جو کے بدلے، برابر برابر۔ جس نے زیادہ دیا یا زیادہ لیا اس نے سود کا معاملہ کیا۔ سونا چاندی کے بدلے جیسے چاہو بیچو، ہاتھوں ہاتھ؛ اور جو کھجور کے بدلے جیسے چاہو بیچو، ہاتھوں ہاتھ۔” عبادہ بن صامت ~h سے روایت ہے۔
+#6486
+E: “Gold for gold, silver for silver, wheat for wheat, barley for barley, dates for dates and salt for salt: like for like, equal for equal, hand to hand. When these kinds differ, sell as you wish, if it is hand to hand.” From Ubadah ibn al-Samit ~h.
+U: “سونا سونے کے بدلے، چاندی چاندی کے بدلے، گندم گندم کے بدلے، جو جو کے بدلے، کھجور کھجور کے بدلے اور نمک نمک کے بدلے: ایک جیسا، برابر برابر، ہاتھوں ہاتھ۔ پھر جب یہ قسمیں مختلف ہوں تو جیسے چاہو بیچو، جبکہ ہاتھوں ہاتھ ہو۔” عبادہ بن صامت ~h سے روایت ہے۔
+#6487
+E: “Gold for gold, silver for silver, wheat for wheat, barley for barley, dates for dates and salt for salt: like for like, hand to hand. Whoever gives more or asks for more has dealt in usury; the one who takes and the one who gives are the same.” From Abu Said ~h.
+U: “سونا سونے کے بدلے، چاندی چاندی کے بدلے، گندم گندم کے بدلے، جو جو کے بدلے، کھجور کھجور کے بدلے اور نمک نمک کے بدلے: برابر برابر، ہاتھوں ہاتھ۔ جس نے زیادہ دیا یا زیادہ مانگا اس نے سود کا معاملہ کیا؛ لینے والا اور دینے والا (اس میں) برابر ہیں۔” ابو سعید ~h سے روایت ہے۔
+#6488
+E: “Gold for gold, weight for weight, like for like; and silver for silver, weight for weight, like for like. Whoever gives more or asks for more, it is usury.” From Abu Hurairah ~h.
+U: “سونا سونے کے بدلے، وزن وزن کے بدلے، برابر برابر؛ اور چاندی چاندی کے بدلے، وزن وزن کے بدلے، برابر برابر۔ جس نے زیادہ دیا یا زیادہ مانگا تو وہ سود ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6489
+E: “Gold for silver is usury, except: here, and here. Wheat for wheat is usury, except: here, and here. Dates for dates is usury, except: here, and here. And barley for barley is usury, except: here, and here.” From Umar ~h.
+U: “سونا چاندی کے بدلے سود ہے، مگر ‘یہ لو اور یہ لو’۔ گندم گندم کے بدلے سود ہے، مگر ‘یہ لو اور یہ لو’۔ کھجور کھجور کے بدلے سود ہے، مگر ‘یہ لو اور یہ لو’۔ اور جو جو کے بدلے سود ہے، مگر ‘یہ لو اور یہ لو’۔” عمر ~h سے روایت ہے۔
+N: “Here, and here” means that both sides hand over on the spot.
+#6490
+E: “Gold is the ornament of those who associate others with Allah, silver is the ornament of the Muslims, and iron is the ornament of the people of the Fire.” From Anas ~h.
+U: “سونا مشرکوں کا زیور ہے، چاندی مسلمانوں کا زیور ہے، اور لوہا آگ والوں کا زیور ہے۔” انس ~h سے روایت ہے۔
+N: Compare 6491, which makes gold lawful for women. See the grading.
+#6491
+E: “Gold and silk are lawful for the females of my ummah and forbidden to its males.” From Zaid ibn Arqam ~h and from Wathilah ~h.
+U: “سونا اور ریشم میری امت کی عورتوں کے لیے حلال اور اس کے مردوں پر حرام ہے۔” زید بن ارقم ~h سے اور واثلہ ~h سے روایت ہے۔
+#6492
+E: “Isa ibn Maryam, peace be upon him, saw a man stealing and said to him, ‘Have you stolen?’ He said, ‘No indeed, by Him besides Whom there is no god.’ So Isa said, ‘I believe in Allah, and I say that my eye has lied.’” From Abu Hurairah ~h.
+U: “عیسیٰ ابن مریم علیہ السلام نے ایک آدمی کو چوری کرتے دیکھا تو اس سے کہا: کیا تم نے چوری کی؟ اس نے کہا: ہرگز نہیں، اس ذات کی قسم جس کے سوا کوئی معبود نہیں۔ تو عیسیٰ نے کہا: میں اللہ پر ایمان لایا اور میں نے اپنی آنکھ کو جھٹلایا۔” ابوہریرہ ~h سے روایت ہے۔
+#6493
+E: “When my mother gave birth to me she saw a light shine out from her by which the palaces of Busra were lit up.” From Abu al-Ajfa.
+U: “جب میری والدہ نے مجھے جنا تو انہوں نے دیکھا کہ ان سے ایک نور چمکا جس سے بصریٰ کے محل روشن ہو گئے۔” ابو العجفاء سے روایت ہے۔
+N: Busra is a town in Syria (al-Sham).
+#6494
+E: “My mother saw as if a light came out from her by which the palaces of Syria (al-Sham) were lit up.” From Abu Umamah ~h.
+U: “میری والدہ نے دیکھا گویا ان سے ایک نور نکلا جس سے شام کے محل روشن ہو گئے۔” ابو امامہ ~h سے روایت ہے۔
+#6495
+E: “The head of wisdom is the fear of Allah Most High.” From Ibn Masud ~h.
+U: “حکمت کا سر اللہ تعالیٰ کا خوف ہے۔” ابن مسعود ~h سے روایت ہے۔
+#6496
+E: “The head of the religion is sincere goodwill (nasihah): to Allah, to His religion, to His Messenger ﷺ, to His Book, to the leaders of the Muslims, and to the Muslims in general.” From Thawban ~h.
+U: “دین کا سر خیر خواہی ہے: اللہ کے لیے، اس کے دین کے لیے، اس کے رسول ﷺ کے لیے، اس کی کتاب کے لیے، مسلمانوں کے اماموں کے لیے، اور عام مسلمانوں کے لیے۔” ثوبان ~h سے روایت ہے۔
+#6497
+E: “The head of the religion is scrupulousness.” From Anas ~h.
+U: “دین کا سر پرہیزگاری (ورع) ہے۔” انس ~h سے روایت ہے۔
+#6498
+E: “The head of reason is dealing gently with people; and the people of kindness in this world are the people of kindness in the Hereafter.” From Abu Hurairah ~h.
+U: “عقل کا سر (لوگوں سے) نرمی کا برتاؤ ہے؛ اور دنیا میں بھلائی والے آخرت میں بھلائی والے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#6499
+E: “The head of reason, after faith in Allah, is making oneself loved by people and doing good to every good person and every wicked one.” From Ali ~h.
+U: “اللہ پر ایمان کے بعد عقل کا سر لوگوں میں محبوب بننا اور ہر نیک اور بد کے ساتھ بھلائی کرنا ہے۔” علی ~h سے روایت ہے۔
+#6500
+E: “The head of reason, after faith in Allah, is showing love to people.” From Abu Hurairah ~h.
+U: “اللہ پر ایمان کے بعد عقل کا سر لوگوں سے محبت کا اظہار ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6501
+E: “The head of reason, after faith in Allah, is showing love to people. The people who show love in this world have a rank in Paradise, and whoever has a rank in Paradise is in Paradise. Half of knowledge is asking well. Moderation in living is half of living; it keeps half of the spending. Two rakahs from a scrupulous man are better than a thousand rakahs from one who mixes (good and bad). The religion of a person has never been complete until his reason is complete. Supplication turns back the command. Secret charity puts out the anger of the Lord, and open charity guards from an evil death. Deeds of kindness to people guard the one who does them from evil downfalls: disasters and ruin. The people of kindness in this world are the people of kindness in the Hereafter. And a kindness is cut off between people, but it is not cut off between Allah and the one who did it.” From Anas ~h.
+U: “اللہ پر ایمان کے بعد عقل کا سر لوگوں سے محبت کا اظہار ہے۔ دنیا میں محبت کا اظہار کرنے والوں کے لیے جنت میں ایک درجہ ہے، اور جس کے لیے جنت میں درجہ ہو وہ جنت میں ہے۔ آدھا علم اچھی طرح سوال کرنا ہے۔ گزر بسر میں میانہ روی آدھی زندگی ہے، وہ آدھا خرچ باقی رکھتی ہے۔ پرہیزگار آدمی کی دو رکعتیں (نیک و بد) ملا دینے والے کی ہزار رکعتوں سے افضل ہیں۔ کسی انسان کا دین کبھی پورا نہیں ہوا یہاں تک کہ اس کی عقل پوری ہو جائے۔ دعا حکم کو لوٹا دیتی ہے۔ پوشیدہ صدقہ رب کے غضب کو بجھا دیتا ہے، اور علانیہ صدقہ بری موت سے بچاتا ہے۔ لوگوں کے ساتھ بھلائی کے کام اپنے کرنے والے کو بری طرح گرنے سے بچاتے ہیں: آفتوں اور ہلاکتوں سے۔ دنیا میں بھلائی والے ہی آخرت میں بھلائی والے ہیں۔ اور بھلائی لوگوں کے درمیان تو ٹوٹ جاتی ہے، مگر اللہ کے اور اس کے کرنے والے کے درمیان نہیں ٹوٹتی۔” انس ~h سے روایت ہے۔
+#6502
+E: “The head of reason, after faith in Allah, is showing love to people. No man can do without consultation. The people of kindness in this world are the people of kindness in the Hereafter, and the people of wrong in this world are the people of wrong in the Hereafter.” From Said ibn al-Musayyib, without naming a Companion (mursal).
+U: “اللہ پر ایمان کے بعد عقل کا سر لوگوں سے محبت کا اظہار ہے۔ کوئی آدمی مشورے سے بے نیاز نہیں ہوتا۔ دنیا میں بھلائی والے ہی آخرت میں بھلائی والے ہیں، اور دنیا میں برائی والے ہی آخرت میں برائی والے ہیں۔” سعید بن مسیب سے مرسل روایت ہے۔
+#6503
+E: “The head of reason, after faith in Allah, is modesty and good character.” From Anas ~h.
+U: “اللہ پر ایمان کے بعد عقل کا سر حیا اور اچھا اخلاق ہے۔” انس ~h سے روایت ہے۔
+#6504
+E: “The head of reason, after faith in Allah, is dealing gently with people. The people of kindness in this world are the people of kindness in the Hereafter, and the people of wrong in this world are the people of wrong in the Hereafter.” From Ibn al-Musayyib, without naming a Companion (mursal).
+U: “اللہ پر ایمان کے بعد عقل کا سر لوگوں سے نرمی کا برتاؤ ہے۔ دنیا میں بھلائی والے آخرت میں بھلائی والے ہیں، اور دنیا میں برائی والے آخرت میں برائی والے ہیں۔” ابن مسیب سے مرسل روایت ہے۔
+#6505
+E: “The head of reason, after religion, is showing love to people and doing good to every good person and every wicked one.” From Ali ~h.
+U: “دین کے بعد عقل کا سر لوگوں سے محبت کا اظہار اور ہر نیک اور بد کے ساتھ بھلائی کرنا ہے۔” علی ~h سے روایت ہے۔
+#6506
+E: “The head of disbelief is towards the east. Pride and conceit are among the people of horses and camels and the loud herdsmen, the people of the hair tents; and calm is among the people of sheep and goats.” From Abu Hurairah ~h.
+U: “کفر کا سر مشرق کی طرف ہے۔ فخر اور تکبر گھوڑوں اور اونٹوں والوں میں اور چلانے والے چرواہوں میں ہے جو اون (کے خیموں) والے ہیں؛ اور سکون بھیڑ بکریوں والوں میں ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is no ground for judging a person by his land or his work.
+#6507
+E: “The head of disbelief is over there, where the horn of Shaytan rises,” meaning the east. From Ibn Umar ~t.
+U: “کفر کا سر وہاں ہے جہاں سے شیطان کا سینگ نکلتا ہے”، یعنی مشرق۔ ابن عمر ~t سے روایت ہے۔
+N: It is no ground for judging a person by his land. The Arabic word is literally “here”.
+#6508
+E: “The head of this matter is Islam, and whoever accepts Islam is safe. Its pillar is the prayer, and the top of its hump is jihad; only the best of them attain it.” From Muadh ~h.
+U: “اس معاملے کا سر اسلام ہے، اور جو اسلام لایا وہ سلامت رہا۔ اس کا ستون نماز ہے، اور اس کے کوہان کی چوٹی جہاد ہے؛ اسے ان میں سے صرف سب سے افضل لوگ پاتے ہیں۔” معاذ ~h سے روایت ہے۔
+#6509
+E: “Close up the rows, for Shaytan stands in the gap.” From Anas ~h.
+U: “صفوں کو خوب ملاؤ، کیونکہ شیطان خالی جگہ میں کھڑا ہوتا ہے۔” انس ~h سے روایت ہے۔
+#6510
+E: “Close up your rows, bring them near to one another, and keep the necks in line.” From Anas ~h.
+U: “اپنی صفوں کو خوب ملاؤ، انہیں ایک دوسرے کے قریب کرو، اور گردنیں برابر رکھو۔” انس ~h سے روایت ہے۔
+#6511
+E: “The dream of the believer is one part of forty parts of prophethood. It is on the leg of a bird as long as he does not tell of it; when he tells of it, it falls. And do not tell of it except to one with understanding or one who loves you.” From Abu Razin ~h.
+U: “مومن کا خواب نبوت کے چالیس حصوں میں سے ایک حصہ ہے۔ وہ ایک پرندے کی ٹانگ پر ہے جب تک وہ اسے بیان نہ کرے؛ پھر جب وہ اسے بیان کر دے تو وہ گر جاتا ہے۔ اور اسے صرف کسی سمجھ دار یا محبت کرنے والے سے بیان کرو۔” ابو رزین ~h سے روایت ہے۔
+N: “On the leg of a bird” seems to mean that it is not settled.
+#6512
+E: “The dream of the believer is one part of forty-six parts of prophethood.” From Anas ~h, from Ubadah ibn al-Samit ~h and from Abu Hurairah ~h.
+U: “مومن کا خواب نبوت کے چھیالیس حصوں میں سے ایک حصہ ہے۔” انس ~h سے، عبادہ بن صامت ~h سے اور ابوہریرہ ~h سے روایت ہے۔
+#6513
+E: “The dream of the believer is one part of forty-six parts of prophethood. It is on the leg of a bird as long as he does not tell of it; and when he tells of it, it comes down.” From Abu Razin ~h.
+U: “مومن کا خواب نبوت کے چھیالیس حصوں میں سے ایک حصہ ہے۔ وہ ایک پرندے کی ٹانگ پر ہے جب تک وہ اسے بیان نہ کرے؛ اور جب وہ اسے بیان کر دے تو وہ واقع ہو جاتا (گر پڑتا) ہے۔” ابو رزین ~h سے روایت ہے۔
+N: See the note at 6511.
+#6514
+E: “The dream of the believer is speech that the servant speaks with his Lord in sleep.” From Ubadah ibn al-Samit ~h.
+U: “مومن کا خواب ایک کلام ہے جو بندہ نیند میں اپنے رب سے کرتا ہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: Without vowel marks it can also be read “speech that his Lord speaks to the servant”. See the grading.
+#6515
+E: “The dream of the righteous Muslim is good news from Allah, and it is one part of fifty parts of prophethood.” From al-Abbas ibn Abd al-Muttalib ~h.
+U: “نیک مسلمان کا خواب اللہ کی طرف سے خوش خبری ہے، اور وہ نبوت کے پچاس حصوں میں سے ایک حصہ ہے۔” عباس بن عبدالمطلب ~h سے روایت ہے۔
+#6516
+E: “The dream of the righteous Muslim is one part of seventy parts of prophethood.” From Abu Said ~h.
+U: “نیک مسلمان کا خواب نبوت کے ستر حصوں میں سے ایک حصہ ہے۔” ابو سعید ~h سے روایت ہے۔
+#6517
+E: “I saw Ibrahim, peace be upon him, on the night I was taken on the night journey. He said, ‘O Muhammad, give your ummah my greeting of peace and tell them that Paradise has good soil and sweet water, and that it is level plains, and its planting is: Glory be to Allah, praise be to Allah, there is no god but Allah, Allah is the Greatest, and there is no might and no power except by Allah.’” From Ibn Masud ~h.
+U: “جس رات مجھے سیر کرائی گئی میں نے ابراہیم علیہ السلام کو دیکھا۔ انہوں نے کہا: اے محمد! اپنی امت کو سلام کہیے اور انہیں بتائیے کہ جنت کی مٹی عمدہ ہے، پانی میٹھا ہے، وہ ہموار میدان ہے، اور اس کی شجرکاری سبحان اللہ، الحمد للہ، لا الٰہ الا اللہ، اللہ اکبر اور لا حول ولا قوۃ الا باللہ ہے۔” ابن مسعود ~h سے روایت ہے۔
+#6518
+E: “I saw that most of the angels I saw were wearing turbans.” From Aishah ~e.
+U: “میں نے جن فرشتوں کو دیکھا ان میں سے اکثر کو عمامے باندھے ہوئے دیکھا۔” عائشہ ~e سے روایت ہے۔
+#6519
+E: “I saw what you did, and nothing kept me from coming out to you but that I feared that it would be made an obligation on you.” From Aishah ~e.
+U: “جو تم نے کیا میں نے دیکھا، اور تمہارے پاس نکلنے سے مجھے صرف اس بات نے روکا کہ میں ڈرا کہ وہ تم پر فرض کر دی جائے گی۔” عائشہ ~e سے روایت ہے۔
+N: The text does not name what is meant; it seems to be a prayer that people gathered for.
+#6520
+E: “Last night I saw two men who came to me, took my hand and brought me out to the holy land. There was a man sitting, and a man standing over him with an iron hook in his hand. He put it into the corner of his mouth and split it until he brought it out at the back of his neck; then he took it out and put it into the other corner of his mouth, while this corner healed; and he kept doing that to him. I said, ‘What is this?’ They said, ‘Go on.’ I went on with them, and there was a man lying on his back, and a man standing with a stone or a rock in his hand with which he smashed his head, and the stone rolled away. When he went to take it, his head became again as it had been, and he did the like of that again. I said, ‘What is this?’ They said, ‘Go on.’ I went on with them, and there was a house built like an oven, its top narrow and its bottom wide, with a fire lit beneath it; in it were naked men and women. When it was lit up they rose until they almost came out, and when it died down they went back into it. I said, ‘What is this?’ They said, ‘Go on.’ I went on, and there was a river of blood with a man in it, and on the bank of the river a man with stones before him. The man in the river came forward, and when he drew near to come out, he threw a stone into his mouth and he went back to his place; and he kept doing that to him. I said, ‘What is this?’ They said, ‘Go on.’ I went on, and there was a green garden, and in it a great tree, and at its foot an old man with children around him, and near him a man with a fire before him that he was stirring and lighting. They took me up into a tree and brought me into a home; I have never seen a home better than it. In it were men, old and young, and women and children. Then they brought me out of it, took me up in the tree and brought me into a home that was better and finer; in it were old and young men. I said to them, ‘You have taken me around all this night; so tell me of what I have seen.’ They said, ‘Yes. As for the first man whom you saw, he is a man who lies much: he tells a lie and it is carried from him to the far ends of the earth. What you saw is done to him until the Day of Resurrection; then Allah Most High does with him what He wills. As for the man whom you saw lying on his back, he is a man to whom Allah gave the Quran, and he slept (away) from it by night and did not act on what is in it by day; what you saw is done to him until the Day of Resurrection. As for what you saw in the oven, they are those who commit zina. As for the one whom you saw in the river, he is the one who consumes usury. As for the old man whom you saw at the foot of the tree, he is Ibrahim, peace be upon him; and the children whom you saw are the children of people. As for the man whom you saw lighting the fire, he is Malik, the keeper of the Fire, and that is the Fire. As for the home that you entered first, it is the home of the general body of the believers; and as for the other home, it is the home of the martyrs. I am Jibril, and this is Mikail, peace be upon them.’ Then they said to me, ‘Raise your head.’ I raised it, and there was something like a cloud. They said to me, ‘And that is your home.’ I said to them, ‘Let me enter my home.’ They said, ‘There remains for you a life that you have not completed; if you had completed it, you would enter your home.’” From Samurah ~h.
+U: “آج رات میں نے دیکھا کہ دو آدمی میرے پاس آئے، انہوں نے میرا ہاتھ پکڑا اور مجھے پاک زمین کی طرف نکال لے گئے۔ وہاں ایک آدمی بیٹھا تھا اور ایک آدمی اس کے سر پر کھڑا تھا جس کے ہاتھ میں لوہے کا آنکڑا تھا۔ وہ اسے اس کی باچھ میں ڈالتا اور اسے چیرتا یہاں تک کہ اسے اس کی گدی سے نکال لیتا؛ پھر اسے نکال کر اس کی دوسری باچھ میں ڈالتا، اور یہ باچھ جڑ جاتی؛ وہ اس کے ساتھ یہی کرتا رہتا۔ میں نے کہا: یہ کیا ہے؟ دونوں نے کہا: چلیے۔ میں ان کے ساتھ چلا تو ایک آدمی اپنی پیٹھ کے بل لیٹا ہوا تھا اور ایک آدمی کھڑا تھا جس کے ہاتھ میں پتھر یا چٹان تھی، وہ اس سے اس کا سر کچلتا تو پتھر لڑھک جاتا۔ جب وہ اسے لینے جاتا تو اس کا سر پہلے جیسا ہو جاتا، پھر وہ اس کے ساتھ ویسا ہی کرتا۔ میں نے کہا: یہ کیا ہے؟ دونوں نے کہا: چلیے۔ میں ان کے ساتھ چلا تو تنور کی طرز پر بنا ہوا ایک گھر تھا، اس کا اوپر کا حصہ تنگ اور نیچے کا کشادہ تھا، اس کے نیچے آگ جلائی جا رہی تھی؛ اس میں ننگے مرد اور عورتیں تھیں۔ جب آگ بھڑکائی جاتی تو وہ اوپر اٹھتے یہاں تک کہ نکلنے کے قریب ہو جاتے، اور جب وہ دھیمی پڑتی تو اس میں لوٹ جاتے۔ میں نے کہا: یہ کیا ہے؟ دونوں نے کہا: چلیے۔ میں چلا تو خون کی ایک نہر تھی جس میں ایک آدمی تھا، اور نہر کے کنارے ایک آدمی تھا جس کے سامنے پتھر تھے۔ جو آدمی نہر میں تھا وہ آگے آتا، پھر جب نکلنے کے لیے قریب ہوتا تو وہ اس کے منہ میں ایک پتھر مارتا اور وہ اپنی جگہ لوٹ جاتا؛ وہ اس کے ساتھ یہی کرتا رہتا۔ میں نے کہا: یہ کیا ہے؟ دونوں نے کہا: چلیے۔ میں چلا تو ایک سرسبز باغ تھا، اس میں ایک بڑا درخت تھا، اس کی جڑ میں ایک بزرگ تھے جن کے گرد بچے تھے، اور ان کے قریب ایک آدمی تھا جس کے سامنے آگ تھی، وہ اسے کریدتا اور بھڑکاتا تھا۔ وہ دونوں مجھے لے کر ایک درخت میں چڑھے اور مجھے ایک گھر میں داخل کیا؛ میں نے اس سے اچھا گھر کبھی نہیں دیکھا۔ اس میں بوڑھے اور جوان مرد تھے، اور اس میں عورتیں اور بچے تھے۔ پھر انہوں نے مجھے اس سے نکالا اور مجھے لے کر درخت میں چڑھے اور مجھے ایک گھر میں داخل کیا جو زیادہ اچھا اور زیادہ افضل تھا؛ اس میں بوڑھے اور جوان تھے۔ میں نے ان دونوں سے کہا: تم نے آج رات مجھے خوب گھمایا؛ اب جو میں نے دیکھا اس کے بارے میں مجھے بتاؤ۔ دونوں نے کہا: ہاں۔ پہلا آدمی جسے آپ نے دیکھا وہ بہت جھوٹا آدمی ہے، وہ جھوٹ بولتا ہے تو وہ اس سے لے کر دنیا کے کناروں تک پہنچایا جاتا ہے۔ جو آپ نے دیکھا وہ قیامت کے دن تک اس کے ساتھ کیا جائے گا، پھر اللہ تعالیٰ اس کے ساتھ جو چاہے گا کرے گا۔ وہ آدمی جسے آپ نے پیٹھ کے بل لیٹے دیکھا وہ آدمی ہے جسے اللہ نے قرآن دیا، تو وہ رات کو اس سے (غافل ہو کر) سویا رہا اور دن کو اس میں جو ہے اس پر عمل نہ کیا؛ جو آپ نے دیکھا وہ قیامت کے دن تک اس کے ساتھ کیا جائے گا۔ جو آپ نے تنور میں دیکھا وہ زانی ہیں۔ جسے آپ نے نہر میں دیکھا وہ سود کھانے والا ہے۔ وہ بزرگ جنہیں آپ نے درخت کی جڑ میں دیکھا وہ ابراہیم علیہ السلام ہیں، اور جو بچے آپ نے دیکھے وہ لوگوں کی اولاد ہیں۔ وہ آدمی جسے آپ نے آگ بھڑکاتے دیکھا وہ مالک، آگ کا داروغہ ہے، اور وہ آگ (جہنم) ہے۔ جس گھر میں آپ پہلے داخل ہوئے وہ عام مومنوں کا گھر ہے، اور دوسرا گھر شہیدوں کا گھر ہے۔ میں جبریل ہوں، اور یہ میکائیل ہیں، علیہما السلام۔ پھر دونوں نے مجھ سے کہا: اپنا سر اٹھائیے۔ میں نے اٹھایا تو بادل جیسی کوئی چیز تھی۔ دونوں نے مجھ سے کہا: وہ آپ کا گھر ہے۔ میں نے ان دونوں سے کہا: مجھے چھوڑو کہ میں اپنے گھر میں داخل ہو جاؤں۔ دونوں نے کہا: آپ کی کچھ عمر باقی ہے جو آپ نے پوری نہیں کی؛ اگر آپ اسے پوری کر لیتے تو اپنے گھر میں داخل ہو جاتے۔” سمرہ ~h سے روایت ہے۔
+N: It is a dream of the Prophet ﷺ, as the explanation at its end shows.
+#6521
+E: “I saw the angels washing Hamzah ibn Abd al-Muttalib and Hanzalah ibn al-Rahib.” From Ibn Abbas ~t.
+U: “میں نے فرشتوں کو حمزہ بن عبدالمطلب اور حنظلہ بن راہب کو غسل دیتے دیکھا۔” ابن عباس ~t سے روایت ہے۔
+#6522
+E: “I saw Jibril, peace be upon him; he had six hundred wings.” From Ibn Masud ~h.
+U: “میں نے جبریل علیہ السلام کو دیکھا؛ ان کے چھ سو پر تھے۔” ابن مسعود ~h سے روایت ہے۔
+#6523
+E: “I saw Jafar ibn Abi Talib as an angel, flying in Paradise with the angels with two wings.” From Abu Hurairah ~h.
+U: “میں نے جعفر بن ابی طالب کو ایک فرشتے (کی صورت) میں دیکھا، وہ جنت میں فرشتوں کے ساتھ دو پروں سے اڑ رہے تھے۔” ابوہریرہ ~h سے روایت ہے۔
+#6524
+E: “I saw Khadijah by one of the rivers of Paradise, in a house of hollow pearl (qasab), with no idle talk in it and no weariness.” From Jabir ~h.
+U: “میں نے خدیجہ کو جنت کی نہروں میں سے ایک نہر پر کھوکھلے موتی (قصب) کے گھر میں دیکھا، جس میں نہ کوئی بے ہودہ بات ہے اور نہ تھکن۔” جابر ~h سے روایت ہے۔
+N: Qasab is literally “reeds”; it is used for long hollow pearls.
+#6525
+E: “I saw my Lord, Mighty and Majestic.” From Ibn Abbas ~t.
+U: “میں نے اپنے رب عز و جل کو دیکھا۔” ابن عباس ~t سے روایت ہے۔
+N: The text does not say when or how. See the grading; ask a scholar about its meaning.
+#6526
+E: “I saw a young man and a young woman, and I did not feel them safe from Shaytan.” From Ali ~h.
+U: “میں نے ایک جوان مرد اور ایک جوان عورت کو دیکھا تو مجھے ان پر شیطان سے اطمینان نہ ہوا۔” علی ~h سے روایت ہے۔
+#6527
+E: “I saw the devils of mankind and the jinn flee from Umar.” From Aishah ~e.
+U: “میں نے انسانوں اور جنوں کے شیطانوں کو دیکھا کہ وہ عمر سے بھاگ گئے۔” عائشہ ~e سے روایت ہے۔
+#6528
+E: “I saw Amr ibn Amir al-Khuzai dragging his intestines in the Fire. He was the first who set the saibah animals loose and slit the ears of the bahirah.” From Abu Hurairah ~h.
+U: “میں نے عمرو بن عامر خزاعی کو دیکھا کہ وہ آگ میں اپنی انتڑیاں گھسیٹ رہا تھا۔ وہ پہلا شخص تھا جس نے سائبہ جانور چھوڑے اور بحیرہ کے کان چیرے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Saibah and bahirah were animals set apart by custom in the time of ignorance; the Quran rejects it (al-Maidah 5:103).
+#6529
+E: “I saw Amr ibn Luhayy ibn Qamah ibn Khindif, the brother of Banu Kab, dragging his intestines in the Fire.” From Abu Hurairah ~h.
+U: “میں نے بنو کعب کے بھائی عمرو بن لحی بن قمعہ بن خندف کو دیکھا کہ وہ آگ میں اپنی انتڑیاں گھسیٹ رہا تھا۔” ابوہریرہ ~h سے روایت ہے۔
+#6530
+E: “I saw Isa, Musa and Ibrahim, peace be upon them. As for Isa, he was reddish, curly-haired, broad in the chest. As for Musa, he was brown, big-bodied, straight-haired, as if he were one of the men of al-Zutt. And as for Ibrahim, look at your companion,” meaning himself ﷺ. From Ibn Abbas ~t.
+U: “میں نے عیسیٰ، موسیٰ اور ابراہیم علیہم السلام کو دیکھا۔ عیسیٰ سرخ رنگ، گھنگھریالے بالوں والے، چوڑے سینے والے تھے۔ موسیٰ گندمی رنگ، بھاری جسم والے، سیدھے بالوں والے تھے، گویا وہ زط کے مردوں میں سے ہوں۔ اور ابراہیم، تو اپنے ساتھی کو دیکھ لو”، یعنی خود آپ ﷺ۔ ابن عباس ~t سے روایت ہے۔
+N: Al-Zutt is the name of a people. Compare 6538, where Musa is curly-haired and Isa straight-haired.
+#6531
+E: “I saw in sleep that I was emigrating from Makkah to a land in which there were date palms. My thought went to its being al-Yamamah or Hajar, but it was al-Madinah, Yathrib. And I saw in this dream of mine that I shook a sword and its front part broke off, and that was what befell the believers on the day of Uhud. Then I shook it once more and it became again as good as it had been, and that was the victory that Allah brought and the coming together of the believers. And I saw cows in it, and Allah is better (khair); and they were the group of the believers on the day of Uhud. And the good (khair) was the good that Allah brought afterwards, and the reward of truthfulness that Allah gave us after the day of Badr.” From Abu Musa ~h.
+U: “میں نے نیند میں دیکھا کہ میں مکہ سے ایسی زمین کی طرف ہجرت کر رہا ہوں جس میں کھجور کے درخت ہیں۔ میرا خیال اس طرف گیا کہ وہ یمامہ یا ہجر ہے، مگر وہ مدینہ، یثرب نکلا۔ اور میں نے اپنے اس خواب میں دیکھا کہ میں نے ایک تلوار ہلائی تو اس کا اگلا حصہ ٹوٹ گیا، اور یہ وہ (مصیبت) تھی جو احد کے دن مومنوں کو پہنچی۔ پھر میں نے اسے دوبارہ ہلایا تو وہ پہلے جیسی بہترین ہو گئی، اور یہ وہ فتح تھی جو اللہ لایا اور مومنوں کا اکٹھا ہونا تھا۔ اور میں نے اس میں گائیں دیکھیں، اور اللہ خیر ہے؛ تو وہ احد کے دن مومنوں کی جماعت تھی۔ اور خیر وہ خیر تھی جو اللہ بعد میں لایا، اور سچائی کا وہ ثواب جو اللہ نے ہمیں بدر کے دن کے بعد دیا۔” ابو موسیٰ ~h سے روایت ہے۔
+N: The word for “date palms” is printed with one dot too many (thakhl for nakhl). “Allah is better” stands in the text as it is; the words after it explain it.
+#6532
+E: “I saw people of those who ride on the back of this sea, like kings on thrones.” From Umm Haram ~e.
+U: “میں نے ان لوگوں میں سے کچھ کو دیکھا جو اس سمندر کی پیٹھ پر سوار ہوں گے، جیسے تختوں پر بادشاہ۔” ام حرام ~e سے روایت ہے۔
+#6533
+E: “I saw as if a black woman with wild hair came out of al-Madinah until she stopped at Mahyaah. I explained it that the plague of al-Madinah was moved to it.” From Ibn Umar ~t.
+U: “میں نے دیکھا گویا بکھرے بالوں والی ایک کالی عورت مدینہ سے نکلی یہاں تک کہ مہیعہ میں جا اتری۔ میں نے اس کی تعبیر یہ کی کہ مدینہ کی وبا وہاں منتقل کر دی گئی۔” ابن عمر ~t سے روایت ہے۔
+N: It is a dream; the woman stands for an illness, and it is no judgement on any person or colour. Mahyaah is the name of a place.
+#6534
+E: “I saw last night as if I were in the home of Uqbah ibn Rafi, and I was brought dates of the dates of Ibn Tab. I explained it that ours is the high standing in this world and the (good) outcome in the Hereafter, and that our religion has become good.” From Anas ~h. “I saw as if I were in a strong coat of mail, and I saw cows being slaughtered. I explained it that the strong coat of mail is al-Madinah, and that the cows are a group (of people), and Allah is better.” From Jabir ~h. “I saw a date cluster in Paradise for Abu Jahl; and when Ikrimah accepted Islam I said, ‘This is it.’” From Umm Salamah ~e.
+U: “میں نے آج رات دیکھا گویا میں عقبہ بن رافع کے گھر میں ہوں، اور میرے پاس ابن طاب کی کھجوروں میں سے کھجوریں لائی گئیں۔ میں نے تعبیر کی کہ دنیا میں بلندی اور آخرت میں (اچھا) انجام ہمارے لیے ہے، اور یہ کہ ہمارا دین عمدہ ہو گیا۔” انس ~h سے روایت ہے۔ “میں نے دیکھا گویا میں ایک مضبوط زرہ میں ہوں، اور میں نے گائیں ذبح ہوتی دیکھیں۔ میں نے تعبیر کی کہ مضبوط زرہ مدینہ ہے، اور گائیں ایک جماعت ہیں، اور اللہ خیر ہے۔” جابر ~h سے روایت ہے۔ “میں نے جنت میں ابوجہل کے لیے کھجور کا ایک خوشہ دیکھا؛ پھر جب عکرمہ اسلام لائے تو میں نے کہا: وہ یہ ہے۔” ام سلمہ ~e سے روایت ہے۔
+N: The second and the third saying are hadith of their own, printed inside the source line of the first; the third is number 6536. The meanings in the first are drawn from the names: Rafi is “one who raises”, Uqbah is like “outcome”, and Tab is “became good”. Ikrimah is the son of Abu Jahl.
+#6537
+E: “On the night I was taken on the night journey I saw written on the door of Paradise: ‘Charity is (rewarded) with ten times its like, and a loan with eighteen.’ I said, ‘O Jibril, why is a loan better than charity?’ He, peace be upon him, said, ‘Because one who begs asks while he has (something), but one who borrows borrows only out of need.’” From Anas ~h.
+U: “جس رات مجھے سیر کرائی گئی میں نے جنت کے دروازے پر لکھا دیکھا: صدقہ اپنے جیسے دس کے برابر ہے اور قرض اٹھارہ کے برابر۔ میں نے کہا: اے جبریل! قرض صدقے سے افضل کیوں ہے؟ جبریل علیہ السلام نے کہا: کیونکہ مانگنے والا مانگتا ہے حالانکہ اس کے پاس (کچھ) ہوتا ہے، اور قرض لینے والا صرف ضرورت سے قرض لیتا ہے۔” انس ~h سے روایت ہے۔
+#6538
+E: “On the night I was taken on the night journey I saw Musa, peace be upon him, a brown man, tall, curly-haired, as if he were one of the men of Shanuah. And I saw Isa, peace be upon him, a man of middle build, (inclining) to red and white, with straight hair on his head. And I saw Malik, the keeper of the Fire, and al-Dajjal.” From Ibn Abbas ~t.
+U: “جس رات مجھے سیر کرائی گئی میں نے موسیٰ علیہ السلام کو دیکھا، گندمی رنگ کے لمبے آدمی، گھنگھریالے بالوں والے، گویا وہ شنوءہ کے مردوں میں سے ہوں۔ اور میں نے عیسیٰ علیہ السلام کو دیکھا، درمیانے قد کے آدمی، سرخی اور سفیدی کی طرف (مائل)، سر کے بال سیدھے۔ اور میں نے آگ کے داروغہ مالک کو اور دجال کو دیکھا۔” ابن عباس ~t سے روایت ہے۔
+N: Shanuah is the name of a tribe.
+#6539
+E: “I saw myself entering Paradise, and there I was with al-Rumaisa, the wife of Abu Talhah. And I heard a soft sound of steps ahead of me and said, ‘Who is this, O Jibril?’ He, peace be upon him, said, ‘This is Bilal.’ And I saw a white palace with a maiden in its courtyard, and I said, ‘Whose is this palace?’ They said, ‘Umar ibn al-Khattab’s.’ I wanted to enter it and look at it, but I remembered your jealousy.” From Jabir ~h.
+U: “میں نے اپنے آپ کو دیکھا کہ میں جنت میں داخل ہوا تو وہاں ابو طلحہ کی بیوی رمیصاء تھیں۔ اور میں نے اپنے آگے قدموں کی ہلکی آواز سنی تو کہا: اے جبریل! یہ کون ہے؟ جبریل علیہ السلام نے کہا: یہ بلال ہیں۔ اور میں نے ایک سفید محل دیکھا جس کے صحن میں ایک لڑکی تھی، تو میں نے کہا: یہ محل کس کا ہے؟ انہوں نے کہا: عمر بن خطاب کا۔ میں نے چاہا کہ اس میں داخل ہو کر اسے دیکھوں، پھر مجھے تمہاری غیرت یاد آ گئی۔” جابر ~h سے روایت ہے۔
+N: The last words are said to Umar ~h himself.
+#6540
+E: “Guarding the frontier (ribat) for a month is better than fasting for a lifetime. Whoever dies while guarding the frontier in the way of Allah is safe from the greatest terror; his provision is brought to him morning and evening from Paradise, and the reward of the one who guards the frontier flows on to him until Allah raises him up.” From Abu al-Darda ~h.
+U: “ایک مہینہ سرحد کا پہرا (رباط) زمانے بھر کے روزوں سے بہتر ہے۔ جو اللہ کی راہ میں سرحد کا پہرا دیتے ہوئے مرا وہ سب سے بڑی گھبراہٹ سے امن میں رہا؛ اس کا رزق صبح و شام جنت سے اس کے پاس لایا جاتا ہے، اور سرحد کے پہرے دار کا اجر اس کے لیے جاری رہتا ہے یہاں تک کہ اللہ اسے اٹھائے۔” ابو درداء ~h سے روایت ہے۔
+#6541
+E: “Guarding the frontier for a day is better than fasting a month and standing (its nights) in prayer.” From Ibn Amr ~t.
+U: “ایک دن سرحد کا پہرا ایک مہینے کے روزوں اور اس کے قیام سے بہتر ہے۔” ابن عمرو ~t سے روایت ہے۔
+#6542
+E: “Guarding the frontier for a day in the way of Allah is better than fasting a month and standing (its nights) in prayer. Whoever dies in it is guarded from the trial of the grave, and his deeds grow for him until the Day of Resurrection.” From Salman ~h.
+U: “اللہ کی راہ میں ایک دن سرحد کا پہرا ایک مہینے کے روزوں اور اس کے قیام سے افضل ہے۔ جو اس میں مرا وہ قبر کے فتنے سے بچا لیا گیا، اور اس کا عمل قیامت کے دن تک اس کے لیے بڑھتا رہتا ہے۔” سلمان ~h سے روایت ہے۔
+#6543
+E: “Guarding the frontier for a day in the way of Allah is better than this world and what is on it. The place of the whip of one of you in Paradise is better than this world and what is on it. And an evening’s going out that a servant makes in the way of Allah, or a morning’s going out, is better than this world and what is on it.” From Sahl ibn Sad ~h.
+U: “اللہ کی راہ میں ایک دن سرحد کا پہرا دنیا اور جو کچھ اس پر ہے اس سے بہتر ہے۔ جنت میں تم میں سے کسی کے کوڑے کی جگہ دنیا اور جو کچھ اس پر ہے اس سے بہتر ہے۔ اور شام کا نکلنا جو بندہ اللہ کی راہ میں نکلے، یا صبح کا نکلنا، دنیا اور جو کچھ اس پر ہے اس سے بہتر ہے۔” سہل بن سعد ~h سے روایت ہے۔
+#6544
+E: “Guarding the frontier for a day in the way of Allah is better than a thousand days in other stations than it.” From Uthman ~h.
+U: “اللہ کی راہ میں ایک دن سرحد کا پہرا اس کے سوا دوسری جگہوں کے ہزار دنوں سے بہتر ہے۔” عثمان ~h سے روایت ہے۔
+#6545
+E: “Guarding the frontier for a day in the way of Allah equals the worship of a month or a year, its fasting and its standing in prayer. Whoever dies while guarding the frontier in the way of Allah, Allah gives him refuge from the punishment of the grave and makes the reward of his guarding flow to him as long as this world stands.” From Ubadah ibn al-Samit ~h.
+U: “اللہ کی راہ میں ایک دن سرحد کا پہرا ایک مہینے یا ایک سال کی عبادت، اس کے روزوں اور اس کے قیام کے برابر ہے۔ جو اللہ کی راہ میں سرحد کا پہرا دیتے ہوئے مرا اللہ نے اسے قبر کے عذاب سے پناہ دی اور اس کے پہرے کا اجر اس کے لیے جاری کر دیا جب تک دنیا قائم ہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+#6546
+E: “Guarding the frontier for a day and a night is better than fasting a month and standing (its nights) in prayer. If he dies while guarding the frontier, the deeds that he used to do flow on for him, his provision is made to flow to him, and he is safe from the one who tries (people in the grave).” From Salman ~h.
+U: “ایک دن اور ایک رات سرحد کا پہرا ایک مہینے کے روزوں اور اس کے قیام سے بہتر ہے۔ اور اگر وہ پہرا دیتے ہوئے مر جائے تو اس کا وہ عمل جو وہ کیا کرتا تھا اس کے لیے جاری رہتا ہے، اس کا رزق اس کے لیے جاری کر دیا جاتا ہے، اور وہ (قبر میں) آزمائش میں ڈالنے والے سے امن میں رہتا ہے۔” سلمان ~h سے روایت ہے۔
+#6547
+E: “Many a one with uncombed hair, covered with dust, in two worn garments, from whom the eyes of people turn away: if he swore by Allah, He would fulfil it for him.” From Abu Hurairah ~h.
+U: “بہت سے بکھرے بالوں والے، غبار آلود، دو پرانے کپڑوں والے، جن سے لوگوں کی نگاہیں ہٹ جاتی ہیں، (ایسے ہیں کہ) اگر وہ اللہ پر قسم کھا لیں تو وہ اسے ضرور پورا کر دے۔” ابوہریرہ ~h سے روایت ہے۔
+#6548
+E: “Many a one with uncombed hair, pushed away from the doors: if he swore by Allah, He would fulfil it for him.” From Abu Hurairah ~h.
+U: “بہت سے بکھرے بالوں والے، دروازوں سے دھکیلے ہوئے، (ایسے ہیں کہ) اگر وہ اللہ پر قسم کھا لیں تو وہ اسے ضرور پورا کر دے۔” ابوہریرہ ~h سے روایت ہے۔
+#6549
+E: “My Lord, help me and do not help against me; give me victory and do not give victory over me; plan for me and do not plan against me; guide me and make my guidance easy for me; and give me victory over the one who wrongs me. O Allah, make me thankful to You, one who remembers You, one who fears You, obedient to You, humble before You, sighing and turning back to You. My Lord, accept my repentance, wash away my sin, answer my supplication, make my argument firm, guide my heart, make my tongue say what is right, and draw out the rancour of my heart.” From Ibn Abbas ~t.
+U: “اے میرے رب! میری مدد کر اور میرے خلاف مدد نہ کر؛ مجھے فتح دے اور مجھ پر (کسی کو) فتح نہ دے؛ میرے لیے تدبیر کر اور میرے خلاف تدبیر نہ کر؛ مجھے ہدایت دے اور میری ہدایت میرے لیے آسان کر دے؛ اور جو مجھ پر زیادتی کرے اس پر مجھے فتح دے۔ اے اللہ! مجھے اپنا شکر گزار، اپنا ذکر کرنے والا، اپنے سے ڈرنے والا، اپنا فرمانبردار، اپنے سامنے عاجزی کرنے والا، اپنی طرف آہیں بھرنے والا اور رجوع کرنے والا بنا دے۔ اے میرے رب! میری توبہ قبول کر، میرا گناہ دھو دے، میری دعا قبول کر، میری حجت مضبوط کر، میرے دل کو ہدایت دے، میری زبان کو درست رکھ، اور میرے دل کا کینہ نکال دے۔” ابن عباس ~t سے روایت ہے۔
+#6550
+E: “My Lord, forgive me and accept my repentance; You are the One Who accepts repentance, the Most Merciful.” From Ibn Umar ~t.
+U: “اے میرے رب! مجھے بخش دے اور میری توبہ قبول کر؛ بے شک تو ہی توبہ قبول کرنے والا، نہایت رحم والا ہے۔” ابن عمر ~t سے روایت ہے۔
+#6551
+E: “My Lord, forgive me and accept my repentance; You are the One Who accepts repentance, the Most Forgiving.” From Ibn Umar ~t.
+U: “اے میرے رب! مجھے بخش دے اور میری توبہ قبول کر؛ بے شک تو ہی توبہ قبول کرنے والا، بہت بخشنے والا ہے۔” ابن عمر ~t سے روایت ہے۔
+#6552
+E: “My Lord, forgive and have mercy, and guide me to the straightest way.” From Umm Salamah ~e.
+U: “اے میرے رب! بخش دے اور رحم فرما، اور مجھے سب سے سیدھے راستے کی ہدایت دے۔” ام سلمہ ~e سے روایت ہے۔
+#6553
+E: “Many a bearer of understanding does not understand. Whoever is not benefited by his knowledge is harmed by his ignorance. Recite the Quran as long as it forbids you (wrong); for if it does not forbid you, you are not reciting it.” From Ibn Amr ~t.
+U: “(دین کی) سمجھ کی بات اٹھانے والے بہت سے ایسے ہیں جو خود سمجھ نہیں رکھتے۔ جسے اس کا علم نفع نہ دے اسے اس کی جہالت نقصان دیتی ہے۔ قرآن پڑھو جب تک وہ تمہیں (برائی سے) روکے؛ پس اگر وہ تمہیں نہ روکے تو تم اسے پڑھ نہیں رہے۔” ابن عمرو ~t سے روایت ہے۔
+N: The last words are a warning to act on it; they are no reason to stop reciting.
+#6554
+E: “Many a one in two worn garments, to whom no one pays attention: if he swore by Allah, He would fulfil it for him.” From Ibn Masud ~h.
+U: “بہت سے دو پرانے کپڑوں والے، جن کی کوئی پروا نہیں کی جاتی، (ایسے ہیں کہ) اگر وہ اللہ پر قسم کھا لیں تو وہ اسے ضرور پورا کر دے۔” ابن مسعود ~h سے روایت ہے۔
+#6555
+E: “Many a one who fasts has nothing from his fasting but hunger, and many a one who stands (in prayer) by night has nothing from his standing but sleeplessness.” From Abu Hurairah ~h.
+U: “بہت سے روزے دار ایسے ہیں جن کے لیے ان کے روزے میں سے بھوک کے سوا کچھ نہیں، اور بہت سے (رات کو) قیام کرنے والے ایسے ہیں جن کے لیے ان کے قیام میں سے جاگنے کے سوا کچھ نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#6556
+E: “Many a one who eats and is thankful has a greater reward than one who fasts and is patient.” From Abu Hurairah ~h.
+U: “بہت سے کھا کر شکر کرنے والے روزہ رکھ کر صبر کرنے والے سے زیادہ اجر والے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#6557
+E: “Many a worshipper is ignorant, and many a scholar is wicked. So beware of the ignorant among the worshippers and the wicked among the scholars.” From Abu Umamah ~h.
+U: “بہت سے عبادت گزار جاہل ہیں، اور بہت سے عالم بدکار ہیں۔ پس عبادت گزاروں میں سے جاہلوں اور عالموں میں سے بدکاروں سے بچو۔” ابو امامہ ~h سے روایت ہے۔
+#6558
+E: “Many a low-hanging date cluster is there for Ibn al-Dahdahah in Paradise.” From Ibn Masud ~h.
+U: “جنت میں ابن دحداحہ کے لیے کھجور کے کتنے ہی جھکے ہوئے خوشے ہیں۔” ابن مسعود ~h سے روایت ہے۔
+#6559
+E: “Many a one who stands (in prayer) by night has sleeplessness as his share of his standing, and many a one who fasts has hunger and thirst as his share of his fasting.” From Ibn Umar ~t and from Abu Hurairah ~h.
+U: “بہت سے (رات کو) قیام کرنے والوں کا ان کے قیام میں سے حصہ جاگنا ہے، اور بہت سے روزے داروں کا ان کے روزے میں سے حصہ بھوک اور پیاس ہے۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
+#6560
+E: “Many a teacher of the letters of Abu Jad who studies the stars has no share with Allah on the Day of Resurrection.” From Ibn Abbas ~t.
+U: “ابو جاد کے حروف سکھانے والے، ستاروں کا مطالعہ کرنے والے بہت سے ایسے ہیں جن کا قیامت کے دن اللہ کے پاس کوئی حصہ نہیں۔” ابن عباس ~t سے روایت ہے۔
+N: Abu Jad (abjad) is the alphabet by number values. It seems to be about fortune-telling by letters and stars, not about teaching to read or about astronomy.
+#6561
+E: “The springtime of my ummah is grapes and melon.” From Ibn Umar ~t.
+U: “میری امت کی بہار انگور اور خربوزہ ہے۔” ابن عمر ~t سے روایت ہے۔
+#6562
+E: “Rajab is the month of Allah, Shaban is my month, and Ramadan is the month of my ummah.” From al-Hasan, without naming a Companion (mursal).
+U: “رجب اللہ کا مہینہ ہے، شعبان میرا مہینہ ہے، اور رمضان میری امت کا مہینہ ہے۔” حسن سے مرسل روایت ہے۔
+N: See the grading; ask a scholar before giving Rajab special acts of worship.

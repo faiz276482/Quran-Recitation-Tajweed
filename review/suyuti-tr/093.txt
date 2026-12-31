@@ -1,0 +1,501 @@
+#12800
+E: He ﷺ forbade that a leather strap be cut between two fingers. From Samurah ~h.
+U: آپ ﷺ نے منع فرمایا کہ چمڑے کا تسمہ دو انگلیوں کے درمیان (رکھ کر) کاٹا جائے۔ سمرہ ~h سے روایت ہے۔
+N: The knife could wound the hand.
+#12801
+E: He ﷺ forbade that the hajj and the umrah be joined together. From Muawiyah ~h.
+U: آپ ﷺ نے منع فرمایا کہ حج اور عمرے کو ملایا جائے۔ معاویہ ~h سے روایت ہے۔
+N: See the grading; compare 13031, which says that the umrah has entered into the hajj. Ask a scholar before acting on it.
+#12802
+E: He ﷺ forbade that a man sit between the shade and the sun. From Abu Hurairah ~h and from Buraidah ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی سائے اور دھوپ کے درمیان بیٹھے۔ ابوہریرہ ~h سے اور بریدہ ~h سے روایت ہے۔
+#12803
+E: He ﷺ forbade that anyone sit on a grave, and that it be plastered or built upon. From Jabir ~h.
+U: آپ ﷺ نے منع فرمایا کہ قبر پر بیٹھا جائے، اور یہ کہ اس پر چونا کیا جائے یا اس پر عمارت بنائی جائے۔ جابر ~h سے روایت ہے۔
+#12804
+E: He ﷺ forbade that the imam stand on top of something with the people behind him. From Hudhaifah ~h.
+U: آپ ﷺ نے منع فرمایا کہ امام کسی چیز کے اوپر کھڑا ہو اور لوگ اس کے پیچھے ہوں۔ حذیفہ ~h سے روایت ہے۔
+N: That is, that the imam stands higher than those who pray behind him.
+#12805
+E: He ﷺ forbade that anything be written on a grave. From Jabir ~h.
+U: آپ ﷺ نے منع فرمایا کہ قبر پر کوئی چیز لکھی جائے۔ جابر ~h سے روایت ہے۔
+#12806
+E: He ﷺ forbade that the imam be the muezzin. From Jabir ~h.
+U: آپ ﷺ نے منع فرمایا کہ امام مؤذن ہو۔ جابر ~h سے روایت ہے۔
+N: See the grading.
+#12807
+E: He ﷺ forbade that a man touch his private part with his right hand, that he walk in one sandal, that he wrap himself up closed in (one) garment (ishtimal al-samma), and that he sit with his knees drawn up in a garment with nothing of it over his private part. From Jabir ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی اپنی شرم گاہ کو اپنے دائیں ہاتھ سے چھوئے، ایک جوتے میں چلے، (ایک) کپڑے میں اپنے آپ کو پوری طرح بند لپیٹ لے (اشتمال صماء)، اور ایک کپڑے میں گھٹنے کھڑے کر کے اس طرح بیٹھے کہ اس کی شرم گاہ پر اس میں سے کچھ نہ ہو۔ جابر ~h سے روایت ہے۔
+#12808
+E: He ﷺ forbade that a man wipe his hand on the garment of one whom he has not clothed. From Abu Bakrah ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی اپنا ہاتھ اس شخص کے کپڑے سے پونچھے جسے اس نے (وہ کپڑا) نہیں پہنایا۔ ابو بکرہ ~h سے روایت ہے۔
+#12809
+E: He ﷺ forbade that a man walk between two camels, leading them. From Anas ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی دو اونٹوں کے درمیان انہیں کھینچتا ہوا چلے۔ انس ~h سے روایت ہے۔
+#12810
+E: He ﷺ forbade that a man walk between two women. From Ibn Umar ~t.
+U: آپ ﷺ نے منع فرمایا کہ آدمی دو عورتوں کے درمیان چلے۔ ابن عمر ~t سے روایت ہے۔
+#12811
+E: He ﷺ forbade that a man walk in one sandal, or one leather sock. From Abu Said ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی ایک جوتے میں، یا ایک موزے میں چلے۔ ابو سعید ~h سے روایت ہے۔
+#12812
+E: He ﷺ forbade that the surplus water of a well be withheld. From Aishah ~e.
+U: آپ ﷺ نے منع فرمایا کہ کنویں کا بچا ہوا پانی روکا جائے۔ عائشہ ~e سے روایت ہے۔
+#12813
+E: He ﷺ forbade that a man sleep on a roof that has no barrier around it. From Jabir ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی ایسی چھت پر سوئے جس کے گرد کوئی آڑ نہ ہو۔ جابر ~h سے روایت ہے۔
+#12814
+E: He ﷺ forbade that a man put on his sandals while standing. From Anas ~h.
+U: آپ ﷺ نے منع فرمایا کہ آدمی کھڑے کھڑے جوتے پہنے۔ انس ~h سے روایت ہے۔
+#12815
+E: He ﷺ forbade that anyone blow into a drink, and that anyone drink from the broken edge of a cup or from its handle. From Sahl ibn Sad ~h.
+U: آپ ﷺ نے منع فرمایا کہ مشروب میں پھونکا جائے، اور یہ کہ پیالے کی ٹوٹی ہوئی جگہ سے یا اس کے دستے سے پیا جائے۔ سہل بن سعد ~h سے روایت ہے۔
+#12816
+E: He ﷺ forbade that anyone blow into food, drink and dates. From Ibn Abbas ~t.
+U: آپ ﷺ نے منع فرمایا کہ کھانے، مشروب اور کھجور میں پھونکا جائے۔ ابن عباس ~t سے روایت ہے۔
+#12817
+E: He ﷺ forbade accepting (an invitation to) the food of open sinners. From Imran ~h.
+U: آپ ﷺ نے فاسقوں کے کھانے (کی دعوت) قبول کرنے سے منع فرمایا۔ عمران ~h سے روایت ہے۔
+N: See the grading.
+#12818
+E: He ﷺ forbade folding back (the mouths of) the waterskins. From Abu Said ~h.
+U: آپ ﷺ نے مشکوں (کے منہ) موڑنے سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+N: The word is printed ikhtinas, “drawing back”; ikhtinath, one letter different, seems to be meant: to bend the mouth of the skin outward and drink from it.
+#12819
+E: He ﷺ forbade hiring a worker until his wage is made clear to him. From Abu Said ~h.
+U: آپ ﷺ نے مزدور کو اجرت پر رکھنے سے منع فرمایا یہاں تک کہ اس کی اجرت اس پر واضح کر دی جائے۔ ابو سعید ~h سے روایت ہے۔
+#12820
+E: He ﷺ forbade eating onions. From Abu al-Darda ~h.
+U: آپ ﷺ نے پیاز کھانے سے منع فرمایا۔ ابو درداء ~h سے روایت ہے۔
+N: See the grading; it seems to be about coming to the mosque with the smell of it. Ask a scholar before drawing a rule from it.
+#12821
+E: He ﷺ forbade eating onions, leeks and garlic. From Abu Said ~h.
+U: آپ ﷺ نے پیاز، گندنا اور لہسن کھانے سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+N: See the note at 12820.
+#12822
+E: He ﷺ forbade eating garlic. From Ibn Umar ~t.
+U: آپ ﷺ نے لہسن کھانے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+N: See the note at 12820.
+#12823
+E: He ﷺ forbade eating the animal that feeds on filth (jallalah), and its milk. From Ibn Umar ~t.
+U: آپ ﷺ نے گندگی کھانے والے جانور (جلالہ) کو کھانے اور اس کے دودھ سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12824
+E: He ﷺ forbade eating the vulture (rakhamah). From Ibn Abbas ~t.
+U: آپ ﷺ نے گدھ (رخمہ) کھانے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12825
+E: He ﷺ forbade eating the desert lizard (dabb). From Aishah ~e and from Abd al-Rahman ibn Shibl ~h.
+U: آپ ﷺ نے گوہ (ضب) کھانے سے منع فرمایا۔ عائشہ ~e سے اور عبدالرحمٰن بن شبل ~h سے روایت ہے۔
+N: See the grading; ask a scholar about the ruling.
+#12826
+E: He ﷺ forbade eating hot food until it is possible (to eat it). From Suhaib ~h.
+U: آپ ﷺ نے گرم کھانا کھانے سے منع فرمایا یہاں تک کہ (کھانا) ممکن ہو جائے۔ صہیب ~h سے روایت ہے۔
+#12827
+E: He ﷺ forbade eating the mujaththamah, which is the animal that is tied up and shot with arrows. From Abu al-Darda ~h.
+U: آپ ﷺ نے مجثمہ کھانے سے منع فرمایا، اور یہ وہ جانور ہے جسے باندھ کر تیروں سے مارا جائے۔ ابو درداء ~h سے روایت ہے۔
+#12828
+E: He ﷺ forbade eating the cat, and eating (what is gained by) its price. From Jabir ~h.
+U: آپ ﷺ نے بلی کھانے اور اس کی قیمت کھانے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12829
+E: He ﷺ forbade eating every beast of prey that has fangs. From Abu Thalabah ~h.
+U: آپ ﷺ نے ہر کچلی والے درندے کو کھانے سے منع فرمایا۔ ابو ثعلبہ ~h سے روایت ہے۔
+#12830
+E: He ﷺ forbade eating every beast of prey that has fangs, and eating (every) bird that has talons. From Ibn Abbas ~t.
+U: آپ ﷺ نے ہر کچلی والے درندے کو کھانے سے اور پنجے (سے شکار کرنے) والے پرندے کو کھانے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12831
+E: He ﷺ forbade eating the meat of domestic donkeys. From al-Bara ~h, from Jabir ~h, from Ali ~h, from Ibn Umar ~t and from Abu Thalabah ~h.
+U: آپ ﷺ نے پالتو گدھوں کا گوشت کھانے سے منع فرمایا۔ براء ~h سے، جابر ~h سے، علی ~h سے، ابن عمر ~t سے اور ابو ثعلبہ ~h سے روایت ہے۔
+#12832
+E: He ﷺ forbade eating the meat of horses, mules and donkeys, and of every beast of prey that has fangs. From Khalid ibn al-Walid ~h.
+U: آپ ﷺ نے گھوڑوں، خچروں اور گدھوں کا گوشت اور ہر کچلی والا درندہ کھانے سے منع فرمایا۔ خالد بن ولید ~h سے روایت ہے۔
+N: See the grading; ask a scholar about horse meat.
+#12833
+E: He ﷺ forbade putting the hand on the hip (ikhtisar) in the prayer. From Abu Hurairah ~h.
+U: آپ ﷺ نے نماز میں کوکھ پر ہاتھ رکھنے (اختصار) سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+N: The word can also mean shortening the prayer or the recitation in it.
+#12834
+E: He ﷺ forbade castration. From Ibn Umar ~t.
+U: آپ ﷺ نے خصی کرنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12835
+E: He ﷺ forbade questions that are meant to lead into error. From Muawiyah ~h.
+U: آپ ﷺ نے مغالطے میں ڈالنے والے سوالوں سے منع فرمایا۔ معاویہ ~h سے روایت ہے۔
+#12836
+E: He ﷺ forbade taking two (dates) together, unless a man asks permission of his brother. From Ibn Umar ~t.
+U: آپ ﷺ نے دو دو (کھجوریں) ملا کر کھانے سے منع فرمایا، سوائے اس کے کہ آدمی اپنے بھائی سے اجازت لے لے۔ ابن عمر ~t سے روایت ہے۔
+N: “Dates” is not in the Arabic; eating from a shared dish seems to be meant.
+#12837
+E: He ﷺ forbade sitting on the haunches (iqa) in the prayer. From Samurah ~h.
+U: آپ ﷺ نے نماز میں اقعاء (سرین پر، گھٹنے کھڑے کر کے بیٹھنے) سے منع فرمایا۔ سمرہ ~h سے روایت ہے۔
+#12838
+E: He ﷺ forbade sitting on the haunches (iqa) and sitting on the hip (tawarruk) in the prayer. From Anas ~h.
+U: آپ ﷺ نے نماز میں اقعاء (سرین پر، گھٹنے کھڑے کر کے بیٹھنے) اور تورک (کولہے پر بیٹھنے) سے منع فرمایا۔ انس ~h سے روایت ہے۔
+N: See the grading; ask a scholar before changing the way you sit in the prayer.
+#12839
+E: He ﷺ forbade eating and drinking from a vessel of gold and silver. From Anas ~h.
+U: آپ ﷺ نے سونے اور چاندی کے برتن میں کھانے اور پینے سے منع فرمایا۔ انس ~h سے روایت ہے۔
+#12840
+E: He ﷺ forbade cutting oneself off (from marriage) for worship (tabattul). From Sad ~h and from Samurah ~h.
+U: آپ ﷺ نے (عبادت کے لیے نکاح سے) کٹ جانے (تبتل) سے منع فرمایا۔ سعد ~h سے اور سمرہ ~h سے روایت ہے۔
+#12841
+E: He ﷺ forbade spreading oneself wide in wealth and family. From Ibn Masud ~h.
+U: آپ ﷺ نے مال اور گھر بار میں بہت پھیلاؤ سے منع فرمایا۔ ابن مسعود ~h سے روایت ہے۔
+#12842
+E: He ﷺ forbade setting animals to fight one another. From Ibn Abbas ~t.
+U: آپ ﷺ نے جانوروں کو آپس میں لڑانے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12843
+E: He ﷺ forbade wearing a gold ring. From Imran ibn Husain ~h.
+U: آپ ﷺ نے سونے کی انگوٹھی پہننے سے منع فرمایا۔ عمران بن حصین ~h سے روایت ہے۔
+N: Compare 424: gold is lawful for women and forbidden for men.
+#12844
+E: He ﷺ forbade combing (and oiling) the hair except every other day. From Abdullah ibn Mughaffal ~h.
+U: آپ ﷺ نے کنگھی کرنے سے منع فرمایا سوائے ناغہ کر کے۔ عبداللہ بن مغفل ~h سے روایت ہے۔
+#12845
+E: He ﷺ forbade burdening oneself for the guest. From Salman ~h.
+U: آپ ﷺ نے مہمان کے لیے تکلف کرنے سے منع فرمایا۔ سلمان ~h سے روایت ہے۔
+#12846
+E: He ﷺ forbade picking dates at night and harvesting at night. From al-Husain ~h.
+U: آپ ﷺ نے رات کو کھجوریں توڑنے اور رات کو فصل کاٹنے سے منع فرمایا۔ حسین ~h سے روایت ہے۔
+#12847
+E: He ﷺ forbade arguing about the Quran. From Abu Said ~h.
+U: آپ ﷺ نے قرآن کے بارے میں جھگڑنے سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+#12848
+E: He ﷺ forbade sitting at a table at which wine is drunk, and that a man eat lying face down on his belly. From Ibn Umar ~t.
+U: آپ ﷺ نے ایسے دسترخوان پر بیٹھنے سے منع فرمایا جس پر شراب پی جاتی ہو، اور اس سے کہ آدمی اپنے پیٹ کے بل لیٹ کر کھائے۔ ابن عمر ~t سے روایت ہے۔
+#12849
+E: He ﷺ forbade hair hanging down to the shoulders for the free woman, and tied-up hair for the slave woman. From Ibn Amr ~t.
+U: آپ ﷺ نے آزاد عورت کے لیے کندھوں تک لٹکے بالوں سے اور لونڈی کے لیے بالوں کے جوڑے سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+N: See the grading.
+#12850
+E: He ﷺ forbade that the animal that feeds on filth (jallalah) be ridden or that its milk be drunk. From Ibn Umar ~t.
+U: آپ ﷺ نے گندگی کھانے والے جانور (جلالہ) سے منع فرمایا کہ اس پر سواری کی جائے یا اس کا دودھ پیا جائے۔ ابن عمر ~t سے روایت ہے۔
+#12851
+E: He ﷺ forbade sitting with the knees drawn up and wrapped (hubwah) on Friday while the imam gives the sermon. From Muadh ibn Anas ~h.
+U: آپ ﷺ نے جمعہ کے دن جب امام خطبہ دے رہا ہو حبوہ (گھٹنے کھڑے کر کے کپڑا لپیٹ کر بیٹھنے) سے منع فرمایا۔ معاذ بن انس ~h سے روایت ہے۔
+#12852
+E: He ﷺ forbade hoarding in the town, going out to meet (the traders), bargaining before sunrise, and slaughtering the sheep kept (for milk or breeding). From Ali ~h.
+U: آپ ﷺ نے شہر میں ذخیرہ اندوزی سے، (تاجروں سے) آگے جا کر ملنے سے، سورج نکلنے سے پہلے بھاؤ تاؤ کرنے سے، اور (دودھ یا نسل کے لیے) پالی ہوئی بکریاں ذبح کرنے سے منع فرمایا۔ علی ~h سے روایت ہے۔
+N: Going out to meet the traders means buying from them before they reach the market and know the price.
+#12853
+E: He ﷺ forbade flicking pebbles. From Abdullah ibn Mughaffal ~h.
+U: آپ ﷺ نے (انگلیوں سے) کنکریاں پھینکنے سے منع فرمایا۔ عبداللہ بن مغفل ~h سے روایت ہے۔
+#12854
+E: He ﷺ forbade foul medicine. From Abu Hurairah ~h.
+U: آپ ﷺ نے خبیث دوا سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+N: “Foul” can mean unlawful, impure or harmful. This is not medical advice: do not stop a treatment because of it, but ask a doctor and a scholar.
+#12855
+E: He ﷺ forbade brocade, silk and thick silk (istabraq). From al-Bara ~h.
+U: آپ ﷺ نے دیباج، ریشم اور موٹے ریشم (استبرق) سے منع فرمایا۔ براء ~h سے روایت ہے۔
+N: Compare 424: silk is lawful for women and forbidden for men.
+#12856
+E: He ﷺ forbade that the neck of the slaughtered animal be broken before it dies. From Ibn Abbas ~t.
+U: آپ ﷺ نے ذبح کیے ہوئے جانور کے بارے میں منع فرمایا کہ مرنے سے پہلے اس کی گردن توڑی جائے۔ ابن عباس ~t سے روایت ہے۔
+#12857
+E: He ﷺ forbade spells (ruqyah), amulets and love charms (tiwalah). From Ibn Masud ~h.
+U: آپ ﷺ نے دم (رقیہ)، تعویذوں اور محبت کے ٹوٹکوں (تولہ) سے منع فرمایا۔ ابن مسعود ~h سے روایت ہے۔
+N: Ask a scholar which kind of ruqyah is meant; the text itself does not say.
+#12858
+E: He ﷺ forbade riding on the skins of leopards. From Muawiyah ~h.
+U: آپ ﷺ نے چیتوں کی کھالوں پر سواری کرنے سے منع فرمایا۔ معاویہ ~h سے روایت ہے۔
+#12859
+E: He ﷺ forbade falsehood (zur). From Muawiyah ~h.
+U: آپ ﷺ نے جھوٹ (زور) سے منع فرمایا۔ معاویہ ~h سے روایت ہے۔
+N: The word can also be about false hair.
+#12860
+E: He ﷺ forbade letting the garment hang down loose (sadl) in the prayer, and that a man cover his mouth. From Abu Hurairah ~h.
+U: آپ ﷺ نے نماز میں کپڑا لٹکائے رکھنے (سدل) سے منع فرمایا، اور اس سے کہ آدمی اپنا منہ ڈھانپے۔ ابوہریرہ ~h سے روایت ہے۔
+#12861
+E: He ﷺ forbade cleaning the teeth with a twig of basil and said, “It stirs up the vein of leprosy.” From Damrah ibn Habib, without naming a Companion (mursal).
+U: آپ ﷺ نے ریحان کی لکڑی سے مسواک کرنے سے منع فرمایا اور فرمایا: “یہ جذام کی رگ کو حرکت دیتی ہے۔” ضمرہ بن حبیب سے مرسل روایت ہے۔
+N: This is not medical advice. See the grading.
+#12862
+E: He ﷺ forbade bargaining before sunrise and slaughtering animals that give milk. From Ali ~h.
+U: آپ ﷺ نے سورج نکلنے سے پہلے بھاؤ تاؤ کرنے سے اور دودھ دینے والے جانور ذبح کرنے سے منع فرمایا۔ علی ~h سے روایت ہے۔
+#12863
+E: He ﷺ forbade buying and selling in the mosque, that a lost thing be cried out in it, and that poetry be recited in it; and he forbade sitting in circles before the prayer on Friday. From Ibn Amr ~t.
+U: آپ ﷺ نے مسجد میں خرید و فروخت سے منع فرمایا، اور اس سے کہ اس میں گم شدہ چیز کا اعلان کیا جائے، اور اس سے کہ اس میں شعر پڑھا جائے؛ اور جمعہ کے دن نماز سے پہلے حلقے بنانے سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+#12864
+E: He ﷺ forbade drinking from vessels of gold and silver, he forbade wearing gold and silk, he forbade that the skins of leopards be ridden upon, he forbade mutah, and he forbade raising buildings high. From Muawiyah ~h.
+U: آپ ﷺ نے سونے اور چاندی کے برتنوں میں پینے سے منع فرمایا، سونا اور ریشم پہننے سے منع فرمایا، چیتوں کی کھالوں پر سواری کرنے سے منع فرمایا، متعہ سے منع فرمایا، اور عمارتیں اونچی کرنے سے منع فرمایا۔ معاویہ ~h سے روایت ہے۔
+N: The word mutah is used for temporary marriage and also for joining the umrah with the hajj; the text does not say which is meant. For gold and silk compare 424.
+#12865
+E: He ﷺ forbade drinking standing and eating standing. From Anas ~h.
+U: آپ ﷺ نے کھڑے ہو کر پینے اور کھڑے ہو کر کھانے سے منع فرمایا۔ انس ~h سے روایت ہے۔
+#12866
+E: He ﷺ forbade drinking from the broken edge of a cup, and that anyone blow into a drink. From Abu Said ~h.
+U: آپ ﷺ نے پیالے کی ٹوٹی ہوئی جگہ سے پینے سے منع فرمایا، اور اس سے کہ مشروب میں پھونکا جائے۔ ابو سعید ~h سے روایت ہے۔
+#12867
+E: He ﷺ forbade drinking from the mouth of the waterskin. From Ibn Abbas ~t.
+U: آپ ﷺ نے مشک کے منہ سے پینے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12868
+E: He ﷺ forbade drinking from the mouth of the waterskin, riding the animal that feeds on filth (jallalah), and the mujaththamah. From Ibn Abbas ~t.
+U: آپ ﷺ نے مشک کے منہ سے پینے سے، گندگی کھانے والے جانور (جلالہ) پر سواری سے، اور مجثمہ سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+N: The mujaththamah is explained in 12827.
+#12869
+E: He ﷺ forbade exchange marriage (shighar). From Ibn Umar ~t.
+U: آپ ﷺ نے شغار (وٹے سٹے کے نکاح) سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+N: Shighar is that a man gives his daughter or sister in marriage in exchange for the other man’s, with no bridal gift between them.
+#12870
+E: He ﷺ forbade the two kinds of dress that draw attention: thin clothes and thick ones, soft ones and rough ones, long ones and short ones; but (let it be) what is right between these, and moderation. From Abu Hurairah ~h and Zaid ibn Thabit ~h.
+U: آپ ﷺ نے دو شہرتوں (شہرت والے لباسوں) سے منع فرمایا: کپڑوں کا پتلا ہونا اور موٹا ہونا، ان کا نرم ہونا اور کھردرا ہونا، ان کا لمبا ہونا اور چھوٹا ہونا؛ بلکہ اس کے درمیان درستی اور میانہ روی (ہو)۔ ابوہریرہ ~h اور زید بن ثابت ~h سے روایت ہے۔
+#12871
+E: He ﷺ forbade the exchange of money (sarf) two months before his death. From Abu Bakr ~h.
+U: آپ ﷺ نے اپنی وفات سے دو مہینے پہلے صرف (نقدی کے تبادلے) سے منع فرمایا۔ ابوبکر ~h سے روایت ہے۔
+N: The text does not say which kind of exchange. For gold against silver see 12923; ask a scholar.
+#12872
+E: He ﷺ forbade wrapping oneself up closed in a garment (al-samma), and sitting with the knees drawn up in one garment. From Jabir ~h.
+U: آپ ﷺ نے کپڑے میں پوری طرح بند لپٹ جانے (صماء) سے، اور ایک ہی کپڑے میں گھٹنے کھڑے کر کے بیٹھنے (احتباء) سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+N: 12807 gives the reason for the second: that nothing covers the private part.
+#12873
+E: He ﷺ forbade the image. From Jabir ~h.
+U: آپ ﷺ نے تصویر سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12874
+E: He ﷺ forbade prayer after the morning prayer until the sun rises, and after Asr until it sets. From Umar ~h.
+U: آپ ﷺ نے صبح (کی نماز) کے بعد نماز سے منع فرمایا یہاں تک کہ سورج نکل آئے، اور عصر کے بعد یہاں تک کہ وہ ڈوب جائے۔ عمر ~h سے روایت ہے۔
+#12875
+E: He ﷺ forbade prayer on the graves. From Anas ~h.
+U: آپ ﷺ نے قبروں پر نماز پڑھنے سے منع فرمایا۔ انس ~h سے روایت ہے۔
+#12876
+E: He ﷺ forbade prayer in the bathhouse, and giving the greeting of salam to one whose nakedness is uncovered. From Anas ~h.
+U: آپ ﷺ نے حمام میں نماز پڑھنے سے، اور جس کا ستر کھلا ہو اسے سلام کرنے سے منع فرمایا۔ انس ~h سے روایت ہے۔
+#12877
+E: He ﷺ forbade prayer in trousers. From Jabir ~h.
+U: آپ ﷺ نے شلوار میں نماز پڑھنے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+N: 12784 is fuller: trousers with no upper garment. See the grading.
+#12878
+E: He ﷺ forbade prayer at midday until the sun passes its highest point, except on Friday. From Abu Hurairah ~h.
+U: آپ ﷺ نے دوپہر کے وقت نماز سے منع فرمایا یہاں تک کہ سورج ڈھل جائے، سوائے جمعہ کے دن کے۔ ابوہریرہ ~h سے روایت ہے۔
+#12879
+E: He ﷺ forbade laughing at someone’s breaking wind. From Jabir ~h.
+U: آپ ﷺ نے ہوا خارج ہونے پر ہنسنے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12880
+E: He ﷺ forbade hot food until it cools. From Abd al-Wahid ibn Muawiyah ibn Khadij, without naming a Companion (mursal).
+U: آپ ﷺ نے گرم کھانے سے منع فرمایا یہاں تک کہ وہ ٹھنڈا ہو جائے۔ عبدالواحد بن معاویہ بن خدیج سے مرسل روایت ہے۔
+#12881
+E: He ﷺ forbade gulping (water) down in one breath and said, “That is the drinking of Shaytan.” From Ibn Shihab, without naming a Companion (mursal).
+U: آپ ﷺ نے ایک ہی سانس میں غٹ غٹ پینے سے منع فرمایا اور فرمایا: “یہ شیطان کا پینا ہے۔” ابن شہاب سے مرسل روایت ہے۔
+#12882
+E: He ﷺ forbade the umrah before the hajj. From a man.
+U: آپ ﷺ نے حج سے پہلے عمرے سے منع فرمایا۔ ایک آدمی سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#12883
+E: He ﷺ forbade singing and listening to singing, backbiting and listening to backbiting, and tale-bearing and listening to tale-bearing. From Ibn Umar ~t.
+U: آپ ﷺ نے گانے اور گانا سننے سے، غیبت اور غیبت سننے سے، اور چغلی اور چغلی سننے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12884
+E: He ﷺ forbade burning with a hot iron (as a treatment). From Sad al-Zafari and from Imran ~h.
+U: آپ ﷺ نے (علاج کے لیے) داغنے سے منع فرمایا۔ سعد ظفری سے اور عمران ~h سے روایت ہے۔
+N: This is not medical advice.
+#12885
+E: He ﷺ forbade mutah. From Jabir ~h and from Ali ~h.
+U: آپ ﷺ نے متعہ سے منع فرمایا۔ جابر ~h سے اور علی ~h سے روایت ہے۔
+N: Temporary marriage seems to be meant; the word is also used for joining the umrah with the hajj.
+#12886
+E: He ﷺ forbade mutilation. From Imran ~h, from Ibn Amr ~t and from al-Mughirah ~h.
+U: آپ ﷺ نے مثلہ (اعضا کاٹنے) سے منع فرمایا۔ عمران ~h سے، ابن عمرو ~t سے اور مغیرہ ~h سے روایت ہے۔
+N: The print has “from Ibn Amr from al-Mughirah” without “and”.
+#12887
+E: He ﷺ forbade selling (or paying with) what is in the womb of an animal (majr). From Ibn Amr ~t.
+U: آپ ﷺ نے مجر (جانور کے پیٹ کے بچے کی بیع) سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+#12888
+E: He ﷺ forbade the sales called muhaqalah, mukhasarah, mulamasah, munabadhah and muzabanah. From Anas ~h.
+U: آپ ﷺ نے محاقلہ، مخاصرہ، ملامسہ، منابذہ اور مزابنہ (نامی بیعوں) سے منع فرمایا۔ انس ~h سے روایت ہے۔
+N: Muhaqalah: standing grain sold for grain. Mulamasah: a sale made binding by touching the goods. Munabadhah: one made binding by throwing them. Muzabanah: fruit on the tree sold for dried fruit. The second word is printed mukhasarah; mukhadarah, one dot more, the sale of crops while still green, seems to be meant.
+#12889
+E: He ﷺ forbade renting out land for a share of its crop (mukhabarah). From Zaid ibn Thabit ~h.
+U: آپ ﷺ نے مخابرہ (پیداوار کے حصے پر زمین دینے) سے منع فرمایا۔ زید بن ثابت ~h سے روایت ہے۔
+N: Ask a scholar which kinds are meant.
+#12890
+E: He ﷺ forbade laments for the dead. From Ibn Abi Awfa ~h.
+U: آپ ﷺ نے مرثیوں سے منع فرمایا۔ ابن ابی اوفیٰ ~h سے روایت ہے۔
+#12891
+E: He ﷺ forbade selling fruit on the tree for dried fruit (muzabanah). From Ibn Umar ~t.
+U: آپ ﷺ نے مزابنہ (درخت پر لگے پھل کو خشک پھل کے بدلے بیچنے) سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12892
+E: He ﷺ forbade selling fruit on the tree for dried fruit (muzabanah) and standing grain for grain (muhaqalah). From Abu Said ~h.
+U: آپ ﷺ نے مزابنہ (درخت پر لگے پھل کو خشک پھل کے بدلے بیچنے) اور محاقلہ (کھڑی فصل کو غلے کے بدلے بیچنے) سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+#12893
+E: He ﷺ forbade sharecropping (muzaraah). From Thabit ibn al-Dahhak ~h.
+U: آپ ﷺ نے مزارعت (بٹائی) سے منع فرمایا۔ ثابت بن ضحاک ~h سے روایت ہے۔
+N: Ask a scholar which kinds are meant.
+#12894
+E: He ﷺ forbade outbidding one another. From Sufyan ibn Wahb.
+U: آپ ﷺ نے ایک دوسرے سے بڑھ کر بولی لگانے (مزایدہ) سے منع فرمایا۔ سفیان بن وہب سے روایت ہے۔
+N: See the grading; ask a scholar about auctions.
+#12895
+E: He ﷺ forbade cloth dyed deep red (mufaddam). From Ibn Amr ~t.
+U: آپ ﷺ نے گہرے سرخ رنگے ہوئے (کپڑے، مفدم) سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+#12896
+E: He ﷺ forbade the sale by throwing (munabadhah) and the sale by touching (mulamasah). From Abu Said ~h.
+U: آپ ﷺ نے منابذہ (پھینکنے کی بیع) اور ملامسہ (چھونے کی بیع) سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+N: The goods are thrown or touched, and the sale counts as binding without looking at them.
+#12897
+E: He ﷺ forbade intercourse before playfulness (with one’s wife). From Jabir ~h.
+U: آپ ﷺ نے (بیوی سے) دل لگی سے پہلے ہم بستری کرنے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12898
+E: He ﷺ forbade red saddle cushions and qassi cloth. From al-Bara ~h.
+U: آپ ﷺ نے سرخ زین پوشوں اور قسی کپڑے سے منع فرمایا۔ براء ~h سے روایت ہے۔
+N: Qassi is a cloth with silk in it.
+#12899
+E: He ﷺ forbade the purple-red saddle cushion. From Imran ~h.
+U: آپ ﷺ نے ارغوانی (سرخ) زین پوش سے منع فرمایا۔ عمران ~h سے روایت ہے۔
+N: The word is printed muthirah, “stirring up”; mitharah, “saddle cushion”, written with the same letters in another order, is what fits (compare 12898) and is translated here.
+#12900
+E: He ﷺ forbade bidding up a price falsely (najsh). From Ibn Umar ~t.
+U: آپ ﷺ نے (دھوکے کے لیے) جھوٹی بولی بڑھانے (نجش) سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12901
+E: He ﷺ forbade making vows. From Ibn Umar ~t.
+U: آپ ﷺ نے نذر ماننے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+N: A vow of obedience that has been made is to be fulfilled; see 12731.
+#12902
+E: He ﷺ forbade transgression (baghy). From Hudhaifah ~h.
+U: آپ ﷺ نے زیادتی (بغی) سے منع فرمایا۔ حذیفہ ~h سے روایت ہے۔
+N: Al-nay, “announcing a death”, which is written almost the same, may be meant.
+#12903
+E: He ﷺ forbade blowing (with the breath) during the prostration and blowing into a drink. From Zaid ibn Thabit ~h.
+U: آپ ﷺ نے سجدے میں پھونکنے سے اور مشروب میں پھونکنے سے منع فرمایا۔ زید بن ثابت ~h سے روایت ہے۔
+#12904
+E: He ﷺ forbade blowing into a drink. From Abu Said ~h.
+U: آپ ﷺ نے مشروب میں پھونکنے سے منع فرمایا۔ ابو سعید ~h سے روایت ہے۔
+#12905
+E: He ﷺ forbade blowing into food and drink. From Ibn Abbas ~t.
+U: آپ ﷺ نے کھانے اور مشروب میں پھونکنے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12906
+E: He ﷺ forbade wailing, poetry, images, the skins of beasts of prey, (women’s) displaying themselves, singing, gold, silk-and-wool cloth (khazz) and silk. From Muawiyah ~h.
+U: آپ ﷺ نے نوحے، شعر، تصویروں، درندوں کی کھالوں، (عورتوں کے) بناؤ سنگھار دکھانے، گانے، سونے، خز (ریشم ملے کپڑے) اور ریشم سے منع فرمایا۔ معاویہ ~h سے روایت ہے۔
+N: For gold and silk compare 424: they are lawful for women and forbidden for men. On poetry ask a scholar.
+#12907
+E: He ﷺ forbade sleeping before Isha and talking after it. From Ibn Abbas ~t.
+U: آپ ﷺ نے عشاء سے پہلے سونے سے اور اس کے بعد باتیں کرنے سے منع فرمایا۔ ابن عباس ~t سے روایت ہے۔
+#12908
+E: He ﷺ forbade wailing (over the dead). From Umm Atiyyah ~e.
+U: آپ ﷺ نے (میت پر) نوحہ کرنے سے منع فرمایا۔ ام عطیہ ~e سے روایت ہے۔
+#12909
+E: He ﷺ forbade plundering and mutilation. From Abdullah ibn Zaid ~h.
+U: آپ ﷺ نے لوٹ مار اور مثلہ (اعضا کاٹنے) سے منع فرمایا۔ عبداللہ بن زید ~h سے روایت ہے۔
+#12910
+E: He ﷺ forbade plundering and snatching. From Zaid ibn Khalid ~h.
+U: آپ ﷺ نے لوٹنے اور جھپٹ لینے سے منع فرمایا۔ زید بن خالد ~h سے روایت ہے۔
+N: The second word (khalisah) can also mean an animal snatched from a beast of prey that dies before it is slaughtered.
+#12911
+E: He ﷺ forbade being alone: that a man spend the night alone. From Ibn Umar ~t.
+U: آپ ﷺ نے تنہائی سے منع فرمایا: یہ کہ آدمی اکیلا رات گزارے۔ ابن عمر ~t سے روایت ہے۔
+#12912
+E: He ﷺ forbade branding on the face and striking on the face. From Jabir ~h.
+U: آپ ﷺ نے چہرے پر داغنے اور چہرے پر مارنے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12913
+E: He ﷺ forbade tattooing. From Abu Hurairah ~h.
+U: آپ ﷺ نے گودنے (گدوانے) سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+#12914
+E: He ﷺ forbade joining one day’s fast to the next without eating (wisal). From Ibn Umar ~t, from Abu Hurairah ~h and from Aishah ~e.
+U: آپ ﷺ نے وصال (بغیر کھائے ایک دن کا روزہ دوسرے سے ملانے) سے منع فرمایا۔ ابن عمر ~t سے، ابوہریرہ ~h سے اور عائشہ ~e سے روایت ہے۔
+#12915
+E: He ﷺ forbade selling fruit until it is safe from blight. From Zaid ibn Thabit ~h.
+U: آپ ﷺ نے پھل بیچنے سے منع فرمایا یہاں تک کہ وہ آفت سے بچ جائیں۔ زید بن ثابت ~h سے روایت ہے۔
+#12916
+E: He ﷺ forbade selling fresh fruit (on the tree) for dried dates. From Sahl ibn Khaithamah.
+U: آپ ﷺ نے (درخت پر لگے) پھل کو خشک کھجور کے بدلے بیچنے سے منع فرمایا۔ سہل بن خیثمہ سے روایت ہے۔
+N: The narrator’s name is printed so; Sahl ibn Abi Hathmah may be meant.
+#12917
+E: He ﷺ forbade selling fresh dates (on the tree) for dried dates by measure, selling grapes for raisins by measure, and selling standing crops for wheat by measure. From Ibn Umar ~t.
+U: آپ ﷺ نے (درخت پر لگے) پھل کو خشک کھجور کے بدلے ناپ کر بیچنے سے، انگور کو کشمش کے بدلے ناپ کر بیچنے سے، اور کھڑی فصل کو گندم کے بدلے ناپ کر بیچنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12918
+E: He ﷺ forbade selling fruit until its soundness shows and it is safe from blight. From Aishah ~e.
+U: آپ ﷺ نے پھل بیچنے سے منع فرمایا یہاں تک کہ ان کی درستی ظاہر ہو جائے اور وہ آفت سے محفوظ ہو جائیں۔ عائشہ ~e سے روایت ہے۔
+#12919
+E: He ﷺ forbade selling fruit until it is good (ripe). From Jabir ~h.
+U: آپ ﷺ نے پھل بیچنے سے منع فرمایا یہاں تک کہ وہ اچھا ہو جائے (پک جائے)۔ جابر ~h سے روایت ہے۔
+#12920
+E: He ﷺ forbade selling the fruit until its soundness shows, and the date palms until they turn red or yellow. From Anas ~h.
+U: آپ ﷺ نے پھل بیچنے سے منع فرمایا یہاں تک کہ اس کی درستی ظاہر ہو جائے، اور کھجور کے درختوں (کا پھل بیچنے) سے یہاں تک کہ وہ سرخ یا زرد ہو جائیں۔ انس ~h سے روایت ہے۔
+#12921
+E: He ﷺ forbade the sale by (throwing) pebbles and the sale of what is uncertain (gharar). From Abu Hurairah ~h.
+U: آپ ﷺ نے کنکری (پھینکنے) کی بیع سے اور غرر (غیر یقینی چیز) کی بیع سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+#12922
+E: He ﷺ forbade selling animals for animals on credit. From Samurah ~h.
+U: آپ ﷺ نے جانور کو جانور کے بدلے ادھار بیچنے سے منع فرمایا۔ سمرہ ~h سے روایت ہے۔
+#12923
+E: He ﷺ forbade selling gold for silver on credit. From al-Bara ~h and Zaid ibn Arqam ~h.
+U: آپ ﷺ نے سونے کو چاندی کے بدلے ادھار بیچنے سے منع فرمایا۔ براء ~h اور زید بن ارقم ~h سے روایت ہے۔
+#12924
+E: He ﷺ forbade selling weapons in a time of civil strife (fitnah). From Imran ~h.
+U: آپ ﷺ نے فتنے میں ہتھیار بیچنے سے منع فرمایا۔ عمران ~h سے روایت ہے۔
+#12925
+E: He ﷺ forbade selling (the fruit of) years ahead. From Jabir ~h.
+U: آپ ﷺ نے کئی سالوں (کے پھل) کی بیع سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12926
+E: He ﷺ forbade selling a sheep for meat. From Samurah ~h.
+U: آپ ﷺ نے بکری کو گوشت کے بدلے بیچنے سے منع فرمایا۔ سمرہ ~h سے روایت ہے۔
+#12927
+E: He ﷺ forbade selling a heap of dates whose measure is not known for a stated measure of dates. From Jabir ~h.
+U: آپ ﷺ نے کھجوروں کے ایسے ڈھیر کو جس کا ناپ معلوم نہ ہو کھجوروں کے مقررہ ناپ کے بدلے بیچنے سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12928
+E: He ﷺ forbade selling food until the two sa measures have passed over it, so that its owner has the surplus and bears the shortage. From Abu Hurairah ~h.
+U: آپ ﷺ نے غلہ بیچنے سے منع فرمایا یہاں تک کہ اس میں دو صاع چل جائیں، تاکہ اضافہ اس کے مالک کا ہو اور کمی بھی اسی پر ہو۔ ابوہریرہ ~h سے روایت ہے۔
+N: The two measures seem to be the seller’s and the buyer’s: it is measured when it is bought and again when it is sold on.
+#12929
+E: He ﷺ forbade the sale with earnest money (urban). From Ibn Amr ~t.
+U: آپ ﷺ نے بیعانے (عربان) والی بیع سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+N: The buyer pays something in advance and loses it if he does not buy. Ask a scholar about the ruling.
+#12930
+E: He ﷺ forbade selling what is deferred for what is deferred. From Ibn Umar ~t.
+U: آپ ﷺ نے ادھار کو ادھار کے بدلے بیچنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12931
+E: He ﷺ forbade selling meat for an animal. From Said ibn al-Musayyib, without naming a Companion (mursal), and from Ibn Umar ~t.
+U: آپ ﷺ نے گوشت کو جانور کے بدلے بیچنے سے منع فرمایا۔ سعید بن مسیب سے مرسل، اور ابن عمر ~t سے روایت ہے۔
+#12932
+E: He ﷺ forbade selling animals whose milk has been left to gather in the udder. From Anas ~h.
+U: آپ ﷺ نے ان جانوروں کی بیع سے منع فرمایا جن کا دودھ تھنوں میں جمع ہونے دیا گیا ہو۔ انس ~h سے روایت ہے۔
+N: It makes the buyer think that the animal gives much milk.
+#12933
+E: He ﷺ forbade selling what is in the loins of the males, what is in the wombs of the females, and the offspring of the offspring in the womb. From Ibn Abbas ~t.
+U: آپ ﷺ نے اس کی بیع سے منع فرمایا جو نر جانوروں کی پشت میں ہو (مضامین)، جو مادہ جانوروں کے پیٹ میں ہو (ملاقیح)، اور پیٹ کے بچے کے بچے کی (حبل الحبلہ)۔ ابن عباس ~t سے روایت ہے۔
+N: The first two words, madamin and malaqih, are also explained the other way round.
+#12934
+E: He ﷺ forbade the sale of one who is under compulsion, the sale of what is uncertain (gharar), and the sale of fruit before it is ripe. From Ali ~h.
+U: آپ ﷺ نے مجبور کی بیع سے، غرر (غیر یقینی چیز) کی بیع سے، اور پھل کی بیع سے اس کے پکنے سے پہلے منع فرمایا۔ علی ~h سے روایت ہے۔
+#12935
+E: He ﷺ forbade selling (the fruit of) the date palms until it turns red or yellow, and the ears of grain until they turn white and are safe from blight. From Ibn Umar ~t.
+U: آپ ﷺ نے کھجور کے درختوں (کے پھل) کی بیع سے منع فرمایا یہاں تک کہ وہ سرخ یا زرد ہو جائیں، اور بالیوں کی (بیع سے) یہاں تک کہ وہ سفید ہو جائیں اور آفت سے محفوظ ہو جائیں۔ ابن عمر ~t سے روایت ہے۔
+#12936
+E: He ﷺ forbade selling the tie of patronage (wala) and giving it away. From Ibn Umar ~t.
+U: آپ ﷺ نے ولاء کو بیچنے اور اسے ہبہ کرنے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+N: Wala is the tie between a freed slave and the one who freed him.
+#12937
+E: He ﷺ forbade selling the offspring of the offspring in the womb. From Ibn Umar ~t.
+U: آپ ﷺ نے پیٹ کے بچے کے بچے (حبل الحبلہ) کی بیع سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12938
+E: He ﷺ forbade selling the covering of a camel stallion, and selling water, and land to be tilled. From Jabir ~h.
+U: آپ ﷺ نے نر اونٹ کی جفتی بیچنے سے، اور پانی کی اور کاشت کے لیے زمین کی بیع سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+N: “Land to be tilled” seems to be about renting out land; ask a scholar about the ruling.
+#12939
+E: He ﷺ forbade selling surplus water. From Jabir ~h and from Iyas ibn Ubaid.
+U: آپ ﷺ نے ضرورت سے زائد پانی بیچنے سے منع فرمایا۔ جابر ~h سے اور ایاس بن عبید سے روایت ہے۔
+N: The second name is printed Iyas ibn Ubaid; Iyas ibn Abd, one letter less, may be meant.
+#12940
+E: He ﷺ forbade two sales in one sale. From Abu Hurairah ~h.
+U: آپ ﷺ نے ایک بیع میں دو بیعوں سے منع فرمایا۔ ابوہریرہ ~h سے روایت ہے۔
+#12941
+E: He ﷺ forbade going out to meet the goods (before they reach the market). From Ibn Masud ~h.
+U: آپ ﷺ نے مال تجارت کو (بازار پہنچنے سے پہلے) آگے جا کر لینے سے منع فرمایا۔ ابن مسعود ~h سے روایت ہے۔
+#12942
+E: He ﷺ forbade going out to meet what is brought for sale (before it reaches the market). From Ibn Umar ~t.
+U: آپ ﷺ نے باہر سے لائے جانے والے مال کو (بازار پہنچنے سے پہلے) آگے جا کر لینے سے منع فرمایا۔ ابن عمر ~t سے روایت ہے۔
+#12943
+E: He ﷺ forbade the price of a dog, except the hunting dog. From Abu Hurairah ~h.
+U: آپ ﷺ نے کتے کی قیمت سے منع فرمایا، سوائے شکاری کتے کے۔ ابوہریرہ ~h سے روایت ہے۔
+#12944
+E: He ﷺ forbade the price of a dog, except the trained dog. From Jabir ~h.
+U: آپ ﷺ نے کتے کی قیمت سے منع فرمایا، سوائے سدھائے ہوئے کتے کے۔ جابر ~h سے روایت ہے۔
+#12945
+E: He ﷺ forbade the price of a dog, the price of a pig, the price of wine, the fee of a prostitute, and (payment for) the covering by a stallion. From Ibn Amr ~t.
+U: آپ ﷺ نے کتے کی قیمت، سور کی قیمت، شراب کی قیمت، بدکار عورت کی اجرت اور نر جانور کی جفتی (کی اجرت) سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔
+#12946
+E: He ﷺ forbade the price of a dog, the price of blood and the earnings of a prostitute. From Abu Juhaifah ~h.
+U: آپ ﷺ نے کتے کی قیمت، خون کی قیمت اور بدکار عورت کی کمائی سے منع فرمایا۔ ابو جحیفہ ~h سے روایت ہے۔
+#12947
+E: He ﷺ forbade the price of a dog and the price of a cat. From Jabir ~h.
+U: آپ ﷺ نے کتے کی قیمت اور بلی کی قیمت سے منع فرمایا۔ جابر ~h سے روایت ہے۔
+#12948
+E: He ﷺ forbade the price of a dog, the fee of a prostitute and the gift paid to a soothsayer. From Ibn Masud ~h.
+U: آپ ﷺ نے کتے کی قیمت، بدکار عورت کی اجرت اور کاہن کے نذرانے سے منع فرمایا۔ ابن مسعود ~h سے روایت ہے۔
+#12949
+E: He ﷺ forbade carrying out the punishment of lashes in the mosques. From Ibn Amr ~t.
+U: آپ ﷺ نے مسجدوں میں حد کے کوڑے مارنے سے منع فرمایا۔ ابن عمرو ~t سے روایت ہے۔

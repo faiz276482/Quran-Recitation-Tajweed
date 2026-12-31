@@ -30,8 +30,17 @@ Notably:
   - hadith-api by Fawaz Ahmed (public domain; 90 hadith whose Arabic is empty there are filled
     from AhmedBaset/hadith-json, a scrape of Sunnah.com, licence not stated; Sunnah.com itself (licence not
     stated) is cross-checked by program for its hadith grades and 82 an-Nasai Arabic texts, credited on each card; upstream sources per its
-    maintainer: Sunnah.com, UrduPoint / Hamariweb, al-Maktaba, zubairalizai.com), Dorar.net (verdict search), an Arabic edition of Sunan Ibn Mājah with al-Albānī’s rulings (archive.org item sunan-ibn-majah_202202, uploader’s licence CC BY-NC-ND 4.0; read as page images for grade checks only, nothing bundled), the same uploader’s Arabic edition of Sunan an-Nasāʾī (archive.org item sunan-nasai_202202, licence CC BY-NC-ND 4.0; page images for grade checks only, nothing bundled), Shamela / al-Maktaba ash-Shamela (shamela.ws; al-Albānī’s Ṣaḥīḥ / Ḍaʿīf Sunan books, read by program to check hadith gradings, nothing bundled),
+    maintainer: Sunnah.com, UrduPoint / Hamariweb, al-Maktaba, zubairalizai.com), Dorar.net (verdict search, and the live look-up in three of al-Albānī’s books; nothing of them is stored), an Arabic edition of Sunan Ibn Mājah with al-Albānī’s rulings (archive.org item sunan-ibn-majah_202202, uploader’s licence CC BY-NC-ND 4.0; read as page images for grade checks only, nothing bundled), the same uploader’s Arabic edition of Sunan an-Nasāʾī (archive.org item sunan-nasai_202202, licence CC BY-NC-ND 4.0; page images for grade checks only, nothing bundled), Shamela / al-Maktaba ash-Shamela (shamela.ws; al-Albānī’s Ṣaḥīḥ / Ḍaʿīf Sunan books, read by program to check hadith gradings, nothing bundled),
     tafsir_api by spa5k (MIT),
+    OpenITI corpus (Romanov, Savant, Miller et al., doi 10.5281/zenodo.3082463; CC BY-NC-SA 4.0): the Arabic text of
+    al-Adab al-Mufrad with al-Albānī's gradings. The files static/data/hadith-lib/adab.json and adab-tr.json (its AI-written English and Urdu), with their
+    copies in site/, are adaptations of it: they are NOT under this project's Apache-2.0 licence but under CC BY-NC-SA 4.0
+    (licence text: licenses/OpenITI-CC-BY-NC-SA-4.0.txt), so not for commercial use; what was changed is listed in
+    scripts/make_hadith_adab.py; and the Arabic text of al-Mundhirī's at-Targhīb wa-t-Tarhīb (0656IbnCabdQawiMundhiri.TarghibWaTarhib): the files
+    static/data/hadith-lib/mundhiri.json and mundhiri-tr.json, their copies in site/ and review/mundhiri-tr/ are adaptations under the same
+    CC BY-NC-SA 4.0 (scripts/make_hadith_mundhiri.py); and as-Suyūṭī's al-Jāmiʿ aṣ-Ṣaghīr with its additions (0911Suyuti.FathKabir.JK009274): the files
+    static/data/hadith-lib/suyuti.json and suyuti-tr.json, their copies in site/ and review/suyuti-tr/, same licence (scripts/make_hadith_suyuti.py). static/data/hadith-alb/ holds only numbers, short grades and page numbers of al-Albānī's books,
+    never their text,
     Tafsir Ahsan al-Bayan by Hafiz Salahuddin Yusuf (Urdu; text from equranlibrary.com, checked against tohed.com;
     copyright of its author / publishers, licence not stated),
     adhan-js by Batoul Apps (MIT), tz-lookup by PhotoStructure (CC0; only in server/), StPageFlip / page-flip by Nodlik (MIT; licence text:

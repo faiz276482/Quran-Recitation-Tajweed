@@ -1,0 +1,502 @@
+#6269
+E: “Wine is from these two trees: the date palm and the grapevine.” From Abu Hurairah ~h.
+U: “شراب ان دو درختوں سے ہے: کھجور اور انگور۔” ابوہریرہ ~h سے روایت ہے۔
+#6270
+E: “The Khawarij are the dogs of the Fire.” From Ibn Abi Awfa ~h and from Abu Umamah ~h.
+U: “خوارج آگ کے کتے ہیں۔” ابن ابی اوفیٰ ~h سے اور ابو امامہ ~h سے روایت ہے۔
+N: The Khawarij are a sect whose name means “those who went out”. Do not apply this to a particular person or group; ask a scholar.
+#6271
+E: “The caliphate is in al-Madinah and the kingship is in Syria (al-Sham).” From Abu Hurairah ~h.
+U: “خلافت مدینہ میں ہے اور بادشاہت شام میں۔” ابوہریرہ ~h سے روایت ہے۔
+#6272
+E: “The caliphate after me in my ummah is thirty years; then there is kingship after that.” From Safinah ~h.
+U: “میرے بعد میری امت میں خلافت تیس سال ہے؛ پھر اس کے بعد بادشاہت ہے۔” سفینہ ~h سے روایت ہے۔
+#6273
+E: “The caliphate is among Quraish, judgement is among the Ansar, the call is among the Abyssinians, and jihad and emigration are among the Muslims, and the emigrants after (them).” From Ibn Utbah ibn Abd.
+U: “خلافت قریش میں ہے، فیصلہ انصار میں، پکار حبشہ والوں میں، اور جہاد اور ہجرت مسلمانوں میں اور (ان کے) بعد مہاجرین میں ہے۔” ابن عتبہ بن عبد سے روایت ہے۔
+N: “The call” may mean the call to prayer. The name of the narrator is as printed; Utbah ibn Abd seems to be meant.
+#6274
+E: “The option is three days.” From Ibn Umar ~t.
+U: “اختیار تین دن ہے۔” ابن عمر ~t سے روایت ہے۔
+N: It seems to be about the choice to keep or give up a sale.
+#6275
+E: “Good comes faster to the house in which there is eating than the blade to the hump of the camel.” From Ibn Abbas ~t.
+U: “جس گھر میں کھایا جاتا ہو اس کی طرف خیر اس سے زیادہ تیزی سے آتی ہے جتنی تیزی سے چھری اونٹ کے کوہان کی طرف (جاتی ہے)۔” ابن عباس ~t سے روایت ہے۔
+N: It is about feeding guests; compare 6276.
+#6276
+E: “Good comes faster to the house that is visited than the blade to the hump of the camel.” From Anas ~h.
+U: “جس گھر میں (مہمان) آتے ہوں اس کی طرف خیر اس سے زیادہ تیزی سے آتی ہے جتنی تیزی سے چھری اونٹ کے کوہان کی طرف (جاتی ہے)۔” انس ~h سے روایت ہے۔
+#6277
+E: “Good is a habit and evil is stubbornness; and whomever Allah wants good for, He gives him understanding of the religion.” From Muawiyah ~h.
+U: “بھلائی عادت ہے اور برائی ضد ہے؛ اور اللہ جس کے ساتھ بھلائی کا ارادہ کرتا ہے اسے دین کی سمجھ دیتا ہے۔” معاویہ ~h سے روایت ہے۔
+#6278
+E: “Good is plentiful, and few are those who do it.” From Ibn Amr ~t.
+U: “بھلائی بہت ہے، اور اسے کرنے والا کم ہے۔” ابن عمرو ~t سے روایت ہے۔
+#6279
+E: “Good is plentiful, and those who act on it are few.” From Ibn Amr ~t.
+U: “بھلائی بہت ہے، اور جو اس پر عمل کریں وہ کم ہیں۔” ابن عمرو ~t سے روایت ہے۔
+#6280
+E: “Good is with your elders.” From Ibn Abbas ~t.
+U: “بھلائی تمہارے بڑوں کے ساتھ ہے۔” ابن عباس ~t سے روایت ہے۔
+#6281
+E: “Good is tied to the forelocks of horses until the Day of Resurrection; and the one who spends on horses is like the one who stretches out his palm with spending and does not close it.” From Abu Hurairah ~h.
+U: “قیامت کے دن تک بھلائی گھوڑوں کی پیشانیوں سے بندھی ہوئی ہے؛ اور گھوڑوں پر خرچ کرنے والا اس کی طرح ہے جو خرچ کے لیے اپنی ہتھیلی پھیلائے رکھے اور اسے بند نہ کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#6282
+E: “Horses are three: a horse for the Most Merciful, a horse for Shaytan, and a horse for man. As for the horse of the Most Merciful, it is the one that is tied (ready) in the way of Allah: its fodder, its dung and its urine are in his scale. As for the horse of Shaytan, it is the one on which there is gambling or betting. As for the horse of man, it is the horse that a man ties, seeking (the young of) its belly, and it is a cover from poverty.” From Ibn Masud ~h.
+U: “گھوڑے تین ہیں: ایک گھوڑا رحمٰن کے لیے، ایک گھوڑا شیطان کے لیے، اور ایک گھوڑا انسان کے لیے۔ رحمٰن کا گھوڑا وہ ہے جو اللہ کی راہ میں باندھا جائے: اس کا چارہ، اس کی لید اور اس کا پیشاب اس (مالک) کے ترازو میں ہے۔ شیطان کا گھوڑا وہ ہے جس پر جوا کھیلا جائے یا شرط لگائی جائے۔ اور انسان کا گھوڑا وہ گھوڑا ہے جسے انسان باندھتا ہے، اس کے پیٹ (کے بچے) چاہتا ہے، تو وہ فقر سے پردہ ہے۔” ابن مسعود ~h سے روایت ہے۔
+#6283
+E: “Horses: good is in the forelocks of the chestnut ones of them.” From Ibn Abbas ~t.
+U: “گھوڑے: ان میں سے سرخ رنگ والوں کی پیشانیوں میں بھلائی ہے۔” ابن عباس ~t سے روایت ہے۔
+#6284
+E: “Horses are for three: for one man they are a reward, for another a cover, and on another a burden. As for the one for whom they are a reward, he is a man who tied them in the way of Allah and gave them a long rope in a meadow or a garden: whatever they reach within their rope of the meadow and the garden is good deeds for him. If they break their rope and gallop over a rise or two rises, their tracks and their droppings are good deeds for him. And if they pass by a river and drink, though he did not mean to water them, that is good deeds for him. And a man who tied them to be free of need, as a cover and to keep from begging, and then did not forget the right of Allah in their necks and their backs: for him they are a cover. And a man who tied them out of pride and show and enmity to the people of Islam: for him they are a burden.” From Abu Hurairah ~h.
+U: “گھوڑے تین (قسم کے لوگوں) کے لیے ہیں: وہ ایک آدمی کے لیے اجر ہیں، ایک آدمی کے لیے پردہ ہیں، اور ایک آدمی پر بوجھ ہیں۔ جس کے لیے وہ اجر ہیں وہ آدمی ہے جس نے انہیں اللہ کی راہ میں باندھا اور چراگاہ یا باغ میں ان کی رسی لمبی کر دی: تو وہ اپنی رسی میں چراگاہ اور باغ سے جو کچھ پائیں وہ اس کے لیے نیکیاں ہیں۔ اور اگر وہ اپنی رسی توڑ کر ایک یا دو ٹیلوں پر دوڑ جائیں تو ان کے قدموں کے نشان اور ان کی لید اس کے لیے نیکیاں ہیں۔ اور اگر وہ کسی نہر پر سے گزریں اور پانی پی لیں، حالانکہ اس نے انہیں پلانے کا ارادہ نہ کیا ہو، تو یہ اس کے لیے نیکیاں ہیں۔ اور وہ آدمی جس نے انہیں بے نیازی، پردے اور سوال سے بچنے کے لیے باندھا، پھر ان کی گردنوں اور پیٹھوں میں اللہ کا حق نہ بھولا، تو وہ اس کے لیے پردہ ہیں۔ اور وہ آدمی جس نے انہیں فخر، دکھاوے اور اسلام والوں کی دشمنی کے لیے باندھا، تو وہ اس کے لیے بوجھ ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: “A cover” is protection from need; “a burden” is sin.
+#6285
+E: “Horses: good is tied to their forelocks until the Day of Resurrection: reward and spoils.” From Urwah al-Bariqi ~h and from Jarir ~h.
+U: “گھوڑے: ان کی پیشانیوں سے قیامت کے دن تک بھلائی بندھی ہوئی ہے: اجر اور غنیمت۔” عروہ بارقی ~h سے اور جریر ~h سے روایت ہے۔
+#6286
+E: “Horses: good and attainment are tied to their forelocks until the Day of Resurrection, and their owners are helped with them. The one who spends on them is like the one who stretches out his hand in charity; and their urine and their droppings will be for their owners, with Allah on the Day of Resurrection, of the musk of Paradise.” From Arib al-Mulaiki.
+U: “گھوڑے: ان کی پیشانیوں سے قیامت کے دن تک بھلائی اور حصول بندھے ہوئے ہیں، اور ان کے مالکوں کی ان پر مدد کی جاتی ہے۔ ان پر خرچ کرنے والا اس کی طرح ہے جو صدقے میں اپنا ہاتھ پھیلائے؛ اور ان کے پیشاب اور ان کی لید قیامت کے دن اللہ کے پاس ان کے مالکوں کے لیے جنت کی مشک میں سے ہوں گے۔” عریب ملیکی سے روایت ہے۔
+#6287
+E: “Horses: good is tied to their forelocks until the Day of Resurrection.” From Ibn Umar ~t, from Urwah ibn al-Jad ~h, from Anas ~h, from Abu Hurairah ~h, from Abu Dharr ~h, from Abu Said ~h, from Sawadah ibn al-Rabi ~h, from al-Numan ibn Bashir ~h and from Abu Kabshah ~h.
+U: “گھوڑے: ان کی پیشانیوں میں قیامت کے دن تک بھلائی بندھی ہوئی ہے۔” ابن عمر ~t سے، عروہ بن جعد ~h سے، انس ~h سے، ابوہریرہ ~h سے، ابو ذر ~h سے، ابو سعید ~h سے، سوادہ بن ربیع ~h سے، نعمان بن بشیر ~h سے اور ابو کبشہ ~h سے روایت ہے۔
+#6288
+E: “Horses: good is tied to their forelocks until the Day of Resurrection, and their owners are helped with them. So stroke their forelocks, pray for blessing for them, and hang things on their necks, but do not hang bowstrings on them.” From Jabir ~h.
+U: “گھوڑے: ان کی پیشانیوں میں قیامت کے دن تک بھلائی بندھی ہوئی ہے، اور ان کے مالکوں کی ان پر مدد کی جاتی ہے۔ پس ان کی پیشانیوں پر ہاتھ پھیرو، ان کے لیے برکت کی دعا کرو، اور انہیں قلادے پہناؤ، (مگر) انہیں کمان کی تانتوں کے قلادے نہ پہناؤ۔” جابر ~h سے روایت ہے۔
+#6289
+E: “Horses: good and blessing are tied to their forelocks until the Day of Resurrection, and their owners are helped with them. Hang things on their necks, but do not hang bowstrings on them.” From Jabir ~h.
+U: “گھوڑے: ان کی پیشانیوں میں قیامت کے دن تک بھلائی اور برکت بندھی ہوئی ہے، اور ان کے مالکوں کی ان پر مدد کی جاتی ہے۔ انہیں قلادے پہناؤ، اور انہیں کمان کی تانتوں کے قلادے نہ پہناؤ۔” جابر ~h سے روایت ہے۔
+#6290
+E: “The tent is a hollowed pearl, whose height in the sky is sixty miles; in every corner of it the believer has a family whom the others do not see.” From Abu Musa ~h.
+U: “خیمہ ایک کھوکھلا موتی ہے، آسمان میں اس کی لمبائی ساٹھ میل ہے؛ اس کے ہر کونے میں مومن کے گھر والے ہوں گے جنہیں دوسرے نہیں دیکھیں گے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: It is about a tent in Paradise.
+#6292
+E: “Treat your sick with charity, for it wards off from you illnesses and misfortunes.” From Ibn Umar ~t.
+U: “اپنے بیماروں کا علاج صدقے سے کرو، کیونکہ وہ تم سے بیماریوں اور آفتوں کو دور کرتا ہے۔” ابن عمر ~t سے روایت ہے۔
+N: This is not medical advice: it does not say to leave a doctor’s treatment.
+#6293
+E: “The tanning of leather is its purification.” From Ibn Abbas ~t, from Salamah ibn al-Muhabbiq ~h, from Aishah ~e, from Anas ~h, from Abu Umamah ~h and from al-Mughirah ~h.
+U: “چمڑے کی دباغت اس کی پاکی ہے۔” ابن عباس ~t سے، سلمہ بن محبق ~h سے، عائشہ ~e سے، انس ~h سے، ابو امامہ ~h سے اور مغیرہ ~h سے روایت ہے۔
+#6294
+E: “The tanning of the skins of dead animals is their purification.” From Zaid ibn Thabit ~h.
+U: “مردار کی کھالوں کی دباغت ان کی پاکی ہے۔” زید بن ثابت ~h سے روایت ہے۔
+#6295
+E: “The tanning of every hide is its purification.” From Ibn Abbas ~t.
+U: “ہر کچی کھال کی دباغت اس کی پاکی ہے۔” ابن عباس ~t سے روایت ہے۔
+#6296
+E: “The disease of the nations before you has crept to you: envy and hatred. It is the shaver: the shaver of religion, not the shaver of hair. By Him in Whose Hand is the soul of Muhammad ﷺ, you will not enter Paradise until you believe, and you will not believe until you love one another. Shall I not tell you of something which, if you do it, you will love one another? Spread the greeting of peace among you.” From al-Zubair ibn al-Awwam ~h.
+U: “تم سے پہلی امتوں کی بیماری تمہاری طرف سرک آئی ہے: حسد اور بغض۔ یہی مونڈنے والی ہے: دین کو مونڈنے والی، بالوں کو مونڈنے والی نہیں۔ اس ذات کی قسم جس کے ہاتھ میں محمد ﷺ کی جان ہے! تم جنت میں داخل نہیں ہو گے یہاں تک کہ ایمان لاؤ، اور ایمان نہیں لاؤ گے یہاں تک کہ ایک دوسرے سے محبت کرو۔ کیا میں تمہیں ایسی چیز نہ بتاؤں کہ جب تم اسے کرو تو ایک دوسرے سے محبت کرنے لگو؟ آپس میں سلام پھیلاؤ۔” زبیر بن عوام ~h سے روایت ہے۔
+#6297
+E: “The place of the House was effaced, so neither Hud nor Salih, peace be upon them, made the hajj to it, until Allah settled Ibrahim, peace be upon him, in it.” From Aishah ~e.
+U: “بیت (اللہ) کی جگہ مٹ گئی تھی، پس نہ ہود نے اس کا حج کیا اور نہ صالح علیہما السلام نے، یہاں تک کہ اللہ نے اسے ابراہیم علیہ السلام کے لیے مقرر کر دیا۔” عائشہ ~e سے روایت ہے۔
+#6298
+E: “Dihyah al-Kalbi resembles Jibril, peace be upon him; Urwah ibn Masud al-Thaqafi resembles Isa ibn Maryam, peace be upon him; and Abd al-Uzza resembles al-Dajjal.” From al-Shabi, without naming a Companion (mursal).
+U: “دحیہ کلبی جبریل علیہ السلام کے مشابہ ہیں؛ عروہ بن مسعود ثقفی عیسیٰ ابن مریم علیہ السلام کے مشابہ ہیں؛ اور عبدالعزیٰ دجال کے مشابہ ہے۔” شعبی سے مرسل روایت ہے۔
+#6299
+E: “I entered Paradise last night and looked in it, and there was Jafar flying with the angels, and there was Hamzah reclining on a couch.” From Ibn Abbas ~t.
+U: “میں گزشتہ رات جنت میں داخل ہوا اور اس میں دیکھا تو جعفر فرشتوں کے ساتھ اڑ رہے تھے، اور حمزہ ایک تخت پر ٹیک لگائے ہوئے تھے۔” ابن عباس ~t سے روایت ہے۔
+#6300
+E: “I entered Paradise, and most of its people were the simple.” From Jabir ~h.
+U: “میں جنت میں داخل ہوا تو اس کے اکثر لوگ سیدھے سادے (بھولے) تھے۔” جابر ~h سے روایت ہے۔
+N: “The simple” (bulh) can also mean the foolish; it is no blame on learning.
+#6301
+E: “I entered Paradise, and there I was at a palace of gold. I said, ‘Whose is this palace?’ They said, ‘It belongs to a young man of Quraish.’ I thought that I was he, so I said, ‘And who is he?’ They said, ‘Umar ibn al-Khattab.’ Were it not for what I know of your jealousy, I would have entered it.” From Anas ~h, from Jabir ~h, from Buraidah ~h and from Muadh ~h.
+U: “میں جنت میں داخل ہوا تو اچانک سونے کے ایک محل کے پاس تھا۔ میں نے کہا: یہ محل کس کا ہے؟ انہوں نے کہا: قریش کے ایک جوان کا۔ میں نے سمجھا کہ وہ میں ہوں، تو میں نے کہا: وہ کون ہے؟ انہوں نے کہا: عمر بن خطاب۔ اگر مجھے تمہاری غیرت کا علم نہ ہوتا تو میں اس میں داخل ہو جاتا۔” انس ~h سے، جابر ~h سے، بریدہ ~h سے اور معاذ ~h سے روایت ہے۔
+N: The last words are said to Umar ~h himself.
+#6302
+E: “I entered Paradise, and there I was at a river whose two banks were tents of pearl. I struck with my hand at that in which the water runs, and it was strong-scented musk. I said, ‘What is this, O Jibril?’ He, peace be upon him, said, ‘This is al-Kauthar, which Allah has given you.’” From Anas ~h.
+U: “میں جنت میں داخل ہوا تو اچانک ایک نہر کے پاس تھا جس کے دونوں کناروں پر موتیوں کے خیمے تھے۔ میں نے اپنا ہاتھ اس (جگہ) پر مارا جس میں پانی بہتا ہے تو وہ تیز خوشبو والی مشک تھی۔ میں نے کہا: اے جبریل! یہ کیا ہے؟ جبریل علیہ السلام نے کہا: یہ کوثر ہے جو اللہ نے آپ کو عطا کی ہے۔” انس ~h سے روایت ہے۔
+#6303
+E: “I entered Paradise, and there was a brown-skinned, dark-lipped maiden. I said, ‘What is this, O Jibril?’ He, peace be upon him, said, ‘Allah Most High knew the desire of Jafar ibn Abi Talib for the brown-skinned, dark-lipped, so He created this one for him.’” From Abdullah ibn Jafar ~t.
+U: “میں جنت میں داخل ہوا تو وہاں ایک گندمی رنگ، سیاہی مائل ہونٹوں والی لڑکی تھی۔ میں نے کہا: اے جبریل! یہ کیا ہے؟ جبریل علیہ السلام نے کہا: اللہ تعالیٰ نے گندمی رنگ، سیاہی مائل ہونٹوں والیوں کے لیے جعفر بن ابی طالب کی خواہش جانی تو ان کے لیے یہ پیدا کی۔” عبداللہ بن جعفر ~t سے روایت ہے۔
+#6304
+E: “I entered Paradise, and a young maiden met me. I said, ‘Whose are you?’ She said, ‘Zaid ibn Harithah’s.’” From Buraidah ~h.
+U: “میں جنت میں داخل ہوا تو ایک جوان لڑکی میرے سامنے آئی۔ میں نے کہا: تم کس کی ہو؟ اس نے کہا: زید بن حارثہ کی۔” بریدہ ~h سے روایت ہے۔
+#6305
+E: “I entered Paradise and saw on its door: ‘Charity is (rewarded) with ten and a loan with eighteen.’ I said, ‘O Jibril, how has charity become ten and a loan eighteen?’ He, peace be upon him, said, ‘Because charity falls into the hand of the rich and the poor, but a loan falls only into the hand of one who needs it.’” From Abu Umamah ~h.
+U: “میں جنت میں داخل ہوا تو اس کے دروازے پر دیکھا: صدقہ دس گنا اور قرض اٹھارہ گنا۔ میں نے کہا: اے جبریل! صدقہ دس گنا اور قرض اٹھارہ گنا کیسے ہو گیا؟ جبریل علیہ السلام نے کہا: کیونکہ صدقہ مال دار اور فقیر کے ہاتھ میں پڑتا ہے، اور قرض صرف اس کے ہاتھ میں پڑتا ہے جسے اس کی ضرورت ہو۔” ابو امامہ ~h سے روایت ہے۔
+#6306
+E: “I entered Paradise and saw written on the two sides of (the door of) Paradise three lines in gold. The first line: ‘There is no god but Allah, Muhammad is the Messenger of Allah.’ The second line: ‘What we sent ahead we have found, what we ate we have gained, and what we left behind we have lost.’ And the third line: ‘A sinful ummah and a forgiving Lord.’” From Anas ~h.
+U: “میں جنت میں داخل ہوا تو میں نے جنت (کے دروازے) کے دونوں پہلوؤں میں سونے سے تین سطریں لکھی ہوئی دیکھیں۔ پہلی سطر: اللہ کے سوا کوئی معبود نہیں، محمد اللہ کے رسول ہیں۔ دوسری سطر: جو ہم نے آگے بھیجا وہ ہم نے پا لیا، جو ہم نے کھایا اس کا ہم نے نفع اٹھایا، اور جو ہم پیچھے چھوڑ آئے وہ ہم نے کھو دیا۔ اور تیسری سطر: گناہ گار امت اور بخشنے والا رب۔” انس ~h سے روایت ہے۔
+#6307
+E: “I entered Paradise and saw in it domes of pearl, whose soil was musk. I said, ‘Whose is this, O Jibril?’ He, peace be upon him, said, ‘It is for the callers to prayer and the imams of your ummah, O Muhammad.’” From Ubayy ~h.
+U: “میں جنت میں داخل ہوا تو اس میں موتیوں کے گنبد دیکھے جن کی مٹی مشک تھی۔ میں نے کہا: اے جبریل! یہ کس کے لیے ہے؟ جبریل علیہ السلام نے کہا: اے محمد! آپ کی امت کے مؤذنوں اور اماموں کے لیے۔” ابی ~h سے روایت ہے۔
+#6308
+E: “I entered Paradise and saw two ranks for Zaid ibn Amr ibn Nufail.” From Aishah ~e.
+U: “میں جنت میں داخل ہوا تو میں نے زید بن عمرو بن نفیل کے لیے دو درجے دیکھے۔” عائشہ ~e سے روایت ہے۔
+#6309
+E: “I entered Paradise and heard a soft sound of steps in front of me. I said, ‘What is this sound?’ It was said, ‘Al-Ghumaisa bint Milhan.’” From Anas ~h.
+U: “میں جنت میں داخل ہوا تو اپنے آگے قدموں کی ہلکی آواز سنی۔ میں نے کہا: یہ آواز کیسی ہے؟ کہا گیا: غمیصاء بنت ملحان۔” انس ~h سے روایت ہے۔
+#6310
+E: “I entered Paradise and heard a soft sound of steps in front of me. I said, ‘What is this sound?’ It was said, ‘This is Bilal walking ahead of you.’” From Abu Umamah ~h.
+U: “میں جنت میں داخل ہوا تو اپنے آگے قدموں کی ہلکی آواز سنی۔ میں نے کہا: یہ آواز کیسی ہے؟ کہا گیا: یہ بلال ہیں جو آپ کے آگے چل رہے ہیں۔” ابو امامہ ~h سے روایت ہے۔
+#6311
+E: “I entered Paradise and heard a soft sound of steps. I said, ‘What is this?’ They said, ‘This is Bilal.’ Then I entered Paradise and heard a soft sound of steps. I said, ‘What is this?’ They said, ‘This is al-Ghumaisa bint Milhan.’” From Anas ~h and from Jabir ~h.
+U: “میں جنت میں داخل ہوا تو قدموں کی ہلکی آواز سنی۔ میں نے کہا: یہ کیا ہے؟ انہوں نے کہا: یہ بلال ہیں۔ پھر میں جنت میں داخل ہوا تو قدموں کی ہلکی آواز سنی۔ میں نے کہا: یہ کیا ہے؟ انہوں نے کہا: یہ غمیصاء بنت ملحان ہیں۔” انس ~h سے اور جابر ~h سے روایت ہے۔
+#6312
+E: “I entered Paradise and heard a recitation in it. I said, ‘Who is this?’ They said, ‘Harithah ibn al-Numan.’ Such is goodness for you, such is goodness for you.” From Aishah ~e.
+U: “میں جنت میں داخل ہوا تو اس میں قراءت سنی۔ میں نے کہا: یہ کون ہے؟ انہوں نے کہا: حارثہ بن نعمان۔ نیکی تمہارے لیے ایسی ہی ہے، نیکی تمہارے لیے ایسی ہی ہے۔” عائشہ ~e سے روایت ہے۔
+N: The word for “goodness” (birr) is also used for being dutiful to parents.
+#6313
+E: “I entered Paradise and heard a clearing of the throat (nakhmah) from Nuaim.” From Abu Bakr al-Adawi, without naming a Companion (mursal).
+U: “میں جنت میں داخل ہوا تو نعیم کے کھنکارنے کی آواز سنی۔” ابوبکر عدوی سے مرسل روایت ہے۔
+N: The word is as printed; nahmah, a cough or a sound of the voice, which differs by a dot, may be meant.
+#6314
+E: “I entered Paradise and found that most of its people were of Yemen, and I found that most of the people of Yemen were Madhhij.” From Aishah ~e.
+U: “میں جنت میں داخل ہوا تو میں نے اس کے اکثر لوگ یمن کے پائے، اور یمن والوں میں سے اکثر مذحج کے پائے۔” عائشہ ~e سے روایت ہے۔
+N: Madhhij is a tribe of Yemen.
+#6315
+E: “I entered Paradise on the night I was taken on the night journey, and I heard a low sound at its side. I said, ‘O Jibril, what is this?’ He, peace be upon him, said, ‘This is Bilal, the caller to prayer.’” From Ibn Abbas ~t.
+U: “جس رات مجھے سیر کرائی گئی میں جنت میں داخل ہوا تو اس کے ایک پہلو میں دھیمی آواز سنی۔ میں نے کہا: اے جبریل! یہ کیا ہے؟ جبریل علیہ السلام نے کہا: یہ بلال مؤذن ہیں۔” ابن عباس ~t سے روایت ہے۔
+#6316
+E: “The umrah has entered into the hajj until the Day of Resurrection.” From Jabir ~h; and from Ibn Abbas ~t (marked as mursal).
+U: “قیامت کے دن تک عمرہ حج میں داخل ہو گیا ہے۔” جابر ~h سے؛ اور ابن عباس ~t سے (مرسل لکھا ہے) روایت ہے۔
+N: The source line has “mursal” after the name of Ibn Abbas, though he is a Companion; it does not say why.
+#6317
+E: “A woman entered the Fire because of a cat that she tied up: she did not feed it, and she did not let it eat of the small creatures of the earth, until it died.” From Abu Hurairah ~h and from Ibn Umar ~t.
+U: “ایک عورت ایک بلی کی وجہ سے آگ میں داخل ہوئی جسے اس نے باندھ رکھا تھا: نہ اسے کھلایا اور نہ اسے چھوڑا کہ زمین کے کیڑے مکوڑے کھا لے، یہاں تک کہ وہ مر گئی۔” ابوہریرہ ~h سے اور ابن عمر ~t سے روایت ہے۔
+#6318
+E: “Entering the House is entering into a good deed and coming out of an evil deed.” From Ibn Abbas ~t.
+U: “بیت (اللہ) میں داخل ہونا نیکی میں داخل ہونا اور برائی سے نکلنا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: The House seems to be the Kabah.
+#6319
+E: “A dirham that I give for a blood payment (aql) is dearer to me than a hundred for anything else.” From Anas ~h.
+U: “ایک درہم جو میں دیت (عقل) میں دوں مجھے اس کے علاوہ (کسی کام) میں سو (درہم) سے زیادہ پیارا ہے۔” انس ~h سے روایت ہے۔
+N: Aql is the payment for a killing or an injury. The word also means “mind”.
+#6320
+E: “A dirham that a man spends in his health is better than freeing a slave at his death.” From Abu Hurairah ~h.
+U: “ایک درہم جو آدمی اپنی صحت میں خرچ کرے اس کی موت کے وقت ایک غلام آزاد کرنے سے بہتر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6321
+E: “A lawful dirham with which honey is bought and drunk with rain water is a healing from every illness.” From Anas ~h.
+U: “ایک حلال درہم جس سے شہد خریدا جائے اور بارش کے پانی کے ساتھ پیا جائے ہر بیماری کی شفا ہے۔” انس ~h سے روایت ہے۔
+N: See the grading. This is not medical advice.
+#6322
+E: “A dirham of usury is worse with Allah than thirty-six acts of zina; and whoever’s flesh has grown from unlawful gain, the Fire is more fitting for him.” From Ibn Abbas ~t.
+U: “سود کا ایک درہم اللہ کے نزدیک چھتیس (بار) زنا سے زیادہ سخت ہے؛ اور جس کا گوشت حرام کمائی سے پلا ہو آگ اس کی زیادہ حق دار ہے۔” ابن عباس ~t سے روایت ہے۔
+#6323
+E: “A dirham of usury that a man eats knowingly is worse with Allah than thirty-six acts of zina.” From Abdullah ibn Hanzalah ~h.
+U: “سود کا ایک درہم جسے آدمی جانتے ہوئے کھائے اللہ کے نزدیک چھتیس (بار) زنا سے زیادہ سخت ہے۔” عبداللہ بن حنظلہ ~h سے روایت ہے۔
+#6324
+E: “Leave (in the udder) what calls the milk.” From Dirar ibn al-Azwar ~h.
+U: “دودھ کو بلانے والا (کچھ دودھ تھن میں) چھوڑ دو۔” ضرار بن ازور ~h سے روایت ہے۔
+N: It is about milking: a little milk is left so that more comes down.
+#6325
+E: “Leave Muadh be, for Allah boasts of him to the angels.” From Muadh ~h.
+U: “معاذ کو چھوڑ دو، کیونکہ اللہ فرشتوں کے سامنے ان پر فخر کرتا ہے۔” معاذ ~h سے روایت ہے۔
+#6326
+E: “Leave ‘it was said’ and ‘he said’, much asking, and wasting wealth.” From Ibn Masud ~h.
+U: “قیل و قال (کہا گیا اور اس نے کہا)، کثرت سے سوال کرنا اور مال ضائع کرنا چھوڑ دو۔” ابن مسعود ~h سے روایت ہے۔
+#6327
+E: “Leave what makes you doubt for what does not make you doubt.” From Anas ~h, from al-Hasan ibn Ali ~h, from Wabisah ibn Mabad ~h and from Ibn Umar ~t.
+U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے۔” انس ~h سے، حسن بن علی ~h سے، وابصہ بن معبد ~h سے اور ابن عمر ~t سے روایت ہے۔
+#6328
+E: “Leave what makes you doubt for what does not make you doubt; for truthfulness is calm and lying is doubt.” From al-Hasan.
+U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ سچائی اطمینان ہے اور جھوٹ شک ہے۔” حسن سے روایت ہے۔
+N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~h, named at 6327, seems to be meant.
+#6329
+E: “Leave what makes you doubt for what does not make you doubt; for truthfulness saves.” From al-Hasan.
+U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ سچائی نجات دیتی ہے۔” حسن سے روایت ہے۔
+N: The source line says only “al-Hasan”; al-Hasan ibn Ali ~h, named at 6327, seems to be meant.
+#6330
+E: “Leave what makes you doubt for what does not make you doubt; for you will not feel the loss of a thing that you left for Allah.” From Ibn Umar ~t.
+U: “جو تمہیں شک میں ڈالے اسے چھوڑ کر وہ (اختیار کرو) جو تمہیں شک میں نہ ڈالے؛ کیونکہ جو چیز تم نے اللہ کے لیے چھوڑی اس کا کھونا تم ہرگز محسوس نہیں کرو گے۔” ابن عمر ~t سے روایت ہے۔
+#6331
+E: “The supplication of a brother for his brother in his absence is not turned back.” From Imran ibn Husain ~h.
+U: “بھائی کی اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا رد نہیں کی جاتی۔” عمران بن حصین ~h سے روایت ہے۔
+#6332
+E: “The supplication of the one to whom good was done, for the one who did it, is not turned back.” From Ibn Umar ~t.
+U: “جس کے ساتھ احسان کیا گیا ہو اس کی احسان کرنے والے کے لیے دعا رد نہیں کی جاتی۔” ابن عمر ~t سے روایت ہے۔
+#6333
+E: “The supplication of the Muslim man for his brother in his absence is answered. At his head is an angel put in charge of him: whenever he prays for good for his brother, the angel says, ‘Amin, and for you the like of that.’” From Abu al-Darda ~h.
+U: “مسلمان آدمی کی اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا قبول ہوتی ہے۔ اس کے سر کے پاس ایک مقرر فرشتہ ہوتا ہے: جب بھی وہ اپنے بھائی کے لیے بھلائی کی دعا کرتا ہے فرشتہ کہتا ہے: آمین، اور تمہارے لیے بھی اسی جیسا ہو۔” ابو درداء ~h سے روایت ہے۔
+#6334
+E: “The supplication of a father for his child is like the supplication of the prophet for his ummah.” From Anas ~h.
+U: “باپ کی اپنی اولاد کے لیے دعا نبی کی اپنی امت کے لیے دعا کی طرح ہے۔” انس ~h سے روایت ہے۔
+#6335
+E: “The supplication of the father reaches to the veil.” From Umm Hakim ~e.
+U: “باپ کی دعا حجاب تک پہنچ جاتی ہے۔” ام حکیم ~e سے روایت ہے۔
+#6336
+E: “The supplication of a man for his brother in his absence is answered, and an angel at his head says, ‘Amin, and for you the like of that.’” From Umm Kurz ~e.
+U: “آدمی کی اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا قبول ہوتی ہے، اور اس کے سر کے پاس ایک فرشتہ کہتا ہے: آمین، اور تمہارے لیے بھی اسی جیسا ہو۔” ام کرز ~e سے روایت ہے۔
+#6337
+E: “The supplication of the wronged is answered, even if he is a wicked man; his wickedness is against himself.” From Abu Hurairah ~h.
+U: “مظلوم کی دعا قبول ہوتی ہے، اگرچہ وہ بدکار ہو؛ اس کی بدکاری اس کی اپنی جان پر ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6338
+E: “The supplication of Dhu al-Nun, peace be upon him, when he called with it in the belly of the fish: ‘There is no god but You, glory be to You; I was one of the wrongdoers.’ No Muslim man ever called with it for anything but Allah answered him.” From Sad ~h.
+U: “ذو النون علیہ السلام کی دعا، جب انہوں نے مچھلی کے پیٹ میں یہ دعا کی: ‘تیرے سوا کوئی معبود نہیں، تو پاک ہے؛ بے شک میں ظالموں میں سے تھا’۔ کسی مسلمان آدمی نے کبھی کسی چیز کے لیے اس کے ساتھ دعا نہیں کی مگر اللہ نے اس کی دعا قبول کی۔” سعد ~h سے روایت ہے۔
+N: Dhu al-Nun, “the one of the fish”, is the prophet Yunus, peace be upon him. The words are in al-Anbiya 21:87.
+#6339
+E: “One supplication in secret equals seventy supplications in public.” From Anas ~h.
+U: “پوشیدہ ایک دعا علانیہ ستر دعاؤں کے برابر ہے۔” انس ~h سے روایت ہے۔
+#6340
+E: “Leave the Abyssinians as long as they leave you, and let the Turks be as long as they let you be.” From a man.
+U: “حبشہ والوں کو چھوڑے رکھو جب تک وہ تمہیں چھوڑے رکھیں، اور ترکوں کو رہنے دو جب تک وہ تمہیں رہنے دیں۔” ایک آدمی سے روایت ہے۔
+#6341
+E: “Leave the beautiful barren woman and marry the black fertile woman, for I shall outnumber the nations with you on the Day of Resurrection.” From Ibn Sirin, without naming a Companion (mursal).
+U: “خوبصورت بانجھ عورت کو چھوڑ دو اور بہت بچے جننے والی کالی عورت سے نکاح کرو، کیونکہ میں قیامت کے دن تمہاری کثرت سے امتوں پر فخر کروں گا۔” ابن سیرین سے مرسل روایت ہے۔
+N: See the grading; it is no ground for contempt of anyone.
+#6342
+E: “Leave this world to its people. Whoever takes of this world more than suffices him takes his own death while he does not notice.” From Anas ~h.
+U: “دنیا کو دنیا والوں کے لیے چھوڑ دو۔ جس نے دنیا میں سے اپنی کفایت سے زیادہ لیا اس نے اپنی موت لی اور اسے خبر بھی نہیں۔” انس ~h سے روایت ہے۔
+#6343
+E: “Leave people so that some of them gain from others; and when one of you asks his brother for sincere advice, let him advise him sincerely.” From Abu al-Saib.
+U: “لوگوں کو چھوڑ دو کہ وہ ایک دوسرے سے حاصل کریں؛ اور جب تم میں سے کوئی اپنے بھائی سے خیر خواہی کا مشورہ مانگے تو وہ اس کی خیر خواہی کرے۔” ابو السائب سے روایت ہے۔
+N: It seems to be about buying and selling.
+#6344
+E: “Leave Safwan ibn al-Muattal be, for he is foul of tongue, good of heart.” From Safinah ~h.
+U: “صفوان بن معطل کو چھوڑ دو، کیونکہ وہ زبان کے برے، دل کے اچھے ہیں۔” سفینہ ~h سے روایت ہے۔
+N: See the grading. It is no ground for speaking ill of a Companion; the next hadith (6345) praises him.
+#6345
+E: “Leave Safwan be, for he loves Allah and His Messenger ﷺ.” From al-Hasan, without naming a Companion (mursal).
+U: “صفوان کو چھوڑ دو، کیونکہ وہ اللہ اور اس کے رسول ﷺ سے محبت کرتے ہیں۔” حسن سے مرسل روایت ہے۔
+#6346
+E: “Leave my Companions to me. By Him in Whose Hand is my soul, if you spent the like of Uhud in gold you would not reach their deeds.” From Anas ~h.
+U: “میرے صحابہ کو میرے لیے چھوڑ دو۔ اس ذات کی قسم جس کے ہاتھ میں میری جان ہے! اگر تم احد جتنا سونا بھی خرچ کرو تو ان کے اعمال کو نہ پہنچو گے۔” انس ~h سے روایت ہے۔
+#6347
+E: “Leave to me my Companions and my relatives by marriage.” From Anas ~h.
+U: “میرے صحابہ اور میرے سسرالی رشتے داروں کو میرے لیے چھوڑ دو۔” انس ~h سے روایت ہے۔
+#6348
+E: “Leave me from the black people, for the black one is only for his belly and his private parts.” From Ibn Abbas ~t.
+U: “مجھے کالوں سے (دور) رہنے دو، کیونکہ کالا تو صرف اپنے پیٹ اور اپنی شرم گاہ کے لیے ہوتا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: See the grading. No one is to be judged by their people or their colour; compare 6141 and 6142, which praise black people.
+#6349
+E: “Leave him, for the one who has a right may speak.” From Abu Hurairah ~h.
+U: “اسے چھوڑ دو، کیونکہ حق والے کو بات کہنے کا حق ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6350
+E: “Let him moan, for moaning is one of the names of Allah Most High, in which the sick person finds rest.” From Aishah ~e.
+U: “اسے کراہنے دو، کیونکہ کراہنا اللہ تعالیٰ کے ناموں میں سے ایک نام ہے جس سے بیمار آرام پاتا ہے۔” عائشہ ~e سے روایت ہے۔
+N: See the grading; ask a scholar before calling this a name of Allah.
+#6351
+E: “The supplications of the distressed: ‘O Allah, Your mercy I hope for, so do not leave me to myself for the blink of an eye, and set right for me all my affairs. There is no god but You.’” From Abu Bakrah ~h.
+U: “پریشان حال کی دعائیں: اے اللہ! میں تیری رحمت کی امید رکھتا ہوں، پس مجھے پلک جھپکنے کے برابر بھی میرے نفس کے سپرد نہ کر، اور میرا سارا حال درست کر دے۔ تیرے سوا کوئی معبود نہیں۔” ابو بکرہ ~h سے روایت ہے۔
+#6352
+E: “Two supplications have no veil between them and Allah: the supplication of the wronged, and the supplication of a man for his brother in his absence.” From Ibn Abbas ~t.
+U: “دو دعائیں ہیں جن کے اور اللہ کے درمیان کوئی پردہ نہیں: مظلوم کی دعا، اور آدمی کی اپنے بھائی کے لیے اس کی غیر موجودگی میں دعا۔” ابن عباس ~t سے روایت ہے۔
+#6353
+E: “Leave them, O Umar, for the eye sheds tears, the heart is stricken, and the time is near.” From Abu Hurairah ~h.
+U: “اے عمر! انہیں چھوڑ دو، کیونکہ آنکھ آنسو بہانے والی ہے، دل مصیبت زدہ ہے، اور وقت قریب کا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about women weeping for a dead person; “the time is near” means that the loss is fresh.
+#6354
+E: “Leave them to weep as long as he is with them; but when it has fallen due, let no weeping woman weep.” From Jabir ibn Atik ~h.
+U: “انہیں رونے دو جب تک وہ ان کے پاس ہے؛ پھر جب واجب ہو جائے تو کوئی رونے والی نہ روئے۔” جابر بن عتیک ~h سے روایت ہے۔
+N: “It has fallen due” seems to mean that he has died. Compare 6353 and 6355 on weeping.
+#6355
+E: “Leave them to weep; but beware, (O women,) of the cry of Shaytan. Whatever is from the eye and the heart is from Allah and from mercy, and whatever is from the hand and the tongue is from Shaytan.” From Ibn Abbas ~t.
+U: “انہیں رونے دو؛ اور (اے عورتو!) شیطان کی چیخ سے بچو۔ جو کچھ آنکھ اور دل سے ہو وہ اللہ کی طرف سے اور رحمت سے ہے، اور جو کچھ ہاتھ اور زبان سے ہو وہ شیطان کی طرف سے ہے۔” ابن عباس ~t سے روایت ہے۔
+#6356
+E: “Burying daughters is one of the noble deeds.” From Ibn Umar ~t.
+U: “بیٹیوں کو دفن کرنا اچھے کاموں میں سے ہے۔” ابن عمر ~t سے روایت ہے۔
+N: It can only be about daughters who have died. Burying a girl alive is a crime that the Quran condemns (al-Takwir 81:8–9). See the grading.
+#6357
+E: “He was buried in the clay from which he was created.” From Ibn Umar ~t.
+U: “وہ اسی مٹی میں دفن کیا گیا جس سے پیدا کیا گیا تھا۔” ابن عمر ~t سے روایت ہے۔
+N: The text does not say who is meant.
+#6358
+E: “The one who guides to good is like the one who does it.” From Ali ~h.
+U: “بھلائی کی راہ بتانے والا اس کے کرنے والے کی طرح ہے۔” علی ~h سے روایت ہے۔
+#6359
+E: “The blood of a whitish one is dearer to Allah than (that of) two black ones.” From Abu Hurairah ~h.
+U: “ایک سفیدی مائل (جانور) کا خون اللہ کو دو کالے (جانوروں کے خون) سے زیادہ پیارا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about the colour of animals of sacrifice, not about people.
+#6360
+E: “The blood of a whitish one is purer with Allah than the blood of two black ones.” From Kathirah bint Sufyan.
+U: “ایک سفیدی مائل (جانور) کا خون اللہ کے نزدیک دو کالے (جانوروں) کے خون سے زیادہ پاکیزہ ہے۔” کثیرہ بنت سفیان سے روایت ہے۔
+N: It is about the colour of animals of sacrifice, not about people.
+#6361
+E: “The blood of Ammar and his flesh are forbidden to the Fire: it may not eat him or touch him.” From Ali ~h.
+U: “عمار کا خون اور ان کا گوشت آگ پر حرام ہے کہ وہ اسے کھائے یا چھوئے۔” علی ~h سے روایت ہے۔
+#6362
+E: “Turn with the Book of Allah wherever it turns.” From Hudhaifah ~h.
+U: “اللہ کی کتاب کے ساتھ گھومو جدھر وہ گھومے۔” حذیفہ ~h سے روایت ہے۔
+#6363
+E: “Here you are, defend yourself.” From Aishah ~e.
+U: “(اے عورت!) لو، اپنا بدلہ لے لو۔” عائشہ ~e سے روایت ہے۔
+N: It is said to a woman; the text does not say on what occasion.
+#6364
+E: “The blood money for the fingers of the hands and the toes of the feet is the same: ten camels for each one.” From Ibn Abbas ~t.
+U: “دونوں ہاتھوں اور دونوں پاؤں کی انگلیوں کی دیت برابر ہے: ہر انگلی کے لیے دس اونٹ۔” ابن عباس ~t سے روایت ہے۔
+#6365
+E: “The blood money of the protected non-Muslim (dhimmi) is the blood money of the Muslim.” From Ibn Umar ~t.
+U: “ذمی کی دیت مسلمان کی دیت ہے۔” ابن عمر ~t سے روایت ہے۔
+N: Compare 6367 and 6369, which say half; see the grading of each and ask a scholar.
+#6366
+E: “The blood money of a man is his mind; and whoever has no mind has no religion.” From Jabir ~h.
+U: “آدمی کی دیت اس کی عقل ہے؛ اور جس کی عقل نہیں اس کا دین نہیں۔” جابر ~h سے روایت ہے۔
+N: “Blood money” is as printed (diyah); din, “religion”, seems to be meant, as the second half shows. It is no blame on a person with an illness of the mind.
+#6367
+E: “The blood money of one under treaty is half the blood money of the free man.” From Ibn Amr ~t.
+U: “معاہد (عہد والے) کی دیت آزاد کی دیت کی آدھی ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: See the note at 6365.
+#6368
+E: “The blood money of the slave who is buying his freedom is, for the share of him that is freed, the blood money of a free man, and for the share of him that is still owned, the blood money of a slave.” From Ibn Abbas ~t.
+U: “مکاتب کی دیت، جتنا وہ آزاد ہو چکا اس کے حساب سے آزاد کی دیت ہے، اور جتنا وہ غلام ہے اس کے حساب سے غلام کی دیت ہے۔” ابن عباس ~t سے روایت ہے۔
+N: He is a mukatab: a slave who has a contract to buy his freedom.
+#6369
+E: “The blood money of the disbeliever is half the blood money of the believer.” From Ibn Amr ~t.
+U: “کافر کی دیت مومن کی دیت کی آدھی ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: The Arabic has two words for blood money side by side (diyah and aql). See the note at 6365.
+#6370
+E: “A dinar that you spent in the way of Allah, a dinar that you spent on (freeing) a slave, a dinar that you gave in charity to a poor person, and a dinar that you spent on your family: the greatest of them in reward is the one that you spent on your family.” From Abu Hurairah ~h.
+U: “ایک دینار جو تم نے اللہ کی راہ میں خرچ کیا، ایک دینار جو تم نے غلام (آزاد کرنے) میں خرچ کیا، ایک دینار جو تم نے کسی مسکین پر صدقہ کیا، اور ایک دینار جو تم نے اپنے گھر والوں پر خرچ کیا: ان میں اجر میں سب سے بڑا وہ ہے جو تم نے اپنے گھر والوں پر خرچ کیا۔” ابوہریرہ ~h سے روایت ہے۔
+#6371
+E: “The house is a sanctuary; so whoever enters upon you in your sanctuary, kill him.” From Ubadah ibn al-Samit ~h.
+U: “گھر حرم ہے؛ پس جو تمہارے حرم میں تم پر داخل ہو جائے اسے قتل کر دو۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: Do not act on this entry: see the grading. Punishments belong to a court, never to private persons; ask a scholar about defending one’s home.
+#6372
+E: “The one who supplicates and the one who says Amin are partners in the reward; the reciter and the listener are partners in the reward; and the scholar and the learner are partners in the reward.” From Ibn Abbas ~t.
+U: “دعا کرنے والا اور آمین کہنے والا اجر میں شریک ہیں؛ پڑھنے والا اور سننے والا اجر میں شریک ہیں؛ اور عالم اور سیکھنے والا اجر میں شریک ہیں۔” ابن عباس ~t سے روایت ہے۔
+N: Without vowel marks, “the one who says Amin” (muammin) is written like “the believer” (mumin).
+#6373
+E: “The one who points to good is like the one who does it.” From Ibn Masud ~h, from Sahl ibn Sad ~h and from Abu Masud ~h.
+U: “بھلائی کی راہ دکھانے والا اس کے کرنے والے کی طرح ہے۔” ابن مسعود ~h سے، سہل بن سعد ~h سے اور ابو مسعود ~h سے روایت ہے۔
+#6374
+E: “The one who points to good is like the one who does it, and Allah loves that the one in distress be helped.” From Buraidah ~h and from Anas ~h.
+U: “بھلائی کی راہ دکھانے والا اس کے کرنے والے کی طرح ہے، اور اللہ مصیبت زدہ کی فریاد رسی کو پسند کرتا ہے۔” بریدہ ~h سے اور انس ~h سے روایت ہے۔
+#6375
+E: “The gourd enlarges the brain and increases the mind.” From Anas ~h.
+U: “کدو دماغ کو بڑا کرتا ہے اور عقل میں اضافہ کرتا ہے۔” انس ~h سے روایت ہے۔
+N: See the grading. This is not medical advice.
+#6376
+E: “Al-Dajjal is blind in the left eye and has thick hair. With him are a garden and a fire: his fire is a garden and his garden is a fire.” From Hudhaifah ~h.
+U: “دجال بائیں آنکھ سے کانا، گھنے بالوں والا ہے۔ اس کے ساتھ ایک جنت اور ایک آگ ہو گی: اس کی آگ جنت ہے اور اس کی جنت آگ ہے۔” حذیفہ ~h سے روایت ہے۔
+#6377
+E: “Al-Dajjal: his mother gives birth to him while she is cast in her grave; and when she has given birth to him, women conceive those who do much wrong.” From Abu Hurairah ~h.
+U: “دجال کو اس کی ماں اس حال میں جنے گی کہ وہ اپنی قبر میں پھینکی ہوئی ہو گی؛ پھر جب وہ اسے جن دے گی تو عورتیں بہت خطا کرنے والوں کو پیٹ میں اٹھائیں گی۔” ابوہریرہ ~h سے روایت ہے۔
+N: The meaning of the last words is not certain. See the grading.
+#6378
+E: “Al-Dajjal: his eye is green.” From Ubayy ~h.
+U: “دجال: اس کی آنکھ سبز ہے۔” ابی ~h سے روایت ہے۔
+#6379
+E: “Al-Dajjal has an eye wiped flat; between his eyes is written ‘disbeliever’, and every Muslim will read it.” From Anas ~h.
+U: “دجال کی آنکھ مٹی ہوئی ہے؛ اس کی دونوں آنکھوں کے درمیان ‘کافر’ لکھا ہوا ہے، جسے ہر مسلمان پڑھے گا۔” انس ~h سے روایت ہے۔
+#6380
+E: “No child is born to al-Dajjal, and he enters neither al-Madinah nor Makkah.” From Abu Said ~h.
+U: “دجال کی کوئی اولاد نہیں ہوتی، اور وہ نہ مدینہ میں داخل ہو گا اور نہ مکہ میں۔” ابو سعید ~h سے روایت ہے۔
+#6381
+E: “Al-Dajjal will come out of a land in the east called Khurasan. Peoples will follow him whose faces are like hammered shields.” From Abu Bakr ~h.
+U: “دجال مشرق کی ایک زمین سے نکلے گا جسے خراسان کہا جاتا ہے۔ ایسی قومیں اس کی پیروی کریں گی جن کے چہرے گویا کوٹی ہوئی ڈھالیں ہیں۔” ابوبکر ~h سے روایت ہے۔
+N: It is no ground for judging anyone by his land or his face.
+#6382
+E: “Supplication between the adhan and the iqamah is answered, so supplicate.” From Anas ~h.
+U: “اذان اور اقامت کے درمیان دعا قبول ہوتی ہے، پس دعا کرو۔” انس ~h سے روایت ہے۔
+#6383
+E: “Supplication is one of the soldiers of Allah, drawn up for battle: it turns back the decree after it has been made firm.” From Numair ibn Aws, without naming a Companion (mursal).
+U: “دعا اللہ کے لشکروں میں سے ایک تیار لشکر ہے: وہ تقدیر کو پختہ ہو جانے کے بعد لوٹا دیتی ہے۔” نمیر بن اوس سے مرسل روایت ہے۔
+N: See the grading; ask a scholar how supplication and the decree are understood together.
+#6384
+E: “Supplication is a weapon, the pillar of the religion, and the light of the heavens and the earth.” From Ali ~h.
+U: “دعا ہتھیار ہے، دین کا ستون ہے، اور آسمانوں اور زمین کا نور ہے۔” علی ~h سے روایت ہے۔
+#6385
+E: “Supplication is kept back from Allah until blessings are sent on Muhammad ﷺ and the people of his household.” From Ali ~h.
+U: “دعا اللہ سے رکی رہتی ہے یہاں تک کہ محمد ﷺ اور ان کے اہل بیت پر درود بھیجا جائے۔” علی ~h سے روایت ہے۔
+#6386
+E: “Supplication is the marrow of worship.” From Anas ~h.
+U: “دعا عبادت کا مغز ہے۔” انس ~h سے روایت ہے۔
+#6387
+E: “Supplication is answered between the call to prayer and the iqamah.” From Anas ~h.
+U: “اذان اور اقامت کے درمیان دعا قبول ہوتی ہے۔” انس ~h سے روایت ہے۔
+#6388
+E: “Supplication is the key of mercy, wudu is the key of the prayer, and the prayer is the key of Paradise.” From Ibn Abbas ~t.
+U: “دعا رحمت کی کنجی ہے، وضو نماز کی کنجی ہے، اور نماز جنت کی کنجی ہے۔” ابن عباس ~t سے روایت ہے۔
+#6389
+E: “Supplication is worship.” From al-Numan ibn Bashir ~h and from al-Bara ~h.
+U: “دعا ہی عبادت ہے۔” نعمان بن بشیر ~h سے اور براء ~h سے روایت ہے۔
+#6390
+E: “Supplication is not turned back between the adhan and the iqamah.” From Anas ~h.
+U: “اذان اور اقامت کے درمیان دعا رد نہیں کی جاتی۔” انس ~h سے روایت ہے۔
+#6391
+E: “Supplication turns back affliction.” From Abu Hurairah ~h.
+U: “دعا بلا کو لوٹا دیتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6392
+E: “Supplication turns back the decree, goodness increases provision, and a servant is kept from provision by the sin that he commits.” From Thawban ~h.
+U: “دعا تقدیر کو لوٹا دیتی ہے، نیکی رزق میں اضافہ کرتی ہے، اور بندہ اس گناہ کی وجہ سے جو وہ کرتا ہے رزق سے محروم کر دیا جاتا ہے۔” ثوبان ~h سے روایت ہے۔
+N: See the note at 6383.
+#6393
+E: “Supplication helps against what has come down and what has not come down; so keep to supplication, servants of Allah.” From Ibn Umar ~t.
+U: “دعا اس (مصیبت) میں نفع دیتی ہے جو اتر چکی اور جو ابھی نہیں اتری؛ پس اے اللہ کے بندو! دعا کو لازم پکڑو۔” ابن عمر ~t سے روایت ہے۔
+#6394
+E: “Blood of the size of a dirham is washed off, and the prayer is repeated because of it.” From Abu Hurairah ~h.
+U: “درہم کے برابر خون دھویا جائے گا اور اس کی وجہ سے نماز دہرائی جائے گی۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#6395
+E: “Dinars and dirhams are the seals of Allah on His earth: whoever brings the seal of his Master, his need is fulfilled.” From Abu Hurairah ~h.
+U: “دینار اور درہم زمین میں اللہ کی مہریں ہیں: جو اپنے مولیٰ کی مہر لے کر آئے اس کی حاجت پوری کر دی جاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#6396
+E: “This world is forbidden to the people of the Hereafter, the Hereafter is forbidden to the people of this world, and this world and the Hereafter are forbidden to the people of Allah.” From Ibn Abbas ~t.
+U: “دنیا آخرت والوں پر حرام ہے، آخرت دنیا والوں پر حرام ہے، اور دنیا اور آخرت (دونوں) اللہ والوں پر حرام ہیں۔” ابن عباس ~t سے روایت ہے۔
+N: See the grading; ask a scholar about its meaning. The Quran teaches asking for good in this world and in the Hereafter (al-Baqarah 2:201).
+#6397
+E: “This world is sweet and green. Whoever takes it rightfully is blessed in it; and many a one who wades into what his soul craves has nothing on the Day of Resurrection but the Fire.” From Ibn Amr ~t.
+U: “دنیا میٹھی اور سرسبز ہے۔ جس نے اسے حق کے ساتھ لیا اس کے لیے اس میں برکت دی جاتی ہے؛ اور بہت سے ایسے لوگ جو اپنے نفس کی خواہش میں گھسنے والے ہیں ان کے لیے قیامت کے دن آگ کے سوا کچھ نہیں۔” ابن عمرو ~t سے روایت ہے۔
+#6398
+E: “This world is sweet and fresh.” From Sad ~h.
+U: “دنیا میٹھی اور تر و تازہ ہے۔” سعد ~h سے روایت ہے۔
+#6399
+E: “This world is green and sweet.” From Maimunah ~e.
+U: “دنیا سرسبز اور میٹھی ہے۔” میمونہ ~e سے روایت ہے۔
+#6400
+E: “This world is green and sweet. Whoever earns wealth in it lawfully and spends it rightfully, Allah rewards him for it and makes him inherit His Paradise. And whoever earns wealth in it unlawfully and spends it wrongfully, Allah settles him in the abode of humiliation. And many a one who wades into the wealth of Allah and His Messenger ﷺ has the Fire on the Day of Resurrection.” From Ibn Umar ~t.
+U: “دنیا سرسبز اور میٹھی ہے۔ جس نے اس میں حلال طریقے سے مال کمایا اور اسے اس کے حق میں خرچ کیا، اللہ اسے اس پر ثواب دے گا اور اسے اپنی جنت کا وارث بنائے گا۔ اور جس نے اس میں ناجائز طریقے سے مال کمایا اور اسے ناحق خرچ کیا، اللہ اسے ذلت کے گھر میں اتارے گا۔ اور اللہ اور اس کے رسول ﷺ کے مال میں گھسنے والے بہت سے ایسے ہیں جن کے لیے قیامت کے دن آگ ہے۔” ابن عمر ~t سے روایت ہے۔
+#6401
+E: “This world is the home of the one who has no home and the wealth of the one who has no wealth; and for it gathers the one who has no mind.” From Aishah ~e, and from Ibn Masud ~h as his own words.
+U: “دنیا اس کا گھر ہے جس کا کوئی گھر نہیں اور اس کا مال ہے جس کا کوئی مال نہیں؛ اور اس کے لیے وہ جمع کرتا ہے جس کی عقل نہیں۔” عائشہ ~e سے، اور ابن مسعود ~h سے موقوف روایت ہے۔
+#6402
+E: “This world is seven thousand years; I am in the last thousand of them.” From al-Dahhak ibn Zaml.
+U: “دنیا سات ہزار سال ہے؛ میں اس کے آخری ہزار میں ہوں۔” ضحاک بن زمل سے روایت ہے۔
+N: See the grading. The time of the Hour is known to Allah alone (al-Araf 7:187); no date can be reckoned from this.
+#6403
+E: “This world is seven of the days of the Hereafter.” From Anas ~h.
+U: “دنیا آخرت کے دنوں میں سے سات دن ہے۔” انس ~h سے روایت ہے۔
+N: See the note at 6402.
+#6404
+E: “This world is the prison of the believer and the paradise of the disbeliever.” From Abu Hurairah ~h, from Salman ~h and from Ibn Umar ~t.
+U: “دنیا مومن کا قید خانہ اور کافر کی جنت ہے۔” ابوہریرہ ~h سے، سلمان ~h سے اور ابن عمر ~t سے روایت ہے۔
+#6405
+E: “This world is the prison of the believer and his year of drought; when he parts from this world he parts from the prison and the drought.” From Ibn Amr ~t.
+U: “دنیا مومن کا قید خانہ اور اس کا قحط ہے؛ پس جب وہ دنیا سے جدا ہوتا ہے تو قید خانے اور قحط سے جدا ہو جاتا ہے۔” ابن عمرو ~t سے روایت ہے۔
+#6406
+E: “This world is all (passing) enjoyment, and the best enjoyment of this world is the righteous woman.” From Ibn Amr ~t.
+U: “دنیا ساری کی ساری سامان ہے، اور دنیا کا سب سے بہتر سامان نیک عورت ہے۔” ابن عمرو ~t سے روایت ہے۔
+#6407
+E: “This world is a journey of five hundred years.” From Hudhaifah ~h.
+U: “دنیا پانچ سو سال کی مسافت ہے۔” حذیفہ ~h سے روایت ہے۔
+#6408
+E: “This world is cursed; cursed is what is in it, except commanding what is right, or forbidding what is wrong, or the remembrance of Allah.” From Ibn Masud ~h.
+U: “دنیا ملعون ہے، جو کچھ اس میں ہے ملعون ہے، سوائے نیکی کا حکم دینے، یا برائی سے روکنے، یا اللہ کے ذکر کے۔” ابن مسعود ~h سے روایت ہے۔
+#6409
+E: “This world is cursed; cursed is what is in it, except the remembrance of Allah and what is close to it, and a scholar or a learner.” From Abu Hurairah ~h and from Ibn Masud ~h.
+U: “دنیا ملعون ہے، جو کچھ اس میں ہے ملعون ہے، سوائے اللہ کے ذکر کے اور جو اس کے قریب ہو، اور عالم یا سیکھنے والے کے۔” ابوہریرہ ~h سے اور ابن مسعود ~h سے روایت ہے۔
+#6410
+E: “This world is cursed; cursed is what is in it, except that by which the Face of Allah, Mighty and Majestic, is sought.” From Abu al-Darda ~h.
+U: “دنیا ملعون ہے، جو کچھ اس میں ہے ملعون ہے، سوائے اس کے جس سے اللہ عز و جل کا چہرہ چاہا جائے۔” ابو درداء ~h سے روایت ہے۔
+#6411
+E: “This world is cursed; cursed is what is in it, except what of it is for Allah, Mighty and Majestic.” From Jabir ~h.
+U: “دنیا ملعون ہے، جو کچھ اس میں ہے ملعون ہے، سوائے اس کے جو اس میں سے اللہ عز و جل کے لیے ہو۔” جابر ~h سے روایت ہے۔
+#6412
+E: “This world is not clear (of trouble) for a believer; how could it be, when it is his prison and his trial?” From Aishah ~e.
+U: “دنیا کسی مومن کے لیے صاف (خالص) نہیں ہوتی؛ کیسے ہو، جبکہ وہ اس کا قید خانہ اور اس کی آزمائش ہے؟” عائشہ ~e سے روایت ہے۔
+#6413
+E: “This world is not fitting for Muhammad ﷺ, nor for the family of Muhammad ﷺ.” From Aishah ~e.
+U: “دنیا نہ محمد ﷺ کے لائق ہے اور نہ آل محمد ﷺ کے۔” عائشہ ~e سے روایت ہے۔
+#6414
+E: “Medicine is part of the decree, and it may help by the permission of Allah Most High.” From Ibn Abbas ~t.
+U: “دوا تقدیر میں سے ہے، اور وہ اللہ تعالیٰ کے حکم سے کبھی نفع دیتی ہے۔” ابن عباس ~t سے روایت ہے۔
+#6415
+E: “Medicine is part of the decree, and He helps whom He wills with what He wills.” From Ibn Abbas ~t.
+U: “دوا تقدیر میں سے ہے، اور وہ جسے چاہتا ہے جس چیز سے چاہتا ہے نفع دیتا ہے۔” ابن عباس ~t سے روایت ہے۔
+N: “He” is Allah.
+#6416
+E: “The registers are three: a register of which Allah forgives nothing, a register for which Allah does not care at all, and a register of which Allah leaves nothing. As for the register of which Allah forgives nothing, it is associating others with Allah. As for the register for which Allah does not care at all, it is the servant’s wronging himself in what is between him and his Lord: the fast of a day that he left, or a prayer that he left; for Allah forgives that if He wills and passes over it. And as for the register of which Allah leaves nothing, it is the wrongs of the servants among themselves: retribution, without fail.” From Aishah ~e.
+U: “دفتر تین ہیں: ایک دفتر جس میں سے اللہ کچھ نہیں بخشے گا، ایک دفتر جس کی اللہ کچھ پروا نہیں کرتا، اور ایک دفتر جس میں سے اللہ کچھ نہیں چھوڑے گا۔ وہ دفتر جس میں سے اللہ کچھ نہیں بخشے گا اللہ کے ساتھ شریک ٹھہرانا ہے۔ وہ دفتر جس کی اللہ کچھ پروا نہیں کرتا بندے کا اپنے آپ پر ظلم ہے اس میں جو اس کے اور اس کے رب کے درمیان ہے: کسی دن کا روزہ جو اس نے چھوڑا، یا کوئی نماز جو اس نے چھوڑی؛ کیونکہ اللہ چاہے تو اسے بخش دیتا اور درگزر کرتا ہے۔ اور وہ دفتر جس میں سے اللہ کچھ نہیں چھوڑے گا بندوں کے آپس کے مظالم ہیں: بدلہ، لازمی طور پر۔” عائشہ ~e سے روایت ہے۔
+N: It is no leave to give up the prayer or the fast.
+#6417
+E: “Oil takes away wretchedness, clothing shows wealth, and kindness to the servant is one of the things by which Allah humbles the enemy.” From Talhah ~h.
+U: “تیل (لگانا) بدحالی کو دور کرتا ہے، لباس مال داری کو ظاہر کرتا ہے، اور خادم کے ساتھ احسان ان چیزوں میں سے ہے جن سے اللہ دشمن کو ذلیل کرتا ہے۔” طلحہ ~h سے روایت ہے۔
+#6418
+E: “The white rooster with the parted comb is my beloved and the beloved of my beloved Jibril, peace be upon him. It guards its house and sixteen houses of its neighbours: four on the right, four on the left, four in front and four behind.” From Anas ~h.
+U: “سفید، بٹی ہوئی کلغی والا مرغ میرا پیارا ہے اور میرے پیارے جبریل علیہ السلام کا پیارا ہے۔ وہ اپنے گھر کی اور اپنے پڑوسیوں کے سولہ گھروں کی حفاظت کرتا ہے: چار دائیں، چار بائیں، چار آگے اور چار پیچھے۔” انس ~h سے روایت ہے۔
+N: See the grading.
+#6419
+E: “The white rooster is my friend.” From Ayyub, from Utbah.
+U: “سفید مرغ میرا دوست ہے۔” ایوب سے، وہ عتبہ سے روایت کرتے ہیں۔
+N: See the grading. The names are given as printed.

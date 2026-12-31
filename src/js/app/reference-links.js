@@ -1,7 +1,7 @@
-const REF_RE=/(al-Bukhārī|Muslim|Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah)\s(\d{1,4})((?:,\s\d{1,4})*)(?![\d–-])/g,REF_BOOK={"al-Bukhārī":"bukhari","Muslim":"muslim","Abū Dāwūd":"abudawud","at-Tirmidhī":"tirmidhi","an-Nasāʾī":"nasai","Ibn Mājah":"ibnmajah"};
+const REF_RE=/((?<!(?:Ṣaḥīḥ|Ḍaʿīf) )al-Adab al-Mufrad|al-Bukhārī|Muslim|Abū Dāwūd|at-Tirmidhī|an-Nasāʾī|Ibn Mājah)\s(\d{1,4})((?:,\s\d{1,4})*)(?![\d–-])/g,REF_BOOK={"al-Adab al-Mufrad":"adab","al-Bukhārī":"bukhari","Muslim":"muslim","Abū Dāwūd":"abudawud","at-Tirmidhī":"tirmidhi","an-Nasāʾī":"nasai","Ibn Mājah":"ibnmajah"};
 /* Muslim is cited by ʿAbd al-Bāqī's numbers (e.g. 2137); the library numbers its hadith 1…7563 in its own way. MUSLIM_MAP (standard → library) is built from the library's own "arabicnumber" field. */
 const MUSLIM_REV=MUSLIM_MAP.map((hn,n)=>[hn,n]).filter(x=>x[0]>0).sort((a,b)=>a[0]-b[0]);
-function hLabel(b,n,an){if(b!=="muslim")return (HB_SHORT[b]||b)+" "+n;
+function hLabel(b,n,an){if(HB_OWN[b]&&n%1)return HB_SHORT[b]+" "+Math.floor(n)+" · report "+Math.round(n%1*10);if(b!=="muslim")return (HB_SHORT[b]||b)+" "+n;
   if(an!=null&&an!==""&&an!=="None"){const [i,f]=String(an).split(".");return "Muslim "+i+(f&&+f>1?" · part "+(+f):"")}
   n=+n;if(n<93)return "Muslim, introduction "+n;let lo=0,hi=MUSLIM_REV.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(MUSLIM_REV[m][0]<=n){r=MUSLIM_REV[m];lo=m+1}else hi=m-1}
   return r?"Muslim "+r[1]:"Muslim (library no. "+n+")"}
@@ -12,7 +12,7 @@ function hCnt(b){const n=HBOOKS[b].count;return b==="muslim"?"Numbered 1–"+(MU
 const MUSLIM_PICK={sd_musarrif:{2654:6751},wudu_after:{234:554},finger_53:{580:1310},me_istighfar100:{2702:6859},rise5:{476:1069},ms_nur:{763:1799},dk_ighfirli:{2697:6850},dif_ahzab:{1742:4543},hj_safa:{1218:2951},hj_dhabh:{1966:5090},so_sabab:{2601:6623},na_rih:{899:2085},sd_kasal:{589:6871},pl_bunia:{16:113},pe_qada:{335:763},op_jumtah:{875:2024},op_sahw:{572:1287},rz_shaar:{1977:5119},bd_amal:{1718:4493}};
 /* outside the duʿāʾ cards: Muslim numbers whose first part is not the one the sentence is about (found by comparing the sentences with the hadith text) */
 const MUSLIM_PROSE={134:345,464:1039,763:1789,1618:4154,1797:4657,2658:6756,881:2037,1218:2951,1977:5119,1144:2684};
-function refHref(b,n,key){if(b==="muslim"){const pk=key&&MUSLIM_PICK[key]&&MUSLIM_PICK[key][n];n=pk||(!key&&MUSLIM_PROSE[n])||MUSLIM_MAP[n]||0;if(!n)return null}return "#hadith-"+b+"-"+n}
+function refHref(b,n,key){if(b==="muslim"){const pk=key&&MUSLIM_PICK[key]&&MUSLIM_PICK[key][n];n=pk||(!key&&MUSLIM_PROSE[n])||MUSLIM_MAP[n]||0;if(!n)return null}if(b==="adab"&&n>1322)return null;return "#hadith-"+b+"-"+n}
 function refLinksH(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentNode.closest("a,button,script,style,textarea,input,.nzar,.hdar,summary")?NodeFilter.FILTER_REJECT:REF_RE.test(t.nodeValue)?(REF_RE.lastIndex=0,NodeFilter.FILTER_ACCEPT):NodeFilter.FILTER_SKIP});
   const ns=[];let t;while((t=w.nextNode()))ns.push(t);
   for(const tn of ns){const tx=tn.nodeValue,f=document.createDocumentFragment();let last=0;REF_RE.lastIndex=0;let m;

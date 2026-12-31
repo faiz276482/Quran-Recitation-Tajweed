@@ -45,6 +45,11 @@ with sync_playwright() as p:
     ok(has(r,1,["Tirmidhi 1956"]),"Arabic, another form of the word (ابتسام / تبسمك): Tirmidhi 1956 first (not the Bismillāh letter Ibn Mājah 1800)")
     r=run(pg,"مسکرانا صدقہ ہے")
     ok(has(r,5,["Tirmidhi 1956","Tirmidhi 1970"]),"Urdu: smiling is charity in the top 5")
+    # aṣ-Ṣaḥīḥah box: numbers and links only (owner, 2026-12-31). The query is the hadith of Tirmidhi 1956, which is no. 572 there
+    x=pg.query_selector("#hssSah"); x and x.evaluate("e=>e.open=true"); L=[a.get_attribute("href") for a in pg.query_selector_all("#hssSah li:first-child a")]
+    ok(x is not None and pg.inner_text("#hssSah li:first-child b")=="No. 572" and len(L)==3 and re.match(r"https://en\.tohed\.com/hadith/silsilah-sahihah/\d+/$",L[0]) and re.match(r"https://tohed\.com/hadith/silsilah-sahihah/\d+/$",L[1]) and L[2].startswith("https://shamela.ws/book/9442/"),"📗 aṣ-Ṣaḥīḥah box: no. 572 first, with links to English, Urdu and Arabic "+str(L))
+    ok(x is not None and len(pg.query_selector_all("#hssSah li"))<=6 and "holds only the number and the links" in pg.inner_text("#hssSah"),"…at most six numbers, and it says that the app holds no text of the book")
+    run(pg,"Cauliflower cures cancer"); ok(pg.query_selector("#hssSah") is None,"…no guessed numbers when a word is in no hadith at all")
     pg.fill("#hssQ","dene wala haath lene wale haath se behtar hai"); pg.wait_for_function("document.querySelector('#hssRu .hssru')",timeout=60000)
     ok(pg.inner_text("#hssRu .hssru")=="دینے والا ہاتھ لینے والے ہاتھ سے بہتر ہے","🔤 Roman Urdu shown in Urdu script while typing: "+pg.inner_text("#hssRu .hssru"))
     r=run(pg,"dene wala haath lene wale haath se behtar hai")
@@ -65,6 +70,13 @@ with sync_playwright() as p:
     ok(not bad,"everyday Roman Urdu words are read right "+str(bad))
     # the order rule itself: a word-for-word card passes only cards 25+ points lower, inside its own ten
     ok(pg.evaluate("srLift([{p:59},{p:80},{p:28},{p:90,lz:3},{p:50}]).map(x=>x.p).join()")=="59,80,90,28,50" and pg.evaluate("srLift([...Array(10).fill({p:1}),{p:90,lz:3}])[10].lz")==3,"📜 passes only much weaker results of its own ten")
+    # the hadith page's own order: the worker's score + 0.2 × the share of the typed words in the same order; a card without its text counts as the average of the others
+    ok(pg.evaluate("hssSort([{i:1,ok:1,o:1,or:0},{i:2,ok:1,o:.95,or:.5},{i:3,ok:0,o:.94},{i:4,ok:1,o:.5,or:1}]).map(x=>x.i).join()")=="2,3,1,4" and pg.evaluate("hssSort([...Array(10).fill({ok:1,o:1,or:0}),{ok:1,o:9,or:1,z:1}])[10].z")==1,"the words' order moves a hadith up, inside its own ten; a card that did not load is not sunk")
+    ok(abs(pg.evaluate("hssOrder('one two three',['x One, two! y three z'])")-2.95/3)<1e-6 and pg.evaluate("hssOrder('one two three',['three',null])")<.34,"typed words in the same order are counted, a skipped word costs a little")
+    # words no hadith has: Latin letters without everyday Roman Urdu words, and a small spelling mistake
+    r=run(pg,"gheebat"); ok(has(r,3,["Abu Dawud 4874","Abū Dāwūd 4874","Muslim 2589","Tirmidhi 1934"]) and "Urdu reading" in pg.inner_text("#hssSt"),"one Roman Urdu word is understood (gheebat = backbiting): "+str([x[:40] for x in r[:3]]))
+    r=run(pg,"kalonji"); ok(has(r,3,["Ibn Majah 3447","Ibn Mājah 3447","Bukhari 5687","Bukhari 5688"]),"…kalonji = black seed: "+str([x[:40] for x in r[:3]]))
+    r=run(pg,"backbitting is eating the flesh of your brother"); ok("backbitting" in pg.inner_text("#hssSt") and "closest word" in pg.inner_text("#hssSt") and "backbit" in pg.evaluate("[...document.querySelectorAll('#hssR .hd')].slice(0,3).map(x=>x.textContent).join(' ')").lower(),"a misspelt word is searched as the closest one, and the page says so")
     pg.fill("#hssQ","Amal ka daro madar niyato par hai"); pg.wait_for_function("(document.querySelector('#hssRu .hssru')||{}).textContent?.startsWith('اعمال')",timeout=60000)
     ok(pg.inner_text("#hssRu .hssru")=="اعمال کا دارومدار نیتوں پر ہے","Roman Urdu: two typed words that are one Urdu word are joined, and an untyped final ں is found: "+pg.inner_text("#hssRu .hssru"))
     r=run(pg,"Amal ka daro madar niyato par hai")
@@ -93,6 +105,10 @@ with sync_playwright() as p:
     ok(pg.inner_text("#hssRu").strip()=="","English is left as typed (no Urdu line)")
     r=run(pg,"حیا ایمان کا حصہ ہے")
     ok(has(r,10,["Bukhari 9","Bukhari 24","Abu Dawud 4676"]),"Urdu: modesty-is-part-of-faith hadith in the top 10")
+    for q,w,t in [("vahan ki bimari",["Abu Dawud 4297"],"vahan with a v = wahn, love of this world"),("mashqooq cheezon se bacho",["Bukhari 52"],"mashqooq finds the doubtful matters"),("riyakari",["Ibn Majah 4207","Ibn Mājah 4207"],"riyakari = showing off")]:
+        r=run(pg,q); ok(has(r,3,w),"Roman Urdu: "+t+" "+str([x[:40] for x in r[:3]]))
+    pg.fill("#hssQ","wahan ki bimari"); pg.wait_for_function("document.querySelector('#hssRu').innerText.includes('بیماری')",timeout=60000)
+    ok("وہاں" in pg.inner_text("#hssRu") and "وہن" not in pg.inner_text("#hssRu"),"wahan with a w stays “there”")
     r=run(pg,"went to the graveyard and said I would love to see our brothers")
     ok(has(r,5,["Muwatta 58","Muwaṭṭaʾ 58","Malik 58"]),"reviewed 🤖 AI English is searched: Muwaṭṭaʾ 58 in the top 5 "+str([x[:40] for x in r[:3]]))
     ok("AI-written translations" in pg.inner_text("#hssExp") if pg.query_selector("#hssExp") else False,"🧪 note says the reviewed AI translations are searched")
@@ -131,7 +147,7 @@ with sync_playwright() as p:
     ok(not pg.is_checked("#hssBooks"),"“Bukhārī and Muslim first” is off by default")
     r=run(pg,"Amal ka daromadar niyato par hai"); off0,offa=r[0].split(" · open")[0],also()
     pg.check("#hssBooks"); r=run(pg,"Amal ka daromadar niyato par hai"); a1=also()
-    ok(pg.evaluate("localStorage.getItem('hss-books')")=="true" and "Bukhari" in r[0].split(" · open")[0] and a1.startswith("Bukhari 1 ·") and a1.index("Muslim 1907")<a1.index("Nasāʾī 75"),"on: the intentions hadith opens on an al-Bukhārī copy, “also in” starts Bukhari 1, Muslim before an-Nasāʾī ("+r[0][:50]+" | "+a1[:80]+")")
+    ok(pg.evaluate("localStorage.getItem('hss-books')")=="true" and "Bukhari" in r[0].split(" · open")[0] and "Bukhari 1" in re.split(r" · ",r[0].split(" · open")[0]+" · "+a1) and a1.startswith("Bukhari ") and a1.rindex("Bukhari ")<a1.index("Muslim 1907")<a1.index("Nasāʾī 75"),"on: the intentions hadith opens on an al-Bukhārī copy, “also in” has the other al-Bukhārī copies first, then Muslim, then an-Nasāʾī ("+r[0][:50]+" | "+a1[:80]+")")
     ok(pg.query_selector("#hssR > details.hssalso .hssago") is not None and "Tap to read them" in pg.inner_text("#hssR > details.hssalso summary"),"the “also in” box has a Tap to read them button")
     pg.uncheck("#hssBooks"); r=run(pg,"Amal ka daromadar niyato par hai")
     ok(r[0].split(" · open")[0]==off0 and also()==offa,"off again: the same order as before ("+off0[-20:]+")")

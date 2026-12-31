@@ -1,0 +1,512 @@
+#7007
+E: “The fortunate one is he who was fortunate in his mother’s belly, and the wretched one is he who was wretched in his mother’s belly.” From Abu Hurairah ~h.
+U: “خوش بخت وہ ہے جو اپنی ماں کے پیٹ میں خوش بخت ہوا، اور بدبخت وہ ہے جو اپنی ماں کے پیٹ میں بدبخت ہوا۔” ابوہریرہ ~h سے روایت ہے۔
+#7008
+E: “Travel is a piece of torment: it keeps one of you from his food, his drink and his sleep. So when one of you has done what he set out for, let him hurry back to his family.” From Abu Hurairah ~h.
+U: “سفر عذاب کا ایک ٹکڑا ہے، وہ تم میں سے ایک کو اس کے کھانے، اس کے پینے اور اس کی نیند سے روک دیتا ہے۔ پس جب تم میں سے کوئی اپنے سفر کی حاجت پوری کر لے تو اپنے گھر والوں کی طرف لوٹنے میں جلدی کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#7009
+E: “The lower (part) is easier.” From Abu Ayyub ~h.
+U: “نچلا (حصہ) زیادہ آسان ہے۔” ابو ایوب ~h سے روایت ہے۔
+N: The text does not say what the lower part belongs to; the lower part of a house seems to be meant.
+#7010
+E: “Calm, servants of Allah, calm!” From Jabir ~h.
+U: “سکون! اللہ کے بندو! سکون!” جابر ~h سے روایت ہے۔
+#7011
+E: “Calm is in the people of sheep and cattle.” From Abu Hurairah ~h.
+U: “سکون بکریوں اور گایوں والوں میں ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7012
+E: “Calm is a gain, and leaving it is a loss.” From Abu Hurairah ~h.
+U: “سکون غنیمت ہے اور اسے چھوڑنا تاوان ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7013
+E: “The just and humble ruler is the shade of Allah and His spear on the earth. The deeds of seventy truthful ones (siddiq) are raised up for him.” From Abu Bakr ~h.
+U: “عادل، تواضع کرنے والا حاکم زمین میں اللہ کا سایہ اور اس کا نیزہ ہے۔ اس کے لیے ستر صدیقوں کا عمل اٹھایا جاتا ہے۔” ابوبکر ~h سے روایت ہے۔
+#7014
+E: “The ruler is the shade of the Most Merciful on the earth; every wronged one of His servants takes refuge with him. If he is just, the reward is his, and thanks are due from the people under him. If he is unjust or unfair and does wrong, the burden is on him, and patience is due from the people under him.” From Ibn Umar ~t.
+U: “حاکم زمین میں رحمٰن کا سایہ ہے، اس کے بندوں میں سے ہر مظلوم اس کی پناہ لیتا ہے۔ پس اگر وہ عدل کرے تو اس کے لیے اجر ہے اور رعایا پر شکر ہے۔ اور اگر وہ ظلم کرے یا ناانصافی کرے اور زیادتی کرے تو اس پر بوجھ ہے اور رعایا پر صبر ہے۔” ابن عمر ~t سے روایت ہے۔
+#7015
+E: “The ruler is the shade of Allah on the earth. So when one of you enters a town in which there is no ruler, let him not stay in it.” From Anas ~h.
+U: “حاکم زمین میں اللہ کا سایہ ہے۔ پس جب تم میں سے کوئی ایسے شہر میں داخل ہو جس میں کوئی حاکم نہ ہو تو وہ ہرگز اس میں نہ ٹھہرے۔” انس ~h سے روایت ہے۔
+#7016
+E: “The ruler is the shade of Allah on the earth. Whoever honours him, Allah (honours him); and whoever humiliates him, Allah (humiliates him).” From Abu Bakrah ~h.
+U: “حاکم زمین میں اللہ کا سایہ ہے۔ پس جس نے اس کی عزت کی اللہ (اس کی عزت کرے گا)، اور جس نے اس کی توہین کی اللہ (اسے ذلیل کرے گا)۔” ابو بکرہ ~h سے روایت ہے۔
+N: Words seem to be missing in the print, which ends both sentences with “Allah”. The words in brackets are filled in from the sense; compare 7018.
+#7017
+E: “The ruler is the shade of Allah on the earth. Whoever deceives him has gone astray, and whoever is sincere to him is guided.” From Anas ~h.
+U: “حاکم زمین میں اللہ کا سایہ ہے۔ پس جس نے اسے دھوکا دیا وہ گمراہ ہوا، اور جس نے اس کی خیر خواہی کی وہ ہدایت پا گیا۔” انس ~h سے روایت ہے۔
+#7018
+E: “The ruler is the shade of Allah on the earth; the weak one takes refuge with him, and by him the wronged one is helped. Whoever honours the ruler of Allah in this world, Allah will honour him on the Day of Resurrection.” From Abu Hurairah ~h.
+U: “حاکم زمین میں اللہ کا سایہ ہے، کمزور اس کی پناہ لیتا ہے اور اسی کے ذریعے مظلوم کی مدد ہوتی ہے۔ اور جس نے دنیا میں اللہ کے حاکم کی عزت کی، اللہ قیامت کے دن اس کی عزت کرے گا۔” ابوہریرہ ~h سے روایت ہے۔
+#7019
+E: “The ruler is the shade of Allah on the earth; every wronged one of His servants takes refuge with him. If he is just, the reward is his, and thanks are due from the people under him. If he is unjust, or unfair, or does wrong, the burden is on him, and patience is due from the people under him. When the rulers are unjust, the sky is without rain; when the zakah is withheld, the livestock perish; when zina appears, poverty and want appear; and when the covenant of protection is broken, the disbelievers are given the upper hand.” From Ibn Umar ~t.
+U: “حاکم زمین میں اللہ کا سایہ ہے، اس کے بندوں میں سے ہر مظلوم اس کی پناہ لیتا ہے۔ پس اگر وہ عدل کرے تو اس کے لیے اجر ہے اور رعایا پر شکر ہے۔ اور اگر وہ ظلم کرے یا ناانصافی کرے یا زیادتی کرے تو اس پر بوجھ ہے اور رعایا پر صبر ہے۔ جب حاکم ظلم کرتے ہیں تو آسمان سے بارش رک جاتی ہے؛ جب زکوٰۃ روکی جاتی ہے تو مویشی ہلاک ہو جاتے ہیں؛ جب زنا ظاہر ہوتا ہے تو فقر اور محتاجی ظاہر ہوتی ہے؛ اور جب (امان کا) عہد توڑا جاتا ہے تو کافروں کو غلبہ دے دیا جاتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#7020
+E: “Paying in advance for the young of the unborn young is usury.” From Ibn Abbas ~t.
+U: “حمل کے حمل کے لیے پیشگی قیمت دینا سود ہے۔” ابن عباس ~t سے روایت ہے۔
+N: It is about buying the young that an animal, itself not yet born, will one day bear.
+#7021
+E: “Consumption is martyrdom.” From Ubadah ibn al-Samit ~h.
+U: “سل (کی بیماری) شہادت ہے۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: Consumption is a wasting illness of the lungs. Dying of it seems to be meant. This is not medical advice; the illness needs a doctor.
+#7022
+E: “Easy dealing is profit, and hardness is ill fortune.” From Ibn Umar ~t and from Abu Hurairah ~h.
+U: “نرمی (سے معاملہ کرنا) نفع ہے اور سختی نحوست ہے۔” ابن عمر ~t سے اور ابوہریرہ ~h سے روایت ہے۔
+#7023
+E: “Good bearing is one part of seventy-five parts of prophethood.” From Anas ~h.
+U: “اچھی وضع نبوت کے پچھتر حصوں میں سے ایک حصہ ہے۔” انس ~h سے روایت ہے۔
+#7024
+E: “Good bearing, taking one’s time and moderation are one part of twenty-four parts of prophethood.” From Abdullah ibn Sarjis ~h.
+U: “اچھی وضع، ٹھہراؤ اور میانہ روی نبوت کے چوبیس حصوں میں سے ایک حصہ ہے۔” عبداللہ بن سرجس ~h سے روایت ہے۔
+#7025
+E: “To hear and obey is a duty on the Muslim man in what he likes or dislikes, as long as he is not commanded to sin. When he is commanded to sin, there is no hearing on him and no obeying.” From Ibn Umar ~t.
+U: “سننا اور اطاعت کرنا مسلمان آدمی پر حق ہے، اس میں جو اسے پسند ہو یا ناپسند ہو، جب تک اسے گناہ کا حکم نہ دیا جائے۔ پس جب اسے گناہ کا حکم دیا جائے تو اس پر نہ سننا ہے اور نہ اطاعت۔” ابن عمر ~t سے روایت ہے۔
+#7026
+E: “The sunnah is two sunnahs: a sunnah in an obligation and a sunnah in what is not an obligation. The sunnah that is in an obligation has its root in the Book of Allah Most High: to take it is guidance and to leave it is misguidance. And the sunnah whose root is not in the Book of Allah Most High: to take it is a virtue and to leave it is not a sin.” From Abu Hurairah ~h.
+U: “سنت دو سنتیں ہیں: ایک سنت فرض میں اور ایک سنت غیر فرض میں۔ وہ سنت جو فرض میں ہے اس کی اصل اللہ تعالیٰ کی کتاب میں ہے: اسے اختیار کرنا ہدایت ہے اور اسے چھوڑنا گمراہی ہے۔ اور وہ سنت جس کی اصل اللہ تعالیٰ کی کتاب میں نہیں: اسے اختیار کرنا فضیلت ہے اور اسے چھوڑنا گناہ نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#7027
+E: “The sunnah is two sunnahs: from a prophet and from a just imam.” From Ibn Abbas ~t.
+U: “سنت دو سنتیں ہیں: ایک نبی سے اور ایک عادل امام سے۔” ابن عباس ~t سے روایت ہے۔
+#7028
+E: “The cat is a beast of prey.” From Abu Hurairah ~h.
+U: “بلی ایک درندہ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7029
+E: “The cat is one of the people of the house, and it is one of those males or females who go round among you.” From Abu Qatadah ~h.
+U: “بلی گھر والوں میں سے ہے، اور وہ تمہارے ہاں چکر لگانے والوں یا چکر لگانے والیوں میں سے ہے۔” ابو قتادہ ~h سے روایت ہے۔
+#7030
+E: “The siwak is a sunnah, so use the siwak at whatever time you wish.” From Abu Hurairah ~h.
+U: “مسواک سنت ہے، پس جس وقت چاہو مسواک کرو۔” ابوہریرہ ~h سے روایت ہے۔
+#7031
+E: “The siwak is a cure for every illness except al-sam, and al-sam is death.” From Aishah ~e.
+U: “مسواک ہر بیماری سے شفا ہے سوائے سام کے، اور سام موت ہے۔” عائشہ ~e سے روایت ہے۔
+N: This is not medical advice; see the grading.
+#7032
+E: “The siwak is a means of cleansing the mouth and a means of pleasing the Lord.” From Abu Bakr ~h, from Aishah ~e and from Abu Umamah ~h.
+U: “مسواک منہ کی پاکی کا ذریعہ اور رب کی رضا کا ذریعہ ہے۔” ابوبکر ~h سے، عائشہ ~e سے اور ابو امامہ ~h سے روایت ہے۔
+#7033
+E: “The siwak is a means of cleansing the mouth, a means of pleasing the Lord, and a means of making the sight clear.” From Ibn Abbas ~t.
+U: “مسواک منہ کی پاکی کا ذریعہ، رب کی رضا کا ذریعہ اور نگاہ کو روشن کرنے کا ذریعہ ہے۔” ابن عباس ~t سے روایت ہے۔
+N: This is not medical advice; see the grading.
+#7034
+E: “The siwak is of the natural way (fitrah).” From Abdullah ibn Jarad.
+U: “مسواک فطرت میں سے ہے۔” عبداللہ بن جراد سے روایت ہے۔
+#7035
+E: “The siwak is half of faith, and wudu is half of faith.” From Hassan ibn Atiyyah, without naming a Companion (mursal).
+U: “مسواک آدھا ایمان ہے، اور وضو آدھا ایمان ہے۔” حسان بن عطیہ سے مرسل روایت ہے۔
+#7036
+E: “The siwak is a duty, and the bath of Friday is a duty on every Muslim.” From Abdullah ibn Amr ibn Talhah and Rafi ibn Khadij ~h together.
+U: “مسواک واجب ہے، اور جمعہ کا غسل ہر مسلمان پر واجب ہے۔” عبداللہ بن عمرو بن طلحہ اور رافع بن خدیج ~h دونوں سے روایت ہے۔
+#7037
+E: “The siwak increases a man in clear speech.” From Abu Hurairah ~h.
+U: “مسواک آدمی کی فصاحت بڑھاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7038
+E: “The siwak makes the mouth pleasant and pleases the Lord.” From Ibn Abbas ~t.
+U: “مسواک منہ کو خوشبودار کرتی ہے اور رب کو راضی کرتی ہے۔” ابن عباس ~t سے روایت ہے۔
+#7039
+E: “The surah in which the cow is mentioned is the great tent of the Quran. So learn it, for learning it is a blessing and leaving it is a regret, and the batalah are not able for it.” From Abu Said ~h.
+U: “وہ سورت جس میں گائے کا ذکر ہے قرآن کا بڑا خیمہ ہے۔ پس اسے سیکھو، کیونکہ اسے سیکھنا برکت اور اسے چھوڑنا حسرت ہے، اور باطل والے (بطلہ) اس کی طاقت نہیں رکھتے۔” ابو سعید ~h سے روایت ہے۔
+N: The surah is al-Baqarah (2). Batalah means people of falsehood; the word is also used for sorcerers.
+#7040
+E: “Al-Salam (Peace) is a great name of the names of Allah, which He has made a covenant of safety among His creation. So when a Muslim greets a Muslim with peace, it is forbidden for him to mention him except with good.” From Ibn Abbas ~t.
+U: “سلام اللہ کے ناموں میں سے ایک عظیم نام ہے، جسے اس نے اپنی مخلوق کے درمیان (امان کا) ذمہ بنایا ہے۔ پس جب مسلمان نے مسلمان کو سلام کیا تو اس پر حرام ہو گیا کہ اس کا ذکر بھلائی کے سوا کرے۔” ابن عباس ~t سے روایت ہے۔
+#7041
+E: “Al-Salam (Peace) is one of the names of Allah, which Allah has placed on the earth; so spread it among you. For when the Muslim man passes by some people and greets them with peace, and they return it to him, he has one degree of merit over them because he reminded them of peace. And if they do not return it to him, one who is better and purer than they returns it to him.” From Ibn Masud ~h.
+U: “سلام اللہ کے ناموں میں سے ایک نام ہے، اللہ نے اسے زمین میں رکھا ہے؛ پس اسے آپس میں پھیلاؤ۔ کیونکہ مسلمان آدمی جب کسی قوم کے پاس سے گزرتا ہے اور انہیں سلام کرتا ہے اور وہ اسے جواب دیتے ہیں تو اسے ان پر ایک درجہ فضیلت ہوتی ہے اس لیے کہ اس نے انہیں سلام یاد دلایا۔ اور اگر وہ اسے جواب نہ دیں تو وہ اسے جواب دیتا ہے جو ان سے بہتر اور زیادہ پاکیزہ ہے۔” ابن مسعود ~h سے روایت ہے۔
+#7042
+E: “Peace (al-salam) is a greeting for our religion and a safety for those under our protection.” From Anas ~h.
+U: “سلام ہماری ملت کے لیے تحیت (دعا) اور ہمارے ذمے والوں کے لیے امان ہے۔” انس ~h سے روایت ہے۔
+#7043
+E: “To greet with peace is voluntary, and to return it is an obligation.” From Ali ~h.
+U: “سلام کرنا نفل ہے اور جواب دینا فرض ہے۔” علی ~h سے روایت ہے۔
+#7044
+E: “Peace be upon you, home of a believing people. You have gone ahead of us, and we shall join you. O Allah, do not deprive us of their reward, and do not put us to trial after them.” From Aishah ~e.
+U: “تم پر سلام ہو، اے مومن قوم کے گھر (والو)! تم ہم سے آگے جانے والے ہو اور ہم تم سے ملنے والے ہیں۔ اے اللہ! ہمیں ان کے اجر سے محروم نہ کر، اور ان کے بعد ہمیں فتنے میں نہ ڈال۔” عائشہ ~e سے روایت ہے۔
+N: These are words of greeting to the dead in their graves.
+#7045
+E: “Peace be upon you, home of a believing people, and we, if Allah wills, shall join you. I wish that we had seen our brothers.” They said, “Are we not your brothers?” He said, “No, you are my Companions. Our brothers are those who have not come yet.” They said, “How will you know those of your ummah who have not come yet?” He said, “Tell me: if a man had horses with white foreheads and white legs among horses that are pure black, would he not know his horses?” They said, “Yes.” He said, “They will come on the Day of Resurrection with bright faces and bright limbs from wudu, and I shall go ahead of them to the Pool. Listen! Some men will be driven away from my Pool as the stray camel is driven away. I shall call to them, ‘Come! Come!’ It will be said, ‘They changed after you.’ So I shall say, ‘Away, then, away!’” From Abu Hurairah ~h.
+U: “تم پر سلام ہو، اے مومن قوم کے گھر (والو)! اور ہم، اگر اللہ نے چاہا، تم سے ملنے والے ہیں۔ میں چاہتا ہوں کہ ہم نے اپنے بھائیوں کو دیکھا ہوتا۔” انہوں نے کہا: “کیا ہم آپ کے بھائی نہیں؟” فرمایا: “بلکہ تم میرے صحابہ ہو، اور ہمارے بھائی وہ ہیں جو ابھی نہیں آئے۔” انہوں نے کہا: “آپ اپنی امت کے ان لوگوں کو کیسے پہچانیں گے جو ابھی نہیں آئے؟” فرمایا: “بتاؤ، اگر کسی آدمی کے سفید پیشانی اور سفید ٹانگوں والے گھوڑے خالص کالے گھوڑوں کے درمیان ہوں، تو کیا وہ اپنے گھوڑے نہیں پہچانے گا؟” انہوں نے کہا: “کیوں نہیں۔” فرمایا: “تو وہ قیامت کے دن وضو کی وجہ سے روشن چہروں اور روشن ہاتھ پاؤں والے آئیں گے، اور میں حوض پر ان سے پہلے پہنچنے والا ہوں۔ سنو! کچھ آدمی میرے حوض سے ضرور ہٹائے جائیں گے جیسے بھٹکا ہوا اونٹ ہٹایا جاتا ہے۔ میں انہیں پکاروں گا: ادھر آؤ! ادھر آؤ! تو کہا جائے گا: انہوں نے آپ کے بعد بدل ڈالا۔ تو میں کہوں گا: دور ہو، پھر دور ہو!” ابوہریرہ ~h سے روایت ہے۔
+N: For the stray camel the print has yuzad, “is increased”; yudhad, “is driven away”, the verb used just before it for the men, is meant and is translated. The text does not say who the men are.
+#7046
+E: “Peace be upon you, home of a believing people. We and you have an appointment for tomorrow and rely on one another; and we, if Allah wills, shall join you. O Allah, forgive the people of Baqi al-Gharqad.” From Aishah ~e.
+U: “تم پر سلام ہو، اے مومن قوم کے گھر (والو)! ہمارا اور تمہارا کل کا وعدہ ہے اور ہم ایک دوسرے پر بھروسا کرنے والے ہیں؛ اور ہم، اگر اللہ نے چاہا، تم سے ملنے والے ہیں۔ اے اللہ! بقیع غرقد والوں کو بخش دے۔” عائشہ ~e سے روایت ہے۔
+N: “Tomorrow” means the Day of Resurrection. What is meant by “rely on one another” is not clear from the text. Baqi al-Gharqad is the graveyard of al-Madinah.
+#7047
+E: “Peace be upon you, O people of the graves, of the believers and the Muslims. May Allah forgive us and you. You are those who went before us, and we are on your track.” From Ibn Abbas ~t.
+U: “تم پر سلام ہو، اے مومنوں اور مسلمانوں میں سے قبروں والو! اللہ ہمیں اور تمہیں بخشے۔ تم ہم سے پہلے جانے والے ہو اور ہم (تمہارے) نقش قدم پر ہیں۔” ابن عباس ~t سے روایت ہے۔
+#7048
+E: “The greeting of peace comes before the asking. So whoever begins with you by asking before the greeting of peace, do not answer him.” From Ibn Umar ~t.
+U: “سلام سوال سے پہلے ہے۔ پس جو تم سے سلام سے پہلے سوال شروع کرے اسے جواب نہ دو۔” ابن عمر ~t سے روایت ہے۔
+#7049
+E: “The greeting of peace comes before the talking.” From Jabir ~h.
+U: “سلام بات کرنے سے پہلے ہے۔” جابر ~h سے روایت ہے۔
+#7050
+E: “The greeting of peace comes before the talking; and do not invite anyone to food until he greets with peace.” From Jabir ~h.
+U: “سلام بات کرنے سے پہلے ہے؛ اور کسی کو کھانے کی طرف نہ بلاؤ یہاں تک کہ وہ سلام کرے۔” جابر ~h سے روایت ہے۔
+#7051
+E: “Swords are the cloaks of those who strive in the way of Allah (mujahidun).” From Abu Ayyub ~h and from Zaid ibn Thabit ~h.
+U: “تلواریں مجاہدوں کی چادریں ہیں۔” ابو ایوب ~h سے اور زید بن ثابت ~h سے روایت ہے۔
+N: The brackets in the source line are misplaced, as if the name were “Abu Ayyub al-Mahamili”. Al-Mahamili seems to be the author of the second book named there.
+#7052
+E: “Swords are the keys of Paradise.” From Yazid ibn Shajarah.
+U: “تلواریں جنت کی کنجیاں ہیں۔” یزید بن شجرہ سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#7053
+E: “The Master (al-Sayyid) is Allah.” From Abdullah ibn al-Shikhkhir ~h.
+U: “سید (آقا) اللہ ہے۔” عبداللہ بن شخیر ~h سے روایت ہے۔
+#7054
+E: “A generous young man of good character is dearer to Allah than a miserly old man who worships much and has a bad character.” From Ibn Abbas ~t.
+U: “سخی، اچھے اخلاق والا جوان اللہ کو بخیل، عبادت گزار، برے اخلاق والے بوڑھے سے زیادہ محبوب ہے۔” ابن عباس ~t سے روایت ہے۔
+#7055
+E: “The drinker of wine is like the worshipper of an idol, and the drinker of wine is like the worshipper of al-Lat and al-Uzza.” From Ibn Amr ~t.
+U: “شراب پینے والا بت کی عبادت کرنے والے کی طرح ہے، اور شراب پینے والا لات اور عزیٰ کی عبادت کرنے والے کی طرح ہے۔” ابن عمرو ~t سے روایت ہے۔
+N: Al-Lat and al-Uzza are idols named in the Quran (al-Najm 53:19). The text says “like”; see the grading, and do not call a person a disbeliever because of it.
+#7056
+E: “May the faces be made ugly!” From Salamah ibn al-Akwa ~h and from Ibn Abbas ~t.
+U: “چہرے بگڑ جائیں!” سلمہ بن اکوع ~h سے اور ابن عباس ~t سے روایت ہے۔
+N: The text does not say whose faces are meant.
+#7057
+E: “The false witness: his feet do not move away until Allah makes the Fire binding for him.” From Ibn Umar ~t.
+U: “جھوٹا گواہ: اس کے قدم نہیں ہٹتے یہاں تک کہ اللہ اس کے لیے آگ واجب کر دیتا ہے۔” ابن عمر ~t سے روایت ہے۔
+#7058
+E: “The false witness is with the taker of tithes in the Fire.” From al-Mughirah ~h.
+U: “جھوٹا گواہ عشر وصول کرنے والے (محصول لینے والے) کے ساتھ آگ میں ہو گا۔” مغیرہ ~h سے روایت ہے۔
+N: “The taker of tithes” seems to mean one who takes money from people without right.
+#7059
+E: “Your two witnesses, or his oath.” From Ibn Masud ~h.
+U: “تمہارے دو گواہ، یا اس کی قسم۔” ابن مسعود ~h سے روایت ہے۔
+N: It is said to a man with a claim against another: he brings two witnesses, or the other swears.
+#7060
+E: “The young men of the people of Paradise are five: Hasan, Husain, Ibn Umar, Sad ibn Muadh and Ubayy ibn Kab.” From Anas ~h.
+U: “جنت والوں کے جوان پانچ ہیں: حسن، حسین، ابن عمر، سعد بن معاذ اور ابی بن کعب۔” انس ~h سے روایت ہے۔
+#7061
+E: “The worst of people are the worst of the scholars among people.” From Muadh ~h.
+U: “بدترین لوگ لوگوں میں کے بدترین علماء ہیں۔” معاذ ~h سے روایت ہے۔
+#7062
+E: “The worst of my ummah are those who talk too much, who speak with full mouths, and who show off in their speech; and the best of my ummah are the best of them in character.” From Abu Hurairah ~h.
+U: “میری امت کے بدترین لوگ وہ ہیں جو بہت باتیں کرنے والے، منہ بھر کر بولنے والے اور باتوں میں بڑائی جتانے والے ہیں؛ اور میری امت کے بہترین لوگ وہ ہیں جو ان میں اخلاق میں سب سے اچھے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#7063
+E: “The worst of my ummah are the goldsmiths and the dyers.” From Anas ~h.
+U: “میری امت کے بدترین لوگ سنار اور رنگ ریز ہیں۔” انس ~h سے روایت ہے۔
+N: The text gives no reason. See the grading; no one is to be judged by his trade.
+#7064
+E: “The worst of my ummah are those who were fed on luxury, who eat all kinds of food, wear all kinds of clothes, and speak with full mouths.” From Fatimah al-Zahra ~e.
+U: “میری امت کے بدترین لوگ وہ ہیں جن کی پرورش نعمتوں میں ہوئی، جو رنگ رنگ کے کھانے کھاتے ہیں، رنگ رنگ کے کپڑے پہنتے ہیں اور منہ بھر کر باتیں کرتے ہیں۔” فاطمہ زہرا ~e سے روایت ہے۔
+#7065
+E: “The worst of my ummah are those who were born in luxury and fed on it, who eat many kinds of food, wear many kinds of clothes, ride many kinds of animals, and speak with full mouths.” From Abdullah ibn Jafar ~t.
+U: “میری امت کے بدترین لوگ وہ ہیں جو نعمتوں میں پیدا ہوئے اور انہی میں پلے، وہ رنگ رنگ کے کھانے کھاتے ہیں، رنگ رنگ کے کپڑے پہنتے ہیں، رنگ رنگ کے جانوروں پر سوار ہوتے ہیں اور منہ بھر کر باتیں کرتے ہیں۔” عبداللہ بن جعفر ~t سے روایت ہے۔
+#7066
+E: “The worst of my ummah is the one who is put in charge of judging: if a matter is unclear to him he does not take counsel, if he is right he becomes insolent, and if he is angry he is harsh. And the one who writes evil is like the one who does it.” From Abu Hurairah ~h.
+U: “میری امت کا بدترین وہ ہے جسے فیصلہ کرنے کا عہدہ ملا: اگر اس پر (معاملہ) مشتبہ ہو تو مشورہ نہ کرے، اگر درست فیصلہ کرے تو اترائے، اور اگر غصہ ہو تو سختی کرے۔ اور برائی لکھنے والا اس پر عمل کرنے والے کی طرح ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7067
+E: “The worst of Quraish are the best of the worst of people.” From Ibn Abi Dhib, with two or more narrators missing (mudal).
+U: “قریش کے بدترین لوگ (سب) لوگوں کے بدترین لوگوں میں سے بہترین ہیں۔” ابن ابی ذئب سے معضل سند کے ساتھ روایت ہے (یعنی دو یا زیادہ راوی چھوٹے ہوئے ہیں)۔
+#7068
+E: “The worst of you are the unmarried of you.” From Abu Hurairah ~h.
+U: “تمہارے بدترین لوگ تمہارے غیر شادی شدہ ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; no one is to be despised for being unmarried.
+#7069
+E: “The worst of you are the unmarried of you. Two rakahs from a married person are better than seventy rakahs from an unmarried one.” From Abu Hurairah ~h.
+U: “تمہارے بدترین لوگ تمہارے غیر شادی شدہ ہیں۔ شادی شدہ کی دو رکعتیں غیر شادی شدہ کی ستر رکعتوں سے بہتر ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the grading; no one is to be despised for being unmarried.
+#7070
+E: “The worst of you are the unmarried of you, and the lowest of your dead are the unmarried of you.” From Abu Dharr ~h and from Atiyyah ibn Yusr.
+U: “تمہارے بدترین لوگ تمہارے غیر شادی شدہ ہیں، اور تمہارے مردوں میں سب سے گھٹیا تمہارے غیر شادی شدہ ہیں۔” ابو ذر ~h سے اور عطیہ بن یسر سے روایت ہے۔
+N: The second time the print has ghurabukum, “your crow”; uzzabukum, “the unmarried of you”, as in the first part, is meant and is translated. The name Atiyyah ibn Yusr is as printed; Ibn Busr, which differs by a dot, seems to be meant. See the grading; no one is to be despised for being unmarried.
+#7071
+E: “The worst of the towns are their markets.” From Jubair ibn Mutim ~h.
+U: “شہروں میں سب سے بری (جگہیں) ان کے بازار ہیں۔” جبیر بن مطعم ~h سے روایت ہے۔
+#7072
+E: “The worst house is the bath house: voices are raised in it and private parts are uncovered in it. So whoever enters it, let him not enter it except covered.” From Ibn Abbas ~t.
+U: “سب سے برا گھر حمام ہے: اس میں آوازیں بلند ہوتی ہیں اور اس میں ستر کھولے جاتے ہیں۔ پس جو اس میں داخل ہو وہ ستر ڈھانپے بغیر اس میں داخل نہ ہو۔” ابن عباس ~t سے روایت ہے۔
+N: The public bath house is meant.
+#7073
+E: “The worst of donkeys is the short black one.” From Ibn Umar ~t.
+U: “گدھوں میں سب سے برا کالا، چھوٹے قد والا ہے۔” ابن عمر ~t سے روایت ہے۔
+#7074
+E: “The worst food is the food of the wedding feast to which the full are invited and from which the hungry are kept away.” From Ibn Abbas ~t.
+U: “سب سے برا کھانا اس ولیمے کا کھانا ہے جس کی طرف پیٹ بھرے کو بلایا جائے اور بھوکے کو اس سے روکا جائے۔” ابن عباس ~t سے روایت ہے۔
+#7075
+E: “The worst food is the food of the wedding feast: the one who comes to it is kept from it, and the one who refuses it is invited to it. And whoever does not accept the invitation has disobeyed Allah and His Messenger ﷺ.” From Abu Hurairah ~h.
+U: “سب سے برا کھانا ولیمے کا کھانا ہے: جو اس میں آئے اسے اس سے روکا جاتا ہے، اور جو اس سے انکار کرے اسے اس کی طرف بلایا جاتا ہے۔ اور جس نے دعوت قبول نہ کی اس نے اللہ اور اس کے رسول ﷺ کی نافرمانی کی۔” ابوہریرہ ~h سے روایت ہے۔
+#7076
+E: “The worst earning is the payment of the prostitute, the price of a dog and the earning of the cupper.” From Rafi ibn Khadij ~h.
+U: “سب سے بری کمائی بدکار عورت کی اجرت، کتے کی قیمت اور پچھنے لگانے والے کی کمائی ہے۔” رافع بن خدیج ~h سے روایت ہے۔
+N: See the note at 5671; ask a scholar before drawing a rule from it.
+#7077
+E: “The worst wealth at the end of time is slaves.” From Ibn Umar ~t.
+U: “آخری زمانے میں سب سے برا مال غلام ہیں۔” ابن عمر ~t سے روایت ہے۔
+N: The text gives no reason. See the grading; it is no ground for contempt of anyone.
+#7078
+E: “The worst places to sit are the markets and the roads, and the best places to sit are the mosques. So if you do not sit in the mosque, keep to your house.” From Wathilah ~h.
+U: “بیٹھنے کی بدترین جگہیں بازار اور راستے ہیں، اور بیٹھنے کی بہترین جگہیں مسجدیں ہیں۔ پس اگر تم مسجد میں نہ بیٹھو تو اپنے گھر کو لازم پکڑو۔” واثلہ ~h سے روایت ہے۔
+#7079
+E: “The worst of people is the one who is asked by Allah and then does not give.” From Ibn Abbas ~t.
+U: “لوگوں میں سب سے برا وہ ہے جس سے اللہ کے واسطے سے مانگا جائے، پھر وہ نہ دے۔” ابن عباس ~t سے روایت ہے۔
+N: Without vowel marks the verb can also be read “who asks by Allah and then does not give”.
+#7080
+E: “The worst of people is the one who is tight with his family.” From Abu Umamah ~h.
+U: “لوگوں میں سب سے برا وہ ہے جو اپنے گھر والوں پر تنگی کرنے والا ہو۔” ابو امامہ ~h سے روایت ہے۔
+#7081
+E: “The worst of people in rank on the Day of Resurrection is the one whose tongue is feared or whose evil is feared.” From Anas ~h.
+U: “قیامت کے دن لوگوں میں درجے کے لحاظ سے سب سے برا وہ ہے جس کی زبان سے ڈرا جائے یا جس کے شر سے ڈرا جائے۔” انس ~h سے روایت ہے۔
+#7082
+E: “The worst slain is one between two ranks, one of which seeks kingship.” From Jabir ~h.
+U: “سب سے برا مقتول وہ ہے جو دو صفوں کے درمیان (مارا جائے) جن میں سے ایک بادشاہت چاہتی ہو۔” جابر ~h سے روایت ہے۔
+#7083
+E: “The worst thing in a man is stinginess that makes him fret and cowardice that tears out (his heart).” From Abu Hurairah ~h.
+U: “آدمی میں سب سے بری چیز بے چین کر دینے والی حرص اور (دل) نکال دینے والی بزدلی ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7084
+E: “Drinking milk is pure faith. Whoever drinks it in his dream is upon Islam and the natural way (fitrah), and whoever takes milk with his hand acts by the laws of Islam.” From Abu Hurairah ~h.
+U: “دودھ پینا خالص ایمان ہے۔ جس نے اسے اپنے خواب میں پیا وہ اسلام اور فطرت پر ہے، اور جس نے اپنے ہاتھ سے دودھ لیا وہ اسلام کے احکام پر عمل کرتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about seeing milk in a dream.
+#7085
+E: “The honour of the believer is his prayer at night, and his might is his doing without what is in people’s hands.” From Abu Hurairah ~h.
+U: “مومن کا شرف رات میں اس کی نماز ہے، اور اس کی عزت اس سے بے نیاز ہونا ہے جو لوگوں کے ہاتھوں میں ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7086
+E: “Shaban, between Rajab and the month of Ramadan: people are heedless of it. In it the deeds of the servants are raised up, and I love that my deeds are not raised up except while I am fasting.” From Usamah ~h.
+U: “شعبان رجب اور ماہ رمضان کے درمیان ہے، لوگ اس سے غافل رہتے ہیں۔ اس میں بندوں کے اعمال اٹھائے جاتے ہیں، تو میں پسند کرتا ہوں کہ میرا عمل نہ اٹھایا جائے مگر اس حال میں کہ میں روزے سے ہوں۔” اسامہ ~h سے روایت ہے۔
+#7087
+E: “Shaban is my month and Ramadan is the month of Allah.” From Aishah ~e.
+U: “شعبان میرا مہینہ ہے اور رمضان اللہ کا مہینہ ہے۔” عائشہ ~e سے روایت ہے۔
+#7088
+E: “Two branches that my ummah will not leave: wailing over the dead and attacking lineages.” From Abu Hurairah ~h.
+U: “دو شاخیں ہیں جنہیں میری امت نہیں چھوڑے گی: نوحہ کرنا اور نسبوں پر طعن کرنا۔” ابوہریرہ ~h سے روایت ہے۔
+N: The text does not say what they are branches of; compare 1636, where both are called matters of the time of ignorance.
+#7089
+E: “The watchword of the believers on the Bridge (al-Sirat) on the Day of Resurrection will be: ‘Lord, keep safe, keep safe!’” From al-Mughirah ~h.
+U: “قیامت کے دن پل صراط پر مومنوں کا شعار ہو گا: اے رب! سلامت رکھ، سلامت رکھ!” مغیرہ ~h سے روایت ہے۔
+#7090
+E: “The watchword of the believers in the darknesses of the Resurrection will be: ‘There is no god but You.’” From Ibn Amr ~t.
+U: “قیامت کی تاریکیوں میں مومنوں کا شعار ہو گا: تیرے سوا کوئی معبود نہیں۔” ابن عمرو ~t سے روایت ہے۔
+#7091
+E: “The watchword of the believers on the day when they are raised from their graves will be: ‘There is no god but Allah, and on Allah let the believers rely.’” From Aishah ~e.
+U: “جس دن مومن اپنی قبروں سے اٹھائے جائیں گے ان کا شعار ہو گا: اللہ کے سوا کوئی معبود نہیں، اور اللہ ہی پر مومنوں کو بھروسا کرنا چاہیے۔” عائشہ ~e سے روایت ہے۔
+#7092
+E: “The watchword of my ummah when they are carried onto the Bridge (al-Sirat) will be: ‘O You besides Whom there is no god!’” From Ibn Amr ~t.
+U: “جب میری امت کو پل صراط پر چڑھایا جائے گا تو ان کا شعار ہو گا: اے وہ ذات کہ تیرے سوا کوئی معبود نہیں!” ابن عمرو ~t سے روایت ہے۔
+#7093
+E: “The cure for sciatica (irq al-nasa) is the fat tail of a desert sheep: it is melted, then divided into three parts, then drunk on an empty stomach, one part every day.” From Anas ~h.
+U: “عرق النسا کی شفا اعرابی (صحرائی) بھیڑ کی چکتی ہے: اسے پگھلایا جائے، پھر اس کے تین حصے کیے جائیں، پھر نہار منہ ہر روز ایک حصہ پیا جائے۔” انس ~h سے روایت ہے۔
+N: Irq al-nasa is a pain that runs from the hip down the leg. This is not medical advice.
+#7094
+E: “My intercession is for my ummah: those who love the people of my house.” From Ali ~h.
+U: “میری شفاعت میری امت کے لیے ہے: ان کے لیے جنہوں نے میرے گھر والوں سے محبت کی۔” علی ~h سے روایت ہے۔
+#7095
+E: “My intercession is for the people of sins of my ummah, even if one commits zina and even if one steals, though the nose of Abu al-Darda be rubbed in the dust.” From Abu al-Darda ~h.
+U: “میری شفاعت میری امت کے گناہ گاروں کے لیے ہے، اگرچہ وہ زنا کرے اور اگرچہ وہ چوری کرے، چاہے ابو درداء کی ناک خاک آلود ہو۔” ابو درداء ~h سے روایت ہے۔
+N: “Though his nose be rubbed in the dust” is an Arab saying: even if he does not like it.
+#7096
+E: “My intercession is for the people of major sins of my ummah.” From Jabir ~h; from Ibn Abbas ~t; and from Ibn Umar ~t and from Kab ibn Ujrah ~h.
+U: “میری شفاعت میری امت کے کبیرہ گناہوں والوں کے لیے ہے۔” جابر ~h سے؛ ابن عباس ~t سے؛ اور ابن عمر ~t سے اور کعب بن عجرہ ~h سے روایت ہے۔
+#7097
+E: “My intercession is allowed, except for the one who reviles my Companions.” From Abd al-Rahman ibn Awf ~h.
+U: “میری شفاعت مباح ہے سوائے اس کے جس نے میرے صحابہ کو برا کہا۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
+#7098
+E: “My intercession on the Day of Resurrection is true. Whoever does not believe in it will not be among its people.” From Zaid ibn Arqam ~h and between thirteen and nineteen others of the Companions ~p.
+U: “قیامت کے دن میری شفاعت حق ہے۔ پس جو اس پر ایمان نہ لائے وہ اس کے حق داروں میں سے نہ ہو گا۔” زید بن ارقم ~h اور دس سے کچھ اوپر (تیرہ سے انیس) صحابہ ~p سے روایت ہے۔
+#7099
+E: “Say ‘May Allah have mercy on you’ for your brother (when he sneezes) three times; what is more than that is only a catarrh or a cold.” From Abu Hurairah ~h.
+U: “اپنے بھائی (کی چھینک) کا جواب (یرحمک اللہ کہہ کر) تین بار دو؛ جو اس سے زیادہ ہو وہ تو نزلہ یا زکام ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7100
+E: “Say ‘May Allah have mercy on you’ for the one who sneezes three times. If he does it more, then if you wish, say it for him, and if you wish, do not.” From a man.
+U: “چھینکنے والے کو تین بار (یرحمک اللہ کہہ کر) جواب دو۔ پھر اگر وہ زیادہ کرے تو چاہو تو اسے جواب دو اور چاہو تو نہ دو۔” ایک آدمی سے روایت ہے۔
+#7101
+E: “Mix your grey hair with henna, for it is nobler for your faces, more pleasant for your mouths and more for your marital relations. Henna is the master of the sweet-smelling plants of the people of Paradise. Henna separates disbelief from faith.” From Anas ~h.
+U: “اپنے سفید بالوں کو مہندی سے ملاؤ، کیونکہ وہ تمہارے چہروں کے لیے زیادہ شرف والی، تمہارے منہوں کے لیے زیادہ خوشبودار اور تمہاری ہم بستری کے لیے زیادہ (قوت والی) ہے۔ مہندی جنت والوں کی خوشبودار بوٹیوں کی سردار ہے۔ مہندی کفر اور ایمان کے درمیان فرق کرتی ہے۔” انس ~h سے روایت ہے۔
+N: The word translated “nobler” (asra) is not certain. This is not medical advice. See the grading; do not judge anyone’s faith by the colour of his hair.
+#7102
+E: “Mix your gathering with the one that spoils pleasures: death.” From Ata al-Khurasani, without naming a Companion (mursal).
+U: “اپنی مجلس میں لذتوں کو مکدر کرنے والی (چیز) ملاؤ: موت۔” عطاء خراسانی سے مرسل روایت ہے۔
+#7103
+E: “The testimony of the Muslims for or against one another is valid, and the testimony of the scholars for or against one another is not valid, for they are envious.” From Jubair ibn Mutim ~h.
+U: “مسلمانوں کی ایک دوسرے پر گواہی جائز ہے، اور علماء کی ایک دوسرے پر گواہی جائز نہیں، کیونکہ وہ حاسد ہیں۔” جبیر بن مطعم ~h سے روایت ہے۔
+N: The Arabic says only “on one another”. See the grading; ask a scholar before drawing a rule from it.
+#7104
+E: “The martyrs of Allah on the earth are the trusted ones of Allah over His creation, whether they were killed or died.” From some men.
+U: “زمین میں اللہ کے شہید اللہ کی مخلوق پر اس کے امین ہیں، قتل کیے گئے ہوں یا (طبعی موت) مرے ہوں۔” کچھ آدمیوں سے روایت ہے۔
+N: The word for “martyrs” (shuhada) also means “witnesses”.
+#7105
+E: “As a boy I was present with my paternal uncles at the pact of the Perfumed (al-Mutayyabin), and it would not please me to have red camels and to break it.” From Abd al-Rahman ibn Awf ~h.
+U: “میں لڑکپن میں اپنے چچاؤں کے ساتھ حلف مطیبین (خوشبو لگانے والوں کے معاہدے) میں حاضر ہوا، اور مجھے یہ بات خوش نہیں کرتی کہ میرے پاس سرخ اونٹ ہوں اور میں اسے توڑ دوں۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
+N: Red camels stand for the best wealth.
+#7106
+E: “The month of patience and three days of every month are the fasting of all time.” From Abu Hurairah ~h.
+U: “صبر کا مہینہ اور ہر مہینے کے تین دن ہمیشہ کے روزے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The month of patience is Ramadan; compare 7261.
+#7107
+E: “The month of Ramadan is the month of Allah, and the month of Shaban is my month. Shaban is the one that purifies, and Ramadan is the one that wipes out (sins).” From Aishah ~e.
+U: “ماہ رمضان اللہ کا مہینہ ہے اور ماہ شعبان میرا مہینہ ہے۔ شعبان پاک کرنے والا ہے اور رمضان (گناہوں کو) مٹانے والا ہے۔” عائشہ ~e سے روایت ہے۔
+#7108
+E: “The month of Ramadan is a month whose fasting Allah has prescribed for you, and I have made its standing (in prayer) a sunnah for you. Whoever fasts it and stands in it with faith and hoping for reward comes out of his sins as on the day his mother bore him.” From Abd al-Rahman ibn Awf ~h.
+U: “ماہ رمضان وہ مہینہ ہے جس کے روزے اللہ نے تم پر فرض کیے اور میں نے تمہارے لیے اس کا قیام سنت بنایا۔ پس جس نے ایمان اور ثواب کی نیت سے اس کے روزے رکھے اور اس کا قیام کیا وہ اپنے گناہوں سے ایسے نکل گیا جیسے اس دن (تھا) جب اس کی ماں نے اسے جنا۔” عبدالرحمٰن بن عوف ~h سے روایت ہے۔
+#7109
+E: “The month of Ramadan is hung between the sky and the earth, and it is not raised up to Allah except by the zakah of al-Fitr.” From Jarir ~h.
+U: “ماہ رمضان آسمان اور زمین کے درمیان لٹکا ہوا ہے، اور اللہ کی طرف نہیں اٹھایا جاتا مگر زکوٰۃ فطر کے ساتھ۔” جریر ~h سے روایت ہے۔
+#7110
+E: “The month of Ramadan wipes out what is before it until the coming month of Ramadan.” From Abu Hurairah ~h.
+U: “ماہ رمضان اپنے آگے کے (گناہ) آنے والے ماہ رمضان تک مٹا دیتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#7111
+E: “Two months do not fall short, the two months of festival: Ramadan and Dhu al-Hijjah.” From Abu Bakrah ~h.
+U: “دو مہینے کم نہیں ہوتے، عید کے دو مہینے: رمضان اور ذوالحجہ۔” ابو بکرہ ~h سے روایت ہے۔
+N: The text does not say in what way they do not fall short; a month can have twenty-nine days (see 7168).
+#7112
+E: “The martyr of the sea is like two martyrs of the land. The one who is seasick on the sea is like the one who welters in his blood on the land. The one between two waves on the sea is like the one who crosses the whole world in obedience to Allah. Allah, Mighty and Majestic, has put the Angel of Death in charge of taking the souls, except the martyrs of the sea, for He Himself takes their souls. He forgives the martyr of the land all sins except debt, and He forgives the martyr of the sea all sins and debt.” From Abu Umamah ~h.
+U: “سمندر کا شہید خشکی کے دو شہیدوں کی مانند ہے۔ سمندر میں جس کا سر چکرائے وہ خشکی پر اپنے خون میں لتھڑنے والے کی طرح ہے۔ اور سمندر میں دو موجوں کے درمیان (والا) اللہ کی اطاعت میں دنیا طے کرنے والے کی طرح ہے۔ اور اللہ عز و جل نے ملک الموت کو روحیں قبض کرنے پر مقرر کیا ہے سوائے سمندر کے شہیدوں کے، کہ ان کی روحیں وہ خود قبض کرتا ہے۔ وہ خشکی کے شہید کے سارے گناہ بخش دیتا ہے سوائے قرض کے، اور سمندر کے شہید کے سارے گناہ اور قرض بخش دیتا ہے۔” ابو امامہ ~h سے روایت ہے۔
+#7113
+E: “The martyr of the land is forgiven every sin except debt and what was entrusted to him; and the martyr of the sea is forgiven every sin, and debt, and what was entrusted to him.” From a paternal aunt of the Prophet ﷺ.
+U: “خشکی کے شہید کا ہر گناہ بخش دیا جاتا ہے سوائے قرض اور امانت کے، اور سمندر کے شہید کا ہر گناہ اور قرض اور امانت بخش دی جاتی ہے۔” نبی ﷺ کی پھوپھی سے روایت ہے۔
+#7114
+E: “Two things in which I am not mentioned: slaughtering and sneezing; they are purely for Allah.” From Ibn Abbas ~t.
+U: “دو چیزیں ہیں جن میں میرا ذکر نہیں کیا جاتا: ذبیحہ اور چھینک؛ یہ دونوں خالص اللہ کے لیے ہیں۔” ابن عباس ~t سے روایت ہے۔
+#7115
+E: “Surah Hud and its sisters have turned my hair grey: al-Waqiah, al-Qariah, al-Haqqah, ‘When the sun is wound up’ and ‘An asker asked’.” From Anas ~h.
+U: “سورہ ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا: واقعہ، قارعہ، حاقہ، ‘جب سورج لپیٹ دیا جائے گا’ اور ‘ایک مانگنے والے نے مانگا’۔” انس ~h سے روایت ہے۔
+N: These are surahs 11, 56, 101, 69, 81 (al-Takwir) and 70 (al-Maarij).
+#7116
+E: “Hud and its sisters have turned my hair grey.” From Uqbah ibn Amir ~h and from Abu Juhaifah ~h.
+U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا۔” عقبہ بن عامر ~h سے اور ابو جحیفہ ~h سے روایت ہے۔
+N: Surah Hud (11) and surahs like it are meant; see 7115.
+#7117
+E: “Hud and its sisters have turned my hair grey: al-Waqiah, al-Haqqah and ‘When the sun is wound up’.” From Sahl ibn Sad ~h.
+U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا: واقعہ، حاقہ اور ‘جب سورج لپیٹ دیا جائے گا’۔” سہل بن سعد ~h سے روایت ہے۔
+N: These are surahs 11, 56, 69 and 81.
+#7118
+E: “Hud and its sisters have turned my hair grey: the mention of the Day of Resurrection and the stories of the nations.” From Abu Imran al-Jawni, without naming a Companion (mursal).
+U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا: قیامت کے دن کے ذکر اور امتوں کے قصوں نے۔” ابو عمران جونی سے مرسل روایت ہے۔
+N: Surah Hud (11) and surahs like it are meant; see 7115.
+#7119
+E: “Hud and its sisters have turned my hair grey before the time of grey hair.” From Abu Bakr ~h.
+U: “ہود اور اس کی بہنوں نے مجھے بڑھاپے سے پہلے بوڑھا کر دیا۔” ابوبکر ~h سے روایت ہے۔
+N: Surah Hud (11) and surahs like it are meant; see 7115.
+#7120
+E: “Hud and its sisters of the mufassal have turned my hair grey.” From Anas ~h and from Imran ~h.
+U: “ہود اور مفصل میں سے اس کی بہنوں نے مجھے بوڑھا کر دیا۔” انس ~h سے اور عمران ~h سے روایت ہے۔
+N: The mufassal is the last part of the Quran, with its short surahs.
+#7121
+E: “Hud and its sisters have turned my hair grey, and what was done to the nations before me.” From Muhammad ibn Ali, without naming a Companion (mursal).
+U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا، اور اس نے جو مجھ سے پہلے کی امتوں کے ساتھ کیا گیا۔” محمد بن علی سے مرسل روایت ہے۔
+N: Surah Hud (11) and surahs like it are meant; see 7115.
+#7122
+E: “Hud, al-Waqiah, al-Mursalat, ‘About what do they ask one another’ and ‘When the sun is wound up’ have turned my hair grey.” From Ibn Abbas ~t, from Abu Bakr ~h and from Sad ~h.
+U: “ہود، واقعہ، مرسلات، ‘وہ آپس میں کس چیز کے بارے میں پوچھتے ہیں’ اور ‘جب سورج لپیٹ دیا جائے گا’ نے مجھے بوڑھا کر دیا۔” ابن عباس ~t سے، ابوبکر ~h سے اور سعد ~h سے روایت ہے۔
+N: These are surahs 11, 56, 77, 78 (al-Naba) and 81.
+#7123
+E: “The devil of the rock pool: a man of Bajilah called al-Ashhab, or Ibn al-Ashhab, is wary of him, a herder of horses, a sign of evil among a wrongdoing people.” From Sad ~h.
+U: “(پہاڑی) گڑھے کا شیطان: بجیلہ کا ایک آدمی، جسے اشہب یا ابن اشہب کہا جاتا ہے، اس سے بچتا ہے، گھوڑوں کا چرواہا، ظالم قوم میں برائی کی نشانی۔” سعد ~h سے روایت ہے۔
+N: “Is wary of him” is as printed (yahtadhiruhu); yahtadiruhu, “brings him down”, which differs by a dot, may be meant. The text does not say who is meant, and it is not clear to whom the last words belong.
+#7124
+E: “A devil following a she-devil,” meaning a pigeon. From Abu Hurairah ~h; and from Anas ~h, from Uthman ~h and from Aishah ~e.
+U: “ایک شیطان ایک مادہ شیطان کے پیچھے جا رہا ہے”، یعنی کبوتری۔ ابوہریرہ ~h سے؛ اور انس ~h سے، عثمان ~h سے اور عائشہ ~e سے روایت ہے۔
+N: The first devil seems to be a person who was running after the pigeon; the text here does not tell the occasion.
+#7125
+E: “The sheep is a blessing, the well is a blessing, the oven is a blessing and the fire-stone is a blessing.” From Anas ~h.
+U: “بکری برکت ہے، کنواں برکت ہے، تنور برکت ہے اور چقماق برکت ہے۔” انس ~h سے روایت ہے۔
+N: The source line is printed inside the hadith here.
+#7126
+E: “A sheep in the house is a blessing, two sheep are two blessings, and three are three blessings.” From Ali ~h.
+U: “گھر میں ایک بکری ایک برکت ہے، دو بکریاں دو برکتیں ہیں، اور تین تین برکتیں ہیں۔” علی ~h سے روایت ہے۔
+#7127
+E: “The sheep is one of the animals of Paradise.” From Ibn Umar ~t and from Ibn Abbas ~t.
+U: “بکری جنت کے جانوروں میں سے ہے۔” ابن عمر ~t سے اور ابن عباس ~t سے روایت ہے۔
+#7128
+E: “Syria (al-Sham) is the land of the gathering and of the raising (of the dead).” From Abu Dharr ~h.
+U: “شام حشر اور (مردوں کے) اٹھائے جانے کی زمین ہے۔” ابو ذر ~h سے روایت ہے۔
+#7129
+E: “Syria (al-Sham) is the choice of Allah from His lands; to it He draws His chosen ones from His servants. So whoever leaves Syria for another land, it is by (His) anger; and whoever enters it from another land, it is by (His) mercy.” From Abu Umamah ~h.
+U: “شام اللہ کی زمینوں میں سے اس کا چنا ہوا (حصہ) ہے؛ اس کی طرف وہ اپنے بندوں میں سے اپنے چنے ہوئے لوگوں کو کھینچتا ہے۔ پس جو شام سے کسی دوسری جگہ کی طرف نکلا تو (اس کے) غضب سے، اور جو کسی دوسری جگہ سے اس میں داخل ہوا تو (اس کی) رحمت سے۔” ابو امامہ ~h سے روایت ہے۔
+N: See the grading; do not judge a particular person by it.
+#7130
+E: “Ill fortune is bad character.” From Aishah ~e and from Jabir ~h.
+U: “نحوست بد اخلاقی ہے۔” عائشہ ~e سے اور جابر ~h سے روایت ہے۔
+#7131
+E: “Ill omen is in three: in the woman, the dwelling and the riding animal.” From Ibn Umar ~t.
+U: “نحوست تین چیزوں میں ہے: عورت میں، گھر میں اور سواری کے جانور میں۔” ابن عمر ~t سے روایت ہے۔
+N: Compare 2713, which begins with “if”. It is no ground for blaming or fearing a woman, an animal or a house; ask a scholar about its meaning.
+#7132
+E: “The one who is present sees what the absent one does not see.” From Ali ~h and from Anas ~h.
+U: “حاضر وہ دیکھتا ہے جو غائب نہیں دیکھتا۔” علی ~h سے اور انس ~h سے روایت ہے۔
+#7133
+E: “The witness is the day of Arafah and the day of Friday, and the witnessed is the promised (day), the Day of Resurrection.” From Abu Hurairah ~h.
+U: “شاہد عرفہ کا دن اور جمعہ کا دن ہے، اور مشہود وہی وعدہ کیا ہوا (دن)، قیامت کا دن ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: “The witness”, “the witnessed” and “the promised day” are words of al-Buruj 85:2-3.
+#7134
+E: “Youth is a branch of madness, and women are the snare of Shaytan.” From Zaid ibn Khalid al-Juhani ~h.
+U: “جوانی جنون کی ایک شاخ ہے، اور عورتیں شیطان کا جال ہیں۔” زید بن خالد جہنی ~h سے روایت ہے۔
+N: See the grading; it is no ground for contempt of women.
+#7135
+E: “Winter is the spring of the believer.” From Abu Said ~h.
+U: “سردی مومن کی بہار ہے۔” ابو سعید ~h سے روایت ہے۔
+#7136
+E: “Winter is the spring of the believer: its day is short, so he fasts, and its night is long, so he stands (in prayer).” From Abu Said ~h.
+U: “سردی مومن کی بہار ہے: اس کا دن چھوٹا ہوا تو اس نے روزہ رکھا، اور اس کی رات لمبی ہوئی تو اس نے قیام کیا۔” ابو سعید ~h سے روایت ہے۔
+#7137
+E: “The stingy one does not enter Paradise.” From Ibn Umar ~t.
+U: “بخیل جنت میں داخل نہ ہو گا۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading; do not judge a particular person by it.
+#7138
+E: “Shirk is more hidden in my ummah than the creeping of ants on a smooth rock in the dark night. The least of it is that you love for something of injustice, or hate for something of justice. And is the religion anything but love for the sake of Allah and hatred for the sake of Allah? Allah Most High said: ‘Say: If you love Allah, follow me, and Allah will love you.’” From Aishah ~e.
+U: “میری امت میں شرک اندھیری رات میں چکنی چٹان پر چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔ اور اس کا سب سے کم درجہ یہ ہے کہ تم کسی ظلم کی بات پر محبت کرو یا کسی عدل کی بات پر بغض رکھو۔ اور کیا دین اللہ کے لیے محبت اور اللہ کے لیے بغض کے سوا کچھ ہے؟ اللہ تعالیٰ نے فرمایا: ‘کہہ دو: اگر تم اللہ سے محبت کرتے ہو تو میری پیروی کرو، اللہ تم سے محبت کرے گا’۔” عائشہ ~e سے روایت ہے۔
+N: The verse is Al Imran 3:31.
+#7139
+E: “Hidden shirk is that a man does something because of the standing of (another) man.” From Abu Said ~h.
+U: “پوشیدہ شرک یہ ہے کہ آدمی (دوسرے) آدمی کے مرتبے کی وجہ سے عمل کرے۔” ابو سعید ~h سے روایت ہے۔
+#7140
+E: “Shirk in my ummah is more hidden than the creeping of ants on a smooth rock.” From Ibn Abbas ~t.
+U: “میری امت میں شرک چکنی چٹان پر چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔” ابن عباس ~t سے روایت ہے۔
+#7141
+E: “Shirk among you is more hidden than the creeping of ants. I shall show you something which, when you do it, takes away from you the small shirk and the great. You say: ‘O Allah, I seek refuge in You from associating anything with You while I know, and I ask Your forgiveness for what I do not know.’ You say it three times.” From Abu Bakr ~h.
+U: “تم میں شرک چیونٹیوں کے رینگنے سے زیادہ پوشیدہ ہے۔ اور میں تمہیں ایسی چیز بتاؤں گا کہ جب تم اسے کرو تو وہ تم سے چھوٹا اور بڑا شرک دور کر دے۔ تم کہو: اے اللہ! میں اس سے تیری پناہ مانگتا ہوں کہ جانتے ہوئے تیرے ساتھ شرک کروں، اور جو میں نہیں جانتا اس کی تجھ سے بخشش مانگتا ہوں۔ یہ تین بار کہو۔” ابوبکر ~h سے روایت ہے۔
+#7142
+E: “The runaway animal is returned.” From Abu Hurairah ~h.
+U: “بھاگنے والا (جانور) لوٹایا جائے گا۔” ابوہریرہ ~h سے روایت ہے۔
+N: It seems to be about an animal that was sold and has the fault of running away: the buyer may give it back.
+#7143
+E: “The partner has more right to what is near to him, whatever it is.” From Abu Rafi ~h.
+U: “شریک اپنے قریب کی چیز کا زیادہ حق دار ہے، جو بھی ہو۔” ابو رافع ~h سے روایت ہے۔
+N: It is about the right to buy before others; see 7144.
+#7144
+E: “The partner has the right of pre-emption, and pre-emption is in everything.” From Ibn Abbas ~t.
+U: “شریک شفعہ کا حق دار ہے، اور شفعہ ہر چیز میں ہے۔” ابن عباس ~t سے روایت ہے۔
+N: Pre-emption (shufah) is the right of a partner to buy the other’s share before anyone else.
+#7145
+E: “Beautiful hair is one of the two beauties; Allah clothes the Muslim man with it.” From Anas ~h.
+U: “خوبصورت بال دو خوبصورتیوں میں سے ایک ہیں، اللہ یہ مسلمان آدمی کو پہناتا ہے۔” انس ~h سے روایت ہے۔
+N: The text does not say what the other beauty is.
+#7146
+E: “Poetry is on the level of speech: the good of it is like good speech, and the ugly of it is like ugly speech.” From Ibn Amr ~t and from Aishah ~e.
+U: “شعر کلام کے درجے میں ہے: اس کا اچھا اچھے کلام کی طرح ہے اور اس کا برا برے کلام کی طرح ہے۔” ابن عمرو ~t سے اور عائشہ ~e سے روایت ہے۔
+#7147
+E: “Healing is in three: a drink of honey, the cut of a cupper’s blade, and a burn with fire; and I forbid my ummah cauterizing.” From Ibn Abbas ~t.
+U: “شفا تین چیزوں میں ہے: شہد کا گھونٹ، پچھنے لگانے والے نشتر کا چیرا، اور آگ کا داغ۔ اور میں اپنی امت کو داغنے سے منع کرتا ہوں۔” ابن عباس ~t سے روایت ہے۔
+N: This is not medical advice.
+#7148
+E: “The intercessors are five: the Quran, the ties of kinship, the trust, your Prophet ﷺ and the people of his house.” From Abu Hurairah ~h.
+U: “شفاعت کرنے والے پانچ ہیں: قرآن، رشتے داری، امانت، تمہارے نبی ﷺ اور ان کے گھر والے۔” ابوہریرہ ~h سے روایت ہے۔
+#7149
+E: “Pre-emption is in slaves and in everything.” From Ibn Abbas ~t.
+U: “شفعہ غلاموں میں اور ہر چیز میں ہے۔” ابن عباس ~t سے روایت ہے۔
+N: See the note at 7144.
+#7150
+E: “Pre-emption is in every shared thing: in land, a dwelling or a walled garden. It is not right for him to sell until he offers it to his partner, who then takes or leaves. If he refuses, his partner has more right to it until he informs him.” From Jabir ~h.
+U: “شفعہ ہر مشترک چیز میں ہے: زمین میں، یا گھر میں، یا باغ میں۔ اس کے لیے درست نہیں کہ بیچے یہاں تک کہ اپنے شریک کو پیش کرے، پھر وہ لے یا چھوڑ دے۔ پس اگر وہ (پیش کرنے سے) انکار کرے تو اس کا شریک اس کا زیادہ حق دار ہے یہاں تک کہ وہ اسے خبر دے۔” جابر ~h سے روایت ہے۔
+N: See the note at 7144. “If he refuses” seems to mean the seller who does not offer it.
+#7151
+E: “Pre-emption is in that in which the boundaries have not been laid down; when the boundaries have been laid down, there is no pre-emption.” From Ibn Umar ~t.
+U: “شفعہ اس میں ہے جس میں حدیں نہ پڑی ہوں؛ پس جب حدیں پڑ جائیں تو کوئی شفعہ نہیں۔” ابن عمر ~t سے روایت ہے۔
+N: See the note at 7144.
+#7152
+E: “Pre-emption is like the untying of the camel’s rope.” From Ibn Umar ~t.
+U: “شفعہ اونٹ کی رسی کھولنے کی طرح ہے۔” ابن عمر ~t سے روایت ہے۔
+N: See the note at 7144. The comparison seems to mean that the right is quickly lost if it is not used at once.
+#7153
+E: “The twilight (shafaq) is the redness; when the twilight has gone, the prayer has become due.” From Ibn Umar ~t.
+U: “شفق سرخی ہے؛ پس جب شفق غائب ہو جائے تو نماز واجب ہو گئی۔” ابن عمر ~t سے روایت ہے۔
+N: The redness after sunset and the Isha prayer seem to be meant.
+#7154
+E: “The wretched one, wholly wretched, is the one whom the Hour reaches alive, not having died.” From Abdullah ibn Jarad.
+U: “بدبخت، پورا بدبخت، وہ ہے جسے قیامت زندہ پا لے کہ وہ مرا نہ ہو۔” عبداللہ بن جراد سے روایت ہے۔
+#7155
+E: “The sun rises with the horn of Shaytan beside it. When it is high, he parts from it; when it is overhead, he joins it; when it has passed the middle, he parts from it; when it comes near to setting, he joins it; and when it has set, he parts from it.” From Abdullah al-Sunabihi.
+U: “سورج نکلتا ہے اور اس کے ساتھ شیطان کا سینگ ہوتا ہے۔ پس جب وہ بلند ہوتا ہے تو وہ اس سے الگ ہو جاتا ہے؛ جب سیدھا سر پر آتا ہے تو اس سے مل جاتا ہے؛ جب ڈھل جاتا ہے تو اس سے الگ ہو جاتا ہے؛ جب ڈوبنے کے قریب ہوتا ہے تو اس سے مل جاتا ہے؛ اور جب ڈوب جاتا ہے تو اس سے الگ ہو جاتا ہے۔” عبداللہ صنابحی سے روایت ہے۔
+#7156
+E: “The sun and the moon will be two hamstrung bulls in the Fire. If He wishes, He takes them out, and if He wishes, He leaves them.” From Anas ~h.
+U: “سورج اور چاند آگ میں دو کونچیں کٹے ہوئے بیل ہوں گے۔ اگر وہ چاہے تو انہیں نکال دے اور اگر چاہے تو انہیں چھوڑ دے۔” انس ~h سے روایت ہے۔
+N: See the grading. The text gives no reason; it does not call it a punishment of the sun and the moon.

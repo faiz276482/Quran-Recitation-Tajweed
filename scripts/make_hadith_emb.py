@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Smart hadith search: build the search index (meaning vectors) for every hadith the app shows.
 
-    python3 scripts/make_hadith_emb.py <hadith-api dir> <model dir> [--limit N]
+    python3 scripts/make_hadith_emb.py <hadith-api dir> <model dir> [--limit N] [--add mundhiri,suyuti]
 
 <hadith-api dir> holds the full editions  ara-<book>.json, eng-<book>.json, urd-<book>.json
 (https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/<ed>.json).
@@ -19,6 +19,11 @@ For the meaning vectors the Arabic and Urdu chains of narrators are left out (st
 The app's AI-written translations ARE indexed (owner's decision, 2026-12-19: they were reviewed by a second AI pass):
 HB_ENFIX English where the hadith-api English is wrong or missing, and static/data/hadith-ai-ur Urdu where the dataset has
 no Urdu. The card still shows them behind their 🤖 label. Entries the app cannot show (no book/hadith reference and not in hadith-extra) are skipped.
+
+--add <book>[,<book>]: only these books (the last of BOOKS) are run through the model; every other book keeps its vectors from the present index, byte for byte. Allowed only
+when their texts give the same keyword files as the present index (checked first), so nothing else can have changed.
+Books of static/data/hadith-lib (OWN) stand last; their regular chains ("حدثنا أ قال: حدثنا ب، عن ج") are cut by own_ar / own_ur.
+The collections (QUOTED) name only the Companion, before the words or after them ("From Abu Hurairah …"): cut by quoted().
 
 Output, static/data/hadith-emb/<v>/ (v = today's date, or --v NAME; older folders are removed). Then set HSS_V in src/js/search/hadith-search.js
 to <v>. ANY change to the files (a rebuild, new keyword rules) needs a NEW folder name: phones keep files by path, and the app
@@ -40,23 +45,28 @@ reads only that folder, so one build's files always go together and phones drop 
                   meaning vectors ≥ 0.93 alike (Arabic or English) AND the matn words, weighted by rarity (tf-idf cosine,
                   isnād and common words such as قال رسول الله left out), ≥ 0.45 alike. Meaning alone is NOT enough:
                   checked by hand, about half of the pairs ≥ 0.93 in meaning were different hadith on one topic.
+                  A quotation in a collection (QUOTED) is paired too when all its words stand in the other entry in the same order.
                   Entries without a matn of their own ("…with the same chain") are never paired. The app lists a
                   result's pairs under it as "📚 Same hadith also in" (a copy joins only if paired with the one shown).
   ur-words.txt    "word<TAB>count" for every Urdu word seen at least twice in the hadith Urdu (human and reviewed AI): the
                   vocabulary for turning Roman Urdu typed by the user into Urdu script (scripts/roman_urdu.py, and the
                   same rules in the app)
+  sahih.json      numbers graded ṣaḥīḥ (abudawud, tirmidhi: write_sahih); for the collections (QUOTED) those graded ṣaḥīḥ or ḥasan
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
 import json, re, sys, os, html, time
 import numpy as np
+from concurrent.futures import ProcessPoolExecutor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import source
 DATA = os.path.join(ROOT, "static", "data")
 OUT = os.path.join(DATA, "hadith-emb")
-BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi"]
+BOOKS = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah", "malik", "nawawi", "qudsi", "dehlawi", "adab", "mundhiri", "suyuti"]
+OWN = {"adab", "mundhiri", "suyuti"}  # static/data/hadith-lib/<book>.json + <book>-tr.json (🤖 English and Urdu, reviewed)
+QUOTED = {"mundhiri", "suyuti"}  # collections that quote other books: no chain, only the Companion named before or after the words
 EN_STRAY = {"nasai": {2398.0}}  # an-Nasāʾī 2398: a stray ʿAṭāʾ / Ibn ʿUmar sentence not in its Arabic
 MODEL_REV = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
 MAXLEN = 256  # tokens per text (passage prefix included); longer hadith are cut
@@ -105,6 +115,11 @@ def corpus(api):
     enbad, enfix, enpatch = load_fixes()
     out = {}
     for b in BOOKS:
+        if b in OWN:
+            tr = rd(os.path.join(DATA, "hadith-lib", b + "-tr.json"))
+            out[b] = [(num(h[0]), clean(h[2]), clean(tr["%g" % h[0]][0]), clean(tr["%g" % h[0]][1])) for h in rd(os.path.join(DATA, "hadith-lib", b + ".json"))["h"]]
+            print(b, len(out[b]), flush=True)
+            continue
         ed = {l: rd(os.path.join(api, f"{l}-{b}.json")).get("hadiths", []) for l in ("ara", "eng", "urd")}
         if not ed["ara"]: raise SystemExit("missing ara-" + b)
         extra = rd(os.path.join(DATA, "hadith-extra", b + ".json"))
@@ -181,6 +196,48 @@ def strip_isnad(t, lang):
     return rest if len(rest) >= 20 else t
 
 
+def own_ar(t):
+    """the chain of a hadith-lib book: "حدثنا أ قال: حدثنا ب، عن ج، عن د قال: …" → what د says. A segment that names the Prophet ﷺ ends the cut"""
+    segs = re.split(r"(?<=،)|(?<=قال:)|(?<=قالا:)|(?<=قالوا:)", t); cut = 0
+    for s in segs:
+        if s.strip() == "قال:" and cut: cut += len(s)
+        elif re.match(r"^\s*و?(حدثنا|حدثني|أخبرنا|أخبرني|أنبأنا|عن|سمعت)\s", s) and len(s) < 90 and not re.search(r"رسول الله|النبي|يقول", s): cut += len(s)
+        else: break
+    rest = t[cut:].strip(" ،")
+    return rest if len(rest) >= 20 else t
+
+
+def own_ur(t):
+    segs = re.split(r"(?<=،)", t); cut = 0
+    for s in segs:
+        e = re.sub(r"^\s*(انہوں|دونوں) نے کہا:\s*", "", s).strip(" ،")
+        if len(s) < 130 and not UR_PROPH.search(s) and (re.match(r"(ہم سے|ہمیں|مجھ سے|مجھے)\s.*(نے بیان کیا|نے خبر دی)$", e) or re.match(r"(اور )?وہ .* سے( روایت کرتے ہیں)?$", e)): cut += len(s)
+        else: break
+    rest = re.sub(r"^\s*انہوں نے کہا:\s*", "", t[cut:]).strip(" ،")
+    return rest if cut and len(rest) >= 20 else t
+
+
+Q_OPEN = {  # "وعن أبي هريرة رضي الله عنه", "ابو ہریرہ رضی اللہ عنہ سے روایت ہے کہ", "It is narrated from Aishah (…) that"
+    "ar": re.compile(r"^\s*و?(روي\s+)?عن\s+((?!رسول|النبي)\S+\s+){1,12}?رضي\s+الله\s+(تعالى\s+)?عن(هما|هم|هن|ها|ه)\s+"),
+    "ur": re.compile(r"^\s*[^۔:“”]{2,90}?رضی اللہ عن(ہما|ہم|ہن|ہا|ہ) سے (بھی )?(روایت|مروی) ہے\s*(کہ|،|۔)?\s*((انہوں|انھوں) نے (کہا|فرمایا):?\s*)?"),
+    "en": re.compile(r"^\s*(It (is|was) (also )?narrated from )?[^.:“”()]{2,80}\(may Allah be pleased with (him|her|them|them both)\),?\s*(narrated |reported |said )?(that\b|:)?\s*")}
+Q_END = {"ur": re.compile(r"(?<=[”۔])\s*[^“”۔]{2,260}سے (بھی )?(مرسل |معضل )?(روایت|مروی) ہے۔?\s*$"), "en": re.compile(r"(?<=[”.])\s*(It is narrated )?From (?=.*(may Allah be pleased|mursal|mudal|narrator))[^“”]{2,400}$")}
+
+
+def quoted(t, lang):
+    """a collection's hadith without the Companion named before or after it; never cut to under 20 letters"""
+    for rx in (Q_OPEN, Q_END):
+        x = rx[lang].sub("", t, count=1).strip(" ،") if lang in rx else t
+        if len(x) >= 20: t = x
+    return t
+
+
+def cut_chain(t, lang, b):
+    if b in QUOTED: return quoted(t, lang)
+    if b in OWN: return own_ar(t) if lang == "ar" else own_ur(t)
+    return strip_isnad(t, lang)
+
+
 def embed(texts, sess, tok, bs=32):
     """multilingual-e5: 'passage: ' prefix, mean pooling over the attention mask, L2 normalised"""
     names = [i.name for i in sess.get_inputs()]
@@ -199,6 +256,13 @@ def embed(texts, sess, tok, bs=32):
         res[idx] = v / np.linalg.norm(v, axis=1, keepdims=True)
         if s // bs % 50 == 0: print(f"  {s}/{len(texts)} {time.time()-t0:.0f}s", flush=True)
     return res
+
+
+def embed_job(texts, mdir):
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    so = ort.SessionOptions(); so.intra_op_num_threads = max(1, (os.cpu_count() or 3) // 3)
+    return embed(texts, ort.InferenceSession(os.path.join(mdir, "model_quantized.onnx"), so), Tokenizer.from_file(os.path.join(mdir, "tokenizer.json")))
 
 
 STOP = set("a an the and or of to in on at by for with from is are was were be been am i you he she it we they his her its "
@@ -256,18 +320,18 @@ def strip_isnad_en(t):
     return rest if len(rest) >= 20 else t
 
 
-def matn_row(r):
-    return [r[0], strip_isnad(r[1], "ar") if r[1] else "", strip_isnad_en(r[2]) if r[2] else "", strip_isnad(r[3], "ur") if r[3] else ""]
+def matn_row(r, b=""):
+    return [r[0], cut_chain(r[1], "ar", b) if r[1] else "", (quoted(r[2], "en") if b in QUOTED else strip_isnad_en(r[2])) if r[2] else "", cut_chain(r[3], "ur", b) if r[3] else ""]
 
 
 def write_kw_matn(rows, out):
     """kwm.txt / kwm.bin: the same keyword index built from the matn only (chain of narrators cut as above), for the
     "Ignore narrator names" option: which typed words a hadith has, and its 🎯 score, then leave out names in the chain"""
     tmp = os.path.join(out, "_m"); os.makedirs(tmp, exist_ok=True)
-    write_kw([(b, matn_row(r)) for b, r in rows], tmp)
+    write_kw([(b, matn_row(r, b)) for b, r in rows], tmp)
     for a, b_ in (("kw.bin", "kwm.bin"), ("kw.txt", "kwm.txt")): os.replace(os.path.join(tmp, a), os.path.join(out, b_))
     os.rmdir(tmp)
-    cut = {l: sum(1 for _, r in rows if r[i] and matn_row(r)[i] != r[i]) for l, i in (("ar", 1), ("en", 2), ("ur", 3))}
+    cut = {l: sum(1 for b, r in rows if r[i] and matn_row(r, b)[i] != r[i]) for l, i in (("ar", 1), ("en", 2), ("ur", 3))}
     have = {l: sum(1 for _, r in rows if r[i]) for l, i in (("ar", 1), ("en", 2), ("ur", 3))}
     print("matn index: chain cut in", {l: "%d of %d" % (cut[l], have[l]) for l in cut})
 
@@ -326,14 +390,14 @@ def write_same(rows, out, vec_min=0.93, word_min=0.45):
     import math, collections
     N = len(rows)
 
-    def toks(r):
+    def toks(b, r):
         if r[1]:
-            t = MARKS.sub("", strip_isnad(r[1], "ar")).translate(AR_MAP).replace("\u0621", "")
+            t = MARKS.sub("", cut_chain(r[1], "ar", b)).translate(AR_MAP).replace("\u0621", "")
             w = [x for x in re.findall(r"[\u0622-\u064A]+", t) if len(x) > 1]
             w = [x[2:] if x.startswith("ال") and len(x) > 4 else x for x in w]
             return [x for x in w if x not in SAME_STOP], "ar"
         return [x for x in terms(r[2]) if not x.startswith("~")], "en"
-    T = [toks(r) for _, r in rows]
+    T = [toks(b, r) for b, r in rows]
     df = {"ar": collections.Counter(), "en": collections.Counter()}
     for ts, l in T: df[l].update(set(ts))
     VV = []
@@ -358,6 +422,21 @@ def write_same(rows, out, vec_min=0.93, word_min=0.45):
             for i, j in zip(I.tolist(), J.tolist()):
                 i += s
                 if i < j and (i, j) not in pairs and wsim(i, j) >= word_min: pairs.add((i, j))
+    # a collection's quotation that stands word for word in another entry and is at least 40 % of what is said there (the words
+    # between quotation marks when it has them: at-Tirmidhi adds long remarks of his own): the same hadith, however short
+    # it is ("whoever is silent is saved" has two words that count, too few for the rule above)
+    n0, at = len(pairs), collections.defaultdict(list)
+    for i, (ts, l) in enumerate(T):
+        if l == "ar":
+            for k in set(ts): at[k].append(i)
+    line = [" " + " ".join(ts) + " " for ts, _ in T]
+    said = [len(toks("", [0, " ".join(q), "", ""])[0]) if (q := re.findall(r'"([^"]{8,})"', r[1])) else len(T[i][0]) for i, (_, r) in enumerate(rows)]
+    for i, (b, _) in enumerate(rows):
+        ts, l = T[i]
+        if b not in QUOTED or l != "ar" or len(ts) < 2: continue
+        for j in at[min(ts, key=lambda k: len(at[k]))]:
+            if j != i and len(ts) >= .4 * said[j] and line[i] in line[j]: pairs.add((min(i, j), max(i, j)))
+    print("of them quotations found word for word", len(pairs) - n0, flush=True)
     np.array(sorted(pairs), np.int32).tofile(os.path.join(out, "same.bin"))
     print("same-hadith pairs", len(pairs), flush=True)
 
@@ -396,6 +475,8 @@ def write_sahih(api, ids, out):
             if "Al-Albani" in g and _sah(g["Al-Albani"]) and ("Zubair Ali Zai" not in g or _sah(g["Zubair Ali Zai"], True)) and (k not in sn or _sah(sn[k][0])):
                 keep.append(n)
         res[b] = keep
+    # the collections: what al-Albānī graded ṣaḥīḥ or ḥasan as a whole; the search ranks their other hadith a little lower (HO.low in src/workers/hadith-search-order.js)
+    for b in sorted(QUOTED): res[b] = [num(h[0]) for h in rd(os.path.join(DATA, "hadith-lib", b + ".json"))["h"] if h[3] and h[3][0][0].startswith(("Sahih", "Hasan")) and not h[3][0][2]]
     json.dump(res, open(os.path.join(out, "sahih.json"), "w"), separators=(",", ":"))
     print("sahih.json:", {b: len(v) for b, v in res.items()})
 
@@ -423,25 +504,37 @@ def write_urwords(rows, out):
 
 
 def write_len(rows, out):
-    np.array([min(255, max(len(MARKS.sub("", t)) for t in r[1:]) // 2) for _, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
+    np.array([min(255, max(len(MARKS.sub("", t)) for t in (matn_row(r, b) if b in QUOTED else r)[1:]) // 2) for b, r in rows], np.uint8).tofile(os.path.join(out, "len.bin"))
+
+
+def check_same(C, add, old):
+    """--add reuses the old vectors: every other book must give exactly the old index's numbers and keyword files (add = the last books)"""
+    import filecmp, tempfile
+    assert BOOKS[-len(add):] == add
+    ids = json.load(open(os.path.join(old, "ids.json")))
+    rest = [b for b in BOOKS if b not in add]
+    assert all([r[0] for r in C[b]] == ids[b] for b in rest), "other numbers than the present index"
+    with tempfile.TemporaryDirectory() as t:
+        rows = [(b, r) for b in rest for r in C[b]]
+        write_len(rows, t); write_kw(rows, t)
+        if len(ids) == len(rest):
+            assert all(filecmp.cmp(os.path.join(t, f), os.path.join(old, f), False) for f in ("len.bin", "kw.txt", "kw.bin")), "the other books' texts changed: rebuild everything"
 
 
 def main():
     api, mdir = sys.argv[1], sys.argv[2]
     lim = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 0
     only = sys.argv[sys.argv.index("--langs") + 1].split(",") if "--langs" in sys.argv else None  # rebuild some languages, keep the others' files
-    import onnxruntime as ort
-    from tokenizers import Tokenizer
     C = corpus(api)
     if lim: C = {b: r[:lim] for b, r in C.items()}
-    so = ort.SessionOptions(); so.intra_op_num_threads = os.cpu_count() or 2
-    sess = ort.InferenceSession(os.path.join(mdir, "model_quantized.onnx"), so)
-    tok = Tokenizer.from_file(os.path.join(mdir, "tokenizer.json"))
     rows = [(b, r) for b in BOOKS for r in C[b]]
     v = sys.argv[sys.argv.index("--v") + 1] if "--v" in sys.argv else time.strftime("%Y%m%d")
     out = os.path.join(OUT, v)
+    prev = [d for d in sorted(os.listdir(OUT)) if d != v and os.path.isdir(os.path.join(OUT, d))]
     os.makedirs(out, exist_ok=True)
     scale = {}
+    add = sys.argv[sys.argv.index("--add") + 1].split(",") if "--add" in sys.argv else None
+    if add: check_same(C, add, os.path.join(OUT, prev[-1]))
     if only:
         old = [d for d in sorted(os.listdir(OUT)) if d != v and os.path.isdir(os.path.join(OUT, d))]
         for lang in ("ar", "en", "ur"):
@@ -450,14 +543,24 @@ def main():
                 if os.path.abspath(src) != os.path.abspath(os.path.join(out, lang + ".bin")):
                     import shutil; shutil.copy(src, os.path.join(out, lang + ".bin"))
         scale = json.load(open(os.path.join(OUT, old[-1] if old else v, "scale.json")))
-    for li, lang in ((1, "ar"), (2, "en"), (3, "ur")):
-        if only and lang not in only: continue
-        have = [i for i, (_, r) in enumerate(rows) if r[li]]
+    todo = [(li, l) for li, l in ((1, "ar"), (2, "en"), (3, "ur")) if not only or l in only]
+    haves = {l: [i for i, (b, r) in enumerate(rows) if r[li] and (not add or b in add)] for li, l in todo}
+    say = lambda i, li, l: cut_chain(rows[i][1][li], l, rows[i][0]) if l != "en" or rows[i][0] in QUOTED else rows[i][1][li]
+    with ProcessPoolExecutor(3) as pool:  # one language a process
+        got = {l: pool.submit(embed_job, [say(i, li, l) for i in haves[l]], mdir) for li, l in todo}
+        got = {l: f.result() for l, f in got.items()}
+    for li, lang in todo:
+        have = haves[lang]
         print(lang, len(have), "texts", flush=True)
         V = np.zeros((len(rows), 384), np.float32)
-        if have: V[have] = embed([strip_isnad(rows[i][1][li], lang) if lang in ("ar", "ur") else rows[i][1][li] for i in have], sess, tok)
+        if have: V[have] = got[lang]
         s = float(np.abs(V).max()) / 127 or 1.0
-        np.round(V / s).astype(np.int8).tofile(os.path.join(out, lang + ".bin"))
+        Q = np.clip(np.round(V / s), -127, 127).astype(np.int8)
+        if add:  # the other books' rows as they are; the new rows in the same scale
+            s = json.load(open(os.path.join(OUT, prev[-1], "scale.json")))[lang]
+            O = np.fromfile(os.path.join(OUT, prev[-1], lang + ".bin"), np.int8).reshape(-1, 384); n = len(rows) - sum(len(C[b]) for b in add)
+            Q = np.concatenate([O[:n], np.clip(np.round(V[n:] / s), -127, 127).astype(np.int8)])
+        Q.tofile(os.path.join(out, lang + ".bin"))
         scale[lang] = s
     write_len(rows, out); write_kw(rows, out); write_links(rows, out); write_same(rows, out); write_urwords(rows, out); write_chain(rows, out); write_kw_matn(rows, out)
     write_sahih(api, {b: [r[0] for r in C[b]] for b in BOOKS}, out)
@@ -467,6 +570,9 @@ def main():
                "books": [[b, len(C[b])] for b in BOOKS], "langs": ["ar", "en", "ur"]},
               open(os.path.join(out, "index.json"), "w"), indent=1)
     import shutil
+    if prev:  # aṣ-Ṣaḥīḥah (scripts/make_hadith_sah.py) does not depend on the books: carried over
+        for f in os.listdir(os.path.join(OUT, prev[-1])):
+            if f.startswith("sah.") or f.startswith("sah_"): shutil.copy(os.path.join(OUT, prev[-1], f), out)
     for d in os.listdir(OUT):
         if d != v and os.path.isdir(os.path.join(OUT, d)): shutil.rmtree(os.path.join(OUT, d))
     print("done", len(rows), "hadith. Now set HSS_V=\"%s\" in src/js/search/hadith-search.js" % v)

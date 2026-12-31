@@ -1,6 +1,6 @@
 /* the parts both meaning-search pages share (✨ hadith = HSS, ✨ Qurʾān = QSS). S = the page's state plus what differs:
    p id prefix · hist its history key · dir its index folder · mb index size · ixT name on the bar · files / pack the index ·
-   say(text, sub) status line · run · card(r, pre) → {ok, html} · bk(b) name of a book / sūrah */
+   say(text, sub) status line · run · card(r, pre) → {ok, html} · bk(b) name of a book / sūrah · sort(cards) the page's own order (else srLift) */
 /* the Urdu word list for Roman Urdu, fetched the first time Roman Urdu is typed (small; kept for offline like the index) */
 function srRu(S){if(!S.ru)S.ru=fetch(S.dir+"ur-words.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(ruIndex).catch(e=>{S.ru=null;return null});return S.ru}
 /* the text actually searched: Roman Urdu becomes Urdu script unless the user turned that off */
@@ -61,19 +61,19 @@ async function srRun(S,o){const q=($(S.p+"Q")||{value:""}).value.trim(),only=($(
   try{keepData();$(S.p+"R").innerHTML="";const Q=await srQuery(S,q);if(tok!==S.tok)return;await srIndex(S);if(tok!==S.tok)return;
     S.say("Searching…",o.sub);const m=await o.ask(Q.q,only?[only]:null);if(tok!==S.tok)return;
     srCard(S);if(m.type==="error")throw new Error(m.text);
-    S.res=m.res;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
+    S.res=m.res;S.sah=m.sah;S.miss=m.miss||[];S.qq=Q.q;S.shown=0;srHistAdd(S,q,only);srHistDraw(S);
     S.say(m.res.length?(Q.ur?"Searched in Urdu (from your Roman Urdu). ":"")+o.tell(m,S.miss.map(w=>"“"+w+"”").join(", "),S.miss.length>1?"s":""):"Nothing found.");
     await srMore(S,10)}
   catch(e){if(S.stopped||tok!==S.tok)return;srCard(S);S.say(navigator.onLine?o.fail+String(e.message||e):"You are offline and the search model isn’t saved on this phone yet — search once with internet. ")}
   finally{if(tok===S.tok)srDone(S)}}
-/* a hadith with the typed words standing together (📜) may pass the results of its ten whose 🎯 is at least 25 points lower: the
+/* Qurʾān search: a card with the typed words standing together (📜) may pass the results of its ten whose 🎯 is at least 25 points lower: the
    worker orders by meaning before the texts are read, so it cannot see this. Letting it pass every result was tested and is worse
    (first place 965 → 957 of 1,561); with the 25 points 967, and half-remembered wording 101 → 127 of 304. */
 function srLift(c){for(let a=0;a<c.length;a+=10){const o=[];for(const x of c.slice(a,a+10)){let k=o.length;if(x.lz)while(k>0&&!o[k-1].lz&&o[k-1].p<=x.p-25)k--;o.splice(k,0,x)}c.splice(a,o.length,...o)}return c}
 /* the next k result cards */
 async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;const tok=S.tok,from=S.shown,part=S.res.slice(from,from+k);S.shown=from+part.length;
   const mb=$(S.p+"More");if(mb)mb.remove();
-  const cs=await Promise.all(part.map(async r=>{const c=await S.card(r,"<b>#</b> ");if(!c.ok)fail++;return c})),html=srLift(cs).map((c,i)=>c.html.replace("<b>#</b> ",`<b>${from+i+1}.</b> `));
+  const cs=await Promise.all(part.map(async r=>{const c=await S.card(r,"<b>#</b> ");if(!c.ok)fail++;return c})),html=(S.sort||srLift)(cs).map((c,i)=>c.html.replace("<b>#</b> ",`<b>${from+i+1}.</b> `));
   if(tok!==S.tok||!R.isConnected)return;
   R.insertAdjacentHTML("beforeend",(from?"":`<p class="schp"><button type="button" class="bm" data-sch="${escH(S.qq||S.text)}">🎓 What the scholars say about this</button></p>`)+html.join("")+(S.shown<S.res.length?`<button id="${S.p}More" class="hssmore">Show 10 more</button>`:""));
   if(S.after)S.after(R,fail)}

@@ -2,7 +2,7 @@
    files: Cache Storage) are measured file by file and can be downloaded or deleted; your own data (localStorage) can be deleted
    per kind; the Backup panel is the home screen's; Reset clears everything (needs internet: the app downloads itself again). */
 var ST={dl:{},scan:null};   /* var: hssSt reads ST.dl */
-const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn)\//;
+const ST_ORT="https://cdn.jsdelivr.net/npm/onnxruntime-web@",ST_HADP=/^\/data\/(hadith-extra|hadith-ar|hadith-ai-ur|hadith-sn|hadith-ar-sn|hadith-alb|hadith-lib)\//;
 const stMB=b=>b>=1073741824?(b/1073741824).toFixed(2)+" GB":b>=1048576?(b/1048576).toFixed(1)+" MB":b>=1024?Math.round(b/1024)+" KB":b+" bytes";
 /* parts: [key, name, test(cache, url, path)]; an entry belongs to the first part that claims it.
    Every group (owner's rule 2026-12-21, checked by t107 for all groups, so a NEW group must follow it too):
@@ -27,12 +27,12 @@ const ST_DL=[
   stop:"recitation checker",dl:()=>engineReady()},   /* the checker's loader fetches the runtime (and the checker's own files, if those were deleted too) */
  {id:"hss",em:"✨",s:"Hadith and Quran, by meaning",t:"Smart search (hadith and Qurʾān)",d:"Finds a hadith or an āyah by its meaning. One model and model runner for both, and a search index for each.",
   parts:[["model","Search model and tokenizer",(c,u)=>c==="hsearch-v1"&&u.includes("huggingface.co")],["run","Model runner",(c,u)=>c==="hsearch-v1"&&u.startsWith(ST_ORT)],["ix","Hadith search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/hadith-emb/")],["qix","Qurʾān search index",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/quran-emb/")]],
-  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dlTxt:()=>"Download (about 225 MB)",stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
+  ok:h=>h("model")&&h("run")&&h("ix")&&h("qix"),all:1,dlTxt:()=>"Download (about 253 MB)",stop:"smart search model",dl:async()=>{await srIndex(HSS);await srIndex(QSS);const m=await hssAsk({type:"init"});if(m.type==="error")throw new Error(m.text)},busy:()=>!!HSS.busy||!!QSS.busy,
   after:()=>{if(HSS.busy||QSS.busy)return;if(HSS.w){HSS.w.terminate();HSS.w=null}HSS.idx=null;HSS.kwm=null;QSS.idx=null}},
  {id:"hadith",em:"📚",s:"For offline reading",t:"Hadith saved for offline",d:"The hadith books you opened or saved for offline use, with the app's fixes and extra translations.",
   parts:[["ar","Arabic",(c,u)=>c==="hadith-v1"&&/\/ara-/.test(u)],["en","English (it also holds the gradings)",(c,u)=>c==="hadith-v1"&&/\/eng-/.test(u)],
    ["ur","Urdu (with the AI-written Urdu where the source has none)",(c,u,p)=>c==="hadith-v1"&&/\/urd-/.test(u)||c==="data-v1"&&p.startsWith("/data/hadith-ai-ur/")],
-   ["fix","Fixes and extra data",(c,u,p)=>c==="hadith-v1"||c==="data-v1"&&ST_HADP.test(p)]],
+   ["fix","Fixes, extra data, al-Adab al-Mufrad",(c,u,p)=>c==="hadith-v1"||c==="data-v1"&&ST_HADP.test(p)]],
   ok:h=>h("ar")&&h("en")&&(!OFFL.ur||h("ur"))&&OFFL.rev===HOFF_REV,opt:["ur"],pwa:1,all:1,
   /* Download everything saves all three languages (owner's rule 2026-12-21); the card's own Download keeps the Urdu choice */
   allT:"Hadith for offline (Arabic, English and Urdu)",allOk:h=>h("ar")&&h("en")&&h("ur")&&OFFL.ur&&OFFL.rev===HOFF_REV,

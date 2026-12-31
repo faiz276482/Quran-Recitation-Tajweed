@@ -1,0 +1,527 @@
+#13998
+E: “No thorn strikes the believer, nor anything above it, but Allah raises him a rank by it and takes a sin off him by it.” From Aishah ~e.
+U: “مومن کو کوئی کانٹا یا اس سے بڑھ کر کوئی چیز نہیں پہنچتی مگر اللہ اس کے ذریعے اس کا ایک درجہ بلند کرتا ہے اور اس کے ذریعے اس سے ایک گناہ اتار دیتا ہے۔” عائشہ ~e سے روایت ہے۔
+#13999
+E: “No misfortune strikes a servant, nor anything above it or below it, except because of a sin; and what Allah pardons is more.” From Abu Musa ~h.
+U: “بندے کو کوئی مصیبت، یا اس سے بڑھ کر یا اس سے کم تر کوئی چیز نہیں پہنچتی مگر کسی گناہ کی وجہ سے؛ اور جو اللہ اس سے معاف کر دیتا ہے وہ زیادہ ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: It gives no one leave to blame a person who is struck by illness or loss; compare 13998.
+#14000
+E: “No animal is sacrificed with its ear cut at the front (muqabalah), nor with its ear cut at the back (mudabarah), nor with its ear slit (sharqa), nor with its ear pierced (kharqa), nor one blind in one eye (awra).” From Ali ~h.
+U: “نہ آگے سے کان کٹے جانور (مقابلہ) کی قربانی کی جائے، نہ پیچھے سے کان کٹے (مدابرہ) کی، نہ چرے ہوئے کان والے (شرقاء) کی، نہ کان میں سوراخ والے (خرقاء) کی، اور نہ کانے (عوراء) کی۔” علی ~h سے روایت ہے۔
+N: The Arabic has a single word for each of these five; the translation gives a plain word meaning.
+#14001
+E: “Let none of you be too weak, when he enters his toilet, to say: ‘O Allah, I seek refuge in You from the filthy, the impure, the foul, the one who makes foul, Shaytan the outcast.’” From Abu Umamah ~h.
+U: “تم میں سے کوئی جب اپنے بیت الخلا میں داخل ہو تو یہ کہنے سے ہرگز عاجز نہ رہے: اے اللہ! میں تیری پناہ مانگتا ہوں گندے، ناپاک، خبیث، خبیث بنانے والے، مردود شیطان سے۔” ابو امامہ ~h سے روایت ہے۔
+#14002
+E: “Nothing is made equal to scrupulousness.” From Jabir ~h.
+U: “پرہیزگاری کے برابر (کسی چیز کو) نہ ٹھہرایا جائے۔” جابر ~h سے روایت ہے۔
+N: “Scrupulousness” (riah) is keeping away from what is doubtful.
+#14003
+E: “Nothing passes a disease to anything; for who gave the mange to the first one? There is no contagion and no Safar. Allah created every soul and wrote down its life, its provision and its misfortunes.” From Ibn Masud ~h.
+U: “کوئی چیز کسی چیز کو بیماری نہیں لگاتی؛ پھر پہلے کو خارش کس نے لگائی؟ نہ بیماری کا لگنا ہے اور نہ صفر۔ اللہ نے ہر جان کو پیدا کیا، پھر اس کی زندگی، اس کا رزق اور اس کی مصیبتیں لکھ دیں۔” ابن مسعود ~h سے روایت ہے۔
+N: The first camel that had mange seems to be meant. See the note at 13747: this is not medical advice and no reason to be careless about infection; compare 14096.
+#14004
+E: “Do not slander one another.” From Ubadah ~h.
+U: “تم ایک دوسرے پر بہتان نہ لگاؤ۔” عبادہ ~h سے روایت ہے۔
+N: The word (adh) is used for slander and for carrying tales.
+#14005
+E: “Let none of you bathe in an open desert land, nor on a roof that does not hide him; for even if he does not see, he is seen.” From Ibn Masud ~h.
+U: “تم میں سے کوئی کھلے بیابان میں غسل نہ کرے، اور نہ ایسی چھت پر جو اسے نہ چھپائے؛ کیونکہ اگر وہ نہیں دیکھتا تو (بھی) وہ دیکھا جاتا ہے۔” ابن مسعود ~h سے روایت ہے۔
+N: The last words, printed without vowel marks, can be read in more than one way: “if he does not see, he is seen”, or “if he is not seen, he sees”.
+#14006
+E: “Let none of you bathe in still water while he is in a state of major impurity (junub).” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ٹھہرے ہوئے پانی میں اس حال میں غسل نہ کرے کہ وہ جنبی ہو۔” ابوہریرہ ~h سے روایت ہے۔
+#14007
+E: “No man bathes on Friday, purifies himself as well as he can, puts on some of his oil or touches some of the perfume of his house, then goes out and does not part two (who sit together), then prays what has been written for him, then keeps silent when the imam speaks, but he is forgiven what is between him and the other Friday.” From Salman ~h.
+U: “کوئی آدمی نہیں جو جمعہ کے دن غسل کرے، جتنی پاکی کر سکتا ہو کرے، اپنے تیل میں سے لگائے یا اپنے گھر کی خوشبو میں سے ملے، پھر نکلے اور دو (بیٹھے ہوؤں) کے درمیان جدائی نہ ڈالے، پھر جو اس کے لیے لکھا گیا ہے وہ نماز پڑھے، پھر جب امام بولے تو خاموش رہے، مگر اس کے وہ (گناہ) بخش دیے جاتے ہیں جو اس کے اور دوسرے جمعہ کے درمیان ہیں۔” سلمان ~h سے روایت ہے۔
+#14008
+E: “Let not Bilal’s adhan deceive you about your pre-dawn meal, nor the whiteness of the horizon that stands long, until it spreads wide.” From Samurah ~h.
+U: “تمہیں تمہاری سحری کے بارے میں بلال کی اذان ہرگز دھوکا نہ دے، اور نہ افق کی لمبی (کھڑی) سفیدی، یہاں تک کہ وہ پھیل جائے۔” سمرہ ~h سے روایت ہے۔
+N: Bilal called the adhan while it was still night; see 14071.
+#14009
+E: “The pledge is not closed off (lost to its owner).” From Abu Hurairah ~h.
+U: “رہن (گروی چیز) بند نہیں ہو جاتی (مالک کے ہاتھ سے نہیں جاتی)۔” ابوہریرہ ~h سے روایت ہے۔
+N: A pledge is a thing left as security for a debt. The words seem to mean that the lender does not become its owner merely because the debt is not paid in time. Ask a scholar in such a case.
+#14010
+E: “A believer does not steal from the spoils.” From Ibn Abbas ~t.
+U: “مومن مال غنیمت میں خیانت نہیں کرتا۔” ابن عباس ~t سے روایت ہے۔
+#14011
+E: “Caution is of no avail against the decree.” From Aishah ~e.
+U: “احتیاط تقدیر کے مقابلے میں کام نہیں آتی۔” عائشہ ~e سے روایت ہے۔
+N: It is no command to give up caution or treatment.
+#14012
+E: “Let no two part except in mutual consent.” From Abu Hurairah ~h.
+U: “دو (آدمی) آپس کی رضامندی کے بغیر ہرگز جدا نہ ہوں۔” ابوہریرہ ~h سے روایت ہے۔
+N: The seller and the buyer seem to be meant.
+#14013
+E: “Let no believing man hate a believing woman; if he dislikes one trait in her, he is pleased with another.” From Abu Hurairah ~h.
+U: “کوئی مومن مرد کسی مومن عورت سے ہرگز بغض نہ رکھے؛ اگر اسے اس کی ایک عادت ناپسند ہو گی تو اس کی دوسری سے راضی ہو گا۔” ابوہریرہ ~h سے روایت ہے۔
+N: Husband and wife seem to be meant.
+#14014
+E: “Let no man come skin to skin with a man, nor a woman with a woman, nor a child with a parent.” From Abu Hurairah ~h.
+U: “کوئی مرد کسی مرد کے ساتھ جسم سے جسم ملا کر ہرگز نہ لیٹے، نہ کوئی عورت کسی عورت کے ساتھ، اور نہ کوئی اولاد والد کے ساتھ۔” ابوہریرہ ~h سے روایت ہے۔
+N: Lying uncovered under one cover seems to be meant; compare 14086. The part on child and parent is translated as printed.
+#14015
+E: “He does not break the fast who vomits, nor he who has a wet dream, nor he who has himself cupped.” From a man.
+U: “اس کا روزہ نہیں ٹوٹتا جسے قے آئے، نہ اس کا جسے احتلام ہو، اور نہ اس کا جو پچھنے لگوائے۔” ایک آدمی سے روایت ہے۔
+N: See the grading; ask a scholar about vomiting on purpose and about cupping.
+#14016
+E: “He does not understand who recites the (whole) Quran in less than three (days).” From Ibn Umar ~t.
+U: “وہ نہیں سمجھتا جس نے تین (دن) سے کم میں (پورا) قرآن پڑھا۔” ابن عمر ~t سے روایت ہے۔
+#14017
+E: “The father is not killed in retaliation for the child.” From Umar ~h.
+U: “والد سے اولاد کے بدلے قصاص نہیں لیا جائے گا۔” عمر ~h سے روایت ہے۔
+N: It is about retaliation when a father has killed his child; it does not make such a killing lawful. These are matters for a court.
+#14018
+E: “Allah does not accept the prayer of one of you when he has broken his wudu, until he does wudu.” From Abu Hurairah ~h.
+U: “جب تم میں سے کسی کا وضو ٹوٹ جائے تو اللہ اس کی نماز قبول نہیں کرتا یہاں تک کہ وہ وضو کرے۔” ابوہریرہ ~h سے روایت ہے۔
+#14019
+E: “Allah does not accept a prayer without purity, nor charity from what is stolen from the spoils.” From Ibn Umar ~t, from Anas ~h, from Abu Bakrah ~h and from the father of Abu al-Malih ~h.
+U: “اللہ پاکی کے بغیر کوئی نماز قبول نہیں کرتا، اور نہ خیانت کے مال سے کوئی صدقہ۔” ابن عمر ~t سے، انس ~h سے، ابو بکرہ ~h سے اور ابو ملیح کے والد ~h سے روایت ہے۔
+#14020
+E: “Allah does not accept the prayer of a woman who menstruates except with a head-covering.” From Aishah ~e.
+U: “اللہ حیض والی عورت کی نماز قبول نہیں کرتا مگر اوڑھنی کے ساتھ۔” عائشہ ~e سے روایت ہے۔
+N: See the note at 13557: a woman who has reached the age of menstruation is meant.
+#14021
+E: “Allah does not accept the prayer of a man on whose body there is any khaluq.” From Abu Musa ~h.
+U: “اللہ اس آدمی کی نماز قبول نہیں کرتا جس کے جسم پر کچھ خلوق (خوشبو) ہو۔” ابو موسیٰ ~h سے روایت ہے۔
+N: Khaluq is a coloured perfume made with saffron.
+#14022
+E: “Allah does not accept from one who holds to an innovation (bidah) a prayer, nor a fast, nor charity, nor a hajj, nor an umrah, nor a jihad, nor any exchange, nor any ransom. He comes out of Islam as a hair comes out of dough.” From Hudhaifah ~h.
+U: “اللہ بدعت والے سے نہ نماز قبول کرتا ہے، نہ روزہ، نہ صدقہ، نہ حج، نہ عمرہ، نہ جہاد، نہ کوئی بدل اور نہ کوئی فدیہ۔ وہ اسلام سے یوں نکل جاتا ہے جیسے گندھے ہوئے آٹے سے بال نکل جاتا ہے۔” حذیفہ ~h سے روایت ہے۔
+N: See the grading. Do not call a particular person a disbeliever because of it. On “exchange” and “ransom” see the note at 12543.
+#14023
+E: “Allah Most High does not accept any deed from an idolater who associated (others with Allah) after he had accepted Islam, until he parts from the idolaters (and goes) to the Muslims.” From Muawiyah ibn Haidah ~h.
+U: “اللہ تعالیٰ اس مشرک کا کوئی عمل قبول نہیں کرتا جس نے اسلام لانے کے بعد شرک کیا، یہاں تک کہ وہ مشرکوں سے جدا ہو کر مسلمانوں کی طرف آ جائے۔” معاویہ بن حیدہ ~h سے روایت ہے۔
+#14024
+E: “Faith is not accepted without deeds, nor deeds without faith.” From Ibn Umar ~t.
+U: “عمل کے بغیر ایمان قبول نہیں کیا جاتا، اور نہ ایمان کے بغیر عمل۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading. Do not call a particular person a disbeliever because of it.
+#14025
+E: “No one cuts off (another’s) wealth for himself by an oath but he meets Allah as one maimed (ajdham).” From al-Ashath ibn Qais ~h.
+U: “کوئی شخص قسم کے ذریعے (دوسرے کا) مال نہیں ہتھیاتا مگر وہ اللہ سے اس حال میں ملے گا کہ وہ جذام زدہ (اجذم) ہو گا۔” اشعث بن قیس ~h سے روایت ہے۔
+N: A false oath seems to be meant. The word (ajdham) can mean one with leprosy or one whose hand is cut off.
+#14026
+E: “A Muslim is not killed for a disbeliever.” From Ibn Amr ~t.
+U: “کوئی مسلمان کسی کافر کے بدلے قتل نہیں کیا جائے گا۔” ابن عمرو ~t سے روایت ہے۔
+N: It is about the penalty a court gives; it gives no one leave to kill. See the note at 12516, and ask a scholar about the ruling.
+#14027
+E: “The father is not killed for the child.” From Umar ~h and from Ibn Abbas ~t.
+U: “والد کو اولاد کے بدلے قتل نہیں کیا جائے گا۔” عمر ~h سے اور ابن عباس ~t سے روایت ہے۔
+N: See the note at 14017.
+#14028
+E: “A free man is not killed for a slave.” From Ibn Abbas ~t.
+U: “کوئی آزاد کسی غلام کے بدلے قتل نہیں کیا جائے گا۔” ابن عباس ~t سے روایت ہے۔
+N: It is about the penalty a court gives; it makes no killing lawful. See the grading, and ask a scholar about the ruling.
+#14029
+E: “No man of Quraish will be killed as a bound captive after this day until the Day of Resurrection.” From Muti ~h.
+U: “آج کے دن کے بعد قیامت کے دن تک کسی قریشی کو باندھ کر (قید کی حالت میں) قتل نہیں کیا جائے گا۔” مطیع ~h سے روایت ہے۔
+N: The Arabic word (sabran) is used of killing someone who is held and cannot defend himself. Ask a scholar about the meaning.
+#14030
+E: “A believer is not killed for a disbeliever, nor one who has a covenant during his covenant.” From Ibn Abbas ~t.
+U: “کوئی مومن کسی کافر کے بدلے قتل نہیں کیا جائے گا، اور نہ کوئی عہد والا اپنے عہد کے دوران۔” ابن عباس ~t سے روایت ہے۔
+N: See the note at 12516: it gives no one leave to kill, and it forbids killing one who has a covenant.
+#14031
+E: “The one in a state of major impurity (junub) and the menstruating woman do not recite anything of the Quran.” From Ibn Umar ~t.
+U: “جنبی اور حیض والی عورت قرآن میں سے کچھ نہ پڑھیں۔” ابن عمر ~t سے روایت ہے۔
+N: See the grading; ask a scholar before acting on it.
+#14032
+E: “Let none of you recite when I recite aloud, except the Mother of the Quran.” From Ubadah ibn al-Samit ~h.
+U: “جب میں بلند آواز سے قراءت کروں تو تم میں سے کوئی ہرگز نہ پڑھے سوائے ام القرآن کے۔” عبادہ بن صامت ~h سے روایت ہے۔
+N: The Mother of the Quran is Surah al-Fatihah.
+#14033
+E: “None tells stories (to the people) but a commander, one who is commanded, or a conceited man.” From Awf ibn Malik ~h.
+U: “(لوگوں کو) قصے نہیں سناتا مگر امیر، یا جسے حکم دیا گیا ہو، یا متکبر۔” عوف بن مالک ~h سے روایت ہے۔
+N: Preaching to the people by stories seems to be meant.
+#14034
+E: “None tells stories to the people but a commander, one who is commanded, or one who shows off.” From Ibn Amr ~t.
+U: “لوگوں کو قصے نہیں سناتا مگر امیر، یا جسے حکم دیا گیا ہو، یا دکھاوا کرنے والا۔” ابن عمرو ~t سے روایت ہے۔
+N: See the note at 14033.
+#14035
+E: “Let not the judge judge between two while he is angry.” From Abu Bakrah ~h.
+U: “قاضی دو (آدمیوں) کے درمیان اس حال میں فیصلہ نہ کرے کہ وہ غصے میں ہو۔” ابو بکرہ ~h سے روایت ہے۔
+#14036
+E: “Let no one give two judgements in one case, and let no one judge between two opponents while he is angry.” From Abu Bakrah ~h.
+U: “کوئی ایک مقدمے میں دو فیصلے ہرگز نہ کرے، اور کوئی دو جھگڑنے والوں کے درمیان اس حال میں ہرگز فیصلہ نہ کرے کہ وہ غصے میں ہو۔” ابو بکرہ ~h سے روایت ہے۔
+#14037
+E: “Nothing breaks the prayer; and push away as much as you can, for he is only a devil.” From Abu Said ~h.
+U: “نماز کو کوئی چیز نہیں توڑتی؛ اور جہاں تک تم سے ہو سکے ہٹاؤ، کیونکہ وہ تو شیطان ہے۔” ابو سعید ~h سے روایت ہے۔
+N: It is about someone who passes in front of the one who prays. Ask a scholar how to act on it; it is no leave to hurt anyone.
+#14038
+E: “No people sit remembering Allah but the angels surround them, mercy covers them, tranquillity (sakinah) comes down on them, and Allah mentions them among those who are with Him.” From Abu Hurairah ~h and Abu Said ~h.
+U: “کوئی لوگ اللہ کا ذکر کرنے نہیں بیٹھتے مگر فرشتے انہیں گھیر لیتے ہیں، رحمت انہیں ڈھانپ لیتی ہے، ان پر سکینت اترتی ہے، اور اللہ ان کا ذکر ان میں کرتا ہے جو اس کے پاس ہیں۔” ابوہریرہ ~h اور ابو سعید ~h سے روایت ہے۔
+#14039
+E: “Let none of you say, ‘Feed your lord, help your lord with wudu, give your lord to drink’; and let no one say, ‘my lord’ (rabbi), but let him say, ‘my master’ (sayyidi) and ‘my patron’ (mawlaya). And let none of you say, ‘my slave’ and ‘my slave woman’, but let him say, ‘my young man’, ‘my young woman’ and ‘my boy’.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی یہ نہ کہے: اپنے رب کو کھلاؤ، اپنے رب کو وضو کراؤ، اپنے رب کو پلاؤ؛ اور کوئی ‘میرا رب’ نہ کہے بلکہ ‘میرا سردار’ (سیدی) اور ‘میرا مولیٰ’ کہے۔ اور تم میں سے کوئی ‘میرا بندہ’ اور ‘میری بندی’ نہ کہے بلکہ ‘میرا جوان’، ‘میری جوان لڑکی’ اور ‘میرا لڑکا’ کہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: It is about how a slave spoke of his owner, and an owner of his slave.
+#14040
+E: “Let none of you say, ‘My soul has become foul’ (khabuthat), but let him say, ‘My soul has become uneasy’ (laqisat).” From Sahl ibn Hunaif ~h and from Aishah ~e.
+U: “تم میں سے کوئی یہ نہ کہے: میرا نفس خبیث ہو گیا؛ بلکہ یہ کہے: میرا نفس بے چین ہو گیا۔” سہل بن حنیف ~h سے اور عائشہ ~e سے روایت ہے۔
+N: Both Arabic words were used of feeling unwell or heavy; the second does not have the meaning of wickedness.
+#14041
+E: “Let none of you say, ‘I forgot such and such a verse’; rather, he was made to forget.” From Ibn Masud ~h.
+U: “تم میں سے کوئی یہ نہ کہے: میں فلاں فلاں آیت بھول گیا؛ بلکہ وہ اسے بھلا دی گئی۔” ابن مسعود ~h سے روایت ہے۔
+#14042
+E: “Let none of you say ‘karm’, for the karm is the Muslim man; but say, ‘gardens of grapes’.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ہرگز کرم نہ کہے، کیونکہ کرم تو مسلمان آدمی ہے؛ بلکہ کہو: انگوروں کے باغ۔” ابوہریرہ ~h سے روایت ہے۔
+N: For “karm” see the note at 13482.
+#14043
+E: “Let none of you make his brother stand up on Friday and then go round to his seat and sit in it; but let him say, ‘Make room.’” From Jabir ~h.
+U: “تم میں سے کوئی جمعہ کے دن اپنے بھائی کو نہ اٹھائے کہ پھر اس کی جگہ پر جا کر بیٹھ جائے؛ بلکہ کہے: جگہ کشادہ کرو۔” جابر ~h سے روایت ہے۔
+#14044
+E: “A man does not make a man stand up from his seat and then sit in it.” From Ibn Umar ~t.
+U: “آدمی کسی آدمی کو اس کی جگہ سے نہ اٹھائے کہ پھر خود اس میں بیٹھ جائے۔” ابن عمر ~t سے روایت ہے۔
+#14045
+E: “A man does not make a man stand up from his seat and then sit in it; but make room,” or “make it wide.” From Ibn Umar ~t.
+U: “آدمی کسی آدمی کو اس کی جگہ سے نہ اٹھائے کہ پھر خود اس میں بیٹھ جائے؛ بلکہ جگہ کشادہ کرو” یا “وسعت پیدا کرو۔” ابن عمر ~t سے روایت ہے۔
+#14046
+E: “Let none of you say, ‘O Allah, forgive me if You will; O Allah, have mercy on me if You will; O Allah, provide for me if You will.’ Let him be firm in asking, for He does what He wills; there is no one to force Him.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ہرگز یہ نہ کہے: اے اللہ! اگر تو چاہے تو مجھے بخش دے؛ اے اللہ! اگر تو چاہے تو مجھ پر رحم کر؛ اے اللہ! اگر تو چاہے تو مجھے رزق دے۔ بلکہ پختگی سے مانگے، کیونکہ وہ جو چاہتا ہے کرتا ہے، اسے کوئی مجبور کرنے والا نہیں۔” ابوہریرہ ~h سے روایت ہے۔
+#14047
+E: “Let none of you say, ‘I am better than Yunus ibn Matta, peace be upon him.’” From Ibn Masud ~h.
+U: “تم میں سے کوئی ہرگز یہ نہ کہے: میں یونس بن متیٰ علیہ السلام سے بہتر ہوں۔” ابن مسعود ~h سے روایت ہے۔
+N: “I” can be the person who says it, or the Prophet ﷺ.
+#14048
+E: “Let none of you say, ‘I fasted the whole of Ramadan and stood (in prayer) in it.’” From Abu Bakrah ~h.
+U: “تم میں سے کوئی ہرگز یہ نہ کہے: میں نے پورے رمضان کے روزے رکھے اور اس میں قیام کیا۔” ابو بکرہ ~h سے روایت ہے۔
+#14049
+E: “Let none of you say, ‘My soul is heaving’ (jashat), but let him say, ‘My soul has become uneasy’ (laqisat).” From Aishah ~e.
+U: “تم میں سے کوئی ہرگز یہ نہ کہے: میرا نفس جوش مار رہا ہے (متلا رہا ہے)؛ بلکہ یہ کہے: میرا نفس بے چین ہو گیا۔” عائشہ ~e سے روایت ہے۔
+N: See the note at 14040.
+#14050
+E: “Let none of you say, ‘my slave’ and ‘my slave woman’. All of you are slaves of Allah, and all your women are slave women of Allah. But let him say, ‘my boy’, ‘my girl’, ‘my young man’ and ‘my young woman’.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ہرگز ‘میرا بندہ’ اور ‘میری بندی’ نہ کہے۔ تم سب اللہ کے بندے ہو اور تمہاری سب عورتیں اللہ کی بندیاں ہیں۔ بلکہ ‘میرا لڑکا’، ‘میری لڑکی’، ‘میرا جوان’ اور ‘میری جوان لڑکی’ کہے۔” ابوہریرہ ~h سے روایت ہے۔
+#14051
+E: “Let none of you say, ‘my slave’ or ‘my slave woman’; and let not the one who is owned say, ‘my lord’ (rabbi) and ‘my lady’ (rabbati). Let the owner say, ‘my young man’ and ‘my young woman’, and let the one who is owned say, ‘my master’ (sayyidi) and ‘my mistress’ (sayyidati); for you are the ones owned, and the Lord is Allah, Mighty and Majestic.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ہرگز ‘میرا بندہ’ یا ‘میری بندی’ نہ کہے؛ اور مملوک ہرگز ‘میرا رب’ اور ‘میری ربہ’ نہ کہے۔ مالک ‘میرا جوان’ اور ‘میری جوان لڑکی’ کہے، اور مملوک ‘میرا سردار’ (سیدی) اور ‘میری سردارہ’ (سیدتی) کہے؛ کیونکہ تم مملوک ہو، اور رب اللہ عز و جل ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#14052
+E: “Let none of you call grapes ‘the karm’, for the karm is only the heart of the believer.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی انگور کو ہرگز کرم نہ کہے، کیونکہ کرم تو صرف مومن کا دل ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: For “karm” see the note at 13482.
+#14053
+E: “Let none of you say, ‘What a failure of time!’, for Allah is time.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ہرگز یہ نہ کہے: ہائے زمانے کی ناکامی! کیونکہ اللہ ہی زمانہ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+N: See the note at 13453.
+#14054
+E: “Let none of you stand up for the prayer while there is something harmful with him.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی نماز کے لیے اس حال میں نہ کھڑا ہو کہ اسے کوئی تکلیف دہ چیز ہو۔” ابوہریرہ ~h سے روایت ہے۔
+N: The need to relieve oneself seems to be meant.
+#14055
+E: “No one is wounded in the way of Allah, and Allah knows best who is wounded in His way, but he comes on the Day of Resurrection with his wound streaming with blood: the colour is the colour of blood, and the scent is the scent of musk.” From Abu Hurairah ~h.
+U: “کوئی شخص اللہ کی راہ میں زخمی نہیں ہوتا، اور اللہ بہتر جانتا ہے کہ کون اس کی راہ میں زخمی ہوتا ہے، مگر وہ قیامت کے دن اس حال میں آئے گا کہ اس کے زخم سے خون بہہ رہا ہو گا: رنگ خون کا رنگ ہو گا اور خوشبو مشک کی خوشبو۔” ابوہریرہ ~h سے روایت ہے۔
+#14056
+E: “Those who curse much will be neither intercessors nor witnesses on the Day of Resurrection.” From Abu al-Darda ~h.
+U: “بہت لعنت کرنے والے قیامت کے دن نہ سفارشی ہوں گے اور نہ گواہ۔” ابو درداء ~h سے روایت ہے۔
+#14057
+E: “The believer is not one who curses much.” From Ibn Umar ~t.
+U: “مومن بہت لعنت کرنے والا نہیں ہوتا۔” ابن عمر ~t سے روایت ہے۔
+#14058
+E: “None of you has three daughters or three sisters and does good to them but he enters Paradise.” From Abu Said ~h.
+U: “تم میں سے کسی کی تین بیٹیاں یا تین بہنیں نہیں ہوتیں جن کے ساتھ وہ اچھا سلوک کرے مگر وہ جنت میں داخل ہو گا۔” ابو سعید ~h سے روایت ہے۔
+#14059
+E: “It is not for a Muslim to keep away from a Muslim for more than three (days). When he meets him he greets him with peace three times; if in all that he does not return it to him, he has taken his sin on himself.” From Aishah ~e.
+U: “کسی مسلمان کے لیے نہیں کہ تین (دن) سے زیادہ کسی مسلمان سے تعلق توڑے رکھے۔ جب وہ اس سے ملے تو تین بار اسے سلام کرے؛ اگر ہر بار وہ اسے جواب نہ دے تو وہ اس کا گناہ لے کر لوٹا۔” عائشہ ~e سے روایت ہے۔
+N: “He has taken his sin”: the one who does not answer the greeting seems to be meant.
+#14060
+E: “No one plots against the people of al-Madinah but he melts away as salt melts away in water.” From Sad ~h.
+U: “کوئی شخص مدینہ والوں کے خلاف چال نہیں چلتا مگر وہ یوں گھل جاتا ہے جیسے پانی میں نمک گھل جاتا ہے۔” سعد ~h سے روایت ہے۔
+#14061
+E: “The one in ihram does not wear the shirt, nor the turban, nor trousers, nor the hooded cloak, nor a garment touched by wars or saffron, nor leather socks, unless he does not find sandals; then let him wear the leather socks and cut them until they are lower than the ankles.” From Ibn Umar ~t.
+U: “احرام والا نہ قمیص پہنے، نہ عمامہ، نہ شلوار، نہ ٹوپی والا جبہ، نہ ایسا کپڑا جسے ورس یا زعفران لگا ہو، اور نہ موزے، مگر یہ کہ اسے جوتے نہ ملیں؛ تو وہ موزے پہن لے اور انہیں کاٹ لے یہاں تک کہ وہ ٹخنوں سے نیچے ہو جائیں۔” ابن عمر ~t سے روایت ہے۔
+N: Wars is a plant that gives a yellow dye.
+#14062
+E: “A man who has wept from fear of Allah does not enter the Fire until the milk goes back into the udder; and dust in the way of Allah and the smoke of Hell never come together in the nostrils of a Muslim.” From Abu Hurairah ~h.
+U: “وہ آدمی آگ میں داخل نہیں ہو گا جو اللہ کے خوف سے رویا، یہاں تک کہ دودھ تھن میں واپس چلا جائے؛ اور اللہ کی راہ کا غبار اور جہنم کا دھواں کسی مسلمان کے نتھنوں میں کبھی جمع نہیں ہوتے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Milk does not go back into the udder: “until” here means never.
+#14063
+E: “The believer is not stung from one hole twice.” From Abu Hurairah ~h.
+U: “مومن ایک سوراخ سے دو بار نہیں ڈسا جاتا۔” ابوہریرہ ~h سے روایت ہے۔
+#14064
+E: “Let none of you lap as the dog laps, nor drink with the one hand as the people drink with whom Allah is angry, nor drink at night from a vessel until he moves it, unless it is a covered vessel. Whoever drinks with his hand while he is able to use a vessel, wishing for humility, Allah writes for him good deeds by the number of his fingers; and it was the vessel of Isa ibn Maryam, peace be upon him, when he threw away the cup and said, ‘This is with the world.’” From Umar ~h.
+U: “تم میں سے کوئی اس طرح (زبان ڈال کر) نہ پیے جیسے کتا پیتا ہے، نہ ایک ہاتھ سے پیے جیسے وہ لوگ پیتے ہیں جن پر اللہ ناراض ہوا، اور نہ رات کو کسی برتن میں سے پیے یہاں تک کہ اسے ہلا لے، سوائے اس کے کہ وہ ڈھکا ہوا برتن ہو۔ اور جس نے تواضع کے ارادے سے اپنے ہاتھ سے پیا حالانکہ وہ برتن پر قادر تھا، اللہ اس کے لیے اس کی انگلیوں کی تعداد کے برابر نیکیاں لکھتا ہے؛ اور یہی (ہاتھ) عیسیٰ ابن مریم علیہ السلام کا برتن تھا جب انہوں نے پیالہ پھینک دیا اور کہا: یہ تو دنیا کے ساتھ ہے۔” عمر ~h سے روایت ہے۔
+N: See the grading. In the last words the print may have a misprint; they are translated as they stand.
+#14065
+E: “None touches the Quran but one who is pure.” From Ibn Umar ~t.
+U: “قرآن کو پاک کے سوا کوئی نہ چھوئے۔” ابن عمر ~t سے روایت ہے۔
+#14066
+E: “Let none of you hold his private part with his right hand while he is urinating, nor wipe himself after relieving himself with his right hand, nor breathe into the vessel.” From Abu Qatadah ~h.
+U: “تم میں سے کوئی پیشاب کرتے ہوئے اپنی شرم گاہ کو اپنے دائیں ہاتھ سے ہرگز نہ پکڑے، نہ قضائے حاجت کے بعد اپنے دائیں ہاتھ سے صفائی کرے، اور نہ برتن میں سانس لے۔” ابو قتادہ ~h سے روایت ہے۔
+#14067
+E: “Let none of you walk in one sandal nor in one leather sock; let him put on both of them or take off both of them.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی ایک جوتے میں نہ چلے اور نہ ایک موزے میں؛ یا دونوں پہن لے یا دونوں اتار دے۔” ابوہریرہ ~h سے روایت ہے۔
+#14068
+E: “Let none of you hold back surplus water so that by it he holds back the pasture.” From Abu Hurairah ~h.
+U: “تم میں سے کوئی زائد پانی نہ روکے کہ اس کے ذریعے گھاس (چراگاہ) سے روک دے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Animals can graze only where they find water to drink; compare 13823.
+#14069
+E: “Let no neighbour prevent his neighbour from fixing a beam in his wall.” From Abu Hurairah ~h, from Ibn Abbas ~t, and from Mujammi ibn Yazid ~h and many men of the Ansar.
+U: “کوئی پڑوسی اپنے پڑوسی کو اپنی دیوار میں لکڑی گاڑنے سے نہ روکے۔” ابوہریرہ ~h سے، ابن عباس ~t سے، اور مجمع بن یزید ~h اور انصار کے بہت سے آدمیوں سے روایت ہے۔
+#14070
+E: “Surplus water is not to be held back, and the water gathered in a well is not to be held back.” From Aishah ~e.
+U: “زائد پانی نہ روکا جائے، اور کنویں کا جمع شدہ پانی نہ روکا جائے۔” عائشہ ~e سے روایت ہے۔
+#14071
+E: “Let not Bilal’s adhan keep any of you from his pre-dawn meal, for he calls it at night, so that the one of you who stands (in prayer) goes back and the one of you who sleeps is woken. And the dawn is not that it does like this, until it does like this: it spreads across the horizon of the sky.” From Ibn Masud ~h.
+U: “بلال کی اذان تم میں سے کسی کو اس کی سحری سے ہرگز نہ روکے، کیونکہ وہ رات میں اذان دیتے ہیں تاکہ تم میں سے قیام کرنے والا لوٹ جائے اور تم میں سے سونے والے کو جگا دیں۔ اور فجر یہ نہیں کہ وہ یوں ہو، یہاں تک کہ وہ یوں ہو: آسمان کے افق پر چوڑائی میں پھیل جائے۔” ابن مسعود ~h سے روایت ہے۔
+N: “Like this” seems to go with a movement of the hand: first upwards, then to the sides; compare 14008.
+#14072
+E: “No one of the Muslims dies and a group of the Muslims who reach a hundred or more pray over him and intercede for him, but their intercession for him is accepted.” From Aishah ~e.
+U: “مسلمانوں میں سے کوئی نہیں مرتا کہ اس پر مسلمانوں کی ایک جماعت، جو سو یا اس سے زیادہ کو پہنچتی ہو، نماز پڑھے اور اس کے لیے سفارش کرے، مگر اس کے بارے میں ان کی سفارش قبول کی جاتی ہے۔” عائشہ ~e سے روایت ہے۔
+#14073
+E: “No Muslim man dies but Allah puts a Jew or a Christian into the Fire in his place.” From Abu Musa ~h.
+U: “کوئی مسلمان آدمی نہیں مرتا مگر اللہ اس کی جگہ آگ میں کسی یہودی یا نصرانی کو داخل کر دیتا ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: It gives no leave to wrong anyone and no judgement about a particular person. Ask a scholar about its meaning.
+#14074
+E: “No one among you dies while I am in your midst but you are to let me know of him, for my prayer over him is a mercy for him.” From Zaid ibn Thabit ~h.
+U: “جب تک میں تمہارے درمیان ہوں تم میں کوئی نہ مرے مگر تم مجھے اس کی خبر دو، کیونکہ میری نماز اس کے لیے رحمت ہے۔” زید بن ثابت ~h سے روایت ہے۔
+#14075
+E: “No three children of one of you (women) die, and she hopes for the reward for them, but she enters Paradise; and two (also).” From Abu Hurairah ~h.
+U: “تم (عورتوں) میں سے کسی کے تین بچے نہیں مرتے کہ وہ ان پر ثواب کی امید رکھے مگر وہ جنت میں داخل ہو گی؛ اور دو (بھی)۔” ابوہریرہ ~h سے روایت ہے۔
+#14076
+E: “No three children of a Muslim die and he then enters the Fire, except to fulfil the oath.” From Abu Hurairah ~h.
+U: “ایسا نہیں کہ کسی مسلمان کے تین بچے مر جائیں پھر وہ آگ میں داخل ہو، مگر قسم پوری کرنے کے لیے۔” ابوہریرہ ~h سے روایت ہے۔
+N: “The oath” seems to be the word of Allah in Maryam 19:71.
+#14077
+E: “Let none of you die except while he thinks well of Allah Most High.” From Jabir ~h.
+U: “تم میں سے کوئی ہرگز نہ مرے مگر اس حال میں کہ وہ اللہ تعالیٰ کے بارے میں اچھا گمان رکھتا ہو۔” جابر ~h سے روایت ہے۔
+#14078
+E: “There is no oath (binding) on you, nor any vow, in disobeying the Lord, nor in cutting a tie of kinship, nor in what you do not possess.” From Imran ibn Husain ~h.
+U: “تم پر نہ کوئی قسم (لازم) ہے اور نہ کوئی نذر، رب کی نافرمانی میں، نہ رشتہ توڑنے میں، اور نہ اس میں جس کے تم مالک نہیں۔” عمران بن حصین ~h سے روایت ہے۔
+N: Ask a scholar about the expiation; compare 13780.
+#14079
+E: “It is not fitting for anyone to engrave with the engraving of this ring of mine.” From Ibn Umar ~t.
+U: “کسی کے لیے مناسب نہیں کہ میری اس انگوٹھی کے نقش پر نقش کرائے۔” ابن عمر ~t سے روایت ہے۔
+N: For the engraving see 4549.
+#14080
+E: “It is not fitting for a siddiq to be one who curses much.” From Abu Hurairah ~h.
+U: “کسی صدیق کے لیے مناسب نہیں کہ وہ بہت لعنت کرنے والا ہو۔” ابوہریرہ ~h سے روایت ہے۔
+N: A siddiq is one who is truthful through and through.
+#14081
+E: “It is not fitting for a servant to say, ‘I am better than Yunus ibn Matta, peace be upon him.’” From Ibn Abbas ~t, from Abu Hurairah ~h and from Ibn Masud ~h.
+U: “کسی بندے کے لیے مناسب نہیں کہ کہے: میں یونس بن متیٰ علیہ السلام سے بہتر ہوں۔” ابن عباس ~t سے، ابوہریرہ ~h سے اور ابن مسعود ~h سے روایت ہے۔
+N: “I” can be the person who says it, or the Prophet ﷺ.
+#14082
+E: “It is not fitting for a people among whom is Abu Bakr that anyone other than him lead them in prayer.” From Aishah ~e.
+U: “جن لوگوں میں ابوبکر ہوں ان کے لیے مناسب نہیں کہ ان کے سوا کوئی اور ان کی امامت کرے۔” عائشہ ~e سے روایت ہے۔
+#14083
+E: “It is not fitting for a believer to humiliate himself: he exposes himself to a trial that he cannot bear.” From Hudhaifah ~h.
+U: “کسی مومن کے لیے مناسب نہیں کہ اپنے آپ کو ذلیل کرے: وہ ایسی آزمائش کے سامنے آتا ہے جس کی وہ طاقت نہیں رکھتا۔” حذیفہ ~h سے روایت ہے۔
+#14084
+E: “This is not fitting for the God-fearing,” meaning silk. From Uqbah ibn Amir ~h.
+U: “یہ پرہیزگاروں کے لیے مناسب نہیں”، یعنی ریشم۔ عقبہ بن عامر ~h سے روایت ہے۔
+N: On silk for women compare 424.
+#14085
+E: “Let not two talk in secret leaving out the third, for that saddens him.” From Ibn Masud ~h and from Ibn Umar ~t.
+U: “تیسرے کو چھوڑ کر دو (آدمی) سرگوشی نہ کریں، کیونکہ یہ اسے غمگین کرتا ہے۔” ابن مسعود ~h سے اور ابن عمر ~t سے روایت ہے۔
+#14086
+E: “A man does not look at the private parts of a man, and a woman does not look at the private parts of a woman. A man does not come skin to skin with a man in one garment, and a woman does not come skin to skin with a woman in one garment.” From Abu Said ~h. Ibn Majah narrated the first part of it.
+U: “مرد مرد کی شرم گاہ نہ دیکھے اور عورت عورت کی شرم گاہ نہ دیکھے۔ مرد مرد کے ساتھ ایک کپڑے میں جسم سے جسم نہ ملائے، اور عورت عورت کے ساتھ ایک کپڑے میں جسم سے جسم نہ ملائے۔” ابو سعید ~h سے روایت ہے۔ ابن ماجہ نے اس کا شروع کا حصہ روایت کیا۔
+#14087
+E: “Allah does not look at a man who goes in to a man or a woman in the back passage.” From Ibn Abbas ~t.
+U: “اللہ اس آدمی کی طرف نہیں دیکھتا جو کسی مرد یا کسی عورت کے پاس پچھلے حصے میں آئے۔” ابن عباس ~t سے روایت ہے۔
+#14088
+E: “Allah does not look at a man who had intercourse with his wife in her back passage.” From Abu Hurairah ~h.
+U: “اللہ اس آدمی کی طرف نہیں دیکھتا جس نے اپنی بیوی سے اس کے پچھلے حصے میں صحبت کی۔” ابوہریرہ ~h سے روایت ہے۔
+#14089
+E: “Allah does not look at one who drags his garment in vanity.” From Ibn Umar ~t.
+U: “اللہ اس کی طرف نہیں دیکھتا جو تکبر سے اپنا کپڑا گھسیٹے۔” ابن عمر ~t سے روایت ہے۔
+#14090
+E: “On the Day of Resurrection Allah does not look at one who drags his waist-wrap in arrogance.” From Abu Hurairah ~h.
+U: “اللہ قیامت کے دن اس کی طرف نہیں دیکھے گا جو اترا کر اپنا تہبند گھسیٹے۔” ابوہریرہ ~h سے روایت ہے۔
+#14091
+E: “Let no one depart until the last thing he does is the tawaf of the House.” From Ibn Abbas ~t and from Ibn Umar ~t.
+U: “کوئی شخص ہرگز روانہ نہ ہو یہاں تک کہ اس کا آخری کام بیت اللہ کا طواف ہو۔” ابن عباس ~t سے اور ابن عمر ~t سے روایت ہے۔
+N: It is about leaving Makkah after the hajj.
+#14092
+E: “It does not benefit him, because he never on any day said, ‘My Lord, forgive me my sin on the Day of Judgement.’” From Aishah ~e.
+U: “یہ اسے نفع نہیں دے گا، کیونکہ اس نے کسی دن یہ نہیں کہا: اے میرے رب! بدلے کے دن میری خطا بخش دینا۔” عائشہ ~e سے روایت ہے۔
+N: The text here does not say who is meant, nor what does not benefit him.
+#14093
+E: “Let no one engrave with the engraving of this ring of mine.” From Ibn Umar ~t.
+U: “کوئی میری اس انگوٹھی کے نقش پر نقش نہ کرائے۔” ابن عمر ~t سے روایت ہے۔
+N: For the engraving see 4549.
+#14094
+E: “The adulterer who has been flogged does not marry except one like him.” From Abu Hurairah ~h.
+U: “کوڑے لگایا ہوا زانی نکاح نہیں کرتا مگر اپنے جیسی سے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Compare al-Nur 24:3. Ask a scholar in such a case; repentance is open, see 13970.
+#14095
+E: “The one in ihram does not marry, nor give in marriage, nor propose marriage.” From Uthman ~h.
+U: “احرام والا نہ نکاح کرے، نہ نکاح کرائے، اور نہ نکاح کا پیغام دے۔” عثمان ~h سے روایت ہے۔
+#14096
+E: “Let not the owner of sick (animals) bring them to water where there are the healthy ones of another.” From Abu Hurairah ~h.
+U: “بیمار (جانوروں) والا ہرگز (اپنے جانور) تندرست (جانوروں) والے کے پاس پانی پر نہ لائے۔” ابوہریرہ ~h سے روایت ہے۔
+N: Compare 14003 and the note at 13747: care about infection is commanded here.
+#14097
+E: “O family of Muhammad ﷺ, whoever of you makes the hajj, let him raise his voice (with the talbiyah) for an umrah in his hajj.” From Umm Salamah ~e.
+U: “اے آل محمد ﷺ! تم میں سے جو حج کرے وہ اپنے حج میں عمرے کا تلبیہ پکارے۔” ام سلمہ ~e سے روایت ہے۔
+#14098
+E: “O Abu Bakr, every people has a festival, and this is our festival.” From Aishah ~e.
+U: “اے ابوبکر! ہر قوم کی ایک عید ہوتی ہے، اور یہ ہماری عید ہے۔” عائشہ ~e سے روایت ہے۔
+#14099
+E: “O Abu Bakr, say: ‘O Allah, Originator of the heavens and the earth, Knower of the unseen and the seen, there is no god but You, Lord of everything and its Sovereign. I seek refuge in You from the evil of my soul, and from the evil of Shaytan and his shirk, and from committing an evil against my soul or bringing it upon a Muslim.’” From Ibn Amr ~t.
+U: “اے ابوبکر! کہو: اے اللہ! آسمانوں اور زمین کے پیدا کرنے والے، غیب اور حاضر کے جاننے والے، تیرے سوا کوئی معبود نہیں، ہر چیز کے رب اور اس کے مالک! میں تیری پناہ مانگتا ہوں اپنے نفس کی برائی سے، اور شیطان کی برائی اور اس کے شرک سے، اور اس سے کہ میں اپنے نفس پر کوئی برائی کماؤں یا اسے کسی مسلمان کی طرف کھینچ لاؤں۔” ابن عمرو ~t سے روایت ہے۔
+N: “His shirk” is the associating of others with Allah to which he calls; without vowel marks the word can also be read as “his snare” (sharak).
+#14100
+E: “O Abu Bakr, what do you think of two of whom Allah is the third?” From Abu Bakr ~h.
+U: “اے ابوبکر! تمہارا ان دو کے بارے میں کیا گمان ہے جن کا تیسرا اللہ ہے؟” ابوبکر ~h سے روایت ہے۔
+N: Compare al-Tawbah 9:40: Allah is with them.
+#14101
+E: “O Abu Thalabah, (eat) all that your bow, your trained dog and your hand bring back to you, slaughtered and not slaughtered.” From Abu Thalabah ~h.
+U: “اے ابو ثعلبہ! جو کچھ تمہاری کمان، تمہارا سدھایا ہوا کتا اور تمہارا ہاتھ تمہارے پاس لائے وہ سب (کھاؤ)، ذبح کیا ہوا اور بغیر ذبح کیا ہوا۔” ابو ثعلبہ ~h سے روایت ہے۔
+N: It is about hunting. The first word, printed without vowel marks, can be read as “eat” or as “all”. Ask a scholar about the conditions.
+#14102
+E: “O Abu Dharr, do you think that having much wealth is being rich? Being rich is only the richness of the heart, and poverty is the poverty of the heart. Whoever has richness in his heart, what he meets of this world does not harm him; and whoever has poverty in his heart, however much he is given in this world does not make him rich, and it is only the greed of his soul that harms him.” From Abu Dharr ~h.
+U: “اے ابو ذر! کیا تم سمجھتے ہو کہ مال کی کثرت ہی مال داری ہے؟ مال داری تو صرف دل کی مال داری ہے، اور فقیری دل کی فقیری ہے۔ جس کے دل میں مال داری ہو اسے دنیا کی جو چیز بھی پیش آئے نقصان نہیں دیتی؛ اور جس کے دل میں فقیری ہو اسے دنیا میں جتنا بھی زیادہ دیا جائے وہ اسے مال دار نہیں کرتا، اور اسے تو بس اس کے نفس کا بخل و حرص نقصان دیتا ہے۔” ابو ذر ~h سے روایت ہے۔
+#14103
+E: “O Abu Dharr, when you fast three days of the month, fast the thirteenth, the fourteenth and the fifteenth.” From Abu Dharr ~h.
+U: “اے ابو ذر! جب تم مہینے کے تین روزے رکھو تو تیرہ، چودہ اور پندرہ تاریخ کے روزے رکھو۔” ابو ذر ~h سے روایت ہے۔
+#14104
+E: “O Abu Dharr, when you cook, put in much broth and look after your neighbours.” From Abu Dharr ~h.
+U: “اے ابو ذر! جب تم (سالن) پکاؤ تو شوربا زیادہ کرو اور اپنے پڑوسیوں کا خیال رکھو۔” ابو ذر ~h سے روایت ہے۔
+#14105
+E: “O Abu Dharr, what do you think: if a severe hunger strikes the people, so that you cannot get up from your bed to your mosque, what will you do? Keep yourself from asking. O Abu Dharr, what do you think: if a severe death strikes the people, in which the house costs a slave” (he means the grave), “what will you do? Be patient. O Abu Dharr, what do you think: if the people kill one another until the Oil Stones are drowned in blood, what will you do? Sit in your house and lock your door upon you.” He said, “And if I am not left alone?” He said, “Then go to those you were with, and be among them.” He said, “Shall I take my weapon?” He said, “Then you would share with them in what they are in. But if you fear that the flash of the sword will frighten you, throw the edge of your cloak over your face, so that he takes on himself his sin and your sin and is one of the people of the Fire.” From Abu Dharr ~h.
+U: “اے ابو ذر! بتاؤ، اگر لوگوں کو سخت بھوک پہنچے، یہاں تک کہ تم اپنے بستر سے اٹھ کر اپنی مسجد تک نہ جا سکو، تو تم کیا کرو گے؟ (مانگنے سے) بچے رہو۔ اے ابو ذر! بتاؤ، اگر لوگوں کو سخت موت پہنچے، جس میں گھر ایک غلام کے بدلے ہو” یعنی قبر، “تو تم کیا کرو گے؟ صبر کرو۔ اے ابو ذر! بتاؤ، اگر لوگ ایک دوسرے کو قتل کریں یہاں تک کہ تیل کے پتھر (حجارۃ الزیت) خون میں ڈوب جائیں، تو تم کیا کرو گے؟ اپنے گھر میں بیٹھ جاؤ اور اپنے اوپر اپنا دروازہ بند کر لو۔” انہوں نے کہا: “اگر مجھے نہ چھوڑا جائے؟” فرمایا: “تو ان کے پاس چلے جاؤ جن کے ساتھ تم تھے، اور ان میں رہو۔” انہوں نے کہا: “کیا میں اپنا ہتھیار لے لوں؟” فرمایا: “تب تو تم اس میں ان کے شریک ہو جاؤ گے جس میں وہ ہیں۔ لیکن اگر تمہیں ڈر ہو کہ تلوار کی چمک تمہیں خوف زدہ کر دے گی تو اپنی چادر کا کنارہ اپنے چہرے پر ڈال لو، تاکہ وہ اپنا گناہ اور تمہارا گناہ لے کر لوٹے اور آگ والوں میں سے ہو جائے۔” ابو ذر ~h سے روایت ہے۔
+N: The Oil Stones (Hijarat al-Zait) is the name of a place. It is about Muslims killing one another. Ask a scholar before acting on it.
+#14106
+E: “O Abu Dharr, shall I not show you one of the treasures of Paradise? ‘There is no might and no power except by Allah.’” From Abu Dharr ~h.
+U: “اے ابو ذر! کیا میں تمہیں جنت کے خزانوں میں سے ایک خزانہ نہ بتاؤں؟ لا حول ولا قوۃ الا باللہ۔” ابو ذر ~h سے روایت ہے۔
+#14107
+E: “O Abu Dharr, shall I not teach you words to say by which you catch up with those who went before you, and no one reaches you except one who takes up your deed? After every prayer you say ‘Allah is the Greatest’ thirty-three times, ‘Glory be to Allah’ thirty-three times and ‘Praise be to Allah’ thirty-three times, and you end with ‘There is no god but Allah alone, He has no partner; His is the kingdom and His is the praise, and He has power over everything.’ Whoever says that, his sins are forgiven him, even if they are like the foam of the sea.” From Abu Dharr ~h.
+U: “اے ابو ذر! کیا میں تمہیں ایسے کلمات نہ سکھاؤں جنہیں کہہ کر تم اپنے سے پہلے والوں کو پا لو، اور تم تک کوئی نہ پہنچے سوائے اس کے جو تمہارا عمل اختیار کرے؟ ہر نماز کے بعد تینتیس بار اللہ اکبر، تینتیس بار سبحان اللہ اور تینتیس بار الحمد للہ کہو، اور اس پر ختم کرو: اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، بادشاہی اسی کی ہے اور تعریف اسی کی ہے، اور وہ ہر چیز پر قادر ہے۔ جس نے یہ کہا اس کے گناہ بخش دیے جاتے ہیں، اگرچہ وہ سمندر کی جھاگ جیسے ہوں۔” ابو ذر ~h سے روایت ہے۔
+#14108
+E: “O Abu Dharr, you are a man in whom there is (something of) the time of ignorance. They are your brothers; Allah has favoured you over them. Whoever of them does not suit you, sell him, and do not torment the creation of Allah.” From Abu Dharr ~h.
+U: “اے ابو ذر! تم ایسے آدمی ہو جس میں جاہلیت (کی بات) ہے۔ وہ تمہارے بھائی ہیں؛ اللہ نے تمہیں ان پر فضیلت دی ہے۔ پس ان میں سے جو تمہارے موافق نہ ہو اسے بیچ دو، اور اللہ کی مخلوق کو عذاب نہ دو۔” ابو ذر ~h سے روایت ہے۔
+N: It is about slaves.
+#14109
+E: “O Abu Dharr, you are weak, and it is a trust, and on the Day of Resurrection it is a disgrace and a regret, except for one who takes it by its right and fulfils what is due from him in it.” From Abu Dharr ~h.
+U: “اے ابو ذر! تم کمزور ہو، اور یہ امانت ہے، اور یہ قیامت کے دن رسوائی اور ندامت ہے، سوائے اس کے جو اسے اس کے حق کے ساتھ لے اور اس میں جو اس کے ذمے ہے ادا کرے۔” ابو ذر ~h سے روایت ہے۔
+N: “It” is authority over people; compare 14111.
+#14110
+E: “O Abu Dharr, there will be after me rulers who kill the prayer. So pray the prayer at its time. If you have prayed at its time, it is extra (nafilah) for you; and if not, you have secured your prayer.” From Abu Dharr ~h.
+U: “اے ابو ذر! میرے بعد ایسے حاکم ہوں گے جو نماز کو مار ڈالیں گے۔ پس تم نماز اس کے وقت پر پڑھو۔ اگر تم نے اس کے وقت پر پڑھ لی تو یہ تمہارے لیے نفل ہو گی، ورنہ تم نے اپنی نماز محفوظ کر لی۔” ابو ذر ~h سے روایت ہے۔
+N: “Kill the prayer” seems to mean putting it off beyond its time; “it is extra” seems to be about the prayer which one then prays again with them.
+#14111
+E: “O Abu Dharr, I see that you are weak, and I love for you what I love for myself. Do not be a commander over two, and do not take charge of an orphan’s wealth.” From Abu Dharr ~h.
+U: “اے ابو ذر! میں تمہیں کمزور دیکھتا ہوں، اور میں تمہارے لیے وہی پسند کرتا ہوں جو اپنے لیے پسند کرتا ہوں۔ تم ہرگز دو (آدمیوں) پر امیر نہ بننا، اور ہرگز یتیم کے مال کے ذمہ دار نہ بننا۔” ابو ذر ~h سے روایت ہے۔
+#14112
+E: “O Abu Dharr, I know a verse which, if all the people took hold of it, would be enough for them: ‘And whoever fears Allah, He makes for him a way out and provides for him from where he does not expect.’” From Abu Dharr ~h.
+U: “اے ابو ذر! میں ایک ایسی آیت جانتا ہوں کہ اگر سب لوگ اسے اختیار کر لیں تو وہ انہیں کافی ہو جائے: اور جو اللہ سے ڈرے وہ اس کے لیے نکلنے کی راہ بنا دیتا ہے، اور اسے وہاں سے رزق دیتا ہے جہاں سے اسے گمان نہیں ہوتا۔” ابو ذر ~h سے روایت ہے۔
+N: Al-Talaq 65:2-3.
+#14113
+E: “O Abu Dharr, that you go out in the morning and learn a verse of the Book of Allah is better for you than that you pray a hundred rakahs; and that you go out in the morning and learn a chapter of knowledge, whether it is acted upon or not, is better for you than that you pray a thousand rakahs of voluntary prayer.” From Abu Dharr ~h.
+U: “اے ابو ذر! تمہارا صبح جا کر اللہ کی کتاب کی ایک آیت سیکھنا تمہارے لیے سو رکعت نماز پڑھنے سے بہتر ہے؛ اور تمہارا صبح جا کر علم کا ایک باب سیکھنا، اس پر عمل کیا جائے یا نہ کیا جائے، تمہارے لیے ہزار رکعت نفل نماز پڑھنے سے بہتر ہے۔” ابو ذر ~h سے روایت ہے۔
+#14114
+E: “O Abu Dharr, I would not love to have Uhud in gold and a third evening come with a dinar of it still with me, except a dinar that I keep ready for a debt, unless I give it out among the servants of Allah like this, like this and like this. O Abu Dharr, those who have the most are those who have the least, except one who does like this and like this.” From Abu Dharr ~h.
+U: “اے ابو ذر! مجھے پسند نہیں کہ میرے پاس احد (پہاڑ) سونا ہو اور اس پر تیسری شام آ جائے اور میرے پاس اس میں سے ایک دینار بھی ہو، سوائے اس دینار کے جسے میں کسی قرض کے لیے تیار رکھوں، مگر یہ کہ میں اسے اللہ کے بندوں میں اس طرح، اس طرح اور اس طرح (خرچ) کر دوں۔ اے ابو ذر! زیادہ (مال) والے ہی کم والے ہیں، سوائے اس کے جو اس طرح اور اس طرح کرے۔” ابو ذر ~h سے روایت ہے۔
+N: “Like this and like this” goes with a movement of the hand: giving to all sides.
+#14115
+E: “O Abu Dharr, I would not love to have the like of Uhud in gold: I would spend all of it except three dinars.” From Abu Dharr ~h.
+U: “اے ابو ذر! مجھے پسند نہیں کہ میرے پاس احد جتنا سونا ہو: میں تین دینار کے سوا وہ سب خرچ کر دوں۔” ابو ذر ~h سے روایت ہے۔
+#14116
+E: “O Abu Dharr, do you know where the sun goes when it sets? It goes until it comes to the Throne and prostrates before its Lord, and it asks leave to return, and it is given leave. And it is as if it had been told, ‘Go back from where you came,’ and it rises from its place of setting; that is its resting place.” From Abu Dharr ~h.
+U: “اے ابو ذر! کیا تم جانتے ہو کہ سورج جب غروب ہوتا ہے تو کہاں جاتا ہے؟ وہ جاتا ہے یہاں تک کہ عرش کے پاس آتا ہے اور اپنے رب کے سامنے سجدہ کرتا ہے، پھر لوٹنے کی اجازت مانگتا ہے تو اسے اجازت دی جاتی ہے۔ اور گویا اس سے کہہ دیا گیا: جہاں سے آیا ہے وہیں لوٹ جا، تو وہ اپنے مغرب سے طلوع ہو گا؛ پس یہی اس کا ٹھکانا ہے۔” ابو ذر ~h سے روایت ہے۔
+N: “Its resting place” is the word of Ya-Sin 36:38. Its rising from the west is a sign of the Hour.
+#14117
+E: “O Abu Razin, does not every one of you see the moon on the night of the full moon, having it to himself? It is only one creation of the creation of Allah, and Allah is more majestic and greater.” From Abu Razin ~h.
+U: “اے ابو رزین! کیا تم میں سے ہر ایک چودھویں رات کو چاند کو یوں نہیں دیکھتا کہ وہ اس کے ساتھ اکیلا ہو؟ وہ تو اللہ کی مخلوق میں سے ایک مخلوق ہے، اور اللہ زیادہ جلال والا اور زیادہ بڑا ہے۔” ابو رزین ~h سے روایت ہے۔
+N: It is about the believers seeing their Lord on the Day of Resurrection.
+#14118
+E: “O Abu Said, whoever is content with Allah as Lord, with Islam as religion and with Muhammad ﷺ as Prophet, Paradise is due to him. And there is another thing by which the servant is raised a hundred ranks in Paradise, between every two ranks as there is between the heaven and the earth: striving in the way of Allah, striving in the way of Allah, striving in the way of Allah.” From Abu Said ~h.
+U: “اے ابو سعید! جو اللہ کے رب ہونے پر، اسلام کے دین ہونے پر اور محمد ﷺ کے نبی ہونے پر راضی ہو، اس کے لیے جنت واجب ہو گئی۔ اور ایک اور چیز ہے جس سے بندہ جنت میں سو درجے بلند کیا جاتا ہے، ہر دو درجوں کے درمیان اتنا (فاصلہ) ہے جتنا آسمان اور زمین کے درمیان: اللہ کی راہ میں جہاد، اللہ کی راہ میں جہاد، اللہ کی راہ میں جہاد۔” ابو سعید ~h سے روایت ہے۔
+#14119
+E: “O Abu Umair, what has the little bird (nughair) done?” From Anas ~h.
+U: “اے ابو عمیر! ننھی چڑیا (نغیر) نے کیا کیا؟” انس ~h سے روایت ہے۔
+#14120
+E: “O Abu Musa, you have been given one of the flutes of the family of Dawud, peace be upon him.” From Abu Musa ~h.
+U: “اے ابو موسیٰ! تمہیں آل داؤد علیہ السلام کی بانسریوں میں سے ایک بانسری دی گئی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
+N: A beautiful voice is meant; compare 9769.
+#14121
+E: “O Abu Hurairah, the pen has dried on what you are going to meet; so limit yourself to that, or leave (it).” From Abu Hurairah ~h.
+U: “اے ابوہریرہ! جو کچھ تمہیں پیش آنے والا ہے اس پر قلم خشک ہو چکا؛ پس اسی پر اکتفا کرو یا چھوڑ دو۔” ابوہریرہ ~h سے روایت ہے۔
+N: “Limit yourself” is translated as printed; the word (ikhtasir) may be a misprint, and the text does not say what is to be left. Ask a scholar about its meaning.
+#14122
+E: “O Abu Hurairah, be scrupulous and you will be one of the most worshipping of people; be content with what Allah has allotted to you and you will be one of the richest of people; love for the Muslims and the believers what you love for yourself and the people of your house, and dislike for them what you dislike for yourself and the people of your house, and you will be a believer; and be a good neighbour to whoever is your neighbour and you will be a Muslim. And beware of much laughter, for much laughter is the ruin of the heart.” From Abu Hurairah ~h.
+U: “اے ابوہریرہ! پرہیزگار بنو تو لوگوں میں سب سے زیادہ عبادت کرنے والوں میں سے ہو جاؤ گے؛ جو اللہ نے تمہاری قسمت میں رکھا ہے اس پر راضی رہو تو سب سے زیادہ مال دار لوگوں میں سے ہو جاؤ گے؛ مسلمانوں اور مومنوں کے لیے وہی پسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے پسند کرتے ہو، اور ان کے لیے وہی ناپسند کرو جو اپنے لیے اور اپنے گھر والوں کے لیے ناپسند کرتے ہو، تو مومن ہو جاؤ گے؛ اور جس کے پڑوسی بنو اس کے ساتھ اچھا پڑوس نبھاؤ تو مسلمان ہو جاؤ گے۔ اور زیادہ ہنسنے سے بچو، کیونکہ زیادہ ہنسنا دل کا بگاڑ ہے۔” ابوہریرہ ~h سے روایت ہے۔
+#14123
+E: “O son of Adam, that you give away the surplus is better for you, and that you hold it back is worse for you; and you are not blamed for having (just) enough. Begin with those you support; and the upper hand is better than the lower hand.” From Abu Umamah ~h.
+U: “اے ابن آدم! تمہارا زائد (مال) خرچ کرنا تمہارے لیے بہتر ہے، اور اسے روک رکھنا تمہارے لیے برا ہے؛ اور ضرورت بھر (رکھنے) پر تمہیں ملامت نہیں۔ ان سے شروع کرو جن کی کفالت تم کرتے ہو؛ اور اوپر والا ہاتھ نیچے والے ہاتھ سے بہتر ہے۔” ابو امامہ ~h سے روایت ہے۔
+#14124
+E: “O son of Adam, do you know what the completion of the favour is? Being saved from the Fire and entering Paradise.” From Muadh ~h.
+U: “اے ابن آدم! کیا تم جانتے ہو کہ نعمت کا پورا ہونا کیا ہے؟ آگ سے بچ جانا اور جنت میں داخل ہونا۔” معاذ ~h سے روایت ہے۔
+#14125
+E: “O Ibn al-Akwa, you have gained the power, so be gentle.” From Salamah ibn al-Akwa ~h.
+U: “اے ابن اکوع! تم غالب آ گئے ہو، پس نرمی کرو۔” سلمہ بن اکوع ~h سے روایت ہے۔
+#14126
+E: “O Ibn al-Khasasiyyah, what do you still hold against Allah? You have come to walk with the Messenger of Allah ﷺ.” From Bashir ibn al-Khasasiyyah ~h.
+U: “اے ابن خصاصیہ! تمہیں اللہ سے اب کیا شکایت ہے؟ تم تو اللہ کے رسول ﷺ کے ساتھ چلنے لگے ہو۔” بشیر بن خصاصیہ ~h سے روایت ہے۔
+#14127
+E: “O Ibn al-Khattab, go and call out among the people that none enters Paradise but the believers.” From Umar ~h.
+U: “اے ابن خطاب! جاؤ اور لوگوں میں پکار دو کہ جنت میں مومنوں کے سوا کوئی داخل نہیں ہو گا۔” عمر ~h سے روایت ہے۔
+#14128
+E: “O Ibn Hawalah, when you see that the caliphate has come down to the Holy Land, then the earthquakes, the afflictions and the great matters have drawn near; and the Hour will on that day be nearer to the people than this hand of mine is to your head.” From al-Irbad ~h.
+U: “اے ابن حوالہ! جب تم دیکھو کہ خلافت مقدس زمین میں اتر آئی ہے تو زلزلے، غم و پریشانیاں اور بڑے بڑے معاملات قریب آ گئے؛ اور اس دن قیامت لوگوں کے اس سے زیادہ قریب ہو گی جتنا میرا یہ ہاتھ تمہارے سر کے (قریب) ہے۔” عرباض ~h سے روایت ہے۔
+#14129
+E: “O Ibn Ayish, shall I not tell you of the best with which those who seek refuge have sought refuge? ‘Say: I seek refuge in the Lord of the daybreak’ and ‘Say: I seek refuge in the Lord of the people’, these two surahs.” From Ibn Ayish al-Juhani ~h.
+U: “اے ابن عایش! کیا میں تمہیں وہ سب سے بہتر چیز نہ بتاؤں جس کے ذریعے پناہ مانگنے والوں نے پناہ مانگی؟ ‘کہو: میں صبح کے رب کی پناہ مانگتا ہوں’ اور ‘کہو: میں لوگوں کے رب کی پناہ مانگتا ہوں’، یہ دونوں سورتیں۔” ابن عایش جہنی ~h سے روایت ہے۔
+N: The surahs are al-Falaq (113) and al-Nas (114).
+#14130
+E: “O Ibn Awf, mount your horse, then call out: ‘Paradise is not lawful except for a believer.’” From al-Irbad ~h.
+U: “اے ابن عوف! اپنے گھوڑے پر سوار ہو، پھر پکارو: جنت مومن کے سوا کسی کے لیے حلال نہیں۔” عرباض ~h سے روایت ہے۔
+#14131
+E: “O Ubayy, my Lord, Blessed and Most High, sent to me: ‘Recite the Quran in one harf.’ I answered Him, ‘Make it easy for my ummah.’ He sent to me the second time: ‘Recite it in two harfs.’ I answered Him, ‘Make it easy for my ummah.’ He sent to me the third time: ‘Recite it in seven harfs; and for every answer that you gave you have a request that you may ask of Me.’ I said, ‘O Allah, forgive my ummah! O Allah, forgive my ummah!’ And I put off the third for a day on which all creation will turn to me with longing, even Ibrahim, peace be upon him.” From Ubayy ~h.
+U: “اے ابی! میرے رب تبارک و تعالیٰ نے میری طرف پیغام بھیجا کہ قرآن ایک حرف پر پڑھو۔ میں نے اسے جواب میں عرض کیا کہ میری امت پر آسانی فرما۔ تو اس نے دوسری بار میری طرف پیغام بھیجا کہ اسے دو حرفوں پر پڑھو۔ میں نے اسے جواب میں عرض کیا کہ میری امت پر آسانی فرما۔ تو اس نے تیسری بار میری طرف پیغام بھیجا کہ اسے سات حرفوں پر پڑھو، اور تمہارے لیے ہر اس جواب کے بدلے جو تم نے دیا ایک سوال ہے جو تم مجھ سے مانگ لو۔ میں نے کہا: اے اللہ! میری امت کو بخش دے، اے اللہ! میری امت کو بخش دے۔ اور تیسرا (سوال) میں نے اس دن کے لیے مؤخر کر دیا جس میں ساری مخلوق میری طرف رغبت کرے گی، یہاں تک کہ ابراہیم علیہ السلام بھی۔” ابی ~h سے روایت ہے۔
+N: For “harf” see the note at 133.
+#14132
+E: “O Ubayy, the Quran was sent down in seven harfs, each of them healing and sufficient.” From Ubayy ~h.
+U: “اے ابی! قرآن سات حرفوں پر اتارا گیا ہے، ان میں سے ہر ایک شفا دینے والا اور کافی ہے۔” ابی ~h سے روایت ہے۔
+N: For “harf” see the note at 133.
+#14133
+E: “O Ubayy, I was made to recite the Quran, and it was said to me, ‘In one harf or two?’ The angel who was with me said, ‘Say: in two.’ I said, ‘In two.’ It was said to me, ‘In two harfs or three?’ The angel who was with me said, ‘Say: in three.’ I said, ‘In three,’ until it reached seven harfs. Then he said, ‘There is none of them but is healing and sufficient, whether you say “All-Hearing, All-Knowing” or “Mighty, Wise”, as long as you do not end a verse of punishment with mercy or a verse of mercy with punishment.’” From Ubayy ~h.
+U: “اے ابی! مجھے قرآن پڑھایا گیا تو مجھ سے کہا گیا: ایک حرف پر یا دو حرفوں پر؟ جو فرشتہ میرے ساتھ تھا اس نے کہا: کہیے: دو حرفوں پر۔ میں نے کہا: دو حرفوں پر۔ پھر مجھ سے کہا گیا: دو حرفوں پر یا تین پر؟ جو فرشتہ میرے ساتھ تھا اس نے کہا: کہیے: تین پر۔ میں نے کہا: تین پر، یہاں تک کہ سات حرفوں تک پہنچا۔ پھر اس نے کہا: ان میں سے ہر ایک شفا دینے والا اور کافی ہے، چاہے آپ ‘سننے والا، جاننے والا’ کہیں یا ‘غالب، حکمت والا’ کہیں، جب تک آپ عذاب کی آیت کو رحمت پر یا رحمت کی آیت کو عذاب پر ختم نہ کریں۔” ابی ~h سے روایت ہے۔
+N: For “harf” see the note at 133. It gives no one today leave to change the words of the Quran; ask a scholar.
+#14134
+E: “O brother of Saba, there must be charity (sadaqah).” From Abyad ibn Hammal ~h.
+U: “اے سبا کے بھائی! صدقہ ضروری ہے۔” ابیض بن حمال ~h سے روایت ہے۔
+N: The obligatory charity (zakah) seems to be meant. Saba is the name of a people of Yemen.
+#14135
+E: “O my brothers, for the like of this day make ready.” From al-Bara ~h.
+U: “اے میرے بھائیو! اس جیسے دن کے لیے تیاری کرو۔” براء ~h سے روایت ہے۔
+N: The day of one’s death and burial seems to be meant.
+#14136
+E: “O my brother, give us a share in your good supplication and do not forget us.” From Umar ~h.
+U: “اے میرے بھائی! ہمیں اپنی نیک دعا میں شریک کرنا اور ہمیں نہ بھولنا۔” عمر ~h سے روایت ہے۔
+#14137
+E: “O Usamah, do you intercede about one of the set punishments of Allah?” From Aishah ~e.
+U: “اے اسامہ! کیا تم اللہ کی حدوں میں سے ایک حد کے بارے میں سفارش کرتے ہو؟” عائشہ ~e سے روایت ہے۔
+N: These punishments belong to a court, never to private persons.
+#14138
+E: “O Usamah, what will you do with ‘There is no god but Allah’ when it comes on the Day of Resurrection?” From Jundub ~h and from Usamah ibn Zaid ~h.
+U: “اے اسامہ! جب لا الٰہ الا اللہ قیامت کے دن آئے گا تو تم اس کا کیا کرو گے؟” جندب ~h سے اور اسامہ بن زید ~h سے روایت ہے۔
+N: It is about killing someone who has said these words. The print has “Jundub al-Tayalisi”; al-Tayalisi seems to be the author of a book, whose name belongs to the next narrator, not part of Jundub’s name.
+#14139
+E: “O Asma, when a woman has reached menstruation, it is not right that anything of her be seen except this and this,” and he ﷺ pointed at his face and his hands. From Aishah ~e.
+U: “اے اسماء! جب عورت حیض (کی عمر) کو پہنچ جائے تو درست نہیں کہ اس کا کچھ دیکھا جائے سوائے اس کے اور اس کے”، اور آپ ﷺ نے اپنے چہرے اور اپنی ہتھیلیوں کی طرف اشارہ کیا۔ عائشہ ~e سے روایت ہے۔
+#14140
+E: “O Ashajj, in you are two traits that Allah loves: forbearance and unhurriedness.” From Abu Said ~h.
+U: “اے اشج! تم میں دو خصلتیں ہیں جنہیں اللہ پسند کرتا ہے: بردباری اور ٹھہراؤ۔” ابو سعید ~h سے روایت ہے۔
+#14141
+E: “O desert Arab, Allah was angry with two tribes of the Children of Israel and changed them into animals that crawl on the earth. I do not know, perhaps this is one of them,” meaning the spiny-tailed lizard (dabb), “so I do not eat it and I do not forbid it.” From Abu Said ~h.
+U: “اے اعرابی! اللہ بنی اسرائیل کے دو قبیلوں پر ناراض ہوا تو انہیں ایسے جانوروں میں بدل دیا جو زمین پر رینگتے ہیں۔ میں نہیں جانتا، شاید یہ انہی میں سے ہو”، یعنی ضب (سانڈا)، “پس میں نہ اسے کھاتا ہوں اور نہ اس سے منع کرتا ہوں۔” ابو سعید ~h سے روایت ہے۔
+#14142
+E: “O Aflah, put dust on your face.” From Umm Salamah ~e.
+U: “اے افلح! اپنے چہرے کو خاک آلود کرو۔” ام سلمہ ~e سے روایت ہے۔
+N: Putting the face on the ground in prostration seems to be meant.
+#14143
+E: “O Aktham, go on campaign with others than your own people; it will make your character good and you will be honoured by your companions. O Aktham, the best companions are four, the best scouting parties are forty, the best raiding parties are four hundred, and the best armies are four thousand; and twelve thousand will not be overcome because of being few.” From Anas ~h.
+U: “اے اکثم! اپنی قوم کے سوا (دوسروں) کے ساتھ مل کر جہاد کرو، تمہارا اخلاق اچھا ہو گا اور تم اپنے ساتھیوں کے نزدیک عزت پاؤ گے۔ اے اکثم! بہترین ساتھی چار ہیں، بہترین ہراول دستے چالیس کے ہیں، بہترین چھوٹے لشکر چار سو کے ہیں، اور بہترین بڑے لشکر چار ہزار کے ہیں؛ اور بارہ ہزار کم ہونے کی وجہ سے ہرگز مغلوب نہیں ہوں گے۔” انس ~h سے روایت ہے۔
+#14144
+E: “O Umm al-Ala, be glad, for by the illness of the Muslim Allah takes away his sins, as the fire takes away the dross of gold and silver.” From Umm al-Ala ~e.
+U: “اے ام علاء! خوش ہو جاؤ، کیونکہ مسلمان کی بیماری کے ذریعے اللہ اس کی خطائیں دور کر دیتا ہے، جیسے آگ سونے اور چاندی کا میل دور کر دیتی ہے۔” ام علاء ~e سے روایت ہے۔
+#14145
+E: “O Umm Harithah, they are gardens within a garden, and your son has reached the highest Firdaws. Firdaws is the hill of Paradise, its middle and its best part.” From Anas ~h.
+U: “اے ام حارثہ! وہ تو ایک جنت میں کئی جنتیں ہیں، اور تمہارے بیٹے نے فردوس اعلیٰ پا لی۔ اور فردوس جنت کا ٹیلا، اس کا درمیان اور اس کا سب سے بہتر حصہ ہے۔” انس ~h سے روایت ہے۔
+#14146
+E: “O Umm Harithah, it is not one garden, but they are many gardens; and Harithah is in the highest Firdaws.” From Anas ~h.
+U: “اے ام حارثہ! وہ ایک جنت نہیں بلکہ وہ بہت سی جنتیں ہیں؛ اور حارثہ فردوس اعلیٰ میں ہیں۔” انس ~h سے روایت ہے۔
+#14147
+E: “O Umm Salamah, there is no human being but that his heart is between two Fingers of the Fingers of Allah: whomever He wills He keeps straight, and whomever He wills He makes swerve.” From Umm Salamah ~e.
+U: “اے ام سلمہ! کوئی آدمی نہیں مگر اس کا دل اللہ کی انگلیوں میں سے دو انگلیوں کے درمیان ہے: جسے چاہے سیدھا رکھے اور جسے چاہے ٹیڑھا کر دے۔” ام سلمہ ~e سے روایت ہے۔

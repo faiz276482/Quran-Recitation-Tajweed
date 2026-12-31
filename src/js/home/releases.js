@@ -3,6 +3,21 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.9.0",d:"2027-01-01",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
+  "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
+  "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
+  "It has an English and an Urdu translation written by AI from the Arabic and read a second time by AI. They are marked 🤖, and no scholar has checked them. The English leaves out the chain of narrators. Each card also links to a published translation. The Arabic has no vowel marks, so it is not read aloud and Practise is left out.",
+  "Search all books finds the hadith of all three new books, in Arabic, English and Urdu. When the same hadith is also in al-Bukhārī, Muslim or another book with its own chains, that card comes first and the new book is listed under it. Look at the grade: many hadith in the new books are weak. The search index is new, so phones that use this search download it once more (about 83 MB).",
+  "Search all books puts the hadith you mean first more often, in all four ways of typing. It now also understands single Roman Urdu words like “gheebat” or “kalonji”, and words with a small spelling mistake.",
+  "Where the app cites al-Adab al-Mufrad by its number, a tap now opens the hadith.",
+  "Second new book: at-Targhīb wa-t-Tarhīb by al-Mundhirī, over 5,700 hadith that encourage good and warn against evil. It also holds weak and fabricated reports, so look at the grade first: most hadith show al-Albānī's grade and his number, with a link to read his entry online. The rest say that they are not graded here.",
+  "at-Targhīb wa-t-Tarhīb has a 🤖 English and Urdu translation, written by AI from the Arabic and read a second time by AI. No scholar has checked it yet.",
+  "Third new book: al-Jāmiʿ aṣ-Ṣaghīr by as-Suyūṭī with his additions, over 14,500 short hadith in the order of the alphabet. al-Albānī's Ṣaḥīḥ al-Jāmiʿ is made from this book. It also holds weak and fabricated reports, so nearly every hadith shows al-Albānī's grade and his number, with a link. The letters that name the source books are explained on each card.",
+  "al-Jāmiʿ aṣ-Ṣaghīr has a 🤖 English and Urdu translation of every hadith, written by AI from the Arabic. No scholar has checked it yet.",
+  "More than 4,000 hadith in the other books now show their number in al-Albānī's Ṣaḥīḥ at-Targhīb, Ṣaḥīḥ al-Jāmiʿ or aṣ-Ṣaḥīḥah, with a link. If his grade there differs from the one on the card, the card says so.",
+  "“Search al-Albānī's books”, at the end of the hadith library, searches three of his own books live on Dorar.net: Ṣaḥīḥ at-Targhīb wa t-Tarhīb, Ṣaḥīḥ al-Jāmiʿ and aṣ-Ṣaḥīḥah. Type Arabic words, and you see the hadith from that one book with his number and grade.",
+  "Search all books can now also say where to look in aṣ-Ṣaḥīḥah: up to six of al-Albānī's numbers that may fit your words, with links to an English and Urdu translation (tohed.com) and to the Arabic. The app holds no text of that book. It can be wrong, so read the entry itself.",
+  "These three are look-ups, not books in the app: their text is protected, so none of it is saved, they need internet, and Dorar may not have every hadith."]},
  {v:"15.8.0",d:"2026-12-31",pr:61,t:"Ḥajj and ʿUmrah savings for the family",up:{"#planner":[]},i:[
   "Choose “Only me” or “With family”: give how many are going and the cost for one, and the app works out the total.",
   "“Debts come first”, with its hadith and scholars, now shows while you set a goal, not only after saving it.",

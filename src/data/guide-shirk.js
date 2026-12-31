@@ -124,7 +124,7 @@ const SHIRK={
         "Learn the meaning of lā ilāha illā Allāh and teach it to your children first, as Luqmān did (Luqmān 31:13).",
         "Make duʿāʾ only to Allah, directly, in every need (al-Baqarah 2:186; at-Tirmidhī 2516).",
         "Keep the morning and evening adhkār and the ruqyah of the Qurʾān for protection (al-Bukhārī 5017).",
-        "Say the duʿāʾ against shirk regularly (al-Adab al-Mufrad 716 — ṣaḥīḥ per al-Albānī; not in this app’s hadith data).",
+        "Say the duʿāʾ against shirk regularly (al-Adab al-Mufrad 716 — ṣaḥīḥ per al-Albānī).",
         "Keep company with people of tawḥīd and Sunnah (Abū Dāwūd 4833 — ḥasan)."
       ],
       "steps": [],

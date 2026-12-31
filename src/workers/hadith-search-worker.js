@@ -181,18 +181,21 @@ function setIndex(m) {
   /* chain.bin: entries that only give another chain for the hadith before them (“bi-hādhā l-isnād mithlahu”) → that hadith */
   CHP = new Map(); CHK = new Map(); if (m.chain) { const p = new Int32Array(m.chain); for (let x = 0; x < p.length; x += 2) { CHP.set(p[x], p[x + 1]); if (!CHK.has(p[x + 1])) CHK.set(p[x + 1], []); CHK.get(p[x + 1]).push(p[x]); } }
   /* owner's rule for the main card of a group: al-Bukhārī 0, Muslim 1, Abū Dāwūd 2 and at-Tirmidhī 3 only when graded ṣaḥīḥ
-     (sahih.json: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ, built by make_hadith_emb.py), every other copy 9 */
+     (sahih.json: al-Albānī, Zubair and sunnah.com all ṣaḥīḥ, built by make_hadith_emb.py), every other copy 9; the two
+     collections that only quote other books (at-Targhīb wa-t-Tarhīb, al-Jāmiʿ aṣ-Ṣaghīr) 10 */
   const sh = m.sahih || {}, ss = { abudawud: new Set(sh.abudawud || []), tirmidhi: new Set(sh.tirmidhi || []) };
   TIER = new Uint8Array(N).fill(9); for (let i = 0; i < N; i++) { const [b, n] = who[i];
-    TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : 9; }
+    TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : b === "mundhiri" || b === "suyuti" ? 10 : 9; }
+  LOW = new Set(); for (const b of ["mundhiri", "suyuti"]) if (sh[b]) { const ok = new Set(sh[b]); for (let i = 0; i < N; i++) if (who[i][0] === b && !ok.has(who[i][1])) LOW.add(i); }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
   AT = m.artxt ? m.artxt.split("\n") : null;   // Qurʾān index only: each āyah's Arabic skeleton (ar.txt), for exact / word-for-word matches
-  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT };
+  if (!m.name && KW) IX.ho = hoInit();   // the hadith index has an order of its own (hadith-search-order.js)
+  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, LOW, SAME, AT };
 }
 /* the worker keeps several indexes side by side (“h” = hadith, “q” = Qurʾān, same model and file format); each message names
    the one it is for and useIx switches the working globals to it */
 const IXS = {};
-function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT } = x); }
+function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, LOW, SAME, AT } = x); }
 let AT = null;
 /* typed Arabic vs the Uthmani text: marks and every alif form dropped, ى ئ → ي, ؤ → و, ة → ه, lone hamza dropped; an Urdu
    keyboard's ی ک ہ ۃ count as ي ك ه
@@ -203,21 +206,28 @@ function arSkel(t) {
     .replace(/[^\u0621-\u064A\s]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
 }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
+/* LOW = hadith of the two collections that al-Albānī did not grade ṣaḥīḥ or ḥasan as a whole (sahih.json lists those he did): they rank a
+   little lower (HO.low), or their short texts come before the hadith that is meant (owner, 2026-12-31; measured: review/smart-hadith-search.md) */
+let LOW = new Set();
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
-function search(v, k, only, q, strict, books, kww = 0.1) {
-  const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
+function search(v, k, only, q, strict, books, kww = 0.1, rd) {
+  const D = 384, { L, who, N, pen } = IX, ho = q ? IX.ho : null, best = new Float32Array(N).fill(-2), all = ho && new Float32Array(N); // best = −2: no text
   for (const [, a, nr] of L) for (let i = 0; i < N; i++) {
     if (!nr[i]) continue;
     let s = 0; for (let d = 0, o = i * D; d < D; d++) s += v[d] * a[o + d];
-    s *= nr[i]; if (s > best[i]) best[i] = s;
+    s *= nr[i]; if (s > best[i]) best[i] = s; if (all) all[i] += s;
   }
-  const kw = KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
-  const mean = new Float32Array(N); // the meaning part alone (for the 🎯 score's meaning side)
-  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i]; }
+  const units = ho && hoUnits(q, rd), share = ho && hoShare(units);
+  const kw = !ho && KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
+  const quo = i => TIER && TIER[i] === 10; // a collection that only quotes other books
+  const mean = new Float32Array(N), ord = new Float32Array(N); // mean = the meaning part alone (for the 🎯 score's meaning side), ord = what the results are ordered by
+  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i];
+    ord[i] = ho ? HO.close * all[i] / ho.langs[i] + share[i] + ho.fix[i] : best[i] + (kw ? kww * kw[i] : 0) - pen[i]; }
   /* a chain-only entry has no matn of its own: it is never ranked by itself (it could only match through narrator names) and is
      listed under its hadith as “another chain” */
-  const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
-  idx.sort((x, y) => best[y] - best[x]);
+  let idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);
+  const most = Math.max(400, k * 6); if (ho && idx.length > most) { const x = Float32Array.from(idx, i => ord[i]).sort(), least = x[x.length - most]; idx = idx.filter(i => ord[i] >= least); } // only the first ones are used: no need to sort all
+  idx.sort((x, y) => ord[y] - ord[x]);
   /* Qurʾān: Arabic typed exactly as a whole āyah (ex 2) comes first, then āyāt that hold it word for word (ex 1, two words or
      more), each in closeness order; the rest after them (owner's rule 2026-12-21: a typed āyah must be found as it is) */
   const EX = new Map();
@@ -232,34 +242,43 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
   /* group repeats: the same hadith in other books / chains (same.bin: alike in meaning AND in the matn's wording, built by
      scripts/make_hadith_emb.py) goes under the best-ranked copy as "also in", so one hadith does not fill the first places;
      a copy joins only if it is paired with the copy shown; nothing is dropped */
-  const groups = [], cand = idx.slice(0, Math.max(400, k * 6));
-  for (const i of cand) {
+  /* collections come after the books with chains: they join a group (also through one of its other copies), never lead one that has an original */
+  const groups = [], cand = idx.slice(0, most), sum = ho && cand.length ? hoAdd(cand, ord) : null, own = i => ord[i] - (LOW.has(i) ? HO.low : 0);
+  for (const i of [...cand.filter(i => !quo(i)), ...cand.filter(quo)]) {
     const s = SAME.get(i);
-    let g = s ? groups.find(G => s.has(G.h)) : null;
+    let g = s ? groups.find(G => s.has(G.h)) || (quo(i) && groups.find(G => G.also.some(j => !quo(j) && s.has(j)))) : null;
     if (g) g.also.push(i); else groups.push({ h: i, also: [] });
   }
+  /* a group stands where its closest copy stands */
+  if (TIER) { const at = new Map(cand.map((i, x) => [i, x])); for (const G of groups) G.at = Math.min(at.get(G.h), ...G.also.map(i => at.get(i))); groups.sort((a, b) => a.at - b.at); }
   /* “Bukhārī and Muslim first” (option, off by default): a group keeps its place (its closest copy), but its main card and the
      order of “also in” follow the books: al-Bukhārī, Muslim, then a ṣaḥīḥ Abū Dāwūd, then a ṣaḥīḥ at-Tirmidhī, then the rest;
-     inside each, the closest wording first. Off: closest copy first, as before */
-  if (books && TIER) for (const G of groups) { const all = [G.h, ...G.also];
-    if (all.length > 1) { all.sort((x, y) => TIER[x] - TIER[y] || best[y] - best[x]); G.h = all[0]; G.also = all.slice(1); } }
+     inside each, the closest wording first. Off: closest copy first, the collections last. Closest by its OWN score: the copies of a
+     hadith add up (hoAdd), so with that sum the one with the most copies would lead, not the one that holds the typed words */
+  if (TIER && (books || sum)) for (const G of groups) { const all = [G.h, ...G.also];
+    if (all.length > 1) { all.sort((x, y) => (books ? TIER[x] - TIER[y] : quo(x) - quo(y)) || own(y) - own(x)); G.h = all[0]; G.also = all.slice(1); } }
   const C = kwCover(q || "", strict && KWM ? KWM : KW), cw = i => { const [c, w] = kwShare(C, i); return { c: +c.toFixed(2), w }; };
   const sub = (i, s) => (CHK.get(i) || []).filter(j => !only || only.has(who[j][0])).map(j => ({ b: who[j][0], n: who[j][1], s, ch: 1, ...cw(i) }));
-  /* ordered by closeness (meaning + 0.1 × keywords − short-text penalty). Sorting by the 🎯 score instead was tried: on the
+  /* ordered by closeness (the hadith: hadith-search-order.js; the others: meaning + 0.1 × keywords − short-text penalty). Sorting by the 🎯 score instead was tried: on the
      548 test searches it found the meant hadith first less often (337 vs 354) and let a hadith sharing one rare word jump up. */
   const top = groups.slice(0, k);
-  return { miss: C.miss, nar: C.nar, res: top.map(G => { const sh = +(mean[G.h] - base).toFixed(4);
-    return { b: who[G.h][0], n: who[G.h][1], s: sh, ex: EX.get(G.h) || 0, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
+  /* o = the score of the group's closest copy: the page adds the order of the words to it (hssSort) */
+  return { miss: C.miss, nar: C.nar, read: units ? units.filter(u => u.as).map(u => u.w) : [], res: top.map(G => { const sh = +(mean[G.h] - base).toFixed(4);
+    return { b: who[G.h][0], n: who[G.h][1], s: sh, ...(sum ? { o: +sum.get(cand[G.at]).toFixed(4) } : {}), ex: EX.get(G.h) || 0, ...cw(G.h), also: [...sub(G.h, sh), ...G.also.flatMap(i => { const si = +(mean[i] - base).toFixed(4); return [{ b: who[i][0], n: who[i][1], s: si, ...cw(i) }, ...sub(i, si)]; })] }; }) };
 }
 self.onmessage = async ({ data: m }) => {
   try {
-    if (m.type === "index") { setIndex(m); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "index") { setIndex(m); if (m.sah) setIndex({ name: "s", ...m.sah }); post({ type: "indexed", id: m.id }); return; }
+    if (m.type === "unknown") { useIx("h"); post({ type: "unknown", id: m.id, words: hoUnknown(m.q) }); return; }
     if (m.type === "kwm") { useIx("h"); KWM = IXS.h.KWM = kwInit(m.kwt, m.kwb); post({ type: "indexed", id: m.id }); return; }
     if (m.type === "init") { if (!readyP) readyP = init(); await readyP; post({ type: "ready", id: m.id, net: fromNet }); return; }   // id: the page waits for this reply
     if (m.type === "search") {
       if (!readyP) readyP = init(); await readyP;
       const v = await embed(m.q); useIx(m.ix);
-      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1); post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar });
+      const r = search(v, m.k || 30, m.only ? new Set(m.only) : null, m.q, m.strict, m.books, m.kww ?? 0.1, m.rd);
+      /* “s” = aṣ-Ṣaḥīḥah: vectors only, no words. n = the place in sah.json, which holds the number and the links (scripts/make_hadith_sah.py) */
+      let sah; if (m.sah && IXS.s) { useIx("s"); sah = search(v, 5, null, "").res.map(x => [x.n, x.s]); }
+      post({ type: "results", id: m.id, res: r.res, miss: r.miss, nar: r.nar, read: r.read, sah });
     }
   } catch (e) { readyP = null; post({ type: "error", id: m.id, text: errText(e) }); }
 };
