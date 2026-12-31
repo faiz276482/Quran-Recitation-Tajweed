@@ -214,7 +214,7 @@ U: “آگ دشمن ہے، پس اس سے بچو۔” ابن عمر ~t سے رو
 E: “The people follow Quraish in good and evil.” From Jabir ~h.
 U: “لوگ بھلائی اور برائی میں قریش کے پیچھے ہیں۔” جابر ~h سے روایت ہے۔
 #12714
-E: “The people follow you in knowledge, O people of Madinah.” From Abu Said ~h.
+E: “The people follow you in knowledge, O people of al-Madinah.” From Abu Said ~h.
 U: “اے مدینہ والو! لوگ علم میں تمہارے پیچھے ہیں۔” ابو سعید ~h سے روایت ہے۔
 #12715
 E: “People are three: one who is safe, one who gains and one who perishes.” From Uqbah ibn Amir ~h and Abu Said ~h.

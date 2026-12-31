@@ -232,7 +232,7 @@ E: “Pray with ‘By the sun and its brightness’ and surahs like it.” From 
 U: “‘سورج اور اس کی دھوپ کی قسم’ اور اس جیسی سورتوں کے ساتھ نماز پڑھو۔” بریدہ ~h سے روایت ہے۔
 N: The surah is al-Shams (91).
 #7226
-E: “Pray by the prayer of the weakest of the people, and do not take a muadhdhin who takes a wage for his call to prayer.” From al-Mughirah ~h.
+E: “Pray by the prayer of the weakest of the people, and do not take a muezzin who takes a wage for his call to prayer.” From al-Mughirah ~h.
 U: “لوگوں میں سب سے کمزور کی نماز کے مطابق نماز پڑھاؤ، اور ایسا مؤذن نہ رکھو جو اپنی اذان پر اجرت لے۔” مغیرہ ~h سے روایت ہے۔
 N: It is said to one who leads the prayer.
 #7227

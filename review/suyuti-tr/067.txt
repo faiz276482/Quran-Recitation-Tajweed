@@ -120,7 +120,7 @@ E: When he ﷺ asked for a woman in marriage, he said: “Mention to her the bow
 U: آپ ﷺ جب کسی عورت کو نکاح کا پیغام دیتے تو فرماتے: “اس سے سعد بن عبادہ ~h کے بڑے پیالے کا ذکر کرو۔” ابوبکر بن محمد بن عمرو بن حزم سے اور عاصم بن عمر قتادہ سے مرسل روایت ہے۔
 N: The word jafnah is a large bowl for food. The last name is printed without “ibn” between Umar and Qatadah.
 #9059
-E: When he ﷺ asked for a woman in marriage and was refused, he did not ask again. He asked for a woman and she refused, then she came back (to it), and he said: “We have covered ourselves with another cover than you.” From Mujahid, without naming a Companion (mursal).
+E: When he ﷺ asked for a woman in marriage and was refused, he did not ask again. He asked for a woman and she refused, then she came back (to it), and he ﷺ said: “We have covered ourselves with another cover than you.” From Mujahid, without naming a Companion (mursal).
 U: آپ ﷺ جب نکاح کا پیغام دیتے اور انکار کر دیا جاتا تو دوبارہ نہ دیتے۔ آپ ﷺ نے ایک عورت کو پیغام دیا تو اس نے انکار کیا، پھر وہ لوٹ آئی تو فرمایا: “ہم نے تمہارے سوا دوسرا لحاف اوڑھ لیا ہے۔” مجاہد سے مرسل روایت ہے۔
 N: The “cover” is a figure of speech for a wife: he had married another woman.
 #9060
@@ -334,13 +334,13 @@ E: When he ﷺ gave the salam from the prayer, he said three times: “Glory be 
 U: آپ ﷺ جب نماز سے سلام پھیرتے تو تین بار فرماتے: “پاک ہے تیرا رب، عزت کا رب، اس سے جو وہ بیان کرتے ہیں؛ اور سلام ہو رسولوں پر؛ اور سب تعریف اللہ کے لیے ہے جو تمام جہانوں کا رب ہے۔” ابو سعید ~h سے روایت ہے۔
 N: These are verses of the Quran (37:180–182).
 #9124
-E: When he ﷺ heard the muadhdhin say, “Come to success,” he said: “O Allah, make us successful.” From Muawiyah ~h.
+E: When he ﷺ heard the muezzin say, “Come to success,” he said: “O Allah, make us successful.” From Muawiyah ~h.
 U: آپ ﷺ جب مؤذن کو ‘کامیابی کی طرف آؤ’ کہتے سنتے تو فرماتے: “اے اللہ! ہمیں کامیاب بنا۔” معاویہ ~h سے روایت ہے۔
 #9125
-E: When he ﷺ heard the muadhdhin, he said the same as he was saying, until, when he reached “Come to the prayer, come to success,” he said: “There is no might and no power except by Allah.” From Abu Rafi ~h.
+E: When he ﷺ heard the muezzin, he said the same as he was saying, until, when he reached “Come to the prayer, come to success,” he said: “There is no might and no power except by Allah.” From Abu Rafi ~h.
 U: آپ ﷺ جب مؤذن کو سنتے تو وہی کہتے جو وہ کہتا، یہاں تک کہ جب وہ ‘نماز کی طرف آؤ، کامیابی کی طرف آؤ’ پر پہنچتا تو فرماتے: “اللہ کے بغیر نہ کوئی طاقت ہے اور نہ کوئی قوت۔” ابو رافع ~h سے روایت ہے۔
 #9126
-E: When he ﷺ heard the muadhdhin say the testimony of faith, he said: “And I, and I.” From Aishah ~e.
+E: When he ﷺ heard the muezzin say the testimony of faith, he said: “And I, and I.” From Aishah ~e.
 U: آپ ﷺ جب مؤذن کو شہادت (کے کلمات) کہتے سنتے تو فرماتے: “اور میں بھی، اور میں بھی۔” عائشہ ~e سے روایت ہے۔
 N: That is: I too bear witness.
 #9127
@@ -437,7 +437,7 @@ E: When Aishah ~e was angry, he ﷺ rubbed her nose and said: “O Uwaish, say: 
 U: جب عائشہ ~e غصے ہوتیں تو آپ ﷺ ان کی ناک ملتے اور فرماتے: “اے عویش! کہو: ‘اے اللہ، محمد کے رب! میرا گناہ بخش دے، میرے دل کا غصہ دور کر دے، اور مجھے گمراہ کرنے والے فتنوں سے پناہ دے’۔” عائشہ ~e سے روایت ہے۔
 N: Uwaish is a pet form of the name Aishah.
 #9156
-E: When he ﷺ missed the four (rakahs) before the noon prayer, he prayed them after the two rakahs that follow the noon prayer. From Aishah ~e.
+E: When he ﷺ missed the four (rakahs) before the Zuhr prayer, he prayed them after the two rakahs that follow the Zuhr prayer. From Aishah ~e.
 U: آپ ﷺ سے جب ظہر سے پہلے کی چار (رکعتیں) رہ جاتیں تو انہیں ظہر کے بعد کی دو رکعتوں کے بعد پڑھتے۔ عائشہ ~e سے روایت ہے۔
 #9157
 E: When he ﷺ finished his talbiyah, he asked Allah for His pleasure and His forgiveness, and sought refuge by His mercy from the Fire. From Khuzaimah ibn Thabit ~h.

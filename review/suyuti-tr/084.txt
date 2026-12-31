@@ -120,7 +120,7 @@ U: “جس نے لہسن یا پیاز کھایا ہو وہ ہم سے الگ ر�
 #11505
 E: “Whoever eats seven dates, of what is between its two lava tracts, when he wakes up in the morning, no poison harms him that day until the evening.” From Sad ~h.
 U: “جس نے صبح کے وقت اس کی دو سنگلاخ زمینوں کے درمیان کی سات کھجوریں کھائیں، اس دن شام تک کوئی زہر اسے نقصان نہیں دے گا۔” سعد ~h سے روایت ہے۔
-N: “Its” means Madinah. This is not medical advice; whoever has taken poison needs a doctor at once.
+N: “Its” means al-Madinah. This is not medical advice; whoever has taken poison needs a doctor at once.
 #11506
 E: “Whoever eats some food and then says: ‘Praise be to Allah, Who has fed me this food and provided me with it without any power or strength of mine,’ his past sins are forgiven him. And whoever puts on a garment and says: ‘Praise be to Allah, Who has clothed me with this and provided me with it without any power or strength of mine,’ his past and later sins are forgiven him.” From Muadh ibn Anas ~h.
 U: “جس نے کوئی کھانا کھایا، پھر کہا: ‘سب تعریف اللہ کے لیے ہے جس نے مجھے یہ کھانا کھلایا اور میری کسی طاقت اور قوت کے بغیر مجھے یہ رزق دیا،’ اس کے پچھلے گناہ بخش دیے گئے۔ اور جس نے کوئی کپڑا پہنا اور کہا: ‘سب تعریف اللہ کے لیے ہے جس نے مجھے یہ پہنایا اور میری کسی طاقت اور قوت کے بغیر مجھے یہ رزق دیا،’ اس کے اگلے اور پچھلے گناہ بخش دیے گئے۔” معاذ بن انس ~h سے روایت ہے۔
@@ -405,7 +405,7 @@ N: “Not of us” is a rebuke for giving up marriage as an act of worship; do n
 #11591
 E: “Whoever follows a funeral until the prayer is prayed over it has a qirat of reward; and whoever walks with the funeral until it is buried has two qirats of reward, and the qirat is like Uhud.” From al-Bara ~h and from Thawban ~h.
 U: “جو کسی جنازے کے ساتھ گیا یہاں تک کہ اس پر نماز پڑھی گئی، اس کے لیے اجر کا ایک قیراط ہے؛ اور جو جنازے کے ساتھ چلا یہاں تک کہ اسے دفن کیا گیا، اس کے لیے اجر کے دو قیراط ہیں، اور قیراط احد جیسا ہے۔” براء ~h سے اور ثوبان ~h سے روایت ہے۔
-N: The qirat is a small weight or coin; Uhud is the mountain by Madinah.
+N: The qirat is a small weight or coin; Uhud is the mountain by al-Madinah.
 #11592
 E: “Whoever follows a funeral until the prayer is prayed over it and it is finished has two qirats; and whoever follows it until the prayer is prayed over it has one qirat. By Him in Whose Hand is the soul of Muhammad ﷺ, it is heavier in his scale than Uhud.” From Ubayy ~h.
 U: “جو کسی جنازے کے ساتھ گیا یہاں تک کہ اس پر نماز پڑھی گئی اور اس سے فراغت ہو گئی، اس کے لیے دو قیراط ہیں؛ اور جو اس کے ساتھ گیا یہاں تک کہ اس پر نماز پڑھی گئی، اس کے لیے ایک قیراط ہے۔ اس ذات کی قسم جس کے ہاتھ میں محمد ﷺ کی جان ہے! وہ اس کے میزان میں احد سے زیادہ بھاری ہے۔” ابی ~h سے روایت ہے۔
@@ -481,7 +481,7 @@ U: “جس نے جھوٹ چھوڑ دیا جبکہ وہ باطل ہے، اس کے
 E: “Whoever gives up (fine) clothing out of humility to Allah while he is able to have it, Allah calls him on the Day of Resurrection before all the creatures and lets him choose which of the robes of faith he wants to wear.” From Muadh ibn Anas ~h.
 U: “جس نے اللہ کے لیے عاجزی کرتے ہوئے (عمدہ) لباس چھوڑ دیا حالانکہ وہ اس پر قادر ہو، اللہ قیامت کے دن اسے ساری مخلوق کے سامنے بلائے گا یہاں تک کہ اسے اختیار دے گا کہ ایمان کے جوڑوں میں سے جو چاہے پہن لے۔” معاذ بن انس ~h سے روایت ہے۔
 #11613
-E: “Whoever leaves the afternoon prayer, his deeds have come to nothing.” From Buraidah ~h.
+E: “Whoever leaves the Asr prayer, his deeds have come to nothing.” From Buraidah ~h.
 U: “جس نے عصر کی نماز چھوڑ دی اس کا عمل ضائع ہو گیا۔” بریدہ ~h سے روایت ہے۔
 N: It is a stern warning; it closes the door of repentance to no one.
 #11614

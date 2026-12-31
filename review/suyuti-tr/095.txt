@@ -495,7 +495,7 @@ N: It explains Maryam 19:71, and the end is like Maryam 19:72, which has “We s
 E: “The gecko is a little evildoer.” From Aishah ~e.
 U: “چھپکلی چھوٹی فاسق ہے۔” عائشہ ~e سے روایت ہے۔
 #13235
-E: “The weight is the weight of the people of Makkah, and the measure is the measure of the people of Madinah.” From Ibn Umar ~t.
+E: “The weight is the weight of the people of Makkah, and the measure is the measure of the people of al-Madinah.” From Ibn Umar ~t.
 U: “وزن مکہ والوں کا وزن ہے، اور ناپ مدینہ والوں کا ناپ ہے۔” ابن عمر ~t سے روایت ہے۔
 #13236
 E: “The wasq is sixty sa.” From Abu Said ~h and from Jabir ~h.

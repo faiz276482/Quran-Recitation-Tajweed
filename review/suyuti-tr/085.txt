@@ -150,7 +150,7 @@ E: “Whoever takes some people as his patrons without the permission of his pat
 U: “جس نے اپنے موالی کی اجازت کے بغیر کچھ لوگوں کو مولیٰ بنایا، اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے؛ اللہ قیامت کے دن اس سے نہ کوئی بدلہ قبول کرے گا اور نہ کوئی فدیہ۔” ابوہریرہ ~h سے روایت ہے۔
 N: For “patrons” see the note at 11302; for “exchange” and “ransom” the note at 11179.
 #11667
-E: “Whoever keeps constantly to twelve rakahs of the sunnah, Allah builds a house for him in Paradise: four rakahs before the noon prayer, two rakahs after it, two rakahs after the sunset prayer, two rakahs after the night prayer and two rakahs before the dawn prayer.” From Aishah ~e.
+E: “Whoever keeps constantly to twelve rakahs of the sunnah, Allah builds a house for him in Paradise: four rakahs before the Zuhr prayer, two rakahs after it, two rakahs after the Maghrib prayer, two rakahs after the Isha prayer and two rakahs before the Fajr prayer.” From Aishah ~e.
 U: “جس نے سنت کی بارہ رکعتوں کی پابندی کی، اللہ اس کے لیے جنت میں ایک گھر بنائے گا: چار رکعت ظہر سے پہلے، دو رکعت اس کے بعد، دو رکعت مغرب کے بعد، دو رکعت عشاء کے بعد اور دو رکعت فجر سے پہلے۔” عائشہ ~e سے روایت ہے۔
 #11668
 E: “Whoever comes to this mosque of mine, coming to it only for some good that he learns or teaches, has the place of one who strives in the way of Allah; and whoever comes to it for something else has the place of a man who looks at the goods of another.” From Abu Hurairah ~h.
@@ -214,7 +214,7 @@ U: “جس نے اللہ کی راہ میں کسی غازی کو سامان دی
 E: “Whoever equips a fighter in the way of Allah has the like of his reward, without anything being taken off the reward of the fighter.” From Zaid ibn Khalid ~h.
 U: “جس نے اللہ کی راہ میں کسی غازی کو سامان دیا، اس کے لیے اس کے اجر کے برابر ہے، بغیر اس کے کہ غازی کے اجر میں سے کچھ کم ہو۔” زید بن خالد ~h سے روایت ہے۔
 #11686
-E: “Whoever keeps to four rakahs before the noon prayer and four after it is forbidden to the Fire.” From Umm Habibah ~e.
+E: “Whoever keeps to four rakahs before the Zuhr prayer and four after it is forbidden to the Fire.” From Umm Habibah ~e.
 U: “جس نے ظہر سے پہلے چار رکعت اور اس کے بعد چار رکعت کی پابندی کی، وہ آگ پر حرام کر دیا گیا۔” ام حبیبہ ~e سے روایت ہے۔
 #11687
 E: “Whoever keeps to the call to prayer for a year, Paradise is assured for him.” From Thawban ~h.

@@ -13,7 +13,7 @@ U: “جب آدمی اپنی نیند سے جاگے اور کہے: پاک ہے �
 #695
 E: “When you wake up, pray.” From Abu Said ~h.
 U: “جب تم جاگو تو نماز پڑھو۔” ابو سعید ~h سے روایت ہے۔
-N: It was said to one who overslept the time of the dawn prayer.
+N: It was said to one who overslept the time of the Fajr prayer.
 #696
 E: “When you pay in advance for a thing, do not turn it into something else.” From Abu Said ~h.
 U: “جب تم کسی چیز کے لیے پیشگی قیمت دو تو اسے کسی دوسری چیز کی طرف نہ پھیرو۔” ابو سعید ~h سے روایت ہے۔
@@ -470,7 +470,7 @@ N: Abu al-As is the ancestor of a branch of the Umayyads. See the grading.
 #834
 E: “When you reach ‘Come to success’, say: ‘Prayer is better than sleep.’” From Abu Mahdhurah ~h.
 U: “جب تم ‘حی علی الفلاح’ (کامیابی کی طرف آؤ) پر پہنچو تو کہو: نماز نیند سے بہتر ہے۔” ابو محذورہ ~h سے روایت ہے۔
-N: It is about the adhan of the dawn prayer.
+N: It is about the adhan of the Fajr prayer.
 #835
 E: “When a man builds nine or seven cubits (high), a caller calls out to him from heaven: ‘Where are you going with it, O most sinful of the sinful?’” From Anas ~h.
 U: “جب آدمی نو یا سات ہاتھ (اونچی عمارت) بناتا ہے تو آسمان سے ایک پکارنے والا اسے پکارتا ہے: تو اسے لے کر کہاں جا رہا ہے، اے فاسقوں کے سب سے بڑے فاسق؟” انس ~h سے روایت ہے۔

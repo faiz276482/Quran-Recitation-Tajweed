@@ -188,7 +188,7 @@ U: “یہ ٹھہرنے کی جگہ ہے، اور عرفہ سارا ٹھہرنے
 E: “This is the wudu. Whoever does more than this has done badly,” or “has gone beyond the limit, and done wrong.” From Ibn Amr ~t.
 U: “یہ وضو ہے۔ پس جس نے اس سے زیادہ کیا اس نے برا کیا”، یا “حد سے بڑھا، اور ظلم کیا۔” ابن عمرو ~t سے روایت ہے۔
 #13004
-E: “This is the time when knowledge is snatched away from the people, until they are able to have nothing of it. May your mother lose you, Ziyad! I used to count you among those of the people of Madinah who understand. Here are the Torah and the Gospel with the Jews and the Christians, and what do they avail them?” From Abu al-Darda ~h and from Ziyad ibn Labid ~h.
+E: “This is the time when knowledge is snatched away from the people, until they are able to have nothing of it. May your mother lose you, Ziyad! I used to count you among those of the people of al-Madinah who understand. Here are the Torah and the Gospel with the Jews and the Christians, and what do they avail them?” From Abu al-Darda ~h and from Ziyad ibn Labid ~h.
 U: “یہ وہ وقت ہے جب لوگوں سے علم اچک لیا جائے گا یہاں تک کہ وہ اس میں سے کسی چیز پر قادر نہ ہوں گے۔ زیاد! تمہاری ماں تمہیں روئے! میں تو تمہیں مدینہ والوں کے فقیہوں میں شمار کرتا تھا۔ یہ تورات اور انجیل یہودیوں اور عیسائیوں کے پاس ہیں، تو وہ انہیں کیا فائدہ دیتی ہیں؟” ابو درداء ~h سے اور زیاد بن لبید ~h سے روایت ہے۔
 N: “May your mother lose you” is an old Arab saying used in surprise; harm is not meant.
 #13005
@@ -279,7 +279,7 @@ U: “یہ گھروں کی نماز ہے”، یعنی مغرب کے بعد کے
 #13029
 E: “This is Tabah, and this is Uhud; and it is a mountain that loves us and we love it.” From Abu Humaid ~h.
 U: “یہ طابہ ہے، اور یہ احد ہے؛ اور یہ وہ پہاڑ ہے جو ہم سے محبت کرتا ہے اور ہم اس سے محبت کرتے ہیں۔” ابو حمید ~h سے روایت ہے۔
-N: Tabah is a name of Madinah.
+N: Tabah is a name of al-Madinah.
 #13030
 E: “This is Arafah, and it is the place of standing; and all of Arafah is a place of standing.” From Ali ~h.
 U: “یہ عرفہ ہے، اور یہ ٹھہرنے کی جگہ ہے؛ اور عرفہ سارا ٹھہرنے کی جگہ ہے۔” علی ~h سے روایت ہے۔

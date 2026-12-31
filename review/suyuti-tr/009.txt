@@ -66,17 +66,17 @@ U: “جب تم گرج سنو تو اللہ کا ذکر کرو، کیونکہ و
 E: “When you hear the thunder, say ‘Glory be to Allah’ and do not say ‘Allah is the Greatest’.” From Ubaidullah ibn Abi Jafar, without naming a Companion (mursal).
 U: “جب تم گرج سنو تو سبحان اللہ کہو اور اللہ اکبر نہ کہو۔” عبیداللہ بن ابی جعفر سے مرسل روایت ہے۔
 #1159
-E: “When you hear the muadhdhin, say the like of what he says. Then send blessings on me, for whoever sends one blessing on me, Allah sends ten blessings on him for it. Then ask Allah for al-Wasilah for me, for it is a rank in Paradise that befits only one of the servants of Allah, and I hope that I am he. Whoever asks for al-Wasilah for me, the intercession is due to him.” From Ibn Amr ~t.
+E: “When you hear the muezzin, say the like of what he says. Then send blessings on me, for whoever sends one blessing on me, Allah sends ten blessings on him for it. Then ask Allah for al-Wasilah for me, for it is a rank in Paradise that befits only one of the servants of Allah, and I hope that I am he. Whoever asks for al-Wasilah for me, the intercession is due to him.” From Ibn Amr ~t.
 U: “جب تم مؤذن کو سنو تو ویسا ہی کہو جیسا وہ کہتا ہے۔ پھر مجھ پر درود بھیجو، کیونکہ جو مجھ پر ایک درود بھیجتا ہے اللہ اس کے بدلے اس پر دس رحمتیں بھیجتا ہے۔ پھر اللہ سے میرے لیے وسیلہ مانگو، کیونکہ وہ جنت میں ایک درجہ ہے جو اللہ کے بندوں میں سے صرف ایک بندے کے لائق ہے، اور مجھے امید ہے کہ وہ میں ہی ہوں۔ پس جس نے میرے لیے وسیلہ مانگا اس کے لیے شفاعت حلال ہو گئی۔” ابن عمرو ~t سے روایت ہے۔
 #1160
-E: “When you hear the muadhdhin call the adhan, say, ‘O Allah, open the locks of our hearts by Your remembrance, complete Your favour on us out of Your bounty, and make us among Your righteous servants.’” From Anas ~h.
+E: “When you hear the muezzin call the adhan, say, ‘O Allah, open the locks of our hearts by Your remembrance, complete Your favour on us out of Your bounty, and make us among Your righteous servants.’” From Anas ~h.
 U: “جب تم مؤذن کو اذان دیتے سنو تو کہو: اے اللہ! اپنے ذکر سے ہمارے دلوں کے تالے کھول دے، اپنے فضل سے ہم پر اپنی نعمت پوری کر، اور ہمیں اپنے نیک بندوں میں سے بنا۔” انس ~h سے روایت ہے۔
 #1161
-E: “When you hear the muadhdhin call to the prayer again, say as he says.” From Muadh ibn Anas ~h.
+E: “When you hear the muezzin call to the prayer again, say as he says.” From Muadh ibn Anas ~h.
 U: “جب تم مؤذن کو دوبارہ نماز کی طرف بلاتے سنو تو ویسے ہی کہو جیسے وہ کہتا ہے۔” معاذ بن انس ~h سے روایت ہے۔
 N: The word is used for the iqamah, and for “Prayer is better than sleep” in the dawn adhan.
 #1162
-E: “When you hear the call, say the like of what the muadhdhin says.” From Abu Said ~h.
+E: “When you hear the call, say the like of what the muezzin says.” From Abu Said ~h.
 U: “جب تم اذان سنو تو ویسا ہی کہو جیسا مؤذن کہتا ہے۔” ابو سعید ~h سے روایت ہے۔
 #1163
 E: “When you hear the call, get up, for it is a firm command from Allah.” From Uthman ~h.
@@ -212,7 +212,7 @@ U: “جب تم میں سے کوئی جمعہ کی نماز پڑھ لے تو ا�
 #1201
 E: “When one of you has prayed the two rakahs of the dawn, let him lie down on his right side.” From Abu Hurairah ~h.
 U: “جب تم میں سے کوئی فجر کی دو رکعتیں پڑھ لے تو اپنے دائیں پہلو پر لیٹ جائے۔” ابوہریرہ ~h سے روایت ہے۔
-N: These are the two rakahs before the obligatory dawn prayer.
+N: These are the two rakahs before the obligatory Fajr prayer.
 #1202
 E: “When one of you is praying and breaks his wudu, let him hold his nose and then leave.” From Aishah ~e.
 U: “جب تم میں سے کوئی نماز پڑھ رہا ہو اور اس کا وضو ٹوٹ جائے تو اپنی ناک پکڑ لے پھر چلا جائے۔” عائشہ ~e سے روایت ہے۔
@@ -295,11 +295,11 @@ N: See the note at 1224. Abd al-Rahman al-Zuhri is taken here as Abd al-Rahman i
 E: “When they pray over a funeral and speak good (of the dead), the Lord says, ‘I let their witness stand in what they know, and I forgive him what they do not know.’” From al-Rubayyi bint Muawwidh ~e.
 U: “جب وہ کسی جنازے پر نماز پڑھیں اور (میت کی) اچھی تعریف کریں تو رب فرماتا ہے: میں نے ان کی گواہی نافذ کی اس میں جو وہ جانتے ہیں، اور میں اسے وہ بخشتا ہوں جو وہ نہیں جانتے۔” ربیع بنت معوذ ~e سے روایت ہے۔
 #1227
-E: “When you have prayed the dawn prayer, hold back from prayer until the sun rises, for it rises between the two horns of Shaytan. When it has risen, pray, for the prayer is attended and accepted, until it stands over your head like a spear; then hold back, for that is the hour in which Hell is heated up and its gates are opened, until the sun rises over your right eyebrow. When it has passed from your right eyebrow, pray, for the prayer is attended and accepted, until you pray Asr. Then leave the prayer until the sun sets.” From Safwan ibn al-Muattal ~h.
+E: “When you have prayed the Fajr prayer, hold back from prayer until the sun rises, for it rises between the two horns of Shaytan. When it has risen, pray, for the prayer is attended and accepted, until it stands over your head like a spear; then hold back, for that is the hour in which Hell is heated up and its gates are opened, until the sun rises over your right eyebrow. When it has passed from your right eyebrow, pray, for the prayer is attended and accepted, until you pray Asr. Then leave the prayer until the sun sets.” From Safwan ibn al-Muattal ~h.
 U: “جب تم صبح کی نماز پڑھ لو تو نماز سے رک جاؤ یہاں تک کہ سورج نکل آئے، کیونکہ وہ شیطان کے دو سینگوں کے درمیان نکلتا ہے۔ پھر جب وہ نکل آئے تو نماز پڑھو، کیونکہ نماز میں (فرشتے) حاضر ہوتے ہیں اور وہ قبول ہوتی ہے، یہاں تک کہ وہ نیزے کی طرح تمہارے سر پر سیدھا ہو جائے؛ پھر رک جاؤ، کیونکہ یہ وہ گھڑی ہے جس میں جہنم بھڑکائی جاتی ہے اور اس کے دروازے کھولے جاتے ہیں، یہاں تک کہ سورج تمہاری دائیں بھوں پر بلند ہو جائے۔ پھر جب وہ تمہاری دائیں بھوں سے ہٹ جائے تو نماز پڑھو، کیونکہ نماز میں (فرشتے) حاضر ہوتے ہیں اور وہ قبول ہوتی ہے، یہاں تک کہ تم عصر پڑھ لو۔ پھر نماز چھوڑ دو یہاں تک کہ سورج ڈوب جائے۔” صفوان بن معطل ~h سے روایت ہے۔
 N: “Attended” means that the angels are present at it. The right eyebrow is a sign of noon for one who faces south, as in al-Madinah.
 #1228
-E: “When you have prayed the dawn prayer, say before you speak to any of the people, ‘O Allah, protect me from the Fire,’ seven times; for if you die on that day of yours, Allah writes for you protection from the Fire. And when you have prayed Maghrib, say before you speak to any of the people, ‘O Allah, protect me from the Fire,’ seven times; for if you die in that night of yours, Allah writes for you protection from the Fire.” From al-Harith al-Taimi.
+E: “When you have prayed the Fajr prayer, say before you speak to any of the people, ‘O Allah, protect me from the Fire,’ seven times; for if you die on that day of yours, Allah writes for you protection from the Fire. And when you have prayed Maghrib, say before you speak to any of the people, ‘O Allah, protect me from the Fire,’ seven times; for if you die in that night of yours, Allah writes for you protection from the Fire.” From al-Harith al-Taimi.
 U: “جب تم صبح کی نماز پڑھ لو تو لوگوں میں سے کسی سے بات کرنے سے پہلے سات بار کہو: اے اللہ! مجھے آگ سے پناہ دے؛ کیونکہ اگر تم اپنے اس دن میں مر گئے تو اللہ تمہارے لیے آگ سے پناہ لکھ دے گا۔ اور جب تم مغرب پڑھ لو تو لوگوں میں سے کسی سے بات کرنے سے پہلے سات بار کہو: اے اللہ! مجھے آگ سے پناہ دے؛ کیونکہ اگر تم اپنی اس رات میں مر گئے تو اللہ تمہارے لیے آگ سے پناہ لکھ دے گا۔” حارث تیمی سے روایت ہے۔
 N: Other books have the narrator's name as al-Harith ibn Muslim al-Tamimi or Muslim ibn al-Harith; they differ on which of the two was the Companion.
 #1229
@@ -320,10 +320,10 @@ U: “جب تم دونوں اپنے ٹھکانوں پر نماز پڑھ لو، �
 E: “When you have prayed the Friday prayer, pray four (rakahs) after it.” From Abu Hurairah ~h.
 U: “جب تم جمعہ کی نماز پڑھ لو تو اس کے بعد چار (رکعتیں) پڑھو۔” ابوہریرہ ~h سے روایت ہے۔
 #1234
-E: “When you have prayed the dawn prayer, hasten to supplication and go early to seek your needs. O Allah, bless my ummah in its early mornings.” From Ali ~h.
+E: “When you have prayed the Fajr prayer, hasten to supplication and go early to seek your needs. O Allah, bless my ummah in its early mornings.” From Ali ~h.
 U: “جب تم صبح کی نماز پڑھ لو تو دعا کی طرف لپکو اور حاجتیں طلب کرنے میں سویرے نکلو۔ اے اللہ! میری امت کے لیے اس کے صبح کے وقتوں میں برکت دے۔” علی ~h سے روایت ہے۔
 #1235
-E: “When you have prayed the dawn prayer, do not sleep instead of seeking your provision.” From Ibn Abbas ~t.
+E: “When you have prayed the Fajr prayer, do not sleep instead of seeking your provision.” From Ibn Abbas ~t.
 U: “جب تم فجر کی نماز پڑھ لو تو اپنے رزق کی طلب چھوڑ کر نہ سو جاؤ۔” ابن عباس ~t سے روایت ہے۔
 #1236
 E: “When you pray behind your imams, do your purification well; for the reciter’s recitation only becomes locked to him through the bad purification of the one who prays behind him.” From Hudhaifah ~h.
@@ -394,7 +394,7 @@ U: “جب فجر طلوع ہو جائے تو رات کی ساری نماز او
 #1256
 E: “When the dawn has broken, there is no prayer except the two rakahs of the dawn.” From Abu Hurairah ~h.
 U: “جب فجر طلوع ہو جائے تو فجر کی دو رکعتوں کے سوا کوئی نماز نہیں۔” ابوہریرہ ~h سے روایت ہے۔
-N: It is about voluntary prayer before the obligatory dawn prayer.
+N: It is about voluntary prayer before the obligatory Fajr prayer.
 #1257
 E: “When the Pleiades have risen, the crops are safe from blight.” From Abu Hurairah ~h.
 U: “جب ثریا طلوع ہو جائے تو کھیتی آفت سے محفوظ ہو جاتی ہے۔” ابوہریرہ ~h سے روایت ہے۔

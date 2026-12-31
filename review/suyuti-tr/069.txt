@@ -24,7 +24,7 @@ U: آپ ﷺ نماز پڑھنے والوں میں ہوتے تو ان سب سے �
 E: He ﷺ did not turn to look behind him when he walked. Sometimes his upper garment caught on a tree, and he did not turn round until they lifted it onto him. From Jabir ~h.
 U: آپ ﷺ جب چلتے تو اپنے پیچھے مڑ کر نہ دیکھتے۔ کبھی آپ کی چادر درخت میں اٹک جاتی تو آپ نہ مڑتے یہاں تک کہ لوگ اسے اٹھا کر آپ پر ڈال دیتے۔ جابر ~h سے روایت ہے۔
 #9330
-E: Neither food nor anything else kept him ﷺ from the sunset prayer. From Jabir ~h.
+E: Neither food nor anything else kept him ﷺ from the Maghrib prayer. From Jabir ~h.
 U: آپ ﷺ کو مغرب کی نماز سے نہ کھانا غافل کرتا اور نہ کوئی اور چیز۔ جابر ~h سے روایت ہے۔
 #9331
 E: He ﷺ did not refuse anything that he was asked for. From Abu Usaid al-Saidi ~h.
@@ -256,7 +256,7 @@ U: آپ ﷺ اپنی انگوٹھی کا نگینہ اپنی ہتھیلی کی �
 E: He ﷺ used to keep his right hand for his eating, his drinking, his wudu, his clothes, his taking and his giving, and his left hand for everything else. From Hafsah ~e.
 U: آپ ﷺ اپنا دایاں ہاتھ اپنے کھانے، پینے، وضو، کپڑوں، لینے اور دینے کے لیے رکھتے تھے، اور اپنا بایاں ہاتھ اس کے سوا (کاموں) کے لیے۔ حفصہ ~e سے روایت ہے۔
 #9401
-E: When he ﷺ went up the pulpit, he used to sit until the muadhdhin had finished; then he stood and gave the sermon, then sat without speaking, then stood and gave the sermon. From Ibn Umar ~t.
+E: When he ﷺ went up the pulpit, he used to sit until the muezzin had finished; then he stood and gave the sermon, then sat without speaking, then stood and gave the sermon. From Ibn Umar ~t.
 U: آپ ﷺ جب منبر پر چڑھتے تو بیٹھ جاتے یہاں تک کہ مؤذن فارغ ہو جاتا؛ پھر کھڑے ہو کر خطبہ دیتے، پھر بیٹھ جاتے اور بات نہ کرتے، پھر کھڑے ہو کر خطبہ دیتے۔ ابن عمر ~t سے روایت ہے۔
 #9402
 E: He ﷺ used to sit on his haunches with his arms around his legs. From Iyas ibn Thalabah ~h.
@@ -272,7 +272,7 @@ E: He ﷺ used to combine khirbiz and fresh dates. From Anas ~h.
 U: آپ ﷺ خربز (خربوزہ) اور تازہ کھجور کو اکٹھا (کھایا) کرتے تھے۔ انس ~h سے روایت ہے۔
 N: Khirbiz is a Persian word for a melon.
 #9406
-E: He ﷺ used to combine the noon and afternoon prayers, and the sunset and night prayers, on a journey. From Anas ~h.
+E: He ﷺ used to combine the Zuhr and Asr prayers, and the Maghrib and Isha prayers, on a journey. From Anas ~h.
 U: آپ ﷺ سفر میں ظہر اور عصر کو، اور مغرب اور عشاء کو جمع کرتے تھے۔ انس ~h سے روایت ہے۔
 #9407
 E: He ﷺ used to love beginning with the right as far as he could, in his purification, in putting on his sandals, in combing his hair and in all his affairs. From Aishah ~e.

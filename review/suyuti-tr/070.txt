@@ -11,11 +11,11 @@ U: آپ ﷺ چاشت کی نماز چھ رکعتیں پڑھتے تھے۔ انس 
 E: He ﷺ used to pray at night two rakahs by two, then leave off and use the siwak. From Ibn Abbas ~t.
 U: آپ ﷺ رات کو دو دو رکعتیں پڑھتے، پھر فارغ ہو کر مسواک کرتے تھے۔ ابن عباس ~t سے روایت ہے۔
 #9476
-E: He ﷺ used to pray after the afternoon prayer and forbid it (to others); and he used to join fasts and forbid joining them. From Aishah ~e.
+E: He ﷺ used to pray after the Asr prayer and forbid it (to others); and he used to join fasts and forbid joining them. From Aishah ~e.
 U: آپ ﷺ عصر کے بعد نماز پڑھتے اور اس سے (دوسروں کو) منع کرتے تھے؛ اور روزے ملا کر رکھتے اور ملانے سے منع کرتے تھے۔ عائشہ ~e سے روایت ہے۔
 N: To join fasts (wisal) is to fast on from one day to the next without breaking the fast at night.
 #9477
-E: He ﷺ used to pray between the sunset and the night prayer. From Ubaid ~h, his freed slave.
+E: He ﷺ used to pray between the Maghrib and the Isha prayer. From Ubaid ~h, his freed slave.
 U: آپ ﷺ مغرب اور عشاء کے درمیان نماز پڑھتے تھے۔ آپ کے آزاد کردہ غلام عبید ~h سے روایت ہے۔
 #9478
 E: He ﷺ used to pray on a palm mat and on a tanned fur skin. From al-Mughirah ~h.
@@ -35,13 +35,13 @@ E: He ﷺ used to pray on his mount in whatever direction it took him; and when 
 U: آپ ﷺ اپنی سواری پر نماز پڑھتے تھے، وہ جدھر بھی آپ کو لے کر رخ کرتی؛ پھر جب فرض نماز پڑھنا چاہتے تو اترتے اور قبلے کی طرف رخ کرتے۔ جابر ~h سے روایت ہے۔ آپ ﷺ اپنے جوتوں میں نماز پڑھتے تھے۔ انس ~h سے روایت ہے۔
 N: The second saying is a hadith of its own, printed inside the source line of the first.
 #9483
-E: He ﷺ used to pray four (rakahs) before the noon prayer when the sun had passed its highest point, without separating them with a salam, and say: “The gates of the sky are opened when the sun has passed its highest point.” From Abu Ayyub ~h.
+E: He ﷺ used to pray four (rakahs) before the Zuhr prayer when the sun had passed its highest point, without separating them with a salam, and say: “The gates of the sky are opened when the sun has passed its highest point.” From Abu Ayyub ~h.
 U: آپ ﷺ ظہر سے پہلے، جب سورج ڈھل جاتا، چار (رکعتیں) پڑھتے تھے، ان کے درمیان سلام سے فصل نہیں کرتے تھے، اور فرماتے: “جب سورج ڈھلتا ہے تو آسمان کے دروازے کھولے جاتے ہیں۔” ابو ایوب ~h سے روایت ہے۔
 #9484
-E: He ﷺ used to pray two rakahs before the noon prayer and two rakahs after it, two rakahs after the sunset prayer in his house, and two rakahs after the night prayer. And he did not pray after the Friday prayer until he had left; then he prayed two rakahs in his house. From Ibn Umar ~t.
+E: He ﷺ used to pray two rakahs before the Zuhr prayer and two rakahs after it, two rakahs after the Maghrib prayer in his house, and two rakahs after the Isha prayer. And he did not pray after the Friday prayer until he had left; then he prayed two rakahs in his house. From Ibn Umar ~t.
 U: آپ ﷺ ظہر سے پہلے دو رکعتیں اور اس کے بعد دو رکعتیں، مغرب کے بعد دو رکعتیں اپنے گھر میں، اور عشاء کے بعد دو رکعتیں پڑھتے تھے۔ اور جمعہ کے بعد نماز نہیں پڑھتے تھے یہاں تک کہ لوٹ جاتے، پھر اپنے گھر میں دو رکعتیں پڑھتے۔ ابن عمر ~t سے روایت ہے۔
 #9485
-E: He ﷺ used to pray two rakahs before the afternoon prayer. From Ali ~h.
+E: He ﷺ used to pray two rakahs before the Asr prayer. From Ali ~h.
 U: آپ ﷺ عصر سے پہلے دو رکعتیں پڑھتے تھے۔ علی ~h سے روایت ہے۔
 #9486
 E: He ﷺ used to pray thirteen rakahs in the night, among them the witr and the two rakahs of dawn. From Aishah ~e.
@@ -251,7 +251,7 @@ U: آپ ﷺ خطبے کے بیچ بیچ میں تکبیر کہتے تھے، دو
 E: He ﷺ used to say the takbir on the day of al-Fitr from the time he went out of his house until he came to the place of prayer. From Ibn Umar ~t.
 U: آپ ﷺ فطر کے دن اپنے گھر سے نکلنے کے وقت سے عیدگاہ پہنچنے تک تکبیر کہتے تھے۔ ابن عمر ~t سے روایت ہے۔
 #9549
-E: He ﷺ used to say the takbir from the morning prayer of the day of Arafah until the afternoon prayer of the last of the days of al-Tashriq. From Jabir ~h.
+E: He ﷺ used to say the takbir from the morning prayer of the day of Arafah until the Asr prayer of the last of the days of al-Tashriq. From Jabir ~h.
 U: آپ ﷺ عرفہ کے دن صبح کی نماز سے ایام تشریق کے آخری دن کی عصر کی نماز تک تکبیر کہتے تھے۔ جابر ~h سے روایت ہے۔
 N: The days of al-Tashriq are the 11th, 12th and 13th of Dhu al-Hijjah.
 #9550
@@ -476,7 +476,7 @@ N: “Him” is not explained here; it is a person over whom the one spoken to h
 E: “That I give my ring in charity is more beloved to me than a thousand dirhams that I send as a gift to the Kabah.” From Aishah ~e.
 U: “میرا اپنی انگوٹھی صدقہ کرنا مجھے ان ہزار درہموں سے زیادہ پسند ہے جو میں کعبہ کو ہدیہ بھیجوں۔” عائشہ ~e سے روایت ہے۔
 #9616
-E: “That I remember Allah Most High with some people after the dawn prayer until the rising of the sun is more beloved to me than this world and what is in it; and that I remember Allah with some people after the afternoon prayer until the sun sets is more beloved to me than this world and what is in it.” From Anas ~h.
+E: “That I remember Allah Most High with some people after the Fajr prayer until the rising of the sun is more beloved to me than this world and what is in it; and that I remember Allah with some people after the Asr prayer until the sun sets is more beloved to me than this world and what is in it.” From Anas ~h.
 U: “میرا فجر کی نماز کے بعد سورج نکلنے تک کچھ لوگوں کے ساتھ اللہ تعالیٰ کا ذکر کرنا مجھے دنیا اور جو کچھ اس میں ہے اس سے زیادہ پسند ہے؛ اور میرا عصر کی نماز کے بعد سورج ڈوبنے تک کچھ لوگوں کے ساتھ اللہ کا ذکر کرنا مجھے دنیا اور جو کچھ اس میں ہے اس سے زیادہ پسند ہے۔” انس ~h سے روایت ہے۔
 #9617
 E: “That I see off one who strives in the way of Allah and support him on his saddle, in a morning or an evening, is more beloved to me than this world and what is in it.” From Muadh ibn Anas ~h.

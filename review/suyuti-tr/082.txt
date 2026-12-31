@@ -26,7 +26,7 @@ U: “جس نے عباس کو تکلیف دی اس نے مجھے تکلیف دی
 E: “Whoever hurts the Muslims on their roads, their curse on him has become due.” From Hudhaifah ibn Asid ~h.
 U: “جس نے مسلمانوں کو ان کے راستوں میں تکلیف دی، اس پر ان کی لعنت واجب ہو گئی۔” حذیفہ بن اسید ~h سے روایت ہے۔
 #11179
-E: “Whoever hurts the people of Madinah, Allah hurts him, and on him is the curse of Allah, the angels and all the people; neither exchange nor ransom will be accepted from him.” From Ibn Amr ~t.
+E: “Whoever hurts the people of al-Madinah, Allah hurts him, and on him is the curse of Allah, the angels and all the people; neither exchange nor ransom will be accepted from him.” From Ibn Amr ~t.
 U: “جس نے مدینہ والوں کو تکلیف دی اللہ اسے تکلیف دے گا، اور اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے؛ اس سے نہ کوئی بدلہ قبول کیا جائے گا اور نہ کوئی فدیہ۔” ابن عمرو ~t سے روایت ہے۔
 N: The two words sarf and adl (here “exchange” and “ransom”) are understood in different ways, also as voluntary and obligatory deeds.
 #11180
@@ -104,7 +104,7 @@ U: “جو اپنے مسلمان بھائی کے پاس اس کی عیادت ک�
 E: “Whoever comes to the Friday prayer, let him take a bath.” From Ibn Umar ~t.
 U: “جو جمعہ کے لیے آئے وہ غسل کرے۔” ابن عمر ~t سے روایت ہے۔
 #11202
-E: “Whoever comes to the Friday prayer while the imam is giving the sermon, it is a noon prayer (zuhr) for him.” From Ibn Amr ~t.
+E: “Whoever comes to the Friday prayer while the imam is giving the sermon, it is a Zuhr prayer for him.” From Ibn Amr ~t.
 U: “جو جمعہ کے لیے اس وقت آئے جب امام خطبہ دے رہا ہو، وہ اس کے لیے ظہر (کی نماز) ہو گی۔” ابن عمرو ~t سے روایت ہے۔
 N: See the grading; ask a scholar before drawing a rule from it. Compare 11308.
 #11203
@@ -375,10 +375,10 @@ U: “جس نے میری سنت کو زندہ کیا اس نے مجھ سے مح�
 E: “Whoever keeps alive (with worship) the night of al-Fitr and the night of al-Adha, his heart will not die on the day the hearts die.” From Ubadah ~h.
 U: “جس نے عید الفطر کی رات اور عید الاضحیٰ کی رات کو (عبادت سے) زندہ رکھا، اس کا دل اس دن نہیں مرے گا جس دن دل مر جائیں گے۔” عبادہ ~h سے روایت ہے۔
 #11281
-E: “Whoever frightens the people of Madinah, Allah will frighten him.” From Jabir ~h.
+E: “Whoever frightens the people of al-Madinah, Allah will frighten him.” From Jabir ~h.
 U: “جس نے مدینہ والوں کو ڈرایا اللہ اسے ڈرائے گا۔” جابر ~h سے روایت ہے۔
 #11282
-E: “Whoever frightens the people of Madinah has frightened what is between my two sides.” From Jabir ~h.
+E: “Whoever frightens the people of al-Madinah has frightened what is between my two sides.” From Jabir ~h.
 U: “جس نے مدینہ والوں کو ڈرایا اس نے اسے ڈرایا جو میرے دونوں پہلوؤں کے درمیان ہے۔” جابر ~h سے روایت ہے۔
 N: “What is between my two sides” is the heart.
 #11283
@@ -469,7 +469,7 @@ N: Do not judge a particular person by it.
 E: “Whoever catches one rakah of the Friday prayer, let him pray another one with it.” From Abu Hurairah ~h.
 U: “جس نے جمعہ کی ایک رکعت پا لی وہ اس کے ساتھ دوسری پڑھ لے۔” ابوہریرہ ~h سے روایت ہے۔
 #11309
-E: “Whoever catches one rakah of the dawn prayer before the sun rises has caught the dawn prayer, and whoever catches one rakah of the afternoon prayer before the sun sets has caught the afternoon prayer.” From Abu Hurairah ~h, from Aishah ~e and from Ibn Abbas ~t.
+E: “Whoever catches one rakah of the Fajr prayer before the sun rises has caught the Fajr prayer, and whoever catches one rakah of the Asr prayer before the sun sets has caught the Asr prayer.” From Abu Hurairah ~h, from Aishah ~e and from Ibn Abbas ~t.
 U: “جس نے سورج نکلنے سے پہلے صبح کی ایک رکعت پا لی اس نے صبح (کی نماز) پا لی، اور جس نے سورج ڈوبنے سے پہلے عصر کی ایک رکعت پا لی اس نے عصر (کی نماز) پا لی۔” ابوہریرہ ~h سے، عائشہ ~e سے اور ابن عباس ~t سے روایت ہے۔
 #11310
 E: “Whoever catches one rakah of the prayer with the imam has caught the prayer.” From Abu Hurairah ~h.

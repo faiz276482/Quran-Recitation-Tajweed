@@ -109,7 +109,7 @@ U: “صبح (کی نماز) کے بعد کوئی نماز نہیں یہاں ت�
 #13727
 E: “There is no prayer after dawn except two prostrations.” From Ibn Umar ~t.
 U: “فجر (طلوع ہونے) کے بعد کوئی نماز نہیں سوائے دو سجدوں کے۔” ابن عمر ~t سے روایت ہے۔
-N: “Two prostrations” means two rakahs: those before the obligatory dawn prayer.
+N: “Two prostrations” means two rakahs: those before the obligatory Fajr prayer.
 #13728
 E: “There is no prayer for the neighbour of the mosque except in the mosque.” From Jabir ~h and from Abu Hurairah ~h.
 U: “مسجد کے پڑوسی کی کوئی نماز نہیں مگر مسجد میں۔” جابر ~h سے اور ابوہریرہ ~h سے روایت ہے۔

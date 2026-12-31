@@ -1,5 +1,5 @@
 #9621
-E: “That I sit with people who remember Allah Most High from the morning prayer until the sun rises is dearer to me than that I free four of the children of Ismail, peace be upon him; and that I sit with people who remember Allah from the afternoon prayer until the sun sets is dearer to me than that I free four.” From Anas ~h.
+E: “That I sit with people who remember Allah Most High from the morning prayer until the sun rises is dearer to me than that I free four of the children of Ismail, peace be upon him; and that I sit with people who remember Allah from the Asr prayer until the sun sets is dearer to me than that I free four.” From Anas ~h.
 U: “یہ کہ میں ایسے لوگوں کے ساتھ بیٹھوں جو صبح کی نماز سے سورج نکلنے تک اللہ تعالیٰ کو یاد کرتے ہیں، مجھے اس سے زیادہ پسند ہے کہ میں اسماعیل علیہ السلام کی اولاد میں سے چار (غلام) آزاد کروں؛ اور یہ کہ میں ایسے لوگوں کے ساتھ بیٹھوں جو عصر کی نماز سے سورج ڈوبنے تک اللہ کو یاد کرتے ہیں، مجھے اس سے زیادہ پسند ہے کہ میں چار (غلام) آزاد کروں۔” انس ~h سے روایت ہے۔
 #9622
 E: “That I say, ‘Glory be to Allah, praise be to Allah, there is no god but Allah, and Allah is the Greatest,’ is dearer to me than (all) that the sun has risen on.” From Abu Hurairah ~h.
@@ -135,7 +135,7 @@ U: “تم ضرور نیکی کا حکم دو گے اور برائی سے روک
 E: “You will surely follow the ways of those before you, hand span by hand span or arm’s length by arm’s length, so that even if they went into the hole of a spiny-tailed lizard you would go into it.” They said, “The Jews and the Christians?” He said, “Then who?” From Abu Said ~h and from Abu Hurairah ~h.
 U: “تم ضرور اپنے سے پہلے لوگوں کے طریقوں کی پیروی کرو گے، بالشت بہ بالشت یا ہاتھ بہ ہاتھ، یہاں تک کہ اگر وہ گوہ کے بل میں چلے ہوں تو تم بھی اس میں چلو گے۔” لوگوں نے کہا: “یہود اور نصاریٰ؟” فرمایا: “تو اور کون؟” ابو سعید ~h سے اور ابوہریرہ ~h سے روایت ہے۔
 #9660
-E: “Al-Madinah will surely be left in the best state it ever was, with the birds and the beasts of prey eating it.” From Abu Hurairah ~h.
+E: “Al-al-Madinah will surely be left in the best state it ever was, with the birds and the beasts of prey eating it.” From Abu Hurairah ~h.
 U: “مدینہ ضرور اس بہترین حالت میں چھوڑ دیا جائے گا جس میں وہ (کبھی) تھا، پرندے اور درندے اسے کھائیں گے۔” ابوہریرہ ~h سے روایت ہے۔
 #9661
 E: “Let the grown girls, those kept in seclusion and the menstruating women go out and be present at the good and the supplication of the believers; and let the menstruating women keep away from the place of prayer.” From Umm Atiyyah ~e.

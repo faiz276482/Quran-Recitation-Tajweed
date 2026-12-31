@@ -63,7 +63,7 @@ E: “Whoever wants to sleep on his bed at night and sleeps on his right side, t
 U: “جو رات کو اپنے بستر پر سونا چاہے، پھر اپنی دائیں کروٹ پر سوئے، پھر سو مرتبہ قل ہو اللہ احد پڑھے، تو جب قیامت کا دن ہو گا رب اس سے کہے گا: ‘اے میرے بندے! اپنی دائیں طرف جنت میں داخل ہو جا۔’” انس ~h سے روایت ہے۔
 N: The surah is al-Ikhlas (112).
 #11340
-E: “Whoever intends evil to the people of Madinah, Allah will melt him as salt melts in water.” From Abu Hurairah ~h and from Sad ~h.
+E: “Whoever intends evil to the people of al-Madinah, Allah will melt him as salt melts in water.” From Abu Hurairah ~h and from Sad ~h.
 U: “جو مدینہ والوں کے ساتھ برائی کا ارادہ کرے، اللہ اسے ایسے پگھلا دے گا جیسے نمک پانی میں پگھل جاتا ہے۔” ابوہریرہ ~h سے اور سعد ~h سے روایت ہے۔
 #11341
 E: “Whoever ties up a horse in the way of Allah and then prepares its fodder with his own hand has a good deed for every grain.” From Tamim al-Dari ~h.
@@ -117,7 +117,7 @@ E: “Whoever cleans himself with three stones, with no dung among them, they ar
 U: “جس نے تین پتھروں سے پاکی حاصل کی جن میں گوبر نہ ہو، وہ اس کے لیے پاکی ہوں گے۔” خزیمہ بن ثابت ~h سے روایت ہے۔
 N: It is about cleaning after relieving oneself.
 #11356
-E: “Whoever is able to die in Madinah, let him die in it, for I will intercede for the one who dies in it.” From Ibn Umar ~t.
+E: “Whoever is able to die in al-Madinah, let him die in it, for I will intercede for the one who dies in it.” From Ibn Umar ~t.
 U: “جو مدینہ میں مر سکے وہ اسی میں مرے، کیونکہ میں اس کی سفارش کروں گا جو اس میں مرے گا۔” ابن عمر ~t سے روایت ہے۔
 N: It means living there until death comes; it is no leave to harm oneself.
 #11357
@@ -510,7 +510,7 @@ N: It does not take the place of wudu for each prayer; ask a scholar about its m
 E: “Whoever takes a bath on Friday, uses the siwak, puts on perfume if he has any, puts on of the best of his clothes, then goes out until he comes to the mosque, and does not step over the necks of the people, then bows (in prayer) as much as Allah wills that he bow, then is silent when the imam comes out and does not speak until he finishes his prayer, it is an expiation for what is between it and the next Friday.” From Abu Said ~h and Abu Hurairah ~h.
 U: “جس نے جمعہ کے دن غسل کیا، مسواک کی، خوشبو لگائی اگر اس کے پاس ہو، اپنے بہترین کپڑوں میں سے پہنا، پھر نکلا یہاں تک کہ مسجد پہنچا اور لوگوں کی گردنیں نہ پھلانگیں، پھر جتنا اللہ نے چاہا رکوع (نماز ادا) کیا، پھر جب امام نکلا تو خاموش رہا اور بات نہ کی یہاں تک کہ وہ اپنی نماز سے فارغ ہو گیا، یہ اس کے اور دوسرے جمعہ کے درمیان (کے گناہوں) کا کفارہ ہو گا۔” ابو سعید ~h اور ابوہریرہ ~h سے روایت ہے۔
 #11469
-E: “Whoever takes a bath on Friday, puts on of his wife’s perfume if she has any, puts on of his good clothes, then does not step over the necks of the people and does not speak idly during the sermon, it is an expiation for what is between them. And whoever speaks idly and steps over the necks of the people, it is a noon prayer (zuhr) for him.” From Ibn Amr ~t.
+E: “Whoever takes a bath on Friday, puts on of his wife’s perfume if she has any, puts on of his good clothes, then does not step over the necks of the people and does not speak idly during the sermon, it is an expiation for what is between them. And whoever speaks idly and steps over the necks of the people, it is a Zuhr prayer for him.” From Ibn Amr ~t.
 U: “جس نے جمعہ کے دن غسل کیا، اپنی بیوی کی خوشبو میں سے لگائی اگر اس کے پاس ہو، اپنے اچھے کپڑوں میں سے پہنا، پھر لوگوں کی گردنیں نہ پھلانگیں اور وعظ کے وقت فضول بات نہ کی، یہ ان دونوں کے درمیان (کے گناہوں) کا کفارہ ہو گا۔ اور جس نے فضول بات کی اور لوگوں کی گردنیں پھلانگیں، وہ اس کے لیے ظہر (کی نماز) ہو گی۔” ابن عمرو ~t سے روایت ہے۔
 N: “Between them” is between the two Fridays; the print is short here.
 #11470

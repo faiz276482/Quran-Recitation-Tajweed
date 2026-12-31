@@ -120,7 +120,7 @@ N: The second saying is a hadith of its own, printed inside the source line of t
 E: When he ﷺ halted at a place on a journey or entered his house, he did not sit until he had prayed two rakahs. From Fadalah ibn Ubaid ~h.
 U: آپ ﷺ جب سفر میں کسی جگہ اترتے یا اپنے گھر میں داخل ہوتے تو نہ بیٹھتے یہاں تک کہ دو رکعتیں پڑھ لیتے۔ فضالہ بن عبید ~h سے روایت ہے۔
 #9209
-E: When he ﷺ halted at a place, he did not leave it until he had prayed the noon prayer. From Anas ~h.
+E: When he ﷺ halted at a place, he did not leave it until he had prayed the Zuhr prayer. From Anas ~h.
 U: آپ ﷺ جب کسی جگہ اترتے تو وہاں سے کوچ نہ کرتے یہاں تک کہ ظہر پڑھ لیتے۔ انس ~h سے روایت ہے۔
 #9210
 E: When he ﷺ halted at a place, he did not leave it until he had prayed two rakahs in it. From Anas ~h.
@@ -345,7 +345,7 @@ U: آپ ﷺ کا کھجور کی لکڑی کا ایک برتن آپ کی چار�
 E: He ﷺ had a bowl called al-Gharra, which four men carried. From Abdullah ibn Busr ~h.
 U: آپ ﷺ کا ایک بڑا پیالہ تھا جسے غراء کہا جاتا تھا، اسے چار آدمی اٹھاتے تھے۔ عبداللہ بن بسر ~h سے روایت ہے۔
 #9278
-E: He ﷺ had two muadhdhins, Bilal ~h and Ibn Umm Maktum ~h, the blind. From Ibn Umar ~t.
+E: He ﷺ had two muezzins, Bilal ~h and Ibn Umm Maktum ~h, the blind. From Ibn Umar ~t.
 U: آپ ﷺ کے دو مؤذن تھے، بلال ~h اور ابن ام مکتوم ~h، جو نابینا تھے۔ ابن عمر ~t سے روایت ہے۔
 #9279
 E: He ﷺ had a kohl vessel from which he applied kohl every night, three times in this (eye) and three times in this. From Ibn Abbas ~t.
@@ -424,7 +424,7 @@ N: The second saying is a hadith of its own, printed inside the source line of t
 E: He ﷺ did not store up anything for tomorrow. From Anas ~h.
 U: آپ ﷺ کل کے لیے کوئی چیز ذخیرہ نہیں کرتے تھے۔ انس ~h سے روایت ہے۔
 #9302
-E: He ﷺ did not leave out four (rakahs) before the noon prayer and two rakahs before the morning prayer. From Aishah ~e.
+E: He ﷺ did not leave out four (rakahs) before the Zuhr prayer and two rakahs before the morning prayer. From Aishah ~e.
 U: آپ ﷺ ظہر سے پہلے چار (رکعتیں) اور صبح کی نماز سے پہلے دو رکعتیں نہیں چھوڑتے تھے۔ عائشہ ~e سے روایت ہے۔
 #9303
 E: He ﷺ did not leave out the two rakahs of dawn, neither on a journey nor at home, neither in health nor in sickness. From Aishah ~e.
@@ -460,11 +460,11 @@ N: The second saying is a hadith of its own, printed inside the source line of t
 E: He ﷺ did not shake hands with women in the pledge. From Ibn Amr ~t.
 U: آپ ﷺ بیعت میں عورتوں سے مصافحہ نہیں کرتے تھے۔ ابن عمرو ~t سے روایت ہے۔
 #9313
-E: He ﷺ did not pray the two rakahs after the Friday prayer nor the two rakahs after the sunset prayer except among his family. From Ibn Umar ~t.
+E: He ﷺ did not pray the two rakahs after the Friday prayer nor the two rakahs after the Maghrib prayer except among his family. From Ibn Umar ~t.
 U: آپ ﷺ جمعہ کے بعد کی دو رکعتیں اور مغرب کے بعد کی دو رکعتیں اپنے گھر والوں ہی میں پڑھتے تھے۔ ابن عمر ~t سے روایت ہے۔
 N: That is, at home.
 #9314
-E: He ﷺ did not pray the sunset prayer until he had broken the fast, even if with a drink of water. From Anas ~h.
+E: He ﷺ did not pray the Maghrib prayer until he had broken the fast, even if with a drink of water. From Anas ~h.
 U: آپ ﷺ مغرب کی نماز نہیں پڑھتے تھے یہاں تک کہ افطار کر لیتے، خواہ پانی کے ایک گھونٹ پر۔ انس ~h سے روایت ہے۔
 #9315
 E: He ﷺ did not pray anything before the Eid (prayer); when he came back to his house, he prayed two rakahs. From Abu Said ~h.

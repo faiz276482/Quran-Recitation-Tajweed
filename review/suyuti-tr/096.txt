@@ -314,9 +314,9 @@ U: “موت کی تمنا نہ کرو۔” خباب ~h سے روایت ہے۔
 E: “Do not wish to meet the enemy; and when you meet them, be patient.” From Abu Hurairah ~h.
 U: “دشمن سے مڈبھیڑ کی تمنا نہ کرو؛ اور جب ان سے تمہارا سامنا ہو تو صبر کرو۔” ابوہریرہ ~h سے روایت ہے۔
 #13338
-E: “Do not make the tathwib in any of the prayers except in the dawn prayer.” From Bilal ~h.
+E: “Do not make the tathwib in any of the prayers except in the Fajr prayer.” From Bilal ~h.
 U: “کسی نماز میں تثویب ہرگز نہ کرو سوائے فجر کی نماز کے۔” بلال ~h سے روایت ہے۔
-N: Tathwib means calling again. In the call to the dawn prayer it is the words “Prayer is better than sleep”.
+N: Tathwib means calling again. In the call to the Fajr prayer it is the words “Prayer is better than sleep”.
 #13339
 E: “Do not dispute about the Quran, for disputing about it is disbelief.” From Ibn Umar ~t.
 U: “قرآن کے بارے میں جھگڑا نہ کرو، کیونکہ اس کے بارے میں جھگڑا کفر ہے۔” ابن عمر ~t سے روایت ہے۔
@@ -511,5 +511,5 @@ U: “رات کی نماز ہرگز نہ چھوڑو، اگرچہ ایک بکری
 E: “Do not invite anyone to food until he gives the greeting of peace.” From Jabir ~h.
 U: “کسی کو کھانے کی طرف نہ بلاؤ یہاں تک کہ وہ سلام کرے۔” جابر ~h سے روایت ہے۔
 #13395
-E: “Do not give up the two rakahs that are before the dawn prayer, for in them are the things to be longed for.” From Ibn Umar ~t.
+E: “Do not give up the two rakahs that are before the Fajr prayer, for in them are the things to be longed for.” From Ibn Umar ~t.
 U: “فجر کی نماز سے پہلے کی دو رکعتیں نہ چھوڑو، کیونکہ ان میں رغبت کی چیزیں ہیں۔” ابن عمر ~t سے روایت ہے۔

@@ -158,10 +158,10 @@ E: “Hasten to go out to Makkah, for one of you does not know what illness or n
 U: “مکہ کی طرف نکلنے میں جلدی کرو، کیونکہ تم میں سے کوئی نہیں جانتا کہ اسے کون سی بیماری یا حاجت پیش آ جائے۔” ابن عباس ~t سے روایت ہے۔
 N: Going out for hajj seems to be meant.
 #7651
-E: “Hasten the two units after the sunset prayer, for they are raised up with the obligatory prayer.” From Hudhaifah ~h.
+E: “Hasten the two units after the Maghrib prayer, for they are raised up with the obligatory prayer.” From Hudhaifah ~h.
 U: “مغرب کے بعد کی دو رکعتوں میں جلدی کرو، کیونکہ وہ فرض کے ساتھ اٹھائی جاتی ہیں۔” حذیفہ ~h سے روایت ہے۔
 #7652
-E: “Hasten the prayer of the daytime on a cloudy day, and delay the sunset prayer.” From Abd al-Aziz ibn Rufai, without naming a Companion (mursal).
+E: “Hasten the prayer of the daytime on a cloudy day, and delay the Maghrib prayer.” From Abd al-Aziz ibn Rufai, without naming a Companion (mursal).
 U: “بادل والے دن میں دن کی نماز میں جلدی کرو، اور مغرب میں دیر کرو۔” عبدالعزیز بن رفیع سے مرسل روایت ہے۔
 N: See the grading; ask a scholar about the times of prayer before acting on it.
 #7653

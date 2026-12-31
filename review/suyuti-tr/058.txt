@@ -347,7 +347,7 @@ E: “Take this blessed tree, the oil of the olive, and treat yourselves with it
 U: “اس برکت والے درخت، زیتون کے تیل، کو لازم پکڑو اور اس سے علاج کرو، کیونکہ وہ بواسیر سے صحت دینے والا ہے۔” عقبہ بن عامر ~h سے روایت ہے۔
 N: This is not medical advice. See the grading.
 #7854
-E: “Hold to this prayer in your houses,” meaning the sunnah of the sunset prayer. From Kab ibn Ujrah ~h.
+E: “Hold to this prayer in your houses,” meaning the sunnah of the Maghrib prayer. From Kab ibn Ujrah ~h.
 U: “اس نماز کو اپنے گھروں میں لازم پکڑو”، یعنی مغرب کی سنت۔ کعب بن عجرہ ~h سے روایت ہے۔
 #7855
 E: “Hold to ‘There is no god but Allah’ and asking forgiveness, and do much of them; for Iblis said, ‘I destroyed people by sins, and they destroyed me by “There is no god but Allah” and asking forgiveness. When I saw that, I destroyed them by whims, while they think that they are rightly guided.’” From Abu Bakr ~h.
