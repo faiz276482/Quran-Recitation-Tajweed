@@ -51,6 +51,7 @@ reads only that folder, so one build's files always go together and phones drop 
   ur-words.txt    "word<TAB>count" for every Urdu word seen at least twice in the hadith Urdu (human and reviewed AI): the
                   vocabulary for turning Roman Urdu typed by the user into Urdu script (scripts/roman_urdu.py, and the
                   same rules in the app)
+  sahih.json      numbers graded ṣaḥīḥ (abudawud, tirmidhi: write_sahih); for the collections (QUOTED) those graded ṣaḥīḥ or ḥasan
   index.json      what was built (model, sizes)
 The app compares a query with every row (dot product) and keeps the best score of the languages it has.
 """
@@ -474,6 +475,8 @@ def write_sahih(api, ids, out):
             if "Al-Albani" in g and _sah(g["Al-Albani"]) and ("Zubair Ali Zai" not in g or _sah(g["Zubair Ali Zai"], True)) and (k not in sn or _sah(sn[k][0])):
                 keep.append(n)
         res[b] = keep
+    # the collections: what al-Albānī graded ṣaḥīḥ or ḥasan as a whole; the search ranks their other hadith a little lower (QUO_PEN in the worker)
+    for b in sorted(QUOTED): res[b] = [num(h[0]) for h in rd(os.path.join(DATA, "hadith-lib", b + ".json"))["h"] if h[3] and h[3][0][0].startswith(("Sahih", "Hasan")) and not h[3][0][2]]
     json.dump(res, open(os.path.join(out, "sahih.json"), "w"), separators=(",", ":"))
     print("sahih.json:", {b: len(v) for b, v in res.items()})
 

@@ -23,7 +23,7 @@ books (only his number, short grade and link are kept); printed verse numbers ar
 Every entry was read again against the Arabic by AI; what was changed, and the points for a scholar, are in `second-pass.md`, which also names the scripts (`show.py`, `fix.py`, `check.py`).
 The rule on literal Urdu came while batch 006 was being read, so the Urdu of 1-259 was read without it: one more look at those would do no harm.
 
-## 3. Smart search (done 2026-12-31, index `20261231c`, together with al-Jāmiʿ aṣ-Ṣaghīr)
+## 3. Smart search (done 2026-12-31, index `20261231d`, together with al-Jāmiʿ aṣ-Ṣaghīr)
 
 Numbers and the ranking rule for collections: `review/smart-hadith-search.md`. **A changed text of any of the three library books needs a new index** (`--add adab,mundhiri,suyuti`, new folder).
 

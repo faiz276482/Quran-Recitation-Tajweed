@@ -186,14 +186,15 @@ function setIndex(m) {
   const sh = m.sahih || {}, ss = { abudawud: new Set(sh.abudawud || []), tirmidhi: new Set(sh.tirmidhi || []) };
   TIER = new Uint8Array(N).fill(9); for (let i = 0; i < N; i++) { const [b, n] = who[i];
     TIER[i] = b === "bukhari" ? 0 : b === "muslim" ? 1 : b === "abudawud" && ss.abudawud.has(n) ? 2 : b === "tirmidhi" && ss.tirmidhi.has(n) ? 3 : b === "mundhiri" || b === "suyuti" ? 10 : 9; }
+  LOW = new Set(); for (const b of ["mundhiri", "suyuti"]) if (sh[b]) { const ok = new Set(sh[b]); for (let i = 0; i < N; i++) if (who[i][0] === b && !ok.has(who[i][1])) LOW.add(i); }
   SAME = new Map(); if (m.same) { const p = new Int32Array(m.same); for (let x = 0; x < p.length; x += 2) for (const [a, b] of [[p[x], p[x + 1]], [p[x + 1], p[x]]]) { if (!SAME.has(a)) SAME.set(a, new Set()); SAME.get(a).add(b); } }
   AT = m.artxt ? m.artxt.split("\n") : null;   // Qurʾān index only: each āyah's Arabic skeleton (ar.txt), for exact / word-for-word matches
-  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT };
+  KWM = null; IXS[m.name || "h"] = { IX, KW, KWL, KWM, CHP, CHK, TIER, LOW, SAME, AT };
 }
 /* the worker keeps several indexes side by side (“h” = hadith, “q” = Qurʾān, same model and file format); each message names
    the one it is for and useIx switches the working globals to it */
 const IXS = {};
-function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, SAME, AT } = x); }
+function useIx(n) { const x = IXS[n || "h"]; if (!x) throw new Error("index not loaded"); ({ IX, KW, KWL, KWM, CHP, CHK, TIER, LOW, SAME, AT } = x); }
 let AT = null;
 /* typed Arabic vs the Uthmani text: marks and every alif form dropped, ى ئ → ي, ؤ → و, ة → ه, lone hamza dropped; an Urdu
    keyboard's ی ک ہ ۃ count as ي ك ه
@@ -204,9 +205,10 @@ function arSkel(t) {
     .replace(/[^\u0621-\u064A\s]+/g, " ").split(/\s+/).filter(Boolean).join(" ");
 }
 let CHP = new Map(), CHK = new Map(); // chain-only entry → its hadith; hadith → its chain-only entries
-/* a collection that only quotes other books (TIER 10) stands a little lower when its hadith is in no book with its own chain: its short
-   texts, many of them weak, would else come before the hadith that is meant (measured: review/smart-hadith-search.md) */
+/* LOW = hadith of the two collections that al-Albānī did not grade ṣaḥīḥ or ḥasan as a whole (sahih.json lists those he did): they rank a
+   little lower, or their short texts come before the hadith that is meant (owner, 2026-12-31; measured: review/smart-hadith-search.md) */
 const QUO_PEN = 0.03;
+let LOW = new Set();
 let TIER = null; let SAME = new Map(); // hadith position → Set of positions that are the same hadith (same.bin pairs)
 function search(v, k, only, q, strict, books, kww = 0.1) {
   const D = 384, { L, who, N, pen } = IX, best = new Float32Array(N).fill(-2);
@@ -218,7 +220,7 @@ function search(v, k, only, q, strict, books, kww = 0.1) {
   const kw = KW && q ? kwScore(q, N) : null; // + 0.1 × share of the query's words found in the hadith (idf-weighted)
   const quo = i => TIER && TIER[i] === 10; // a collection that only quotes other books
   const mean = new Float32Array(N); // the meaning part alone (for the 🎯 score's meaning side)
-  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i] - (quo(i) ? QUO_PEN : 0); }
+  for (let i = 0; i < N; i++) if (best[i] > -2) { mean[i] = best[i] - pen[i]; best[i] += (kw ? kww * kw[i] : 0) - pen[i] - (LOW.has(i) ? QUO_PEN : 0); }
   /* a chain-only entry has no matn of its own: it is never ranked by itself (it could only match through narrator names) and is
      listed under its hadith as “another chain” */
   const idx = []; for (let i = 0; i < N; i++) if (best[i] > -2 && !CHP.has(i) && (!only || only.has(who[i][0]))) idx.push(i);

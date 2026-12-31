@@ -1555,7 +1555,7 @@ async function srMore(S,k){const R=$(S.p+"R");if(!R||!S.res)return;let fail=0;co
    then kept on the phone) runs in a worker (js-hsearch) and ranks hadith NUMBERS against the index /data/hadith-emb/<HSS_V>/
    (scripts/make_hadith_emb.py: built from the text the app shows, with its corrections; AI translations are never indexed).
    It writes no text: every result opens as the normal hadith card, with its gradings and notes. Set HSS_V after each rebuild. */
-const HSS_V="20261231c",HSS_IXMB=83,HSS_MODMB=165,HSS_KWMMB=9;
+const HSS_V="20261231d",HSS_IXMB=83,HSS_MODMB=165,HSS_KWMMB=9;
 const HSS={w:null,idx:null,q:0,cb:{},res:null,shown:0,text:"",only:"",busy:false,tok:0,ru:null,ruOff:false,ruT:0,strict:store.get("hss-strict")===true,books:store.get("hss-books")===true,kwm:null,histOpen:false,
   p:"hss",hist:"hss-hist",dir:`/data/hadith-emb/${HSS_V}/`,mb:HSS_IXMB,ixT:"smart search index",ixSay:"Loading the search index…",
   files:["ids.json","ar.bin","en.bin","ur.bin","len.bin","kw.txt","kw.bin","links.json","same.bin","chain.bin","sahih.json","sah.json","sah_ar.bin","sah_en.bin","sah_ur.bin","sah_len.bin"],pack:F=>({sah:{ids:{s:(HSS.sahj=F.sah_json).map((x,i)=>i)},n:F.sah_json.length,len:F.sah_len_bin,bins:{ar:F.sah_ar_bin,en:F.sah_en_bin,ur:F.sah_ur_bin}},chain:F.chain_bin,sahih:F.sahih_json,bins:{ar:F.ar_bin,en:F.en_bin,ur:F.ur_bin}}),

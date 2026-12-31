@@ -12,6 +12,8 @@ E=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","static","da
 IDS=json.load(open(os.path.join(E,V[0],"ids.json")));N=sum(map(len,IDS.values()))
 LIB=lambda b:[x[0] for x in json.load(open(os.path.join(E,"..","hadith-lib",b+".json"),encoding="utf-8"))["h"]]
 ok(len(V)==1 and list(IDS)[-3:]==["adab","mundhiri","suyuti"] and all(IDS[b]==LIB(b) for b in list(IDS)[-3:]) and all(os.path.getsize(os.path.join(E,V[0],l+".bin"))==N*384 for l in ("ar","en","ur")),"search index: this book, at-Targhīb and al-Jāmiʿ aṣ-Ṣaghīr stand last, every hadith in it")
+GOOD=json.load(open(os.path.join(E,V[0],"sahih.json")))
+ok(all(set(GOOD[b])=={x[0] for x in json.load(open(os.path.join(E,"..","hadith-lib",b+".json"),encoding="utf-8"))["h"] if x[3] and x[3][0][0].startswith(("Sahih","Hasan")) and not x[3][0][2]} for b in("mundhiri","suyuti")),"search index: the grades that rank the two collections are those on the cards")
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=EXE);g=b.new_page(viewport={"width":390,"height":844});errs=[];net=[]
     g.on("pageerror",lambda e:errs.append(str(e)));g.on("request",lambda r:net.append(r.url))
