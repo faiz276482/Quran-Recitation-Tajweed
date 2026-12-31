@@ -25,7 +25,7 @@ E: “Allah Most High named them ‘the righteous’ (al-abrar) only because the
 U: “اللہ تعالیٰ نے ان کا نام ابرار صرف اس لیے رکھا کہ انہوں نے باپوں، ماؤں اور بیٹوں کے ساتھ نیکی کی۔ جس طرح تمہارے والدین کا تم پر حق ہے اسی طرح تمہاری اولاد کا بھی ہے۔” ابن عمر ~t سے روایت ہے۔
 N: The word for “righteous” (abrar) and the word for “were good” (barru) are from one root.
 #4408
-E: “The House was named ‘the Freed’ (al-Atiq) only because Allah freed it from the tyrants, and no tyrant ever overcame it.” From Ibn az-Zubayr ~t.
+E: “The House was named ‘the Freed’ (al-Atiq) only because Allah freed it from the tyrants, and no tyrant ever overcame it.” From Ibn al-Zubayr ~t.
 U: “بیت (اللہ) کا نام عتیق (آزاد) صرف اس لیے رکھا گیا کہ اللہ نے اسے سرکشوں سے آزاد رکھا، پس کوئی سرکش کبھی اس پر غالب نہ آیا۔” ابن زبیر ~t سے روایت ہے۔
 N: The name is in al-Hajj 22:29.
 #4409
@@ -185,7 +185,7 @@ N: The Arabic stops here without saying what happens to the last one; the blame 
 E: “There will be in this ummah people who go beyond the limit in purification and in supplication.” From Abdullah ibn Mughaffal ~h.
 U: “عنقریب اس امت میں ایسے لوگ ہوں گے جو پاکی اور دعا میں حد سے بڑھیں گے۔” عبداللہ بن مغفل ~h سے روایت ہے۔
 #4455
-E: “After me, men will take charge of your affairs who will present to you as right what you reject, and reject from you what you know as right. There is no obedience to one who disobeys Allah; so do not go astray by your Lord.” From Ubadah ibn as-Samit ~h.
+E: “After me, men will take charge of your affairs who will present to you as right what you reject, and reject from you what you know as right. There is no obedience to one who disobeys Allah; so do not go astray by your Lord.” From Ubadah ibn al-Samit ~h.
 U: “میرے بعد تمہارے معاملوں کے ذمہ دار ایسے آدمی بنیں گے جو تمہیں وہ باتیں بھلی بتائیں گے جنہیں تم برا سمجھتے ہو، اور تم پر ان باتوں کا انکار کریں گے جنہیں تم بھلا جانتے ہو۔ پس جو اللہ کی نافرمانی کرے اس کی کوئی اطاعت نہیں؛ تو اپنے رب کے بارے میں گمراہ نہ ہو جانا۔” عبادہ بن صامت ~h سے روایت ہے۔
 N: The last words are short, and their sense is not certain.
 #4456
@@ -317,7 +317,7 @@ E: “The land of the non-Arabs will be opened to you, and you will find in it h
 U: “عنقریب تمہارے لیے عجم کی زمین فتح کی جائے گی، اور تم اس میں ایسے گھر پاؤ گے جنہیں حمام کہا جاتا ہے۔ پس مرد ان میں تہبند کے بغیر ہرگز داخل نہ ہوں، اور عورتوں کو ان سے روکو سوائے اس کے جو بیمار ہو یا نفاس میں ہو۔” ابن عمرو ~t سے روایت ہے۔
 N: It is about public bath-houses. See the grading; ask a scholar about the rule.
 #4495
-E: “After me there will be rulers over you whom things will keep from the prayer in its time, until its time goes. So pray the prayer in its time.” A man said, “If I reach it with them, do I pray with them?” He said, “Yes, if you wish.” From Ubadah ibn as-Samit ~h.
+E: “After me there will be rulers over you whom things will keep from the prayer in its time, until its time goes. So pray the prayer in its time.” A man said, “If I reach it with them, do I pray with them?” He said, “Yes, if you wish.” From Ubadah ibn al-Samit ~h.
 U: “میرے بعد تم پر ایسے حاکم ہوں گے جنہیں کچھ چیزیں نماز کو اس کے وقت پر (پڑھنے) سے مشغول رکھیں گی یہاں تک کہ اس کا وقت چلا جائے گا۔ پس نماز اس کے وقت پر پڑھو۔” ایک آدمی نے کہا: “اگر میں اسے ان کے ساتھ پاؤں تو کیا ان کے ساتھ پڑھوں؟” فرمایا: “ہاں، اگر تم چاہو۔” عبادہ بن صامت ~h سے روایت ہے۔
 #4496
 E: “There will be trials; then there will be a trial in which the one lying down is better than the one sitting, the one sitting in it is better than the one standing, the one standing in it is better than the one walking, and the one walking in it is better than the one running to it. When it comes down or happens, whoever has camels, let him go to his camels; whoever has sheep, let him go to his sheep; whoever has land, let him go to his land; and whoever has none of that, let him take his sword and strike its edge with a stone, then let him save himself if he is able to escape. O Allah, have I conveyed? O Allah, have I conveyed?” From Abu Bakrah ~h.
@@ -384,7 +384,7 @@ U: “وہ مجھے اس میں اختیار دیتے ہیں کہ یا تو وہ
 E: “I declare to Allah that I am free of having a close friend (khalil) from among you, for Allah has taken me as a close friend as He took Ibrahim, peace be upon him, as a close friend. If I were to take a close friend from my ummah, I would have taken Abu Bakr as a close friend. Those who were before you used to take the graves of their prophets and their righteous ones as places of prayer. So do not take the graves as places of prayer; I forbid you that.” From Jundub ~h.
 U: “میں اللہ کے سامنے اس سے بری ہوں کہ تم میں سے کوئی میرا خلیل ہو، کیونکہ اللہ نے مجھے خلیل بنایا ہے جس طرح اس نے ابراہیم علیہ السلام کو خلیل بنایا۔ اور اگر میں اپنی امت میں سے کسی کو خلیل بناتا تو ابوبکر کو خلیل بناتا۔ سنو! تم سے پہلے لوگ اپنے نبیوں اور اپنے نیک لوگوں کی قبروں کو مسجدیں بنا لیتے تھے۔ سنو! پس تم قبروں کو مسجدیں نہ بناؤ؛ میں تمہیں اس سے منع کرتا ہوں۔” جندب ~h سے روایت ہے۔
 #4514
-E: “I tell you the hadith, so let the one of you who is present tell the one who is absent.” From Ubadah ibn as-Samit ~h.
+E: “I tell you the hadith, so let the one of you who is present tell the one who is absent.” From Ubadah ibn al-Samit ~h.
 U: “میں تم سے حدیث بیان کرتا ہوں، پس تم میں سے جو حاضر ہے وہ غیر حاضر سے بیان کرے۔” عبادہ بن صامت ~h سے روایت ہے۔
 #4515
 E: “I make it a sin upon you (to violate) the right of the two weak ones: the orphan and the woman.” From Abu Hurairah ~h.
@@ -399,7 +399,7 @@ U: “میں وہ دیکھتا ہوں جو تم نہیں دیکھتے اور و�
 E: “I see that you love sheep and the desert. So when you are among your sheep or in your desert and give the adhan for the prayer, raise your voice with the call; for no jinn, no human, no stone, no tree and no thing hears the reach of the voice of the one who gives the adhan but it will bear witness for him on the Day of Resurrection.” From Abu Said ~h.
 U: “میں دیکھتا ہوں کہ تمہیں بکریاں اور صحرا پسند ہے۔ پس جب تم اپنی بکریوں میں یا اپنے صحرا میں ہو اور نماز کے لیے اذان دو تو اذان میں اپنی آواز بلند کرو؛ کیونکہ مؤذن کی آواز کی انتہا تک جو بھی جن، انسان، پتھر، درخت یا کوئی چیز اسے سنتی ہے وہ قیامت کے دن اس کے لیے گواہی دے گی۔” ابو سعید ~h سے روایت ہے۔
 #4519
-E: “I see that you recite behind your imam. Do not do so, except the Mother of the Quran; for there is no prayer for the one who does not recite it.” From Ubadah ibn as-Samit ~h.
+E: “I see that you recite behind your imam. Do not do so, except the Mother of the Quran; for there is no prayer for the one who does not recite it.” From Ubadah ibn al-Samit ~h.
 U: “میں دیکھتا ہوں کہ تم اپنے امام کے پیچھے قراءت کرتے ہو۔ ایسا نہ کرو سوائے ام القرآن کے؛ کیونکہ جس نے اسے نہ پڑھا اس کی کوئی نماز نہیں۔” عبادہ بن صامت ~h سے روایت ہے۔
 N: The Mother of the Quran is Surah al-Fatihah. Compare 4399 on silence when the imam recites, and ask a scholar about the rule.
 #4520

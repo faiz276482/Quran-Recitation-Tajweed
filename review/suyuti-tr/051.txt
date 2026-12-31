@@ -469,7 +469,7 @@ E: “There will be events, trial, division and differing. If you are able to be
 U: “نئے واقعات، فتنہ، جدائی اور اختلاف ہو گا۔ اگر تم سے ہو سکے کہ تم مقتول بنو، قاتل نہیں، تو ایسا کرو۔” خالد بن عرفطہ ~h سے روایت ہے۔
 N: It is about fighting between Muslims.
 #6851
-E: “There will be rulers whom (other) things keep busy; they will delay the prayer past its time. So make your prayer with them a voluntary one.” From Ubadah ibn as-Samit ~h.
+E: “There will be rulers whom (other) things keep busy; they will delay the prayer past its time. So make your prayer with them a voluntary one.” From Ubadah ibn al-Samit ~h.
 U: “ایسے حاکم ہوں گے جنہیں (دوسری) چیزیں مشغول رکھیں گی، وہ نماز کو اس کے وقت سے مؤخر کریں گے۔ پس ان کے ساتھ اپنی نماز کو نفل بنا لو۔” عبادہ بن صامت ~h سے روایت ہے۔
 #6852
 E: “There will be rulers, and you will approve and disapprove. Whoever dislikes (it) is clear, and whoever disapproves is safe; but whoever is pleased and follows is not clear.” From Umm Salamah ~e.

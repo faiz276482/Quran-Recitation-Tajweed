@@ -69,7 +69,7 @@ E: “I am Muhammad ﷺ and Ahmad ﷺ. I am the messenger of mercy, I am the mes
 U: “میں محمد ﷺ اور احمد ﷺ ہوں۔ میں رحمت کا رسول ہوں، میں جنگ کا رسول ہوں، میں سب کے پیچھے آنے والا اور جمع کرنے والا ہوں۔ میں جہاد کے ساتھ بھیجا گیا اور کھیتی کے ساتھ نہیں بھیجا گیا۔” مجاہد سے مرسل روایت ہے۔
 N: “The one who comes last” (muqaffi) and “the gatherer” (hashir) are names of the Prophet ﷺ. It is no leave for private persons to fight, and it does not forbid farming. See the grading.
 #2785
-E: “I am Muhammad ﷺ and Ahmad ﷺ, the one who comes last, the gatherer, the prophet of repentance and the prophet of mercy.” From Abu Musa ~h. At-Tabarani adds: “and the prophet of the battle.”
+E: “I am Muhammad ﷺ and Ahmad ﷺ, the one who comes last, the gatherer, the prophet of repentance and the prophet of mercy.” From Abu Musa ~h. Al-Tabarani adds: “and the prophet of the battle.”
 U: “میں محمد ﷺ اور احمد ﷺ ہوں، سب کے پیچھے آنے والا، جمع کرنے والا، توبہ کا نبی اور رحمت کا نبی۔” ابو موسیٰ ~h سے روایت ہے۔ طبرانی نے یہ بڑھایا: “اور جنگ کا نبی۔”
 #2786
 E: “I am the city of knowledge and Ali is its gate. So whoever wants knowledge, let him come to the gate.” From Ibn Abbas ~t and from Jabir ~h.
@@ -233,7 +233,7 @@ N: It is Surah al-Kawthar (108).
 #2830
 E: “Verses have been sent down to me the like of which have never been seen: ‘Say: I seek refuge with the Lord of the daybreak’ and ‘Say: I seek refuge with the Lord of mankind’.” From Uqbah ibn Amir ~h.
 U: “مجھ پر ایسی آیتیں اتاری گئیں جن جیسی کبھی نہیں دیکھی گئیں: ‘کہو: میں صبح کے رب کی پناہ مانگتا ہوں’ اور ‘کہو: میں لوگوں کے رب کی پناہ مانگتا ہوں’۔” عقبہ بن عامر ~h سے روایت ہے۔
-N: These are Surah al-Falaq (113) and Surah an-Nas (114).
+N: These are Surah al-Falaq (113) and Surah al-Nas (114).
 #2831
 E: “Ten verses have been sent down to me; whoever keeps to them enters Paradise: ‘The believers have succeeded’, (to the end of) the verses.” From Umar ~h.
 U: “مجھ پر دس آیتیں اتاری گئیں؛ جس نے انہیں قائم کیا وہ جنت میں داخل ہوا: ‘مومن کامیاب ہو گئے’، (آخر تک یہ) آیتیں۔” عمر ~h سے روایت ہے۔

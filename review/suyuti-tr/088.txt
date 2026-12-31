@@ -360,15 +360,15 @@ U: “جس نے اللہ کی کتاب کا ایک حرف پڑھا، اس کے �
 #12178
 E: “Whoever recites Ha Mim al-Dukhan in a night comes to the morning with seventy thousand angels asking forgiveness for him.” From Abu Hurairah ~h.
 U: “جس نے کسی رات حم الدخان پڑھی، وہ اس حال میں صبح کرتا ہے کہ ستر ہزار فرشتے اس کے لیے بخشش مانگتے ہیں۔” ابوہریرہ ~h سے روایت ہے۔
-N: The surah is ad-Dukhan (44).
+N: The surah is al-Dukhan (44).
 #12179
 E: “Whoever recites Ha Mim al-Dukhan on the night of Friday is forgiven.” From Abu Hurairah ~h.
 U: “جس نے جمعہ کی رات حم الدخان پڑھی، اسے بخش دیا جاتا ہے۔” ابوہریرہ ~h سے روایت ہے۔
-N: The surah is ad-Dukhan (44). The night of Friday is the one before the day.
+N: The surah is al-Dukhan (44). The night of Friday is the one before the day.
 #12180
 E: “Whoever recites Ha Mim al-Dukhan on the night of a Friday or on the day of a Friday, Allah builds for him a house in Paradise.” From Abu Umamah ~h.
 U: “جس نے جمعہ کی رات یا جمعہ کے دن حم الدخان پڑھی، اللہ اس کے لیے جنت میں ایک گھر بناتا ہے۔” ابو امامہ ~h سے روایت ہے۔
-N: The surah is ad-Dukhan (44).
+N: The surah is al-Dukhan (44).
 #12181
 E: “Whoever recites Ha Mim al-Mumin up to ‘to Him is the return’, and the Verse of the Kursi, when morning comes on him, is guarded by them until evening comes on him; and whoever recites them when evening comes on him is guarded by them until morning comes on him.” From Abu Hurairah ~h.
 U: “جس نے صبح کے وقت حم المؤمن ‘اسی کی طرف لوٹنا ہے’ تک، اور آیت الکرسی پڑھی، وہ شام ہونے تک ان کے ذریعے محفوظ رکھا جاتا ہے؛ اور جس نے یہ شام کے وقت پڑھیں، وہ صبح ہونے تک ان کے ذریعے محفوظ رکھا جاتا ہے۔” ابوہریرہ ~h سے روایت ہے۔

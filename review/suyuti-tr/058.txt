@@ -26,7 +26,7 @@ U: “علم کو لازم پکڑو، کیونکہ علم مومن کا گہرا
 E: “Hold to emigration, for it has no like. Hold to jihad, for it has no like. Hold to fasting, for it has no like. Hold to prostration, for you do not make one prostration to Allah but Allah raises you by it a rank and takes off you by it a sin.” From Abu Fatimah ~h.
 U: “ہجرت کو لازم پکڑو، کیونکہ اس جیسی کوئی چیز نہیں۔ جہاد کو لازم پکڑو، کیونکہ اس جیسی کوئی چیز نہیں۔ روزے کو لازم پکڑو، کیونکہ اس جیسی کوئی چیز نہیں۔ سجدے کو لازم پکڑو، کیونکہ تم اللہ کے لیے کوئی سجدہ نہیں کرتے مگر اللہ اس سے تمہارا ایک درجہ بلند کرتا ہے اور اس سے تمہاری ایک خطا اتار دیتا ہے۔” ابو فاطمہ ~h سے روایت ہے۔
 #7765
-E: “Take the first offer, for profit is with being easy.” From az-Zuhri, without naming a Companion (mursal).
+E: “Take the first offer, for profit is with being easy.” From al-Zuhri, without naming a Companion (mursal).
 U: “پہلے بھاؤ کو لازم پکڑو، کیونکہ نفع نرمی کے ساتھ ہے۔” زہری سے مرسل روایت ہے۔
 N: It is about the first price in a sale.
 #7766
@@ -425,7 +425,7 @@ N: The text does not say what was done.
 E: “The life of my ummah is between sixty years and seventy.” From Abu Hurairah ~h.
 U: “میری امت کی عمر ساٹھ سال سے ستر کے درمیان ہے۔” ابوہریرہ ~h سے روایت ہے۔
 #7876
-E: “Umar ibn al-Khattab is the lamp of the people of Paradise.” From Ibn Umar ~t, from Abu Hurairah ~h and from as-Sab ibn Jaththamah ~h.
+E: “Umar ibn al-Khattab is the lamp of the people of Paradise.” From Ibn Umar ~t, from Abu Hurairah ~h and from al-Sab ibn Jaththamah ~h.
 U: “عمر بن خطاب جنت والوں کے چراغ ہیں۔” ابن عمر ~t سے، ابوہریرہ ~h سے اور صعب بن جثامہ ~h سے روایت ہے۔
 #7877
 E: “Umar is with me and I am with Umar, and the truth after me is with Umar wherever he is.” From al-Fadl ~t.
@@ -439,7 +439,7 @@ E: “The flourishing of Bait al-Maqdis is the ruin of Yathrib; the ruin of Yath
 U: “بیت المقدس کی آبادی یثرب کی ویرانی ہے؛ یثرب کی ویرانی بڑی جنگ کا نکلنا ہے؛ بڑی جنگ کا نکلنا قسطنطنیہ کی فتح ہے؛ اور قسطنطنیہ کی فتح دجال کا نکلنا ہے۔” معاذ ~h سے روایت ہے۔
 N: Each seems to be a sign that the next is coming; the text names no time. Yathrib is al-Madinah.
 #7880
-E: “An umrah in Ramadan equals a hajj.” From Jabir ~h, from Ibn Abbas ~t, from Umm Maqil ~e, from Wahb ibn Khanbash ~h and from Ibn az-Zubayr ~t.
+E: “An umrah in Ramadan equals a hajj.” From Jabir ~h, from Ibn Abbas ~t, from Umm Maqil ~e, from Wahb ibn Khanbash ~h and from Ibn al-Zubayr ~t.
 U: “رمضان میں عمرہ حج کے برابر ہے۔” جابر ~h سے، ابن عباس ~t سے، ام معقل ~e سے، وہب بن خنبش ~h سے اور ابن زبیر ~t سے روایت ہے۔
 N: It does not take the place of the obligatory hajj.
 #7881
@@ -517,7 +517,7 @@ E: “With Allah are the storehouses of good and evil; their keys are men. So bl
 U: “اللہ کے پاس خیر اور شر کے خزانے ہیں؛ ان کی کنجیاں آدمی ہیں۔ پس خوش خبری ہے اس کے لیے جسے اللہ نے خیر کی کنجی اور شر کا تالا بنایا، اور ہلاکت ہے اس کے لیے جسے اللہ نے شر کی کنجی اور خیر کا تالا بنایا۔” سہل بن سعد ~h سے روایت ہے۔
 N: Before the last sentence the print also has “and woe to him whom Allah has made a key to good and a lock to evil”. That is plainly a misprint, against the sentence before it, and it is left out here.
 #7902
-E: “With Allah is the knowledge of Umayyah ibn Abi as-Salt.” From ash-Sharid ibn Suwaid ~h.
+E: “With Allah is the knowledge of Umayyah ibn Abi al-Salt.” From al-Sharid ibn Suwaid ~h.
 U: “امیہ بن ابی الصلت کا علم اللہ کے پاس ہے۔” شرید بن سوید ~h سے روایت ہے۔
 N: It seems to mean that Allah knows how it stands with him.
 #7903

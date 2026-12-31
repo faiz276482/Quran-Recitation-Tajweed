@@ -1,6 +1,8 @@
-# al-Jāmiʿ aṣ-Ṣaghīr: second reading (not started)
+# al-Jāmiʿ aṣ-Ṣaghīr: second reading
 
-**All batches:** the Quran references in the notes were written from memory; check them by program against the app's Quran data.
+**Read a second time, every entry beside the Arabic:** 001, 002.
+
+**All batches:** the Quran references in the notes were first written from memory. Checked by program: surah name, number and length agree everywhere. Whether the verse fits is checked with each batch.
 
 What the second reader must look at first, besides reading every entry against the Arabic. Strike a line through when it is settled.
 
@@ -198,7 +200,7 @@ Every Quran reference in the notes (written N:N) is to be checked by program.
 - **Narrator names:** 9762, 9835, 9884, 9974, 10323; no note yet: 9774. 10061 has no narrator in the source line.
 - **No sign because it is not certain that they were Companions:** 9670, 9672, 9701, 9710, 9760, 9762, 9786, 9827, 9835, 9869, 9884, 9898, 9949, 9955, 9961, 9977, 10032, 10040, 10065, 10097, 10143, 10159, 10166, 10178, 10183, 10193, 10212, 10249, 10277, 10291, 10323. Has a sign, check it: 9811, 9812, 9877, 9891, 9941, 9990, 10014, 10028, 10060, 10064, 10306.
 - **Only a neutral caution, a sourced explanation would help:** 9623, 9624, 9648, 9679, 9684, 9726, 9736, 9737, 9744, 9745, 9750, 9754, 9776, 9792, 9793, 9795, 9819, 9820, 9855, 9873, 9883, 9904, 9907, 9915, 9916, 9920, 9935, 9936, 9944, 9953, 9978, 9989, 10015, 10029, 10030, 10038, 10041, 10044, 10064, 10065, 10077–10079, 10100, 10112–10114, 10128–10131, 10133, 10138, 10140, 10147, 10158, 10186, 10188, 10206, 10208, 10216, 10218, 10219, 10230, 10245, 10250, 10259, 10264, 10279, 10281, 10285–10292, 10297, 10303, 10308–10328, 10330, 10331. No note yet: 9682, 9741–9743, 10165.
-- **Honorifics:** 9726 has “peace be upon them” after Harut and Marut (called angels in the text); the entries in 002 and 003 do not. Decide once for all three.
+- **Honorifics:** Harut and Marut are angels (9726, Quran 2:102), so rule 4 holds: “peace be upon them” now stands in 002 (212), 003 and 071 alike.
 
 ## 076–080
 

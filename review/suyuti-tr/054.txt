@@ -230,7 +230,7 @@ U: “نماز اس کے وقت پر پڑھو۔ پھر اگر ان کے ساتھ
 #7225
 E: “Pray with ‘By the sun and its brightness’ and surahs like it.” From Buraidah ~h.
 U: “‘سورج اور اس کی دھوپ کی قسم’ اور اس جیسی سورتوں کے ساتھ نماز پڑھو۔” بریدہ ~h سے روایت ہے۔
-N: The surah is ash-Shams (91).
+N: The surah is al-Shams (91).
 #7226
 E: “Pray by the prayer of the weakest of the people, and do not take a muadhdhin who takes a wage for his call to prayer.” From al-Mughirah ~h.
 U: “لوگوں میں سب سے کمزور کی نماز کے مطابق نماز پڑھاؤ، اور ایسا مؤذن نہ رکھو جو اپنی اذان پر اجرت لے۔” مغیرہ ~h سے روایت ہے۔
@@ -265,7 +265,7 @@ N: See the grading; ask a scholar before acting on it.
 #7235
 E: “Pray the two rakahs of the forenoon (duha) with its two surahs: ‘By the sun and its brightness’ and ‘By the forenoon’.” From Uqbah ibn Amir ~h.
 U: “چاشت کی دو رکعتیں اس کی دو سورتوں کے ساتھ پڑھو: ‘سورج اور اس کی دھوپ کی قسم’ اور ‘چاشت کی قسم’۔” عقبہ بن عامر ~h سے روایت ہے۔
-N: The surahs are ash-Shams (91) and ad-Duha (93).
+N: The surahs are al-Shams (91) and al-Duha (93).
 #7236
 E: “Pray the Maghrib prayer with the falling of the sun; hurry to it before the star rises.” From Abu Ayyub ~h.
 U: “مغرب کی نماز سورج گرنے کے ساتھ پڑھو؛ ستارہ نکلنے سے پہلے اس میں جلدی کرو۔” ابو ایوب ~h سے روایت ہے۔

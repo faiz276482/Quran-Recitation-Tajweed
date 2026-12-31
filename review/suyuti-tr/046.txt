@@ -98,7 +98,7 @@ U: “یہودیوں کی مخالفت کرو، کیونکہ وہ نہ اپنے 
 #5998
 E: “My Lord told me that I would see a sign in my ummah, and that when I saw it I should often say, ‘Glory be to Allah and praise be to Him; I ask Allah’s forgiveness and I turn to Him in repentance.’ I have seen it: ‘When the help of Allah comes, and the victory’ (the conquest of Makkah) ‘and you see the people entering the religion of Allah in crowds, then glorify the praise of your Lord and ask His forgiveness; He is ever accepting repentance.’” From Aishah ~e.
 U: “میرے رب نے مجھے خبر دی کہ میں اپنی امت میں ایک نشانی دیکھوں گا، اور جب میں اسے دیکھوں تو کثرت سے کہوں: اللہ پاک ہے اور اسی کی حمد ہے، میں اللہ سے بخشش مانگتا ہوں اور اس کی طرف توبہ کرتا ہوں۔ تو میں نے وہ دیکھ لی: ‘جب اللہ کی مدد اور فتح آ جائے’ (فتح مکہ) ‘اور تم لوگوں کو دیکھو کہ اللہ کے دین میں فوج در فوج داخل ہو رہے ہیں، تو اپنے رب کی حمد کے ساتھ تسبیح کرو اور اس سے بخشش مانگو، بے شک وہ بہت توبہ قبول کرنے والا ہے’۔” عائشہ ~e سے روایت ہے۔
-N: The surah is an-Nasr (110). The end of the hadith, from “the conquest of Makkah” on, is printed inside the source line.
+N: The surah is al-Nasr (110). The end of the hadith, from “the conquest of Makkah” on, is printed inside the source line.
 #5999
 E: “The numbness of the face from nabidh: good deeds are scattered by it.” From Shaibah ibn Abi Kathir al-Ashjai.
 U: “نبیذ سے چہرے کا سن ہو جانا: اس سے نیکیاں بکھر جاتی ہیں۔” شیبہ بن ابی کثیر اشجعی سے روایت ہے۔

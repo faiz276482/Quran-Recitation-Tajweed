@@ -101,9 +101,9 @@ E: “Jibril, peace be upon him, commanded me to give precedence to the elder.�
 U: “جبریل علیہ السلام نے مجھے حکم دیا کہ میں بڑے کو آگے کروں۔” ابن عمر ~t سے روایت ہے۔
 N: The Arabic is one word (ukabbir) and does not say what is meant; it can also be read “to say: Allah is the Greatest”.
 #2641
-E: “Jibril, peace be upon him, commanded me not to sleep except after reciting Ha Mim as-Sajdah and ‘Blessed is He in Whose Hand is the dominion’.” From Ali and Anas ~t.
+E: “Jibril, peace be upon him, commanded me not to sleep except after reciting Ha Mim al-Sajdah and ‘Blessed is He in Whose Hand is the dominion’.” From Ali and Anas ~t.
 U: “جبریل علیہ السلام نے مجھے حکم دیا کہ میں حم السجدہ اور ‘بابرکت ہے وہ جس کے ہاتھ میں بادشاہی ہے’ پڑھے بغیر نہ سوؤں۔” علی اور انس ~t سے روایت ہے۔
-N: Ha Mim as-Sajdah is a name of Surah Fussilat (41); the other is Surah al-Mulk (67).
+N: Ha Mim al-Sajdah is a name of Surah Fussilat (41); the other is Surah al-Mulk (67).
 #2642
 E: “Jibril, peace be upon him, commanded me to use the siwak until I thought that I would become toothless.” From Sahl ibn Sad ~h.
 U: “جبریل علیہ السلام نے مجھے مسواک کا حکم دیا یہاں تک کہ میں نے سمجھا کہ میرے دانت گر جائیں گے۔” سہل بن سعد ~h سے روایت ہے۔

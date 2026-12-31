@@ -304,7 +304,7 @@ U: “اپنے بھائی کے خلاف شیطان کے مددگار نہ بنو
 E: “Do not curse one another with the curse of Allah, nor with His anger, nor with the Fire.” From Samurah ~h.
 U: “ایک دوسرے پر نہ اللہ کی لعنت بھیجو، نہ اس کا غضب، اور نہ آگ (کی بددعا کرو)۔” سمرہ ~h سے روایت ہے۔
 #13636
-E: “Do not wear silk, for whoever wears it in this world does not wear it in the Hereafter.” From Ibn az-Zubayr ~t.
+E: “Do not wear silk, for whoever wears it in this world does not wear it in the Hereafter.” From Ibn al-Zubayr ~t.
 U: “ریشم نہ پہنو، کیونکہ جس نے اسے دنیا میں پہنا وہ اسے آخرت میں نہیں پہنے گا۔” ابن زبیر ~t سے روایت ہے۔
 N: On silk for women compare 424.
 #13637

@@ -450,7 +450,7 @@ E: “Teach your sons shooting, for it is the hurting of the enemy.” From Jabi
 U: “اپنے بیٹوں کو تیر اندازی سکھاؤ، کیونکہ وہ دشمن کو زک پہنچانا ہے۔” جابر ~h سے روایت ہے۔
 N: It gives no one leave to harm anyone on his own. See the grading.
 #7730
-E: “Teach your men Surah al-Maidah and teach your women Surah an-Nur.” From Mujahid, without naming a Companion (mursal).
+E: “Teach your men Surah al-Maidah and teach your women Surah al-Nur.” From Mujahid, without naming a Companion (mursal).
 U: “اپنے مردوں کو سورۂ مائدہ سکھاؤ اور اپنی عورتوں کو سورۂ نور سکھاؤ۔” مجاہد سے مرسل روایت ہے۔
 #7731
 E: “Teach your women Surah al-Waqiah, for it is the surah of riches.” From Anas ~h.

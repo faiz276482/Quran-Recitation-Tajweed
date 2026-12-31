@@ -91,9 +91,9 @@ E: “All of Arafah is a place of standing, all of Mina is a place of sacrifice,
 U: “سارا عرفہ ٹھہرنے کی جگہ ہے، سارا منیٰ قربانی کی جگہ ہے، سارا مزدلفہ ٹھہرنے کی جگہ ہے، اور مکہ کے سب کشادہ راستے راہ اور قربانی کی جگہ ہیں۔” جابر ~h سے روایت ہے۔
 N: It is about the hajj.
 #8747
-E: “All of Arafat is a place of standing, and keep up away from Uranah. All of Muzdalifah is a place of standing, and keep up away from the valley of Muhassir. All the mountain roads of Mina are a place of sacrifice, and all (the days of) at-Tashriq are for slaughtering.” From Jubair ibn Mutim ~h.
+E: “All of Arafat is a place of standing, and keep up away from Uranah. All of Muzdalifah is a place of standing, and keep up away from the valley of Muhassir. All the mountain roads of Mina are a place of sacrifice, and all (the days of) al-Tashriq are for slaughtering.” From Jubair ibn Mutim ~h.
 U: “سارا عرفات ٹھہرنے کی جگہ ہے، اور عرنہ سے اوپر رہو۔ سارا مزدلفہ ٹھہرنے کی جگہ ہے، اور محسر کی وادی سے اوپر رہو۔ منیٰ کے سب کشادہ راستے قربانی کی جگہ ہیں، اور تشریق کے سب (دن) ذبح کے ہیں۔” جبیر بن مطعم ~h سے روایت ہے۔
-N: The days of at-Tashriq are the 11th, 12th and 13th of Dhul-Hijjah.
+N: The days of al-Tashriq are the 11th, 12th and 13th of Dhul-Hijjah.
 #8748
 E: “Both are upon good. These recite the Quran and call upon Allah; if He wills He gives to them, and if He wills He withholds from them. And these are learning and teaching; and I was sent only as a teacher.” From Ibn Amr ~t.
 U: “سب بھلائی پر ہیں۔ یہ لوگ قرآن پڑھتے ہیں اور اللہ سے دعا کرتے ہیں؛ پس اگر وہ چاہے تو انہیں دے اور اگر چاہے تو انہیں نہ دے۔ اور یہ لوگ سیکھتے اور سکھاتے ہیں؛ اور میں تو معلم ہی بنا کر بھیجا گیا ہوں۔” ابن عمرو ~t سے روایت ہے۔
@@ -326,7 +326,7 @@ U: “جنہیں ہتھیار لگا ان میں سے کتنے ہی نہ شہی�
 E: “As you deal, so you will be dealt with.” From Ibn Umar ~t.
 U: “جیسا تم کرو گے ویسا تمہارے ساتھ کیا جائے گا۔” ابن عمر ~t سے روایت ہے۔
 #8816
-E: “As you are, so will those be who are put in charge of you.” From Abu Bakrah ~h, and from Abu Ishaq as-Sabii, without naming a Companion (mursal).
+E: “As you are, so will those be who are put in charge of you.” From Abu Bakrah ~h, and from Abu Ishaq al-Sabii, without naming a Companion (mursal).
 U: “جیسے تم ہو گے ویسے ہی تم پر حاکم بنائے جائیں گے۔” ابو بکرہ ~h سے، اور ابو اسحاق سبیعی سے مرسل روایت ہے۔
 N: It does not excuse an unjust ruler. See the grading.
 #8817
@@ -350,7 +350,7 @@ E: “Many among men have been perfect, and among women none has been perfect bu
 U: “مردوں میں سے بہت سے کامل ہوئے، اور عورتوں میں سے کوئی کامل نہیں ہوئی سوائے فرعون کی بیوی آسیہ اور مریم بنت عمران کے۔ اور عورتوں پر عائشہ کی فضیلت ایسی ہے جیسے باقی کھانوں پر ثرید کی فضیلت۔” ابو موسیٰ ~h سے روایت ہے۔
 N: Tharid is bread broken into meat broth. It is no ground for contempt of women.
 #8822
-E: “Be in this world as if you were a stranger or one passing along a road.” From Ibn Umar ~t. Ahmad, at-Tirmidhi and Ibn Majah add: “and count yourself among the people of the graves.”
+E: “Be in this world as if you were a stranger or one passing along a road.” From Ibn Umar ~t. Ahmad, al-Tirmidhi and Ibn Majah add: “and count yourself among the people of the graves.”
 U: “دنیا میں ایسے رہو گویا تم اجنبی ہو یا راہ چلتے مسافر۔” ابن عمر ~t سے روایت ہے۔ احمد، ترمذی اور ابن ماجہ نے یہ بڑھایا: “اور اپنے آپ کو قبروں والوں میں شمار کرو۔”
 #8823
 E: “Be careful of what is doubtful, and you will be the most devoted of people in worship. Be content, and you will be the most thankful of people. Love for people what you love for yourself, and you will be a believer. Be a good neighbour to the one who is your neighbour, and you will be a Muslim. And laugh little, for much laughter makes the heart die.” From Abu Hurairah ~h.

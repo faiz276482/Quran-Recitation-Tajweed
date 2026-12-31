@@ -139,7 +139,7 @@ U: “جو اپنے مال کی زکوٰۃ ادا نہیں کرتا، قیامت
 E: “The one who goes to his wife in her back passage, Allah will not look at him on the Day of Resurrection.” From Abu Hurairah ~h.
 U: “جو اپنی بیوی کے پاس اس کی دبر میں آتا ہے، قیامت کے دن اللہ اس کی طرف نہیں دیکھے گا۔” ابوہریرہ ~h سے روایت ہے۔
 #3204
-E: “The one who eats or drinks from vessels of silver and gold is only gulping the fire of Hell into his belly.” From Umm Salamah ~e. At-Tabarani adds: “unless he repents.”
+E: “The one who eats or drinks from vessels of silver and gold is only gulping the fire of Hell into his belly.” From Umm Salamah ~e. Al-Tabarani adds: “unless he repents.”
 U: “جو چاندی اور سونے کے برتنوں میں کھاتا یا پیتا ہے وہ تو اپنے پیٹ میں جہنم کی آگ غٹ غٹ اتارتا ہے۔” ام سلمہ ~e سے روایت ہے۔ طبرانی نے یہ بڑھایا: “مگر یہ کہ وہ توبہ کر لے۔”
 #3205
 E: “The one who steps over people’s necks on Friday and separates two people after the imam has come out is like one who drags his bowels in the Fire.” From al-Arqam ~h.

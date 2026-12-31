@@ -359,7 +359,7 @@ U: “دو چیزیں ہیں جن میں میرا ذکر نہیں کیا جات�
 #7115
 E: “Surah Hud and its sisters have turned my hair grey: al-Waqiah, al-Qariah, al-Haqqah, ‘When the sun is wound up’ and ‘An asker asked’.” From Anas ~h.
 U: “سورہ ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا: واقعہ، قارعہ، حاقہ، ‘جب سورج لپیٹ دیا جائے گا’ اور ‘ایک مانگنے والے نے مانگا’۔” انس ~h سے روایت ہے۔
-N: These are surahs 11, 56, 101, 69, 81 (at-Takwir) and 70 (al-Maarij).
+N: These are surahs 11, 56, 101, 69, 81 (al-Takwir) and 70 (al-Maarij).
 #7116
 E: “Hud and its sisters have turned my hair grey.” From Uqbah ibn Amir ~h and from Abu Juhaifah ~h.
 U: “ہود اور اس کی بہنوں نے مجھے بوڑھا کر دیا۔” عقبہ بن عامر ~h سے اور ابو جحیفہ ~h سے روایت ہے۔
@@ -387,7 +387,7 @@ N: Surah Hud (11) and surahs like it are meant; see 7115.
 #7122
 E: “Hud, al-Waqiah, al-Mursalat, ‘About what do they ask one another’ and ‘When the sun is wound up’ have turned my hair grey.” From Ibn Abbas ~t, from Abu Bakr ~h and from Sad ~h.
 U: “ہود، واقعہ، مرسلات، ‘وہ آپس میں کس چیز کے بارے میں پوچھتے ہیں’ اور ‘جب سورج لپیٹ دیا جائے گا’ نے مجھے بوڑھا کر دیا۔” ابن عباس ~t سے، ابو بکر ~h سے اور سعد ~h سے روایت ہے۔
-N: These are surahs 11, 56, 77, 78 (an-Naba) and 81.
+N: These are surahs 11, 56, 77, 78 (al-Naba) and 81.
 #7123
 E: “The devil of the rock pool: a man of Bajilah called al-Ashhab, or Ibn al-Ashhab, is wary of him, a herder of horses, a sign of evil among a wrongdoing people.” From Sad ~h.
 U: “(پہاڑی) گڑھے کا شیطان: بجیلہ کا ایک آدمی، جسے اشہب یا ابن اشہب کہا جاتا ہے، اس سے بچتا ہے، گھوڑوں کا چرواہا، ظالم قوم میں برائی کی نشانی۔” سعد ~h سے روایت ہے۔

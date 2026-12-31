@@ -1,5 +1,5 @@
 #7457
-E: “Put your hand on the part of your body that hurts and say ‘In the name of Allah’ three times, and say seven times, ‘I seek refuge in Allah and His power from the evil of what I find and fear.’” From Uthman ibn Abi al-As ath-Thaqafi ~h.
+E: “Put your hand on the part of your body that hurts and say ‘In the name of Allah’ three times, and say seven times, ‘I seek refuge in Allah and His power from the evil of what I find and fear.’” From Uthman ibn Abi al-As al-Thaqafi ~h.
 U: “اپنا ہاتھ اپنے جسم کی اس جگہ پر رکھو جو درد کرتی ہے اور تین بار کہو: اللہ کے نام سے؛ اور سات بار کہو: میں اللہ اور اس کی قدرت کی پناہ مانگتا ہوں اس چیز کے شر سے جو میں پاتا ہوں اور جس سے ڈرتا ہوں۔” عثمان بن ابی العاص ثقفی ~h سے روایت ہے۔
 N: This is a supplication, not medical advice.
 #7458
@@ -30,9 +30,9 @@ E: “Allah has made His creation answerable for four things: the prayer, zakat,
 U: “اللہ نے اپنی مخلوق کو چار چیزوں کا ذمہ دار بنایا: نماز، زکوٰۃ، رمضان کا روزہ اور جنابت کا غسل۔ اور یہی وہ پوشیدہ باتیں ہیں جن کے بارے میں اللہ تعالیٰ نے فرمایا: ‘جس دن پوشیدہ باتیں جانچی جائیں گی’۔” ابو درداء ~h سے روایت ہے۔
 N: The verse is al-Tariq 86:9.
 #7465
-E: “The stray animals of the Muslim are the burning of the Fire.” From ash-Shikhkhir.
+E: “The stray animals of the Muslim are the burning of the Fire.” From al-Shikhkhir.
 U: “مسلمان کے بھٹکے ہوئے جانور آگ کا جلانا ہیں۔” شخیر سے روایت ہے۔
-N: It seems to mean: for one who takes them to keep them for himself; compare 7466. The name is given as printed; Abdullah ibn ash-Shikhkhir seems to be meant.
+N: It seems to mean: for one who takes them to keep them for himself; compare 7466. The name is given as printed; Abdullah ibn al-Shikhkhir seems to be meant.
 #7466
 E: “The stray animal and the lost thing that you find: announce it, and do not conceal it or hide it away. If you find its owner, hand it over; and if not, it is only the wealth of Allah, which He gives to whom He wills.” From al-Jarud ~h.
 U: “بھٹکا ہوا جانور اور گری پڑی چیز جو تمہیں ملے: اس کا اعلان کرو، اور نہ چھپاؤ اور نہ غائب کرو۔ پھر اگر تمہیں اس کا مالک مل جائے تو اسے ادا کر دو، ورنہ وہ تو اللہ کا مال ہے، وہ جسے چاہتا ہے دیتا ہے۔” جارود ~h سے روایت ہے۔
@@ -181,7 +181,7 @@ N: Seeking a lawful living is meant.
 E: “Seeking the lawful is an obligation after the obligation.” From Ibn Masud ~h.
 U: “حلال کی طلب فرض کے بعد فرض ہے۔” ابن مسعود ~h سے روایت ہے۔
 #7508
-E: “Seeking the lawful is like fighting heroes in the way of Allah. Whoever spends the night tired from seeking the lawful spends the night with Allah Most High pleased with him.” From as-Sakan.
+E: “Seeking the lawful is like fighting heroes in the way of Allah. Whoever spends the night tired from seeking the lawful spends the night with Allah Most High pleased with him.” From al-Sakan.
 U: “حلال کی طلب اللہ کی راہ میں بہادروں سے لڑنے کی طرح ہے۔ اور جس نے حلال کی طلب سے تھک کر رات گزاری اس نے اس حال میں رات گزاری کہ اللہ تعالیٰ اس سے راضی ہے۔” سکن سے روایت ہے۔
 #7509
 E: “Seeking the lawful is a duty on every Muslim.” From Anas ~h.
@@ -225,7 +225,7 @@ N: The rising of the sun from the west is a sign of the Last Hour. See the gradi
 E: “Walking seven rounds (around the Kabah) with no idle talk in it equals the freeing of a slave.” From Aishah ~e.
 U: “(کعبہ کے) سات چکر کا طواف جس میں کوئی فضول بات نہ ہو، ایک غلام آزاد کرنے کے برابر ہے۔” عائشہ ~e سے روایت ہے۔
 #7521
-E: “Your walking around the House and your going between as-Safa and al-Marwah is enough for you for your hajj and your umrah.” From Aishah ~e.
+E: “Your walking around the House and your going between al-Safa and al-Marwah is enough for you for your hajj and your umrah.” From Aishah ~e.
 U: “تمہارا بیت (اللہ) کا طواف اور صفا اور مروہ کے درمیان سعی تمہارے حج اور تمہارے عمرے کے لیے تمہیں کافی ہے۔” عائشہ ~e سے روایت ہے۔
 #7522
 E: “Tuba is a tree that Allah planted with His Hand and into which He breathed of His spirit. It grows ornaments and robes, and its branches are seen from behind the wall of Paradise.” From Qurrah ibn Iyas ~h.
@@ -269,7 +269,7 @@ U: “مخلصوں کے لیے خوش خبری ہے۔ وہ ہدایت کے چر�
 E: “Blessed is he who reached me and believed in me, and blessed is he who did not reach me and then believed in me.” From Abu Hurairah ~h.
 U: “خوش خبری ہے اس کے لیے جس نے مجھے پایا اور مجھ پر ایمان لایا، اور خوش خبری ہے اس کے لیے جس نے مجھے نہیں پایا پھر مجھ پر ایمان لایا۔” ابوہریرہ ~h سے روایت ہے۔
 #7534
-E: “Blessed is he whom Allah Most High settles in one of the two brides, Asqalan or Gaza.” From Ibn az-Zubayr ~t.
+E: “Blessed is he whom Allah Most High settles in one of the two brides, Asqalan or Gaza.” From Ibn al-Zubayr ~t.
 U: “خوش خبری ہے اس کے لیے جسے اللہ تعالیٰ دو دلہنوں میں سے ایک میں بسائے، عسقلان یا غزہ۔” ابن زبیر ~t سے روایت ہے۔
 N: The two towns are called brides as a praise of them. See the grading.
 #7535

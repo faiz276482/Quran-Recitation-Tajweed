@@ -90,7 +90,7 @@ U: “عورتوں سے ان کی بیٹیوں کے بارے میں مشورہ �
 E: “Consult the orphan girl about herself; and her permission is her silence.” From Abu Musa ~h.
 U: “یتیم لڑکی سے اس کی اپنی ذات کے بارے میں مشورہ لو؛ اور اس کی اجازت اس کی خاموشی ہے۔” ابو موسیٰ ~h سے روایت ہے۔
 #27
-E: “The poetry of Umayyah ibn Abi as-Salt believed, and his heart disbelieved.” From Ibn Abbas ~t.
+E: “The poetry of Umayyah ibn Abi al-Salt believed, and his heart disbelieved.” From Ibn Abbas ~t.
 U: “امیہ بن ابی الصلت کے شعر ایمان لائے اور اس کا دل کافر رہا۔” ابن عباس ~t سے روایت ہے۔
 #28
 E: “Amin is the seal of the Lord of the worlds on the tongue of His believing servants.” From Abu Hurairah ~h.
@@ -99,7 +99,7 @@ U: “آمین رب العالمین کی مہر ہے، اس کے مومن بن�
 E: “The signs of the hypocrite: the one who lies when he speaks, betrays when he is trusted, and breaks his word when he promises.” From Abu Bakr ~h.
 U: “منافق کی نشانیاں: جو بات کرے تو جھوٹ بولے، اس کے پاس امانت رکھی جائے تو خیانت کرے، اور وعدہ کرے تو خلاف ورزی کرے۔” ابوبکر ~h سے روایت ہے۔
 #30
-E: “Two verses are Quran, and they intercede, and they are of what Allah loves: the two verses at the end of Surat al-Baqarah.” From Abu Hurairah ~h.
+E: “Two verses are Quran, and they intercede, and they are of what Allah loves: the two verses at the end of Surah al-Baqarah.” From Abu Hurairah ~h.
 U: “دو آیتیں ہیں جو قرآن ہیں، اور وہ شفاعت کرتی ہیں، اور وہ ان چیزوں میں سے ہیں جنہیں اللہ پسند کرتا ہے: سورۃ البقرہ کے آخر کی دو آیتیں۔” ابوہریرہ ~h سے روایت ہے۔
 #31
 E: “The sign of faith is love of the Ansar, and the sign of hypocrisy is hatred of the Ansar.” From Anas ~h.
@@ -171,7 +171,7 @@ U: “اللہ اور مومن اس سے انکار کرتے ہیں کہ اے ا
 E: “I take your pledge that you worship Allah and associate nothing with Him, establish the prescribed prayer, give the zakah, be sincere to every Muslim, and be free of associating others with Allah.” From Jarir ~h.
 U: “میں تم سے اس بات پر بیعت لیتا ہوں کہ تم اللہ کی عبادت کرو، اس کے ساتھ کسی چیز کو شریک نہ کرو، فرض نماز قائم کرو، زکوٰۃ دو، ہر مسلمان کی خیر خواہی کرو اور شرک سے بری رہو۔” جریر ~h سے روایت ہے۔
 #53
-E: “I take your pledge that you associate nothing with Allah, do not steal, do not commit adultery, do not kill your children, do not bring a slander that you forge between your hands and your feet, and do not disobey me in what is right. Whoever of you keeps it, his reward is with Allah. Whoever commits any of that and is taken for it in this world, it is an expiation and a purification for him. And whoever Allah covers, that is with Allah, Mighty and Majestic: if He wills He punishes him, and if He wills He forgives him.” From Ubadah ibn as-Samit ~h.
+E: “I take your pledge that you associate nothing with Allah, do not steal, do not commit adultery, do not kill your children, do not bring a slander that you forge between your hands and your feet, and do not disobey me in what is right. Whoever of you keeps it, his reward is with Allah. Whoever commits any of that and is taken for it in this world, it is an expiation and a purification for him. And whoever Allah covers, that is with Allah, Mighty and Majestic: if He wills He punishes him, and if He wills He forgives him.” From Ubadah ibn al-Samit ~h.
 U: “میں تم سے اس بات پر بیعت لیتا ہوں کہ اللہ کے ساتھ کسی چیز کو شریک نہ کرو، چوری نہ کرو، زنا نہ کرو، اپنی اولاد کو قتل نہ کرو، ایسا بہتان نہ لاؤ جسے تم اپنے ہاتھوں اور پاؤں کے درمیان گھڑو، اور نیک کام میں میری نافرمانی نہ کرو۔ تم میں سے جو اسے پورا کرے اس کا اجر اللہ کے ذمے ہے۔ اور جو ان میں سے کچھ کر بیٹھے اور دنیا میں اس پر پکڑا جائے تو وہ اس کے لیے کفارہ اور پاکی ہے۔ اور جس پر اللہ پردہ ڈالے تو اس کا معاملہ اللہ عز و جل کی طرف ہے: چاہے تو اسے عذاب دے اور چاہے تو اسے بخش دے۔” عبادہ بن صامت ~h سے روایت ہے۔
 #54
 E: “Hasten to the adhan, and do not hasten to the iqamah.” From Yahya ibn Abi Kathir, without naming a Companion (mursal).
@@ -187,7 +187,7 @@ U: “اللہ کے ہاں بلندی تلاش کرو: جو تم سے جہالت
 E: “Seek (gain) with the wealth of the orphans, so that the sadaqah (zakah) does not use it up.” From Yusuf ibn Mahak, without naming a Companion (mursal).
 U: “یتیموں کے مال میں (نفع) تلاش کرو، کہ صدقہ (زکوٰۃ) اسے ختم نہ کر دے۔” یوسف بن ماہک سے مرسل روایت ہے۔
 #58
-E: “Show affection to the one who shows you affection, for that is firmer.” From Abu Humaid as-Saidi ~h.
+E: “Show affection to the one who shows you affection, for that is firmer.” From Abu Humaid al-Saidi ~h.
 U: “جو تم سے محبت کرے اس کے لیے محبت ظاہر کرو، کیونکہ یہ اسے زیادہ مضبوط کرنے والا ہے۔” ابو حمید ساعدی ~h سے روایت ہے۔
 #59
 E: “Begin with your mother, your father, your sister and your brother, then the nearest and the next nearest; and do not forget the neighbours and the one in need.” From Muadh ~h.
@@ -236,9 +236,8 @@ U: “خوش ہو جاؤ، یہ تمہارا رب ہے جس نے آسمان کے
 E: “Good news, O people of the Suffah: whoever remains of my ummah in the state in which you are, content with what he is in, he is of my companions on the Day of Resurrection.” From Ibn Abbas ~t.
 U: “اے اصحاب صفہ! خوش ہو جاؤ، میری امت میں سے جو اس حال پر رہا جس پر تم ہو، اور جس میں ہے اس پر راضی رہا، وہ قیامت کے دن میرے رفیقوں میں سے ہو گا۔” ابن عباس ~t سے روایت ہے۔
 #74
-E: “Good news, O poor ones of the Emigrants, of complete light on the Day of Resurrection. You will enter Paradise before the rich of the people by half a day, and that is five hundred years.” From Abu Said ~h.
+E: “Good news, O poor ones of the Emigrants, of complete light on the Day of Resurrection. You will enter (Paradise) before the rich of the people by half a day, and that is five hundred years.” From Abu Said ~h.
 U: “اے مہاجرین کے ناداروں کے گروہ! قیامت کے دن پورے نور کی خوش خبری لو۔ تم مال دار لوگوں سے آدھا دن پہلے (جنت میں) داخل ہو گے، اور وہ پانچ سو سال ہے۔” ابو سعید ~h سے روایت ہے۔
-N: The word “Paradise” is not in the Arabic; it is understood.
 #75
 E: “Good news, O Umm al-Ala, for the illness of a Muslim takes away his sins as fire takes away the dross of iron.” From Umm al-Ala ~e.
 U: “اے ام العلاء! خوش ہو جاؤ، کیونکہ مسلمان کی بیماری اس کے گناہ اس طرح دور کرتی ہے جس طرح آگ لوہے کا میل دور کرتی ہے۔” ام العلاء ~e سے روایت ہے۔
@@ -309,7 +308,7 @@ E: “These two sons of mine, al-Hasan and al-Husain, are the masters of the you
 U: “میرے یہ دونوں بیٹے، حسن اور حسین، جنت کے جوانوں کے سردار ہیں، اور ان کے والد ان دونوں سے بہتر ہیں۔” علی ~h سے اور ابن عمر ~t سے روایت ہے۔
 #97
 E: “The son of Sumayyah was never offered two matters but he chose the more rightly guided of them.” From Ibn Masud ~h.
-U: “ابن سمیہ کے سامنے جب بھی دو معاملے رکھے گئے، اس نے ان میں سے زیادہ ہدایت والا ہی اختیار کیا۔” ابن مسعود ~h سے روایت ہے۔
+U: “ابن سمیہ کے سامنے جب بھی دو معاملے رکھے گئے، انہوں نے ان میں سے زیادہ ہدایت والا ہی اختیار کیا۔” ابن مسعود ~h سے روایت ہے۔
 N: The son of Sumayyah is Ammar ibn Yasir.
 #98
 E: “Build the mosques, and make them without battlements.” From Anas ~h.

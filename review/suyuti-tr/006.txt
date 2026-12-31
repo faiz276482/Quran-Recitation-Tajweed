@@ -307,7 +307,7 @@ U: “جب آدمی لوگوں کی امامت کرے تو ان کے کھڑے ہ
 #786
 E: “When you lead the people in prayer, recite ‘By the sun and its brightness’, ‘Glorify the name of your Lord, the Most High’ and ‘By the night when it covers’.” From Jabir ~h.
 U: “جب تم لوگوں کی امامت کرو تو ‘سورج اور اس کی دھوپ کی قسم’، ‘اپنے رب کے نام کی پاکی بیان کرو جو سب سے بلند ہے’ اور ‘رات کی قسم جب وہ چھا جائے’ پڑھو۔” جابر ~h سے روایت ہے۔
-N: The surahs are ash-Shams (91), al-Ala (87) and al-Lail (92).
+N: The surahs are al-Shams (91), al-Ala (87) and al-Lail (92).
 #787
 E: “When you lead a people in prayer, make the prayer light for them.” From Uthman ibn Abi al-As ~h.
 U: “جب تم کسی قوم کی امامت کرو تو انہیں ہلکی نماز پڑھاؤ۔” عثمان بن ابی العاص ~h سے روایت ہے۔
@@ -415,7 +415,7 @@ U: “جب تم میں سے کوئی پیشاب کرے تو اپنے پیشاب 
 #818
 E: “When one of you urinates, let him pull his penis three times.” From Yazdad.
 U: “جب تم میں سے کوئی پیشاب کرے تو اپنے عضو کو تین بار کھینچے۔” یزداد سے روایت ہے۔
-N: It means pressing out the last drops. As-Suyuti notes that Abu Dawud has it among his Marasil (reports that name no Companion).
+N: It means pressing out the last drops. Al-Suyuti notes that Abu Dawud has it among his Marasil (reports that name no Companion).
 #819
 E: “When you make a sale, say, ‘No cheating.’” From Ibn Amr ~t; and from Anas ~h.
 U: “جب تم سودا کرو تو کہو: کوئی دھوکا نہیں۔” ابن عمرو ~t سے؛ اور انس ~h سے روایت ہے۔

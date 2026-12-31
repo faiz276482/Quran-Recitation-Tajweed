@@ -92,7 +92,7 @@ E: “A prayer in this mosque of mine is better than a thousand prayers in the o
 U: “میری اس مسجد میں ایک نماز اس کے سوا دوسری مسجدوں کی ہزار نمازوں سے افضل ہے، سوائے مسجد حرام کے؛ کیونکہ میں آخری نبی ہوں اور میری مسجد آخری مسجد ہے۔” ابوہریرہ ~h سے روایت ہے۔
 N: “The last of the mosques” goes with “the last of the prophets”: the last mosque built by a prophet seems to be meant.
 #7335
-E: “A prayer in this mosque of mine is better than a thousand prayers in the other mosques, except the Sacred Mosque; and a prayer in the Sacred Mosque is better than a prayer in this mosque of mine by a hundred prayers.” From Ibn az-Zubayr ~t.
+E: “A prayer in this mosque of mine is better than a thousand prayers in the other mosques, except the Sacred Mosque; and a prayer in the Sacred Mosque is better than a prayer in this mosque of mine by a hundred prayers.” From Ibn al-Zubayr ~t.
 U: “میری اس مسجد میں ایک نماز اس کے سوا دوسری مسجدوں کی ہزار نمازوں سے افضل ہے، سوائے مسجد حرام کے؛ اور مسجد حرام میں ایک نماز میری اس مسجد میں نماز سے سو نمازیں افضل ہے۔” ابن زبیر ~t سے روایت ہے۔
 #7336
 E: “A prayer in this mosque of mine is like a thousand prayers elsewhere, except the Sacred Mosque; fasting the month of Ramadan in al-Madinah is like fasting a thousand months elsewhere; and the Friday prayer in al-Madinah is like a thousand Friday prayers elsewhere.” From Ibn Umar ~t.

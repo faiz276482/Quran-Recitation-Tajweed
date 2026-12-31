@@ -261,7 +261,7 @@ E: “Whichever man frees a slave boy and does not name his wealth, the wealth i
 U: “جس آدمی نے کسی غلام کو آزاد کیا اور اس کے مال کا ذکر نہ کیا تو مال اسی کا ہے۔” ابن مسعود ~h سے روایت ہے۔
 N: The Arabic does not say whether the wealth is the slave’s or the master’s. Ask a scholar.
 #4933
-E: “Whichever man gives a man something for life (umra), to him and his descendants, it belongs to him and to those of his descendants who inherit from him, as an inheritance.” From Ibn az-Zubayr ~t.
+E: “Whichever man gives a man something for life (umra), to him and his descendants, it belongs to him and to those of his descendants who inherit from him, as an inheritance.” From Ibn al-Zubayr ~t.
 U: “جس آدمی نے کسی آدمی کو عمر بھر کے لیے کوئی چیز (عمریٰ) دی، اس کے لیے اور اس کی اولاد کے لیے، تو وہ اس کی ہے اور اس کی اولاد میں سے اس کے وارثوں کی، وراثت کے طور پر۔” ابن زبیر ~t سے روایت ہے۔
 N: Umra is a gift, for example of a house, for as long as someone lives.
 #4934
