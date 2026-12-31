@@ -8,7 +8,7 @@ import pymupdf as fitz
 
 d = fitz.open(sys.argv[1]); n = m = 0; at = "?"
 for page in d:
-    heads = [(b[1], b[4]) for b in page.get_text("words") if re.fullmatch(r"[ABCD]\d+", b[4]) and b[0] < 90]
+    heads = [(b[1], b[4]) for b in page.get_text("words") if re.fullmatch(r"[A-E]\d+", b[4]) and b[0] < 90]
     for w in page.widgets() or []:
         if (w.field_value or "").strip(): n += 1; print(f"{w.field_name} (page {page.number + 1}): {w.field_value.strip()}\n")
     for a in page.annots() or []:

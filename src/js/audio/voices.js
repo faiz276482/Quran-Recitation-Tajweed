@@ -36,21 +36,26 @@ function ttsOn(btn){btn.dataset.lbl=btn.dataset.lbl||btn.textContent;btn.textCon
 /* the line on the bottom player while a duʿāʾ or hadith is read */
 function sayLbl(btn,card){const b=document.querySelector("#dFocusBar .dfl"),pt=$("ptSheet"),t=pt&&!pt.classList.contains("hide")?$("ptTitle").textContent:b?b.textContent.replace(/^🔊\s*/,"").trim():card.closest(".hd,.nzdk")?pfTitle(card).trim():"";
   return (TTS_NAMES[btn.dataset.hsay]||"")+(t?" · "+t:"")}
+/* Arabic printed without vowel marks (al-Adab al-Mufrad, at-Targhīb, al-Jāmiʿ aṣ-Ṣaghīr): the phone's voice reads it, because it adds the vowels itself as
+   for any Arabic text; the natural voice says only what is written ("wmn" for "wa man"). Without an Arabic voice on the phone the natural one reads after all (owner, 2027-01-01) */
+const arBare=t=>(t.match(/[\u064b-\u0652]/g)||[]).length<0.1*(t.match(/[\u0621-\u064a]/g)||[]).length;
+const AR_BARE="This Arabic has no vowel marks: your phone’s voice adds the vowels itself and can get one wrong.";
 /* o.el = read this text instead of the card's (the practise sheet), o.box = where the voice's messages go, o.all = Play all asks, not the user's finger */
 function hSay(btn,o={}){
   if(!o.all)dByHand();const same=TTS.btn===btn;ttsStop();if(same)return;
   const card=btn.closest(".hd,.nzdk"),l=btn.dataset.hsay,el=o.el||(card.classList.contains("nzdk")?card.querySelector(l==="ar"?".nzar":l==="ur"?".nzur":".nzen"):card.querySelector(l==="ar"?".hdar":`.hdtr[data-tl="${l}"]`));if(!el)return;
   const box=o.box||card;
   if(l==="ar"&&card.dataset.au&&store.get("tts-userec")!==false){recSay(btn,box,el,card.dataset.au);return}
+  if(l==="ar"&&arBare(el.textContent)&&(ttsVoices("ar").length||!ttsVoices("").length)){phoneSay(btn,box,l,el,AR_BARE);return}
   /* TTS.wait = this button reads as soon as the question is answered (or the phone's voices are known): Play all waits there (owner, 2026-12-28) */
   if(l==="ar"&&store.get("tts-voice-ar")==null){TTS.wait=btn;const q=ttsMsg(box,`<b>Natural Arabic voice?</b> It runs on this phone after a one-time download of about 112 MB (82 MB if the recitation checker is already on this phone), and sounds much less robotic than the phone voice. <span class="row2" style="margin-top:6px"><button class="bm" data-hvdl="piper">⬇ Download &amp; play</button><button class="bm" data-hvdl="phone">Use phone voice</button></span>`,true);if(o.all)q.scrollIntoView({block:"nearest"});
     box.querySelectorAll("[data-hvdl]").forEach(b=>b.onclick=()=>{store.set("tts-voice-ar",b.dataset.hvdl==="piper"?"piper":"");const all=o.all&&TTS.wait===btn;ttsMsg(box,"");hSay(btn,{...o,all})});return}
   if(l==="ar"&&ttsUsePiper()){piperSay(btn,box,el);return}
   phoneSay(btn,box,l,el)}
-function phoneSay(btn,card,l,el){
+function phoneSay(btn,card,l,el,note=""){
   if(!("speechSynthesis" in window)){ttsMsg(card,"This browser can’t read text aloud.");return}
   const go=()=>{const v=ttsVoice(l);
-    ttsMsg(card,v?"":`No ${TTS_NAMES[l]} voice found on this phone — trying anyway. If you hear nothing, install the ${TTS_NAMES[l]} voice: phone Settings → Text-to-speech (Google “Speech Services”), or iPhone Settings → Accessibility → Spoken Content → Voices. Then pick it with ⚙ Voice.`);
+    ttsMsg(card,v?note:`No ${TTS_NAMES[l]} voice found on this phone — trying anyway. If you hear nothing, install the ${TTS_NAMES[l]} voice: phone Settings → Text-to-speech (Google “Speech Services”), or iPhone Settings → Accessibility → Spoken Content → Voices. Then pick it with ⚙ Voice.`);
     ttsOn(btn);const tok=TTS.tok,mine=f=>(...a)=>{if(tok===TTS.tok)f(...a)};
     let c=null;   /* a voice may say it started before urSpeak has returned: the player is told a moment later */
     const own=mine(()=>{ldOff(btn);if(c)fpOwn({m:c,stop:ttsStop,lbl:()=>sayLbl(btn,card),slp1:"This one"});else setTimeout(own,0)});

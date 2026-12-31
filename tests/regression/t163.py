@@ -37,7 +37,7 @@ with sync_playwright() as p:
         else:ok(a.count()==0 and "Not graded" in t,f"{k}: says that it is not graded")
         ok(c.locator(".hdsrct").text_content().startswith(h[4].split("\n")[0]),f"{k}: as-Suyūṭī's source line")
         if q and q[2]:ok("not for every word" in t,f"{k}: says that his grade is not for every word")
-        ok(c.locator("[data-ptpractice]").count()==0,f"{k}: no vowel marks, so no Practise")
+        ok(c.locator("[data-ptpractice]").count()==0 and c.locator("[data-hsay=ar]").count()==1,f"{k}: no vowel marks: play, but no Practise")
     if no:k="%g"%no[0];g=P[k];ok("No English or Urdu" in card(k).inner_text(),f"{k}: says that it has no translation yet")
     g=P["1"];t=card("1").locator(".hdsuy").inner_text();ok("Aḥmad" in t and "Muslim" in t and "additions" in t and "al-Bukhārī" not in t,"1: the letters of its sources are explained")
     ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),"nothing wider than the phone")

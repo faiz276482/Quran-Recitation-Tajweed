@@ -29,7 +29,7 @@ with sync_playwright() as p:
         ok(c.locator(".hdar").text_content()==H[n][2],f"{n:g}: the text is the data's, letter by letter")
         ok((w[1] in t) if " " in w[1] else c.locator("p.hdsn").count()==0,f"{n:g}: his words stand there when they say more than the tag")
         ok(("not for every word" in t)==bool(w[2]),f"{n:g}: a grade of a part is marked")
-        ok(c.locator("[data-ptpractice],.hdar ~ .hdplay [data-hsay]").count()==0 and "hadith-api" not in t and c.locator(".hdown a").count()==2,f"{n:g}: Arabic not read aloud, two links to a published translation")
+        ok(c.locator("[data-ptpractice]").count()==0 and c.locator("[data-hsay=ar]").count()==1 and "hadith-api" not in t and c.locator(".hdown a").count()==2,f"{n:g}: Arabic can be played but not practised, two links to a published translation")
         ok(c.locator("details.hdaid:not([open])").count()==2 and [c.locator(f".hdtr[data-tl={l}]").text_content() for l in ("en","ur")]==TR[f"{n:g}"][:2],f"{n:g}: 🤖 English and Urdu, closed until tapped")
     go("hadith-adab-290");card(290).locator("[data-hshare]").click();g.locator("#csSheet [data-shgo]").click();g.wait_for_timeout(800);s=g.evaluate("window.__sh")["text"]
     ok(H[290][2][:60] in s and H[290][3][0][1] in s and "OpenITI" in s and "hadith-api" not in s,"share: text, grade in his words, where it is from")
