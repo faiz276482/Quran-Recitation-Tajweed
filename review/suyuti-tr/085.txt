@@ -142,9 +142,9 @@ U: “جس نے جمعہ کے دن وضو کیا اور اچھی طرح وضو �
 E: “Whoever does wudu on Friday, it is enough and it is good; and whoever takes a bath, the bath is better.” From Samurah ~h.
 U: “جس نے جمعہ کے دن وضو کیا تو ٹھیک ہے اور اچھا ہے؛ اور جس نے غسل کیا تو غسل افضل ہے۔” سمرہ ~h سے روایت ہے۔
 #11665
-E: “Whoever takes as patrons those who are not his patrons has taken off the noose of Islam from his neck.” From Jabir ~h.
-U: “جس نے اپنے موالی کے سوا کسی اور کو مولیٰ بنایا، اس نے اسلام کا پھندا اپنی گردن سے اتار دیا۔” جابر ~h سے روایت ہے۔
-N: For “patrons” see the note at 11302. “The noose” is the tie that holds him to Islam. Do not call a particular person a disbeliever because of this text.
+E: “Whoever takes as patrons those who are not his patrons has taken off the loop of Islam from his neck.” From Jabir ~h.
+U: “جس نے اپنے موالی کے سوا کسی اور کو مولیٰ بنایا، اس نے اسلام کا پٹا اپنی گردن سے اتار دیا۔” جابر ~h سے روایت ہے۔
+N: For “patrons” see the note at 11302. “The loop” is the tie that holds him to Islam. Do not call a particular person a disbeliever because of this text.
 #11666
 E: “Whoever takes some people as his patrons without the permission of his patrons, on him is the curse of Allah, the angels and all the people; Allah will accept from him on the Day of Resurrection neither exchange nor ransom.” From Abu Hurairah ~h.
 U: “جس نے اپنے موالی کی اجازت کے بغیر کچھ لوگوں کو مولیٰ بنایا، اس پر اللہ، فرشتوں اور سب لوگوں کی لعنت ہے؛ اللہ قیامت کے دن اس سے نہ کوئی بدلہ قبول کرے گا اور نہ کوئی فدیہ۔” ابوہریرہ ~h سے روایت ہے۔
