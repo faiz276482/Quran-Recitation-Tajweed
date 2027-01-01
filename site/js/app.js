@@ -1100,7 +1100,7 @@ async function offRefresh(msg){const el=$("offS");if(!el)return;$("offl").classL
   $("offX").classList.toggle("hide",!st.had||OFF.busy);$("offStop").classList.toggle("hide",!OFF.busy);$("offBar").classList.toggle("hide",!OFF.busy)}
 /* nobody waits for this one, so its 119 files make no “Loading…” pill (it flickered once per file on the first launch); the Offline card on Home says how far it is */
 async function offQuran(){if(!isPWA()||OFF.q||!navigator.serviceWorker||!navigator.serviceWorker.controller||!navigator.onLine)return;OFF.q=true;
-  try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...[...HB_ALB].map(b=>`/data/hadith-alb/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
+  try{const st=await offStat();if(!st)return;const list=["/data/pt-lex.json","/data/dua-quran.json","/data/hadith-extra/bukhari.json","/data/hadith-extra/nasai.json","/data/hadith-extra/malik.json",...[...HB_AIUR].map(b=>`/data/hadith-ai-ur/${b}.json`),...[...HB_ARF].map(b=>`/data/hadith-ar/${b}.json`),...[...HB_SNG].map(b=>`/data/hadith-sn/${b}.json`),...[...HB_SNA].map(b=>`/data/hadith-ar-sn/${b}.json`),...[...HB_ALB].map(b=>`/data/hadith-alb/${b}.json`),...Array.from({length:114},(_,i)=>`/data/surahs/${i+1}.json`)].filter(x=>!st.dk.has(x));
     let n=st.sur;
     for(const p of list){if(!navigator.onLine)break;if(!OFF.busy&&/surahs/.test(p)){const t=`Saving the Quran for offline… ${n++} of 114 surahs`;ldSay($("offS"),t+(OFF.h||""));ldSay($("offT"),t)}try{const r=await fetch(p,{quiet:1});await r.arrayBuffer()}catch(e){break}await new Promise(r=>setTimeout(r,120))}}
   finally{OFF.q=false;offRefresh()}}
@@ -2815,7 +2815,7 @@ const DTITLE={open1:"Opening duʿāʾ — wash away my sins",open2:"Opening duʿ
  rise1:"Rising — Samiʿa-llāhu li-man ḥamidah",rise2:"Rising — Our Lord, to You is all praise",rise3:"Rising — praise abundant, good and blessed",rise4:"Rising — praise filling the heavens and earth",sujud1:"In sujūd — Glory to my Lord the Most High",sujud2:"In sujūd — to You I have prostrated",sujud3:"In sujūd — forgive all my sins",
  between:"Between the sujūd — My Lord, forgive me",between2:"Between the sujūd — forgive me, have mercy",tashahhud:"Tashahhud",salawat:"The prayer on the Prophet ﷺ",beforesalam:"Before the salām — the four refuges",tash2:"Before the salām — I have wronged myself",tash3:"Before the salām — from sin and debt",tash4:"Before the salām — forgive what I did before and after",
  astaghfirullah:"Astaghfirullāh ×3",after1:"You are Peace (as-Salām)",after2:"None can withhold what You give",after3:"We worship none but Him",subhanallah:"Subḥān Allāh ×33",alhamdulillah:"Al-ḥamdu lillāh ×33",takbir:"Allāhu akbar ×33",after4:"Completing the hundred",after5:"Help me to remember and thank You",
- taslim:"Salām — ending the prayer",witr_qunut:"Qunūt of Witr",witr_after:"After Witr — Subḥāna l-Maliki l-Quddūs",wudu_after:"After wuḍūʾ — the testimony",wudu_after2:"After wuḍūʾ — make me among the repentant",masjid_in:"Entering the masjid",masjid_out:"Leaving the masjid",adhan_after:"After the adhān"};
+ taslim:"Salām — ending the prayer",bismillah_wudu:"Before wuḍūʾ — say Bismillāh",witr_qunut:"Qunūt of Witr",witr_after:"After Witr — Subḥāna l-Maliki l-Quddūs",wudu_after:"After wuḍūʾ — the testimony",wudu_after2:"After wuḍūʾ — make me among the repentant",masjid_in:"Entering the masjid",masjid_out:"Leaving the masjid",adhan_after:"After the adhān"};
 const DCOUNT={astaghfirullah:3,subhanallah:33,alhamdulillah:33,takbir:33,witr_after:3};
 const DLEFT=()=>(nzd().__left||[]);
 function dHref(k){if(k.startsWith("s:"))return "#dua-s-"+k.slice(2);const s=dSecOf(k);return s?`#dua-s-${s.id}/${encodeURIComponent(k)}`:"#dua"}
@@ -2860,13 +2860,83 @@ function renderDua(){const v=$("duaView"),h=location.hash;let m;
   <div class="vt" role="group" aria-label="Which duʿāʾ"><button data-dtab="0" aria-pressed="${tab==0}">Main</button><button data-dtab="1" aria-pressed="${tab==1}">Other</button><button data-dtab="3" aria-pressed="${tab==3}">Feelings</button><button data-dtab="2" aria-pressed="${tab==2}" aria-label="Bookmarked duʿāʾ">${bmk(tab==2)} ${favL.length||""}</button></div></div>
   <div id="dBody"></div>`;
   v.querySelectorAll("[data-dtab]").forEach(b=>b.onclick=()=>{store.set("dua-tab",+b.dataset.dtab);renderDua()});
-  const body=()=>{const q=$("dQ").value.trim().toLowerCase();
-    if(q){const hits=[];for(const s of DSEC)for(const k of s.items||[]){if(k.startsWith("q:")||hits.some(x=>x[0]===k))continue;const x=nzd()[k]||{};if([dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))hits.push([k,s])}
-      $("dBody").innerHTML=hits.length?`<ol class="dlist">${hits.map(([k,s])=>`<li><a href="#dua-${k}"><span class="dn">${emH(s.em)}</span><span><b>${escH(dTitle(k))}</b><small>${escH(s.t)}</small></span></a></li>`).join("")}</ol>`:`<p class="small">No duʿāʾ found.</p>`;return}
+  const body=()=>{const q=$("dQ").value.trim();
+    if(q){$("dBody").innerHTML=dSearchHTML(q);if(!DS.q)dqLoad().then(n=>{const e=$("dQ");if(n&&e&&e.value.trim())body()});return}
     if(tab==2){const ks=favL;$("dBody").innerHTML=ks.length?`<ol class="dlist">${ks.map(k=>`<li><a href="${dHref(k)}"><span class="dn">${dIco(k,"🔖")}</span><span><b>${escH(dTitle(k))}</b><small>${escH(dSub(k))}</small></span></a></li>`).join("")}</ol><p class="small">Your duʿāʾ and section bookmarks also appear in Home → Bookmarks, together with āyāt and hadith.</p>`:`<p class="small">Tap ${bmk(0)} on any duʿāʾ, or “Bookmark this section” at the top of a section, to bookmark it.</p>`;return}
     $("dBody").innerHTML=`${tab==0?duNow():""}<div class="dgrid">${DSEC.filter(s=>s.tab==tab).map(s=>`<a class="dcard" href="#dua-s-${s.id}">${fav.has("s:"+s.id)?`<span class="dstar" role="img" aria-label="Bookmarked">${bmk(1)}</span>`:""}<b>${escH(s.t)}</b><span class="dem" aria-hidden="true">${emH(s.em)}</span>${s.soon?`<small>Coming soon</small>`:`<small>${s.items.length} duʿāʾ</small>`}</a>`).join("")}</div>
      <p class="small" style="margin-top:12px">Arabic is copied by program from the hadith or from Ḥiṣn al-Muslim — never typed by hand — with the reference and grading on each card.</p>`};
   $("dQ").oninput=body;body();scrollTo(0,0)}
+/* THE SEARCH OF THE DUʿĀʾ PAGES, one for all its boxes: Duʿāʾ (#dQ), inside a section (#dSQ), the Tasbīḥ list (#tsbQ).
+   Finds English, transliteration in any spelling (adhan = azan = adhān), Urdu, Roman Urdu and Arabic with or without vowel marks (owner, 2027-01-01).
+   dFind(q) → {empty, item(k, title) → score (0 = no), sec(s) → score}. Runs on the phone; the text of the Quran duʿāʾ comes from /data/dua-quran.json (dqLoad).
+   DS_SAME = words people type for the same thing: search words only, never shown, not Quran / hadith / duʿāʾ text. */
+const dsKey=t=>String(t||"").replace(/\{[^:{}]*:([^{}]*)\}/g,"$1").toLowerCase().replace(/و\u0670/g,"ا").normalize("NFD")
+  .replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640\u200b-\u200f'’‘`ʿʾʼء]/g,"")
+  .replace(/ٱ/g,"ا").replace(/[یىے]/g,"ي").replace(/ک/g,"ك").replace(/[ہھۃةە]/g,"ه").replace(/ں/g,"ن")
+  .replace(/[a-z]+/g,w=>w.replace(/dh/g,"z").replace(/th/g,"s").replace(/gh/g,"g").replace(/ph/g,"f").replace(/q/g,"k").replace(/w/g,"v").replace(/ee/g,"i").replace(/oo/g,"u").replace(/(.)\1+/g,"$1").replace(/(..)ah$/,"$1a"))
+  .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const DS_STOP=new Set(dsKey("dua duas duaa duain duaen dua's supplication supplications the a an of for to in on at when and is i my ki ka ke kay ko se me mein main hone hona ho hai kare karen par aur wali wala wale karne karte krne waqt time دعا دعاء دعائیں کی کا کے کو سے میں پر اور وقت والی في من عند على"));
+const DS_SAME=["adhan azan azaan azhan اذان الأذان نداء","masjid mosque masjed مسجد المسجد","wudu wuzu wudhu wazu vuzu ablution وضو الوضوء","ghusl gusal bath غسل",
+ "toilet bathroom washroom lavatory bathrum بیت_الخلا الخلاء","prayer pray salah salat salaat namaz namaaz نماز صلاة الصلاة","after baad bad بعد","before pehle pahle qabl پہلے قبل",
+ "sleep sleeping bed sona sone neend سونا سونے نیند نوم النوم","wake waking jagna jagne uthna uthne بیدار جاگنے استيقاظ الاستيقاظ","dream nightmare khwab khwaab خواب المنام","morning subah subh sabah صبح الصباح","evening shaam sham masa شام المساء","night raat رات الليل",
+ "eat eating food meal khana khane khaana khaane کھانا کھانے طعام الطعام","drink drinking water pani peena peene پانی پینے شرب","fast fasting sawm siyam roza rozah roze روزہ صوم الصيام","iftar iftaar iftari break افطار افطاری الإفطار","ramadan ramazan ramzan ramadhan رمضان",
+ "travel travelling traveling journey safar سفر السفر","leaving leave going niklna nikalna nikalne nikalte jana jaana jate نکلنا نکلنے نکلتے جانے الخروج","entering enter dakhil dakhla داخل دخول","returning return wapas wapsi lautna واپس واپسی الرجوع","home house ghar گھر البيت المنزل","clothes clothing dress garment kapda kapde kapra kapre libas کپڑے لباس ثوب الثوب","mirror aaina آئینہ",
+ "sick sickness illness ill pain disease bimar bimari beemar beemari dard shifa بیمار بیماری درد شفا مرض المريض","ruqyah ruqya رقیہ الرقية","evil_eye nazar nazr نظر العين","magic sihr jadu jaadu جادو سحر","shaytan satan devil shaitan shaytaan شیطان الشيطان",
+ "grief worry anxiety sadness distress sorrow gham pareshani pareshaani fikr غم پریشانی حزن الهم كرب","anger angry gussa gusse ghussa غصہ غضب الغضب","weakness weak helplessness kamzori kamzor کمزوری کمزور ضعف","fear afraid scared khauf dar ڈر خوف",
+ "debt loan qarz qarza karz قرض دين الدين","provision rizq rizk rozi sustenance wealth money رزق روزی مال","knowledge ilm exam exams study imtihan علم امتحان","parents walidayn walidain waldain maa baap والدین الوالدين","children child offspring baby son aulad aulaad bacche bache اولاد بچے الذرية الأولاد","marriage married marry wedding nikah shadi shaadi نکاح شادی الزواج",
+ "death dead dying funeral janazah janaza maut mayyat موت جنازہ میت الميت الجنازة","grave graveyard qabr qabar qabristan قبر قبرستان القبور","rain barish baarish بارش مطر المطر","thunder گرج الرعد","wind aandhi آندھی ہوا الريح","moon chand chaand hilal چاند هلال الهلال",
+ "forgive forgiveness repent repentance istighfar tawbah tauba toba maghfirat maafi توبہ استغفار مغفرت معافی الاستغفار","hell fire jahannam dozakh جہنم دوزخ النار","paradise jannah jannat جنت الجنة","guidance hidayat hidayah ہدایت الهدى","salawat durood darood durud درود","guest host mehman مہمان الضيف",
+ "market bazaar bazar shopping بازار السوق","sneeze sneezing cheenk chheenk چھینک العطاس","hajj haj umrah umra حج عمرہ العمرة","enemy enemies dushman دشمن العدو","istikhara istikhaarah istikharah استخارہ الاستخارة","qunut qunoot kunut قنوت","witr vitr وتر","tahajjud tahajud تہجد","rukhu ruku rukoo bowing رکوع","sujud sajda sajdah sijda prostration سجدہ سجود","tashahhud attahiyat at-tahiyyat tahiyyat تشہد التحيات","thank thanks gratitude shukr shukar شکر","protection protect refuge hifazat panah حفاظت پناہ"]
+ .map(g=>g.split(" ").map(w=>dsKey(w.replace(/_/g," ")).join(" ")));
+const DS={t:{},q:null,ru:null};
+/* " word word " of each part, kept: h = title, b = everything else, l = the text of a whole long sūrah (as-Sajdah, az-Zumar …): it holds so many
+   words that only words standing together in it count */
+function dsItem(k){if(DS.t[k])return DS.t[k];const pad=x=>" "+dsKey(x).join(" ")+" ";let b,l=[];
+  if(k.startsWith("q:")){const d=DQ[k.slice(2)]||{},A=[];let long=0;
+    if(DS.q&&d.q)for(const [s,a,z] of d.q){const S=DS.q[s]||{};for(const n in S)if(!a||(+n>=a&&+n<=(z||a))){A.push(...S[n]);long++}}
+    b=[d.t,d.note,d.ref];if(long>20)l=A;else b.push(...A)}
+  else{const x=nzd()[k]||{};b=[x.ar,x.tr,NZ_EN[k]||x.en,x.ur,x.ref,DUA_NOTE[k]]}
+  return DS.t[k]={h:pad(dTitle(k)),b:b.map(pad).join("|"),l:l.map(pad).join("|")}}
+/* the Quran duʿāʾ are long āyāt in 41 sūrah files: their text alone is one small file, made by scripts/make_dua_quran.py */
+function dqLoad(){if(DS.q)return Promise.resolve(false);
+  return DS.p||(DS.p=fetch(`data/dua-quran.json?v=${DATAV}`,{quiet:1}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{DS.q=j;DS.ru=null;for(const k in DS.t)if(k.startsWith("q:"))delete DS.t[k];return true}).catch(()=>{DS.p=null;return false}))}
+/* Roman Urdu: the smart search's own rules (ru…), on the Urdu words that stand in the duʿāʾ */
+function dsRu(){if(DS.ru)return DS.ru;const n=new Map(),add=t=>{for(const w of String(t||"").match(/[\u0621-\u06d3]+/g)||[])n.set(w,(n.get(w)||0)+1)};
+  const N=nzd();for(const k in N)add(N[k].ur);if(DS.q)for(const s in DS.q)for(const a in DS.q[s])add(DS.q[s][a][2]);
+  return DS.ru=ruIndex([...n].map(x=>x.join("\t")).join("\n"))}
+const dsAr=w=>/[\u0600-\u06ff]/.test(w),dsBare=w=>w.replace(/ا/g,"");
+/* does the text hold the word? A Latin word at the start of a word; Arabic script also inside one (ال, و and ب are written on the word) */
+const dsHas=(t,w)=>t.includes(" "+w)||(w.length>2&&dsAr(w)&&t.includes(w));
+function dFind(q){const raw=dsKey(q);let W=raw.filter(w=>!DS_STOP.has(w));if(!W.length)W=raw;
+  /* "neend se uthne" is about waking, not sleeping */
+  const same=(g,w)=>DS_SAME.find(x=>x[0]===dsKey(g)[0]).includes(w);if(W.some(w=>same("wake",w))&&W.some(w=>!same("sleep",w)))W=W.filter(w=>!same("sleep",w));
+  const all=W.join(""),whole=raw.join("");
+  const keys=[...new Set(DSEC.flatMap(s=>s.items||[]))],any=f=>keys.some(k=>{const x=dsItem(k);return f(x.h)||f(x.b)})||DSEC.some(s=>f(dsSec(s)));
+  const typed=new Map(String(q).toLowerCase().split(/\s+/).map(w=>[dsKey(w).join(" "),w]));
+  const Q=W.map(w=>{const same=DS_SAME.filter(g=>g.includes(w)).flat().filter(x=>x!==w),f=[w];
+    if(w.length>5&&!dsAr(w)){const b=w.replace(/(ing|ed|es|s)$/,"");if(b!==w&&b.length>3)f.push(b)}
+    let has=t=>f.some(x=>dsHas(t,x));
+    /* nothing has it as typed: Roman Urdu, Arabic without its alifs (the Quran writes many of them small), then any part of a word */
+    if(!same.length&&!any(has)){const [u0,us]=dsAr(w)||!/[aeiouy]/.test(w)?[null,9]:ruBest(typed.get(w)||w,dsRu()),u=us<.6&&u0,uk=u&&dsKey(u).join(" "),b=dsBare(w),h1=t=>t.includes(" "+uk+" "),h2=t=>dsBare(t).includes(b),h3=t=>t.includes(w);
+      if(uk&&any(h1))has=h1;else if(dsAr(w)&&b.length>2&&any(h2))has=h2;else if(w.length>3)has=h3}
+    return {has,full:t=>t.includes(" "+w+" "),same:t=>same.some(x=>t.includes(" "+x+(x.length<4||dsAr(x)?" ":"")))}});
+  const join=t=>{const c=t.replace(/ /g,"");return (all.length>4&&c.includes(all))||(whole.length>4&&c.includes(whole))};
+  const sec=s=>{const t=dsSec(s);let n=0;for(const w of Q){const p=w.has(t)?5:w.same(t)?4:0;if(!p)return join(t)?5:0;n+=p}return n/Q.length};
+  return {empty:!W.length,words:W.length,sec,item(k,title,s,part){if(!W.length)return 1;const x=dsItem(k),h=x.h+(title?" "+dsKey(title).join(" ")+" ":""),st=s?dsSec(s):"";let n=0,head=0,got=0;
+    for(const w of Q){const p=w.full(h)?6.5:w.has(h)?6:w.same(h)?5:st&&(w.has(st)||w.same(st))?3:w.full(x.b)?2.2:w.has(x.b)?2:w.same(x.b)?1:0;if(!p){if(part)continue;n=-1;break}got++;n+=p;if(p>4)head++}
+    const j=join(h)?6:join(x.b)?2:join(x.l)?1:0;if(part)return got/Q.length>=.5?n:0;return n<0?j:Math.max(n/Q.length+(head===Q.length?1:0),j)}}}
+function dsSec(s){return s._k||(s._k=" "+dsKey(s.t).join(" ")+" ")}
+/* Duʿāʾ → search: the sections whose name fits, then the duʿāʾ, best first */
+function dSearchHTML(q){const F=dFind(q);if(F.empty)return "";const best=new Map();
+  for(const s of DSEC)for(const k of s.items||[]){const n=F.item(k,s.tt&&s.tt[k],s)-(s.tab==9?.5:0);if(n>0&&!(best.has(k)&&best.get(k)[0]>=n))best.set(k,[n,k,s])}
+  /* no duʿāʾ has every word ("neend se uthne ki dua"): those with the most of them, the best ten */
+  let few=false;if(!best.size&&F.words>1){few=true;for(const s of DSEC)if(s.tab!=9)for(const k of s.items||[]){const n=F.item(k,s.tt&&s.tt[k],s,true);if(n>0&&!(best.has(k)&&best.get(k)[0]>=n))best.set(k,[n,k,s])}}
+  const S=DSEC.filter(s=>!s.soon&&F.sec(s)>0).sort((a,b)=>(a.tab==9)-(b.tab==9)),len=x=>dTitle(x[1]).length,H=[...best.values()].sort((a,b)=>b[0]-a[0]||len(a)-len(b)).slice(0,few?10:undefined);
+  if(!S.length&&!H.length)return `<p class="small" role="status">No duʿāʾ found. Try fewer words, or another spelling.</p>`;
+  const row=(h,e,t,s)=>`<li><a href="${h}"><span class="dn">${emH(e)}</span><span><b>${escH(t)}</b><small>${escH(s)}</small></span></a></li>`;
+  return `${few&&!S.length?`<p class="small" role="status">No duʿāʾ has all these words. The closest:</p>`:""}<ol class="dlist">${S.map(s=>row("#dua-s-"+s.id,s.em,s.t,s.tab==9?"Guide":"Whole section · "+(s.items||[]).length+" duʿāʾ")).join("")}${H.map(([,k,s])=>row(s.tab==9?"#dua-"+k:`#dua-s-${s.id}/${encodeURIComponent(k)}`,s.em,(s.tt&&s.tt[k])||dTitle(k),s.t)).join("")}</ol>`}
+/* inside a section: hides what does not fit */
+function dSecFilter(s,ol,q){const F=q.trim()?dFind(q):null;s.items.forEach((k,i)=>ol.children[i].classList.toggle("hide",!!F&&!F.item(k,s.tt&&s.tt[k])))}
 /* Pillars of Islam: an explainer of the five pillars, each with its evidence from the Qurʾān and authentic Sunnah */
 const PIL=[{"id":"shahadah","n":"1","t":"Shahādah — the testimony of faith","ar":"الشهادة","what":"Lā ilāha illā Allāh, Muḥammadun rasūlu Allāh. It is the first pillar Islam is built on (al-Bukhārī 8); whoever dies knowing it enters Paradise (Muslim 26). It is said with the tongue, believed in the heart and lived by in action (consensus of Ahl as-Sunnah — IslamQA 358160).","pts":["Lā ilāha illā Allāh has two parts: a denial — no one has the right to be worshipped — and an affirmation — except Allah. Every act of worship (duʿāʾ, prayer, sacrifice, vows, reliance, fear and hope) is for Allah alone (al-Bayyinah 98:5).","Muḥammadun rasūlu Allāh means: believe what he ﷺ told, obey what he commanded, keep away from what he forbade, and worship Allah only in the way he taught (al-Ḥashr 59:7).","Scholars gather its conditions from the Qurʾān and Sunnah: knowledge, certainty, acceptance, submission, truthfulness, sincerity and love (IslamQA 9104, 12295).","Shirk — giving any worship to other than Allah — cancels it; Allah does not forgive shirk for one who dies upon it (an-Nisāʾ 4:48)."],"ev":["q:pq_shahadah","pl_shahadah"],"links":[["🧭 Names of Allah","#dua-s-names"]],"steps":[]},{"id":"salah","n":"2","t":"Ṣalāh — the five daily prayers","ar":"الصلاة","what":"The five prayers every day and night — the greatest pillar after the Shahādah and the dividing line between a person and disbelief (Muslim 82).","pts":["Obligatory on every Muslim who is sane and has reached puberty. Farḍ rakʿahs: Fajr 2, Ẓuhr 4, ʿAṣr 4, Maghrib 3, ʿIshāʾ 4. On a journey the four-rakʿah prayers are shortened to two (an-Nisāʾ 4:101).","Each prayer has its fixed time (an-Nisāʾ 4:103).","Conditions: purity with wuḍūʾ (al-Māʾidah 5:6), or tayammum when there is no water; a clean body, clothes and place; covering the ʿawrah; facing the qiblah; and the time having begun.","Pray as the Prophet ﷺ prayed (al-Bukhārī 631) — the “How to pray” page in this app follows al-Albānī’s Ṣifat Ṣalāt an-Nabī.","Men pray in congregation in the masjid; on Friday the Jumuʿah prayer replaces Ẓuhr (al-Jumuʿah 62:9)."],"ev":["q:pq_salah","pe_sallu","pl_salah"],"links":[["🕌 How to pray & prayer times","#namaz"],["🧭 Qibla","#qibla"]],"steps":[]},{"id":"zakah","n":"3","t":"Zakāh — the obligatory charity","ar":"الزكاة","what":"A fixed share of wealth given once a year to those Allah named. It purifies the wealth and the soul (at-Tawbah 9:103).","pts":["Due when your wealth reaches the niṣāb and a full lunar year passes over it. The niṣāb is the value of about 87.48 g of gold or 612.36 g of silver — the weights used in the calculator (Abū Dāwūd 1573 — ṣaḥīḥ per al-Albānī, ḍaʿīf per Zubair ʿAlī Zaʾī).","Gold, silver, cash, savings and trade goods: 2.5% (one-fortieth). Crops: one-tenth if watered by rain or springs, one-twentieth if irrigated with effort (al-Bukhārī 1483). Livestock have their own fixed amounts.","Given to the eight named in at-Tawbah 9:60: the poor, the needy, those who collect it, those whose hearts are being drawn to Islam, freeing captives, those in debt, in the path of Allah, and the stranded traveller.","Withholding zakāh is a grave sin (at-Tawbah 9:34–35).","Zakāt al-Fiṭr is separate: one ṣāʿ of food for every Muslim, young and old, given before the ʿĪd prayer (al-Bukhārī 1503)."],"ev":["q:pq_zakah","pl_zakah","pe_ushr","q:pq_masarif"],"links":[["🪙 Zakat calculator","#zakat"]],"steps":[]},{"id":"sawm","n":"4","t":"Ṣawm — fasting Ramaḍān","ar":"الصوم","what":"Fasting every day of Ramaḍān from true dawn (Fajr) until sunset — leaving food, drink and marital relations for the sake of Allah, to attain taqwā (al-Baqarah 2:183).","pts":["Obligatory on every sane, adult Muslim who is resident and able. The sick and the traveller may break the fast and make up the days later (al-Baqarah 2:184–185). A woman in menses or post-natal bleeding does not fast and makes the days up — but not the prayers (Muslim 335).","The intention is made in the heart before Fajr for the obligatory fast (Abū Dāwūd 2454 — ṣaḥīḥ per al-Albānī; Zubair ʿAlī Zaʾī grades it ḍaʿīf). No spoken formula is reported.","Eat suḥūr — there is blessing in it — and break the fast as soon as the sun has set (al-Bukhārī 1923, 1957).","Fasting includes the tongue and limbs: leave lying, false speech and acting on it (al-Bukhārī 1903).","Whoever fasts Ramaḍān with faith, seeking reward, has his past sins forgiven (al-Bukhārī 38)."],"ev":["q:pq_sawm","pl_sawm","pe_suhur","pe_iftar","pe_zur","pe_qada","q:pq_rukhsah"],"links":[["🌙 Ramaḍān duʿāʾ","#dua-s-ramadan"]],"steps":[]},{"id":"hajj","n":"5","t":"Ḥajj — pilgrimage to the House","ar":"الحج","what":"Pilgrimage to the Kaʿbah in Makkah in Dhul-Ḥijjah — obligatory once in a lifetime on whoever is able (Āl ʿImrān 3:97).","pts":["Obligatory once in a lifetime on every adult Muslim who is able: healthy, with provision beyond their needs and debts, and a safe route. More than once is voluntary (Muslim 1337).","A woman travels for Ḥajj with a maḥram (al-Bukhārī 1862).","Its pillars, as most scholars list them: iḥrām (entering the rites with intention); standing at ʿArafah on 9 Dhul-Ḥijjah — “Ḥajj is ʿArafah” (Abū Dāwūd 1949), whoever misses it misses the Ḥajj; ṭawāf al-ifāḍah; and saʿy between aṣ-Ṣafā and al-Marwah.","An accepted Ḥajj, free of obscenity and sin, returns a person like the day his mother bore him (al-Bukhārī 1521).","ʿUmrah — iḥrām, ṭawāf, saʿy and shaving or shortening the hair — can be done at any time of the year (al-Bukhārī 1775, 1782)."],"ev":["q:pq_hajj","pl_hajj","pe_arafah","pe_mahram","pl_hajj2"],"links":[["🕋 Ḥajj & ʿUmrah duʿāʾ","#dua-s-hajj"]],"steps":[]}];
 /* the numbered cards of every guide page (Pillars, Ḥajj, Ramaḍān, Prayers, Bidʿah, Shirk, Give). id = the DSEC section its evidence belongs to */
@@ -3077,7 +3147,7 @@ function dSecHTML(s,cards){const fav=dFav(),day=DU_DAY.includes(s.id),af=s.id===
 function dSecWire(v,s,open,cards){const id=s.id,inList=!vwCards("du-view"),ol=v.querySelector(".dsec");$("dPlayAll").onclick=()=>dPlayAll(s);
   if(cards)duCards(ol,s,open);else if(inList)foldList(ol,{at:open?s.items.indexOf(open):-1,fill:i=>dCard(s.items[i],s.id)});
   if(!cards){if(!inList)ol.addEventListener("click",e=>{const d=e.target.closest("summary")&&!e.target.closest("[data-dfav]")&&e.target.closest("details[data-dk]");if(d){e.preventDefault();dSecGo(id,d.dataset.dk)}});
-    $("dSQ").oninput=()=>{const q=$("dSQ").value.trim().toLowerCase();s.items.forEach((k,i)=>{const x=nzd()[k]||{};ol.children[i].classList.toggle("hide",!!q&&![(s.tt&&s.tt[k])||dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))})};if(DU_CNT.includes(id))duTick(s)}}
+    $("dSQ").oninput=()=>{const go=()=>{const e=$("dSQ");if(e&&ol.isConnected)dSecFilter(s,ol,e.value)};go();if(!DS.q&&s.items.some(k=>k.startsWith("q:")))dqLoad().then(n=>n&&go())};if(DU_CNT.includes(id))duTick(s)}}
 /* where the list stands: its cards open on the same page, #dua-s-<id>/<key> or, on the Namaz page, #namaz-after/<key> (owner, 2026-12-27: the same code, and one stays in Namaz) */
 const dBase=id=>location.hash.startsWith("#namaz")?"#namaz-after":"#dua-s-"+id;
 function dSecGo(id,k){location.hash=`${dBase(id)}/${encodeURIComponent(k)}`}
@@ -3880,6 +3950,11 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.9.2",d:"2027-01-01",pr:68,t:"🔎 The duʿāʾ search finds what you type",i:[
+  "Fixed: “adhan” found nothing, because the search wanted the exact letters of “adhān”. Now adhan, azan, azaan and adhaan all find it, and so do wudu and wuzu, ramadan and ramzan.",
+  "Search duʿāʾ in English, Urdu or Arabic, with or without vowel marks, or in Urdu written with English letters, such as “sone ki dua” or “ghar se nikalne ki dua”.",
+  "It now also finds the duʿāʾ from the Quran and whole sections, and shows the best match first. If no duʿāʾ has all your words, it shows the closest.",
+  "The search inside a section and in the Tasbīḥ list works the same way."]},
  {v:"15.9.1",d:"2027-01-01",pr:66,t:"📖 al-Adab al-Mufrad: the translation checked against a published one",i:[
   "The 🤖 English and Urdu of al-Adab al-Mufrad were compared with a published English translation, hadith by hadith (1,235 of 1,322), and every difference was settled from the Arabic.",
   "13 hadith are put right, above all the Urdu of 695, where a “not” too many turned the sense round. 26 have a new or clearer translator's note where the Arabic can be read in two ways.",
@@ -4990,11 +5065,9 @@ function tsbClick(e){const b=e.target.closest("[data-tsb]");if(!b||!TSB||!/^#tas
      <button data-tsb="close" style="margin-top:10px;width:100%">Close</button>`);return}
   if(a==="pick"){const k=b.dataset.k;S.dhikr=k;const n=k?tsbCount(k):0;if(n>0)S.target=n;S.count=k?nzcGet(k,n):0;S.rounds=0;S.hist=[];tsbSave();$("tsbSh").innerHTML="";tsbDraw();return}}
 $("toolView").addEventListener("click",tsbClick);
-/* the search box of the dhikr list: every typed word, or all of it written together (“subhanallah”), in the title, Arabic, transliteration, English or Urdu */
-const tsbKey=s=>fold(String(s||"").replace(/\{[^:{}]*:([^{}]*)\}/g,"$1")).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[^\p{L}\p{N}]/gu,"");let TSB_T={};
-function tsbFind(q){const W=q.trim().split(/\s+/).map(tsbKey).filter(Boolean),all=W.join("");let n=0;
-  document.querySelectorAll("#tsbSh .tsbit").forEach(b=>{const k=b.dataset.k,x=k&&nzd()[k];if(x&&!TSB_T[k])TSB_T[k]=[dTitle(k),x.ar,x.tr,NZ_EN[k]||x.en,x.ur].map(tsbKey);
-    const T=k&&TSB_T[k],hit=!all||!!T&&(T.some(t=>t.includes(all))||W.every(w=>T.some(t=>t.includes(w))));b.classList.toggle("hide",!hit);if(hit)n++});
+/* the search box of the dhikr list: the same search as on the duʿāʾ page (dua/dua-search.js) */
+function tsbFind(q){const F=q.trim()?dFind(q):null;let n=0;
+  document.querySelectorAll("#tsbSh .tsbit").forEach(b=>{const k=b.dataset.k,hit=!F||!!(k&&nzd()[k]&&F.item(k));b.classList.toggle("hide",!hit);if(hit)n++});
   document.querySelectorAll("#tsbSh .tsbgh").forEach(h=>{let e=h.nextElementSibling,on=false;while(e&&e.matches(".tsbit")){on=on||!e.classList.contains("hide");e=e.nextElementSibling}h.classList.toggle("hide",!on)});$("tsbNo").classList.toggle("hide",n>0)}
 $("toolView").addEventListener("input",e=>{if(e.target.id==="tsbQ")tsbFind(e.target.value)});
 /* 🌱 Sunnah suggestions of the planner (owner, 2026-12-25): while a task is added, the form offers the sunnah acts of that part of the day, once each, never pushed; the Day page mentions tomorrow's sunnah fast.
@@ -6864,9 +6937,9 @@ const ST_DL=[
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
- {id:"quran",em:"📖",s:"All sūrahs",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
-  parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
-  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
+ {id:"quran",em:"📖",s:"All sūrahs",t:"Quran text",d:"Sūrah files, the practice word list and the duʿāʾ search. Small; the installed app saves them again by itself when it is online.",
+  parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"],["dq","Āyāt of the duʿāʾ, for their search",(c,u,p)=>c==="data-v1"&&p==="/data/dua-quran.json"]],
+  ok:(h,n)=>n("sur")>=114&&h("lex")&&h("dq"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
  {id:"mosque",em:"📍",s:"Within 10 km of you",t:"Mosque Finder list",d:"The masjids within 10 km of your place, for offline use (usually well under 1 MB). To save another city too, open it in Mosque Finder.",
   parts:[["near","Around your place",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")&&(p.endsWith("/index.json")||!!MF.near&&MF.near.has(p))],["far","Other places you opened",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")]],
   ok:(h,n)=>h("near")&&!!MF.near&&n("near")>MF.near.size,opt:["far"],all:1,need:()=>!!nzPlace(),needNote:"Choose your place in Mosque Finder first; then its masjids can be saved.",dl:()=>mfSave(),after:()=>{MF.ix=null;MF.T={}}},

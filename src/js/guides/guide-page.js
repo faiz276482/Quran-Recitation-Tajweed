@@ -45,7 +45,7 @@ function dSecHTML(s,cards){const fav=dFav(),day=DU_DAY.includes(s.id),af=s.id===
 function dSecWire(v,s,open,cards){const id=s.id,inList=!vwCards("du-view"),ol=v.querySelector(".dsec");$("dPlayAll").onclick=()=>dPlayAll(s);
   if(cards)duCards(ol,s,open);else if(inList)foldList(ol,{at:open?s.items.indexOf(open):-1,fill:i=>dCard(s.items[i],s.id)});
   if(!cards){if(!inList)ol.addEventListener("click",e=>{const d=e.target.closest("summary")&&!e.target.closest("[data-dfav]")&&e.target.closest("details[data-dk]");if(d){e.preventDefault();dSecGo(id,d.dataset.dk)}});
-    $("dSQ").oninput=()=>{const q=$("dSQ").value.trim().toLowerCase();s.items.forEach((k,i)=>{const x=nzd()[k]||{};ol.children[i].classList.toggle("hide",!!q&&![(s.tt&&s.tt[k])||dTitle(k),NZ_EN[k]||x.en||"",x.ur||"",x.ar||"",x.tr||""].join(" ").toLowerCase().includes(q))})};if(DU_CNT.includes(id))duTick(s)}}
+    $("dSQ").oninput=()=>{const go=()=>{const e=$("dSQ");if(e&&ol.isConnected)dSecFilter(s,ol,e.value)};go();if(!DS.q&&s.items.some(k=>k.startsWith("q:")))dqLoad().then(n=>n&&go())};if(DU_CNT.includes(id))duTick(s)}}
 /* where the list stands: its cards open on the same page, #dua-s-<id>/<key> or, on the Namaz page, #namaz-after/<key> (owner, 2026-12-27: the same code, and one stays in Namaz) */
 const dBase=id=>location.hash.startsWith("#namaz")?"#namaz-after":"#dua-s-"+id;
 function dSecGo(id,k){location.hash=`${dBase(id)}/${encodeURIComponent(k)}`}

@@ -3,6 +3,11 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.9.2",d:"2027-01-01",pr:68,t:"🔎 The duʿāʾ search finds what you type",i:[
+  "Fixed: “adhan” found nothing, because the search wanted the exact letters of “adhān”. Now adhan, azan, azaan and adhaan all find it, and so do wudu and wuzu, ramadan and ramzan.",
+  "Search duʿāʾ in English, Urdu or Arabic, with or without vowel marks, or in Urdu written with English letters, such as “sone ki dua” or “ghar se nikalne ki dua”.",
+  "It now also finds the duʿāʾ from the Quran and whole sections, and shows the best match first. If no duʿāʾ has all your words, it shows the closest.",
+  "The search inside a section and in the Tasbīḥ list works the same way."]},
  {v:"15.9.1",d:"2027-01-01",pr:66,t:"📖 al-Adab al-Mufrad: the translation checked against a published one",i:[
   "The 🤖 English and Urdu of al-Adab al-Mufrad were compared with a published English translation, hadith by hadith (1,235 of 1,322), and every difference was settled from the Arabic.",
   "13 hadith are put right, above all the Urdu of 695, where a “not” too many turned the sense round. 26 have a new or clearer translator's note where the Arabic can be read in two ways.",

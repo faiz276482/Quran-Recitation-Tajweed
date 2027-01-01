@@ -40,9 +40,9 @@ const ST_DL=[
   after:pk=>{if(pk==="ur"){OFFL.ur=false;store.set("hadith-off",OFFL)}   /* Urdu deleted → not chosen any more; Arabic + English stay complete */
     else if(pk){delete OFFL.rev;store.set("hadith-off",OFFL)}   /* Arabic / English / fixes deleted → ⤓ Download saves what is missing */
     else{delete OFFL.rev;delete OFFL.set;OFFL.ur=HTR.ur;try{localStorage.removeItem("hadith-off")}catch(e){}}try{offRefresh()}catch(e){}}},   /* back to the defaults (Urdu as shown in the reader) */
- {id:"quran",em:"📖",s:"All sūrahs",t:"Quran text",d:"Sūrah files and the practice word list. Small; the installed app saves them again by itself when it is online.",
-  parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"]],
-  ok:(h,n)=>n("sur")>=114&&h("lex"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
+ {id:"quran",em:"📖",s:"All sūrahs",t:"Quran text",d:"Sūrah files, the practice word list and the duʿāʾ search. Small; the installed app saves them again by itself when it is online.",
+  parts:[["sur","Sūrah files",(c,u,p)=>c==="data-v1"&&/^\/data\/surahs\//.test(p)],["lex","Practice word list",(c,u,p)=>c==="data-v1"&&p==="/data/pt-lex.json"],["dq","Āyāt of the duʿāʾ, for their search",(c,u,p)=>c==="data-v1"&&p==="/data/dua-quran.json"]],
+  ok:(h,n)=>n("sur")>=114&&h("lex")&&h("dq"),pwa:1,all:1,dl:()=>offQuran(),busy:()=>OFF.q},
  {id:"mosque",em:"📍",s:"Within 10 km of you",t:"Mosque Finder list",d:"The masjids within 10 km of your place, for offline use (usually well under 1 MB). To save another city too, open it in Mosque Finder.",
   parts:[["near","Around your place",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")&&(p.endsWith("/index.json")||!!MF.near&&MF.near.has(p))],["far","Other places you opened",(c,u,p)=>c==="data-v1"&&p.startsWith("/data/mosques/")]],
   ok:(h,n)=>h("near")&&!!MF.near&&n("near")>MF.near.size,opt:["far"],all:1,need:()=>!!nzPlace(),needNote:"Choose your place in Mosque Finder first; then its masjids can be saved.",dl:()=>mfSave(),after:()=>{MF.ix=null;MF.T={}}},
