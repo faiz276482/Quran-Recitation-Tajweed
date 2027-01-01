@@ -3880,6 +3880,10 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.9.1",d:"2027-01-01",pr:66,t:"📖 al-Adab al-Mufrad: the translation checked against a published one",i:[
+  "The 🤖 English and Urdu of al-Adab al-Mufrad were compared with a published English translation, hadith by hadith (1,235 of 1,322), and every difference was settled from the Arabic.",
+  "13 hadith are put right, above all the Urdu of 695, where a “not” too many turned the sense round. 26 have a new or clearer translator's note where the Arabic can be read in two ways.",
+  "No scholar has checked the translation yet."]},
  {v:"15.9.0",d:"2027-01-01",pr:57,t:"📖 Three new hadith books, and al-Albānī's numbers",up:{"#hadith":["#hadith-adab","#hadith-mundhiri","#hadith-suyuti","#hadith-targhib","#hadith-jami","#hadith-sahihah"]},i:[
   "New book in the hadith library: al-Adab al-Mufrad, Imam al-Bukhārī's book on manners. All 1,322 hadith, with the numbers scholars cite.",
   "It also holds weak reports, so every hadith shows al-Albānī's grade. Where he graded only a part of it, the card says so and shows his own words.",
