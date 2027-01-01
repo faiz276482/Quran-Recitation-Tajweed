@@ -8,7 +8,7 @@ const RELEASES=[
   "New in Morning: said once, and the Prophet ﷺ guarantees to take you by the hand into Paradise (at-Targhīb wa-t-Tarhīb 972). Before, the app had only the wording for three times, which al-Albānī graded weak.",
   "New: turning over in bed at night, hearing thunder, fearing someone in power (two duʿāʾ), being praised, being ill, and when doubt comes into your heart.",
   "Each card names its hadith and grade, and a tap opens it. Five come from Companions, not from the Prophet ﷺ himself, and their cards say so.",
-  "Three well-known ones stay out: al-Albānī first accepted them and later graded them weak. “Left out” now says so, with the book.",
+  "Three well-known ones stay out, because al-Albānī graded them weak as well: two he took back, one most likely. “Left out” now explains it, with the book.",
   "Fixed: “Protection of Īmān” under Duʿāʾ opened the guide Pillars of Īmān. It shows its duʿāʾ again."]},
  {v:"15.9.2",d:"2027-01-01",pr:68,t:"🔎 The duʿāʾ search finds what you type",i:[
   "Fixed: “adhan” found nothing, because the search wanted the exact letters of “adhān”. Now adhan, azan, azaan and adhaan all find it, and so do wudu and wuzu, ramadan and ramzan.",
