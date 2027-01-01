@@ -15,6 +15,8 @@ function hjPlan(G,today=hjDay()){const at=hjAt(G),got=hjSum(G),need=Math.max(0,h
 const hjBar=p=>`<span class="hjsb" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></span>`;
 function hjRow(X,k="hj"){const G=X[k],K=HK[k];if(!G)return lkRow({h:K.r,e:K.e,t:K.n+" savings",s:"Set a goal",at:"data-norb"});const p=hjPlan(G);
   return lkRow({h:K.r,e:K.e,t:`${K.n} savings, for ${k==="um"?hjMon(G.m+"-01"):G.y}`,s:`${hjFmt(p.got,G.cur)} of ${hjFmt(hjTot(G),G.cur)}${G.p>1?` · ${G.p} people`:""}`,at:"data-norb"}).replace("</small>","</small>"+hjBar(p.pct))}
+/* the two planners, from the Ḥajj & ʿUmrah guide */
+function hjLinks(){const X=dpGet();return `<div class="lkbox">${hjRow(X)}${hjRow(X,"um")}</div>`.replaceAll(" data-norb","")}   /* no data-norb: the back pill returns to the guide */
 const HJ_DEBTROW=lkRow({e:"🤝",t:"Debts come first",s:"If the money is not enough for both, pay the debt first",at:'data-hj="ev"'});
 const hjA=(n,u)=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`,hjF=(n,t)=>hjA(t,"https://urdufatwa.com/view/1/"+n);
 /* hadith: this app's data (gradings checked there). Scholars: pages opened on 2026-12-31. The debt and zakāh points are the same for both */
@@ -54,7 +56,7 @@ function hjForm(v,G,k){const K=HK[k],um=k==="um",td=hjDay(),H=hjOf(dpD(td)),Y=[]
   const X=dpGet(),was=G&&X.t.find(t=>t.i===G.t&&!(t.e&&t.e<td)),F={v:G?String(um?G.m:G.y):(Y[2]||Y[0]||[um?td.slice(0,7):String(H.y||1448)])[0],r:was?(was.r==="week"?2:1):0},cur=G?G.cur:(store.get("zk2")||store.get("zk")||{}).cur||"₹";F.later=!Y.some(q=>q[0]===F.v);F.fam=!!G&&G.p>1;const goal=()=>um?{k,m:F.v}:{k,y:+F.v};
   const fld=(id,l,val,s,at="")=>`<label class="hjsl">${l}<input type="text" id="${id}" value="${escH(val)}" autocomplete="off" ${at}>${s?`<small>${s}</small>`:""}</label>`,N='inputmode="numeric" maxlength="20"';
   v.innerHTML=`${lkHead(G?"Change the goal":"New goal: "+K.n,{b:G?K.r:"#planner",bt:G?K.n+" savings":"Deen & Duniya",s:"You can change it at any time"})}
-   <div class="lkbox">${HJ_DEBTROW}</div>
+   <div class="lkbox">${lkRow({h:um?"#dua-s-hajjguide/umrah":"#dua-s-hajjguide",e:"📖",t:um?"ʿUmrah guide":"Ḥajj guide",s:"What to do, step by step"})}${HJ_DEBTROW}</div>
    <div class="hjsf"><b>${um?"When would you like to go?":"For which Ḥajj?"}</b><div class="hjsch" id="hjY">${Y.map(([y,w])=>`<button type="button" data-hy="${y}">${w}</button>`).join("")}<button type="button" data-hy="0">${um?"Another month":"Later"}</button></div>
     <div id="hjW"><select id="hjS" aria-label="${um?"Month of the ʿUmrah":"Year of the Ḥajj"}">${Z0.map(([y,w])=>`<option value="${y}"${y===F.v?" selected":""}>${w}</option>`).join("")}</select></div>
     <b>Who is going?</b><div class="hjsch" id="hjWho"><button type="button" data-hw="0">Only me</button><button type="button" data-hw="1">With family</button></div>

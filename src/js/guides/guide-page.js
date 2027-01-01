@@ -16,7 +16,7 @@ function renderGuide(G,open){const c=open&&open.split("/")[0],id0=GD_ID[G.id]||G
   const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
   v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:id==="give"?{}:{b:"#dua-s-guides",bt:"All Islamic guides"}),x:(id==="give"?"":gdShareB(id))+duBtns(id)})}
    ${id==="give"?"":`<div class="lkhx">${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div>`:""}${gdSwitch()}</div>`}
-   ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}
+   ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}${id==="hajjguide"?hjLinks():""}
    ${id==="give"?giveHTML(G,evs):`${id==="ramguide"?`${ramBanHTML()}<div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🗓️",t:"Suḥūr and iftār times",s:"For your place, day by day"})}<div data-owed="f"></div>${lkFold({e:"▶️",t:"Learn from a scholar",s:"4 lessons by Shaikh Abdullah Abdur Rasheed Madani"},RMDM)}</div>`:""}
    ${U.ev?`<div id="gdEv">${lkFold({e:"📖",t:U.ev[0],s:U.ev[1]+" · read or listen"},(U.top?"":about)+evs)}</div><h2 class="lklab">${U.n||G.secs.filter(x=>+x.n).length+" chapters"}</h2>`:""}
    ${gdCards()?gdTiles(id,G.secs):`<div class="lkset">${pilCards(G.secs,"#dua-s-"+id)}</div>`}${GIVEBN}`}
