@@ -3,6 +3,9 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.10.1",d:"2027-01-01",pr:71,t:"📤 Share a duʿāʾ in Urdu too",i:[
+  "Fixed: a shared duʿāʾ had only Arabic and English. Its Urdu is now in the message and on the picture, also for the duʿāʾ from the Quran (with the translator’s name).",
+  "Switch Arabic, English or Urdu off in the Share sheet to send only what you want."]},
  {v:"15.10.0",d:"2027-01-01",pr:69,t:"🤲 44 more duʿāʾ from the Sunnah",i:[
   "36 Sunnah duʿāʾ that the app did not have yet, 23 of them in Sunnah Duas: well-being, an easy reckoning, faith that does not turn back, a spacious home, good character, refuge from debt, bad diseases and a hard heart, and more.",
   "The others stand where you need them: a debt as big as Mount Uḥud, lying down to sleep, leaving the masjid, visiting the sick, after a meal, strong wind, Ḥajj, the night prayer, forgiveness, and what to say by name for someone who brings charity.",
