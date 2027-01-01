@@ -39,7 +39,8 @@ async function api(path, o) {
 }
 const WHY = { none: "Open your personal link to answer", link: "This link is not valid. Ask for a new one", off: "This link was switched off", long: "One comment is too long (5,000 letters)", many: "Too many changes today" };
 function status() {
-  const n = Object.keys(OUT).length, s = $("state"); s.className = trouble ? "bad" : "";
+  const n = Object.keys(OUT).length, s = $("state"), w = $("who"); w.hidden = !me; if (me) w.replaceChildren("Answering as ", el("b", {}, me.name));   /* whose link this is, on every screen */
+  s.className = trouble ? "bad" : "";
   s.textContent = WHY[trouble] || (trouble ? `No connection. ${n ? n + (n > 1 ? " answers wait" : " answer waits") + " on this phone" : "Trying again"}` : n ? "Saving…" : me ? "All answers saved ✓" : "Connecting…");
 }
 let sending = false, again = 0;
@@ -90,9 +91,6 @@ function hadith(q, h, own) {
   return el("div.h", {}, el("h3", {}, name), h.gr ? el("p.dim", {}, h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
     el("div.two", {}, h.en ? el("p", {}, h.en) : "", h.ur ? ur(h.ur) : ""), h.note ? el("p.note", {}, el("b", {}, "Translator’s note: "), h.note) : "", own ? answerBox(q.i + "/" + h.n) : "");
 }
-function later(title, make) {   /* a closed row that is filled when it is opened */
-  const d = el("details.more", {}, el("summary", {}, title)); d.addEventListener("toggle", () => { if (d.open && d.children.length === 1) d.append(...make()) }); return d;
-}
 const short = q => { const i = BOOKS.find(b => b.id === view.b).qs.find(x => x[0] === q.i); return i };
 function chips(i) {
   const c = document.querySelector(`[data-chips="${i}"]`); if (!c) return; const q = c.q, V = voices(q), ms = Object.keys(M).map(m => [m, V.filter(a => a.m === m).length]).filter(x => x[1]);
@@ -100,14 +98,13 @@ function chips(i) {
   c.replaceChildren(...(V.length ? [...ms.map(([m, n]) => el("span.chip." + m, {}, `${M[m][0]} ${M[m][1]}${n > 1 ? " × " + n : ""} `)), el("span.dim", {}, (done(q) ? "Answered by " : "Begun by ") + names.join(", "))] : [el("span.dim", {}, "Not answered yet")]));
 }
 function card(q) {
-  const s = short(q), shown = (q.h || []).filter(h => !h.more), more = (q.h || []).filter(h => h.more), many = shown.length !== 1;
+  const s = short(q), shown = q.h || [], many = shown.length !== 1;
   const chip = el("span", { "data-chips": q.i }); chip.q = s;
-  const sum = q.te || (shown.length ? shown.map(h => h.n).slice(0, 6).join(", ") : "More hadith");
+  const sum = q.te || (shown.length ? shown.map(h => h.n).slice(0, 6).join(", ") : "");
   const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, (q.te ? "" : q.bk ? q.bk + " " : "Hadith ") + sum), chip));
   const fill = () => { if (d.children.length > 1) return;
     d.append(el("div.body", {}, el("div.two", {}, el("p", {}, el("b", {}, q.en)), ur(q.ur)), many && shown.length ? el("p.dim", {}, "Mark each hadith, and answer the question at the end.") : "",
-      ...shown.map(h => hadith(q, h, many)), many && shown.length ? el("h3", {}, "Your answer to " + q.i) : "", answerBox(q.i, !many),
-      more.length ? later(`${more.length} more hadith with the same question`, () => more.map(h => later(DATA.name + " " + h.n, () => [hadith(q, h, true)]))) : "")) };
+      ...shown.map(h => hadith(q, h, many)), many && shown.length ? el("h3", {}, "Your answer to " + q.i) : "", answerBox(q.i, !many))) };
   d.addEventListener("toggle", () => { if (d.open) fill() });
   if (!done(s)) { fill(); d.open = true }   /* answered ones, by anybody, start closed */
   return d;
@@ -149,30 +146,40 @@ function home() {
     me ? el("label.tick", {}, el("input", { type: "checkbox", checked: !!me.show, id: "show", onchange: async e => { const v = e.target.checked; try { await api("show", { show: v }); me.show = v } catch (x) { e.target.checked = !v; trouble = x.e || "net"; status() } } }), el("span", {}, "The app may name me as one of the scholars who looked at these translations.", ur("ایپ میں میرا نام لکھا جا سکتا ہے۔", "span"))) : "");
 }
 const FILT = { all: ["All questions", () => true], open: ["Not answered yet", q => !done(q)], mine: ["Answered by me", byMe], split: ["Scholars differ", q => [q[0], ...parts(q)].some(k => new Set(all(k).map(a => a.m).filter(Boolean)).size > 1)], bad: ["Marked wrong or to improve", q => voices(q).some(a => a.m === "wrong" || a.m === "fix")] };
-let eye = null;
+const PER = 25;   /* questions on one page */
 async function book(id) {
   const b = BOOKS.find(x => x.id === id); view = { b: id, f: "all", s: "" }; $("back").hidden = false; document.title = b.name + ": questions";
   page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), el("p", {}, "Loading the questions…"));
   try { if (!DATA[id]) DATA[id] = await (await fetch(`data/${id}.json`)).json() } catch (e) { if (view.b === id) page.lastChild.replaceWith(el("p", {}, "The questions could not be loaded. "), el("button", { onclick: () => book(id) }, "Try again")); return }
   if (view.b !== id) return; DATA.name = b.name;
-  const list = el("div"), info = el("p.dim", { role: "status" });
-  const draw = () => {
-    if (eye) eye.disconnect(); const s = view.s.trim().toLowerCase(), ok = Object.fromEntries(b.qs.map(q => [q[0], FILT[view.f][1](q)]));
-    const L = DATA[id].filter(q => ok[q.i] && (!s || q.i.toLowerCase() === s || (q.h || []).some(h => h.n === s) || (s.length > 2 && !/^\d/.test(s) && `${q.bk || ""} ${q.te || ""} ${q.tu || ""} ${q.en} ${(q.h || []).map(h => h.en + " " + h.ur + " " + h.ar).join(" ")}`.toLowerCase().includes(s))));
-    let at = 0; const end = el("div"); list.replaceChildren(end); info.textContent = L.length ? `${L.length} question${L.length > 1 ? "s" : ""}` : "No question fits.";
-    const some = () => { for (const q of L.slice(at, at += 12)) { end.before(card(q)); chips(q.i) } if (at >= L.length) eye.disconnect() };
-    eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { some(); eye.unobserve(end); if (at < L.length) eye.observe(end) } }, { rootMargin: "1200px" }); list.more = () => at < L.length && (some(), true);
-    eye.observe(end);
+  const list = el("div"), info = el("p.dim", { role: "status" }), nav = [el("nav.pages", { "aria-label": "Pages" }), el("nav.pages", { "aria-label": "Pages, below" })], KEEP = "scholar-page-" + id;
+  let L = [], at = 0;   /* the questions that fit, and the page on the screen */
+  const go = (p, top) => {
+    const last = Math.max(0, Math.ceil(L.length / PER) - 1); at = Math.min(Math.max(0, p), last); if (view.f === "all" && !view.s.trim()) put(KEEP, at);
+    const now = L.slice(at * PER, at * PER + PER); list.replaceChildren(...now.map(card)); now.forEach(q => chips(q.i));
+    info.textContent = L.length ? `${L.length} question${L.length > 1 ? "s" : ""}${last ? `, here ${now[0].i} to ${now[now.length - 1].i}` : ""}` : "No question fits.";
+    for (const n of nav) { n.hidden = !last; n.replaceChildren(
+      el("button", { type: "button", disabled: !at, onclick: () => go(at - 1, true) }, "‹ Before"),
+      el("select", { "aria-label": "Go to page", onchange: e => go(+e.target.value, true) }, ...Array.from({ length: last + 1 }, (_, i) => el("option", { value: i, selected: i === at }, `Page ${i + 1} of ${last + 1}`))),
+      el("button", { type: "button", disabled: at === last, onclick: () => go(at + 1, true) }, "Next ›")) }
+    if (top) info.scrollIntoView();
   };
-  const sel = el("select", { id: "filter", "aria-label": "Which questions", onchange: e => { view.f = e.target.value; draw() } }, ...Object.entries(FILT).map(([k, [t]]) => el("option", { value: k }, t)));
-  let t = 0; const find = el("input", { id: "find", type: "search", placeholder: "Hadith number, question or word", "aria-label": "Search in this book", oninput: e => { view.s = e.target.value; clearTimeout(t); t = setTimeout(draw, 250) } });
+  const draw = p => {
+    const s = view.s.trim().toLowerCase(), ok = Object.fromEntries(b.qs.map(q => [q[0], FILT[view.f][1](q)]));
+    L = DATA[id].filter(q => ok[q.i] && (!s || q.i.toLowerCase() === s || (q.h || []).some(h => h.n === s) || (s.length > 2 && !/^\d/.test(s) && `${q.bk || ""} ${q.te || ""} ${q.tu || ""} ${q.en} ${(q.h || []).map(h => h.en + " " + h.ur + " " + h.ar).join(" ")}`.toLowerCase().includes(s))));
+    go(p);
+  };
+  const again = () => draw(view.f === "all" && !view.s.trim() ? get(KEEP, 0) : 0);
+  const sel = el("select", { id: "filter", "aria-label": "Which questions", onchange: e => { view.f = e.target.value; again() } }, ...Object.entries(FILT).map(([k, [t]]) => el("option", { value: k }, t)));
+  let t = 0; const find = el("input", { id: "find", type: "search", placeholder: "Hadith number, question or word", "aria-label": "Search in this book", oninput: e => { view.s = e.target.value; clearTimeout(t); t = setTimeout(again, 250) } });
   const next = el("button.main", { type: "button", onclick: () => {
-    const seen = q => { const r = q.getBoundingClientRect(); return r.top > 70 }; let hit;
-    do hit = [...list.querySelectorAll("details.q")].find(d => seen(d) && !done(d.querySelector("[data-chips]").q)); while (!hit && list.more());
-    if (!hit) hit = [...list.querySelectorAll("details.q")].find(d => !done(d.querySelector("[data-chips]").q));
-    if (!hit) { info.textContent = "Every question here is answered. May Allah reward you."; info.scrollIntoView({ block: "center" }); return }
+    /* from the place on the screen on, over all pages, then again from the start */
+    const below = [...list.querySelectorAll("details.q")].findIndex(d => d.getBoundingClientRect().top > $("top").offsetHeight + 8), from = at * PER + (below < 0 ? PER : below), open = q => !done(short(q));
+    let i = L.findIndex((q, n) => n >= from && open(q)); if (i < 0) i = L.findIndex(open);
+    if (i < 0) { info.textContent = "Every question here is answered. May Allah reward you."; info.scrollIntoView({ block: "center" }); return }
+    if (Math.floor(i / PER) !== at) go(Math.floor(i / PER)); const hit = $("q-" + L[i].i);
     hit.open = true; hit.scrollIntoView(); hit.querySelector("summary").focus({ preventScroll: true }) } }, "Next question not answered yet");
-  page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), el("div.tools", {}, find, sel), info, list, el("div.next", {}, next)); draw();
+  page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), el("div.tools", {}, find, sel), info, nav[0], list, nav[1], el("div.next", {}, next)); again();
 }
 function route() { const h = location.hash.slice(1); if (BOOKS.some(b => b.id === h)) book(h); else home(); scrollTo(0, 0) }
 
