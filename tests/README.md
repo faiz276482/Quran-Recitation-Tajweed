@@ -46,6 +46,7 @@ python3 tests/run_all.py --map      # everything, and measure the map again (cov
 - `t159`: Namaz and Zakat among All Islamic guides: opened directly, ← back there, a share button on that tab only, the Cards / List switch clear of the line above it
 - `t166`: al-Albānī’s number, grade and link on cards of the other books; at-Targhīb wa-t-Tarhīb: text letter by letter, grades, parts graded apart, notes, share
 - `t168`: 🔊 Arabic in the books without vowel marks: the phone’s voice reads it, with a line that says so
+- `t170`: the duʿāʾ search: English in any spelling, Urdu, Roman Urdu, Arabic, the Quran duʿāʾ, sections; inside a section and in the Tasbīḥ list too
 - `t169`: “Hadith for offline”: its size fits the files, what is left to save, “✓ saved”
 - `t165`: look-up in al-Albānī’s three books on Dorar (stubbed): one book only, his words, more results, offline, no answer, nothing stored
 - `t164`: al-Adab al-Mufrad: listed, 🤖 English and Urdu behind a tap with notes, loaded only when opened, grades with his own words, second reports, in the search index, share, bookmark, citations that open it
