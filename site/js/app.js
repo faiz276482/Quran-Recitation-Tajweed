@@ -3975,7 +3975,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
- {v:"15.11.0",d:"2027-01-01",pr:73,t:"🕋 Ḥajj & ʿUmrah guide and savings, linked",up:{"#planner":[],"#dua-s-guides":[]},i:[
+ {v:"15.11.0",d:"2027-01-02",pr:73,t:"🕋 Ḥajj & ʿUmrah guide and savings, linked",up:{"#planner":[],"#dua-s-guides":[]},i:[
   "The Ḥajj & ʿUmrah guide now links to your Ḥajj savings and ʿUmrah savings in Deen & Duniya.",
   "Setting a new savings goal now has a link to the Ḥajj or ʿUmrah guide too."]},
  {v:"15.10.1",d:"2027-01-01",pr:71,t:"📤 Share a duʿāʾ in Urdu too",i:[
