@@ -3,6 +3,13 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.10.0",d:"2027-01-01",pr:69,t:"🤲 Eight more duʿāʾ, found in the new hadith books",i:[
+  "Some duʿāʾ of Ḥiṣn al-Muslim were missing because the app had no hadith for them. All of it was compared with the three new books, and eight with a ṣaḥīḥ or ḥasan grade from al-Albānī are added.",
+  "New in Morning: said once, and the Prophet ﷺ guarantees to take you by the hand into Paradise (at-Targhīb wa-t-Tarhīb 972). Before, the app had only the wording for three times, which al-Albānī graded weak.",
+  "New: turning over in bed at night, hearing thunder, fearing someone in power (two duʿāʾ), being praised, being ill, and when doubt comes into your heart.",
+  "Each card names its hadith and grade, and a tap opens it. Five come from Companions, not from the Prophet ﷺ himself, and their cards say so.",
+  "Three well-known ones stay out: al-Albānī first accepted them and later graded them weak. “Left out” now says so, with the book.",
+  "Fixed: “Protection of Īmān” under Duʿāʾ opened the guide Pillars of Īmān. It shows its duʿāʾ again."]},
  {v:"15.9.2",d:"2027-01-01",pr:68,t:"🔎 The duʿāʾ search finds what you type",i:[
   "Fixed: “adhan” found nothing, because the search wanted the exact letters of “adhān”. Now adhan, azan, azaan and adhaan all find it, and so do wudu and wuzu, ramadan and ramzan.",
   "Search duʿāʾ in English, Urdu or Arabic, with or without vowel marks, or in Urdu written with English letters, such as “sone ki dua” or “ghar se nikalne ki dua”.",

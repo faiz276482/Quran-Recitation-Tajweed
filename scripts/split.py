@@ -89,7 +89,7 @@ css.append('#loadMsg{position:fixed;left:50%;top:16px;transform:translateX(-50%)
 open(OUT+'/css/app.css','w').write('\n'.join(css))
 v = re.search(r'<meta name="app-version" content="([^"]*)">', html).group(1)
 open(OUT+'/index.html','w').write(html.replace('?v=VER', '?v='+v))
-open(OUT+'/_redirects','w').write("# Dorar hadith API relay: same-origin request, Netlify fetches dorar.net\n/api/dorar  https://dorar.net/dorar_api.json  200\n")
+open(OUT+'/_redirects','w').write("# Dorar hadith API relay: same-origin request, Netlify fetches dorar.net\n/api/dorar  https://dorar.net/dorar_api.json  200\n# the section has its own name since 15.10.0\n/dua/iman/*  /dua/keepiman/  301\n")
 # PWA + SEO files (manifest, service worker, icons, robots, sitemap, llms.txt, headers)
 ST=os.path.join(ROOT,'static')
 for root,_,files in os.walk(ST):
