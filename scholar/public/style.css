@@ -65,3 +65,6 @@ details.more>summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--l
 .next button{width:100%;max-width:420px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr);gap:0}h1{font-size:26px}h1 .ur{font-size:22px}}
 h2 .ur,.tick .ur{display:block}
+.plan table{width:100%;border-collapse:collapse;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.plan th,.plan td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:end;vertical-align:top;font-size:15px}.plan tr>:first-child{text-align:start;padding-inline-start:0}.plan tbody th{font-weight:400}.plan tfoot>tr>*{font-weight:700}
+.plan th .ur{display:block;font-size:14px;font-weight:400;line-height:1.9;text-align:right}.plan tr>:first-child .ur{text-align:left}.plan ol{padding-inline-start:22px}.plan li{margin:0 0 14px}

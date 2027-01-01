@@ -23,7 +23,7 @@ try:
         x,g=ctx();g.goto(U+"/owner");g.fill("#k","owner-password-1");g.click("button");g.wait_for_selector("#nm")
         for n in ("Shaykh A","Shaykh B"): g.fill("#nm",n);g.click("#n button");g.locator("#app",has_text=n).wait_for()
         shot(g,"owner");L=own(do="home")["L"];ok([l["name"] for l in L]==["Shaykh A","Shaykh B"],"owner page: two links made");x.close()
-        xa,a=ctx();a.goto(U+"/#k="+L[0]["k"]);a.wait_for_selector(".books li");ok(a.locator(".books li").count()==9 and "Shaykh A" in a.inner_text("#page") and "0 of 549" in a.inner_text("#page"),"A opens the link: nine books, nothing answered")
+        xa,a=ctx();a.goto(U+"/#k="+L[0]["k"]);a.wait_for_selector(".books li");ok(a.locator(".books li").count()==10 and "Shaykh A" in a.inner_text("#page") and "0 of 849" in a.inner_text("#page"),"A opens the link: nine books and the sample, nothing answered")
         ok(L[0]["k"] not in a.url,"the key is not left in the address");shot(a,"home")
         a.click("a[href='#adab']");a.wait_for_selector("#q-C1[open]");ok(a.locator("#q-C1 .marks button").count()==3,"al-Adab: C1 is open, with three marks");shot(a,"book")
         a.click("#q-C1 [data-m=fix]");a.fill("[id='c-C1']","Better: Ibn ʿAmr");a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(a.locator("#q-C1").get_attribute("open") is not None,"what one is writing in stays open")
@@ -34,8 +34,12 @@ try:
         g.select_option("#filter","split");g.wait_for_timeout(300);ok(g.locator("details.q").count()==1 and g.locator("#q-C1").count()==1,"filter “Scholars differ”: C1 only");g.select_option("#filter","all")
         a.evaluate("window.dispatchEvent(new Event('online'))");a.wait_for_selector("#q-C1 .said");ok("<img" in a.inner_text("#q-C1 .said") and a.locator("#q-C1 .said img").count()==0 and a.input_value("[id='c-C1']")=="Better: Ibn ʿAmr","A gets B's answer while the page is open; text stays text, A's own field untouched")
         # a comment on the whole
-        a.goto(U+"/#");a.wait_for_selector("#c-G");a.fill("#c-G","On the whole: good");a.wait_for_timeout(1500);a.reload();a.wait_for_selector("#c-G");ok(a.input_value("#c-G")=="On the whole: good" and "2 of 549" in a.inner_text("#page"),"general comments: kept after a refresh, not counted as a question");shot(a,"general")
+        a.goto(U+"/#");a.wait_for_selector("#c-G");a.fill("#c-G","On the whole: good");a.wait_for_timeout(1500);a.reload();a.wait_for_selector("#c-G");ok(a.input_value("#c-G")=="On the whole: good" and "2 of 849" in a.inner_text("#page"),"general comments: kept after a refresh, not counted as a question");shot(a,"general")
         g.goto(U+"/#");g.reload();g.wait_for_selector(".general .said");ok("On the whole: good" in g.inner_text(".general .said") and "Shaykh A" in g.inner_text(".general .said") and g.input_value("#c-G")=="","B reads A's general comment and has an own field");a.goto(U+"/#adab");a.wait_for_selector("#q-C3 .marks")
+        # the plan and the random sample
+        P_=json.load(open(D+"/public/data/plan.json"));a.goto(U+"/#");a.wait_for_selector(".plan table");tx=a.inner_text(".plan");ok(a.locator(".plan tbody tr").count()==10 and all(f"{r[2]:,}" in tx for r in P_) and f"{sum(r[2] for r in P_):,} hadith" in tx and "549 questions on 1,139 hadith" in tx and "300 hadith" in tx,"first screen: the plan, with the number of AI translations of every book")
+        a.evaluate("document.querySelector('.plan').scrollIntoView()");shot(a,"plan");a.evaluate("document.querySelector('.plan ol').scrollIntoView()");shot(a,"plan2");ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth"),"the plan fits the phone")
+        a.goto(U+"/#sample");a.wait_for_selector("#q-F1[open]");s1=json.load(open(D+"/public/data/sample.json"))[0];nm=s1["bk"]+" "+s1["h"][0]["n"];ok(nm in a.inner_text("#q-F1 summary") and nm in a.inner_text("#q-F1 h3") and a.locator("#q-F1 .marks button").count()==3,"random sample: F1 names its book and has three marks");a.click("#q-F1 [data-m=ok]");a.wait_for_timeout(1500);ok(any(r["q"]=="F1" and r["m"]=="ok" for r in own(do="all")["L"]),"…and is saved");shot(a,"sample");a.goto(U+"/#adab");a.wait_for_selector("#q-C3 .marks")
         # no internet
         xa.set_offline(True);a.click("#q-C3 [data-m=wrong]");a.locator("#state",has_text="No connection").wait_for(timeout=30000);ok("1 answer waits" in a.inner_text("#state"),"without internet: says that one answer waits on the phone")
         xa.set_offline(False);a.reload();a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(any(r["q"]=="C3" and r["m"]=="wrong" for r in own(do="all")["L"]),"internet back: it is sent")
@@ -49,7 +53,7 @@ try:
         ok(a.locator("details.q").count()==206,"a long book: all 206 come while scrolling")
         for w in (360,390,1200):
             a.set_viewport_size({"width":w,"height":844});ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.marks button')].every(b=>b.scrollWidth<=b.clientWidth)"),f"nothing is wider than the screen or its button ({w})")
-        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state") and "549 questions." in n.inner_text("#page") and "answered so far" not in n.inner_text("#page") and " of 78" not in n.inner_text(".books"),"without a link: says so, and shows no number of answers");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
+        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state") and "849 questions." in n.inner_text("#page") and "answered so far" not in n.inner_text("#page") and " of 78" not in n.inner_text(".books"),"without a link: says so, and shows no number of answers");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
         b.close()
     ok(not errs,f"no page errors {errs[:3]}")
 finally: os.killpg(W.pid,signal.SIGTERM)

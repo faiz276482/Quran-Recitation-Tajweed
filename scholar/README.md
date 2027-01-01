@@ -45,7 +45,10 @@ The two secrets never go into the repository or a chat. Later changes: `npx wran
 python3 review/scholar-pdf/make_pdf.py <hadith-api folder> --page scholar/public/data
 ```
 
-**Do not run it again once a scholar has answered:** answers belong to question numbers, and the numbers could move.
+`python3 review/scholar-pdf/make_sample.py <hadith-api folder>` then draws the **random sample** (F1-F300: 300 AI-translated hadith without a question; not in the PDF) and writes `plan.json`,
+the numbers of AI translations in each book that the first screen shows with the plan: doubtful places first, then the sample, then a whole book if it shows many mistakes.
+
+**Do not run either again once a scholar has answered:** answers belong to question numbers, and the numbers could move. (`make_pdf.py --page` would also drop the sample from `books.json`.)
 
 ## Tests
 

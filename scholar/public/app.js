@@ -86,7 +86,7 @@ function answerBox(k, marks = true) {
   box.append(saidBox(k), area); return box;
 }
 function hadith(q, h, own) {
-  const name = DATA.name + " " + h.n;
+  const name = (q.bk || DATA.name) + " " + h.n;   /* bk: in the random sample every question names its book */
   return el("div.h", {}, el("h3", {}, name), h.gr ? el("p.dim", {}, h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
     el("div.two", {}, h.en ? el("p", {}, h.en) : "", h.ur ? ur(h.ur) : ""), h.note ? el("p.note", {}, el("b", {}, "Translator’s note: "), h.note) : "", own ? answerBox(q.i + "/" + h.n) : "");
 }
@@ -103,7 +103,7 @@ function card(q) {
   const s = short(q), shown = (q.h || []).filter(h => !h.more), more = (q.h || []).filter(h => h.more), many = shown.length !== 1;
   const chip = el("span", { "data-chips": q.i }); chip.q = s;
   const sum = q.te || (shown.length ? shown.map(h => h.n).slice(0, 6).join(", ") : "More hadith");
-  const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, (q.te ? "" : "Hadith ") + sum), chip));
+  const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, (q.te ? "" : q.bk ? q.bk + " " : "Hadith ") + sum), chip));
   const fill = () => { if (d.children.length > 1) return;
     d.append(el("div.body", {}, el("div.two", {}, el("p", {}, el("b", {}, q.en)), ur(q.ur)), many && shown.length ? el("p.dim", {}, "Mark each hadith, and answer the question at the end.") : "",
       ...shown.map(h => hadith(q, h, many)), many && shown.length ? el("h3", {}, "Your answer to " + q.i) : "", answerBox(q.i, !many),
@@ -114,18 +114,37 @@ function card(q) {
 }
 
 /* ---- the two screens ---- */
+let PLAN = null;   /* data/plan.json: [book, Urdu name, hadith translated by AI, of these with a question, in the sample] */
+function plan() {
+  if (!PLAN) return ""; const sum = i => PLAN.reduce((a, r) => a + r[i], 0), f = n => n.toLocaleString("en-US"), all = sum(2), ask = sum(3), hrs = Math.round(all / 600) * 10;
+  const qs = BOOKS.filter(b => b.id !== "sample").reduce((a, b) => a + b.qs.length, 0), big = PLAN[0], td = (r, t) => el("tr", {}, t ? el("th", { scope: "row" }, r[0]) : el("th", { scope: "row" }, r[0], ur(r[1], "span")), ...r.slice(2).map(n => el("td", {}, f(n))));
+  return el("section.plan", {}, el("h2", {}, "How much there is, and our plan", ur("کل کتنا کام ہے اور ہمارا منصوبہ", "span")),
+    el("div.two", {}, el("p", {}, el("b", {}, `The AI translated ${f(all)} hadith from the Arabic.`), " Almost all were read a second time by AI beside the Arabic, and mistakes were corrected. But they were not compared with published translations, except for a few, and no scholar has read them."),
+      ur(`AI نے عربی سے ${f(all)} حدیثوں کا ترجمہ کیا ہے۔ تقریباً سب کو AI نے عربی کے ساتھ دوبارہ پڑھ کر غلطیاں درست کیں، لیکن چند کے سوا ان کا موازنہ شائع شدہ ترجموں سے نہیں کیا گیا، اور کسی عالم نے انہیں نہیں پڑھا۔`)),
+    el("table", {}, el("thead", {}, el("tr", {}, ...[["Book", "کتاب"], ["By AI", "کل AI"], ["Doubtful", "مشتبہ"], ["Sample", "نمونہ"]].map(([a, b]) => el("th", { scope: "col" }, a, ur(b, "span"))))),
+      el("tbody", {}, ...PLAN.map(r => td(r))), el("tfoot", {}, td(["All", "", all, ask, sum(4)], true))),
+    el("p.dim", {}, "By AI: hadith whose Urdu or English (or both) the AI wrote. Doubtful: hadith in the questions on this page. Sample: drawn by chance from the others."),
+    el("div.two", {}, el("p", {}, `To read all of them would take about ${f(hrs)} hours, at one minute for each hadith. So we ask you in three steps:`), ur(`ایک حدیث پر ایک منٹ لگے تو سب پڑھنے میں تقریباً ${f(hrs)} گھنٹے لگیں گے۔ اس لیے ہم تین مرحلوں میں پوچھتے ہیں:`)),
+    el("ol", {},
+      el("li", {}, el("b", {}, "First the doubtful places: "), `${f(qs)} questions on ${f(ask)} hadith, where the translator was not sure or a reader could misunderstand. These matter most.`, ur(`پہلے مشتبہ مقامات: ${f(ask)} حدیثوں پر ${f(qs)} سوال، جہاں مترجم کو یقین نہ تھا یا پڑھنے والا غلط سمجھ سکتا ہے۔ یہ سب سے اہم ہیں۔`)),
+      el("li", {}, el("b", {}, "Then the random sample: "), `${f(sum(4))} hadith that have no question, drawn by chance: more from the larger books (${big[4]} from ${big[0]}), and at least 30 from each book with more than 300. They show how good the rest is. If none of them is wrong, very likely fewer than about 2 in 100 of the rest are.`, ur(`پھر بے ترتیب نمونہ: ${f(sum(4))} حدیثیں جن پر کوئی سوال نہیں، قرعے سے چنی گئیں۔ ان سے معلوم ہوگا کہ باقی ترجمہ کیسا ہے۔ اگر ان میں کوئی غلط نہ نکلے تو غالب گمان ہے کہ باقی میں سو میں سے تقریباً دو سے کم غلط ہوں گی۔`)),
+      el("li", {}, el("b", {}, "Then whole books, if needed: "), "if a book shows many mistakes, we put all of its AI translations on this page to be checked.", ur("پھر ضرورت ہو تو پوری کتاب: اگر کسی کتاب میں زیادہ غلطیاں نکلیں تو اس کے سارے AI ترجمے جانچ کے لیے یہاں رکھے جائیں گے۔"))),
+    el("div.two", {}, el("p", {}, "You need not do everything: every answer helps. Until a scholar has checked them, these translations stay marked in the app as written by AI."), ur("سب کچھ کرنا ضروری نہیں، ہر جواب مفید ہے۔ جب تک کوئی عالم جانچ نہ لے، ایپ میں ان ترجموں پر لکھا رہے گا کہ یہ AI کے ہیں۔")));
+}
 function home() {
   $("back").hidden = true; view.b = null; document.title = "Questions for a scholar";
   const tot = BOOKS.reduce((a, b) => a + b.qs.length, 0), dn = BOOKS.reduce((a, b) => a + b.qs.filter(done).length, 0);
+  const list = L => el("ul.books", {}, ...L.map(b => { const n = b.qs.filter(done).length, my = b.qs.filter(byMe).length, i = el("i"); i.style.width = 100 * n / b.qs.length + "%";
+      return el("li", {}, el("a", { href: "#" + b.id }, el("b", {}, b.name), ur(b.ur, "span"), el("span.bar", {}, i), el("span.dim", {}, me ? `${n} of ${b.qs.length} questions answered${my ? `, ${my} by you` : ""}` : `${b.qs.length} question${b.qs.length > 1 ? "s" : ""}`))) }));
   page.replaceChildren(
     el("h1", {}, "Questions for a scholar", ur("عالم کی خدمت میں سوالات", "span")),
     el("div.two", {},
-      el("div", {}, el("p", {}, me ? `as-salāmu ʿalaykum, ${me.name}. ` : "as-salāmu ʿalaykum. ", "Quran Tajweed Reader is a free app for reading the Quran and hadith. Where no translation was free to use, ", el("b", {}, "an AI translated the hadith from the Arabic, and no scholar has checked it yet."), " Please look at the doubtful places below."),
+      el("div", {}, el("p", {}, me ? `as-salāmu ʿalaykum, ${me.name}. ` : "as-salāmu ʿalaykum. ", "Quran Tajweed Reader is a free app for reading the Quran and hadith. Where no translation was free to use, ", el("b", {}, "an AI translated the hadith from the Arabic, and no scholar has checked it yet."), " Please help us check it."),
         el("p", {}, "Choose a book. For each hadith tap Correct, Needs improvement or Wrong, and write a comment if you like. Every answer is saved at once. You can stop and come back with the same link.")),
       ur("السلام علیکم ورحمۃ اللہ۔ یہ قرآن اور حدیث پڑھنے کی ایک مفت ایپ ہے۔ جن حدیثوں کا آزاد ترجمہ نہیں ملا، ان کا ترجمہ عربی سے AI نے کیا ہے اور ابھی تک کسی عالم نے اسے نہیں دیکھا۔ کتاب چنیں، ہر حدیث پر درست، بہتری چاہیے یا غلط دبائیں، اور چاہیں تو تبصرہ لکھیں۔ ہر جواب فوراً محفوظ ہو جاتا ہے؛ اسی لنک سے بعد میں دوبارہ آ سکتے ہیں۔")),
     el("p", {}, el("b", {}, me ? `${dn} of ${tot} questions answered so far.` : `${tot} questions.`), " Other scholars with a link see your name and your answers, as you see theirs. A question that someone has answered is closed; open it to read the answer and add your own view."),
-    el("ul.books", {}, ...BOOKS.map(b => { const n = b.qs.filter(done).length, my = b.qs.filter(byMe).length, i = el("i"); i.style.width = 100 * n / b.qs.length + "%";
-      return el("li", {}, el("a", { href: "#" + b.id }, el("b", {}, b.name), ur(b.ur, "span"), el("span.bar", {}, i), el("span.dim", {}, me ? `${n} of ${b.qs.length} questions answered${my ? `, ${my} by you` : ""}` : `${b.qs.length} question${b.qs.length > 1 ? "s" : ""}`))) })),
+    plan(), el("h2", {}, "Step 1: the doubtful places", ur("پہلا مرحلہ: مشتبہ مقامات", "span")), list(BOOKS.filter(b => b.id !== "sample")),
+    el("h2", {}, "Step 2: the random sample", ur("دوسرا مرحلہ: بے ترتیب نمونہ", "span")), list(BOOKS.filter(b => b.id === "sample")),
     me ? el("div.general", {}, el("h2", {}, "General comments", ur("عمومی تبصرہ", "span")), answerBox("G", false)) : "",   /* G = about the whole, as in the PDF */
     me ? el("label.tick", {}, el("input", { type: "checkbox", checked: !!me.show, id: "show", onchange: async e => { const v = e.target.checked; try { await api("show", { show: v }); me.show = v } catch (x) { e.target.checked = !v; trouble = x.e || "net"; status() } } }), el("span", {}, "The app may name me as one of the scholars who looked at these translations.", ur("ایپ میں میرا نام لکھا جا سکتا ہے۔", "span"))) : "");
 }
@@ -139,7 +158,7 @@ async function book(id) {
   const list = el("div"), info = el("p.dim", { role: "status" });
   const draw = () => {
     if (eye) eye.disconnect(); const s = view.s.trim().toLowerCase(), ok = Object.fromEntries(b.qs.map(q => [q[0], FILT[view.f][1](q)]));
-    const L = DATA[id].filter(q => ok[q.i] && (!s || q.i.toLowerCase() === s || (q.h || []).some(h => h.n === s) || (s.length > 2 && !/^\d/.test(s) && `${q.te || ""} ${q.tu || ""} ${q.en} ${(q.h || []).map(h => h.en + " " + h.ur + " " + h.ar).join(" ")}`.toLowerCase().includes(s))));
+    const L = DATA[id].filter(q => ok[q.i] && (!s || q.i.toLowerCase() === s || (q.h || []).some(h => h.n === s) || (s.length > 2 && !/^\d/.test(s) && `${q.bk || ""} ${q.te || ""} ${q.tu || ""} ${q.en} ${(q.h || []).map(h => h.en + " " + h.ur + " " + h.ar).join(" ")}`.toLowerCase().includes(s))));
     let at = 0; const end = el("div"); list.replaceChildren(end); info.textContent = L.length ? `${L.length} question${L.length > 1 ? "s" : ""}` : "No question fits.";
     const some = () => { for (const q of L.slice(at, at += 12)) { end.before(card(q)); chips(q.i) } if (at >= L.length) eye.disconnect() };
     eye = new IntersectionObserver(e => { if (e[0].isIntersecting) { some(); eye.unobserve(end); if (at < L.length) eye.observe(end) } }, { rootMargin: "1200px" }); list.more = () => at < L.length && (some(), true);
@@ -165,7 +184,7 @@ async function refresh() {
 }
 (async () => {
   status();
-  const [b] = await Promise.all([fetch("data/books.json").then(r => r.json()).catch(() => null), news()]);
+  const [b] = await Promise.all([fetch("data/books.json").then(r => r.json()).catch(() => null), news(), fetch("data/plan.json").then(r => r.json()).then(p => PLAN = p).catch(() => null)]);
   if (!b) { page.lastElementChild.textContent = "The questions could not be loaded. Check your connection and open the link again."; return }
   BOOKS = b; route(); addEventListener("hashchange", () => { if (/^#k=/.test(location.hash)) location.reload(); else route() });
   setInterval(() => { if (!document.hidden) refresh() }, 45000); addEventListener("online", () => refresh()); document.addEventListener("visibilitychange", () => { if (document.hidden) send(); else refresh() });

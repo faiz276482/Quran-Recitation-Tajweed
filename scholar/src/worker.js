@@ -4,7 +4,7 @@
 import OWNER from "./owner.js";
 
 const MAX = { body: 20000, comment: 5000, name: 80, day: 5000, wrong: 10 };
-const Q = /^(G|[A-E]\d{1,3}(\/\d{1,5}(\.\d{1,2})?)?)$/, MARK = ["", "ok", "fix", "wrong"], DAY = 864e5;
+const Q = /^(G|[A-F]\d{1,3}(\/\d{1,5}(\.\d{1,2})?)?)$/, MARK = ["", "ok", "fix", "wrong"], DAY = 864e5;
 
 const enc = new TextEncoder();
 const say = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
