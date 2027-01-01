@@ -14,7 +14,7 @@ const M = { ok: ["✓", "Correct", "درست"], fix: ["!", "Needs improvement", 
 const inLink = location.hash.match(/^#k=([\w.]+)$/);
 if (inLink) { put("scholar-key", inLink[1]); history.replaceState(null, "", location.pathname + "#home") }
 const KEY = get("scholar-key", ""), MINE = "scholar-out-" + KEY.split(".")[0], LKEY = "scholar-lang-" + KEY.split(".")[0];
-let OUT = get(MINE, {}), ANS = {}, NAMES = {}, me = null, ver = 0, BOOKS = [], DATA = {}, trouble = KEY ? "" : "none", view = { b: null, f: "all", s: "" };
+let OUT = get(MINE, {}), ANS = {}, NAMES = {}, me = null, ver = 0, BOOKS = [], DATA = {}, NOTE = {}, LATE = new Set(), trouble = KEY ? "" : "none", view = { b: null, f: "all", s: "" };
 let pick = get(LKEY, null), ONE = {}; if (!T[pick]) pick = null;   /* pick: en | ur | both, remembered for every book. ONE: questions with a translation in one language only, from langs.json */
 
 /* ---- small builder: text is always text, never markup ---- */
@@ -24,7 +24,7 @@ function el(tag, o = {}, ...kids) {
   e.append(...kids.filter(x => x !== null && x !== undefined && x !== "")); return e;
 }
 const ur = (t, tag = "p") => el(tag + ".ur", { lang: "ur", dir: "rtl" }, ...[].concat(t));
-const both = (en, u, c = "") => el("div.two" + c, {}, el("p", {}, ...[].concat(en)), ur(u));   /* an English paragraph and its Urdu. Every English text of the page has one (owner, 2027-01-01); only the translator's notes are in English */
+const both = (en, u, c = "") => el("div.two" + c, {}, el("p", {}, ...[].concat(en)), ur(u));   /* an English paragraph and its Urdu. Every English text of the page has one (owner, 2027-01-01); the Urdu of the translator's notes is in notes/<book>.json */
 const bdi = t => el("bdi", {}, t);   /* a name or Latin words inside Urdu */
 const loading = () => both("Loading the questions…", "سوالات آ رہے ہیں…");
 
@@ -111,10 +111,18 @@ function missing(i) {   /* said on the card when a language the scholar chose is
   return el("div.miss", {}, el("p", {}, `There is no ${T[no][0]} to check here. The AI wrote only the ${T[l][0]}.`), ur(`یہاں جانچنے کے لیے ${T[no][1]} ترجمہ نہیں ہے۔ AI نے صرف ${T[l][1]} ترجمہ کیا ہے۔`));
 }
 const nameUr = q => ([...BOOKS.map(b => [b.name, b.ur]), ...(PLAN || [])].find(r => r[0] === (q.bk || DATA.name)) || ["", ""])[1];   /* the plan also knows the books that are only in the sample */
+function gradeBox(gr) {   /* a pill for each scholar (grades.js). An Arabic wording that says more than its short English is shown in full */
+  return el("div.grades", {}, el("span.dim", {}, "Grading ", ur("درجہ", "span")), ...gradesOf(gr).map(g => el("span.pill.g-" + g.c, {},
+    el("span", {}, g.who ? g.who + ": " : "", el("b", {}, g.en), g.full ? ` (in full: ${g.full})` : g.unknown && g.ar ? " · " + g.ar : ""), g.full ? el("span.arq", { lang: "ar", dir: "rtl" }, g.ar) : "", g.ur ? ur([g.whoUr + ": ", el("b", {}, g.ur)], "span") : "")));
+}
+function noteBox(t) {   /* the note and its Urdu, both written by the AI */
+  const u = NOTE[t];
+  return el("div.note", {}, el("p", {}, el("b", {}, "Translator’s note (AI)", u ? "" : " · مترجم کا نوٹ، انگریزی میں", ": "), t), u ? ur([el("b", {}, "مترجم کا نوٹ (AI): "), ...u.split(/‹([^›]*)›/).map((x, i) => i % 2 ? el("span.arq", { lang: "ar" }, x) : x)]) : "");
+}
 function hadith(q, h, k) {
   const name = (q.bk || DATA.name) + " " + h.n;   /* bk: in the random sample every question names its book */
-  return el("div.h", {}, el("h3", {}, name + " ", ur(nameUr(q) + " " + h.n, "span")), h.gr ? el("p.dim.gr", {}, h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
-    h.note ? el("p.note", {}, el("b", {}, "Translator’s note ", ur("مترجم کا نوٹ (انگریزی میں)", "span"), ": "), h.note) : "", votes(q.i, l => [!h[l] ? "" : l === "ur" ? ur(h.ur) : el("p", {}, h.en), answerBox(k + ":" + l)]));
+  return el("div.h", {}, el("h3", {}, name + " ", ur(nameUr(q) + " " + h.n, "span")), h.gr ? gradeBox(h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
+    h.note ? noteBox(h.note) : "", votes(q.i, l => [!h[l] ? "" : l === "ur" ? ur(h.ur) : el("p", {}, h.en), answerBox(k + ":" + l)]));
 }
 const short = q => BOOKS.find(b => b.id === view.b).qs.find(x => x[0] === q.i);
 function chips(i) {   /* on the closed card: a line for each language shown */
@@ -192,7 +200,10 @@ const PER = 25;   /* questions on one page */
 async function book(id) {
   const b = BOOKS.find(x => x.id === id); view = { b: id, f: "all", s: "" }; $("back").hidden = false; document.title = b.name + ": questions · سوالات";
   page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), loading());
-  try { if (!DATA[id]) DATA[id] = await (await fetch(`data/${id}.json`)).json() } catch (e) { if (view.b === id) page.lastChild.replaceWith(both("The questions could not be loaded.", "سوالات نہیں آ سکے۔"), el("button.duo", { type: "button", onclick: () => book(id) }, "Try again", ur("دوبارہ کوشش کریں", "span"))); return }
+  try {
+    if (!DATA[id]) { const [d, n] = await Promise.all([fetch(`data/${id}.json`).then(r => r.json()), fetch(`notes/${id}.json`).then(r => r.json()).catch(() => null)]); Object.assign(NOTE, n); DATA[id] = d; if (!n) LATE.add(id) }
+    else if (LATE.has(id)) fetch(`notes/${id}.json`).then(r => r.json()).then(n => { Object.assign(NOTE, n); LATE.delete(id) }).catch(() => 0);   /* a book opens without its Urdu notes too; they are asked for again */
+  } catch (e) { if (view.b === id) page.lastChild.replaceWith(both("The questions could not be loaded.", "سوالات نہیں آ سکے۔"), el("button.duo", { type: "button", onclick: () => book(id) }, "Try again", ur("دوبارہ کوشش کریں", "span"))); return }
   if (view.b !== id) return; DATA.name = b.name;
   for (const q of DATA[id]) { const L = ["en", "ur"].filter(l => (q.h || []).some(h => h[l])); if (L.length === 1) ONE[q.i] = L[0]; else delete ONE[q.i] }   /* the data itself knows best */
   const title = () => el("h1", {}, b.name, ur(b.ur, "span"));
