@@ -33,6 +33,9 @@ try:
         g.click("#q-C1 summary");ok("Better: Ibn ʿAmr" in g.inner_text("#q-C1 .said"),"B opens it and reads A's comment");g.click("#q-C1 [data-m=ok]");g.fill("[id='c-C1']","<img src=x onerror=alert(1)>");g.wait_for_timeout(1600);shot(g,"both")
         g.select_option("#filter","split");g.wait_for_timeout(300);ok(g.locator("details.q").count()==1 and g.locator("#q-C1").count()==1,"filter “Scholars differ”: C1 only");g.select_option("#filter","all")
         a.evaluate("window.dispatchEvent(new Event('online'))");a.wait_for_selector("#q-C1 .said");ok("<img" in a.inner_text("#q-C1 .said") and a.locator("#q-C1 .said img").count()==0 and a.input_value("[id='c-C1']")=="Better: Ibn ʿAmr","A gets B's answer while the page is open; text stays text, A's own field untouched")
+        # a comment on the whole
+        a.goto(U+"/#");a.wait_for_selector("#c-G");a.fill("#c-G","On the whole: good");a.wait_for_timeout(1500);a.reload();a.wait_for_selector("#c-G");ok(a.input_value("#c-G")=="On the whole: good" and "2 of 549" in a.inner_text("#page"),"general comments: kept after a refresh, not counted as a question");shot(a,"general")
+        g.goto(U+"/#");g.reload();g.wait_for_selector(".general .said");ok("On the whole: good" in g.inner_text(".general .said") and "Shaykh A" in g.inner_text(".general .said") and g.input_value("#c-G")=="","B reads A's general comment and has an own field");a.goto(U+"/#adab");a.wait_for_selector("#q-C3 .marks")
         # no internet
         xa.set_offline(True);a.click("#q-C3 [data-m=wrong]");a.locator("#state",has_text="No connection").wait_for(timeout=30000);ok("1 answer waits" in a.inner_text("#state"),"without internet: says that one answer waits on the phone")
         xa.set_offline(False);a.reload();a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(any(r["q"]=="C3" and r["m"]=="wrong" for r in own(do="all")["L"]),"internet back: it is sent")
