@@ -21,12 +21,14 @@ const picCSS=()=>`.pic{all:initial;display:flex;flex-direction:column;box-sizing
 const PIC_ICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e6146"/><path d="M256 150c-40-26-96-34-150-26v236c54-8 110 0 150 26z" fill="#f7f3ea"/><path d="M256 150c40-26 96-34 150-26v236c-54-8-110 0-150 26z" fill="#e9e1cf"/><path d="M256 150v236" stroke="#0e6146" stroke-width="8"/><path d="M286 92a38 38 0 1 0 30 60a30 30 0 1 1-30-60z" fill="#4fc59a"/></svg>';
 /* → the pictures, one or several: a long text goes on in the next picture (owner, 2026-12-27), parted only between two words, best at the end of a sentence. The Quran is never parted.
    The grades and warnings stand on the first picture and the others point to it. A phone shares 10 files at most: beyond that whole texts are left out from the end (.whole = false) */
-const PIC_TALL=1920,PIC_N=10;
-async function sharePic(p){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await picUrdu():"",faces=(has("q")||has("a")||has("s")||has("i")?picFace("Amiri Quran"):"")+(has("i")?picFace("IndoPakWBW"):"")+ur;
+const PIC_TALL=1920,PIC_N=10,PIC_STOP={};
+/* stop() = true: this picture is not needed now; it ends before the next one with PIC_STOP */
+async function sharePic(p,stop=()=>false){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await picUrdu():"",faces=(has("q")||has("a")||has("s")||has("i")?picFace("Amiri Quran"):"")+(has("i")?picFace("IndoPakWBW"):"")+ur;
   const box=document.createElement("div");box.style.cssText="position:fixed;left:-9999px;top:0;width:"+PIC_W+"px;visibility:hidden";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
   try{const sh=box.attachShadow({mode:"open"}),css=picCSS(),all=p.b.filter(x=>x[1]);let el;
-    if(ur){const f=new FontFace("Pic Urdu",ur.match(/url\([^)]+\)/)[0]);await f.load();document.fonts.add(f)}
+    if(ur&&!PIC_FONT.face){const f=new FontFace("Pic Urdu",ur.match(/url\([^)]+\)/)[0]);await f.load();document.fonts.add(f);PIC_FONT.face=f}
     for(const k of["Amiri Quran","IndoPakWBW"])if(faces.includes(k))await document.fonts.load('40px "'+k+'"',"\u0627");
+    if(stop())throw PIC_STOP;
     const put=([z,y],blocks,no="")=>{sh.innerHTML=`<style>${css}</style><div class="pic" style="--z:${z};--y:${y}"><div class="in">${p.k?`<div class="k">${escH(p.k)}</div>`:""}${p.t?`<div class="t">${escH(p.t)}</div>`:""}${no?`<div class="m" style="margin:4px 0 0">Picture ${no}</div>`:""}${blocks.map(([k,h])=>`<div class="${k}"${k==="u"?' lang="ur"':/[qias]/.test(k)?' lang="ar"':""}>${h}</div>`).join("")}</div><div class="f">${PIC_ICON}<span><b>Quran Tajweed Reader</b>${escH((p.h||location.origin).replace(/^https?:\/\//,"").replace(/\/$/,""))}</span></div></div>`;el=sh.lastChild;return el.offsetHeight};
     /* the biggest letters that fit on one picture; else a taller one; else several */
     const S=[[84,42],[74,40],[66,38],[58,36],[52,34],[46,32]],Z=[46,31];let H=0,s,pages=null,left=0;for(s of S){H=put(s,all);if(H<=PIC_H)break}
@@ -41,14 +43,15 @@ async function sharePic(p){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await 
       while((pages=cut(T)).length>PIC_N&&T.length>1){T=T.slice(0,-1);left++}
       if(pages.length>PIC_N){pages=pages.slice(0,PIC_N);left++}
       pages=pages.map((b,i)=>i<pages.length-1?[...b,on]:left?[...b,["m","The rest is in the app."]]:b)}
-    const out=[];for(let i=0;i<(pages?pages.length:1);i++){if(pages)H=put(Z,pages[i],`${i+1} of ${pages.length}`);
+    const out=[];for(let i=0;i<(pages?pages.length:1);i++){if(stop())throw PIC_STOP;if(pages)H=put(Z,pages[i],`${i+1} of ${pages.length}`);
       const x=el.cloneNode(true);x.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
       const st=document.createElement("style");st.textContent=faces+css;x.prepend(st);
       const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${PIC_W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"")}</foreignObject></svg>`;
       const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();
       const c=document.createElement("canvas");c.width=PIC_W;c.height=H;const g=c.getContext("2d");g.drawImage(img,0,0);
       if(/AppleWebKit(?!.*Chrom)/.test(navigator.userAgent)){await new Promise(r=>setTimeout(r,250));g.drawImage(img,0,0)}   /* Safari has the fonts ready only at the second drawing */
-      const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)throw new Error("no picture");out.push(blob)}
+      const blob=await new Promise(r=>c.toBlob(r,"image/png"));c.width=c.height=0;img.removeAttribute("src");   /* give the drawing’s memory back at once */
+      if(!blob)throw new Error("no picture");out.push(blob)}
     out.whole=!left;return out}
   finally{box.remove()}}
 /* any plain text → blocks, one for each paragraph, by its letters */

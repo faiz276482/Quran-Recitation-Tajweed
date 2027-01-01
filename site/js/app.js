@@ -3502,12 +3502,14 @@ const picCSS=()=>`.pic{all:initial;display:flex;flex-direction:column;box-sizing
 const PIC_ICON='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0e6146"/><path d="M256 150c-40-26-96-34-150-26v236c54-8 110 0 150 26z" fill="#f7f3ea"/><path d="M256 150c40-26 96-34 150-26v236c-54-8-110 0-150 26z" fill="#e9e1cf"/><path d="M256 150v236" stroke="#0e6146" stroke-width="8"/><path d="M286 92a38 38 0 1 0 30 60a30 30 0 1 1-30-60z" fill="#4fc59a"/></svg>';
 /* → the pictures, one or several: a long text goes on in the next picture (owner, 2026-12-27), parted only between two words, best at the end of a sentence. The Quran is never parted.
    The grades and warnings stand on the first picture and the others point to it. A phone shares 10 files at most: beyond that whole texts are left out from the end (.whole = false) */
-const PIC_TALL=1920,PIC_N=10;
-async function sharePic(p){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await picUrdu():"",faces=(has("q")||has("a")||has("s")||has("i")?picFace("Amiri Quran"):"")+(has("i")?picFace("IndoPakWBW"):"")+ur;
+const PIC_TALL=1920,PIC_N=10,PIC_STOP={};
+/* stop() = true: this picture is not needed now; it ends before the next one with PIC_STOP */
+async function sharePic(p,stop=()=>false){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await picUrdu():"",faces=(has("q")||has("a")||has("s")||has("i")?picFace("Amiri Quran"):"")+(has("i")?picFace("IndoPakWBW"):"")+ur;
   const box=document.createElement("div");box.style.cssText="position:fixed;left:-9999px;top:0;width:"+PIC_W+"px;visibility:hidden";box.setAttribute("aria-hidden","true");document.body.appendChild(box);
   try{const sh=box.attachShadow({mode:"open"}),css=picCSS(),all=p.b.filter(x=>x[1]);let el;
-    if(ur){const f=new FontFace("Pic Urdu",ur.match(/url\([^)]+\)/)[0]);await f.load();document.fonts.add(f)}
+    if(ur&&!PIC_FONT.face){const f=new FontFace("Pic Urdu",ur.match(/url\([^)]+\)/)[0]);await f.load();document.fonts.add(f);PIC_FONT.face=f}
     for(const k of["Amiri Quran","IndoPakWBW"])if(faces.includes(k))await document.fonts.load('40px "'+k+'"',"\u0627");
+    if(stop())throw PIC_STOP;
     const put=([z,y],blocks,no="")=>{sh.innerHTML=`<style>${css}</style><div class="pic" style="--z:${z};--y:${y}"><div class="in">${p.k?`<div class="k">${escH(p.k)}</div>`:""}${p.t?`<div class="t">${escH(p.t)}</div>`:""}${no?`<div class="m" style="margin:4px 0 0">Picture ${no}</div>`:""}${blocks.map(([k,h])=>`<div class="${k}"${k==="u"?' lang="ur"':/[qias]/.test(k)?' lang="ar"':""}>${h}</div>`).join("")}</div><div class="f">${PIC_ICON}<span><b>Quran Tajweed Reader</b>${escH((p.h||location.origin).replace(/^https?:\/\//,"").replace(/\/$/,""))}</span></div></div>`;el=sh.lastChild;return el.offsetHeight};
     /* the biggest letters that fit on one picture; else a taller one; else several */
     const S=[[84,42],[74,40],[66,38],[58,36],[52,34],[46,32]],Z=[46,31];let H=0,s,pages=null,left=0;for(s of S){H=put(s,all);if(H<=PIC_H)break}
@@ -3522,14 +3524,15 @@ async function sharePic(p){const has=k=>p.b.some(x=>x[0]===k),ur=has("u")?await 
       while((pages=cut(T)).length>PIC_N&&T.length>1){T=T.slice(0,-1);left++}
       if(pages.length>PIC_N){pages=pages.slice(0,PIC_N);left++}
       pages=pages.map((b,i)=>i<pages.length-1?[...b,on]:left?[...b,["m","The rest is in the app."]]:b)}
-    const out=[];for(let i=0;i<(pages?pages.length:1);i++){if(pages)H=put(Z,pages[i],`${i+1} of ${pages.length}`);
+    const out=[];for(let i=0;i<(pages?pages.length:1);i++){if(stop())throw PIC_STOP;if(pages)H=put(Z,pages[i],`${i+1} of ${pages.length}`);
       const x=el.cloneNode(true);x.setAttribute("xmlns","http://www.w3.org/1999/xhtml");
       const st=document.createElement("style");st.textContent=faces+css;x.prepend(st);
       const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${PIC_W}" height="${H}"><foreignObject width="100%" height="100%">${new XMLSerializer().serializeToString(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"")}</foreignObject></svg>`;
       const img=new Image();img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);await img.decode();
       const c=document.createElement("canvas");c.width=PIC_W;c.height=H;const g=c.getContext("2d");g.drawImage(img,0,0);
       if(/AppleWebKit(?!.*Chrom)/.test(navigator.userAgent)){await new Promise(r=>setTimeout(r,250));g.drawImage(img,0,0)}   /* Safari has the fonts ready only at the second drawing */
-      const blob=await new Promise(r=>c.toBlob(r,"image/png"));if(!blob)throw new Error("no picture");out.push(blob)}
+      const blob=await new Promise(r=>c.toBlob(r,"image/png"));c.width=c.height=0;img.removeAttribute("src");   /* give the drawing’s memory back at once */
+      if(!blob)throw new Error("no picture");out.push(blob)}
     out.whole=!left;return out}
   finally{box.remove()}}
 /* any plain text → blocks, one for each paragraph, by its letters */
@@ -3545,28 +3548,42 @@ function shCap(d){const u=d.url?"\n\n"+d.url:"";if((d.text+u).length<=SH_CAP)ret
   return t+"\n\n(The whole text is at the link.)"}
 function shareSheet(d){const E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).replace("<a ",'<a target="_blank" rel="noopener" '),own=!!navigator.share,full=()=>d.text+(d.url?"\n\n"+d.url:""),
     nm=i=>"quran-tajweed-reader"+(pic.length>1?"-"+(i+1):"")+".png",files=()=>pic?pic.map((b,i)=>new File([b],nm(i),{type:"image/png"})):[],can=()=>{try{return !!(own&&pic&&navigator.canShare&&navigator.canShare({files:files()}))}catch(e){return false}};
-  let pic=null,run=0,addr=[];
+  /* the pictures of this sheet (owner, 2027-01-01: a switch must not load): the one on the screen first, then every other choice of the switches while the phone is idle.
+     got = key → {b: Blobs or null, addr}; equal pictures share one key. All of it is let go as soon as the sheet is closed, however it is closed */
+  let pic=null,run=0,want="",busy=false,all=false,todo=[];const got=new Map(),alive=()=>el.isConnected,key=x=>JSON.stringify(x.pic),add=x=>{const k=key(x);if(!got.has(k)&&!todo.some(t=>t.k===k))todo.push({k,pic:x.pic});return k};
   const el=csOpen("Share",`<div class="shpic" id="shPic"></div>${own?`<div class="shgo"><button type="button" class="lkgo" data-shgo></button><button type="button" class="lksec" data-shc="x">Only the text</button></div>`:`<p class="small">Save the picture, then send it with the text.</p>`}${d.sw||""}<div class="lkbox shw"><b></b><pre></pre></div>
     <div class="lkbox">${lkRow({e:"🖼️",t:"Save the picture",at:'data-shc="p" hidden'})}${own?"":`<div id="shWeb"></div>`}${lkRow({e:"📋",t:"Copy the text",at:'data-shc="t"'})}${lkRow({e:"🔗",t:"Copy the link",s:"Paste it anywhere",at:'data-shc="l"'})}</div><p class="small" id="shMsg" aria-live="polite"></p>`);
-  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>{el.remove();addr.forEach(a=>URL.revokeObjectURL(a))};
+  el.classList.add("ask");const q=x=>el.querySelector(x),go=q("[data-shgo]"),say=t=>{if($("shMsg"))$("shMsg").textContent=t},shut=()=>el.remove(),sws=()=>[...el.querySelectorAll("[data-shk]")];
+  const gone=new MutationObserver(()=>{if(alive())return;gone.disconnect();got.forEach(x=>x.addr.forEach(a=>URL.revokeObjectURL(a)));got.clear();todo=[];pic=null;el.querySelectorAll(".shpic img").forEach(i=>i.removeAttribute("src"))});gone.observe(document.body,{childList:true});
   /* two buttons under the picture (owner, 2026-12-27); a phone that cannot send files has only the text to share, so one is enough */
   const btn=t=>{if(go){go.innerHTML=icn("share",18)+" "+t;q('[data-shc="x"]').hidden=t==="Share the text"}};
-  const draw=async()=>{const me=++run;pic=null;q(".shw b").textContent=d.title;q(".shw pre").textContent=full();q("[data-shc=p]").hidden=true;
+  const work=async()=>{if(busy)return;busy=true;
+    while(alive()&&todo.length){const x=todo.splice(Math.max(0,todo.findIndex(t=>t.k===want)),1)[0];if(x.k!==want)await new Promise(whenIdle);
+      let b=null;try{b=await sharePic(x.pic,()=>!alive()||want!==x.k&&!got.has(want))}catch(e){if(e===PIC_STOP){todo.push(x);continue}console.warn("share picture",e)}
+      if(!alive())break;got.set(x.k,{b,addr:(b||[]).map(y=>URL.createObjectURL(y))});if(x.k===want)show()}
+    busy=false};
+  const show=async()=>{const me=++run,{b,addr}=got.get(want),box=q("#shPic");pic=b;ldOff(go);if(go)go.disabled=false;
+    if(!b){box.classList.remove("shwait");box.innerHTML=`<p class="small">The picture could not be made on this phone. The text can still be shared.</p>`;btn("Share the text");return}
+    const n=b.length;q("[data-shc=p]").hidden=false;if(can()){btn(n>1?"Pictures and text":"Picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text");
+    /* drawn beside the page first, so the old picture gives way to the new one in one step */
+    const t=document.createElement("div");t.innerHTML=(n>1?`<div class="shmany" tabindex="0" aria-label="${n} pictures, swipe">`:"")+addr.map((a,i)=>`<img alt="${n>1?`Picture ${i+1} of ${n}`:"The picture"} that will be shared: ${escH(d.title)}" src="${a}">`).join("")+(n>1?`</div><p class="small">${n} pictures, because the text is long.${d.sw?" Switch a language off for fewer.":""}</p>`:"");
+    try{await Promise.all([...t.querySelectorAll("img")].map(x=>x.decode()))}catch(e){}
+    if(me!==run||!alive())return;box.classList.remove("shwait");box.replaceChildren(...t.childNodes);
+    if(d.re&&!all){all=true;const K=sws().map(x=>x.dataset.shk);for(let m=1;m<1<<K.length;m++)add(shReady(d.re(new Set(K.filter((_,i)=>m>>i&1)))));work()}};
+  const draw=()=>{run++;want=key(d);q(".shw b").textContent=d.title;q(".shw pre").textContent=full();
     if(q("#shWeb"))q("#shWeb").innerHTML=A("https://wa.me/?text="+E(full()),"💬","WhatsApp")+A("https://t.me/share/url?url="+E(d.url||location.origin)+"&text="+E(d.text),"✈️","Telegram")+A("https://www.facebook.com/sharer/sharer.php?u="+E(d.url||location.origin),"📘","Facebook")+A("https://twitter.com/intent/tweet?text="+E(d.title)+"&url="+E(d.url||location.origin),"𝕏","X")+lkRow({h:"mailto:?subject="+E(d.title)+"&body="+E(full()),e:"✉️",t:"Email"})+lkRow({h:"sms:?&body="+E(full()),e:"📱",t:"SMS"});
-    $("shPic").innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Picture and text":"Share the text");if(go&&navigator.canShare){go.disabled=true;ldOn(go)}
-    let b=null;try{b=await sharePic(d.pic)}catch(e){console.warn("share picture",e)}
-    if(me!==run||!el.isConnected)return;pic=b;ldOff(go);if(go)go.disabled=false;
-    if(!b){$("shPic").innerHTML=`<p class="small">The picture could not be made on this phone. The text can still be shared.</p>`;btn("Share the text");return}
-    addr.forEach(a=>URL.revokeObjectURL(a));addr=b.map(x=>URL.createObjectURL(x));const n=b.length;$("shPic").innerHTML=(n>1?`<div class="shmany" tabindex="0" aria-label="${n} pictures, swipe">`:"")+addr.map((a,i)=>`<img alt="${n>1?`Picture ${i+1} of ${n}`:"The picture"} that will be shared: ${escH(d.title)}" src="${a}">`).join("")+(n>1?`</div><p class="small">${n} pictures, because the text is long.${d.sw?" Switch a language off for fewer.":""}</p>`:"");q("[data-shc=p]").hidden=false;
-    if(can()){btn(n>1?"Pictures and text":"Picture and text");q(".shw pre").textContent=shCap(d)}else btn("Share the text")};
+    if(got.has(want))return show();
+    /* not ready yet: the button waits; the last picture stays, paler, and cannot be sent */
+    pic=null;const box=q("#shPic");if(box.querySelector("img"))box.classList.add("shwait");else{box.innerHTML=ldPage("Making the picture…");btn(navigator.canShare?"Picture and text":"Share the text")}
+    if(go&&navigator.canShare){go.disabled=true;ldOn(go)}add(d);work()};
   const send=async o=>{try{await navigator.share(o);shut()}catch(e){if(!e||e.name!=="AbortError")say("Your phone did not open its share menu. Copy the text, or save the picture.")}};
-  el.addEventListener("change",e=>{if(e.target.dataset.shk&&d.re){Object.assign(d,shReady(d.re(new Set([...el.querySelectorAll("[data-shk]:not(:checked)")].map(x=>x.dataset.shk)))));draw()}});
+  el.addEventListener("change",e=>{if(e.target.dataset.shk&&d.re){Object.assign(d,shReady(d.re(new Set(sws().filter(x=>!x.checked).map(x=>x.dataset.shk)))));draw()}});
   el.addEventListener("click",async e=>{const c=e.target.closest("[data-shc],[data-shgo]");if(!c)return;const k=c.dataset.shc,T={title:d.title,text:d.text,...(d.url?{url:d.url}:{})};
     if(!k)return send(can()?{title:d.title,text:shCap(d),files:files()}:T);
     if(k==="x")return send(T);
-    if(k==="p"){pic.forEach((b,i)=>setTimeout(()=>saveFile(b,nm(i)),i*300));say("Saved with your downloads.");return}
+    if(k==="p"){if(!pic)return;pic.map((b,i)=>[b,nm(i)]).forEach(([b,n],i)=>setTimeout(()=>saveFile(b,n),i*300));say("Saved with your downloads.");return}
     try{await navigator.clipboard.writeText(k==="t"?full():d.url||location.origin);say("Copied.")}catch(_){say("Couldn’t copy. Select the text above.")}});
-  draw();return el}
+  if(d.re)q("#shPic").classList.add("shfix");draw();return el}
 /* a hadith: the switches say what goes into the message and the picture. A weak grade, a doubt and the AI warning always stay in both (owner's drawing, 2026-12-26) */
 function shareHadith(t,mk){const art=t.closest("article"),has=q=>!!(art&&art.querySelector(q)),sw=(k,l,s)=>`<label class="csr"><span>${l}${s?`<small>${s}</small>`:""}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`,shutAi=x=>x.closest("details.hdaid:not([open])"),
     tr=l=>art&&[...art.querySelectorAll(`.hdtr[data-tl="${l}"]`)].some(x=>!shutAi(x));
@@ -3960,7 +3977,7 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
 const RELEASES=[
  {v:"15.10.1",d:"2027-01-01",pr:71,t:"📤 Share a duʿāʾ in Urdu too",i:[
   "Fixed: a shared duʿāʾ had only Arabic and English. Its Urdu is now in the message and on the picture, also for the duʿāʾ from the Quran (with the translator’s name).",
-  "Switch Arabic, English or Urdu off in the Share sheet to send only what you want."]},
+  "Switch Arabic, English or Urdu off in the Share sheet to send only what you want. The picture changes at once: every choice is made ahead while the sheet is open, and removed from the phone’s memory when it is closed."]},
  {v:"15.10.0",d:"2027-01-01",pr:69,t:"🤲 44 more duʿāʾ from the Sunnah",i:[
   "36 Sunnah duʿāʾ that the app did not have yet, 23 of them in Sunnah Duas: well-being, an easy reckoning, faith that does not turn back, a spacious home, good character, refuge from debt, bad diseases and a hard heart, and more.",
   "The others stand where you need them: a debt as big as Mount Uḥud, lying down to sleep, leaving the masjid, visiting the sick, after a meal, strong wind, Ḥajj, the night prayer, forgiveness, and what to say by name for someone who brings charity.",
