@@ -64,3 +64,4 @@ details.more>summary{min-height:44px;padding:10px 0;cursor:pointer;color:var(--l
 .next{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .next button{width:100%;max-width:420px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr);gap:0}h1{font-size:26px}h1 .ur{font-size:22px}}
+h2 .ur,.tick .ur{display:block}
