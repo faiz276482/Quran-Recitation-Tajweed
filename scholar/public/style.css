@@ -83,9 +83,16 @@ h2 .ur,.tick .ur{display:block}
 .switch button[aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--head)}
 .ask h2 .ur{margin-top:4px;text-align:left}.picks button{background:var(--soft);padding:14px 6px;align-content:start}.picks b{font-size:18px}.picks .ur{font-size:18px}.picks .dim{text-align:center;line-height:1.4}
 @media(max-width:640px){.votes.pair{grid-template-columns:minmax(0,1fr)}}
-/* the first screen in both languages */
+/* both languages on every screen */
 #state .ur{display:block;font-size:13px;line-height:1.8}#state.bad .ur{line-height:2}
 #who{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}#who .ur{font-size:13px;line-height:1.9}#who[hidden]{display:none}
 .chip .ur{font-size:13px;font-weight:400}
 .books .cnt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}.books .cnt .ur{font-size:14px;line-height:2;margin-left:auto}
 .two.dim{font-size:14px}
+header a .ur{font-weight:400;font-size:14px;margin-left:4px}
+.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}.line .ur{font-size:13px;line-height:2;margin-left:auto}
+.sum .ur,.h h3 .ur{font-size:14px;font-weight:400}.note b .ur{font-size:13px}h3>.ur{font-size:15px;font-weight:400}
+.duo{display:inline-grid;place-items:center;align-content:center;line-height:1.25;padding-block:4px}.duo .ur{font-size:13px;font-weight:400;line-height:1.7}.pages .duo{display:grid}
+.tools label{flex:1 1 100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;font-size:14px;color:var(--dim)}.tools label .ur{line-height:1.9}.tools select{max-width:100%;text-overflow:ellipsis}
+.info p{margin:0 0 6px}.picks .dim.ur{font-size:14px}
+@media(max-width:640px){.pages{flex-wrap:wrap}.pages select{flex:1 1 100%;order:-1}.pages button{flex:1 1 0}.tools select{flex:1 1 100%}}

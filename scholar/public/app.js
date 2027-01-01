@@ -24,7 +24,7 @@ function el(tag, o = {}, ...kids) {
   e.append(...kids.filter(x => x !== null && x !== undefined && x !== "")); return e;
 }
 const ur = (t, tag = "p") => el(tag + ".ur", { lang: "ur", dir: "rtl" }, ...[].concat(t));
-const both = (en, u, c = "") => el("div.two" + c, {}, el("p", {}, ...[].concat(en)), ur(u));   /* an English paragraph and its Urdu. Every English text of the first screen has one (owner, 2027-01-01) */
+const both = (en, u, c = "") => el("div.two" + c, {}, el("p", {}, ...[].concat(en)), ur(u));   /* an English paragraph and its Urdu. Every English text of the page has one (owner, 2027-01-01); only the translator's notes are in English */
 const bdi = t => el("bdi", {}, t);   /* a name or Latin words inside Urdu */
 const loading = () => both("Loading the questions…", "سوالات آ رہے ہیں…");
 
@@ -86,7 +86,7 @@ async function news() {
 }
 
 /* ---- pieces of a question ---- */
-const word = m => m ? el("span.chip." + m, {}, M[m][0] + " " + M[m][1]) : el("span.chip", {}, "Comment ", ur("تبصرہ", "span"));
+const word = m => m ? el("span.chip." + m, {}, M[m][0] + " " + M[m][1] + " ", ur(M[m][2], "span")) : el("span.chip", {}, "Comment ", ur("تبصرہ", "span"));
 function saidBox(k) {   /* what the others wrote */
   const box = el("div", { "data-said": k }), L = others(k);
   for (const a of L) box.append(el("div.said", {}, el("p", {}, el("b", {}, a.who), " ", word(a.m), " ", el("span.dim", {}, new Date(a.at).toLocaleDateString())), a.c ? el("p", { dir: "auto" }, a.c) : ""));
@@ -110,25 +110,28 @@ function missing(i) {   /* said on the card when a language the scholar chose is
   const [l] = has(i), no = l === "en" ? "ur" : "en"; if (has(i).length > 1 || pick === l || !pick) return "";
   return el("div.miss", {}, el("p", {}, `There is no ${T[no][0]} to check here. The AI wrote only the ${T[l][0]}.`), ur(`یہاں جانچنے کے لیے ${T[no][1]} ترجمہ نہیں ہے۔ AI نے صرف ${T[l][1]} ترجمہ کیا ہے۔`));
 }
+const nameUr = q => ([...BOOKS.map(b => [b.name, b.ur]), ...(PLAN || [])].find(r => r[0] === (q.bk || DATA.name)) || ["", ""])[1];   /* the plan also knows the books that are only in the sample */
 function hadith(q, h, k) {
   const name = (q.bk || DATA.name) + " " + h.n;   /* bk: in the random sample every question names its book */
-  return el("div.h", {}, el("h3", {}, name), h.gr ? el("p.dim", {}, h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
-    h.note ? el("p.note", {}, el("b", {}, "Translator’s note: "), h.note) : "", votes(q.i, l => [!h[l] ? "" : l === "ur" ? ur(h.ur) : el("p", {}, h.en), answerBox(k + ":" + l)]));
+  return el("div.h", {}, el("h3", {}, name + " ", ur(nameUr(q) + " " + h.n, "span")), h.gr ? el("p.dim.gr", {}, h.gr) : "", el("p.ar", { lang: "ar", dir: "rtl" }, h.ar), h.src ? el("p.src", { lang: "ar", dir: "rtl" }, h.src) : "",
+    h.note ? el("p.note", {}, el("b", {}, "Translator’s note ", ur("مترجم کا نوٹ (انگریزی میں)", "span"), ": "), h.note) : "", votes(q.i, l => [!h[l] ? "" : l === "ur" ? ur(h.ur) : el("p", {}, h.en), answerBox(k + ":" + l)]));
 }
 const short = q => BOOKS.find(b => b.id === view.b).qs.find(x => x[0] === q.i);
 function chips(i) {   /* on the closed card: a line for each language shown */
   const c = document.querySelector(`[data-chips="${i}"]`); if (!c) return; const q = c.q;
-  c.replaceChildren(...shows(i).map(l => { const V = voices(q, l), ms = Object.keys(M).map(m => [m, V.filter(a => a.m === m).length]).filter(x => x[1]), names = [...new Set(V.map(a => a.who))];
-    return el("span.line", { "data-l": l }, el("b", {}, (want(i).length ? "" : "Only ") + T[l][0] + ": "), ...(V.length ? [...ms.map(([m, n]) => el("span.chip." + m, {}, `${M[m][0]} ${M[m][1]}${n > 1 ? " × " + n : ""} `)), el("span.dim", {}, (done(q, l) ? "Answered by " : "Begun by ") + names.join(", "))] : [el("span.dim", {}, "Not answered yet")])) }));
+  c.replaceChildren(...shows(i).map(l => { const V = voices(q, l), ms = Object.keys(M).map(m => [m, V.filter(a => a.m === m).length]).filter(x => x[1]), names = [...new Set(V.map(a => a.who))], d = done(q, l), only = !want(i).length;
+    const marks = w => ms.map(([m, n]) => el("span.chip." + m, {}, `${M[m][0]} ${M[m][w]}${n > 1 ? " × " + n : ""} `));
+    return el("span.line", { "data-l": l }, el("span", {}, el("b", {}, (only ? "Only " : "") + T[l][0] + ": "), ...(V.length ? [...marks(1), el("span.dim", {}, (d ? "Answered by " : "Begun by ") + names.join(", "))] : [el("span.dim", {}, "Not answered yet")])),
+      ur([el("b", {}, (only ? "صرف " : "") + T[l][1] + ": "), ...(V.length ? [...marks(2), el("span.dim", {}, d ? "جواب دینے والے: " : "شروع کرنے والے: ", ...names.flatMap((n, x) => [x ? "، " : "", n === "You" ? "آپ" : bdi(n)]))] : [el("span.dim", {}, "ابھی جواب نہیں دیا گیا")])], "span")) }));
 }
 function card(q) {
   const s = short(q), shown = q.h || [], many = shown.length !== 1;
   const chip = el("span.lines", { "data-chips": q.i }); chip.q = s;
-  const sum = q.te || (shown.length ? shown.map(h => h.n).slice(0, 6).join(", ") : "");
-  const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, (q.te ? "" : q.bk ? q.bk + " " : "Hadith ") + sum), chip));
+  const sum = q.te ? [q.te + " ", ur(q.tu, "span")] : [`${q.bk || "Hadith"} ${shown.map(h => h.n).slice(0, 6).join(", ")} `, ur(q.bk ? nameUr(q) : "حدیث", "span")];
+  const d = el("details.q", { id: "q-" + q.i }, el("summary", {}, el("span.id", {}, q.i), el("span.sum", {}, ...sum), chip));
   const fill = () => { if (d.children.length > 1) return;
-    d.append(el("div.body", {}, missing(q.i), el("div.two", {}, pick === "ur" ? "" : el("p", {}, el("b", {}, q.en)), pick === "en" ? "" : ur(q.ur)), many && shown.length ? el("p.dim", {}, "Mark each hadith, and answer the question at the end.") : "",
-      ...shown.map(h => hadith(q, h, many ? q.i + "/" + h.n : q.i)), many ? el("h3", {}, "Your answer to " + q.i) : "", many ? votes(q.i, l => [answerBox(q.i + ":" + l, false)]) : "")) };
+    d.append(el("div.body", {}, missing(q.i), el("div.two", {}, pick === "ur" ? "" : el("p", {}, el("b", {}, q.en)), pick === "en" ? "" : ur(q.ur)), many && shown.length ? both("Mark each hadith, and answer the question at the end.", "ہر حدیث پر نشان لگائیں، اور آخر میں سوال کا جواب دیں۔", ".dim") : "",
+      ...shown.map(h => hadith(q, h, many ? q.i + "/" + h.n : q.i)), many ? el("h3", {}, "Your answer to " + q.i + " ", ur([bdi(q.i), " پر آپ کا جواب"], "span")) : "", many ? votes(q.i, l => [answerBox(q.i + ":" + l, false)]) : "")) };
   d.addEventListener("toggle", () => { if (d.open) fill() });
   if (open(s)) { fill(); d.open = true }   /* answered ones, by anybody, start closed; so do those without the chosen language */
   return d;
@@ -136,13 +139,13 @@ function card(q) {
 
 /* ---- English, Urdu or both ---- */
 function choose(l) { pick = l; put(LKEY, l) }
-const langButtons = (then, more) => Object.entries(T).map(([l, [en, u]]) => el("button", { type: "button", "data-pick": l, "aria-pressed": pick === l, onclick: () => { if (pick !== l) { choose(l); then(l) } } }, el("b", {}, en), ur(u, "span"), more ? el("span.dim", {}, more(l)) : ""));
+const langButtons = (then, more) => Object.entries(T).map(([l, [en, u]]) => el("button", { type: "button", "data-pick": l, "aria-pressed": pick === l, onclick: () => { if (pick !== l) { choose(l); then(l) } } }, el("b", {}, en), ur(u, "span"), ...(more ? more(l) : [])));
 function askLang(b, then) {   /* the first time a book is opened */
-  const n = l => b.qs.filter(q => l === "both" || has(q[0]).includes(l)).length, say = l => n(l) ? `${n(l)} question${n(l) > 1 ? "s" : ""} here` : "none in this book";
+  const n = l => b.qs.filter(q => l === "both" || has(q[0]).includes(l)).length, say = l => (n(l) ? [`${n(l)} question${n(l) > 1 ? "s" : ""} here`, `یہاں ${n(l)} سوال`] : ["none in this book", "اس کتاب میں نہیں"]).map((t, i) => i ? ur(t, "span.dim") : el("span.dim", {}, t));
   return el("section.ask", {}, el("h2", {}, "What would you like to check?", ur("آپ کیا جانچنا چاہیں گے؟", "span")),
     el("div.picks", {}, ...langButtons(then, say)),
-    el("p", {}, "English and Urdu are judged separately. The Arabic is always shown. We remember your choice for every book, and you can change it at the top of the book."),
-    ur("انگریزی اور اردو کی رائے الگ الگ ہے۔ عربی متن ہمیشہ نظر آئے گا۔ آپ کا انتخاب ہر کتاب کے لیے یاد رہے گا، اور کتاب کے صفحے پر سب سے اوپر اسے بدلا جا سکتا ہے۔"));
+    both("English and Urdu are judged separately. The Arabic is always shown. We remember your choice for every book, and you can change it at the top of the book.",
+      "انگریزی اور اردو کی رائے الگ الگ ہے۔ عربی متن ہمیشہ نظر آئے گا۔ آپ کا انتخاب ہر کتاب کے لیے یاد رہے گا، اور کتاب کے صفحے پر سب سے اوپر اسے بدلا جا سکتا ہے۔"));
 }
 
 /* ---- the two screens ---- */
@@ -184,29 +187,30 @@ function home() {
     me ? el("label.tick", {}, el("input", { type: "checkbox", checked: !!me.show, id: "show", onchange: async e => { const v = e.target.checked; try { await api("show", { show: v }); me.show = v } catch (x) { e.target.checked = !v; trouble = x.e || "net"; status() } } }), el("span", {}, "The app may name me as one of the scholars who looked at these translations.", ur("ایپ ان ترجموں کو دیکھنے والے علماء میں میرا نام لکھ سکتی ہے۔", "span"))) : "");
 }
 /* only the chosen languages count; the two are never compared with each other */
-const FILT = { all: ["All questions", () => true], open: ["Not answered yet", open], mine: ["Answered by me", q => want(q[0]).some(l => byMe(q, l))], split: ["Scholars differ", q => want(q[0]).some(l => keys(q, l).some(k => new Set(all(k).map(a => a.m).filter(Boolean)).size > 1))], bad: ["Marked wrong or to improve", q => want(q[0]).some(l => voices(q, l).some(a => a.m === "wrong" || a.m === "fix"))] };
+const FILT = { all: ["All questions · سب سوال", () => true], open: ["Not answered yet · جواب باقی ہے", open], mine: ["Answered by me · میرے جواب", q => want(q[0]).some(l => byMe(q, l))], split: ["Scholars differ · علماء کا اختلاف", q => want(q[0]).some(l => keys(q, l).some(k => new Set(all(k).map(a => a.m).filter(Boolean)).size > 1))], bad: ["Marked wrong or to improve · غلط یا بہتری", q => want(q[0]).some(l => voices(q, l).some(a => a.m === "wrong" || a.m === "fix"))] };
 const PER = 25;   /* questions on one page */
 async function book(id) {
-  const b = BOOKS.find(x => x.id === id); view = { b: id, f: "all", s: "" }; $("back").hidden = false; document.title = b.name + ": questions";
+  const b = BOOKS.find(x => x.id === id); view = { b: id, f: "all", s: "" }; $("back").hidden = false; document.title = b.name + ": questions · سوالات";
   page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), loading());
-  try { if (!DATA[id]) DATA[id] = await (await fetch(`data/${id}.json`)).json() } catch (e) { if (view.b === id) page.lastChild.replaceWith(el("p", {}, "The questions could not be loaded. "), el("button", { onclick: () => book(id) }, "Try again")); return }
+  try { if (!DATA[id]) DATA[id] = await (await fetch(`data/${id}.json`)).json() } catch (e) { if (view.b === id) page.lastChild.replaceWith(both("The questions could not be loaded.", "سوالات نہیں آ سکے۔"), el("button.duo", { type: "button", onclick: () => book(id) }, "Try again", ur("دوبارہ کوشش کریں", "span"))); return }
   if (view.b !== id) return; DATA.name = b.name;
   for (const q of DATA[id]) { const L = ["en", "ur"].filter(l => (q.h || []).some(h => h[l])); if (L.length === 1) ONE[q.i] = L[0]; else delete ONE[q.i] }   /* the data itself knows best */
   const title = () => el("h1", {}, b.name, ur(b.ur, "span"));
   if (!pick) { page.replaceChildren(title(), askLang(b, () => { book(id); scrollTo(0, 0) })); return }
-  const list = el("div"), none = el("div"), info = el("p.dim", { role: "status" }), nav = [el("nav.pages", { "aria-label": "Pages" }), el("nav.pages", { "aria-label": "Pages, below" })], KEEP = "scholar-page-" + id;
+  const list = el("div"), none = el("div"), info = el("div.two.dim.info", { role: "status" }), tell = (en, u) => info.replaceChildren(el("p", {}, en), ur(u)), nav = [el("nav.pages", { "aria-label": "Pages" }), el("nav.pages", { "aria-label": "Pages, below" })], KEEP = "scholar-page-" + id;
   let L = [], at = 0;   /* the questions that fit, and the page on the screen */
   const go = (p, top) => {
     const last = Math.max(0, Math.ceil(L.length / PER) - 1); at = Math.min(Math.max(0, p), last); if (view.f === "all" && !view.s.trim()) put(KEEP, at);
     const now = L.slice(at * PER, at * PER + PER); list.replaceChildren(...now.map(card)); now.forEach(q => chips(q.i));
-    info.textContent = L.length ? `${L.length} question${L.length > 1 ? "s" : ""}${last ? `, here ${now[0].i} to ${now[now.length - 1].i}` : ""}` : "No question fits.";
+    if (L.length) tell(`${L.length} question${L.length > 1 ? "s" : ""}${last ? `, here ${now[0].i} to ${now[now.length - 1].i}` : ""}`, [`${L.length} سوال`, ...(last ? ["، یہاں ", bdi(now[0].i), " سے ", bdi(now[now.length - 1].i), " تک"] : [])]);
+    else tell("No question fits.", "ایسا کوئی سوال نہیں ملا۔");
     const gone = L.filter(q => !want(q.i).length).length, no = T[pick][0], l = pick === "en" ? "ur" : "en";   /* the chosen language is missing in some or all */
     none.replaceChildren(gone ? el("div.miss", {}, el("p", {}, gone === b.qs.length ? `This book has no ${no} to check, only ${T[l][0]}. Choose ${T[l][0]} above to check it.` : `${gone} of these ${gone > 1 ? "have" : "has"} no ${no} to check, only ${T[l][0]}. ${gone > 1 ? "They stay" : "It stays"} closed and ${gone > 1 ? "are" : "is"} not counted.`),
-      gone === b.qs.length ? ur(`اس کتاب میں جانچنے کے لیے ${T[pick][1]} ترجمہ نہیں، صرف ${T[l][1]} ہے۔ اسے جانچنے کے لیے اوپر ${T[l][1]} چنیں۔`) : "") : "");
+      ur(gone === b.qs.length ? `اس کتاب میں جانچنے کے لیے ${T[pick][1]} ترجمہ نہیں، صرف ${T[l][1]} ہے۔ اسے جانچنے کے لیے اوپر ${T[l][1]} چنیں۔` : `ان میں سے ${gone} میں جانچنے کے لیے ${T[pick][1]} ترجمہ نہیں، صرف ${T[l][1]} ہے۔ ${gone > 1 ? "یہ بند رہیں گے اور گنتی میں شامل نہیں۔" : "یہ بند رہے گا اور گنتی میں شامل نہیں۔"}`)) : "");
     for (const n of nav) { n.hidden = !last; n.replaceChildren(
-      el("button", { type: "button", disabled: !at, onclick: () => go(at - 1, true) }, "‹ Before"),
-      el("select", { "aria-label": "Go to page", onchange: e => go(+e.target.value, true) }, ...Array.from({ length: last + 1 }, (_, i) => el("option", { value: i, selected: i === at }, `Page ${i + 1} of ${last + 1}`))),
-      el("button", { type: "button", disabled: at === last, onclick: () => go(at + 1, true) }, "Next ›")) }
+      el("button.duo", { type: "button", disabled: !at, onclick: () => go(at - 1, true) }, "‹ Before", ur("پچھلا صفحہ", "span")),
+      el("select", { "aria-label": "Go to page", onchange: e => go(+e.target.value, true) }, ...Array.from({ length: last + 1 }, (_, i) => el("option", { value: i, selected: i === at }, `Page ${i + 1} of ${last + 1} · صفحہ ${i + 1} از ${last + 1}`))),
+      el("button.duo", { type: "button", disabled: at === last, onclick: () => go(at + 1, true) }, "Next ›", ur("اگلا صفحہ", "span"))) }
     if (top) info.scrollIntoView();
   };
   const draw = p => {
@@ -216,17 +220,17 @@ async function book(id) {
   };
   const again = () => draw(view.f === "all" && !view.s.trim() ? get(KEEP, 0) : 0);
   const sel = el("select", { id: "filter", "aria-label": "Which questions", onchange: e => { view.f = e.target.value; again() } }, ...Object.entries(FILT).map(([k, [t]]) => el("option", { value: k }, t)));
-  let t = 0; const find = el("input", { id: "find", type: "search", placeholder: "Hadith number, question or word", "aria-label": "Search in this book", oninput: e => { view.s = e.target.value; clearTimeout(t); t = setTimeout(again, 250) } });
-  const next = el("button.main", { type: "button", onclick: () => {
+  let t = 0; const find = el("input", { id: "find", type: "search", oninput: e => { view.s = e.target.value; clearTimeout(t); t = setTimeout(again, 250) } });
+  const next = el("button.main.duo", { type: "button", onclick: () => {
     /* from the place on the screen on, over all pages, then again from the start */
     const below = [...list.querySelectorAll("details.q")].findIndex(d => d.getBoundingClientRect().top > $("top").offsetHeight + 8), from = at * PER + (below < 0 ? PER : below), waits = q => open(short(q));
     let i = L.findIndex((q, n) => n >= from && waits(q)); if (i < 0) i = L.findIndex(waits);
-    if (i < 0) { info.textContent = L.some(q => want(q.i).length) ? "Every question here is answered. May Allah reward you." : `There is no ${T[pick][0]} to check here.`; info.scrollIntoView({ block: "center" }); return }
+    if (i < 0) { if (L.some(q => want(q.i).length)) tell("Every question here is answered. May Allah reward you.", "یہاں ہر سوال کا جواب ہو چکا ہے۔ اللہ آپ کو جزائے خیر دے۔"); else tell(`There is no ${T[pick][0]} to check here.`, `یہاں جانچنے کے لیے ${T[pick][1]} ترجمہ نہیں ہے۔`); info.scrollIntoView({ block: "center" }); return }
     if (Math.floor(i / PER) !== at) go(Math.floor(i / PER)); const hit = $("q-" + L[i].i);
-    hit.open = true; hit.scrollIntoView(); hit.querySelector("summary").focus({ preventScroll: true }) } }, "Next question not answered yet");
+    hit.open = true; hit.scrollIntoView(); hit.querySelector("summary").focus({ preventScroll: true }) } }, "Next question not answered yet", ur("اگلا سوال جس کا جواب باقی ہے", "span"));
   const bar = el("div.switch", { role: "group", "aria-label": "Check English, Urdu or both" });
   const swap = () => { bar.replaceChildren(...langButtons(l => { swap(); bar.querySelector(`[data-pick=${l}]`).focus(); if (view.f === "all") go(at); else again() })) }; swap();   /* what was written is in OUT already: drawing again loses nothing */
-  page.replaceChildren(title(), el("p.dim.sw", {}, "Check ", ur("جانچیں", "span")), bar, el("div.tools", {}, find, sel), none, info, nav[0], list, nav[1], el("div.next", {}, next)); again();
+  page.replaceChildren(title(), el("p.dim.sw", {}, "Check ", ur("جانچیں", "span")), bar, el("div.tools", {}, el("label", { htmlFor: "find" }, "Search: hadith number, question or word ", ur("تلاش: حدیث نمبر، سوال یا لفظ", "span")), find, sel), none, info, nav[0], list, nav[1], el("div.next", {}, next)); again();
 }
 function route() { const h = location.hash.slice(1); if (BOOKS.some(b => b.id === h)) book(h); else home(); scrollTo(0, 0) }
 
