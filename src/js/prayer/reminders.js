@@ -4,7 +4,7 @@
    lets the service worker show what is due. Āyah and duʿāʾ text comes from the app’s own data. — */
 const NT={t:[],pool:null,items:[]};
 const NT_DEF={on:false,pr:{fajr:0,dhuhr:0,asr:0,maghrib:0,isha:0},sr:0,lead:0,ayOn:0,ayS:"random",ay:"08:00",duOn:0,du:"20:00",khOn:0,kh:"20:00",rvOn:0,rv:"20:00",plOn:1,snd:""};
-const NT_DUA_SEC=["morning","evening","istighfar","quranic","iman"];   /* general daily duʿāʾ only — not the ones for a particular need */
+const NT_DUA_SEC=["morning","evening","istighfar","quranic","keepiman"];   /* general daily duʿāʾ only — not the ones for a particular need */
 const NT_PR=[["fajr","Fajr"],["sunrise","Sunrise"],["dhuhr","Dhuhr"],["asr","ʿAṣr"],["maghrib","Maghrib"],["isha","ʿIshāʾ"]];
 function ntCfg(){const c=store.get("nt-cfg")||{};return Object.assign({},NT_DEF,c,{pr:Object.assign({},NT_DEF.pr,c.pr||{})})}
 function ntSupported(){return "Notification" in window&&"serviceWorker" in navigator}

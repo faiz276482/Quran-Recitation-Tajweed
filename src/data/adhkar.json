@@ -494,6 +494,17 @@
     "title": "Nothing will harm you",
     "src": "hisn"
   },
+  "me_yad": {
+    "ar": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ نَبِيّاً",
+    "src": "hisn",
+    "ref": "at-Targhīb wa-t-Tarhīb 972 (aṭ-Ṭabarānī) — ḥasan li-ghayrihi per al-Albānī; al-Jāmiʿ aṣ-Ṣaghīr 12108 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "{h:R}a{h:ḍ}{m:ī}tu billāhi {h:r}abba{d:n}, wabil-isl{m:ā}mi d{m:ī}na{d:n}, wabimuḥa{g:mm}adi{d:n} nabiyy{m:ā}",
+    "en": "I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad as my Prophet.",
+    "ur": "میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر اور محمد (ﷺ) کے نبی ہونے پر راضی ہوں۔",
+    "n": 1,
+    "title": "The Prophet ﷺ will take you by the hand into Paradise"
+  },
   "me_radit": {
     "ar": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
     "ref": "at-Tirmidhī 3389, Abū Dāwūd 5072",
@@ -501,7 +512,7 @@
       "Daif (Ahmad Muhammad Shakir)", "Daif (Al-Albani)", "Hasan (Bashar Awad Maarouf)",
       "Hasan (Zubair Ali Zai)"
     ],
-    "tr": "{h:R}a{h:ḍ}{m:ī}tu billāhi {h:r}abban, wabil-isl{m:ā}mi d{m:ī}nan, wabimuḥa{g:mm}adi{g:n} {h:ṣ}l llāh ʿl{m:ī}h wslm nabiyy{m:ā}",
+    "tr": "{h:R}a{h:ḍ}{m:ī}tu billāhi {h:r}abban, wabil-isl{m:ā}mi d{m:ī}nan, wabimuḥa{g:mm}adi{g:n} {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama nabiyy{m:ā}",
     "en": "I am pleased with Allah as my Lord, with Islam as my religion and with Muhammad ﷺ as my Prophet.",
     "ur": "میں اللہ کے رب ہونے پر، اسلام کے دین ہونے پر اور محمد ﷺ کے نبی ہونے پر راضی ہوں۔",
     "n": 3,
@@ -525,7 +536,7 @@
     "ar": "أَصْبَحْنا عَلَى فِطْرَةِ الْإِسْلاَمِ، وَعَلَى كَلِمَةِ الْإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صلى الله عليه وسلم، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ الْمُشرِكِينَ",
     "ref": "Aḥmad — ṣaḥīḥ per al-Albānī (Ṣaḥīḥ al-Jāmiʿ 4674)",
     "grades": [],
-    "tr": "A{h:ṣ}baḥn{m:ā} ʿal{m:ā} fi{q:ṭ}{h:r}ati l-isl{m:ā}mi, waʿal{m:ā} kalimati l-i{h:kh}l{m:ā}{h:ṣ}i, waʿal{m:ā} d{m:ī}ni nabiyyin{m:ā} muḥa{g:mm}adi{g:n} {h:ṣ}l llāh ʿl{m:ī}h wslm, waʿal{m:ā} millati ab{m:ī}n{M:ā} i{q:b}{h:r}{m:ā}h{m:ī}ma, ḥan{m:ī}fa{d:n} muslima{d:n} wam{m:ā} k{m:ā}na mina l-mushrik{m:ī}n",
+    "tr": "A{h:ṣ}baḥn{m:ā} ʿal{m:ā} fi{q:ṭ}{h:r}ati l-isl{m:ā}mi, waʿal{m:ā} kalimati l-i{h:kh}l{m:ā}{h:ṣ}i, waʿal{m:ā} d{m:ī}ni nabiyyin{m:ā} muḥa{g:mm}adi{g:n} {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama, waʿal{m:ā} millati ab{m:ī}n{M:ā} i{q:b}{h:r}{m:ā}h{m:ī}ma, ḥan{m:ī}fa{d:n} muslima{d:n} wam{m:ā} k{m:ā}na mina l-mushrik{m:ī}n",
     "en": "We have entered the morning upon the natural way of Islam, upon the word of sincerity, upon the religion of our Prophet Muhammad ﷺ, and upon the way of our father Ibrāhīm, who was upright and a Muslim and not of those who associate partners with Allah.",
     "ur": "ہم نے صبح کی فطرتِ اسلام پر، کلمۂ اخلاص پر، اپنے نبی محمد ﷺ کے دین پر، اور اپنے باپ ابراہیم کی ملت پر جو یکسو مسلمان تھے اور مشرکوں میں سے نہ تھے۔",
     "n": 1,
@@ -645,12 +656,6 @@
     "title": "Renew your life with Allah each evening",
     "src": "hadith"
   },
-  "__left": [
-    "“Allāhumma mā aṣbaḥa bī min niʿmah…” (Abū Dāwūd 5073) — graded weak by al-Albānī and Zubair ʿAlī Zaʾī.",
-    "“Ḥasbiya-llāhu lā ilāha illā huwa…” 7 times with its promised reward (Abū Dāwūd 5081) — al-Albānī graded that wording fabricated as the Prophet’s ﷺ saying (the words are an āyah, at-Tawbah 9:129, and may be recited as Quran).",
-    "“Aṣbaḥnā wa aṣbaḥa l-mulku lillāhi rabbi l-ʿālamīn, Allāhumma innī asʾaluka khayra hādhā l-yawm…” (Abū Dāwūd 5084) — graded weak by both.",
-    "The prayer on the Prophet ﷺ ten times morning and evening (aṭ-Ṭabarānī) — its chain is disputed; send prayers on him at any time instead (see Salawat)."
-  ],
   "open4": {
     "ar": "اللَّهُمَّ رَبَّ جِبْرَائِيلَ، وَمِيْكَائِيلَ، وَإِسْرَافِيلَ، فَاطِرَ السَّمَوَاتِ وَالأَرْضِ، عَالِمَ الغَيْبِ وَالشَّهَادَةِ أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ. اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنَ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقيمٍ",
     "src": "hisn",
@@ -676,7 +681,7 @@
     "src": "hadith",
     "ref": "al-Bukhārī 1120 (in the night prayer)",
     "grades": [],
-    "tr": "A{h:llāh}umma laka l-ḥamdu a{g:n}ta {h:q}ayyimu s-samāwāti wal-ar{h:ḍ}i wama{g:n} f{m:ī}hi{g:nn}a walaka l-ḥamdu, laka mulku s-samāwāti wal-ar{h:ḍ}i wama{g:n} f{m:ī}hi{g:nn}a, walaka l-ḥamdu a{g:n}ta n{m:ū}{h:r}u s-samāwāti wal-ar{h:ḍ}i, walaka l-ḥamdu a{g:n}ta l-ḥa{h:qq}u, wawaʿduka l-ḥa{h:qq}u, wali{h:q}{M:ā}ʾuka ḥa{h:qq}un, wa{h:q}awluka ḥa{h:qq}un, wal-ja{g:nn}atu ḥa{h:qq}un, wa{d:n}-n{m:ā}{h:r}u ḥa{h:qq}un, wa{d:n}-nabiyy{m:ū}na ḥa{h:qq}un, wamuḥa{g:mm}adu{g:n} {h:ṣ}l llāh ʿl{m:ī}h wslm ḥa{h:qq}un, wa{d:s}-s{m:ā}ʿatu ḥa{h:qq}un, A{h:llāh}umma laka aslamtu, wabika {M:ā}ma{g:n}tu waʿalayka tawakkaltu, waʾilayka ana{q:b}tu, wabika {h:kh}{m:ā}{h:ṣ}amtu, waʾilayka ḥ{m:ā}kamtu, fa{h:gh}fir l{m:ī} m{m:ā} {h:q}addamtu wam{M:ā} a{h:khkh}artu, wam{M:ā} as{h:r}artu wam{M:ā} aʿla{g:n}tu, a{g:n}ta l-mu{h:q}addimu waʾa{g:n}ta l-muʾa{h:khkh}i{h:r}u, l{M:ā} ilāha ill{M:ā} a{g:n}t",
+    "tr": "A{h:llāh}umma laka l-ḥamdu a{g:n}ta {h:q}ayyimu s-samāwāti wal-ar{h:ḍ}i wama{g:n} f{m:ī}hi{g:nn}a walaka l-ḥamdu, laka mulku s-samāwāti wal-ar{h:ḍ}i wama{g:n} f{m:ī}hi{g:nn}a, walaka l-ḥamdu a{g:n}ta n{m:ū}{h:r}u s-samāwāti wal-ar{h:ḍ}i, walaka l-ḥamdu a{g:n}ta l-ḥa{h:qq}u, wawaʿduka l-ḥa{h:qq}u, wali{h:q}{M:ā}ʾuka ḥa{h:qq}un, wa{h:q}awluka ḥa{h:qq}un, wal-ja{g:nn}atu ḥa{h:qq}un, wa{d:n}-n{m:ā}{h:r}u ḥa{h:qq}un, wa{d:n}-nabiyy{m:ū}na ḥa{h:qq}un, wamuḥa{g:mm}adu{g:n} {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama ḥa{h:qq}un, wa{d:s}-s{m:ā}ʿatu ḥa{h:qq}un, A{h:llāh}umma laka aslamtu, wabika {M:ā}ma{g:n}tu waʿalayka tawakkaltu, waʾilayka ana{q:b}tu, wabika {h:kh}{m:ā}{h:ṣ}amtu, waʾilayka ḥ{m:ā}kamtu, fa{h:gh}fir l{m:ī} m{m:ā} {h:q}addamtu wam{M:ā} a{h:khkh}artu, wam{M:ā} as{h:r}artu wam{M:ā} aʿla{g:n}tu, a{g:n}ta l-mu{h:q}addimu waʾa{g:n}ta l-muʾa{h:khkh}i{h:r}u, l{M:ā} ilāha ill{M:ā} a{g:n}t",
     "en": "O Allah, to You is all praise; You sustain the heavens and the earth and all within them. To You is all praise; Yours is the dominion of the heavens and the earth and all within them. To You is all praise; You are the Light of the heavens and the earth. To You is all praise; You are the Truth, Your promise is true, meeting You is true, Your word is true, Paradise is true, the Fire is true, the prophets are true, Muhammad ﷺ is true, and the Hour is true. O Allah, to You I have submitted, in You I believe, on You I rely, to You I turn, by You I argue and to You I bring judgement. So forgive me what I have done before and after, what I hid and what I made public. You are the One who brings forward and the One who puts back; none has the right to be worshipped except You.",
     "ur": "اے اللہ! تیرے ہی لیے سب تعریف ہے، تو آسمانوں، زمین اور ان میں رہنے والوں کو قائم رکھنے والا ہے۔ تیرے ہی لیے تعریف ہے، آسمانوں، زمین اور ان میں رہنے والوں کی بادشاہی تیری ہے۔ تیرے ہی لیے تعریف ہے، تو آسمانوں اور زمین کا نور ہے۔ تیرے ہی لیے تعریف ہے، تو حق ہے، تیرا وعدہ حق ہے، تجھ سے ملنا حق ہے، تیرا قول حق ہے، جنت حق ہے، جہنم حق ہے، انبیاء حق ہیں، محمد ﷺ حق ہیں اور قیامت حق ہے۔ اے اللہ! میں تیرا ہی فرماں بردار ہوا، تجھ ہی پر ایمان لایا، تجھ ہی پر بھروسا کیا، تیری ہی طرف رجوع کیا، تیری ہی مدد سے جھگڑا کیا اور تیرے ہی پاس فیصلہ لایا۔ پس میرے اگلے پچھلے، چھپے اور کھلے گناہ معاف فرما۔ تو ہی آگے کرنے والا اور پیچھے کرنے والا ہے، تیرے سوا کوئی معبودِ برحق نہیں۔",
     "title": "Opening duʿāʾ — You are the Light of the heavens"
@@ -2828,10 +2833,10 @@
     "title": "The Able"
   },
   "nmz_34": {
-    "ar": "لَقَوِىٌّ",
-    "ref": "Qurʾān 22:74",
+    "ar": "ٱلْقَوِىُّ",
+    "ref": "Qurʾān 11:66",
     "grades": [],
-    "tr": "La{h:q}awiyy",
+    "tr": "Al-{h:q}awiyy",
     "en": "The Most Strong",
     "ur": "نہایت طاقتور",
     "title": "The Most Strong"
@@ -3062,10 +3067,10 @@
     "title": "The Most Generous (superlative)"
   },
   "nmz_60": {
-    "ar": "ٰسِعٌ",
+    "ar": "وَٰسِعٌ",
     "ref": "Qurʾān 2:115",
     "grades": [],
-    "tr": "Isiʿ",
+    "tr": "W{m:ā}siʿ",
     "en": "The All-Encompassing",
     "ur": "وسعت والا",
     "title": "The All-Encompassing"
@@ -3092,7 +3097,7 @@
     "ar": "ٱلْـَٔاخِرُ",
     "ref": "Qurʾān 57:3",
     "grades": [],
-    "tr": "Al- {h:kh}i{h:r}",
+    "tr": "Al-{m:ā}{h:kh}i{h:r}",
     "en": "The Last",
     "ur": "سب کے بعد",
     "title": "The Last"
@@ -3548,7 +3553,7 @@
     "ar": "لَمْ أَرَ النَّبِيَّ صلى الله عليه وسلم يَسْتَلِمُ مِنَ الْبَيْتِ إِلاَّ الرُّكْنَيْنِ الْيَمَانِيَيْنِ",
     "ref": "al-Bukhārī 1609",
     "grades": [],
-    "tr": "Lam a{h:r}a {d:n}-nabiyya {h:ṣ}l llāh ʿl{m:ī}h wslm yastalimu mina l-bayti ill{m:ā} {d:r}-{h:r}uknayni l-yam{m:ā}niyayn",
+    "tr": "Lam a{h:r}a {d:n}-nabiyya {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yastalimu mina l-bayti ill{m:ā} {d:r}-{h:r}uknayni l-yam{m:ā}niyayn",
     "en": "I did not see the Prophet ﷺ touch anything of the House except the two Yemeni corners (the Black Stone and the Yemeni corner).",
     "ur": "میں نے نبی ﷺ کو بیت اللہ کے صرف دو یمانی رکنوں (حجرِ اسود اور رکنِ یمانی) کو چھوتے دیکھا۔",
     "title": "al-Bukhārī 1609"
@@ -3647,7 +3652,7 @@
     "ar": "لاَ تُشَدُّ الرِّحَالُ إِلاَّ إِلَى ثَلاَثَةِ مَسَاجِدَ الْمَسْجِدِ الْحَرَامِ، وَمَسْجِدِ الرَّسُولِ صلى الله عليه وسلم وَمَسْجِدِ الأَقْصَى",
     "ref": "al-Bukhārī 1189",
     "grades": [],
-    "tr": "L{m:ā} tushaddu {d:r}-riḥ{m:ā}lu ill{M:ā} il{m:ā} thal{m:ā}thati mas{m:ā}jida l-masjidi l-ḥa{h:r}{m:ā}mi, wamasjidi {d:r}-{h:r}as{m:ū}li {h:ṣ}l llāh ʿl{m:ī}h wslm wamasjidi l-a{q:q}{h:ṣ}{m:ā}",
+    "tr": "L{m:ā} tushaddu {d:r}-riḥ{m:ā}lu ill{M:ā} il{m:ā} thal{m:ā}thati mas{m:ā}jida l-masjidi l-ḥa{h:r}{m:ā}mi, wamasjidi {d:r}-{h:r}as{m:ū}li {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama wamasjidi l-a{q:q}{h:ṣ}{m:ā}",
     "en": "Do not set out on a journey (for worship) except to three masjids: al-Masjid al-Ḥarām, the Masjid of the Messenger ﷺ and al-Masjid al-Aqṣā.",
     "ur": "(عبادت کی نیت سے) صرف تین مسجدوں کی طرف سفر کیا جائے: مسجدِ حرام، مسجدِ نبوی ﷺ اور مسجدِ اقصیٰ۔",
     "title": "al-Bukhārī 1189"
@@ -3656,7 +3661,7 @@
     "ar": "طَافَ النَّبِيُّ صلى الله عليه وسلم بِالْبَيْتِ عَلَى بَعِيرٍ، كُلَّمَا أَتَى عَلَى الرُّكْنِ أَشَارَ إِلَيْهِ",
     "ref": "al-Bukhārī 1612",
     "grades": [],
-    "tr": "{h:Ṭ}{m:ā}fa {d:n}-nabiyyu {h:ṣ}l llāh ʿl{m:ī}h wslm bil-bayti ʿal{m:ā} baʿ{m:ī}rin, kullam{M:ā} at{m:ā} ʿal{m:ā} {d:r}-{h:r}ukni ash{m:ā}{h:r}a ilayh",
+    "tr": "{h:Ṭ}{m:ā}fa {d:n}-nabiyyu {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama bil-bayti ʿal{m:ā} baʿ{m:ī}rin, kullam{M:ā} at{m:ā} ʿal{m:ā} {d:r}-{h:r}ukni ash{m:ā}{h:r}a ilayh",
     "en": "The Prophet ﷺ made ṭawāf of the House on a camel; every time he came to the Corner (the Black Stone) he pointed to it.",
     "ur": "نبی ﷺ نے اونٹ پر بیت اللہ کا طواف کیا، جب بھی رکن (حجرِ اسود) کے پاس آتے تو اس کی طرف اشارہ کرتے۔",
     "title": "al-Bukhārī 1612"
@@ -3779,7 +3784,7 @@
     "ar": "مَا كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَزِيدُ فِي رَمَضَانَ وَلاَ فِي غَيْرِهِ عَلَى إِحْدَى عَشْرَةَ رَكْعَةً",
     "ref": "al-Bukhārī 1147",
     "grades": [],
-    "tr": "M{m:ā} k{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm yaz{m:ī}du f{m:ī} {h:r}ama{h:ḍ}{m:ā}na wal{m:ā} f{m:ī} {h:gh}ayrihi ʿal{M:ā} iḥd{m:ā} ʿash{h:r}ata {h:r}akʿatan",
+    "tr": "M{m:ā} k{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yaz{m:ī}du f{m:ī} {h:r}ama{h:ḍ}{m:ā}na wal{m:ā} f{m:ī} {h:gh}ayrihi ʿal{M:ā} iḥd{m:ā} ʿash{h:r}ata {h:r}akʿatan",
     "en": "(ʿĀʾishah:) The Messenger of Allah ﷺ did not pray more than eleven rakʿahs, in Ramaḍān or outside it.",
     "ur": "(عائشہ رضی اللہ عنہا:) رسول اللہ ﷺ رمضان اور غیر رمضان میں گیارہ رکعت سے زیادہ نہیں پڑھتے تھے۔",
     "title": "al-Bukhārī 1147"
@@ -3815,7 +3820,7 @@
     "ar": "أَوْصَانِي خَلِيلِي صلى الله عليه وسلم بِثَلاَثٍ صِيَامِ ثَلاَثَةِ أَيَّامٍ مِنْ كُلِّ شَهْرٍ، وَرَكْعَتَىِ الضُّحَى، وَأَنْ أُوتِرَ قَبْلَ أَنْ أَنَامَ",
     "ref": "al-Bukhārī 1981",
     "grades": [],
-    "tr": "Aw{h:ṣ}{m:ā}n{m:ī} {h:kh}al{m:ī}l{m:ī} {h:ṣ}l llāh ʿl{m:ī}h wslm bithal{m:ā}thi{g:n} {h:ṣ}iy{m:ā}mi thal{m:ā}thati ayy{m:ā}mi{d:n} mi{g:n} kulli shahrin, wa{h:r}akʿatayi {d:ḍ}-{h:ḍ}uḥ{m:ā}, waʾan {m:ū}ti{h:r}a {h:q}a{q:b}la an an{m:ā}m",
+    "tr": "Aw{h:ṣ}{m:ā}n{m:ī} {h:kh}al{m:ī}l{m:ī} {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama bithal{m:ā}thi{g:n} {h:ṣ}iy{m:ā}mi thal{m:ā}thati ayy{m:ā}mi{d:n} mi{g:n} kulli shahrin, wa{h:r}akʿatayi {d:ḍ}-{h:ḍ}uḥ{m:ā}, waʾan {m:ū}ti{h:r}a {h:q}a{q:b}la an an{m:ā}m",
     "en": "My dear friend ﷺ advised me with three: fasting three days every month, two rakʿahs of Ḍuḥā, and praying witr before I sleep.",
     "ur": "میرے خلیل ﷺ نے مجھے تین باتوں کی وصیت کی: ہر مہینے تین روزے، چاشت کی دو رکعتیں، اور سونے سے پہلے وتر پڑھنا۔",
     "title": "al-Bukhārī 1981"
@@ -3992,7 +3997,7 @@
     "ar": "خَرَجَ النَّبِيُّ صلى الله عليه وسلم يَسْتَسْقِي فَتَوَجَّهَ إِلَى الْقِبْلَةِ يَدْعُو، وَحَوَّلَ رِدَاءَهُ، ثُمَّ صَلَّى رَكْعَتَيْنِ جَهَرَ فِيهِمَا بِالْقِرَاءَةِ",
     "ref": "al-Bukhārī 1024",
     "grades": [],
-    "tr": "{h:Kh}a{h:r}aja {d:n}-nabiyyu {h:ṣ}l llāh ʿl{m:ī}h wslm yastas{h:q}{m:ī} fatawajjaha il{m:ā} l-{h:q}i{q:b}lati ya{q:d}ʿ{m:ū}, waḥawwala rid{M:ā}ʾahu, thu{g:mm}a {h:ṣ}all{m:ā} {h:r}akʿatayni jaha{h:r}a f{m:ī}him{m:ā} bil-{h:q}i{h:r}{M:ā}ʾah",
+    "tr": "{h:Kh}a{h:r}aja {d:n}-nabiyyu {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yastas{h:q}{m:ī} fatawajjaha il{m:ā} l-{h:q}i{q:b}lati ya{q:d}ʿ{m:ū}, waḥawwala rid{M:ā}ʾahu, thu{g:mm}a {h:ṣ}all{m:ā} {h:r}akʿatayni jaha{h:r}a f{m:ī}him{m:ā} bil-{h:q}i{h:r}{M:ā}ʾah",
     "en": "The Prophet ﷺ went out to pray for rain, faced the qiblah making duʿāʾ, turned his cloak inside out, then prayed two rakʿahs reciting aloud.",
     "ur": "نبی ﷺ بارش کی دعا کے لیے نکلے، قبلہ رخ ہو کر دعا کی، اپنی چادر پلٹی، پھر دو رکعتیں بلند آواز سے قراءت کے ساتھ پڑھیں۔",
     "title": "al-Bukhārī 1024"
@@ -4124,7 +4129,7 @@
       "Hasan Sahih (Al-Albani)", "Hasan Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
       "Sahih (Shuaib Al Arnaut)", "Isnaad Hasan (Zubair Ali Zai)"
     ],
-    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm yuf{h:ṭ}i{h:r}u ʿal{m:ā} {h:r}u{h:ṭ}ab{m:ā}ti{g:n} {h:q}a{q:b}la an yu{h:ṣ}alliya faʾin lam takun {h:r}u{h:ṭ}ab{m:ā}tu{g:n} faʿal{m:ā} tama{h:r}{m:ā}ti{g:n} faʾin lam takun ḥas{m:ā} ḥasaw{m:ā}ti{d:n} min m{M:ā}ʾ",
+    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yuf{h:ṭ}i{h:r}u ʿal{m:ā} {h:r}u{h:ṭ}ab{m:ā}ti{g:n} {h:q}a{q:b}la an yu{h:ṣ}alliya faʾin lam takun {h:r}u{h:ṭ}ab{m:ā}tu{g:n} faʿal{m:ā} tama{h:r}{m:ā}ti{g:n} faʾin lam takun ḥas{m:ā} ḥasaw{m:ā}ti{d:n} min m{M:ā}ʾ",
     "en": "The Messenger of Allah ﷺ would break his fast with fresh dates before praying; if not, with dry dates; if not, with a few sips of water.",
     "ur": "رسول اللہ ﷺ نماز سے پہلے تازہ کھجوروں سے افطار کرتے، اگر نہ ہوتیں تو چھوہاروں سے، اور اگر وہ بھی نہ ہوتے تو چند گھونٹ پانی سے۔",
     "title": "Abū Dāwūd 2356"
@@ -4187,7 +4192,7 @@
     "ar": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم أَجْوَدَ النَّاسِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ حِينَ يَلْقَاهُ جِبْرِيلُ، وَكَانَ يَلْقَاهُ فِي كُلِّ لَيْلَةٍ مِنْ رَمَضَانَ فَيُدَارِسُهُ الْقُرْآنَ",
     "ref": "al-Bukhārī 6",
     "grades": [],
-    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm a{q:j}wada {d:n}-n{m:ā}si, wak{m:ā}na a{q:j}wadu m{m:ā} yak{m:ū}nu f{m:ī} {h:r}ama{h:ḍ}{m:ā}na ḥ{m:ī}na yal{h:q}{m:ā}hu ji{q:b}r{m:ī}lu, wak{m:ā}na yal{h:q}{m:ā}hu f{m:ī} kulli laylatin min {h:r}ama{h:ḍ}{m:ā}na fayud{m:ā}risuhu l-{h:q}urʾ{M:ā}n",
+    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama a{q:j}wada {d:n}-n{m:ā}si, wak{m:ā}na a{q:j}wadu m{m:ā} yak{m:ū}nu f{m:ī} {h:r}ama{h:ḍ}{m:ā}na ḥ{m:ī}na yal{h:q}{m:ā}hu ji{q:b}r{m:ī}lu, wak{m:ā}na yal{h:q}{m:ā}hu f{m:ī} kulli laylatin min {h:r}ama{h:ḍ}{m:ā}na fayud{m:ā}risuhu l-{h:q}urʾ{M:ā}n",
     "en": "The Messenger of Allah ﷺ was the most generous of people, and most generous in Ramaḍān when Jibrīl met him; he would meet him every night of Ramaḍān and study the Qurʾān with him.",
     "ur": "رسول اللہ ﷺ سب لوگوں سے زیادہ سخی تھے، اور رمضان میں سب سے زیادہ جب جبریل آپ سے ملتے؛ وہ رمضان کی ہر رات آپ سے ملتے اور قرآن کا دور کرتے۔",
     "title": "al-Bukhārī 6"
@@ -4196,7 +4201,7 @@
     "ar": "كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَجْتَهِدُ فِي الْعَشْرِ الأَوَاخِرِ مَا لاَ يَجْتَهِدُ فِي غَيْرِهِ",
     "ref": "Muslim 1175",
     "grades": [],
-    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm ya{q:j}tahidu f{m:ī} l-ʿashri l-aw{m:ā}{h:kh}iri m{m:ā} l{m:ā} ya{q:j}tahidu f{m:ī} {h:gh}ayrih",
+    "tr": "K{m:ā}na {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama ya{q:j}tahidu f{m:ī} l-ʿashri l-aw{m:ā}{h:kh}iri m{m:ā} l{m:ā} ya{q:j}tahidu f{m:ī} {h:gh}ayrih",
     "en": "The Messenger of Allah ﷺ would strive in the last ten (nights) as he did not strive at other times.",
     "ur": "رسول اللہ ﷺ آخری عشرے میں جتنی محنت کرتے اتنی کسی اور وقت میں نہیں کرتے تھے۔",
     "title": "Muslim 1175"
@@ -4241,7 +4246,7 @@
     "ar": "فَرَضَ رَسُولُ اللَّهِ صلى الله عليه وسلم زَكَاةَ الْفِطْرِ صَاعًا مِنْ تَمْرٍ، أَوْ صَاعًا مِنْ شَعِيرٍ عَلَى الْعَبْدِ وَالْحُرِّ، وَالذَّكَرِ وَالأُنْثَى، وَالصَّغِيرِ وَالْكَبِيرِ مِنَ الْمُسْلِمِينَ، وَأَمَرَ بِهَا أَنْ تُؤَدَّى قَبْلَ خُرُوجِ النَّاسِ إِلَى الصَّلاَةِ",
     "ref": "al-Bukhārī 1503",
     "grades": [],
-    "tr": "Fa{h:r}a{h:ḍ}a {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm zak{m:ā}ta l-fi{q:ṭ}ri {h:ṣ}{m:ā}ʿa{d:n} mi{g:n} tamrin, aw {h:ṣ}{m:ā}ʿa{d:n} mi{g:n} shaʿ{m:ī}rin ʿal{m:ā} l-ʿa{q:b}di wal-ḥurri, wa{d:dh}-dhakari wal-u{g:n}th{m:ā}, wa{d:ṣ}-{h:ṣ}a{h:gh}{m:ī}ri wal-kab{m:ī}ri mina l-muslim{m:ī}na, waʾama{h:r}a bih{M:ā} a{g:n} tuʾadd{m:ā} {h:q}a{q:b}la {h:kh}u{h:r}{m:ū}ji {d:n}-n{m:ā}si il{m:ā} {d:ṣ}-{h:ṣ}al{m:ā}h",
+    "tr": "Fa{h:r}a{h:ḍ}a {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama zak{m:ā}ta l-fi{q:ṭ}ri {h:ṣ}{m:ā}ʿa{d:n} mi{g:n} tamrin, aw {h:ṣ}{m:ā}ʿa{d:n} mi{g:n} shaʿ{m:ī}rin ʿal{m:ā} l-ʿa{q:b}di wal-ḥurri, wa{d:dh}-dhakari wal-u{g:n}th{m:ā}, wa{d:ṣ}-{h:ṣ}a{h:gh}{m:ī}ri wal-kab{m:ī}ri mina l-muslim{m:ī}na, waʾama{h:r}a bih{M:ā} a{g:n} tuʾadd{m:ā} {h:q}a{q:b}la {h:kh}u{h:r}{m:ū}ji {d:n}-n{m:ā}si il{m:ā} {d:ṣ}-{h:ṣ}al{m:ā}h",
     "en": "The Messenger of Allah ﷺ made Zakāt al-Fiṭr obligatory — a ṣāʿ of dates or a ṣāʿ of barley — on every Muslim, slave and free, male and female, young and old, and ordered it be given before the people go out to the prayer.",
     "ur": "رسول اللہ ﷺ نے صدقۂ فطر ایک صاع کھجور یا ایک صاع جَو ہر مسلمان پر فرض کیا — غلام و آزاد، مرد و عورت، چھوٹے اور بڑے پر — اور حکم دیا کہ لوگوں کے نماز کے لیے نکلنے سے پہلے ادا کیا جائے۔",
     "title": "al-Bukhārī 1503"
@@ -4253,7 +4258,7 @@
       "Hasan (Al-Albani)", "Hasan (Muhammad Muhyi Al-Din Abdul Hamid)", "Hasan (Shuaib Al Arnaut)",
       "Isnaad Hasan (Zubair Ali Zai)"
     ],
-    "tr": "Fa{h:r}a{h:ḍ}a {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm zak{m:ā}ta l-fi{q:ṭ}ri {h:ṭ}uh{h:r}atan lil{h:ṣṣ}{M:ā}ʾimi mina {d:l}-la{h:gh}wi wa{d:r}-{h:r}afathi wa{h:ṭ}uʿmatan lilmas{m:ā}k{m:ī}ni man add{m:ā}h{m:ā} {h:q}a{q:b}la {d:ṣ}-{h:ṣ}al{m:ā}ti fahiya zak{m:ā}tun ma{q:q}b{m:ū}latun waman add{m:ā}h{m:ā} baʿda {d:ṣ}-{h:ṣ}al{m:ā}ti fahiya {h:ṣ}ada{h:q}atun mina {d:ṣ}-{h:ṣ}ada{h:q}{m:ā}t",
+    "tr": "Fa{h:r}a{h:ḍ}a {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama zak{m:ā}ta l-fi{q:ṭ}ri {h:ṭ}uh{h:r}atan lil{h:ṣṣ}{M:ā}ʾimi mina {d:l}-la{h:gh}wi wa{d:r}-{h:r}afathi wa{h:ṭ}uʿmatan lilmas{m:ā}k{m:ī}ni man add{m:ā}h{m:ā} {h:q}a{q:b}la {d:ṣ}-{h:ṣ}al{m:ā}ti fahiya zak{m:ā}tun ma{q:q}b{m:ū}latun waman add{m:ā}h{m:ā} baʿda {d:ṣ}-{h:ṣ}al{m:ā}ti fahiya {h:ṣ}ada{h:q}atun mina {d:ṣ}-{h:ṣ}ada{h:q}{m:ā}t",
     "en": "Zakāt al-Fiṭr purifies the fasting person from idle and obscene talk and feeds the poor. Given before the prayer, it is accepted zakāh; given after the prayer, it is ordinary charity.",
     "ur": "صدقۂ فطر روزہ دار کو لغو اور بیہودہ باتوں سے پاک کرتا ہے اور مسکینوں کا کھانا ہے۔ جو نماز سے پہلے دے تو مقبول زکاۃ ہے، اور جو نماز کے بعد دے تو عام صدقہ ہے۔",
     "title": "Abū Dāwūd 1609"
@@ -4271,7 +4276,7 @@
     "ar": "هَذَانِ يَوْمَانِ نَهَى رَسُولُ اللَّهِ صلى الله عليه وسلم عَنْ صِيَامِهِمَا يَوْمُ فِطْرِكُمْ مِنْ صِيَامِكُمْ، وَالْيَوْمُ الآخَرُ تَأْكُلُونَ فِيهِ مِنْ نُسُكِكُمْ",
     "ref": "al-Bukhārī 1990",
     "grades": [],
-    "tr": "Hadh{m:ā}ni yawm{m:ā}ni nah{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm ʿa{g:n} {h:ṣ}iy{m:ā}mihim{m:ā} yawmu fi{q:ṭ}rikum mi{g:n} {h:ṣ}iy{m:ā}mikum, wal-yawmu l-{M:ā}{h:kh}a{h:r}u taʾkul{m:ū}na f{m:ī}hi min nusukikum",
+    "tr": "Hadh{m:ā}ni yawm{m:ā}ni nah{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama ʿa{g:n} {h:ṣ}iy{m:ā}mihim{m:ā} yawmu fi{q:ṭ}rikum mi{g:n} {h:ṣ}iy{m:ā}mikum, wal-yawmu l-{M:ā}{h:kh}a{h:r}u taʾkul{m:ū}na f{m:ī}hi min nusukikum",
     "en": "These are two days on which the Messenger of Allah ﷺ forbade fasting: the day you end your fast (ʿĪd al-Fiṭr) and the day you eat from your sacrifice (ʿĪd al-Aḍḥā).",
     "ur": "یہ دو دن ہیں جن میں رسول اللہ ﷺ نے روزہ رکھنے سے منع فرمایا: تمہارے روزے ختم کرنے کا دن (عید الفطر) اور وہ دن جس میں تم اپنی قربانی کھاتے ہو (عید الاضحیٰ)۔",
     "title": "al-Bukhārī 1990"
@@ -4319,7 +4324,7 @@
       "Sahih (Ahmad Muhammad Shakir)", "Sahih (Al-Albani)", "Hasan (Bashar Awad Maarouf)",
       "Isnaad Hasan (Zubair Ali Zai)"
     ],
-    "tr": "K{m:ā}na {d:n}-nabiyyu {h:ṣ}l llāh ʿl{m:ī}h wslm l{m:ā} ya{h:kh}{h:r}uju yawma l-fi{q:ṭ}ri ḥatt{m:ā} ya{q:ṭ}ʿama wal{m:ā} ya{q:ṭ}ʿamu yawma l-a{h:ḍ}ḥ{m:ā} ḥatt{m:ā} yu{h:ṣ}alliy",
+    "tr": "K{m:ā}na {d:n}-nabiyyu {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama l{m:ā} ya{h:kh}{h:r}uju yawma l-fi{q:ṭ}ri ḥatt{m:ā} ya{q:ṭ}ʿama wal{m:ā} ya{q:ṭ}ʿamu yawma l-a{h:ḍ}ḥ{m:ā} ḥatt{m:ā} yu{h:ṣ}alliy",
     "en": "The Prophet ﷺ would not go out on the day of al-Fiṭr until he had eaten, and would not eat on the day of al-Aḍḥā until he had prayed.",
     "ur": "نبی ﷺ عید الفطر کے دن کھائے بغیر نہیں نکلتے تھے، اور عید الاضحیٰ کے دن نماز پڑھنے تک نہیں کھاتے تھے۔",
     "title": "at-Tirmidhī 542"
@@ -4355,7 +4360,7 @@
     "ar": "ضَحَّى النَّبِيُّ صلى الله عليه وسلم بِكَبْشَيْنِ أَمْلَحَيْنِ أَقْرَنَيْنِ، ذَبَحَهُمَا بِيَدِهِ، وَسَمَّى وَكَبَّرَ",
     "ref": "al-Bukhārī 5565",
     "grades": [],
-    "tr": "{h:Ḍ}aḥḥ{m:ā} {d:n}-nabiyyu {h:ṣ}l llāh ʿl{m:ī}h wslm bika{q:b}shayni amlaḥayni a{q:q}{h:r}anayni, dhabaḥahum{m:ā} biyadihi, wasa{g:mm}{m:ā} wakabba{h:r}",
+    "tr": "{h:Ḍ}aḥḥ{m:ā} {d:n}-nabiyyu {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama bika{q:b}shayni amlaḥayni a{q:q}{h:r}anayni, dhabaḥahum{m:ā} biyadihi, wasa{g:mm}{m:ā} wakabba{h:r}",
     "en": "The Prophet ﷺ sacrificed two horned, black-and-white rams, slaughtering them with his own hand, saying Bismillāh and Allāhu akbar.",
     "ur": "نبی ﷺ نے دو سینگ والے چتکبرے مینڈھوں کی قربانی کی، انہیں اپنے ہاتھ سے ذبح کیا، بسم اللہ اور اللہ اکبر کہا۔",
     "title": "al-Bukhārī 5565"
@@ -4436,7 +4441,7 @@
       "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)", "Sahih (Shuaib Al Arnaut)",
       "Isnaad Sahih (Zubair Ali Zai)"
     ],
-    "tr": "Ta{h:r}{M:ā}ʾ{m:ā} {d:n}-n{m:ā}su l-hil{m:ā}la faʾa{h:kh}bartu {h:r}as{m:ū}la {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm a{g:nn}{m:ī} {h:r}aʾaytuhu fa{h:ṣ}{m:ā}mahu waʾama{h:r}a {d:n}-n{m:ā}sa bi{h:ṣ}iy{m:ā}mih",
+    "tr": "Ta{h:r}{M:ā}ʾ{m:ā} {d:n}-n{m:ā}su l-hil{m:ā}la faʾa{h:kh}bartu {h:r}as{m:ū}la {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama a{g:nn}{m:ī} {h:r}aʾaytuhu fa{h:ṣ}{m:ā}mahu waʾama{h:r}a {d:n}-n{m:ā}sa bi{h:ṣ}iy{m:ā}mih",
     "en": "(Ibn ʿUmar:) The people looked for the new moon; I told the Messenger of Allah ﷺ that I had seen it, so he fasted and ordered the people to fast.",
     "ur": "(ابن عمر رضی اللہ عنہما:) لوگوں نے چاند دیکھنے کی کوشش کی، میں نے رسول اللہ ﷺ کو بتایا کہ میں نے اسے دیکھا ہے، تو آپ نے روزہ رکھا اور لوگوں کو روزہ رکھنے کا حکم دیا۔",
     "title": "Abū Dāwūd 2342"
@@ -4454,7 +4459,7 @@
     "ar": "وَقَعْتُ عَلَى امْرَأَتِي وَأَنَا صَائِمٌ . فَقَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم هَلْ تَجِدُ رَقَبَةً تُعْتِقُهَا . قَالَ لاَ . قَالَ فَهَلْ تَسْتَطِيعُ أَنْ تَصُومَ شَهْرَيْنِ مُتَتَابِعَيْنِ . قَالَ لاَ . فَقَالَ فَهَلْ تَجِدُ إِطْعَامَ سِتِّينَ مِسْكِينًا",
     "ref": "al-Bukhārī 1936",
     "grades": [],
-    "tr": "Wa{h:q}aʿtu ʿal{m:ā} m{h:r}aʾat{m:ī} waʾan{m:ā} {h:ṣ}{M:ā}ʾimun, fa{h:q}{m:ā}la {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm hal tajidu {h:r}a{h:q}abatan tuʿti{h:q}uh{m:ā}, {h:q}{m:ā}la l{m:ā}, {h:q}{m:ā}la fahal tasta{h:ṭ}{m:ī}ʿu a{g:n} ta{h:ṣ}{m:ū}ma shah{h:r}ayni mutat{m:ā}biʿayni, {h:q}{m:ā}la l{m:ā}, fa{h:q}{m:ā}la fahal tajidu i{q:ṭ}ʿ{m:ā}ma sitt{m:ī}na misk{m:ī}n{m:ā}",
+    "tr": "Wa{h:q}aʿtu ʿal{m:ā} m{h:r}aʾat{m:ī} waʾan{m:ā} {h:ṣ}{M:ā}ʾimun, fa{h:q}{m:ā}la {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama hal tajidu {h:r}a{h:q}abatan tuʿti{h:q}uh{m:ā}, {h:q}{m:ā}la l{m:ā}, {h:q}{m:ā}la fahal tasta{h:ṭ}{m:ī}ʿu a{g:n} ta{h:ṣ}{m:ū}ma shah{h:r}ayni mutat{m:ā}biʿayni, {h:q}{m:ā}la l{m:ā}, fa{h:q}{m:ā}la fahal tajidu i{q:ṭ}ʿ{m:ā}ma sitt{m:ī}na misk{m:ī}n{m:ā}",
     "en": "(A man said:) I had relations with my wife while fasting. He ﷺ asked: Can you free a slave? … Can you fast two consecutive months? … Can you feed sixty poor people?",
     "ur": "(ایک شخص نے کہا:) میں نے روزے کی حالت میں اپنی بیوی سے صحبت کر لی۔ آپ ﷺ نے پوچھا: کیا ایک غلام آزاد کر سکتے ہو؟ … کیا لگاتار دو مہینے روزے رکھ سکتے ہو؟ … کیا ساٹھ مسکینوں کو کھانا کھلا سکتے ہو؟",
     "title": "al-Bukhārī 1936"
@@ -4463,7 +4468,7 @@
     "ar": "كَانَ النَّبِيُّ صلى الله عليه وسلم يُقَبِّلُ وَيُبَاشِرُ، وَهُوَ صَائِمٌ، وَكَانَ أَمْلَكَكُمْ لإِرْبِهِ",
     "ref": "al-Bukhārī 1927",
     "grades": [],
-    "tr": "K{m:ā}na {d:n}-nabiyyu {h:ṣ}l llāh ʿl{m:ī}h wslm yu{h:q}abbilu wayub{m:ā}shi{h:r}u, wahuwa {h:ṣ}{M:ā}ʾimun, wak{m:ā}na amlakakum liʾirbih",
+    "tr": "K{m:ā}na {d:n}-nabiyyu {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yu{h:q}abbilu wayub{m:ā}shi{h:r}u, wahuwa {h:ṣ}{M:ā}ʾimun, wak{m:ā}na amlakakum liʾirbih",
     "en": "(ʿĀʾishah:) The Prophet ﷺ would kiss and embrace while fasting, but he was the most in control of his desire among you.",
     "ur": "(عائشہ رضی اللہ عنہا:) نبی ﷺ روزے کی حالت میں بوسہ لیتے اور گلے لگاتے تھے، لیکن آپ تم سب سے زیادہ اپنی خواہش پر قابو رکھنے والے تھے۔",
     "title": "al-Bukhārī 1927"
@@ -4595,7 +4600,7 @@
       "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
       "Isnaad Sahih (Zubair Ali Zai)"
     ],
-    "tr": "A{g:nn}a {h:r}akba{g:n} j{M:ā}ʾ{m:ū} il{m:ā} {d:n}-nabiyyi {h:ṣ}l llāh ʿl{m:ī}h wslm yashhad{m:ū}na a{g:nn}ahum {h:r}aʾawu l-hil{m:ā}la bil-amsi faʾama{h:r}ahum an yuf{h:ṭ}i{h:r}{m:ū} waʾidh{M:ā} a{h:ṣ}baḥ{m:ū} an ya{h:gh}d{m:ū} il{m:ā} mu{h:ṣ}all{m:ā}hum",
+    "tr": "A{g:nn}a {h:r}akba{g:n} j{M:ā}ʾ{m:ū} il{m:ā} {d:n}-nabiyyi {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama yashhad{m:ū}na a{g:nn}ahum {h:r}aʾawu l-hil{m:ā}la bil-amsi faʾama{h:r}ahum an yuf{h:ṭ}i{h:r}{m:ū} waʾidh{M:ā} a{h:ṣ}baḥ{m:ū} an ya{h:gh}d{m:ū} il{m:ā} mu{h:ṣ}all{m:ā}hum",
     "en": "A group of riders came to the Prophet ﷺ testifying that they had seen the new moon the day before, so he ordered the people to break their fast, and the next morning to go out to their prayer place.",
     "ur": "کچھ سوار نبی ﷺ کے پاس آئے اور گواہی دی کہ انہوں نے کل چاند دیکھا تھا، تو آپ نے لوگوں کو روزہ توڑنے کا حکم دیا اور یہ کہ اگلی صبح عیدگاہ جائیں۔",
     "title": "Abū Dāwūd 1157"
@@ -4700,7 +4705,7 @@
     "ar": "نَهَى رَسُولُ اللَّهِ صلى الله عليه وسلم أَنْ يُجَصَّصَ الْقَبْرُ وَأَنْ يُقْعَدَ عَلَيْهِ وَأَنْ يُبْنَى عَلَيْهِ",
     "ref": "Muslim 970",
     "grades": [],
-    "tr": "Nah{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm an yuja{h:ṣṣ}a{h:ṣ}a l-{h:q}a{q:b}{h:r}u waʾan yu{q:q}ʿada ʿalayhi waʾan yu{q:b}n{m:ā} ʿalayh",
+    "tr": "Nah{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama an yuja{h:ṣṣ}a{h:ṣ}a l-{h:q}a{q:b}{h:r}u waʾan yu{q:q}ʿada ʿalayhi waʾan yu{q:b}n{m:ā} ʿalayh",
     "en": "The Messenger of Allah ﷺ forbade plastering graves, sitting on them and building over them.",
     "ur": "رسول اللہ ﷺ نے قبروں کو پختہ کرنے، ان پر بیٹھنے اور ان پر عمارت بنانے سے منع فرمایا۔",
     "title": "Muslim 970"
@@ -4790,7 +4795,7 @@
     "ar": "أَنَّهُ انْتَهَى إِلَى النَّبِيِّ صلى الله عليه وسلم وَهْوَ رَاكِعٌ، فَرَكَعَ قَبْلَ أَنْ يَصِلَ إِلَى الصَّفِّ، فَذَكَرَ ذَلِكَ لِلنَّبِيِّ صلى الله عليه وسلم فَقَالَ زَادَكَ اللَّهُ حِرْصًا وَلاَ تَعُدْ",
     "ref": "al-Bukhārī 783",
     "grades": [],
-    "tr": "A{g:nn}ahu {g:n}tah{M:ā} il{m:ā} {d:n}-nabiyyi {h:ṣ}l llāh ʿl{m:ī}h wslm wahwa {h:r}{m:ā}kiʿun, fa{h:r}akaʿa {h:q}a{q:b}la an ya{h:ṣ}ila il{m:ā} {d:ṣ}-{h:ṣ}affi, fadhaka{h:r}a dhālika lil{g:nn}abiyyi {h:ṣ}l llāh ʿl{m:ī}h wslm fa{h:q}{m:ā}la z{m:ā}daka {h:llāh}u ḥir{h:ṣ}a{d:n} wal{m:ā} taʿu{q:d}",
+    "tr": "A{g:nn}ahu {g:n}tah{M:ā} il{m:ā} {d:n}-nabiyyi {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama wahwa {h:r}{m:ā}kiʿun, fa{h:r}akaʿa {h:q}a{q:b}la an ya{h:ṣ}ila il{m:ā} {d:ṣ}-{h:ṣ}affi, fadhaka{h:r}a dhālika lil{g:nn}abiyyi {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama fa{h:q}{m:ā}la z{m:ā}daka {h:llāh}u ḥir{h:ṣ}a{d:n} wal{m:ā} taʿu{q:d}",
     "en": "(Abū Bakrah) reached the Prophet ﷺ while he was in rukūʿ and bowed before reaching the row. When this was mentioned, he ﷺ said: May Allah increase your eagerness — but do not do it again.",
     "ur": "(ابوبکرہ رضی اللہ عنہ) نبی ﷺ کے پاس پہنچے جب آپ رکوع میں تھے، تو صف تک پہنچنے سے پہلے ہی رکوع کر لیا۔ آپ ﷺ نے فرمایا: اللہ تمہارا شوق بڑھائے، لیکن دوبارہ ایسا نہ کرنا۔",
     "title": "al-Bukhārī 783"
@@ -4820,7 +4825,7 @@
     "ar": "جَاءَ رَجُلٌ وَقَدْ صَلَّى رَسُولُ اللَّهِ صلى الله عليه وسلم فَقَالَ أَيُّكُمْ يَتَّجِرُ عَلَى هَذَا . فَقَامَ رَجُلٌ فَصَلَّى مَعَهُ",
     "ref": "at-Tirmidhī 220",
     "grades": ["Sahih (Ahmad Muhammad Shakir)", "Sahih (Al-Albani)", "Sahih (Zubair Ali Zai)"],
-    "tr": "J{M:ā}ʾa {h:r}ajulu{d:n} wa{h:q}a{q:d} {h:ṣ}all{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}l llāh ʿl{m:ī}h wslm fa{h:q}{m:ā}la ayyukum yattaji{h:r}u ʿal{m:ā} hādhā, fa{h:q}{m:ā}ma {h:r}ajulu{g:n} fa{h:ṣ}all{m:ā} maʿah",
+    "tr": "J{M:ā}ʾa {h:r}ajulu{d:n} wa{h:q}a{q:d} {h:ṣ}all{m:ā} {h:r}as{m:ū}lu {h:llāh}i {h:ṣ}all{M:ā} {h:llāh}u ʿalayhi wasallama fa{h:q}{m:ā}la ayyukum yattaji{h:r}u ʿal{m:ā} hādhā, fa{h:q}{m:ā}ma {h:r}ajulu{g:n} fa{h:ṣ}all{m:ā} maʿah",
     "en": "A man came after the Messenger of Allah ﷺ had prayed. He said: Who will do business with this one (and earn reward)? So a man stood and prayed with him.",
     "ur": "ایک شخص آیا جب رسول اللہ ﷺ نماز پڑھ چکے تھے۔ آپ نے فرمایا: کون اس کے ساتھ تجارت (ثواب کا سودا) کرے گا؟ تو ایک آدمی کھڑا ہوا اور اس کے ساتھ نماز پڑھی۔",
     "title": "at-Tirmidhī 220"
@@ -5051,5 +5056,463 @@
     "en": "Truly we belong to Allah, and truly to Him we shall return.",
     "ur": "بے شک ہم اللہ ہی کے ہیں اور اسی کی طرف لوٹنے والے ہیں۔",
     "title": "Innā lillāhi wa innā ilayhi rājiʿūn"
-  }
+  },
+  "wk_taqallub": {
+    "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ الْوَاحِدُ الْقَهّارُ، رَبُّ السَّمَوَاتِ وَالْأَرْضِ وَمَا بَيْنَهُمَا الْعَزيزُ الْغَفَّارُ",
+    "src": "hisn",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 9016 (an-Nasāʾī’s al-Kubrā, al-Ḥākim) — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "L{M:ā} ilāha ill{m:ā} llāhu l-w{m:ā}ḥidu l-{h:q}ahh{m:ā}{h:r}u, {h:r}abbu s-samāwāti wal-ar{h:ḍ}i wam{m:ā} baynahuma l-ʿaz{m:ī}zu l-{h:gh}aff{m:ā}r",
+    "en": "None has the right to be worshipped except Allah, the One, the Subduer, Lord of the heavens and the earth and all that is between them, the Almighty, the Ever-Forgiving.",
+    "ur": "اللہ کے سوا کوئی معبودِ برحق نہیں، جو اکیلا ہے، سب پر غالب ہے، آسمانوں اور زمین اور ان کے درمیان کی ہر چیز کا رب ہے، زبردست ہے، بہت بخشنے والا ہے۔",
+    "title": "Turning over in bed at night"
+  },
+  "na_rad": {
+    "ar": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلاَئِكةُ مِنْ خِيفَتِهِ",
+    "src": "hisn",
+    "ref": "al-Adab al-Mufrad 723 — ṣaḥīḥ per al-Albānī (Companions’ practice)",
+    "grades": [],
+    "tr": "Su{q:b}ḥ{m:ā}na lladh{m:ī} yusabbiḥu {d:r}-{h:r}aʿdu biḥamdihi wal-mal{M:ā}ʾikatu min {h:kh}{m:ī}fatih",
+    "en": "Glory be to Him whom the thunder glorifies with His praise, and the angels too, out of fear of Him.",
+    "ur": "پاک ہے وہ ذات جس کی حمد کے ساتھ گرج تسبیح کرتی ہے اور فرشتے بھی اس کے خوف سے (تسبیح کرتے ہیں)۔",
+    "title": "When you hear thunder"
+  },
+  "dif_jar": {
+    "ar": "اللَّهُمَّ ربَّ السَّمَوَاتِ السَّبْعِ، وَرَبَّ الْعَرْشِ الْعَظِيمِ، كُنْ لِي جَاراً مِنْ فُلاَنِ بْنِ فُلاَنٍ، وَأَحْزَابِهِ مِنْ خَلاَئِقِكَ، أَنْ يَفْرُطَ عَلَيَّ أَحَدٌ مِنْهُمْ أَوْ يَطْغَى، عَزَّ جَارُكَ، وَجَلَّ ثَنَاؤُكَ، وَلاَ إِلَهَ إِلاَّ أَنْتَ",
+    "src": "hisn",
+    "ref": "al-Adab al-Mufrad 707 — ṣaḥīḥ per al-Albānī (Companions’ practice)",
+    "grades": [],
+    "tr": "A{h:llāh}umma {h:r}abba s-samāwāti s-sa{q:b}ʿi, wa{h:r}abba l-ʿarshi l-ʿa{h:ẓ}{m:ī}mi, ku{d:n} l{m:ī} j{m:ā}{h:r}a{d:n} mi{g:n} ful{m:ā}ni {q:b}ni ful{m:ā}ni{d:n}, waʾaḥz{m:ā}bihi min {h:kh}al{M:ā}ʾi{h:q}ika, a{d:n} yaf{h:r}u{h:ṭ}a ʿalayya aḥadu{d:n} minhum aw ya{q:ṭ}{h:gh}{m:ā}, ʿazza j{m:ā}{h:r}uka, wajalla than{M:ā}ʾuka, wal{M:ā} ilāha ill{M:ā} a{g:n}t",
+    "en": "O Allah, Lord of the seven heavens and Lord of the Mighty Throne, be my protector against so-and-so, son of so-and-so, and his parties from among Your creatures, lest any of them rush against me or do me wrong. Mighty is the one You protect, exalted is Your praise, and none has the right to be worshipped except You.",
+    "ur": "اے اللہ! ساتوں آسمانوں کے رب اور عرشِ عظیم کے رب! فلاں بن فلاں سے اور تیری مخلوق میں سے اس کے گروہوں سے میرا محافظ بن جا، کہ ان میں سے کوئی مجھ پر زیادتی کرے یا سرکشی کرے۔ تیری پناہ میں آنے والا غالب ہے، تیری تعریف بلند ہے، اور تیرے سوا کوئی معبودِ برحق نہیں۔",
+    "title": "When you fear the injustice of someone in power (1)"
+  },
+  "dif_aazz": {
+    "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَعَزُّ مِنْ خَلْقِهِ جَمِيعاً، اللَّهُ أَعَزُّ مِمَّا أَخَافُ وَأَحْذَرُ، أَعُوذُ بِاللَّهِ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ، الْمُمْسِكِ السَّمَوَاتِ السَّبْعِ أَنْ يَقَعْنَ عَلَى الْأَرْضِ إِلاَّ بِإِذْنِهِ، مِنْ شَرِّ عَبْدِكَ فُلاَنٍ، وَجُنُودِهِ وَأَتْبَاعِهِ وَأَشْيَاعِهِ، مِنَ الْجِنِّ وَالإِنْسِ، اللَّهُمَّ كُنْ لِي جَاراً مِنْ شَرِّهِمْ، جَلَّ ثَنَاؤُكَ وَعَزَّ جَارُكَ، وَتَبَارَكَ اسْمُكَ، وَلاَ إِلَهَ غَيْرُكَ",
+    "src": "hisn",
+    "ref": "al-Adab al-Mufrad 708 — ṣaḥīḥ per al-Albānī; at-Targhīb wa-t-Tarhīb 3385 (Companions’ practice)",
+    "grades": [],
+    "tr": "A{h:llāh}u akba{h:r}u, A{h:llāh}u aʿazzu min {h:kh}al{h:q}ihi jam{m:ī}ʿan, A{h:llāh}u aʿazzu mi{g:mm}{M:ā} a{h:kh}{m:ā}fu waʾaḥdha{h:r}u, aʿ{m:ū}dhu billāhi lladh{m:ī} l{M:ā} ilāha ill{m:ā} huwa, l-mumsiki s-samāwāti s-sa{q:b}ʿa a{d:n} ya{h:q}aʿna ʿala l-ar{h:ḍ}i ill{m:ā} biʾidhnihi, mi{g:n} sharri ʿa{q:b}dika ful{m:ā}ni{d:n}, wajun{m:ū}dihi waʾatb{m:ā}ʿihi waʾashy{m:ā}ʿihi, mina l-ji{g:nn}i wal-i{g:n}si, A{h:llāh}umma ku{d:n} l{m:ī} j{m:ā}{h:r}a{d:n} mi{g:n} sharrihim, jalla than{M:ā}ʾuka waʿazza j{m:ā}{h:r}uka, watab{m:ā}{h:r}aka smuka, wal{M:ā} ilāha {h:gh}ay{h:r}uk",
+    "en": "Allah is the Greatest. Allah is mightier than all His creation. Allah is mightier than what I fear and beware of. I seek refuge in Allah, besides whom none has the right to be worshipped, who holds the seven heavens from falling on the earth except by His leave, from the evil of Your servant so-and-so, his troops, his followers and his supporters, of jinn and mankind. O Allah, be my protector against their evil. Exalted is Your praise, mighty is the one You protect, blessed is Your name, and none has the right to be worshipped besides You.",
+    "ur": "اللہ سب سے بڑا ہے، اللہ اپنی ساری مخلوق سے زیادہ غالب ہے، اللہ اس سے زیادہ غالب ہے جس سے میں ڈرتا اور بچتا ہوں۔ میں اللہ کی پناہ مانگتا ہوں جس کے سوا کوئی معبودِ برحق نہیں، جو ساتوں آسمانوں کو اپنے حکم کے بغیر زمین پر گرنے سے روکے ہوئے ہے، تیرے فلاں بندے کے شر سے، اور جنوں اور انسانوں میں سے اس کے لشکروں، پیروکاروں اور حامیوں کے شر سے۔ اے اللہ! ان کے شر سے میرا محافظ بن جا۔ تیری تعریف بلند ہے، تیری پناہ میں آنے والا غالب ہے، تیرا نام بابرکت ہے، اور تیرے سوا کوئی معبودِ برحق نہیں۔",
+    "title": "When you fear the injustice of someone in power (2) — three times",
+    "n": 3
+  },
+  "so_zukki": {
+    "ar": "اللَّهُمَّ لاَ تُؤَاخِذْنِي بِمَا يَقُولُونَ، وَاغْفِرْ لِي مَا لاَ يَعْلَمُونَ",
+    "src": "hisn",
+    "ref": "al-Adab al-Mufrad 761 — ṣaḥīḥ per al-Albānī (Companions’ practice)",
+    "grades": [],
+    "tr": "A{h:llāh}umma l{m:ā} tuʾ{m:ā}{h:kh}idhn{m:ī} bim{m:ā} ya{h:q}{m:ū}l{m:ū}na, wa{h:gh}fir l{m:ī} m{m:ā} l{m:ā} yaʿlam{m:ū}n",
+    "en": "O Allah, do not take me to task for what they say, and forgive me what they do not know.",
+    "ur": "اے اللہ! جو یہ کہتے ہیں اس پر میری پکڑ نہ کرنا، اور جو یہ نہیں جانتے اس میں مجھے بخش دینا۔",
+    "title": "When someone praises you"
+  },
+  "dt_marad": {
+    "ar": "لاَ إِلَهَ إِلاَّ اللَّهُ وَاللَّهُ أَكْبَرُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لاَ إِلَهَ إِلاَّ اللَّهُ لَهُ المُلْكُ وَلَهُ الْحَمْدُ، لاَ إِلَهَ إِلاَّ اللَّهُ وَلاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللَّهِ",
+    "src": "hisn",
+    "ref": "at-Tirmidhī 3430, Ibn Mājah 3794; at-Targhīb wa-t-Tarhīb 5282",
+    "grades": [
+      "Sahih (Ahmad Muhammad Shakir)", "Sahih (Al-Albani)", "Hasan (Bashar Awad Maarouf)",
+      "Hasan (Zubair Ali Zai)"
+    ],
+    "tr": "L{M:ā} ilāha ill{m:ā} llāhu wa{h:llāh}u akba{h:r}u, l{M:ā} ilāha ill{m:ā} llāhu waḥdahu, l{M:ā} ilāha ill{m:ā} llāhu waḥdahu l{m:ā} shar{m:ī}ka lahu, l{M:ā} ilāha ill{m:ā} llāhu lahu l-mulku walahu l-ḥamdu, l{M:ā} ilāha ill{m:ā} llāhu wal{m:ā} ḥawla wal{m:ā} {h:q}uwwata ill{m:ā} billāh",
+    "en": "None has the right to be worshipped except Allah, and Allah is the Greatest. None has the right to be worshipped except Allah alone. None has the right to be worshipped except Allah alone, without partner. None has the right to be worshipped except Allah; His is the dominion and His is the praise. None has the right to be worshipped except Allah, and there is no might nor power except by Allah.",
+    "ur": "اللہ کے سوا کوئی معبودِ برحق نہیں اور اللہ سب سے بڑا ہے۔ اللہ کے سوا کوئی معبودِ برحق نہیں، وہ اکیلا ہے۔ اللہ کے سوا کوئی معبودِ برحق نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں۔ اللہ کے سوا کوئی معبودِ برحق نہیں، اسی کی بادشاہی ہے اور اسی کی تعریف ہے۔ اللہ کے سوا کوئی معبودِ برحق نہیں، اور اللہ کی مدد کے بغیر نہ کوئی طاقت ہے نہ قوت۔",
+    "title": "When you are ill — five sentences that keep from the Fire"
+  },
+  "sd_khayrat": {
+    "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ فِعْلَ الْخَيْرَاتِ وَتَرْكَ الْمُنْكَرَاتِ وَحُبَّ الْمَسَاكِينِ وَإِذَا أَرَدْتَ بِعِبَادِكَ فِتْنَةً فَاقْبِضْنِي إِلَيْكَ غَيْرَ مَفْتُونٍ",
+    "src": "hadith",
+    "ref": "at-Tirmidhī 3233",
+    "grades": ["Sahih (Ahmad Muhammad Shakir)", "Sahih (Al-Albani)", "Hasan (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} asʾaluka fiʿla l-{h:kh}ay{h:r}{m:ā}ti wata{h:r}ka l-mu{g:n}ka{h:r}{m:ā}ti waḥubba l-mas{m:ā}k{m:ī}ni waʾidh{M:ā} a{h:r}a{q:d}ta biʿib{m:ā}dika fitnata{g:n} fa{q:q}bi{h:ḍ}n{M:ī} ilayka {h:gh}ay{h:r}a maft{m:ū}n",
+    "en": "O Allah, I ask You for the doing of good deeds, the leaving of evil deeds and the love of the poor. And when You will a trial for Your servants, take me to You without my being tried.",
+    "ur": "اے اللہ! میں تجھ سے نیکیاں کرنے، برائیاں چھوڑنے اور مسکینوں کی محبت کا سوال کرتا ہوں۔ اور جب تو اپنے بندوں کو کسی فتنے میں ڈالنے کا ارادہ کرے تو مجھے فتنے میں ڈالے بغیر اپنی طرف اٹھا لے۔",
+    "title": "Good deeds, and love of the poor"
+  },
+  "sd_muafah": {
+    "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْمُعَافَاةَ فِي الدُّنْيَا وَالآخِرَةِ",
+    "src": "hadith",
+    "ref": "Ibn Mājah 3851",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Fouad Abd al-Baqi)",
+      "Sahih Lighairihi (Shuaib Al Arnaut)", "Daif (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} asʾaluka l-muʿ{m:ā}f{m:ā}ta fi {d:d}-duny{m:ā} wal-{m:ā}{h:kh}i{h:r}ah",
+    "en": "O Allah, I ask You for well-being in this world and the Hereafter.",
+    "ur": "اے اللہ! میں تجھ سے دنیا اور آخرت میں عافیت کا سوال کرتا ہوں۔",
+    "title": "Well-being in this world and the next"
+  },
+  "ist_hayy": {
+    "ar": "أَسْتَغْفِرُ اللَّهَ الَّذِي لاَ إِلَهَ إِلاَّ هُوَ الْحَىُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 1517",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
+      "Sahih Lighairihi (Shuaib Al Arnaut)", "Hasan (Zubair Ali Zai)"
+    ],
+    "tr": "Asta{h:gh}fi{h:r}u llāha lladh{m:ī} l{M:ā} ilāha ill{m:ā} huwa l-ḥayyu l-{h:q}ayy{m:ū}mu waʾat{m:ū}bu ilayh",
+    "en": "I seek the forgiveness of Allah, besides whom none has the right to be worshipped, the Ever-Living, the Sustainer of all, and I turn to Him in repentance.",
+    "ur": "میں اللہ سے بخشش مانگتا ہوں جس کے سوا کوئی معبودِ برحق نہیں، جو ہمیشہ زندہ ہے، سب کو قائم رکھنے والا ہے، اور میں اسی کی طرف توبہ کرتا ہوں۔",
+    "title": "Forgiveness — even for fleeing from battle"
+  },
+  "me_azim100": {
+    "ar": "سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 5091",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
+      "Sahih Muslim (2692) (Zubair Ali Zai)"
+    ],
+    "tr": "Su{q:b}ḥ{m:ā}na llāhi l-ʿa{h:ẓ}{m:ī}mi wabiḥamdih",
+    "en": "Glory and praise be to Allah, the Most Great.",
+    "ur": "پاک ہے اللہ، بہت عظمت والا، اپنی تعریف کے ساتھ۔",
+    "n": 100,
+    "title": "Subḥān Allāhi l-ʿAẓīm — 100 times"
+  },
+  "sd_baras": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ وَالْجُذَامِ وَمِنْ سَيِّئِ الأَسْقَامِ",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 1554",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)", "Sahih (Shuaib Al Arnaut)",
+      "Daif (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mina l-ba{h:r}a{h:ṣ}i wal-jun{m:ū}ni wal-judh{m:ā}mi wami{g:n} sayyiʾi l-as{h:q}{m:ā}m",
+    "en": "O Allah, I seek refuge in You from vitiligo, madness and leprosy, and from bad diseases.",
+    "ur": "اے اللہ! میں برص، دیوانگی، کوڑھ اور تمام بری بیماریوں سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from bad diseases"
+  },
+  "sd_taraddi": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَدْمِ وَأَعُوذُ بِكَ مِنَ التَّرَدِّي وَأَعُوذُ بِكَ مِنَ الْغَرَقِ وَالْحَرَقِ وَالْهَرَمِ وَأَعُوذُ بِكَ أَنْ يَتَخَبَّطَنِي الشَّيْطَانُ عِنْدَ الْمَوْتِ وَأَعُوذُ بِكَ أَنْ أَمُوتَ فِي سَبِيلِكَ مُدْبِرًا وَأَعُوذُ بِكَ أَنْ أَمُوتَ لَدِيغًا",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 1552",
+    "grades": ["Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)", "Hasan (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mina l-ha{q:d}mi waʾaʿ{m:ū}dhu bika mina {d:t}-ta{h:r}add{m:ī} waʾaʿ{m:ū}dhu bika mina l-{h:gh}a{h:r}a{h:q}i wal-ḥa{h:r}a{h:q}i wal-ha{h:r}ami waʾaʿ{m:ū}dhu bika a{d:n} yata{h:kh}abba{h:ṭ}ani {d:sh}-shay{h:ṭ}{m:ā}nu ʿi{g:n}da l-mawti waʾaʿ{m:ū}dhu bika an am{m:ū}ta f{m:ī} sab{m:ī}lika mu{q:d}bi{h:r}a{d:n} waʾaʿ{m:ū}dhu bika an am{m:ū}ta lad{m:ī}{h:gh}{m:ā}",
+    "en": "O Allah, I seek refuge in You from being crushed, from falling from a height, from drowning, burning and decrepitude. I seek refuge in You from Shayṭān confusing me at death, from dying while fleeing in Your path, and from dying of a venomous bite.",
+    "ur": "اے اللہ! میں ملبے تلے دبنے سے تیری پناہ مانگتا ہوں، بلندی سے گرنے سے تیری پناہ مانگتا ہوں، اور ڈوبنے، جلنے اور سخت بڑھاپے سے تیری پناہ مانگتا ہوں۔ میں اس سے تیری پناہ مانگتا ہوں کہ موت کے وقت شیطان مجھے بہکا دے، اور اس سے کہ تیری راہ میں پیٹھ پھیر کر بھاگتے ہوئے مروں، اور اس سے کہ کسی زہریلے جانور کے ڈسنے سے مروں۔",
+    "title": "Refuge from sudden, terrible deaths"
+  },
+  "sd_sam": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي وَمِنْ شَرِّ بَصَرِي وَمِنْ شَرِّ لِسَانِي وَمِنْ شَرِّ قَلْبِي وَمِنْ شَرِّ مَنِيِّي",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 1551",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)", "Hasan (Shuaib Al Arnaut)",
+      "Isnaad Hasan (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mi{g:n} sharri samʿ{m:ī} wami{g:n} sharri ba{h:ṣ}ar{m:ī} wami{g:n} sharri lis{m:ā}n{m:ī} wami{g:n} sharri {h:q}alb{m:ī} wami{g:n} sharri maniyy{m:ī}",
+    "en": "O Allah, I seek refuge in You from the evil of my hearing, the evil of my sight, the evil of my tongue, the evil of my heart and the evil of my desire.",
+    "ur": "اے اللہ! میں اپنے کان کے شر سے، اپنی آنکھ کے شر سے، اپنی زبان کے شر سے، اپنے دل کے شر سے اور اپنی شہوت کے شر سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from the evil of my own body"
+  },
+  "sd_dayn": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَغَلَبَةِ الْعَدُوِّ وَشَمَاتَةِ الأَعْدَاءِ",
+    "src": "hadith",
+    "ref": "an-Nasāʾī 5475",
+    "grades": ["Sahih (Abu Ghuddah)", "Sahih (Al-Albani)", "Isnaad Hasan (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika min {h:gh}alabati {d:d}-dayni wa{h:gh}alabati l-ʿaduwwi washam{m:ā}tati l-aʿd{M:ā}ʾ",
+    "en": "O Allah, I seek refuge in You from being overcome by debt, from being overcome by the enemy, and from enemies rejoicing at my misfortune.",
+    "ur": "اے اللہ! میں قرض کے غلبے، دشمن کے غلبے اور دشمنوں کے خوش ہونے سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from being overcome by debt"
+  },
+  "sd_jar": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ فِي دَارِ الْمُقَامِ، فَإِنَّ جَارَ الدُّنْيَا يَتَحَوَّلُ",
+    "src": "hadith",
+    "ref": "al-Adab al-Mufrad 117 — ḥasan per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mi{g:n} j{m:ā}ri {d:s}-s{M:ū}ʾi f{m:ī} d{m:ā}ri l-mu{h:q}{m:ā}mi, faʾi{g:nn}a j{m:ā}{h:r}a {d:d}-duny{m:ā} yataḥawwal",
+    "en": "O Allah, I seek refuge in You from a bad neighbour in the place where I live for good, for the neighbour of this world moves away.",
+    "ur": "اے اللہ! میں مستقل رہنے کی جگہ کے برے پڑوسی سے تیری پناہ مانگتا ہوں، کیونکہ دنیا کا (عارضی) پڑوسی تو چلا جاتا ہے۔",
+    "title": "Refuge from a bad neighbour"
+  },
+  "sd_harr": {
+    "ar": "اللَّهُمَّ رَبَّ جِبْرَائِيلَ وَمِيكَائِيلَ وَرَبَّ إِسْرَافِيلَ أَعُوذُ بِكَ مِنْ حَرِّ النَّارِ وَمِنْ عَذَابِ الْقَبْرِ",
+    "src": "hadith",
+    "ref": "an-Nasāʾī 5519",
+    "grades": ["Sahih (Abu Ghuddah)", "Hasan (Al-Albani)", "Hasan (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma {h:r}abba ji{q:b}{h:r}{M:ā}ʾ{m:ī}la wam{m:ī}k{M:ā}ʾ{m:ī}la wa{h:r}abba is{h:r}{m:ā}f{m:ī}la aʿ{m:ū}dhu bika min ḥarri {d:n}-n{m:ā}ri wamin ʿadh{m:ā}bi l-{h:q}a{q:b}r",
+    "en": "O Allah, Lord of Jibrāʾīl and Mīkāʾīl and Lord of Isrāfīl, I seek refuge in You from the heat of the Fire and from the punishment of the grave.",
+    "ur": "اے اللہ! جبرائیل اور میکائیل کے رب اور اسرافیل کے رب! میں آگ کی تپش اور قبر کے عذاب سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from the heat of the Fire"
+  },
+  "ms_isimni": {
+    "ar": "اللَّهُمَّ اعْصِمْنِي مِنَ الشَّيْطَانِ الرَّجِيمِ",
+    "src": "hadith",
+    "ref": "Ibn Mājah 773",
+    "grades": ["Sahih (Al-Albani)", "Sahih (Muhammad Fouad Abd al-Baqi)", "Sahih (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma ʿ{h:ṣ}imn{m:ī} mina {d:sh}-shay{h:ṭ}{m:ā}ni {d:r}-{h:r}aj{m:ī}m",
+    "en": "O Allah, protect me from Shayṭān, the accursed.",
+    "ur": "اے اللہ! مجھے شیطان مردود سے بچا۔",
+    "title": "Leaving the masjid — protect me from Shayṭān"
+  },
+  "sl_wadatu": {
+    "ar": "بِسْمِ اللَّهِ وَضَعْتُ جَنْبِي اللَّهُمَّ اغْفِرْ لِي ذَنْبِي وَأَخْسِئْ شَيْطَانِي وَفُكَّ رِهَانِي وَاجْعَلْنِي فِي النَّدِيِّ الأَعْلَى",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 5054",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
+      "Isnaad Sahih (Zubair Ali Zai)"
+    ],
+    "tr": "Bismi llāhi wa{h:ḍ}aʿtu ja{i:m}bi llāhumma {h:gh}fir l{m:ī} dha{i:m}b{m:ī} waʾa{h:kh}siʾ shay{h:ṭ}{m:ā}n{m:ī} wafukka rih{m:ā}n{m:ī} wa{q:j}ʿaln{m:ī} fi {d:n}-nadiyyi l-aʿl{m:ā}",
+    "en": "In the name of Allah I lay down my side. O Allah, forgive me my sin, drive away my shayṭān, set me free from what I am held for, and place me in the highest gathering.",
+    "ur": "اللہ کے نام سے میں نے اپنا پہلو رکھا۔ اے اللہ! میرا گناہ بخش دے، میرے شیطان کو دھتکار دے، میری گردن چھڑا دے اور مجھے سب سے اونچی مجلس میں جگہ دے۔",
+    "title": "Lying down — set me free and raise me high"
+  },
+  "dt_ishfi": {
+    "ar": "اللَّهُمَّ اشْفِ عَبْدَكَ يَنْكَأُ لَكَ عَدُوًّا أَوْ يَمْشِي لَكَ إِلَى جَنَازَةٍ",
+    "src": "hadith",
+    "ref": "Abū Dāwūd 3107",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Muhyi Al-Din Abdul Hamid)",
+      "Isnaad Hasan (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma shfi ʿa{q:b}daka ya{g:n}kaʾu laka ʿaduwwan aw yamsh{m:ī} laka il{m:ā} jan{m:ā}zah",
+    "en": "O Allah, cure Your servant, that he may strike an enemy for You or walk to a funeral for You.",
+    "ur": "اے اللہ! اپنے بندے کو شفا دے تاکہ وہ تیری خاطر دشمن کو زخمی کرے یا تیری خاطر کسی جنازے میں چل کر جائے۔",
+    "title": "Visiting a sick man — O Allah, cure Your servant"
+  },
+  "dt_uqba": {
+    "ar": "اللَّهُمَّ اغْفِرْ لِي وَلَهُ وَأَعْقِبْنِي مِنْهُ عُقْبَى حَسَنَةً",
+    "src": "hadith",
+    "ref": "at-Tirmidhī 977, Muslim 919",
+    "grades": [
+      "Sahih (Ahmad Muhammad Shakir)", "Sahih (Al-Albani)", "Hasan Sahih (Bashar Awad Maarouf)",
+      "Sahih Muslim (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma {h:gh}fir l{m:ī} walahu waʾaʿ{h:q}i{q:b}n{m:ī} minhu ʿu{q:q}b{m:ā} ḥasanah",
+    "en": "O Allah, forgive me and him, and give me after him a good outcome.",
+    "ur": "اے اللہ! مجھے اور اسے بخش دے، اور مجھے اس کے بعد اچھا بدلہ عطا فرما۔",
+    "title": "When someone has died — and after him give me good"
+  },
+  "hj_riya": {
+    "ar": "اللَّهُمَّ حِجَّةٌ لاَ رِيَاءَ فِيهَا وَلاَ سُمْعَةَ",
+    "src": "hadith",
+    "ref": "Ibn Mājah 2890",
+    "grades": [
+      "Sahih (Al-Albani)", "Sahih (Muhammad Fouad Abd al-Baqi)", "Daif (Shuaib Al Arnaut)",
+      "Daif (Zubair Ali Zai)"
+    ],
+    "tr": "A{h:llāh}umma ḥijjatu{d:n} l{m:ā} riy{M:ā}ʾa f{m:ī}h{m:ā} wal{m:ā} sumʿah",
+    "en": "O Allah, a Ḥajj in which there is no showing off and no seeking of fame.",
+    "ur": "اے اللہ! ایسا حج (عطا فرما) جس میں نہ دکھاوا ہو اور نہ شہرت کی طلب۔",
+    "title": "A Ḥajj without showing off"
+  },
+  "so_sadaqah": {
+    "ar": "اللَّهُمَّ صَلِّ عَلَى آلِ فُلاَنٍ",
+    "src": "hadith",
+    "ref": "al-Bukhārī 1497",
+    "grades": [],
+    "tr": "A{h:llāh}umma {h:ṣ}alli ʿal{M:ā} {m:ā}li ful{m:ā}n",
+    "en": "O Allah, send Your blessings on the family of so-and-so.",
+    "ur": "اے اللہ! فلاں کے گھر والوں پر رحمت نازل فرما۔",
+    "title": "For someone who brings charity — say his name: “Allāhumma ṣalli ʿalā āli [name]”"
+  },
+  "sd_khulq": {
+    "ar": "اَللَّهُمَّ كَمَا أَحْسَنْتَ خَلْقِي، فَحَسِّنْ خُلُقِي",
+    "src": "hadith",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2510 — ṣaḥīḥ per al-Albānī; at-Targhīb wa-t-Tarhīb 4032",
+    "grades": [],
+    "tr": "A{h:llāh}umma kam{M:ā} aḥsa{g:n}ta {h:kh}al{h:q}{m:ī}, faḥassin {h:kh}ulu{h:q}{m:ī}",
+    "en": "O Allah, as You have made my form good, make my character good.",
+    "ur": "اے اللہ! جیسے تو نے میری صورت اچھی بنائی، ویسے ہی میرے اخلاق اچھے کر دے۔",
+    "title": "Make my character as good as my form"
+  },
+  "sd_mattini": {
+    "ar": "اللَّهُمَّ مَتِّعْنِي بِسَمْعِي وَبَصَرِي، وَاجْعَلْهُمَا الْوَارِثَ مِنِّي، وَانْصُرْنِي عَلَى عَدُوِّي، وَأَرِنِي مِنْهُ ثَأْرِي",
+    "src": "hadith",
+    "ref": "al-Adab al-Mufrad 650 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma mattiʿn{m:ī} bisamʿ{m:ī} waba{h:ṣ}ar{m:ī}, wa{q:j}ʿalhuma l-w{m:ā}ritha mi{g:nn}{m:ī}, wa{g:n}{h:ṣ}u{h:r}n{m:ī} ʿal{m:ā} ʿaduww{m:ī}, waʾarin{m:ī} minhu thaʾr{m:ī}",
+    "en": "O Allah, let me enjoy my hearing and my sight and make them outlive me. Help me against my enemy and show me my due taken from him.",
+    "ur": "اے اللہ! مجھے میری سماعت اور بصارت سے فائدہ اٹھانے دے اور ان دونوں کو میرا وارث بنا (آخر تک باقی رکھ)، میرے دشمن کے خلاف میری مدد کر اور مجھے اس سے میرا بدلہ دکھا۔",
+    "title": "Let me enjoy my hearing and my sight"
+  },
+  "pr_uhud": {
+    "ar": "اللَّهُمَّ لَكَ الْحَمْدُ كُلُّهُ، اللَّهُمَّ لاَ قَابِضَ لِمَا بَسَطْتَ، وَلاَ مُقَرِّبَ لِمَا بَاعَدْتَ، وَلاَ مُبَاعِدَ لِمَا قَرَّبْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ مَانِعَ لِمَا أَعْطَيْتَ، اللَّهُمَّ ابْسُطْ عَلَيْنَا مِنْ بَرَكَاتِكَ وَرَحْمَتِكَ وَفَضْلِكَ وَرِزْقِكَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ الْمُقِيمَ الَّذِي لاَ يَحُولُ وَلاَ يَزُولُ، اللَّهُمَّ إِنِّي أَسْأَلُكَ النَّعِيمَ يَوْمَ الْعَيْلَةِ، وَالأَمْنَ يَوْمَ الْحَرْبِ، اللَّهُمَّ عَائِذًا بِكَ مِنْ سُوءِ مَا أَعْطَيْتَنَا، وَشَرِّ مَا مَنَعْتَ مِنَّا، اللَّهُمَّ حَبِّبْ إِلَيْنَا الإِيمَانَ وَزَيِّنْهُ فِي قُلُوبِنَا، وَكَرِّهْ إِلَيْنَا الْكُفْرَ وَالْفُسُوقَ وَالْعِصْيَانَ، وَاجْعَلْنَا مِنَ الرَّاشِدِينَ، اللَّهُمَّ تَوَفَّنَا مُسْلِمِينَ، وَأَحْيِنَا مُسْلِمِينَ، وَأَلْحِقْنَا بِالصَّالِحِينَ، غَيْرَ خَزَايَا وَلاَ مَفْتُونِينَ، اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ يَصُدُّونَ عَنْ سَبِيلِكَ، وَيُكَذِّبُونَ رُسُلَكَ، وَاجْعَلْ عَلَيْهِمْ رِجْزَكَ وَعَذَابَكَ، اللَّهُمَّ قَاتِلِ الْكَفَرَةَ الَّذِينَ أُوتُوا الْكِتَابَ، إِلَهَ الْحَقِّ",
+    "src": "hadith",
+    "ref": "al-Adab al-Mufrad 699 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma laka l-ḥamdu kulluhu, A{h:llāh}umma l{m:ā} {h:q}{m:ā}bi{h:ḍ}a lim{m:ā} basa{q:ṭ}ta, wal{m:ā} mu{h:q}arriba lim{m:ā} b{m:ā}ʿa{q:d}ta, wal{m:ā} mub{m:ā}ʿida lim{m:ā} {h:q}a{h:rr}a{q:b}ta, wal{m:ā} muʿ{h:ṭ}iya lim{m:ā} manaʿta, wal{m:ā} m{m:ā}niʿa lim{M:ā} aʿ{h:ṭ}ayta, A{h:llāh}umma {q:b}su{q:ṭ} ʿalayn{m:ā} mi{i:m} ba{h:r}ak{m:ā}tika wa{h:r}aḥmatika wafa{h:ḍ}lika wariz{h:q}ika, A{h:llāh}umma i{g:nn}{M:ī} asʾaluka {d:n}-naʿ{m:ī}ma l-mu{h:q}{m:ī}ma lladh{m:ī} l{m:ā} yaḥ{m:ū}lu wal{m:ā} yaz{m:ū}lu, A{h:llāh}umma i{g:nn}{M:ī} asʾaluka {d:n}-naʿ{m:ī}ma yawma l-ʿaylati, wal-amna yawma l-ḥa{h:r}bi, A{h:llāh}umma ʿ{M:ā}ʾidha{i:m} bika mi{g:n} s{M:ū}ʾi m{M:ā} aʿ{h:ṭ}aytan{m:ā}, washarri m{m:ā} manaʿta mi{g:nn}{m:ā}, A{h:llāh}umma ḥabbi{q:b} ilayna l-{m:ī}m{m:ā}na wazayyinhu f{m:ī} {h:q}ul{m:ū}bin{m:ā}, wakarrih ilayna l-kuf{h:r}a wal-fus{m:ū}{h:q}a wal-ʿi{h:ṣ}y{m:ā}na, wa{q:j}ʿaln{m:ā} mina {d:r}-{h:r}{m:ā}shid{m:ī}na, A{h:llāh}umma tawaffan{m:ā} muslim{m:ī}na, waʾaḥyin{m:ā} muslim{m:ī}na, waʾalḥi{q:q}n{m:ā} bi{d:ṣ}-{h:ṣ}{m:ā}liḥ{m:ī}na, {h:gh}ay{h:r}a {h:kh}az{m:ā}y{m:ā} wal{m:ā} maft{m:ū}n{m:ī}na, A{h:llāh}umma {h:q}{m:ā}tili l-kafa{h:r}ata lladh{m:ī}na ya{h:ṣ}udd{m:ū}na ʿa{g:n} sab{m:ī}lika, wayukadhdhib{m:ū}na {h:r}usulaka, wa{q:j}ʿal ʿalayhim ri{q:j}zaka waʿadh{m:ā}baka, A{h:llāh}umma {h:q}{m:ā}tili l-kafa{h:r}ata lladh{m:ī}na {m:ū}tuwa l-kit{m:ā}ba, ilāha l-ḥa{q:q}",
+    "en": "O Allah, all praise is Yours. O Allah, none can withhold what You spread out, none can bring near what You put far, none can put far what You bring near, none can give what You hold back, and none can hold back what You give. O Allah, spread over us Your blessings, Your mercy, Your favour and Your provision. O Allah, I ask You for the lasting bliss that neither changes nor ends. O Allah, I ask You for bliss on the day of need and safety on the day of war. O Allah, I seek refuge in You from the evil of what You have given us and the evil of what You have kept from us. O Allah, make faith dear to us and beautiful in our hearts, make disbelief, wickedness and disobedience hateful to us, and make us of the rightly guided. O Allah, let us die as Muslims, let us live as Muslims, and join us with the righteous, neither disgraced nor put to trial. O Allah, fight the disbelievers who bar others from Your path and deny Your messengers, and bring upon them Your punishment and torment. O Allah, fight the disbelievers who were given the Scripture, O God of truth.",
+    "ur": "اے اللہ! ساری تعریف تیرے ہی لیے ہے۔ اے اللہ! جسے تو پھیلا دے اسے کوئی سمیٹنے والا نہیں، جسے تو دور کر دے اسے کوئی قریب کرنے والا نہیں، جسے تو قریب کر دے اسے کوئی دور کرنے والا نہیں، جو تو روک لے اسے کوئی دینے والا نہیں اور جو تو دے اسے کوئی روکنے والا نہیں۔ اے اللہ! ہم پر اپنی برکتیں، اپنی رحمت، اپنا فضل اور اپنا رزق پھیلا دے۔ اے اللہ! میں تجھ سے ہمیشہ رہنے والی نعمت مانگتا ہوں جو نہ بدلے نہ ختم ہو۔ اے اللہ! میں تجھ سے محتاجی کے دن نعمت اور جنگ کے دن امن مانگتا ہوں۔ اے اللہ! جو تو نے ہمیں دیا اس کی برائی سے اور جو تو نے ہم سے روکا اس کے شر سے میں تیری پناہ مانگتا ہوں۔ اے اللہ! ایمان کو ہمارے لیے محبوب بنا دے اور اسے ہمارے دلوں میں سجا دے، کفر، گناہ اور نافرمانی کو ہمارے لیے ناپسندیدہ بنا دے اور ہمیں ہدایت پانے والوں میں شامل کر۔ اے اللہ! ہمیں مسلمان ہونے کی حالت میں موت دے، مسلمان زندہ رکھ اور نیک لوگوں سے ملا دے، نہ رسوا ہوں اور نہ فتنے میں پڑیں۔ اے اللہ! ان کافروں سے لڑ جو تیرے راستے سے روکتے ہیں اور تیرے رسولوں کو جھٹلاتے ہیں، اور ان پر اپنی سزا اور اپنا عذاب نازل کر۔ اے اللہ! ان کافروں سے لڑ جنہیں کتاب دی گئی، اے سچے معبود!",
+    "title": "The long duʿāʾ on the day of Uḥud"
+  },
+  "na_laqih": {
+    "ar": "اللَّهُمَّ لاَقِحًا، لاَ عَقِيمًا",
+    "src": "hadith",
+    "ref": "al-Adab al-Mufrad 718 — ṣaḥīḥ per al-Albānī; al-Jāmiʿ aṣ-Ṣaghīr 8974",
+    "grades": [],
+    "tr": "A{h:llāh}umma l{m:ā}{h:q}iḥa{d:n}, l{m:ā} ʿa{h:q}{m:ī}m{m:ā}",
+    "en": "O Allah, a wind that brings rain, not a barren one.",
+    "ur": "اے اللہ! (یہ ہوا) بارش لانے والی ہو، بانجھ نہ ہو۔",
+    "title": "When the wind blows hard"
+  },
+  "sd_hifz": {
+    "ar": "اللَّهُمَّ احْفَظْنِي بِالإِسْلَامِ قَائِمًا، وَاحْفَظْنِي بِالإِسْلَامِ قَاعِدًا، وَاحْفَظْنِي بِالإِسْلَامِ رَاقِدًا، وَلَا تُشْمِتْ بِي عَدُوًّا وَلَا حَاسِدًا، اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ كُلِّ خَيْرٍ خَزَائِنُهُ بِيَدِكَ، وَأَعُوذُ بِكَ مِنْ كُلِّ شَرٍّ خَزَائِنُهُ بِيَدِكَ",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2420 — ḥasan per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma ḥfa{h:ẓ}n{m:ī} bil-isl{m:ā}mi {h:q}{M:ā}ʾim{m:ā}, waḥfa{h:ẓ}n{m:ī} bil-isl{m:ā}mi {h:q}{m:ā}ʿid{m:ā}, waḥfa{h:ẓ}n{m:ī} bil-isl{m:ā}mi {h:r}{m:ā}{h:q}id{m:ā}, wal{m:ā} tushmit b{m:ī} ʿaduwwa{d:n} wal{m:ā} ḥ{m:ā}sid{m:ā}, A{h:llāh}umma i{g:nn}{M:ī} asʾaluka mi{g:n} kulli {h:kh}ayrin {h:kh}az{M:ā}ʾinuhu biyadika, waʾaʿ{m:ū}dhu bika mi{g:n} kulli sharrin {h:kh}az{M:ā}ʾinuhu biyadik",
+    "en": "O Allah, guard me with Islam standing, guard me with Islam sitting and guard me with Islam lying down, and let no enemy or envier rejoice over me. O Allah, I ask You for every good whose treasures are in Your hand, and I seek refuge in You from every evil whose treasures are in Your hand.",
+    "ur": "اے اللہ! کھڑے ہونے کی حالت میں اسلام کے ذریعے میری حفاظت کر، بیٹھنے کی حالت میں اسلام کے ذریعے میری حفاظت کر اور لیٹنے کی حالت میں اسلام کے ذریعے میری حفاظت کر، اور کسی دشمن یا حاسد کو مجھ پر خوش ہونے کا موقع نہ دے۔ اے اللہ! میں تجھ سے ہر وہ بھلائی مانگتا ہوں جس کے خزانے تیرے ہاتھ میں ہیں، اور ہر اس برائی سے تیری پناہ مانگتا ہوں جس کے خزانے تیرے ہاتھ میں ہیں۔",
+    "title": "Guard me with Islam, standing, sitting and lying down"
+  },
+  "sd_fadl": {
+    "ar": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ وَرَحْمَتِكَ، فَإِنَّهُ لاَ يَمْلِكُهَا إِلاَّ أَنْتَ",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2466 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} asʾaluka mi{g:n} fa{h:ḍ}lika wa{h:r}aḥmatika, faʾi{g:nn}ahu l{m:ā} yamlikuh{M:ā} ill{M:ā} a{g:n}t",
+    "en": "O Allah, I ask You of Your favour and Your mercy, for none owns them but You.",
+    "ur": "اے اللہ! میں تجھ سے تیرے فضل اور تیری رحمت کا سوال کرتا ہوں، کیونکہ ان کا مالک تیرے سوا کوئی نہیں۔",
+    "title": "Your favour and Your mercy"
+  },
+  "sd_inish": {
+    "ar": "اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي وَخَطَايَايَ، اللَّهُمَّ أَنْعِشْنِي، وَاجْبِرْنِي، وَاهْدِنِي لِصَالِحِ الْأَعْمَالِ وَالْأَخْلَاقِ، فَإِنَّهُ لَا يَهْدِي لِصَالِحِهَا، وَلَا يَصْرِفُ سَيِّئَهَا إِلَّا أَنْتَ",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2435 — ḥasan per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma {h:gh}fir l{m:ī} dhun{m:ū}b{m:ī} wa{h:kh}a{h:ṭ}{m:ā}y{m:ā}ya, A{h:llāh}umma anʿishn{m:ī}, wa{q:j}birn{m:ī}, wahdin{m:ī} li{h:ṣ}{m:ā}liḥi l-aʿm{m:ā}li wal-a{h:kh}l{m:ā}{h:q}i, faʾi{g:nn}ahu l{m:ā} yahd{m:ī} li{h:ṣ}{m:ā}liḥih{m:ā}, wal{m:ā} ya{h:ṣ}rifu sayyiʾah{M:ā} ill{M:ā} a{g:n}t",
+    "en": "O Allah, forgive me all my sins and mistakes. O Allah, raise me up, mend me, and guide me to good deeds and good character, for none guides to the good of them and none turns away the bad of them but You.",
+    "ur": "اے اللہ! میرے سب گناہ اور خطائیں بخش دے۔ اے اللہ! مجھے اٹھا دے، میری کمی پوری کر دے اور مجھے نیک اعمال اور اچھے اخلاق کی ہدایت دے، کیونکہ ان میں سے اچھے کی ہدایت دینے والا اور برے کو دور کرنے والا تیرے سوا کوئی نہیں۔",
+    "title": "Raise me up, mend me and guide me"
+  },
+  "sd_dari": {
+    "ar": "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي، وَوَسِّعْ لِي فِي دَارِي، وَبَارِكْ لِي فِي رِزْقِي",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2434 — ḥasan per al-Albānī; at-Tirmidhī 3500",
+    "grades": [],
+    "tr": "A{h:llāh}umma {h:gh}fir l{m:ī} dha{i:m}b{m:ī}, wawassiʿ l{m:ī} f{m:ī} d{m:ā}r{m:ī}, wab{m:ā}rik l{m:ī} f{m:ī} riz{h:q}{m:ī}",
+    "en": "O Allah, forgive me my sin, make my home spacious for me and bless me in my provision.",
+    "ur": "اے اللہ! میرا گناہ بخش دے، میرے لیے میرے گھر میں کشادگی کر دے اور میرے رزق میں برکت دے۔",
+    "title": "A spacious home and blessed provision"
+  },
+  "fd_atamta": {
+    "ar": "أَطْعَمْتَ وَأَسْقَيْتَ وَأَغْنَيْتَ وَأَقْنَيْتَ وَهَدَيْتَ وَاجْتَبَيْتَ فَلَكَ الْحَمْدُ عَلَى مَا أَعْطَيْتَ",
+    "src": "web",
+    "ref": "Musnad Aḥmad 16595; al-Jāmiʿ aṣ-Ṣaghīr 9177 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "A{q:ṭ}ʿamta waʾas{h:q}ayta waʾa{h:gh}nayta waʾa{q:q}nayta wahadayta wa{q:j}tabayta falaka l-ḥamdu ʿal{m:ā} m{M:ā} aʿ{h:ṭ}ayt",
+    "en": "You have given food and drink, You have given wealth and contentment, You have guided and chosen; so to You belongs the praise for what You have given.",
+    "ur": "تو نے کھلایا اور پلایا، تو نے غنی کیا اور راضی کیا، تو نے ہدایت دی اور چن لیا؛ پس جو کچھ تو نے عطا کیا اس پر تیری ہی تعریف ہے۔",
+    "title": "After a meal — You fed, gave drink and guided"
+  },
+  "sd_jahd": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَهْدِ الْبَلَاءِ، وَدَرَكِ الشَّقَاءِ، وَسُوءِ الْقَضَاءِ، وَشَمَاتَةِ الْأَعْدَاءِ",
+    "src": "web",
+    "ref": "al-Bukhārī 6616, al-Bukhārī 6347",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mi{g:n} jahdi l-bal{M:ā}ʾi, wada{h:r}aki {d:sh}-sha{h:q}{M:ā}ʾi, was{M:ū}ʾi l-{h:q}a{h:ḍ}{M:ā}ʾi, washam{m:ā}tati l-aʿd{M:ā}ʾ",
+    "en": "O Allah, I seek refuge in You from hard trials, from falling into misery, from an evil decree, and from enemies rejoicing at my misfortune.",
+    "ur": "اے اللہ! میں سخت آزمائش سے، بدبختی کے آ پکڑنے سے، بری تقدیر سے اور دشمنوں کے خوش ہونے سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from hard trials and an evil decree"
+  },
+  "sd_aslamtu": {
+    "ar": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لاَ إِلَهَ إِلاَّ أَنْتَ أَنْ تُضِلَّنِي أَنْتَ الْحَىُّ الَّذِي لاَ يَمُوتُ وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ",
+    "src": "hadith",
+    "ref": "Muslim 2717",
+    "grades": [],
+    "tr": "A{h:llāh}umma laka aslamtu wabika {m:ā}ma{g:n}tu waʿalayka tawakkaltu waʾilayka ana{q:b}tu wabika {h:kh}{m:ā}{h:ṣ}amtu llāhumma i{g:nn}{M:ī} aʿ{m:ū}dhu biʿizzatika l{M:ā} ilāha ill{M:ā} a{g:n}ta a{g:n} tu{h:ḍ}illan{M:ī} a{g:n}ta l-ḥayyu lladh{m:ī} l{m:ā} yam{m:ū}tu wal-ji{g:nn}u wal-i{g:n}su yam{m:ū}t{m:ū}n",
+    "en": "O Allah, to You I have submitted, in You I believe, on You I rely, to You I turn, and by You I argue. O Allah, I seek refuge in Your might, none has the right to be worshipped but You, from Your letting me go astray. You are the Ever-Living who does not die, while jinn and mankind die.",
+    "ur": "اے اللہ! میں تیرا فرمانبردار ہوا، تجھ پر ایمان لایا، تجھ پر بھروسا کیا، تیری طرف رجوع کیا اور تیری مدد سے جھگڑا کیا۔ اے اللہ! میں تیری عزت کی پناہ مانگتا ہوں، تیرے سوا کوئی معبودِ برحق نہیں، اس سے کہ تو مجھے گمراہ کرے۔ تو ہی ہمیشہ زندہ ہے جسے موت نہیں، اور جن و انس مر جائیں گے۔",
+    "title": "I have submitted to You — do not let me go astray"
+  },
+  "sd_qaswah": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ العَجْزِ، وَالْكَسَلِ، وَالْجُبْنِ، وَالْبُخْلِ، وَالْهَرَمِ، وَالْقَسْوَةِ، وَالْغَفْلَةِ، وَالْعَيْلَةِ، وَالذِّلَّةِ، وَالْمَسْكَنَةِ، وَأَعُوذُ بِكَ مِنَ الفَقْرِ، وَالْكُفْرِ، وَالْفُسُوقِ، وَالشِّقَاقِ، وَالنِّفَاقِ، وَالسُّمْعَةِ، وَالرِّيَاءِ، وَأَعُوذُ بِكَ مِنَ الصَّمَمِ، وَالْبَكَمِ، وَالْجُنُونِ، وَالْجُذَامِ، وَالْبَرَصِ، وَسَيِّىءِ الأَسْقَامِ",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2474 — ṣaḥīḥ per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mina l-ʿa{q:j}zi, wal-kasali, wal-ju{q:b}ni, wal-bu{h:kh}li, wal-ha{h:r}ami, wal-{h:q}aswati, wal-{h:gh}aflati, wal-ʿaylati, wa{d:dh}-dhillati, wal-maskanati, waʾaʿ{m:ū}dhu bika mina l-fa{q:q}ri, wal-kufri, wal-fus{m:ū}{h:q}i, wa{d:sh}-shi{h:q}{m:ā}{h:q}i, wa{d:n}-nif{m:ā}{h:q}i, wa{d:s}-sumʿati, wa{d:r}-riy{M:ā}ʾi, waʾaʿ{m:ū}dhu bika mina {d:ṣ}-{h:ṣ}amami, wal-bakami, wal-jun{m:ū}ni, wal-judh{m:ā}mi, wal-ba{h:r}a{h:ṣ}i, wasayyiʾi l-as{h:q}{m:ā}m",
+    "en": "O Allah, I seek refuge in You from helplessness, laziness, cowardice, miserliness, decrepitude, hardness of heart, heedlessness, want, humiliation and wretchedness. I seek refuge in You from poverty, disbelief, wickedness, discord, hypocrisy, seeking fame and showing off. And I seek refuge in You from deafness, dumbness, madness, leprosy, vitiligo and bad diseases.",
+    "ur": "اے اللہ! میں عاجزی، سستی، بزدلی، بخل، سخت بڑھاپے، دل کی سختی، غفلت، تنگ دستی، ذلت اور بے بسی سے تیری پناہ مانگتا ہوں۔ میں فقر، کفر، گناہ، جھگڑے، نفاق، شہرت کی طلب اور دکھاوے سے تیری پناہ مانگتا ہوں۔ اور میں بہرے پن، گونگے پن، دیوانگی، کوڑھ، برص اور بری بیماریوں سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from a hard heart, hypocrisy and bad diseases"
+  },
+  "sd_yawm": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ يَوْمِ السُّوءِ، وَمِنْ لَيْلَةِ السُّوءِ، وَمِنْ سَاعَةِ السُّوءِ، وَمِنْ صَاحِبِ السُّوءِ، وَمِنْ جَارِ السُّوءِ فِي دَارِ الْمُقَامَةِ",
+    "src": "web",
+    "ref": "al-Jāmiʿ aṣ-Ṣaghīr 2492 — ḥasan per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mi{d:n} yawmi {d:s}-s{M:ū}ʾi, wami{d:n} laylati {d:s}-s{M:ū}ʾi, wami{g:n} s{m:ā}ʿati {d:s}-s{M:ū}ʾi, wami{g:n} {h:ṣ}{m:ā}ḥibi {d:s}-s{M:ū}ʾi, wami{g:n} j{m:ā}ri {d:s}-s{M:ū}ʾi f{m:ī} d{m:ā}ri l-mu{h:q}{m:ā}mah",
+    "en": "O Allah, I seek refuge in You from a bad day, a bad night, a bad hour, a bad companion, and a bad neighbour in the place where I live for good.",
+    "ur": "اے اللہ! میں برے دن، بری رات، بری گھڑی، برے ساتھی اور مستقل رہنے کی جگہ کے برے پڑوسی سے تیری پناہ مانگتا ہوں۔",
+    "title": "Refuge from a bad day, a bad night and a bad companion"
+  },
+  "sd_hisab": {
+    "ar": "اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",
+    "src": "web",
+    "ref": "Musnad Aḥmad 24215 — isnād jayyid per al-Albānī (Mishkāt al-Maṣābīḥ)",
+    "grades": [],
+    "tr": "A{h:llāh}umma ḥ{m:ā}si{q:b}n{m:ī} ḥis{m:ā}ba{d:n} yas{m:ī}{h:r}{m:ā}",
+    "en": "O Allah, call me to account with an easy reckoning.",
+    "ur": "اے اللہ! مجھ سے آسان حساب لے۔",
+    "title": "An easy reckoning"
+  },
+  "sd_iman": {
+    "ar": "اللَّهُمّ إِنِّي أَسْأَلُكَ إِيمَانًا لاَ يَرْتَدُّ، وَنَعِيمًا لاَ يَنْفَدُ، وَمُرَافَقَةَ مُحَمَّدٍ فِي أَعْلَى جَنَّةِ الْخُلْدِ",
+    "src": "web",
+    "ref": "Musnad Aḥmad 4340 — ḥasan per al-Albānī (aṣ-Ṣaḥīḥah 2301) (Companions’ practice)",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} asʾaluka {m:ī}m{m:ā}na{d:n} l{m:ā} ya{h:r}taddu, wanaʿ{m:ī}ma{d:n} l{m:ā} ya{g:n}fadu, wamu{h:r}{m:ā}fa{h:q}ata muḥa{g:mm}adi{g:n} f{M:ī} aʿl{m:ā} ja{g:nn}ati l-{h:kh}ul{q:d}",
+    "en": "O Allah, I ask You for faith that does not turn back, bliss that does not end, and the company of Muhammad ﷺ in the highest garden of eternity.",
+    "ur": "اے اللہ! میں تجھ سے ایسا ایمان مانگتا ہوں جو کبھی نہ پھرے، ایسی نعمت جو کبھی ختم نہ ہو، اور ہمیشہ کی جنت کے سب سے اونچے درجے میں محمد ﷺ کا ساتھ۔",
+    "title": "Faith that does not turn back"
+  },
+  "sd_sharrnafs": {
+    "ar": "اللَّهُمَّ قِنِي شَرَّ نَفْسِي، وَاعْزِمْ لِي عَلَى أَرْشَدِ أَمْرِي، اللَّهُمَّ اغْفِرْ لِي مَا أَسْرَرْتُ، وَمَا أَعْلَنْتُ، وَمَا أَخْطَأْتُ، وَمَا عَمَدْتُ، وَمَا عَلِمْتُ، وَمَا جَهِلْتُ",
+    "src": "web",
+    "ref": "Musnad Aḥmad 19992 — ṣaḥīḥ per al-Albānī (at-Taʿlīqāt al-Ḥisān 896)",
+    "grades": [],
+    "tr": "A{h:llāh}umma {h:q}in{m:ī} sha{h:rr}a nafs{m:ī}, waʿzim l{m:ī} ʿal{M:ā} a{h:r}shadi amr{m:ī}, A{h:llāh}umma {h:gh}fir l{m:ī} m{M:ā} as{h:r}a{h:r}tu, wam{M:ā} aʿla{g:n}tu, wam{M:ā} a{h:kh}{h:ṭ}aʾtu, wam{m:ā} ʿama{q:d}tu, wam{m:ā} ʿalimtu, wam{m:ā} jahilt",
+    "en": "O Allah, protect me from the evil of my soul and make me firm on what is most right in my affairs. O Allah, forgive me what I hid and what I did openly, what I did by mistake and what I did on purpose, what I knew and what I did not know.",
+    "ur": "اے اللہ! مجھے میرے نفس کے شر سے بچا اور مجھے میرے سب سے درست کام پر پختہ کر دے۔ اے اللہ! مجھے بخش دے جو میں نے چھپ کر کیا اور جو کھلے عام کیا، جو غلطی سے کیا اور جو جان بوجھ کر کیا، جو میں جانتا تھا اور جو نہیں جانتا تھا۔",
+    "title": "Protect me from the evil of my own soul"
+  },
+  "th_dayq": {
+    "ar": "اللَّهُمَّ اغْفِرْ لِي وَاهْدِنِي وَارْزُقْنِي وَعَافِنِي أَعُوذُ بِاللَّهِ مِنْ ضِيقِ الْمَقَامِ يَوْمَ الْقِيَامَةِ",
+    "src": "hadith",
+    "ref": "an-Nasāʾī 1617",
+    "grades": ["Hasan Sahih (Abu Ghuddah)", "Hasan Sahih (Al-Albani)", "Isnaad Hasan (Zubair Ali Zai)"],
+    "tr": "A{h:llāh}umma {h:gh}fir l{m:ī} wahdin{m:ī} wa{h:r}zu{q:q}n{m:ī} waʿ{m:ā}fin{M:ī} aʿ{m:ū}dhu billāhi mi{g:n} {h:ḍ}{m:ī}{h:q}i l-ma{h:q}{m:ā}mi yawma l-{h:q}iy{m:ā}mah",
+    "en": "O Allah, forgive me, guide me, provide for me and give me well-being. I seek refuge in Allah from the hardship of the standing on the Day of Resurrection.",
+    "ur": "اے اللہ! مجھے بخش دے، مجھے ہدایت دے، مجھے رزق دے اور مجھے عافیت دے۔ میں قیامت کے دن کھڑے ہونے کی تنگی سے اللہ کی پناہ مانگتا ہوں۔",
+    "title": "Beginning the night prayer — refuge from a hard standing"
+  },
+  "dk_adad": {
+    "ar": "سُبْحَانَ اللَّهِ عَدَدَ مَا خَلَقَ، سُبْحَانَ اللَّهِ مِلْءَ مَا خَلَقَ، سُبْحَانَ اللَّهِ عَدَدَ مَا فِي الأَرْضِ، سُبْحَانَ اللَّهِ مِلْءَ مَا فِي الأَرْضِ وَالسَّمَاءِ، سُبْحَانَ اللَّهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ مِلْءَ مَا أَحْصَى كِتَابُهُ، سُبْحَانَ اللَّهِ عَدَدَ كُلِّ شَيْءٍ، سُبْحَانَ اللَّهِ مِلْءَ كُلِّ شَيْءٍ، الْحَمْدُ لِلَّهِ عَدَدَ مَا خَلَقَ، وَالْحَمْدُ لِلَّهِ مِلْءَ مَا خَلَقَ، وَالْحَمْدُ لِلَّهِ عَدَدَ مَا فِي الأَرْضِ وَالسَّمَاءِ، وَالْحَمْدُ لِلَّهِ مِلْءَ مَا فِي الأَرْضِ وَالسَّمَاءِ، وَالْحَمْدُ لِلَّهِ عَدَدَ مَا أَحْصَى كِتَابُهُ، وَالْحَمْدُ لِلَّهِ مِلْءَ مَا أَحْصَى كِتَابُهُ، وَالْحَمْدُ لِلَّهِ عَدَدَ كُلِّ شَيْءٍ، وَالْحَمْدُ لِلَّهِ مِلْءَ كُلِّ شَيْءٍ",
+    "src": "web",
+    "ref": "at-Targhīb wa-t-Tarhīb 2426 — ṣaḥīḥ li-ghayrihi per al-Albānī",
+    "grades": [],
+    "tr": "Su{q:b}ḥ{m:ā}na llāhi ʿadada m{m:ā} {h:kh}ala{h:q}a, su{q:b}ḥ{m:ā}na llāhi milʾa m{m:ā} {h:kh}ala{h:q}a, su{q:b}ḥ{m:ā}na llāhi ʿadada m{m:ā} fi l-a{h:r}{h:ḍ}i, su{q:b}ḥ{m:ā}na llāhi milʾa m{m:ā} fi l-a{h:r}{h:ḍ}i wa{d:s}-sam{M:ā}ʾi, su{q:b}ḥ{m:ā}na llāhi ʿadada m{M:ā} aḥ{h:ṣ}{m:ā} kit{m:ā}buhu, su{q:b}ḥ{m:ā}na llāhi milʾa m{M:ā} aḥ{h:ṣ}{m:ā} kit{m:ā}buhu, su{q:b}ḥ{m:ā}na llāhi ʿadada kulli shayʾi{g:n}, su{q:b}ḥ{m:ā}na llāhi milʾa kulli shayʾi{d:n}, al-ḥamdu lillāhi ʿadada m{m:ā} {h:kh}ala{h:q}a, wal-ḥamdu lillāhi milʾa m{m:ā} {h:kh}ala{h:q}a, wal-ḥamdu lillāhi ʿadada m{m:ā} fi l-a{h:r}{h:ḍ}i wa{d:s}-sam{M:ā}ʾi, wal-ḥamdu lillāhi milʾa m{m:ā} fi l-a{h:r}{h:ḍ}i wa{d:s}-sam{M:ā}ʾi, wal-ḥamdu lillāhi ʿadada m{M:ā} aḥ{h:ṣ}{m:ā} kit{m:ā}buhu, wal-ḥamdu lillāhi milʾa m{M:ā} aḥ{h:ṣ}{m:ā} kit{m:ā}buhu, wal-ḥamdu lillāhi ʿadada kulli shayʾi{d:n}, wal-ḥamdu lillāhi milʾa kulli shayʾ",
+    "en": "Glory be to Allah by the number of what He created. Glory be to Allah by the fill of what He created. Glory be to Allah by the number of what is on earth. Glory be to Allah by the fill of what is on earth and in heaven. Glory be to Allah by the number of what His Book has counted. Glory be to Allah by the fill of what His Book has counted. Glory be to Allah by the number of everything. Glory be to Allah by the fill of everything. Praise be to Allah by the number of what He created, by the fill of what He created, by the number of what is on earth and in heaven, by the fill of what is on earth and in heaven, by the number of what His Book has counted, by the fill of what His Book has counted, by the number of everything, and by the fill of everything.",
+    "ur": "اللہ پاک ہے اس کی مخلوق کی تعداد کے برابر، اللہ پاک ہے اس کی مخلوق کے بھرنے کے برابر، اللہ پاک ہے زمین کی چیزوں کی تعداد کے برابر، اللہ پاک ہے زمین و آسمان کی چیزوں کے بھرنے کے برابر، اللہ پاک ہے اس تعداد کے برابر جو اس کی کتاب نے شمار کی، اللہ پاک ہے اس کے بھرنے کے برابر جو اس کی کتاب نے شمار کیا، اللہ پاک ہے ہر چیز کی تعداد کے برابر، اللہ پاک ہے ہر چیز کے بھرنے کے برابر۔ اور اسی طرح اللہ کی تعریف ہے: اس کی مخلوق کی تعداد اور اس کے بھرنے کے برابر، زمین و آسمان کی چیزوں کی تعداد اور ان کے بھرنے کے برابر، جو اس کی کتاب نے شمار کیا اس کی تعداد اور اس کے بھرنے کے برابر، اور ہر چیز کی تعداد اور اس کے بھرنے کے برابر۔",
+    "title": "More than the dhikr of a night and a day"
+  },
+  "mo_uhud": {
+    "ar": "اللَّهُمَّ مَالِكَ المُلْكِ تُؤْتِي المُلْكَ مَنْ تَشَاءُ، وَتَنْزِعُ المُلْكَ مِمَّنْ تَشَاءُ، وَتُعِزُّ مَنْ تَشَاءُ، وَتُذِلُّ مَنْ تَشَاءُ، بِيَدِكَ الخَيْرُ إِنَّكَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَحْمَنَ الدُّنْيَا وَالآخِرَةِ وَرَحِيمَهُمَا، تُعْطِيهِمَا مَنْ تَشَاءُ، وَتَمْنَعُ مِنْهُمَا مَنْ تَشَاءُ، ارْحَمْنِي رَحْمَةً تُغْنِينِي بِهَا عَنْ رَحْمَةِ مَنْ سِوَاكَ",
+    "src": "web",
+    "ref": "at-Targhīb wa-t-Tarhīb 2803 (aṭ-Ṭabarānī) — ḥasan per al-Albānī",
+    "grades": [],
+    "tr": "A{h:llāh}umma m{m:ā}lika l-mulki tuʾti l-mulka ma{g:n} tash{M:ā}ʾu, wata{g:n}ziʿu l-mulka mi{g:mm}a{g:n} tash{M:ā}ʾu, watuʿizzu ma{g:n} tash{M:ā}ʾu, watudhillu ma{g:n} tash{M:ā}ʾu, biyadika l-{h:kh}ay{h:r}u i{g:nn}aka ʿal{m:ā} kulli shayʾi{g:n} {h:q}ad{m:ī}r, {h:r}aḥm{m:ā}na {d:d}-duny{m:ā} wal-{m:ā}{h:kh}i{h:r}ati wa{h:r}aḥ{m:ī}mahum{m:ā}, tuʿ{h:ṭ}{m:ī}him{m:ā} ma{g:n} tash{M:ā}ʾu, watamnaʿu minhum{m:ā} ma{g:n} tash{M:ā}ʾu, i{h:r}ḥamn{m:ī} {h:r}aḥmata{g:n} tu{h:gh}n{m:ī}n{m:ī} bih{m:ā} ʿa{d:n} {h:r}aḥmati ma{g:n} siw{m:ā}k",
+    "en": "O Allah, Owner of all sovereignty, You give sovereignty to whom You will and take it from whom You will; You honour whom You will and humble whom You will. In Your hand is all good; You have power over everything. Most Merciful and Giver of mercy in this world and the next, You give of them to whom You will and hold them back from whom You will: have mercy on me with a mercy that frees me from needing the mercy of anyone but You.",
+    "ur": "اے اللہ! بادشاہی کے مالک! تو جسے چاہے بادشاہی دیتا ہے اور جس سے چاہے چھین لیتا ہے، جسے چاہے عزت دیتا ہے اور جسے چاہے ذلیل کرتا ہے۔ تیرے ہی ہاتھ میں بھلائی ہے، بے شک تو ہر چیز پر قادر ہے۔ اے دنیا و آخرت کے رحمن اور ان دونوں کے رحیم! تو جسے چاہے یہ دونوں دیتا ہے اور جس سے چاہے روک لیتا ہے۔ مجھ پر ایسی رحمت فرما کہ مجھے تیرے سوا کسی کی رحمت کی ضرورت نہ رہے۔",
+    "title": "A debt as big as Mount Uḥud"
+  },
+  "sd_zawj": {
+    "ar": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ جَارِ السُّوءِ، وَمِنْ زَوْجٍ تُشَيِّبُنِي قَبْلَ المَشِيبِ، وَمِنْ وَلَدٍ يَكُونُ عَلَيَّ رَبًّا، وَمِنْ مَالٍ يَكُونُ عَلَيَّ عَذَابًا، وَمِنْ خَلِيْلٍ مَاكِرٍ عَيْنُهُ تَرَانِي، وَقَلْبُهُ يَرْعَانِي، إِنْ رَأَى حَسَنَةً دَفَنَهَا، وَإِذَا رَأَى سَيِّئَةً أَذَاعَهَا",
+    "src": "web",
+    "ref": "aṭ-Ṭabarānī, ad-Duʿāʾ 1339 — isnād jayyid per al-Albānī (aṣ-Ṣaḥīḥah 3137); scholars differ",
+    "grades": [],
+    "tr": "A{h:llāh}umma i{g:nn}{M:ī} aʿ{m:ū}dhu bika mi{g:n} j{m:ā}ri {d:s}-s{M:ū}ʾi, wami{g:n} zawji{g:n} tushayyibun{m:ī} {h:q}a{q:b}la l-mash{m:ī}bi, wami{d:n} waladi{d:n} yak{m:ū}nu ʿalayya {h:r}abba{d:n}, wami{d:n} m{m:ā}li{d:n} yak{m:ū}nu ʿalayya ʿadh{m:ā}ba{d:n}, wamin {h:kh}al{m:ī}li{d:n} m{m:ā}kirin ʿaynuhu ta{h:r}{m:ā}n{m:ī}, wa{h:q}albuhu ya{h:r}ʿ{m:ā}n{m:ī}, i{d:n} {h:r}aʾ{m:ā} ḥasanata{g:n} dafanah{m:ā}, waʾidh{m:ā} {h:r}aʾ{m:ā} sayyiʾatan adh{m:ā}ʿah{m:ā}",
+    "en": "O Allah, I seek refuge in You from a bad neighbour, from a spouse who turns me grey before my time, from a child who becomes a master over me, from wealth that becomes a punishment for me, and from a scheming friend whose eye watches me and whose heart observes me: if he sees good he buries it, and if he sees evil he spreads it.",
+    "ur": "اے اللہ! میں برے پڑوسی سے تیری پناہ مانگتا ہوں، اور ایسے شریکِ حیات سے جو مجھے وقت سے پہلے بوڑھا کر دے، اور ایسی اولاد سے جو مجھ پر حاکم بن جائے، اور ایسے مال سے جو میرے لیے عذاب بن جائے، اور ایسے مکار دوست سے جس کی آنکھ مجھے دیکھتی رہے اور جس کا دل میری نگرانی کرے: اگر کوئی اچھائی دیکھے تو دبا دے اور اگر کوئی برائی دیکھے تو پھیلا دے۔",
+    "title": "Refuge from a bad spouse, child and friend — scholars differ on it"
+  },
+  "__left": [
+    "“Allāhumma mā aṣbaḥa bī min niʿmah…” (Abū Dāwūd 5073) — graded weak by al-Albānī and Zubair ʿAlī Zaʾī.",
+    "“Ḥasbiya-llāhu lā ilāha illā huwa…” 7 times with its promised reward (Abū Dāwūd 5081) — al-Albānī graded that wording fabricated as the Prophet’s ﷺ saying (the words are an āyah, at-Tawbah 9:129, and may be recited as Quran).",
+    "“Aṣbaḥnā wa aṣbaḥa l-mulku lillāhi rabbi l-ʿālamīn, Allāhumma innī asʾaluka khayra hādhā l-yawm…” (Abū Dāwūd 5084) — graded weak by both. al-Albānī graded it in two ways: ḥasan in Ṣaḥīḥ al-Jāmiʿ (no. 352), weak in Ḍaʿīf Abī Dāwūd and as-Silsilah aḍ-Ḍaʿīfah (5606). The weak ruling seems to be his later one: the chain is the same broken one for which he took back the duʿāʾ of entering the home (Abū Dāwūd 5096). Ibn al-Qayyim called it ḥasan.",
+    "The prayer on the Prophet ﷺ ten times morning and evening (aṭ-Ṭabarānī) — al-Albānī called it ḥasan in Ṣaḥīḥ al-Jāmiʿ (no. 6357), then took that back and graded it weak (as-Silsilah aḍ-Ḍaʿīfah 5788; IslamQA 130213). Send prayers on him at any time instead (see Salawat)."
+  ]
 }

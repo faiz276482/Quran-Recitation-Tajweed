@@ -3,6 +3,19 @@
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.10.0",d:"2027-01-01",pr:69,t:"🤲 44 more duʿāʾ from the Sunnah",i:[
+  "36 Sunnah duʿāʾ that the app did not have yet, 23 of them in Sunnah Duas: well-being, an easy reckoning, faith that does not turn back, a spacious home, good character, refuge from debt, bad diseases and a hard heart, and more.",
+  "The others stand where you need them: a debt as big as Mount Uḥud, lying down to sleep, leaving the masjid, visiting the sick, after a meal, strong wind, Ḥajj, the night prayer, forgiveness, and what to say by name for someone who brings charity.",
+  "Every one is ṣaḥīḥ or ḥasan and names its hadith. On one of them (refuge from a bad spouse, child and friend) scholars differ, and its card tells both views.",
+  "Two more well-known ones stay out because al-Albānī took his grade back; “Left out” says which.",
+  "Fixed: Practise could not judge words that begin with “wa bil-” or “fa-wal-”, such as “wa bil-islām” in Morning or “fa-wallāhi” in hadith. It does now.",
+  "Fixed: among the Names of Allah, al-Wāsiʿ had lost its first letter. It stands again as in al-Baqarah 2:115. al-Qawiyy stood with an added “la-” (“surely”); it is now taken from Hūd 11:66.",
+  "Eight others of Ḥiṣn al-Muslim were missing because the app had no hadith for them. They are found in the three new books, with a ṣaḥīḥ or ḥasan grade from al-Albānī.",
+  "New in Morning: said once, and the Prophet ﷺ guarantees to take you by the hand into Paradise (at-Targhīb wa-t-Tarhīb 972). Before, the app had only the wording for three times, which al-Albānī graded weak.",
+  "New: turning over in bed at night, hearing thunder, fearing someone in power (two duʿāʾ), being praised, being ill, and when doubt comes into your heart.",
+  "Each card names its hadith and grade, and a tap opens it. Five come from Companions, not from the Prophet ﷺ himself, and their cards say so.",
+  "Three well-known ones stay out, because al-Albānī graded them weak as well: two he took back, one most likely. “Left out” now explains it, with the book.",
+  "Fixed: “Protection of Īmān” under Duʿāʾ opened the guide Pillars of Īmān. It shows its duʿāʾ again."]},
  {v:"15.9.2",d:"2027-01-01",pr:68,t:"🔎 The duʿāʾ search finds what you type",i:[
   "Fixed: “adhan” found nothing, because the search wanted the exact letters of “adhān”. Now adhan, azan, azaan and adhaan all find it, and so do wudu and wuzu, ramadan and ramzan.",
   "Search duʿāʾ in English, Urdu or Arabic, with or without vowel marks, or in Urdu written with English letters, such as “sone ki dua” or “ghar se nikalne ki dua”.",

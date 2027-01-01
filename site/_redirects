@@ -1,2 +1,4 @@
 # Dorar hadith API relay: same-origin request, Netlify fetches dorar.net
 /api/dorar  https://dorar.net/dorar_api.json  200
+# the section has its own name since 15.10.0
+/dua/iman/*  /dua/keepiman/  301
