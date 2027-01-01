@@ -1,0 +1,19 @@
+name = "scholar-review"
+main = "src/worker.js"
+compatibility_date = "2026-05-01"
+workers_dev = true
+preview_urls = false      # no extra public addresses: they would use the live database
+
+# request logs stay off: they would hold IP addresses
+[observability]
+enabled = false
+
+[assets]
+directory = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scholar-review"
+database_id = "d06dff0d-9a48-43ed-a8dc-2851e8a8cc26"
+
+# secrets (never in this file): SECRET, ADMIN_KEY -> see README.md

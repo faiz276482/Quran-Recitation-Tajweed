@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Make questions-for-a-scholar.pdf: every book of the app whose translation was written by AI, with the doubtful places as questions.
     python3 review/scholar-pdf/make_pdf.py <folder with <book>.json = hadith-api's editions/ara-<book>.min.json>     (needs Playwright + Chromium, PyMuPDF)
+With --page <folder> it writes the same questions as data for the web page instead (../../scholar/public/data): books.json and one file per book, no PDF.
+So the numbers of the PDF and of the page are the same. Do not run it again once scholars have answered: the answers belong to the numbers.
 The questions on at-Targhib are in questions.txt, the al-Adab list in ../adab-ai-translation.md, those on al-Jami as-Saghir in ../suyuti-tr/second-pass.md (only hadith al-Albani graded sahih or hasan), the others are the translator's own notes that speak of a doubt.
 Every answer box is a field to type in, named like its question (A3); read_answers.py reads a returned PDF.
 All hadith Arabic comes from the data by program, none is typed here."""
@@ -27,8 +29,13 @@ EN = json.JSONDecoder().raw_decode(s[s.index("{", s.index("HB_ENFIX")):])[0]
 AR = {b: {str(h["hadithnumber"]): h for h in rd(os.path.join(API, b + ".json"))["hadiths"]} for b, *_ in BOOKS}
 
 
+BUF, REC = [], []  # for the web page: the hadith of the question being written, and all questions
+plain = lambda s: re.sub(r"[ \t]+", " ", re.sub(r"<[^>]*>", " ", s or "")).strip()
+
+
 def entry(name, n, ar, en, ur, note="", grade="", extra=""):
     assert ar.strip(), (name, n)
+    BUF.append({k: v for k, v in dict(n=str(n), ar=plain(ar), en=plain(en), ur=plain(ur), note=plain(note), gr=plain(grade), src=plain(extra)).items() if v})
     return (f'<div class="h"><p class="no"><b>{name} {n}</b>{" · " + esc(grade) if grade else ""}</p><p class="ar" dir="rtl" lang="ar">{esc(ar)}</p>'
             + (f'<p class="src" dir="rtl" lang="ar">{esc(extra)}</p>' if extra else "") + '<div class="two">'
             + (f'<p class="en">{esc(en)}</p>' if en else "") + (f'<p class="ur" dir="rtl" lang="ur">{esc(ur)}</p>' if ur else "") + "</div>"
@@ -50,19 +57,25 @@ def box(i, en, ur, cls=""):  # drawn as a link, so that its place in the PDF is 
 
 
 def q(i, en, ur, body, te="", tu=""):
+    REC.append({k: v for k, v in dict(i=i, te=te, tu=tu, en=en, ur=ur, h=BUF[:]).items() if v}); BUF.clear()
     head = lambda t, x: (f"<b>{esc(t)}</b><br>" if t else "") + esc(x)
     return (f'<section class="q" id="{i}"><div class="qh"><p class="qi">{i}</p><div class="two"><div class="en">{head(te, en)}</div>'
             f'<div class="ur" dir="rtl" lang="ur">{head(tu, ur)}</div></div></div>{body}{box(i, f"{i} · Answer or comment", "جواب یا تبصرہ")}</section>')
 
 
-also = lambda en, ur, L: f'<p class="more">{en} · <span class="ur">{ur}</span> {", ".join(L)}</p>' if L else ""
+def also(en, ur, L, fn):  # only the numbers in the PDF, the whole hadith on the web page
+    for n in L: fn(n); BUF[-1]["more"] = 1
+    return f'<p class="more">{en} · <span class="ur">{ur}</span> {", ".join(L)}</p>' if L else ""
+
+
+
 PA, PB, PC, PD, PE, TOC = [], [], [], [], [], []
 for l in open(os.path.join(HERE, "questions.txt"), encoding="utf-8"):
     f = [x.strip() for x in l.split("|")]
     if f[0] == "A":
         i = f"A{len(PA) + 1}"; rest = [n for n in f[1].split() if n not in f[2].split()]
         assert all(n in M and n in MT for n in rest), rest
-        PA.append(q(i, f[5], f[6], "".join(map(mund, f[2].split())) + also("The same question for", "یہی سوال ان کے لیے بھی:", rest), f[3], f[4])); TOC.append((i, f[3], f[4]))
+        PA.append(q(i, f[5], f[6], "".join(map(mund, f[2].split())) + also("The same question for", "یہی سوال ان کے لیے بھی:", rest, mund), f[3], f[4])); TOC.append((i, f[3], f[4]))
     elif f[0] == "E": PE.append(q(f"E{len(PE) + 1}", f[2], f[3], "".join(map(suy, f[1].split()))))
     elif f[0] == "B": PB.append(q(f"B{len(PB) + 1}", f[2], f[3], "".join(map(mund, f[1].split()))))
 
@@ -84,7 +97,7 @@ OPEN = sorted({n for n in OPEN if use(n)}, key=float); REST = sorted({n for n in
 for n in OPEN: PE.append(q(f"E{len(PE) + 1}", *ASK, suy(n)))
 nE = len(PE) + 1
 PE.append(q(f"E{nE}", "In these the translator was not certain of a meaning; the note in the app says what. If you have time, please look at some of them in the app.",
-            "ان میں مترجم کو کسی معنی پر یقین نہ تھا؛ ایپ میں نوٹ یہ بتاتا ہے۔ اگر وقت ہو تو ان میں سے کچھ ایپ میں دیکھ لیں۔", f'<p class="more">{", ".join(REST)}</p>'))
+            "ان میں مترجم کو کسی معنی پر یقین نہ تھا؛ ایپ میں نوٹ یہ بتاتا ہے۔ اگر وقت ہو تو ان میں سے کچھ ایپ میں دیکھ لیں۔", also("In al-Jāmiʿ aṣ-Ṣaghīr", "الجامع الصغیر میں:", REST, suy)))
 
 nD = 0
 for b, name, nameur in BOOKS:
@@ -96,9 +109,9 @@ for b, name, nameur in BOOKS:
         if note: items.setdefault(note, []).append((n, u[0], e[0]))
     if items: PD.append(f'<h3>{name} · <span class="ur">{nameur}</span></h3>')
     for note, L in items.items():
-        nD += 1; n, u, e = L[0]; h = AR[b][n]
-        PD.append(q(f"D{nD}", *ASK, entry(name, n, h["text"], e, u, note, " · ".join(f'{g["name"]}: {g["grade"]}' for g in h.get("grades", [])[:3]))
-                    + also("The same note stands on", "یہی نوٹ ان پر بھی ہے:", [x[0] for x in L[1:]])))
+        nD += 1; W = {n: (u, e) for n, u, e in L}
+        one = lambda n: entry(name, n, AR[b][n]["text"], W[n][1], W[n][0], note, " · ".join(f'{g["name"]}: {g["grade"]}' for g in AR[b][n].get("grades", [])[:3]))
+        PD.append(q(f"D{nD}", *ASK, one(L[0][0]) + also("The same note stands on", "یہی نوٹ ان پر بھی ہے:", [x[0] for x in L[1:]], one))); REC[-1]["b"] = b
 
 PARTS = [("A", "Rulings and explanations", "احکام اور وضاحت", f"{len(PA)} topics of at-Targhīb wa-t-Tarhīb. Most important: a reader could misunderstand these without a scholar’s words. For an explanation that we may show, please name the scholar and the source.",
           f"الترغیب والترہیب کے {len(PA)} موضوع۔ سب سے اہم: عالم کی وضاحت کے بغیر پڑھنے والا انہیں غلط سمجھ سکتا ہے۔ جو وضاحت ہم دکھا سکیں، اس کے ساتھ عالم اور کتاب کا نام لکھ دیں۔", PA),
@@ -109,6 +122,19 @@ PARTS = [("A", "Rulings and explanations", "احکام اور وضاحت", f"{le
           f"{nD} مقام جہاں مترجم کے نوٹ میں شبہ ظاہر کیا گیا ہے۔ ان کتابوں میں AI نے صرف وہی حدیثیں ترجمہ کیں جن کا اردو ترجمہ ہمارے ماخذ میں نہیں تھا، یا انگریزی غلط یا غائب تھی۔", PD),
          ("E", "al-Jāmiʿ aṣ-Ṣaghīr with its additions", "الجامع الصغیر اور اس کے اضافے", f"{nE} questions on as-Suyūṭī’s collection: places where the print looks wrong or was not followed word for word, only in hadith that al-Albānī graded ṣaḥīḥ or ḥasan (E1 is the one exception). The subjects of Part A come in this book too; may your explanations there stand here as well?",
           f"امام سیوطی کے مجموعے پر {nE} سوال: وہ مقام جہاں چھپائی غلط لگتی ہے یا لفظ بہ لفظ ترجمہ نہیں کیا گیا، صرف ان حدیثوں میں جنہیں البانی نے صحیح یا حسن کہا ہے (سوائے E1 کے)۔ حصہ A کے موضوع اس کتاب میں بھی آتے ہیں؛ کیا وہاں کی وضاحت یہاں بھی لکھی جا سکتی ہے؟", PE)]
+
+
+if "--page" in sys.argv:
+    out = sys.argv[sys.argv.index("--page") + 1]; os.makedirs(out, exist_ok=True); B = []
+    of = {"A": "mundhiri", "B": "mundhiri", "C": "adab", "E": "suyuti"}
+    for b, name, nameur in [("mundhiri", "at-Targhīb wa-t-Tarhīb", "الترغیب والترہیب"), ("suyuti", "al-Jāmiʿ aṣ-Ṣaghīr", "الجامع الصغیر"), ("adab", "al-Adab al-Mufrad", "الادب المفرد")] + BOOKS:
+        Q = [r for r in REC if (r.get("b") or of.get(r["i"][0])) == b]
+        if not Q: continue
+        B.append(dict(id=b, name=name, ur=nameur, h=sum(len(r["h"]) for r in Q), qs=[[r["i"]] + [x["n"] for x in r["h"] if not x.get("more")] for r in Q]))
+        open(os.path.join(out, b + ".json"), "w", encoding="utf-8").write("[" + ",\n".join(json.dumps({k: v for k, v in r.items() if k != "b"}, ensure_ascii=False) for r in Q) + "]")
+    assert sum(len(b["qs"]) for b in B) == len(REC) == len(PA) + len(PB) + len(PC) + nD + nE
+    open(os.path.join(out, "books.json"), "w", encoding="utf-8").write("[" + ",\n".join(json.dumps(b, ensure_ascii=False) for b in B) + "]")
+    print(*((b["name"], len(b["qs"]), b["h"]) for b in B), sep="\n"); sys.exit()
 
 
 def part(k, en, ur, den, dur, body):
