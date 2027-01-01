@@ -70,4 +70,5 @@ body:has(.rbpill) .musbar{padding-left:calc(var(--bw) + 8px);box-sizing:border-b
 
 /* the picture in the Share sheet (js/app/share-picture.js) */
 .shpic{display:grid;place-items:center;min-height:180px;margin:0 0 12px}.shgo{display:grid;gap:10px;margin:0 0 14px}.shgo:has([hidden]){grid-template-columns:1fr}@media(min-width:360px){.shgo:not(:has([hidden])){grid-template-columns:1fr 1fr}}.shgo button{width:100%;margin:0}.shpic img{display:block;max-width:100%;max-height:42vh;border-radius:16px;box-shadow:0 0 0 1px var(--line)}
+/* with switches the picture keeps one place, so the switches never move under the finger */.shpic.shfix{min-height:calc(42vh + 36px)}.shpic.shwait{opacity:.45}
 .shmany{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:100%;padding:0 0 6px}.shpic .shmany img{flex:none;height:42vh;width:auto;max-width:none;scroll-snap-align:center}.shpic p{margin:4px 0 0;text-align:center}
