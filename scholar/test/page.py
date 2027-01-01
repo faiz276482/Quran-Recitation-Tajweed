@@ -52,7 +52,7 @@ try:
         xa.set_offline(True);a.click("#q-C3 [data-m=wrong]");a.locator("#state",has_text="No connection").wait_for(timeout=30000);ok("1 answer waits" in a.inner_text("#state"),"without internet: says that one answer waits on the phone")
         xa.set_offline(False);a.reload();a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(any(r["q"]=="C3" and r["l"]=="en" and r["m"]=="wrong" for r in own(do="all")["L"]),"internet back: it is sent")
         a.fill("#find","40");a.wait_for_timeout(500);ok(a.locator("details.q").count()==1 and "40" in a.inner_text("details.q summary"),"search by hadith number");a.fill("#find","");a.wait_for_timeout(500)
-        a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_timeout(400);t=a.evaluate("document.querySelector('#q-C4').getBoundingClientRect().top");ok(40<t<160,f"Next: goes to the first question nobody answered ({t:.0f})")
+        a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_timeout(400);t=a.evaluate("document.querySelector('#q-C4').getBoundingClientRect().top");ok(40<t<200,f"Next: goes to the first question nobody answered ({t:.0f})")
         # several hadith in one question, and the ones with the same question
         a.goto(U+"/#mundhiri");a.wait_for_selector("#q-A2");ok(a.locator("#q-A2 .marks").count()==6,"A2 shows its six hadith, each with its marks");a.click("#q-A2 [data-m=ok] >> nth=0");a.wait_for_timeout(300);ok(a.locator("#q-A2 summary").first.inner_text().count("Begun")==1,"one of six marked: begun, not answered")
         ok(a.locator("#q-A2 .marks").count()==6 and a.locator("details.more").count()==0,"every hadith of a question stands open, none folded");shot(a,"topic")
@@ -61,7 +61,7 @@ try:
         a.fill("#find","E206");a.wait_for_selector("#q-E206");a.wait_for_timeout(400);ok(a.locator("details.q").count()==1 and "E207 to E574" in a.inner_text("#q-E206") and a.locator(".pages").first.is_hidden(),"search goes over all pages");a.fill("#find","");a.wait_for_selector("#q-E574");ok(True,"the search emptied: back on the page one was on")
         a.locator(".pages select").first.select_option("0");a.wait_for_selector("#q-E1")
         for i in range(1,26): a.evaluate("i=>document.querySelector(`#q-E${i}`).open||document.querySelector(`#q-E${i} summary`).click()",i)
-        a.evaluate("document.querySelectorAll('details.q [data-m=ok]').forEach(b=>b.click())");a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_selector("#q-E26");a.wait_for_timeout(300);t=a.evaluate("document.querySelector('#q-E26').getBoundingClientRect().top");ok(40<t<160,f"page 1 all answered: the button goes on to page 2 ({t:.0f})");a.wait_for_timeout(1500)
+        a.evaluate("document.querySelectorAll('details.q [data-m=ok]').forEach(b=>b.click())");a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_selector("#q-E26");a.wait_for_timeout(300);t=a.evaluate("document.querySelector('#q-E26').getBoundingClientRect().top");ok(40<t<200,f"page 1 all answered: the button goes on to page 2 ({t:.0f})");a.wait_for_timeout(1500)
         for w in (360,390,1200):
             a.set_viewport_size({"width":w,"height":844});ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.marks button')].every(b=>b.scrollWidth<=b.clientWidth)"),f"nothing is wider than the screen or its button ({w})")
         # a book with one language only

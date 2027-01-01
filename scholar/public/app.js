@@ -56,9 +56,10 @@ const WHY = { none: ["Open your personal link to answer", "جواب دینے ک�
 function status() {
   const n = Object.keys(OUT).length, s = $("state"), w = $("who"); w.hidden = !me; if (me) w.replaceChildren("Answering as ", el("b", {}, bdi(me.name)), " ", ur("جواب دینے والے:", "span"));   /* whose link this is, on every screen */
   s.className = trouble ? "bad" : "";
-  const [en, u] = WHY[trouble] || (trouble ? n ? [`No connection. ${n} ${n > 1 ? "answers wait" : "answer waits"} on this phone`, `انٹرنیٹ نہیں ہے۔ ${n} جواب اس فون پر بھیجے جانے کے منتظر ہیں`] : ["No connection. Trying again", "انٹرنیٹ نہیں ہے۔ دوبارہ کوشش ہو رہی ہے"]
+  const [en, u] = WHY[trouble] || (trouble ? n ? [`No connection. ${n} ${n > 1 ? "answers wait" : "answer waits"} on this phone`, `انٹرنیٹ نہیں۔ اس فون سے ${n} جواب بھیجنا باقی ہے`] : ["No connection. Trying again", "انٹرنیٹ نہیں ہے۔ دوبارہ کوشش ہو رہی ہے"]
     : n ? ["Saving…", "محفوظ ہو رہا ہے…"] : me ? ["All answers saved ✓", "سب جواب محفوظ ہیں ✓"] : ["Connecting…", "رابطہ ہو رہا ہے…"]);
   if (s.dataset.now !== en) { s.dataset.now = en; s.replaceChildren(en, ur(u, "span")) }
+  document.documentElement.style.scrollPaddingTop = $("top").offsetHeight + 12 + "px";   /* a question one jumps to never lies under the header, however tall it is */
 }
 let sending = false, again = 0;
 async function send() {
