@@ -83,3 +83,9 @@ h2 .ur,.tick .ur{display:block}
 .switch button[aria-pressed=true]{background:var(--head);color:#fff;border-color:var(--head)}
 .ask h2 .ur{margin-top:4px;text-align:left}.picks button{background:var(--soft);padding:14px 6px;align-content:start}.picks b{font-size:18px}.picks .ur{font-size:18px}.picks .dim{text-align:center;line-height:1.4}
 @media(max-width:640px){.votes.pair{grid-template-columns:minmax(0,1fr)}}
+/* the first screen in both languages */
+#state .ur{display:block;font-size:13px;line-height:1.8}#state.bad .ur{line-height:2}
+#who{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}#who .ur{font-size:13px;line-height:1.9}#who[hidden]{display:none}
+.chip .ur{font-size:13px;font-weight:400}
+.books .cnt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px}.books .cnt .ur{font-size:14px;line-height:2;margin-left:auto}
+.two.dim{font-size:14px}

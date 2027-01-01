@@ -7,6 +7,7 @@ A small web page where invited scholars check the app's AI translations, one boo
 - Each scholar has a personal link, made by the owner on `/owner`. No account, no password.
 - **English, Urdu or both:** asked when a scholar opens a book for the first time, remembered on that phone for every book, and changed with the switch at the top of a book. The Arabic always shows. A question without the chosen language says so, stays closed and is not counted.
 - **Two votes:** a question answered in English still waits for its Urdu, and the other way round: what is closed for the others, the names, the numbers, the filters and "Next question" all go by language.
+- **The first screen stands in both languages** (owner, 2027-01-01): every English text there, counts and messages included, has its Urdu beside or under it. `test/page.py` lists any that has none.
 - Answers are saved at once and are still there after a refresh or on another phone (same link). Without internet they wait in the browser and are sent later.
 - Answers are shared: a question someone has answered is closed for the others and shows the mark and the name. They can open it, read it and add their own view. Nobody can change another scholar's answer.
 - Without a valid link the questions can be read, but nothing can be marked and no answers are shown.

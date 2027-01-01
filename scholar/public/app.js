@@ -23,7 +23,10 @@ function el(tag, o = {}, ...kids) {
   for (const k in o) if (k.startsWith("on")) e.addEventListener(k.slice(2), o[k]); else if (k in e && k !== "list") e[k] = o[k]; else e.setAttribute(k, o[k]);
   e.append(...kids.filter(x => x !== null && x !== undefined && x !== "")); return e;
 }
-const ur = (t, tag = "p") => el(tag + ".ur", { lang: "ur", dir: "rtl" }, t);
+const ur = (t, tag = "p") => el(tag + ".ur", { lang: "ur", dir: "rtl" }, ...[].concat(t));
+const both = (en, u, c = "") => el("div.two" + c, {}, el("p", {}, ...[].concat(en)), ur(u));   /* an English paragraph and its Urdu. Every English text of the first screen has one (owner, 2027-01-01) */
+const bdi = t => el("bdi", {}, t);   /* a name or Latin words inside Urdu */
+const loading = () => both("Loading the questions…", "سوالات آ رہے ہیں…");
 
 /* ---- languages of a question ---- */
 const has = i => ONE[i] ? [ONE[i]] : ["en", "ur"];   /* the translations there are */
@@ -34,7 +37,7 @@ const shows = i => want(i).length ? want(i) : has(i);   /* never an empty card *
 const idOf = k => k.split(/[/:]/)[0], bare = k => k.split(":")[0];
 const said = k => ({ ...ANS[bare(k)], ...ANS[k] });   /* an answer for this language goes before one without a language */
 const mine = k => OUT[k] || (me && ANS[k] && ANS[k][me.id]) || OUT[bare(k)] || (me && said(k)[me.id]) || { m: "", c: "" };
-const others = k => Object.entries(said(k)).filter(([p, a]) => (!me || p !== me.id) && (a.m || a.c)).map(([p, a]) => ({ who: NAMES[p] || "A scholar", ...a })).sort((a, b) => a.at - b.at);
+const others = k => Object.entries(said(k)).filter(([p, a]) => (!me || p !== me.id) && (a.m || a.c)).map(([p, a]) => ({ who: NAMES[p] || "A scholar · ایک عالم", ...a })).sort((a, b) => a.at - b.at);
 const all = k => { const x = mine(k); return (x.m || x.c ? [{ who: "You", me: 1, ...x }] : []).concat(others(k)) };
 /* in one language a question counts as answered when somebody answered it, or marked every hadith it shows */
 const parts = (q, l) => q.length > 2 ? q.slice(1).map(n => q[0] + "/" + n + ":" + l) : [];
@@ -49,11 +52,13 @@ async function api(path, o) {
   const r = await fetch("/api/" + path, { method: o ? "POST" : "GET", headers: { authorization: "Bearer " + KEY }, body: o ? JSON.stringify(o) : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
   const j = await r.json(); if (j.e) throw Object.assign(new Error(j.e), { e: j.e }); return j;
 }
-const WHY = { none: "Open your personal link to answer", link: "This link is not valid. Ask for a new one", off: "This link was switched off", long: "One comment is too long (5,000 letters)", many: "Too many changes today" };
+const WHY = { none: ["Open your personal link to answer", "جواب دینے کے لیے اپنا ذاتی لنک کھولیں"], link: ["This link is not valid. Ask for a new one", "یہ لنک درست نہیں۔ نیا لنک منگوائیں"], off: ["This link was switched off", "یہ لنک بند کر دیا گیا ہے"], long: ["One comment is too long (5,000 letters)", "ایک تبصرہ بہت لمبا ہے (حد 5,000 حروف)"], many: ["Too many changes today", "آج کی تبدیلیوں کی حد پوری ہو گئی"] };
 function status() {
-  const n = Object.keys(OUT).length, s = $("state"), w = $("who"); w.hidden = !me; if (me) w.replaceChildren("Answering as ", el("b", {}, me.name));   /* whose link this is, on every screen */
+  const n = Object.keys(OUT).length, s = $("state"), w = $("who"); w.hidden = !me; if (me) w.replaceChildren("Answering as ", el("b", {}, bdi(me.name)), " ", ur("جواب دینے والے:", "span"));   /* whose link this is, on every screen */
   s.className = trouble ? "bad" : "";
-  s.textContent = WHY[trouble] || (trouble ? `No connection. ${n ? n + (n > 1 ? " answers wait" : " answer waits") + " on this phone" : "Trying again"}` : n ? "Saving…" : me ? "All answers saved ✓" : "Connecting…");
+  const [en, u] = WHY[trouble] || (trouble ? n ? [`No connection. ${n} ${n > 1 ? "answers wait" : "answer waits"} on this phone`, `انٹرنیٹ نہیں ہے۔ ${n} جواب اس فون پر بھیجے جانے کے منتظر ہیں`] : ["No connection. Trying again", "انٹرنیٹ نہیں ہے۔ دوبارہ کوشش ہو رہی ہے"]
+    : n ? ["Saving…", "محفوظ ہو رہا ہے…"] : me ? ["All answers saved ✓", "سب جواب محفوظ ہیں ✓"] : ["Connecting…", "رابطہ ہو رہا ہے…"]);
+  if (s.dataset.now !== en) { s.dataset.now = en; s.replaceChildren(en, ur(u, "span")) }
 }
 let sending = false, again = 0;
 async function send() {
@@ -80,14 +85,14 @@ async function news() {
 }
 
 /* ---- pieces of a question ---- */
-const word = m => m ? el("span.chip." + m, {}, M[m][0] + " " + M[m][1]) : el("span.chip", {}, "Comment");
+const word = m => m ? el("span.chip." + m, {}, M[m][0] + " " + M[m][1]) : el("span.chip", {}, "Comment ", ur("تبصرہ", "span"));
 function saidBox(k) {   /* what the others wrote */
   const box = el("div", { "data-said": k }), L = others(k);
   for (const a of L) box.append(el("div.said", {}, el("p", {}, el("b", {}, a.who), " ", word(a.m), " ", el("span.dim", {}, new Date(a.at).toLocaleDateString())), a.c ? el("p", { dir: "auto" }, a.c) : ""));
   return box;
 }
 function answerBox(k, marks = true) {
-  const box = el("div"), now = mine(k), area = el("textarea", { id: "c-" + k, value: now.c, maxLength: 5000, dir: "auto", disabled: !KEY, placeholder: "Comment, in any language · تبصرہ" });
+  const box = el("div"), now = mine(k), area = el("textarea", { id: "c-" + k, value: now.c, maxLength: 5000, dir: "auto", disabled: !KEY, placeholder: "Comment, in any language · تبصرہ، کسی بھی زبان میں" });
   const on = k.includes(":") ? `the ${T[k.split(":")[1]][0]} of ${bare(k)}` : k; area.setAttribute("aria-label", "Comment on " + on);
   let btns = [];
   const save = m => { write(k, m, area.value); btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m)); chips(idOf(k)) };
@@ -143,44 +148,46 @@ function askLang(b, then) {   /* the first time a book is opened */
 let PLAN = null;   /* data/plan.json: [book, Urdu name, hadith translated by AI, of these with a question, in the sample] */
 function plan() {
   if (!PLAN) return ""; const sum = i => PLAN.reduce((a, r) => a + r[i], 0), f = n => n.toLocaleString("en-US"), all = sum(2), ask = sum(3), hrs = Math.round(all / 600) * 10;
-  const qs = BOOKS.filter(b => b.id !== "sample").reduce((a, b) => a + b.qs.length, 0), big = PLAN[0], td = (r, t) => el("tr", {}, t ? el("th", { scope: "row" }, r[0]) : el("th", { scope: "row" }, r[0], ur(r[1], "span")), ...r.slice(2).map(n => el("td", {}, f(n))));
+  const qs = BOOKS.filter(b => b.id !== "sample").reduce((a, b) => a + b.qs.length, 0), big = PLAN[0], td = r => el("tr", {}, el("th", { scope: "row" }, r[0], ur(r[1], "span")), ...r.slice(2).map(n => el("td", {}, f(n))));
   return el("section.plan", {}, el("h2", {}, "How much there is, and our plan", ur("کل کتنا کام ہے اور ہمارا منصوبہ", "span")),
     el("div.two", {}, el("p", {}, el("b", {}, `The AI translated ${f(all)} hadith from the Arabic.`), " Almost all were read a second time by AI beside the Arabic, and mistakes were corrected. But they were not compared with published translations, except for a few, and no scholar has read them."),
       ur(`AI نے عربی سے ${f(all)} حدیثوں کا ترجمہ کیا ہے۔ تقریباً سب کو AI نے عربی کے ساتھ دوبارہ پڑھ کر غلطیاں درست کیں، لیکن چند کے سوا ان کا موازنہ شائع شدہ ترجموں سے نہیں کیا گیا، اور کسی عالم نے انہیں نہیں پڑھا۔`)),
     el("table", {}, el("thead", {}, el("tr", {}, ...[["Book", "کتاب"], ["By AI", "کل AI"], ["Doubtful", "مشتبہ"], ["Sample", "نمونہ"]].map(([a, b]) => el("th", { scope: "col" }, a, ur(b, "span"))))),
-      el("tbody", {}, ...PLAN.map(r => td(r))), el("tfoot", {}, td(["All", "", all, ask, sum(4)], true))),
-    el("p.dim", {}, "By AI: hadith whose Urdu or English (or both) the AI wrote. Doubtful: hadith in the questions on this page. Sample: drawn by chance from the others."),
+      el("tbody", {}, ...PLAN.map(r => td(r))), el("tfoot", {}, td(["All", "کل", all, ask, sum(4)]))),
+    both("By AI: hadith whose Urdu or English (or both) the AI wrote. Doubtful: hadith in the questions on this page. Sample: drawn by chance from the others.", "کل AI: وہ حدیثیں جن کا اردو یا انگریزی ترجمہ (یا دونوں) AI نے لکھا۔ مشتبہ: وہ حدیثیں جن پر اس صفحے میں سوال ہیں۔ نمونہ: باقی حدیثوں میں سے قرعے سے چنی ہوئی۔", ".dim"),
     el("div.two", {}, el("p", {}, `To read all of them would take about ${f(hrs)} hours, at one minute for each hadith. So we ask you in three steps:`), ur(`ایک حدیث پر ایک منٹ لگے تو سب پڑھنے میں تقریباً ${f(hrs)} گھنٹے لگیں گے۔ اس لیے ہم تین مرحلوں میں پوچھتے ہیں:`)),
     el("ol", {},
       el("li", {}, el("b", {}, "First the doubtful places: "), `${f(qs)} questions on ${f(ask)} hadith, where the translator was not sure or a reader could misunderstand. These matter most.`, ur(`پہلے مشتبہ مقامات: ${f(ask)} حدیثوں پر ${f(qs)} سوال، جہاں مترجم کو یقین نہ تھا یا پڑھنے والا غلط سمجھ سکتا ہے۔ یہ سب سے اہم ہیں۔`)),
-      el("li", {}, el("b", {}, "Then the random sample: "), `${f(sum(4))} hadith that have no question, drawn by chance: more from the larger books (${big[4]} from ${big[0]}), and at least 30 from each book with more than 300. They show how good the rest is. If none of them is wrong, very likely fewer than about 2 in 100 of the rest are.`, ur(`پھر بے ترتیب نمونہ: ${f(sum(4))} حدیثیں جن پر کوئی سوال نہیں، قرعے سے چنی گئیں۔ ان سے معلوم ہوگا کہ باقی ترجمہ کیسا ہے۔ اگر ان میں کوئی غلط نہ نکلے تو غالب گمان ہے کہ باقی میں سو میں سے تقریباً دو سے کم غلط ہوں گی۔`)),
+      el("li", {}, el("b", {}, "Then the random sample: "), `${f(sum(4))} hadith that have no question, drawn by chance: more from the larger books (${big[4]} from ${big[0]}), and at least 30 from each book with more than 300. They show how good the rest is. If none of them is wrong, very likely fewer than about 2 in 100 of the rest are.`, ur(`پھر بے ترتیب نمونہ: ${f(sum(4))} حدیثیں جن پر کوئی سوال نہیں، قرعے سے چنی گئیں: بڑی کتابوں سے زیادہ (${big[1]} سے ${big[4]})، اور جن کتابوں میں ایسی 300 سے زیادہ حدیثیں ہیں، ان میں سے ہر ایک سے کم از کم 30۔ ان سے معلوم ہوگا کہ باقی ترجمہ کیسا ہے۔ اگر ان میں کوئی غلط نہ نکلے تو غالب گمان ہے کہ باقی میں سو میں سے تقریباً دو سے کم غلط ہوں گی۔`)),
       el("li", {}, el("b", {}, "Then whole books, if needed: "), "if a book shows many mistakes, we put all of its AI translations on this page to be checked.", ur("پھر ضرورت ہو تو پوری کتاب: اگر کسی کتاب میں زیادہ غلطیاں نکلیں تو اس کے سارے AI ترجمے جانچ کے لیے یہاں رکھے جائیں گے۔"))),
     el("div.two", {}, el("p", {}, "You need not do everything: every answer helps. Until a scholar has checked them, these translations stay marked in the app as written by AI."), ur("سب کچھ کرنا ضروری نہیں، ہر جواب مفید ہے۔ جب تک کوئی عالم جانچ نہ لے، ایپ میں ان ترجموں پر لکھا رہے گا کہ یہ AI کے ہیں۔")));
 }
 function home() {
-  $("back").hidden = true; view.b = null; document.title = "Questions for a scholar";
+  $("back").hidden = true; view.b = null; document.title = "Questions for a scholar · عالم کی خدمت میں سوالات";
   const tot = BOOKS.reduce((a, b) => a + b.qs.length, 0), of = (qs, l) => qs.filter(q => has(q[0]).includes(l)), dn = (qs, l) => of(qs, l).filter(q => done(q, l)).length, every = BOOKS.flatMap(b => b.qs);
   const row = (b, l) => { const Q = of(b.qs, l), n = dn(b.qs, l), my = Q.filter(q => byMe(q, l)).length, i = el("i"); if (!Q.length) return []; i.style.width = 100 * n / Q.length + "%";
-      return [el("span.dim", { "data-l": l }, T[l][0] + ": " + (me ? `${n} of ${Q.length} answered${my ? `, ${my} by you` : ""}` : `${Q.length} question${Q.length > 1 ? "s" : ""}`)), me ? el("span.bar", {}, i) : ""] };
+      return [el("span.dim.cnt", { "data-l": l }, el("span", {}, T[l][0] + ": " + (me ? `${n} of ${Q.length} answered${my ? `, ${my} by you` : ""}` : `${Q.length} question${Q.length > 1 ? "s" : ""}`)),
+        ur(T[l][1] + ": " + (me ? n ? `${Q.length} میں سے ${n} کا جواب ہو چکا${my ? `، ${my} آپ نے ${my > 1 ? "دیے" : "دیا"}` : ""}` : `${Q.length} میں سے ابھی کسی کا جواب نہیں ہوا` : `${Q.length} سوال`), "span")), me ? el("span.bar", {}, i) : ""] };
   const list = L => el("ul.books", {}, ...L.map(b => el("li", {}, el("a", { href: "#" + b.id }, el("b", {}, b.name), ur(b.ur, "span"), ...row(b, "en"), ...row(b, "ur")))));
   page.replaceChildren(
     el("h1", {}, "Questions for a scholar", ur("عالم کی خدمت میں سوالات", "span")),
-    el("div.two", {},
-      el("div", {}, el("p", {}, me ? `as-salāmu ʿalaykum, ${me.name}. ` : "as-salāmu ʿalaykum. ", "Quran Tajweed Reader is a free app for reading the Quran and hadith. Where no translation was free to use, ", el("b", {}, "an AI translated the hadith from the Arabic, and no scholar has checked it yet."), " Please help us check it."),
-        el("p", {}, "Choose a book, and whether you check its English, its Urdu or both. Tap Correct, Needs improvement or Wrong for each translation, and write a comment if you like. Every answer is saved at once. You can stop and come back with the same link.")),
-      ur("السلام علیکم ورحمۃ اللہ۔ یہ قرآن اور حدیث پڑھنے کی ایک مفت ایپ ہے۔ جن حدیثوں کا آزاد ترجمہ نہیں ملا، ان کا ترجمہ عربی سے AI نے کیا ہے اور ابھی تک کسی عالم نے اسے نہیں دیکھا۔ کتاب چنیں، پھر انگریزی، اردو یا دونوں۔ ہر ترجمے پر درست، بہتری چاہیے یا غلط دبائیں، اور چاہیں تو تبصرہ لکھیں۔ ہر جواب فوراً محفوظ ہو جاتا ہے؛ اسی لنک سے بعد میں دوبارہ آ سکتے ہیں۔")),
-    el("p", {}, el("b", {}, me ? `${tot} questions. Answered so far: English ${dn(every, "en")} of ${of(every, "en").length}, Urdu ${dn(every, "ur")} of ${of(every, "ur").length}.` : `${tot} questions.`), " Other scholars with a link see your name and your answers, as you see theirs. A question that someone has answered is closed in that language only; open it to read the answer and add your own view."),
+    both([me ? `as-salāmu ʿalaykum, ${me.name}. ` : "as-salāmu ʿalaykum. ", "Quran Tajweed Reader is a free app for reading the Quran and hadith. Where no translation was free to use, ", el("b", {}, "an AI translated the hadith from the Arabic, and no scholar has checked it yet."), " Please help us check it."],
+      ["السلام علیکم ورحمۃ اللہ", ...(me ? ["، ", bdi(me.name)] : []), "۔ ", bdi("Quran Tajweed Reader"), " قرآن اور حدیث پڑھنے کی ایک مفت ایپ ہے۔ جن حدیثوں کا آزاد ترجمہ نہیں ملا، ", el("b", {}, "ان کا ترجمہ عربی سے AI نے کیا ہے، اور ابھی تک کسی عالم نے اسے نہیں جانچا۔"), " براہِ کرم اسے جانچنے میں ہماری مدد کریں۔"]),
+    both("Choose a book, and whether you check its English, its Urdu or both. Tap Correct, Needs improvement or Wrong for each translation, and write a comment if you like. Every answer is saved at once. You can stop and come back with the same link.",
+      "کتاب چنیں، پھر انگریزی، اردو یا دونوں۔ ہر ترجمے پر درست، بہتری چاہیے یا غلط دبائیں، اور چاہیں تو تبصرہ لکھیں۔ ہر جواب فوراً محفوظ ہو جاتا ہے۔ آپ جب چاہیں رک سکتے ہیں اور اسی لنک سے دوبارہ آ سکتے ہیں۔"),
+    both([el("b", {}, me ? `${tot} questions. Answered so far: English ${dn(every, "en")} of ${of(every, "en").length}, Urdu ${dn(every, "ur")} of ${of(every, "ur").length}.` : `${tot} questions.`), " Other scholars with a link see your name and your answers, as you see theirs. A question that someone has answered is closed in that language only; open it to read the answer and add your own view."],
+      [el("b", {}, me ? `کل ${tot} سوال۔ اب تک جواب ہو چکے: انگریزی میں ${of(every, "en").length} میں سے ${dn(every, "en")}، اردو میں ${of(every, "ur").length} میں سے ${dn(every, "ur")}۔` : `کل ${tot} سوال۔`), " جن دوسرے علماء کے پاس لنک ہے وہ آپ کا نام اور جواب دیکھتے ہیں، جیسے آپ ان کے دیکھتے ہیں۔ جس سوال کا جواب کوئی دے چکا ہو وہ صرف اسی زبان میں بند ہوتا ہے؛ اسے کھول کر جواب پڑھیں، اور چاہیں تو اپنی رائے بھی دیں۔"]),
     plan(), el("h2", {}, "Step 1: the doubtful places", ur("پہلا مرحلہ: مشتبہ مقامات", "span")), list(BOOKS.filter(b => b.id !== "sample")),
     el("h2", {}, "Step 2: the random sample", ur("دوسرا مرحلہ: بے ترتیب نمونہ", "span")), list(BOOKS.filter(b => b.id === "sample")),
     me ? el("div.general", {}, el("h2", {}, "General comments", ur("عمومی تبصرہ", "span")), answerBox("G", false)) : "",   /* G = about the whole, as in the PDF */
-    me ? el("label.tick", {}, el("input", { type: "checkbox", checked: !!me.show, id: "show", onchange: async e => { const v = e.target.checked; try { await api("show", { show: v }); me.show = v } catch (x) { e.target.checked = !v; trouble = x.e || "net"; status() } } }), el("span", {}, "The app may name me as one of the scholars who looked at these translations.", ur("ایپ میں میرا نام لکھا جا سکتا ہے۔", "span"))) : "");
+    me ? el("label.tick", {}, el("input", { type: "checkbox", checked: !!me.show, id: "show", onchange: async e => { const v = e.target.checked; try { await api("show", { show: v }); me.show = v } catch (x) { e.target.checked = !v; trouble = x.e || "net"; status() } } }), el("span", {}, "The app may name me as one of the scholars who looked at these translations.", ur("ایپ ان ترجموں کو دیکھنے والے علماء میں میرا نام لکھ سکتی ہے۔", "span"))) : "");
 }
 /* only the chosen languages count; the two are never compared with each other */
 const FILT = { all: ["All questions", () => true], open: ["Not answered yet", open], mine: ["Answered by me", q => want(q[0]).some(l => byMe(q, l))], split: ["Scholars differ", q => want(q[0]).some(l => keys(q, l).some(k => new Set(all(k).map(a => a.m).filter(Boolean)).size > 1))], bad: ["Marked wrong or to improve", q => want(q[0]).some(l => voices(q, l).some(a => a.m === "wrong" || a.m === "fix"))] };
 const PER = 25;   /* questions on one page */
 async function book(id) {
   const b = BOOKS.find(x => x.id === id); view = { b: id, f: "all", s: "" }; $("back").hidden = false; document.title = b.name + ": questions";
-  page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), el("p", {}, "Loading the questions…"));
+  page.replaceChildren(el("h1", {}, b.name, ur(b.ur, "span")), loading());
   try { if (!DATA[id]) DATA[id] = await (await fetch(`data/${id}.json`)).json() } catch (e) { if (view.b === id) page.lastChild.replaceWith(el("p", {}, "The questions could not be loaded. "), el("button", { onclick: () => book(id) }, "Try again")); return }
   if (view.b !== id) return; DATA.name = b.name;
   for (const q of DATA[id]) { const L = ["en", "ur"].filter(l => (q.h || []).some(h => h[l])); if (L.length === 1) ONE[q.i] = L[0]; else delete ONE[q.i] }   /* the data itself knows best */
@@ -231,7 +238,7 @@ async function refresh() {
 (async () => {
   status();
   const [b] = await Promise.all([fetch("data/books.json").then(r => r.json()).catch(() => null), news(), fetch("data/plan.json").then(r => r.json()).then(p => PLAN = p).catch(() => null), fetch("langs.json").then(r => r.json()).then(o => { for (const l in o) for (const i of o[l]) ONE[i] = l }).catch(() => null)]);
-  if (!b) { page.lastElementChild.textContent = "The questions could not be loaded. Check your connection and open the link again."; return }
+  if (!b) { page.replaceChildren(page.querySelector("h1"), both("The questions could not be loaded. Check your connection and open the link again.", "سوالات نہیں آ سکے۔ اپنا انٹرنیٹ دیکھیں اور لنک دوبارہ کھولیں۔")); return }
   BOOKS = b; route(); addEventListener("hashchange", () => { if (/^#k=/.test(location.hash)) location.reload(); else route() });
   setInterval(() => { if (!document.hidden) refresh() }, 45000); addEventListener("online", () => refresh()); document.addEventListener("visibilitychange", () => { if (document.hidden) send(); else refresh() });
 })();
