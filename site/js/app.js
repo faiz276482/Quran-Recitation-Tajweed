@@ -3120,7 +3120,7 @@ function renderGuide(G,open){const c=open&&open.split("/")[0],id0=GD_ID[G.id]||G
   const v=$("duaView"),id=GD_ID[G.id]||G.id,U=GD_UI[id],evs=`<div class="pilev">${G.top.map(k=>dCard(k,G.id)).join("")}</div>`,about=`<div class="dhead"><p>${escH(G.intro)}</p></div>`;
   v.innerHTML=`${lkHead(U.t||G.t,{s:U.s,...(G.back?{b:G.back[0],bt:G.back[1].replace("← ","")}:id==="give"?{}:{b:"#dua-s-guides",bt:"All Islamic guides"}),x:(id==="give"?"":gdShareB(id))+duBtns(id)})}
    ${id==="give"?"":`<div class="lkhx">${G.tabs?`<div class="vt gtabs" role="tablist"><a href="#dua-s-bidah" role="tab" aria-pressed="${G.id==="bidah"}">Bidʿah</a><a href="#dua-s-shirk" role="tab" aria-pressed="${G.id==="shirk"}">Shirk</a></div>`:""}${gdSwitch()}</div>`}
-   ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}
+   ${U.top?about:""}${id!=="give"&&gdCards()?gdOn(id):""}${id==="virasat"?ihCard():""}${id==="hajjguide"?hjLinks():""}
    ${id==="give"?giveHTML(G,evs):`${id==="ramguide"?`${ramBanHTML()}<div class="lkset">${lkRow({h:"#ramadan-calendar",e:"🗓️",t:"Suḥūr and iftār times",s:"For your place, day by day"})}<div data-owed="f"></div>${lkFold({e:"▶️",t:"Learn from a scholar",s:"4 lessons by Shaikh Abdullah Abdur Rasheed Madani"},RMDM)}</div>`:""}
    ${U.ev?`<div id="gdEv">${lkFold({e:"📖",t:U.ev[0],s:U.ev[1]+" · read or listen"},(U.top?"":about)+evs)}</div><h2 class="lklab">${U.n||G.secs.filter(x=>+x.n).length+" chapters"}</h2>`:""}
    ${gdCards()?gdTiles(id,G.secs):`<div class="lkset">${pilCards(G.secs,"#dua-s-"+id)}</div>`}${GIVEBN}`}
@@ -3975,6 +3975,9 @@ function hmLocHTML(){const P=nzPlace();return `<b>${P?escH(P.city?P.name:(tzCity
    EVERY PR that reaches main adds its entry at the top and bumps the version by that rule.
    up = {"#older-section":["#new-page-inside", …]}: tags UPDATED and NEW, see new-tags.js. */
 const RELEASES=[
+ {v:"15.11.0",d:"2027-01-01",pr:73,t:"🕋 Ḥajj & ʿUmrah guide and savings, linked",up:{"#planner":[],"#dua-s-guides":[]},i:[
+  "The Ḥajj & ʿUmrah guide now links to your Ḥajj savings and ʿUmrah savings in Deen & Duniya.",
+  "Setting a new savings goal now has a link to the Ḥajj or ʿUmrah guide too."]},
  {v:"15.10.1",d:"2027-01-01",pr:71,t:"📤 Share a duʿāʾ in Urdu too",i:[
   "Fixed: a shared duʿāʾ had only Arabic and English. Its Urdu is now in the message and on the picture, also for the duʿāʾ from the Quran (with the translator’s name).",
   "Switch Arabic, English or Urdu off in the Share sheet to send only what you want. The picture changes at once: every choice is made ahead while the sheet is open, and removed from the phone’s memory when it is closed."]},
@@ -5334,6 +5337,8 @@ function hjPlan(G,today=hjDay()){const at=hjAt(G),got=hjSum(G),need=Math.max(0,h
 const hjBar=p=>`<span class="hjsb" role="img" aria-label="${p} percent"><i style="width:${p}%"></i></span>`;
 function hjRow(X,k="hj"){const G=X[k],K=HK[k];if(!G)return lkRow({h:K.r,e:K.e,t:K.n+" savings",s:"Set a goal",at:"data-norb"});const p=hjPlan(G);
   return lkRow({h:K.r,e:K.e,t:`${K.n} savings, for ${k==="um"?hjMon(G.m+"-01"):G.y}`,s:`${hjFmt(p.got,G.cur)} of ${hjFmt(hjTot(G),G.cur)}${G.p>1?` · ${G.p} people`:""}`,at:"data-norb"}).replace("</small>","</small>"+hjBar(p.pct))}
+/* the two planners, from the Ḥajj & ʿUmrah guide */
+function hjLinks(){const X=dpGet();return `<div class="lkbox">${hjRow(X)}${hjRow(X,"um")}</div>`.replaceAll(" data-norb","")}   /* no data-norb: the back pill returns to the guide */
 const HJ_DEBTROW=lkRow({e:"🤝",t:"Debts come first",s:"If the money is not enough for both, pay the debt first",at:'data-hj="ev"'});
 const hjA=(n,u)=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`,hjF=(n,t)=>hjA(t,"https://urdufatwa.com/view/1/"+n);
 /* hadith: this app's data (gradings checked there). Scholars: pages opened on 2026-12-31. The debt and zakāh points are the same for both */
@@ -5373,7 +5378,7 @@ function hjForm(v,G,k){const K=HK[k],um=k==="um",td=hjDay(),H=hjOf(dpD(td)),Y=[]
   const X=dpGet(),was=G&&X.t.find(t=>t.i===G.t&&!(t.e&&t.e<td)),F={v:G?String(um?G.m:G.y):(Y[2]||Y[0]||[um?td.slice(0,7):String(H.y||1448)])[0],r:was?(was.r==="week"?2:1):0},cur=G?G.cur:(store.get("zk2")||store.get("zk")||{}).cur||"₹";F.later=!Y.some(q=>q[0]===F.v);F.fam=!!G&&G.p>1;const goal=()=>um?{k,m:F.v}:{k,y:+F.v};
   const fld=(id,l,val,s,at="")=>`<label class="hjsl">${l}<input type="text" id="${id}" value="${escH(val)}" autocomplete="off" ${at}>${s?`<small>${s}</small>`:""}</label>`,N='inputmode="numeric" maxlength="20"';
   v.innerHTML=`${lkHead(G?"Change the goal":"New goal: "+K.n,{b:G?K.r:"#planner",bt:G?K.n+" savings":"Deen & Duniya",s:"You can change it at any time"})}
-   <div class="lkbox">${HJ_DEBTROW}</div>
+   <div class="lkbox">${lkRow({h:um?"#dua-s-hajjguide/umrah":"#dua-s-hajjguide",e:"📖",t:um?"ʿUmrah guide":"Ḥajj guide",s:"What to do, step by step"})}${HJ_DEBTROW}</div>
    <div class="hjsf"><b>${um?"When would you like to go?":"For which Ḥajj?"}</b><div class="hjsch" id="hjY">${Y.map(([y,w])=>`<button type="button" data-hy="${y}">${w}</button>`).join("")}<button type="button" data-hy="0">${um?"Another month":"Later"}</button></div>
     <div id="hjW"><select id="hjS" aria-label="${um?"Month of the ʿUmrah":"Year of the Ḥajj"}">${Z0.map(([y,w])=>`<option value="${y}"${y===F.v?" selected":""}>${w}</option>`).join("")}</select></div>
     <b>Who is going?</b><div class="hjsch" id="hjWho"><button type="button" data-hw="0">Only me</button><button type="button" data-hw="1">With family</button></div>
