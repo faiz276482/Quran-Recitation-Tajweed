@@ -14,6 +14,6 @@ directory = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "scholar-review"
-database_id = "00000000-0000-0000-0000-000000000000"   # filled in at the first setup (README.md)
+database_id = "d06dff0d-9a48-43ed-a8dc-2851e8a8cc26"
 
 # secrets (never in this file): SECRET, ADMIN_KEY -> see README.md

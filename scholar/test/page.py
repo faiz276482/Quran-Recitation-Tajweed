@@ -7,7 +7,7 @@ def ok(c,m):
     P+=bool(c);F+=not c;print("PASS" if c else "FAIL",m,flush=True)
 env={k:v for k,v in os.environ.items() if not k.lower().endswith("_proxy")}|{"CI":"1","WRANGLER_SEND_METRICS":"false"}
 subprocess.run(["npx","wrangler","d1","execute","scholar-review","--local","--persist-to",ST,"--file","schema.sql","-y"],cwd=D,env=env,check=True,capture_output=True)
-W=subprocess.Popen(["npx","wrangler","dev","--local","--persist-to",ST,"--port",str(PORT),"--ip","127.0.0.1","--var","SECRET:test-secret-long-enough","--var","ADMIN_KEY:owner-password-1"],cwd=D,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+W=subprocess.Popen(["npx","wrangler","dev","--local","--persist-to",ST,"--port",str(PORT),"--ip","127.0.0.1","--inspector-port","9331","--var","SECRET:test-secret-long-enough","--var","ADMIN_KEY:owner-password-1"],cwd=D,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
 def own(**o): return json.load(urllib.request.urlopen(urllib.request.Request(U+"/api/owner",data=json.dumps({"key":"owner-password-1",**o}).encode(),method="POST")))
 try:
     for _ in range(80):
@@ -46,7 +46,7 @@ try:
         ok(a.locator("details.q").count()==206,"a long book: all 206 come while scrolling")
         for w in (360,390,1200):
             a.set_viewport_size({"width":w,"height":844});ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.marks button')].every(b=>b.scrollWidth<=b.clientWidth)"),f"nothing is wider than the screen or its button ({w})")
-        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state"),"without a link: says so");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
+        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state") and "549 questions." in n.inner_text("#page") and "answered so far" not in n.inner_text("#page") and " of 78" not in n.inner_text(".books"),"without a link: says so, and shows no number of answers");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
         b.close()
     ok(not errs,f"no page errors {errs[:3]}")
 finally: os.killpg(W.pid,signal.SIGTERM)
