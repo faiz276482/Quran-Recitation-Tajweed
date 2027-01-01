@@ -22,10 +22,10 @@ try:
         # the owner makes two links
         x,g=ctx();g.goto(U+"/owner");g.fill("#k","owner-password-1");g.click("button");g.wait_for_selector("#nm")
         for n in ("Shaykh A","Shaykh B"): g.fill("#nm",n);g.click("#n button");g.locator("#app",has_text=n).wait_for()
-        shot(g,"owner");L=own(do="home")["L"];ok([l["name"] for l in L]==["Shaykh A","Shaykh B"],"owner page: two links made");x.close()
-        xa,a=ctx();a.goto(U+"/#k="+L[0]["k"]);a.wait_for_selector(".books li");ok(a.locator(".books li").count()==10 and "Shaykh A" in a.inner_text("#page") and "0 of 1217" in a.inner_text("#page"),"A opens the link: nine books and the sample, nothing answered")
+        ok(g.locator("button",has_text="Copy link of Shaykh A").count()==1 and g.locator("button",has_text="Copy link of Shaykh B").count()==1,"owner page: every copy button names its scholar");shot(g,"owner");L=own(do="home")["L"];ok([l["name"] for l in L]==["Shaykh A","Shaykh B"],"owner page: two links made");x.close()
+        xa,a=ctx();a.goto(U+"/#k="+L[0]["k"]);a.wait_for_selector(".books li");ok(a.locator(".books li").count()==10 and "Shaykh A" in a.inner_text("#page") and "0 of 1217" in a.inner_text("#page"),"A opens the link: nine books and the sample, nothing answered");ok(a.inner_text("#who")=="Answering as Shaykh A","says at the top: Answering as Shaykh A")
         ok(L[0]["k"] not in a.url,"the key is not left in the address");shot(a,"home")
-        a.click("a[href='#adab']");a.wait_for_selector("#q-C1[open]");ok(a.locator("#q-C1 .marks button").count()==3,"al-Adab: C1 is open, with three marks");shot(a,"book")
+        a.click("a[href='#adab']");a.wait_for_selector("#q-C1[open]");ok(a.locator("#who").is_visible() and "Shaykh A" in a.inner_text("#who"),"…also inside a book");ok(a.locator("#q-C1 .marks button").count()==3,"al-Adab: C1 is open, with three marks");shot(a,"book")
         a.click("#q-C1 [data-m=fix]");a.fill("[id='c-C1']","Better: Ibn ʿAmr");a.locator("#state",has_text="saved").wait_for(timeout=30000);ok(a.locator("#q-C1").get_attribute("open") is not None,"what one is writing in stays open")
         a.click("#q-C2 [data-m=ok]");a.wait_for_timeout(1500);a.reload();a.wait_for_selector("#q-C1");a.click("#q-C1 summary");ok(a.input_value("[id='c-C1']")=="Better: Ibn ʿAmr" and a.get_attribute("#q-C1 [data-m=fix]","aria-pressed")=="true","after a refresh the mark and the comment are there")
         xb,g=ctx();g.goto(U+"/#k="+L[1]["k"]);g.wait_for_selector(".books li");ok("2 of 105" in g.inner_text("a[href='#adab']"),"B sees on the first screen that two are answered")
@@ -56,7 +56,7 @@ try:
         a.evaluate("document.querySelectorAll('details.q [data-m=ok]').forEach(b=>b.click())");a.evaluate("scrollTo(0,0)");a.click(".next button");a.wait_for_selector("#q-E26");a.wait_for_timeout(300);t=a.evaluate("document.querySelector('#q-E26').getBoundingClientRect().top");ok(40<t<160,f"page 1 all answered: the button goes on to page 2 ({t:.0f})");a.wait_for_timeout(1500)
         for w in (360,390,1200):
             a.set_viewport_size({"width":w,"height":844});ok(a.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.marks button')].every(b=>b.scrollWidth<=b.clientWidth)"),f"nothing is wider than the screen or its button ({w})")
-        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok("personal link" in n.inner_text("#state") and "1217 questions." in n.inner_text("#page") and "answered so far" not in n.inner_text("#page") and " of 78" not in n.inner_text(".books"),"without a link: says so, and shows no number of answers");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
+        xn,n=ctx();n.goto(U+"/");n.wait_for_selector(".books li");ok(n.locator("#who").is_hidden(),"without a link: no name");ok("personal link" in n.inner_text("#state") and "1217 questions." in n.inner_text("#page") and "answered so far" not in n.inner_text("#page") and " of 78" not in n.inner_text(".books"),"without a link: says so, and shows no number of answers");n.click("a[href='#muslim']");n.wait_for_selector("details.q");ok(n.locator(".marks button:not([disabled])").count()==0,"…and nothing can be marked")
         b.close()
     ok(not errs,f"no page errors {errs[:3]}")
 finally: os.killpg(W.pid,signal.SIGTERM)

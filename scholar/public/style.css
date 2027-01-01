@@ -1,7 +1,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101815);--ink:light-dark(#17211c,#e9efeb);--dim:light-dark(#53625a,#a5b4ac);--line:light-dark(#cbd6d0,#33423b);--soft:light-dark(#eaf3ee,#1a2721);--head:#0c5a41;--link:light-dark(#0c5a41,#7fd0ae);
 --ok:light-dark(#0b6b3f,#7bd3a0);--fix:light-dark(#8a5200,#f0bd62);--wrong:light-dark(#a92318,#ff9d91);--note:light-dark(#fbf4df,#2a2517)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px}
+html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 .in,main{max-width:860px;margin:0 auto;padding:0 16px}
 header{position:sticky;top:0;z-index:2;background:var(--head);color:#fff}
@@ -69,3 +69,4 @@ h2 .ur,.tick .ur{display:block}
 .plan th,.plan td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:end;vertical-align:top;font-size:15px}.plan tr>:first-child{text-align:start;padding-inline-start:0}.plan tbody th{font-weight:400}.plan tfoot>tr>*{font-weight:700}
 .plan th .ur{display:block;font-size:14px;font-weight:400;line-height:1.9;text-align:right}.plan tr>:first-child .ur{text-align:left}.plan ol{padding-inline-start:22px}.plan li{margin:0 0 14px}
 .pages{display:flex;gap:8px;margin:0 0 16px}.pages[hidden]{display:none}.pages select{flex:1 1 0;min-width:0;text-overflow:ellipsis}.pages button{flex:none;white-space:nowrap}.pages button:disabled{opacity:.4}
+#who{margin:0;padding:5px 16px;background:#fff2cc;color:#3b2f00;font-size:14px;line-height:1.4;text-align:center;overflow-wrap:anywhere}#who[hidden]{display:none}

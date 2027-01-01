@@ -39,7 +39,8 @@ async function api(path, o) {
 }
 const WHY = { none: "Open your personal link to answer", link: "This link is not valid. Ask for a new one", off: "This link was switched off", long: "One comment is too long (5,000 letters)", many: "Too many changes today" };
 function status() {
-  const n = Object.keys(OUT).length, s = $("state"); s.className = trouble ? "bad" : "";
+  const n = Object.keys(OUT).length, s = $("state"), w = $("who"); w.hidden = !me; if (me) w.replaceChildren("Answering as ", el("b", {}, me.name));   /* whose link this is, on every screen */
+  s.className = trouble ? "bad" : "";
   s.textContent = WHY[trouble] || (trouble ? `No connection. ${n ? n + (n > 1 ? " answers wait" : " answer waits") + " on this phone" : "Trying again"}` : n ? "Saving…" : me ? "All answers saved ✓" : "Connecting…");
 }
 let sending = false, again = 0;
@@ -173,7 +174,7 @@ async function book(id) {
   let t = 0; const find = el("input", { id: "find", type: "search", placeholder: "Hadith number, question or word", "aria-label": "Search in this book", oninput: e => { view.s = e.target.value; clearTimeout(t); t = setTimeout(again, 250) } });
   const next = el("button.main", { type: "button", onclick: () => {
     /* from the place on the screen on, over all pages, then again from the start */
-    const below = [...list.querySelectorAll("details.q")].findIndex(d => d.getBoundingClientRect().top > 70), from = at * PER + (below < 0 ? PER : below), open = q => !done(short(q));
+    const below = [...list.querySelectorAll("details.q")].findIndex(d => d.getBoundingClientRect().top > $("top").offsetHeight + 8), from = at * PER + (below < 0 ? PER : below), open = q => !done(short(q));
     let i = L.findIndex((q, n) => n >= from && open(q)); if (i < 0) i = L.findIndex(open);
     if (i < 0) { info.textContent = "Every question here is answered. May Allah reward you."; info.scrollIntoView({ block: "center" }); return }
     if (Math.floor(i / PER) !== at) go(Math.floor(i / PER)); const hit = $("q-" + L[i].i);
