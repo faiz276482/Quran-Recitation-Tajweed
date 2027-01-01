@@ -3,8 +3,10 @@
    the owner page can show it again, and "New link" (gen + 1) makes the old one useless. */
 import OWNER from "./owner.js";
 
+/* q = a question (A3), or one hadith of it (A3/4519), and the translation it judges: A3:en, A3/4519:ur. Without a language it counts for both (from a page that was
+   opened before English and Urdu had their own vote). G = about the whole. */
 const MAX = { body: 20000, comment: 5000, name: 80, day: 5000, wrong: 10 };
-const Q = /^(G|[A-F]\d{1,3}(\/\d{1,5}(\.\d{1,2})?)?)$/, MARK = ["", "ok", "fix", "wrong"], DAY = 864e5;
+const Q = /^(G|[A-F]\d{1,3}(\/\d{1,5}(\.\d{1,2})?)?(:(en|ur))?)$/, MARK = ["", "ok", "fix", "wrong"], DAY = 864e5;
 
 const enc = new TextEncoder();
 const say = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" } });
@@ -67,10 +69,10 @@ async function owner(req, env) {
   } else if (o.do === "off") await run("UPDATE person SET off=? WHERE id=?", o.off ? 1 : 0, id);
   else if (o.do === "renew") await run("UPDATE person SET gen=gen+1 WHERE id=?", id);
   else if (o.do === "name") { const name = String(o.name || "").trim(); if (!name || name.length > MAX.name) throw new No("name"); await run("UPDATE person SET name=? WHERE id=?", name, id) }
-  else if (o.do === "all") return { L: (await env.DB.prepare("SELECT a.q,a.m,a.c,a.at,a.p,p.name,p.show FROM answer a JOIN person p ON p.id=a.p WHERE a.m<>'' OR a.c<>'' ORDER BY a.v").all()).results };
+  else if (o.do === "all") return { L: (await env.DB.prepare("SELECT a.q,'' l,a.m,a.c,a.at,a.p,p.name,p.show FROM answer a JOIN person p ON p.id=a.p WHERE a.m<>'' OR a.c<>'' ORDER BY a.v").all()).results.map(x => { [x.q, x.l = ""] = x.q.split(":"); return x }) };
   else if (o.do !== "home") throw new No("bad");
-  const L = (await env.DB.prepare("SELECT p.*,COUNT(a.q) n,MAX(a.at) last FROM person p LEFT JOIN answer a ON a.p=p.id AND (a.m<>'' OR a.c<>'') GROUP BY p.id ORDER BY p.at").all()).results;
-  return { L: await Promise.all(L.map(async p => ({ id: p.id, name: p.name, off: p.off, show: p.show, n: p.n, last: p.last, k: await keyOf(env, p) }))) };
+  const L = (await env.DB.prepare("SELECT p.*,COUNT(a.q) n,COUNT(CASE WHEN a.q LIKE '%:en' THEN 1 END) en,COUNT(CASE WHEN a.q LIKE '%:ur' THEN 1 END) ur,MAX(a.at) last FROM person p LEFT JOIN answer a ON a.p=p.id AND (a.m<>'' OR a.c<>'') GROUP BY p.id ORDER BY p.at").all()).results;
+  return { L: await Promise.all(L.map(async p => ({ id: p.id, name: p.name, off: p.off, show: p.show, n: p.n, en: p.en, ur: p.ur, last: p.last, k: await keyOf(env, p) }))) };
 }
 
 export default {
