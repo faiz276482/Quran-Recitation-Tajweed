@@ -71,3 +71,10 @@ for s, a in [(1, a) for a in range(1, 8)] + [(s, a) for s in range(93, 115) for 
     except Exception: continue
     n += 1; r = json.loads(G["check"](s, a, *hear(exp(ws)), True))["words"]; bad += [(s, a, w["word"]) for w in r if not w["ok"]]
 ok(n > 90 and not bad, f"{n} āyāt said right: nothing marked {bad[:3]}")
+tw = G["to_words"]; G["pt_lex"](open(os.path.join(W, "..", "..", "static", "data", "pt-lex.json"), encoding="utf8").read())
+D = json.load(open(os.path.join(W, "..", "data", "adhkar.json"), encoding="utf8"))
+w0 = next(w for w in D["me_yad"]["ar"].split() if "\u0633\u0652\u0644" in w)
+ok(tw(w0)[0].startswith("\u0648\u064e\u0628\u0650\u0671\u0644") and G["_pt"](w0)[0]["ok"], "wa + bi + al (wa bil-islām) can be read and judged")
+bare = w0.replace("\u0648\u064e\u0628\u0650", "\u0628"); ok(tw(bare)[0].startswith("\u0628\u0650\u0671"), "a bāʾ written without its vowel before al- is bi, not ba")
+u = [(k, x["w"]) for k, v in D.items() if k != "__left" and isinstance(v, dict) and v.get("ar") for x in G["_pt"](v["ar"]) if not x["ok"] and x["w"] != "\u0640"]; ok(not u, f"every word of every duʿāʾ can be judged {u[:5]}")
+nm = [k for k in D if k.startswith("nmz_")]; ok(len(nm) > 70 and all("\u0621" <= D[k]["ar"][0] <= "\u064a" or D[k]["ar"][0] == "\u0671" for k in nm) and D["nmz_60"]["ar"].startswith("\u0648"), f"{len(nm)} Names of Allah begin with their first letter (al-Wāsiʿ had lost it)")

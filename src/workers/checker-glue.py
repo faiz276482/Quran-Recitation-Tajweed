@@ -325,12 +325,14 @@ def to_words(text):
         w = re.sub("([" + _L + "])\u0627([\u064b-\u0652]+)", lambda m: m.group(1) + m.group(2) + "\u0627", w)
         w = re.sub("([\u064b-\u0650\u0652])(\u0651)", "\\2\\1", w)                    # shadda comes first: إِنَّا
         w = re.sub("\u064e?\u0627\u064b", "\u064b\u0627", w)                      # رَبَّاً → رَبًّا : the tanween sits on the letter
-        w = re.sub("([" + _L + "])\u0627", "\\1\u064e\u0627", w)                  # طانِ → طَانِ : a letter with no vowel before an alif
+        w = re.sub("^([\u0648\u0641]\u064e?)?\u0628(?=\u0627\u0644)", lambda m: (m.group(1) or "") + "\u0628\u0650", w)   # بالإسلام : the bāʾ with no vowel is “bi”, never “ba”
+        w = re.sub("([" + _L + "]\u0651?)\u0627", "\\1\u064e\u0627", w)                  # طانِ → طَانِ : a letter with no vowel before an alif
         w = re.sub("(\u064f\u0648)\u0627$", "\\1\u0627\u06df", w)                # the silent alif after the plural wāw: كَانُوا → كَانُوا۟
         if w.startswith("\u0627"):                       # a plain alif that starts a word is a hamzat wasl
             w = "\u0671" + w[1:]
         else:                                            # prefix + the article: بِالثَّلْجِ → بِٱلثَّلْجِ
-            w = re.sub("^([\u0628\u0643\u0641\u0648\u062a\u0633][\u064e\u0650\u064f]?)\u0627(\u0644\u0652?(?![\u064b-\u0651])|[" + _L + "]\u0652)", "\\1\u0671\\2", w)
+            # (also two of them: وَبِالْإِسْلَامِ → وَبِٱلْإِسْلَـٰمِ)
+            w = re.sub("^((?:[\u0648\u0641]\u064e)?[\u0628\u0643\u0641\u0648\u062a\u0633][\u064e\u0650\u064f]?)\u0627(\u0644\u0652?(?![\u064b-\u0651])|[" + _L + "]\u0652)", "\\1\u0671\\2", w)
         out.append(LEX.get(_key(w), w))      # the Qur'anic spelling of the same word, with its dagger alifs
     return out
 

@@ -3957,6 +3957,8 @@ const RELEASES=[
   "The others stand where you need them: a debt as big as Mount Uḥud, lying down to sleep, leaving the masjid, visiting the sick, after a meal, strong wind, Ḥajj, the night prayer, forgiveness, and what to say by name for someone who brings charity.",
   "Every one is ṣaḥīḥ or ḥasan and names its hadith. On one of them (refuge from a bad spouse, child and friend) scholars differ, and its card tells both views.",
   "Two more well-known ones stay out because al-Albānī took his grade back; “Left out” says which.",
+  "Fixed: Practise could not judge words that begin with “wa bil-” or “fa-wal-”, such as “wa bil-islām” in Morning or “fa-wallāhi” in hadith. It does now.",
+  "Fixed: among the Names of Allah, al-Wāsiʿ had lost its first letter. It stands again as in al-Baqarah 2:115. al-Qawiyy stood with an added “la-” (“surely”); it is now taken from Hūd 11:66.",
   "Eight others of Ḥiṣn al-Muslim were missing because the app had no hadith for them. They are found in the three new books, with a ṣaḥīḥ or ḥasan grade from al-Albānī.",
   "New in Morning: said once, and the Prophet ﷺ guarantees to take you by the hand into Paradise (at-Targhīb wa-t-Tarhīb 972). Before, the app had only the wording for three times, which al-Albānī graded weak.",
   "New: turning over in bed at night, hearing thunder, fearing someone in power (two duʿāʾ), being praised, being ill, and when doubt comes into your heart.",
