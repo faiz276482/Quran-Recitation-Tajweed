@@ -22,6 +22,10 @@ with sync_playwright() as p:
     # a duʿāʾ of several āyāt sends all of them (was: only the first)
     go("#dua-s-emoweak/q:qd_musa_sadr");pic("document.querySelector('[data-dshare=\"q:qd_musa_sadr\"]').click()");s=send();ok(all(x in s["text"] for x in("﴿٢٥﴾","﴿٢٦﴾","﴿٢٧﴾","﴿٢٨﴾")),"20:25–28: all four āyāt")
     go("#dua-s-morning/me_sayyid");pic("document.querySelector('[data-dshare=me_sayyid]').click()");s=send();ok(s["n"]==1 and "#dua-me_sayyid" in s["text"],"a duʿāʾ")
+    UD="document.querySelector(\"[data-nk=me_sayyid] .nzur\").textContent.slice(0,30)"
+    ok(g.evaluate(UD) in s["text"] and "O Allah" in s["text"],"its Urdu stands beside the English")
+    pic("document.querySelector('[data-dshare=me_sayyid]').click()");h=g.evaluate("document.querySelector('.shpic img').naturalHeight");g.click("[data-shk=en]");g.click("[data-shk=ar]");g.wait_for_timeout(300);g.wait_for_selector("#csSheet .shpic img");h2=g.evaluate("document.querySelector('.shpic img').naturalHeight");s=send();ok(h2<h and g.evaluate(UD) in s["text"] and "O Allah" not in s["text"] and "al-Bukhārī 6306" in s["text"],"only Urdu, when the others are switched off; the reference stays")
+    go("#dua-s-emoweak/q:qd_musa_sadr");pic("document.querySelector('[data-dshare=\"q:qd_musa_sadr\"]').click()");s=send();ok("Urdu: " in s["text"] and "پروردگار" in s["text"],"a Quran duʿāʾ: its Urdu, with the translator's name")
     # sūrah, Muṣḥaf page, the app, and any plain text
     go("#surah-36");r=pic("document.querySelector('[data-ab=share]').click()");s=send();ok("83 āyāt" in s["text"] and r["dark"]>1500,"a sūrah")
     go("#page-50",3500);r=pic("document.querySelector('#musSh').click()");s=send();ok(r["h"]>1300 and r["dark"]>20000 and "#page-50" in s["text"],f"a Muṣḥaf page: its āyāt are on the picture {r}");g.evaluate("localStorage.setItem('view','\"ayah\"')")

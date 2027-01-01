@@ -34,6 +34,9 @@ function shareSheet(d){const E=encodeURIComponent,A=(h,e,t)=>lkRow({h,e,t}).repl
 function shareHadith(t,mk){const art=t.closest("article"),has=q=>!!(art&&art.querySelector(q)),sw=(k,l,s)=>`<label class="csr"><span>${l}${s?`<small>${s}</small>`:""}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`,shutAi=x=>x.closest("details.hdaid:not([open])"),
     tr=l=>art&&[...art.querySelectorAll(`.hdtr[data-tl="${l}"]`)].some(x=>!shutAi(x));
   shareIt({...mk(new Set()),re:mk,sw:csBox("",has(".hdar")?sw("ar","Arabic"):"",tr("en")?sw("en","English"):"",tr("ur")?sw("ur","Urdu"):"",sw("gr","The gradings","As fetched: please check them"))+`<p class="small">A weak grade, a doubt or an AI translation is always written, on the picture and in the text.</p>`})}
+/* a duʿāʾ: Arabic, English and Urdu, each with its switch (owner, 2027-01-01: the Urdu was missing). mk(off) makes the message without the languages in off */
+const shLang=(k,l)=>`<label class="csr"><span>${l}</span><input type="checkbox" class="lksw" data-shk="${k}" checked></label>`;
+function shareDua(mk,ur){shareIt({...mk(new Set()),re:mk,sw:csBox("",shLang("ar","Arabic"),shLang("en","English"),ur?shLang("ur","Urdu"):"")})}
 function shareAyah(i){const a=AY[i]||{},ref=`${SURAHS[SUR-1][1]} ${SUR}:${i+1}`;let tr="";try{tr=trText(i)[0]||""}catch(_){}
   return shareIt({title:"Quran "+ref,pic:{k:"QURAN",t:ref,b:[[SCRIPT==="ipk"&&IPK[SUR]?"i":"q",arHTML(i)],[LANG==="ur"?"u":"e",escH(tr)],["m",escH(tr?trText(i)[1]||"":"")]]},text:`${a.ar||""} ﴿${toAr(i+1)}﴾\n\n${tr}\n— Quran, ${ref}`,url:shUrl("#surah-"+SUR+"-"+(i+1))})}
 /* everything that is shared comes through here; without pic the picture is made from the title and the text */
@@ -46,16 +49,19 @@ document.addEventListener("click",e=>{const t=e.target.closest("#shareApp,#share
   if(t.dataset.dshare){const k=t.dataset.dshare;
     if(k.startsWith("q:")){const q=DQ[k.slice(2)]||{};
       /* every āyah of a range [sūrah, from, to]; no numbers = a whole short sūrah */
-      (async()=>{const parts=[],B=[];for(const [s,a,z] of (q.q||[])){let ok=!!TEXTS[s];
+      (async()=>{const P=[];for(const [s,a,z] of (q.q||[])){let ok=!!TEXTS[s];
           if(!ok)try{await Promise.race([loadSurah(s),new Promise((_,j)=>setTimeout(j,4000))]);ok=!!TEXTS[s]}catch(_){}
-          const from=a||1,to=ok?(a?z||a:TEXTS[s].length):0,nm="Quran, "+SURAHS[s-1][1]+(a?` ${s}:${a}${z>a?"–"+z:""}`:""),N=ok&&(a||to<=11)?Array.from({length:to-from+1},(_,i)=>from+i):[],end=i=>" ﴿"+toAr(i)+"﴾",en=N.map(i=>(TR.en[s]||[])[i-1]||TEXTS[s][i-1].en||"").join(" ").trim();
-          if(N.length){B.push(["q",N.map(i=>ayCol(s,i)+end(i)).join(" ")],["e",escH(en)]);parts.push(N.map(i=>TEXTS[s][i-1].ar+end(i)).join(" ")+(en?"\n\n"+en:"")+"\n— "+nm)}else parts.push(nm);
-          B.push(["m",escH(nm)])}
+          const from=a||1,to=ok?(a?z||a:TEXTS[s].length):0,nm="Quran, "+SURAHS[s-1][1]+(a?` ${s}:${a}${z>a?"–"+z:""}`:""),N=ok&&(a||to<=11)?Array.from({length:to-from+1},(_,i)=>from+i):[],end=i=>" ﴿"+toAr(i)+"﴾",en=N.map(i=>(TR.en[s]||[])[i-1]||TEXTS[s][i-1].en||"").join(" ").trim();let ur="",by="";
+          try{const U=await Promise.all(N.map(i=>qssUr(s,i)));ur=U.map(x=>x[0]||"").join(" ").trim();by=ur&&U[0][1]||""}catch(_){}
+          P.push({nm,en,ur,by,q:N.map(i=>ayCol(s,i)+end(i)).join(" "),ar:N.map(i=>TEXTS[s][i-1].ar+end(i)).join(" ")})}
         const ti=q.title||q.t||"Duʿāʾ",rf=/^Qurʾān [\d:–, ]+$/.test(q.ref||"")?"":q.ref||"";
-        shareIt({title:ti,pic:{k:"DUʿĀʾ FROM THE QURAN",t:ti,b:[...B,["m",escH(rf)]]},text:`${ti}\n\n${parts.join("\n\n")}\n\n${rf}`,url:shUrl("#dua-"+k)})})();return}
+        shareDua(no=>{const on=(l,t)=>no.has(l)?"":t,src=p=>p.nm+(p.by&&!no.has("ur")?" · Urdu: "+p.by:"");
+          return {title:ti,pic:{k:"DUʿĀʾ FROM THE QURAN",t:ti,b:[...P.flatMap(p=>[["q",on("ar",p.q)],["e",escH(on("en",p.en))],["u",escH(on("ur",p.ur))],["m",escH(src(p))]]),["m",escH(rf)]]},
+            text:[ti,...P.map(p=>[on("ar",p.ar),on("en",p.en),on("ur",p.ur)].filter(Boolean).concat("— "+src(p)).join("\n\n").replace(/\n\n— /,"\n— ")),rf].filter(Boolean).join("\n\n"),url:shUrl("#dua-"+k)}},P.some(p=>p.ur))})();return}
     const x=nzd()[k]||{};let ti="";try{ti=dTitle(k)}catch(_){}
     const en=(typeof NZ_EN!=="undefined"&&NZ_EN[k])||x.en||"";
-    return shareIt({title:ti||"Duʿāʾ",pic:{k:"DUʿĀʾ",t:ti,b:[["a",escH(x.ar||"")],["e",escH(en)],["m",escH(x.ref||"")]]},text:`${ti}\n\n${x.ar||""}\n\n${en}\n— ${x.ref||""}`,url:shUrl("#dua-"+k)})}
+    return shareDua(no=>{const on=(l,t)=>no.has(l)?"":t||"",ar=on("ar",x.ar),e=on("en",en),u=on("ur",x.ur);
+      return {title:ti||"Duʿāʾ",pic:{k:"DUʿĀʾ",t:ti,b:[["a",escH(ar)],["e",escH(e)],["u",escH(u)],["m",escH(x.ref||"")]]},text:[ti,ar,e,u].filter(Boolean).join("\n\n")+`\n— ${x.ref||""}`,url:shUrl("#dua-"+k)}},x.ur)}
   if(t.dataset.hshare)shareHadith(t,no=>{const [b,n]=t.dataset.hshare.split("|"),art=t.closest("article"),ar=!no.has("ar")&&art&&art.querySelector(".hdar"),shut=x=>!!x.closest("details.hdaid:not([open])")   /* AI translations are shared only if the reader opened them */,
       L=x=>x.dataset.tl==="ur"?"Urdu":"English",all=art?[...art.querySelectorAll(".hdtr")].filter(x=>!shut(x)&&!no.has(x.dataset.tl)):[],aiL=all.filter(x=>x.dataset.ai).map(L),apiN=all.filter(x=>!x.dataset.ai).length,
       wAi=aiL.length>1?"🤖 Warning: both translations below (marked 🤖) were written by AI from the Arabic only; no scholar has checked them. Please verify them before relying on them.":"🤖 Warning: the "+aiL[0]+" translation below (marked 🤖) was written by AI from the Arabic only; no scholar has checked it. Please verify it before relying on it.",
