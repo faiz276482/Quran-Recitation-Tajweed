@@ -23,4 +23,11 @@ wording is in the app, and the PDF is not in this repo. Every difference in mean
 - **Please decide, a scholar:** 546 (the last words: "the one who loved him for it" or "the one whom he loved for Him"), 1163 ("a cloth was between his skin and the couch" or "there was no cloth between them").
   Our text was left as it is; the cards name both readings.
 
+### The hadith that could not be compared
+
+Owner's wish: the scholars' page shows the corrected text, and of the hadith not compared the doubtful ones go there as questions. 88 cards (87 numbers, one of them in two
+parts) had no question yet. Each was read again, Urdu and English beside the Arabic: nothing was plainly wrong, 80 are clear, 8 are doubtful and are now questions C106-C113:
+477, 501.2, 504, 646, 718, 722, 731, 732 (not in the list above, which `make_pdf.py` numbers from). Judged clear although the card names a second reading: 719 (at-Tirmidhī 2252 has the
+name Ubayy), 720 (same words in 906, compared), 945 (the King, as in al-Bukhārī 3043), 169 (same words in 168, compared), 226 (same words in 220, compared).
+
 The search index (`20261231d`) was not made again: these are a few words in 13 hadith, and a new index makes every phone download it again. They go in with the next one.

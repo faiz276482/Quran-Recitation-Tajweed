@@ -2,7 +2,7 @@
 
 A small web page where invited scholars check the app's AI translations, one book at a time. For every hadith they mark
 **Correct**, **Needs improvement** or **Wrong** and may write a comment. The same questions, with the same numbers, stand in
-`review/scholar-pdf/questions-for-a-scholar.pdf`; only E207-E574 and the random sample are not in it. A book is shown 25 questions at a time.
+`review/scholar-pdf/questions-for-a-scholar.pdf`; only C106-C113, E207-E574 and the random sample are not in it. (The PDF also shows the older text of ten hadith corrected on 2027-01-01, see below.) A book is shown 25 questions at a time.
 
 - Each scholar has a personal link, made by the owner on `/owner`. No account, no password.
 - Answers are saved at once and are still there after a refresh or on another phone (same link). Without internet they wait in the browser and are sent later.
@@ -48,7 +48,12 @@ python3 review/scholar-pdf/make_pdf.py <hadith-api folder> --page scholar/public
 `python3 review/scholar-pdf/make_sample.py <hadith-api folder>` then draws the **random sample** (F1-F300: 300 AI-translated hadith without a question; not in the PDF) and writes `plan.json`,
 the numbers of AI translations in each book that the first screen shows with the plan: doubtful places first, then the sample, then a whole book if it shows many mistakes.
 
-`unfold.py` (done once) then made every doubtful hadith stand open: the long list under E206 became E207-E574, so there are 917 questions on 1,139 hadith.
+`unfold.py` (done once) then made every doubtful hadith stand open: the long list under E206 became E207-E574, so there were 917 questions on 1,139 hadith.
+
+On 2027-01-01, by hand and without running a script, after al-Adab al-Mufrad had been compared with a published translation (`review/adab-ai-translation.md`):
+
+- **C106-C113** were added at the end of al-Adab al-Mufrad: 925 questions on 1,147 hadith. They are not in the PDF, and `make_pdf.py` does not know them.
+- Ten hadith show the corrected text or translator's note: 40, 572, 583, 652, 695, 953, 958, 1163, 1238 and, in the sample, 269. Their question numbers did not change.
 
 **Do not run any of them again once a scholar has answered:** answers belong to question numbers, and the numbers could move. (`make_pdf.py --page` would also drop the sample from `books.json`.)
 
