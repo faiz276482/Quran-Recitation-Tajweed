@@ -6,6 +6,7 @@
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/evening/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/salah/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/after/</loc><priority>0.6</priority></url>
+  <url><loc>https://quran-recitation-tajweed.netlify.app/dua/adhanmasjid/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/istighfar/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/dhikr/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/sleep/</loc><priority>0.6</priority></url>
@@ -50,7 +51,6 @@
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/home/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/gatherings/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/istikharah/</loc><priority>0.6</priority></url>
-  <url><loc>https://quran-recitation-tajweed.netlify.app/dua/adhanmasjid/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/difficult/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/iman/</loc><priority>0.6</priority></url>
   <url><loc>https://quran-recitation-tajweed.netlify.app/dua/hajj/</loc><priority>0.6</priority></url>

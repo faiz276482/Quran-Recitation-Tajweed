@@ -23,4 +23,5 @@ with sync_playwright() as p:
     n=len(V());g.fill("#dSQ","azan");v=V();ok("adhan_after" in v and len(v)<n,f"inside a section too ({len(v)} of {n})");g.fill("#dSQ","");ok(len(V())==n,"cleared: all are back")
     g.goto(U+"#tasbih");g.wait_for_timeout(900);g.click("[data-a=list],[data-a=pickl],button:has-text('Change'),button:has-text('Choose')");g.wait_for_timeout(500)
     for q in ("subhan allah","سبحان الله","istigfar"):g.fill("#tsbQ",q);ok(0<g.locator("#tsbSh .tsbit:not(.hide)").count()<40,f"the Tasbīḥ list: {q}")
+    g.goto(U+"#home");g.evaluate("localStorage.removeItem('dua-tab')");g.goto(U+"#dua");g.wait_for_timeout(700);ok(g.locator("#dBody .dcard[href='#dua-s-adhanmasjid']").is_visible(),"Adhān & Masjid stands on the first tab (owner, 2027-01-01)")
     ok(not errs,"no page errors "+str(errs[:2]));b.close()
